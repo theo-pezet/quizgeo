@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Eval",
    "definition": "A repeatable test of an AI feature: a set of inputs, the expected behavior and a scoring method, run after every change.",
-   "example": "200 real support questions, scored after each prompt change."
+   "example": "200 real support questions, scored after each prompt change.",
+   "alts": [
+    "A repeatable test of an AI feature: inputs, expected behaviour and a scoring method, run after each change."
+   ]
   },
   {
    "slug": "golden-dataset",
    "level": "debutant",
    "term": "Golden dataset",
    "definition": "A curated list of real cases with known good answers: the reference that every new prompt or model is scored against.",
-   "example": "Fifty invoices with the amounts a human checked by hand."
+   "example": "Fifty invoices with the amounts a human checked by hand.",
+   "alts": [
+    "A curated set of real cases with known good answers, used to score every new prompt or model."
+   ]
   },
   {
    "slug": "code-grader",
    "level": "debutant",
    "term": "Code-based grader",
    "definition": "A check written in code: valid JSON, a test that passes, a number in range. Cheap, fast and fully reliable when it applies.",
-   "example": "json.loads(output) must succeed and contain the field total."
+   "example": "json.loads(output) must succeed and contain the field total.",
+   "alts": [
+    "A check written in code, like valid JSON or a passing test: cheap, fast and reliable."
+   ]
   },
   {
    "slug": "llm-judge",
    "level": "debutant",
    "term": "LLM as a judge",
    "definition": "Using a model with a precise rubric to grade answers that exact matching cannot check; its grades must themselves be compared with human grades.",
-   "example": "Score 1 to 5: is the reply polite, correct and under 80 words?"
+   "example": "Score 1 to 5: is the reply polite, correct and under 80 words?",
+   "alts": [
+    "A model grading answers with a precise rubric, whose grades must be checked against human ones."
+   ]
   },
   {
    "slug": "ai-regression",
    "level": "debutant",
    "term": "Regression",
    "definition": "A case that used to work and breaks after a change; evals exist to catch it before users do.",
-   "example": "The new prompt is better at refunds but now fails on delivery questions."
+   "example": "The new prompt is better at refunds but now fails on delivery questions.",
+   "alts": [
+    "Something that worked before and breaks after a change."
+   ]
   },
   {
    "slug": "tracing",
    "level": "debutant",
    "term": "Tracing",
    "definition": "Recording each step of an AI run (prompts, tool calls, outputs, cost, time) so you can see exactly where it went wrong.",
-   "example": "The trace shows the agent searched the wrong folder at step 3."
+   "example": "The trace shows the agent searched the wrong folder at step 3.",
+   "alts": [
+    "Recording every step of a run, with prompts, calls, outputs, cost and time, to see where it failed."
+   ]
   },
   {
    "slug": "error-analysis",
    "level": "debutant",
    "term": "Error analysis",
    "definition": "Reading failed cases one by one and grouping them by cause, to know what to fix first.",
-   "example": "22 of the 40 failures come from dates written in American format."
+   "example": "22 of the 40 failures come from dates written in American format.",
+   "alts": [
+    "Reading failed cases one by one and grouping them by cause to decide what to fix first."
+   ]
   }
  ],
  "exercises": [

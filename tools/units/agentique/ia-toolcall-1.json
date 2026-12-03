@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "Tool definition",
    "definition": "A name, a description and a JSON schema of parameters that you send to the model, so it knows what it may ask your code to do.",
-   "example": "get_weather(city: string): current weather for a city."
+   "example": "get_weather(city: string): current weather for a city.",
+   "alts": [
+    "A name, a description and a parameter schema sent to the model so it knows what it may call."
+   ]
   },
   {
    "slug": "json-schema",
    "level": "debutant",
    "term": "JSON Schema",
    "definition": "A standard way to describe the shape of JSON data: field names, types and which fields are required. Models use it to produce valid arguments.",
-   "example": "{\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}"
+   "example": "{\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}",
+   "alts": [
+    "A standard description of the shape of JSON data: field names, types and required fields."
+   ]
   },
   {
    "slug": "tool-result",
    "level": "debutant",
    "term": "Tool result",
    "definition": "The output of the function your code ran, sent back to the model in the next message so it can continue its work.",
-   "example": "The weather function returns 18 C and cloudy; the model then writes its answer."
+   "example": "The weather function returns 18 C and cloudy; the model then writes its answer.",
+   "alts": [
+    "The output of the function your code ran, sent back to the model so it can carry on."
+   ]
   },
   {
    "slug": "stop-reason",
@@ -41,21 +50,30 @@
    "level": "debutant",
    "term": "Tool description",
    "definition": "The plain-language text telling the model when and how to use a tool; vague descriptions are the first cause of wrong tool calls.",
-   "example": "Search the internal help center. Use it for product questions, never for orders."
+   "example": "Search the internal help center. Use it for product questions, never for orders.",
+   "alts": [
+    "Plain text telling the model when and how to use a function; vague text causes wrong calls."
+   ]
   },
   {
    "slug": "idempotent-action",
    "level": "debutant",
    "term": "Idempotent action",
    "definition": "An action that gives the same result if it runs twice, like reading a file. Sending an email is not idempotent, so retries need care.",
-   "example": "Retrying a failed read is safe; retrying a payment may charge twice."
+   "example": "Retrying a failed read is safe; retrying a payment may charge twice.",
+   "alts": [
+    "An operation that has the same effect whether it runs once or twice, like reading a file."
+   ]
   },
   {
    "slug": "agent-loop-code",
    "level": "debutant",
    "term": "Agent loop in code",
    "definition": "A loop that calls the model, runs any tool it asks for, appends the result and calls again, until it answers without a tool or a step limit is hit.",
-   "example": "for step in range(10) stops the loop after 10 steps at most."
+   "example": "for step in range(10) stops the loop after 10 steps at most.",
+   "alts": [
+    "Calling the model, running the function it asks for, appending the result, and repeating until done."
+   ]
   }
  ],
  "exercises": [

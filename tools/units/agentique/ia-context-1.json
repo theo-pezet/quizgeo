@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Context engineering",
    "definition": "Choosing what enters the model's context at each step (instructions, files, tool results, history) so it has what it needs and nothing that distracts it.",
-   "example": "Giving a coding agent the two files involved and the test command, not the whole repository."
+   "example": "Giving a coding agent the two files involved and the test command, not the whole repository.",
+   "alts": [
+    "Deciding what goes into the context at each step so the model has what it needs and no noise."
+   ]
   },
   {
    "slug": "context-rot",
    "level": "debutant",
    "term": "Context rot",
    "definition": "The drop in quality when the context gets very long or cluttered: details get missed and old noise misleads the model.",
-   "example": "After three hours in one chat, the agent repeats old mistakes it had already fixed."
+   "example": "After three hours in one chat, the agent repeats old mistakes it had already fixed.",
+   "alts": [
+    "Quality drops as the context grows long and cluttered: details get missed, old noise misleads."
+   ]
   },
   {
    "slug": "compaction",
    "level": "debutant",
    "term": "Compaction",
    "definition": "Summarizing a long conversation or agent history into a short note, then continuing from that summary to free the context.",
-   "example": "Done: login page. Next: tests for the reset email. Known issue: the CI cache."
+   "example": "Done: login page. Next: tests for the reset email. Known issue: the CI cache.",
+   "alts": [
+    "Replacing a long history with a short summary and continuing from it to free space."
+   ]
   },
   {
    "slug": "project-instructions",
    "level": "debutant",
    "term": "Project instruction file",
    "definition": "A file such as CLAUDE.md or AGENTS.md at the root of a repository, read by coding agents at the start: commands, conventions, what not to touch.",
-   "example": "Run npm test before each commit. Never edit the generated folder."
+   "example": "Run npm test before each commit. Never edit the generated folder.",
+   "alts": [
+    "A file at the root of a repo, like CLAUDE.md, that coding agents read first: commands and conventions."
+   ]
   },
   {
    "slug": "subagent",
    "level": "debutant",
    "term": "Subagent",
    "definition": "A separate agent given one focused task with its own fresh context, which returns only a short result to the main agent.",
-   "example": "One subagent reads 200 files and reports the 3 that handle payments."
+   "example": "One subagent reads 200 files and reports the 3 that handle payments.",
+   "alts": [
+    "A helper given one focused task with a fresh context, which returns only a short result."
+   ]
   },
   {
    "slug": "agent-skill",
    "level": "debutant",
    "term": "Agent skill",
    "definition": "A folder of instructions and scripts that an agent loads only when a task needs it, instead of carrying everything in every prompt.",
-   "example": "A release skill with the exact steps to publish a new version."
+   "example": "A release skill with the exact steps to publish a new version.",
+   "alts": [
+    "A folder of instructions and scripts loaded only when a task needs it."
+   ]
   },
   {
    "slug": "just-in-time",
    "level": "debutant",
    "term": "Just-in-time retrieval",
    "definition": "Letting the agent fetch files or data with tools when it needs them (search, read a file) instead of pasting everything at the start.",
-   "example": "The agent greps for the function name, then opens only that file."
+   "example": "The agent greps for the function name, then opens only that file.",
+   "alts": [
+    "Fetching files or data with tools at the moment they are needed instead of pasting all upfront."
+   ]
   }
  ],
  "exercises": [

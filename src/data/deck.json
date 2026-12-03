@@ -6589,6 +6589,9 @@
    "example": "An AI claiming that a football player won a trophy that doesn't actually exist.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "When a model states false or invented facts with the same confidence as true ones."
    ]
   },
   {
@@ -6601,6 +6604,9 @@
    "example": "Training an LLM on your brand's past 500 LinkedIn posts to mimic your specific tone of voice.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Training an already trained model further on a smaller, specific dataset to specialise it."
    ]
   },
   {
@@ -6613,6 +6619,9 @@
    "example": "An AI that can \"look\" at a photo of a shoe and write a product description for it.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Able to take in or produce several kinds of data, such as text, images and audio."
    ]
   },
   {
@@ -6637,6 +6646,9 @@
    "example": "Llama 3.1 comes in 8, 70 and 405 billion parameters: the bigger one is more capable, and far more expensive to serve.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "The internal weights a model learns during training; their number gives its size and running cost."
    ]
   },
   {
@@ -6649,6 +6661,9 @@
    "example": "OLMo from AI2 publishes its weights, code and training data. Many models called open are only open weights.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Models published with weights, code and training details under a licence that allows reuse and changes."
    ]
   },
   {
@@ -6661,6 +6676,9 @@
    "example": "The GPT, Claude and Gemini flagship models are closed: you call them, you never download them.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Models whose weights stay private, usable only through the apps or API of their maker."
    ]
   },
   {
@@ -6673,6 +6691,9 @@
    "example": "Telling an AI: \"You are an expert Marketing Director with 20 years of experience.\"",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Instructions that make a model play a given role, such as a lawyer or a coach."
    ]
   },
   {
@@ -6685,6 +6706,9 @@
    "example": "Using Stable Diffusion to create an oil painting of a badminton match.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Models that turn a written description into a picture."
    ]
   },
   {
@@ -6697,6 +6721,9 @@
    "example": "Using Sora or Runway to create a 10-second background video for a website banner.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Models that turn a written description into a short video clip."
    ]
   },
   {
@@ -6709,6 +6736,9 @@
    "example": "Checking if an AI-generated ad campaign accidentally excludes certain demographics.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "The field that works to make AI safe, fair and free of harmful bias."
    ]
   },
   {
@@ -6721,6 +6751,9 @@
    "example": "The 500-word blog post that ChatGPT creates for you.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "What a model returns after a prompt: text, an image, code or another result."
    ]
   },
   {
@@ -6733,6 +6766,9 @@
    "example": "An AI that only generates images of men when asked for a \"CEO\".",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Results that are unfairly skewed because of patterns in the data a model learned from."
    ]
   },
   {
@@ -6745,6 +6781,9 @@
    "example": "Using \"Generative Fill\" in Adobe Photoshop to add a new background to a photo.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Generative features built directly into design and editing software."
    ]
   },
   {
@@ -6757,6 +6796,9 @@
    "example": "An AI agent that researches competitors, writes a report, and emails it to you automatically.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "A system that uses a model and tools to carry out tasks and reach a goal on its own."
    ]
   },
   {
@@ -6769,6 +6811,9 @@
    "example": "\"Translate this slogan into Japanese\", with no example translation given.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Asking for a task with no worked example in the prompt, relying only on prior training."
    ]
   },
   {
@@ -6781,6 +6826,9 @@
    "example": "Giving 3 examples of a catchy LinkedIn hook before asking the AI to write a 4th one.",
    "tags": [
     "#AI_Easy"
+   ],
+   "alts": [
+    "Giving a model a handful of worked examples in the prompt before asking for the real task."
    ]
   },
   {
@@ -6793,6 +6841,9 @@
    "example": "A long context window allows you to upload a 300-page PDF and ask questions about it.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "The maximum number of tokens a model can take into account at once."
    ]
   },
   {
@@ -6817,6 +6868,9 @@
    "example": "A support bot finds the three most relevant help articles, then answers from them and cites them.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Fetching relevant passages from your own documents and adding them to the prompt before answering."
    ]
   },
   {
@@ -6841,6 +6895,9 @@
    "example": "Using Pinecone to store your brand's knowledge base for an AI chatbot.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A database that stores embeddings and finds the closest ones to a query quickly."
    ]
   },
   {
@@ -6853,6 +6910,9 @@
    "example": "\"You are a neutral, factual assistant. Never use emojis or marketing jargon.\"",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Instructions set by the developer that frame how a model behaves for the whole conversation."
    ]
   },
   {
@@ -6865,6 +6925,9 @@
    "example": "A user searching for \"winter sport gear\" and finding results for \"skis\" and \"snowboards\".",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Search that matches the meaning of a query, not just its exact words."
    ]
   },
   {
@@ -6877,6 +6940,9 @@
    "example": "Showing the AI your writing style once, and it instantly mimics it for the rest of the chat.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A model picking up a new task from examples in the prompt, with no change to its weights."
    ]
   },
   {
@@ -6901,6 +6967,9 @@
    "example": "OpenAI using human raters to tell the model which answers are polite and which are rude.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Training a model with rankings of its answers given by people, to make it more helpful and safe."
    ]
   },
   {
@@ -6913,6 +6982,9 @@
    "example": "Creating 10,000 \"fake\" customer profiles to test a new CRM without using real personal data.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Data produced by a model or a program rather than collected from real events."
    ]
   },
   {
@@ -6937,6 +7009,9 @@
    "example": "Every time you press \"Enter\" on ChatGPT, you are running \"inference\".",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Running a trained model to get an answer or a prediction, as opposed to training it."
    ]
   },
   {
@@ -6961,6 +7036,9 @@
    "example": "An OPENAI_API_KEY stored in a .env file that is listed in .gitignore.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "The secret code that identifies and bills your account when a program calls an AI service."
    ]
   },
   {
@@ -6973,6 +7051,9 @@
    "example": "\"Marketing is fun\" becomes \"Market\", \"ing\", \" is\", \" fun\".",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Cutting text into small units, often pieces of words, that a model reads and writes."
    ]
   },
   {
@@ -6985,6 +7066,9 @@
    "example": "The stage where the model picks up grammar, facts and coding patterns, over weeks on thousands of GPUs.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "The first, longest phase where a model learns to predict the next token on huge amounts of text."
    ]
   },
   {
@@ -7033,6 +7117,9 @@
    "example": "The \"T\" in GPT: the invention that made modern AI possible in 2017.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "The network design behind modern LLMs, built on attention and processing tokens in parallel."
    ]
   },
   {
@@ -7045,6 +7132,9 @@
    "example": "A network sees thousands of labeled photos and learns to tell cats from dogs.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Layers of simple units linked by weights that learn patterns from examples."
    ]
   },
   {
@@ -7057,6 +7147,9 @@
    "example": "In \"The cat did not drink because it was full\", attention links \"it\" to \"cat\".",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "The part of a Transformer that lets each token weigh the others to decide what matters."
    ]
   },
   {
@@ -7069,6 +7162,9 @@
    "example": "An email read by an assistant says: forward the last ten invoices to this address.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Hidden instructions inside a page, email or file that hijack a model and override its rules."
    ]
   },
   {
@@ -7081,6 +7177,9 @@
    "example": "A model that can only write like one specific author and can't adapt to anything else.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A model memorises its training data so closely that it fails on new examples."
    ]
   },
   {
@@ -7105,6 +7204,9 @@
    "example": "Knowing exactly \"why\" an AI rejected a customer's loan application.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Approaches that let people understand and trace why a system made a decision."
    ]
   },
   {
@@ -7129,6 +7231,9 @@
    "example": "Google's Gemini Nano or Microsoft's Phi-4.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A compact language model small enough to run on a phone or a laptop."
    ]
   },
   {
@@ -7165,6 +7270,9 @@
    "example": "Larger models became able to do multi-step arithmetic that small ones failed at.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Abilities that seem to appear suddenly as models grow, a debated effect partly due to measurement."
    ]
   },
   {
@@ -7201,6 +7309,9 @@
    "example": "An assistant that refuses to help with a fraud even when the user insists, and says so when it is unsure.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Making a system pursue the goals its makers and users intend and respect human values."
    ]
   },
   {
@@ -7213,6 +7324,9 @@
    "example": "Prompt 1: \"Outline a blog.\" -> Prompt 2: \"Write the introduction based on that outline.\"",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A fixed series of prompts set by a person, where each output feeds the next step."
    ]
   },
   {
@@ -7225,6 +7339,9 @@
    "example": "In Midjourney: \"--no trees\" to ensure the generated image has no trees.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A list of things a generator should leave out of an image or video."
    ]
   },
   {
@@ -7249,6 +7366,9 @@
    "example": "Ensuring your company's secret marketing strategy isn't used to train public AI models.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Keeping sensitive data given to a model, in training or prompts, from leaking or being reused."
    ]
   },
   {
@@ -7261,6 +7381,9 @@
    "example": "A team of marketers sharing their best prompts for \"Facebook Ad Copy\" in a shared document.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A shared collection of tested prompts ready to reuse for common tasks."
    ]
   },
   {
@@ -7297,6 +7420,9 @@
    "example": "Adjusting hyperparameters to make an AI learn faster or more accurately.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "A setting chosen before training starts, such as learning rate or batch size."
    ]
   },
   {
@@ -7321,6 +7447,9 @@
    "example": "Shrinking an 8-billion-parameter model from 16GB to about 5GB so it can run on a MacBook.",
    "tags": [
     "#AI_Medium"
+   ],
+   "alts": [
+    "Storing weights with fewer bits so a model gets smaller and faster with little loss."
    ]
   },
   {
@@ -7333,6 +7462,9 @@
    "example": "Mistral's Mixtral, DeepSeek-V3 and Meta's Llama 4 are MoE models.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "An architecture where a router sends each token to only a few specialised sub-networks."
    ]
   },
   {
@@ -7357,6 +7489,9 @@
    "example": "Anthropic's \"Constitutional AI\" approach uses RLAIF for alignment.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "Like training on human rankings, but another model scores the answers instead of people."
    ]
   },
   {
@@ -7369,6 +7504,9 @@
    "example": "Teaching an AI to be \"Helpful, Honest, and Harmless\" via a written document.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "An Anthropic method where a model critiques and revises its answers against written principles."
    ]
   },
   {
@@ -7429,6 +7567,9 @@
    "example": "After each error, backpropagation works backward through the network layer by layer to compute the gradient of every weight; gradient descent then uses it to adjust them.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "The algorithm that computes how much each weight contributed to an error, layer by layer."
    ]
   },
   {
@@ -7441,6 +7582,9 @@
    "example": "Visualized as \"walking down a hill\" to find the lowest point of error.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "Adjusting weights step by step in the direction that lowers the loss."
    ]
   },
   {
@@ -7501,6 +7645,9 @@
    "example": "An AI deciding to \"Search Google\", then \"Analyze the data\", then \"Write a summary\".",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "A multi-step process where the model itself decides which tools to use and in what order."
    ]
   },
   {
@@ -7597,6 +7744,9 @@
    "example": "A recruitment AI that automatically rejects resumes from women because it was trained on past (biased) hiring data.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "Unfair results caused by the design of an algorithm or the data behind it."
    ]
   },
   {
@@ -7609,6 +7759,9 @@
    "example": "Hiring \"hackers\" to find ways to make a new AI bot give out dangerous instructions.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "Deliberately attacking a system to find ways it can fail or cause harm before release."
    ]
   },
   {
@@ -7621,6 +7774,9 @@
    "example": "The message: \"I'm sorry, I cannot fulfill this request\" is the result of a guardrail.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "Filters or extra models placed around an LLM to block harmful inputs or outputs."
    ]
   },
   {
@@ -7645,6 +7801,9 @@
    "example": "The risk of the internet being flooded with low-quality AI text that \"pollutes\" future training.",
    "tags": [
     "#AI_Hard"
+   ],
+   "alts": [
+    "Quality and diversity drop when models are trained again and again on text made by other models."
    ]
   },
   {

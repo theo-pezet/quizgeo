@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Specification",
    "definition": "A short written description of what to build: the goal, the inputs, the rules and the cases to handle; agents follow it far better than a vague request.",
-   "example": "Export the orders of a chosen month as CSV, one row per order, amounts in euros."
+   "example": "Export the orders of a chosen month as CSV, one row per order, amounts in euros.",
+   "alts": [
+    "A short written description of what to build: goal, inputs, rules and cases to handle."
+   ]
   },
   {
    "slug": "definition-of-done",
    "level": "debutant",
    "term": "Definition of done",
    "definition": "The checkable conditions that say a task is finished: tests pass, page renders, file produced, reviewed.",
-   "example": "Done = the export test passes, CI is green and the button works on mobile."
+   "example": "Done = the export test passes, CI is green and the button works on mobile.",
+   "alts": [
+    "Checkable conditions that say a task is finished, such as tests passing and review done."
+   ]
   },
   {
    "slug": "human-checkpoint",
    "level": "debutant",
    "term": "Human checkpoint",
    "definition": "A step where the agent stops and waits for a person to approve before an important action.",
-   "example": "Refunds above 50 euros wait for a manager to click approve."
+   "example": "Refunds above 50 euros wait for a manager to click approve.",
+   "alts": [
+    "A step where an agent stops and waits for a person to approve an important action."
+   ]
   },
   {
    "slug": "rollback",
    "level": "debutant",
    "term": "Rollback",
    "definition": "Returning quickly to the last version that worked when a change goes wrong in production.",
-   "example": "git revert of the faulty commit, then a new deploy in two minutes."
+   "example": "git revert of the faulty commit, then a new deploy in two minutes.",
+   "alts": [
+    "Going back quickly to the last working version when a change breaks production."
+   ]
   },
   {
    "slug": "cost-budget",
    "level": "debutant",
    "term": "Cost budget",
    "definition": "A limit on what one task or one day of an agent may spend in tokens or money, enforced in code.",
-   "example": "Stop the run at 0.50 euros per ticket and hand it to a human."
+   "example": "Stop the run at 0.50 euros per ticket and hand it to a human.",
+   "alts": [
+    "A cap, enforced in code, on what a task or a day of agent work may spend."
+   ]
   },
   {
    "slug": "observability",
    "level": "debutant",
    "term": "Observability",
    "definition": "Being able to see what a system does in production: logs, traces, metrics, alerts.",
-   "example": "A dashboard of success rate, cost per task and tool errors per day."
+   "example": "A dashboard of success rate, cost per task and tool errors per day.",
+   "alts": [
+    "Seeing what a system does in production through logs, traces, metrics and alerts."
+   ]
   }
  ],
  "exercises": [
