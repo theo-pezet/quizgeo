@@ -61,9 +61,9 @@ describe('formes d’une question', () => {
     const v = presentVariant(q, seen(2), () => rolls.shift() as number, texts) as QcmExercise;
     expect(v.prompt).toBe('Which P covers SEO? | Product');
     expect(v.answer).toBe(1);
-    expect(v.explain).toBe('Answer: Promotion. Promotion is communication.');
+    expect(v.explain).toBe('Answer: Promotion. no Promotion is communication.');
     expect(v.choiceCards).toEqual(['c3', 'c0']);
-    const bare = presentVariant({ ...q, variants: undefined, choiceCards: undefined, explain: undefined, answer: 2 }, seen(1), () => 0.6, texts) as QcmExercise;
+    const bare = presentVariant({ ...q, variants: undefined, choiceCards: undefined, explain: undefined, whyWrong: undefined, answer: 2 }, seen(1), () => 0.6, texts) as QcmExercise;
     expect(bare.prompt).toBe('Which P covers SEO? | Place');
     expect(bare.explain).toBe('Answer: Price.');
     expect(bare.choiceCards).toBeUndefined();
@@ -85,5 +85,39 @@ describe('la forme à taper', () => {
     const tf: QcmExercise = { ...typed, variants: undefined, choices: ['True', 'False'] };
     expect(formCount(tf)).toBe(2);
     expect((presentVariant(tf, seen(1), () => 0, texts) as QcmExercise).typedNow).toBe(true);
+  });
+});
+
+describe('les pièges trop proches', () => {
+  const out: QcmExercise = {
+    kind: 'qcm',
+    key: 'py:w:3',
+    unitId: 'py',
+    prompt: 'What does this print?',
+    choices: ['5', '2 + 3', 'print(2 + 3)', '"5"'],
+    answer: 0,
+    explain: 'Python computes, then prints.',
+    whyWrong: [null, 'The expression is computed.', 'That is echo.', 'print shows no quotes.'],
+  };
+
+  it('ne propose jamais à juger un piège qui ne diffère que par des guillemets', () => {
+    for (const r of [0.6, 0.7, 0.8, 0.99]) {
+      const rolls = [0.9, r];
+      const v = presentVariant(out, seen(1), () => rolls.shift() as number, texts) as QcmExercise;
+      expect(v.prompt).not.toContain('"5"');
+    }
+  });
+
+  it('dit pourquoi le piège est faux', () => {
+    const rolls = [0.9, 0];
+    const v = presentVariant(out, seen(1), () => rolls.shift() as number, texts) as QcmExercise;
+    expect(v.prompt).toBe('What does this print? | 2 + 3');
+    expect(v.explain).toBe('Answer: 5. The expression is computed. Python computes, then prints.');
+  });
+
+  it('propose la bonne réponse quand tous les pièges sont trop proches', () => {
+    const v = presentVariant({ ...out, choices: ['5', '"5"', " '5' "] }, seen(1), () => 0.9, texts) as QcmExercise;
+    expect(v.answer).toBe(0);
+    expect(v.prompt).toBe('What does this print? | 5');
   });
 });
