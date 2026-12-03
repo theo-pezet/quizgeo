@@ -63,7 +63,7 @@ describe('formes d’une question', () => {
     expect(v.answer).toBe(1);
     expect(v.explain).toBe('Answer: Promotion. no Promotion is communication.');
     expect(v.choiceCards).toEqual(['c3', 'c0']);
-    const bare = presentVariant({ ...q, variants: undefined, choiceCards: undefined, explain: undefined, answer: 2 }, seen(1), () => 0.6, texts) as QcmExercise;
+    const bare = presentVariant({ ...q, variants: undefined, choiceCards: undefined, explain: undefined, whyWrong: undefined, answer: 2 }, seen(1), () => 0.6, texts) as QcmExercise;
     expect(bare.prompt).toBe('Which P covers SEO? | Place');
     expect(bare.explain).toBe('Answer: Price.');
     expect(bare.choiceCards).toBeUndefined();
