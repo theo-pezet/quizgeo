@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Function declaration",
    "definition": "Creates a reusable block of code with the keyword function, a name, parentheses and braces.",
-   "example": "function greet() { console.log(\"Hi\"); }"
+   "example": "function greet() { console.log(\"Hi\"); }",
+   "alts": [
+    "Creating a named, reusable block of code with the function keyword."
+   ]
   },
   {
    "slug": "function-call",
    "level": "debutant",
    "term": "Function call",
    "definition": "Runs a function: its name followed by parentheses. Without the parentheses, nothing runs.",
-   "example": "greet(); runs the code inside greet."
+   "example": "greet(); runs the code inside greet.",
+   "alts": [
+    "Running a function by writing its name followed by parentheses."
+   ]
   },
   {
    "slug": "parameter",
    "level": "debutant",
    "term": "Parameter",
    "definition": "A name between the parentheses of a function that receives a value each time the function is called.",
-   "example": "In function double(n), n is filled in at each call."
+   "example": "In function double(n), n is filled in at each call.",
+   "alts": [
+    "A name in the function definition that receives a value at each call."
+   ]
   },
   {
    "slug": "argument",
    "level": "debutant",
    "term": "Argument",
    "definition": "The actual value you pass to a function when you call it, between the parentheses.",
-   "example": "In double(4), 4 is passed in."
+   "example": "In double(4), 4 is passed in.",
+   "alts": [
+    "The actual value placed between the parentheses when you call a function."
+   ]
   },
   {
    "slug": "return",
    "level": "debutant",
    "term": "return",
    "definition": "Sends a value back to the code that called the function, and stops the function at that point.",
-   "example": "function double(n) { return n * 2; } then double(4) gives 8."
+   "example": "function double(n) { return n * 2; } then double(4) gives 8.",
+   "alts": [
+    "The keyword that hands a value back to the caller and ends the function."
+   ]
   },
   {
    "slug": "dry",
    "level": "debutant",
    "term": "DRY (Don't Repeat Yourself)",
    "definition": "The habit of putting repeated code in one function and calling it, instead of copying it around.",
-   "example": "One formatPrice() used on every page instead of five copies."
+   "example": "One formatPrice() used on every page instead of five copies.",
+   "alts": [
+    "The habit of moving repeated code into one function instead of copying it."
+   ]
   }
  ],
  "exercises": [

@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "console.log()",
    "definition": "Prints a value in the browser console (F12), so you can see what your code is doing.",
-   "example": "console.log(\"Hello\") shows Hello in the console."
+   "example": "console.log(\"Hello\") shows Hello in the console.",
+   "alts": [
+    "The usual way to display a value in the developer tools while your script runs."
+   ]
   },
   {
    "slug": "string",
    "level": "debutant",
    "term": "String",
    "definition": "A piece of text in JavaScript, written between quotes: \"Hello\" or 'Hello'.",
-   "example": "\"42\" between quotes is text, not a number."
+   "example": "\"42\" between quotes is text, not a number.",
+   "alts": [
+    "Text data, wrapped in single or double quotes."
+   ]
   },
   {
    "slug": "number",
    "level": "debutant",
    "term": "Number",
    "definition": "A numeric value written without quotes, whole or decimal, that you can calculate with: 42, 3.5.",
-   "example": "console.log(2 + 3) prints 5."
+   "example": "console.log(2 + 3) prints 5.",
+   "alts": [
+    "Numeric data written without quotes, integer or decimal, ready for math."
+   ]
   },
   {
    "slug": "js-comment",
    "level": "debutant",
    "term": "JavaScript comment",
    "definition": "Text after // (one line) or between /* and */ that the computer ignores; it explains the code to humans.",
-   "example": "// Total with tax, written above a line, says what it computes."
+   "example": "// Total with tax, written above a line, says what it computes.",
+   "alts": [
+    "A note for humans, after two slashes or between slash-star markers, skipped when the code runs."
+   ]
   },
   {
    "slug": "statement",
    "level": "debutant",
    "term": "Statement",
    "definition": "One instruction for the computer, usually one line, often closed by a semicolon.",
-   "example": "console.log(\"Hi\"); is a single instruction."
+   "example": "console.log(\"Hi\"); is a single instruction.",
+   "alts": [
+    "A single instruction, often one line ending with a semicolon."
+   ]
   },
   {
    "slug": "case-sensitivity",
    "level": "debutant",
    "term": "Case sensitivity",
    "definition": "Capital and small letters are different in JavaScript: console and Console are two different names.",
-   "example": "Console.log(\"Hi\") fails; console.log(\"Hi\") works."
+   "example": "Console.log(\"Hi\") fails; console.log(\"Hi\") works.",
+   "alts": [
+    "The rule that capital and small letters count: total and Total are two different names."
+   ]
   }
  ],
  "exercises": [

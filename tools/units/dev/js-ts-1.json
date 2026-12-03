@@ -13,56 +13,80 @@
    "level": "debutant",
    "term": "TypeScript",
    "definition": "JavaScript with types added. The compiler checks the code before it runs and then removes the types: the browser or Node runs plain JavaScript. Errors show up in the editor instead of in production.",
-   "example": "function total(price: number, qty: number): number catches total(\"10\", 2) before anyone runs it."
+   "example": "function total(price: number, qty: number): number catches total(\"10\", 2) before anyone runs it.",
+   "alts": [
+    "A typed layer over JavaScript whose compiler checks the code, then outputs plain JavaScript."
+   ]
   },
   {
    "slug": "ts-interface-type",
    "level": "debutant",
    "term": "Interface and type alias",
    "definition": "Two ways to name the shape of an object. interface Lead { email: string } and type Lead = { email: string } are close; type can also name unions such as type Status = \"new\" | \"won\" | \"lost\".",
-   "example": "type Channel = \"seo\" | \"ads\" | \"email\" refuses any other string."
+   "example": "type Channel = \"seo\" | \"ads\" | \"email\" refuses any other string.",
+   "alts": [
+    "Two ways to name the shape of an object; one of them can also name unions."
+   ]
   },
   {
    "slug": "ts-union-narrowing",
    "level": "debutant",
    "term": "Union types and narrowing",
    "definition": "A union says a value can be one of several types (string | number). Before using it, the code narrows it with a check such as typeof, in or a comparison, and TypeScript follows that check.",
-   "example": "if (typeof id === \"string\") { id.toUpperCase() } compiles; without the if, it does not."
+   "example": "if (typeof id === \"string\") { id.toUpperCase() } compiles; without the if, it does not.",
+   "alts": [
+    "A value that can be one of several types, and checks like typeof that tell which one it is."
+   ]
   },
   {
    "slug": "ts-optional",
    "level": "debutant",
    "term": "Optional properties",
    "definition": "A question mark marks a property that may be missing: phone?: string. Its type becomes string | undefined, so the code must handle the missing case.",
-   "example": "lead.phone?.trim() ?? \"no phone\""
+   "example": "lead.phone?.trim() ?? \"no phone\"",
+   "alts": [
+    "A property marked with a question mark that may be missing, so its type includes undefined."
+   ]
   },
   {
    "slug": "ts-any-unknown",
    "level": "debutant",
    "term": "any versus unknown",
    "definition": "any switches type checking off for a value: anything goes, bugs included. unknown also accepts any value but forces a check before use. Prefer unknown for data coming from outside (JSON, APIs).",
-   "example": "const data: unknown = await res.json(); then check it before reading data.email."
+   "example": "const data: unknown = await res.json(); then check it before reading data.email.",
+   "alts": [
+    "One type turns checking off; the other accepts anything but forces a check before use."
+   ]
   },
   {
    "slug": "ts-generics",
    "level": "debutant",
    "term": "Generics",
    "definition": "Type parameters that let a function or type work with many types while keeping them linked: function first<T>(items: T[]): T returns a string for a string array and a Lead for a Lead array.",
-   "example": "type ApiResponse<T> = { data: T; error?: string }"
+   "example": "type ApiResponse<T> = { data: T; error?: string }",
+   "alts": [
+    "Type parameters like T that keep input and output types linked in a reusable function."
+   ]
   },
   {
    "slug": "ts-strict",
    "level": "debutant",
    "term": "Strict mode and tsconfig",
    "definition": "tsconfig.json configures the compiler. \"strict\": true turns on the checks that matter, such as null checks and no implicit any. New projects should always start strict.",
-   "example": "With strict on, let name: string = null is an error."
+   "example": "With strict on, let name: string = null is an error.",
+   "alts": [
+    "The compiler config file and the setting that turns on the important checks."
+   ]
   },
   {
    "slug": "ts-7",
    "level": "debutant",
    "term": "Go compiler (tsgo)",
    "definition": "The compiler of TypeScript 7, released in July 2026: rewritten in Go, with builds and editor checks around ten times faster on large projects. The language itself stays the same.",
-   "example": "A monorepo that took 60 seconds to type-check now takes about 6."
+   "example": "A monorepo that took 60 seconds to type-check now takes about 6.",
+   "alts": [
+    "The TypeScript 7 compiler rewritten in Go, about ten times faster on big projects."
+   ]
   }
  ],
  "exercises": [

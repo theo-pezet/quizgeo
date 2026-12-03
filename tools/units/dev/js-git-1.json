@@ -13,56 +13,80 @@
    "level": "debutant",
    "term": "Working tree, staging area, repository",
    "definition": "Git has three places: your files (working tree), the changes chosen for the next commit (staging area, filled by git add) and the history (repository, written by git commit).",
-   "example": "Edit two files, git add only one, commit: the other stays modified but not committed."
+   "example": "Edit two files, git add only one, commit: the other stays modified but not committed.",
+   "alts": [
+    "Your files, the changes selected with git add, and the saved history of commits."
+   ]
   },
   {
    "slug": "git-branch",
    "level": "debutant",
    "term": "Branch",
    "definition": "A movable pointer to a commit, used to work on a feature without touching main. Creating one is instant; you switch with git switch.",
-   "example": "git switch -c feature/pricing-page"
+   "example": "git switch -c feature/pricing-page",
+   "alts": [
+    "A separate line of work in Git, created to build a feature without touching main."
+   ]
   },
   {
    "slug": "git-merge-rebase",
    "level": "debutant",
    "term": "Merge and rebase",
    "definition": "Both bring the commits of one branch into another. Merge keeps both histories and adds a merge commit; rebase replays your commits on top of the target, giving a straight history. Never rebase commits others already pulled.",
-   "example": "git rebase main on your own feature branch before opening a pull request."
+   "example": "git rebase main on your own feature branch before opening a pull request.",
+   "alts": [
+    "Two ways to bring commits from one branch into another: joining histories, or replaying on top."
+   ]
   },
   {
    "slug": "git-conflict",
    "level": "debutant",
    "term": "Merge conflict",
    "definition": "When two branches changed the same lines, Git cannot choose and marks the file with <<<<<<<, ======= and >>>>>>>. You edit the file to the right version, then git add and continue.",
-   "example": "Two people changed the same headline in index.html."
+   "example": "Two people changed the same headline in index.html.",
+   "alts": [
+    "When two branches edited the same lines and Git needs you to pick the final version."
+   ]
   },
   {
    "slug": "pull-request",
    "level": "debutant",
    "term": "Pull request",
    "definition": "A request to merge a branch, on GitHub or GitLab, where teammates review the diff, comment and automated checks (tests, lint) run before merging.",
-   "example": "A PR titled Add pricing page with screenshots and a green CI."
+   "example": "A PR titled Add pricing page with screenshots and a green CI.",
+   "alts": [
+    "A request to merge a branch, where others review the changes and tests run first."
+   ]
   },
   {
    "slug": "revert-reset",
    "level": "debutant",
    "term": "revert versus reset",
    "definition": "git revert creates a new commit that undoes an old one: safe on shared branches. git reset moves the branch pointer back and can drop commits: only for local, unshared work.",
-   "example": "A bad commit is on main: git revert <sha>, then push."
+   "example": "A bad commit is on main: git revert <sha>, then push.",
+   "alts": [
+    "Undoing a commit with a new commit that is safe to share, versus moving the branch back locally."
+   ]
   },
   {
    "slug": "git-stash",
    "level": "debutant",
    "term": "git stash",
    "definition": "Puts your uncommitted changes aside so you can switch branches with a clean tree, then git stash pop brings them back.",
-   "example": "An urgent fix on main while your feature is half done."
+   "example": "An urgent fix on main while your feature is half done.",
+   "alts": [
+    "Setting uncommitted changes aside to get a clean working tree, then restoring them later."
+   ]
   },
   {
    "slug": "commit-message",
    "level": "debutant",
    "term": "Good commit messages",
    "definition": "A short summary line in the imperative (Add, Fix, Remove) under about 50 characters, then a blank line and the why if needed. Small commits that each do one thing.",
-   "example": "Fix the tax rounding on invoices over 1,000 euros"
+   "example": "Fix the tax rounding on invoices over 1,000 euros",
+   "alts": [
+    "A short imperative summary like Fix login redirect, then a blank line and the reason."
+   ]
   }
  ],
  "exercises": [

@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Arithmetic operators",
    "definition": "The symbols that calculate: + adds, - subtracts, * multiplies, / divides.",
-   "example": "console.log(10 / 4) prints 2.5."
+   "example": "console.log(10 / 4) prints 2.5.",
+   "alts": [
+    "The math symbols for adding, subtracting, multiplying and dividing."
+   ]
   },
   {
    "slug": "concatenation",
    "level": "debutant",
    "term": "Concatenation",
    "definition": "Joining pieces of text end to end with the + sign.",
-   "example": "\"Hello \" + \"Ana\" gives \"Hello Ana\"."
+   "example": "\"Hello \" + \"Ana\" gives \"Hello Ana\".",
+   "alts": [
+    "Gluing strings together with the plus sign."
+   ]
   },
   {
    "slug": "remainder",
    "level": "debutant",
    "term": "Remainder (%)",
    "definition": "Gives what is left after a whole division: 7 % 3 gives 1.",
-   "example": "n % 2 === 0 tells you that n is even."
+   "example": "n % 2 === 0 tells you that n is even.",
+   "alts": [
+    "The operator that gives what is left over after a division, as in 10 and 4 giving 2."
+   ]
   },
   {
    "slug": "length",
    "level": "debutant",
    "term": ".length",
    "definition": "Gives how many characters a piece of text has, spaces included, or how many items a list holds.",
-   "example": "\"Hi you\".length is 6."
+   "example": "\"Hi you\".length is 6.",
+   "alts": [
+    "The property that tells how many characters a string has, or how many items an array holds."
+   ]
   },
   {
    "slug": "touppercase",
    "level": "debutant",
    "term": "toUpperCase()",
    "definition": "Returns a copy of a text written in capital letters; the original text does not change.",
-   "example": "\"sale\".toUpperCase() gives \"SALE\"."
+   "example": "\"sale\".toUpperCase() gives \"SALE\".",
+   "alts": [
+    "The string method that returns the text in capital letters, leaving the original as it was."
+   ]
   },
   {
    "slug": "number-fn",
    "level": "debutant",
    "term": "Number()",
    "definition": "Converts a text such as \"42\" into a value you can calculate with, so that + adds instead of joining.",
-   "example": "Number(\"5\") + 1 gives 6."
+   "example": "Number(\"5\") + 1 gives 6.",
+   "alts": [
+    "The function that turns text like \"42\" into a real number so math works."
+   ]
   }
  ],
  "exercises": [

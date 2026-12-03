@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "CSS rule",
    "definition": "The basic building block of a stylesheet: a selector, then braces that hold one or more declarations.",
-   "example": "h1 { color: navy; } turns every main heading navy."
+   "example": "h1 { color: navy; } turns every main heading navy.",
+   "alts": [
+    "A selector followed by braces holding one or more property and value pairs."
+   ]
   },
   {
    "slug": "css-property",
    "level": "debutant",
    "term": "CSS property",
    "definition": "The name of the visual feature you want to change, written before the colon: color, font-size, background-color.",
-   "example": "In color: red; the part before the colon names what changes, here the text color."
+   "example": "In color: red; the part before the colon names what changes, here the text color.",
+   "alts": [
+    "The visual feature you change, written before the colon."
+   ]
   },
   {
    "slug": "css-value",
    "level": "debutant",
    "term": "CSS value",
    "definition": "What the feature is set to, written after the colon and closed by a semicolon: red, 18px, center.",
-   "example": "In font-size: 18px; the text size becomes 18px."
+   "example": "In font-size: 18px; the text size becomes 18px.",
+   "alts": [
+    "The setting given to a feature, written after the colon."
+   ]
   },
   {
    "slug": "declaration",
    "level": "debutant",
    "term": "Declaration",
    "definition": "One property and its value written as a pair, like color: red; Several of them can sit inside the same braces.",
-   "example": "p { color: gray; font-size: 16px; } holds two of them."
+   "example": "p { color: gray; font-size: 16px; } holds two of them.",
+   "alts": [
+    "One property with its value, ending with a semicolon."
+   ]
   },
   {
    "slug": "type-selector",
    "level": "debutant",
    "term": "Type selector",
    "definition": "Targets every HTML element with a given tag name: p styles all paragraphs, h1 all main headings.",
-   "example": "li { color: green; } colors every list item on the page."
+   "example": "li { color: green; } colors every list item on the page.",
+   "alts": [
+    "Targeting every element with a given tag name, like all paragraphs."
+   ]
   },
   {
    "slug": "stylesheet",
    "level": "debutant",
    "term": "Stylesheet",
    "definition": "A file, often called style.css, that holds all the CSS rules of a site, kept apart from the HTML.",
-   "example": "Change one line in it and every page that loads it updates at once."
+   "example": "Change one line in it and every page that loads it updates at once.",
+   "alts": [
+    "The separate file that holds the style rules of a site."
+   ]
   }
  ],
  "exercises": [

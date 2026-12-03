@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Authentication vs authorization",
    "definition": "Authentication checks who you are (login); authorization checks what you are allowed to do, on every request.",
-   "example": "Being logged in does not mean you may read the invoice of someone else."
+   "example": "Being logged in does not mean you may read the invoice of someone else.",
+   "alts": [
+    "Checking who someone is, then checking what they are allowed to do."
+   ]
   },
   {
    "slug": "broken-access-control",
    "level": "debutant",
    "term": "Broken access control",
    "definition": "Users can reach data or actions that should be forbidden to them; number one in the OWASP Top 10 2025.",
-   "example": "A regular user opens /admin and it works."
+   "example": "A regular user opens /admin and it works.",
+   "alts": [
+    "Users reaching data or actions that should be forbidden to them."
+   ]
   },
   {
    "slug": "idor",
    "level": "debutant",
    "term": "IDOR",
    "definition": "Insecure direct object reference: changing an ID in a URL or request gives access to the object of another user.",
-   "example": "/invoices/1042 becomes /invoices/1043 and shows a stranger's invoice."
+   "example": "/invoices/1042 becomes /invoices/1043 and shows a stranger's invoice.",
+   "alts": [
+    "Changing an ID in a URL or request to access the object of another user."
+   ]
   },
   {
    "slug": "csrf",
    "level": "debutant",
    "term": "CSRF",
    "definition": "Cross-site request forgery: a malicious site makes the browser of a logged-in victim send a request to your site, with the victim's cookies.",
-   "example": "A hidden form on another site posts a password change to your app."
+   "example": "A hidden form on another site posts a password change to your app.",
+   "alts": [
+    "A malicious site making a logged-in victim browser send a request to your site."
+   ]
   },
   {
    "slug": "csrf-token",
    "level": "debutant",
    "term": "Anti-CSRF token",
    "definition": "A random value placed in each form and checked by the server; another site cannot know it, so its forged requests fail.",
-   "example": "input type hidden name csrf_token with a value unique to the session."
+   "example": "input type hidden name csrf_token with a value unique to the session.",
+   "alts": [
+    "A random value in each form, checked by the server, that other sites cannot guess."
+   ]
   },
   {
    "slug": "cors",
    "level": "debutant",
    "term": "CORS",
    "definition": "Rules sent by your server that tell browsers which other origins may read its responses from JavaScript.",
-   "example": "Access-Control-Allow-Origin: https://app.example.com"
+   "example": "Access-Control-Allow-Origin: https://app.example.com",
+   "alts": [
+    "Server rules telling browsers which other origins may read its responses."
+   ]
   }
  ],
  "exercises": [

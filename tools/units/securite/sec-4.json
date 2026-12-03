@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Injection",
    "definition": "A flaw where user input is mixed into code (SQL, a shell command) and gets executed as code instead of being treated as data.",
-   "example": "A search box whose text ends up inside a database query."
+   "example": "A search box whose text ends up inside a database query.",
+   "alts": [
+    "User input mixed into code, such as SQL or a shell command, and run as code."
+   ]
   },
   {
    "slug": "sql-injection",
    "level": "debutant",
    "term": "SQL injection",
    "definition": "Injection into a database query: the attacker writes SQL in a field to read, change or delete data.",
-   "example": "Typing a quote and OR 1=1 in a login field to bypass the password check."
+   "example": "Typing a quote and OR 1=1 in a login field to bypass the password check.",
+   "alts": [
+    "Typing SQL into a field so the database runs it to read or change data."
+   ]
   },
   {
    "slug": "parameterized-query",
    "level": "debutant",
    "term": "Parameterized query",
    "definition": "A query where values are sent separately from the SQL text, through placeholders, so they can never be run as SQL.",
-   "example": "db.execute(\"SELECT * FROM users WHERE email = ?\", (email,))"
+   "example": "db.execute(\"SELECT * FROM users WHERE email = ?\", (email,))",
+   "alts": [
+    "A query where values travel apart from the SQL text, through placeholders."
+   ]
   },
   {
    "slug": "untrusted-input",
    "level": "debutant",
    "term": "Untrusted input",
    "definition": "Any data coming from outside your code: forms, URL parameters, headers, cookies, uploaded files, third-party APIs.",
-   "example": "Even a hidden form field can be changed by the user."
+   "example": "Even a hidden form field can be changed by the user.",
+   "alts": [
+    "Any data coming from outside your code: forms, URLs, headers, files, other APIs."
+   ]
   },
   {
    "slug": "orm",
    "level": "debutant",
    "term": "ORM",
    "definition": "A library that turns database rows into objects and builds parameterized queries for you, such as SQLAlchemy or Prisma.",
-   "example": "User.objects.filter(email=email) never glues text into SQL."
+   "example": "User.objects.filter(email=email) never glues text into SQL.",
+   "alts": [
+    "A library mapping rows to objects that builds safe parameterized queries for you."
+   ]
   },
   {
    "slug": "command-injection",
    "level": "debutant",
    "term": "Command injection",
    "definition": "Injection into a shell command: input such as a file name carries extra commands that the server runs.",
-   "example": "A file named photo.png; rm -rf data passed to os.system."
+   "example": "A file named photo.png; rm -rf data passed to os.system.",
+   "alts": [
+    "Input that sneaks extra shell commands into a command the server runs."
+   ]
   }
  ],
  "exercises": [

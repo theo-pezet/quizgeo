@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Threat model",
    "definition": "A short analysis of what you protect, from whom, and how it could be attacked, done before building.",
-   "example": "Assets: customer emails and orders. Threats: bots, account takeover, leaks."
+   "example": "Assets: customer emails and orders. Threats: bots, account takeover, leaks.",
+   "alts": [
+    "A short analysis of what to protect, from whom, and how it could be attacked."
+   ]
   },
   {
    "slug": "security-checklist",
    "level": "debutant",
    "term": "Security checklist",
    "definition": "A list of checks run before each launch: HTTPS, secrets, access rights, inputs, updates, backups, logs.",
-   "example": "Ten lines reviewed before every release."
+   "example": "Ten lines reviewed before every release.",
+   "alts": [
+    "A list of checks run before each launch: HTTPS, secrets, rights, inputs, backups."
+   ]
   },
   {
    "slug": "pentest",
    "level": "debutant",
    "term": "Penetration test",
    "definition": "An authorized attack by security experts to find flaws before real attackers do.",
-   "example": "A two-day test of the shop finds an IDOR on invoices."
+   "example": "A two-day test of the shop finds an IDOR on invoices.",
+   "alts": [
+    "An authorized attack by experts to find flaws before real attackers do."
+   ]
   },
   {
    "slug": "bug-bounty",
    "level": "debutant",
    "term": "Bug bounty",
    "definition": "A program that rewards outside researchers for reporting flaws responsibly.",
-   "example": "A researcher reports a leak and gets 500 euros."
+   "example": "A researcher reports a leak and gets 500 euros.",
+   "alts": [
+    "A program paying outside researchers who report flaws responsibly."
+   ]
   },
   {
    "slug": "backup",
    "level": "debutant",
    "term": "Backup",
    "definition": "A copy of the data kept apart from the live system, tested by restoring it, so an attack or a mistake is recoverable.",
-   "example": "A nightly copy stored with another provider, restored once a month as a test."
+   "example": "A nightly copy stored with another provider, restored once a month as a test.",
+   "alts": [
+    "A separate copy of data, tested by restoring it, to recover from attacks or mistakes."
+   ]
   },
   {
    "slug": "row-level-security",
    "level": "debutant",
    "term": "Row-level security",
    "definition": "Database rules that decide which rows each user may read or write, used by backends such as Supabase when the browser talks to the database.",
-   "example": "A rule: a user only sees the rows where user_id is their own id."
+   "example": "A rule: a user only sees the rows where user_id is their own id.",
+   "alts": [
+    "Database rules deciding which rows each user may read or write."
+   ]
   }
  ],
  "exercises": [

@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "XSS (cross-site scripting)",
    "definition": "A flaw that lets an attacker run their own JavaScript in the pages other users see on your site.",
-   "example": "A comment containing a script runs in the browser of every reader."
+   "example": "A comment containing a script runs in the browser of every reader.",
+   "alts": [
+    "A flaw letting an attacker run their script in pages other users load."
+   ]
   },
   {
    "slug": "stored-xss",
    "level": "debutant",
    "term": "Stored XSS",
    "definition": "XSS where the malicious code is saved by the site (a comment, a profile name) and served to every visitor of the page.",
-   "example": "A username that hides a script, shown on the public leaderboard."
+   "example": "A username that hides a script, shown on the public leaderboard.",
+   "alts": [
+    "A malicious script saved by the site, in a comment or profile, then served to every visitor."
+   ]
   },
   {
    "slug": "output-escaping",
    "level": "debutant",
    "term": "Output escaping",
    "definition": "Converting special characters such as the angle brackets into harmless text when inserting data into a page, so it is shown, not run.",
-   "example": "The text <b> is displayed as is, instead of turning the rest bold."
+   "example": "The text <b> is displayed as is, instead of turning the rest bold.",
+   "alts": [
+    "Turning special characters into harmless text before putting data into a page."
+   ]
   },
   {
    "slug": "innerhtml-textcontent",
    "level": "debutant",
    "term": "innerHTML vs textContent",
    "definition": "innerHTML parses a string as HTML, scripts and events included; textContent inserts it as plain text. For user data, use textContent.",
-   "example": "el.textContent = comment shows the comment safely."
+   "example": "el.textContent = comment shows the comment safely.",
+   "alts": [
+    "Inserting a string as markup that can run code, versus inserting it as plain text."
+   ]
   },
   {
    "slug": "html-sanitizer",
    "level": "debutant",
    "term": "HTML sanitizer",
    "definition": "A vetted library (such as DOMPurify) that keeps only an allowlist of safe tags and attributes when you must display user HTML.",
-   "example": "Bold and links are kept; scripts and onerror attributes are removed."
+   "example": "Bold and links are kept; scripts and onerror attributes are removed.",
+   "alts": [
+    "A vetted library that keeps only safe tags and attributes in user-provided HTML."
+   ]
   },
   {
    "slug": "csp",
    "level": "debutant",
    "term": "Content Security Policy (CSP)",
    "definition": "A response header telling the browser which sources of scripts, styles and images are allowed, so injected scripts are blocked.",
-   "example": "Content-Security-Policy: script-src 'self'"
+   "example": "Content-Security-Policy: script-src 'self'",
+   "alts": [
+    "A header that lists which sources of scripts and styles the browser may load."
+   ]
   }
  ],
  "exercises": [

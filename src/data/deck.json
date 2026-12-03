@@ -7816,6 +7816,9 @@
    "example": "Using a script to show a pop-up when a user spends more than 30 seconds on a page.",
    "tags": [
     "#Code_Easy"
+   ],
+   "alts": [
+    "The programming language browsers run to make pages interactive."
    ]
   },
   {
@@ -7840,6 +7843,9 @@
    "example": "The back-end processing a user's credit card information securely during checkout.",
    "tags": [
     "#Code_Easy"
+   ],
+   "alts": [
+    "The server side of an app, handling data, databases and business logic."
    ]
   },
   {
@@ -7864,6 +7870,9 @@
    "example": "A bug in the checkout form that prevents customers from entering their phone number.",
    "tags": [
     "#Code_Easy"
+   ],
+   "alts": [
+    "A fault in a program that makes it behave wrongly."
    ]
   },
   {
@@ -7876,6 +7885,9 @@
    "example": "\"We are deploying the new version of the website tonight at midnight.\"",
    "tags": [
     "#Code_Easy"
+   ],
+   "alts": [
+    "Putting a new version of a site or app online for users."
    ]
   },
   {
@@ -7888,6 +7900,9 @@
    "example": "Testing if your newsletter looks the same in Outlook as it does in a web browser.",
    "tags": [
     "#Code_Easy"
+   ],
+   "alts": [
+    "The app people use to open web pages, such as Chrome or Firefox."
    ]
   },
   {
@@ -7900,6 +7915,9 @@
    "example": "Using Git to \"roll back\" to a previous version of the site after a bad update.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "Software that records every change to your files so you can go back and work as a team."
    ]
   },
   {
@@ -7924,6 +7942,9 @@
    "example": "A developer finding the fix for a tracking script error on Stack Overflow.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A question and answer site where developers ask and answer programming questions."
    ]
   },
   {
@@ -7948,6 +7969,9 @@
    "example": "Creating a function to calculate the total price including tax in a shopping cart.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A named, reusable block of code that does one job."
    ]
   },
   {
@@ -7960,6 +7984,9 @@
    "example": "SQL Server or MongoDB storing thousands of customer email addresses.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "An organized store of structured data, usually on a server."
    ]
   },
   {
@@ -7972,6 +7999,9 @@
    "example": "Building a web app with the Next.js framework, which dictates how pages, routing and rendering are organized.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A code skeleton that sets the structure of your app and calls your code at the right time."
    ]
   },
   {
@@ -7996,6 +8026,9 @@
    "example": "Installing the Facebook SDK in your mobile app to track installs and in-app events.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A kit from a platform vendor with libraries, docs and tools to build apps for it."
    ]
   },
   {
@@ -8008,6 +8041,9 @@
    "example": "Embedding a YouTube video or a Google Map on your \"About\" page.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "An element that embeds another page or site inside the current one."
    ]
   },
   {
@@ -8020,6 +8056,9 @@
    "example": "Minifying your CSS files to pass the Google Core Web Vitals test.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "Removing spaces and comments from code so files are smaller and load faster."
    ]
   },
   {
@@ -8032,6 +8071,9 @@
    "example": "A user's browser \"caching\" your logo so it doesn't have to download it every time they visit.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A store of data kept close at hand so later requests for it are served faster."
    ]
   },
   {
@@ -8044,6 +8086,9 @@
    "example": "Installing a free Let's Encrypt certificate so your site runs on HTTPS and Chrome stops showing \"Not secure\" next to the URL.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A digital file from a trusted authority that proves a site identity and enables HTTPS."
    ]
   },
   {
@@ -8056,6 +8101,9 @@
    "example": "WordPress is open-source, allowing millions of developers to create plugins for it.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "Software whose code is published and may be reused and changed by anyone."
    ]
   },
   {
@@ -8068,6 +8116,9 @@
    "example": "Right-clicking and selecting \"Inspect\" to see why a button isn't clicking properly.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "The tools built into the browser to inspect, debug and profile pages."
    ]
   },
   {
@@ -8080,6 +8131,9 @@
    "example": "Submitting your sitemap to Google Search Console after launching 20 new blog posts.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "A file listing the important URLs of a site so search engines find them."
    ]
   },
   {
@@ -8104,6 +8158,9 @@
    "example": "Pushing the \"Transaction Total\" into the Data Layer so it can be sent to Google Ads.",
    "tags": [
     "#Code_Medium"
+   ],
+   "alts": [
+    "An object where the site puts data for Google Tag Manager to read."
    ]
   },
   {
@@ -8116,6 +8173,9 @@
    "example": "The \"Search\" bar showing suggestions instantly as you type without the page refreshing.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "Techniques that update part of a page with data from the server, without reloading."
    ]
   },
   {
@@ -8140,6 +8200,9 @@
    "example": "A single page application (SPA) built with React or Vue: Googlebot first receives an almost empty page and must run the JavaScript to see the content.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "The browser gets a nearly empty page and builds the content with JavaScript."
    ]
   },
   {
@@ -8152,6 +8215,9 @@
    "example": "Managing content in Contentful and displaying it on a custom-built React website.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "A back end that serves content through an API, leaving any front end free to display it."
    ]
   },
   {
@@ -8164,6 +8230,9 @@
    "example": "Changing your DNS settings to point your domain to a new hosting provider.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "The system that turns domain names into the IP addresses of servers."
    ]
   },
   {
@@ -8176,6 +8245,9 @@
    "example": "Using Cloudflare to serve your images from a server close to your user's location.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "A network of servers around the world that serves content from the one nearest the user."
    ]
   },
   {
@@ -8188,6 +8260,9 @@
    "example": "An encrypted database backup: a thief who steals the file gets nothing but gibberish without the key.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "Turning data into a code that only someone with the key can read."
    ]
   },
   {
@@ -8200,6 +8275,9 @@
    "example": "Seeing “?gclid=…” in a URL: that is the query string Google Ads appends to track ad clicks.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "The part of a URL after the question mark, made of key=value pairs."
    ]
   },
   {
@@ -8212,6 +8290,9 @@
    "example": "Using Regex in GTM to track all clicks on buttons that start with the word \"Download\".",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "A pattern of characters used to find, check or replace text."
    ]
   },
   {
@@ -8236,6 +8317,9 @@
    "example": "Using lazy loading to make a long page with 50 images load much faster.",
    "tags": [
     "#Code_Hard"
+   ],
+   "alts": [
+    "Loading images and other resources only when they are about to be needed."
    ]
   },
   {

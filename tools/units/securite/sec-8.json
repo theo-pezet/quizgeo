@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "OWASP Top 10",
    "definition": "A list, updated every few years by the OWASP foundation, of the most critical risk categories for web apps; the 2025 edition is the latest.",
-   "example": "Broken access control is first in 2025, as in 2021."
+   "example": "Broken access control is first in 2025, as in 2021.",
+   "alts": [
+    "The reference list of the most critical risk categories for web apps."
+   ]
   },
   {
    "slug": "security-misconfiguration",
    "level": "debutant",
    "term": "Security misconfiguration",
    "definition": "Unsafe settings: debug mode in production, default passwords, open storage buckets, verbose errors. Second in the 2025 list.",
-   "example": "A cloud storage bucket of invoices readable by anyone with the link."
+   "example": "A cloud storage bucket of invoices readable by anyone with the link.",
+   "alts": [
+    "Unsafe settings such as debug mode in production or default passwords."
+   ]
   },
   {
    "slug": "logging-alerting",
    "level": "debutant",
    "term": "Logging and alerting",
    "definition": "Recording security events (logins, errors, admin actions) and being warned when something unusual happens.",
-   "example": "An alert fires when 500 failed logins happen in ten minutes."
+   "example": "An alert fires when 500 failed logins happen in ten minutes.",
+   "alts": [
+    "Recording security events and being warned when something unusual happens."
+   ]
   },
   {
    "slug": "exceptional-conditions",
    "level": "debutant",
    "term": "Mishandling of exceptional conditions",
    "definition": "Code that reacts badly to errors and unusual cases, for example by letting an action through when a check fails. New in the 2025 list.",
-   "example": "The payment check times out, and the order is accepted anyway."
+   "example": "The payment check times out, and the order is accepted anyway.",
+   "alts": [
+    "Code that fails unsafely on errors and unusual cases, for example by leaking details."
+   ]
   },
   {
    "slug": "security-headers",
    "level": "debutant",
    "term": "Security headers",
    "definition": "HTTP response headers that switch on browser protections: CSP, HSTS, X-Content-Type-Options, frame-ancestors.",
-   "example": "A header that forbids other sites from showing your page in a frame."
+   "example": "A header that forbids other sites from showing your page in a frame.",
+   "alts": [
+    "Response headers that switch on browser protections like CSP and HSTS."
+   ]
   },
   {
    "slug": "llm-app-risks",
    "level": "debutant",
    "term": "OWASP Top 10 for LLM applications",
    "definition": "A separate OWASP list for apps built on LLMs, led by prompt injection, sensitive data disclosure and improper output handling.",
-   "example": "A chatbot leaks other customers' orders after a crafted question."
+   "example": "A chatbot leaks other customers' orders after a crafted question.",
+   "alts": [
+    "The OWASP list of risks for apps built on language models, led by prompt injection."
+   ]
   }
  ],
  "exercises": [
