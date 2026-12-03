@@ -12,7 +12,29 @@
     "A new HTML markup standard for AI-generated content"
    ],
    "answer": 0,
-   "explain": "GEO aims to get cited in generated answers, whereas SEO aims to rank in a list of links. The two overlap, but GEO mainly rewards the clarity, authority and \"citability\" of a passage."
+   "explain": "GEO aims to get cited in generated answers, whereas SEO aims to rank in a list of links. The two overlap, but GEO mainly rewards the clarity, authority and \"citability\" of a passage.",
+   "variants": [
+    {
+     "prompt": "A brand wants ChatGPT and Perplexity to quote its guides when users ask about its field. What is this work called?",
+     "choices": [
+      "GEO: Generative Engine Optimization",
+      "Local SEO for Google Maps",
+      "Programmatic advertising",
+      "Conversion rate optimization"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is the goal of GEO?",
+     "choices": [
+      "Being cited as a source in AI-generated answers",
+      "Ranking first in the map pack of a city",
+      "Producing every page of a site with AI",
+      "Lowering the cost per click of search ads"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -26,7 +48,29 @@
     "None: GEO is just the new marketing name for SEO"
    ],
    "answer": 0,
-   "explain": "In a generated answer there are no ten positions: there are a few cited sources. Being \"well ranked\" is no longer enough, you have to be the source the model chooses to pick up."
+   "explain": "In a generated answer there are no ten positions: there are a few cited sources. Being \"well ranked\" is no longer enough, you have to be the source the model chooses to pick up.",
+   "variants": [
+    {
+     "prompt": "In SEO you win a position among links. What do you win in GEO?",
+     "choices": [
+      "A mention or citation inside an answer",
+      "A lower price per thousand impressions",
+      "A verified badge on social networks",
+      "A higher bid in the Google auction"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which statement about SEO and GEO is right?",
+     "choices": [
+      "They share foundations, but GEO is measured in citations, not rankings",
+      "GEO replaces SEO entirely, so classic SEO is now useless",
+      "GEO concerns only paid placements inside AI assistants",
+      "SEO and GEO are measured with exactly the same rank tracker"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -40,7 +84,29 @@
     "A very long passage that covers every aspect of the topic"
    ],
    "answer": 0,
-   "explain": "Generative engines extract passages. A short block that answers the question asked by the heading on its own can be cited without rewriting, which is exactly what the model is looking for."
+   "explain": "Generative engines extract passages. A short block that answers the question asked by the heading on its own can be cited without rewriting, which is exactly what the model is looking for.",
+   "variants": [
+    {
+     "prompt": "You want an AI to quote your page on how to choose running shoes. How should the key passage look?",
+     "choices": [
+      "A clear heading, then a direct 2 or 3 sentence answer",
+      "A long story about the brand before the answer",
+      "The keyword running shoes in every single line",
+      "One huge paragraph covering all possible topics"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why do short, self-contained passages get cited more by AI engines?",
+     "choices": [
+      "They can be lifted as an answer without extra context",
+      "AI engines cannot read more than 50 words",
+      "Short passages always rank first on Google",
+      "They contain more keywords per sentence"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -54,7 +120,29 @@
     "It was published or updated more recently than the rest"
    ],
    "answer": 0,
-   "explain": "Content that repeats what ten others already say has no reason to be chosen. A new data point, a real test, an original figure give the model a reason to cite you."
+   "explain": "Content that repeats what ten others already say has no reason to be chosen. A new data point, a real test, an original figure give the model a reason to cite you.",
+   "variants": [
+    {
+     "prompt": "Which page offers the most information gain?",
+     "choices": [
+      "A study with survey data no one else has published",
+      "A summary of the ten pages already ranking",
+      "A longer rewrite of the top Wikipedia article",
+      "A list of links to existing guides on the topic"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why does information gain matter for AI citations?",
+     "choices": [
+      "An answer engine needs something it cannot find elsewhere",
+      "Longer pages are always preferred by AI engines",
+      "AI engines only read pages published this week",
+      "It raises the number of backlinks automatically"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -68,7 +156,29 @@
     "The name of the bot that crawls and indexes pages for Google"
    ],
    "answer": 0,
-   "explain": "AI Overviews (formerly SGE) synthesize an answer above the classic links. Being cited there captures a share of the traffic that organic results lose (zero-click)."
+   "explain": "AI Overviews (formerly SGE) synthesize an answer above the classic links. Being cited there captures a share of the traffic that organic results lose (zero-click).",
+   "variants": [
+    {
+     "prompt": "A user searches Google and sees an AI summary above the links, citing three sites. What is this?",
+     "choices": [
+      "An AI Overview",
+      "A featured snippet ad",
+      "A knowledge panel ad",
+      "A Performance Max ad"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why do AI Overviews worry many publishers?",
+     "choices": [
+      "Users may get the answer without clicking",
+      "They remove all organic links from Google",
+      "They charge sites for every citation",
+      "They block bots from crawling sites"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -82,7 +192,29 @@
     "They don't count: only links have any influence on AI models"
    ],
    "answer": 0,
-   "explain": "An LLM doesn't need a link to connect your brand to a topic: it only needs the association to appear often in its data. Textual brand awareness becomes a lever in its own right."
+   "explain": "An LLM doesn't need a link to connect your brand to a topic: it only needs the association to appear often in its data. Textual brand awareness becomes a lever in its own right.",
+   "variants": [
+    {
+     "prompt": "Your brand is named in many articles and forums without links. How can it help in GEO?",
+     "choices": [
+      "AI models link the brand to the topic from these mentions",
+      "Google converts the mentions into dofollow links",
+      "Mentions pass PageRank exactly like links",
+      "It cannot help, since only links count"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which action builds unlinked brand mentions that AI engines can pick up?",
+     "choices": [
+      "Being quoted in trade press and expert roundups",
+      "Buying hidden links on private blog networks",
+      "Repeating the brand name on your own pages",
+      "Adding the brand name to the alt text of images"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -94,7 +226,27 @@
     "False"
    ],
    "answer": 1,
-   "explain": "llms.txt is a proposal to guide models toward your important content. Useful and cheap, but no engine guarantees reading it, let alone citing you."
+   "explain": "llms.txt is a proposal to guide models toward your important content. Useful and cheap, but no engine guarantees reading it, let alone citing you.",
+   "variants": [
+    {
+     "prompt": "Adding an llms.txt file is enough to make AI assistants cite your site.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. llms.txt is an optional proposal; no major AI engine promises to use it. Citations depend on content, authority and mentions."
+    },
+    {
+     "prompt": "An llms.txt file is at best a helpful map for AI tools, not a guarantee of citation.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It is a proposed standard, not a ranking lever; quality content and reputation drive citations."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -106,7 +258,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Markup makes the content type explicit (FAQ, product, author, review). The search pipelines of generative engines rely heavily on the classic index, where this markup matters."
+   "explain": "Markup makes the content type explicit (FAQ, product, author, review). The search pipelines of generative engines rely heavily on the classic index, where this markup matters.",
+   "variants": [
+    {
+     "prompt": "Schema.org markup in JSON-LD can help AI engines identify entities, prices or authors on a page.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Structured data makes facts explicit and easier to extract, even if it does not guarantee a citation."
+    },
+    {
+     "prompt": "Structured data has no effect at all on how engines understand a page.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Schema.org markup makes entities and facts explicit, which helps search and answer engines read the page."
+    }
+   ]
   },
   {
    "kind": "order",
@@ -263,7 +435,29 @@
     "The logo changed in the email header"
    ],
    "answer": 0,
-   "explain": "A sudden, across-the-board drop in open rate almost always means you're landing in spam. Check authentication, domain reputation and blacklists before touching the content."
+   "explain": "A sudden, across-the-board drop in open rate almost always means you're landing in spam. Check authentication, domain reputation and blacklists before touching the content.",
+   "variants": [
+    {
+     "prompt": "Open rates fall from 40 to 10 percent overnight while content and timing stay the same. What do you check first?",
+     "choices": [
+      "Authentication and sender reputation, which affect inbox placement",
+      "The design of the footer in the email template",
+      "The length of the subject lines used last month",
+      "The number of images in each email body"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A sudden, sharp fall in open rate across all campaigns usually points to what?",
+     "choices": [
+      "A deliverability problem: emails land in spam",
+      "A sudden loss of interest from every reader",
+      "A broken link in the newsletter footer",
+      "A change of colour in the main button"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -277,7 +471,29 @@
     "The number of followers of the brand's Meta page"
    ],
    "answer": 0,
-   "explain": "A massive bounce from a single traffic source points to an ad → page mismatch (or a page that's too slow on mobile). Start with message consistency and load time."
+   "explain": "A massive bounce from a single traffic source points to an ad → page mismatch (or a page that's too slow on mobile). Start with message consistency and load time.",
+   "variants": [
+    {
+     "prompt": "Visitors from a Meta ad leave the landing page at once. What is the first thing to check?",
+     "choices": [
+      "Whether the page matches what the ad promised",
+      "How many pages of the site Google has indexed",
+      "The number of followers on the brand page",
+      "The colour of the footer on the landing page"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why does a mismatch between ad and landing page raise bounces?",
+     "choices": [
+      "Visitors do not find what they clicked for",
+      "Ad platforms block mismatched pages",
+      "Search engines lower the CPC",
+      "It makes the page load more slowly"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "case",
@@ -420,7 +636,29 @@
     "The domain name, which contains the exact keyword"
    ],
    "answer": 0,
-   "explain": "With comparable content, authority decides. What's left is finding out where their links come from: that's the starting point of a link building strategy."
+   "explain": "With comparable content, authority decides. What's left is finding out where their links come from: that's the starting point of a link building strategy.",
+   "variants": [
+    {
+     "prompt": "Two pages have similar content; the higher one has far more quality links and press mentions. What explains the gap?",
+     "choices": [
+      "Authority from links and mentions",
+      "A few hundred more words of text",
+      "The colour of the call to action",
+      "The exact keyword in the domain"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Your excellent guide stays below a weaker rival page. What should you work on?",
+     "choices": [
+      "Earning links and mentions from trusted sites",
+      "Adding more words until it is twice as long",
+      "Changing the font of the page headings",
+      "Buying a domain with the keyword in it"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -434,7 +672,29 @@
     "That adding an llms.txt file at the root of the site is enough"
    ],
    "answer": 0,
-   "explain": "GEO is about citation frequency, not rank. Setting the right indicator from the start avoids disappointment."
+   "explain": "GEO is about citation frequency, not rank. Setting the right indicator from the start avoids disappointment.",
+   "variants": [
+    {
+     "prompt": "A client asks for the top spot in ChatGPT answers. What is the honest reply?",
+     "choices": [
+      "There is no fixed rank: aim for frequent citations and track them",
+      "A payment to OpenAI secures the first place in answers",
+      "Nothing can be done, as AI answers are pure chance",
+      "An llms.txt file at the root guarantees the result"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "How do you measure GEO progress for a brand?",
+     "choices": [
+      "Track how often it is cited across a set of prompts",
+      "Check its rank in a fixed list of ChatGPT links",
+      "Count the likes on its LinkedIn company page",
+      "Measure the bounce rate of the home page"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -446,7 +706,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Information gain: the model has no reason to cite a source that repeats what ten others already say."
+   "explain": "Information gain: the model has no reason to cite a source that repeats what ten others already say.",
+   "variants": [
+    {
+     "prompt": "Pages with original data, such as a new survey, tend to be cited more by AI engines than rewrites of other sources.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Original data brings information gain: the engine needs it to answer and credits the source."
+    },
+    {
+     "prompt": "A page that only rewrites existing articles is as likely to be cited by an AI as an original study.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A rewrite adds nothing new; AI engines prefer the original source that holds the data."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -589,7 +869,29 @@
     "The Meta pixel stopped working on the site"
    ],
    "answer": 0,
-   "explain": "Frequency > 3-4 and falling CTR = fatigue. A broken pixel would make conversions vanish, not double the CPA. Remedies: new creatives, audience expansion, or a pause."
+   "explain": "Frequency > 3-4 and falling CTR = fatigue. A broken pixel would make conversions vanish, not double the CPA. Remedies: new creatives, audience expansion, or a pause.",
+   "variants": [
+    {
+     "prompt": "A Meta campaign starts at a CPA of 15 euros, then climbs to 35 euros after two weeks with no change. What do you suspect first?",
+     "choices": [
+      "Creative fatigue: the audience has seen the ad too often",
+      "A sudden price rise imposed by Meta on all advertisers",
+      "A drop in product quality during those two weeks",
+      "A broken pixel that stopped all tracking on the site"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is the usual fix for ad fatigue?",
+     "choices": [
+      "Refresh the creatives and widen the audience",
+      "Raise the bid on the same creative",
+      "Cut the budget to zero for a month",
+      "Switch off all conversion tracking"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -603,7 +905,29 @@
     "That you can guarantee at least 5 sales this month"
    ],
    "answer": 0,
-   "explain": "A campaign needs enough conversions to learn: Google recommends at least a few dozen per month. With a €2,000 basket and €300, you measure leads, not sales."
+   "explain": "A campaign needs enough conversions to learn: Google recommends at least a few dozen per month. With a €2,000 basket and €300, you measure leads, not sales.",
+   "variants": [
+    {
+     "prompt": "A client has 200 euros of ad budget to sell a 3,000 euro service. What is realistic?",
+     "choices": [
+      "Aim for a few qualified leads, not direct sales",
+      "Promise at least ten sales this month",
+      "Run PMax and expect it to sell on its own",
+      "Spend it all on a single day of display"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why is a tiny budget for an expensive product risky?",
+     "choices": [
+      "Too few clicks to learn and convert",
+      "Ad platforms refuse small budgets",
+      "Expensive products cannot be advertised",
+      "Small budgets always cost more per click"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -615,7 +939,27 @@
     "False"
    ],
    "answer": 1,
-   "explain": "Each platform counts the conversions it touched, often view-through. The same sales end up in both columns."
+   "explain": "Each platform counts the conversions it touched, often view-through. The same sales end up in both columns.",
+   "variants": [
+    {
+     "prompt": "Google Ads and Meta both claim the same buyers, so adding their conversions overcounts sales.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Each platform credits itself. Check total orders in your own back office or a single analytics source."
+    },
+    {
+     "prompt": "To get total ad sales, add the conversions reported by each ad platform.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Platforms count the same buyer several times. Use your own order data and test incrementality."
+    }
+   ]
   },
   {
    "kind": "case",
