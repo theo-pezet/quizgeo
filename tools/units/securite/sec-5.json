@@ -79,7 +79,27 @@
     "Flood the server with fake requests",
     "Guess the passwords one by one"
    ],
-   "explain": "The injected script runs with the rights of the page: it can read data shown to the user, act as them or redirect them."
+   "explain": "The injected script runs with the rights of the page: it can read data shown to the user, act as them or redirect them.",
+   "variants": [
+    {
+     "prompt": "A comment field saves <script> code that then runs for every reader. What is this?",
+     "choices": [
+      "Stored XSS",
+      "SQL injection",
+      "CSRF",
+      "A DDoS"
+     ]
+    },
+    {
+     "prompt": "What can an attacker do with XSS on your site?",
+     "choices": [
+      "Act as the victim in their browser session",
+      "Read the server hard disk directly",
+      "Shut down the server",
+      "Change DNS records"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -94,7 +114,35 @@
    "code": {
     "lang": "js",
     "src": "const name = new URLSearchParams(location.search).get(\"name\");\ndocument.querySelector(\"#hello\").innerHTML = \"Hello \" + name;"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "A link sets ?q=<script>alert(1)</script>. What does this page do?",
+     "choices": [
+      "It shows the text as typed, no code runs",
+      "It runs the script: XSS",
+      "It crashes the browser",
+      "It redirects to another site"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "const q = new URLSearchParams(location.search).get(\"q\");\ndocument.querySelector(\"#search\").textContent = \"Results for \" + q;"
+     }
+    },
+    {
+     "prompt": "What is dangerous in this line?",
+     "choices": [
+      "innerHTML parses the comment as HTML",
+      "querySelector is too slow",
+      "Comments cannot be strings",
+      "Nothing, it is safe"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "div.innerHTML = comment.text;"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -105,7 +153,27 @@
     "Wrap the code in try and catch",
     "Remove the word script from the name"
    ],
-   "explain": "textContent shows the text as text. Filters that remove words like script are always bypassed."
+   "explain": "textContent shows the text as text. Filters that remove words like script are always bypassed.",
+   "variants": [
+    {
+     "prompt": "Which line inserts a user name safely?",
+     "choices": [
+      "el.textContent = name",
+      "el.innerHTML = name",
+      "el.outerHTML = name",
+      "document.write(name)"
+     ]
+    },
+    {
+     "prompt": "Why is textContent safe for user data?",
+     "choices": [
+      "It inserts plain text, never markup",
+      "It removes every letter",
+      "It encrypts the text",
+      "It shortens the text"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -131,7 +199,27 @@
     "It is easier to see on the page",
     "It needs the password of the victim"
    ],
-   "explain": "Stored on the site, the payload runs for everyone who opens the page, admins included."
+   "explain": "Stored on the site, the payload runs for everyone who opens the page, admins included.",
+   "variants": [
+    {
+     "prompt": "A malicious script is saved in a product review and runs for every visitor. Which type?",
+     "choices": [
+      "Stored XSS",
+      "Reflected XSS",
+      "CSRF",
+      "IDOR"
+     ]
+    },
+    {
+     "prompt": "What does reflected XSS usually need the victim to do?",
+     "choices": [
+      "Click a crafted link",
+      "Install an app",
+      "Share their password",
+      "Visit the server room"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -142,13 +230,45 @@
     "It blocks bots from crawling the site",
     "It compresses images and scripts"
    ],
-   "explain": "A strict CSP blocks inline and foreign scripts, so many XSS payloads simply do not run. It is a second layer, not a replacement for escaping."
+   "explain": "A strict CSP blocks inline and foreign scripts, so many XSS payloads simply do not run. It is a second layer, not a replacement for escaping.",
+   "variants": [
+    {
+     "prompt": "Which header can stop injected inline scripts from running?",
+     "choices": [
+      "Content-Security-Policy",
+      "Cache-Control",
+      "Accept-Language",
+      "X-Powered-By"
+     ]
+    },
+    {
+     "prompt": "Where does a CSP with script-src 'self' allow scripts from?",
+     "choices": [
+      "Your own domain only",
+      "Any domain",
+      "No source at all",
+      "Only Google"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "React escapes values placed in JSX by default, but dangerouslySetInnerHTML bypasses that protection.",
    "isTrue": true,
-   "explain": "True: the name is a warning. Use it only with HTML cleaned by a sanitizer."
+   "explain": "True: the name is a warning. Use it only with HTML cleaned by a sanitizer.",
+   "variants": [
+    {
+     "prompt": "Rendering user text inside JSX with {text} is escaped by React.",
+     "isTrue": true,
+     "explain": "True. React escapes it; the risk comes back with dangerouslySetInnerHTML or unsafe URLs."
+    },
+    {
+     "prompt": "dangerouslySetInnerHTML is safe for any user input since React escapes it.",
+     "isTrue": false,
+     "explain": "False. It bypasses escaping; sanitize the HTML first or avoid it."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -159,13 +279,45 @@
     "Trust users who are logged in",
     "Encode the comments in base64"
    ],
-   "explain": "Attackers have endless variants (onerror, svg, javascript links). A maintained sanitizer knows them; a homemade regex does not."
+   "explain": "Attackers have endless variants (onerror, svg, javascript links). A maintained sanitizer knows them; a homemade regex does not.",
+   "variants": [
+    {
+     "prompt": "Why is a regular expression a poor way to remove scripts from HTML?",
+     "choices": [
+      "Attackers find endless variations that slip through",
+      "Regular expressions are too slow",
+      "Browsers ignore regex",
+      "HTML has no tags"
+     ]
+    },
+    {
+     "prompt": "Which tool is made to clean user HTML safely?",
+     "choices": [
+      "DOMPurify",
+      "Base64",
+      "JSON.stringify",
+      "encodeURI"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "XSS is dangerous even when the session cookie is HttpOnly.",
    "isTrue": true,
-   "explain": "True: the script cannot read the cookie, but it can still act as the user inside the page: send requests, read what is displayed, change it."
+   "explain": "True: the script cannot read the cookie, but it can still act as the user inside the page: send requests, read what is displayed, change it.",
+   "variants": [
+    {
+     "prompt": "With an HttpOnly session cookie, an XSS script can still send requests as the victim.",
+     "isTrue": true,
+     "explain": "True. It cannot read the cookie, but the browser still attaches it to requests the script makes."
+    },
+    {
+     "prompt": "HttpOnly cookies make XSS harmless.",
+     "isTrue": false,
+     "explain": "False. The script still acts as the user in the page; HttpOnly only stops it reading the cookie."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -176,7 +328,27 @@
     "Never, as long as the database is secure",
     "Only on the pages of the admin area"
    ],
-   "explain": "The right escaping depends on where the data lands. Templates and frameworks do it automatically, as long as you do not bypass them."
+   "explain": "The right escaping depends on where the data lands. Templates and frameworks do it automatically, as long as you do not bypass them.",
+   "variants": [
+    {
+     "prompt": "Data goes into an HTML attribute. What should you do?",
+     "choices": [
+      "Escape it for an attribute context",
+      "Escape it for SQL",
+      "Nothing, attributes are safe",
+      "Encode it in base64"
+     ]
+    },
+    {
+     "prompt": "Why escape at output rather than only at input?",
+     "choices": [
+      "The right escaping depends on where data lands",
+      "Input escaping is illegal",
+      "Output escaping is faster",
+      "Databases reject escaped data"
+     ]
+    }
+   ]
   }
  ]
 }

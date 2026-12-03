@@ -84,6 +84,26 @@
     "<html> comes right after the DOCTYPE line.",
     "<head> sits inside <html>.",
     "<body> comes after <head>."
+   ],
+   "variants": [
+    {
+     "prompt": "What does <!DOCTYPE html> tell the browser?",
+     "choices": [
+      "Use the modern HTML rules",
+      "Load the CSS file",
+      "Show the title in the tab",
+      "Start the JavaScript"
+     ]
+    },
+    {
+     "prompt": "Where does <!DOCTYPE html> go?",
+     "choices": [
+      "On the very first line of the page",
+      "Inside the body, at the end",
+      "Inside the title",
+      "In the CSS file"
+     ]
+    }
    ]
   },
   {
@@ -112,6 +132,26 @@
     "head holds information about the page, not what is displayed.",
     "title is only the name in the browser tab.",
     "Nothing should come after the closing </html>."
+   ],
+   "variants": [
+    {
+     "prompt": "Where does the page title shown in the tab go?",
+     "choices": [
+      "In <head>, inside <title>",
+      "In <body>, inside <h1>",
+      "After </html>",
+      "In a <p>"
+     ]
+    },
+    {
+     "prompt": "What does <head> mainly hold?",
+     "choices": [
+      "Information about the page, like the title",
+      "The text that people read on the page",
+      "All the images shown on the page",
+      "The links at the bottom of the footer"
+     ]
+    }
    ]
   },
   {
@@ -128,6 +168,26 @@
     "The big visible title is an <h1>, inside body.",
     "title is never displayed inside the page.",
     "It is shown in the tab and in search results."
+   ],
+   "variants": [
+    {
+     "prompt": "What is the main heading shown at the top of the page content?",
+     "choices": [
+      "The <h1> in the body",
+      "The <title> in the head",
+      "The file name",
+      "The first <meta>"
+     ]
+    },
+    {
+     "prompt": "Search engines often use which tag as the blue link text in results?",
+     "choices": [
+      "<title>",
+      "<h6>",
+      "<footer>",
+      "<br>"
+     ]
+    }
    ]
   },
   {
@@ -148,7 +208,35 @@
    "code": {
     "lang": "html",
     "src": "<!-- Main menu -->\n<a href=\"index.html\">Home</a>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does the browser show?",
+     "choices": [
+      "Only the word Save",
+      "The note TODO fix price",
+      "An error message",
+      "Both texts"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<!-- TODO fix price -->\n<button>Save</button>"
+     }
+    },
+    {
+     "prompt": "What replaces ___ to start an HTML comment?",
+     "choices": [
+      "<!--",
+      "//",
+      "/* */",
+      "#!"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "___ draft menu -->\n<nav>Home</nav>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -164,13 +252,45 @@
     "em is for stressed text, shown in italics.",
     "<big> is an obsolete tag; use CSS for size.",
     "HTML has no <important> tag."
+   ],
+   "variants": [
+    {
+     "prompt": "Which tag marks stressed text, shown in italics by default?",
+     "choices": [
+      "<em>",
+      "<strong>",
+      "<i-text>",
+      "<stress>"
+     ]
+    },
+    {
+     "prompt": "What is the difference between <strong> and <b>?",
+     "choices": [
+      "<strong> says the text is important; <b> is only visual",
+      "They are exactly the same tag in every way",
+      "<b> is reserved for headings only",
+      "<strong> is reserved for links and buttons"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "A <span> starts on a new line, like a paragraph.",
    "isTrue": false,
-   "explain": "span is inline: it stays inside the line of text. div is the block container that starts on a new line."
+   "explain": "span is inline: it stays inside the line of text. div is the block container that starts on a new line.",
+   "variants": [
+    {
+     "prompt": "A <div> starts on a new line and takes the full width by default.",
+     "isTrue": true,
+     "explain": "True. div is a block container; span stays inside the line."
+    },
+    {
+     "prompt": "Two <span> elements in a row appear on two separate lines.",
+     "isTrue": false,
+     "explain": "False. span is inline: they sit side by side in the same line."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -190,7 +310,35 @@
    "code": {
     "lang": "html",
     "src": "<p>Main street<br>Paris</p>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does the browser show?",
+     "choices": [
+      "Two lines: Line one, then Line two",
+      "One line: Line one Line two",
+      "The text <br> visible",
+      "Three lines"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<p>Line one<br>Line two</p>"
+     }
+    },
+    {
+     "prompt": "What does the browser show?",
+     "choices": [
+      "Two separate paragraphs, with space between",
+      "One single line of text, side by side",
+      "The tags written out as plain text",
+      "Nothing at all is displayed"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<p>Open daily</p>\n<p>Free parking</p>"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",

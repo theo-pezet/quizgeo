@@ -84,6 +84,26 @@
     "margin is the space OUTSIDE the border.",
     "border is the line itself, not a space.",
     "spacing is not a CSS property."
+   ],
+   "variants": [
+    {
+     "prompt": "Which property sets the space OUTSIDE a box, between it and its neighbours?",
+     "choices": [
+      "margin",
+      "padding",
+      "border",
+      "gap-out"
+     ]
+    },
+    {
+     "prompt": "Which space shows the background colour of the box?",
+     "choices": [
+      "padding",
+      "margin",
+      "outline",
+      "gap"
+     ]
+    }
    ]
   },
   {
@@ -100,6 +120,26 @@
     "padding adds space inside the box, between content and border.",
     "width sets the size of the content, not the space around it.",
     "outline draws a line around the box without taking any space."
+   ],
+   "variants": [
+    {
+     "prompt": "Which property adds space between the text and the edge of a button?",
+     "choices": [
+      "padding",
+      "margin",
+      "width",
+      "outline"
+     ]
+    },
+    {
+     "prompt": "What is always transparent: margin or padding?",
+     "choices": [
+      "margin",
+      "padding",
+      "border",
+      "content"
+     ]
+    }
    ]
   },
   {
@@ -131,7 +171,35 @@
    "code": {
     "lang": "css",
     "src": ".box {\n  width: 100px;\n  padding: 10px;\n  border: 1px solid black;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "How wide is this box, from one border to the other?",
+     "choices": [
+      "250px",
+      "200px",
+      "220px",
+      "240px"
+     ],
+     "code": {
+      "lang": "css",
+      "src": ".box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}"
+     }
+    },
+    {
+     "prompt": "How wide is this box, borders included?",
+     "choices": [
+      "200px",
+      "250px",
+      "240px",
+      "210px"
+     ],
+     "code": {
+      "lang": "css",
+      "src": ".box {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -147,6 +215,26 @@
     "border draws a line; the background is set with background-color.",
     "solid means a continuous line; a dashed one is written dashed.",
     "Text color and shadows have their own properties."
+   ],
+   "variants": [
+    {
+     "prompt": "What does border: 1px dashed gray; draw?",
+     "choices": [
+      "A thin dashed gray line around the box",
+      "A thick solid gray line",
+      "A gray background for the box",
+      "Gray text with a dashed underline"
+     ]
+    },
+    {
+     "prompt": "Which declaration draws a solid blue line 3px thick?",
+     "choices": [
+      "border: 3px solid blue;",
+      "border: blue 3;",
+      "line: 3px blue;",
+      "outline-color: 3px;"
+     ]
+    }
    ]
   },
   {
@@ -163,13 +251,45 @@
     "<div> is a block: it starts on a new line.",
     "<p> is a block: each paragraph starts on a new line.",
     "<h1> is a block: headings take the full width."
+   ],
+   "variants": [
+    {
+     "prompt": "Which element is BLOCK by default: it starts on a new line?",
+     "choices": [
+      "<p>",
+      "<span>",
+      "<a>",
+      "<strong>"
+     ]
+    },
+    {
+     "prompt": "Which element is INLINE by default?",
+     "choices": [
+      "<a>",
+      "<div>",
+      "<section>",
+      "<h2>"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "By default, a <div> placed after another <div> appears on a new line, below it.",
    "isTrue": true,
-   "explain": "div is a block element: blocks stack vertically and take all the width available."
+   "explain": "div is a block element: blocks stack vertically and take all the width available.",
+   "variants": [
+    {
+     "prompt": "Two <span> elements in a row sit side by side on the same line by default.",
+     "isTrue": true,
+     "explain": "True. span is inline: it flows with the text."
+    },
+    {
+     "prompt": "A <p> after another <p> appears on the same line by default.",
+     "isTrue": false,
+     "explain": "False. p is a block element: each starts on a new line."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -189,7 +309,35 @@
    "code": {
     "lang": "css",
     "src": ".page {\n  width: 800px;\n  ___\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What goes in place of ___ to center the text inside this box?",
+     "choices": [
+      "text-align: center;",
+      "margin: 0 auto;",
+      "align: center;",
+      "padding: auto;"
+     ],
+     "code": {
+      "lang": "css",
+      "src": ".banner {\n  width: 800px;\n  ___\n}"
+     }
+    },
+    {
+     "prompt": "Why does margin: 0 auto; not center this box?",
+     "choices": [
+      "It has no set width and already takes the full width",
+      "auto is not a valid value for margin",
+      "margin only works on images and video",
+      "The box must be inline to be centred"
+     ],
+     "code": {
+      "lang": "css",
+      "src": ".page {\n  margin: 0 auto;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -235,6 +383,26 @@
     "The first value is vertical (top and bottom), the second horizontal.",
     "Two values mean vertical then horizontal, not top then bottom.",
     "Each side gets one of the two values, not both."
+   ],
+   "variants": [
+    {
+     "prompt": "What does margin: 10px 20px 30px 40px; mean?",
+     "choices": [
+      "Top 10, right 20, bottom 30, left 40",
+      "Left 10, top 20, right 30, bottom 40",
+      "Top 10, bottom 20, left 30, right 40",
+      "All sides 25 on average"
+     ]
+    },
+    {
+     "prompt": "What does padding: 8px; mean?",
+     "choices": [
+      "8px on all four sides",
+      "8px on top only",
+      "8px left and right only",
+      "8px top and bottom only"
+     ]
+    }
    ]
   },
   {

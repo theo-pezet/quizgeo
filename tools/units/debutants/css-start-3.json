@@ -94,6 +94,26 @@
     "# targets an id, not a class.",
     "Without the dot, the browser looks for a <price> tag, which does not exist.",
     "This is not valid CSS: write just .price."
+   ],
+   "variants": [
+    {
+     "prompt": "Which selector targets elements with class=\"btn\"?",
+     "choices": [
+      ".btn",
+      "#btn",
+      "btn",
+      "[btn]"
+     ]
+    },
+    {
+     "prompt": "An element has class=\"card featured\". Which selector does NOT match it?",
+     "choices": [
+      "#card",
+      ".card",
+      ".featured",
+      ".card.featured"
+     ]
+    }
    ]
   },
   {
@@ -110,13 +130,45 @@
     ".menu targets a class, not an id.",
     "menu alone would target a <menu> tag.",
     "id:menu is not valid CSS."
+   ],
+   "variants": [
+    {
+     "prompt": "Which selector targets the element with id=\"footer\"?",
+     "choices": [
+      "#footer",
+      ".footer",
+      "footer-id",
+      "@footer"
+     ]
+    },
+    {
+     "prompt": "What does #logo target?",
+     "choices": [
+      "The element with id=\"logo\"",
+      "Every element with class logo",
+      "Every <logo> tag",
+      "Every image"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "The same class can be used on many elements of a page, but an id should be used only once.",
    "isTrue": true,
-   "explain": "Classes are made to be reused: every product card can have class=\"card\". An id names one unique element."
+   "explain": "Classes are made to be reused: every product card can have class=\"card\". An id names one unique element.",
+   "variants": [
+    {
+     "prompt": "An id should be unique in a page, while a class can be shared by many elements.",
+     "isTrue": true,
+     "explain": "True. Use classes for groups of elements, an id for one specific element."
+    },
+    {
+     "prompt": "Two elements of the same page should share the same id to get the same style.",
+     "isTrue": false,
+     "explain": "False. Ids must be unique; use a shared class instead."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -136,7 +188,35 @@
    "code": {
     "lang": "html",
     "src": "<style>\n  .promo { color: red; }\n</style>\n<p class=\"promo\">Sale</p>\n<p>New</p>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Which paragraph turns bold?",
+     "choices": [
+      "Only \"New\"",
+      "Only \"Sale\"",
+      "Both",
+      "Neither"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<style>\n  .new { font-weight: bold; }\n</style>\n<p>Sale</p>\n<p class=\"new\">New</p>"
+     }
+    },
+    {
+     "prompt": "Which elements turn red?",
+     "choices": [
+      "The paragraph and the span",
+      "Only the paragraph",
+      "Only the span",
+      "Neither"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<style>\n  .alert { color: red; }\n</style>\n<p class=\"alert\">Stock low</p>\n<span class=\"alert\">!</span>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -152,6 +232,26 @@
     "The <style> tag holds CSS directly; it has no src attribute.",
     "HTML has no <css> tag.",
     "<script> loads JavaScript, not CSS."
+   ],
+   "variants": [
+    {
+     "prompt": "Where should the <link> to a stylesheet go?",
+     "choices": [
+      "Inside <head>",
+      "At the end of <body>",
+      "Inside a <p>",
+      "After </html>"
+     ]
+    },
+    {
+     "prompt": "Which attribute of <link> gives the path of the CSS file?",
+     "choices": [
+      "href",
+      "src",
+      "rel",
+      "file"
+     ]
+    }
    ]
   },
   {
@@ -172,7 +272,35 @@
    "code": {
     "lang": "html",
     "src": "<style>\n  h1, h2 { color: navy; }\n</style>\n<h1>Shop</h1>\n<h2>Shoes</h2>\n<h3>Socks</h3>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "How many elements turn bold?",
+     "choices": [
+      "Two: the p and the li",
+      "One: only the p",
+      "Three: every element",
+      "None"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<style>\n  p, li { font-weight: bold; }\n</style>\n<p>Intro</p>\n<li>Item</li>\n<h2>Title</h2>"
+     }
+    },
+    {
+     "prompt": "Which headings turn red?",
+     "choices": [
+      "h1 and h3",
+      "Only h1",
+      "All three",
+      "None"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<style>\n  h1, h3 { color: red; }\n</style>\n<h1>A</h1>\n<h2>B</h2>\n<h3>C</h3>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -192,7 +320,35 @@
    "code": {
     "lang": "css",
     "src": "p { color: red; }\np { color: blue; }"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What size are the paragraphs?",
+     "choices": [
+      "14px",
+      "20px",
+      "17px",
+      "16px"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p { font-size: 20px; }\np { font-size: 14px; }"
+     }
+    },
+    {
+     "prompt": "What colour are the headings?",
+     "choices": [
+      "green",
+      "orange",
+      "brown",
+      "black"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "h1 { color: orange; }\nh1 { color: green; }"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -240,6 +396,26 @@
     "A linked stylesheet can style every page that loads it.",
     "This rule targets every paragraph of the page.",
     "This rule targets every paragraph of every page that uses the file."
+   ],
+   "variants": [
+    {
+     "prompt": "Which way styles every page of the site at once?",
+     "choices": [
+      "A <link> to a shared stylesheet",
+      "A style attribute on each tag",
+      "A <style> tag in one page",
+      "Inline styles on the body"
+     ]
+    },
+    {
+     "prompt": "Why avoid inline styles for a whole site?",
+     "choices": [
+      "They must be repeated on every element",
+      "Browsers ignore them",
+      "They only work on images",
+      "They slow down the server"
+     ]
+    }
    ]
   },
   {

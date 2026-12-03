@@ -79,7 +79,27 @@
     "A firewall to install on the server",
     "An antivirus for websites"
    ],
-   "explain": "It is an awareness document, not a standard or a checklist. It tells you where to look first."
+   "explain": "It is an awareness document, not a standard or a checklist. It tells you where to look first.",
+   "variants": [
+    {
+     "prompt": "Who publishes the OWASP Top 10?",
+     "choices": [
+      "The OWASP foundation",
+      "The European Union",
+      "Google",
+      "Microsoft"
+     ]
+    },
+    {
+     "prompt": "What is the OWASP Top 10 used for?",
+     "choices": [
+      "Prioritising the main web security risks",
+      "Ranking the fastest websites",
+      "Certifying antivirus software",
+      "Listing banned programming languages"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +110,27 @@
     "Cryptographic failures",
     "Security logging and alerting failures"
    ],
-   "explain": "Users reaching what they should not is the most frequent serious flaw. Injection moved down to fifth place."
+   "explain": "Users reaching what they should not is the most frequent serious flaw. Injection moved down to fifth place.",
+   "variants": [
+    {
+     "prompt": "Which category ranks first in the OWASP Top 10 2025?",
+     "choices": [
+      "Broken access control",
+      "Security misconfiguration",
+      "Software supply chain failures",
+      "Injection"
+     ]
+    },
+    {
+     "prompt": "A user can open the admin area of another company in your SaaS. Which top category is this?",
+     "choices": [
+      "Broken access control",
+      "Injection",
+      "Cryptographic failures",
+      "Logging failures"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +141,27 @@
     "Broken access control",
     "Cryptographic failures"
    ],
-   "explain": "It grew out of the old vulnerable components category, after many attacks through packages and build tools. Mishandling of exceptional conditions is the other newcomer."
+   "explain": "It grew out of the old vulnerable components category, after many attacks through packages and build tools. Mishandling of exceptional conditions is the other newcomer.",
+   "variants": [
+    {
+     "prompt": "Which 2025 category covers malicious or vulnerable dependencies and build tools?",
+     "choices": [
+      "Software supply chain failures",
+      "Broken access control",
+      "Injection",
+      "Security misconfiguration"
+     ]
+    },
+    {
+     "prompt": "Which 2025 category is about errors and unusual cases handled unsafely?",
+     "choices": [
+      "Mishandling of exceptional conditions",
+      "Injection of user input",
+      "Broken access control",
+      "Cryptographic failures in storage"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +172,27 @@
     "Software supply chain failures",
     "Authentication failures"
    ],
-   "explain": "Debug output in production hands attackers a map of your system. Show a generic error page, log the details privately."
+   "explain": "Debug output in production hands attackers a map of your system. Show a generic error page, log the details privately.",
+   "variants": [
+    {
+     "prompt": "Debug mode is left on in production. Which category is this?",
+     "choices": [
+      "Security misconfiguration",
+      "Injection",
+      "Supply chain failures",
+      "Broken access control"
+     ]
+    },
+    {
+     "prompt": "A storage bucket with customer files is open to anyone. Which category?",
+     "choices": [
+      "Security misconfiguration",
+      "Injection",
+      "Cryptographic failures",
+      "Logging failures"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,13 +203,45 @@
     "Security misconfiguration",
     "Logging and alerting failures"
    ],
-   "explain": "This is failing open. On an error, security checks must fail closed: refuse, then retry or alert."
+   "explain": "This is failing open. On an error, security checks must fail closed: refuse, then retry or alert.",
+   "variants": [
+    {
+     "prompt": "When the payment check fails with an error, what should the code do?",
+     "choices": [
+      "Refuse the payment: fail closed",
+      "Accept the payment: fail open",
+      "Retry forever",
+      "Hide the error and continue"
+     ]
+    },
+    {
+     "prompt": "An error page shows a full stack trace to visitors. Which category also applies?",
+     "choices": [
+      "Mishandling of exceptional conditions",
+      "Injection of user input",
+      "Software supply chain failures",
+      "Broken access control"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Without logs and alerts, many breaches go unnoticed for months.",
    "isTrue": true,
-   "explain": "True: attackers count on silence. Logging security events and alerting on anomalies shortens the time they can act."
+   "explain": "True: attackers count on silence. Logging security events and alerting on anomalies shortens the time they can act.",
+   "variants": [
+    {
+     "prompt": "Alerts on unusual events, like many failed logins, help detect attacks early.",
+     "isTrue": true,
+     "explain": "True. Logging alone is not enough: someone or something must be warned."
+    },
+    {
+     "prompt": "Logs are only useful for debugging, not for security.",
+     "isTrue": false,
+     "explain": "False. Security logs reveal attacks and help understand what happened after a breach."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -140,7 +252,27 @@
     "Cache-Control",
     "Accept-Language"
    ],
-   "explain": "CSP declares allowed sources. X-Powered-By even reveals your stack; it is better removed."
+   "explain": "CSP declares allowed sources. X-Powered-By even reveals your stack; it is better removed.",
+   "variants": [
+    {
+     "prompt": "Which header tells browsers to always use HTTPS for your site?",
+     "choices": [
+      "Strict-Transport-Security",
+      "Content-Security-Policy",
+      "Cache-Control",
+      "Accept-Language"
+     ]
+    },
+    {
+     "prompt": "Which header stops browsers from guessing a different content type?",
+     "choices": [
+      "X-Content-Type-Options",
+      "X-Powered-By",
+      "Accept-Language",
+      "Cache-Control"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,13 +283,45 @@
     "The context window is too small for orders",
     "Overfitting of the model on past emails"
    ],
-   "explain": "The model may follow the instruction. Limit its rights to the current customer and put a human or code check on sending."
+   "explain": "The model may follow the instruction. Limit its rights to the current customer and put a human or code check on sending.",
+   "variants": [
+    {
+     "prompt": "A support bot summarises web pages, and one page hides an order to reveal customer data. What is this?",
+     "choices": [
+      "Indirect prompt injection",
+      "SQL injection in a form",
+      "A DDoS on the server",
+      "Overfitting of the model"
+     ]
+    },
+    {
+     "prompt": "Which measure limits damage from prompt injection in an LLM app?",
+     "choices": [
+      "Least privilege on tools and human approval for risky actions",
+      "A much longer and stricter system prompt",
+      "A higher temperature for more varied answers",
+      "A bigger model that understands rules better"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "The output of an LLM should be treated as untrusted: escape it before showing it as HTML, validate it before running it as code or SQL.",
    "isTrue": true,
-   "explain": "True: an attacker can steer the model output. Improper output handling turns that into XSS or injection."
+   "explain": "True: an attacker can steer the model output. Improper output handling turns that into XSS or injection.",
+   "variants": [
+    {
+     "prompt": "Running code generated by an LLM without review or sandbox is risky.",
+     "isTrue": true,
+     "explain": "True. Treat model output as untrusted input: validate, sandbox and review it."
+    },
+    {
+     "prompt": "Text written by an LLM can be inserted into a page with innerHTML safely.",
+     "isTrue": false,
+     "explain": "False. Model output can contain HTML or scripts; escape or sanitize it like any input."
+    }
+   ]
   },
   {
    "kind": "order",

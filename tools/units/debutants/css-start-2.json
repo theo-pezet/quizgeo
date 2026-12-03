@@ -94,6 +94,26 @@
     "background-color paints behind the text, not the letters.",
     "text-color does not exist: the browser ignores it.",
     "font-color does not exist in CSS."
+   ],
+   "variants": [
+    {
+     "prompt": "Which property fills the box behind the text with a colour?",
+     "choices": [
+      "background-color",
+      "color",
+      "fill-color",
+      "box-color"
+     ]
+    },
+    {
+     "prompt": "Which declaration paints the letters of a link orange?",
+     "choices": [
+      "color: orange;",
+      "background-color: orange;",
+      "text-color: orange;",
+      "font-color: orange;"
+     ]
+    }
    ]
   },
   {
@@ -114,7 +134,35 @@
    "code": {
     "lang": "css",
     "src": "button {\n  color: white;\n  background-color: navy;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this button look like?",
+     "choices": [
+      "Black text on a yellow background",
+      "Yellow text on a black background",
+      "Black text with no background",
+      "Yellow text with no background"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "button {\n  color: black;\n  background-color: yellow;\n}"
+     }
+    },
+    {
+     "prompt": "What does this paragraph look like?",
+     "choices": [
+      "Red text with no background",
+      "White text on red",
+      "Red background",
+      "Black text"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p {\n  color: red;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,6 +178,26 @@
     "font-weight sets how thick the letters are, not their size.",
     "text-size does not exist in CSS.",
     "size is not a property for text."
+   ],
+   "variants": [
+    {
+     "prompt": "Which declaration makes a paragraph smaller?",
+     "choices": [
+      "font-size: 12px;",
+      "font-weight: 12px;",
+      "text-size: 12px;",
+      "size: 12px;"
+     ]
+    },
+    {
+     "prompt": "What does font-size: 2rem; do with a 16px root?",
+     "choices": [
+      "Text 32px tall",
+      "Text 2px tall",
+      "Text 18px tall",
+      "Text twice as bold"
+     ]
+    }
    ]
   },
   {
@@ -146,6 +214,26 @@
     "align alone is not a CSS property.",
     "middle is not a valid value here: write center.",
     "CSS has no property called center."
+   ],
+   "variants": [
+    {
+     "prompt": "How do you align the text of a paragraph to the right?",
+     "choices": [
+      "text-align: right;",
+      "align: right;",
+      "float-text: right;",
+      "text-position: right;"
+     ]
+    },
+    {
+     "prompt": "What does text-align: justify; do?",
+     "choices": [
+      "Stretches lines so both edges are straight",
+      "Centers every line of the text",
+      "Aligns all the text to the left",
+      "Makes the whole text bold"
+     ]
+    }
    ]
   },
   {
@@ -162,6 +250,26 @@
     "font-style is used for italic, not bold.",
     "text-weight does not exist in CSS.",
     "font-size expects a size, such as 20px."
+   ],
+   "variants": [
+    {
+     "prompt": "Which declaration makes text italic?",
+     "choices": [
+      "font-style: italic;",
+      "font-weight: italic;",
+      "text-style: italic;",
+      "font-size: italic;"
+     ]
+    },
+    {
+     "prompt": "Which value of font-weight is the boldest?",
+     "choices": [
+      "900",
+      "100",
+      "400",
+      "500"
+     ]
+    }
    ]
   },
   {
@@ -178,13 +286,45 @@
     "White is #ffffff: every pair at its maximum.",
     "Red is #ff0000: only the first pair is high.",
     "A gray has three equal middle pairs, like #808080."
+   ],
+   "variants": [
+    {
+     "prompt": "What colour is #ffffff?",
+     "choices": [
+      "White",
+      "Black",
+      "Red",
+      "Blue"
+     ]
+    },
+    {
+     "prompt": "What colour is #0000ff?",
+     "choices": [
+      "Blue",
+      "Red",
+      "Green",
+      "Black"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "color: red; and color: #ff0000; give the same red.",
    "isTrue": true,
-   "explain": "red is a color name, #ff0000 is the same red written in hex: full red, no green, no blue."
+   "explain": "red is a color name, #ff0000 is the same red written in hex: full red, no green, no blue.",
+   "variants": [
+    {
+     "prompt": "#00ff00 is pure green: no red, full green, no blue.",
+     "isTrue": true,
+     "explain": "True. The three pairs are red, green and blue, from 00 to ff."
+    },
+    {
+     "prompt": "#ff0000 is pure blue.",
+     "isTrue": false,
+     "explain": "False. The first pair is red, so #ff0000 is pure red."
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -233,7 +373,35 @@
    "code": {
     "lang": "css",
     "src": "/* Big blue title */\nh1 {\n  color: blue;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does the browser do with the comment?",
+     "choices": [
+      "It ignores it",
+      "It shows it in the page",
+      "It turns the title green",
+      "It reports an error"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "h1 {\n  color: green; /* brand green */\n}"
+     }
+    },
+    {
+     "prompt": "How is a CSS comment written?",
+     "choices": [
+      "/* note */",
+      "<!-- note -->",
+      "// note",
+      "# note"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p {\n  ___\n  color: gray;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -253,7 +421,35 @@
    "code": {
     "lang": "css",
     "src": "p {\n  color: red;\n  color: green;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What size is the text?",
+     "choices": [
+      "18px",
+      "14px",
+      "32px",
+      "None: the rule breaks"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p {\n  font-size: 14px;\n  font-size: 18px;\n}"
+     }
+    },
+    {
+     "prompt": "What background colour does the box get?",
+     "choices": [
+      "white",
+      "black",
+      "gray",
+      "None"
+     ],
+     "code": {
+      "lang": "css",
+      "src": ".box {\n  background-color: black;\n  background-color: white;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",
