@@ -3947,7 +3947,29 @@
     "HyperText Machine Logic"
    ],
    "answer": 0,
-   "explain": "HTML describes the STRUCTURE of a page: headings, paragraphs, links, images. It's not a programming language, it's a markup language."
+   "explain": "HTML describes the STRUCTURE of a page: headings, paragraphs, links, images. It's not a programming language, it's a markup language.",
+   "variants": [
+    {
+     "prompt": "What does CSS stand for?",
+     "choices": [
+      "Cascading Style Sheets",
+      "Computer Style System",
+      "Creative Site Styles",
+      "Coded Style Syntax"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "HTML is a markup language. What does markup mean here?",
+     "choices": [
+      "Tags that label each piece of content",
+      "Price increases on products",
+      "Comments left by a reviewer",
+      "A programming loop"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3965,7 +3987,37 @@
    "code": {
     "lang": "html",
     "src": "<a href=\"https://example.com\">Visit the site</a>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Which attribute of this link sets the destination?",
+     "choices": [
+      "href",
+      "a",
+      "target",
+      "Visit the site"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<a href=\"https://example.com\" target=\"_blank\">Visit the site</a>"
+     }
+    },
+    {
+     "prompt": "What does this tag do?",
+     "choices": [
+      "Loads a stylesheet; it is not a clickable link",
+      "Creates a clickable link to style.css",
+      "Shows an image called style.css",
+      "Starts a script stored in style.css"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<link rel=\"stylesheet\" href=\"style.css\">"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3979,7 +4031,29 @@
     "<h6>"
    ],
    "answer": 0,
-   "explain": "<h1> is the highest-level visible heading, one per page. <title> is the tab title (important too, but different)."
+   "explain": "<h1> is the highest-level visible heading, one per page. <title> is the tab title (important too, but different).",
+   "variants": [
+    {
+     "prompt": "Which tag sets the text of the browser tab, not a visible heading?",
+     "choices": [
+      "<title>",
+      "<h1>",
+      "<header>",
+      "<h6>"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which tag is right for a subsection title under the main heading?",
+     "choices": [
+      "<h2>",
+      "<title>",
+      "<head>",
+      "<h1>"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3997,7 +4071,37 @@
    "code": {
     "lang": "html",
     "src": "<ul>\n  <li>SEO</li>\n  <li>GEO</li>\n</ul>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code produce?",
+     "choices": [
+      "A numbered list with two items",
+      "A bulleted list with two items",
+      "A table with two rows",
+      "Two headings"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<ol>\n  <li>SEO</li>\n  <li>GEO</li>\n</ol>"
+     }
+    },
+    {
+     "prompt": "What does this code produce?",
+     "choices": [
+      "A table with one row of two cells",
+      "A list with two bullets",
+      "Two paragraphs",
+      "Two headings"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<table>\n  <tr><td>SEO</td><td>GEO</td></tr>\n</table>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4011,7 +4115,29 @@
     "Giving the address of the image file to load"
    ],
    "answer": 0,
-   "explain": "<img src=\"logo.png\" alt=\"Brand logo\">. Essential for accessibility, and an SEO signal for Google Images."
+   "explain": "<img src=\"logo.png\" alt=\"Brand logo\">. Essential for accessibility, and an SEO signal for Google Images.",
+   "variants": [
+    {
+     "prompt": "Which image needs an empty alt?",
+     "choices": [
+      "A purely decorative line",
+      "A product photo",
+      "A chart with figures",
+      "The company logo"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What makes a good alt text for a product photo?",
+     "choices": [
+      "A short description of what the image shows",
+      "The file name, such as IMG_204.jpg",
+      "The words image of image",
+      "A list of keywords"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4025,7 +4151,29 @@
     "<main>"
    ],
    "answer": 0,
-   "explain": "<head> holds the metadata (title, meta, CSS links); <body> holds everything that is displayed. <main> is a semantic section INSIDE the body."
+   "explain": "<head> holds the metadata (title, meta, CSS links); <body> holds everything that is displayed. <main> is a semantic section INSIDE the body.",
+   "variants": [
+    {
+     "prompt": "Which tag holds the information about the page, such as title and meta tags?",
+     "choices": [
+      "<head>",
+      "<body>",
+      "<main>",
+      "<footer>"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which tag wraps the main content of the page, once per page?",
+     "choices": [
+      "<main>",
+      "<head>",
+      "<title>",
+      "<meta>"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4039,7 +4187,29 @@
     "<meta name=\"summary\" content=\"…\">"
    ],
    "answer": 0,
-   "explain": "The meta description doesn't change the ranking but influences the click-through rate in the SERP."
+   "explain": "The meta description doesn't change the ranking but influences the click-through rate in the SERP.",
+   "variants": [
+    {
+     "prompt": "Which tag controls how a page looks when shared on Facebook or LinkedIn?",
+     "choices": [
+      "<meta property=\"og:title\" content=\"Title\">",
+      "<meta name=\"share\" content=\"Title\">",
+      "<share title=\"Title\">",
+      "<p class=\"og\">Title</p>"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Does the meta description change the ranking of a page on Google?",
+     "choices": [
+      "Not directly, but it can raise clicks",
+      "Yes, it is the top ranking factor",
+      "Yes, if it is very long",
+      "No, Google never shows it"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "order",
@@ -4091,7 +4261,29 @@
     "Storing the data that forms send to the server"
    ],
    "answer": 0,
-   "explain": "Cascading Style Sheets. HTML structures, CSS styles, JavaScript animates."
+   "explain": "Cascading Style Sheets. HTML structures, CSS styles, JavaScript animates.",
+   "variants": [
+    {
+     "prompt": "Which part of a website is mainly done in CSS?",
+     "choices": [
+      "The look: colours, fonts, layout",
+      "The text of the headings",
+      "The click behaviour",
+      "The database"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "HTML, CSS and JavaScript: which one handles the visual design?",
+     "choices": [
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "None"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4109,7 +4301,37 @@
    "code": {
     "lang": "css",
     "src": "h1 {\n  color: blue;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this rule do?",
+     "choices": [
+      "Gives every paragraph a light gray background",
+      "Makes all the text of the page gray",
+      "Creates a new gray paragraph",
+      "Nothing, the color code is invalid"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "p {\n  background: #eee;\n}"
+     }
+    },
+    {
+     "prompt": "What does this rule do?",
+     "choices": [
+      "Hides every element with class ad",
+      "Deletes the ads from the HTML",
+      "Makes ads transparent but clickable",
+      "Nothing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".ad {\n  display: none;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4123,7 +4345,29 @@
     "<cta>"
    ],
    "answer": 0,
-   "explain": "The dot targets a class (reusable), the hash targets an id (unique)."
+   "explain": "The dot targets a class (reusable), the hash targets an id (unique).",
+   "variants": [
+    {
+     "prompt": "How do you target the element with id=\"hero\"?",
+     "choices": [
+      "#hero",
+      ".hero",
+      "hero",
+      "<hero>"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which selector targets every link inside the nav?",
+     "choices": [
+      "nav a",
+      "nav.a",
+      "nav, a",
+      "a.nav"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4137,7 +4381,29 @@
     "padding → content → border → margin"
    ],
    "answer": 0,
-   "explain": "Padding = inner space (between content and border); margin = outer space (between the border and the neighbors)."
+   "explain": "Padding = inner space (between content and border); margin = outer space (between the border and the neighbors).",
+   "variants": [
+    {
+     "prompt": "Which layer of the box model is always transparent?",
+     "choices": [
+      "margin",
+      "padding",
+      "border",
+      "content"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which layer sits between the padding and the margin?",
+     "choices": [
+      "border",
+      "content",
+      "outline-gap",
+      "shadow"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4151,7 +4417,29 @@
     "It turns the container into a table with equal cells"
    ],
    "answer": 0,
-   "explain": "Flexbox is the most common layout tool: justify-content distributes along the main axis, align-items along the cross axis."
+   "explain": "Flexbox is the most common layout tool: justify-content distributes along the main axis, align-items along the cross axis.",
+   "variants": [
+    {
+     "prompt": "Which property puts flex items in a column?",
+     "choices": [
+      "flex-direction: column;",
+      "display: column;",
+      "align-items: column;",
+      "flex-wrap: column;"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which property spaces flex items along the main axis?",
+     "choices": [
+      "justify-content",
+      "align-items",
+      "flex-wrap",
+      "order"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4165,7 +4453,29 @@
     "pt"
    ],
    "answer": 0,
-   "explain": "em is relative to the parent's font, rem to the root's (<html>). px is absolute."
+   "explain": "em is relative to the parent's font, rem to the root's (<html>). px is absolute.",
+   "variants": [
+    {
+     "prompt": "Which unit adapts to the root font size, whatever the parent?",
+     "choices": [
+      "rem",
+      "em",
+      "px",
+      "%"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which unit equals 1 percent of the viewport width?",
+     "choices": [
+      "vw",
+      "vh",
+      "em",
+      "px"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4177,7 +4487,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "That's the \"cascade\": with equal specificity, the last declaration wins."
+   "explain": "That's the \"cascade\": with equal specificity, the last declaration wins.",
+   "variants": [
+    {
+     "prompt": "When two rules with the same selector set the same property, the later one wins.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. With equal specificity, source order decides."
+    },
+    {
+     "prompt": "A class selector written first always loses against a tag selector written later.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Specificity comes before order: the class wins over the tag."
+    }
+   ]
   },
   {
    "kind": "match",
@@ -4345,7 +4675,37 @@
    "code": {
     "lang": "html",
     "src": "<h1>Backlink guide</h1>\n<p>…</p>\n<h1>How to earn them</h1>\n<p>…</p>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Which heading problem does this code show?",
+     "choices": [
+      "It jumps from h1 to h3, skipping h2",
+      "There are too few paragraphs",
+      "An h1 cannot be followed by a p",
+      "None, it is correct"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<h1>SEO guide</h1>\n<h3>Keywords</h3>\n<p>Text</p>"
+     }
+    },
+    {
+     "prompt": "Which heading structure is correct?",
+     "choices": [
+      "h1, then h2 sections, then h3 inside them",
+      "Several h1, one for each section",
+      "h3 first, then h1 at the end",
+      "Only h4 for every title of the page"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<h1>Guide</h1>\n<h2>Basics</h2>\n<h3>Tools</h3>\n<h2>Advanced</h2>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4363,7 +4723,37 @@
    "code": {
     "lang": "html",
     "src": "<meta name=\"robots\" content=\"noindex, follow\">"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this tag do?",
+     "choices": [
+      "Keeps the page in results, but its links pass no signal",
+      "Removes the page from all search results",
+      "Blocks every visitor from the page",
+      "Speeds up the loading of the page"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<meta name=\"robots\" content=\"index, nofollow\">"
+     }
+    },
+    {
+     "prompt": "Which value replaces ___ to remove this page from Google results?",
+     "choices": [
+      "noindex",
+      "nofollow",
+      "hidden",
+      "private"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<meta name=\"robots\" content=\"___\">"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4377,7 +4767,29 @@
     "The server is slow"
    ],
    "answer": 0,
-   "explain": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> tells the phone to use its real width."
+   "explain": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> tells the phone to use its real width.",
+   "variants": [
+    {
+     "prompt": "Which tag makes a page fit the width of a phone screen?",
+     "choices": [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"mobile\" content=\"width=phone, zoom=1, fit=yes\">",
+      "<link rel=\"mobile\" href=\"phone.css\" media=\"screen\">",
+      "<body width=\"phone\" scale=\"1\" responsive=\"true\">"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Without the viewport meta, how does a phone show most pages?",
+     "choices": [
+      "As a shrunken desktop page",
+      "As a blank page",
+      "In landscape only",
+      "Exactly like a native app"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4391,7 +4803,29 @@
     "Nothing: Google always picks the right version by itself"
    ],
    "answer": 0,
-   "explain": "The canonical consolidates the signals on one URL and avoids duplicate content."
+   "explain": "The canonical consolidates the signals on one URL and avoids duplicate content.",
+   "variants": [
+    {
+     "prompt": "A product is reachable at /p/42 and /shoes/trail-x with the same content. What helps Google pick one?",
+     "choices": [
+      "A canonical tag pointing to the preferred URL",
+      "Blocking both URLs in robots.txt",
+      "Changing the title of the page",
+      "Adding more keywords to the text"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Where does the canonical tag go?",
+     "choices": [
+      "In the <head> of the page",
+      "In the page footer",
+      "In the robots.txt file",
+      "In the main CSS file"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "match",
@@ -4433,7 +4867,37 @@
    "code": {
     "lang": "css",
     "src": ".text { color: blue; }\n#intro { color: red; }"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "The paragraph is <p class=\"text lead\">. What colour is its text?",
+     "choices": [
+      "green: two classes beat one",
+      "blue: the last rule wins",
+      "black",
+      "both"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".text.lead { color: green; }\n.text { color: blue; }"
+     }
+    },
+    {
+     "prompt": "The title is <h1 class=\"title\">. What colour is it?",
+     "choices": [
+      "orange: the class beats the tag",
+      "purple: the last rule wins",
+      "black",
+      "both"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".title { color: orange; }\nh1 { color: purple; }"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4451,7 +4915,37 @@
    "code": {
     "lang": "css",
     "src": ".grid { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 900px) {\n  .grid { grid-template-columns: repeat(3, 1fr); }\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "On a 1200 px screen, how many columns?",
+     "choices": [
+      "3",
+      "1",
+      "2",
+      "None"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".grid { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 900px) {\n  .grid { grid-template-columns: repeat(3, 1fr); }\n}"
+     }
+    },
+    {
+     "prompt": "On a 700 px screen, how many columns?",
+     "choices": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".grid { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 600px) {\n  .grid { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .grid { grid-template-columns: repeat(4, 1fr); }\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4469,7 +4963,37 @@
    "code": {
     "lang": "css",
     "src": ".card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What total width does this box take up?",
+     "choices": [
+      "340 px",
+      "300 px",
+      "320 px",
+      "260 px"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".card {\n  box-sizing: content-box;\n  width: 300px;\n  padding: 20px;\n}"
+     }
+    },
+    {
+     "prompt": "What total width does this box take up?",
+     "choices": [
+      "300 px",
+      "310 px",
+      "290 px",
+      "320 px"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".card {\n  box-sizing: border-box;\n  width: 300px;\n  border: 5px solid;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4483,7 +5007,29 @@
     "position: absolute; top: 50%; left: 50%; on the button"
    ],
    "answer": 0,
-   "explain": "Flexbox solves centering with two properties; it's the number one use case."
+   "explain": "Flexbox solves centering with two properties; it's the number one use case.",
+   "variants": [
+    {
+     "prompt": "Which declarations center items vertically in a flex row?",
+     "choices": [
+      "align-items: center",
+      "justify-content: center",
+      "text-align: center",
+      "vertical-align: center"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "With CSS Grid, which single declaration centres a child both ways?",
+     "choices": [
+      "place-items: center",
+      "grid-center: both",
+      "align: middle",
+      "center: true"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4495,7 +5041,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "The browser reserves the space before the image arrives: the text no longer jumps."
+   "explain": "The browser reserves the space before the image arrives: the text no longer jumps.",
+   "variants": [
+    {
+     "prompt": "Using aspect-ratio on a video embed reserves its space and limits layout shifts.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. The browser knows the height before the video loads."
+    },
+    {
+     "prompt": "Images without width and height never cause layout shifts.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Without reserved space, the page jumps when the image loads."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4599,7 +5165,37 @@
    "code": {
     "lang": "js",
     "src": "window.dataLayer = window.dataLayer || [];\ndataLayer.push({\n  event: \"purchase\",\n  value: 89.9,\n  currency: \"EUR\"\n});"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code send to the dataLayer?",
+     "choices": [
+      "An add_to_cart event with the item id",
+      "A purchase confirmation email",
+      "A cookie with the cart",
+      "A message on screen"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "window.dataLayer = window.dataLayer || [];\ndataLayer.push({\n  event: \"add_to_cart\",\n  item_id: \"SKU-42\"\n});"
+     }
+    },
+    {
+     "prompt": "Why write window.dataLayer = window.dataLayer || [] first?",
+     "choices": [
+      "To keep an existing dataLayer instead of erasing it",
+      "To delete the old events in the list",
+      "To load the Google Tag Manager script",
+      "To send the data to GA4 directly"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "window.dataLayer = window.dataLayer || [];"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4613,7 +5209,29 @@
     "A Meta pixel placed on each of the \"Try it\" buttons"
    ],
    "answer": 0,
-   "explain": "Tag (what) + trigger (when); a variable can grab the button text to pass it as a parameter."
+   "explain": "Tag (what) + trigger (when); a variable can grab the button text to pass it as a parameter.",
+   "variants": [
+    {
+     "prompt": "A Meta pixel event must fire on the thank you page only. In GTM, what do you need?",
+     "choices": [
+      "A page view trigger filtered on that URL",
+      "A new GTM container",
+      "A change to the site code on every page",
+      "A click trigger on every button"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "In GTM, what does a trigger decide?",
+     "choices": [
+      "When a tag fires",
+      "What data a tag sends",
+      "Which container is used",
+      "Who can log in to GTM"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4631,7 +5249,37 @@
    "code": {
     "lang": "html",
     "src": "<script type=\"application/ld+json\">\n{ \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Headset X\",\n  \"offers\": { \"@type\": \"Offer\", \"price\": \"89.90\", \"priceCurrency\": \"EUR\" } }\n</script>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this block describe for Google?",
+     "choices": [
+      "A local business with its address",
+      "A product with its price",
+      "A blog article",
+      "A job offer"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<script type=\"application/ld+json\">\n{ \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"name\": \"Bloom Studio\",\n  \"address\": \"12 rue Verte, Lyon\" }\n</script>"
+     }
+    },
+    {
+     "prompt": "Which @type replaces ___ for a page of frequent questions?",
+     "choices": [
+      "FAQPage",
+      "Product",
+      "Event",
+      "Recipe"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<script type=\"application/ld+json\">\n{ \"@context\": \"https://schema.org\", \"@type\": \"___\" }\n</script>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4645,7 +5293,29 @@
     "The XML sitemap, which lists the site's images"
    ],
    "answer": 0,
-   "explain": "Open Graph drives the social preview; without og:image, the platform picks a random image or the logo."
+   "explain": "Open Graph drives the social preview; without og:image, the platform picks a random image or the logo.",
+   "variants": [
+    {
+     "prompt": "Which tag sets the image used when a page is shared on social networks?",
+     "choices": [
+      "og:image",
+      "og:title",
+      "alt",
+      "twitter:site"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A shared link shows the wrong title on Facebook. What do you check?",
+     "choices": [
+      "The og:title tag of the page",
+      "The alt of the images",
+      "The XML sitemap",
+      "The robots.txt file"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4657,7 +5327,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Showing a banner isn't enough: non-essential tags wait for explicit consent (Consent Mode in GTM)."
+   "explain": "Showing a banner isn't enough: non-essential tags wait for explicit consent (Consent Mode in GTM).",
+   "variants": [
+    {
+     "prompt": "Analytics and ad tags can be set to wait for consent with Consent Mode in GTM.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Tags then stay blocked or run in a limited mode until the visitor agrees."
+    },
+    {
+     "prompt": "Showing a cookie banner is enough: ad pixels may load before the visitor answers.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Under GDPR, ad pixels must wait for consent, not just for the banner to appear."
+    }
+   ]
   },
   {
    "kind": "case",

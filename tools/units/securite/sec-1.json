@@ -89,7 +89,27 @@
     "A tool that blocks attackers",
     "A very strong password"
    ],
-   "explain": "A vulnerability is the open door. An exploit is the method that walks through it; a firewall or a strong password are protections."
+   "explain": "A vulnerability is the open door. An exploit is the method that walks through it; a firewall or a strong password are protections.",
+   "variants": [
+    {
+     "prompt": "A plugin lets anyone upload files to your server without logging in. What is that?",
+     "choices": [
+      "A vulnerability",
+      "A security update",
+      "A firewall rule",
+      "A strong password"
+     ]
+    },
+    {
+     "prompt": "Which of these is a vulnerability?",
+     "choices": [
+      "A login page with no limit on attempts",
+      "A backup tested every month",
+      "An admin page behind two-factor login",
+      "A server updated last week"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -100,7 +120,27 @@
     "Availability",
     "Speed"
    ],
-   "explain": "Integrity means data is only changed by the right people. Nothing leaked and the site is up, but the data can no longer be trusted."
+   "explain": "Integrity means data is only changed by the right people. Nothing leaked and the site is up, but the data can no longer be trusted.",
+   "variants": [
+    {
+     "prompt": "An attacker edits customer orders in your database. Which goal is broken?",
+     "choices": [
+      "Integrity",
+      "Confidentiality",
+      "Availability",
+      "Usability"
+     ]
+    },
+    {
+     "prompt": "What does integrity mean for data?",
+     "choices": [
+      "Changed only by the right people",
+      "Seen only by the right people",
+      "Reachable when needed",
+      "Stored on several servers"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -111,7 +151,27 @@
     "Availability",
     "Speed"
    ],
-   "explain": "Confidentiality means only the right people can see the data. A leak is the textbook breach of it."
+   "explain": "Confidentiality means only the right people can see the data. A leak is the textbook breach of it.",
+   "variants": [
+    {
+     "prompt": "A list of salaries is visible to every employee by mistake. Which goal is broken?",
+     "choices": [
+      "Confidentiality",
+      "Integrity",
+      "Availability",
+      "Usability"
+     ]
+    },
+    {
+     "prompt": "What does confidentiality mean for data?",
+     "choices": [
+      "Seen only by the right people",
+      "Changed only by the right people",
+      "Reachable when needed",
+      "Kept forever"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -122,13 +182,45 @@
     "Integrity",
     "Speed"
    ],
-   "explain": "Availability means the service is reachable when needed. Nothing was stolen or changed, but real users cannot use the site."
+   "explain": "Availability means the service is reachable when needed. Nothing was stolen or changed, but real users cannot use the site.",
+   "variants": [
+    {
+     "prompt": "Ransomware locks your files and the shop cannot take orders. Which goal is mainly broken?",
+     "choices": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "Usability"
+     ]
+    },
+    {
+     "prompt": "What does availability mean for a system?",
+     "choices": [
+      "Usable when people need it",
+      "Seen only by the right people",
+      "Changed only by the right people",
+      "Hosted in Europe"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Checking a form field only with JavaScript in the browser is enough to protect the server.",
    "isTrue": false,
-   "explain": "False: the user can switch off JavaScript or send requests directly. Browser checks are for comfort; the server must check again."
+   "explain": "False: the user can switch off JavaScript or send requests directly. Browser checks are for comfort; the server must check again.",
+   "variants": [
+    {
+     "prompt": "Every important check, like a price or a permission, must be repeated on the server.",
+     "isTrue": true,
+     "explain": "True. Anything in the browser can be changed by the user; only server checks count."
+    },
+    {
+     "prompt": "A disabled button in the page stops users from sending that request.",
+     "isTrue": false,
+     "explain": "False. Users can send any request with DevTools or a script; the server must check."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -139,7 +231,27 @@
     "The password of the founder",
     "Owner rights on the database"
    ],
-   "explain": "Least privilege limits the damage of a mistake, a stolen account or a lost laptop."
+   "explain": "Least privilege limits the damage of a mistake, a stolen account or a lost laptop.",
+   "variants": [
+    {
+     "prompt": "A freelancer needs to upload blog posts only. Which access should they get?",
+     "choices": [
+      "An author account limited to the blog",
+      "Admin access to the whole site",
+      "The password of the founder",
+      "Access to the customer database"
+     ]
+    },
+    {
+     "prompt": "What does least privilege mean?",
+     "choices": [
+      "Each account gets only the rights its job needs",
+      "Every account gets the same admin rights",
+      "Only the CEO has an account",
+      "Passwords are as short as possible"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -150,7 +262,27 @@
     "It makes the site load faster",
     "The law requires two-factor login only"
    ],
-   "explain": "Defense in depth: a password can be phished or reused; the second factor still blocks the login."
+   "explain": "Defense in depth: a password can be phished or reused; the second factor still blocks the login.",
+   "variants": [
+    {
+     "prompt": "Which setup follows defense in depth?",
+     "choices": [
+      "Updated software, two-factor login and backups together",
+      "One very strong password and nothing else",
+      "A firewall instead of updates",
+      "Hiding the admin URL only"
+     ]
+    },
+    {
+     "prompt": "Why stack several independent protections?",
+     "choices": [
+      "If one fails, another still stops the attacker",
+      "Each one makes the site load faster",
+      "One protection is illegal on its own",
+      "It replaces the need for backups"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -161,13 +293,45 @@
     "Publishing a debug page for the team",
     "Keeping the default admin password"
    ],
-   "explain": "Less code and fewer entry points online means fewer places to attack."
+   "explain": "Less code and fewer entry points online means fewer places to attack.",
+   "variants": [
+    {
+     "prompt": "Which change increases the attack surface?",
+     "choices": [
+      "Adding a public file upload form",
+      "Removing an unused plugin",
+      "Closing an unused port",
+      "Deleting an old test page"
+     ]
+    },
+    {
+     "prompt": "What is the attack surface?",
+     "choices": [
+      "Everything an attacker can reach and try",
+      "The number of users of the site",
+      "The size of the database",
+      "The list of past attacks"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Most attacks on small sites come from automated bots scanning for known flaws, not from a hacker targeting you personally.",
    "isTrue": true,
-   "explain": "True: bots test millions of sites for known weaknesses. Being small does not protect you; being up to date does."
+   "explain": "True: bots test millions of sites for known weaknesses. Being small does not protect you; being up to date does.",
+   "variants": [
+    {
+     "prompt": "Automated bots scan the internet for sites running outdated software with known flaws.",
+     "isTrue": true,
+     "explain": "True. That is why small sites get attacked too: bots do not care who you are."
+    },
+    {
+     "prompt": "A small, little-known site is too small to be attacked.",
+     "isTrue": false,
+     "explain": "False. Bots scan every site for known flaws, whatever its size."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -178,7 +342,27 @@
     "Ignore it while the site still works",
     "Delete your backups to save space"
    ],
-   "explain": "Once a fix is public, attackers know where to look. Patch fast, with a backup and a quick check."
+   "explain": "Once a fix is public, attackers know where to look. Patch fast, with a backup and a quick check.",
+   "variants": [
+    {
+     "prompt": "Why install a security patch quickly once it is public?",
+     "choices": [
+      "Attackers study the fix and scan for unpatched sites",
+      "Patches expire after one week if not used",
+      "Old versions stop loading for visitors",
+      "Google requires it for its ranking signals"
+     ]
+    },
+    {
+     "prompt": "What should you do before installing a security update on a busy shop?",
+     "choices": [
+      "A quick test on a copy, then install",
+      "Wait six months for reviews",
+      "Delete the backups first",
+      "Turn off HTTPS during the update"
+     ]
+    }
+   ]
   }
  ]
 }

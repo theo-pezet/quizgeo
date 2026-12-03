@@ -99,13 +99,45 @@
     "The source code of the site",
     "The honesty of the company behind the site"
    ],
-   "explain": "HTTPS encrypts and protects the connection. It says nothing about bugs in the site or the intentions of its owner."
+   "explain": "HTTPS encrypts and protects the connection. It says nothing about bugs in the site or the intentions of its owner.",
+   "variants": [
+    {
+     "prompt": "Which threat does HTTPS stop?",
+     "choices": [
+      "Someone on the network reading or changing traffic",
+      "A bug hidden in the code of the site",
+      "A weak password on the admin account",
+      "A scam run by the owner of the site"
+     ]
+    },
+    {
+     "prompt": "What does the S in HTTPS add?",
+     "choices": [
+      "An encrypted TLS connection",
+      "A faster web server",
+      "A filter for spam emails",
+      "A login page for users"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "The padlock in the address bar proves that the site is not a scam.",
    "isTrue": false,
-   "explain": "False: it only proves the connection is encrypted with the owner of that domain. Phishing sites get certificates too."
+   "explain": "False: it only proves the connection is encrypted with the owner of that domain. Phishing sites get certificates too.",
+   "variants": [
+    {
+     "prompt": "A phishing site can also show the padlock, since free certificates are easy to get.",
+     "isTrue": true,
+     "explain": "True. The padlock means the connection is encrypted, not that the site is honest."
+    },
+    {
+     "prompt": "A site with HTTPS is guaranteed to be run by the company it claims to be.",
+     "isTrue": false,
+     "explain": "False. HTTPS proves control of the domain, not the honesty of its owner."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -116,7 +148,27 @@
     "Only a slightly slower page",
     "Only a lower Google ranking"
    ],
-   "explain": "Without HTTPS, the password travels in clear text. Anyone on the network path can capture it."
+   "explain": "Without HTTPS, the password travels in clear text. Anyone on the network path can capture it.",
+   "variants": [
+    {
+     "prompt": "A contact form sends data over plain HTTP. Who could read it?",
+     "choices": [
+      "Anyone on the network path, like a public Wi-Fi",
+      "Only the owner of the site",
+      "Nobody: forms are always encrypted",
+      "Only Google"
+     ]
+    },
+    {
+     "prompt": "Why should even simple pages use HTTPS?",
+     "choices": [
+      "Traffic could be read or changed on the way",
+      "HTTP pages cannot show images",
+      "HTTPS pages need no server",
+      "HTTP is forbidden by law"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -127,7 +179,27 @@
     "The cookie is never sent from other sites",
     "The cookie expires when the tab closes"
    ],
-   "explain": "HttpOnly limits the damage of XSS: an injected script cannot steal the session ID. Sending only over HTTPS is the Secure flag."
+   "explain": "HttpOnly limits the damage of XSS: an injected script cannot steal the session ID. Sending only over HTTPS is the Secure flag.",
+   "variants": [
+    {
+     "prompt": "Which cookie flag protects a session cookie from being read by an injected script?",
+     "choices": [
+      "HttpOnly",
+      "Secure",
+      "SameSite",
+      "Max-Age"
+     ]
+    },
+    {
+     "prompt": "A session cookie lacks HttpOnly and the site has an XSS flaw. What can happen?",
+     "choices": [
+      "The script reads and sends the cookie to the attacker",
+      "Nothing, cookies are always hidden",
+      "The cookie expires at once",
+      "The browser blocks all scripts"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -138,7 +210,27 @@
     "The cookie cannot be read by scripts",
     "The cookie is kept for one year"
    ],
-   "explain": "Secure stops the browser from sending the cookie over plain HTTP, where it could be captured."
+   "explain": "Secure stops the browser from sending the cookie over plain HTTP, where it could be captured.",
+   "variants": [
+    {
+     "prompt": "Which cookie flag stops a cookie from travelling over plain HTTP?",
+     "choices": [
+      "Secure",
+      "HttpOnly",
+      "SameSite",
+      "Path"
+     ]
+    },
+    {
+     "prompt": "Over which connection can a cookie without the Secure flag travel?",
+     "choices": [
+      "Plain HTTP, where it can be read",
+      "Bluetooth links only",
+      "Email attachments only",
+      "HTTPS connections only"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -149,7 +241,27 @@
     "A flood of requests (DDoS)",
     "Weak passwords"
    ],
-   "explain": "With Lax, the cookie is not sent on most requests triggered by other sites, so they cannot act as the logged-in user."
+   "explain": "With Lax, the cookie is not sent on most requests triggered by other sites, so they cannot act as the logged-in user.",
+   "variants": [
+    {
+     "prompt": "Which attack is the SameSite cookie option mainly about?",
+     "choices": [
+      "CSRF: requests forged by another site",
+      "SQL injection in forms",
+      "A flood of fake requests",
+      "Weak passwords on accounts"
+     ]
+    },
+    {
+     "prompt": "With SameSite=Strict, when is the cookie sent?",
+     "choices": [
+      "Only for requests started from the same site",
+      "For every request, from any site",
+      "Only over plain HTTP",
+      "Never"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -177,13 +289,45 @@
     "The HTTPS certificate of the site",
     "A tab that stays open in the browser"
    ],
-   "explain": "The cookie only holds a long random ID; the real data (who you are, your rights) stays on the server."
+   "explain": "The cookie only holds a long random ID; the real data (who you are, your rights) stays on the server.",
+   "variants": [
+    {
+     "prompt": "What does the session cookie usually hold?",
+     "choices": [
+      "A long random ID pointing to a server record",
+      "The password of the user",
+      "The full name and address of the user",
+      "The credit card number"
+     ]
+    },
+    {
+     "prompt": "Why must a session ID be long and random?",
+     "choices": [
+      "So nobody can guess it and take over the session",
+      "So the page loads a little faster",
+      "So it fits nicely inside a URL",
+      "So users can remember it easily"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Free TLS certificates exist, so there is no good reason to run a public site without HTTPS.",
    "isTrue": true,
-   "explain": "True: Let's Encrypt and most hosts provide them for free and renew them automatically."
+   "explain": "True: Let's Encrypt and most hosts provide them for free and renew them automatically.",
+   "variants": [
+    {
+     "prompt": "Services like Let's Encrypt issue free certificates that renew automatically.",
+     "isTrue": true,
+     "explain": "True. Most hosts set it up for you, so cost is no reason to skip HTTPS."
+    },
+    {
+     "prompt": "HTTPS is only needed on pages with a payment form.",
+     "isTrue": false,
+     "explain": "False. Logins, cookies and even simple pages need protection; use HTTPS everywhere."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -194,7 +338,27 @@
     "Accept requests from every other site",
     "Keep this page in cache forever"
    ],
-   "explain": "HSTS closes the gap of the first http request, which an attacker on the network could otherwise intercept."
+   "explain": "HSTS closes the gap of the first http request, which an attacker on the network could otherwise intercept.",
+   "variants": [
+    {
+     "prompt": "Which header makes the browser refuse plain HTTP for a site, even from an old link?",
+     "choices": [
+      "Strict-Transport-Security",
+      "Content-Security-Policy",
+      "Cache-Control",
+      "X-Content-Type-Options"
+     ]
+    },
+    {
+     "prompt": "What risk does HSTS reduce?",
+     "choices": [
+      "A first request over HTTP being intercepted",
+      "Weak passwords chosen by users",
+      "SQL injection in forms",
+      "Slow image loading"
+     ]
+    }
+   ]
   }
  ]
 }

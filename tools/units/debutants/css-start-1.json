@@ -84,13 +84,45 @@
     "Writing the content is the job of HTML.",
     "Reacting to clicks is the job of JavaScript.",
     "Data lives on the server side, in a database, not in CSS."
+   ],
+   "variants": [
+    {
+     "prompt": "A button must turn green with rounded corners. Which language do you write?",
+     "choices": [
+      "CSS",
+      "HTML",
+      "SQL",
+      "Python"
+     ]
+    },
+    {
+     "prompt": "Which job belongs to CSS rather than HTML?",
+     "choices": [
+      "Setting the space between two paragraphs",
+      "Writing the text of a heading",
+      "Adding a link to a page",
+      "Listing items in a list"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "CSS can turn a heading blue without changing a single word of the HTML.",
    "isTrue": true,
-   "explain": "CSS only describes how things look. The words stay in the HTML; the colors, sizes and spacing come from the CSS."
+   "explain": "CSS only describes how things look. The words stay in the HTML; the colors, sizes and spacing come from the CSS.",
+   "variants": [
+    {
+     "prompt": "The same HTML page can look completely different with another stylesheet.",
+     "isTrue": true,
+     "explain": "True. HTML gives the content and structure; CSS decides the look."
+    },
+    {
+     "prompt": "To change the colour of a heading, you must rewrite its text in the HTML.",
+     "isTrue": false,
+     "explain": "False. CSS changes the look without touching the words."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,7 +142,35 @@
    "code": {
     "lang": "css",
     "src": "p {\n  color: red;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "In this rule, which part is the selector?",
+     "choices": [
+      "h2",
+      "font-size",
+      "24px",
+      "{ }"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "h2 {\n  font-size: 24px;\n}"
+     }
+    },
+    {
+     "prompt": "In this rule, which part is the value?",
+     "choices": [
+      "bold",
+      "font-weight",
+      "strong",
+      "{ }"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "strong {\n  font-weight: bold;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +190,35 @@
    "code": {
     "lang": "css",
     "src": "h1 {\n  color: blue;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "In this rule, what is 18px?",
+     "choices": [
+      "The value: what you set it to",
+      "The property: what you change",
+      "The selector: what you target",
+      "A comment"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p {\n  font-size: 18px;\n}"
+     }
+    },
+    {
+     "prompt": "In this rule, what is background-color?",
+     "choices": [
+      "The property: what you change",
+      "The value: what you set it to",
+      "The selector: what you target",
+      "A comment"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "body {\n  background-color: white;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -146,6 +234,30 @@
     "The semicolon closes the declaration, at the very end.",
     "CSS never uses = between a property and its value.",
     "Commas separate items of a list, such as several selectors."
+   ],
+   "variants": [
+    {
+     "prompt": "What goes in place of ___?",
+     "choices": [
+      ":",
+      ";",
+      "=",
+      ","
+     ],
+     "code": {
+      "lang": "css",
+      "src": "h1 {\n  color___ red;\n}"
+     }
+    },
+    {
+     "prompt": "Which line is written correctly?",
+     "choices": [
+      "color: red;",
+      "color = red;",
+      "color red;",
+      "color, red;"
+     ]
+    }
    ]
   },
   {
@@ -162,6 +274,30 @@
     "The colon sits between the property and its value.",
     "A period starts a class selector, like .price.",
     "The brace closes the whole rule, not each declaration."
+   ],
+   "variants": [
+    {
+     "prompt": "What goes in place of ___ to end the declaration?",
+     "choices": [
+      ";",
+      ":",
+      ".",
+      ","
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p {\n  color: blue___\n  font-size: 16px;\n}"
+     }
+    },
+    {
+     "prompt": "Which character ends a CSS rule?",
+     "choices": [
+      "} (closing brace)",
+      "; (semicolon)",
+      ": (colon)",
+      ") (parenthesis)"
+     ]
+    }
    ]
   },
   {
@@ -201,7 +337,35 @@
    "code": {
     "lang": "css",
     "src": "h2 {\n  color: green;\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this rule do?",
+     "choices": [
+      "It makes the text of every paragraph 20px tall",
+      "It makes only the first paragraph bigger",
+      "It adds 20px of space around paragraphs",
+      "It changes the paragraph colour"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "p {\n  font-size: 20px;\n}"
+     }
+    },
+    {
+     "prompt": "What does this rule do?",
+     "choices": [
+      "It gives every h1 a yellow background",
+      "It colors the text of every h1 yellow",
+      "It colors the whole page yellow",
+      "It colors only the first h1"
+     ],
+     "code": {
+      "lang": "css",
+      "src": "h1 {\n  background-color: yellow;\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -229,13 +393,45 @@
     "The text is content: styles are not written inside it.",
     "The title is only the text shown in the browser tab.",
     "Image files hold pixels, not CSS rules."
+   ],
+   "variants": [
+    {
+     "prompt": "Why keep CSS in a separate file?",
+     "choices": [
+      "One file styles every page and is easy to update",
+      "Browsers cannot read CSS inside HTML",
+      "It makes the HTML files bigger",
+      "It hides the CSS from visitors"
+     ]
+    },
+    {
+     "prompt": "What extension does a stylesheet file usually have?",
+     "choices": [
+      ".css",
+      ".html",
+      ".js",
+      ".style"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "Inside one pair of braces, you can write several declarations, one after another.",
    "isTrue": true,
-   "explain": "p { color: gray; font-size: 18px; } sets both the color and the size of every paragraph."
+   "explain": "p { color: gray; font-size: 18px; } sets both the color and the size of every paragraph.",
+   "variants": [
+    {
+     "prompt": "A single rule can set the colour, the size and the weight of the same element.",
+     "isTrue": true,
+     "explain": "True. Put several declarations, each ending with a semicolon, inside the same braces."
+    },
+    {
+     "prompt": "Each CSS rule can hold only one declaration.",
+     "isTrue": false,
+     "explain": "False. One pair of braces can hold as many declarations as you need."
+    }
+   ]
   },
   {
    "kind": "compose",

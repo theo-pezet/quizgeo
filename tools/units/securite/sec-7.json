@@ -99,7 +99,27 @@
     "Making the repository private is enough",
     "Renaming the file is enough"
    ],
-   "explain": "Bots scan public repositories within minutes, and the old commit still holds the key. A leaked key is burned: rotate it."
+   "explain": "Bots scan public repositories within minutes, and the old commit still holds the key. A leaked key is burned: rotate it.",
+   "variants": [
+    {
+     "prompt": "A secret was committed by mistake. What is the first step?",
+     "choices": [
+      "Revoke it and issue a new one",
+      "Delete the file in a new commit",
+      "Rename the variable",
+      "Make the repository private"
+     ]
+    },
+    {
+     "prompt": "Why does deleting a leaked key in a new commit not help?",
+     "choices": [
+      "It stays in the git history",
+      "Git encrypts deleted lines",
+      "GitHub removes it for you",
+      "Keys expire at each commit"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,13 +130,45 @@
     "Inside the minified JavaScript",
     "In the localStorage of the browser"
    ],
-   "explain": "Everything shipped to the browser can be read by the user. Secrets stay on a server, which calls the API for the app."
+   "explain": "Everything shipped to the browser can be read by the user. Secrets stay on a server, which calls the API for the app.",
+   "variants": [
+    {
+     "prompt": "Why can a secret in frontend code never stay secret?",
+     "choices": [
+      "Anyone can read the code sent to the browser",
+      "Browsers delete secrets",
+      "Minifying makes it public",
+      "Secrets are too long for JavaScript"
+     ]
+    },
+    {
+     "prompt": "A frontend needs to call a paid API with a secret key. What is the safe design?",
+     "choices": [
+      "Call your own server, which holds the key",
+      "Put the key in the minified bundle",
+      "Store the key in localStorage",
+      "Ask users to type the key"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "The .env file should be listed in .gitignore.",
    "isTrue": true,
-   "explain": "True: it holds secrets and machine settings. Commit an .env.example with empty values instead, to document the variables."
+   "explain": "True: it holds secrets and machine settings. Commit an .env.example with empty values instead, to document the variables.",
+   "variants": [
+    {
+     "prompt": "A .env file holding secrets must never be pushed to git.",
+     "isTrue": true,
+     "explain": "True. List it in .gitignore and share a .env.example with empty values instead."
+    },
+    {
+     "prompt": "A .env.example file with real passwords is fine to commit as documentation.",
+     "isTrue": false,
+     "explain": "False. The example must hold placeholder values only, never real secrets."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -127,7 +179,27 @@
     "A flood of requests on the server",
     "A query injected into the database"
    ],
-   "explain": "You can write perfect code and still ship malware through a hijacked package, build action or image."
+   "explain": "You can write perfect code and still ship malware through a hijacked package, build action or image.",
+   "variants": [
+    {
+     "prompt": "Malicious code is added to a popular package that thousands of apps install. What is this?",
+     "choices": [
+      "A supply chain attack",
+      "A phishing attack",
+      "A DDoS attack",
+      "An IDOR"
+     ]
+    },
+    {
+     "prompt": "Which practice limits supply chain risk?",
+     "choices": [
+      "Few, well-maintained dependencies, with a lockfile",
+      "Installing every package you find",
+      "Never updating anything",
+      "Copying code from random gists"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -138,7 +210,27 @@
     "Only a slower install",
     "Only a duplicate of the real package"
    ],
-   "explain": "Attackers register names one typo away from popular packages. Always check the exact name, its author and its downloads."
+   "explain": "Attackers register names one typo away from popular packages. Always check the exact name, its author and its downloads.",
+   "variants": [
+    {
+     "prompt": "You meant to install lodash but typed lodahs, and a package was installed. What should you do?",
+     "choices": [
+      "Remove it and check what it ran",
+      "Keep it: npm fixed the name",
+      "Install it twice to be sure",
+      "Ignore it, typos are harmless"
+     ]
+    },
+    {
+     "prompt": "Why do attackers publish packages with names close to popular ones?",
+     "choices": [
+      "To catch developers who mistype",
+      "To help beginners",
+      "To speed up installs",
+      "To test npm servers"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -149,7 +241,27 @@
     "Encrypting the dependencies",
     "Making the build use less memory"
    ],
-   "explain": "Without it, a new install may pull a new, possibly compromised, version. With it, changes come only through reviewed updates."
+   "explain": "Without it, a new install may pull a new, possibly compromised, version. With it, changes come only through reviewed updates.",
+   "variants": [
+    {
+     "prompt": "Which file pins the exact versions of npm dependencies?",
+     "choices": [
+      "package-lock.json",
+      "README.md",
+      ".gitignore",
+      "tsconfig.json"
+     ]
+    },
+    {
+     "prompt": "Why commit the lockfile?",
+     "choices": [
+      "So every install gets the same reviewed code",
+      "So the repository looks bigger",
+      "So npm can always run offline",
+      "So the tests can be skipped"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -160,7 +272,27 @@
     "Remove the library without checking",
     "Turn the alerts off"
    ],
-   "explain": "Security fixes are the updates attackers watch most. Tests plus a quick look make merging them low-risk."
+   "explain": "Security fixes are the updates attackers watch most. Tests plus a quick look make merging them low-risk.",
+   "variants": [
+    {
+     "prompt": "What does Dependabot do?",
+     "choices": [
+      "Opens pull requests to update vulnerable dependencies",
+      "Removes unused code from the project automatically",
+      "Writes the missing tests for you",
+      "Hosts your app on its own servers"
+     ]
+    },
+    {
+     "prompt": "A security update breaks one test. Best move?",
+     "choices": [
+      "Fix the test or code, then merge the update",
+      "Close the update and forget it",
+      "Turn off all security alerts",
+      "Delete the failing test"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -180,7 +312,19 @@
    "kind": "vf",
    "prompt": "An AI coding assistant can suggest a package that does not exist, and attackers register such names to trap developers.",
    "isTrue": true,
-   "explain": "True: this is called slopsquatting. Check that a suggested package is real, maintained and widely used before installing it."
+   "explain": "True: this is called slopsquatting. Check that a suggested package is real, maintained and widely used before installing it.",
+   "variants": [
+    {
+     "prompt": "Before installing a package an AI assistant suggests, check that it exists and is well maintained.",
+     "isTrue": true,
+     "explain": "True. Assistants can invent names, and attackers register them; this is called slopsquatting."
+    },
+    {
+     "prompt": "Any package name suggested by an AI assistant is guaranteed to be safe.",
+     "isTrue": false,
+     "explain": "False. Assistants can invent names that attackers then register with malware."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -191,7 +335,27 @@
     "Sharing the key with the whole team",
     "Making the key longer"
    ],
-   "explain": "Rotation limits how long a leaked key stays useful. Do it right after any doubt, and on a schedule for important keys."
+   "explain": "Rotation limits how long a leaked key stays useful. Do it right after any doubt, and on a schedule for important keys.",
+   "variants": [
+    {
+     "prompt": "When should you rotate a key right away?",
+     "choices": [
+      "After any possible leak",
+      "Only once a year, whatever happens",
+      "Never, rotation breaks apps",
+      "Only when the key is long"
+     ]
+    },
+    {
+     "prompt": "After rotating a key, what happens to the old one?",
+     "choices": [
+      "It is revoked and no longer works",
+      "It keeps working as a backup",
+      "It becomes public",
+      "It is given to the team"
+     ]
+    }
+   ]
   }
  ]
 }

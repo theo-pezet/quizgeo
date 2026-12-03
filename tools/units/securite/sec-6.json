@@ -79,7 +79,27 @@
     "The password vs the username",
     "The server vs the browser"
    ],
-   "explain": "Most access control bugs come from checking the first and forgetting the second."
+   "explain": "Most access control bugs come from checking the first and forgetting the second.",
+   "variants": [
+    {
+     "prompt": "Which step is logging in with a password?",
+     "choices": [
+      "Authentication",
+      "Authorization",
+      "Encryption",
+      "Hashing"
+     ]
+    },
+    {
+     "prompt": "Which step is checking that a user may delete this project?",
+     "choices": [
+      "Authorization",
+      "Authentication",
+      "Hashing",
+      "Encryption"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +110,27 @@
     "SQL injection in the address bar",
     "CSRF from another website"
    ],
-   "explain": "The server finds the invoice by ID but never checks that it belongs to the logged-in user."
+   "explain": "The server finds the invoice by ID but never checks that it belongs to the logged-in user.",
+   "variants": [
+    {
+     "prompt": "In an API, changing user_id=7 to user_id=8 returns the profile of another user. What is this?",
+     "choices": [
+      "IDOR, a case of broken access control",
+      "XSS, through the user id",
+      "SQL injection in the URL",
+      "CSRF from another site"
+     ]
+    },
+    {
+     "prompt": "What makes an IDOR possible?",
+     "choices": [
+      "The server does not check who owns the object",
+      "The IDs in the URL are numbers",
+      "The site is served over HTTPS",
+      "The page has no style sheet at all"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,13 +141,45 @@
     "Use invoice numbers that look random",
     "Block the right click in the browser"
    ],
-   "explain": "Random IDs only make guessing harder. The real fix is an ownership check on the server, every time."
+   "explain": "Random IDs only make guessing harder. The real fix is an ownership check on the server, every time.",
+   "variants": [
+    {
+     "prompt": "Why are random-looking IDs not a real fix for IDOR?",
+     "choices": [
+      "IDs can still leak; ownership must be checked",
+      "Random IDs slow the database down",
+      "Random IDs are illegal in Europe",
+      "Browsers reject random-looking IDs"
+     ]
+    },
+    {
+     "prompt": "Where must the ownership check happen?",
+     "choices": [
+      "On the server, for every request",
+      "In the page, by hiding links",
+      "In the URL, by encoding it",
+      "In the user email"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Hiding the admin button in the interface is enough to protect the admin actions.",
    "isTrue": false,
-   "explain": "False: anyone can send the request directly. Each admin route must check, on the server, that the user is an admin."
+   "explain": "False: anyone can send the request directly. Each admin route must check, on the server, that the user is an admin.",
+   "variants": [
+    {
+     "prompt": "Every admin endpoint must check the role of the user on the server.",
+     "isTrue": true,
+     "explain": "True. Anyone can call an endpoint directly; hiding the button does not stop them."
+    },
+    {
+     "prompt": "If the admin URL is secret, no access check is needed.",
+     "isTrue": false,
+     "explain": "False. URLs leak through history, logs and guessing; check permissions on the server."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -118,7 +190,27 @@
     "A query that reads your whole database",
     "A bot that guesses passwords one by one"
    ],
-   "explain": "The browser adds your site's cookies automatically, so the forged request looks like it came from the logged-in user."
+   "explain": "The browser adds your site's cookies automatically, so the forged request looks like it came from the logged-in user.",
+   "variants": [
+    {
+     "prompt": "A logged-in user visits a malicious page that silently submits a transfer form to their bank. What is this?",
+     "choices": [
+      "CSRF",
+      "XSS",
+      "SQL injection",
+      "IDOR"
+     ]
+    },
+    {
+     "prompt": "Why does CSRF work without stealing the cookie?",
+     "choices": [
+      "The browser attaches the cookie to the forged request",
+      "The attacker guesses the password",
+      "The server sends the cookie to the attacker",
+      "The attacker reads the database"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -129,7 +221,27 @@
     "Longer passwords",
     "A bigger server"
    ],
-   "explain": "The token proves the request came from your own page; SameSite stops the browser from sending the cookie on most cross-site requests."
+   "explain": "The token proves the request came from your own page; SameSite stops the browser from sending the cookie on most cross-site requests.",
+   "variants": [
+    {
+     "prompt": "How does an anti-CSRF token stop forged requests?",
+     "choices": [
+      "Other sites cannot know its random value",
+      "It encrypts the whole page",
+      "It blocks every POST request",
+      "It logs the user out"
+     ]
+    },
+    {
+     "prompt": "Which change reduces CSRF risk on a modern site?",
+     "choices": [
+      "Session cookies with SameSite=Lax or Strict",
+      "A wildcard CORS policy for all",
+      "Longer usernames for every user",
+      "Disabling HTTPS on the forms"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -140,13 +252,45 @@
     "Whether the connection is encrypted",
     "Which bots may crawl your pages"
    ],
-   "explain": "CORS is about the browser reading responses across origins. It is not authentication and does not stop requests made by servers or scripts outside a browser."
+   "explain": "CORS is about the browser reading responses across origins. It is not authentication and does not stop requests made by servers or scripts outside a browser.",
+   "variants": [
+    {
+     "prompt": "Which header does a server send to allow a given origin to read its responses?",
+     "choices": [
+      "Access-Control-Allow-Origin",
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "Set-Cookie"
+     ]
+    },
+    {
+     "prompt": "Does CORS stop a script or server from calling your API directly?",
+     "choices": [
+      "No: CORS is enforced by browsers only",
+      "Yes: it blocks every caller",
+      "Yes, if the API uses HTTPS",
+      "Only for GET requests"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "For a private API, reflecting any Origin back in Access-Control-Allow-Origin while allowing credentials is a safe default.",
    "isTrue": false,
-   "explain": "False: it lets any website read your users' data with their cookies. List the exact origins you trust."
+   "explain": "False: it lets any website read your users' data with their cookies. List the exact origins you trust.",
+   "variants": [
+    {
+     "prompt": "For an API used with cookies, allowing only a short list of trusted origins is the safe approach.",
+     "isTrue": true,
+     "explain": "True. Reflecting any origin with credentials lets any site read private data as the user."
+    },
+    {
+     "prompt": "Access-Control-Allow-Origin: * with credentials is the right setting for a private API.",
+     "isTrue": false,
+     "explain": "False. Browsers forbid it with credentials, and reflecting any origin instead would expose user data."
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -171,7 +315,27 @@
     "It is not in the list",
     "Fifth"
    ],
-   "explain": "It was already first in 2021 and stays first in 2025: it is the most common serious flaw found in web apps."
+   "explain": "It was already first in 2021 and stays first in 2025: it is the most common serious flaw found in web apps.",
+   "variants": [
+    {
+     "prompt": "Which category tops the OWASP Top 10 2025?",
+     "choices": [
+      "Broken access control",
+      "Injection",
+      "Cryptographic failures",
+      "Security misconfiguration"
+     ]
+    },
+    {
+     "prompt": "IDOR belongs to which OWASP category?",
+     "choices": [
+      "Broken access control",
+      "Injection",
+      "Cryptographic failures",
+      "Software supply chain failures"
+     ]
+    }
+   ]
   }
  ]
 }

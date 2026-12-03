@@ -193,13 +193,45 @@
     "That the site loads in under one second",
     "That the code has comments"
    ],
-   "explain": "Create two accounts and try to reach the data of one from the other: it catches the most common serious flaw."
+   "explain": "Create two accounts and try to reach the data of one from the other: it catches the most common serious flaw.",
+   "variants": [
+    {
+     "prompt": "Before launch, which test matters most for a multi-user app?",
+     "choices": [
+      "Users cannot access each other's data",
+      "The colours match the brand",
+      "Each page has a footer",
+      "The favicon is sharp"
+     ]
+    },
+    {
+     "prompt": "How do you test access control before launch?",
+     "choices": [
+      "Log in as user A and try to open user B items",
+      "Check the page speed score of each page",
+      "Read the main CSS file line by line",
+      "Count the lines of code in the project"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A backup that has never been restored as a test may not work when you need it.",
    "isTrue": true,
-   "explain": "True: backups fail silently (missing tables, wrong permissions, expired storage). Restore one regularly to prove it works."
+   "explain": "True: backups fail silently (missing tables, wrong permissions, expired storage). Restore one regularly to prove it works.",
+   "variants": [
+    {
+     "prompt": "A backup stored on the same server as the site can be lost in the same attack.",
+     "isTrue": true,
+     "explain": "True. Keep copies elsewhere, ideally offline or immutable, and test restoring them."
+    },
+    {
+     "prompt": "Once backups are configured, there is no need to ever test them.",
+     "isTrue": false,
+     "explain": "False. Only a test restore proves a backup works."
+    }
+   ]
   }
  ]
 }

@@ -99,13 +99,45 @@
     "In clear text, in a protected table",
     "Encoded in base64"
    ],
-   "explain": "A slow, salted hash cannot be reversed. Encryption can be undone with the key, and base64 is just an encoding anyone can decode."
+   "explain": "A slow, salted hash cannot be reversed. Encryption can be undone with the key, and base64 is just an encoding anyone can decode.",
+   "variants": [
+    {
+     "prompt": "Which of these is an acceptable way to store passwords?",
+     "choices": [
+      "bcrypt with a unique salt per user",
+      "AES encryption with the key in the code",
+      "MD5 without any salt",
+      "Plain text in a hidden table"
+     ]
+    },
+    {
+     "prompt": "Which algorithm is designed for storing passwords?",
+     "choices": [
+      "Argon2",
+      "MD5",
+      "Base64",
+      "SHA-1"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A password hash can be reversed with the right key, like encryption.",
    "isTrue": false,
-   "explain": "False: hashing is one-way. The only attack is guessing passwords and hashing each guess, which slow hashes make very expensive."
+   "explain": "False: hashing is one-way. The only attack is guessing passwords and hashing each guess, which slow hashes make very expensive.",
+   "variants": [
+    {
+     "prompt": "To check a password at login, the site hashes what was typed and compares the two hashes.",
+     "isTrue": true,
+     "explain": "True. The site never needs the original password back, only to compare fingerprints."
+    },
+    {
+     "prompt": "A site that can email you your old password stores it safely.",
+     "isTrue": false,
+     "explain": "False. If it can send it back, it stores it in clear or reversibly encrypted: a bad sign."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -116,7 +148,27 @@
     "It speeds up the check at each login",
     "It encrypts the connection to the site"
    ],
-   "explain": "Without a salt, one cracked hash reveals every user with the same password, and huge precomputed tables work."
+   "explain": "Without a salt, one cracked hash reveals every user with the same password, and huge precomputed tables work.",
+   "variants": [
+    {
+     "prompt": "Two users choose the same password. With salts, what is true of their hashes?",
+     "choices": [
+      "They are different",
+      "They are identical",
+      "One of them is empty",
+      "They are both reversible"
+     ]
+    },
+    {
+     "prompt": "What attack does a salt defeat?",
+     "choices": [
+      "Precomputed tables of hashes",
+      "Phishing emails to users",
+      "XSS in user comments",
+      "A DDoS on the server"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -127,7 +179,27 @@
     "Its output is far too long to store",
     "Browsers are not able to compute it"
    ],
-   "explain": "SHA-256 is great for files and signatures, but its speed helps attackers. Password hashes are slow on purpose."
+   "explain": "SHA-256 is great for files and signatures, but its speed helps attackers. Password hashes are slow on purpose.",
+   "variants": [
+    {
+     "prompt": "Why are bcrypt and Argon2 deliberately slow?",
+     "choices": [
+      "To make billions of guesses too costly",
+      "To save disk space",
+      "To be reversible later",
+      "To work in every browser"
+     ]
+    },
+    {
+     "prompt": "Which hash is too fast to store passwords safely on its own?",
+     "choices": [
+      "SHA-256",
+      "Argon2",
+      "bcrypt",
+      "scrypt"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -138,7 +210,27 @@
     "XSS",
     "SQL injection"
    ],
-   "explain": "It works because many people reuse passwords. Your site was not breached, but accounts can still be taken over."
+   "explain": "It works because many people reuse passwords. Your site was not breached, but accounts can still be taken over.",
+   "variants": [
+    {
+     "prompt": "A bot tries 10,000 common passwords on a single account. What is this attack?",
+     "choices": [
+      "Brute force",
+      "Credential stuffing",
+      "XSS",
+      "CSRF"
+     ]
+    },
+    {
+     "prompt": "Why does credential stuffing work so often?",
+     "choices": [
+      "Reuse the same password on several sites",
+      "Use very long and random passwords",
+      "Log in with passkeys everywhere",
+      "Change their passwords very often"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -149,7 +241,27 @@
     "Longer usernames for every account",
     "A CAPTCHA on the home page only"
    ],
-   "explain": "Rate limits slow the bots, leaked-password checks remove the easy wins, and a second factor stops the rest."
+   "explain": "Rate limits slow the bots, leaked-password checks remove the easy wins, and a second factor stops the rest.",
+   "variants": [
+    {
+     "prompt": "Which single measure helps most against stolen passwords?",
+     "choices": [
+      "Two-factor login",
+      "A longer username",
+      "A new logo on the login page",
+      "Monthly password changes"
+     ]
+    },
+    {
+     "prompt": "Why check new passwords against lists of leaked ones?",
+     "choices": [
+      "Leaked passwords are tried first by attackers",
+      "Leaked passwords are always shorter",
+      "It speeds up every login a lot",
+      "It replaces the need for hashing"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -171,7 +283,19 @@
    "kind": "vf",
    "prompt": "An error message such as \"no account with this email\" helps attackers find valid accounts.",
    "isTrue": true,
-   "explain": "True: it confirms which emails exist. Use one neutral message for every failed login."
+   "explain": "True: it confirms which emails exist. Use one neutral message for every failed login.",
+   "variants": [
+    {
+     "prompt": "A login error should read the same whether the email exists or the password is wrong.",
+     "isTrue": true,
+     "explain": "True. A single message like Invalid email or password reveals nothing about which accounts exist."
+    },
+    {
+     "prompt": "A message like Wrong password for this account is fine, since it helps users.",
+     "isTrue": false,
+     "explain": "False. It confirms the account exists, which helps attackers target it."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -182,7 +306,27 @@
     "Limiting the number of users of the site",
     "Limiting how fast HTTPS can go"
    ],
-   "explain": "Without a limit, a bot can try thousands of passwords per minute. With one, brute force becomes too slow to work."
+   "explain": "Without a limit, a bot can try thousands of passwords per minute. With one, brute force becomes too slow to work.",
+   "variants": [
+    {
+     "prompt": "After 5 failed logins in a minute, the site slows down further attempts. What is this?",
+     "choices": [
+      "Rate limiting",
+      "Password hashing",
+      "Session expiry",
+      "HTTPS"
+     ]
+    },
+    {
+     "prompt": "Which attack does rate limiting on login mainly slow down?",
+     "choices": [
+      "Guessing passwords many times",
+      "Reading cookies with scripts",
+      "Forging requests from another site",
+      "Injecting SQL in a search"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -193,7 +337,27 @@
     "A security question, like a pet name",
     "A code sent to your email address"
    ],
-   "explain": "A passkey is bound to the real domain, so a fake site cannot use it. Codes can be typed into a fake page and replayed."
+   "explain": "A passkey is bound to the real domain, so a fake site cannot use it. Codes can be typed into a fake page and replayed.",
+   "variants": [
+    {
+     "prompt": "Which second factor is weakest against phishing and SIM swaps?",
+     "choices": [
+      "A code sent by SMS",
+      "A passkey",
+      "A hardware security key",
+      "A passkey on a laptop"
+     ]
+    },
+    {
+     "prompt": "Why can passkeys not be phished?",
+     "choices": [
+      "They only work on the real site they belong to",
+      "They are very long passwords",
+      "They are sent by email",
+      "They change every minute by SMS"
+     ]
+    }
+   ]
   }
  ]
 }

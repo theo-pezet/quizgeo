@@ -94,6 +94,26 @@
     "Colors and spacing are the job of CSS.",
     "Reacting to clicks is the job of JavaScript.",
     "Data is stored on the server, in a database, not in HTML."
+   ],
+   "variants": [
+    {
+     "prompt": "Which language describes what each piece of a page is: a title, a paragraph, a link?",
+     "choices": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL"
+     ]
+    },
+    {
+     "prompt": "A page needs a heading, two paragraphs and a picture. Which language writes that structure?",
+     "choices": [
+      "HTML",
+      "CSS",
+      "Python",
+      "JSON"
+     ]
+    }
    ]
   },
   {
@@ -114,7 +134,35 @@
    "code": {
     "lang": "html",
     "src": "<p>Hello</p>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does the browser show?",
+     "choices": [
+      "The text Welcome, as a big heading",
+      "The text <h1>Welcome</h1>",
+      "Only the letters h1",
+      "Nothing: it is an error"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<h1>Welcome</h1>"
+     }
+    },
+    {
+     "prompt": "What does the browser show?",
+     "choices": [
+      "The word Sale in bold",
+      "The text <strong>Sale</strong>",
+      "The word strong",
+      "Nothing at all"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<strong>Sale</strong>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,13 +178,45 @@
     "<p> opens a paragraph; it does not close it.",
     "The slash goes right after the first angle bracket: </p>.",
     "HTML has no <end> tag."
+   ],
+   "variants": [
+    {
+     "prompt": "Which tag closes a heading of level 2?",
+     "choices": [
+      "</h2>",
+      "<h2>",
+      "<h2/>",
+      "<end h2>"
+     ]
+    },
+    {
+     "prompt": "What marks a closing tag?",
+     "choices": [
+      "A slash right after the <",
+      "A slash before the >",
+      "An exclamation mark",
+      "A dot after the name"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "<h1> shows a bigger title than <h3> by default.",
    "isTrue": true,
-   "explain": "Headings go from h1 (most important, biggest) to h6 (least important, smallest)."
+   "explain": "Headings go from h1 (most important, biggest) to h6 (least important, smallest).",
+   "variants": [
+    {
+     "prompt": "By default, <h6> shows the smallest heading.",
+     "isTrue": true,
+     "explain": "True. Headings go from h1, the biggest and most important, to h6, the smallest."
+    },
+    {
+     "prompt": "<h2> shows a smaller title than <h4> by default.",
+     "isTrue": false,
+     "explain": "False. The smaller the number, the bigger and more important the heading."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -152,6 +232,26 @@
     "h6 is the smallest, least important heading.",
     "<p> is for ordinary text, not a title.",
     "<title> is the name shown in the browser tab, not on the page."
+   ],
+   "variants": [
+    {
+     "prompt": "Which tag fits a section title just under the main title?",
+     "choices": [
+      "<h2>",
+      "<h1>",
+      "<p>",
+      "<title>"
+     ]
+    },
+    {
+     "prompt": "How many <h1> should a page usually have?",
+     "choices": [
+      "One",
+      "None",
+      "One per paragraph",
+      "Six"
+     ]
+    }
    ]
   },
   {
@@ -172,7 +272,35 @@
    "code": {
     "lang": "html",
     "src": "<h1>Shop</h1>\n<p>New shoes.</p>\n<p>Free delivery.</p>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "How many headings does the browser display?",
+     "choices": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<h1>Blog</h1>\n<h2>Latest posts</h2>\n<p>Summer tips.</p>"
+     }
+    },
+    {
+     "prompt": "How many paragraphs does the browser display?",
+     "choices": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "code": {
+      "lang": "html",
+      "src": "<p>Open daily.</p>\n<p>Free parking.</p>\n<p>Call us.</p>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -188,6 +316,26 @@
     "strong was opened last, so it must be closed first.",
     "The second <strong> has no slash: it opens again instead of closing.",
     "p was opened inside strong, so it must close before strong."
+   ],
+   "variants": [
+    {
+     "prompt": "Which line is nested correctly?",
+     "choices": [
+      "<li><a href=\"/\">Home</a></li>",
+      "<li><a href=\"/\">Home</li></a>",
+      "<a><li href=\"/\">Home</a></li>",
+      "<li><a href=\"/\">Home<a></li>"
+     ]
+    },
+    {
+     "prompt": "When nesting, which element must be closed first?",
+     "choices": [
+      "The inner one",
+      "The outer one",
+      "Either one",
+      "Neither: no closing needed"
+     ]
+    }
    ]
   },
   {
@@ -231,13 +379,45 @@
     "A .txt file is shown as raw text, tags included.",
     ".css files hold styles, not pages.",
     ".page is not a web file type."
+   ],
+   "variants": [
+    {
+     "prompt": "Which file name opens as a web page in a browser?",
+     "choices": [
+      "contact.html",
+      "contact.txt",
+      "contact.css",
+      "contact.docx"
+     ]
+    },
+    {
+     "prompt": "What is a .html file made of?",
+     "choices": [
+      "Plain text with tags",
+      "A compressed image",
+      "A binary program",
+      "A spreadsheet"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "In <p>Hi</p>, the whole thing, tags and text, is called an element.",
    "isTrue": true,
-   "explain": "An element is the opening tag, the content and the closing tag together."
+   "explain": "An element is the opening tag, the content and the closing tag together.",
+   "variants": [
+    {
+     "prompt": "In <h1>Title</h1>, the word Title alone is the content, while the whole line is the element.",
+     "isTrue": true,
+     "explain": "True. An element is the opening tag, the content and the closing tag together."
+    },
+    {
+     "prompt": "An HTML element is only the opening tag, such as <p>.",
+     "isTrue": false,
+     "explain": "False. The element is the whole unit: opening tag, content and closing tag."
+    }
+   ]
   },
   {
    "kind": "compose",
