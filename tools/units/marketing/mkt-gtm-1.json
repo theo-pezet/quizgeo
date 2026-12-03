@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "ICP (ideal customer profile)",
    "definition": "The description of the companies that get the most value from your product and are the most profitable to serve: sector, size, region, tech stack, triggers. A persona describes people; the ICP describes accounts.",
-   "example": "ICP: French logistics companies of 50 to 500 employees using Excel for planning and growing fast."
+   "example": "ICP: French logistics companies of 50 to 500 employees using Excel for planning and growing fast.",
+   "alts": [
+    "A description of the companies that gain most from your product and are most profitable to serve, unlike a persona."
+   ]
   },
   {
    "slug": "buying-committee",
    "level": "debutant",
    "term": "Buying committee",
    "definition": "In B2B, several people decide together: user, manager, finance, IT, purchasing, sometimes legal. Content and sales must convince each of them with their own arguments.",
-   "example": "IT checks security, finance checks ROI, the users check ease of use."
+   "example": "IT checks security, finance checks ROI, the users check ease of use.",
+   "alts": [
+    "The group of people who decide a business purchase together, such as users, managers, finance and IT."
+   ]
   },
   {
    "slug": "launch-tiers",
    "level": "debutant",
    "term": "Launch tiers",
    "definition": "Classifying launches by impact: tier 1 for big moves (new product, full campaign), tier 2 for notable features (blog, email, sales training), tier 3 for small updates (changelog).",
-   "example": "A new pricing model is tier 1; a new export format is tier 3."
+   "example": "A new pricing model is tier 1; a new export format is tier 3.",
+   "alts": [
+    "A ranking of launches by impact, from big campaigns for major releases to a short changelog note for small updates."
+   ]
   }
  ],
  "exercises": [
@@ -40,7 +49,27 @@
     "The persona is used only in B2B marketing",
     "The ICP lists your current customers only"
    ],
-   "explain": "In B2B you first choose accounts (ICP), then the people inside them (personas of the buying committee)."
+   "explain": "In B2B you first choose accounts (ICP), then the people inside them (personas of the buying committee).",
+   "variants": [
+    {
+     "prompt": "Mid-size logistics firms in Europe using SAP: is this an ICP or a persona?",
+     "choices": [
+      "An ICP",
+      "A persona",
+      "A segment of one",
+      "A buying committee"
+     ]
+    },
+    {
+     "prompt": "Sophie, 42, head of HR, worried about turnover: is this an ICP or a persona?",
+     "choices": [
+      "A persona",
+      "An ICP",
+      "A tier 1 launch",
+      "A north star metric"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -51,7 +80,27 @@
     "Account-based marketing",
     "Outbound prospecting"
    ],
-   "explain": "PLG lets the product drive acquisition and expansion. It suits tools with a fast time to value."
+   "explain": "PLG lets the product drive acquisition and expansion. It suits tools with a fast time to value.",
+   "variants": [
+    {
+     "prompt": "Which company grows mainly through product-led growth?",
+     "choices": [
+      "A design tool with a free plan that teams adopt and then pay for",
+      "A defence supplier selling through year-long tenders",
+      "A consulting firm winning clients through partners",
+      "A bank selling loans in branches"
+     ]
+    },
+    {
+     "prompt": "In product-led growth, what mainly drives the first purchase?",
+     "choices": [
+      "Using the product itself",
+      "A call from a sales rep",
+      "A printed brochure",
+      "A trade show stand"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -62,7 +111,27 @@
     "Viral growth",
     "Self-serve only"
    ],
-   "explain": "High price, complex buying committee and integration needs call for a sales-led motion, often with ABM."
+   "explain": "High price, complex buying committee and integration needs call for a sales-led motion, often with ABM.",
+   "variants": [
+    {
+     "prompt": "Which situation calls for sales-led growth?",
+     "choices": [
+      "Complex, expensive deals with many decision makers",
+      "A cheap app anyone can try alone",
+      "A free game sold through app stores",
+      "A newsletter with a free plan"
+     ]
+    },
+    {
+     "prompt": "In sales-led growth, who mainly closes the deals?",
+     "choices": [
+      "Account executives",
+      "The product itself",
+      "Users inviting colleagues",
+      "An app store"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -73,7 +142,27 @@
     "Programmatic buying",
     "Affiliate marketing"
    ],
-   "explain": "ABM treats each account as a market of one (or a few). Marketing and sales work the same list together."
+   "explain": "ABM treats each account as a market of one (or a few). Marketing and sales work the same list together.",
+   "variants": [
+    {
+     "prompt": "Marketing and sales build a personalized campaign for each of 20 named companies. What is it?",
+     "choices": [
+      "Account-based marketing",
+      "Product-led growth",
+      "Mass media planning",
+      "Affiliate marketing"
+     ]
+    },
+    {
+     "prompt": "Which situation fits account-based marketing best?",
+     "choices": [
+      "Few target companies, each worth a large deal",
+      "Millions of small buyers with low prices",
+      "A cheap app downloaded by consumers",
+      "A one-day sale on a consumer shop"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -84,13 +173,45 @@
     "Lead scoring",
     "Retargeting"
    ],
-   "explain": "Demand generation creates future buyers. Search ads on solution keywords capture demand that already exists."
+   "explain": "Demand generation creates future buyers. Search ads on solution keywords capture demand that already exists.",
+   "variants": [
+    {
+     "prompt": "Which action is demand capture rather than demand generation?",
+     "choices": [
+      "A search ad on your product category",
+      "A podcast teaching your market",
+      "A free industry report",
+      "A talk at a conference"
+     ]
+    },
+    {
+     "prompt": "What does demand generation aim for?",
+     "choices": [
+      "Making future buyers aware of a problem and of you",
+      "Catching only people searching right now",
+      "Scoring leads in the CRM",
+      "Reducing prices at the end of a quarter"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A prospect hears about you in a private Slack group, then types your name in Google: attribution will credit organic search.",
    "isTrue": true,
-   "explain": "True. That is the dark funnel. Ask how did you hear about us on forms to see what tools cannot track."
+   "explain": "True. That is the dark funnel. Ask how did you hear about us on forms to see what tools cannot track.",
+   "variants": [
+    {
+     "prompt": "Word of mouth in private channels often ends up credited to direct or organic search by attribution tools.",
+     "isTrue": true,
+     "explain": "True. This is the dark funnel: private talks drive demand that software attributes to the last visible step."
+    },
+    {
+     "prompt": "Attribution tools reliably show when a buyer heard of you in a private group chat.",
+     "isTrue": false,
+     "explain": "False. Private conversations are invisible to tracking, so tools credit the last visible step, like a Google search."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +222,27 @@
     "Number of visits to the homepage",
     "Number of people in the marketing team"
    ],
-   "explain": "A north star reflects the value customers get and predicts revenue. Vanity metrics do neither."
+   "explain": "A north star reflects the value customers get and predicts revenue. Vanity metrics do neither.",
+   "variants": [
+    {
+     "prompt": "Which is a good north star metric for a music streaming service?",
+     "choices": [
+      "Time spent listening per week",
+      "Number of office plants",
+      "Number of press releases",
+      "Number of job openings"
+     ]
+    },
+    {
+     "prompt": "What should a north star metric capture?",
+     "choices": [
+      "The value customers get, which leads to revenue",
+      "The size of the marketing team",
+      "The number of slides in the plan",
+      "The price of the cheapest plan"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +253,27 @@
     "Launch many campaigns on every channel",
     "Become the best brand in our whole market"
    ],
-   "explain": "A key result is measurable, with a baseline, a target and a date. The objective can be inspiring; the KR must be checkable."
+   "explain": "A key result is measurable, with a baseline, a target and a date. The objective can be inspiring; the KR must be checkable.",
+   "variants": [
+    {
+     "prompt": "Which objective and key result is measurable?",
+     "choices": [
+      "Raise onboarding completion from 40 to 60 percent by Q3",
+      "Make onboarding much better very soon",
+      "Work hard on onboarding all this year",
+      "Be famous for a really great onboarding"
+     ]
+    },
+    {
+     "prompt": "What makes a key result well written?",
+     "choices": [
+      "A number, a starting point, a target and a date",
+      "An inspiring sentence with no number",
+      "A list of tasks to complete",
+      "The name of the person in charge"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,7 +284,27 @@
     "The long tail",
     "The flywheel"
    ],
-   "explain": "Geoffrey Moore: the early majority wants proof, references and a complete solution for one niche first."
+   "explain": "Geoffrey Moore: the early majority wants proof, references and a complete solution for one niche first.",
+   "variants": [
+    {
+     "prompt": "Geoffrey Moore described a gap between early adopters and the mainstream market. What is it called?",
+     "choices": [
+      "The chasm",
+      "The flywheel",
+      "The long tail",
+      "The dark funnel"
+     ]
+    },
+    {
+     "prompt": "How do companies usually cross the chasm?",
+     "choices": [
+      "By winning one niche of mainstream buyers fully first",
+      "By lowering prices for everyone at once",
+      "By targeting only early adopters again",
+      "By stopping all marketing for a year"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -134,7 +315,27 @@
     "Focus only on the lowest price",
     "Avoid any technical detail"
    ],
-   "explain": "IT wants security, finance wants ROI, users want simplicity. Missing one can kill the deal."
+   "explain": "IT wants security, finance wants ROI, users want simplicity. Missing one can kill the deal.",
+   "variants": [
+    {
+     "prompt": "The finance director in a buying committee asks what the tool costs over time. What content helps?",
+     "choices": [
+      "A total cost and payback calculation",
+      "A video on the product colours",
+      "A tutorial for end users",
+      "A list of security certificates"
+     ]
+    },
+    {
+     "prompt": "In a B2B purchase, which role usually checks security and integration?",
+     "choices": [
+      "IT",
+      "Finance",
+      "End users",
+      "Marketing"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

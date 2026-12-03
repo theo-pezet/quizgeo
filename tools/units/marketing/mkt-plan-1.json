@@ -13,35 +13,50 @@
    "level": "debutant",
    "term": "Media plan",
    "definition": "The document that says where, when, how often and with which budget a campaign runs: channels, formats, targeting, flighting (calendar), expected reach and frequency, and how results will be measured.",
-   "example": "Four weeks: YouTube and connected TV for reach, Meta for frequency, search to capture demand, with weekly budgets."
+   "example": "Four weeks: YouTube and connected TV for reach, Meta for frequency, search to capture demand, with weekly budgets.",
+   "alts": [
+    "The document that sets channels, formats, timing, budget, expected reach and frequency, and measurement for a campaign."
+   ]
   },
   {
    "slug": "grp",
    "level": "debutant",
    "term": "GRP (gross rating points)",
    "definition": "Reach in percent of the target multiplied by average frequency. 60 percent of the target reached 3 times on average gives 180 GRP. It measures pressure, not quality.",
-   "example": "A TV plan of 300 GRP on women aged 25 to 49."
+   "example": "A TV plan of 300 GRP on women aged 25 to 49.",
+   "alts": [
+    "A measure of advertising pressure: percent of the target reached multiplied by the average number of exposures."
+   ]
   },
   {
    "slug": "effective-frequency",
    "level": "debutant",
    "term": "Effective frequency",
    "definition": "The number of exposures needed for a message to be noticed and remembered, often estimated between 3 and 10 depending on creative, category and competition. Beyond a point, extra exposures waste money and annoy.",
-   "example": "Capping display ads at 5 impressions per person per week."
+   "example": "Capping display ads at 5 impressions per person per week.",
+   "alts": [
+    "How many times a person must see a message to notice and remember it, often 3 to 10, before extra views are wasted."
+   ]
   },
   {
    "slug": "flighting",
    "level": "debutant",
    "term": "Flighting and continuity",
    "definition": "Continuous plans run all year at a steady level; flighting runs bursts with pauses; pulsing keeps a low base with peaks. Choice depends on seasonality and budget.",
-   "example": "A toy brand concentrates spend in November and December, with a light presence the rest of the year."
+   "example": "A toy brand concentrates spend in November and December, with a light presence the rest of the year.",
+   "alts": [
+    "The ways to spread ads over time: steady all year, bursts with pauses, or a low base with peaks."
+   ]
   },
   {
    "slug": "mmm-modern",
    "level": "debutant",
    "term": "Modern marketing mix modeling",
    "definition": "Statistical models estimating the contribution of each channel to sales from aggregated data (spend, sales, seasonality, price), without cookies. Open-source tools like Meta Robyn and Google Meridian made it accessible; it is best combined with incrementality tests.",
-   "example": "An MMM shows TV adds sales for weeks after airing, which last-click attribution never credited."
+   "example": "An MMM shows TV adds sales for weeks after airing, which last-click attribution never credited.",
+   "alts": [
+    "Statistical models that estimate the sales impact of each channel from aggregated spend and sales, with no cookies."
+   ]
   }
  ],
  "exercises": [
@@ -54,7 +69,27 @@
     "125",
     "20"
    ],
-   "explain": "GRP = reach percent x average frequency = 50 x 4. It describes pressure, not whether people remembered the ad."
+   "explain": "GRP = reach percent x average frequency = 50 x 4. It describes pressure, not whether people remembered the ad.",
+   "variants": [
+    {
+     "prompt": "A campaign reaches 40 percent of the target 5 times on average. How many GRP?",
+     "choices": [
+      "200",
+      "45",
+      "8",
+      "400"
+     ]
+    },
+    {
+     "prompt": "A plan delivers 300 GRP with an average frequency of 3. What reach does it get on the target?",
+     "choices": [
+      "100 percent",
+      "30 percent",
+      "33 percent",
+      "900 percent"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -65,7 +100,27 @@
     "Clicks and bounce rate only",
     "Number of ads and number of colours"
    ],
-   "explain": "How many people of the target will see the message, and how many times. Then the measure of results."
+   "explain": "How many people of the target will see the message, and how many times. Then the measure of results.",
+   "variants": [
+    {
+     "prompt": "A client asks how many people will see the ad and how often. Which two figures answer?",
+     "choices": [
+      "Reach and frequency",
+      "Clicks and bounce rate",
+      "Likes and shares",
+      "CPC and CTR"
+     ]
+    },
+    {
+     "prompt": "What does reach measure in a media plan?",
+     "choices": [
+      "The share of the target exposed at least once",
+      "The number of times the ad was clicked",
+      "The number of ads in the plan",
+      "The total budget of the plan"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -76,7 +131,27 @@
     "Change nothing while clicks come in",
     "Show the ads only to past buyers"
    ],
-   "explain": "Beyond effective frequency, extra impressions annoy and waste budget. A cap frees money to reach new people."
+   "explain": "Beyond effective frequency, extra impressions annoy and waste budget. A cap frees money to reach new people.",
+   "variants": [
+    {
+     "prompt": "Each viewer saw your YouTube ad 30 times this week and complaints rise. What is the fix?",
+     "choices": [
+      "Set a frequency cap and reach new people",
+      "Double the budget to show it more",
+      "Keep going since views are high",
+      "Switch off all targeting"
+     ]
+    },
+    {
+     "prompt": "What is effective frequency?",
+     "choices": [
+      "The number of exposures needed to notice and remember",
+      "The number of ads a brand runs per year",
+      "The speed at which a page loads",
+      "The number of channels in a plan"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -87,7 +162,27 @@
     "Zero-base budgeting",
     "Dayparting"
    ],
-   "explain": "Spending follows demand. A light base the rest of the year (pulsing) keeps the brand in mind."
+   "explain": "Spending follows demand. A light base the rest of the year (pulsing) keeps the brand in mind.",
+   "variants": [
+    {
+     "prompt": "A brand keeps a low steady level of ads all year with peaks at key moments. Which scheduling?",
+     "choices": [
+      "Pulsing",
+      "Flighting",
+      "Continuity",
+      "Dayparting"
+     ]
+    },
+    {
+     "prompt": "Ads run in bursts with full pauses in between. Which scheduling is it?",
+     "choices": [
+      "Flighting",
+      "Continuity",
+      "Pulsing",
+      "Dayparting"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -98,7 +193,27 @@
     "50",
     "400"
    ],
-   "explain": "MER = total revenue divided by total marketing spend. It ignores attribution quarrels between channels."
+   "explain": "MER = total revenue divided by total marketing spend. It ignores attribution quarrels between channels.",
+   "variants": [
+    {
+     "prompt": "Revenue 2 million euros, marketing spend 400,000 euros. What is the MER?",
+     "choices": [
+      "5",
+      "0.2",
+      "4",
+      "20"
+     ]
+    },
+    {
+     "prompt": "How is MER calculated?",
+     "choices": [
+      "Total revenue divided by total marketing spend",
+      "Ad clicks divided by ad impressions",
+      "Profit divided by number of customers",
+      "Spend divided by number of channels"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -109,7 +224,27 @@
     "30 euros",
     "6,000 euros"
    ],
-   "explain": "30,000 divided by 200. Blended CAC includes all channels, paid and organic, which keeps everyone honest."
+   "explain": "30,000 divided by 200. Blended CAC includes all channels, paid and organic, which keeps everyone honest.",
+   "variants": [
+    {
+     "prompt": "500 new customers cost 40,000 euros of acquisition spend in total. What is the blended CAC?",
+     "choices": [
+      "80 euros",
+      "500 euros",
+      "40 euros",
+      "12.5 euros"
+     ]
+    },
+    {
+     "prompt": "Why use a blended CAC across all channels?",
+     "choices": [
+      "Platforms each claim the same customers",
+      "It is always lower than any channel CAC",
+      "Ad platforms forbid channel figures",
+      "It ignores the cost of brand spend"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -120,13 +255,45 @@
     "Counting conversions after a click",
     "Asking the platform account manager"
    ],
-   "explain": "Retargeting shows ads to people who often buy anyway. Only a test with a group that sees no ads measures the true lift."
+   "explain": "Retargeting shows ads to people who often buy anyway. Only a test with a group that sees no ads measures the true lift.",
+   "variants": [
+    {
+     "prompt": "Half of the audience is kept out of a retargeting campaign. What is this group for?",
+     "choices": [
+      "Measuring the sales the ads truly added",
+      "Saving money with no other purpose",
+      "Testing a new logo design",
+      "Collecting more cookies"
+     ]
+    },
+    {
+     "prompt": "Why is platform ROAS not proof that ads caused the sales?",
+     "choices": [
+      "It counts buyers who would have bought anyway",
+      "It never counts any sales at all",
+      "It is always below one",
+      "It only counts offline sales"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Marketing mix modeling needs individual cookies for each visitor to work.",
    "isTrue": false,
-   "explain": "False. MMM uses aggregated data over time (spend, sales, seasonality). That is why it came back as cookies declined."
+   "explain": "False. MMM uses aggregated data over time (spend, sales, seasonality). That is why it came back as cookies declined.",
+   "variants": [
+    {
+     "prompt": "Marketing mix modeling works from aggregated data like spend and sales, without tracking each user.",
+     "isTrue": true,
+     "explain": "True. MMM estimates each channel contribution from totals over time, so it does not need cookies."
+    },
+    {
+     "prompt": "Marketing mix modeling stops working when cookies disappear.",
+     "isTrue": false,
+     "explain": "False. MMM uses aggregated data such as weekly spend and sales, not individual tracking."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -137,7 +304,27 @@
     "Half of what the CEO asks for",
     "The same amount as the main competitor"
    ],
-   "explain": "It forces you to question habits. It takes time, so many teams apply it to a few lines each year."
+   "explain": "It forces you to question habits. It takes time, so many teams apply it to a few lines each year.",
+   "variants": [
+    {
+     "prompt": "A manager must justify every budget line from scratch each year. Which method?",
+     "choices": [
+      "Zero-base budgeting",
+      "Incremental budgeting",
+      "Percentage of sales",
+      "Competitive parity"
+     ]
+    },
+    {
+     "prompt": "What is the main benefit of zero-base budgeting?",
+     "choices": [
+      "Old spending habits are questioned",
+      "It takes no time to prepare",
+      "It always raises the budget",
+      "It copies the competitors"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
