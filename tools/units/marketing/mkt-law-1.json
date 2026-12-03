@@ -13,56 +13,80 @@
    "level": "debutant",
    "term": "CNIL",
    "definition": "The French data protection authority. It enforces the GDPR and the French rules on cookies and trackers, publishes guidelines and regularly fines companies, big sites included, for cookie and prospecting breaches.",
-   "example": "The CNIL has fined several large websites for making it harder to refuse cookies than to accept them."
+   "example": "The CNIL has fined several large websites for making it harder to refuse cookies than to accept them.",
+   "alts": [
+    "The French regulator for personal data, which enforces the GDPR and cookie rules and can impose fines."
+   ]
   },
   {
    "slug": "legal-bases",
    "level": "debutant",
    "term": "GDPR legal bases",
    "definition": "Every use of personal data needs one of six legal bases: consent, contract, legal obligation, vital interests, public task or legitimate interest. Marketing mostly relies on consent and legitimate interest.",
-   "example": "Sending an order confirmation relies on the contract; a promotional email to a prospect relies on consent."
+   "example": "Sending an order confirmation relies on the contract; a promotional email to a prospect relies on consent.",
+   "alts": [
+    "The six grounds that make a use of personal data lawful; in marketing, mostly consent or legitimate interest."
+   ]
   },
   {
    "slug": "cookie-consent-france",
    "level": "debutant",
    "term": "Cookie consent rules in France",
    "definition": "No advertising or other non-exempt tracker before consent; simply continuing to browse is not consent; refusing must be as easy as accepting (a Refuse all button next to Accept all); the CNIL recommends keeping the choice about 6 months before asking again; trackers live 13 months at most.",
-   "example": "A banner with a big Accept button and Refuse hidden in a second screen is not compliant."
+   "example": "A banner with a big Accept button and Refuse hidden in a second screen is not compliant.",
+   "alts": [
+    "No ad tracker before a clear yes, refusing as easy as accepting, choice kept about 6 months, trackers kept 13 months at most."
+   ]
   },
   {
    "slug": "exempt-trackers",
    "level": "debutant",
    "term": "Exempt trackers",
    "definition": "Trackers strictly needed for the service do not need consent: cart, login session, security, load balancing, storing the consent choice itself, and some audience measurement set up under strict CNIL conditions.",
-   "example": "The cookie that keeps items in a shopping cart can be set before any choice."
+   "example": "The cookie that keeps items in a shopping cart can be set before any choice.",
+   "alts": [
+    "Trackers needed to run the service, like cart, login or security, that can be set without asking."
+   ]
   },
   {
    "slug": "email-b2c",
    "level": "debutant",
    "term": "Email prospecting to consumers",
    "definition": "In France, promotional emails and SMS to private individuals need prior consent (opt-in), with one exception: existing customers can receive offers for similar products if they were told and could object when their address was collected (soft opt-in). Every message needs an easy unsubscribe.",
-   "example": "A pre-ticked box does not count as consent; an unticked box the visitor ticks does."
+   "example": "A pre-ticked box does not count as consent; an unticked box the visitor ticks does.",
+   "alts": [
+    "Promotional emails to private individuals need prior opt-in, except similar offers to existing customers who could object."
+   ]
   },
   {
    "slug": "email-b2b",
    "level": "debutant",
    "term": "Email prospecting to professionals",
    "definition": "Emails to professionals at their work address are allowed without prior consent if the message relates to their job, they were informed when the address was collected and they can object easily.",
-   "example": "Offering accounting software to the finance director of a company at her work address is allowed; selling her holidays is not."
+   "example": "Offering accounting software to the finance director of a company at her work address is allowed; selling her holidays is not.",
+   "alts": [
+    "Prospecting emails to a work address are allowed without opt-in when they relate to the job and the person can object."
+   ]
   },
   {
    "slug": "phone-prospecting-2026",
    "level": "debutant",
    "term": "Phone prospecting since 11 August 2026",
    "definition": "Since 11 August 2026 (law of 30 June 2025), calling a consumer to sell is forbidden without prior consent: a clear positive act that names the caller and the purpose, valid one year at most, with no tacit renewal. Bloctel, the old opt-out list, has closed.",
-   "example": "A form with an unticked box: I agree to be called by Company X about solar panels for 12 months."
+   "example": "A form with an unticked box: I agree to be called by Company X about solar panels for 12 months.",
+   "alts": [
+    "Since August 2026, calls to sell to consumers need a prior, explicit consent that lasts one year at most."
+   ]
   },
   {
    "slug": "data-rights",
    "level": "debutant",
    "term": "Rights of the people",
    "definition": "People can ask to access, correct or erase their data, object to marketing at any time, and get their data back (portability). The company must answer within one month.",
-   "example": "A customer asks what data you hold on them: you send a full export within a month."
+   "example": "A customer asks what data you hold on them: you send a full export within a month.",
+   "alts": [
+    "Access, correction, erasure, objection and portability: requests a company must answer within one month."
+   ]
   }
  ],
  "exercises": [
@@ -75,7 +99,27 @@
     "The ARCOM",
     "The ARPP"
    ],
-   "explain": "The CNIL handles personal data. The DGCCRF handles consumer protection (prices, misleading practices), the ARCOM audiovisual media, the ARPP advertising self-regulation."
+   "explain": "The CNIL handles personal data. The DGCCRF handles consumer protection (prices, misleading practices), the ARCOM audiovisual media, the ARPP advertising self-regulation.",
+   "variants": [
+    {
+     "prompt": "A French site sets ad cookies without consent. Which authority can fine it?",
+     "choices": [
+      "The CNIL",
+      "The ARPP",
+      "The INPI",
+      "The AMF"
+     ]
+    },
+    {
+     "prompt": "What is the CNIL?",
+     "choices": [
+      "The French data protection authority",
+      "The French advertising standards body",
+      "The French competition authority",
+      "The French financial markets authority"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -86,7 +130,27 @@
     "Yes, if the banner says so clearly",
     "Yes, but only for 13 months"
    ],
-   "explain": "Consent must be a clear positive act. Silence, scrolling or inaction mean refusal."
+   "explain": "Consent must be a clear positive act. Silence, scrolling or inaction mean refusal.",
+   "variants": [
+    {
+     "prompt": "Under French rules, does scrolling a page count as consent to ad cookies?",
+     "choices": [
+      "No, consent needs a clear positive act",
+      "Yes, scrolling shows agreement",
+      "Yes, after ten seconds on the page",
+      "Yes, if the banner is very large"
+     ]
+    },
+    {
+     "prompt": "When can a site set advertising cookies on a visitor?",
+     "choices": [
+      "After the visitor clearly accepts them",
+      "As soon as the page loads",
+      "After the visitor scrolls down",
+      "Once the visitor closes the banner"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -97,7 +161,27 @@
     "A timer before the page unlocks",
     "Nothing: accepting is enough"
    ],
-   "explain": "Refusing must be as easy as accepting. The CNIL has fined large sites that hid refusal in a second layer."
+   "explain": "Refusing must be as easy as accepting. The CNIL has fined large sites that hid refusal in a second layer.",
+   "variants": [
+    {
+     "prompt": "A cookie banner offers Accept all and a small link Settings. What does the CNIL expect?",
+     "choices": [
+      "Refusing to be as easy as accepting",
+      "Only the Accept all button",
+      "A delay before refusing is possible",
+      "A paywall for people who refuse"
+     ]
+    },
+    {
+     "prompt": "Under CNIL rules, refusing cookies must be what?",
+     "choices": [
+      "As easy as accepting them",
+      "Hidden in a second menu",
+      "Possible only by email",
+      "Possible after 30 days"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -108,7 +192,27 @@
     "A retargeting cookie for Google Ads",
     "A cookie that shares data with a partner"
    ],
-   "explain": "Strictly necessary trackers are exempt. Advertising and data sharing always need consent."
+   "explain": "Strictly necessary trackers are exempt. Advertising and data sharing always need consent.",
+   "variants": [
+    {
+     "prompt": "Which tracker needs consent?",
+     "choices": [
+      "A pixel for retargeting ads",
+      "A cookie keeping the user logged in",
+      "A cookie storing the consent choice",
+      "A cookie for load balancing"
+     ]
+    },
+    {
+     "prompt": "Why can a login session cookie be set without consent?",
+     "choices": [
+      "It is strictly needed for the service",
+      "All cookies are exempt in France",
+      "It is used for ads only",
+      "Users never refuse it"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -119,7 +223,27 @@
     "The next morning",
     "Never, the choice is final"
    ],
-   "explain": "Asking again too soon pressures people into accepting. Around 6 months is the recommended practice."
+   "explain": "Asking again too soon pressures people into accepting. Around 6 months is the recommended practice.",
+   "variants": [
+    {
+     "prompt": "For how long does the CNIL suggest keeping a refusal before showing the banner again?",
+     "choices": [
+      "About 6 months",
+      "About 1 week",
+      "About 1 day",
+      "About 5 years"
+     ]
+    },
+    {
+     "prompt": "What is the maximum lifetime of a tracker under CNIL guidance?",
+     "choices": [
+      "13 months",
+      "6 months",
+      "3 years",
+      "Unlimited"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +254,27 @@
     "A purchase of their address from a broker",
     "Their phone number as well"
    ],
-   "explain": "B2C email prospecting needs opt-in in France. Buying lists does not create consent."
+   "explain": "B2C email prospecting needs opt-in in France. Buying lists does not create consent.",
+   "variants": [
+    {
+     "prompt": "You bought a list of private emails and want to send promotions. What is missing?",
+     "choices": [
+      "Their prior consent to receive them",
+      "A bigger sending server",
+      "A better subject line",
+      "A logo in the email header"
+     ]
+    },
+    {
+     "prompt": "For promotional emails to consumers in France, what is the rule?",
+     "choices": [
+      "Opt-in: consent before sending",
+      "Opt-out: send until they refuse",
+      "No rule if the email is short",
+      "Only SMS is regulated"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -141,7 +285,27 @@
     "Only by SMS, never by email",
     "Only after 13 months"
    ],
-   "explain": "Soft opt-in covers existing customers and similar products, if they were informed and could object at collection."
+   "explain": "Soft opt-in covers existing customers and similar products, if they were informed and could object at collection.",
+   "variants": [
+    {
+     "prompt": "Under soft opt-in, a past customer can get emails about which products?",
+     "choices": [
+      "Products similar to what they bought",
+      "Any product from any partner",
+      "Products from a sister company",
+      "Only products they never bought"
+     ]
+    },
+    {
+     "prompt": "What must hold for soft opt-in to apply?",
+     "choices": [
+      "They were told and could object when they gave the address",
+      "They opened at least one email",
+      "They bought within the past week",
+      "They follow the brand on social media"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -152,13 +316,45 @@
     "No, any message can be sent to a pro",
     "Yes, unless you call her first"
    ],
-   "explain": "B2B prospecting is opt-out, provided the offer relates to the person role and an easy objection is offered."
+   "explain": "B2B prospecting is opt-out, provided the offer relates to the person role and an easy objection is offered.",
+   "variants": [
+    {
+     "prompt": "You email a marketing director at her work address about a marketing tool. What is required?",
+     "choices": [
+      "A link to the job, prior notice and an easy way to object",
+      "A signed paper consent form sent by post",
+      "A phone call to her before every email",
+      "Nothing at all, since any content is fine"
+     ]
+    },
+    {
+     "prompt": "Can you email a pro address about a product unrelated to their job without consent?",
+     "choices": [
+      "No, the message must relate to their job",
+      "Yes, pro addresses have no rules",
+      "Yes, if you add a logo",
+      "Yes, if it is sent at night"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Since 11 August 2026, a company can call a consumer to sell only if the consumer gave prior consent, valid one year at most.",
    "isTrue": true,
-   "explain": "True. The law of 30 June 2025 switched phone prospecting from opt-out (Bloctel) to opt-in. Consent must name the caller and purpose and is not renewed tacitly."
+   "explain": "True. The law of 30 June 2025 switched phone prospecting from opt-out (Bloctel) to opt-in. Consent must name the caller and purpose and is not renewed tacitly.",
+   "variants": [
+    {
+     "prompt": "Since 11 August 2026, cold calling consumers to sell needs their prior consent.",
+     "isTrue": true,
+     "explain": "True. The law of 30 June 2025 replaced the opt-out system: consent must be clear, name the caller and purpose, and lasts one year at most."
+    },
+    {
+     "prompt": "Since August 2026, a consumer who is not on Bloctel can be called to sell without consent.",
+     "isTrue": false,
+     "explain": "False. Bloctel has closed. Calling to sell now needs prior consent, valid one year at most."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -169,7 +365,27 @@
     "Accepting the general terms of a contest",
     "Not being registered on a do not call list"
    ],
-   "explain": "Consent must be specific, informed and given by a positive act. Pre-ticked boxes and bundled terms do not count."
+   "explain": "Consent must be specific, informed and given by a positive act. Pre-ticked boxes and bundled terms do not count.",
+   "variants": [
+    {
+     "prompt": "Which form gives valid consent for sales calls?",
+     "choices": [
+      "An empty box the user ticks, naming caller and purpose",
+      "A box ticked in advance by the site for the user",
+      "A consent hidden in the terms of a contest",
+      "No objection from the user to any calls"
+     ]
+    },
+    {
+     "prompt": "How long does a consent to phone prospecting last at most?",
+     "choices": [
+      "One year, with no silent renewal",
+      "Five years, renewed each call",
+      "For life, unless withdrawn",
+      "One month after the form"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -180,7 +396,27 @@
     "One week",
     "There is no deadline"
    ],
-   "explain": "GDPR rights must be handled within one month (extendable in complex cases, with an explanation)."
+   "explain": "GDPR rights must be handled within one month (extendable in complex cases, with an explanation).",
+   "variants": [
+    {
+     "prompt": "A customer asks for a copy of all their data. How long do you have to reply?",
+     "choices": [
+      "One month",
+      "Three months",
+      "One year",
+      "Two days"
+     ]
+    },
+    {
+     "prompt": "Which right lets a person get their data back in a reusable format?",
+     "choices": [
+      "Portability",
+      "Rectification",
+      "Objection",
+      "Restriction"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

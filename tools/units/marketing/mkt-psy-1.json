@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "Cialdini principles of influence",
    "definition": "Seven levers from Robert Cialdini: reciprocity, commitment and consistency, social proof, authority, liking, scarcity, and unity (shared identity, added in 2016).",
-   "example": "A free audit (reciprocity), 2,000 clients served (social proof), places left this month (scarcity)."
+   "example": "A free audit (reciprocity), 2,000 clients served (social proof), places left this month (scarcity).",
+   "alts": [
+    "Seven persuasion levers: giving first, staying consistent, following others, trusting experts, liking, fearing to miss out, and shared identity."
+   ]
   },
   {
    "slug": "similar-social-proof",
    "level": "debutant",
    "term": "Social proof from similar people",
    "definition": "People look at what others like them do to decide, especially when they are unsure. Reviews, customer counts and testimonials work best when the others look similar to the buyer.",
-   "example": "Rated 4.7 by 3,200 parents converts parents better than a quote from a celebrity."
+   "example": "Rated 4.7 by 3,200 parents converts parents better than a quote from a celebrity.",
+   "alts": [
+    "Buyers follow what people like them do, so reviews and testimonials work best when they come from similar customers."
+   ]
   },
   {
    "slug": "dark-patterns",
    "level": "debutant",
    "term": "Dark patterns",
    "definition": "Interface tricks that push users against their interest: fake countdowns, hidden costs, hard-to-find cancellation, pre-ticked boxes. Banned by the EU Digital Services Act and consumer law, and they destroy trust.",
-   "example": "A timer that restarts at 10 minutes each time the page reloads."
+   "example": "A timer that restarts at 10 minutes each time the page reloads.",
+   "alts": [
+    "Deceptive design that tricks users into choices they would not make, such as hidden fees, fake timers or hard cancellation."
+   ]
   }
  ],
  "exercises": [
@@ -40,7 +49,27 @@
     "Authority",
     "Liking"
    ],
-   "explain": "People feel the need to return a favour. The gift must be genuinely useful, or it backfires."
+   "explain": "People feel the need to return a favour. The gift must be genuinely useful, or it backfires.",
+   "variants": [
+    {
+     "prompt": "A shop hands out free samples, and many tasters then buy the product. Which principle is at work?",
+     "choices": [
+      "Reciprocity",
+      "Scarcity",
+      "Authority",
+      "Unity"
+     ]
+    },
+    {
+     "prompt": "Which tactic relies on reciprocity?",
+     "choices": [
+      "Giving a useful free guide before asking for a meeting",
+      "Showing a badge that says 10,000 happy customers",
+      "Displaying the diploma of the founder",
+      "Saying only five units remain in stock"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -51,7 +80,27 @@
     "The decoy effect between two offers",
     "People prefer negative words in general"
    ],
-   "explain": "Kahneman and Tversky showed losses weigh roughly twice as much as gains of the same size."
+   "explain": "Kahneman and Tversky showed losses weigh roughly twice as much as gains of the same size.",
+   "variants": [
+    {
+     "prompt": "Which message uses loss aversion?",
+     "choices": [
+      "Your free trial ends tomorrow: you will lose your saved projects",
+      "Join now and get a bonus pack of fifty templates",
+      "Our tool is rated 4.8 out of 5 by its users",
+      "A new version of the tool is available this week"
+     ]
+    },
+    {
+     "prompt": "Losing 50 euros hurts more than winning 50 euros pleases. What is this bias?",
+     "choices": [
+      "Loss aversion",
+      "Anchoring",
+      "Framing",
+      "Peak-end rule"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -62,7 +111,27 @@
     "Reciprocity",
     "Peak-end rule"
    ],
-   "explain": "The first number seen becomes the reference. In France the crossed-out price must be a real former price."
+   "explain": "The first number seen becomes the reference. In France the crossed-out price must be a real former price.",
+   "variants": [
+    {
+     "prompt": "A wine list puts a 300 euro bottle on top, so the 60 euro one seems reasonable. Which bias?",
+     "choices": [
+      "Anchoring",
+      "Scarcity",
+      "Reciprocity",
+      "Social proof"
+     ]
+    },
+    {
+     "prompt": "What does anchoring mean in pricing?",
+     "choices": [
+      "The first number seen shapes how later prices are judged",
+      "Prices ending in 9 always sell more",
+      "Buyers ignore any price they see first",
+      "Customers prefer round prices"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -73,7 +142,27 @@
     "Scarcity",
     "Authority"
    ],
-   "explain": "Same fact, different frame, different choice. Framing is everywhere in copywriting."
+   "explain": "Same fact, different frame, different choice. Framing is everywhere in copywriting.",
+   "variants": [
+    {
+     "prompt": "A surgery is described as 90 percent survival instead of 10 percent mortality. Which effect?",
+     "choices": [
+      "Framing",
+      "Anchoring",
+      "Loss aversion",
+      "Decoy effect"
+     ]
+    },
+    {
+     "prompt": "What does framing change?",
+     "choices": [
+      "How the same fact is presented",
+      "The fact itself",
+      "The price of the product",
+      "The target audience"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -84,7 +173,27 @@
     "The law caps the number of plans",
     "Customers only read the first three"
    ],
-   "explain": "Too many options increase effort and fear of choosing wrong. Simplify and highlight a recommended choice."
+   "explain": "Too many options increase effort and fear of choosing wrong. Simplify and highlight a recommended choice.",
+   "variants": [
+    {
+     "prompt": "A jam stand with 24 flavours attracts more people but sells less than one with 6. Why?",
+     "choices": [
+      "Too many options make people put off deciding",
+      "Bigger stands always sell less",
+      "People dislike jam with many flavours",
+      "The small stand had lower prices"
+     ]
+    },
+    {
+     "prompt": "Which change usually reduces choice overload on a pricing page?",
+     "choices": [
+      "Showing three plans and highlighting one",
+      "Adding five more options per plan",
+      "Hiding all prices until sign-up",
+      "Listing every feature in one table"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -95,7 +204,27 @@
     "Decoy effect",
     "Bandwagon effect"
    ],
-   "explain": "People judge an experience by its best moment and its end, not by the average."
+   "explain": "People judge an experience by its best moment and its end, not by the average.",
+   "variants": [
+    {
+     "prompt": "People judge a holiday mostly by its best moment and its last day. What is this?",
+     "choices": [
+      "Peak-end rule",
+      "Anchoring",
+      "Framing",
+      "Reciprocity"
+     ]
+    },
+    {
+     "prompt": "Following the peak-end rule, where should a service invest first?",
+     "choices": [
+      "A memorable high point and a strong ending",
+      "An equal effort on every single minute",
+      "Only the first contact with the client",
+      "Only the price shown on the invoice"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -106,13 +235,45 @@
     "An anonymous quote with no name or photo",
     "The founder praising their own product"
    ],
-   "explain": "Social proof works best when the others look like the buyer. Specific numbers add credibility."
+   "explain": "Social proof works best when the others look like the buyer. Specific numbers add credibility.",
+   "variants": [
+    {
+     "prompt": "You sell software to dentists. Which proof works best on your page?",
+     "choices": [
+      "A dentist from a similar practice with concrete results",
+      "A sports star who has never used the tool",
+      "A quote from your head of sales",
+      "A stock photo of smiling people"
+     ]
+    },
+    {
+     "prompt": "Why does social proof from similar people work better?",
+     "choices": [
+      "Buyers trust people who face the same situation",
+      "Similar people always write longer reviews",
+      "Famous people are banned from testimonials",
+      "Similar people are cheaper to film"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A countdown timer that restarts each time the page is reloaded is an acceptable growth tactic.",
    "isTrue": false,
-   "explain": "False. A fake urgency is a dark pattern and a misleading commercial practice. It can bring fines and destroys trust once noticed."
+   "explain": "False. A fake urgency is a dark pattern and a misleading commercial practice. It can bring fines and destroys trust once noticed.",
+   "variants": [
+    {
+     "prompt": "A fake countdown that restarts on reload is a dark pattern that breaks consumer law and trust.",
+     "isTrue": true,
+     "explain": "True. A false urgency misleads buyers. It is banned under EU consumer law and hurts the brand once noticed."
+    },
+    {
+     "prompt": "Hiding the cancel button deep in the settings is a smart retention tactic.",
+     "isTrue": false,
+     "explain": "False. It is a dark pattern. EU rules require cancelling to be as easy as subscribing, and it breeds anger and complaints."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,7 +284,27 @@
     "Authority (trusting experts)",
     "Unity (shared identity)"
    ],
-   "explain": "People like to act in line with what they already did. Small first steps raise later conversion."
+   "explain": "People like to act in line with what they already did. Small first steps raise later conversion.",
+   "variants": [
+    {
+     "prompt": "A charity first asks people to sign a petition, then later asks for a donation. Which principle?",
+     "choices": [
+      "Commitment and consistency",
+      "Scarcity of the offer",
+      "Authority",
+      "Liking and similarity"
+     ]
+    },
+    {
+     "prompt": "Why does a small first yes make a bigger yes more likely?",
+     "choices": [
+      "People like to act in line with what they did before",
+      "People forget the first request at once",
+      "The second request is always cheaper",
+      "Small requests are banned by the law"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -134,7 +315,27 @@
     "A price that ends tonight, every night of the year",
     "Limited edition on a product made in endless runs"
    ],
-   "explain": "Scarcity is ethical when it is true. Fake scarcity is illegal in France and burns the brand once spotted."
+   "explain": "Scarcity is ethical when it is true. Fake scarcity is illegal in France and burns the brand once spotted.",
+   "variants": [
+    {
+     "prompt": "Which scarcity message is honest?",
+     "choices": [
+      "Only 50 bottles, because the vineyard produced 50",
+      "Sale ends tonight, shown again every night",
+      "Only 2 left, shown whatever the real stock",
+      "Last chance, on an item restocked weekly"
+     ]
+    },
+    {
+     "prompt": "A shop shows Only 1 left on every product, whatever the stock. What is this?",
+     "choices": [
+      "A fake scarcity dark pattern",
+      "A fair use of scarcity",
+      "An anchoring technique",
+      "A loyalty programme"
+     ]
+    }
+   ]
   }
  ],
  "deckCards": [
