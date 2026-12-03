@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Assignment (=)",
    "definition": "Stores the value on its right in the variable named on its left; it does not compare anything.",
-   "example": "price = 20 puts 20 into price."
+   "example": "price = 20 puts 20 into price.",
+   "alts": [
+    "A single equal sign that stores the value on the right under the name on the left."
+   ]
   },
   {
    "slug": "snake-case",
    "level": "debutant",
    "term": "snake_case",
    "definition": "The usual way to name variables in Python: small letters, words joined by underscores.",
-   "example": "total_price, first_name, is_open."
+   "example": "total_price, first_name, is_open.",
+   "alts": [
+    "Naming style with lowercase words joined by underscores, as in total_price."
+   ]
   },
   {
    "slug": "reassign",
    "level": "debutant",
    "term": "Reassignment",
    "definition": "Giving an existing variable a new value; the old value is replaced.",
-   "example": "score = 5 then score = 8: score now holds 8."
+   "example": "score = 5 then score = 8: score now holds 8.",
+   "alts": [
+    "Giving a name that already exists a new value, which replaces the old one."
+   ]
   },
   {
    "slug": "concat-py",
    "level": "debutant",
    "term": "Joining text (+)",
    "definition": "With two strings, the plus sign glues them end to end.",
-   "example": "\"Hello \" + \"Ana\" gives \"Hello Ana\"."
+   "example": "\"Hello \" + \"Ana\" gives \"Hello Ana\".",
+   "alts": [
+    "Putting two strings end to end with the plus sign."
+   ]
   },
   {
    "slug": "repeat-str",
    "level": "debutant",
    "term": "Repeating text (*)",
    "definition": "A string times a whole number repeats the text that many times.",
-   "example": "\"ha\" * 3 gives \"hahaha\"."
+   "example": "\"ha\" * 3 gives \"hahaha\".",
+   "alts": [
+    "Multiplying a string by a whole number to get it several times in a row."
+   ]
   },
   {
    "slug": "type-mix",
    "level": "debutant",
    "term": "Mixing text and numbers",
    "definition": "Python refuses to add a string and a number with +: the number must be turned into text first.",
-   "example": "\"Age: \" + str(30) works; \"Age: \" + 30 fails."
+   "example": "\"Age: \" + str(30) works; \"Age: \" + 30 fails.",
+   "alts": [
+    "Adding a string to a number with + fails; convert the number to text first."
+   ]
   }
  ],
  "exercises": [

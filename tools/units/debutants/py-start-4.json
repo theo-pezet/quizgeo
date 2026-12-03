@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "List index",
    "definition": "The position of an item in a list, counted from 0: the first item is at index 0.",
-   "example": "colors[0] is the first color."
+   "example": "colors[0] is the first color.",
+   "alts": [
+    "The position number of an item in a list, starting at 0 for the first one."
+   ]
   },
   {
    "slug": "neg-index",
    "level": "debutant",
    "term": "Negative index",
    "definition": "Counts from the end of a list: -1 is the last item, -2 the one before.",
-   "example": "colors[-1] is the last color."
+   "example": "colors[-1] is the last color.",
+   "alts": [
+    "A position counted from the end of a list: -1 for the last item."
+   ]
   },
   {
    "slug": "loop-var",
    "level": "debutant",
    "term": "Loop variable",
    "definition": "The name after for: it takes each value of the list in turn, one per turn of the loop.",
-   "example": "In for c in colors:, c holds one color at each turn."
+   "example": "In for c in colors:, c holds one color at each turn.",
+   "alts": [
+    "The name after for that takes each value of the sequence in turn."
+   ]
   },
   {
    "slug": "in-op",
    "level": "debutant",
    "term": "in (membership test)",
    "definition": "Checks whether a value is in a list or a text, and gives True or False.",
-   "example": "\"red\" in colors is True if the list holds \"red\"."
+   "example": "\"red\" in colors is True if the list holds \"red\".",
+   "alts": [
+    "A keyword that tests whether a value appears in a list or a string."
+   ]
   },
   {
    "slug": "counter-py",
    "level": "debutant",
    "term": "Counter (+= 1)",
    "definition": "A variable increased by 1 at each turn, to count things; x += 1 is short for x = x + 1.",
-   "example": "count = 0, then count += 1 inside the loop."
+   "example": "count = 0, then count += 1 inside the loop.",
+   "alts": [
+    "A variable increased by 1 on each turn to count things, often written x += 1."
+   ]
   },
   {
    "slug": "range-stop",
    "level": "debutant",
    "term": "range(n)",
    "definition": "Gives the whole numbers from 0 up to n, n not included: with 3, you get 0, 1 and 2.",
-   "example": "for i in range(3): runs 3 times."
+   "example": "for i in range(3): runs 3 times.",
+   "alts": [
+    "Produces the whole numbers from 0 up to but not including the number given."
+   ]
   }
  ],
  "exercises": [

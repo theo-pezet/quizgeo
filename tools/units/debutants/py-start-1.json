@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Python",
    "definition": "A programming language that reads almost like English, used for automation, data and websites.",
-   "example": "A 3-line Python script can rename 500 files in a second."
+   "example": "A 3-line Python script can rename 500 files in a second.",
+   "alts": [
+    "A general-purpose programming language with a very readable syntax, popular for automation and data."
+   ]
   },
   {
    "slug": "script",
    "level": "debutant",
    "term": "Script (.py file)",
    "definition": "A text file of Python instructions, run from top to bottom with the command python file.py.",
-   "example": "python hello.py runs the file hello.py."
+   "example": "python hello.py runs the file hello.py.",
+   "alts": [
+    "A text file of instructions that the interpreter runs from the first line to the last."
+   ]
   },
   {
    "slug": "string-py",
    "level": "debutant",
    "term": "String (str)",
    "definition": "A piece of text, written between quotes: \"Hello\" or 'Hello'.",
-   "example": "\"42\" with quotes is text, not a number."
+   "example": "\"42\" with quotes is text, not a number.",
+   "alts": [
+    "A text value written between single or double quotes."
+   ]
   },
   {
    "slug": "number-py",
    "level": "debutant",
    "term": "Integer and float",
    "definition": "The two kinds of numbers: whole numbers like 42, and decimal numbers like 3.5.",
-   "example": "7 is an integer, 7.0 is a float."
+   "example": "7 is an integer, 7.0 is a float.",
+   "alts": [
+    "Whole numbers like 7 and decimal numbers like 2.5, the two numeric kinds you meet first."
+   ]
   },
   {
    "slug": "hash-comment",
    "level": "debutant",
    "term": "Comment (#)",
    "definition": "Everything after a # on a line is ignored by Python; it explains the code to humans.",
-   "example": "# Total with tax, above a line, says what it computes."
+   "example": "# Total with tax, above a line, says what it computes.",
+   "alts": [
+    "A note after a hash sign that the interpreter skips; it explains the code to people."
+   ]
   },
   {
    "slug": "traceback",
    "level": "debutant",
    "term": "Error message (traceback)",
    "definition": "The report Python prints when a line fails: the line number, then the kind of error and why.",
-   "example": "NameError: name 'prnt' is not defined points to a typo."
+   "example": "NameError: name 'prnt' is not defined points to a typo.",
+   "alts": [
+    "The report printed when a line fails, showing where it failed and the kind of error."
+   ]
   }
  ],
  "exercises": [

@@ -12233,7 +12233,10 @@
    "term": "pwd",
    "definition": "Print Working Directory. Shows the full path of the folder you are currently in.",
    "example": "Verifying exactly which marketing project subfolder you are in before running a script.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command that shows the full path of the folder you are in."
+   ]
   },
   {
    "id": "python-ls",
@@ -12243,7 +12246,10 @@
    "term": "ls",
    "definition": "List. Displays the list of files and folders in your current directory.",
    "example": "Checking if the file \"ad_spend_january.csv\" is actually in the folder before trying to open it with code.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command that lists the files and folders of the current folder."
+   ]
   },
   {
    "id": "python-cd",
@@ -12253,7 +12259,10 @@
    "term": "cd",
    "definition": "Change Directory. Allows you to move between different folders on your computer.",
    "example": "Moving from your main root folder into the \"automation_scripts\" folder to execute a program.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command to move into another folder."
+   ]
   },
   {
    "id": "python-mkdir",
@@ -12273,7 +12282,10 @@
    "term": "touch",
    "definition": "Creates an empty file if it does not exist yet; if it already exists, it only updates its modification time without touching the content.",
    "example": "touch main.py creates an empty script file, ready to be opened in your editor.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command that creates an empty file, or updates the date of an existing one."
+   ]
   },
   {
    "id": "python-cp",
@@ -12283,7 +12295,10 @@
    "term": "cp",
    "definition": "Copy. Copies a file to a new location, leaving the original in place; to copy a whole folder you must add the -r (recursive) option.",
    "example": "Making a backup of a customer database file before performing a risky data cleaning script.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command that duplicates a file elsewhere; add -r for a folder."
+   ]
   },
   {
    "id": "python-mv",
@@ -12293,7 +12308,10 @@
    "term": "mv",
    "definition": "Move. Moves or renames a file or folder.",
    "example": "Renaming \"raw_data.csv\" to \"cleaned_leads_march.csv\" after finishing your analysis.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command that moves or renames a file or folder."
+   ]
   },
   {
    "id": "python-rm",
@@ -12303,7 +12321,10 @@
    "term": "rm",
    "definition": "Remove. Permanently deletes a file, bypassing the trash; for a folder and everything inside it you need the -r option. There is no way to recover it.",
    "example": "Deleting temporary log files to save space after a massive data scraping session.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The shell command that deletes a file for good, with no trash; -r for folders."
+   ]
   },
   {
    "id": "python-clear",
@@ -12383,7 +12404,10 @@
    "term": "print()",
    "definition": "Displays information or variable results in the console output.",
    "example": "Printing \"Conversion calculation complete\" so you know where your script is in its process.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that writes values to the console."
+   ]
   },
   {
    "id": "python-def",
@@ -12393,7 +12417,10 @@
    "term": "def",
    "definition": "The keyword used to define a custom, reusable function.",
    "example": "Creating a function \"calculate_roi(cost, revenue)\" to run this specific math across 5,000 different rows.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The keyword that starts the creation of a reusable function."
+   ]
   },
   {
    "id": "python-return",
@@ -12403,7 +12430,10 @@
    "term": "return",
    "definition": "Specifies the value that a function should send back to the main program.",
    "example": "Returning a \"Lead Quality Score\" after analyzing a prospect's behavior on your site.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The keyword that ends a function and sends a value back to the caller."
+   ]
   },
   {
    "id": "python-if-else",
@@ -12413,7 +12443,10 @@
    "term": "if / else",
    "definition": "A conditional structure: the if block runs only when the condition is true, otherwise the else block runs instead.",
    "example": "If the CTR is below 2%, send an alert; otherwise, log the campaign as successful.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Runs one block when a condition is true, and another block when it is false."
+   ]
   },
   {
    "id": "python-for-loop",
@@ -12423,7 +12456,10 @@
    "term": "for loop",
    "definition": "A loop used to repeat an action for every item in a list or collection.",
    "example": "Looping through 500 LinkedIn profiles to check if they match your target job titles.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Repeats a block once for every item of a list or another sequence."
+   ]
   },
   {
    "id": "python-while-loop",
@@ -12433,7 +12469,10 @@
    "term": "while loop",
    "definition": "Repeats an action as long as a specific condition remains true.",
    "example": "Continuing to scrape search results as long as there is a \"Next Page\" button available.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Repeats a block as long as a condition stays true."
+   ]
   },
   {
    "id": "python-list",
@@ -12443,7 +12482,10 @@
    "term": "list []",
    "definition": "A data structure that stores an ordered collection of items.",
    "example": "Storing your main competitors in a list: [\"BrandX\", \"BrandY\", \"BrandZ\"].",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "An ordered, changeable collection of items written between square brackets."
+   ]
   },
   {
    "id": "python-dict",
@@ -12453,7 +12495,10 @@
    "term": "dict {}",
    "definition": "Dictionary. Stores data in \"Key: Value\" pairs for easy lookups.",
    "example": "Storing lead info: {\"name\": \"John\", \"email\": \"john@mail.com\", \"score\": 90}.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A collection of key and value pairs, written between curly braces, for fast lookups."
+   ]
   },
   {
    "id": "python-type",
@@ -12463,7 +12508,10 @@
    "term": "type()",
    "definition": "Returns the data type of a variable (e.g., text, number, list).",
    "example": "Checking if a value from a website is a number or just text before performing a calculation.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that tells you what kind of data a value is, such as str or int."
+   ]
   },
   {
    "id": "python-len",
@@ -12473,7 +12521,10 @@
    "term": "len()",
    "definition": "Returns the number of items in a list, string, or dictionary.",
    "example": "Counting exactly how many new leads were generated in the last 24 hours.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that gives the number of items in a list, string or dict."
+   ]
   },
   {
    "id": "python-int",
@@ -12483,7 +12534,10 @@
    "term": "int()",
    "definition": "Converts a piece of data (like text) into an integer (whole number).",
    "example": "Converting the text \"50\" scraped from a site into a number so you can add it to your total.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that converts a value, like the text 42, to a whole number."
+   ]
   },
   {
    "id": "python-str",
@@ -12513,7 +12567,10 @@
    "term": "try / except",
    "definition": "Handles errors gracefully to prevent the script from crashing.",
    "example": "Trying to connect to an API and showing a clean \"Connection Failed\" message if the internet is down.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Catches an error raised in a block so the script can react instead of crashing."
+   ]
   },
   {
    "id": "python-input",
@@ -12523,7 +12580,10 @@
    "term": "input()",
    "definition": "Allows the user to type data directly into the terminal while the script is running.",
    "example": "Asking the user: \"Which month's data should I analyze today?\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that pauses the script and reads what the user types, as text."
+   ]
   },
   {
    "id": "python-f-strings-f",
@@ -12533,7 +12593,10 @@
    "term": "f-strings (f\"\")",
    "definition": "A modern way to insert variables directly into a string of text.",
    "example": "Generating the message: f\"Campaign {name} has reached {clicks} clicks so far.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Strings prefixed with f where values in curly braces are inserted into the text."
+   ]
   },
   {
    "id": "python-range",
@@ -12553,7 +12616,10 @@
    "term": "append()",
    "definition": "Adds a new item to the very end of an existing list.",
    "example": "Adding every new valid email found on a webpage into your prospecting list.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The list method that adds one item at the end."
+   ]
   },
   {
    "id": "python-split",
@@ -12563,7 +12629,10 @@
    "term": "split()",
    "definition": "Breaks a string of text into multiple parts based on a separator (like a space or comma).",
    "example": "Extracting the domain from an email by splitting the text at the \"@\" symbol.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that cuts text into a list of pieces at a separator."
+   ]
   },
   {
    "id": "python-join",
@@ -12573,7 +12642,10 @@
    "term": "join()",
    "definition": "Combines items from a list into a single string of text.",
    "example": "Taking a list of keywords and turning them into a single comma-separated line for an ad campaign.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that glues the strings of a list into one, with a separator."
+   ]
   },
   {
    "id": "python-import-pandas-as-pd",
@@ -12583,7 +12655,10 @@
    "term": "import pandas as pd",
    "definition": "Loads the Pandas library and gives it the shortcut \"pd\" for faster typing.",
    "example": "The very first line of any script you write to analyze a CSV or Excel export from your CRM.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The usual line that loads the main data table library under a short alias."
+   ]
   },
   {
    "id": "python-pd-read-csv",
@@ -12593,7 +12668,10 @@
    "term": "pd.read_csv()",
    "definition": "Loads a CSV file into a \"DataFrame\" (a powerful code-based table).",
    "example": "Opening a 500MB file of historical ad data that is too big to open in Microsoft Excel.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Loads a comma-separated file into a pandas table."
+   ]
   },
   {
    "id": "python-pd-read-excel",
@@ -12603,7 +12681,10 @@
    "term": "pd.read_excel()",
    "definition": "Loads an Excel file (.xlsx) into a DataFrame.",
    "example": "Importing your monthly budget spreadsheet to automatically compare it with your actual spend.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Loads a spreadsheet file in xlsx format into a pandas table."
+   ]
   },
   {
    "id": "python-df-to-csv",
@@ -12613,7 +12694,10 @@
    "term": "df.to_csv()",
    "definition": "Saves your analyzed or cleaned data back into a CSV file.",
    "example": "Exporting a list of \"High Value Leads\" that your script just discovered so you can upload it to an email tool.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Saves a pandas table to a comma-separated file."
+   ]
   },
   {
    "id": "python-df-head",
@@ -12623,7 +12707,10 @@
    "term": "df.head()",
    "definition": "Shows the first 5 rows of your dataset to quickly check if the data looks correct.",
    "example": "Briefly viewing your LinkedIn ads export to ensure the columns \"Clicks\" and \"Impressions\" are there.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Shows the first rows of a table, five by default, to check the data."
+   ]
   },
   {
    "id": "python-df-info",
@@ -12633,7 +12720,10 @@
    "term": "df.info()",
    "definition": "Provides a summary of the dataset, including the number of rows and the type of data (numbers vs. text).",
    "example": "Discovering that your \"Revenue\" column is being read as \"text,\" which explains why your calculations aren't working.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Prints a summary of a table: number of rows, column types and missing values."
+   ]
   },
   {
    "id": "python-df-describe",
@@ -12643,7 +12733,10 @@
    "term": "df.describe()",
    "definition": "Generates basic statistics (mean, max, min) for all numerical columns in your table.",
    "example": "Instantly seeing the average \"Cost Per Click\" and the highest spend across all your active campaigns.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Gives quick statistics such as mean, min and max for numeric columns."
+   ]
   },
   {
    "id": "python-df-column-name",
@@ -12653,7 +12746,10 @@
    "term": "df['column_name']",
    "definition": "Selects a single specific column from your table for analysis.",
    "example": "Isolating only the \"Email\" column to prepare a clean list for a new marketing sequence.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Square brackets with a column name, to select that single column."
+   ]
   },
   {
    "id": "python-df-rename",
@@ -12663,7 +12759,10 @@
    "term": "df.rename()",
    "definition": "Renames columns (or rows) from a {old: new} dictionary passed to columns=. Returns a new DataFrame; the original is left untouched unless inplace=True.",
    "example": "Changing a column name from \"utm_source_original_value\" to simply \"Source\" to make your reports easier to read.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Changes column names from an old to new mapping and returns a new table."
+   ]
   },
   {
    "id": "python-df-drop",
@@ -12673,7 +12772,10 @@
    "term": "df.drop()",
    "definition": "Removes specific rows or columns from your table.",
    "example": "Deleting sensitive columns like \"Home Address\" before sharing a marketing report with a third-party agency.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Removes chosen rows or columns from a table."
+   ]
   },
   {
    "id": "python-df-dropna",
@@ -12683,7 +12785,10 @@
    "term": "df.dropna()",
    "definition": "Removes all rows that contain missing or empty data.",
    "example": "Cleaning your lead list by deleting any row where the \"Phone Number\" or \"Email\" field is empty.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Removes the rows that contain missing values."
+   ]
   },
   {
    "id": "python-df-fillna",
@@ -12693,7 +12798,10 @@
    "term": "df.fillna()",
    "definition": "Fills empty cells with a specific value (like 0 or \"Unknown\").",
    "example": "Setting the \"Spend\" to 0 for any day where no ads were running, instead of leaving it blank.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Replaces missing values with a value you choose."
+   ]
   },
   {
    "id": "python-df-groupby",
@@ -12703,7 +12811,10 @@
    "term": "df.groupby()",
    "definition": "Groups data by a specific column to perform calculations (like sum or average) on those groups.",
    "example": "Calculating the total revenue generated by each \"Country\" or each \"Ad Set.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Splits a table into groups by a column to compute totals or averages per group."
+   ]
   },
   {
    "id": "python-df-sum",
@@ -12713,7 +12824,10 @@
    "term": "df.sum()",
    "definition": "Adds up values: on one column (df['cost'].sum()) it gives a single total, on the whole DataFrame it gives the total of each numeric column. Missing values are skipped by default.",
    "example": "Getting the exact total amount spent on marketing across all platforms for the entire year.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Adds up the values of a column, or of each numeric column, skipping missing ones."
+   ]
   },
   {
    "id": "python-df-mean",
@@ -12723,7 +12837,10 @@
    "term": "df.mean()",
    "definition": "Computes the average of the values: on one column (df['cpc'].mean()) it gives a single number, on the whole DataFrame it gives the mean of each numeric column. Missing values are skipped.",
    "example": "Finding your average \"Conversion Rate\" over the last 6 months to set a new performance benchmark.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Computes the average of a column, or of each numeric column, skipping missing ones."
+   ]
   },
   {
    "id": "python-df-sort-values",
@@ -12733,7 +12850,10 @@
    "term": "df.sort_values()",
    "definition": "Sorts your table based on the values in one or more columns.",
    "example": "Ranking your LinkedIn posts from \"Most Engaging\" to \"Least Engaging\" to see what content works best.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Orders the rows of a table by one or more columns."
+   ]
   },
   {
    "id": "python-df-loc",
@@ -12743,7 +12863,10 @@
    "term": "df.loc[]",
    "definition": "Accesses a specific group of rows and columns by labels or a boolean (True/False) condition.",
    "example": "Filtering your table to only show rows where \"ROI\" is greater than 5.0.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Selects rows and columns by their labels or by a True and False condition."
+   ]
   },
   {
    "id": "python-df-iloc",
@@ -12753,7 +12876,10 @@
    "term": "df.iloc[]",
    "definition": "Accesses specific rows and columns by their numerical index (position).",
    "example": "Selecting exactly the first 100 rows of your dataset to run a small test analysis.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Selects rows and columns by their numeric positions."
+   ]
   },
   {
    "id": "python-df-apply",
@@ -12763,7 +12889,10 @@
    "term": "df.apply()",
    "definition": "Applies a custom function to each column of the DataFrame or, with axis=1, to each row. On a single column (df['email'].apply(f)), the function runs on every value.",
    "example": "Automatically changing all emails to lowercase to ensure there are no duplicates in your CRM.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Runs a function on each value of a column, or on each row with axis=1."
+   ]
   },
   {
    "id": "python-pd-merge",
@@ -12773,7 +12902,10 @@
    "term": "pd.merge()",
    "definition": "Joins two different tables together based on a common column (like a VLOOKUP in Excel).",
    "example": "Connecting a list of \"Lead IDs\" from Facebook with a list of \"Sales\" from your internal database.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Combines two tables on a shared column, like a lookup in a spreadsheet."
+   ]
   },
   {
    "id": "python-df-unique",
@@ -12783,7 +12915,10 @@
    "term": "df['col'].unique()",
    "definition": "Returns an array of the distinct values of one column, without repetition and in order of appearance. It is a Series method: on a whole DataFrame you use drop_duplicates() instead.",
    "example": "Getting a list of all the unique \"Job Titles\" that have clicked on your B2B ads this month.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Gives the distinct values of one column, without repeats."
+   ]
   },
   {
    "id": "python-df-value-counts",
@@ -12793,7 +12928,10 @@
    "term": "df.value_counts()",
    "definition": "Counts how many times each value appears in a column (df['source'].value_counts()), sorted from most to least frequent. On a whole DataFrame, it counts identical row combinations.",
    "example": "Seeing exactly how many leads came from \"LinkedIn\" vs \"Google\" vs \"Instagram.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Tells how often each value appears in a column, most frequent first."
+   ]
   },
   {
    "id": "python-df-astype",
@@ -12803,7 +12941,10 @@
    "term": "df.astype()",
    "definition": "Changes the data type of a column (e.g., from text to a decimal number).",
    "example": "Converting the \"Price\" column into a \"float\" so you can perform math calculations on it.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Converts a column to another data kind, such as text to decimal numbers."
+   ]
   },
   {
    "id": "python-df-pivot-table",
@@ -12813,7 +12954,10 @@
    "term": "df.pivot_table()",
    "definition": "Creates a summary table that reorganizes and summarizes selected columns (exactly like an Excel Pivot Table).",
    "example": "Comparing \"Device Type\" (Mobile vs Desktop) against \"Conversion Rate\" for each month of the year.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Builds a summary table with rows, columns and an aggregate, like in a spreadsheet."
+   ]
   },
   {
    "id": "python-requests-get",
@@ -12823,7 +12967,10 @@
    "term": "requests.get()",
    "definition": "Sends a request to a website or API to retrieve data.",
    "example": "Asking the Google Ads API to send you the performance data for your active campaigns.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The call that fetches data from a URL or an API."
+   ]
   },
   {
    "id": "python-requests-post",
@@ -12833,7 +12980,10 @@
    "term": "requests.post()",
    "definition": "Sends data to a server or API to create or update something.",
    "example": "Sending a new lead's information from your website directly into your CRM via an API.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The call that sends data to a server to create or update something."
+   ]
   },
   {
    "id": "python-response-status-code",
@@ -12843,7 +12993,10 @@
    "term": "response.status_code",
    "definition": "A number that tells you if your API request was successful (200) or failed (e.g., 404 or 500).",
    "example": "Writing a script that only continues if it receives a \"200 OK\" from the server.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The number in a reply that says whether the call worked, like 200, 404 or 500."
+   ]
   },
   {
    "id": "python-response-json",
@@ -12853,7 +13006,10 @@
    "term": "response.json()",
    "definition": "Decodes the JSON body of an API response into Python objects (dict, list, str, numbers) you can work with directly, without going through the json module.",
    "example": "Turning a long string of technical API data into a readable list of \"Likes\" and \"Comments.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The method that decodes the body of a reply into dicts and lists."
+   ]
   },
   {
    "id": "python-headers",
@@ -12863,7 +13019,10 @@
    "term": "headers={}",
    "definition": "A dictionary of extra information (like API keys) sent with your request to prove you have permission.",
    "example": "Including your \"Bearer Token\" so LinkedIn knows you are authorized to see your company's analytics.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A dict of extra information, such as a token, sent along with a call."
+   ]
   },
   {
    "id": "python-params",
@@ -12873,7 +13032,10 @@
    "term": "params={}",
    "definition": "A dictionary of filters sent with a GET request to narrow down the results.",
    "example": "Asking an API for data only between \"2026-01-01\" and \"2026-01-31.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A dict of query values added to the URL of a GET call to filter results."
+   ]
   },
   {
    "id": "python-time-sleep",
@@ -12883,7 +13045,10 @@
    "term": "time.sleep()",
    "definition": "Pauses your script for a specific number of seconds.",
    "example": "Waiting 2 seconds between each request so you don't get blocked for \"spamming\" an API.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Pauses the script for a given number of seconds."
+   ]
   },
   {
    "id": "python-open",
@@ -12893,7 +13058,10 @@
    "term": "open()",
    "definition": "Opens a physical file on your computer to read its content or write new data to it.",
    "example": "Opening a \"template.html\" file to automatically insert a user's name before sending an email.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that gives access to a file on disk for reading or writing."
+   ]
   },
   {
    "id": "python-with-open-as-f",
@@ -12903,7 +13071,10 @@
    "term": "with open(...) as f:",
    "definition": "A safer way to open files that ensures the file is properly closed even if an error occurs.",
    "example": "The standard way to write a script that updates your local marketing logs every day.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The safe way to work with a file: it is closed automatically, even after an error."
+   ]
   },
   {
    "id": "python-write",
@@ -12913,7 +13084,10 @@
    "term": ".write()",
    "definition": "Writes a string of text into a file.",
    "example": "Saving the results of a web scraping session into a new text file called \"competitor_prices.txt.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The file method that puts a string into a file."
+   ]
   },
   {
    "id": "python-os-listdir",
@@ -12923,7 +13097,10 @@
    "term": "os.listdir()",
    "definition": "Returns the list of names of everything inside a folder (files and subfolders), in no guaranteed order. For richer traversal you can also use pathlib.Path.iterdir() or glob.",
    "example": "Automatically finding every CSV file in your \"Downloads\" folder to combine them into one master report.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Gives the names of everything inside a folder, in no set order."
+   ]
   },
   {
    "id": "python-vars",
@@ -12933,7 +13110,10 @@
    "term": "vars()",
    "definition": "Returns a dictionary of all the variables and values currently stored inside an object (like a module or a class). It is a simple way to see everything an object \"knows\" at that moment.",
    "example": "Listing all the attributes of a user profile object to verify the data is correctly loaded.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A built-in that gives back a dict of the attributes stored in an object."
+   ]
   },
   {
    "id": "python-x-y",
@@ -12953,7 +13133,10 @@
    "term": "x - y",
    "definition": "Subtracts the second number from the first one to find the difference.",
    "example": "Calculating how many days are left until a specific deadline.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Subtraction: the first number minus the second."
+   ]
   },
   {
    "id": "python-x-y-3",
@@ -12963,7 +13146,10 @@
    "term": "x * y",
    "definition": "Multiplies two numbers to find the total product.",
    "example": "Calculating the total cost of 5 tickets for a sporting event.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Multiplication of two numbers."
+   ]
   },
   {
    "id": "python-x-y-4",
@@ -12973,7 +13159,10 @@
    "term": "x / y",
    "definition": "Divides the first number by the second to get a decimal result.",
    "example": "Splitting a restaurant bill equally between a group of friends.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "True division, which always gives a decimal result, like 7 then 2 giving 3.5."
+   ]
   },
   {
    "id": "python-x-y-5",
@@ -12983,7 +13172,10 @@
    "term": "x // y",
    "definition": "Floor division: returns the quotient rounded down to a whole number, with no remainder. 7 // 2 is 3, and -7 // 2 is -4 (rounded down, not simply truncated).",
    "example": "Determining how many full boxes you can fill with a certain number of items.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Division rounded down to a whole number: 7 and 2 give 3."
+   ]
   },
   {
    "id": "python-x-y-6",
@@ -12993,7 +13185,10 @@
    "term": "x % y",
    "definition": "Returns the remainder left over after dividing one number by another.",
    "example": "Checking if a number is even or odd by dividing it by 2 and looking for a remainder.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The modulo operator: what is left after division, like 7 and 2 giving 1."
+   ]
   },
   {
    "id": "python-bool",
@@ -13003,7 +13198,10 @@
    "term": "bool",
    "definition": "The type of the logical values True and False. The bool() function converts any data: 0, an empty string, an empty list or None give False, everything else gives True.",
    "example": "Checking if a user is logged in or if a search bar is empty before processing a request.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The logical type with True and False; empty or zero values convert to False."
+   ]
   },
   {
    "id": "python-upper",
@@ -13013,7 +13211,10 @@
    "term": ".upper()",
    "definition": "Makes all letters big (uppercase).",
    "example": "\"hello\".upper() returns \"HELLO\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that turns every letter into a capital."
+   ]
   },
   {
    "id": "python-lower",
@@ -13033,7 +13234,10 @@
    "term": ".strip()",
    "definition": "Removes extra spaces, tabs and line breaks at the beginning and at the end of the text, leaving the inside untouched.",
    "example": "\" data \".strip() returns \"data\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that removes spaces and line breaks at both ends."
+   ]
   },
   {
    "id": "python-replace",
@@ -13043,7 +13247,10 @@
    "term": ".replace()",
    "definition": "Swaps a part of the text with something else.",
    "example": "\"red car\".replace(\"red\", \"blue\") returns \"blue car\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that swaps every occurrence of one piece of text for another."
+   ]
   },
   {
    "id": "python-split-2",
@@ -13053,7 +13260,10 @@
    "term": ".split()",
    "definition": "Cuts the text into a list of pieces at every occurrence of the separator you pass (whitespace by default).",
    "example": "\"apple,banana\".split(\",\") returns [\"apple\", \"banana\"]",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that cuts text into a list at each separator, whitespace by default."
+   ]
   },
   {
    "id": "python-join-2",
@@ -13063,7 +13273,10 @@
    "term": ".join()",
    "definition": "Puts a list of strings together into one, inserting the string you call the method on between them (the separator).",
    "example": "\"-\".join([\"hot\", \"dog\"]) returns \"hot-dog\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that combines a list of strings, putting the separator between them."
+   ]
   },
   {
    "id": "python-capitalize",
@@ -13073,7 +13286,10 @@
    "term": ".capitalize()",
    "definition": "Makes only the very first letter of the text uppercase and every other letter lowercase.",
    "example": "\"paris\".capitalize() returns \"Paris\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that capitalises only the first letter and lowers the rest."
+   ]
   },
   {
    "id": "python-title",
@@ -13093,7 +13309,10 @@
    "term": ".startswith()",
    "definition": "Checks if the text starts with a specific word (True or False).",
    "example": "\"https://site.com\".startswith(\"https\") returns True",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that checks whether text begins with a given prefix."
+   ]
   },
   {
    "id": "python-endswith",
@@ -13103,7 +13322,10 @@
    "term": ".endswith()",
    "definition": "Checks if the text ends with a specific word (True or False).",
    "example": "\"file.csv\".endswith(\".csv\") returns True",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that checks whether text finishes with a given suffix."
+   ]
   },
   {
    "id": "python-find",
@@ -13113,7 +13335,10 @@
    "term": ".find()",
    "definition": "Looks for a piece of text and returns the position (index) of its first occurrence, or -1 if it is not found.",
    "example": "\"mail@test.com\".find(\"@\") returns 4",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that gives the position of a piece of text, or -1 if absent."
+   ]
   },
   {
    "id": "python-count",
@@ -13123,7 +13348,10 @@
    "term": ".count()",
    "definition": "Counts how many times a word or letter appears.",
    "example": "\"banana\".count(\"a\") returns 3",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that tells how many times a piece of text appears."
+   ]
   },
   {
    "id": "python-isdigit",
@@ -13133,7 +13361,10 @@
    "term": ".isdigit()",
    "definition": "Checks if the text contains only numbers.",
    "example": "\"061234\".isdigit() returns True",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that checks whether every character is a digit."
+   ]
   },
   {
    "id": "python-isalpha",
@@ -13143,7 +13374,10 @@
    "term": ".isalpha()",
    "definition": "Checks if the text contains only letters (no numbers, no spaces).",
    "example": "\"Theo\".isalpha() returns True",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that checks whether every character is a letter."
+   ]
   },
   {
    "id": "python-isspace",
@@ -13153,7 +13387,10 @@
    "term": ".isspace()",
    "definition": "Checks if the text contains only whitespace (spaces, tabs, line breaks) and at least one character. An empty string returns False.",
    "example": "\" \".isspace() returns True",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that checks whether a non-empty text holds only whitespace."
+   ]
   },
   {
    "id": "python-format",
@@ -13163,7 +13400,10 @@
    "term": ".format()",
    "definition": "String method that inserts values in place of the curly braces {} in a text. The older way of formatting, still common; f-strings have largely replaced it.",
    "example": "\"Hello {}!\".format(\"Theo\") returns \"Hello Theo!\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The older string method that fills curly braces in a text with values."
+   ]
   },
   {
    "id": "python-lstrip",
@@ -13173,7 +13413,10 @@
    "term": ".lstrip()",
    "definition": "Removes extra spaces only on the left side (start).",
    "example": "\" msg\".lstrip() returns \"msg\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that removes whitespace on the left side only."
+   ]
   },
   {
    "id": "python-rstrip",
@@ -13183,7 +13426,10 @@
    "term": ".rstrip()",
    "definition": "Removes extra spaces only on the right side (end).",
    "example": "\"msg \".rstrip() returns \"msg\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The string method that removes whitespace on the right side only."
+   ]
   },
   {
    "id": "python-float",
@@ -13193,7 +13439,10 @@
    "term": "float()",
    "definition": "Converts a value into a number with decimals.",
    "example": "float(\"19.99\") returns 19.99",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that converts a value to a number with decimals."
+   ]
   },
   {
    "id": "python-sum",
@@ -13203,7 +13452,10 @@
    "term": "sum()",
    "definition": "Calculates the total of a list of numbers.",
    "example": "sum([10, 20]) returns 30",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that adds up all the numbers of a list."
+   ]
   },
   {
    "id": "python-max",
@@ -13213,7 +13465,10 @@
    "term": "max()",
    "definition": "Returns the largest item in a list or group of numbers.",
    "example": "max(5, 10, 2) returns 10 (your best performing day).",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that gives the largest value of a list."
+   ]
   },
   {
    "id": "python-min",
@@ -13243,7 +13498,10 @@
    "term": "sorted()",
    "definition": "Returns a new list with items sorted (alphabetical or numerical).",
    "example": "sorted([3, 1, 2]) returns [1, 2, 3].",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The built-in that gives a new list in order, leaving the original untouched."
+   ]
   },
   {
    "id": "python-abs",
@@ -13263,7 +13521,10 @@
    "term": "SyntaxError",
    "definition": "The code is not written correctly (like a grammar mistake).",
    "example": "Forgetting a \":\" at the end of a line or a closing parenthesis.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when code is not written in valid Python, like a missing colon."
+   ]
   },
   {
    "id": "python-nameerror",
@@ -13273,7 +13534,10 @@
    "term": "NameError",
    "definition": "You are trying to use a variable or a function that does not exist.",
    "example": "Typing prnt(\"Hello\") instead of print(\"Hello\").",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when you use a name that was never defined."
+   ]
   },
   {
    "id": "python-typeerror",
@@ -13283,7 +13547,10 @@
    "term": "TypeError",
    "definition": "You are using the wrong type of data for an action.",
    "example": "Trying to add a number and a text: 10 + \"emails\".",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when an operation gets the wrong kind of value, like adding text to a number."
+   ]
   },
   {
    "id": "python-valueerror",
@@ -13293,7 +13560,10 @@
    "term": "ValueError",
    "definition": "The type is correct, but the value is not possible.",
    "example": "Trying to convert text into a number: int(\"apple\").",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when the kind of value is right but its content is not, like int of abc."
+   ]
   },
   {
    "id": "python-indexerror",
@@ -13303,7 +13573,10 @@
    "term": "IndexError",
    "definition": "You are trying to access a position in a list that does not exist.",
    "example": "Asking for the 5th item in a list that only has 3 items.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when you ask for a list position that does not exist."
+   ]
   },
   {
    "id": "python-keyerror",
@@ -13313,7 +13586,10 @@
    "term": "KeyError",
    "definition": "You are looking for a key in a dictionary that is not there.",
    "example": "Looking for \"email_address\" in a dictionary where the key is called \"email\".",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when a dict has no entry for the key you asked for."
+   ]
   },
   {
    "id": "python-filenotfounderror",
@@ -13323,7 +13599,10 @@
    "term": "FileNotFoundError",
    "definition": "Python cannot find the file you are trying to open.",
    "example": "Trying to open \"report_january.csv\" but the file is not in the folder.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when the path you try to open leads to no file."
+   ]
   },
   {
    "id": "python-zerodivisionerror",
