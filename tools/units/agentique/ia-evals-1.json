@@ -89,7 +89,27 @@
     "A higher temperature",
     "A bigger model"
    ],
-   "explain": "Three tries prove little: answers vary and a change can break other cases. Compare scores on the same set, before and after."
+   "explain": "Three tries prove little: answers vary and a change can break other cases. Compare scores on the same set, before and after.",
+   "variants": [
+    {
+     "prompt": "A teammate says the new prompt looks better on a few examples. What do you ask for?",
+     "choices": [
+      "Scores on the full eval set, before and after",
+      "A screenshot of one good answer",
+      "A vote of the team in a meeting",
+      "A switch to a bigger model"
+     ]
+    },
+    {
+     "prompt": "What makes an eval repeatable?",
+     "choices": [
+      "Fixed inputs, expected behaviour and a scoring method",
+      "A new random set of questions each time",
+      "A different grader on every run",
+      "Only checking results by feel"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -100,7 +120,27 @@
     "A human reading every answer",
     "Asking the model whether its JSON is valid"
    ],
-   "explain": "When a rule can be checked by code, use code: it is free, instant and never wrong about what it checks."
+   "explain": "When a rule can be checked by code, use code: it is free, instant and never wrong about what it checks.",
+   "variants": [
+    {
+     "prompt": "Which check suits a code-based grader?",
+     "choices": [
+      "The answer is a number between 1 and 5",
+      "The tone sounds friendly and warm",
+      "The answer is creative enough",
+      "The text feels on brand"
+     ]
+    },
+    {
+     "prompt": "Why prefer a code-based grader when it applies?",
+     "choices": [
+      "It is cheap, fast and fully reliable",
+      "It understands tone and style",
+      "It needs a human to run",
+      "It improves the model itself"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -111,13 +151,45 @@
     "A count of the words",
     "A regular expression"
    ],
-   "explain": "Tone cannot be matched exactly. A judge model with a clear rubric scales, as long as you verify that it agrees with humans on a sample."
+   "explain": "Tone cannot be matched exactly. A judge model with a clear rubric scales, as long as you verify that it agrees with humans on a sample.",
+   "variants": [
+    {
+     "prompt": "Which check needs an LLM judge rather than code?",
+     "choices": [
+      "Whether the answer is helpful and polite",
+      "Whether the output is valid JSON",
+      "Whether the number is in range",
+      "Whether a test passes"
+     ]
+    },
+    {
+     "prompt": "What must an LLM judge be given to grade well?",
+     "choices": [
+      "A precise rubric with criteria",
+      "A high temperature",
+      "No instructions at all",
+      "The answer key only"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "An LLM judge never needs to be checked, since it is a model too.",
    "isTrue": false,
-   "explain": "False: judges have biases (they favor long answers, or their own style). Compare their grades with human grades on a sample before trusting them."
+   "explain": "False: judges have biases (they favor long answers, or their own style). Compare their grades with human grades on a sample before trusting them.",
+   "variants": [
+    {
+     "prompt": "The grades of an LLM judge should be compared with human grades on a sample.",
+     "isTrue": true,
+     "explain": "True. A judge can be biased or inconsistent; check its agreement with people before trusting it."
+    },
+    {
+     "prompt": "An LLM judge is always objective, so its scores can be trusted blindly.",
+     "isTrue": false,
+     "explain": "False. Judges have biases, like preferring longer answers. Validate them against human grades."
+    }
+   ]
   },
   {
    "kind": "order",
@@ -140,7 +212,27 @@
     "Switch to another model right away",
     "Raise max_tokens"
    ],
-   "explain": "The trace shows every prompt, tool call and result. You usually spot the bad step (wrong file, bad search, ignored error) in minutes."
+   "explain": "The trace shows every prompt, tool call and result. You usually spot the bad step (wrong file, bad search, ignored error) in minutes.",
+   "variants": [
+    {
+     "prompt": "What does a trace of an agent run record?",
+     "choices": [
+      "Each prompt, tool call, output, cost and time",
+      "Only the final answer of the run",
+      "Only the API key that was used",
+      "Only the name of the user"
+     ]
+    },
+    {
+     "prompt": "An agent made a costly mistake at step 7 of 12. What tool helps you see why?",
+     "choices": [
+      "Tracing of the run",
+      "A bigger context window",
+      "A new API key",
+      "A lower temperature"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,13 +243,45 @@
     "Fine-tune the model on the 40 cases",
     "Add rules in capital letters to the prompt"
    ],
-   "explain": "Error analysis shows which cause is the biggest. Fixing it first gives the largest gain for the effort."
+   "explain": "Error analysis shows which cause is the biggest. Fixing it first gives the largest gain for the effort.",
+   "variants": [
+    {
+     "prompt": "Why group failures by cause before fixing?",
+     "choices": [
+      "To fix the cause that breaks the most cases first",
+      "To make the final report look longer",
+      "To hide the errors from the rest of the team",
+      "To avoid reading any of the failures"
+     ]
+    },
+    {
+     "prompt": "What is error analysis?",
+     "choices": [
+      "Reading failed cases and sorting them by cause",
+      "Deleting all the cases that fail",
+      "Counting the tokens in each answer",
+      "Changing models at random until it works"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "An agent eval should also measure the cost and the number of steps, not only success.",
    "isTrue": true,
-   "explain": "True: an agent that succeeds for 4 euros per task may be useless. Success, cost, time and steps together decide."
+   "explain": "True: an agent that succeeds for 4 euros per task may be useless. Success, cost, time and steps together decide.",
+   "variants": [
+    {
+     "prompt": "Two agents both succeed, but one takes 40 steps and costs ten times more. A good eval shows it.",
+     "isTrue": true,
+     "explain": "True. Success alone hides cost and speed; measure steps and spend too."
+    },
+    {
+     "prompt": "For an agent, success rate is the only metric worth tracking.",
+     "isTrue": false,
+     "explain": "False. Cost, number of steps and time matter too, especially at scale."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -168,7 +292,27 @@
     "The grader is too strict",
     "The temperature is too low"
    ],
-   "explain": "A useful eval contains the hard cases, the strange inputs and the past failures. A perfect score usually means the test is too easy."
+   "explain": "A useful eval contains the hard cases, the strange inputs and the past failures. A perfect score usually means the test is too easy.",
+   "variants": [
+    {
+     "prompt": "What should a golden dataset include besides typical cases?",
+     "choices": [
+      "Hard cases and edge cases",
+      "Only the easiest examples",
+      "Only cases that already pass",
+      "Random text from the web"
+     ]
+    },
+    {
+     "prompt": "An eval passes 100 percent but users report failures. What is likely?",
+     "choices": [
+      "The eval misses the real cases users hit",
+      "Users are always wrong about it",
+      "The model is now simply perfect",
+      "The grader is far too strict"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -179,7 +323,27 @@
     "Trust its public benchmark scores",
     "Ask a few users if they like it better"
    ],
-   "explain": "Public benchmarks are generic. Only your own cases tell you whether the new model is better for your task."
+   "explain": "Public benchmarks are generic. Only your own cases tell you whether the new model is better for your task.",
+   "variants": [
+    {
+     "prompt": "A cheaper model is announced. How do you decide whether to switch?",
+     "choices": [
+      "Run your evals and compare quality, cost and speed",
+      "Switch at once to save some money",
+      "Read its marketing page and nothing else",
+      "Wait for a friend to try it first"
+     ]
+    },
+    {
+     "prompt": "Why not rely on public benchmarks to pick a model?",
+     "choices": [
+      "They may not reflect your own tasks",
+      "They are always fake",
+      "They only test images",
+      "They cost too much to read"
+     ]
+    }
+   ]
   }
  ]
 }

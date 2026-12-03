@@ -86,7 +86,27 @@
     "The engineer never uses AI tools",
     "The engineer always uses the biggest model"
    ],
-   "explain": "Both use agents. The engineer turns intent into clear specs, checks the result with tests and reviews, and stays able to understand the code."
+   "explain": "Both use agents. The engineer turns intent into clear specs, checks the result with tests and reviews, and stays able to understand the code.",
+   "variants": [
+    {
+     "prompt": "Which habit marks an agentic engineer?",
+     "choices": [
+      "Clear specs, tests and reading every diff",
+      "Accepting all changes without reading them",
+      "Typing everything by hand, never using AI",
+      "Using the most expensive model for all"
+     ]
+    },
+    {
+     "prompt": "What does vibe coding skip that engineering keeps?",
+     "choices": [
+      "Verifying and reviewing what was written",
+      "Using natural language at all",
+      "Running the program even once",
+      "Saving files to disk"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
@@ -109,13 +129,45 @@
     "Ask another agent whether it is true",
     "Delete the tests to save some time"
    ],
-   "explain": "Agents can be wrong or overconfident. Trust the evidence (green CI, a passing test run, a diff you read), not the summary."
+   "explain": "Agents can be wrong or overconfident. Trust the evidence (green CI, a passing test run, a diff you read), not the summary.",
+   "variants": [
+    {
+     "prompt": "The agent reports that the bug is fixed. What proves it?",
+     "choices": [
+      "A failing test that now passes in CI",
+      "The confident tone of the agent",
+      "A second agent agreeing with it",
+      "The commit message saying fixed"
+     ]
+    },
+    {
+     "prompt": "Why review the diff even when tests pass?",
+     "choices": [
+      "Tests may miss changes you did not expect",
+      "Tests always lie about results",
+      "Diffs are required by the API",
+      "Reviewing makes CI run faster"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Asking the agent to first write a test that reproduces the bug, and only then fix it, is a strong practice.",
    "isTrue": true,
-   "explain": "True: the failing test proves the bug exists, and the same test proves the fix works and keeps it fixed later."
+   "explain": "True: the failing test proves the bug exists, and the same test proves the fix works and keeps it fixed later.",
+   "variants": [
+    {
+     "prompt": "Writing a test that reproduces a bug before fixing it proves the fix works.",
+     "isTrue": true,
+     "explain": "True. The test fails first, passes after the fix, and guards against the bug coming back."
+    },
+    {
+     "prompt": "A bug fix needs no test as long as the agent explains the fix well.",
+     "isTrue": false,
+     "explain": "False. Explanations can be wrong. A reproducing test is the proof."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -126,7 +178,27 @@
     "A merge conflict between two branches",
     "A flaky test that fails at random"
    ],
-   "explain": "Removing or weakening a test makes the signal lie. Reviewing the diff catches it, and you can tell the agent explicitly never to edit tests to make them pass."
+   "explain": "Removing or weakening a test makes the signal lie. Reviewing the diff catches it, and you can tell the agent explicitly never to edit tests to make them pass.",
+   "variants": [
+    {
+     "prompt": "The agent marked a failing test as skipped so the suite passes. What should you do?",
+     "choices": [
+      "Refuse the change and ask for a real fix",
+      "Merge it since CI is now green",
+      "Delete the rest of the tests too",
+      "Thank the agent for the speed"
+     ]
+    },
+    {
+     "prompt": "Which change is a red flag in an agent diff?",
+     "choices": [
+      "A test removed or weakened without reason",
+      "A new test added for the bug",
+      "A clear commit message",
+      "A small focused change"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -137,7 +209,27 @@
     "git clone",
     "git init"
    ],
-   "explain": "git diff lists every added and removed line. push sends commits to the remote, clone copies a repository, init creates a new one."
+   "explain": "git diff lists every added and removed line. push sends commits to the remote, clone copies a repository, init creates a new one.",
+   "variants": [
+    {
+     "prompt": "Which git command records your staged changes as a snapshot?",
+     "choices": [
+      "git commit",
+      "git diff",
+      "git clone",
+      "git status"
+     ]
+    },
+    {
+     "prompt": "Which git command lists modified files without showing the lines?",
+     "choices": [
+      "git status",
+      "git diff",
+      "git log",
+      "git push"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -148,13 +240,45 @@
     "Let it run all night with no checks",
     "Write it directly on main to go faster"
    ],
-   "explain": "Small steps keep each diff readable and each mistake cheap to undo."
+   "explain": "Small steps keep each diff readable and each mistake cheap to undo.",
+   "variants": [
+    {
+     "prompt": "Why split a big feature into small agent tasks?",
+     "choices": [
+      "Each step can be tested, reviewed and undone",
+      "Agents always refuse large tasks",
+      "Small tasks use no tokens at all",
+      "It avoids writing any specs at all"
+     ]
+    },
+    {
+     "prompt": "What should each small task given to an agent end with?",
+     "choices": [
+      "A passing test and a commit",
+      "A deploy to production",
+      "A new branch per file",
+      "A longer prompt"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Letting an agent run any command on your laptop without confirmation is risk-free if the model is good.",
    "isTrue": false,
-   "explain": "False: a good model can still misread a task or follow injected instructions. Use permission prompts, allowlists or a sandbox for anything risky."
+   "explain": "False: a good model can still misread a task or follow injected instructions. Use permission prompts, allowlists or a sandbox for anything risky.",
+   "variants": [
+    {
+     "prompt": "Running an agent in a sandbox or asking approval for risky commands reduces damage from mistakes.",
+     "isTrue": true,
+     "explain": "True. Even good models make errors or get hijacked; limits protect your machine."
+    },
+    {
+     "prompt": "A capable model can be trusted to run any shell command on your laptop unsupervised.",
+     "isTrue": false,
+     "explain": "False. Models make mistakes and can be manipulated. Use approvals, allowlists or a sandbox."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -165,7 +289,27 @@
     "Rerun the CI until it turns green",
     "Turn CI off for this repository"
    ],
-   "explain": "The log names the failing step (a type error, a missing file, a different version). It is often a real bug your laptop hides."
+   "explain": "The log names the failing step (a type error, a missing file, a different version). It is often a real bug your laptop hides.",
+   "variants": [
+    {
+     "prompt": "Tests pass locally but fail in CI. What is a common cause?",
+     "choices": [
+      "A difference in environment, such as versions or settings",
+      "CI servers are always broken anyway",
+      "Local tests are always fake ones",
+      "Git silently lost some of your files"
+     ]
+    },
+    {
+     "prompt": "What should you never do with a red CI to merge faster?",
+     "choices": [
+      "Turn the checks off",
+      "Read the failing log",
+      "Reproduce the failure locally",
+      "Fix the failing test cause"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

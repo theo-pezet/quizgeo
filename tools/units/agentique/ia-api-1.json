@@ -93,7 +93,27 @@
    "code": {
     "lang": "python",
     "src": "import os\nfrom anthropic import Anthropic\n\nclient = Anthropic(api_key=os.environ[\"ANTHROPIC_API_KEY\"])\nreply = client.messages.create(\n    model=MODEL,\n    max_tokens=300,\n    messages=[{\"role\": \"user\", \"content\": \"3 blog titles about running\"}],\n)\nprint(reply.content[0].text)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "In the script shown, why is the key read with os.environ?",
+     "choices": [
+      "So the secret never appears in the source code",
+      "So the model can read the key in its answer",
+      "So each user types the key in the prompt",
+      "So the key is shared publicly on GitHub"
+     ]
+    },
+    {
+     "prompt": "In the script shown, what will the program print?",
+     "choices": [
+      "The text of the first block of the reply",
+      "The value of the API key",
+      "The list of available models",
+      "The number of tokens used"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -104,13 +124,45 @@
     "The number of calls allowed per minute",
     "The price paid for each token"
    ],
-   "explain": "max_tokens caps the generated output. The prompt size is limited by the context window, the number of calls by the rate limit, and the price by the provider."
+   "explain": "max_tokens caps the generated output. The prompt size is limited by the context window, the number of calls by the rate limit, and the price by the provider.",
+   "variants": [
+    {
+     "prompt": "Which setting caps the length of the generated answer in an API call?",
+     "choices": [
+      "max_tokens",
+      "temperature",
+      "model",
+      "messages"
+     ]
+    },
+    {
+     "prompt": "Lowering max_tokens from 1,000 to 200 mainly changes what?",
+     "choices": [
+      "The longest answer the model may write",
+      "The size of the prompt it may read",
+      "The number of calls allowed per day",
+      "The quality of the model weights"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "The API remembers your previous call, so the second call only needs to contain the new question.",
    "isTrue": false,
-   "explain": "False: the API is stateless. To continue a conversation, your code resends the earlier messages, which is also why long chats cost more and more."
+   "explain": "False: the API is stateless. To continue a conversation, your code resends the earlier messages, which is also why long chats cost more and more.",
+   "variants": [
+    {
+     "prompt": "A chat app must resend the earlier messages with each call, because the API keeps no memory.",
+     "isTrue": true,
+     "explain": "True. The API is stateless: your code holds the history and sends what is useful every time."
+    },
+    {
+     "prompt": "Once a conversation starts, the API stores it and replays it on later calls by itself.",
+     "isTrue": false,
+     "explain": "False. The API is stateless. Your code must store and resend the history."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -121,7 +173,27 @@
     "The prompt contains a syntax error to fix",
     "The model is offline for good: switch provider"
    ],
-   "explain": "429 is the standard \"too many requests\" code. Retrying with exponential backoff (1 s, 2 s, 4 s) is the normal answer; the SDKs often do it for you."
+   "explain": "429 is the standard \"too many requests\" code. Retrying with exponential backoff (1 s, 2 s, 4 s) is the normal answer; the SDKs often do it for you.",
+   "variants": [
+    {
+     "prompt": "What is exponential backoff?",
+     "choices": [
+      "Waiting longer after each failed retry",
+      "Sending requests faster after an error",
+      "Switching to a new key on every error",
+      "Retrying all requests at the same time"
+     ]
+    },
+    {
+     "prompt": "Which HTTP status code signals that you are sending too many requests?",
+     "choices": [
+      "429",
+      "200",
+      "404",
+      "301"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -145,7 +217,27 @@
     "assistant",
     "tool"
    ],
-   "explain": "The system prompt frames the whole conversation. user carries the requests, assistant the earlier answers, and tool results come back as their own messages."
+   "explain": "The system prompt frames the whole conversation. user carries the requests, assistant the earlier answers, and tool results come back as their own messages.",
+   "variants": [
+    {
+     "prompt": "In a messages list, which role holds the requests typed by the person using the app?",
+     "choices": [
+      "user",
+      "system",
+      "assistant",
+      "tool"
+     ]
+    },
+    {
+     "prompt": "Which role carries the earlier answers of the model in a messages list?",
+     "choices": [
+      "assistant",
+      "system",
+      "user",
+      "developer"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
@@ -167,13 +259,45 @@
     "Generate a new API key",
     "Send the same request twice at once"
    ],
-   "explain": "The model hit the output cap. Either allow more tokens or ask for a format that fits, such as 5 bullet points."
+   "explain": "The model hit the output cap. Either allow more tokens or ask for a format that fits, such as 5 bullet points.",
+   "variants": [
+    {
+     "prompt": "A reply ends abruptly and the stop reason says max_tokens. What happened?",
+     "choices": [
+      "The answer hit the length cap",
+      "The API key expired mid-answer",
+      "The model found an error in its code",
+      "The user closed the app too early"
+     ]
+    },
+    {
+     "prompt": "Which fix suits an answer cut off by the token cap?",
+     "choices": [
+      "Allow more tokens or ask for a shorter reply",
+      "Lower the temperature to zero",
+      "Switch to a new API key",
+      "Send the request twice at once"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "You need an SDK to use an LLM: without one, the model cannot be called.",
    "isTrue": false,
-   "explain": "False: the model is behind a plain HTTP API, reachable with curl or any HTTP library. The SDK only makes it easier (types, retries, streaming)."
+   "explain": "False: the model is behind a plain HTTP API, reachable with curl or any HTTP library. The SDK only makes it easier (types, retries, streaming).",
+   "variants": [
+    {
+     "prompt": "A model can be called with a plain HTTP request, without any SDK.",
+     "isTrue": true,
+     "explain": "True. The SDK is a convenience that handles auth, retries, streaming and types; the API itself is HTTP."
+    },
+    {
+     "prompt": "Without the official SDK, there is no way to reach the model.",
+     "isTrue": false,
+     "explain": "False. Any program that can send an HTTP request can call the API; the SDK only makes it easier."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -184,7 +308,27 @@
     "Retry the call as soon as it starts",
     "Set the temperature to 0"
    ],
-   "explain": "Streaming does not make the model faster, but the first words appear within a second or two, so the wait feels much shorter."
+   "explain": "Streaming does not make the model faster, but the first words appear within a second or two, so the wait feels much shorter.",
+   "variants": [
+    {
+     "prompt": "What does streaming change for the user of a chat app?",
+     "choices": [
+      "Text appears word by word instead of all at the end",
+      "Answers become shorter on average",
+      "Each answer costs half as much",
+      "The model makes fewer mistakes"
+     ]
+    },
+    {
+     "prompt": "Users find a chat app slow even though answers are good. What usually helps most?",
+     "choices": [
+      "Streaming the answer as it is generated",
+      "Raising max_tokens to the maximum",
+      "Retrying every call twice at once",
+      "Removing the system prompt"
+     ]
+    }
+   ]
   }
  ]
 }
