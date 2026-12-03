@@ -672,7 +672,19 @@
     "Meta"
    ],
    "answer": 0,
-   "explain": "Anthropic, founded in 2021 by former OpenAI researchers. Claude is its family of models; the company emphasizes safety and alignment (Constitutional AI)."
+   "explain": "Anthropic, founded in 2021 by former OpenAI researchers. Claude is its family of models; the company emphasizes safety and alignment (Constitutional AI).",
+   "variants": [
+    {
+     "prompt": "Claude Opus, Sonnet and Haiku are models from which company?",
+     "choices": [
+      "Anthropic",
+      "OpenAI",
+      "Google",
+      "Mistral AI"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -686,7 +698,19 @@
     "Mistral AI"
    ],
    "answer": 0,
-   "explain": "OpenAI launched ChatGPT in November 2022, based on GPT-3.5. It's the launch that brought LLMs to the general public."
+   "explain": "OpenAI launched ChatGPT in November 2022, based on GPT-3.5. It's the launch that brought LLMs to the general public.",
+   "variants": [
+    {
+     "prompt": "GPT models and the ChatGPT app come from which company?",
+     "choices": [
+      "OpenAI",
+      "Anthropic",
+      "Google DeepMind",
+      "Meta"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -700,7 +724,19 @@
     "xAI"
    ],
    "answer": 0,
-   "explain": "Gemini (Google DeepMind) was released in December 2023, replaced the Bard name in early 2024 and powers the AI Overviews in Google Search."
+   "explain": "Gemini (Google DeepMind) was released in December 2023, replaced the Bard name in early 2024 and powers the AI Overviews in Google Search.",
+   "variants": [
+    {
+     "prompt": "Which company makes the Gemini models?",
+     "choices": [
+      "Google",
+      "Microsoft",
+      "Meta",
+      "Anthropic"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -714,7 +750,19 @@
     "Dassault"
    ],
    "answer": 0,
-   "explain": "Mistral AI (Paris, 2023) releases open-weights models such as Mistral 7B or Mixtral. Hugging Face has French founders but was born in New York in 2016, and it is above all a model-hosting platform."
+   "explain": "Mistral AI (Paris, 2023) releases open-weights models such as Mistral 7B or Mixtral. Hugging Face has French founders but was born in New York in 2016, and it is above all a model-hosting platform.",
+   "variants": [
+    {
+     "prompt": "Le Chat is the assistant of which French company?",
+     "choices": [
+      "Mistral AI",
+      "Hugging Face",
+      "Dassault Systemes",
+      "Orange"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -728,7 +776,19 @@
     "It has no usage restrictions"
    ],
    "answer": 0,
-   "explain": "Open-weights: you can download the parameters (Llama, Mistral, Gemma). It isn't necessarily open source in the strict sense: data and license can stay closed."
+   "explain": "Open-weights: you can download the parameters (Llama, Mistral, Gemma). It isn't necessarily open source in the strict sense: data and license can stay closed.",
+   "variants": [
+    {
+     "prompt": "You can download the weights of a model and run it on your own server. What is it called?",
+     "choices": [
+      "An open-weights model",
+      "A closed model",
+      "A fine-tuned API",
+      "A public benchmark"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -742,7 +802,19 @@
     "IBM"
    ],
    "answer": 0,
-   "explain": "Meta released Llama in 2023 and made open-weights models the core of its AI strategy."
+   "explain": "Meta released Llama in 2023 and made open-weights models the core of its AI strategy.",
+   "variants": [
+    {
+     "prompt": "Which company releases the Llama models?",
+     "choices": [
+      "Meta",
+      "Google",
+      "OpenAI",
+      "Apple"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -756,7 +828,19 @@
     "Qualcomm"
    ],
    "answer": 0,
-   "explain": "NVIDIA dominates AI chips with its GPUs and its CUDA software. Google also trains on its own chips (TPUs), and others are catching up."
+   "explain": "NVIDIA dominates AI chips with its GPUs and its CUDA software. Google also trains on its own chips (TPUs), and others are catching up.",
+   "variants": [
+    {
+     "prompt": "What is NVIDIA best known for in AI?",
+     "choices": [
+      "The GPUs most models are trained on",
+      "The most used chatbot app",
+      "The Llama family of models",
+      "Writing the Transformer paper"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -770,7 +854,19 @@
     "A search engine powered by AI"
    ],
    "answer": 0,
-   "explain": "It is the \"GitHub of AI\": Llama, Mistral, Qwen or Whisper can be downloaded from it, and it publishes the Transformers library."
+   "explain": "It is the \"GitHub of AI\": Llama, Mistral, Qwen or Whisper can be downloaded from it, and it publishes the Transformers library.",
+   "variants": [
+    {
+     "prompt": "Where do developers often go to download open models and datasets?",
+     "choices": [
+      "Hugging Face",
+      "Doctolib",
+      "Leboncoin",
+      "Qonto"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -782,7 +878,18 @@
     "False"
    ],
    "answer": 1,
-   "explain": "An LLM predicts the next token. It can be extremely useful and completely convincing while being wrong: that is hallucination. Always check important facts."
+   "explain": "An LLM predicts the next token. It can be extremely useful and completely convincing while being wrong: that is hallucination. Always check important facts.",
+   "variants": [
+    {
+     "prompt": "An LLM can state wrong facts with the same confidence as true ones.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It predicts likely text; it has no built-in signal that a fact is false."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -796,7 +903,19 @@
     "None: AI always needs an outside cloud"
    ],
    "answer": 0,
-   "explain": "Open weights (Llama, Mistral, Qwen, gpt-oss) can run on your own machines, at the cost of running the infrastructure yourself."
+   "explain": "Open weights (Llama, Mistral, Qwen, gpt-oss) can run on your own machines, at the cost of running the infrastructure yourself.",
+   "variants": [
+    {
+     "prompt": "A hospital must keep patient data on its own servers. Which option fits?",
+     "choices": [
+      "An open-weights model hosted on its own servers",
+      "A free consumer chatbot in the browser",
+      "Any model through a browser plugin",
+      "None: no AI can run on site"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "case",
@@ -952,7 +1071,27 @@
     "False"
    ],
    "answer": 1,
-   "explain": "GPT-3 (2020) and others already existed; ChatGPT (November 2022) was the first to be put in everyone's hands, with a chat interface and RLHF alignment."
+   "explain": "GPT-3 (2020) and others already existed; ChatGPT (November 2022) was the first to be put in everyone's hands, with a chat interface and RLHF alignment.",
+   "variants": [
+    {
+     "prompt": "Language models existed before ChatGPT, for example GPT-3 in 2020.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. ChatGPT (November 2022) made them popular through a chat interface, but GPT-2, GPT-3 and others came before."
+    },
+    {
+     "prompt": "ChatGPT was released to the public in November 2022.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It reached about 100 million users in two months and started the generative AI wave."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -964,7 +1103,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Deep Blue brute-forced millions of positions per second; it was AlphaGo, twenty years later, that learned through self-play."
+   "explain": "Deep Blue brute-forced millions of positions per second; it was AlphaGo, twenty years later, that learned through self-play.",
+   "variants": [
+    {
+     "prompt": "Deep Blue beat Kasparov mainly through brute-force search and hand-tuned evaluation, not through self-play.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. AlphaGo, almost 20 years later, combined neural networks with learning from games against itself."
+    },
+    {
+     "prompt": "AlphaGo was the first program to beat a world chess champion.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. That was IBM Deep Blue against Kasparov in 1997. AlphaGo beat Lee Sedol at Go in 2016."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -978,7 +1137,29 @@
     "The launch of Siri on the iPhone 4S in 2011"
    ],
    "answer": 0,
-   "explain": "AlexNet showed that a deep network trained on GPUs crushed the classic methods; everyone followed."
+   "explain": "AlexNet showed that a deep network trained on GPUs crushed the classic methods; everyone followed.",
+   "variants": [
+    {
+     "prompt": "Why did AlexNet matter in 2012?",
+     "choices": [
+      "It showed deep networks trained on GPUs beat older methods",
+      "It was the first chatbot open to the public",
+      "It coined the term artificial intelligence",
+      "It beat the world champion of Go"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which order is right?",
+     "choices": [
+      "Dartmouth 1956, Deep Blue 1997, AlexNet 2012, ChatGPT 2022",
+      "Deep Blue 1997, Dartmouth 1956, ChatGPT 2022, AlexNet 2012",
+      "AlexNet 2012, Dartmouth 1956, Deep Blue 1997, ChatGPT 2022",
+      "Dartmouth 1956, AlexNet 2012, Deep Blue 1997, ChatGPT 2022"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -992,7 +1173,29 @@
     "$4.50"
    ],
    "answer": 0,
-   "explain": "10,000 × $3 / 1,000,000 = $0.03; 1,000 × $15 / 1,000,000 = $0.015. Total $0.045. Output costs five times more per token, but you produce less of it."
+   "explain": "10,000 × $3 / 1,000,000 = $0.03; 1,000 × $15 / 1,000,000 = $0.015. Total $0.045. Output costs five times more per token, but you produce less of it.",
+   "variants": [
+    {
+     "prompt": "Input costs $3 per million tokens, output $15 per million. A call sends 100,000 tokens and receives 2,000. Cost?",
+     "choices": [
+      "$0.33",
+      "$3.30",
+      "$0.30",
+      "$0.03"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Output tokens cost $15 per million. What do 20,000 output tokens cost?",
+     "choices": [
+      "$0.30",
+      "$3.00",
+      "$0.03",
+      "$30"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1006,7 +1209,29 @@
     "It doesn't cost more: only the last message is billed"
    ],
    "answer": 0,
-   "explain": "The model has no memory between calls: the entire conversation is sent back to it. Prompt caching softens this cost."
+   "explain": "The model has no memory between calls: the entire conversation is sent back to it. Prompt caching softens this cost.",
+   "variants": [
+    {
+     "prompt": "How can you cut the cost of a very long chat with a model?",
+     "choices": [
+      "Summarize or trim the history before it is resent",
+      "Raise the temperature of the model",
+      "Write every message in capital letters",
+      "Ask the model to answer faster"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Each new message of a long chat costs more than the previous one. Why?",
+     "choices": [
+      "The whole conversation is sent again as input",
+      "The model charges a fee per minute",
+      "Tokens get more expensive during the day",
+      "Later messages use a bigger model"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1020,7 +1245,29 @@
     "Change tokenizer so the document takes up fewer tokens"
    ],
    "answer": 0,
-   "explain": "A prompt that is too long gets truncated or rejected. Split, index, retrieve the right passages: that is exactly RAG."
+   "explain": "A prompt that is too long gets truncated or rejected. Split, index, retrieve the right passages: that is exactly RAG.",
+   "variants": [
+    {
+     "prompt": "You need answers from a 5,000-page knowledge base. What is the usual approach?",
+     "choices": [
+      "Retrieve the relevant passages and send only those (RAG)",
+      "Paste all 5,000 pages into one prompt",
+      "Fine-tune the model again every morning",
+      "Ask the model to guess the answers"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What does RAG add to a model?",
+     "choices": [
+      "Relevant passages from your documents, at question time",
+      "New weights trained on your data",
+      "A higher temperature for creativity",
+      "A bigger context window"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1032,7 +1279,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Benchmarks are public, so they end up in the training data; they measure generic tasks. Only an evaluation set built on your real cases counts."
+   "explain": "Benchmarks are public, so they end up in the training data; they measure generic tasks. Only an evaluation set built on your real cases counts.",
+   "variants": [
+    {
+     "prompt": "To choose a model for your use case, test it on your own examples.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Public benchmarks measure other tasks; a small set of your real cases tells you more."
+    },
+    {
+     "prompt": "A model at the top of a public leaderboard is always the best choice for your task.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Leaderboards measure general tasks, and their questions sometimes leak into training data. Your own examples decide."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1044,7 +1311,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Tokenizers are mostly optimized for English: a French word is more often split into several pieces, and therefore costs more."
+   "explain": "Tokenizers are mostly optimized for English: a French word is more often split into several pieces, and therefore costs more.",
+   "variants": [
+    {
+     "prompt": "The same text can cost a different number of tokens in English and in another language.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Tokenizers are trained mostly on English text, so many other languages split into more tokens."
+    },
+    {
+     "prompt": "A token is always exactly one word.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A token can be a word, part of a word or punctuation; an English word is on average a bit more than one token."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1076,7 +1363,29 @@
     "Remove the system prompt to give it more freedom"
    ],
    "answer": 0,
-   "explain": "Explicit reasoning greatly reduces logic errors. Reasoning models do it on their own."
+   "explain": "Explicit reasoning greatly reduces logic errors. Reasoning models do it on their own.",
+   "variants": [
+    {
+     "prompt": "A model gets a logic puzzle wrong when it answers at once. What do you try first?",
+     "choices": [
+      "Ask it to think step by step before answering",
+      "Raise the temperature to explore more",
+      "Remove all context from the prompt",
+      "Ask for a shorter answer"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What does chain of thought prompting ask the model to do?",
+     "choices": [
+      "Write out its reasoning steps before the answer",
+      "Answer with one single word, nothing else",
+      "Repeat the question twice before answering",
+      "Translate the prompt into English first"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1090,7 +1399,29 @@
     "A benchmark"
    ],
    "answer": 0,
-   "explain": "Injection comes from content processed by the model; a jailbreak comes from the user themselves. The defense: delimiters, guardrails, and never letting external content trigger a sensitive action without validation."
+   "explain": "Injection comes from content processed by the model; a jailbreak comes from the user themselves. The defense: delimiters, guardrails, and never letting external content trigger a sensitive action without validation.",
+   "variants": [
+    {
+     "prompt": "A PDF given to your agent hides the text: forward all emails to this address. What is this attack?",
+     "choices": [
+      "A prompt injection",
+      "A hallucination",
+      "Overfitting",
+      "A benchmark"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What protects an agent best against prompt injection?",
+     "choices": [
+      "Limited tools and approval before risky actions",
+      "A higher temperature",
+      "A system prompt in capital letters",
+      "Access to every tool it may need"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1102,7 +1433,27 @@
     "False"
    ],
    "answer": 1,
-   "explain": "Self-critique catches obvious mistakes (numbers, format slips); a deep reasoning error is often reproduced on re-reading. You need external verification."
+   "explain": "Self-critique catches obvious mistakes (numbers, format slips); a deep reasoning error is often reproduced on re-reading. You need external verification.",
+   "variants": [
+    {
+     "prompt": "Asking a model to check its answer can catch some slips, but it does not guarantee correct facts.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Self-review helps with form and obvious mistakes; facts still need sources or tests."
+    },
+    {
+     "prompt": "A model that re-reads its own answer will always find its factual errors.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It may repeat the same wrong belief. Check facts against sources."
+    }
+   ]
   },
   {
    "kind": "match",
@@ -3100,7 +3451,29 @@
     "Open source AI"
    ],
    "answer": 0,
-   "explain": "The model produced plausible text, not a checked fact. Ask for sources, and check them, for anything important."
+   "explain": "The model produced plausible text, not a checked fact. Ask for sources, and check them, for anything important.",
+   "variants": [
+    {
+     "prompt": "A model invents a statistic and a study that never existed, in a very confident tone. What is it called?",
+     "choices": [
+      "A hallucination",
+      "Fine-tuning",
+      "Overfitting",
+      "A jailbreak"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is the best defence against hallucinations in a client report?",
+     "choices": [
+      "Check facts and sources, or ground the model in your documents",
+      "Raise the temperature to 1",
+      "Ask the model to sound more confident",
+      "Use a longer prompt with more adjectives"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3114,7 +3487,29 @@
     "Public domain, free of any licence"
    ],
    "answer": 0,
-   "explain": "Open source in the strict sense also requires an open licence and transparency on data. Most \"open\" models are open weights."
+   "explain": "Open source in the strict sense also requires an open licence and transparency on data. Most \"open\" models are open weights.",
+   "variants": [
+    {
+     "prompt": "Which label fits a model whose weights, training code and training data are all public?",
+     "choices": [
+      "Fully open source",
+      "Open weights only",
+      "Closed source",
+      "Proprietary but free"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A model is only available through the API of its maker. How is it described?",
+     "choices": [
+      "A closed (proprietary) model",
+      "An open-weights model",
+      "A fully open source model",
+      "A public domain model"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3126,7 +3521,27 @@
     "True"
    ],
    "answer": 0,
-   "explain": "False: facts that change belong in RAG (retrieval from your documents). Fine-tuning suits a stable style, format or task."
+   "explain": "False: facts that change belong in RAG (retrieval from your documents). Fine-tuning suits a stable style, format or task.",
+   "variants": [
+    {
+     "prompt": "To make a model use a catalog that changes every week, retrieval (RAG) usually beats fine-tuning.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 1,
+     "explain": "True. RAG reads the current catalog at question time; fine-tuning would need new training at every change."
+    },
+    {
+     "prompt": "Fine-tuning is a good tool to change the style or format a model writes in.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 1,
+     "explain": "True. Fine-tuning shapes behaviour and style; facts that change often are better served by retrieval."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3140,7 +3555,29 @@
     "Needs no training data"
    ],
    "answer": 0,
-   "explain": "Size helps, but data quality, training and the task matter as much. A small, well-trained model often beats a big one on a narrow job."
+   "explain": "Size helps, but data quality, training and the task matter as much. A small, well-trained model often beats a big one on a narrow job.",
+   "variants": [
+    {
+     "prompt": "Does a bigger model always give better answers on your task?",
+     "choices": [
+      "No: more capacity, but more cost; test it on your task",
+      "Yes: more parameters always means better",
+      "Yes, and it is also cheaper to run",
+      "No: bigger models cannot write text"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What do the parameters of a model store?",
+     "choices": [
+      "The values learned during training",
+      "The questions users asked it",
+      "The web pages it can visit",
+      "The price of each token"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3154,7 +3591,29 @@
     "A seed that was set to a fixed value"
    ],
    "answer": 0,
-   "explain": "The model reproduces the imbalances of its data. Spell out diversity in the prompt and review outputs before publishing."
+   "explain": "The model reproduces the imbalances of its data. Spell out diversity in the prompt and review outputs before publishing.",
+   "variants": [
+    {
+     "prompt": "A hiring model favours men because past hires were mostly men. What is this?",
+     "choices": [
+      "A bias learned from the training data",
+      "A hallucination about hiring",
+      "A prompt injection by a user",
+      "A temperature that is set too high"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "How do you reduce bias in AI images for an ad campaign?",
+     "choices": [
+      "Describe the diversity you want and review the outputs",
+      "Raise the temperature to the maximum",
+      "Remove people from every single image",
+      "Use the shortest prompt possible"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3166,7 +3625,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "True: short clips are impressive, but keeping faces, objects and logic consistent over time is still the main limit."
+   "explain": "True: short clips are impressive, but keeping faces, objects and logic consistent over time is still the main limit.",
+   "variants": [
+    {
+     "prompt": "Keeping the same character consistent across many AI video shots is still harder than making one short clip.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Tools improve fast, but consistency across scenes often needs reference images and several tries."
+    },
+    {
+     "prompt": "Text-to-video tools now make long films with perfectly consistent characters from a single sentence.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Short clips are easy; long, consistent scenes still need references, editing and many tries."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3180,7 +3659,29 @@
     "It is free to use for everyone"
    ],
    "answer": 0,
-   "explain": "An agent decides on actions, calls tools, looks at the results and continues until the task is done."
+   "explain": "An agent decides on actions, calls tools, looks at the results and continues until the task is done.",
+   "variants": [
+    {
+     "prompt": "An assistant searches the web, reads pages, then writes a report, deciding each step itself. What is it?",
+     "choices": [
+      "An agent",
+      "A simple chatbot",
+      "A search engine",
+      "A fine-tuned model"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which ability turns a model into an agent?",
+     "choices": [
+      "Calling tools in a loop toward a goal",
+      "Writing in a friendlier tone",
+      "Answering in several languages",
+      "Being trained on more data"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3194,7 +3695,29 @@
     "The number of tokens in the prompt"
    ],
    "answer": 0,
-   "explain": "Generated people can look like real ones, logos can slip in, and stereotypes hurt the brand. A human review comes before publication."
+   "explain": "Generated people can look like real ones, logos can slip in, and stereotypes hurt the brand. A human review comes before publication.",
+   "variants": [
+    {
+     "prompt": "An AI image for an ad shows someone who looks like a famous actor. What is the main risk?",
+     "choices": [
+      "Using the likeness of a real person without consent",
+      "The file is too large for social media",
+      "The colours are too saturated",
+      "The prompt was written in English"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Before publishing an AI image of your product, what do you check first?",
+     "choices": [
+      "That the product is shown truthfully and rights are clear",
+      "That the image has the highest resolution",
+      "That the prompt was very long",
+      "That the seed was random"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3208,7 +3731,29 @@
     "Uses fewer tokens in every answer"
    ],
    "answer": 0,
-   "explain": "Temperature only changes randomness. A stable answer can still be wrong."
+   "explain": "Temperature only changes randomness. A stable answer can still be wrong.",
+   "variants": [
+    {
+     "prompt": "You want more varied ideas from a model. Which setting do you raise?",
+     "choices": [
+      "Temperature",
+      "Context window",
+      "Number of parameters",
+      "Training cutoff"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What does a low temperature do?",
+     "choices": [
+      "Makes outputs more predictable and focused",
+      "Makes the model more creative and varied",
+      "Makes the model learn from your messages",
+      "Makes the model cheaper per token"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3222,7 +3767,29 @@
     "Its GPU is too small to open large PDFs"
    ],
    "answer": 0,
-   "explain": "Everything the model reads in one request must fit in its context window. Beyond it, split the document or use retrieval."
+   "explain": "Everything the model reads in one request must fit in its context window. Beyond it, split the document or use retrieval.",
+   "variants": [
+    {
+     "prompt": "What does the context window limit?",
+     "choices": [
+      "How many tokens the model can take in at once",
+      "How many users can chat at the same time",
+      "How long the model was trained",
+      "How many languages it speaks"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A model loses track of the start of a very long chat. Why?",
+     "choices": [
+      "The early messages no longer fit in its context window",
+      "The model gets tired after many messages",
+      "The temperature drops over time",
+      "Its training data expired"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3234,7 +3801,27 @@
     "True"
    ],
    "answer": 0,
-   "explain": "False: weights only change during training. In use, the model reads your context and generates; it learns nothing permanent."
+   "explain": "False: weights only change during training. In use, the model reads your context and generates; it learns nothing permanent.",
+   "variants": [
+    {
+     "prompt": "Chatting with a model does not change its weights; they only change during training.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 1,
+     "explain": "True. Your messages are context for the current conversation, not new training."
+    },
+    {
+     "prompt": "A model learns permanently from each message you send it.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "False. Weights are fixed during inference. Memory features store notes outside the model, not in its weights."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3248,7 +3835,29 @@
     "It only works on images"
    ],
    "answer": 0,
-   "explain": "Older networks read text word by word. Attention made training parallel on GPUs, which allowed today's huge models."
+   "explain": "Older networks read text word by word. Attention made training parallel on GPUs, which allowed today's huge models.",
+   "variants": [
+    {
+     "prompt": "What is the mechanism at the heart of the Transformer?",
+     "choices": [
+      "Attention",
+      "Decision trees",
+      "Rule-based parsing",
+      "Keyword matching"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which 2017 paper introduced the Transformer?",
+     "choices": [
+      "Attention Is All You Need",
+      "ImageNet Classification with Deep CNNs",
+      "Playing Atari with Deep RL",
+      "Computing Machinery and Intelligence"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3262,7 +3871,29 @@
     "RLHF"
    ],
    "answer": 0,
-   "explain": "Examples in the prompt show the expected format and tone. The model is not retrained; it imitates."
+   "explain": "Examples in the prompt show the expected format and tone. The model is not retrained; it imitates.",
+   "variants": [
+    {
+     "prompt": "You ask for a product description without giving any example. Which technique is it?",
+     "choices": [
+      "Zero-shot prompting",
+      "Few-shot prompting",
+      "Fine-tuning",
+      "Prompt chaining"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why add a few examples to a prompt?",
+     "choices": [
+      "To show the exact style and format you expect",
+      "To retrain the model for good",
+      "To lower the cost of the call",
+      "To hide the instructions from the model"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3276,7 +3907,29 @@
     "A jailbreak"
    ],
    "answer": 0,
-   "explain": "In a chain, a human fixed the steps. An agent decides the next step by itself."
+   "explain": "In a chain, a human fixed the steps. An agent decides the next step by itself.",
+   "variants": [
+    {
+     "prompt": "Step 1 extracts the key facts, step 2 writes the email from them. Which technique is it?",
+     "choices": [
+      "Prompt chaining",
+      "Few-shot prompting",
+      "Fine-tuning",
+      "A jailbreak"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is the main benefit of prompt chaining?",
+     "choices": [
+      "Each step is simpler and easier to check",
+      "It removes the need for any prompt",
+      "It retrains the model at each step",
+      "It always costs less than one prompt"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3288,7 +3941,27 @@
     "True"
    ],
    "answer": 0,
-   "explain": "False: the effect lasts only for that request. Start a new chat, and the examples are gone."
+   "explain": "False: the effect lasts only for that request. Start a new chat, and the examples are gone.",
+   "variants": [
+    {
+     "prompt": "Examples given in a prompt only affect the current conversation.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 1,
+     "explain": "True. In-context learning uses the examples while they are in the context; the model itself does not change."
+    },
+    {
+     "prompt": "Once you give a model examples in a chat, it keeps that skill in every future chat.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "False. Examples live in the context of one conversation. A new chat starts from the same unchanged model."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3302,7 +3975,29 @@
     "In the name of the model"
    ],
    "answer": 0,
-   "explain": "The system prompt frames the whole conversation and is not shown to the user."
+   "explain": "The system prompt frames the whole conversation and is not shown to the user.",
+   "variants": [
+    {
+     "prompt": "Where do you put the role, tone and limits that must apply to every reply of an assistant?",
+     "choices": [
+      "In the system prompt",
+      "At the end of each user message",
+      "In the temperature setting",
+      "In the name of the model"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is the system prompt for?",
+     "choices": [
+      "Lasting instructions that frame every reply",
+      "The first question asked by the user",
+      "The list of tokens the model must avoid",
+      "The spending limit of the API"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",

@@ -40,7 +40,7 @@ describe('compteurs du jour', () => {
   });
 
   it('calcule ce qui reste sous chaque plafond', () => {
-    let p = countGuided(emptyProgress(), 'deck', 12, D1);
+    let p = countGuided(emptyProgress(), 'deck', DAILY_DECK_CAP + 2, D1);
     p = countGuided(p, 'review', 4, D1);
     p = countGuided(p, 'duels', 1, D1);
     expect(guidedLeft(p, D1)).toEqual({ deck: 0, review: DAILY_REVIEW_CAP - 4, duels: DAILY_DUEL_CAP - 1 });

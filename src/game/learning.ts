@@ -153,11 +153,11 @@ export function shouldPromptExplain(nthCorrect: number): boolean {
  * sans lire la question : c'est de la reconnaissance, pas du rappel.
  * `think` (unité déjà acquise) ajoute un temps pour retrouver la réponse de tête.
  */
-export const READ_MS_PER_WORD = 200;
-export const READ_MS_PER_CODE_LINE = 400;
-export const READ_MIN_MS = 1500;
-export const READ_MAX_MS = 8000;
-export const THINK_EXTRA_MS = 3000;
+export const READ_MS_PER_WORD = 120;
+export const READ_MS_PER_CODE_LINE = 250;
+export const READ_MIN_MS = 800;
+export const READ_MAX_MS = 4000;
+export const THINK_EXTRA_MS = 1500;
 
 export function choicesDelayMs(prompt: string, code: string | undefined, think: boolean): number {
   const words = prompt.split(/\s+/).filter((w) => w !== '').length;

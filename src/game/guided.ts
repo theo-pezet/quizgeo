@@ -17,13 +17,13 @@ import { PATH_TRAITS, currentUnit, isUnitUnlocked } from './mastery';
 import type { Catalog, DayKey, GuidedState, Progress, Traits, UnitId } from './types';
 import { emptyGuided, subjectUnits } from './types';
 
-export const DAILY_DECK_CAP = 10;
+export const DAILY_DECK_CAP = 20;
 /** Cartes nouvelles au plus parmi les cartes du deck du jour. */
-export const DAILY_NEW_CARDS = 4;
-export const DAILY_REVIEW_CAP = 10;
+export const DAILY_NEW_CARDS = 8;
+export const DAILY_REVIEW_CAP = 20;
 export const DAILY_DUEL_CAP = 5;
 /** Temps de réflexion avant de pouvoir retourner une carte du deck. */
-export const DECK_THINK_MS = 3000;
+export const DECK_THINK_MS = 2000;
 /** Pause entre deux blocs, en secondes. */
 export const BREAK_SECONDS = 60;
 

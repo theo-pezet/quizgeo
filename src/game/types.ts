@@ -136,6 +136,8 @@ export interface QcmExercise extends ExerciseBase {
    * (voir variants.ts), pour qu'on ne réponde plus par cœur.
    */
   variants?: QcmVariant[];
+  /** Forme du moment (voir variants.ts) : la réponse se tape au lieu de se choisir. */
+  typedNow?: boolean;
   /**
    * Questions de vocabulaire générées : la carte de chaque choix, alignée sur
    * `choices`. Une mauvaise réponse dit ainsi quelle notion a été prise pour
