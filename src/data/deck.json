@@ -11,6 +11,9 @@
    "example": "Optimizing blog post headers and meta descriptions to rank higher on Google for \"best running shoes\".",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Work on a site so it ranks higher in unpaid search results and gets more visits from them."
    ]
   },
   {
@@ -85,7 +88,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "Return on Investment: A measure used to evaluate the efficiency of an investment. Formula: {{c1::(Net Profit / Cost of Investment) * 100}}."
+   "cloze": "Return on Investment: A measure used to evaluate the efficiency of an investment. Formula: {{c1::(Net Profit / Cost of Investment) * 100}}.",
+   "alts": [
+    "How much an investment earned compared with what it cost, usually shown as a percentage."
+   ]
   },
   {
    "id": "marketing-kpi",
@@ -97,6 +103,9 @@
    "example": "A Social Media Manager tracking \"Monthly Follower Growth\" as a primary success metric.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A chosen metric that shows whether a team is on track toward an important objective."
    ]
   },
   {
@@ -146,6 +155,9 @@
    "example": "Using tools like Canva, Slack, or HubSpot via a monthly paid subscription.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Software you rent through a subscription and use online instead of installing it once for good."
    ]
   },
   {
@@ -170,6 +182,9 @@
    "example": "A tech blog linking to your startup's website: you receive a backlink that strengthens your site's credibility in Google's eyes.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A link from another website pointing to yours, which search engines read as a vote of trust."
    ]
   },
   {
@@ -182,6 +197,9 @@
    "example": "A link from the New York Times (Moz DA close to 95) is worth more than a link from a brand new personal blog (DA 5).",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A Moz score from 0 to 100 that predicts how well a whole site can rank, based on its links."
    ]
   },
   {
@@ -194,6 +212,9 @@
    "example": "Trying to get your product featured in the \"People Also Ask\" section of the Google SERP.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "The list of results a search engine shows after someone types a query."
    ]
   },
   {
@@ -242,6 +263,9 @@
    "example": "Someone who fills out a \"Contact Us\" form on your website to get a quote.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A potential customer who has shown interest, for example by leaving an email address."
    ]
   },
   {
@@ -254,6 +278,9 @@
    "example": "Awareness (Top), Consideration (Middle), and Conversion (Bottom).",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A model of the buying journey, from first awareness to purchase, that narrows at every stage."
    ]
   },
   {
@@ -266,6 +293,9 @@
    "example": "A viral TikTok video or an educational blog post aimed at people who don't know your brand yet.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The first stage of the buying journey, where the aim is to get noticed by people who do not know you yet."
    ]
   },
   {
@@ -278,6 +308,9 @@
    "example": "Sending a case study or a comparison guide to someone who signed up for your newsletter.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The stage of the buying journey where prospects compare options and learn more about your offer."
    ]
   },
   {
@@ -290,6 +323,9 @@
    "example": "Offering a \"15-minute free consultation\" or a \"limited time discount code\" to close the sale.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The last stage of the buying journey, where prospects are ready to choose and buy."
    ]
   },
   {
@@ -314,6 +350,9 @@
    "example": "A user searching for \"healthy recipes\" and clicking on your blog without it being a \"Sponsored\" link.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Visits that come from unpaid search results rather than from ads."
    ]
   },
   {
@@ -410,6 +449,9 @@
    "example": "Setting alt=\"Man playing badminton\" on the img tag so a screen reader can describe the photo and Google understands what it shows.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "The written description of an image, read by screen readers and shown if the image fails to load."
    ]
   },
   {
@@ -422,6 +464,9 @@
    "example": "The 160-character snippet under the title in Google search results.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "The short page summary that often appears under the title in search results."
    ]
   },
   {
@@ -434,6 +479,9 @@
    "example": "In the sentence \"Click here for our pricing,\" the words \"Click here\" are the anchor text.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "The words a reader sees and clicks on in a link."
    ]
   },
   {
@@ -626,6 +674,9 @@
    "example": "A \"Site map\" page in the footer that lists every section to help visitors (and bots) find their way around.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A list of the pages of a site and how they are organized, for visitors or for crawlers."
    ]
   },
   {
@@ -806,6 +857,9 @@
    "example": "Clicking a link and landing on a \"404 Not Found\" error page because the article was deleted.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A link that leads to an error page because its target was moved or removed."
    ]
   },
   {
@@ -890,6 +944,9 @@
    "example": "A bad SEO practice: \"We sell the best footballs. Our footballs are cheap footballs. Buy footballs here.\"",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Cramming a search term into a page again and again to try to trick rankings."
    ]
   },
   {
@@ -902,6 +959,9 @@
    "example": "\"Best red badminton racket for beginners\" instead of just \"Racket\".",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A precise, multi-word search with few searches per month but buyers close to a decision."
    ]
   },
   {
@@ -926,6 +986,9 @@
    "example": "Focusing on high-quality content and natural link building.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Ranking methods that serve real readers and respect the rules set by search engines."
    ]
   },
   {
@@ -938,6 +1001,9 @@
    "example": "Using \"hidden text\" or \"link farms\" to trick Google's algorithm.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Ranking tricks that break search engine rules and risk a penalty."
    ]
   },
   {
@@ -1774,6 +1840,9 @@
    "example": "Having a main \"SEO Guide\" page linking to sub-pages like \"Technical SEO\" and \"On-Page SEO\".",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A set of related articles linked to one main pillar page that covers the broad subject."
    ]
   },
   {
@@ -1786,6 +1855,9 @@
    "example": "Ensuring your site loads fast so Google can crawl more of your important pages daily.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "How many pages of a site a search bot is willing to visit over a given period."
    ]
   },
   {
@@ -1798,6 +1870,9 @@
    "example": "Using rel=\"canonical\" so Google knows which version of a product page to rank.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A link element in the head of a page that names the preferred URL among duplicate versions."
    ]
   },
   {
@@ -1810,6 +1885,9 @@
    "example": "Moving your blog from /old-blog to /new-blog and sending all traffic to the new address.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A permanent move from an old URL to a new one that passes most of its ranking value along."
    ]
   },
   {
@@ -1822,6 +1900,9 @@
    "example": "Using the file to tell Google NOT to crawl your \"Admin\" login page.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A file at the root of a site that tells crawlers which areas they may or may not visit."
    ]
   },
   {
@@ -1834,6 +1915,9 @@
    "example": "Adding a Recipe JSON-LD block to a recipe page so Google shows the star rating and cooking time in the SERP.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "Structured data, often in JSON-LD, that describes page content so results can show stars, prices or FAQs."
    ]
   },
   {
@@ -1846,6 +1930,9 @@
    "example": "Showing the credentials of the coach who wrote a fitness article to prove expertise.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Google quality criteria that check whether content shows firsthand experience, real expertise and trust."
    ]
   },
   {
@@ -1858,6 +1945,9 @@
    "example": "Winning a \"Featured Snippet\" that answers a user's question directly at the top of Google.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Extra result formats on a results page, like featured snippets, maps, images or news boxes."
    ]
   },
   {
@@ -1870,6 +1960,9 @@
    "example": "Using natural, conversational phrases and long-tail keywords like \"Where is the best badminton court?\".",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Adapting pages so they answer questions asked out loud to assistants like Siri or Alexa."
    ]
   },
   {
@@ -1882,6 +1975,9 @@
    "example": "Ensuring your mobile site has the same content as your desktop site.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Google mainly crawls and ranks the phone version of a page rather than its desktop version."
    ]
   },
   {
@@ -2303,6 +2399,9 @@
    "example": "Identifying if a user wants to \"Buy\" (Commercial intent) or just \"Learn\" (Informational intent).",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "What a person actually wants to get or do when typing a query: learn, compare, buy or find a site."
    ]
   },
   {
@@ -2375,6 +2474,9 @@
    "example": "Searching \"weather in Paris\", reading the temperature right on Google and closing the tab without opening any site.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A query answered right on the results page, so the user never visits any site."
    ]
   },
   {
@@ -3006,6 +3108,9 @@
    "example": "Seeing a \"Top 10\" list and creating a \"Top 50\" list that is more detailed.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Find a popular piece that earns links, publish a stronger version, then ask linking sites to point to yours."
    ]
   },
   {
@@ -3018,6 +3123,9 @@
    "example": "If you write about \"Apple,\" LSI keywords like \"iPhone,\" \"Fruit,\" or \"Steve Jobs\" help Google understand the context.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "SEO jargon for related words and phrases around a main term; the name refers to a method Google does not use."
    ]
   },
   {
@@ -3030,6 +3138,9 @@
    "example": "A tool telling you to use the word \"Algorithm\" more often to rank for the keyword \"AI Marketing\".",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A score that rises when a word is frequent in one document but rare across a whole collection."
    ]
   },
   {
@@ -3042,6 +3153,9 @@
    "example": "Fixing a layout shift so buttons don't move while the page is loading.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "Three Google metrics of page experience: loading speed, responsiveness and visual stability."
    ]
   },
   {
@@ -3054,6 +3168,9 @@
    "example": "Optimizing the main hero image so it appears instantly for the user.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "The time until the biggest visible element of a page, often a hero image or a heading, is displayed."
    ]
   },
   {
@@ -3066,6 +3183,9 @@
    "example": "Ensuring a user can click \"Sign Up\" immediately without the browser freezing.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A retired Google metric that timed the wait before a page reacted to the first click or tap."
    ]
   },
   {
@@ -3078,6 +3198,9 @@
    "example": "Avoiding annoying \"jumps\" where text moves down because an ad finally loaded.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A score of how much page elements jump around unexpectedly while the page loads."
    ]
   },
   {
@@ -3090,6 +3213,9 @@
    "example": "Linking from a blog post about running shoes to your running shoes category page.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Links between pages of the same site, which help readers and bots move around it."
    ]
   },
   {
@@ -3102,6 +3228,9 @@
    "example": "Linking to a study on Forbes.com to back up your marketing claims.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Links from your pages to other websites, for example to cite a trusted source."
    ]
   },
   {
@@ -3114,6 +3243,9 @@
    "example": "Adding rel=\"nofollow\" to links in your blog comments (and rel=\"sponsored\" to paid links) so you don't vouch for those links to Google.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A link marked so search engines are asked not to pass ranking credit to its target."
    ]
   },
   {
@@ -3126,6 +3258,9 @@
    "example": "A plain link with no rel=\"nofollow\", rel=\"sponsored\" or rel=\"ugc\": Google can follow it and give it weight.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A normal link with no rel attribute holding it back, so it can pass ranking credit."
    ]
   },
   {
@@ -3138,6 +3273,9 @@
    "example": "A site at DR 80 has a far stronger link profile than one at DR 10, but its pages still have to earn their rankings.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "An Ahrefs score from 0 to 100 that rates the strength of a site backlink profile."
    ]
   },
   {
@@ -3150,6 +3288,9 @@
    "example": "Improving your Title Tag to get more clicks than the result above you.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "The share of people who click an unpaid result after seeing it in search results."
    ]
   },
   {
@@ -3162,6 +3303,9 @@
    "example": "A major Google Algorithm Update causing rankings to jump up and down for a week.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "How often and how sharply rankings on results pages move up and down."
    ]
   },
   {
@@ -3174,6 +3318,9 @@
    "example": "A network of 200 empty sites created only to link to each other and to your store: a tactic that can earn a manual penalty from Google.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A network of sites created only to link to each other and fake popularity."
    ]
   },
   {
@@ -3186,6 +3333,9 @@
    "example": "A competitor buying thousands of spammy links for your site to hurt your rankings.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Attacking a rival site with spammy tactics so search engines punish it."
    ]
   },
   {
@@ -3198,6 +3348,9 @@
    "example": "Using the disavow tool to clean up a site after a negative SEO attack.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A Search Console feature to tell Google to ignore certain links pointing to your site."
    ]
   },
   {
@@ -3210,6 +3363,9 @@
    "example": "Checking for 404 errors, slow pages, and duplicate content.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A health check of a site to make sure search engines can crawl, render and index it."
    ]
   },
   {
@@ -3222,6 +3378,9 @@
    "example": "Telling Google that one page is for French speakers and another is for English speakers.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "An attribute that tells search engines which language and country each version of a page targets."
    ]
   },
   {
@@ -3234,6 +3393,9 @@
    "example": "A 100-word page that provides no real information.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Pages with little real value for readers, often written only to rank for a term."
    ]
   },
   {
@@ -3246,6 +3408,9 @@
    "example": "You search \"pancake recipe\", open the first result, find no recipe, hit back and click the second result instead.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "A searcher opens a result, leaves at once and goes back to the results to pick another."
    ]
   },
   {
@@ -3258,6 +3423,9 @@
    "example": "A three-minute dwell time on your article: the user read it before returning to the results. Google says it does not use it directly as a ranking factor.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "How long a searcher stays on a page before going back to the results."
    ]
   },
   {
@@ -3270,6 +3438,9 @@
    "example": "Finding out your competitor is getting 1,000 visits/month for a term you haven't written about.",
    "tags": [
     "#SEO"
+   ],
+   "alts": [
+    "Comparing your rankings with rivals to find search terms they rank for and you do not."
    ]
   },
   {
@@ -3799,6 +3970,9 @@
    "example": "URL A -> URL B -> URL C (this slows down the site and hurts SEO).",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "Several redirects in a row before a visitor or a bot reaches the final URL."
    ]
   },
   {
@@ -3811,6 +3985,9 @@
    "example": "Ensuring all versions of your site point to the official “https://www.site.com”.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "Choosing which URL is the reference among several versions of the same content."
    ]
   },
   {
@@ -3823,6 +4000,9 @@
    "example": "A page with a \"noindex\" tag has zero indexability.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "Whether a page that has been crawled is allowed into the search index, or blocked by noindex or errors."
    ]
   },
   {
@@ -3835,6 +4015,9 @@
    "example": "A site with a broken navigation menu might have poor crawlability.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "Whether bots can reach a page and read it at all, before any indexing happens."
    ]
   },
   {
@@ -3847,6 +4030,9 @@
    "example": "Submitting https://site.com/sitemap.xml in Google Search Console and regenerating it every time you publish a new post.",
    "tags": [
     "#SEO_Technical"
+   ],
+   "alts": [
+    "A machine-readable file listing the important URLs of a site with update dates, sent to Search Console."
    ]
   },
   {
@@ -7389,7 +7575,10 @@
    "term": "Conversion",
    "definition": "When a visitor completes a desired goal on your website.",
    "example": "A user visiting an e-commerce site and actually finishing a purchase of a t-shirt.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The moment a visitor takes the action you wanted, such as buying, signing up or downloading."
+   ]
   },
   {
    "id": "marketing-b2b",
@@ -7399,7 +7588,10 @@
    "term": "B2B",
    "definition": "Business to Business. Marketing and sales from one company to another company.",
    "example": "Slack selling its communication software to a marketing agency.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Selling to companies rather than to individuals: the buyer is an organization with several decision makers."
+   ]
   },
   {
    "id": "marketing-b2c",
@@ -7409,7 +7601,10 @@
    "term": "B2C",
    "definition": "Business to Consumer. Marketing and sales directly from a company to individual customers.",
    "example": "Netflix selling monthly subscriptions to individuals for their personal entertainment.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Selling straight to individual shoppers who buy for themselves or their household."
+   ]
   },
   {
    "id": "marketing-cpm",
@@ -7419,7 +7614,10 @@
    "term": "CPM",
    "definition": "Cost Per Mille. The price an advertiser pays for 1,000 impressions, i.e. 1,000 displays of an ad, whether it is clicked or not.",
    "example": "Paying $10 to have your banner displayed 1,000 times on news sites, even if nobody clicks on it.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A pricing model where the advertiser pays for every thousand times an ad is shown, clicks or not."
+   ]
   },
   {
    "id": "marketing-keyword",
@@ -7429,7 +7627,10 @@
    "term": "Keyword",
    "definition": "A word or phrase that describes the content of your web page or what people are searching for.",
    "example": "Using the keyword \"luxury watches\" in your online store to attract wealthy buyers.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A term or phrase people type into a search engine, which a page targets to match that search."
+   ]
   },
   {
    "id": "marketing-smm",
@@ -7439,7 +7640,10 @@
    "term": "SMM",
    "definition": "Social Media Marketing. Using social media platforms to connect with your audience to build your brand and increase sales.",
    "example": "Posting daily tips on TikTok to attract people to your coaching business.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Promoting a brand on platforms like Instagram, LinkedIn or TikTok to reach and engage an audience."
+   ]
   },
   {
    "id": "marketing-newsletter",
@@ -7449,7 +7653,10 @@
    "term": "Newsletter",
    "definition": "A regularly distributed email publication that is generally about one main topic of interest to its subscribers.",
    "example": "A weekly digest of the most important AI news sent to a list of marketing professionals.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A recurring email sent to a list of subscribers, usually built around one theme."
+   ]
   },
   {
    "id": "marketing-segmentation",
@@ -7459,7 +7666,10 @@
    "term": "Segmentation",
    "definition": "The process of dividing a broad consumer or business market into sub-groups based on some type of shared characteristics.",
    "example": "Sending one offer to first-time buyers and a different one to loyal repeat customers.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Splitting a market into smaller groups of buyers who share traits, needs or behaviors."
+   ]
   },
   {
    "id": "marketing-retargeting",
