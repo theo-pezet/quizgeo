@@ -79,7 +79,27 @@
     "requests.send(url, \"ana@shop.com\")",
     "requests.post(url, email=\"ana@shop.com\")"
    ],
-   "explain": "json= serializes the dict and sets the Content-Type header. data= would send a form instead."
+   "explain": "json= serializes the dict and sets the Content-Type header. data= would send a form instead.",
+   "variants": [
+    {
+     "prompt": "Which call updates lead 42 with a JSON body?",
+     "choices": [
+      "requests.put(url + \"/42\", json={\"status\": \"won\"}, timeout=10)",
+      "requests.get(url + \"/42\", body={\"status\": \"won\"})",
+      "requests.send(url + \"/42\", \"won\")",
+      "requests.post(url, status=\"won\")"
+     ]
+    },
+    {
+     "prompt": "What does json= do in requests.post(url, json=data)?",
+     "choices": [
+      "Encodes data as JSON and sets the content type",
+      "Decodes the response body into a dict",
+      "Saves the response to a JSON file",
+      "Checks that the URL ends in .json"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +110,27 @@
     "A print of the URL before the call",
     "Converting the response to a string"
    ],
-   "explain": "raise_for_status turns 4xx and 5xx into exceptions, so the script stops or handles the error explicitly."
+   "explain": "raise_for_status turns 4xx and 5xx into exceptions, so the script stops or handles the error explicitly.",
+   "variants": [
+    {
+     "prompt": "What does r.raise_for_status() do when the status is 404?",
+     "choices": [
+      "It raises an HTTPError",
+      "It returns False",
+      "It retries the call",
+      "It prints a warning only"
+     ]
+    },
+    {
+     "prompt": "Your script stored an HTML error page as if it were data. Which line would have stopped it?",
+     "choices": [
+      "r.raise_for_status() after the call",
+      "print(r.url) before the call",
+      "r.encoding = \"utf-8\"",
+      "time.sleep(1) after the call"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +141,27 @@
     "The response is never decoded as JSON",
     "Python refuses to run the line"
    ],
-   "explain": "requests has no default timeout. Production code always sets one."
+   "explain": "requests has no default timeout. Production code always sets one.",
+   "variants": [
+    {
+     "prompt": "What does timeout=(3, 10) mean in requests?",
+     "choices": [
+      "3 s to connect, 10 s to read the reply",
+      "3 retries spaced by 10 s",
+      "3 calls every 10 s",
+      "10 s to connect, 3 s to read"
+     ]
+    },
+    {
+     "prompt": "A nightly script froze for hours on one call. What prevents it?",
+     "choices": [
+      "A timeout on every request",
+      "A bigger server",
+      "More retries with no delay",
+      "Logging the URL only"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -116,7 +176,35 @@
    "code": {
     "lang": "python",
     "src": "r = requests.get(url, timeout=10)\nr.raise_for_status()\ndata = r.json()\nprint(len(data[\"items\"]))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print if the API returns {\"items\": [], \"next\": null}?",
+     "choices": [
+      "0",
+      "1",
+      "None",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "r = requests.get(url, timeout=10)\nr.raise_for_status()\ndata = r.json()\nprint(len(data[\"items\"]))"
+     }
+    },
+    {
+     "prompt": "What does this code print if the API returns {\"items\": [1, 2, 3], \"next\": null}?",
+     "choices": [
+      "None",
+      "null",
+      "3",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "r = requests.get(url, timeout=10)\ndata = r.json()\nprint(data[\"next\"])"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -127,7 +215,27 @@
     "A comment in the script header",
     "The URL, as ?token=abc123"
    ],
-   "explain": "Environment variables keep secrets out of Git. URLs end up in logs and browser history."
+   "explain": "Environment variables keep secrets out of Git. URLs end up in logs and browser history.",
+   "variants": [
+    {
+     "prompt": "Why should a token never be written in the script?",
+     "choices": [
+      "It ends up in git history and can leak",
+      "Python cannot read long strings",
+      "Tokens expire faster in code",
+      "It slows down every request"
+     ]
+    },
+    {
+     "prompt": "Which line reads the token safely?",
+     "choices": [
+      "token = os.environ[\"API_TOKEN\"]",
+      "token = \"sk-live-123\"",
+      "token = input()  # paste it each run",
+      "token = open(\"README.md\").read()"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -138,7 +246,27 @@
     "401 and 403",
     "404 only"
    ],
-   "explain": "Temporary overload or gateway errors may pass. A bad request or bad credentials will fail again the same way."
+   "explain": "Temporary overload or gateway errors may pass. A bad request or bad credentials will fail again the same way.",
+   "variants": [
+    {
+     "prompt": "Which error should never be retried automatically?",
+     "choices": [
+      "401 Unauthorized",
+      "503 Service Unavailable",
+      "502 Bad Gateway",
+      "429 Too Many Requests"
+     ]
+    },
+    {
+     "prompt": "With exponential backoff starting at 1 second, how long is the fourth wait?",
+     "choices": [
+      "8 seconds",
+      "4 seconds",
+      "16 seconds",
+      "1 second"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -153,13 +281,53 @@
    "code": {
     "lang": "python",
     "src": "url = \"https://api.example.com/contacts?limit=100\"\nwhile url:\n    r = requests.get(url, timeout=10)\n    r.raise_for_status()\n    page = r.json()\n    save(page[\"results\"])\n    url = page[\"next\"]"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "How many requests does this loop send for 450 contacts and a limit of 200 per page?",
+     "choices": [
+      "3",
+      "2",
+      "450",
+      "4"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "url = \"https://api.example.com/contacts?limit=200\"\nwhile url:\n    r = requests.get(url, timeout=10)\n    r.raise_for_status()\n    page = r.json()\n    save(page[\"results\"])\n    url = page[\"next\"]"
+     }
+    },
+    {
+     "prompt": "What stops this loop?",
+     "choices": [
+      "The next field becoming null on the last page",
+      "The timeout of 10 seconds",
+      "The save function returning False",
+      "raise_for_status() at the end"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "url = \"https://api.example.com/contacts?limit=100\"\nwhile url:\n    page = requests.get(url, timeout=10).json()\n    url = page[\"next\"]"
+     }
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "With FastAPI, a parameter typed int in the function signature is validated automatically, and a text value gets a 422 error.",
    "isTrue": true,
-   "explain": "True. FastAPI uses type hints for validation and documentation. Wrong input never reaches your code."
+   "explain": "True. FastAPI uses type hints for validation and documentation. Wrong input never reaches your code.",
+   "variants": [
+    {
+     "prompt": "FastAPI uses the type hints of a route function to validate and convert incoming parameters.",
+     "isTrue": true,
+     "explain": "True. A parameter typed int is converted from the URL text, or rejected with a 422."
+    },
+    {
+     "prompt": "FastAPI ignores type hints, so every parameter arrives as a string.",
+     "isTrue": false,
+     "explain": "False. FastAPI reads the hints to validate and convert; a bad value gets a 422 error."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -174,7 +342,35 @@
    "code": {
     "lang": "python",
     "src": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\ndef read(item_id: int):\n    return {\"id\": item_id, \"double\": item_id * 2}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does GET /items/abc return with this FastAPI app?",
+     "choices": [
+      "A 422 validation error",
+      "{\"id\": \"abc\", \"double\": \"abcabc\"}",
+      "A 404 Not Found error",
+      "{\"id\": 0, \"double\": 0}"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\ndef read(item_id: int):\n    return {\"id\": item_id, \"double\": item_id * 2}"
+     }
+    },
+    {
+     "prompt": "What does GET /hello?name=Ana return with this FastAPI app?",
+     "choices": [
+      "{\"msg\": \"Hi Ana\"}",
+      "{\"msg\": \"Hi name\"}",
+      "A 404 Not Found error",
+      "{\"name\": \"Ana\"}"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/hello\")\ndef hello(name: str):\n    return {\"msg\": f\"Hi {name}\"}"
+     }
+    }
+   ]
   },
   {
    "kind": "bugline",
