@@ -71,7 +71,22 @@
     "lang": "python",
     "src": "def greet():\n    print(\"Hi!\")\n\ngreet()\ngreet()"
    },
-   "output": "Hi!\nHi!"
+   "output": "Hi!\nHi!",
+   "variants": [
+    {
+     "prompt": "What does this script print?",
+     "choices": [
+      "Hi! three times",
+      "Hi! once",
+      "Nothing",
+      "wave three times"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def wave():\n    print(\"Hi!\")\n\nwave()\nwave()\nwave()"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -91,7 +106,22 @@
    "code": {
     "lang": "python",
     "src": "def hello():\n    print(\"Hello\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this script print?",
+     "choices": [
+      "Ready, once",
+      "Nothing at all",
+      "start",
+      "Ready, twice"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def start():\n    print(\"Ready\")\n\nstart()"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +142,23 @@
     "lang": "python",
     "src": "def double(n):\n    return n * 2\n\nprint(double(4))"
    },
-   "output": "8"
+   "output": "8",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "9",
+      "3",
+      "n * n",
+      "square"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def square(n):\n    return n * n\n\nprint(square(3))"
+     },
+     "output": "9"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -128,6 +174,17 @@
     "The value sent back comes from return.",
     "name holds whatever is passed in; it is not shown by itself.",
     "name is an ordinary name chosen by the developer."
+   ],
+   "variants": [
+    {
+     "prompt": "In def total(price, qty):, what are price and qty?",
+     "choices": [
+      "Parameters: they receive values at each call",
+      "The values sent back by the function",
+      "Texts shown on the screen",
+      "Reserved words of Python"
+     ]
+    }
    ]
   },
   {
@@ -149,7 +206,23 @@
     "lang": "python",
     "src": "def greet(name):\n    return \"Hi \" + name\n\nprint(greet(\"Mia\"))"
    },
-   "output": "Hi Mia"
+   "output": "Hi Mia",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Bye Leo",
+      "Bye name",
+      "bye(\"Leo\")",
+      "Leo"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def bye(name):\n    return \"Bye \" + name\n\nprint(bye(\"Leo\"))"
+     },
+     "output": "Bye Leo"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -169,13 +242,35 @@
    "code": {
     "lang": "python",
     "src": "def add(a, b):\n    print(a + b)\n\ntotal = add(2, 3)\nprint(total)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does the last line print?",
+     "choices": [
+      "None",
+      "20",
+      "10",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def show(n):\n    print(n * 2)\n\nresult = show(10)\nprint(result)"
+     }
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Lines written after return, inside the same function, still run.",
    "isTrue": false,
-   "explain": "return sends the value back and ends the function at once. The lines below it never run."
+   "explain": "return sends the value back and ends the function at once. The lines below it never run.",
+   "variants": [
+    {
+     "prompt": "return ends the function: nothing after it in the same function runs.",
+     "isTrue": true,
+     "explain": "True. return sends a value back and leaves the function at once."
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -240,6 +335,17 @@
     "Functions organize code; they do not change where it runs.",
     "Code inside a function is just as visible.",
     "Copying is allowed, just much harder to maintain."
+   ],
+   "variants": [
+    {
+     "prompt": "A price formula is copied in five places and has a bug. What would a function have changed?",
+     "choices": [
+      "One fix in one place instead of five",
+      "The script would run faster everywhere",
+      "The bug would fix itself",
+      "Nothing at all"
+     ]
+    }
    ]
   }
  ]

@@ -71,7 +71,23 @@
     "lang": "python",
     "src": "print(8 > 5)"
    },
-   "output": "True"
+   "output": "True",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "False",
+      "True",
+      "3",
+      "10"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(3 > 10)"
+     },
+     "output": "False"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -87,6 +103,17 @@
     "A single = stores a value in a variable.",
     "=> is not a Python operator.",
     "!= checks that two values are DIFFERENT."
+   ],
+   "variants": [
+    {
+     "prompt": "Which sign checks that two values are different?",
+     "choices": [
+      "!=",
+      "=",
+      "==",
+      "=>"
+     ]
+    }
    ]
   },
   {
@@ -108,7 +135,23 @@
     "lang": "python",
     "src": "age = 20\nif age >= 18:\n    print(\"Welcome\")\nelse:\n    print(\"Too young\")"
    },
-   "output": "Welcome"
+   "output": "Welcome",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Too young",
+      "Welcome",
+      "Welcome, then Too young",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "age = 16\nif age >= 18:\n    print(\"Welcome\")\nelse:\n    print(\"Too young\")"
+     },
+     "output": "Too young"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -129,13 +172,36 @@
     "lang": "python",
     "src": "temp = 15\nif temp > 25:\n    print(\"Hot\")\nelif temp > 10:\n    print(\"Mild\")\nelse:\n    print(\"Cold\")"
    },
-   "output": "Mild"
+   "output": "Mild",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Cold",
+      "Hot",
+      "Mild",
+      "Mild, then Cold"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "temp = 5\nif temp > 25:\n    print(\"Hot\")\nelif temp > 10:\n    print(\"Mild\")\nelse:\n    print(\"Cold\")"
+     },
+     "output": "Cold"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "In Python, the lines that belong to an if must be indented (shifted right).",
    "isTrue": true,
-   "explain": "Python uses indentation, usually 4 spaces, to know which lines are inside the if. No braces like in JavaScript."
+   "explain": "Python uses indentation, usually 4 spaces, to know which lines are inside the if. No braces like in JavaScript.",
+   "variants": [
+    {
+     "prompt": "If the lines under an if are not indented, Python stops with an error.",
+     "isTrue": true,
+     "explain": "True. Indentation tells Python which lines belong to the if; without it you get an IndentationError."
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -168,7 +234,23 @@
     "lang": "python",
     "src": "age = 25\nhas_ticket = False\nprint(age >= 18 and has_ticket)"
    },
-   "output": "False"
+   "output": "False",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "True",
+      "False",
+      "15",
+      "None"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "age = 15\nhas_parent = True\nprint(age < 18 and has_parent)"
+     },
+     "output": "True"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -188,7 +270,22 @@
    "code": {
     "lang": "python",
     "src": "stock = 0\nif stock > 0:\n    print(\"In stock\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Nothing",
+      "Sold out",
+      "5",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "stock = 5\nif stock == 0:\n    print(\"Sold out\")"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -226,7 +323,23 @@
     "lang": "python",
     "src": "print(\"red\" != \"blue\")"
    },
-   "output": "True"
+   "output": "True",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "False",
+      "True",
+      "blue",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(\"blue\" != \"blue\")"
+     },
+     "output": "False"
+    }
+   ]
   },
   {
    "kind": "compose",

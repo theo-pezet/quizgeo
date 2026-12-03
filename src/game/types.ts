@@ -233,6 +233,10 @@ export interface QcmVariant {
   answer: number;
   explain?: string;
   choiceCards?: string[];
+  /** Un autre code à lire (questions de code) ; sinon celui de la question. */
+  code?: CodeBlock;
+  /** La sortie de cet autre code, affichée après la réponse. */
+  output?: string;
 }
 
 export interface QuestionProgress {
