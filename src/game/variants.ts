@@ -9,7 +9,10 @@
  * - « vérifie cette réponse » : l'énoncé avec UNE réponse proposée, la bonne
  *   ou un piège tiré au sort, à juger juste ou fausse. Il faut alors connaître
  *   la réponse, pas la reconnaître parmi d'autres. Réservée aux QCM d'au moins
- *   trois choix (un vrai/faux le serait déjà).
+ *   trois choix (un vrai/faux le serait déjà) ;
+ * - la réponse à taper, pour les questions qui en ont une courte (`typed`) :
+ *   le rappel sans aucun choix, le plus efficace pour retenir. Une forme
+ *   parmi les autres, pour s'entraîner sans en être assailli.
  *
  * Le premier passage montre toujours l'originale. La clé de la question ne
  * change pas : la progression reste celle de la même notion.
@@ -26,9 +29,13 @@ export interface VariantTexts {
   correctIs: (answer: string) => string;
 }
 
-/** Nombre de formes d'un QCM : l'originale, ses variantes, et « vérifie » s'il y a assez de choix. */
+function hasCheck(exercise: QcmExercise): boolean {
+  return exercise.choices.length >= 3;
+}
+
+/** Nombre de formes d'un QCM : l'originale, ses variantes, « vérifie » s'il y a assez de choix, « tape » s'il y a une réponse courte. */
 export function formCount(exercise: QcmExercise): number {
-  return 1 + (exercise.variants?.length ?? 0) + (exercise.choices.length >= 3 ? 1 : 0);
+  return 1 + (exercise.variants?.length ?? 0) + (hasCheck(exercise) ? 1 : 0) + (exercise.typed ? 1 : 0);
 }
 
 function checkForm(exercise: QcmExercise, rng: Rng, texts: VariantTexts): QcmExercise {
@@ -71,5 +78,6 @@ export function presentVariant(exercise: Exercise, question: QuestionProgress | 
       ...(v.choiceCards ? { choiceCards: [...v.choiceCards] } : {}),
     };
   }
-  return checkForm(exercise, rng, texts);
+  if (index === variants.length + 1 && hasCheck(exercise)) return checkForm(exercise, rng, texts);
+  return { ...exercise, typedNow: true };
 }

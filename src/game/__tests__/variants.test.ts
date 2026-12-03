@@ -69,3 +69,21 @@ describe('formes d’une question', () => {
     expect(bare.choiceCards).toBeUndefined();
   });
 });
+
+describe('la forme à taper', () => {
+  const typed: QcmExercise = { ...q, typed: { answer: 'Promotion' } };
+
+  it('s’ajoute à la rotation quand la réponse est courte', () => {
+    expect(formCount(typed)).toBe(4);
+    const v = presentVariant(typed, seen(3), () => 0, texts) as QcmExercise;
+    expect(v.typedNow).toBe(true);
+    expect(v.prompt).toBe(q.prompt);
+    expect(presentVariant(typed, seen(4), () => 0, texts)).toBe(typed);
+  });
+
+  it('remplace « vérifie » sur un vrai/faux qui a une réponse courte', () => {
+    const tf: QcmExercise = { ...typed, variants: undefined, choices: ['True', 'False'] };
+    expect(formCount(tf)).toBe(2);
+    expect((presentVariant(tf, seen(1), () => 0, texts) as QcmExercise).typedNow).toBe(true);
+  });
+});

@@ -305,8 +305,22 @@ function byTopic(subjectCards: readonly Card[]): Map<string, Card[]> {
  * Le même sous-thème s'il a assez de cartes, sinon les sous-thèmes de
  * l'unité, puis le reste de la matière. Les cartes confondables sont exclues.
  */
-function distractorTiers(card: Card, unitTopics: ReadonlySet<string>, subjectCards: readonly Card[]): Tier[] {
+/**
+ * Les pièges d'abord parmi les autres cartes de la même unité : une unité
+ * réunit des notions d'un même thème (les 4P, les frameworks de copywriting),
+ * donc des pièges du domaine qu'on ne peut pas éliminer d'un coup d'œil.
+ * Ensuite seulement le même sous-thème, les sous-thèmes de l'unité, le reste.
+ */
+function distractorTiers(card: Card, unitCards: readonly Card[], unitTopics: ReadonlySet<string>, subjectCards: readonly Card[]): Tier[] {
   const ok = (c: Card) => c.id !== card.id && !isConfusable(card.id, c.id);
+  const siblings = unitCards.filter(ok);
+  if (siblings.length < 3) return topicTiers(card, unitTopics, subjectCards, ok);
+  const ids = new Set(siblings.map((c) => c.id));
+  const outside = (c: Card) => ok(c) && !ids.has(c.id);
+  return [{ tier: 0, cards: () => siblings }, ...topicTiers(card, unitTopics, subjectCards, outside).map((t) => ({ tier: t.tier + 1, cards: t.cards }))];
+}
+
+function topicTiers(card: Card, unitTopics: ReadonlySet<string>, subjectCards: readonly Card[], ok: (c: Card) => boolean): Tier[] {
   const topics = byTopic(subjectCards);
   const t0 = (topics.get(card.topic) ?? []).filter(ok);
   const t1 = [...unitTopics].filter((t) => t !== card.topic).flatMap((t) => (topics.get(t) ?? []).filter(ok));
@@ -366,6 +380,20 @@ function stemsOf(text: string): ReadonlySet<string> {
     out = set;
   }
   return out;
+}
+
+/**
+ * Proximité de sens entre deux cartes : racines communes à leurs définitions.
+ * Un piège du même domaine (1 à 3 racines en commun) se discute ; un piège
+ * hors sujet s'élimine d'un coup d'œil, et un piège trop proche (4 et plus)
+ * risquerait de convenir aussi : il est écarté vers la fin du classement.
+ */
+function closenessBonus(a: Card, b: Card): number {
+  const sa = stemsOf(a.definition);
+  let shared = 0;
+  for (const s of stemsOf(b.definition)) if (sa.has(s)) shared += 1;
+  if (shared >= 4) return 0.6;
+  return -0.3 * Math.min(shared, 3);
 }
 
 function sharesStem(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
@@ -444,7 +472,7 @@ export function generateExercises(
   const unitTopics = new Set(unitCards.map((c) => c.topic));
 
   unitCards.forEach((card, index) => {
-    const pool = distractorTiers(card, unitTopics, subjectCards);
+    const pool = distractorTiers(card, unitCards, unitTopics, subjectCards);
     const shown = shownDefinition(card, lang);
     // On alterne les deux sens : terme → définition, définition → terme.
     if (index % 2 === 0) {
@@ -453,7 +481,7 @@ export function generateExercises(
       const hinted = sharesStem(termStems, stemsOf(mine));
       const rank = ({ card: c, tier }: Candidate) => {
         const text = shownDefinition(c, lang, 'choice').text;
-        let r = tier;
+        let r = tier + closenessBonus(card, c);
         if (lengthRatio(text.length, mine.length) > 1.4) r += 1;
         if (hinted && !sharesStem(termStems, stemsOf(text))) r += 2;
         return r;
@@ -496,7 +524,7 @@ export function generateExercises(
         const sameHead = myHead !== undefined && headWord(c.term) === myHead;
         const sameTag = myGeneric !== undefined && genericTag(c.term) === myGeneric;
         const alike = sameHead || sameTag || (hinted && sharesStem(stemsOf(c.term), defStems));
-        return tier + (alike ? 0 : 1) + (lengthRatio(c.term.length, card.term.length) > 2.5 ? 0.5 : 0);
+        return tier + (alike ? 0 : 1) + (lengthRatio(c.term.length, card.term.length) > 2.5 ? 0.5 : 0) + closenessBonus(card, c);
       };
       const taken = new Set([foldKey(card.term), foldKey(termBase(card.term))]);
       const wrong = pickTiered(pool, 3, rng, rank, ({ card: c }) => {

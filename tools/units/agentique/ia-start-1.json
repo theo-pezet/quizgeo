@@ -73,6 +73,26 @@
     "Machine learning is one way to build AI, not all of it.",
     "Deep learning is one family of machine learning methods.",
     "An LLM is one kind of deep learning model, the most specific of the four."
+   ],
+   "variants": [
+    {
+     "prompt": "Deep learning is a part of which wider field, itself a part of AI?",
+     "choices": [
+      "Machine learning",
+      "Generative AI",
+      "Robotics",
+      "Computer vision"
+     ]
+    },
+    {
+     "prompt": "Which list goes from the broadest to the narrowest?",
+     "choices": [
+      "AI, machine learning, deep learning, LLM",
+      "LLM, deep learning, machine learning, AI",
+      "Machine learning, AI, LLM, deep learning",
+      "Deep learning, AI, LLM, machine learning"
+     ]
+    }
    ]
   },
   {
@@ -100,6 +120,26 @@
     "Nobody wrote the rules here: they were learned from examples.",
     "It sorts emails, it does not create new content.",
     "A search engine finds pages; this filter classifies emails."
+   ],
+   "variants": [
+    {
+     "prompt": "A bank model learns to flag fraud from millions of past payments marked fraud or not. What is it?",
+     "choices": [
+      "Machine learning",
+      "Rules written by hand for each case",
+      "Generative AI",
+      "A search engine"
+     ]
+    },
+    {
+     "prompt": "What is the core idea of machine learning?",
+     "choices": [
+      "The system learns patterns from examples, not hand-written rules",
+      "A programmer writes a rule for every possible case",
+      "The computer copies answers from the internet",
+      "The system only works with images"
+     ]
+    }
    ]
   },
   {
@@ -116,13 +156,45 @@
     "A plain LLM does not browse; search is a tool that an app can add.",
     "There is no table of stored answers: the text is generated.",
     "Nobody writes code for each question: the same model handles them all."
+   ],
+   "variants": [
+    {
+     "prompt": "Why can an LLM write a sentence it has never seen before?",
+     "choices": [
+      "It generates token by token from learned patterns",
+      "It stores every sentence ever written",
+      "It searches the web for each new sentence",
+      "A team writes the answers in real time"
+     ]
+    },
+    {
+     "prompt": "What is the basic unit an LLM predicts, one after another?",
+     "choices": [
+      "A token",
+      "A full paragraph",
+      "A web page",
+      "An image"
+     ]
+    }
    ]
   },
   {
    "kind": "vf",
    "prompt": "An LLM looks up the right answer in a database of facts every time you ask a question.",
    "isTrue": false,
-   "explain": "False: it generates text from patterns stored in its weights. Apps can add lookups (web search, your documents), but the model itself does not query a fact database."
+   "explain": "False: it generates text from patterns stored in its weights. Apps can add lookups (web search, your documents), but the model itself does not query a fact database.",
+   "variants": [
+    {
+     "prompt": "An LLM generates its answer from patterns learned in training, not from a lookup in a fact database.",
+     "isTrue": true,
+     "explain": "True. That is why it can be fluent and still wrong: nothing checks each fact unless it is connected to a search or to documents."
+    },
+    {
+     "prompt": "Without a search tool, an LLM checks each fact against a reliable source before answering.",
+     "isTrue": false,
+     "explain": "False. On its own it only predicts likely text. Connect it to search or to your documents, and check important facts yourself."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -133,7 +205,27 @@
     "GPT is the app; ChatGPT is the model inside it",
     "They are two names for exactly the same thing"
    ],
-   "explain": "The app adds the interface, memory, files and tools; the model is the engine. The same split exists for Claude (app) and the Claude models."
+   "explain": "The app adds the interface, memory, files and tools; the model is the engine. The same split exists for Claude (app) and the Claude models.",
+   "variants": [
+    {
+     "prompt": "ChatGPT is the app. What is GPT?",
+     "choices": [
+      "The family of models running inside it",
+      "A rival company of OpenAI",
+      "A browser extension for ChatGPT",
+      "The name of the OpenAI chip"
+     ]
+    },
+    {
+     "prompt": "Which pair matches an app with the model family inside it?",
+     "choices": [
+      "Gemini app and Gemini models, by Google",
+      "Claude app and Llama models, by Meta",
+      "ChatGPT and Mistral models, by OpenAI",
+      "Le Chat and GPT models, by Mistral AI"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -144,13 +236,45 @@
     "Predicting the sales figure for next month",
     "Detecting a face in a photo"
    ],
-   "explain": "Generative AI creates new content. Sorting, predicting a number and detecting a face are classic machine learning tasks."
+   "explain": "Generative AI creates new content. Sorting, predicting a number and detecting a face are classic machine learning tasks.",
+   "variants": [
+    {
+     "prompt": "Which task uses generative AI?",
+     "choices": [
+      "Turning a product sheet into three social posts",
+      "Classifying support tickets by topic",
+      "Forecasting the stock level for next week",
+      "Flagging a fraudulent card payment"
+     ]
+    },
+    {
+     "prompt": "What does generative AI do that a classifier does not?",
+     "choices": [
+      "It produces new content: text, images, sound",
+      "It sorts items into fixed categories",
+      "It only predicts numbers",
+      "It only works offline"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Asking an assistant the same question twice can give two different answers.",
    "isTrue": true,
-   "explain": "True: the model samples among likely tokens, so wording and sometimes content change. For stable results, apps lower the temperature and check the output."
+   "explain": "True: the model samples among likely tokens, so wording and sometimes content change. For stable results, apps lower the temperature and check the output.",
+   "variants": [
+    {
+     "prompt": "Sampling is why the same prompt can produce different wordings from one try to the next.",
+     "isTrue": true,
+     "explain": "True. The model picks among likely tokens with some randomness; the temperature setting controls how much."
+    },
+    {
+     "prompt": "An assistant always gives exactly the same answer to the same question.",
+     "isTrue": false,
+     "explain": "False. Answers are sampled, so the wording and even the content can change between two tries."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -161,7 +285,27 @@
     "Email ideas for us?",
     "Be very creative and do your best work"
    ],
-   "explain": "A good prompt says the task, the context, the audience or tone, and the format. The model cannot guess what you did not write."
+   "explain": "A good prompt says the task, the context, the audience or tone, and the format. The model cannot guess what you did not write.",
+   "variants": [
+    {
+     "prompt": "Which prompt gives the assistant the most to work with?",
+     "choices": [
+      "Summarize this report in 5 bullets for our sales team",
+      "Summarize this",
+      "Make it shorter, please",
+      "Do something useful with this text"
+     ]
+    },
+    {
+     "prompt": "What makes a prompt effective?",
+     "choices": [
+      "A clear task, context, format and constraints",
+      "Being as short as possible",
+      "Lots of compliments for the model",
+      "Writing it all in capital letters"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -172,13 +316,45 @@
     "It forgets everything it learned every night",
     "News articles are far too long for it to read"
    ],
-   "explain": "A model only knows what was in its training data, which ends at a cutoff date. Recent facts must come from a tool, such as web search or your documents."
+   "explain": "A model only knows what was in its training data, which ends at a cutoff date. Recent facts must come from a tool, such as web search or your documents.",
+   "variants": [
+    {
+     "prompt": "An assistant without web search is asked about a law passed last week. What is the likely problem?",
+     "choices": [
+      "The law came after its training cutoff",
+      "No AI model can read laws",
+      "It refuses every legal question",
+      "It forgets laws every week"
+     ]
+    },
+    {
+     "prompt": "How can an assistant answer about recent events?",
+     "choices": [
+      "By using web search or documents you give it",
+      "By raising its temperature",
+      "By asking it the question twice",
+      "By writing the prompt in English"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "An answer that sounds confident and fluent is very likely to be correct.",
    "isTrue": false,
-   "explain": "False: fluency and accuracy are separate. Models can state invented facts with total confidence (hallucination), so important facts must be checked."
+   "explain": "False: fluency and accuracy are separate. Models can state invented facts with total confidence (hallucination), so important facts must be checked.",
+   "variants": [
+    {
+     "prompt": "A fluent, confident answer can still contain invented facts.",
+     "isTrue": true,
+     "explain": "True. Fluency comes from predicting likely text, not from checking facts. Verify anything that matters."
+    },
+    {
+     "prompt": "If an AI answer cites a source, that source must exist.",
+     "isTrue": false,
+     "explain": "False. Models can invent references that look real. Open the source before relying on it."
+    }
+   ]
   }
  ]
 }
