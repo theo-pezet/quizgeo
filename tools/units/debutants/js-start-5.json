@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Array",
    "definition": "An ordered list of values between square brackets, separated by commas.",
-   "example": "let colors = [\"red\", \"green\", \"blue\"];"
+   "example": "let colors = [\"red\", \"green\", \"blue\"];",
+   "alts": [
+    "An ordered list of values in square brackets, separated by commas."
+   ]
   },
   {
    "slug": "index",
    "level": "debutant",
    "term": "Index",
    "definition": "The position of an item in a list, counted from 0: the first item is at position 0.",
-   "example": "colors[0] is \"red\", colors[2] is \"blue\"."
+   "example": "colors[0] is \"red\", colors[2] is \"blue\".",
+   "alts": [
+    "The position number of an item in an array, starting at 0."
+   ]
   },
   {
    "slug": "push",
    "level": "debutant",
    "term": "push()",
    "definition": "Adds one or more items at the end of a list, and changes that list.",
-   "example": "colors.push(\"pink\") makes the list one item longer."
+   "example": "colors.push(\"pink\") makes the list one item longer.",
+   "alts": [
+    "The array method that adds items at the end and changes the array itself."
+   ]
   },
   {
    "slug": "for-loop",
    "level": "debutant",
    "term": "for loop",
    "definition": "Repeats a block a set number of times, with a counter that changes at each turn.",
-   "example": "for (let i = 0; i < 3; i++) runs 3 times, with i at 0, 1, then 2."
+   "example": "for (let i = 0; i < 3; i++) runs 3 times, with i at 0, 1, then 2.",
+   "alts": [
+    "A loop with a start, a condition and a step, repeating a block a set number of times."
+   ]
   },
   {
    "slug": "for-of",
    "level": "debutant",
    "term": "for...of loop",
    "definition": "Goes through the items of a list one by one and gives each item in turn to the block.",
-   "example": "for (const c of colors) { console.log(c); } prints each color."
+   "example": "for (const c of colors) { console.log(c); } prints each color.",
+   "alts": [
+    "A loop that gives you each item of an array in turn, without counting positions."
+   ]
   },
   {
    "slug": "increment",
    "level": "debutant",
    "term": "Increment (++)",
    "definition": "Adds 1 to a variable that holds a number: i++ is short for i = i + 1.",
-   "example": "let lives = 2; lives++; leaves 3."
+   "example": "let lives = 2; lives++; leaves 3.",
+   "alts": [
+    "The double plus operator that adds 1 to a number variable."
+   ]
   }
  ],
  "exercises": [

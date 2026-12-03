@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "HTML tag",
    "definition": "A word between angle brackets, like <p>, that tells the browser what a piece of content is.",
-   "example": "<h1> marks a main heading, <p> a paragraph."
+   "example": "<h1> marks a main heading, <p> a paragraph.",
+   "alts": [
+    "A marker in angle brackets that tells the browser what kind of content follows."
+   ]
   },
   {
    "slug": "open-close",
    "level": "debutant",
    "term": "Opening and closing tags",
    "definition": "Most content sits between a start marker and an end marker with a slash: <p> then </p>.",
-   "example": "<p>Hello</p>: the text Hello is wrapped by the pair."
+   "example": "<p>Hello</p>: the text Hello is wrapped by the pair.",
+   "alts": [
+    "The start marker and the end marker with a slash that surround most content."
+   ]
   },
   {
    "slug": "html-element",
    "level": "debutant",
    "term": "HTML element",
    "definition": "The whole unit made of the opening tag, the content and the closing tag.",
-   "example": "<h2>Shoes</h2> is one complete element."
+   "example": "<h2>Shoes</h2> is one complete element.",
+   "alts": [
+    "The full unit: start marker, content and end marker together."
+   ]
   },
   {
    "slug": "paragraph",
    "level": "debutant",
    "term": "Paragraph <p>",
    "definition": "Holds a block of ordinary text; the browser starts each one on a new line, with space around it.",
-   "example": "<p>Free delivery from 50 euros.</p>"
+   "example": "<p>Free delivery from 50 euros.</p>",
+   "alts": [
+    "The element for a block of plain text, shown on its own line with space around it."
+   ]
   },
   {
    "slug": "headings",
    "level": "debutant",
    "term": "Headings <h1> to <h6>",
    "definition": "Six levels of titles, from the most important (h1, biggest by default) to the least (h6).",
-   "example": "One <h1> for the page title, <h2> for each section."
+   "example": "One <h1> for the page title, <h2> for each section.",
+   "alts": [
+    "Six levels of titles, from the main one to the least important."
+   ]
   },
   {
    "slug": "nesting",
    "level": "debutant",
    "term": "Nesting",
    "definition": "Putting an element inside another one; the inner element must be closed before the outer one.",
-   "example": "<p>Big <strong>sale</strong> today</p>"
+   "example": "<p>Big <strong>sale</strong> today</p>",
+   "alts": [
+    "Placing one element inside another, closing the inner one first."
+   ]
   },
   {
    "slug": "html-file",
    "level": "debutant",
    "term": ".html file",
    "definition": "A plain text file whose name ends in .html; a browser opens it and displays it as a page.",
-   "example": "index.html is usually the home page of a site."
+   "example": "index.html is usually the home page of a site.",
+   "alts": [
+    "A plain text file that a browser opens and shows as a web page."
+   ]
   }
  ],
  "exercises": [

@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Boolean",
    "definition": "A value that is either true or false: the answer to a yes or no question.",
-   "example": "let isOpen = true;"
+   "example": "let isOpen = true;",
+   "alts": [
+    "The type with only two possible values, true and false."
+   ]
   },
   {
    "slug": "comparison",
    "level": "debutant",
    "term": "Comparison operators",
    "definition": "Compare two values and give true or false: > greater than, < less than, >= at least, <= at most.",
-   "example": "18 >= 18 is true."
+   "example": "18 >= 18 is true.",
+   "alts": [
+    "Symbols such as >, <, >= and <= that compare two values and give true or false."
+   ]
   },
   {
    "slug": "strict-equality",
    "level": "debutant",
    "term": "Strict equality (===)",
    "definition": "Checks that two values are equal AND of the same type, and gives true or false.",
-   "example": "5 === 5 is true, but \"5\" === 5 is false."
+   "example": "5 === 5 is true, but \"5\" === 5 is false.",
+   "alts": [
+    "The triple equal sign: true only when value and type are both the same."
+   ]
   },
   {
    "slug": "if-else",
    "level": "debutant",
    "term": "if / else",
    "definition": "Runs a block of code only when a condition is true, and another block otherwise.",
-   "example": "if (age >= 18) { allow(); } else { refuse(); }"
+   "example": "if (age >= 18) { allow(); } else { refuse(); }",
+   "alts": [
+    "Running one block when a condition holds and another block when it does not."
+   ]
   },
   {
    "slug": "logical",
    "level": "debutant",
    "term": "Logical operators (&&, ||)",
    "definition": "Combine conditions: && needs both sides to be true, || needs at least one of them.",
-   "example": "if (age >= 18 && hasTicket) lets in adults who have a ticket."
+   "example": "if (age >= 18 && hasTicket) lets in adults who have a ticket.",
+   "alts": [
+    "Double ampersand needs both conditions true; double pipe needs at least one."
+   ]
   },
   {
    "slug": "not-equal",
    "level": "debutant",
    "term": "Not equal (!==)",
    "definition": "Gives true when two values are different, in value or in type.",
-   "example": "\"red\" !== \"blue\" is true."
+   "example": "\"red\" !== \"blue\" is true.",
+   "alts": [
+    "The operator !== that is true when two values differ in value or in type."
+   ]
   }
  ],
  "exercises": [

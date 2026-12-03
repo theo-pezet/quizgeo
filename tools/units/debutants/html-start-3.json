@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "<!DOCTYPE html>",
    "definition": "The first line of every page; it tells the browser to use modern HTML rules.",
-   "example": "Without it, browsers fall back to an old, quirky display mode."
+   "example": "Without it, browsers fall back to an old, quirky display mode.",
+   "alts": [
+    "The very first line of a page, which switches the browser to modern rules."
+   ]
   },
   {
    "slug": "head-body",
    "level": "debutant",
    "term": "<head> and <body>",
    "definition": "The two parts of a page: the first holds information about the page (title, styles), the second everything displayed.",
-   "example": "The text of the page goes in body, never in head."
+   "example": "The text of the page goes in body, never in head.",
+   "alts": [
+    "The part with information about the page, and the part with everything shown."
+   ]
   },
   {
    "slug": "html-comment",
    "level": "debutant",
    "term": "HTML comment",
    "definition": "A note between <!-- and --> that the browser does not display.",
-   "example": "<!-- Main menu --> above a menu says what follows."
+   "example": "<!-- Main menu --> above a menu says what follows.",
+   "alts": [
+    "A note between <!-- and --> that the page does not display."
+   ]
   },
   {
    "slug": "strong-em",
    "level": "debutant",
    "term": "<strong> and <em>",
    "definition": "Mark important text (shown in bold) and stressed text (shown in italics).",
-   "example": "<strong>Sale</strong> ends <em>tonight</em>."
+   "example": "<strong>Sale</strong> ends <em>tonight</em>.",
+   "alts": [
+    "Elements for important text, bold by default, and stressed text, italic by default."
+   ]
   },
   {
    "slug": "div-span",
    "level": "debutant",
    "term": "<div> and <span>",
    "definition": "Generic containers with no meaning of their own: the first is a block, the second sits inside a line of text.",
-   "example": "<div class=\"card\"> groups a product; <span class=\"price\"> marks a price in a sentence."
+   "example": "<div class=\"card\"> groups a product; <span class=\"price\"> marks a price in a sentence.",
+   "alts": [
+    "Generic boxes with no meaning: one is a block, the other stays inside a line."
+   ]
   },
   {
    "slug": "br",
    "level": "debutant",
    "term": "Line break <br>",
    "definition": "Forces the text to continue on the next line, inside the same paragraph.",
-   "example": "Main street<br>Paris"
+   "example": "Main street<br>Paris",
+   "alts": [
+    "The empty element that starts a new line inside the same paragraph."
+   ]
   }
  ],
  "exercises": [

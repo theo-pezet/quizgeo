@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "let",
    "definition": "Declares a variable whose value can be changed later in the program.",
-   "example": "let score = 0; then score = 10; works."
+   "example": "let score = 0; then score = 10; works.",
+   "alts": [
+    "The keyword for a variable whose value you plan to change later."
+   ]
   },
   {
    "slug": "const",
    "level": "debutant",
    "term": "const",
    "definition": "Declares a variable that keeps its first value: giving it a new one causes an error.",
-   "example": "const vat = 0.2; then vat = 0.1; fails."
+   "example": "const vat = 0.2; then vat = 0.1; fails.",
+   "alts": [
+    "The keyword for a variable that cannot be given a new value once set."
+   ]
   },
   {
    "slug": "assignment",
    "level": "debutant",
    "term": "Assignment operator (=)",
    "definition": "Stores the value on its right into the variable on its left; it does not compare anything.",
-   "example": "price = 20 puts 20 into price."
+   "example": "price = 20 puts 20 into price.",
+   "alts": [
+    "The single equal sign: it puts the value on the right into the name on the left."
+   ]
   },
   {
    "slug": "camelcase",
    "level": "debutant",
    "term": "camelCase",
    "definition": "The usual way to name variables: words joined together, each new word starting with a capital letter.",
-   "example": "totalPrice, firstName, isLoggedIn."
+   "example": "totalPrice, firstName, isLoggedIn.",
+   "alts": [
+    "Naming style with no spaces where each new word starts with a capital, as in totalPrice."
+   ]
   },
   {
    "slug": "undefined",
    "level": "debutant",
    "term": "undefined",
    "definition": "The value of a variable that has been declared but has not received any value yet.",
-   "example": "let city; console.log(city); prints undefined."
+   "example": "let city; console.log(city); prints undefined.",
+   "alts": [
+    "What a variable holds when it exists but no value was given to it yet."
+   ]
   },
   {
    "slug": "reserved-word",
    "level": "debutant",
    "term": "Reserved word",
    "definition": "A word that JavaScript keeps for itself (let, const, if, function) and that cannot be used to name a variable.",
-   "example": "let if = 3; is an error."
+   "example": "let if = 3; is an error.",
+   "alts": [
+    "A keyword of the language, like if or function, that you cannot use as a variable name."
+   ]
   }
  ],
  "exercises": [

@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "HTML attribute",
    "definition": "Extra information written inside an opening tag as name=\"value\", like href or src.",
-   "example": "In <a href=\"shop.html\">, href is followed by the address to open."
+   "example": "In <a href=\"shop.html\">, href is followed by the address to open.",
+   "alts": [
+    "Extra settings written in a start tag as name=\"value\"."
+   ]
   },
   {
    "slug": "link-a",
    "level": "debutant",
    "term": "Link <a> and href",
    "definition": "The a element makes clickable text; its href gives the address to open.",
-   "example": "<a href=\"contact.html\">Contact</a>"
+   "example": "<a href=\"contact.html\">Contact</a>",
+   "alts": [
+    "The element that makes clickable text, with the address to open."
+   ]
   },
   {
    "slug": "img",
    "level": "debutant",
    "term": "Image <img> and src",
    "definition": "Displays a picture; src gives the path of the image file to load.",
-   "example": "<img src=\"logo.png\" alt=\"Shop logo\">"
+   "example": "<img src=\"logo.png\" alt=\"Shop logo\">",
+   "alts": [
+    "The element that shows a picture loaded from a file path."
+   ]
   },
   {
    "slug": "void",
    "level": "debutant",
    "term": "Empty element",
    "definition": "An element with no content and no closing tag, such as <img> or <br>.",
-   "example": "<br> moves the text to the next line; </br> is never needed."
+   "example": "<br> moves the text to the next line; </br> is never needed.",
+   "alts": [
+    "An element with no content and no end marker, such as a line break."
+   ]
   },
   {
    "slug": "li",
    "level": "debutant",
    "term": "List item <li>",
    "definition": "One entry of a list; it always sits inside a <ul> (bullets) or an <ol> (numbers).",
-   "example": "<ul><li>Shoes</li><li>Socks</li></ul>"
+   "example": "<ul><li>Shoes</li><li>Socks</li></ul>",
+   "alts": [
+    "One entry inside a bulleted or numbered list."
+   ]
   },
   {
    "slug": "relative-path",
    "level": "debutant",
    "term": "Relative path",
    "definition": "A file address given from the current page, without a domain: about.html, images/logo.png.",
-   "example": "href=\"about.html\" opens about.html from the same folder."
+   "example": "href=\"about.html\" opens about.html from the same folder.",
+   "alts": [
+    "A file address given from the current page, with no domain name."
+   ]
   }
  ],
  "exercises": [

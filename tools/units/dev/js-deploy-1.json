@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Build step",
    "definition": "Turning source code into the files that run in production: compiling TypeScript, bundling and minifying JavaScript, optimizing images. npm run build usually produces a dist or .next folder.",
-   "example": "Vite turns 200 source files into a few minified bundles in dist/."
+   "example": "Vite turns 200 source files into a few minified bundles in dist/.",
+   "alts": [
+    "Turning source code into optimised files for production, often with npm run build."
+   ]
   },
   {
    "slug": "environments",
    "level": "debutant",
    "term": "Environments",
    "definition": "Separate copies of an app: local (your laptop), preview or staging (to test before release) and production (real users). Each has its own variables, database and keys.",
-   "example": "A pull request gets its own preview URL; main deploys to production."
+   "example": "A pull request gets its own preview URL; main deploys to production.",
+   "alts": [
+    "Separate copies of an app, such as local, staging and production, each with its own settings."
+   ]
   },
   {
    "slug": "ci-cd",
    "level": "debutant",
    "term": "CI/CD",
    "definition": "Continuous integration runs tests and checks automatically on every push or pull request; continuous deployment ships to production automatically when checks pass. GitHub Actions describes it in YAML files in .github/workflows.",
-   "example": "On every PR: npm ci, npm test, npm run build. On merge to main: deploy."
+   "example": "On every PR: npm ci, npm test, npm run build. On merge to main: deploy.",
+   "alts": [
+    "Running tests automatically on every push, and shipping automatically when they pass."
+   ]
   },
   {
    "slug": "hosting-types",
    "level": "debutant",
    "term": "Static, serverless, containers",
    "definition": "Static hosting serves prebuilt files from a CDN (cheap, fast). Serverless functions run code on demand (Vercel, Netlify, Cloudflare Workers). Containers run a full server process (Docker on Fly.io, Railway, Cloud Run).",
-   "example": "A marketing site is static; a contact form uses a serverless function; a real-time app runs in a container."
+   "example": "A marketing site is static; a contact form uses a serverless function; a real-time app runs in a container.",
+   "alts": [
+    "Three ways to host an app: prebuilt files on a CDN, functions run on demand, or containers."
+   ]
   },
   {
    "slug": "docker",
    "level": "debutant",
    "term": "Docker image and container",
    "definition": "A Dockerfile describes how to build an image: base system, dependencies, code, start command. A container is a running instance of that image, identical on a laptop and in production.",
-   "example": "FROM node:22-slim, COPY, RUN npm ci, CMD [\"node\", \"server.js\"]"
+   "example": "FROM node:22-slim, COPY, RUN npm ci, CMD [\"node\", \"server.js\"]",
+   "alts": [
+    "A recipe that builds an image, and running copies of it that behave the same everywhere."
+   ]
   },
   {
    "slug": "domain-https",
    "level": "debutant",
    "term": "Domain, DNS and HTTPS",
    "definition": "The domain points to the host through DNS records (A for an IP, CNAME for another name). Modern hosts issue free TLS certificates automatically so the site is served over HTTPS.",
-   "example": "www CNAME to your-app.vercel.app, then the host provisions the certificate."
+   "example": "www CNAME to your-app.vercel.app, then the host provisions the certificate.",
+   "alts": [
+    "Pointing a name at a host with DNS records, and serving it over an encrypted connection."
+   ]
   },
   {
    "slug": "rollback",
    "level": "debutant",
    "term": "Logs, monitoring and rollback",
    "definition": "In production you watch logs, errors (Sentry) and uptime. When a release breaks something, roll back to the previous version first, then fix calmly.",
-   "example": "Errors jump after a deploy: one click redeploys the previous build."
+   "example": "Errors jump after a deploy: one click redeploys the previous build.",
+   "alts": [
+    "Watching errors in production and going back to the last good version when a release breaks."
+   ]
   }
  ],
  "exercises": [

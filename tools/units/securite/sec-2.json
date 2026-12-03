@@ -13,56 +13,80 @@
    "level": "debutant",
    "term": "HTTPS",
    "definition": "HTTP inside an encrypted TLS connection: nobody on the network can read or change what the browser and the server exchange.",
-   "example": "On a public Wi-Fi, HTTPS keeps your password unreadable for the other users."
+   "example": "On a public Wi-Fi, HTTPS keeps your password unreadable for the other users.",
+   "alts": [
+    "Web traffic inside an encrypted connection that nobody on the network can read or alter."
+   ]
   },
   {
    "slug": "tls-certificate",
    "level": "debutant",
    "term": "TLS certificate",
    "definition": "A file signed by a trusted authority that proves the server really owns the domain; free certificates exist (Let's Encrypt).",
-   "example": "The browser checks the certificate before showing the padlock."
+   "example": "The browser checks the certificate before showing the padlock.",
+   "alts": [
+    "A signed file proving that a server really owns its domain name."
+   ]
   },
   {
    "slug": "hsts",
    "level": "debutant",
    "term": "HSTS",
    "definition": "A response header telling the browser to always use HTTPS for this site, even if someone types or clicks an http link.",
-   "example": "Strict-Transport-Security: max-age=31536000"
+   "example": "Strict-Transport-Security: max-age=31536000",
+   "alts": [
+    "A header that tells browsers to use only encrypted connections for a site."
+   ]
   },
   {
    "slug": "cookie",
    "level": "debutant",
    "term": "Cookie",
    "definition": "A small piece of data the server asks the browser to store and send back with every request to the same site.",
-   "example": "session=7f3a9c, sent automatically on each page you open."
+   "example": "session=7f3a9c, sent automatically on each page you open.",
+   "alts": [
+    "A small value the browser stores and sends back with each request to the same site."
+   ]
   },
   {
    "slug": "session",
    "level": "debutant",
    "term": "Session",
    "definition": "The server-side record of a logged-in user, found again on each request through a random ID stored in a cookie.",
-   "example": "Logging out deletes the session, so the old cookie becomes useless."
+   "example": "Logging out deletes the session, so the old cookie becomes useless.",
+   "alts": [
+    "The record of a logged-in user kept on the server and found again through a random ID."
+   ]
   },
   {
    "slug": "httponly",
    "level": "debutant",
    "term": "HttpOnly flag",
    "definition": "A cookie option that hides the cookie from JavaScript on the page, so an injected script cannot read it.",
-   "example": "Set-Cookie: session=7f3a9c; HttpOnly"
+   "example": "Set-Cookie: session=7f3a9c; HttpOnly",
+   "alts": [
+    "A cookie option that keeps the cookie out of reach of page scripts."
+   ]
   },
   {
    "slug": "secure-flag",
    "level": "debutant",
    "term": "Secure flag",
    "definition": "A cookie option that makes the browser send the cookie only over HTTPS, never over plain HTTP.",
-   "example": "Set-Cookie: session=7f3a9c; Secure"
+   "example": "Set-Cookie: session=7f3a9c; Secure",
+   "alts": [
+    "A cookie option that sends the cookie only over encrypted connections."
+   ]
   },
   {
    "slug": "samesite",
    "level": "debutant",
    "term": "SameSite flag",
    "definition": "A cookie option that controls whether the cookie is sent when another site triggers the request; Lax or Strict block most cross-site attacks.",
-   "example": "Set-Cookie: session=7f3a9c; SameSite=Lax"
+   "example": "Set-Cookie: session=7f3a9c; SameSite=Lax",
+   "alts": [
+    "A cookie option that limits sending the cookie on requests started by other sites."
+   ]
   }
  ],
  "exercises": [

@@ -2089,6 +2089,9 @@
    "example": "<main> for the main content, only one per page; <nav> for menus.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Tags whose names describe their role, such as header, nav, main or footer."
    ]
   },
   {
@@ -2101,6 +2104,9 @@
    "example": "Jumping from an <h2> to an <h4> breaks the outline; so does an <h1> for every \"nice big text\".",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "One main title, then sections and subsections, without skipping a level."
    ]
   },
   {
@@ -2113,6 +2119,9 @@
    "example": "<title>Backlinks: the complete 2026 guide | Cited by AI</title>",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The page name shown in the browser tab and as the blue link in search results."
    ]
   },
   {
@@ -2125,6 +2134,9 @@
    "example": "<meta name=\"description\" content=\"How to earn quality backlinks in 2026 without buying links.\">",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The short page summary search engines may show under the link."
    ]
   },
   {
@@ -2137,6 +2149,9 @@
    "example": "Forgetting the viewport = \"not mobile-friendly\" site in Search Console.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The tag that makes a page fit the width of a phone screen."
    ]
   },
   {
@@ -2149,6 +2164,9 @@
    "example": "<img src=\"cwv.png\" alt=\"Core Web Vitals chart over six months\">",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The text describing an image, read by screen readers and shown if the image fails."
    ]
   },
   {
@@ -2161,6 +2179,9 @@
    "example": "A catalog's sorting pages point to the page without parameters.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The tag naming the reference URL when several URLs show the same content."
    ]
   },
   {
@@ -2173,6 +2194,9 @@
    "example": "<meta name=\"robots\" content=\"noindex, follow\"> on a thank-you page.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The tag telling search engines whether to index the page and follow its links."
    ]
   },
   {
@@ -2185,6 +2209,9 @@
    "example": "<form action=\"/signup\" method=\"post\"> … <button type=\"submit\">Sign up</button>",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The element that groups fields and a button, and sends what users type to a server."
    ]
   },
   {
@@ -2197,6 +2224,9 @@
    "example": "<button data-cta=\"hero\">Try it</button> → GTM reads data-cta on click.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Custom attributes to store extra information on an element, read from scripts via dataset."
    ]
   },
   {
@@ -2209,6 +2239,9 @@
    "example": "nav a:hover { color: orange; }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The part of a rule that says which elements it styles."
    ]
   },
   {
@@ -2221,6 +2254,9 @@
    "example": "#hero p (an id) beats .text (a class) even if .text is written afterwards.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The weight that decides which conflicting rule wins: id over class over tag."
    ]
   },
   {
@@ -2233,6 +2269,9 @@
    "example": "width: 300px with padding 20px → 340px without border-box, 300px with it.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Every element as a box: content, padding, border and margin."
    ]
   },
   {
@@ -2245,6 +2284,9 @@
    "example": "A navigation bar: display: flex; justify-content: space-between; align-items: center;",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A layout system that arranges items along one row or one column."
    ]
   },
   {
@@ -2257,6 +2299,9 @@
    "example": "A grid of 3 cards that switches to 1 column on mobile with a media query.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A layout system that places items in rows and columns at the same time."
    ]
   },
   {
@@ -2269,6 +2314,9 @@
    "example": "@media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A conditional block of rules that applies only at certain screen sizes or settings."
    ]
   },
   {
@@ -2281,6 +2329,9 @@
    "example": ".hero { width: 90vw; padding: 5%; } adapts to the viewport and the parent; border: 1px solid stays in px.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Units computed from something else, such as the parent, the viewport or the font size."
    ]
   },
   {
@@ -2293,6 +2344,9 @@
    "example": ":root { --primary: #ff6b35; } .cta { background: var(--primary); }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Custom properties declared once with two dashes and reused with var()."
    ]
   },
   {
@@ -2305,6 +2359,9 @@
    "example": ".cta { transition: transform 0.15s; } .cta:hover { transform: scale(1.03); }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A smooth change between two values of a property over a short time."
    ]
   },
   {
@@ -2317,6 +2374,9 @@
    "example": "An image with no declared dimensions shifts all the text when it arrives.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Avoiding layout jumps by reserving space for images and ads."
    ]
   },
   {
@@ -2329,6 +2389,9 @@
    "example": "document.querySelector(\"h1\").textContent = \"New title\";",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The tree of objects that represents the page, which scripts can read and change."
    ]
   },
   {
@@ -2341,6 +2404,9 @@
    "example": "form.addEventListener(\"submit\", send);",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A signal like a click, a key press or a form submit that your code can react to."
    ]
   },
   {
@@ -2353,6 +2419,9 @@
    "example": "prices.map((p) => p * 1.2)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A short way to write a function with =>, as in (x) => x * 2."
    ]
   },
   {
@@ -2365,6 +2434,9 @@
    "example": "const active = campaigns.filter((c) => c.status === \"active\");",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Built-in tools like map, filter, reduce and find to process lists without a for loop."
    ]
   },
   {
@@ -2377,6 +2449,9 @@
    "example": "const data = JSON.parse(responseText); data.budget // 1200; fetch(url, { body: JSON.stringify(data) }) sends the object back as text.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A set of key and value pairs in memory, and the text format used to send it to an API."
    ]
   },
   {
@@ -2389,6 +2464,9 @@
    "example": "async function load() { const r = await fetch(url); return r.json(); }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Keywords that let code wait for slow results, like network calls, without freezing the page."
    ]
   },
   {
@@ -2401,6 +2479,9 @@
    "example": "const r = await fetch(\"/api/products\"); const products = await r.json();",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The browser function that calls a URL and gives back a promise of the response."
    ]
   },
   {
@@ -2413,6 +2494,9 @@
    "example": "Type dataLayer in the console to see what GTM has received.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The DevTools tab that shows logs and errors and lets you run code on the page."
    ]
   },
   {
@@ -2425,6 +2509,9 @@
    "example": "localStorage.setItem(\"consent\", \"accepted\");",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Browser storage of text keys and values that survives closing the tab, per site."
    ]
   },
   {
@@ -2437,6 +2524,9 @@
    "example": "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-XXXX\"></script>",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Script tag attributes that stop scripts from blocking the page while it is read."
    ]
   },
   {
@@ -2449,6 +2539,9 @@
    "example": "Adding the Meta pixel takes five minutes in GTM, with no developer.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A Google tool to add and manage tracking scripts without editing the site code."
    ]
   },
   {
@@ -2461,6 +2554,9 @@
    "example": "dataLayer.push({ event: \"purchase\", value: 89.9, currency: \"EUR\" });",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The array where the site pushes events and values for Tag Manager to use."
    ]
   },
   {
@@ -2473,6 +2569,9 @@
    "example": "Tag \"GA4 · sign-up\", trigger \"form submission\", variable \"hashed email\".",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "In Tag Manager: what to send, when to send it, and which values to fill in."
    ]
   },
   {
@@ -2485,6 +2584,9 @@
    "example": "The Meta pixel on the purchase confirmation page feeds audiences and optimization.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A small script or invisible image from an ad platform that records visits and sales."
    ]
   },
   {
@@ -2497,6 +2599,9 @@
    "example": "Without consent, GA4 runs in degraded mode; ad pixels don't load.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The tool behind the cookie banner that collects and stores each visitor consent."
    ]
   },
   {
@@ -2521,6 +2626,9 @@
    "example": "A page in fr-FR, fr-CA and en-GB declares all three, each pointing to the others.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Tags telling search engines which language and country each version of a page targets."
    ]
   },
   {
@@ -2533,6 +2641,9 @@
    "example": "og:image at 1200×630 for a sharp preview on LinkedIn.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Tags that set the title, image and text shown when a page is shared on social networks."
    ]
   },
   {
@@ -2545,6 +2656,9 @@
    "example": "loading=\"lazy\" on images at the bottom of the page, never on the hero image (LCP).",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Delaying images until they come close to the screen, with loading=\"lazy\"."
    ]
   },
   {
@@ -2569,6 +2683,9 @@
    "example": "hsl(14 80% 54%) for the brand orange, hsl(14 80% 40%) for its shadow.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Ways to write colours: names, hexadecimal, rgb() and hsl()."
    ]
   },
   {
@@ -2581,6 +2698,9 @@
    "example": "li { font-size: 1.2em; }: a list nested inside a list grows to 1.44 times the base; with 1.2rem, every level stays at 19.2 px.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Units tied to font size: one to the root, the other to the element or its parent."
    ]
   },
   {
@@ -2593,6 +2713,9 @@
    "example": "font-family: \"Nunito\", Arial, sans-serif;",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A list of fonts to try in order, ending with a generic family."
    ]
   },
   {
@@ -2605,6 +2728,9 @@
    "example": "position: sticky; top: 0; keeps the header visible while scrolling.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "How an element is placed, and which element appears on top when they overlap."
    ]
   },
   {
@@ -2617,6 +2743,9 @@
    "example": "@keyframes pulse { 50% { transform: scale(1.05) } } then animation: pulse 2s infinite;",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Defining steps of a motion and playing them with a duration and a repeat count."
    ]
   },
   {
@@ -2629,6 +2758,9 @@
    "example": "button:focus-visible { outline: 3px solid #2563EB; }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Selectors for states like the mouse over an element or keyboard focus on it."
    ]
   },
   {
@@ -2641,6 +2773,9 @@
    "example": "border-radius: 12px; box-shadow: 0 4px 0 #B8431F; for a raised button.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Adding a shadow to a box and rounding its corners."
    ]
   },
   {
@@ -2653,6 +2788,9 @@
    "example": ":root { --bg: #fff } @media (prefers-color-scheme: dark) { :root { --bg: #14131C } }",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A media query that applies styles when the user system uses a dark theme."
    ]
   }
  ]

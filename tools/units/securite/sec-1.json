@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Vulnerability",
    "definition": "A weakness in a site or its setup that an attacker can use to do something they should not be able to do.",
-   "example": "A login form that accepts unlimited password guesses."
+   "example": "A login form that accepts unlimited password guesses.",
+   "alts": [
+    "A weakness that lets an attacker do something they should not be able to do."
+   ]
   },
   {
    "slug": "attack-surface",
    "level": "debutant",
    "term": "Attack surface",
    "definition": "Everything an attacker can reach and try: pages, forms, APIs, open ports, plugins, admin panels.",
-   "example": "An old, forgotten test page still online widens it."
+   "example": "An old, forgotten test page still online widens it.",
+   "alts": [
+    "All the entry points an attacker can reach: pages, forms, APIs, ports, plugins."
+   ]
   },
   {
    "slug": "cia-triad",
    "level": "debutant",
    "term": "Confidentiality, integrity, availability",
    "definition": "The three goals of security: data is seen only by the right people, changed only by the right people, and reachable when needed.",
-   "example": "A leak breaks confidentiality, a tampered price breaks integrity, an outage breaks availability."
+   "example": "A leak breaks confidentiality, a tampered price breaks integrity, an outage breaks availability.",
+   "alts": [
+    "The three goals of security: secrecy, accuracy and access to data when needed."
+   ]
   },
   {
    "slug": "least-privilege",
    "level": "debutant",
    "term": "Least privilege",
    "definition": "Every person, program and account gets only the rights it needs for its job, nothing more.",
-   "example": "The newsletter tool can read emails of subscribers, not delete orders."
+   "example": "The newsletter tool can read emails of subscribers, not delete orders.",
+   "alts": [
+    "Giving each person or program only the rights its job needs."
+   ]
   },
   {
    "slug": "defense-in-depth",
    "level": "debutant",
    "term": "Defense in depth",
    "definition": "Stacking several independent protections so that when one fails, another still stops the attacker.",
-   "example": "Hashed passwords, plus two-factor login, plus alerts on strange logins."
+   "example": "Hashed passwords, plus two-factor login, plus alerts on strange logins.",
+   "alts": [
+    "Layering several independent protections so one failure does not open the door."
+   ]
   },
   {
    "slug": "never-trust-client",
    "level": "debutant",
    "term": "Never trust the client",
    "definition": "Anything coming from the browser can be modified by the user, so every check that matters must be done again on the server.",
-   "example": "A price sent by the page is ignored; the server reads the price from the database."
+   "example": "A price sent by the page is ignored; the server reads the price from the database.",
+   "alts": [
+    "Redoing every important check on the server, since the browser can be tampered with."
+   ]
   },
   {
    "slug": "security-update",
    "level": "debutant",
    "term": "Security update (patch)",
    "definition": "A new version that fixes a known vulnerability; once it is public, attackers scan for sites that have not installed it.",
-   "example": "A WordPress plugin patch is published and bots start testing sites the same week."
+   "example": "A WordPress plugin patch is published and bots start testing sites the same week.",
+   "alts": [
+    "A new version that fixes a known flaw, to install quickly before attackers use it."
+   ]
   }
  ],
  "exercises": [

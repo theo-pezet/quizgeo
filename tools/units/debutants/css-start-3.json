@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Class selector",
    "definition": "A dot followed by a name, like .price: it targets every element whose class attribute holds that name.",
-   "example": ".price { color: green; } styles all the elements with class=\"price\"."
+   "example": ".price { color: green; } styles all the elements with class=\"price\".",
+   "alts": [
+    "A dot and a name that targets every element carrying that class."
+   ]
   },
   {
    "slug": "id-selector",
    "level": "debutant",
    "term": "Id selector",
    "definition": "A hash followed by a name, like #header: it targets the one element whose id attribute matches.",
-   "example": "#logo { width: 120px; } sizes the single element with id=\"logo\"."
+   "example": "#logo { width: 120px; } sizes the single element with id=\"logo\".",
+   "alts": [
+    "A hash and a name that targets the single element with that id."
+   ]
   },
   {
    "slug": "link-tag",
    "level": "debutant",
    "term": "Stylesheet <link>",
    "definition": "The HTML line, placed in <head>, that loads an external CSS file with rel=\"stylesheet\" and href.",
-   "example": "<link rel=\"stylesheet\" href=\"style.css\"> applies style.css to the page."
+   "example": "<link rel=\"stylesheet\" href=\"style.css\"> applies style.css to the page.",
+   "alts": [
+    "The line in the head of the page that loads an external stylesheet."
+   ]
   },
   {
    "slug": "style-tag",
    "level": "debutant",
    "term": "<style> tag",
    "definition": "An HTML element, placed in <head>, whose CSS applies to that one page only.",
-   "example": "Handy for a quick test; a shared .css file is better for a whole site."
+   "example": "Handy for a quick test; a shared .css file is better for a whole site.",
+   "alts": [
+    "An element in the head of a page holding CSS for that page only."
+   ]
   },
   {
    "slug": "inline-style",
    "level": "debutant",
    "term": "Inline style",
    "definition": "CSS written directly inside an HTML tag with the style attribute; it affects that one element only.",
-   "example": "<p style=\"color: red;\">Sale</p> colors just this paragraph."
+   "example": "<p style=\"color: red;\">Sale</p> colors just this paragraph.",
+   "alts": [
+    "CSS written in the style attribute of one element."
+   ]
   },
   {
    "slug": "selector-list",
    "level": "debutant",
    "term": "Selector list",
    "definition": "Several selectors separated by commas that share the same declarations.",
-   "example": "h1, h2, h3 { font-family: Georgia; } styles three heading levels at once."
+   "example": "h1, h2, h3 { font-family: Georgia; } styles three heading levels at once.",
+   "alts": [
+    "Several selectors separated by commas, sharing one set of declarations."
+   ]
   },
   {
    "slug": "source-order",
    "level": "debutant",
    "term": "Source order",
    "definition": "When two rules with the same selector set the same property, the one written later in the CSS wins.",
-   "example": "p { color: red; } then p { color: blue; }: paragraphs end up blue."
+   "example": "p { color: red; } then p { color: blue; }: paragraphs end up blue.",
+   "alts": [
+    "When two equal rules conflict, the one written last wins."
+   ]
   }
  ],
  "exercises": [

@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "width and height",
    "definition": "Set the size of the content area of an element, for example 300px wide and 200px tall.",
-   "example": ".card { width: 300px; } keeps every card 300 pixels wide."
+   "example": ".card { width: 300px; } keeps every card 300 pixels wide.",
+   "alts": [
+    "The properties that set the size of the content area of a box."
+   ]
   },
   {
    "slug": "padding",
    "level": "debutant",
    "term": "Padding",
    "definition": "The space INSIDE a box, between its content and its border; it shows the background color of the box.",
-   "example": "button { padding: 12px 24px; } gives the label room to breathe."
+   "example": "button { padding: 12px 24px; } gives the label room to breathe.",
+   "alts": [
+    "The space inside a box, between its content and its border."
+   ]
   },
   {
    "slug": "margin",
    "level": "debutant",
    "term": "Margin",
    "definition": "The space OUTSIDE a box, between its border and the elements around it; it is always transparent.",
-   "example": "p { margin-bottom: 16px; } leaves a gap under each paragraph."
+   "example": "p { margin-bottom: 16px; } leaves a gap under each paragraph.",
+   "alts": [
+    "The transparent space outside a box, between its border and its neighbours."
+   ]
   },
   {
    "slug": "border",
    "level": "debutant",
    "term": "Border",
    "definition": "The line drawn around a box, between padding and margin. The shorthand gives width, style and color: 2px solid black.",
-   "example": ".card { border: 1px solid #ddd; } draws a thin light gray frame."
+   "example": ".card { border: 1px solid #ddd; } draws a thin light gray frame.",
+   "alts": [
+    "The line around a box, set with a width, a style and a colour."
+   ]
   },
   {
    "slug": "block-inline",
    "level": "debutant",
    "term": "Block vs inline",
    "definition": "Block elements (div, p, h1) start on a new line and take the full width; inline ones (span, a, strong) sit inside a line of text.",
-   "example": "Two <span> stay side by side; two <div> stack one under the other."
+   "example": "Two <span> stay side by side; two <div> stack one under the other.",
+   "alts": [
+    "Elements that start a new line and take the full width, versus those that flow in the text."
+   ]
   },
   {
    "slug": "auto-margins",
    "level": "debutant",
    "term": "Centering with auto margins",
    "definition": "margin: 0 auto on a block that has a set width puts equal automatic space on its left and right.",
-   "example": ".page { width: 800px; margin: 0 auto; } centers the page column."
+   "example": ".page { width: 800px; margin: 0 auto; } centers the page column.",
+   "alts": [
+    "Centring a block of fixed width by letting the browser split the side space equally."
+   ]
   }
  ],
  "exercises": [

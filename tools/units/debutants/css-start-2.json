@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Text color (color)",
    "definition": "The property that paints the letters of an element, not the box behind them.",
-   "example": "button { color: white; } makes the label of every button white."
+   "example": "button { color: white; } makes the label of every button white.",
+   "alts": [
+    "The property that sets the colour of the letters."
+   ]
   },
   {
    "slug": "background-color",
    "level": "debutant",
    "term": "background-color",
    "definition": "Fills the box behind the content of an element with a color.",
-   "example": "body { background-color: #f5f5f5; } gives the whole page a light gray backdrop."
+   "example": "body { background-color: #f5f5f5; } gives the whole page a light gray backdrop.",
+   "alts": [
+    "The property that fills the box behind the content with a colour."
+   ]
   },
   {
    "slug": "font-size",
    "level": "debutant",
    "term": "font-size",
    "definition": "Sets how big the letters are, usually in pixels (px) or in rem.",
-   "example": "h1 { font-size: 32px; } makes main headings twice the usual 16px."
+   "example": "h1 { font-size: 32px; } makes main headings twice the usual 16px.",
+   "alts": [
+    "The property that sets how big the letters are."
+   ]
   },
   {
    "slug": "font-weight",
    "level": "debutant",
    "term": "font-weight",
    "definition": "Sets how thick the letters are: normal, bold, or a number from 100 (thin) to 900 (very heavy).",
-   "example": "Bold is the same as 700; normal is 400."
+   "example": "Bold is the same as 700; normal is 400.",
+   "alts": [
+    "The property that sets how thick the letters are, from 100 to 900."
+   ]
   },
   {
    "slug": "text-align",
    "level": "debutant",
    "term": "text-align",
    "definition": "Places the lines inside their box: left, right, center or justify.",
-   "example": "h1 { text-align: center; } centers the main heading."
+   "example": "h1 { text-align: center; } centers the main heading.",
+   "alts": [
+    "The property that places lines left, right, centred or justified."
+   ]
   },
   {
    "slug": "hex-color",
    "level": "debutant",
    "term": "Hex color code",
    "definition": "A color written as # and six characters: two for red, two for green, two for blue, each from 00 to ff.",
-   "example": "#ff0000 is pure red, #000000 black, #ffffff white."
+   "example": "#ff0000 is pure red, #000000 black, #ffffff white.",
+   "alts": [
+    "A colour written as # and six characters, two each for red, green and blue."
+   ]
   },
   {
    "slug": "css-comment",
    "level": "debutant",
    "term": "CSS comment",
    "definition": "A note written between /* and */ that the browser skips; it explains the code to humans.",
-   "example": "/* Main button */ above a rule says what it styles."
+   "example": "/* Main button */ above a rule says what it styles.",
+   "alts": [
+    "A note between slash-star and star-slash that the browser ignores."
+   ]
   }
  ],
  "exercises": [
