@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Comparison operators",
    "definition": "Compare two values and give True or False: > greater, < smaller, >= at least, <= at most, != different.",
-   "example": "18 >= 18 is True."
+   "example": "18 >= 18 is True.",
+   "alts": [
+    "Signs like >, <, >=, <= and != that compare two values and give True or False."
+   ]
   },
   {
    "slug": "equality-py",
    "level": "debutant",
    "term": "Equality (==)",
    "definition": "Two equal signs check that two values are the same and give True or False.",
-   "example": "answer == 42 is True when answer holds 42."
+   "example": "answer == 42 is True when answer holds 42.",
+   "alts": [
+    "Double equal sign that checks whether two values are the same."
+   ]
   },
   {
    "slug": "elif",
    "level": "debutant",
    "term": "elif",
    "definition": "Short for else if: a second test checked only when the tests above it were false.",
-   "example": "if temp > 25: ... elif temp > 10: ... else: ..."
+   "example": "if temp > 25: ... elif temp > 10: ... else: ...",
+   "alts": [
+    "A further test after if, checked only when the tests above were false."
+   ]
   },
   {
    "slug": "colon-block",
    "level": "debutant",
    "term": "Colon and indented block",
    "definition": "A line like if ...: ends with a colon; the lines that belong to it are shifted right by 4 spaces.",
-   "example": "The indented lines under if only run when the test is True."
+   "example": "The indented lines under if only run when the test is True.",
+   "alts": [
+    "A header line ending with a colon, followed by lines shifted right by four spaces that belong to it."
+   ]
   },
   {
    "slug": "and-or",
    "level": "debutant",
    "term": "and / or / not",
    "definition": "Combine tests: and needs both to be True, or needs one, not flips True and False.",
-   "example": "if age >= 18 and has_ticket: lets adults with a ticket in."
+   "example": "if age >= 18 and has_ticket: lets adults with a ticket in.",
+   "alts": [
+    "Words that combine tests: both true, at least one true, or flip the result."
+   ]
   },
   {
    "slug": "true-false",
    "level": "debutant",
    "term": "True and False",
    "definition": "The two answers to a yes or no question, written with a capital letter in Python.",
-   "example": "is_open = True"
+   "example": "is_open = True",
+   "alts": [
+    "The two logical values, written with a capital first letter."
+   ]
   }
  ],
  "exercises": [

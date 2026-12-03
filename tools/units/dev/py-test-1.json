@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Unit and integration tests",
    "definition": "A unit test checks one function alone, in milliseconds. An integration test checks several parts together (code plus database, or plus a real API): slower, fewer, but closer to reality.",
-   "example": "Unit: add_vat(100) returns 120. Integration: the signup endpoint stores the lead in a test database."
+   "example": "Unit: add_vat(100) returns 120. Integration: the signup endpoint stores the lead in a test database.",
+   "alts": [
+    "Tests of one function alone versus tests of several parts working together."
+   ]
   },
   {
    "slug": "fixture",
    "level": "debutant",
    "term": "Fixture",
    "definition": "A function decorated with @pytest.fixture that prepares data or resources for tests; a test receives it by naming it as a parameter.",
-   "example": "@pytest.fixture def leads(): return [{\"email\": \"a@x.com\"}]"
+   "example": "@pytest.fixture def leads(): return [{\"email\": \"a@x.com\"}]",
+   "alts": [
+    "A pytest helper that prepares data or resources and is passed to tests by name."
+   ]
   },
   {
    "slug": "parametrize",
    "level": "debutant",
    "term": "parametrize",
    "definition": "@pytest.mark.parametrize runs the same test with several inputs and expected outputs, one line per case.",
-   "example": "@pytest.mark.parametrize(\"price, expected\", [(100, 120), (0, 0)])"
+   "example": "@pytest.mark.parametrize(\"price, expected\", [(100, 120), (0, 0)])",
+   "alts": [
+    "A pytest marker that runs one test with several inputs and expected outputs."
+   ]
   },
   {
    "slug": "pytest-raises",
    "level": "debutant",
    "term": "pytest.raises",
    "definition": "Checks that a piece of code raises the expected exception: with pytest.raises(ValueError): parse_price(\"abc\").",
-   "example": "Testing that an empty email is refused."
+   "example": "Testing that an empty email is refused.",
+   "alts": [
+    "A pytest helper that checks a block raises the expected exception."
+   ]
   },
   {
    "slug": "mock",
    "level": "debutant",
    "term": "Mock",
    "definition": "A fake object that replaces a slow or external dependency (an API, the clock, an email service) during a test, so tests are fast, free and repeatable.",
-   "example": "Replacing requests.get with a mock that returns a fixed JSON."
+   "example": "Replacing requests.get with a mock that returns a fixed JSON.",
+   "alts": [
+    "A fake stand-in for a slow or external dependency during a test."
+   ]
   },
   {
    "slug": "tdd",
    "level": "debutant",
    "term": "TDD (test-driven development)",
    "definition": "Writing a failing test first, then the minimal code that makes it pass, then cleaning up: red, green, refactor. Very effective with AI coding agents, which can run the tests themselves.",
-   "example": "Write test_discount_caps_at_50_percent, see it fail, implement, see it pass."
+   "example": "Write test_discount_caps_at_50_percent, see it fail, implement, see it pass.",
+   "alts": [
+    "Write a failing test, make it pass with minimal code, then clean up."
+   ]
   },
   {
    "slug": "coverage",
    "level": "debutant",
    "term": "Test coverage",
    "definition": "The share of code lines (or branches) executed by the tests, measured with pytest-cov. Useful to find untested areas; a high number does not prove the tests check the right things.",
-   "example": "pytest --cov=app shows that the refund function was never run by any test."
+   "example": "pytest --cov=app shows that the refund function was never run by any test.",
+   "alts": [
+    "The share of code lines or branches that the test suite runs."
+   ]
   }
  ],
  "exercises": [

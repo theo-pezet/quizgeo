@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Function call",
    "definition": "Runs a function: its name followed by parentheses. Without the parentheses, nothing runs.",
-   "example": "greet() runs the code inside greet."
+   "example": "greet() runs the code inside greet.",
+   "alts": [
+    "Running a function by writing its name followed by parentheses."
+   ]
   },
   {
    "slug": "param-py",
    "level": "debutant",
    "term": "Parameter",
    "definition": "A name between the parentheses of def that receives a value each time the function is called.",
-   "example": "In def double(n):, n is filled in at each call."
+   "example": "In def double(n):, n is filled in at each call.",
+   "alts": [
+    "A name listed in the def line that receives a value each time the function runs."
+   ]
   },
   {
    "slug": "arg-py",
    "level": "debutant",
    "term": "Argument",
    "definition": "The actual value you pass to a function when you call it, between the parentheses.",
-   "example": "In double(4), 4 is passed in."
+   "example": "In double(4), 4 is passed in.",
+   "alts": [
+    "The actual value passed between the parentheses when calling a function."
+   ]
   },
   {
    "slug": "print-vs-return",
    "level": "debutant",
    "term": "print vs return",
    "definition": "One only shows a value on the screen; the other sends it back to the code so it can be reused.",
-   "example": "total = add(2, 3) works only if add sends its result back."
+   "example": "total = add(2, 3) works only if add sends its result back.",
+   "alts": [
+    "Showing a value on screen versus sending it back to the code that called the function."
+   ]
   },
   {
    "slug": "func-body",
    "level": "debutant",
    "term": "Function body",
    "definition": "The indented lines under the def line; they run each time the function is called.",
-   "example": "Everything shifted right under def greet(): belongs to greet."
+   "example": "Everything shifted right under def greet(): belongs to greet.",
+   "alts": [
+    "The indented lines under a def line, run each time the function is called."
+   ]
   },
   {
    "slug": "none-return",
    "level": "debutant",
    "term": "None (no result)",
    "definition": "What a function gives back when it has no return line: the special value meaning nothing.",
-   "example": "x = print(\"Hi\") stores None in x."
+   "example": "x = print(\"Hi\") stores None in x.",
+   "alts": [
+    "The special value a function gives back when it has no return line."
+   ]
   }
  ],
  "exercises": [

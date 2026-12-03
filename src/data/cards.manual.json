@@ -1285,6 +1285,9 @@
    "example": "cpc = 0.45 ; clicks = 300 ; spend = cpc * clicks",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A name that points to a value in memory, created simply by assigning to it."
    ]
   },
   {
@@ -1297,6 +1300,9 @@
    "example": "name, email = line.split(\";\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Giving values to several names in one line, as in a, b = 1, 2, also used to swap them."
    ]
   },
   {
@@ -1309,6 +1315,9 @@
    "example": "if clicks > 100: ... ; is_gmail = email.endswith(\"@gmail.com\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The type with two values, True and False, produced by comparisons and tests."
    ]
   },
   {
@@ -1321,6 +1330,9 @@
    "example": "customer = find_customer(email) ; if customer is None: print(\"unknown\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The special value meaning no value at all, tested with is rather than ==."
    ]
   },
   {
@@ -1333,6 +1345,9 @@
    "example": "# The target CPA comes from the client contract, don't compute it here",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Text after a hash sign, ignored by the interpreter, that explains why the code does something."
    ]
   },
   {
@@ -1345,6 +1360,9 @@
    "example": "if ok:\n    print(\"yes\")  # the 4 spaces are part of the syntax",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The leading spaces, four per level, that mark which lines belong to a block."
    ]
   },
   {
@@ -1357,6 +1375,9 @@
    "example": "channels.append(\"geo\") modifies the list; name.upper() returns a new string, name stays unchanged.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Whether a value can be changed in place, like a list, or never changes, like a string."
    ]
   },
   {
@@ -1369,6 +1390,9 @@
    "example": "coordinates = (48.85, 2.35) ; lat, lon = coordinates",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "An ordered sequence in parentheses that cannot be changed once created."
    ]
   },
   {
@@ -1381,6 +1405,9 @@
    "example": "unique_emails = set(emails) ; len(unique_emails)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A collection in curly braces with no duplicates and no order, fast for membership tests."
    ]
   },
   {
@@ -1393,6 +1420,9 @@
    "example": "\"marketing\"[:6] gives \"market\" ; items[-3:] gives the last three",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Taking part of a sequence with [start:end], the end excluded."
    ]
   },
   {
@@ -1405,6 +1435,9 @@
    "example": "big_customers = [c for c in customers if c[\"revenue\"] > 10000]",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Building a list in one line from another, with an optional filter, inside square brackets."
    ]
   },
   {
@@ -1417,6 +1450,9 @@
    "example": "campagnes.sort(key=lambda c: c[\"cpa\"])",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A small anonymous function written in one expression, handy as an argument to sorted."
    ]
   },
   {
@@ -1429,6 +1465,9 @@
    "example": "def summarize(text, length=100): then summarize(article) or summarize(article, 50)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The value a parameter takes when the caller gives none; never a list or a dict."
    ]
   },
   {
@@ -1441,6 +1480,9 @@
    "example": "total defined inside compute() is not reachable after the call: the function has to return it.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Where a name is visible: a variable created inside a function exists only there."
    ]
   },
   {
@@ -1453,6 +1495,9 @@
    "example": "from collections import Counter ; Counter(mots).most_common(10)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A .py file whose functions and classes you can import into another file."
    ]
   },
   {
@@ -1465,6 +1510,9 @@
    "example": "pip install pandas ; then import pandas as pd",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "An installable bundle of modules, such as pandas or requests."
    ]
   },
   {
@@ -1477,6 +1525,9 @@
    "example": "pip install requests beautifulsoup4 ; pip freeze > requirements.txt",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The installer tool and the public index from which Python libraries are downloaded."
    ]
   },
   {
@@ -1489,6 +1540,9 @@
    "example": "click_rate rather than ClickRate or clickrate",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The official Python style guide: four spaces, snake_case names, short lines."
    ]
   },
   {
@@ -1501,6 +1555,9 @@
    "example": "python -m venv .venv ; source .venv/bin/activate (or .venv\\Scripts\\activate on Windows)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "An isolated folder with its own interpreter and libraries for one project."
    ]
   },
   {
@@ -1513,6 +1570,9 @@
    "example": "pip install -r requirements.txt",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A text file listing the libraries and versions a project needs."
    ]
   },
   {
@@ -1525,6 +1585,9 @@
    "example": "Load a CSV, show df.head(), plot a chart, all on the same page.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "An interactive document mixing code cells, results and text, ideal for exploring data."
    ]
   },
   {
@@ -1537,6 +1600,9 @@
    "example": "The weekly report runs as a script via cron; its prototype was born in a notebook.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Code you run in one go and schedule, versus cells you explore one at a time."
    ]
   },
   {
@@ -1549,6 +1615,9 @@
    "example": "if __name__ == \"__main__\":\n    main()",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A guard so that code runs only when the file is launched directly, not when imported."
    ]
   },
   {
@@ -1573,6 +1642,9 @@
    "example": "logging.warning(\"Ads API unavailable, partial report\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The standard module that writes timestamped messages with levels instead of print."
    ]
   },
   {
@@ -1585,6 +1657,9 @@
    "example": "API_KEY = os.environ[\"ADS_API_KEY\"]",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Reading secrets from the environment, often loaded from a file kept out of git."
    ]
   },
   {
@@ -1597,6 +1672,9 @@
    "example": "GET https://api.example.com/campaigns?status=active",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A web interface reached over HTTP with GET or POST on URLs, answering in JSON."
    ]
   },
   {
@@ -1609,6 +1687,9 @@
    "example": "requests.get(f\"{BASE}/campaigns/{id}\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "One specific URL of an API tied to one action, such as /campaigns/42."
    ]
   },
   {
@@ -1621,6 +1702,9 @@
    "example": "{\"name\": \"Summer\", \"budget\": 1200} → data[\"budget\"] is 1200",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A text format with objects, lists, strings and numbers, used to exchange data."
    ]
   },
   {
@@ -1633,6 +1717,9 @@
    "example": "headers = {\"Authorization\": f\"Bearer {api_key}\"}",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A secret token that identifies your application to a service, sent in a header."
    ]
   },
   {
@@ -1645,6 +1732,9 @@
    "example": "r = requests.get(url, timeout=10) ; r.raise_for_status()",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Setting a maximum wait on each call and checking the status code before using the reply."
    ]
   },
   {
@@ -1657,6 +1747,9 @@
    "example": "soup.select(\"h2.product-title\") → all the product titles on the page",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A library that parses HTML so you can pick elements by tag, class or CSS selector."
    ]
   },
   {
@@ -1669,6 +1762,9 @@
    "example": "time.sleep(2) between two pages; check /robots.txt before starting.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Collecting web pages politely: respect robots.txt and terms, slow down, prefer an API."
    ]
   },
   {
@@ -1681,6 +1777,9 @@
    "example": "sheet.append_row([date, clicks, cost])",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A library to read and write Google Sheets from a script with a service account."
    ]
   },
   {
@@ -1693,6 +1792,9 @@
    "example": "0 8 * * 1 → every Monday at 8 am: the weekly report generates itself.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Running a script automatically at set times, for example with cron or GitHub Actions."
    ]
   },
   {
@@ -1705,6 +1807,9 @@
    "example": "After a 429, wait for the time given by the Retry-After header.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A cap on how many calls an API accepts per second or per day, enforced with 429 errors."
    ]
   },
   {
@@ -1717,6 +1822,9 @@
    "example": "df = pd.read_csv(\"campaigns.csv\") ; df.shape gives (1200, 8)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The pandas table with labelled rows and named columns, like a sheet in memory."
    ]
   },
   {
@@ -1729,6 +1837,9 @@
    "example": "df[\"cost\"].sum()",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "One labelled column of values in pandas, such as the clicks of a table."
    ]
   },
   {
@@ -1741,6 +1852,9 @@
    "example": "df[\"cost\"] = df[\"cost\"].astype(float)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The kind of values stored in a column, such as int64, float64 or object."
    ]
   },
   {
@@ -1753,6 +1867,9 @@
    "example": "df[\"cpa\"].fillna(0)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The marker for a missing value in pandas, skipped by averages."
    ]
   },
   {
@@ -1765,6 +1882,9 @@
    "example": "df.set_index(\"campaign_id\").loc[\"C042\"] gives the row of campaign C042",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The label of each row in a table, 0, 1, 2 by default, or a meaningful column."
    ]
   },
   {
@@ -1777,6 +1897,9 @@
    "example": "pd.merge(campaigns, costs, on=\"campaign_id\", how=\"left\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Combining two tables on a shared column: inner, left or outer."
    ]
   },
   {
@@ -1789,6 +1912,9 @@
    "example": "df.groupby(\"channel\").agg(clicks=(\"clicks\", \"sum\"), cpa=(\"cpa\", \"mean\"))",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Summarising groups of rows with totals, averages or counts."
    ]
   },
   {
@@ -1801,6 +1927,9 @@
    "example": "df[\"date\"] = pd.to_datetime(df[\"date\"]) ; df.resample(\"W\", on=\"date\")[\"clicks\"].sum()",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The date and time type; once converted, you can extract the month or filter a period."
    ]
   },
   {
@@ -1813,6 +1942,9 @@
    "example": "df.groupby(\"month\")[\"clicks\"].sum().plot(kind=\"bar\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The main charting library behind the plot method of pandas."
    ]
   },
   {
@@ -1825,6 +1957,9 @@
    "example": "df.to_excel(\"report.xlsx\", index=False)",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Writing a result to a CSV, Excel or JSON file, often with index=False."
    ]
   },
   {
@@ -1837,6 +1972,9 @@
    "example": "try: r = requests.get(url, timeout=10)\nexcept requests.Timeout: logging.error(\"API too slow\")",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Catching expected failures, like a missing file, to react cleanly instead of crashing."
    ]
   },
   {
@@ -1861,6 +1999,9 @@
    "example": "def test_cpa(): assert cpa(100, 4) == 25",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The common testing tool that finds functions named test_ and runs them."
    ]
   },
   {
@@ -1873,6 +2014,9 @@
    "example": "def cpa(cost, conversions):\n    \"\"\"Cost per acquisition; returns None if there are no conversions.\"\"\"",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A text in triple quotes at the top of a function that explains what it does."
    ]
   },
   {
@@ -1885,6 +2029,9 @@
    "example": "def send(recipients: list[str], subject: str) -> bool:",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Annotations giving the expected types of parameters and results, checked by tools."
    ]
   },
   {
@@ -1897,6 +2044,9 @@
    "example": "Three blocks that compute a CPA become one cpa(cost, conversions) function.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "The principle of not repeating yourself: repeated code becomes one function."
    ]
   },
   {
@@ -1909,6 +2059,9 @@
    "example": "git commit -m \"Skip rows with no cost in the weekly report\"",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A saved snapshot of the code with a message explaining why it changed."
    ]
   },
   {
@@ -1921,6 +2074,9 @@
    "example": "for campaign in campaigns: rather than for c in cs:",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "Choosing names that say what a thing is, like cost_per_click instead of x."
    ]
   },
   {
