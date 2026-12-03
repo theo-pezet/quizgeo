@@ -193,13 +193,45 @@
     "Do it nicely and as quickly as you can",
     "Let the agent decide when it is finished"
    ],
-   "explain": "A definition of done is checkable by anyone. Vague goals produce vague results, especially with agents."
+   "explain": "A definition of done is checkable by anyone. Vague goals produce vague results, especially with agents.",
+   "variants": [
+    {
+     "prompt": "Which definition of done is checkable for a task to add a password reset email?",
+     "choices": [
+      "The test sends the email, the link works, CI is green",
+      "Users will surely be happy with it",
+      "It looks good enough on my screen",
+      "The agent says that it is all done"
+     ]
+    },
+    {
+     "prompt": "Why give an agent a definition of done?",
+     "choices": [
+      "So it can verify its work against clear checks",
+      "So it can skip writing any tests",
+      "So it works without any spec",
+      "So it never needs a human review"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Before deploying a change made with an agent, you should know how to roll it back quickly.",
    "isTrue": true,
-   "explain": "True: with a clean git history and small changes, going back is one revert and a deploy. Without it, a bug in production becomes a crisis."
+   "explain": "True: with a clean git history and small changes, going back is one revert and a deploy. Without it, a bug in production becomes a crisis.",
+   "variants": [
+    {
+     "prompt": "Knowing how to roll back quickly limits the damage of a bad change in production.",
+     "isTrue": true,
+     "explain": "True. Small commits, versioned deploys and a tested rollback path make mistakes cheap."
+    },
+    {
+     "prompt": "Rollback plans are useless when an agent wrote the change, since agents do not make mistakes.",
+     "isTrue": false,
+     "explain": "False. Agents make mistakes too. Plan the way back before deploying."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -210,7 +242,27 @@
     "Memorizing every library by heart",
     "Avoiding git and tests to go faster"
    ],
-   "explain": "Clear specs, decomposition, tests, reviews and evals: the engineer directs the work and proves that it is right."
+   "explain": "Clear specs, decomposition, tests, reviews and evals: the engineer directs the work and proves that it is right.",
+   "variants": [
+    {
+     "prompt": "Which habit protects you most when an agent writes code for you?",
+     "choices": [
+      "Reading the diff and running the tests",
+      "Accepting every change without looking",
+      "Turning off CI to save time",
+      "Asking for bigger commits"
+     ]
+    },
+    {
+     "prompt": "What makes a good specification for an agent?",
+     "choices": [
+      "Goal, inputs, rules and cases to handle",
+      "A single word naming the feature",
+      "The full source of every library",
+      "A list of compliments for the agent"
+     ]
+    }
+   ]
   }
  ]
 }
