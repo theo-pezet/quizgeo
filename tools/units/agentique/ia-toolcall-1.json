@@ -90,7 +90,27 @@
    "code": {
     "lang": "js",
     "src": "{\n  \"name\": \"get_weather\",\n  \"description\": \"Current weather for a city\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": {\"city\": {\"type\": \"string\"}},\n    \"required\": [\"city\"]\n  }\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "With the tool shown, a user asks for the weather in Nice. Which argument will the model fill in?",
+     "choices": [
+      "city, set to Nice",
+      "name, set to Nice",
+      "type, set to string",
+      "required, set to Nice"
+     ]
+    },
+    {
+     "prompt": "In the tool shown, what tells the model when the tool is useful?",
+     "choices": [
+      "The description field",
+      "The type object field",
+      "The required list",
+      "The string type"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +121,27 @@
     "The user, by hand",
     "The browser of the provider"
    ],
-   "explain": "This is the key point of tool calling: the model proposes, your code executes. That is also where you put checks, limits and approvals."
+   "explain": "This is the key point of tool calling: the model proposes, your code executes. That is also where you put checks, limits and approvals.",
+   "variants": [
+    {
+     "prompt": "When the model asks to call a tool, where does the function actually run?",
+     "choices": [
+      "In your application code",
+      "Inside the model weights",
+      "On the user keyboard",
+      "In the browser of the provider"
+     ]
+    },
+    {
+     "prompt": "After running the tool, what does your code send to the model?",
+     "choices": [
+      "The tool result, in a new message",
+      "A new API key for the session",
+      "Nothing: the model sees it already",
+      "A copy of the whole codebase"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
@@ -124,7 +164,27 @@
     "Remove every tool except one",
     "Pay for a larger context window"
    ],
-   "explain": "Models choose tools from their names and descriptions. A precise description (when to use it, when not to) fixes most wrong choices."
+   "explain": "Models choose tools from their names and descriptions. A precise description (when to use it, when not to) fixes most wrong choices.",
+   "variants": [
+    {
+     "prompt": "The model picks the wrong tool again and again. What is the most likely cause?",
+     "choices": [
+      "Vague or overlapping tool descriptions",
+      "A temperature that is too low",
+      "A context window that is too big",
+      "An API key with too many rights"
+     ]
+    },
+    {
+     "prompt": "Which tool description is clearest?",
+     "choices": [
+      "Look up the status of one order by its order id",
+      "Does various stuff with the orders",
+      "Tool for anything about orders",
+      "Use this tool whenever it is needed"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -146,7 +206,19 @@
    "kind": "vf",
    "prompt": "Even with a JSON schema, your code should validate the arguments the model sends before running a tool.",
    "isTrue": true,
-   "explain": "True: the schema guides the model but does not prove the values are sensible or allowed. Check ranges, rights and formats like any user input."
+   "explain": "True: the schema guides the model but does not prove the values are sensible or allowed. Check ranges, rights and formats like any user input.",
+   "variants": [
+    {
+     "prompt": "A JSON schema guarantees that the arguments are safe, so no check is needed in code.",
+     "isTrue": false,
+     "explain": "False. The model can still send wrong or harmful values; validate inputs before acting."
+    },
+    {
+     "prompt": "Your code should check tool arguments, such as ranges and allowed values, before running the action.",
+     "isTrue": true,
+     "explain": "True. Validation in code is the real safeguard, even with a schema."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -157,7 +229,27 @@
     "search_docs",
     "get_weather"
    ],
-   "explain": "Actions that are visible to others, cost money or cannot be undone go through a human checkpoint. Reading data does not need one."
+   "explain": "Actions that are visible to others, cost money or cannot be undone go through a human checkpoint. Reading data does not need one.",
+   "variants": [
+    {
+     "prompt": "Which tool can safely run without asking a human first?",
+     "choices": [
+      "search_docs",
+      "delete_customer",
+      "send_invoice_email",
+      "make_payment"
+     ]
+    },
+    {
+     "prompt": "Why should a payment tool wait for human approval?",
+     "choices": [
+      "Its effect is costly and hard to undo",
+      "It is slower than other tools",
+      "It needs a bigger model",
+      "Payments cannot be logged"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -168,13 +260,45 @@
     "Made-up weather, so the answer looks complete",
     "The full Python traceback, shown to the user"
    ],
-   "explain": "A readable error (city not found, try another spelling) lets the model ask the user or retry correctly. Silent failures and fake data cause wrong answers."
+   "explain": "A readable error (city not found, try another spelling) lets the model ask the user or retry correctly. Silent failures and fake data cause wrong answers.",
+   "variants": [
+    {
+     "prompt": "A tool call fails with a timeout. What is the best tool result to send back?",
+     "choices": [
+      "A short error saying it timed out, so the model can adapt",
+      "An invented answer so the user sees something",
+      "Nothing at all, and end the program",
+      "The full stack trace pasted to the user"
+     ]
+    },
+    {
+     "prompt": "Why return errors to the model as tool results?",
+     "choices": [
+      "So it can retry, choose another way or explain",
+      "So it learns to never call tools again",
+      "So the user never sees any message",
+      "So the API key gets refreshed"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "MCP lets the same tool server be used by several AI apps, instead of rewriting each tool for each app.",
    "isTrue": true,
-   "explain": "True: an MCP server exposes tools and data through one standard protocol, and any compatible client (Claude, ChatGPT, IDE agents) can use it."
+   "explain": "True: an MCP server exposes tools and data through one standard protocol, and any compatible client (Claude, ChatGPT, IDE agents) can use it.",
+   "variants": [
+    {
+     "prompt": "With MCP, every AI app needs its own custom version of each tool.",
+     "isTrue": false,
+     "explain": "False. MCP is a shared standard: one tool server can serve many compatible apps."
+    },
+    {
+     "prompt": "An MCP server exposes tools and data that any compatible client can use.",
+     "isTrue": true,
+     "explain": "True. That is the point of a common protocol: write once, connect many."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -185,7 +309,27 @@
     "No, no action can ever be retried",
     "Only if the temperature is set to 0"
    ],
-   "explain": "Sending is not idempotent. Check the sent status, or give each action a unique key so the service ignores duplicates."
+   "explain": "Sending is not idempotent. Check the sent status, or give each action a unique key so the service ignores duplicates.",
+   "variants": [
+    {
+     "prompt": "Which tool call is safe to retry automatically after a network error?",
+     "choices": [
+      "read_calendar",
+      "send_email",
+      "make_payment",
+      "post_on_linkedin"
+     ]
+    },
+    {
+     "prompt": "What does an idempotency key prevent?",
+     "choices": [
+      "The same action running twice by mistake",
+      "Users reading the API key",
+      "The model choosing a wrong tool",
+      "Long answers being cut off"
+     ]
+    }
+   ]
   }
  ]
 }

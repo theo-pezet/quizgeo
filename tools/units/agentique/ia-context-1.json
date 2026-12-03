@@ -89,7 +89,27 @@
     "The API key expires after three hours",
     "The temperature rises on its own over time"
    ],
-   "explain": "Long, cluttered contexts degrade answers (context rot). Summarize what matters, then continue in a fresh session from that summary."
+   "explain": "Long, cluttered contexts degrade answers (context rot). Summarize what matters, then continue in a fresh session from that summary.",
+   "variants": [
+    {
+     "prompt": "After hours in one session, an agent starts mixing up old and new instructions. What helps?",
+     "choices": [
+      "Compact the history or start a fresh session",
+      "Raise the temperature a lot",
+      "Paste the whole history twice",
+      "Use a longer API key"
+     ]
+    },
+    {
+     "prompt": "What is context rot?",
+     "choices": [
+      "Quality loss as the context grows long and noisy",
+      "A virus that corrupts project files",
+      "An API key that expires over time",
+      "A model that forgets its training"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -100,13 +120,45 @@
     "The API keys, so the agent can deploy",
     "The history of every past chat session"
    ],
-   "explain": "It is a short brief read at the start of every session. Keep it concrete: commands, rules, traps. Never put secrets in it."
+   "explain": "It is a short brief read at the start of every session. Keep it concrete: commands, rules, traps. Never put secrets in it.",
+   "variants": [
+    {
+     "prompt": "Which content should never go in a CLAUDE.md or AGENTS.md file?",
+     "choices": [
+      "Secrets such as API keys",
+      "The command to run the tests",
+      "The coding conventions",
+      "Folders the agent must not edit"
+     ]
+    },
+    {
+     "prompt": "When does a coding agent read the project instruction file?",
+     "choices": [
+      "At the start of its work in the repository",
+      "Only after the code is deployed",
+      "Never: it is meant for humans only",
+      "Only when a test fails"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Pasting the whole codebase into the prompt always works better than letting the agent search the files it needs.",
    "isTrue": false,
-   "explain": "False: a huge context costs more, is slower and buries the relevant lines. Searching and opening the right files keeps the context focused."
+   "explain": "False: a huge context costs more, is slower and buries the relevant lines. Searching and opening the right files keeps the context focused.",
+   "variants": [
+    {
+     "prompt": "Letting an agent search and open files as needed often beats pasting the whole codebase upfront.",
+     "isTrue": true,
+     "explain": "True. Just-in-time retrieval keeps the context focused on what matters."
+    },
+    {
+     "prompt": "The more code you paste into the prompt at the start, the better a coding agent always performs.",
+     "isTrue": false,
+     "explain": "False. Too much context adds noise and cost. Let the agent fetch what it needs."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -117,7 +169,27 @@
     "It is the only way to read files",
     "It lets the model skip reading the files at all"
    ],
-   "explain": "The subagent burns its own context on the search and returns a summary. The main agent keeps room for the actual work."
+   "explain": "The subagent burns its own context on the search and returns a summary. The main agent keeps room for the actual work.",
+   "variants": [
+    {
+     "prompt": "What does a subagent return to the main agent?",
+     "choices": [
+      "A short result of its focused task",
+      "Its whole raw history of steps",
+      "A copy of every file it opened",
+      "A new API key for the session"
+     ]
+    },
+    {
+     "prompt": "Which task is a good fit for a subagent?",
+     "choices": [
+      "Searching many files to find where a bug starts",
+      "Saying hello to the user politely",
+      "Choosing the right temperature",
+      "Storing the API key in memory"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
@@ -139,13 +211,45 @@
     "Fine-tune a model on the procedures",
     "Tell the agent once to remember them"
    ],
-   "explain": "Skills keep the context light: the agent sees a short list of names and descriptions, and opens the full procedure only when relevant."
+   "explain": "Skills keep the context light: the agent sees a short list of names and descriptions, and opens the full procedure only when relevant.",
+   "variants": [
+    {
+     "prompt": "Why load procedures as skills rather than in every prompt?",
+     "choices": [
+      "Only the needed one enters the context",
+      "Skills train the model on the fly",
+      "Skills remove the need for any tests",
+      "Skills make API calls free"
+     ]
+    },
+    {
+     "prompt": "What is an agent skill?",
+     "choices": [
+      "A folder of instructions loaded when a task needs it",
+      "A paid upgrade to a much bigger model",
+      "A badge earned by the agent over time",
+      "A setting that controls the temperature"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Writing a precise task, with its constraints and a clear definition of done, is part of context engineering.",
    "isTrue": true,
-   "explain": "True: the task description is the most important piece of context. What done means (tests pass, page renders, file exported) guides the whole run."
+   "explain": "True: the task description is the most important piece of context. What done means (tests pass, page renders, file exported) guides the whole run.",
+   "variants": [
+    {
+     "prompt": "Context engineering is only about the size of the context window, not about what you put in it.",
+     "isTrue": false,
+     "explain": "False. It is about choosing what enters the context: task, constraints, files and results."
+    },
+    {
+     "prompt": "A clear task with constraints and checks gives an agent better context than a vague request.",
+     "isTrue": true,
+     "explain": "True. Precise context is the core of context engineering."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -156,7 +260,27 @@
     "It reveals the API key to the model",
     "It doubles the cost of every later call"
    ],
-   "explain": "A summary is lossy. Good compaction keeps decisions, open problems and next steps, and important facts can also be written to a notes file."
+   "explain": "A summary is lossy. Good compaction keeps decisions, open problems and next steps, and important facts can also be written to a notes file.",
+   "variants": [
+    {
+     "prompt": "How can you limit what compaction loses?",
+     "choices": [
+      "Keep key decisions in notes or files outside the chat",
+      "Compact every single message at once",
+      "Never write anything down anywhere",
+      "Raise the temperature before compacting"
+     ]
+    },
+    {
+     "prompt": "What does compaction replace the long history with?",
+     "choices": [
+      "A short summary",
+      "An empty context",
+      "The full raw logs",
+      "A new system prompt only"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -167,13 +291,45 @@
     "Raise max_tokens",
     "Ask the model to read faster"
    ],
-   "explain": "Tool results also fill the context. Lean tools (filtered, paginated, summarized) give cheaper and better runs."
+   "explain": "Tool results also fill the context. Lean tools (filtered, paginated, summarized) give cheaper and better runs.",
+   "variants": [
+    {
+     "prompt": "A search tool returns whole web pages when the agent needs one paragraph. What do you change?",
+     "choices": [
+      "Make the tool return short, relevant extracts",
+      "Give the agent a bigger budget",
+      "Lower max_tokens on the answer",
+      "Add more tools of the same kind"
+     ]
+    },
+    {
+     "prompt": "Why keep tool results short and focused?",
+     "choices": [
+      "Every token of result fills the context and costs",
+      "Long results crash the API",
+      "Short results are always correct",
+      "Models cannot read JSON"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "With very long documents, placing the documents first and the question at the end of the prompt often gives better answers.",
    "isTrue": true,
-   "explain": "True: model providers recommend this layout for long context. The instructions and the question, read last, stay fresh."
+   "explain": "True: model providers recommend this layout for long context. The instructions and the question, read last, stay fresh.",
+   "variants": [
+    {
+     "prompt": "For long documents, putting the question after the documents often improves answers.",
+     "isTrue": true,
+     "explain": "True. Placing long material first and the query at the end is a known good practice."
+    },
+    {
+     "prompt": "With long documents, the question must always come before them to be understood.",
+     "isTrue": false,
+     "explain": "False. Documents first and the question at the end often works better."
+    }
+   ]
   }
  ]
 }
