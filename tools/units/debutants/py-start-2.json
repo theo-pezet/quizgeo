@@ -71,7 +71,23 @@
     "lang": "python",
     "src": "city = \"Paris\"\nprint(city)"
    },
-   "output": "Paris"
+   "output": "Paris",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Lyon",
+      "town",
+      "\"town\"",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "town = \"Lyon\"\nprint(town)"
+     },
+     "output": "Lyon"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -92,7 +108,23 @@
     "lang": "python",
     "src": "score = 5\nscore = 8\nprint(score)"
    },
-   "output": "8"
+   "output": "8",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "7",
+      "10",
+      "73"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "stock = 7\nstock = 3\nprint(stock)"
+     },
+     "output": "3"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -108,6 +140,17 @@
     "A name cannot contain a space.",
     "A hyphen is read as a minus sign.",
     "A name cannot start with a digit."
+   ],
+   "variants": [
+    {
+     "prompt": "Which variable name is valid and follows Python style?",
+     "choices": [
+      "click_rate",
+      "click rate",
+      "click-rate",
+      "1st_click"
+     ]
+    }
    ]
   },
   {
@@ -129,7 +172,23 @@
     "lang": "python",
     "src": "name = \"Ana\"\nprint(\"Hello \" + name)"
    },
-   "output": "Hello Ana"
+   "output": "Hello Ana",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Hi Tom",
+      "HiTom",
+      "Hi + Tom",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "name = \"Tom\"\nprint(\"Hi \" + name)"
+     },
+     "output": "Hi Tom"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -149,7 +208,22 @@
    "code": {
     "lang": "python",
     "src": "print(\"Age: \" + 30)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What happens with this line?",
+     "choices": [
+      "An error: Python cannot add text and a number",
+      "It prints Items: 3",
+      "It prints Items: and then 3",
+      "It prints nothing and moves on"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(\"Items: \" + 3)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -170,13 +244,36 @@
     "lang": "python",
     "src": "print(\"ha\" * 3)"
    },
-   "output": "hahaha"
+   "output": "hahaha",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "ababab",
+      "ab3",
+      "ab ab ab",
+      "An error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(\"ab\" * 3)"
+     },
+     "output": "ababab"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "total = 0 creates a variable named total that holds the number 0.",
    "isTrue": true,
-   "explain": "The name goes on the left, the value on the right, and = stores the value under that name."
+   "explain": "The name goes on the left, the value on the right, and = stores the value under that name.",
+   "variants": [
+    {
+     "prompt": "price = 9.99 stores the number 9.99 in a variable called price.",
+     "isTrue": true,
+     "explain": "True. The name goes on the left of =, the value on the right."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -197,7 +294,23 @@
     "lang": "python",
     "src": "price = 10\ntotal = price * 2\nprint(total)"
    },
-   "output": "20"
+   "output": "20",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "15",
+      "price + 5",
+      "10",
+      "105"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "price = 10\ntotal = price + 5\nprint(total)"
+     },
+     "output": "15"
+    }
+   ]
   },
   {
    "kind": "compose",

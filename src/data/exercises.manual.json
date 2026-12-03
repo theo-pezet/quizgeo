@@ -1840,7 +1840,24 @@
    "code": {
     "lang": "python",
     "src": "clients = []\nprint(bool(clients))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "True",
+      "False",
+      "1",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "orders = [\"A12\"]\nprint(bool(orders))"
+     },
+     "output": "True"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1858,7 +1875,24 @@
    "code": {
     "lang": "python",
     "src": "def add(a, b):\n    total = a + b\n\nprint(add(2, 3))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "None",
+      "12",
+      "An error",
+      "0"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "def area(w, h):\n    result = w * h\n\nprint(area(3, 4))"
+     },
+     "output": "None"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1876,7 +1910,24 @@
    "code": {
     "lang": "python",
     "src": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "['x', 'y']",
+      "['x']",
+      "An error",
+      "['y']"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "a = [\"x\"]\nb = a\nb.append(\"y\")\nprint(a)"
+     },
+     "output": "['x', 'y']"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1894,7 +1945,23 @@
    "code": {
     "lang": "python",
     "src": "clicks = 120\nif clicks > 100:\nprint(\"have a nice day\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Why does this code raise an error?",
+     "choices": [
+      "The line under the for is not indented",
+      "The loop is missing its parentheses",
+      "print cannot be used in a loop",
+      "The list must contain numbers"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "for city in [\"Paris\", \"Lyon\"]:\nprint(city)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1906,7 +1973,18 @@
     "False"
    ],
    "answer": 1,
-   "explain": "“is None” compares identity and is the correct form; “== None” can give surprising results with some objects (pandas, for example)."
+   "explain": "“is None” compares identity and is the correct form; “== None” can give surprising results with some objects (pandas, for example).",
+   "variants": [
+    {
+     "prompt": "To test whether a variable holds None, Python style recommends \"x is None\".",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. None is a single object, so is is the precise test; == can be redefined by some objects."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3275,7 +3353,24 @@
    "code": {
     "lang": "python",
     "src": "first_name = \"Lia\"\nprint(f\"Hello {first_name}\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Hi Sam, 3 new leads",
+      "Hi {name}, {count} new leads",
+      "Hi Sam, count new leads",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "name = \"Sam\"\ncount = 3\nprint(f\"Hi {name}, {count} new leads\")"
+     },
+     "output": "Hi Sam, 3 new leads"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3293,7 +3388,24 @@
    "code": {
     "lang": "python",
     "src": "x = \"42\"\nprint(type(x))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "<class 'int'>",
+      "<class 'str'>",
+      "42",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "x = 42\nprint(type(x))"
+     },
+     "output": "<class 'int'>"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3311,7 +3423,24 @@
    "code": {
     "lang": "python",
     "src": "for i in range(3):\n    print(i, end=\" \")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "1 2 3",
+      "0 1 2",
+      "1 2 3 4",
+      "3"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "for i in range(1, 4):\n    print(i, end=\" \")"
+     },
+     "output": "1 2 3"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3329,7 +3458,24 @@
    "code": {
     "lang": "python",
     "src": "budget = 12\nif budget > 10:\n    print(\"Big\")\nelse:\n    print(\"Small\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Small",
+      "Big",
+      "Nothing",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "budget = 8\nif budget > 10:\n    print(\"Big\")\nelse:\n    print(\"Small\")"
+     },
+     "output": "Small"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3347,7 +3493,23 @@
    "code": {
     "lang": "python",
     "src": "def triple(n):\n    return n * 3\n\ntriple(5)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this call return?",
+     "choices": [
+      "20",
+      "4",
+      "None",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "def times_five(n):\n    return n * 5\n\ntimes_five(4)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",

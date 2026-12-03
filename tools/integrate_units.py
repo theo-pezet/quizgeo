@@ -98,7 +98,7 @@ def convert(doc: dict) -> dict:
                 out["whyWrong"] = [None] + texts(why, f"{key}.whyWrong")
             # Autres formulations (bonne réponse en premier, comme la question).
             if e.get("variants"):
-                out["variants"] = [{"prompt": text(v["prompt"], f"{key}.variant"), "choices": texts(v["choices"], f"{key}.variant.choices"), "answer": 0, **({"explain": text(v["explain"], f"{key}.variant.explain")} if v.get("explain") else {})} for v in e["variants"]]
+                out["variants"] = [{"prompt": text(v["prompt"], f"{key}.variant"), "choices": texts(v["choices"], f"{key}.variant.choices"), "answer": 0, **({"explain": text(v["explain"], f"{key}.variant.explain")} if v.get("explain") else {}), **({"code": {"lang": v["code"]["lang"], "src": v["code"]["src"]}} if v.get("code") else {}), **({"output": v["output"]} if "output" in v else {})} for v in e["variants"]]
         elif kind == "vf":
             out = {**base, "kind": "vf", "prompt": text(e["prompt"], key), "isTrue": bool(e["isTrue"]), "explain": text(e["explain"], key)}
             if e.get("variants"):

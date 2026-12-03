@@ -25,7 +25,7 @@ interface ExtraCard {
 }
 
 type ExtraExercise =
-  | { key: string; unitId: string; kind: 'qcm'; prompt: L; choices: L[]; answer: number; explain: L; code?: { lang: string; src: string }; whyWrong?: (L | null)[]; output?: string; priority?: boolean; variants?: { prompt: L; choices: L[]; answer: number; explain?: L }[] }
+  | { key: string; unitId: string; kind: 'qcm'; prompt: L; choices: L[]; answer: number; explain: L; code?: { lang: string; src: string }; whyWrong?: (L | null)[]; output?: string; priority?: boolean; variants?: { prompt: L; choices: L[]; answer: number; explain?: L; code?: { lang: string; src: string }; output?: string }[] }
   | { key: string; unitId: string; kind: 'vf'; prompt: L; isTrue: boolean; explain: L; priority?: boolean; variants?: { prompt: L; isTrue: boolean; explain?: L }[] }
   | { key: string; unitId: string; kind: 'bugline'; prompt: L; lang: string; lines: string[]; answer: number; explain: L; priority?: boolean }
   | { key: string; unitId: string; kind: 'compose'; prompt: L; lang: string; tokens: string[]; extra: string[]; explain: L; priority?: boolean }
@@ -99,7 +99,18 @@ export function extraExercises(): Exercise[] {
             ...(e.code ? { code: { lang: e.code.lang as CodeBlock['lang'], src: e.code.src } } : {}),
             ...(e.whyWrong ? { whyWrong: e.whyWrong.map((w) => (w ?? null)) } : {}),
             ...(e.output !== undefined ? { output: e.output } : {}),
-            ...(e.variants && e.variants.length > 0 ? { variants: e.variants.map((v) => ({ prompt: v.prompt, choices: [...v.choices], answer: v.answer, ...(v.explain ? { explain: v.explain } : {}) })) } : {}),
+            ...(e.variants && e.variants.length > 0
+              ? {
+                  variants: e.variants.map((v) => ({
+                    prompt: v.prompt,
+                    choices: [...v.choices],
+                    answer: v.answer,
+                    ...(v.explain ? { explain: v.explain } : {}),
+                    ...(v.code ? { code: { lang: v.code.lang as CodeBlock['lang'], src: v.code.src } } : {}),
+                    ...(v.output !== undefined ? { output: v.output } : {}),
+                  })),
+                }
+              : {}),
             ...priority,
           });
           break;

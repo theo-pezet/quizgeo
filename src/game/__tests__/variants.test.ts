@@ -121,3 +121,41 @@ describe('les pièges trop proches', () => {
     expect(v.prompt).toBe('What does this print? | 5');
   });
 });
+
+describe('une variante avec son propre code', () => {
+  const code: QcmExercise = {
+    kind: 'qcm',
+    key: 'py:c:1',
+    unitId: 'py',
+    prompt: 'What does this print?',
+    choices: ['5', '2 + 3', '23'],
+    answer: 0,
+    code: { lang: 'python', src: 'print(2 + 3)' },
+    output: '5',
+    variants: [
+      { prompt: 'What does this print?', choices: ['12', '4 * 3', '43'], answer: 0, code: { lang: 'python', src: 'print(4 * 3)' }, output: '12' },
+      { prompt: 'Same code, new words?', choices: ['5', '6', '7'], answer: 0 },
+      { prompt: 'New code, no output', choices: ['a', 'b', 'c'], answer: 0, code: { lang: 'python', src: 'x = 1' } },
+    ],
+  };
+
+  it('remplace le code et sa sortie', () => {
+    const v = presentVariant(code, seen(1), () => 0, texts) as QcmExercise;
+    expect(v.code?.src).toBe('print(4 * 3)');
+    expect(v.output).toBe('12');
+  });
+
+  it('garde le code et la sortie de la question quand la variante n’en a pas', () => {
+    const v = presentVariant(code, seen(2), () => 0, texts) as QcmExercise;
+    expect(v.code?.src).toBe('print(2 + 3)');
+    expect(v.output).toBe('5');
+  });
+
+  it('n’affiche pas la sortie de l’original sous un autre code', () => {
+    const v = presentVariant(code, seen(3), () => 0, texts) as QcmExercise;
+    expect(v.code?.src).toBe('x = 1');
+    expect(v.output).toBeUndefined();
+    const plain = presentVariant({ ...code, output: undefined }, seen(2), () => 0, texts) as QcmExercise;
+    expect(plain.output).toBeUndefined();
+  });
+});

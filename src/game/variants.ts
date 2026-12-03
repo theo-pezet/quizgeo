@@ -78,7 +78,9 @@ export function presentVariant(exercise: Exercise, question: QuestionProgress | 
   if (index === 0) return exercise;
   if (index <= variants.length) {
     const v = variants[index - 1];
-    const { variants: _v, whyWrong: _w, choiceCards: _c, ...base } = exercise;
+    const { variants: _v, whyWrong: _w, choiceCards: _c, output: _o, ...rest } = exercise;
+    // Un autre code remplace aussi la sortie : celle de l'original ne lui correspond plus.
+    const base = v.code ? rest : { ...rest, ...(exercise.output !== undefined ? { output: exercise.output } : {}) };
     return {
       ...base,
       prompt: v.prompt,
@@ -86,6 +88,8 @@ export function presentVariant(exercise: Exercise, question: QuestionProgress | 
       answer: v.answer,
       explain: v.explain ?? exercise.explain,
       ...(v.choiceCards ? { choiceCards: [...v.choiceCards] } : {}),
+      ...(v.code ? { code: v.code } : {}),
+      ...(v.code && v.output !== undefined ? { output: v.output } : {}),
     };
   }
   if (index === variants.length + 1 && hasCheck(exercise)) return checkForm(exercise, rng, texts);

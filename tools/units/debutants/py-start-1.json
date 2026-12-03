@@ -66,6 +66,17 @@
     "Styling pages is the job of CSS.",
     "The structure of a page is the job of HTML.",
     "Storing photos is the job of the phone, not of a language."
+   ],
+   "variants": [
+    {
+     "prompt": "Which of these jobs is Python a good fit for?",
+     "choices": [
+      "Cleaning a CSV export of 50,000 leads",
+      "Choosing the font of a website",
+      "Designing a logo in a drawing app",
+      "Hosting photos on a phone"
+     ]
+    }
    ]
   },
   {
@@ -87,7 +98,23 @@
     "lang": "python",
     "src": "print(\"Hello\")"
    },
-   "output": "Hello"
+   "output": "Hello",
+   "variants": [
+    {
+     "prompt": "What does this line print?",
+     "choices": [
+      "Welcome back",
+      "\"Welcome back\"",
+      "print",
+      "Nothing: it is an error"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(\"Welcome back\")"
+     },
+     "output": "Welcome back"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -108,7 +135,23 @@
     "lang": "python",
     "src": "print(2 + 3)"
    },
-   "output": "5"
+   "output": "5",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "12",
+      "4 * 3",
+      "43",
+      "\"12\""
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(4 * 3)"
+     },
+     "output": "12"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -129,13 +172,36 @@
     "lang": "python",
     "src": "print(\"2 + 3\")"
    },
-   "output": "2 + 3"
+   "output": "2 + 3",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "4 * 3",
+      "12",
+      "43",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "print(\"4 * 3\")"
+     },
+     "output": "4 * 3"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "In Python, \"42\" (with quotes) and 42 (without quotes) are the same kind of value.",
    "isTrue": false,
-   "explain": "\"42\" is a string (text) and 42 is a number (an integer). Only the number can be used in calculations."
+   "explain": "\"42\" is a string (text) and 42 is a number (an integer). Only the number can be used in calculations.",
+   "variants": [
+    {
+     "prompt": "\"7\" + \"7\" gives \"77\", because both values are text.",
+     "isTrue": true,
+     "explain": "True. With quotes they are strings, and + glues strings together."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -156,7 +222,22 @@
     "lang": "python",
     "src": "# Say hello\nprint(\"Hi\")"
    },
-   "output": "Hi"
+   "output": "Hi",
+   "variants": [
+    {
+     "prompt": "What happens when this script runs?",
+     "choices": [
+      "It prints Done only",
+      "It prints Check the stock, then Done",
+      "It causes an error",
+      "It prints nothing"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "# Check the stock\nprint(\"Done\")"
+     }
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -200,6 +281,17 @@
     "run is not a terminal command for Python.",
     "open would open the file, not run it.",
     "This is not how a script is started."
+   ],
+   "variants": [
+    {
+     "prompt": "Your script is called report.py. Which command runs it?",
+     "choices": [
+      "python report.py",
+      "run report",
+      "open report.py",
+      "report.py --start"
+     ]
+    }
    ]
   },
   {
@@ -220,7 +312,22 @@
    "code": {
     "lang": "python",
     "src": "prnt(\"Hello\")\n\nNameError: name 'prnt' is not defined"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Python prints this message. What is the problem?",
+     "choices": [
+      "Print needs a lowercase p: Python is case-sensitive",
+      "The text Total is missing a quote",
+      "Python cannot print text",
+      "The file name is wrong"
+     ],
+     "code": {
+      "lang": "text",
+      "src": "Print(\"Total\")\n\nNameError: name 'Print' is not defined"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -241,7 +348,22 @@
     "lang": "python",
     "src": "print(\"One\")\nprint(\"Two\")\n# print(\"Three\")"
    },
-   "output": "One\nTwo"
+   "output": "One\nTwo",
+   "variants": [
+    {
+     "prompt": "How many lines does this script print?",
+     "choices": [
+      "1",
+      "3",
+      "2",
+      "0"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "# print(\"A\")\nprint(\"B\")\n# print(\"C\")"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",
