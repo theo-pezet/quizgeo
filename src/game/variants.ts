@@ -38,9 +38,18 @@ export function formCount(exercise: QcmExercise): number {
   return 1 + (exercise.variants?.length ?? 0) + (hasCheck(exercise) ? 1 : 0) + (exercise.typed ? 1 : 0);
 }
 
+/** Lettres et chiffres seulement : « "5" » et « 5 » se ressemblent trop pour être jugés seuls. */
+function skeleton(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
 function checkForm(exercise: QcmExercise, rng: Rng, texts: VariantTexts): QcmExercise {
-  const wrongs = exercise.choices.map((_, i) => i).filter((i) => i !== exercise.answer);
-  const honest = rng() < 0.5;
+  // Un piège qui ne diffère de la bonne réponse que par des guillemets, des
+  // espaces ou la casse se départage côte à côte, pas seul : on ne le propose
+  // pas à juger.
+  const right = skeleton(exercise.choices[exercise.answer]);
+  const wrongs = exercise.choices.map((_, i) => i).filter((i) => i !== exercise.answer && skeleton(exercise.choices[i]) !== right);
+  const honest = wrongs.length === 0 || rng() < 0.5;
   const shown = honest ? exercise.answer : wrongs[Math.min(wrongs.length - 1, Math.floor(rng() * wrongs.length))];
   const correctText = exercise.choices[exercise.answer];
   const cards = exercise.choiceCards;
@@ -50,7 +59,8 @@ function checkForm(exercise: QcmExercise, rng: Rng, texts: VariantTexts): QcmExe
     prompt: texts.proposed(exercise.prompt, exercise.choices[shown]),
     choices: [texts.right, texts.wrong],
     answer: honest ? 0 : 1,
-    explain: honest ? exercise.explain : `${texts.correctIs(correctText)} ${exercise.explain ?? ''}`.trim(),
+    // Le piège jugé « juste » : pourquoi il est faux, puis l'explication.
+    explain: honest ? exercise.explain : [texts.correctIs(correctText), exercise.whyWrong?.[shown], exercise.explain].filter((x) => x).join(' '),
     // Juger « juste » un piège, c'est confondre le piège avec la bonne notion.
     ...(cards ? { choiceCards: [cards[shown], cards[exercise.answer]] } : {}),
   };
