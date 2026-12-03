@@ -99,7 +99,27 @@
     "git push origin main",
     "git reset --hard"
    ],
-   "explain": "git add puts chosen changes in the staging area; git commit records only what is staged."
+   "explain": "git add puts chosen changes in the staging area; git commit records only what is staged.",
+   "variants": [
+    {
+     "prompt": "Which command shows which files changed and which are staged?",
+     "choices": [
+      "git status",
+      "git push",
+      "git clone",
+      "git tag"
+     ]
+    },
+    {
+     "prompt": "You staged a file by mistake. Which command removes it from the stage but keeps your edits?",
+     "choices": [
+      "git restore --staged file.js",
+      "git reset --hard HEAD",
+      "git rm --cached -r .",
+      "git push --force origin"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,7 +130,27 @@
     "Merges landing into the current branch",
     "Renames the current branch to landing"
    ],
-   "explain": "It is the modern form of git checkout -b. git branch landing would only create it."
+   "explain": "It is the modern form of git checkout -b. git branch landing would only create it.",
+   "variants": [
+    {
+     "prompt": "Which command lists the local branches?",
+     "choices": [
+      "git branch",
+      "git log",
+      "git status",
+      "git switch"
+     ]
+    },
+    {
+     "prompt": "What does git switch main do?",
+     "choices": [
+      "Moves you onto the main branch",
+      "Creates a new branch called main",
+      "Deletes the main branch",
+      "Merges main into nothing"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -121,7 +161,31 @@
     "Delete the repository and clone it again",
     "Edit the files by hand without committing"
    ],
-   "explain": "revert adds a new commit that cancels the old one, so nobody history is rewritten. Force pushing a reset on shared work breaks others."
+   "explain": "revert adds a new commit that cancels the old one, so nobody history is rewritten. Force pushing a reset on shared work breaks others.",
+   "variants": [
+    {
+     "prompt": "Your last commit, not yet pushed, has a typo in the message. Which command fixes it?",
+     "choices": [
+      "git commit --amend",
+      "git revert HEAD",
+      "git push --force",
+      "git stash"
+     ],
+     "code": {
+      "lang": "text",
+      "src": "git log --oneline -1\n# a1b2c3d Fix pricng table"
+     }
+    },
+    {
+     "prompt": "Why is git revert safe on a shared branch?",
+     "choices": [
+      "It adds a new commit instead of rewriting history",
+      "It deletes the bad commit everywhere",
+      "It works only offline",
+      "It skips code review"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -136,7 +200,35 @@
    "code": {
     "lang": "text",
     "src": "<<<<<<< HEAD\n<h1>Start free</h1>\n=======\n<h1>Try it for 14 days</h1>\n>>>>>>> feature/hero"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Which version is on the current branch in this conflict?",
+     "choices": [
+      "Start free",
+      "Try it for 14 days",
+      "Both",
+      "Neither"
+     ],
+     "code": {
+      "lang": "text",
+      "src": "<<<<<<< HEAD\n<h1>Start free</h1>\n=======\n<h1>Try it for 14 days</h1>\n>>>>>>> feature/hero"
+     }
+    },
+    {
+     "prompt": "After editing the file to keep one version, what comes next?",
+     "choices": [
+      "git add the file, then commit",
+      "git push --force at once",
+      "Delete the file",
+      "git stash pop"
+     ],
+     "code": {
+      "lang": "text",
+      "src": "# conflict markers removed by hand\n<h1>Start free</h1>"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -147,7 +239,27 @@
     "Rebase deletes the branch you rebase onto",
     "Rebase only works on the main branch"
    ],
-   "explain": "Rebase rewrites commits. On your own unpushed branch it gives a clean history; on shared history it creates chaos."
+   "explain": "Rebase rewrites commits. On your own unpushed branch it gives a clean history; on shared history it creates chaos.",
+   "variants": [
+    {
+     "prompt": "What does rebase do to your commits?",
+     "choices": [
+      "Replays them on top of the target branch",
+      "Deletes them all",
+      "Merges them into one file",
+      "Sends them to production"
+     ]
+    },
+    {
+     "prompt": "Which is a good use of rebase?",
+     "choices": [
+      "Updating your local feature branch before a pull request",
+      "Rewriting main after everyone pulled",
+      "Deleting a shared branch",
+      "Undoing a pushed release"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -158,7 +270,31 @@
     "Delete your changes and rewrite them later",
     "Copy the files to the desktop as a backup"
    ],
-   "explain": "stash keeps work aside without polluting the history."
+   "explain": "stash keeps work aside without polluting the history.",
+   "variants": [
+    {
+     "prompt": "What does git stash pop do?",
+     "choices": [
+      "Brings back the changes you set aside",
+      "Deletes the stash forever",
+      "Pushes the stash to GitHub",
+      "Creates a new branch"
+     ],
+     "code": {
+      "lang": "text",
+      "src": "git stash\ngit switch main\n# fix and commit\ngit switch feature\ngit stash pop"
+     }
+    },
+    {
+     "prompt": "Which command lists the changes you set aside?",
+     "choices": [
+      "git stash list",
+      "git log --stash",
+      "git branch -a",
+      "git status --all"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -169,13 +305,45 @@
     "changes",
     "Updated stuff and fixed things and more"
    ],
-   "explain": "Imperative, specific, short. Future you will search the history with these words."
+   "explain": "Imperative, specific, short. Future you will search the history with these words.",
+   "variants": [
+    {
+     "prompt": "Which commit message follows good practice?",
+     "choices": [
+      "Add VAT field to the checkout form",
+      "stuff and things, more to come",
+      "WIP, more changes later today",
+      "fixed it, I think, maybe"
+     ]
+    },
+    {
+     "prompt": "Why keep each commit small and focused?",
+     "choices": [
+      "It is easier to review and to undo",
+      "Git refuses large commits",
+      "It makes the repo smaller",
+      "It speeds up the internet"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A pull request lets teammates review the changes and lets automated tests run before merging.",
    "isTrue": true,
-   "explain": "True. Review plus CI catches bugs and shares knowledge. Many teams protect main so that only reviewed, green PRs can merge."
+   "explain": "True. Review plus CI catches bugs and shares knowledge. Many teams protect main so that only reviewed, green PRs can merge.",
+   "variants": [
+    {
+     "prompt": "A pull request can be merged only after checks pass, if the repository requires it.",
+     "isTrue": true,
+     "explain": "True. Branch protection rules can require passing CI and an approval."
+    },
+    {
+     "prompt": "A pull request changes main as soon as it is opened.",
+     "isTrue": false,
+     "explain": "False. Nothing reaches main until the pull request is merged."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -186,7 +354,27 @@
     "The list of all remote branches",
     "The password used for GitHub"
    ],
-   "explain": "Each line shows the short commit id and the summary. Add --graph to see branches and merges."
+   "explain": "Each line shows the short commit id and the summary. Add --graph to see branches and merges.",
+   "variants": [
+    {
+     "prompt": "Which command shows the changes not yet staged, line by line?",
+     "choices": [
+      "git diff",
+      "git log",
+      "git tag",
+      "git fetch"
+     ]
+    },
+    {
+     "prompt": "What does git log --oneline -3 show?",
+     "choices": [
+      "The last three commits, one line each",
+      "Three random commits",
+      "The three oldest commits",
+      "Three branches"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -197,7 +385,27 @@
     "Uploads the code to the app store",
     "Changes the version number in package.json"
    ],
-   "explain": "Tags mark releases. Push them with git push origin v1.5.0; CI pipelines often build on tags."
+   "explain": "Tags mark releases. Push them with git push origin v1.5.0; CI pipelines often build on tags.",
+   "variants": [
+    {
+     "prompt": "Which command sends your tags to GitHub?",
+     "choices": [
+      "git push --tags",
+      "git tag --push",
+      "git commit --tags",
+      "git send tags"
+     ]
+    },
+    {
+     "prompt": "What is a tag usually used for?",
+     "choices": [
+      "Marking a release, like v1.5.0",
+      "Creating a feature branch",
+      "Hiding a commit",
+      "Merging two branches"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",

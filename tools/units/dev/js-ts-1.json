@@ -99,7 +99,27 @@
     "They slow the page down by 30 percent",
     "They are converted into HTML attributes"
    ],
-   "explain": "Types exist only at compile time. That is why data from an API still needs a runtime check."
+   "explain": "Types exist only at compile time. That is why data from an API still needs a runtime check.",
+   "variants": [
+    {
+     "prompt": "Which command checks a TypeScript project without producing files?",
+     "choices": [
+      "tsc --noEmit",
+      "node --check",
+      "npm run start",
+      "git status"
+     ]
+    },
+    {
+     "prompt": "Where does TypeScript catch a type mistake?",
+     "choices": [
+      "In the editor and at compile time",
+      "Only in the browser at runtime",
+      "Only on the server",
+      "Never"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,7 +130,27 @@
     "let label: string = \"12\";",
     "let ok: boolean = true;"
    ],
-   "explain": "A string cannot go into a number variable. JavaScript would accept it silently and break later."
+   "explain": "A string cannot go into a number variable. JavaScript would accept it silently and break later.",
+   "variants": [
+    {
+     "prompt": "Which line does the compiler accept?",
+     "choices": [
+      "let price: number = 12.5;",
+      "let price: number = \"12.5\";",
+      "let ok: boolean = \"yes\";",
+      "let n: string = 12;"
+     ]
+    },
+    {
+     "prompt": "Which line does the compiler reject?",
+     "choices": [
+      "let tags: string[] = [1, 2];",
+      "let tags: string[] = [\"a\"];",
+      "let n: number[] = [1];",
+      "let x: number = 0;"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -125,7 +165,35 @@
    "code": {
     "lang": "typescript",
     "src": "type Channel = \"seo\" | \"ads\" | \"email\";\nconst c: Channel = ???;"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Which value is accepted by this type?",
+     "choices": [
+      "\"pro\"",
+      "\"Pro\"",
+      "\"premium\"",
+      "1"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "type Plan = \"free\" | \"pro\";\nconst p: Plan = ???;"
+     }
+    },
+    {
+     "prompt": "Which value is rejected by this type?",
+     "choices": [
+      "\"medium\"",
+      "\"small\"",
+      "\"large\"",
+      "\"small\" as Size"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "type Size = \"small\" | \"large\";\nconst s: Size = ???;"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -140,7 +208,35 @@
    "code": {
     "lang": "typescript",
     "src": "function show(id: string | number) {\n  return id.toUpperCase();\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Which line fixes the error?",
+     "choices": [
+      "if (typeof id === \"string\") return id.toUpperCase();",
+      "return id.toUpperCase()!; with a bang",
+      "return (id as any).length; instead",
+      "Nothing can fix this error at all"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "function show(id: string | number) {\n  return id.toUpperCase();\n}"
+     }
+    },
+    {
+     "prompt": "After this check, what type is id inside the if?",
+     "choices": [
+      "number",
+      "string",
+      "string | number",
+      "any"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "function show(id: string | number) {\n  if (typeof id === \"number\") {\n    // here\n  }\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,7 +247,35 @@
     "The value is private and hidden from logs",
     "The field is computed by the database"
    ],
-   "explain": "Optional properties force you to handle the missing case, for example with ?. and ??."
+   "explain": "Optional properties force you to handle the missing case, for example with ?. and ??.",
+   "variants": [
+    {
+     "prompt": "What type is lead.phone here?",
+     "choices": [
+      "string | undefined",
+      "string only",
+      "undefined only",
+      "any type at all"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "interface Lead { email: string; phone?: string }\ndeclare const lead: Lead;\nconst p = lead.phone;"
+     }
+    },
+    {
+     "prompt": "Which object is rejected by this interface?",
+     "choices": [
+      "{ phone: \"06\" }",
+      "{ email: \"a@b.fr\" }",
+      "{ email: \"a@b.fr\", phone: \"06\" }",
+      "{ email: \"\" }"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "interface Lead { email: string; phone?: string }"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -162,7 +286,27 @@
     "string",
     "never"
    ],
-   "explain": "unknown forces a check before use. any would let a wrong field name or a missing value go through unnoticed."
+   "explain": "unknown forces a check before use. any would let a wrong field name or a missing value go through unnoticed.",
+   "variants": [
+    {
+     "prompt": "What does the type any do?",
+     "choices": [
+      "Turns type checking off for that value",
+      "Forces a check before use",
+      "Allows only strings",
+      "Means no value at all"
+     ]
+    },
+    {
+     "prompt": "What must you do with an unknown value before using its properties?",
+     "choices": [
+      "Check its type first",
+      "Nothing, any use is fine",
+      "Convert it to a string",
+      "Delete it"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -177,13 +321,53 @@
    "code": {
     "lang": "typescript",
     "src": "function first<T>(items: T[]): T {\n  return items[0];\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What is the return type of first([1, 2, 3])?",
+     "choices": [
+      "number",
+      "number[]",
+      "any",
+      "string"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "function first<T>(items: T[]): T {\n  return items[0];\n}"
+     }
+    },
+    {
+     "prompt": "What is T for in first<T>?",
+     "choices": [
+      "A type parameter filled in at each call",
+      "A variable that holds text",
+      "The name of the file",
+      "A test helper"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "function first<T>(items: T[]): T {\n  return items[0];\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "With \"strict\": true in tsconfig.json, assigning null to a variable typed string is an error.",
    "isTrue": true,
-   "explain": "True. strictNullChecks is part of strict mode: null and undefined must be declared explicitly, which removes a huge class of bugs."
+   "explain": "True. strictNullChecks is part of strict mode: null and undefined must be declared explicitly, which removes a huge class of bugs.",
+   "variants": [
+    {
+     "prompt": "strict mode turns on checks such as no implicit any and null safety.",
+     "isTrue": true,
+     "explain": "True. New projects should start with strict set to true."
+    },
+    {
+     "prompt": "With strict on, a parameter with no type is silently treated as any.",
+     "isTrue": false,
+     "explain": "False. strict enables noImplicitAny, which reports it as an error."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -198,7 +382,35 @@
    "code": {
     "lang": "typescript",
     "src": "function label(x: string | number): string {\n  return typeof x === \"number\" ? x.toFixed(1) : x.toUpperCase();\n}\nconsole.log(label(3), label(\"seo\"));"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "12.5 ADS",
+      "12.50 ADS",
+      "12.5 ads",
+      "A compile error"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "function label(x) {\n  return typeof x === \"number\" ? x.toFixed(1) : x.toUpperCase();\n}\nconsole.log(label(12.5), label(\"ads\"));"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "7.00",
+      "7",
+      "7.0",
+      "A compile error"
+     ],
+     "code": {
+      "lang": "typescript",
+      "src": "function money(x) {\n  return x.toFixed(2);\n}\nconsole.log(money(7));"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -209,7 +421,27 @@
     "Types now checked by browsers at runtime",
     "The end of support for interfaces"
    ],
-   "explain": "Same language, much faster tooling. Large projects gain the most."
+   "explain": "Same language, much faster tooling. Large projects gain the most.",
+   "variants": [
+    {
+     "prompt": "In which language is the TypeScript 7 compiler written?",
+     "choices": [
+      "Go",
+      "Rust",
+      "C++",
+      "Python"
+     ]
+    },
+    {
+     "prompt": "What changed for developers with the TypeScript 7 compiler?",
+     "choices": [
+      "Much faster builds and editor checks",
+      "A new syntax for types",
+      "Types checked by browsers",
+      "No more JavaScript output"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",

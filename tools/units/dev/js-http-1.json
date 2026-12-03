@@ -99,7 +99,27 @@
     "DELETE",
     "HEAD"
    ],
-   "explain": "POST creates. GET only reads and must never change data, because browsers, crawlers and caches call it freely."
+   "explain": "POST creates. GET only reads and must never change data, because browsers, crawlers and caches call it freely.",
+   "variants": [
+    {
+     "prompt": "Which method should read the list of leads without changing anything?",
+     "choices": [
+      "GET",
+      "POST",
+      "DELETE",
+      "PUT"
+     ]
+    },
+    {
+     "prompt": "Which method should remove lead 42?",
+     "choices": [
+      "DELETE",
+      "GET",
+      "POST",
+      "HEAD"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,7 +130,27 @@
     "The server crashed while handling it",
     "The request worked and returned nothing"
    ],
-   "explain": "401 means who are you? 403 means I know you, but you may not do this."
+   "explain": "401 means who are you? 403 means I know you, but you may not do this.",
+   "variants": [
+    {
+     "prompt": "The API answers 403. What does it mean?",
+     "choices": [
+      "You are logged in but not allowed to do this",
+      "You are not logged in at all",
+      "The resource does not exist",
+      "The server crashed"
+     ]
+    },
+    {
+     "prompt": "The API answers 404. What does it mean?",
+     "choices": [
+      "The resource was not found",
+      "You are not logged in",
+      "The server crashed",
+      "The request worked"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -121,7 +161,27 @@
     "500",
     "301"
    ],
-   "explain": "422 (or 400) tells the client its data is invalid, ideally with a message per field. 500 would blame the server."
+   "explain": "422 (or 400) tells the client its data is invalid, ideally with a message per field. 500 would blame the server.",
+   "variants": [
+    {
+     "prompt": "A lead was created successfully. Which status fits best?",
+     "choices": [
+      "201",
+      "200",
+      "204",
+      "302"
+     ]
+    },
+    {
+     "prompt": "The server crashes while saving. Which status does it return?",
+     "choices": [
+      "500",
+      "422",
+      "404",
+      "201"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -132,13 +192,45 @@
     "POST /customers/orders/get/42",
     "GET /orders.php?action=list&c=42"
    ],
-   "explain": "REST names resources with nouns and nests them; the method carries the action."
+   "explain": "REST names resources with nouns and nests them; the method carries the action.",
+   "variants": [
+    {
+     "prompt": "Which request follows REST conventions to delete customer 42?",
+     "choices": [
+      "DELETE /customers/42",
+      "GET /deleteCustomer?id=42",
+      "POST /customers/42/delete",
+      "GET /customers.php?del=42"
+     ]
+    },
+    {
+     "prompt": "Which request follows REST conventions to create a customer?",
+     "choices": [
+      "POST /customers",
+      "GET /customers/create",
+      "PUT /createCustomer",
+      "GET /customers?new=1"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Sending the same POST twice can create two orders, while sending the same PUT twice leaves the same result.",
    "isTrue": true,
-   "explain": "True. PUT is idempotent, POST is not. Payment APIs accept idempotency keys to make retries safe."
+   "explain": "True. PUT is idempotent, POST is not. Payment APIs accept idempotency keys to make retries safe.",
+   "variants": [
+    {
+     "prompt": "GET requests should never change data on the server.",
+     "isTrue": true,
+     "explain": "True. GET is for reading; crawlers and prefetching may call it anytime."
+    },
+    {
+     "prompt": "Sending the same DELETE twice deletes two resources.",
+     "isTrue": false,
+     "explain": "False. DELETE is idempotent: the resource is gone after the first call, the second changes nothing."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -153,7 +245,35 @@
    "code": {
     "lang": "javascript",
     "src": "const res = await fetch(\"/api/leads/999\");\nif (!res.ok) console.log(\"HTTP \" + res.status);\nelse console.log(\"ok\");"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print when the API answers 200?",
+     "choices": [
+      "ok",
+      "HTTP 200",
+      "A TypeError",
+      "undefined"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "const res = await fetch(\"/api/leads/1\");\nif (!res.ok) console.log(\"HTTP \" + res.status);\nelse console.log(\"ok\");"
+     }
+    },
+    {
+     "prompt": "What does this code print when the network is down?",
+     "choices": [
+      "Error: Failed to fetch",
+      "HTTP 0 (no status)",
+      "ok",
+      "HTTP 404 Not Found"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "try {\n  const res = await fetch(\"/api/leads/1\");\n  console.log(res.ok ? \"ok\" : \"HTTP \" + res.status);\n} catch (e) {\n  console.log(\"Error: Failed to fetch\");\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -164,7 +284,27 @@
     "From the HTML, in a hidden input field",
     "From a cookie readable by any script"
    ],
-   "explain": "Anything sent from the browser can be read by users. Keys stay server-side; URLs end up in logs and history."
+   "explain": "Anything sent from the browser can be read by users. Keys stay server-side; URLs end up in logs and history.",
+   "variants": [
+    {
+     "prompt": "Which header usually carries a bearer token?",
+     "choices": [
+      "Authorization",
+      "Content-Type",
+      "Accept",
+      "Cookie-Token"
+     ]
+    },
+    {
+     "prompt": "Why must a secret API key never be called from the browser?",
+     "choices": [
+      "Anyone can read it in the network tab",
+      "Browsers cannot send headers",
+      "It makes requests slower",
+      "APIs block browsers"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -175,7 +315,27 @@
     "Nobody: CORS errors are browser bugs",
     "You, by retrying the request ten times"
    ],
-   "explain": "CORS is decided by the server you call. Alternatively, call the API from your own server, where CORS does not apply."
+   "explain": "CORS is decided by the server you call. Alternatively, call the API from your own server, where CORS does not apply.",
+   "variants": [
+    {
+     "prompt": "Which header must the API send to allow your site to read its responses?",
+     "choices": [
+      "Access-Control-Allow-Origin",
+      "Content-Security-Policy",
+      "Cache-Control",
+      "Authorization"
+     ]
+    },
+    {
+     "prompt": "Does a CORS rule stop a Node script on a server from calling the API?",
+     "choices": [
+      "No: CORS is enforced only by browsers",
+      "Yes, always and everywhere",
+      "Only for POST requests",
+      "Only when HTTPS is used"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -186,7 +346,27 @@
     "Switch to another API key at random",
     "Stop and delete the data received"
    ],
-   "explain": "429 means too many requests. Respect Retry-After, and use exponential backoff when it is absent."
+   "explain": "429 means too many requests. Respect Retry-After, and use exponential backoff when it is absent.",
+   "variants": [
+    {
+     "prompt": "The API answers 429 with no Retry-After header. What should your script do?",
+     "choices": [
+      "Wait longer and longer between retries",
+      "Retry instantly forever",
+      "Give up and lose the data",
+      "Use a new key each time"
+     ]
+    },
+    {
+     "prompt": "What does a 429 status mean?",
+     "choices": [
+      "Too many requests in a given time",
+      "Resource not found",
+      "Not authenticated",
+      "Internal server error"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -197,7 +377,27 @@
     "A cookie used to track API calls",
     "A paid plan with more API calls"
    ],
-   "explain": "Instead of polling Stripe every minute, you receive a POST on /webhooks/stripe when a payment succeeds. Verify its signature."
+   "explain": "Instead of polling Stripe every minute, you receive a POST on /webhooks/stripe when a payment succeeds. Verify its signature.",
+   "variants": [
+    {
+     "prompt": "Stripe must tell your server when a payment succeeds. What do you set up?",
+     "choices": [
+      "A webhook endpoint on your server",
+      "A cron job that polls every second",
+      "A cookie in the browser",
+      "A CSS rule"
+     ]
+    },
+    {
+     "prompt": "Why verify the signature of incoming webhooks?",
+     "choices": [
+      "To be sure they really come from the service",
+      "To make each webhook faster",
+      "To compress the webhook body",
+      "To store them in browser cookies"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",

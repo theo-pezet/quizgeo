@@ -79,7 +79,27 @@
     "Node only runs TypeScript files",
     "The function was renamed in Node 22"
    ],
-   "explain": "The DOM belongs to browsers. Node gives you files, network and processes instead."
+   "explain": "The DOM belongs to browsers. Node gives you files, network and processes instead.",
+   "variants": [
+    {
+     "prompt": "Which object exists in Node but not in a web page?",
+     "choices": [
+      "process",
+      "document",
+      "window",
+      "localStorage"
+     ]
+    },
+    {
+     "prompt": "Which task suits Node rather than the browser?",
+     "choices": [
+      "Reading files on the server disk",
+      "Changing the DOM of a page",
+      "Reacting to a click on a button",
+      "Reading localStorage"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +110,27 @@
     "module.exports = { readFile };",
     "exports.readFile = readFile;"
    ],
-   "explain": "import and export are the standard. require and module.exports are CommonJS, still found in older code."
+   "explain": "import and export are the standard. require and module.exports are CommonJS, still found in older code.",
+   "variants": [
+    {
+     "prompt": "Which line uses CommonJS?",
+     "choices": [
+      "const fs = require(\"fs\");",
+      "import fs from \"node:fs\";",
+      "export default fs;",
+      "import { readFile } from \"fs\";"
+     ]
+    },
+    {
+     "prompt": "What in package.json makes .js files load as ES modules?",
+     "choices": [
+      "\"type\": \"module\"",
+      "\"module\": true",
+      "\"esm\": \"yes\"",
+      "\"import\": \"on\""
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -105,7 +145,35 @@
    "code": {
     "lang": "javascript",
     "src": "const limit = process.env.MAX_LEADS ?? \"50\";\nconsole.log(typeof limit, limit);"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "This script runs with MAX_LEADS=20 set. What does it print?",
+     "choices": [
+      "string 20",
+      "number 20",
+      "string 50",
+      "undefined 20"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "const limit = process.env.MAX_LEADS ?? \"50\";\nconsole.log(typeof limit, limit);"
+     }
+    },
+    {
+     "prompt": "This script runs with no MAX_LEADS. What does it print?",
+     "choices": [
+      "number 50",
+      "string 50",
+      "number NaN",
+      "undefined"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "const limit = Number(process.env.MAX_LEADS ?? \"50\");\nconsole.log(typeof limit, limit);"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -120,7 +188,35 @@
    "code": {
     "lang": "javascript",
     "src": "const fs = require(\"fs\");\nconsole.log(\"start\");\nfs.readFile(__filename, () => console.log(\"file read\"));\nconsole.log(\"end\");"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "In which order are the lines printed?",
+     "choices": [
+      "start\nend\ntimer",
+      "start\ntimer\nend",
+      "timer\nstart\nend",
+      "end\nstart\ntimer"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "console.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nconsole.log(\"end\");"
+     }
+    },
+    {
+     "prompt": "In which order are the lines printed?",
+     "choices": [
+      "A\nC\nB",
+      "A\nB\nC",
+      "B\nA\nC",
+      "C\nA\nB"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "console.log(\"A\");\nsetImmediate(() => console.log(\"B\"));\nconsole.log(\"C\");"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -131,7 +227,27 @@
     "Node restarts the server automatically",
     "The loop is moved to the browser"
    ],
-   "explain": "Non-blocking I/O does not help with CPU work. Move heavy work to a worker thread, a queue or another service."
+   "explain": "Non-blocking I/O does not help with CPU work. Move heavy work to a worker thread, a queue or another service.",
+   "variants": [
+    {
+     "prompt": "How should a CPU-heavy task be handled in a Node server?",
+     "choices": [
+      "Move it to a worker thread or a background job",
+      "Run it in every request handler",
+      "Add more console.log lines",
+      "Restart Node after each request"
+     ]
+    },
+    {
+     "prompt": "Why can one Node process serve thousands of slow network requests?",
+     "choices": [
+      "Waiting on I/O does not block the event loop",
+      "Each request gets its own CPU",
+      "Node runs in the browser",
+      "Requests are processed one by one"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -142,7 +258,27 @@
     "In the README so the team can find it",
     "In the front-end code, minified"
    ],
-   "explain": "Secrets go in the environment (or a secrets manager). A .env file is fine locally if it is listed in .gitignore."
+   "explain": "Secrets go in the environment (or a secrets manager). A .env file is fine locally if it is listed in .gitignore.",
+   "variants": [
+    {
+     "prompt": "Where do you read an environment variable in Node?",
+     "choices": [
+      "process.env",
+      "window.env",
+      "document.env",
+      "require(\".env\")"
+     ]
+    },
+    {
+     "prompt": "Your .env file was committed by mistake. What must you do first?",
+     "choices": [
+      "Rotate every secret it contains",
+      "Rename it to env.txt",
+      "Delete it in a new commit only",
+      "Make the repo bigger"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -157,13 +293,53 @@
    "code": {
     "lang": "javascript",
     "src": "app.get(\"/api/health\", (req, res) => {\n  res.json({ status: \"ok\" });\n});"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this route return to GET /api/leads/7?",
+     "choices": [
+      "A JSON body {\"id\":\"7\"}",
+      "A JSON body {\"id\":7}",
+      "A 404 error",
+      "An HTML page"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "app.get(\"/api/leads/:id\", (req, res) => {\n  res.json({ id: req.params.id });\n});"
+     }
+    },
+    {
+     "prompt": "What does this route return to POST /api/leads?",
+     "choices": [
+      "Status 201 and the JSON of the lead",
+      "Status 200 with no body",
+      "A 404 error",
+      "An HTML page"
+     ],
+     "code": {
+      "lang": "javascript",
+      "src": "app.post(\"/api/leads\", (req, res) => {\n  res.status(201).json(req.body);\n});"
+     }
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Since Node 18, fetch can be used in Node without installing any package.",
    "isTrue": true,
-   "explain": "True. The same fetch API as in the browser, handy for scripts that call APIs."
+   "explain": "True. The same fetch API as in the browser, handy for scripts that call APIs.",
+   "variants": [
+    {
+     "prompt": "Node can run JavaScript files from the terminal with node file.js.",
+     "isTrue": true,
+     "explain": "True. Node runs scripts outside the browser, on servers or your laptop."
+    },
+    {
+     "prompt": "You must install a package to read files in Node.",
+     "isTrue": false,
+     "explain": "False. The built-in fs module reads and writes files."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -174,7 +350,27 @@
     "Validates the JSON against a schema",
     "Compresses the responses with gzip"
    ],
-   "explain": "It is a middleware: it runs before your routes and fills req.body for requests sent as JSON."
+   "explain": "It is a middleware: it runs before your routes and fills req.body for requests sent as JSON.",
+   "variants": [
+    {
+     "prompt": "What is a middleware in Express?",
+     "choices": [
+      "A function that runs on requests before the route handler",
+      "A small database that is built into Express",
+      "A CSS framework used for Express pages",
+      "A special kind of HTTP status code for routes"
+     ]
+    },
+    {
+     "prompt": "Without express.json(), what is req.body in a POST handler?",
+     "choices": [
+      "undefined",
+      "The parsed JSON",
+      "A string of HTML",
+      "An empty array"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -185,7 +381,27 @@
     "npm install env && node server.js",
     "import \".env\" at the top of the file"
    ],
-   "explain": "Node 20.6 added --env-file. The dotenv package remains common in older projects."
+   "explain": "Node 20.6 added --env-file. The dotenv package remains common in older projects.",
+   "variants": [
+    {
+     "prompt": "Which command runs a script and restarts it when files change, with recent Node?",
+     "choices": [
+      "node --watch server.js",
+      "node --reload server.js",
+      "npm watch server.js",
+      "node -r server.js"
+     ]
+    },
+    {
+     "prompt": "Which file should list .env so it is never committed?",
+     "choices": [
+      ".gitignore",
+      "package.json",
+      "README.md",
+      "tsconfig.json"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",

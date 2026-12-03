@@ -89,7 +89,37 @@
     "lang": "js",
     "src": "console.log(7 * 3);"
    },
-   "output": "21"
+   "output": "21",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "14",
+      "72",
+      "9",
+      "5"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(7 * 2);"
+     },
+     "output": "14"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "4",
+      "8 / 2",
+      "82",
+      "6"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(8 / 2);"
+     },
+     "output": "4"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,7 +140,37 @@
     "lang": "js",
     "src": "console.log(\"Hello \" + \"Ana\");"
    },
-   "output": "Hello Ana"
+   "output": "Hello Ana",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Good morning",
+      "Goodmorning",
+      "\"Good\" + \" morning\"",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Good\" + \" morning\");"
+     },
+     "output": "Good morning"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "SaleNow",
+      "Sale Now",
+      "Sale + Now",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Sale\" + \"Now\");"
+     },
+     "output": "SaleNow"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -131,7 +191,37 @@
     "lang": "js",
     "src": "console.log(\"5\" + 2);"
    },
-   "output": "52"
+   "output": "52",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "7",
+      "52",
+      "\"7\"",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(5 + 2);"
+     },
+     "output": "7"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "\"5\" - 2",
+      "52",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"5\" - 2);"
+     },
+     "output": "3"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -152,7 +242,37 @@
     "lang": "js",
     "src": "let name = \"Ana\";\nconsole.log(\"Hi \" + name + \"!\");"
    },
-   "output": "Hi Ana!"
+   "output": "Hi Ana!",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Price: 20 EUR",
+      "Price: price EUR",
+      "Price: + price + EUR",
+      "Price: 20"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let price = 20;\nconsole.log(\"Price: \" + price + \" EUR\");"
+     },
+     "output": "Price: 20 EUR"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Bye Leo.",
+      "Bye name.",
+      "Bye Leo",
+      "Bye + name + ."
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let name = \"Leo\";\nconsole.log(\"Bye \" + name + \".\");"
+     },
+     "output": "Bye Leo."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -173,7 +293,37 @@
     "lang": "js",
     "src": "console.log(\"Sale\".length);"
    },
-   "output": "4"
+   "output": "4",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "5",
+      "4",
+      "6",
+      "\"Hello\""
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Hello\".length);"
+     },
+     "output": "5"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "9",
+      "8",
+      "10",
+      "2"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Free gift\".length);"
+     },
+     "output": "9"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -194,13 +344,55 @@
     "lang": "js",
     "src": "console.log(10 % 3);"
    },
-   "output": "1"
+   "output": "1",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "2",
+      "3",
+      "0",
+      "5"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(14 % 4);"
+     },
+     "output": "2"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "0",
+      "2",
+      "5",
+      "1"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(10 % 5);"
+     },
+     "output": "0"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Number(\"8\") + 2 gives 10.",
    "isTrue": true,
-   "explain": "Number() turns the text \"8\" into the number 8, so + adds instead of joining."
+   "explain": "Number() turns the text \"8\" into the number 8, so + adds instead of joining.",
+   "variants": [
+    {
+     "prompt": "\"8\" + 2 gives \"82\", because + joins text when one side is a string.",
+     "isTrue": true,
+     "explain": "True. Convert first with Number() to add as numbers."
+    },
+    {
+     "prompt": "Number(\"abc\") gives 0.",
+     "isTrue": false,
+     "explain": "False. It gives NaN, which means Not a Number."
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -239,7 +431,37 @@
     "lang": "js",
     "src": "let word = \"sale\";\nconsole.log(word.toUpperCase());"
    },
-   "output": "SALE"
+   "output": "SALE",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "promo",
+      "PROMO",
+      "Promo",
+      "word"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let word = \"PROMO\";\nconsole.log(word.toLowerCase());"
+     },
+     "output": "promo"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "sale",
+      "SALE",
+      "Sale",
+      "word"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let word = \"sale\";\nword.toUpperCase();\nconsole.log(word);"
+     },
+     "output": "sale"
+    }
+   ]
   },
   {
    "kind": "bugline",
