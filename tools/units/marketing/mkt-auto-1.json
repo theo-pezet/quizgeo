@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "Welcome sequence",
    "definition": "The first automated emails after a sign-up. They get the best open rates of all emails: deliver what was promised, set expectations, then guide toward a first action.",
-   "example": "Day 0: the guide. Day 2: the best article. Day 5: a case study. Day 8: a demo offer."
+   "example": "Day 0: the guide. Day 2: the best article. Day 5: a case study. Day 8: a demo offer.",
+   "alts": [
+    "The automated emails sent right after someone subscribes: they deliver what was promised and lead to a first action."
+   ]
   },
   {
    "slug": "bulk-sender-rules",
    "level": "debutant",
    "term": "Gmail and Yahoo bulk sender rules",
    "definition": "Since 2024, senders of more than 5,000 emails a day to Gmail or Yahoo must authenticate with SPF, DKIM and DMARC, offer one-click unsubscribe and keep spam complaints below 0.3 percent.",
-   "example": "A newsletter without DMARC starts landing in spam at Gmail."
+   "example": "A newsletter without DMARC starts landing in spam at Gmail.",
+   "alts": [
+    "The 2024 rules for anyone sending over 5,000 emails a day to Gmail or Yahoo: full authentication, one-click unsubscribe, spam rate under 0.3 percent."
+   ]
   },
   {
    "slug": "re-engagement",
    "level": "debutant",
    "term": "Re-engagement campaign",
    "definition": "A short sequence sent to inactive subscribers to win them back or let them go. Those who do not react are removed, which protects deliverability.",
-   "example": "Still interested? Click here to keep receiving our tips, or we will stop writing to you."
+   "example": "Still interested? Click here to keep receiving our tips, or we will stop writing to you.",
+   "alts": [
+    "A few emails sent to subscribers who stopped opening, to bring them back or remove them from the list."
+   ]
   }
  ],
  "exercises": [
@@ -40,7 +49,27 @@
     "A drip campaign by date",
     "A transactional receipt"
    ],
-   "explain": "Trigger emails react to an action (or a missing one). They usually convert far better than scheduled broadcasts."
+   "explain": "Trigger emails react to an action (or a missing one). They usually convert far better than scheduled broadcasts.",
+   "variants": [
+    {
+     "prompt": "A customer views a product three times and gets an email about it the same evening. What triggered it?",
+     "choices": [
+      "Their behaviour on the site",
+      "A fixed date in the calendar",
+      "A manual send by the team",
+      "A purchase they completed"
+     ]
+    },
+    {
+     "prompt": "Which email is a behavioural trigger?",
+     "choices": [
+      "A reminder after a cart is left behind",
+      "The monthly newsletter sent to all",
+      "A greeting sent to everyone at New Year",
+      "A legal update sent to the whole list"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -51,7 +80,27 @@
     "DMARC",
     "BIMI"
    ],
-   "explain": "SPF lists authorized senders. DKIM signs each message, DMARC says what to do when checks fail, BIMI shows your logo."
+   "explain": "SPF lists authorized senders. DKIM signs each message, DMARC says what to do when checks fail, BIMI shows your logo.",
+   "variants": [
+    {
+     "prompt": "Your emails fail SPF checks. What should you update?",
+     "choices": [
+      "The DNS record that lists allowed sending servers",
+      "The signature key that proves emails are untouched",
+      "The logo shown next to your emails",
+      "The MX record that receives your mail"
+     ]
+    },
+    {
+     "prompt": "SPF, DKIM and DMARC: which one is a list of servers allowed to send for a domain?",
+     "choices": [
+      "SPF",
+      "DKIM",
+      "DMARC",
+      "None of them"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -62,7 +111,27 @@
     "DKIM",
     "MX"
    ],
-   "explain": "DMARC policies go from none (monitor) to quarantine and reject. Start with none, read the reports, then tighten."
+   "explain": "DMARC policies go from none (monitor) to quarantine and reject. Start with none, read the reports, then tighten.",
+   "variants": [
+    {
+     "prompt": "You want reports on who sends email using your domain. Which record do you set up?",
+     "choices": [
+      "DMARC",
+      "SPF",
+      "DKIM",
+      "CNAME"
+     ]
+    },
+    {
+     "prompt": "A DMARC policy set to reject tells mailbox providers to do what?",
+     "choices": [
+      "Refuse emails that fail authentication",
+      "Deliver every email to the inbox",
+      "Send all emails to the spam folder",
+      "Remove the sender from every list"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -73,13 +142,45 @@
     "Send only to inactive subscribers first",
     "Turn off authentication during the move"
    ],
-   "explain": "A new IP has no reputation. Start with your most engaged contacts and grow volumes step by step."
+   "explain": "A new IP has no reputation. Start with your most engaged contacts and grow volumes step by step.",
+   "variants": [
+    {
+     "prompt": "Why should a brand new sending IP start with small volumes?",
+     "choices": [
+      "Mailbox providers trust it only after a clean history",
+      "Large volumes are illegal for new IPs",
+      "Small volumes cost more and look premium",
+      "New IPs can only send ten emails a day"
+     ]
+    },
+    {
+     "prompt": "During IP warm-up, which subscribers do you email first?",
+     "choices": [
+      "Your most engaged, recent openers",
+      "The oldest inactive addresses",
+      "Purchased lists of new contacts",
+      "Addresses that bounced before"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Since 2024, bulk senders to Gmail must offer one-click unsubscribe and keep spam complaints under 0.3 percent.",
    "isTrue": true,
-   "explain": "True. Gmail and Yahoo also require SPF, DKIM and DMARC. Above the threshold, emails go to spam or get rejected."
+   "explain": "True. Gmail and Yahoo also require SPF, DKIM and DMARC. Above the threshold, emails go to spam or get rejected.",
+   "variants": [
+    {
+     "prompt": "Gmail and Yahoo require bulk senders to authenticate their emails and offer easy unsubscribing.",
+     "isTrue": true,
+     "explain": "True. Since 2024, senders above 5,000 emails a day need SPF, DKIM, DMARC, one-click unsubscribe and a spam rate under 0.3 percent."
+    },
+    {
+     "prompt": "Under the 2024 Gmail rules, a spam complaint rate of 2 percent is acceptable for bulk senders.",
+     "isTrue": false,
+     "explain": "False. The limit is 0.3 percent, and Google advises staying below 0.1 percent."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +191,27 @@
     "They always mark every email as spam",
     "They make the newsletter load slower"
    ],
-   "explain": "Inactive addresses lower engagement signals, can turn into spam traps and cost money on volume-based tools."
+   "explain": "Inactive addresses lower engagement signals, can turn into spam traps and cost money on volume-based tools.",
+   "variants": [
+    {
+     "prompt": "Why is mailing a large inactive list risky?",
+     "choices": [
+      "Low engagement and spam traps damage deliverability",
+      "Inactive people always unsubscribe at once",
+      "Email tools refuse lists over 1,000 names",
+      "Inactive addresses cannot receive images"
+     ]
+    },
+    {
+     "prompt": "What usually comes before removing inactive subscribers?",
+     "choices": [
+      "A short re-engagement sequence to win them back",
+      "A sudden doubling of the sending frequency",
+      "Selling the list to another company",
+      "Moving them to a new sending domain"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +222,27 @@
     "Ranking subscribers by their purchases",
     "Hiding the unsubscribe link from users"
    ],
-   "explain": "Giving a choice (weekly digest instead of daily, only promotions) turns unsubscribes into downgrades."
+   "explain": "Giving a choice (weekly digest instead of daily, only promotions) turns unsubscribes into downgrades.",
+   "variants": [
+    {
+     "prompt": "A subscriber wants fewer emails but not to leave. What should you offer?",
+     "choices": [
+      "A preference center to pick topics and frequency",
+      "Nothing: the only choice is to unsubscribe",
+      "A survey on their household income",
+      "A phone call from a salesperson"
+     ]
+    },
+    {
+     "prompt": "What can a preference center reduce?",
+     "choices": [
+      "Unsubscribes from people who only wanted fewer emails",
+      "The cost of the email platform licence",
+      "The time it takes to design a template",
+      "The number of products in the catalogue"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +253,27 @@
     "A promotional email after one month",
     "They all get the same open rate"
    ],
-   "explain": "Interest peaks at sign-up. Send the promised content at once, then build the habit."
+   "explain": "Interest peaks at sign-up. Send the promised content at once, then build the habit.",
+   "variants": [
+    {
+     "prompt": "Why does the first welcome email get such high opens?",
+     "choices": [
+      "People just signed up and expect it",
+      "It is always sent at night",
+      "It is the only email with images",
+      "Mailbox providers pin it on top"
+     ]
+    },
+    {
+     "prompt": "When should the first email of a welcome sequence be sent?",
+     "choices": [
+      "Right after the sign-up",
+      "One month after the sign-up",
+      "Only on the next public holiday",
+      "After the third purchase"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,7 +284,27 @@
     "Buying extra data about leads from brokers",
     "Guessing the job of a lead from their email"
    ],
-   "explain": "Short forms convert better. Known fields are hidden and replaced by new questions on the next visit."
+   "explain": "Short forms convert better. Known fields are hidden and replaced by new questions on the next visit.",
+   "variants": [
+    {
+     "prompt": "A form asks for name and email; the next one asks for company size. What is this practice?",
+     "choices": [
+      "Progressive profiling",
+      "Lead routing rules",
+      "List cleaning",
+      "IP address warm-up"
+     ]
+    },
+    {
+     "prompt": "Why use progressive profiling instead of one long form?",
+     "choices": [
+      "Short forms convert better and data builds over time",
+      "Long forms are illegal in Europe",
+      "It hides the privacy policy from users",
+      "It avoids storing any data at all"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
