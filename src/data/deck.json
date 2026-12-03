@@ -39,7 +39,10 @@
    "tags": [
     "#Analytics"
    ],
-   "cloze": "Click-Through Rate: The percentage of people who clicked on an ad or link after seeing it. Formula: {{c1::(Clicks / Impressions) * 100}}."
+   "cloze": "Click-Through Rate: The percentage of people who clicked on an ad or link after seeing it. Formula: {{c1::(Clicks / Impressions) * 100}}.",
+   "alts": [
+    "Clicks divided by impressions, shown as a percentage."
+   ]
   },
   {
    "id": "marketing-cta",
@@ -63,6 +66,9 @@
    "example": "Paying $0.50 every time someone clicks on your Facebook sponsored post.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "The amount an advertiser is charged each time someone clicks on one of its ads."
    ]
   },
   {
@@ -75,6 +81,9 @@
    "example": "If you spend $100 on ads and get 5 sales, your CPA is $20.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Ad spend divided by the number of conversions it produced."
    ]
   },
   {
@@ -130,6 +139,9 @@
    "example": "A high bounce rate on a product page might mean the content doesn't match what the ad promised.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The share of single-page visits where the visitor leaves without going to another page."
    ]
   },
   {
@@ -338,6 +350,9 @@
    "example": "Running ads on Bing where you only pay when a user actually enters your site.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "An ad buying model where the advertiser pays only when a user clicks the ad."
    ]
   },
   {
@@ -365,6 +380,9 @@
    "example": "Users arriving at your site via Facebook Ads, YouTube Ads, or Google Search Ads.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Visits that arrive on a site through ads the company paid for."
    ]
   },
   {
@@ -506,6 +524,9 @@
    "example": "Using a custom link in a YouTube description to earn a 10% commission on every sale.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Partners promote your products and earn a commission on the sales or leads they bring."
    ]
   },
   {
@@ -518,6 +539,9 @@
    "example": "A \"Sponsored Content\" article on a news site that looks just like a regular news story.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Paid content that matches the look and tone of the site or feed where it appears."
    ]
   },
   {
@@ -578,6 +602,9 @@
    "example": "Traffic coming from a mention of your blog on a Wikipedia page.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Visitors who come from a link on another website, other than search engines and social networks."
    ]
   },
   {
@@ -590,6 +617,9 @@
    "example": "A fan of your newsletter typing \"theopezet.com\" directly into Chrome.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Visits with no known source, such as a typed address, a bookmark or a link from an app."
    ]
   },
   {
@@ -638,6 +668,9 @@
    "example": "Showing a Facebook ad for a pair of shoes to a user who added them to their cart but didn't buy.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Showing ads again to people who already visited your site or used your app."
    ]
   },
   {
@@ -920,6 +953,9 @@
    "example": "Analyzing if your B2B software is mostly used on desktop rather than mobile.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Visits made from a computer or a laptop rather than a phone."
    ]
   },
   {
@@ -932,6 +968,9 @@
    "example": "Optimizing your site for mobile because 80% of your users come from Instagram.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Visits made from a smartphone or a tablet."
    ]
   },
   {
@@ -1271,7 +1310,10 @@
    "tags": [
     "#Paid_Ads"
    ],
-   "cloze": "Return on Ad Spend: A marketing metric that measures the amount of revenue a business earns for each dollar it spends on advertising. Formula: {{c1::(Revenue from Ads / Cost of Ads)}}."
+   "cloze": "Return on Ad Spend: A marketing metric that measures the amount of revenue a business earns for each dollar it spends on advertising. Formula: {{c1::(Revenue from Ads / Cost of Ads)}}.",
+   "alts": [
+    "Revenue earned from ads divided by the money spent on those ads."
+   ]
   },
   {
    "id": "marketing-attribution-model",
@@ -1283,6 +1325,9 @@
    "example": "Using \"Last Click\" attribution gives 100% of the credit to the final ad seen before the purchase.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The rule that decides how credit for a conversion is shared among the touchpoints of a journey."
    ]
   },
   {
@@ -1380,6 +1425,9 @@
    "example": "Tracking if users who joined in January spend more than users who joined in June.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Following over time a group of users who started at the same moment, like the same signup month."
    ]
   },
   {
@@ -1500,6 +1548,9 @@
    "example": "Asking Facebook to find 1 million people who \"look like\" your current top 10% of buyers.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "A group of new people that an ad platform finds because they resemble your current customers."
    ]
   },
   {
@@ -1536,6 +1587,9 @@
    "example": "A user seeing your YouTube ad, not clicking, but visiting your site via Google 2 days later to buy.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A sale or signup that follows an ad the user saw but did not click."
    ]
   },
   {
@@ -1548,6 +1602,9 @@
    "example": "Social media acting as an \"assistant\" by introducing the brand before the user bought via Google.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A conversion where a channel played a part earlier in the journey without being the last click."
    ]
   },
   {
@@ -1560,6 +1617,9 @@
    "example": "Adding \"?utm_source=linkedin&utm_medium=social&utm_campaign=launch\" to your link to see in GA4 how many sales came from that post.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Tags added to the end of a link so analytics can tell the source, channel and campaign of a visit."
    ]
   },
   {
@@ -1572,6 +1632,9 @@
    "example": "Using GTM to track button clicks without having to edit the website's HTML code.",
    "tags": [
     "#Analytics_Tech"
+   ],
+   "alts": [
+    "A free Google tool to add and update tracking tags on a site without editing its code each time."
    ]
   },
   {
@@ -1584,6 +1647,9 @@
    "example": "Analyzing \"Events\" instead of \"Sessions\" to understand user behavior on a deep level.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The current Google analytics tool, based on events, which replaced Universal Analytics in 2023."
    ]
   },
   {
@@ -1596,6 +1662,9 @@
    "example": "A user landing on a page, staying for 2 seconds, and leaving without clicking anything.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "In GA4, the share of sessions that were not engaged; it is the opposite of the engagement rate."
    ]
   },
   {
@@ -2050,6 +2119,9 @@
    "example": "Calculating how much TV ads, Facebook ads, and Radio ads each contributed to annual revenue.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A statistical model that estimates how each marketing channel affects sales and forecasts results."
    ]
   },
   {
@@ -2062,6 +2134,9 @@
    "example": "After three weeks with the same visual, your Facebook ad's CTR drops from 2% to 0.6% and the CPC climbs: time to refresh the creative.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Results drop because the same people have seen the same ad too many times."
    ]
   },
   {
@@ -2074,6 +2149,9 @@
    "example": "If your frequency is 8, your audience is likely seeing your ad too often and getting annoyed.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "How many times, on average, each person was exposed to an ad over a period."
    ]
   },
   {
@@ -2087,7 +2165,10 @@
    "tags": [
     "#Paid_Ads"
    ],
-   "cloze": "The value Google Ads computes at each auction to decide whether your ad shows and in which position. Simplified formula: {{c1::Bid Amount * Quality Score}} (Google also factors in thresholds, search context and the impact of assets)."
+   "cloze": "The value Google Ads computes at each auction to decide whether your ad shows and in which position. Simplified formula: {{c1::Bid Amount * Quality Score}} (Google also factors in thresholds, search context and the impact of assets).",
+   "alts": [
+    "The score Google computes at each auction, mainly from bid and ad quality, to set whether and where an ad appears."
+   ]
   },
   {
    "id": "marketing-quality-score",
@@ -2099,6 +2180,9 @@
    "example": "Improving your landing page speed to increase your Quality Score and lower your CPC.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "A rating from 1 to 10 that Google gives a keyword based on the relevance of the ad and landing page."
    ]
   },
   {
@@ -2111,6 +2195,9 @@
    "example": "Adding \"Free\" as a negative keyword so your paid ad doesn't show to people who don't want to buy.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Terms you exclude so your ads never appear on searches that contain them."
    ]
   },
   {
@@ -2123,6 +2210,9 @@
    "example": "Using a platform to automatically bid on banner space across thousands of websites in milliseconds.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Buying and selling ad space automatically through software instead of human negotiation."
    ]
   },
   {
@@ -2135,6 +2225,9 @@
    "example": "Using The Trade Desk or Display & Video 360 to bid from a single interface on banners across thousands of websites.",
    "tags": [
     "#Paid_Ads_Tech"
+   ],
+   "alts": [
+    "The software advertisers use to buy impressions automatically across many ad exchanges."
    ]
   },
   {
@@ -2147,6 +2240,9 @@
    "example": "A news website using an SSP to fill their sidebar with ads from the highest bidder.",
    "tags": [
     "#Paid_Ads_Tech"
+   ],
+   "alts": [
+    "The software publishers use to sell their ad space automatically to buyers."
    ]
   },
   {
@@ -2159,6 +2255,9 @@
    "example": "The millisecond-long auction that happens every time you load a webpage with an ad.",
    "tags": [
     "#Paid_Ads_Tech"
+   ],
+   "alts": [
+    "Each ad impression is auctioned on its own, in milliseconds, while the page loads."
    ]
   },
   {
@@ -2171,6 +2270,9 @@
    "example": "Bidding $2.00 and paying $2.00 even if the next highest bidder only bid $1.20.",
    "tags": [
     "#Paid_Ads_Tech"
+   ],
+   "alts": [
+    "An auction where the winner pays exactly the amount they offered."
    ]
   },
   {
@@ -2183,6 +2285,9 @@
    "example": "Bidding $2.00 and paying only $1.21 because the second bidder bid $1.20.",
    "tags": [
     "#Paid_Ads_Tech"
+   ],
+   "alts": [
+    "An auction where the winner pays just above the runner-up offer, not their own."
    ]
   },
   {
@@ -2794,6 +2899,9 @@
    "example": "Google seeing a new product on your site and creating an ad for it without you targeting keywords.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Search ads whose headlines and targeting Google builds from the content of your site."
    ]
   },
   {
@@ -2806,6 +2914,9 @@
    "example": "Letting AI decide whether to show your ad on YouTube, Search, or Gmail for the best ROI.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "A Google Ads campaign driven by a goal that runs across Search, YouTube, Display, Gmail and Maps at once."
    ]
   },
   {
@@ -2818,6 +2929,9 @@
    "example": "Targeting \"badminton\" might show your ad for \"shuttlecock reviews\" or \"sports shoes\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "The loosest keyword setting: ads can show for any search related to the topic, written with no symbols."
    ]
   },
   {
@@ -2830,6 +2944,9 @@
    "example": "Targeting \"tennis shoes\" might show your ad for \"buy tennis shoes\" but not \"running shoes\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "A keyword setting written in quotes: ads show when the search includes that meaning, with words around it."
    ]
   },
   {
@@ -2842,6 +2959,9 @@
    "example": "Targeting [marketing coach] only shows your ad for \"marketing coach\" or very close variants.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "The tightest keyword setting, written in brackets: ads show only for searches with the same meaning."
    ]
   },
   {
@@ -2855,7 +2975,10 @@
    "tags": [
     "#Paid_Ads"
    ],
-   "cloze": "The three components of the Google Ads Quality Score: {{c1::Expected CTR, Ad Relevance, and Landing Page Experience}}. Each is rated below average, average, or above average."
+   "cloze": "The three components of the Google Ads Quality Score: {{c1::Expected CTR, Ad Relevance, and Landing Page Experience}}. Each is rated below average, average, or above average.",
+   "alts": [
+    "Expected click rate, ad relevance and landing page experience, each rated below average, average or above."
+   ]
   },
   {
    "id": "marketing-ad-extensions-assets",
@@ -2867,6 +2990,9 @@
    "example": "Adding \"Sitelinks\" to show your \"Contact Us\" and \"Pricing\" pages directly in the ad.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Extra elements added to a search ad, such as sitelinks, a phone number, a location or prices."
    ]
   },
   {
@@ -2879,6 +3005,9 @@
    "example": "If you have a 50% impression share, you are missing out on half the potential audience.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "The impressions your ads got divided by all the impressions they were eligible to get."
    ]
   },
   {
@@ -2891,6 +3020,9 @@
    "example": "Telling Google \"I want to pay $20 per lead, go find them for me\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "An automated bid strategy that tries to win as many conversions as possible at a chosen cost per conversion."
    ]
   },
   {
@@ -2903,6 +3035,9 @@
    "example": "Telling Google \"I want a 400% return on my budget\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "An automated bid strategy that tries to maximize revenue at a chosen return on ad spend."
    ]
   },
   {
@@ -2915,6 +3050,9 @@
    "example": "Tracking sales even when a user has an AdBlocker or uses iOS 14+.",
    "tags": [
     "#Paid_Ads_Tech"
+   ],
+   "alts": [
+    "A Meta tool that sends conversion events from your server, next to the pixel, so tracking survives blockers."
    ]
   },
   {
@@ -2927,6 +3065,9 @@
    "example": "Using a server GTM container to improve data accuracy and website speed.",
    "tags": [
     "#Analytics_Tech"
+   ],
+   "alts": [
+    "Sending measurement data from your own server rather than from the browser of the visitor."
    ]
   },
   {
@@ -2963,6 +3104,9 @@
    "example": "A \"7-day click\" window means you get credit if the user buys within 7 days of clicking.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "How long after a click or view a conversion can still be credited to the ad."
    ]
   },
   {
@@ -2975,6 +3119,9 @@
    "example": "If a user saw 4 ads, each ad gets 25% of the credit for the sale.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A model that splits credit equally across every touchpoint of the journey."
    ]
   },
   {
@@ -2987,6 +3134,9 @@
    "example": "The ad seen 1 hour before the purchase gets much more credit than the ad seen 2 weeks ago.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A model that gives more credit to touchpoints that happened closer to the conversion."
    ]
   },
   {
@@ -2999,6 +3149,9 @@
    "example": "Google’s default model that analyzes thousands of paths to see what truly drives sales.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A model using machine learning on your own journeys to share credit; the default in GA4 and Google Ads."
    ]
   },
   {
@@ -3023,6 +3176,9 @@
    "example": "Testing if you would have still made the sales if you turned off your Google Ads.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The extra results caused by ads, beyond what would have happened without them."
    ]
   },
   {
@@ -4129,6 +4285,9 @@
    "example": "Cutting your YouTube ads because the \"last click\" report credits them with 0 sales, even though they are what makes people discover the brand.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The distortion a credit model adds, like last click overvaluing brand searches and undervaluing video."
    ]
   },
   {
@@ -4141,6 +4300,9 @@
    "example": "Doing a survey of your \"Best Customers\" and thinking everyone loves your product.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A distortion caused by the way people or data were chosen for an analysis."
    ]
   },
   {
@@ -4999,6 +5161,9 @@
    "example": "Telling Facebook \"Don't show this ad to the same person more than twice a day\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "A limit on how many times one person can see the same ad in a given period."
    ]
   },
   {
@@ -5011,6 +5176,9 @@
    "example": "Only showing your \"Lunch Special\" ads between 11:00 AM and 2:00 PM.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Running ads only at certain hours of the day or on certain days of the week."
    ]
   },
   {
@@ -5023,6 +5191,9 @@
    "example": "Sending a mobile notification to people when they walk within 100 meters of your store.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "A virtual boundary around a place that triggers an ad or a notification when a phone enters or leaves it."
    ]
   },
   {
@@ -5035,6 +5206,9 @@
    "example": "For your gym opening, targeting on Meta only the residents of the Croix-Rousse neighborhood in Lyon.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Showing ads only to people in a very small area, such as one street or neighbourhood."
    ]
   },
   {
@@ -5047,6 +5221,9 @@
    "example": "Showing ads for \"Badminton coaching\" only on websites that mention the word \"Badminton\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Ads appear only on pages whose text contains words from a list you provide."
    ]
   },
   {
@@ -5059,6 +5236,9 @@
    "example": "Targeting people who have shown a consistent interest in \"American Rap\" and \"Sneakers\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Reaching people based on their lasting hobbies and passions."
    ]
   },
   {
@@ -5071,6 +5251,9 @@
    "example": "Targeting people who have \"Recently traveled to Spain\" or \"Downloaded a marketing app\".",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Reaching people based on what they did before, such as sites visited or items bought."
    ]
   },
   {
@@ -5083,6 +5266,9 @@
    "example": "Uploading your list of 5,000 customers to Facebook to show them a \"New Arrival\" ad.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "An ad audience built from your own data, like a customer email list or site visitors."
    ]
   },
   {
@@ -5095,6 +5281,9 @@
    "example": "Day 1: Show a Brand Video. Day 3: Show a Testimonial. Day 7: Show a Discount.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Showing past visitors a planned series of different ads, one after another, over time."
    ]
   },
   {
@@ -5107,6 +5296,9 @@
    "example": "Showing a user the specific pair of red sneakers they just looked at on your e-commerce site.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Ads that show past visitors the exact items they looked at on your site."
    ]
   },
   {
@@ -5119,6 +5311,9 @@
    "example": "Knowing that a user clicked an ad on their phone but finally bought on their laptop.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Linking the visits of one person on phone, tablet and computer to rebuild a single journey."
    ]
   },
   {
@@ -5131,6 +5326,9 @@
    "example": "Assuming that an iPhone and a MacBook on the same home Wi-Fi, with the same language and city, belong to the same person.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Guessing that two devices belong to one person from signals like IP address and timing, with no login."
    ]
   },
   {
@@ -5143,6 +5341,9 @@
    "example": "A user logged into their account on their phone and then on their PC: both visits are linked with certainty thanks to the login ID.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Recognising a person on several devices because they logged in to the same account."
    ]
   },
   {
@@ -5155,6 +5356,9 @@
    "example": "Using server-side tagging and Consent Mode to keep measuring conversions when visitors refuse cookies.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Measuring and targeting without third-party cookies, using first-party, server and modeled data."
    ]
   },
   {
@@ -5179,6 +5383,9 @@
    "example": "Using “utm_source=linkedin” to see how many clicks your post generated.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The tag naming the exact site or sender a visit came from, like google or newsletter."
    ]
   },
   {
@@ -5191,6 +5398,9 @@
    "example": "Using “utm_medium=email” to distinguish your newsletter from your social posts.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The tag naming the type of channel, such as cpc, email or social."
    ]
   },
   {
@@ -5203,6 +5413,9 @@
    "example": "Using “utm_campaign=black_friday” to track all traffic related to that specific event.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "The tag naming the specific marketing push, such as a seasonal sale."
    ]
   },
   {
@@ -5215,6 +5428,9 @@
    "example": "Setting up a GA4 \"Event\" to track how many people click the \"Play\" button on your podcast.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "Measuring specific actions on a site, like button clicks, video plays or form submissions."
    ]
   },
   {
@@ -5527,6 +5743,9 @@
    "example": "Testing 1,000 different ad variations automatically to see which one works best.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Using software to produce many ad versions, resize them for each format and test them at scale."
    ]
   },
   {
@@ -5539,6 +5758,9 @@
    "example": "Changing the background color of an ad based on the weather in the user's city.",
    "tags": [
     "#Paid_Ads"
+   ],
+   "alts": [
+    "Ads built at the moment of display, with image and offer chosen from data like weather or location."
    ]
   },
   {
