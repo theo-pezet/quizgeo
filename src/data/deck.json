@@ -54,6 +54,9 @@
    "example": "A bright orange button on a landing page that says \"Download Your Free E-book Now\".",
    "tags": [
     "#CRO_Strategy"
+   ],
+   "alts": [
+    "A button or line that asks the reader to do one specific thing, like buy, sign up or download."
    ]
   },
   {
@@ -127,6 +130,9 @@
    "example": "A dedicated page for a webinar registration with no distracting navigation links.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "A page built for one campaign, where people arrive after clicking an ad or a link."
    ]
   },
   {
@@ -155,7 +161,10 @@
    "tags": [
     "#CRO_Analytics"
    ],
-   "cloze": "The percentage of users who take a desired action (like a purchase or signup). Formula: {{c1::(Conversions / Total Visitors) * 100}}."
+   "cloze": "The percentage of users who take a desired action (like a purchase or signup). Formula: {{c1::(Conversions / Total Visitors) * 100}}.",
+   "alts": [
+    "The share of visitors who complete the goal you set, such as a sale or a signup."
+   ]
   },
   {
    "id": "marketing-saas",
@@ -182,6 +191,9 @@
    "example": "A streaming service losing 5% of its subscribers every month.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "The share of customers who stop buying or cancel during a given period."
    ]
   },
   {
@@ -239,6 +251,9 @@
    "example": "Your Instagram post displayed 500 times during the day, including several times to the same user: 500 impressions.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "The number of times a post or ad was displayed, counting repeat views."
    ]
   },
   {
@@ -251,6 +266,9 @@
    "example": "If 1 user sees your ad 5 times, your Reach is 1, but your Impressions are 5.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "The number of distinct people who saw a post or ad at least once."
    ]
   },
   {
@@ -263,6 +281,9 @@
    "example": "Calculating the ratio of Likes, Comments, and Shares relative to your total followers.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Interactions such as likes, comments and shares divided by followers, reach or impressions."
    ]
   },
   {
@@ -395,6 +416,9 @@
    "example": "Sending a weekly newsletter to your subscribers with the latest AI news.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "Sending commercial messages to a list of subscribers through their inbox."
    ]
   },
   {
@@ -407,6 +431,9 @@
    "example": "Having an open rate of 25% on your latest promotional email blast.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "The share of delivered emails that were opened, inflated since 2021 by Apple Mail privacy features."
    ]
   },
   {
@@ -419,6 +446,9 @@
    "example": "Tracking how many people clicked the \"Buy Now\" link inside your newsletter.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "The share of delivered emails in which at least one link was clicked."
    ]
   },
   {
@@ -431,6 +461,9 @@
    "example": "Testing a \"Red Button\" vs a \"Green Button\" to see which one gets more clicks.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "Showing two versions of a page to random groups of visitors to see which performs better."
    ]
   },
   {
@@ -512,6 +545,9 @@
    "example": "A fitness coach promoting a specific protein powder on their Instagram Story.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Working with creators so they recommend or show your products to their audience."
    ]
   },
   {
@@ -632,6 +668,9 @@
    "example": "Using Hotjar to see that most users never scroll past the first half of your landing page.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "A colour map of a page showing where visitors click, move or stop scrolling."
    ]
   },
   {
@@ -644,6 +683,9 @@
    "example": "A newsletter that summarizes the 5 best AI news of the week for its readers.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "Selecting the best existing content on a subject and sharing it with your audience."
    ]
   },
   {
@@ -656,6 +698,9 @@
    "example": "A guide on \"How to play Badminton\" is evergreen, while \"2024 Olympic Results\" is not.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "Content that stays useful and relevant for years, not tied to news."
    ]
   },
   {
@@ -734,6 +779,9 @@
    "example": "The \"Ice Bucket Challenge\" which spread rapidly across social media through user sharing.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Promotion designed so that the audience itself spreads the message by sharing it."
    ]
   },
   {
@@ -770,6 +818,9 @@
    "example": "Sending an email to a misspelled address like \"test@gmailll.com\".",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "A permanent delivery failure because the address does not exist; it must be removed from the list."
    ]
   },
   {
@@ -782,6 +833,9 @@
    "example": "A temporary delivery failure because the user's mailbox has no space left.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "A temporary delivery failure, such as a full inbox or a server that is down."
    ]
   },
   {
@@ -794,6 +848,9 @@
    "example": "A high unsubscribe rate (over 1%) usually means your content isn't relevant to your audience.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "The share of recipients who leave your list after receiving a given email."
    ]
   },
   {
@@ -806,6 +863,9 @@
    "example": "Targeting \"Males, aged 18-35, living in Paris\" for a football-related product.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Population data such as age, gender, income or family status."
    ]
   },
   {
@@ -818,6 +878,9 @@
    "example": "Targeting people who \"Value sustainable fashion and enjoy hiking on weekends\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Describing buyers by their values, interests, opinions and lifestyle."
    ]
   },
   {
@@ -830,6 +893,9 @@
    "example": "A customer posting a video of themselves unboxing your product on TikTok.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Photos, videos and reviews made by customers rather than by the brand."
    ]
   },
   {
@@ -842,6 +908,9 @@
    "example": "High engagement on a LinkedIn post suggests the topic is highly relevant to your network.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "The interactions people have with a brand, such as likes, comments, shares and saves."
    ]
   },
   {
@@ -866,6 +935,9 @@
    "example": "Displaying \"Join 10,000+ subscribers\" on your newsletter signup form.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "People follow what others do when unsure, which is why reviews and counts of users persuade."
    ]
   },
   {
@@ -917,6 +989,9 @@
    "example": "Using \"Start growing my business\" instead of just \"Submit\".",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "A button text that stresses what the user gets, like Get my free guide, rather than the action."
    ]
   },
   {
@@ -929,6 +1004,9 @@
    "example": "Writing the persuasive text for a Facebook ad to convince people to buy.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "Writing persuasive text for ads, pages and emails to make people act."
    ]
   },
   {
@@ -941,6 +1019,9 @@
    "example": "Writing helpful blog posts about fitness to eventually sell coaching services.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "Attracting an audience by regularly publishing useful, relevant material rather than ads."
    ]
   },
   {
@@ -1013,6 +1094,9 @@
    "example": "Focusing your marketing on \"Students interested in digital marketing\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The specific group of people most likely to want what you sell."
    ]
   },
   {
@@ -1055,6 +1139,9 @@
    "example": "Irrelevant comments on a blog post or junk emails in your inbox.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "Unwanted bulk messages, usually commercial, sent without the consent of recipients."
    ]
   },
   {
@@ -1067,6 +1154,9 @@
    "example": "Setting up an email to be sent automatically 24 hours after someone leaves their cart.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "Software that runs repetitive marketing tasks, like sending emails or posts, on its own."
    ]
   },
   {
@@ -1103,6 +1193,9 @@
    "example": "A mandatory page on your site explaining how you handle user emails (GDPR).",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The legal text explaining what personal data a company collects, why, and how it is used."
    ]
   },
   {
@@ -1115,6 +1208,9 @@
    "example": "Checking the legal basis before adding buyers to a promotional email list.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The EU law on personal data: every use needs a legal basis, a clear purpose and respect for user rights."
    ]
   },
   {
@@ -1127,6 +1223,9 @@
    "example": "Attracting leads by providing helpful YouTube tutorials about marketing tools.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Attracting buyers who come to you through useful content, SEO and social media."
    ]
   },
   {
@@ -1139,6 +1238,9 @@
    "example": "Cold calling, TV commercials, or mass email blasts to people who didn't ask for them.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The company reaches out first, with ads, cold calls or mailings, to push its message."
    ]
   },
   {
@@ -1151,6 +1253,9 @@
    "example": "Giving a lead +10 points for downloading a guide and +50 for requesting a demo.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "Giving prospects points for their profile and behaviour so sales contacts the hottest ones first."
    ]
   },
   {
@@ -1163,6 +1268,9 @@
    "example": "A LinkedIn creator who talks about AI and is trusted by their followers.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "A person whose authority or relationship with an audience can sway what they buy."
    ]
   },
   {
@@ -1187,6 +1295,9 @@
    "example": "\"Fresh hot pizza delivered in 30 minutes or it's free.\" (Domino's).",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The single advantage that sets an offer apart from every rival, in one short promise."
    ]
   },
   {
@@ -1199,6 +1310,9 @@
    "example": "An online course is highly scalable because you record it once and sell it to millions.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The ability to handle much more demand without losing performance or exploding costs."
    ]
   },
   {
@@ -1211,6 +1325,9 @@
    "example": "\"Marketing Manager Marc, 35, lives in London, struggles with tracking ROI.\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A semi-fictional profile of an ideal customer, built from research and real data."
    ]
   },
   {
@@ -1223,6 +1340,9 @@
    "example": "Creating a weekly 20-minute audio show about US Rap for fans.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "An audio show released in regular episodes through an RSS feed and listened to on demand."
    ]
   },
   {
@@ -1247,6 +1367,9 @@
    "example": "A \"Day in the life of a digital marketing intern\" video on YouTube.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "A video diary in which a creator regularly films and posts episodes, usually on YouTube."
    ]
   },
   {
@@ -1259,6 +1382,9 @@
    "example": "Offering a \"Guide to Investing in S&P 500\" as a free PDF download.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "A downloadable PDF guide that covers one topic in depth, often given in exchange for an email."
    ]
   },
   {
@@ -1271,6 +1397,9 @@
    "example": "Hosting a live 1-hour training session on how to use AI for marketing.",
    "tags": [
     "#Content"
+   ],
+   "alts": [
+    "An online live session with registration and real-time questions, often used to collect leads."
    ]
   },
   {
@@ -1284,7 +1413,10 @@
    "tags": [
     "#Strategy_Growth"
    ],
-   "cloze": "Lifetime Value: The total revenue a business can expect from a single customer over the whole business relationship. Formula: {{c1::Average Purchase Value * Purchases per Year * Customer Lifespan in Years}}."
+   "cloze": "Lifetime Value: The total revenue a business can expect from a single customer over the whole business relationship. Formula: {{c1::Average Purchase Value * Purchases per Year * Customer Lifespan in Years}}.",
+   "alts": [
+    "The total value a customer brings over the whole relationship with a company."
+   ]
   },
   {
    "id": "marketing-cac",
@@ -1297,7 +1429,10 @@
    "tags": [
     "#Strategy_Analytics"
    ],
-   "cloze": "Customer Acquisition Cost: The average cost of winning one new customer. Formula: {{c1::(Marketing Spend + Sales Spend) / Number of New Customers}}."
+   "cloze": "Customer Acquisition Cost: The average cost of winning one new customer. Formula: {{c1::(Marketing Spend + Sales Spend) / Number of New Customers}}.",
+   "alts": [
+    "Marketing and sales spend divided by the number of new customers won."
+   ]
   },
   {
    "id": "marketing-roas",
@@ -1340,6 +1475,9 @@
    "example": "A user signing up for a newsletter or adding a product to a \"Wishlist\" without buying yet.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "A small step toward the main goal, such as adding to cart or signing up to a newsletter."
    ]
   },
   {
@@ -1352,6 +1490,9 @@
    "example": "A user completing the checkout process for a $200 order on an e-commerce site.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "The main goal of a site, such as a completed purchase or a signed contract."
    ]
   },
   {
@@ -1364,6 +1505,9 @@
    "example": "Grouping customers by \"High Spenders,\" \"Discount Seekers,\" and \"Inactive Users\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Splitting existing customers into groups that share relevant traits or behaviours."
    ]
   },
   {
@@ -1377,7 +1521,10 @@
    "tags": [
     "#Growth"
    ],
-   "cloze": "A growth marketing framework representing the five stages of a customer's journey: {{c1::Acquisition, Activation, Retention, Referral, Revenue}}."
+   "cloze": "A growth marketing framework representing the five stages of a customer's journey: {{c1::Acquisition, Activation, Retention, Referral, Revenue}}.",
+   "alts": [
+    "The pirate metrics: five stages of a user journey, from first visit to paying."
+   ]
   },
   {
    "id": "marketing-activation",
@@ -1389,6 +1536,9 @@
    "example": "A new Slack user sending their first message to a teammate.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "The moment a new user first experiences the real value of a product."
    ]
   },
   {
@@ -1401,6 +1551,9 @@
    "example": "A subscription box service focusing on keeping customers subscribed for at least 12 months.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "Keeping customers coming back and buying again instead of leaving for a rival."
    ]
   },
   {
@@ -1413,6 +1566,9 @@
    "example": "Dropbox giving extra storage space to users who invite their friends to sign up.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "A customer recommending your product to people they know, often for a reward."
    ]
   },
   {
@@ -1440,6 +1596,9 @@
    "example": "A telecom company noticing a user has stopped using data and offering them a discount before they leave.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "Using data to spot which customers are likely to leave soon."
    ]
   },
   {
@@ -1464,6 +1623,9 @@
    "example": "Sending helpful educational content to a lead who downloaded a whitepaper to keep your brand top-of-mind.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Staying in touch with prospects who are not ready yet, with useful content, until they are."
    ]
   },
   {
@@ -1476,6 +1638,9 @@
    "example": "A webinar funnel that users can enter and complete at any time of the year.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "An automated sales path that runs all year without manual work."
    ]
   },
   {
@@ -1512,6 +1677,9 @@
    "example": "\"The easiest way to build a professional website in under 10 minutes.\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A statement of all the benefits a customer gets and why they should choose you over others."
    ]
   },
   {
@@ -1524,6 +1692,9 @@
    "example": "An email showing winter coats to users in London and t-shirts to users in Miami.",
    "tags": [
     "#Email_Web"
+   ],
+   "alts": [
+    "Parts of a page or email that change based on who is viewing them."
    ]
   },
   {
@@ -1536,6 +1707,9 @@
    "example": "An app greeting you with \"Hello Théo\" and suggesting songs based on your past listens.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Tailoring messages, offers or products to each individual."
    ]
   },
   {
@@ -1800,7 +1974,10 @@
    "tags": [
     "#Growth"
    ],
-   "cloze": "The number of new users an existing user generates. Formula: {{c1::Number of Invites * Conversion Rate}}."
+   "cloze": "The number of new users an existing user generates. Formula: {{c1::Number of Invites * Conversion Rate}}.",
+   "alts": [
+    "How many new users each user brings: invites sent multiplied by the share that sign up."
+   ]
   },
   {
    "id": "marketing-product-led-growth-plg",
@@ -1812,6 +1989,9 @@
    "example": "Zoom growing because people received invites to join meetings and then created their own accounts.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A model where the product itself drives acquisition, upgrades and retention."
    ]
   },
   {
@@ -1824,6 +2004,9 @@
    "example": "Spotify offering free music with ads, but charging for Spotify Premium.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A basic version is free and customers pay for extra features."
    ]
   },
   {
@@ -1836,6 +2019,9 @@
    "example": "Asking a customer \"Would you like to upgrade to the Pro plan for only $5 more?\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Encouraging a buyer to choose a pricier version or an upgrade of what they want."
    ]
   },
   {
@@ -1848,6 +2034,9 @@
    "example": "Suggesting a \"Badminton Racket Bag\" to someone who just bought a racket.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Suggesting a related product to add to what the customer is already buying."
    ]
   },
   {
@@ -1861,7 +2050,10 @@
    "tags": [
     "#Strategy_Analytics"
    ],
-   "cloze": "Net Promoter Score: A customer loyalty metric based on a single question, how likely you are to recommend the company, rated from 0 to 10. Formula: {{c1::% Promoters - % Detractors}}."
+   "cloze": "Net Promoter Score: A customer loyalty metric based on a single question, how likely you are to recommend the company, rated from 0 to 10. Formula: {{c1::% Promoters - % Detractors}}.",
+   "alts": [
+    "A loyalty score from one question about recommending you: share of 9 and 10 minus share of 0 to 6."
+   ]
   },
   {
    "id": "marketing-influencer-tiers",
@@ -2595,7 +2787,10 @@
    "tags": [
     "#Growth_Finance"
    ],
-   "cloze": "Ratio comparing what a customer brings in over their lifetime with what it cost to acquire them. Formula: {{c1::LTV / CAC}}. A ratio of about 3:1 is considered healthy."
+   "cloze": "Ratio comparing what a customer brings in over their lifetime with what it cost to acquire them. Formula: {{c1::LTV / CAC}}. A ratio of about 3:1 is considered healthy.",
+   "alts": [
+    "Lifetime revenue of a customer divided by what it cost to win them; about 3 is seen as healthy."
+   ]
   },
   {
    "id": "marketing-payback-period",
@@ -2607,6 +2802,9 @@
    "example": "If CAC is $100 and a customer pays $10/month, the payback period is 10 months.",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "How long a customer takes to bring in enough to cover what it cost to acquire them."
    ]
   },
   {
@@ -2631,6 +2829,9 @@
    "example": "A negative net churn means you are growing even without acquiring new customers.",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "Revenue lost from existing customers minus revenue gained from them through upgrades."
    ]
   },
   {
@@ -2643,6 +2844,9 @@
    "example": "A customer upgrading from a \"Starter\" to a \"Pro\" plan.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "Extra revenue from existing customers who upgrade or buy more."
    ]
   },
   {
@@ -2680,6 +2884,9 @@
    "example": "If 100 people download your app and 20 finish the onboarding, your activation rate is 20%.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "The share of new users who reach the first moment of real value in the product."
    ]
   },
   {
@@ -2716,6 +2923,9 @@
    "example": "Tracking if you are generating leads faster this month than last month to predict future revenue.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "The month over month growth in qualified leads, an early sign of future revenue."
    ]
   },
   {
@@ -3164,6 +3374,9 @@
    "example": "Identifying \"Future VIPs\" based on their first two purchases.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "A machine learning forecast of how much each customer will spend in the future."
    ]
   },
   {
@@ -3838,6 +4051,9 @@
    "example": "In an A/B test, ensuring the \"Winning\" version really is better and wasn't just lucky.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "A test result too unlikely to be due to chance, because its p-value is below the chosen threshold."
    ]
   },
   {
@@ -3850,6 +4066,9 @@
    "example": "Your A/B testing tool shows 'B wins, 95% confidence': there would be less than a 5% chance of seeing such a gap if A and B were actually equivalent.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "The certainty threshold set before a test, usually 95 percent, equal to 1 minus the accepted risk of error."
    ]
   },
   {
@@ -3862,6 +4081,9 @@
    "example": "In A/B testing, a p-value below 0.05 usually means your test is statistically significant.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "The chance of seeing a result at least this extreme if there were really no difference."
    ]
   },
   {
@@ -3874,6 +4096,9 @@
    "example": "Realizing your A/B test is invalid because only 10 people saw it.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "How many people or observations a test or study includes."
    ]
   },
   {
@@ -3886,6 +4111,9 @@
    "example": "Testing 3 headlines AND 2 button colors at the same time (requires a lot of traffic).",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "A test that changes several elements at once and compares every combination; it needs a lot of traffic."
    ]
   },
   {
@@ -3898,6 +4126,9 @@
    "example": "A UX expert reviewing a landing page against Nielsen's heuristics and flagging 5 obvious \"friction points\", such as an error message that doesn't say what to fix.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "Experts review an interface against known usability principles, without testing it on real users."
    ]
   },
   {
@@ -3910,6 +4141,9 @@
    "example": "A 15-field checkout form is a major source of friction.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "Anything on a page that confuses, slows or blocks a visitor on the way to converting."
    ]
   },
   {
@@ -4507,6 +4741,9 @@
    "example": "Creating a market where there is no competition (e.g., Cirque du Soleil).",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Creating a new uncontested market by being different and low cost at the same time."
    ]
   },
   {
@@ -4519,6 +4756,9 @@
    "example": "Trying to launch a new generic Cola brand against Coca-Cola and Pepsi.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Fighting rivals in a crowded existing market, often through price wars."
    ]
   },
   {
@@ -4531,6 +4771,9 @@
    "example": "Amazon being the first major online bookstore.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The edge a company gains by being the first serious player in a market."
    ]
   },
   {
@@ -4543,6 +4786,9 @@
    "example": "Facebook, LinkedIn, or eBay are only useful because other people are on them.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A product becomes more useful to each user as more people use it."
    ]
   },
   {
@@ -4555,6 +4801,9 @@
    "example": "A big retailer paying less per unit to its suppliers and for shipping than a small shop can.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The cost of each unit falls as a company produces more."
    ]
   },
   {
@@ -4567,6 +4816,9 @@
    "example": "The total amount spent on \"Badminton gear\" worldwide annually.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The total revenue available if every possible buyer in the market bought your product."
    ]
   },
   {
@@ -4579,6 +4831,9 @@
    "example": "The total amount spent on \"Badminton gear\" in France specifically.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The part of the total market your offer can actually serve, given geography, channels and rules."
    ]
   },
   {
@@ -4591,6 +4846,9 @@
    "example": "The realistic percentage of French badminton players you can reach with your current budget.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The part of the serviceable market you can realistically win in the short term."
    ]
   },
   {
@@ -4616,6 +4874,9 @@
    "example": "A startup spending $50k/month more than it earns while trying to grow.",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "How fast a company spends its cash when it loses money each month."
    ]
   },
   {
@@ -4628,6 +4889,9 @@
    "example": "\"We have $500k in the bank and spend $50k/month, so we have 10 months of runway.\"",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "How many months a company can survive before its cash runs out at the current spending pace."
    ]
   },
   {
@@ -4640,6 +4904,9 @@
    "example": "A company shifting from a \"Badminton App\" to a \"General Sports Tracking App\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A deep change of strategy or product when the current one does not meet market needs."
    ]
   },
   {
@@ -4652,6 +4919,9 @@
    "example": "Airbnb and Uber were unicorns before their stock market listings.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A private startup valued at one billion dollars or more."
    ]
   },
   {
@@ -4664,6 +4934,9 @@
    "example": "Launching a simple 1-page website to see if people want to buy your coaching.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The simplest version of a product that early users can use and give feedback on."
    ]
   },
   {
@@ -4676,6 +4949,9 @@
    "example": "The moment when you stop \"pushing\" your product and customers start \"pulling\" it from you.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The point where a product clearly meets a strong demand in its market."
    ]
   },
   {
@@ -4786,6 +5062,9 @@
    "example": "If 1% of Spotify Free users upgrade to Premium, the freemium conversion rate is 1%.",
    "tags": [
     "#Growth"
+   ],
+   "alts": [
+    "The share of free users who end up paying for a premium plan."
    ]
   },
   {
@@ -5065,6 +5344,9 @@
    "example": "Placing your most important CTA \"Above the Fold\" to ensure everyone sees it.",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "The part of a page visible as soon as it loads, before any scrolling."
    ]
   },
   {
@@ -5077,6 +5359,9 @@
    "example": "Placing detailed reviews and technical specs \"Below the Fold\".",
    "tags": [
     "#CRO"
+   ],
+   "alts": [
+    "The part of a page you only see after scrolling down."
    ]
   },
   {
@@ -5834,7 +6119,10 @@
    "tags": [
     "#Growth_Finance"
    ],
-   "cloze": "The percentage of recurring revenue retained from existing customers over a given period. Formula: {{c1::(Starting MRR + Expansion - Contraction - Churn) / Starting MRR}}."
+   "cloze": "The percentage of recurring revenue retained from existing customers over a given period. Formula: {{c1::(Starting MRR + Expansion - Contraction - Churn) / Starting MRR}}.",
+   "alts": [
+    "Recurring revenue kept from existing customers, counting upgrades as well as losses."
+   ]
   },
   {
    "id": "marketing-gross-revenue-retention-grr",
@@ -5847,7 +6135,10 @@
    "tags": [
     "#Growth_Finance"
    ],
-   "cloze": "The percentage of recurring revenue retained from existing customers, excluding expansion. Formula: {{c1::(Starting MRR - Churn - Contraction) / Starting MRR}}."
+   "cloze": "The percentage of recurring revenue retained from existing customers, excluding expansion. Formula: {{c1::(Starting MRR - Churn - Contraction) / Starting MRR}}.",
+   "alts": [
+    "Recurring revenue kept from existing customers, counting losses only and no upgrades."
+   ]
   },
   {
    "id": "marketing-mrr",
@@ -5859,6 +6150,9 @@
    "example": "A SaaS company with 1,000 users paying $10/month has an MRR of $10k.",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "The predictable revenue from all active subscriptions over one month."
    ]
   },
   {
@@ -5871,6 +6165,9 @@
    "example": "A company with $100k MRR has an ARR of $1.2M.",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "Recurring subscription revenue expressed over a full year, often monthly figure times twelve."
    ]
   },
   {
@@ -5884,7 +6181,10 @@
    "tags": [
     "#Growth_Finance"
    ],
-   "cloze": "Quick estimate of the revenue a customer brings in over their whole relationship with you. Formula: {{c1::ARPU / Churn Rate}}."
+   "cloze": "Quick estimate of the revenue a customer brings in over their whole relationship with you. Formula: {{c1::ARPU / Churn Rate}}.",
+   "alts": [
+    "A quick estimate of customer value: average revenue per user divided by churn rate."
+   ]
   },
   {
    "id": "marketing-payback-period-formula",
@@ -5897,7 +6197,10 @@
    "tags": [
     "#Growth_Finance"
    ],
-   "cloze": "Time it takes for the profit from a new customer to cover what it cost to acquire them. Formula: {{c1::CAC / (ARPU * Gross Margin)}}."
+   "cloze": "Time it takes for the profit from a new customer to cover what it cost to acquire them. Formula: {{c1::CAC / (ARPU * Gross Margin)}}.",
+   "alts": [
+    "Acquisition cost divided by monthly revenue per user times gross margin."
+   ]
   },
   {
    "id": "marketing-contribution-margin",
