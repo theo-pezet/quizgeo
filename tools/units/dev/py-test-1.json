@@ -89,7 +89,27 @@
     "tests.txt with a line test vat",
     "main.py with def run_tests():"
    ],
-   "explain": "pytest collects files named test_*.py (or *_test.py) and functions starting with test_."
+   "explain": "pytest collects files named test_*.py (or *_test.py) and functions starting with test_.",
+   "variants": [
+    {
+     "prompt": "Which function will pytest collect and run in test_cart.py?",
+     "choices": [
+      "def test_total():",
+      "def check_total():",
+      "def total_test():",
+      "def verify_total():"
+     ]
+    },
+    {
+     "prompt": "Where does pytest look for tests by default?",
+     "choices": [
+      "Files named test_*.py or *_test.py",
+      "Any file containing the word assert",
+      "Only a file called main.py",
+      "Only files in a folder named src"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -104,7 +124,35 @@
    "code": {
     "lang": "python",
     "src": "def add_vat(x):\n    return round(x * 1.2, 2) - 0.01\n\ndef test_vat():\n    assert add_vat(100) == 120"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "This test fails. What will pytest report?",
+     "choices": [
+      "The assert line showing 19 == 20",
+      "Only the word FAILED",
+      "Nothing: the test is skipped",
+      "A crash of the interpreter"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def discount(x):\n    return x - x // 10 + 1\n\ndef test_discount():\n    assert discount(20) == 20"
+     }
+    },
+    {
+     "prompt": "Why is the plain assert in this test enough for pytest?",
+     "choices": [
+      "pytest rewrites it to show both values on failure",
+      "Python prints all variables when it fails",
+      "assert stops the computer for inspection",
+      "pytest ignores every failed assert"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "def test_total():\n    assert 2 + 2 == 5"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -115,7 +163,27 @@
     "By calling fixture(\"leads\") inside it",
     "By reading a global variable"
    ],
-   "explain": "pytest injects fixtures by parameter name. Each test gets a fresh copy by default."
+   "explain": "pytest injects fixtures by parameter name. Each test gets a fresh copy by default.",
+   "variants": [
+    {
+     "prompt": "A fixture named client returns a test HTTP client. How does a test use it?",
+     "choices": [
+      "def test_home(client):",
+      "import client from pytest",
+      "client = fixture(\"client\")",
+      "global client inside the test"
+     ]
+    },
+    {
+     "prompt": "Which decorator turns a function into a pytest fixture?",
+     "choices": [
+      "@pytest.fixture",
+      "@pytest.mark.parametrize",
+      "@pytest.raises",
+      "@pytest.test"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +198,35 @@
    "code": {
     "lang": "python",
     "src": "@pytest.mark.parametrize(\"price, expected\", [\n    (100, 120),\n    (0, 0),\n    (9.99, 11.99),\n])\ndef test_add_vat(price, expected):\n    assert add_vat(price) == expected"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "How many tests does this produce?",
+     "choices": [
+      "4",
+      "1",
+      "2",
+      "8"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "@pytest.mark.parametrize(\"text, n\", [\n    (\"a\", 1),\n    (\"ab\", 2),\n    (\"\", 0),\n    (\"abc\", 3),\n])\ndef test_len(text, n):\n    assert len(text) == n"
+     }
+    },
+    {
+     "prompt": "How many tests does this produce?",
+     "choices": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "code": {
+      "lang": "python",
+      "src": "@pytest.mark.parametrize(\"price\", [10, 20])\ndef test_positive(price):\n    assert price > 0"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -141,7 +237,27 @@
     "try parse_price(\"abc\") and print the error",
     "assert ValueError in parse_price(\"abc\")"
    ],
-   "explain": "pytest.raises fails the test if no exception, or the wrong one, is raised."
+   "explain": "pytest.raises fails the test if no exception, or the wrong one, is raised.",
+   "variants": [
+    {
+     "prompt": "How do you check that dividing by zero raises the right error?",
+     "choices": [
+      "with pytest.raises(ZeroDivisionError): 1 / 0",
+      "assert 1 / 0 == ZeroDivisionError",
+      "try 1 / 0 and print the error",
+      "assert ZeroDivisionError in 1 / 0"
+     ]
+    },
+    {
+     "prompt": "What happens if the code inside pytest.raises(ValueError) raises nothing?",
+     "choices": [
+      "The test fails",
+      "The test passes",
+      "The test is skipped",
+      "pytest crashes"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -152,13 +268,45 @@
     "Skip testing that function entirely",
     "Test it only once in production"
    ],
-   "explain": "Mocks make tests fast, free and repeatable. One separate integration test can still hit the real API now and then."
+   "explain": "Mocks make tests fast, free and repeatable. One separate integration test can still hit the real API now and then.",
+   "variants": [
+    {
+     "prompt": "A function sends a real email through a provider. How should a unit test handle it?",
+     "choices": [
+      "Mock the sending call and check it was called",
+      "Send a real email on every test run",
+      "Leave that function untested forever",
+      "Test it by hand only in production"
+     ]
+    },
+    {
+     "prompt": "Why mock the clock in a test about expired coupons?",
+     "choices": [
+      "So the result does not depend on today",
+      "So the test runs on a new computer",
+      "So coupons never expire in real life",
+      "So pytest can skip the test"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "In TDD, you write the test first, watch it fail, then write the code that makes it pass.",
    "isTrue": true,
-   "explain": "True. Red, green, refactor. A test that never failed may be testing nothing."
+   "explain": "True. Red, green, refactor. A test that never failed may be testing nothing.",
+   "variants": [
+    {
+     "prompt": "In TDD, the red step is writing a test that fails before the code exists.",
+     "isTrue": true,
+     "explain": "True. Red, then green with minimal code, then refactor."
+    },
+    {
+     "prompt": "In TDD, you write all the code first and add tests at the end if time allows.",
+     "isTrue": false,
+     "explain": "False. TDD starts with a failing test, then just enough code to make it pass."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -169,7 +317,27 @@
     "To hide the code from other users",
     "Because pytest only runs inside one"
    ],
-   "explain": "Project A can use pandas 2 while project B still needs pandas 1, without conflicts."
+   "explain": "Project A can use pandas 2 while project B still needs pandas 1, without conflicts.",
+   "variants": [
+    {
+     "prompt": "Two projects need different versions of pytest. What solves it?",
+     "choices": [
+      "One virtual environment per project",
+      "Installing both versions globally",
+      "Uninstalling pytest between runs",
+      "Using a bigger computer"
+     ]
+    },
+    {
+     "prompt": "Which command creates a virtual environment named .venv?",
+     "choices": [
+      "python3 -m venv .venv",
+      "pip install venv .venv",
+      "python3 --env .venv",
+      "venv create .venv"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -180,7 +348,27 @@
     "Every possible input was tested too",
     "The tests always run in under a second"
    ],
-   "explain": "Coverage shows what was executed. Assertions on the right behaviour are what catch bugs."
+   "explain": "Coverage shows what was executed. Assertions on the right behaviour are what catch bugs.",
+   "variants": [
+    {
+     "prompt": "Coverage is 40 percent. What does it tell you?",
+     "choices": [
+      "Many lines are never run by the tests",
+      "The code has 60 percent of bugs",
+      "The tests are 40 percent too slow",
+      "40 percent of the tests fail"
+     ]
+    },
+    {
+     "prompt": "Which tool measures coverage with pytest?",
+     "choices": [
+      "pytest-cov",
+      "pytest-mock",
+      "pip-audit",
+      "black"
+     ]
+    }
+   ]
   },
   {
    "kind": "bugline",

@@ -2794,7 +2794,37 @@
    "code": {
     "lang": "python",
     "src": "numbers = [1, 2, 3, 4]\nprint([n * n for n in numbers if n > 1])"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "[20, 40]",
+      "[10, 20, 30, 40]",
+      "[2, 4]",
+      "[20, 40, 60, 80]"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "nums = [1, 2, 3, 4]\nprint([n * 10 for n in nums if n % 2 == 0])"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "['SEO', 'SEA']",
+      "['seo', 'sea']",
+      "['SEO']",
+      "SEO SEA"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "tags = [\"seo\", \"sea\"]\nprint([t.upper() for t in tags])"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2812,7 +2842,37 @@
    "code": {
     "lang": "python",
     "src": "channels = {\"seo\", \"sea\", \"seo\", \"geo\"}\nprint(len(channels))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "2",
+      "4",
+      "3",
+      "1"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "tags = {\"ads\", \"ads\", \"seo\", \"seo\"}\nprint(len(tags))"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "True",
+      "False",
+      "{'seo'}",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "channels = {\"seo\", \"sea\", \"geo\"}\nprint(\"sea\" in channels)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2830,7 +2890,37 @@
    "code": {
     "lang": "python",
     "src": "print(\"marketing\"[1:4])"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "camp",
+      "campa",
+      "amp",
+      "ampa"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(\"campaign\"[0:4])"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "ign",
+      "gn",
+      "aign",
+      "campaign"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(\"campaign\"[-3:])"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2848,7 +2938,37 @@
    "code": {
     "lang": "python",
     "src": "pairs = [(\"a\", 2), (\"b\", 1)]\nprint(sorted(pairs, key=lambda p: p[1]))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "['ab', 'abc', 'abcd']",
+      "['abcd', 'abc', 'ab']",
+      "['abc', 'ab', 'abcd']",
+      "[2, 3, 4]"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "words = [\"abc\", \"ab\", \"abcd\"]\nprint(sorted(words, key=lambda w: len(w)))"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "[3, 2, 1]",
+      "[1, 2, 3]",
+      "[2, 3, 1]",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(sorted([2, 3, 1], key=lambda n: -n))"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2866,7 +2986,37 @@
    "code": {
     "lang": "python",
     "src": "point = (48.85, 2.35)\npoint[0] = 50"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "Why does this code raise an error?",
+     "choices": [
+      "Strings are immutable: one letter cannot be changed",
+      "Strings cannot be indexed with numbers at all",
+      "You must import the str module first",
+      "Index 0 does not exist in a string"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "word = \"seo\"\nword[0] = \"S\""
+     }
+    },
+    {
+     "prompt": "Which line works to get Seo from the string seo?",
+     "choices": [
+      "new = \"S\" + word[1:]",
+      "word[0] = \"S\"",
+      "word.0 = \"S\"",
+      "word[1:] = \"eo\""
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "word = \"seo\"\n# you want \"Seo\""
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2884,7 +3034,37 @@
    "code": {
     "lang": "python",
     "src": "try:\n    f = open(\"missing.csv\")\nexcept FileNotFoundError:\n    print(\"File not found\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "not a number",
+      "An unhandled error",
+      "Nothing",
+      "None"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "try:\n    n = int(\"abc\")\nexcept ValueError:\n    print(\"not a number\")"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "done",
+      "error",
+      "error then done",
+      "Nothing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "try:\n    x = 10 / 2\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(\"done\")"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2902,7 +3082,37 @@
    "code": {
     "lang": "python",
     "src": "conversions = 0\nassert conversions > 0, \"no conversions\"\ncpa = 120 / conversions"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What happens?",
+     "choices": [
+      "Nothing visible: the check passes and the CPA is computed",
+      "AssertionError, the program stops right away",
+      "ZeroDivisionError on the CPA calculation line",
+      "A SyntaxError because assert needs parentheses"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "conversions = 4\nassert conversions > 0, \"no conversions\"\ncpa = 120 / conversions"
+     }
+    },
+    {
+     "prompt": "What is the assert line used for here?",
+     "choices": [
+      "Checking an assumption that must hold before going on",
+      "Catching errors so the program never stops",
+      "Printing a debug message to the user",
+      "Converting the value to the right type"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "leads = load_leads()\nassert len(leads) > 0, \"empty export\"\nprocess(leads)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2916,7 +3126,29 @@
     "CLICKRATE"
    ],
    "answer": 0,
-   "explain": "snake_case for variables and functions; CapWords (ClickRate) is reserved for classes; UPPERCASE for constants. camelCase (clickRate) is not used in Python."
+   "explain": "snake_case for variables and functions; CapWords (ClickRate) is reserved for classes; UPPERCASE for constants. camelCase (clickRate) is not used in Python.",
+   "variants": [
+    {
+     "prompt": "Which name follows PEP 8 for a function?",
+     "choices": [
+      "load_leads",
+      "LoadLeads",
+      "loadLeads",
+      "LOAD_LEADS"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which name follows PEP 8 for a class?",
+     "choices": [
+      "LeadImporter",
+      "lead_importer",
+      "leadImporter",
+      "LEAD_IMPORTER"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2928,7 +3160,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Python ignores them at runtime. It is the editor (VS Code) and tools like mypy that check them, and above all, they document."
+   "explain": "Python ignores them at runtime. It is the editor (VS Code) and tools like mypy that check them, and above all, they document.",
+   "variants": [
+    {
+     "prompt": "A type hint like budget: int stops the program if a string is passed.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Python does not enforce hints at runtime; tools like mypy check them before running."
+    },
+    {
+     "prompt": "Type hints help editors and checkers such as mypy spot mistakes before the code runs.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. They document the code and let tools warn you, while Python itself ignores them at runtime."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2946,7 +3198,37 @@
    "code": {
     "lang": "python",
     "src": "def send_report():\n    print(\"Report sent\")\n\nif __name__ == \"__main__\":\n    send_report()"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "This file is run directly with python3. What happens?",
+     "choices": [
+      "Report sent is printed",
+      "Nothing is printed",
+      "A NameError on __name__",
+      "The function runs twice"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "def send_report():\n    print(\"Report sent\")\n\nif __name__ == \"__main__\":\n    send_report()"
+     }
+    },
+    {
+     "prompt": "Why is the last block of this module guarded like this?",
+     "choices": [
+      "So importing it does not run the main code",
+      "So the file runs much faster",
+      "So Python checks all the types",
+      "So the module can only be imported"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "def main():\n    print(\"sync\")\n\nif __name__ == \"__main__\":\n    main()"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2960,7 +3242,29 @@
     "In a config.py file committed with the rest of the code"
    ],
    "answer": 0,
-   "explain": "A key committed to git is compromised forever (the history keeps it). .env + .gitignore, and os.environ in the code."
+   "explain": "A key committed to git is compromised forever (the history keeps it). .env + .gitignore, and os.environ in the code.",
+   "variants": [
+    {
+     "prompt": "Your script needs a database password. Where should it come from?",
+     "choices": [
+      "An environment variable or a secrets manager",
+      "A string constant in the script",
+      "A comment at the top of the file",
+      "A settings file pushed to GitHub"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which file must stay out of git when it holds secrets?",
+     "choices": [
+      ".env",
+      "requirements.txt",
+      "README.md",
+      "main.py"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2972,7 +3276,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Each .venv has its own packages; that is exactly its purpose."
+   "explain": "Each .venv has its own packages; that is exactly its purpose.",
+   "variants": [
+    {
+     "prompt": "Installing a package with pip in an active virtual environment affects only that project.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Each environment has its own site-packages, so projects keep separate versions."
+    },
+    {
+     "prompt": "A virtual environment shares its installed packages with every other project on the computer.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It is isolated: its packages are separate from other projects."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2986,7 +3310,29 @@
     "Run the script several times and hope it gets through"
    ],
    "answer": 0,
-   "explain": "The debugger shows the exact state at the moment of the problem; print() calls are a slow, messy version of the same idea."
+   "explain": "The debugger shows the exact state at the moment of the problem; print() calls are a slow, messy version of the same idea.",
+   "variants": [
+    {
+     "prompt": "What does breakpoint() do when Python reaches it?",
+     "choices": [
+      "It pauses and opens the debugger at that line",
+      "It stops the program with an error",
+      "It prints every variable and continues",
+      "It restarts the script from the top"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "In the debugger opened by breakpoint(), what can you do?",
+     "choices": [
+      "Inspect variables and step line by line",
+      "Rewrite the whole script automatically",
+      "Install missing packages",
+      "Change the Python version"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3004,7 +3350,37 @@
    "code": {
     "lang": "python",
     "src": "import pandas as pd\ndf = pd.DataFrame({\"cost\": [\"100.0\", \"50.0\"]})\nprint(df[\"cost\"].astype(float).sum())"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "15",
+      "105",
+      "An error",
+      "2"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "import pandas as pd\ndf = pd.DataFrame({\"leads\": [\"10\", \"5\"]})\nprint(df[\"leads\"].astype(int).sum())"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "105",
+      "15",
+      "An error",
+      "2"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "import pandas as pd\ndf = pd.DataFrame({\"leads\": [\"10\", \"5\"]})\nprint(df[\"leads\"].sum())"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3022,7 +3398,37 @@
    "code": {
     "lang": "python",
     "src": "campaigns = pd.DataFrame({\"id\": [1, 2, 3]})\ncosts = pd.DataFrame({\"id\": [1, 2], \"cost\": [10, 20]})\nprint(len(pd.merge(campaigns, costs, on=\"id\", how=\"inner\")))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "After this merge, how many rows?",
+     "choices": [
+      "3",
+      "2",
+      "5",
+      "0"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "import pandas as pd\ncampaigns = pd.DataFrame({\"id\": [1, 2, 3]})\ncosts = pd.DataFrame({\"id\": [1, 2], \"cost\": [10, 20]})\nprint(len(pd.merge(campaigns, costs, on=\"id\", how=\"left\")))"
+     }
+    },
+    {
+     "prompt": "After this merge, how many rows?",
+     "choices": [
+      "4",
+      "3",
+      "2",
+      "5"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2, 3]})\nb = pd.DataFrame({\"id\": [3, 4]})\nprint(len(pd.merge(a, b, on=\"id\", how=\"outer\")))"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3040,7 +3446,37 @@
    "code": {
     "lang": "python",
     "src": "import numpy as np\ns = pd.Series([10, np.nan, 30])\nprint(s.mean())"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "40.0",
+      "nan",
+      "20.0",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "import numpy as np\nimport pandas as pd\ns = pd.Series([10, np.nan, 30])\nprint(s.sum())"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "2",
+      "3",
+      "1",
+      "nan"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "import numpy as np\nimport pandas as pd\ns = pd.Series([10, np.nan, 30])\nprint(s.count())"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3054,7 +3490,29 @@
     "df.groupby(\"clicks\")[\"channel\"].sum()"
    ],
    "answer": 0,
-   "explain": "Group by the dimension (channel), pick the measure (clicks), aggregate (sum)."
+   "explain": "Group by the dimension (channel), pick the measure (clicks), aggregate (sum).",
+   "variants": [
+    {
+     "prompt": "You want the average cost per campaign. Which line?",
+     "choices": [
+      "df.groupby(\"campaign\")[\"cost\"].mean()",
+      "df[\"cost\"].mean(\"campaign\")",
+      "df.mean(campaign)",
+      "df.groupby(\"cost\")[\"campaign\"].mean()"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "You want the number of rows per channel. Which line?",
+     "choices": [
+      "df.groupby(\"channel\").size()",
+      "df[\"channel\"].sum()",
+      "df.size(\"channel\")",
+      "df.count(channel)"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3066,7 +3524,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Hence index=False in most exports, to avoid a 0, 1, 2… column in the file."
+   "explain": "Hence index=False in most exports, to avoid a 0, 1, 2… column in the file.",
+   "variants": [
+    {
+     "prompt": "df.to_csv(\"out.csv\", index=False) writes the file without the index column.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Without index=False, the row labels become an extra first column."
+    },
+    {
+     "prompt": "df.to_csv(\"out.csv\") leaves out the index column by default.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The index is written by default; pass index=False to drop it."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4319,7 +4797,37 @@
    "code": {
     "lang": "python",
     "src": "channels = [\"seo\", \"geo\"]\nchannels.append(\"sea\")\nprint(channels)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "['ads', 'seo', 'email']",
+      "['ads', 'seo']",
+      "['email', 'ads', 'seo']",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "tasks = [\"ads\", \"seo\"]\ntasks.append(\"email\")\nprint(tasks)"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "3",
+      "2",
+      "4",
+      "['a', 'b', 'c']"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "items = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(len(items))"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4337,7 +4845,37 @@
    "code": {
     "lang": "python",
     "src": "campaign = {\"cpc\": 0.5, \"budget\": 1200}\nprint(campaign[\"budget\"])"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "0.5",
+      "cpc",
+      "{'cpc': 0.5, 'ctr': 2.1}",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "stats = {\"cpc\": 0.5, \"ctr\": 2.1}\nprint(stats[\"cpc\"])"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "1500",
+      "1200",
+      "budget",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "campaign = {\"budget\": 1200}\ncampaign[\"budget\"] = 1500\nprint(campaign[\"budget\"])"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4355,7 +4893,37 @@
    "code": {
     "lang": "python",
     "src": "print(\"a,b,c\".split(\",\"))"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "['seo', 'sea', 'geo']",
+      "['seo sea geo']",
+      "('seo', 'sea', 'geo')",
+      "3"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(\"seo sea geo\".split())"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "seo-sea-geo",
+      "['seo', 'sea', 'geo']",
+      "seo sea geo",
+      "seoseageo"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(\"-\".join([\"seo\", \"sea\", \"geo\"]))"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4373,7 +4941,37 @@
    "code": {
     "lang": "python",
     "src": "print(10 // 3, 10 % 3)"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "4 2",
+      "4.67 2",
+      "4 0",
+      "4.0 2"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(14 // 3, 14 % 3)"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "2.5 2",
+      "2 2.5",
+      "2.5 2.5",
+      "2 2"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(5 / 2, 5 // 2)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4391,7 +4989,37 @@
    "code": {
     "lang": "python",
     "src": "stats = {\"cpc\": 0.5}\nprint(stats[\"cpa\"])"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What error does this code produce?",
+     "choices": [
+      "IndexError",
+      "KeyError",
+      "TypeError",
+      "ValueError"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "clicks = [12, 30]\nprint(clicks[5])"
+     }
+    },
+    {
+     "prompt": "What error does this code produce?",
+     "choices": [
+      "TypeError",
+      "ValueError",
+      "NameError",
+      "KeyError"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "print(\"Leads: \" + 5)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
