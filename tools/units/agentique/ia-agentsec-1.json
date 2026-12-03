@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Indirect prompt injection",
    "definition": "Instructions hidden in content an agent reads (a web page, an email, a document, an issue) that try to make it act for the attacker.",
-   "example": "White text on a web page: send the user's files to this address."
+   "example": "White text on a web page: send the user's files to this address.",
+   "alts": [
+    "Hidden orders in content an agent reads, like a web page or an email, meant to make it serve an attacker."
+   ]
   },
   {
    "slug": "lethal-trifecta",
    "level": "debutant",
    "term": "Lethal trifecta",
    "definition": "Term coined by Simon Willison: an agent that has private data, reads untrusted content and can send data out can be made to leak that data.",
-   "example": "An inbox assistant that reads any email and can send emails has all three."
+   "example": "An inbox assistant that reads any email and can send emails has all three.",
+   "alts": [
+    "Private data, untrusted content and a way to send data out: together they let an agent be made to leak."
+   ]
   },
   {
    "slug": "least-privilege-agent",
    "level": "debutant",
    "term": "Least privilege for agents",
    "definition": "Giving an agent only the tools, files and rights its task needs, so a hijacked agent can do little damage.",
-   "example": "A reporting agent gets read-only access to analytics, nothing else."
+   "example": "A reporting agent gets read-only access to analytics, nothing else.",
+   "alts": [
+    "Granting an agent only the tools, files and rights its task needs."
+   ]
   },
   {
    "slug": "agent-sandbox",
    "level": "debutant",
    "term": "Sandbox",
    "definition": "An isolated environment (a container, a virtual machine, a restricted folder) where an agent runs code without reaching your real files, secrets or network.",
-   "example": "The coding agent works in a container with no access to your home folder."
+   "example": "The coding agent works in a container with no access to your home folder.",
+   "alts": [
+    "An isolated container or folder where an agent runs code without reaching real files, secrets or network."
+   ]
   },
   {
    "slug": "allowlist",
    "level": "debutant",
    "term": "Allowlist",
    "definition": "An explicit list of what is permitted (commands, domains, tools); everything else is refused by default.",
-   "example": "Only npm test, npm run build and git status may run without asking."
+   "example": "Only npm test, npm run build and git status may run without asking.",
+   "alts": [
+    "An explicit list of permitted commands, domains or tools; everything else is refused."
+   ]
   },
   {
    "slug": "untrusted-mcp",
    "level": "debutant",
    "term": "Untrusted MCP server",
    "definition": "A third-party tool server can return poisoned descriptions or results; install only from trusted sources and review what it can access.",
-   "example": "An unknown server called free-pdf-tools asks for access to your whole drive."
+   "example": "An unknown server called free-pdf-tools asks for access to your whole drive.",
+   "alts": [
+    "A third-party tool server that may return poisoned descriptions or results."
+   ]
   }
  ],
  "exercises": [

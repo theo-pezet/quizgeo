@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Artificial intelligence (AI)",
    "definition": "The broad field of making computers do tasks that normally need human intelligence: understanding language, recognizing images, deciding.",
-   "example": "A spam filter, a chess engine and a chat assistant are all AI, built in very different ways."
+   "example": "A spam filter, a chess engine and a chat assistant are all AI, built in very different ways.",
+   "alts": [
+    "The wide field of getting computers to do tasks that usually need human intelligence."
+   ]
   },
   {
    "slug": "machine-learning-plain",
    "level": "debutant",
    "term": "Machine learning",
    "definition": "A way to build AI where the program learns its rules from examples, instead of a human writing every rule by hand.",
-   "example": "Show a model 10,000 emails marked spam or not spam, and it learns to sort new ones."
+   "example": "Show a model 10,000 emails marked spam or not spam, and it learns to sort new ones.",
+   "alts": [
+    "Building programs that learn their rules from examples instead of having every rule written by hand."
+   ]
   },
   {
    "slug": "deep-learning",
    "level": "debutant",
    "term": "Deep learning",
    "definition": "Machine learning with neural networks made of many layers; it powers modern image, voice and language AI.",
-   "example": "Face unlock on a phone relies on a deep neural network."
+   "example": "Face unlock on a phone relies on a deep neural network.",
+   "alts": [
+    "Learning with neural networks of many layers, behind modern image, voice and language systems."
+   ]
   },
   {
    "slug": "llm-plain",
    "level": "debutant",
    "term": "Large language model (LLM)",
    "definition": "A deep learning model trained on huge amounts of text to predict the next piece of text; chat assistants are built on it.",
-   "example": "Claude, GPT and Gemini are families of LLMs."
+   "example": "Claude, GPT and Gemini are families of LLMs.",
+   "alts": [
+    "A deep model trained on huge amounts of text to predict what comes next; chat assistants run on it."
+   ]
   },
   {
    "slug": "generative-ai",
    "level": "debutant",
    "term": "Generative AI",
    "definition": "AI that produces new content (text, images, audio, code) instead of only sorting things or predicting a number.",
-   "example": "Drafting a product description or a logo sketch from one sentence."
+   "example": "Drafting a product description or a logo sketch from one sentence.",
+   "alts": [
+    "Systems that create new text, images, audio or code rather than only classifying or predicting."
+   ]
   },
   {
    "slug": "model-vs-app",
    "level": "debutant",
    "term": "Model vs app",
    "definition": "The model is the trained engine; the app is the product around it, with its interface, memory, files and tools.",
-   "example": "ChatGPT is an app; the GPT models are the engines behind it."
+   "example": "ChatGPT is an app; the GPT models are the engines behind it.",
+   "alts": [
+    "The trained engine versus the product built around it, with interface, memory, files and tools."
+   ]
   },
   {
    "slug": "prompt-plain",
    "level": "debutant",
    "term": "Prompt",
    "definition": "The instructions and data you send to a model; the quality of the answer depends heavily on how clear and complete it is.",
-   "example": "Summarize this email in 3 bullet points for my manager, in a neutral tone."
+   "example": "Summarize this email in 3 bullet points for my manager, in a neutral tone.",
+   "alts": [
+    "The instructions and data sent to a model; clearer and more complete input gives better answers."
+   ]
   }
  ],
  "exercises": [

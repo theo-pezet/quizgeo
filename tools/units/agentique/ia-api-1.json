@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "API call to a model",
    "definition": "Your program sends an HTTP request with a model name, a list of messages and settings, and receives the generated answer as JSON.",
-   "example": "A script that sends each new support ticket to a model and stores the suggested reply."
+   "example": "A script that sends each new support ticket to a model and stores the suggested reply.",
+   "alts": [
+    "An HTTP request from your program with a model name, messages and settings, answered in JSON."
+   ]
   },
   {
    "slug": "messages-roles",
    "level": "debutant",
    "term": "Messages and roles",
    "definition": "A conversation is sent as a list of messages, each with a role: system (the rules), user (the requests) and assistant (the earlier answers).",
-   "example": "[{\"role\": \"user\", \"content\": \"Translate: good morning\"}]"
+   "example": "[{\"role\": \"user\", \"content\": \"Translate: good morning\"}]",
+   "alts": [
+    "The list of turns sent to a model, each tagged as system, user or assistant."
+   ]
   },
   {
    "slug": "stateless-api",
    "level": "debutant",
    "term": "Stateless API",
    "definition": "The model remembers nothing between two calls: your code must resend the useful history every time.",
-   "example": "A chatbot keeps a list of past messages in memory and sends the whole list on each turn."
+   "example": "A chatbot keeps a list of past messages in memory and sends the whole list on each turn.",
+   "alts": [
+    "Each call starts from scratch, so your code must resend the history it needs."
+   ]
   },
   {
    "slug": "max-tokens",
    "level": "debutant",
    "term": "max_tokens",
    "definition": "The cap on how many tokens the model may generate in its answer; it bounds length and cost, and an answer cut mid-sentence means the cap was reached.",
-   "example": "max_tokens=300 is enough for a short email, not for a full article."
+   "example": "max_tokens=300 is enough for a short email, not for a full article.",
+   "alts": [
+    "The cap on answer length in tokens; a reply cut mid-sentence means it was reached."
+   ]
   },
   {
    "slug": "env-api-key",
    "level": "debutant",
    "term": "API key in an environment variable",
    "definition": "The secret that bills calls to your account is read from the environment (for example a .env file kept out of git), never written in the code.",
-   "example": "os.environ[\"ANTHROPIC_API_KEY\"] reads the key at run time."
+   "example": "os.environ[\"ANTHROPIC_API_KEY\"] reads the key at run time.",
+   "alts": [
+    "Keeping the secret billing key in a .env file outside git, read at runtime, never in code."
+   ]
   },
   {
    "slug": "rate-limit-retry",
    "level": "debutant",
    "term": "Rate limit and retry",
    "definition": "Providers cap requests per minute; an HTTP 429 error means slow down, so code retries after a growing pause (exponential backoff).",
-   "example": "Wait 1 s, then 2 s, then 4 s before giving up."
+   "example": "Wait 1 s, then 2 s, then 4 s before giving up.",
+   "alts": [
+    "Caps on requests per minute; on an HTTP 429, wait longer and longer before trying again."
+   ]
   },
   {
    "slug": "llm-sdk",
    "level": "debutant",
    "term": "SDK",
    "definition": "An official library (Python, TypeScript) that wraps the HTTP API: authentication, retries, streaming and types are handled for you.",
-   "example": "pip install anthropic, then one call to client.messages.create"
+   "example": "pip install anthropic, then one call to client.messages.create",
+   "alts": [
+    "An official library that wraps the HTTP API and handles login, retries, streaming and types."
+   ]
   }
  ],
  "exercises": [

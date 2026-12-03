@@ -13,7 +13,10 @@
    "level": "debutant",
    "term": "Coding agent",
    "definition": "An agent that reads a codebase, edits files and runs commands (tests, builds) in a loop, such as Claude Code, Codex or the agent mode of Cursor.",
-   "example": "Add a CSV export to the orders page and make the tests pass."
+   "example": "Add a CSV export to the orders page and make the tests pass.",
+   "alts": [
+    "An agent that reads a codebase, edits files and runs tests in a loop, like Claude Code or Codex."
+   ]
   },
   {
    "slug": "git-branch",
@@ -27,35 +30,50 @@
    "level": "debutant",
    "term": "Commit",
    "definition": "A saved snapshot of changes with a message; small commits make it easy to see, and undo, what the agent did.",
-   "example": "Add CSV export button, then a separate commit: tests for the export."
+   "example": "Add CSV export button, then a separate commit: tests for the export.",
+   "alts": [
+    "A saved snapshot of changes with a message, which makes changes easy to review and undo."
+   ]
   },
   {
    "slug": "diff-review",
    "level": "debutant",
    "term": "Diff review",
    "definition": "Reading the exact lines added and removed before accepting a change: the core habit that separates engineering from vibe coding.",
-   "example": "git diff shows every line the agent changed."
+   "example": "git diff shows every line the agent changed.",
+   "alts": [
+    "Reading the exact lines added and removed before accepting a change."
+   ]
   },
   {
    "slug": "automated-tests",
    "level": "debutant",
    "term": "Automated tests",
    "definition": "Code that checks other code; tests let an agent verify its own work and catch regressions in seconds.",
-   "example": "A test checks that the export file has one row per order."
+   "example": "A test checks that the export file has one row per order.",
+   "alts": [
+    "Code that checks other code, so an agent can verify its own work and catch regressions."
+   ]
   },
   {
    "slug": "ci",
    "level": "debutant",
    "term": "Continuous integration (CI)",
    "definition": "A server that runs the tests and checks on every push or pull request, so broken code cannot be merged unnoticed.",
-   "example": "GitHub Actions runs the tests and shows a red cross on the pull request."
+   "example": "GitHub Actions runs the tests and shows a red cross on the pull request.",
+   "alts": [
+    "A server that runs tests and checks on every push or pull request before anything is merged."
+   ]
   },
   {
    "slug": "pull-request",
    "level": "debutant",
    "term": "Pull request",
    "definition": "A request to merge a branch into main, where the diff is reviewed and the CI results are shown.",
-   "example": "The agent opens a pull request; you read it and click merge."
+   "example": "The agent opens a pull request; you read it and click merge.",
+   "alts": [
+    "A request to merge a branch, where the changes are reviewed and test results are shown."
+   ]
   }
  ],
  "exercises": [
