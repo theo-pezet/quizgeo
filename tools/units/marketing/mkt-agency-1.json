@@ -13,42 +13,60 @@
    "level": "debutant",
    "term": "Types of agencies",
    "definition": "Creative agencies make campaigns, media agencies plan and buy space, digital and performance agencies run SEO, ads and data, PR agencies handle press and influence; full-service groups do all of it.",
-   "example": "A brand works with a creative agency for its TV spot and a media agency to buy the airtime."
+   "example": "A brand works with a creative agency for its TV spot and a media agency to buy the airtime.",
+   "alts": [
+    "Creative, media, performance and PR agencies each cover one job; full-service groups cover them all."
+   ]
   },
   {
    "slug": "agency-brief",
    "level": "debutant",
    "term": "Agency brief",
    "definition": "The document the advertiser gives the agency: context, business goal, target, key message, deliverables, budget, timing, constraints and how success will be measured. A vague brief gets vague work.",
-   "example": "One page that says: grow trial among 25 to 34 year olds by 20 percent in 6 months, budget 400,000 euros."
+   "example": "One page that says: grow trial among 25 to 34 year olds by 20 percent in 6 months, budget 400,000 euros.",
+   "alts": [
+    "The document telling an agency the context, goal, target, message, budget, timing and success measures."
+   ]
   },
   {
    "slug": "rfp",
    "level": "debutant",
    "term": "Request for proposals (RFP)",
    "definition": "A formal call to several agencies to propose an approach and a price on the same brief, followed by pitches and a choice on clear criteria. Agencies spend real time on it.",
-   "example": "Three agencies shortlisted, one month to answer, presentations, then a scoring grid."
+   "example": "Three agencies shortlisted, one month to answer, presentations, then a scoring grid.",
+   "alts": [
+    "A formal call to several agencies to answer the same brief with an approach and a price, then a choice on criteria."
+   ]
   },
   {
    "slug": "agency-fees",
    "level": "debutant",
    "term": "Agency fee models",
    "definition": "Retainer (a monthly fee for ongoing work), project fee (a price per deliverable), time and materials (days worked) and performance fees (bonus on results). Media agencies may also earn a fee on spend.",
-   "example": "A monthly retainer for social media management plus a bonus if leads grow 30 percent."
+   "example": "A monthly retainer for social media management plus a bonus if leads grow 30 percent.",
+   "alts": [
+    "The ways to pay an agency: monthly retainer, per project, per day worked or a bonus tied to results."
+   ]
   },
   {
    "slug": "loi-sapin",
    "level": "debutant",
    "term": "Loi Sapin (1993)",
    "definition": "French law on media buying transparency: the agency buys space as an agent of the advertiser, the media invoice the advertiser directly, and the agency cannot be paid by the media without the advertiser knowing. It also applies to digital advertising.",
-   "example": "The advertiser receives the invoices of the media and sees every rebate."
+   "example": "The advertiser receives the invoices of the media and sees every rebate.",
+   "alts": [
+    "The 1993 French law making media buying transparent: the agency acts as agent and media bill the advertiser."
+   ]
   },
   {
    "slug": "agency-evaluation",
    "level": "debutant",
    "term": "Evaluating an agency",
    "definition": "A regular review on agreed KPIs and on the relationship both ways: results, quality, responsiveness, proactivity, and the quality of briefs and feedback from the client side.",
-   "example": "A quarterly review with a shared scorecard instead of a sudden contract end."
+   "example": "A quarterly review with a shared scorecard instead of a sudden contract end.",
+   "alts": [
+    "A regular review of an agency on agreed KPIs and on the relationship, including the quality of client briefs."
+   ]
   }
  ],
  "exercises": [
@@ -61,7 +79,27 @@
     "A PR agency",
     "A web design studio"
    ],
-   "explain": "Media agencies choose channels and buy space; creative agencies design the message."
+   "explain": "Media agencies choose channels and buy space; creative agencies design the message.",
+   "variants": [
+    {
+     "prompt": "Which agency creates the concept and the visuals of a campaign?",
+     "choices": [
+      "A creative agency",
+      "A media agency",
+      "A PR agency",
+      "A recruitment agency"
+     ]
+    },
+    {
+     "prompt": "Which agency deals with journalists and press coverage?",
+     "choices": [
+      "A PR agency",
+      "A media agency",
+      "A creative agency",
+      "A data agency"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -72,7 +110,27 @@
     "The names of all the agency staff",
     "A long history of the brand since 1950"
    ],
-   "explain": "Agencies can only aim at a target they can see. Goal, target, message and KPIs come first."
+   "explain": "Agencies can only aim at a target they can see. Goal, target, message and KPIs come first.",
+   "variants": [
+    {
+     "prompt": "An agency delivers work that misses the point. What was likely weak in the brief?",
+     "choices": [
+      "The goal and how success is measured",
+      "The logo files and brand colours",
+      "The office address of the client",
+      "The names of the client team"
+     ]
+    },
+    {
+     "prompt": "Which element does a good agency brief include?",
+     "choices": [
+      "The target and the key message",
+      "The salaries of the client team",
+      "The age of the client CEO",
+      "The history of each office"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -83,7 +141,27 @@
     "Performance bonus",
     "Commission on sales"
    ],
-   "explain": "Retainers suit continuous work (social, SEO). Projects suit one-off deliverables."
+   "explain": "Retainers suit continuous work (social, SEO). Projects suit one-off deliverables.",
+   "variants": [
+    {
+     "prompt": "You pay an agency per deliverable, such as a website or a video. Which fee model?",
+     "choices": [
+      "Project fee",
+      "Retainer",
+      "Performance fee",
+      "Media commission"
+     ]
+    },
+    {
+     "prompt": "You pay for the days the agency actually works. Which fee model?",
+     "choices": [
+      "Time and materials",
+      "Retainer",
+      "Project fee",
+      "Performance fee"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -94,13 +172,45 @@
     "Media must give every agency the same price",
     "Advertisers cannot use an agency"
    ],
-   "explain": "The law ensures transparency: the advertiser sees invoices and rebates."
+   "explain": "The law ensures transparency: the advertiser sees invoices and rebates.",
+   "variants": [
+    {
+     "prompt": "Under the Loi Sapin, who receives the invoice for the media space?",
+     "choices": [
+      "The advertiser",
+      "The agency",
+      "The media regulator",
+      "The printer"
+     ]
+    },
+    {
+     "prompt": "What does the Loi Sapin forbid an agency to do?",
+     "choices": [
+      "Get paid by media without the advertiser knowing",
+      "Advise the advertiser on media choices",
+      "Buy space as an agent of the advertiser",
+      "Send reports on media results"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "The Loi Sapin only applies to print and TV, not to digital advertising.",
    "isTrue": false,
-   "explain": "False. Its transparency rules were extended to digital advertising."
+   "explain": "False. Its transparency rules were extended to digital advertising.",
+   "variants": [
+    {
+     "prompt": "The Loi Sapin also covers digital advertising, not only print and TV.",
+     "isTrue": true,
+     "explain": "True. Its transparency rules on media buying apply to digital ads as well."
+    },
+    {
+     "prompt": "An agency buying Google Ads for a French client is outside the Loi Sapin.",
+     "isTrue": false,
+     "explain": "False. The Loi Sapin applies to digital advertising too."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -111,7 +221,27 @@
     "A request for free full campaigns from ten agencies",
     "Nothing: agencies will define the goal"
    ],
-   "explain": "Comparing proposals requires the same brief and clear criteria. Limit the shortlist: pitching costs agencies a lot."
+   "explain": "Comparing proposals requires the same brief and clear criteria. Limit the shortlist: pitching costs agencies a lot.",
+   "variants": [
+    {
+     "prompt": "Five agencies answer your RFP. How do you choose fairly?",
+     "choices": [
+      "Score them on the same criteria and brief",
+      "Pick the cheapest one without reading",
+      "Pick the one with the nicest office",
+      "Ask them for full free campaigns"
+     ]
+    },
+    {
+     "prompt": "Why should an RFP use one written brief for all agencies?",
+     "choices": [
+      "So the proposals can be compared",
+      "So agencies can copy each other",
+      "So the client can skip the pitch",
+      "So the price is always the same"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -122,7 +252,27 @@
     "Stop answering their questions",
     "Cut the budget without telling them"
    ],
-   "explain": "Bad results often come from both sides: unclear briefs, slow approvals. A structured review fixes most issues."
+   "explain": "Bad results often come from both sides: unclear briefs, slow approvals. A structured review fixes most issues.",
+   "variants": [
+    {
+     "prompt": "An agency review often reveals the client gave vague briefs. What does this show?",
+     "choices": [
+      "Evaluation must go both ways",
+      "The agency must always be fired",
+      "Briefs do not matter at all",
+      "KPIs should not be agreed"
+     ]
+    },
+    {
+     "prompt": "What should a regular agency review cover?",
+     "choices": [
+      "Results on agreed KPIs and the working relationship",
+      "Only the price paid to it each month",
+      "Only the personal opinion of the CEO",
+      "The holiday plans of the agency team"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -133,7 +283,27 @@
     "Time and materials",
     "A fixed project fee"
    ],
-   "explain": "Performance fees align interests but need fair, measurable KPIs the agency can influence."
+   "explain": "Performance fees align interests but need fair, measurable KPIs the agency can influence.",
+   "variants": [
+    {
+     "prompt": "An agency earns a bonus if sales rise above a target. Which fee model?",
+     "choices": [
+      "A performance fee",
+      "A retainer",
+      "Time and materials",
+      "A project fee"
+     ]
+    },
+    {
+     "prompt": "Which fee model suits ongoing monthly work like social media management?",
+     "choices": [
+      "A retainer",
+      "A performance fee only",
+      "A one-off project fee",
+      "No fee at all"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

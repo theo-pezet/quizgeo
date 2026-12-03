@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Onsite, offsite, in-store",
    "definition": "Retail media comes in three forms: onsite (sponsored products and banners on the retailer site or app), offsite (ads elsewhere targeted with retailer data) and in-store (screens and displays in shops).",
-   "example": "A brand buys sponsored results on carrefour.fr, a YouTube campaign targeted on Carrefour shoppers, and screens in the stores."
+   "example": "A brand buys sponsored results on carrefour.fr, a YouTube campaign targeted on Carrefour shoppers, and screens in the stores.",
+   "alts": [
+    "The three forms of retailer advertising: on its site or app, elsewhere using its data, and on screens in its shops."
+   ]
   },
   {
    "slug": "closed-loop",
    "level": "debutant",
    "term": "Closed-loop measurement",
    "definition": "Linking ad exposure to real purchases, because the retailer knows what was bought, online and with loyalty cards. It is the main promise of retail media, as long as the data stays aggregated and consented.",
-   "example": "The report shows sales uplift among shoppers exposed to the campaign versus a control group."
+   "example": "The report shows sales uplift among shoppers exposed to the campaign versus a control group.",
+   "alts": [
+    "Linking ad exposure to actual purchases, possible because the retailer knows what shoppers bought."
+   ]
   },
   {
    "slug": "unlimitail",
    "level": "debutant",
    "term": "Unlimitail",
    "definition": "The retail media company created by Carrefour and Publicis in 2023, which sells advertising on the Carrefour ecosystem and on partner retailers in Europe and Latin America.",
-   "example": "A brand plans one campaign across several retailers through Unlimitail."
+   "example": "A brand plans one campaign across several retailers through Unlimitail.",
+   "alts": [
+    "The retail media company launched by Carrefour and Publicis in 2023 to sell ads across several retailers."
+   ]
   },
   {
    "slug": "sponsored-products",
    "level": "debutant",
    "term": "Sponsored products",
    "definition": "Paid placements of a product in the search results of a retailer or marketplace, usually sold per click. In France they make most of e-retail media revenue.",
-   "example": "Your coffee pods appear first when someone types capsules on a retailer site."
+   "example": "Your coffee pods appear first when someone types capsules on a retailer site.",
+   "alts": [
+    "Paid placements of an item in the search results of a retailer or marketplace, usually billed per click."
+   ]
   },
   {
    "slug": "tiktok-shop",
    "level": "debutant",
    "term": "TikTok Shop",
    "definition": "The shopping feature of TikTok, launched in France on 31 March 2025: products can be bought without leaving the app, from videos, lives or the shop tab, often promoted by affiliate creators paid on commission.",
-   "example": "A creator films her skincare routine; viewers tap the product tag and buy in the app."
+   "example": "A creator films her skincare routine; viewers tap the product tag and buy in the app.",
+   "alts": [
+    "The in-app shopping feature of TikTok, open in France since March 2025, often driven by affiliate creators."
+   ]
   },
   {
    "slug": "shoppable-content",
    "level": "debutant",
    "term": "Shoppable content",
    "definition": "Videos, posts or lives where products are tagged and can be bought in a few taps without leaving the platform. It shortens the path from discovery to purchase, which is why it favours impulse and visual products.",
-   "example": "A product tag on an Instagram Reel opens the checkout directly in the app."
+   "example": "A product tag on an Instagram Reel opens the checkout directly in the app.",
+   "alts": [
+    "Videos, posts or lives with tagged items that can be bought in a few taps without leaving the platform."
+   ]
   },
   {
    "slug": "affiliate-creators",
    "level": "debutant",
    "term": "Affiliate creators",
    "definition": "Creators paid a commission on the sales they generate through their links or product tags, rather than a fixed fee. They are still subject to the French influencer law and its mentions.",
-   "example": "A creator earns 15 percent of each sale made through her TikTok Shop videos."
+   "example": "A creator earns 15 percent of each sale made through her TikTok Shop videos.",
+   "alts": [
+    "Creators paid a share of the sales made through their links, still subject to the French influencer law."
+   ]
   }
  ],
  "exercises": [
@@ -68,7 +89,27 @@
     "The newsletter a shop sends to its staff",
     "The price tags printed on the shelves"
    ],
-   "explain": "Retailers have become media owners: their sites, apps, stores and data reach shoppers close to purchase."
+   "explain": "Retailers have become media owners: their sites, apps, stores and data reach shoppers close to purchase.",
+   "variants": [
+    {
+     "prompt": "A supermarket sells ad slots on its app to brands, targeted with loyalty card data. What is it?",
+     "choices": [
+      "Retail media",
+      "Trade show marketing",
+      "Programmatic TV",
+      "Direct mail"
+     ]
+    },
+    {
+     "prompt": "What makes retail media valuable to brands?",
+     "choices": [
+      "Retailers know what shoppers actually buy",
+      "Retailers own every TV channel",
+      "Ads on retail sites are always free",
+      "Shoppers never compare prices"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -79,7 +120,27 @@
     "In-store",
     "Organic"
    ],
-   "explain": "Offsite uses retailer data to target ads on other media. Onsite runs on the retailer properties."
+   "explain": "Offsite uses retailer data to target ads on other media. Onsite runs on the retailer properties.",
+   "variants": [
+    {
+     "prompt": "A brand buys a sponsored slot in the search results of a retailer app. Which type of retail media?",
+     "choices": [
+      "Onsite",
+      "Offsite",
+      "In-store",
+      "Organic"
+     ]
+    },
+    {
+     "prompt": "A brand runs ads on screens near the checkouts of a supermarket. Which type of retail media?",
+     "choices": [
+      "In-store",
+      "Onsite",
+      "Offsite",
+      "Affiliate"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +151,27 @@
     "Avoiding any need for creative work",
     "Free ads in exchange for stock"
    ],
-   "explain": "Retailers see the purchases. The measurement must stay aggregated and respect consent."
+   "explain": "Retailers see the purchases. The measurement must stay aggregated and respect consent.",
+   "variants": [
+    {
+     "prompt": "Why is closed-loop measurement possible in retail media?",
+     "choices": [
+      "The retailer sees the purchases linked to the ads",
+      "Every shopper fills in a survey",
+      "Ads are shown only to employees",
+      "Sales are estimated from likes"
+     ]
+    },
+    {
+     "prompt": "What must hold for closed-loop data to be used lawfully?",
+     "choices": [
+      "Data stays aggregated and consented",
+      "Shopper names are shared with the brand",
+      "Every purchase is posted online",
+      "Cookies are set without asking"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +182,27 @@
     "Leclerc and TF1",
     "TikTok and Meta"
    ],
-   "explain": "A joint venture from 2023 combining Carrefour Links and Publicis technology, with partner retailers."
+   "explain": "A joint venture from 2023 combining Carrefour Links and Publicis technology, with partner retailers.",
+   "variants": [
+    {
+     "prompt": "Unlimitail sells advertising on which retail ecosystem first?",
+     "choices": [
+      "Carrefour and partner retailers",
+      "Amazon and its marketplaces",
+      "Leclerc and its drive service",
+      "Fnac and Darty only"
+     ]
+    },
+    {
+     "prompt": "When was Unlimitail created?",
+     "choices": [
+      "2023",
+      "2015",
+      "2019",
+      "2026"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +213,27 @@
     "Printed catalogues sent by post",
     "Radio spots played inside stores"
    ],
-   "explain": "Sponsored search dominates because it reaches people typing what they want to buy."
+   "explain": "Sponsored search dominates because it reaches people typing what they want to buy.",
+   "variants": [
+    {
+     "prompt": "A pasta brand pays to appear first when shoppers search pasta on a retailer site. What format?",
+     "choices": [
+      "Sponsored products",
+      "In-store screens",
+      "Offsite video",
+      "Printed catalogue"
+     ]
+    },
+    {
+     "prompt": "How are sponsored products usually sold?",
+     "choices": [
+      "Per click",
+      "Per printed copy",
+      "Per store visit",
+      "Per hour of radio"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,13 +244,45 @@
     "September 2026",
     "It is not available in France"
    ],
-   "explain": "It launched in France, Germany and Italy on the same day, after Spain and Ireland in late 2024."
+   "explain": "It launched in France, Germany and Italy on the same day, after Spain and Ireland in late 2024.",
+   "variants": [
+    {
+     "prompt": "On TikTok Shop, where can a viewer buy a product?",
+     "choices": [
+      "Inside the app, from videos, lives or the shop tab",
+      "Only in a partner store in town",
+      "Only by calling the brand",
+      "Only on the website of the brand"
+     ]
+    },
+    {
+     "prompt": "TikTok Shop opened in France in which year?",
+     "choices": [
+      "2025",
+      "2021",
+      "2023",
+      "2026"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "An affiliate creator paid only by commission does not need the Collaboration commerciale mention.",
    "isTrue": false,
-   "explain": "False. Any commercial influence, whatever the form of payment, falls under the 2023 law and needs a clear mention."
+   "explain": "False. Any commercial influence, whatever the form of payment, falls under the 2023 law and needs a clear mention.",
+   "variants": [
+    {
+     "prompt": "A creator paid by commission on sales must still label the content as advertising under French law.",
+     "isTrue": true,
+     "explain": "True. Commission is payment. The influencer law and its Publicite or Collaboration commerciale mention still apply."
+    },
+    {
+     "prompt": "Affiliate creators are outside the French influencer law because they get no fixed fee.",
+     "isTrue": false,
+     "explain": "False. Being paid by commission is still being paid; the law and its mentions apply."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -140,7 +293,27 @@
     "Industrial pipes sold to engineers",
     "A funeral insurance contract"
    ],
-   "explain": "Live shopping works for visual, demonstrable, impulse-friendly products, with a host the audience trusts."
+   "explain": "Live shopping works for visual, demonstrable, impulse-friendly products, with a host the audience trusts.",
+   "variants": [
+    {
+     "prompt": "Why does shoppable content suit impulse purchases best?",
+     "choices": [
+      "It shortens the path from seeing to buying",
+      "It forces buyers to compare many offers",
+      "It is shown only to professional buyers",
+      "It hides the price until the end"
+     ]
+    },
+    {
+     "prompt": "Which product fits a live shopping session best?",
+     "choices": [
+      "A kitchen gadget easy to demonstrate",
+      "A complex life insurance policy",
+      "A long-term pension plan",
+      "A legal document review"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,7 +324,27 @@
     "The ROAS shown, with no comparison",
     "How much the retailer liked it"
    ],
-   "explain": "Retail media ROAS can credit sales that would have happened anyway. Ask for incrementality and look at margin."
+   "explain": "Retail media ROAS can credit sales that would have happened anyway. Ask for incrementality and look at margin.",
+   "variants": [
+    {
+     "prompt": "A retailer reports a ROAS of 12 on your campaign. What should you ask?",
+     "choices": [
+      "How many sales were incremental versus a control group",
+      "Whether the ads were shown in colour",
+      "How many staff saw the campaign",
+      "Nothing, a ROAS of 12 is enough"
+     ]
+    },
+    {
+     "prompt": "Why is reported ROAS in retail media not enough?",
+     "choices": [
+      "Many buyers would have bought the product anyway",
+      "ROAS can never be above one",
+      "Retailers do not report any sales",
+      "ROAS measures only TV ads"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

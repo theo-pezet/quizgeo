@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "Paid, owned, earned",
    "definition": "Paid media is bought (ads), owned media belongs to you (site, newsletter, social accounts), earned media is gained (press articles, reviews, word of mouth). PR works on earned media, which carries more trust.",
-   "example": "An article in Les Echos about your funding round is earned media."
+   "example": "An article in Les Echos about your funding round is earned media.",
+   "alts": [
+    "The split between media you buy, media you own and coverage you gain from others, like press or word of mouth."
+   ]
   },
   {
    "slug": "press-release",
    "level": "debutant",
    "term": "Press release",
    "definition": "A short news text for journalists: a factual headline, the key facts in the first paragraph (who, what, when, where, why), a quote, proof and contact details. One news item per release.",
-   "example": "Headline: Lyon start-up raises 5 million euros to cut food waste in canteens."
+   "example": "Headline: Lyon start-up raises 5 million euros to cut food waste in canteens.",
+   "alts": [
+    "A short factual news text for journalists, with the key facts first, a quote and contact details."
+   ]
   },
   {
    "slug": "embargo",
    "level": "debutant",
    "term": "Embargo",
    "definition": "An agreement that journalists receive the news early but publish only after a set date and time, to prepare their articles.",
-   "example": "Under embargo until Tuesday 8 am: results of our study on remote work."
+   "example": "Under embargo until Tuesday 8 am: results of our study on remote work.",
+   "alts": [
+    "An agreement letting journalists get news early on condition they publish only after a set time."
+   ]
   },
   {
    "slug": "pitch",
    "level": "debutant",
    "term": "Pitching a journalist",
    "definition": "A short personal email to a journalist who covers the topic, with the angle, why it matters to their readers now, and what you can offer (data, interview, exclusive).",
-   "example": "A data journalist gets the study figures as an exclusive two days before the release."
+   "example": "A data journalist gets the study figures as an exclusive two days before the release.",
+   "alts": [
+    "A short personal email to a relevant journalist offering a story angle that matters to their readers now."
+   ]
   },
   {
    "slug": "holding-statement",
    "level": "debutant",
    "term": "Holding statement",
    "definition": "A short first public statement in a crisis, ready in under an hour: we know, we take it seriously, here is what we are doing, next update at a given time. It buys time without lying or guessing.",
-   "example": "We are aware of the outage affecting payments and are working to restore it. Next update at 3 pm."
+   "example": "We are aware of the outage affecting payments and are working to restore it. Next update at 3 pm.",
+   "alts": [
+    "The first short public message in a crisis: we know, we care, here is what we do, next update at a set time."
+   ]
   },
   {
    "slug": "crisis-principles",
    "level": "debutant",
    "term": "Crisis communication principles",
    "definition": "Speak fast, tell the truth, show empathy for people affected, act before you talk about yourself, use one spokesperson and one message, and update regularly. Silence lets others write the story.",
-   "example": "A food recall announced by the company itself, with clear instructions and refunds, limits the damage."
+   "example": "A food recall announced by the company itself, with clear instructions and refunds, limits the damage.",
+   "alts": [
+    "Act fast, tell the truth, show empathy, use one voice and give regular updates during a crisis."
+   ]
   },
   {
    "slug": "right-of-reply",
    "level": "debutant",
    "term": "Right of reply",
    "definition": "Under the French press law of 1881, a person or company named in a publication can demand that a reply be published in the same medium.",
-   "example": "A company accused in an article sends its reply to the newspaper, which must print it under the legal conditions."
+   "example": "A company accused in an article sends its reply to the newspaper, which must print it under the legal conditions.",
+   "alts": [
+    "The French right, from the 1881 press law, to have an answer published in the medium that named you."
+   ]
   }
  ],
  "exercises": [
@@ -68,7 +89,27 @@
     "Owned",
     "Programmatic"
    ],
-   "explain": "Earned media is gained, not bought. It is why PR carries more credibility than ads."
+   "explain": "Earned media is gained, not bought. It is why PR carries more credibility than ads.",
+   "variants": [
+    {
+     "prompt": "Your own blog and newsletter are which kind of media?",
+     "choices": [
+      "Owned",
+      "Earned",
+      "Paid",
+      "Shared"
+     ]
+    },
+    {
+     "prompt": "Why does earned media usually carry more trust?",
+     "choices": [
+      "A third party chose to talk about you",
+      "It is always the cheapest to buy",
+      "It is written by the brand itself",
+      "It reaches only existing customers"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -79,7 +120,27 @@
     "A long quote from the CEO",
     "The list of all the products"
    ],
-   "explain": "Journalists read the top and decide. Inverted pyramid: the news first, details after."
+   "explain": "Journalists read the top and decide. Inverted pyramid: the news first, details after.",
+   "variants": [
+    {
+     "prompt": "A journalist reads only the first paragraph of your release. What should they find?",
+     "choices": [
+      "Who, what, when, where and why",
+      "The founding story of the brand",
+      "A poem about the product",
+      "The names of all employees"
+     ]
+    },
+    {
+     "prompt": "How many news items should one press release cover?",
+     "choices": [
+      "One",
+      "Three",
+      "Five",
+      "As many as possible"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +151,27 @@
     "Innovation and passion at the heart of our project",
     "We are proud to share some exciting news"
    ],
-   "explain": "Factual, specific, newsworthy. Adjectives and pride do not make news."
+   "explain": "Factual, specific, newsworthy. Adjectives and pride do not make news.",
+   "variants": [
+    {
+     "prompt": "Which press release headline will interest journalists?",
+     "choices": [
+      "Bordeaux bakery chain opens 10 shops and hires 120 people",
+      "An exciting new chapter in our story",
+      "Our values and passion drive us forward",
+      "Big news from our amazing team today"
+     ]
+    },
+    {
+     "prompt": "What makes a press release headline strong?",
+     "choices": [
+      "Concrete facts: who, what, how much",
+      "Adjectives like amazing and unique",
+      "The word news in capital letters",
+      "A question with no answer"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +182,27 @@
     "Only media that pay may publish the story",
     "The release must stay secret forever"
    ],
-   "explain": "Embargoes let media prepare quality coverage. Breaking one damages the relationship."
+   "explain": "Embargoes let media prepare quality coverage. Breaking one damages the relationship.",
+   "variants": [
+    {
+     "prompt": "A journalist publishes a story before the embargo ends. What happened?",
+     "choices": [
+      "They broke the agreed publication time",
+      "They respected the embargo",
+      "They used a holding statement",
+      "They exercised a right of reply"
+     ]
+    },
+    {
+     "prompt": "Why use an embargo?",
+     "choices": [
+      "To give journalists time to prepare quality stories",
+      "To stop journalists from ever publishing",
+      "To charge media for publishing the news",
+      "To hide the news from competitors forever"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +213,27 @@
     "Several calls a day until they answer",
     "A gift with no news attached"
    ],
-   "explain": "Target the right person, explain why it matters now for their audience, offer something useful."
+   "explain": "Target the right person, explain why it matters now for their audience, offer something useful.",
+   "variants": [
+    {
+     "prompt": "What is the most common mistake when pitching journalists?",
+     "choices": [
+      "Sending the same message to everyone",
+      "Writing a short personal email",
+      "Offering exclusive data",
+      "Explaining why readers will care"
+     ]
+    },
+    {
+     "prompt": "Before pitching a journalist, what should you check?",
+     "choices": [
+      "That they cover the topic you pitch",
+      "Their home address",
+      "Their salary",
+      "How many children they have"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,13 +244,45 @@
     "Never, to avoid drawing attention",
     "Only if a journalist calls"
    ],
-   "explain": "A fast, honest holding statement keeps control of the story. Data breaches also have legal duties: the CNIL within 72 hours, and sometimes the people affected."
+   "explain": "A fast, honest holding statement keeps control of the story. Data breaches also have legal duties: the CNIL within 72 hours, and sometimes the people affected.",
+   "variants": [
+    {
+     "prompt": "A product recall goes viral. How fast should a first statement come out?",
+     "choices": [
+      "Within about an hour",
+      "Within a month",
+      "After the annual report",
+      "Only once sales drop"
+     ]
+    },
+    {
+     "prompt": "Why speak fast in a crisis, even without all the facts?",
+     "choices": [
+      "Silence lets others write the story",
+      "The law requires a full report in 1 hour",
+      "Journalists never wait more than 5 minutes",
+      "Speed makes the crisis disappear"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "In a crisis, several managers giving different answers to the press shows transparency.",
    "isTrue": false,
-   "explain": "False. One spokesperson and one message avoid contradictions that turn into a second story."
+   "explain": "False. One spokesperson and one message avoid contradictions that turn into a second story.",
+   "variants": [
+    {
+     "prompt": "In a crisis, one spokesperson with one consistent message is a core principle.",
+     "isTrue": true,
+     "explain": "True. Mixed answers from several people create confusion and look like hiding something."
+    },
+    {
+     "prompt": "In a crisis, every manager should give their own personal version to journalists.",
+     "isTrue": false,
+     "explain": "False. Use one spokesperson and one message; mixed versions breed confusion and distrust."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -140,7 +293,27 @@
     "Deny everything until it is proven otherwise",
     "Promote a big discount to change the subject"
    ],
-   "explain": "It buys time without lying or guessing, and sets when you will speak again."
+   "explain": "It buys time without lying or guessing, and sets when you will speak again.",
+   "variants": [
+    {
+     "prompt": "Which sentence fits a holding statement?",
+     "choices": [
+      "We are aware of the issue, we are acting, next update at 4 pm",
+      "It is entirely the fault of one junior employee",
+      "Nothing happened, the rumour is fake news",
+      "Enjoy 30 percent off everything today"
+     ]
+    },
+    {
+     "prompt": "What must a holding statement avoid?",
+     "choices": [
+      "Guessing causes or lying",
+      "Showing concern for victims",
+      "Saying when the next update is",
+      "Saying that action is under way"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,7 +324,27 @@
     "A cookie banner complaint",
     "Nothing, the press is free"
    ],
-   "explain": "The right of reply lets a named person or company have an answer published in the same medium."
+   "explain": "The right of reply lets a named person or company have an answer published in the same medium.",
+   "variants": [
+    {
+     "prompt": "A magazine wrongly writes that your product is dangerous. Which tool lets you publish your answer in it?",
+     "choices": [
+      "The right of reply",
+      "The right to erasure",
+      "The right of portability",
+      "A cookie consent request"
+     ]
+    },
+    {
+     "prompt": "Which French law creates the right of reply in the press?",
+     "choices": [
+      "The press law of 1881",
+      "The Loi Evin of 1991",
+      "The Loi Toubon of 1994",
+      "The Loi Sapin of 1993"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",

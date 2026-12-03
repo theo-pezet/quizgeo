@@ -13,56 +13,80 @@
    "level": "debutant",
    "term": "P&L (income statement)",
    "definition": "The summary of a period: revenue, minus cost of goods sold gives the gross margin, minus operating expenses (marketing, salaries, rent) gives the operating result. It shows whether the business makes money.",
-   "example": "Revenue 1,000,000; COGS 400,000; gross margin 600,000; operating expenses 500,000; operating result 100,000."
+   "example": "Revenue 1,000,000; COGS 400,000; gross margin 600,000; operating expenses 500,000; operating result 100,000.",
+   "alts": [
+    "The statement of a period that goes from revenue, through gross margin, to operating result."
+   ]
   },
   {
    "slug": "cogs",
    "level": "debutant",
    "term": "COGS",
    "definition": "Cost of goods sold: the direct costs of what was sold (products bought or made, packaging, sometimes shipping). Marketing is not part of COGS; it is an operating expense.",
-   "example": "A shop selling a 50 euro jacket bought 20 euros has 20 euros of COGS on that sale."
+   "example": "A shop selling a 50 euro jacket bought 20 euros has 20 euros of COGS on that sale.",
+   "alts": [
+    "The direct cost of the goods actually sold, such as products and packaging, but not marketing."
+   ]
   },
   {
    "slug": "ebitda",
    "level": "debutant",
    "term": "EBITDA",
    "definition": "Earnings before interest, taxes, depreciation and amortization: a common view of operating profitability before financing and accounting choices. In French: EBE is close to it.",
-   "example": "Investors compare the EBITDA margin of two e-commerce companies."
+   "example": "Investors compare the EBITDA margin of two e-commerce companies.",
+   "alts": [
+    "Operating profit before interest, taxes, depreciation and amortization, close to EBE in French accounts."
+   ]
   },
   {
    "slug": "opex-capex",
    "level": "debutant",
    "term": "Opex and capex",
    "definition": "Operating expenses (opex) are recurring costs of the period, such as ads, salaries, software subscriptions. Capital expenditure (capex) buys assets used for years, such as machines or a custom platform, and is spread over time.",
-   "example": "A yearly SaaS licence is opex; building a warehouse is capex."
+   "example": "A yearly SaaS licence is opex; building a warehouse is capex.",
+   "alts": [
+    "Recurring costs of the period versus purchases of assets used for years and spread over time."
+   ]
   },
   {
    "slug": "cash-vs-profit",
    "level": "debutant",
    "term": "Cash versus profit",
    "definition": "A profitable company can run out of cash: customers pay late, stock is paid upfront, growth needs cash before it brings any. Cash flow decides survival.",
-   "example": "Big orders in November, paid by customers in January, while suppliers want payment in October."
+   "example": "Big orders in November, paid by customers in January, while suppliers want payment in October.",
+   "alts": [
+    "Why a profitable company can still run out of money when it pays out before customers pay in."
+   ]
   },
   {
    "slug": "ht-ttc",
    "level": "debutant",
    "term": "HT and TTC",
    "definition": "In France, prices are quoted excluding VAT (HT, hors taxes) in B2B and including VAT (TTC) for consumers. The standard VAT rate is 20 percent: 100 euros HT become 120 euros TTC. Revenue is counted HT.",
-   "example": "A product sold 60 euros TTC brings 50 euros of revenue HT."
+   "example": "A product sold 60 euros TTC brings 50 euros of revenue HT.",
+   "alts": [
+    "Prices without VAT, used in B2B and for revenue, versus prices including VAT, shown to consumers."
+   ]
   },
   {
    "slug": "budget-vs-actual",
    "level": "debutant",
    "term": "Budget versus actual",
    "definition": "Comparing what was planned with what was really spent and earned, line by line, to explain gaps and reallocate. Finance teams expect marketing to explain variances, not only to spend.",
-   "example": "Ads were 15 percent over budget in March because of a test; results justify keeping it."
+   "example": "Ads were 15 percent over budget in March because of a test; results justify keeping it.",
+   "alts": [
+    "Comparing planned figures with real ones, line by line, to explain gaps and move money around."
+   ]
   },
   {
    "slug": "business-case",
    "level": "debutant",
    "term": "Business case",
    "definition": "A short document to win a budget: the problem, the proposal, costs, expected gains with assumptions, payback period, risks and how success will be measured.",
-   "example": "Invest 60,000 euros in a CRM, expected to save 40,000 euros a year: payback in 18 months."
+   "example": "Invest 60,000 euros in a CRM, expected to save 40,000 euros a year: payback in 18 months.",
+   "alts": [
+    "A short document asking for a budget: problem, proposal, costs, expected gains, payback, risks and measures."
+   ]
   }
  ],
  "exercises": [
@@ -75,7 +99,27 @@
     "700,000 euros, or 140 percent",
     "500,000 euros, or 100 percent"
    ],
-   "explain": "Gross margin = revenue minus COGS. Divided by revenue: 60 percent."
+   "explain": "Gross margin = revenue minus COGS. Divided by revenue: 60 percent.",
+   "variants": [
+    {
+     "prompt": "Revenue 800,000 euros, COGS 320,000 euros. What is the gross margin?",
+     "choices": [
+      "480,000 euros, or 60 percent",
+      "320,000 euros, or 40 percent",
+      "1.1 million euros, or 140 percent",
+      "800,000 euros, or 100 percent"
+     ]
+    },
+    {
+     "prompt": "How is gross margin calculated?",
+     "choices": [
+      "Revenue minus cost of goods sold",
+      "Revenue minus all expenses and taxes",
+      "Profit divided by number of employees",
+      "Cash in the bank minus debts"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -86,7 +130,27 @@
     "In revenue",
     "Nowhere, it is off the books"
    ],
-   "explain": "Marketing spend is an operating expense, below the gross margin line."
+   "explain": "Marketing spend is an operating expense, below the gross margin line.",
+   "variants": [
+    {
+     "prompt": "Salaries of the marketing team belong to which part of the P&L?",
+     "choices": [
+      "Operating expenses",
+      "Cost of goods sold",
+      "Revenue",
+      "Taxes"
+     ]
+    },
+    {
+     "prompt": "What does the P&L show for a period?",
+     "choices": [
+      "Revenue, costs and whether the business makes money",
+      "The list of all customers and their addresses",
+      "The value of each employee",
+      "The prices of competitors"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -97,7 +161,27 @@
     "48 euros",
     "72 euros"
    ],
-   "explain": "60 divided by 1.2 = 50 euros HT. VAT is collected for the State; it is not revenue."
+   "explain": "60 divided by 1.2 = 50 euros HT. VAT is collected for the State; it is not revenue.",
+   "variants": [
+    {
+     "prompt": "A consumer pays 120 euros TTC with 20 percent VAT. How much revenue does the shop book?",
+     "choices": [
+      "100 euros",
+      "120 euros",
+      "96 euros",
+      "144 euros"
+     ]
+    },
+    {
+     "prompt": "A B2B supplier quotes 500 euros HT. What does the client pay with 20 percent VAT?",
+     "choices": [
+      "600 euros TTC",
+      "500 euros TTC",
+      "520 euros TTC",
+      "400 euros TTC"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -108,7 +192,27 @@
     "Its EBITDA is too high",
     "It has too many customers paying upfront"
    ],
-   "explain": "Profit is not cash. Payment delays, stock and fast growth can drain cash in a profitable business."
+   "explain": "Profit is not cash. Payment delays, stock and fast growth can drain cash in a profitable business.",
+   "variants": [
+    {
+     "prompt": "Why can fast growth drain cash?",
+     "choices": [
+      "Stock and costs are paid before customers pay",
+      "Growth always reduces revenue",
+      "Profitable firms never need cash",
+      "Customers always pay in advance"
+     ]
+    },
+    {
+     "prompt": "What decides if a company survives in the short term?",
+     "choices": [
+      "Its cash flow",
+      "Its number of followers",
+      "Its logo",
+      "Its office size"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -119,7 +223,27 @@
     "Freelance copywriting paid this month",
     "A yearly software subscription fee"
    ],
-   "explain": "Capex creates an asset spread over several years; opex is consumed in the period."
+   "explain": "Capex creates an asset spread over several years; opex is consumed in the period.",
+   "variants": [
+    {
+     "prompt": "Which expense is opex?",
+     "choices": [
+      "A monthly social media tool subscription",
+      "A new warehouse bought for 10 years",
+      "A custom app built to last years",
+      "A delivery truck bought outright"
+     ]
+    },
+    {
+     "prompt": "Why is capex spread over several years in accounts?",
+     "choices": [
+      "The asset is used over several years",
+      "It is cheaper that way",
+      "The law bans paying it at once",
+      "It is a marketing expense"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +254,27 @@
     "3 months",
     "60 months"
    ],
-   "explain": "60,000 divided by 3,000. Payback is easy to explain to a finance team; add risks and assumptions."
+   "explain": "60,000 divided by 3,000. Payback is easy to explain to a finance team; add risks and assumptions.",
+   "variants": [
+    {
+     "prompt": "You invest 24,000 euros and earn 2,000 euros of margin per month. What is the payback period?",
+     "choices": [
+      "12 months",
+      "2 months",
+      "24 months",
+      "6 months"
+     ]
+    },
+    {
+     "prompt": "What does the payback period measure?",
+     "choices": [
+      "The time to earn back the money invested",
+      "The time to pay suppliers",
+      "The duration of a campaign",
+      "The time a customer stays"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -141,13 +285,45 @@
     "40 percent",
     "30 percent"
    ],
-   "explain": "ROI = (gain minus cost) divided by cost = 30,000 divided by 20,000. Compute it on margin, not on revenue."
+   "explain": "ROI = (gain minus cost) divided by cost = 30,000 divided by 20,000. Compute it on margin, not on revenue.",
+   "variants": [
+    {
+     "prompt": "A campaign cost 10,000 euros and brought 30,000 euros of gross margin. What is the ROI?",
+     "choices": [
+      "200 percent",
+      "300 percent",
+      "33 percent",
+      "20 percent"
+     ]
+    },
+    {
+     "prompt": "Why compute marketing ROI on margin rather than revenue?",
+     "choices": [
+      "Revenue ignores the cost of the goods sold",
+      "Revenue is always lower than margin",
+      "Margin includes the ad spend",
+      "The law requires it"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A business case should state its assumptions and how success will be measured.",
    "isTrue": true,
-   "explain": "True. Finance trusts numbers it can check. Assumptions, risks and a measurement plan make a case credible."
+   "explain": "True. Finance trusts numbers it can check. Assumptions, risks and a measurement plan make a case credible.",
+   "variants": [
+    {
+     "prompt": "A business case with no stated assumptions is hard for finance to trust.",
+     "isTrue": true,
+     "explain": "True. Finance needs to see and challenge the assumptions behind the expected gains."
+    },
+    {
+     "prompt": "A business case only needs the cost; gains and measures can be defined later.",
+     "isTrue": false,
+     "explain": "False. It must show expected gains with their assumptions, payback, risks and how success will be measured."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -158,7 +334,27 @@
     "A new budget twice as large",
     "Hiding the gap in another line"
    ],
-   "explain": "Budget versus actual reviews are routine. Explain, show the results, and adjust."
+   "explain": "Budget versus actual reviews are routine. Explain, show the results, and adjust.",
+   "variants": [
+    {
+     "prompt": "Your events spend is 20 percent under budget. What should you do?",
+     "choices": [
+      "Explain the gap and decide whether to reallocate",
+      "Spend it all in the last week",
+      "Say nothing and keep it",
+      "Delete the line from the budget"
+     ]
+    },
+    {
+     "prompt": "What does budget versus actual compare?",
+     "choices": [
+      "Planned figures with real spend and income",
+      "Two rival brands budgets",
+      "This year price with last year price",
+      "Sales with number of employees"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

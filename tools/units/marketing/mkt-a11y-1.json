@@ -13,49 +13,70 @@
    "level": "debutant",
    "term": "European Accessibility Act",
    "definition": "EU directive 2019/882, applied since 28 June 2025: e-commerce sites and apps, banking, transport ticketing, e-books, audiovisual media and some devices sold to consumers must be accessible to people with disabilities. Existing e-commerce sites are covered too.",
-   "example": "An online shop must let a blind customer find a product, add it to the cart and pay with a screen reader."
+   "example": "An online shop must let a blind customer find a product, add it to the cart and pay with a screen reader.",
+   "alts": [
+    "The EU directive applied since June 2025 that requires online shops, banking and other consumer services to be accessible."
+   ]
   },
   {
    "slug": "eaa-exemption",
    "level": "debutant",
    "term": "Micro-enterprise exemption",
    "definition": "Service providers with fewer than 10 employees and no more than 2 million euros of turnover or balance sheet are exempt for services. Others can invoke a disproportionate burden only with a documented assessment.",
-   "example": "A 4-person online shop is exempt; a 30-person one is not."
+   "example": "A 4-person online shop is exempt; a 30-person one is not.",
+   "alts": [
+    "Service providers under 10 people and 2 million euros of turnover are exempt; others need a documented case."
+   ]
   },
   {
    "slug": "rgaa-wcag",
    "level": "debutant",
    "term": "RGAA and WCAG",
    "definition": "WCAG are the international accessibility guidelines (level AA is the usual target). The RGAA is the French reference framework based on them, with criteria and tests.",
-   "example": "An audit against the RGAA checks 106 criteria such as alternative texts, contrast and keyboard navigation."
+   "example": "An audit against the RGAA checks 106 criteria such as alternative texts, contrast and keyboard navigation.",
+   "alts": [
+    "The international accessibility guidelines and the French framework built on them, with level AA as the target."
+   ]
   },
   {
    "slug": "alt-text-a11y",
    "level": "debutant",
    "term": "Alternative text",
    "definition": "Text describing an informative image for screen readers, in the alt attribute. Decorative images get an empty alt so they are skipped. A product photo needs a useful description.",
-   "example": "alt=\"Navy wool coat, knee length, with a hood\" instead of alt=\"image1\"."
+   "example": "alt=\"Navy wool coat, knee length, with a hood\" instead of alt=\"image1\".",
+   "alts": [
+    "A description of an informative image for screen readers; decorative images get an empty one."
+   ]
   },
   {
    "slug": "contrast",
    "level": "debutant",
    "term": "Colour contrast",
    "definition": "Text must stand out from its background: at least 4.5 to 1 for normal text under WCAG AA (3 to 1 for large text). Light grey on white often fails.",
-   "example": "A pale grey promo price on a white page is hard to read for many people."
+   "example": "A pale grey promo price on a white page is hard to read for many people.",
+   "alts": [
+    "How well text stands out from its background: at least 4.5 to 1 for normal text, 3 to 1 for large text."
+   ]
   },
   {
    "slug": "keyboard-access",
    "level": "debutant",
    "term": "Keyboard access",
    "definition": "Everything must work without a mouse: tab through links, buttons and fields in a logical order, with a visible focus. Many users of assistive tools navigate by keyboard.",
-   "example": "A cookie banner that cannot be closed with the keyboard blocks the whole site."
+   "example": "A cookie banner that cannot be closed with the keyboard blocks the whole site.",
+   "alts": [
+    "Being able to use every link, button and field without a mouse, in a logical order with a visible focus."
+   ]
   },
   {
    "slug": "a11y-enforcement",
    "level": "debutant",
    "term": "Controls and sanctions",
    "definition": "In France the DGCCRF checks e-commerce accessibility, with other regulators for their sectors, and courts can order fixes: in June 2026 a court ordered Carrefour to make its site and app accessible within six months.",
-   "example": "Associations of disabled people can also take legal action."
+   "example": "Associations of disabled people can also take legal action.",
+   "alts": [
+    "Checks by the DGCCRF and court orders, such as the 2026 ruling ordering Carrefour to fix its site and app."
+   ]
   }
  ],
  "exercises": [
@@ -68,7 +89,27 @@
     "27 September 2026",
     "It applies only to public sites"
    ],
-   "explain": "Since 28 June 2025, consumer e-commerce services must meet accessibility requirements, existing sites included."
+   "explain": "Since 28 June 2025, consumer e-commerce services must meet accessibility requirements, existing sites included.",
+   "variants": [
+    {
+     "prompt": "The European Accessibility Act covers e-commerce sites since which date?",
+     "choices": [
+      "28 June 2025",
+      "28 June 2023",
+      "1 January 2027",
+      "25 May 2018"
+     ]
+    },
+    {
+     "prompt": "Does the European Accessibility Act also cover online shops that existed before it applied?",
+     "choices": [
+      "Yes, existing sites are covered too",
+      "No, only sites launched after 2025",
+      "No, only public sector sites",
+      "Only shops selling devices"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -79,7 +120,27 @@
     "Any shop founded before 2025",
     "Any shop selling only clothes"
    ],
-   "explain": "Micro-enterprises (under 10 staff and up to 2 million euros) are exempt for services."
+   "explain": "Micro-enterprises (under 10 staff and up to 2 million euros) are exempt for services.",
+   "variants": [
+    {
+     "prompt": "Which online shop can claim the micro-enterprise exemption for its services?",
+     "choices": [
+      "8 employees and 1 million euros of turnover",
+      "15 employees and 1 million euros of turnover",
+      "Any shop opened before June 2025",
+      "Any shop selling only books"
+     ]
+    },
+    {
+     "prompt": "What does a larger company need to claim a disproportionate burden?",
+     "choices": [
+      "A documented assessment",
+      "A simple email to the regulator",
+      "A tweet explaining why",
+      "Nothing at all"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -90,7 +151,27 @@
     "A label given to low-carbon websites",
     "The French rules for prices shown online"
    ],
-   "explain": "The RGAA turns WCAG into testable criteria used in French audits."
+   "explain": "The RGAA turns WCAG into testable criteria used in French audits.",
+   "variants": [
+    {
+     "prompt": "WCAG and RGAA: which one is the French framework?",
+     "choices": [
+      "RGAA",
+      "WCAG",
+      "Both are French",
+      "Neither"
+     ]
+    },
+    {
+     "prompt": "Which WCAG level is the usual target?",
+     "choices": [
+      "AA",
+      "A",
+      "AAA",
+      "B"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +182,27 @@
     "Photo of a product",
     "Best coat ever, buy it now"
    ],
-   "explain": "Describe what a sighted user learns from the image. Keywords stuffing and file names do not help."
+   "explain": "Describe what a sighted user learns from the image. Keywords stuffing and file names do not help.",
+   "variants": [
+    {
+     "prompt": "Which alt text is best for a product photo of shoes?",
+     "choices": [
+      "White leather sneakers with green laces",
+      "IMG_2034.jpg, the file name",
+      "Picture of a product",
+      "Amazing shoes, buy them now"
+     ]
+    },
+    {
+     "prompt": "Who reads the alt text of an image?",
+     "choices": [
+      "Screen readers, for blind and low vision users",
+      "Only the web designer of the site",
+      "Only the payment system",
+      "Nobody, it stays hidden forever"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +213,27 @@
     "The name of the brand",
     "No alt attribute and a title instead"
    ],
-   "explain": "Empty alt tells screen readers to skip it."
+   "explain": "Empty alt tells screen readers to skip it.",
+   "variants": [
+    {
+     "prompt": "A decorative swirl image adds no information. How should it be marked?",
+     "choices": [
+      "With an empty alt so screen readers skip it",
+      "With a long alt describing each swirl",
+      "With the alt text decoration image",
+      "With the company name as alt"
+     ]
+    },
+    {
+     "prompt": "Why give decorative images an empty alt?",
+     "choices": [
+      "So screen readers do not read useless noise",
+      "So the page loads faster",
+      "So search engines rank it higher",
+      "So the image becomes invisible"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,13 +244,45 @@
     "2 to 1",
     "10 to 1"
    ],
-   "explain": "Large text needs 3 to 1. Check with a contrast tool before validating a design."
+   "explain": "Large text needs 3 to 1. Check with a contrast tool before validating a design.",
+   "variants": [
+    {
+     "prompt": "Under WCAG AA, what minimum contrast does large text need?",
+     "choices": [
+      "3 to 1",
+      "4.5 to 1",
+      "7 to 1",
+      "1 to 1"
+     ]
+    },
+    {
+     "prompt": "Light grey text on a white background often fails which check?",
+     "choices": [
+      "Colour contrast",
+      "Keyboard access",
+      "Alt text",
+      "Captions"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A site is accessible if it looks fine with a mouse on a big screen.",
    "isTrue": false,
-   "explain": "False. Keyboard use, screen readers, zoom and captions must all work. Test with the keyboard only."
+   "explain": "False. Keyboard use, screen readers, zoom and captions must all work. Test with the keyboard only.",
+   "variants": [
+    {
+     "prompt": "Testing a site with the keyboard only and a screen reader helps find accessibility problems.",
+     "isTrue": true,
+     "explain": "True. Many issues are invisible with a mouse on a big screen: focus, order, labels, alt text."
+    },
+    {
+     "prompt": "If a site works with a mouse, it automatically works with a keyboard.",
+     "isTrue": false,
+     "explain": "False. Keyboard access needs a logical tab order, a visible focus and controls that respond to keys."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -140,7 +293,27 @@
     "It improves conversion for everyone",
     "It is a minor SEO detail"
    ],
-   "explain": "One blocking element can make the entire service unusable, which is exactly what controls look for."
+   "explain": "One blocking element can make the entire service unusable, which is exactly what controls look for.",
+   "variants": [
+    {
+     "prompt": "A keyboard user cannot see where the focus is on the page. Which requirement fails?",
+     "choices": [
+      "A visible focus indicator",
+      "Alt text on images",
+      "Captions on videos",
+      "Colour of the logo"
+     ]
+    },
+    {
+     "prompt": "Which users rely mostly on keyboard navigation?",
+     "choices": [
+      "Many users of assistive tools",
+      "Only web developers",
+      "Only mobile users",
+      "Nobody uses it anymore"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,7 +324,27 @@
     "Background music only, no voice",
     "A smaller video player on mobile"
    ],
-   "explain": "Captions also help everyone watching without sound, which is most social video viewing."
+   "explain": "Captions also help everyone watching without sound, which is most social video viewing.",
+   "variants": [
+    {
+     "prompt": "Which practice helps blind users follow a video?",
+     "choices": [
+      "Audio description of key visual content",
+      "Autoplay with no sound",
+      "A smaller player on mobile",
+      "Bright flashing colours"
+     ]
+    },
+    {
+     "prompt": "Captions on a product video mainly help which users?",
+     "choices": [
+      "Deaf and hard of hearing users",
+      "Blind users",
+      "Colour blind users",
+      "Users without a mouse"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",
