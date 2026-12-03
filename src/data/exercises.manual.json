@@ -3562,7 +3562,37 @@
    "code": {
     "lang": "python",
     "src": "r = requests.get(url, timeout=10)\nr.raise_for_status()\ndata = r.json()\n# response: {\"name\": \"Summer\", \"budget\": 1200}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does items contain after this code?",
+     "choices": [
+      "A Python list of 2 dicts",
+      "A JSON string",
+      "A dict with one key",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "r = requests.get(url, timeout=10)\nr.raise_for_status()\nitems = r.json()\n# response: [{\"id\": 1}, {\"id\": 2}]"
+     }
+    },
+    {
+     "prompt": "After this code, what is data[\"active\"]?",
+     "choices": [
+      "True, the Python boolean",
+      "the string true",
+      "the number 1",
+      "None"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "r = requests.get(url, timeout=10)\ndata = r.json()\n# response: {\"active\": true}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3580,7 +3610,37 @@
    "code": {
     "lang": "python",
     "src": "r = requests.get(\"https://api.example.com/campaigns\")\ndata = r.json()"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What is missing from this request?",
+     "choices": [
+      "A check of the status code, like raise_for_status()",
+      "A print of the full HTML page",
+      "A second call to confirm the first",
+      "A comment explaining the URL"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "r = requests.get(\"https://api.example.com/leads\", timeout=10)\nleads = r.json()[\"leads\"]"
+     }
+    },
+    {
+     "prompt": "Why add timeout=10 to this call?",
+     "choices": [
+      "So the script stops waiting after 10 seconds",
+      "So the request is retried 10 times",
+      "So the API answers within 10 rows",
+      "So the result is cached 10 minutes"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "r = requests.get(\"https://api.example.com/leads\", timeout=10)"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3598,7 +3658,37 @@
    "code": {
     "lang": "python",
     "src": "soup = BeautifulSoup(html, \"html.parser\")\nlinks = soup.select(\"a.product\")"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this line return?",
+     "choices": [
+      "The first <h1> element, or None if there is none",
+      "A list of every h1 on the page",
+      "The text of all headings",
+      "An error: find needs a class"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "soup = BeautifulSoup(html, \"html.parser\")\ntitle = soup.find(\"h1\")"
+     }
+    },
+    {
+     "prompt": "What does this line return?",
+     "choices": [
+      "Every <a> element inside a div with class menu",
+      "Only the first link of the page",
+      "The URL of the menu div",
+      "The text of the menu as one string"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "python",
+      "src": "soup = BeautifulSoup(html, \"html.parser\")\nlinks = soup.select(\"div.menu a\")"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3612,7 +3702,29 @@
     "Ignore the error and move on to the next call"
    ],
    "answer": 0,
-   "explain": "429 = Too Many Requests. Retrying in bursts makes the block worse, and can get the key banned."
+   "explain": "429 = Too Many Requests. Retrying in bursts makes the block worse, and can get the key banned.",
+   "variants": [
+    {
+     "prompt": "An API keeps returning 429 Too Many Requests. Which change fixes the cause?",
+     "choices": [
+      "Space out calls and respect the rate limit",
+      "Send all calls at once in parallel",
+      "Switch to a new API key each hour",
+      "Remove the timeout from requests"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What does the Retry-After header of a 429 response tell you?",
+     "choices": [
+      "How long to wait before trying again",
+      "The new URL of the API",
+      "The number of calls left today",
+      "The reason the key was revoked"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "order",
@@ -3727,7 +3839,29 @@
     "Python is too slow: it should be rewritten in Go"
    ],
    "answer": 0,
-   "explain": "Responsible scraping is slow, identified, and stops where the site asks it to. Otherwise: IP block, or even legal risk."
+   "explain": "Responsible scraping is slow, identified, and stops where the site asks it to. Otherwise: IP block, or even legal risk.",
+   "variants": [
+    {
+     "prompt": "Which scraping practice is responsible?",
+     "choices": [
+      "Respect robots.txt, slow down and prefer an API",
+      "Scrape every second from many servers",
+      "Hide the bot behind fake browser headers",
+      "Collect personal emails found on pages"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A site offers an official API for its data. What should your script use?",
+     "choices": [
+      "The official API, within its limits",
+      "Scraping the HTML pages anyway",
+      "Both at full speed for safety",
+      "A copy of the database from a forum"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3741,7 +3875,29 @@
     "Add .env to .gitignore so it doesn't happen again"
    ],
    "answer": 0,
-   "explain": "Deleting it in the next commit removes nothing from the history. An exposed key gets revoked, period."
+   "explain": "Deleting it in the next commit removes nothing from the history. An exposed key gets revoked, period.",
+   "variants": [
+    {
+     "prompt": "Why is deleting a leaked key in a later commit not enough?",
+     "choices": [
+      "The key stays in the git history",
+      "Git encrypts deleted lines",
+      "GitHub deletes the history for you",
+      "The key expires after one commit"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A secret was pushed to a public repo. What comes first?",
+     "choices": [
+      "Revoke the secret and issue a new one",
+      "Rename the variable in the code",
+      "Add a comment saying it is old",
+      "Delete the README file"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -3755,7 +3911,29 @@
     "CPA is calculated per click, so it is often close to 0"
    ],
    "answer": 0,
-   "explain": "fillna(0) on missing costs manufactures believable zeros. Prefer dropna or flag the missing values."
+   "explain": "fillna(0) on missing costs manufactures believable zeros. Prefer dropna or flag the missing values.",
+   "variants": [
+    {
+     "prompt": "A report shows a CTR of 0 percent on a campaign with clicks. What do you suspect?",
+     "choices": [
+      "Impressions or clicks lost in a join or a fillna",
+      "A real CTR of zero despite the clicks",
+      "Excel always rounds CTR to zero",
+      "CTR cannot be computed in pandas"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why check NaN handling before dividing cost by conversions?",
+     "choices": [
+      "Filling NaN with 0 can create fake zeros or divisions by zero",
+      "NaN values always make Python stop at once",
+      "pandas never handles any missing values",
+      "Division is simply not allowed in pandas"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
