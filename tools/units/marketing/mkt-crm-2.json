@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "Fit and intent scoring",
    "definition": "Giving each lead points for who they are (fit: job, company size, sector) and what they do (engagement: visits, downloads, demo request). Above a threshold, the lead goes to sales.",
-   "example": "Plus 20 for a marketing director, plus 30 for a pricing page visit, minus 50 for a student email."
+   "example": "Plus 20 for a marketing director, plus 30 for a pricing page visit, minus 50 for a student email.",
+   "alts": [
+    "Rating leads on two axes, how well they match your ideal customer and how much interest they show, then passing the best ones to sales."
+   ]
   },
   {
    "slug": "sla-marketing-sales",
    "level": "debutant",
    "term": "Marketing and sales SLA",
    "definition": "An agreement between marketing and sales: marketing commits to a number of qualified leads, sales commits to follow each one up within a set time. It ends the blame game.",
-   "example": "Marketing delivers 200 MQLs a month; sales calls every MQL within 24 hours."
+   "example": "Marketing delivers 200 MQLs a month; sales calls every MQL within 24 hours.",
+   "alts": [
+    "A written deal where marketing promises a volume of qualified leads and sales promises to contact each one within a set delay."
+   ]
   },
   {
    "slug": "opportunity",
    "level": "debutant",
    "term": "Opportunity (deal)",
    "definition": "A qualified prospect with an identified need, budget and timing, tracked in the CRM with an amount, a stage and an expected close date.",
-   "example": "Deal: 24,000 euros per year, stage proposal sent, closing expected in March."
+   "example": "Deal: 24,000 euros per year, stage proposal sent, closing expected in March.",
+   "alts": [
+    "A qualified prospect with a real need, budget and timing, tracked in the CRM with an amount, a stage and a close date."
+   ]
   }
  ],
  "exercises": [
@@ -53,7 +62,27 @@
     "A customer",
     "An opportunity"
    ],
-   "explain": "Marketing Qualified: the signals come from marketing engagement. It becomes an SQL once sales confirms a real buying project."
+   "explain": "Marketing Qualified: the signals come from marketing engagement. It becomes an SQL once sales confirms a real buying project.",
+   "variants": [
+    {
+     "prompt": "Marketing rates a contact as ready, yet no salesperson has qualified them. Which stage are they at?",
+     "choices": [
+      "MQL",
+      "SQL",
+      "Customer",
+      "Opportunity"
+     ]
+    },
+    {
+     "prompt": "A salesperson called a lead and confirmed a real project. What has the lead become?",
+     "choices": [
+      "An SQL",
+      "An MQL",
+      "A visitor",
+      "A churned customer"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -64,7 +93,27 @@
     "Budget, Ads, Newsletter, Targeting",
     "Benefit, Action, Need, Trust"
    ],
-   "explain": "BANT is a classic qualification grid: can they pay, can they decide, do they need it, and when."
+   "explain": "BANT is a classic qualification grid: can they pay, can they decide, do they need it, and when.",
+   "variants": [
+    {
+     "prompt": "A salesperson asks: who signs, is there money, is there a problem, by when? Which framework is it?",
+     "choices": [
+      "BANT",
+      "AIDA",
+      "SWOT",
+      "RFM"
+     ]
+    },
+    {
+     "prompt": "In BANT, what does the A stand for?",
+     "choices": [
+      "Authority: who can decide",
+      "Audience: who sees the ads",
+      "Action: the next step",
+      "Awareness: who knows us"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -75,7 +124,27 @@
     "Opening one newsletter",
     "Reading a single blog article"
    ],
-   "explain": "A demo request shows buying intent; light engagement shows interest at most. Scoring weighs intent and fit."
+   "explain": "A demo request shows buying intent; light engagement shows interest at most. Scoring weighs intent and fit.",
+   "variants": [
+    {
+     "prompt": "In lead scoring, which action shows the strongest buying intent?",
+     "choices": [
+      "Asking for a price quote",
+      "Following the brand on Instagram",
+      "Opening a newsletter once",
+      "Watching a short video"
+     ]
+    },
+    {
+     "prompt": "A student downloads a guide; a head of IT at a target company books a demo. Who gets the higher score?",
+     "choices": [
+      "The head of IT who booked a demo",
+      "The student, who acted first",
+      "Both get exactly the same score",
+      "Neither: guides and demos score zero"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -86,7 +155,27 @@
     "Removing the CRM to talk face to face",
     "Paying sales only on the number of calls"
    ],
-   "explain": "Agree on what a qualified lead is and on follow-up times, then measure both sides against it."
+   "explain": "Agree on what a qualified lead is and on follow-up times, then measure both sides against it.",
+   "variants": [
+    {
+     "prompt": "Sales follows up only a third of the leads it receives. What should marketing and sales agree on?",
+     "choices": [
+      "A common lead definition and a follow-up deadline",
+      "A bigger ad budget to send more leads",
+      "A rule that sales picks leads it likes",
+      "A ban on scoring leads at all"
+     ]
+    },
+    {
+     "prompt": "What does a marketing and sales SLA usually set?",
+     "choices": [
+      "Lead volume and quality on one side, follow-up time on the other",
+      "The salaries of both teams for the coming year",
+      "The colours used in sales presentations",
+      "The number of posts marketing publishes"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -97,7 +186,27 @@
     "10 percent",
     "50 percent"
    ],
-   "explain": "Win rate on closed deals = 10 won divided by 40 closed. Including open deals would understate it."
+   "explain": "Win rate on closed deals = 10 won divided by 40 closed. Including open deals would understate it.",
+   "variants": [
+    {
+     "prompt": "This month 8 deals were won and 24 lost; 12 are still open. What is the win rate on closed deals?",
+     "choices": [
+      "25 percent",
+      "18 percent",
+      "33 percent",
+      "50 percent"
+     ]
+    },
+    {
+     "prompt": "Why leave open deals out of the win rate?",
+     "choices": [
+      "They are neither won nor lost yet",
+      "They are always lost in the end",
+      "They are always won in the end",
+      "Open deals are not stored in a CRM"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -108,13 +217,45 @@
     "Put it in the same queue as every student",
     "Delete it if no phone number is filled in"
    ],
-   "explain": "Routing assigns leads by rules (size, region, product) and speed matters: contact rates drop fast after the first hours."
+   "explain": "Routing assigns leads by rules (size, region, product) and speed matters: contact rates drop fast after the first hours.",
+   "variants": [
+    {
+     "prompt": "A request arrives from a five-person startup in a country you do not serve. What should routing do?",
+     "choices": [
+      "Send it to a low-touch path, not to enterprise sales",
+      "Send it to the CEO for a personal call",
+      "Give it top priority over every other lead",
+      "Assign it to every salesperson at once"
+     ]
+    },
+    {
+     "prompt": "What is lead routing?",
+     "choices": [
+      "Sending each lead to the right person or team, quickly",
+      "Buying lists of leads from data brokers",
+      "Ranking salespeople by revenue",
+      "Removing leads that lack a phone number"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "The sales cycle is the time from the first contact with a prospect to the signed deal.",
    "isTrue": true,
-   "explain": "True. Long B2B cycles (6 to 12 months) mean marketing must nurture leads for a long time and judge results with patience."
+   "explain": "True. Long B2B cycles (6 to 12 months) mean marketing must nurture leads for a long time and judge results with patience.",
+   "variants": [
+    {
+     "prompt": "The sales cycle measures how long it takes, on average, to turn a first contact into a signed deal.",
+     "isTrue": true,
+     "explain": "True. A long cycle ties up cash and sales time; it often grows with the deal size and the number of decision makers."
+    },
+    {
+     "prompt": "The sales cycle is the number of calls a salesperson makes in a day.",
+     "isTrue": false,
+     "explain": "False. That is activity. The sales cycle is the time from first contact to signature."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -125,7 +266,27 @@
     "Sales prefers to receive fewer leads",
     "Revenue cannot be measured in a CRM"
    ],
-   "explain": "A campaign with 500 leads and no deals loses to one with 50 leads and 5 deals. Track pipeline and revenue by source."
+   "explain": "A campaign with 500 leads and no deals loses to one with 50 leads and 5 deals. Track pipeline and revenue by source.",
+   "variants": [
+    {
+     "prompt": "Campaign A brings 500 cheap leads and no sale; campaign B brings 50 leads and 5 deals. Which is better?",
+     "choices": [
+      "Campaign B, because it creates revenue",
+      "Campaign A, because it brings more leads",
+      "Both are equal, as they cost the same",
+      "Neither, since leads cannot be compared"
+     ]
+    },
+    {
+     "prompt": "Which metric best links marketing spend to business results?",
+     "choices": [
+      "Pipeline and revenue generated",
+      "Number of form fills",
+      "Number of page views",
+      "Number of followers"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",

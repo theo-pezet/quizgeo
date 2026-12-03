@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "How Brands Grow (Byron Sharp)",
    "definition": "Evidence-based view of growth: brands grow mainly by winning more buyers, most of them light buyers, through mental availability (coming to mind) and physical availability (being easy to buy).",
-   "example": "A soda brand grows by being in more fridges and more minds, not by making its fans drink twice as much."
+   "example": "A soda brand grows by being in more fridges and more minds, not by making its fans drink twice as much.",
+   "alts": [
+    "The evidence that brands grow by reaching more buyers, mostly occasional ones, by being easy to think of and easy to buy."
+   ]
   },
   {
    "slug": "long-and-short",
    "level": "debutant",
    "term": "The long and the short of it",
    "definition": "Binet and Field analysis of effectiveness cases: brand building drives long-term growth, activation drives short-term sales. A balance close to 60 percent brand and 40 percent activation is often cited as a starting point; it varies by category.",
-   "example": "A B2B brand spending everything on search ads captures demand but stops creating it."
+   "example": "A B2B brand spending everything on search ads captures demand but stops creating it.",
+   "alts": [
+    "Research showing brand building drives long-term growth and activation drives short-term sales, with about 60 to 40 as a common balance."
+   ]
   },
   {
    "slug": "brand-consistency",
    "level": "debutant",
    "term": "Consistency",
    "definition": "Using the same assets, tone and message for years, so memory structures build up. Marketers get bored of their campaigns long before customers notice them.",
-   "example": "A brand changing logo, colours and slogan every year has to start building recognition again each time."
+   "example": "A brand changing logo, colours and slogan every year has to start building recognition again each time.",
+   "alts": [
+    "Keeping the same assets, tone and message for years so that buyers build lasting memories of the brand."
+   ]
   }
  ],
  "exercises": [
@@ -40,7 +49,27 @@
     "By targeting only a tiny niche of heavy users",
     "By lowering their prices every quarter"
    ],
-   "explain": "Penetration drives growth: big brands have many more buyers, most of whom buy rarely. Loyalty follows size."
+   "explain": "Penetration drives growth: big brands have many more buyers, most of whom buy rarely. Loyalty follows size.",
+   "variants": [
+    {
+     "prompt": "Byron Sharp shows that most buyers of a brand are which kind?",
+     "choices": [
+      "Light buyers who buy it rarely",
+      "Heavy buyers who buy it every week",
+      "Fans who buy only that brand",
+      "Professionals who buy in bulk"
+     ]
+    },
+    {
+     "prompt": "Which growth plan fits How Brands Grow?",
+     "choices": [
+      "Reach all category buyers, including light ones",
+      "Focus only on your most loyal customers",
+      "Target a tiny niche of experts",
+      "Cut ads and rely on word of mouth"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -51,7 +80,27 @@
     "The hours your customer service is open",
     "The size of your email list"
    ],
-   "explain": "Mental availability is built by distinctive assets and links to category entry points. Physical availability is the shop side."
+   "explain": "Mental availability is built by distinctive assets and links to category entry points. Physical availability is the shop side.",
+   "variants": [
+    {
+     "prompt": "Someone wants a snack at a gas station and your brand pops into their head. What is it?",
+     "choices": [
+      "Mental availability",
+      "Physical availability",
+      "Brand loyalty",
+      "Price elasticity"
+     ]
+    },
+    {
+     "prompt": "What is physical availability, the partner of mental availability?",
+     "choices": [
+      "Being easy to find and buy",
+      "Being easy to remember",
+      "Having a large office",
+      "Owning many patents"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -62,7 +111,27 @@
     "Brand equity measures",
     "Price anchors"
    ],
-   "explain": "Distinctive assets let people recognize the brand without its name. They take years of consistent use to build."
+   "explain": "Distinctive assets let people recognize the brand without its name. They take years of consistent use to build.",
+   "variants": [
+    {
+     "prompt": "A colour, a sound or a character that people link to one brand only is called what?",
+     "choices": [
+      "A distinctive brand asset",
+      "A category entry point",
+      "A brand promise",
+      "A price signal"
+     ]
+    },
+    {
+     "prompt": "Which of these can be a distinctive brand asset?",
+     "choices": [
+      "A unique jingle used for years",
+      "A discount code for new buyers",
+      "A list of product features",
+      "The address of the head office"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -73,7 +142,27 @@
     "Lead magnets",
     "Brand guidelines"
    ],
-   "explain": "CEPs are the cues that make buyers think of a category. Brands win by being linked to many of them."
+   "explain": "CEPs are the cues that make buyers think of a category. Brands win by being linked to many of them.",
+   "variants": [
+    {
+     "prompt": "Needing a drink after sport or a snack for the kids: what are these buying moments called?",
+     "choices": [
+      "Category entry points",
+      "Distinctive brand assets",
+      "Brand guidelines",
+      "Customer journeys"
+     ]
+    },
+    {
+     "prompt": "Why link a brand to many category entry points?",
+     "choices": [
+      "It comes to mind in more buying situations",
+      "It lowers the cost of each product",
+      "It removes the need for distribution",
+      "It makes the logo easier to draw"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -84,13 +173,45 @@
     "Having the highest price in the market",
     "Being liked by people who never buy"
    ],
-   "explain": "Recognition is awareness; salience is being thought of when it matters. A known brand can still be forgotten at the shelf."
+   "explain": "Recognition is awareness; salience is being thought of when it matters. A known brand can still be forgotten at the shelf.",
+   "variants": [
+    {
+     "prompt": "Which shows brand salience rather than awareness?",
+     "choices": [
+      "Thinking of the brand when you need to buy",
+      "Recognizing the logo on a poster",
+      "Knowing the name of the CEO",
+      "Remembering an ad from last year"
+     ]
+    },
+    {
+     "prompt": "Awareness is recognizing a brand when prompted. What is salience?",
+     "choices": [
+      "Coming to mind unprompted when buying",
+      "Being the most expensive brand",
+      "Being liked by the press",
+      "Owning the biggest shop"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A B2B company that spends all its budget on search ads only captures existing demand; it does not create new demand.",
    "isTrue": true,
-   "explain": "True. Search captures people already looking. Brand building makes more people look for you later."
+   "explain": "True. Search captures people already looking. Brand building makes more people look for you later.",
+   "variants": [
+    {
+     "prompt": "Search ads mostly catch people already looking to buy; brand building is what grows future demand.",
+     "isTrue": true,
+     "explain": "True. Search captures existing demand. Without brand work, the pool of future buyers who know you does not grow."
+    },
+    {
+     "prompt": "Search ads alone are enough to create new demand in a B2B market.",
+     "isTrue": false,
+     "explain": "False. Search ads catch people already searching. New demand comes from reaching buyers before they are in market."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +222,27 @@
     "Exactly 50 percent brand, 50 percent activation",
     "All on brand and nothing on activation"
    ],
-   "explain": "The ratio varies by category and stage (more activation for new e-commerce, more brand for mature categories), but ignoring brand hurts long-term growth."
+   "explain": "The ratio varies by category and stage (more activation for new e-commerce, more brand for mature categories), but ignoring brand hurts long-term growth.",
+   "variants": [
+    {
+     "prompt": "A brand spends 90 percent on promotions and 10 percent on brand. What do Binet and Field suggest?",
+     "choices": [
+      "Moving toward about 60 percent brand",
+      "Cutting brand spend to zero",
+      "Spending everything on promotions",
+      "Changing the logo every year"
+     ]
+    },
+    {
+     "prompt": "In Binet and Field, what does activation spending mainly drive?",
+     "choices": [
+      "Short-term sales",
+      "Long-term growth",
+      "Brand recognition",
+      "Employee motivation"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +253,27 @@
     "Stop all brand ads for a while",
     "Run a totally new concept every month"
    ],
-   "explain": "Consistency builds memory. Refresh executions, keep the assets and the core idea."
+   "explain": "Consistency builds memory. Refresh executions, keep the assets and the core idea.",
+   "variants": [
+    {
+     "prompt": "Why keep a campaign idea running for years?",
+     "choices": [
+      "Customers need time to notice and remember it",
+      "Changing ideas is illegal for brands",
+      "Long campaigns are always cheaper to film",
+      "Agencies refuse to make new campaigns"
+     ]
+    },
+    {
+     "prompt": "Marketers often get tired of their own campaign. Why is this a trap?",
+     "choices": [
+      "Most customers have barely seen it yet",
+      "Customers have seen it far too often",
+      "Old campaigns lose their legal rights",
+      "New campaigns cost nothing to make"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,7 +284,27 @@
     "Your SEO traffic with your paid traffic",
     "Your followers with the followers of rivals"
    ],
-   "explain": "Share of search is a cheap proxy of mental availability and often leads market share."
+   "explain": "Share of search is a cheap proxy of mental availability and often leads market share.",
+   "variants": [
+    {
+     "prompt": "Your brand gets 30 percent of the brand searches in its category. What is this number?",
+     "choices": [
+      "Share of search",
+      "Share of voice",
+      "Market share",
+      "Click-through rate"
+     ]
+    },
+    {
+     "prompt": "Share of search is often used as an early signal of what?",
+     "choices": [
+      "Future market share",
+      "Next year office rent",
+      "The number of employees",
+      "The price of raw materials"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -134,7 +315,27 @@
     "Your company has existed for 100 years",
     "You run more ads than all your competitors"
    ],
-   "explain": "Brand equity is the value the name adds: price premium, preference, loyalty. A generic product with the same features sells for less."
+   "explain": "Brand equity is the value the name adds: price premium, preference, loyalty. A generic product with the same features sells for less.",
+   "variants": [
+    {
+     "prompt": "Two identical products: buyers pay 20 percent more for yours. What does it show?",
+     "choices": [
+      "Strong brand equity",
+      "A weak distribution network",
+      "A pricing mistake",
+      "A low brand awareness"
+     ]
+    },
+    {
+     "prompt": "What is brand equity?",
+     "choices": [
+      "The extra value a brand name adds to a product",
+      "The money a brand spent on its logo",
+      "The shares owned by the founders",
+      "The number of shops selling the brand"
+     ]
+    }
+   ]
   }
  ],
  "deckCards": [
