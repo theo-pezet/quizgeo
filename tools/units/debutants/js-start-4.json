@@ -89,7 +89,37 @@
     "lang": "js",
     "src": "console.log(8 > 5);"
    },
-   "output": "true"
+   "output": "true",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "false",
+      "true",
+      "3",
+      "-2"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(3 > 5);"
+     },
+     "output": "false"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true",
+      "false",
+      "10",
+      "0"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(10 >= 10);"
+     },
+     "output": "true"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -105,6 +135,26 @@
     "A single = stores a value in a variable; it does not compare.",
     "=> is used to write arrow functions.",
     "!== checks that two values are DIFFERENT."
+   ],
+   "variants": [
+    {
+     "prompt": "Which sign checks that two values are different?",
+     "choices": [
+      "!==",
+      "===",
+      "=",
+      "=>"
+     ]
+    },
+    {
+     "prompt": "Which sign stores a value in a variable?",
+     "choices": [
+      "=",
+      "===",
+      "==",
+      "!="
+     ]
+    }
    ]
   },
   {
@@ -126,7 +176,37 @@
     "lang": "js",
     "src": "let age = 20;\nif (age >= 18) {\n  console.log(\"Welcome\");\n} else {\n  console.log(\"Too young\");\n}"
    },
-   "output": "Welcome"
+   "output": "Welcome",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Too young",
+      "Welcome",
+      "Welcome, then Too young",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let age = 15;\nif (age >= 18) {\n  console.log(\"Welcome\");\n} else {\n  console.log(\"Too young\");\n}"
+     },
+     "output": "Too young"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Free shipping",
+      "Paid shipping",
+      "Both lines",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let total = 60;\nif (total > 50) {\n  console.log(\"Free shipping\");\n} else {\n  console.log(\"Paid shipping\");\n}"
+     },
+     "output": "Free shipping"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -146,7 +226,35 @@
    "code": {
     "lang": "js",
     "src": "let stock = 0;\nif (stock > 0) {\n  console.log(\"In stock\");\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "In stock",
+      "Nothing",
+      "3",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let stock = 3;\nif (stock > 0) {\n  console.log(\"In stock\");\n}"
+     }
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Sold out",
+      "Nothing",
+      "0",
+      "In stock"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let stock = 0;\nif (stock === 0) {\n  console.log(\"Sold out\");\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -167,13 +275,55 @@
     "lang": "js",
     "src": "console.log(\"5\" === 5);"
    },
-   "output": "false"
+   "output": "false",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true",
+      "false",
+      "5",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(5 === 5);"
+     },
+     "output": "true"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true",
+      "false",
+      "\"5\"",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"5\" !== 5);"
+     },
+     "output": "true"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "In if (x = 10), the single = compares x with 10.",
    "isTrue": false,
-   "explain": "A single = assigns: it puts 10 into x. To compare, write x === 10."
+   "explain": "A single = assigns: it puts 10 into x. To compare, write x === 10.",
+   "variants": [
+    {
+     "prompt": "To compare two values in a condition, use === rather than a single =.",
+     "isTrue": true,
+     "explain": "True. A single = assigns a value; === compares value and type."
+    },
+    {
+     "prompt": "== and === always give the same result.",
+     "isTrue": false,
+     "explain": "False. == converts types first: \"5\" == 5 is true, but \"5\" === 5 is false."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -194,7 +344,37 @@
     "lang": "js",
     "src": "let age = 25;\nlet hasTicket = false;\nconsole.log(age >= 18 && hasTicket);"
    },
-   "output": "false"
+   "output": "false",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true",
+      "false",
+      "25",
+      "undefined"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let age = 25;\nlet hasTicket = false;\nconsole.log(age >= 18 || hasTicket);"
+     },
+     "output": "true"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "false",
+      "true",
+      "15",
+      "undefined"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let age = 15;\nlet hasTicket = true;\nconsole.log(age >= 18 && hasTicket);"
+     },
+     "output": "false"
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -246,7 +426,37 @@
     "lang": "js",
     "src": "let temp = 15;\nif (temp > 25) {\n  console.log(\"Hot\");\n} else if (temp > 10) {\n  console.log(\"Mild\");\n} else {\n  console.log(\"Cold\");\n}"
    },
-   "output": "Mild"
+   "output": "Mild",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Hot",
+      "Mild",
+      "Cold",
+      "Hot, then Mild"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let temp = 30;\nif (temp > 25) {\n  console.log(\"Hot\");\n} else if (temp > 10) {\n  console.log(\"Mild\");\n} else {\n  console.log(\"Cold\");\n}"
+     },
+     "output": "Hot"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Cold",
+      "Mild",
+      "Hot",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let temp = 5;\nif (temp > 25) {\n  console.log(\"Hot\");\n} else if (temp > 10) {\n  console.log(\"Mild\");\n} else {\n  console.log(\"Cold\");\n}"
+     },
+     "output": "Cold"
+    }
+   ]
   },
   {
    "kind": "compose",

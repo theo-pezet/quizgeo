@@ -84,6 +84,26 @@
     "A list of values between brackets is an array.",
     "A true or false value is a boolean.",
     "A note ignored by the computer is a comment."
+   ],
+   "variants": [
+    {
+     "prompt": "What does the keyword function do?",
+     "choices": [
+      "Creates a reusable block of code",
+      "Prints a value to the console",
+      "Declares a list of items",
+      "Ends the program at once"
+     ]
+    },
+    {
+     "prompt": "Why are functions useful?",
+     "choices": [
+      "You write code once and call it many times",
+      "They make variables constant",
+      "They replace CSS",
+      "They store data on the server"
+     ]
+    }
    ]
   },
   {
@@ -105,7 +125,37 @@
     "lang": "js",
     "src": "function greet() {\n  console.log(\"Hi!\");\n}\n\ngreet();\ngreet();"
    },
-   "output": "Hi!\nHi!"
+   "output": "Hi!\nHi!",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Bye!\nBye!\nBye!",
+      "Bye!\nBye!",
+      "Bye!",
+      "Nothing at all"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function bye() {\n  console.log(\"Bye!\");\n}\n\nbye();\nbye();\nbye();"
+     },
+     "output": "Bye!\nBye!\nBye!"
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Start\nHi!\nEnd",
+      "Hi!\nStart\nEnd",
+      "Start\nEnd",
+      "Hi!"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function greet() {\n  console.log(\"Hi!\");\n}\n\nconsole.log(\"Start\");\ngreet();\nconsole.log(\"End\");"
+     },
+     "output": "Start\nHi!\nEnd"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -125,7 +175,35 @@
    "code": {
     "lang": "js",
     "src": "function hello() {\n  console.log(\"Hello\");\n}"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Hello",
+      "Nothing",
+      "hello",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function hello() {\n  console.log(\"Hello\");\n}\nhello();"
+     }
+    },
+    {
+     "prompt": "What is missing for this function to print Welcome?",
+     "choices": [
+      "A call: welcome();",
+      "A return line",
+      "A semicolon after }",
+      "Nothing: it prints"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function welcome() {\n  console.log(\"Welcome\");\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -146,7 +224,37 @@
     "lang": "js",
     "src": "function double(n) {\n  return n * 2;\n}\n\nconsole.log(double(4));"
    },
-   "output": "8"
+   "output": "8",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "9",
+      "3",
+      "n * n",
+      "square"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function square(n) {\n  return n * n;\n}\n\nconsole.log(square(3));"
+     },
+     "output": "9"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "undefined",
+      "8",
+      "n * 2",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function double(n) {\n  n * 2;\n}\n\nconsole.log(double(4));"
+     },
+     "output": "undefined"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -162,6 +270,26 @@
     "The value sent back comes from return.",
     "name holds whatever is passed in; it is not shown by itself.",
     "name is an ordinary name chosen by the developer."
+   ],
+   "variants": [
+    {
+     "prompt": "In greet(\"Mia\"), what is \"Mia\"?",
+     "choices": [
+      "An argument: the value passed to the call",
+      "A parameter name of the function",
+      "The value the function returns",
+      "A reserved word of JavaScript"
+     ]
+    },
+    {
+     "prompt": "How many parameters does function add(a, b) have?",
+     "choices": [
+      "2",
+      "1",
+      "0",
+      "3"
+     ]
+    }
    ]
   },
   {
@@ -183,13 +311,55 @@
     "lang": "js",
     "src": "function greet(name) {\n  return \"Hi \" + name;\n}\n\nconsole.log(greet(\"Mia\"));"
    },
-   "output": "Hi Mia"
+   "output": "Hi Mia",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Total: 15",
+      "Total: a + b",
+      "add(5, 10)",
+      "510"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function add(a, b) {\n  return \"Total: \" + (a + b);\n}\n\nconsole.log(add(5, 10));"
+     },
+     "output": "Total: 15"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Hi undefined",
+      "Hi",
+      "Hi name",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "function greet(name) {\n  return \"Hi \" + name;\n}\n\nconsole.log(greet());"
+     },
+     "output": "Hi undefined"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Code written after return, inside the same function, still runs.",
    "isTrue": false,
-   "explain": "return sends the value back and ends the function at once. The lines below it never run."
+   "explain": "return sends the value back and ends the function at once. The lines below it never run.",
+   "variants": [
+    {
+     "prompt": "return stops the function: lines after it, in the same block, never run.",
+     "isTrue": true,
+     "explain": "True. Put return last, or use it on purpose to stop early."
+    },
+    {
+     "prompt": "A function can return a value and then keep printing lines after the return.",
+     "isTrue": false,
+     "explain": "False. return ends the function at once."
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -236,6 +406,26 @@
     "Functions organize code; they do not speed up images.",
     "Code inside a function is just as visible.",
     "Copying is allowed, just much harder to maintain."
+   ],
+   "variants": [
+    {
+     "prompt": "A tax rule changes and the same calculation is copied in five places. What is the best fix?",
+     "choices": [
+      "Put it in one function and call it",
+      "Edit the five copies by hand",
+      "Delete four of the copies",
+      "Add a comment to each copy"
+     ]
+    },
+    {
+     "prompt": "What does DRY stand for?",
+     "choices": [
+      "Don't Repeat Yourself",
+      "Do Run Yearly",
+      "Data Ready Yet",
+      "Delete Repeated Years"
+     ]
+    }
    ]
   },
   {

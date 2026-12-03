@@ -2880,10 +2880,10 @@
    "unitId": "py-concepts-2",
    "prompt": "What does this code print?",
    "choices": [
-    "\"ark\"",
-    "\"arke\"",
-    "\"rke\"",
-    "\"mark\""
+    "ark",
+    "arke",
+    "rke",
+    "mark"
    ],
    "answer": 0,
    "explain": "Slicing [1:4] takes indices 1, 2 and 3 (end excluded): \"a\", \"r\", \"k\".",
@@ -4545,7 +4545,29 @@
     "Hosting the site and making it reachable online"
    ],
    "answer": 0,
-   "explain": "JS runs in the browser: clicks, forms, animations, network calls (fetch)."
+   "explain": "JS runs in the browser: clicks, forms, animations, network calls (fetch).",
+   "variants": [
+    {
+     "prompt": "Which part of a page changes without a reload thanks to JavaScript?",
+     "choices": [
+      "A cart counter updated after a click",
+      "The title in the HTML file",
+      "The colours in the stylesheet",
+      "The domain name of the site"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Where does the JavaScript of a page run?",
+     "choices": [
+      "In the visitor browser",
+      "In the CSS file",
+      "In the DNS server",
+      "In the image files"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4563,7 +4585,37 @@
    "code": {
     "lang": "js",
     "src": "const a = 1;\nconst b = 2;\nconsole.log(a + b);"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "12",
+      "3",
+      "\"3\"",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const a = \"1\";\nconst b = 2;\nconsole.log(a + b);"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "-1",
+      "3",
+      "12",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const a = 1;\nconst b = 2;\nconsole.log(a - b);"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4577,7 +4629,33 @@
     "static"
    ],
    "answer": 0,
-   "explain": "const prevents reassignment (but a const object can still be modified). let is the modern mutable variable; var is the old form, to be avoided."
+   "explain": "const prevents reassignment (but a const object can still be modified). let is the modern mutable variable; var is the old form, to be avoided.",
+   "variants": [
+    {
+     "prompt": "Which declaration creates a variable that CAN be reassigned and is limited to its block?",
+     "choices": [
+      "let",
+      "const",
+      "static",
+      "final"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What happens with this code?",
+     "choices": [
+      "TypeError: assignment to a constant",
+      "max simply becomes 20",
+      "max becomes 1020 as text",
+      "Nothing, the line is skipped"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const max = 10;\nmax = 20;"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4595,7 +4673,37 @@
    "code": {
     "lang": "js",
     "src": "const channels = [\"seo\", \"sea\", \"geo\"];\nconsole.log(channels.length);"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "geo",
+      "seo",
+      "sea",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const channels = [\"seo\", \"sea\", \"geo\"];\nconsole.log(channels[channels.length - 1]);"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "1",
+      "-1",
+      "sea",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const channels = [\"seo\", \"sea\", \"geo\"];\nconsole.log(channels.indexOf(\"sea\"));"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4609,7 +4717,29 @@
     "window.select(\".cta\")"
    ],
    "answer": 0,
-   "explain": "querySelector accepts any CSS selector and returns the first element found; querySelectorAll returns all of them."
+   "explain": "querySelector accepts any CSS selector and returns the first element found; querySelectorAll returns all of them.",
+   "variants": [
+    {
+     "prompt": "How do you select ALL elements that have the class \"cta\"?",
+     "choices": [
+      "document.querySelectorAll(\".cta\")",
+      "document.querySelector(\".cta\")",
+      "document.getAll(\"cta\")",
+      "window.select(\".cta\")"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "How do you select the element with id=\"menu\"?",
+     "choices": [
+      "document.querySelector(\"#menu\")",
+      "document.querySelector(\".menu\")",
+      "document.find(\"menu\")",
+      "document.menu()"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4627,7 +4757,37 @@
    "code": {
     "lang": "js",
     "src": "const btn = document.querySelector(\"button\");\nbtn.addEventListener(\"click\", () => {\n  console.log(\"Thanks!\");\n});"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code do?",
+     "choices": [
+      "Logs the typed text each time the field changes",
+      "Logs once, when the page has loaded",
+      "Clears the field after each key",
+      "Nothing until the form is sent"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const input = document.querySelector(\"input\");\ninput.addEventListener(\"input\", () => {\n  console.log(input.value);\n});"
+     }
+    },
+    {
+     "prompt": "When does the message appear?",
+     "choices": [
+      "When the form is submitted",
+      "When the page loads",
+      "When the mouse moves",
+      "Never"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const form = document.querySelector(\"form\");\nform.addEventListener(\"submit\", () => {\n  console.log(\"Sent\");\n});"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4640,12 +4800,42 @@
     "\"1\"",
     "An error"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "=== compares value AND type: the number 1 and the string \"1\" are different. == (double equals) would have converted and returned true, hence the rule: always ===.",
    "code": {
     "lang": "js",
     "src": "console.log(1 === \"1\");"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "true",
+      "false",
+      "\"1\"",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(1 == \"1\");"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "true",
+      "false",
+      "1",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(1 === Number(\"1\"));"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4657,7 +4847,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "fetch(\"https://api…\").then(r => r.json()): that's how a page loads data without reloading, the modern version of what used to be called AJAX."
+   "explain": "fetch(\"https://api…\").then(r => r.json()): that's how a page loads data without reloading, the modern version of what used to be called AJAX.",
+   "variants": [
+    {
+     "prompt": "fetch() returns a Promise that resolves to the response of the request.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. You then read the body with .json() or .text()."
+    },
+    {
+     "prompt": "fetch() reloads the whole page to get new data.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It calls a URL in the background, without reloading the page."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5079,7 +5289,37 @@
    "code": {
     "lang": "js",
     "src": "const n = [1, 2, 3, 4];\nconsole.log(n.filter((x) => x % 2 === 0));"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "[ 1, 3 ]",
+      "[ 2, 4 ]",
+      "[ 1, 2, 3, 4 ]",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const n = [1, 2, 3, 4];\nconsole.log(n.filter((x) => x % 2 === 1));"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "[ 2, 4, 6, 8 ]",
+      "[ 1, 2, 3, 4 ]",
+      "[ 2, 4 ]",
+      "20"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const n = [1, 2, 3, 4];\nconsole.log(n.map((x) => x * 2));"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5097,7 +5337,37 @@
    "code": {
     "lang": "js",
     "src": "let products;\nfetch(\"/api/products\").then((r) => r.json()).then((d) => { products = d; });\nconsole.log(products);"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "A then C then B",
+      "A then B then C",
+      "B then A then C",
+      "C then A then B"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");"
+     }
+    },
+    {
+     "prompt": "What does this code print when the API answers [1, 2]?",
+     "choices": [
+      "2",
+      "undefined",
+      "A pending Promise",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "async function load() {\n  const r = await fetch(\"/api/products\");\n  const products = await r.json();\n  console.log(products.length);\n}\nload();"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5115,7 +5385,37 @@
    "code": {
     "lang": "js",
     "src": "form.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  console.log(form.email.value);\n});"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What happens without e.preventDefault()?",
+     "choices": [
+      "The browser submits the form and loads a new page",
+      "Nothing at all is sent to the server",
+      "The email field is cleared and deleted",
+      "The script crashes with an error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "form.addEventListener(\"submit\", (e) => {\n  console.log(form.email.value);\n});"
+     }
+    },
+    {
+     "prompt": "What does this code do on click?",
+     "choices": [
+      "Stops the link from opening, then logs Clicked",
+      "Opens the link twice in a row",
+      "Opens the link, then logs Clicked",
+      "Nothing happens at all"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "link.addEventListener(\"click\", (e) => {\n  e.preventDefault();\n  console.log(\"Clicked\");\n});"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5133,7 +5433,37 @@
    "code": {
     "lang": "js",
     "src": "const text = '{\"name\": \"Summer\", \"budget\": 1200}';\nconst data = JSON.parse(text);\nconsole.log(data.budget);"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "Summer",
+      "\"Summer\"",
+      "An error",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const text = '{\"name\": \"Summer\", \"budget\": 1200}';\nconst data = JSON.parse(text);\nconsole.log(data.name);"
+     }
+    },
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "undefined",
+      "1200",
+      "An error",
+      "null"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const text = '{\"name\": \"Summer\", \"budget\": 1200}';\nconst data = JSON.parse(text);\nconsole.log(data.cost);"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5147,7 +5477,29 @@
     "Because GTM refuses to load scripts without async"
    ],
    "answer": 0,
-   "explain": "A script without async/defer halts rendering until it has downloaded: bad for LCP."
+   "explain": "A script without async/defer halts rendering until it has downloaded: bad for LCP.",
+   "variants": [
+    {
+     "prompt": "What does defer do on a script tag?",
+     "choices": [
+      "Runs it after the HTML has been read, in order",
+      "Runs it before anything else",
+      "Blocks rendering until it loads",
+      "Never runs it"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which attribute runs a script as soon as it is downloaded, in any order?",
+     "choices": [
+      "async",
+      "defer",
+      "lazy",
+      "module"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5447,7 +5799,29 @@
     "A \"direct\" session, because the link comes from an email"
    ],
    "answer": 0,
-   "explain": "The utm_* parameters are read by GA4 to attribute the source. Adding a canonical on /offre avoids duplicates on the SEO side."
+   "explain": "The utm_* parameters are read by GA4 to attribute the source. Adding a canonical on /offre avoids duplicates on the SEO side.",
+   "variants": [
+    {
+     "prompt": "A link has no UTM parameters and comes from a partner blog. What does GA4 usually record?",
+     "choices": [
+      "A referral from the partner domain",
+      "A direct session with no source",
+      "A paid search session",
+      "Nothing at all is recorded"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which UTM parameter names the specific campaign?",
+     "choices": [
+      "utm_campaign",
+      "utm_source",
+      "utm_medium",
+      "utm_term"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5461,7 +5835,29 @@
     "Redirect all 300 URLs to the homepage"
    ],
    "answer": 0,
-   "explain": "A 301 transfers authority and guides the user; a 404 loses both. It's the first task of any migration."
+   "explain": "A 301 transfers authority and guides the user; a 404 loses both. It's the first task of any migration.",
+   "variants": [
+    {
+     "prompt": "Why not redirect all old URLs to the homepage?",
+     "choices": [
+      "Google treats it like a 404 and users get lost",
+      "It is illegal in most countries",
+      "It breaks HTTPS on the whole site",
+      "It deletes the homepage from Google"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which status code means a permanent redirect?",
+     "choices": [
+      "301",
+      "302",
+      "404",
+      "500"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -5473,7 +5869,27 @@
     "False"
    ],
    "answer": 1,
-   "explain": "The <div> is neither keyboard-focusable nor announced as a button by screen readers, and GTM \"click\" triggers detect it less reliably. Use <button> or <a>."
+   "explain": "The <div> is neither keyboard-focusable nor announced as a button by screen readers, and GTM \"click\" triggers detect it less reliably. Use <button> or <a>.",
+   "variants": [
+    {
+     "prompt": "A real button element is focusable and works with Enter and Space by default.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. A div needs extra role, tabindex and key handling to match it."
+    },
+    {
+     "prompt": "Screen readers announce a clickable div as a button automatically.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Without role and keyboard support, it is just text to assistive tools."
+    }
+   ]
   },
   {
    "kind": "qcm",

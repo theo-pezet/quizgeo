@@ -84,6 +84,26 @@
     "Printing is the job of console.log.",
     "CSS files are not variables.",
     "A mistake in the code is a bug."
+   ],
+   "variants": [
+    {
+     "prompt": "What does let do?",
+     "choices": [
+      "Declares a variable",
+      "Prints a value",
+      "Ends the program",
+      "Imports a file"
+     ]
+    },
+    {
+     "prompt": "Why store a value in a variable?",
+     "choices": [
+      "To reuse it later by its name",
+      "To make the page faster",
+      "To hide it from the browser",
+      "To print it automatically"
+     ]
+    }
    ]
   },
   {
@@ -105,7 +125,37 @@
     "lang": "js",
     "src": "let city = \"Paris\";\nconsole.log(city);"
    },
-   "output": "Paris"
+   "output": "Paris",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Lyon",
+      "city",
+      "\"Lyon\"",
+      "undefined"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let city = \"Lyon\";\nconsole.log(city);"
+     },
+     "output": "Lyon"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "city",
+      "Lyon",
+      "undefined",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let city = \"Lyon\";\nconsole.log(\"city\");"
+     },
+     "output": "city"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -126,7 +176,37 @@
     "lang": "js",
     "src": "let score = 5;\nscore = 8;\nconsole.log(score);"
    },
-   "output": "8"
+   "output": "8",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "9",
+      "12",
+      "93"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let level = 9;\nlevel = 3;\nconsole.log(level);"
+     },
+     "output": "3"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "7",
+      "5",
+      "2",
+      "52"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let score = 5;\nscore = score + 2;\nconsole.log(score);"
+     },
+     "output": "7"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -146,13 +226,53 @@
    "code": {
     "lang": "js",
     "src": "const vat = 0.2;\nvat = 0.1;"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What happens when this code runs?",
+     "choices": [
+      "tax becomes 0.1",
+      "An error: let cannot change",
+      "tax becomes 0.3",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let tax = 0.2;\ntax = 0.1;\nconsole.log(tax);"
+     }
+    },
+    {
+     "prompt": "Which keyword should replace ___ for a value that must never change?",
+     "choices": [
+      "const",
+      "let",
+      "var",
+      "fixed"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "___ VAT_RATE = 0.2;"
+     }
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "let total = 0; creates a variable named total that holds the number 0.",
    "isTrue": true,
-   "explain": "let declares the variable, total is its name, and = stores the value 0 in it."
+   "explain": "let declares the variable, total is its name, and = stores the value 0 in it.",
+   "variants": [
+    {
+     "prompt": "const name = \"Ana\"; creates a constant named name that holds the text Ana.",
+     "isTrue": true,
+     "explain": "True. const declares a variable that cannot get a new value."
+    },
+    {
+     "prompt": "let total; gives total the value 0 automatically.",
+     "isTrue": false,
+     "explain": "False. A variable declared without a value is undefined."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -168,6 +288,26 @@
     "A name cannot contain a space.",
     "A hyphen is read as a minus sign.",
     "Special characters such as ! are not allowed in names."
+   ],
+   "variants": [
+    {
+     "prompt": "Which name follows camelCase?",
+     "choices": [
+      "userEmail",
+      "user email",
+      "User-Email",
+      "user_email!"
+     ]
+    },
+    {
+     "prompt": "Which of these is NOT a valid variable name?",
+     "choices": [
+      "2total",
+      "total2",
+      "totalPrice",
+      "_total"
+     ]
+    }
    ]
   },
   {
@@ -189,7 +329,37 @@
     "lang": "js",
     "src": "let name;\nconsole.log(name);"
    },
-   "output": "undefined"
+   "output": "undefined",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "undefined",
+      "price",
+      "0",
+      "null (empty)"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let price;\nconsole.log(price);"
+     },
+     "output": "undefined"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "null",
+      "undefined",
+      "0",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let price = null;\nconsole.log(price);"
+     },
+     "output": "null"
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -240,7 +410,37 @@
     "lang": "js",
     "src": "let price = 10;\nlet total = price * 2;\nconsole.log(total);"
    },
-   "output": "20"
+   "output": "20",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "30",
+      "price * 3",
+      "10",
+      "103"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let price = 10;\nlet total = price * 3;\nconsole.log(total);"
+     },
+     "output": "30"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "15",
+      "5 + 10",
+      "510",
+      "10"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let a = 5;\nlet b = 10;\nconsole.log(a + b);"
+     },
+     "output": "15"
+    }
+   ]
   },
   {
    "kind": "compose",

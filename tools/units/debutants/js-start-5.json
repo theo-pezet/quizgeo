@@ -89,7 +89,37 @@
     "lang": "js",
     "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nconsole.log(fruits[0]);"
    },
-   "output": "apple"
+   "output": "apple",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "kiwi",
+      "apple",
+      "pear",
+      "undefined"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nconsole.log(fruits[2]);"
+     },
+     "output": "kiwi"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "undefined",
+      "kiwi",
+      "apple",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nconsole.log(fruits[3]);"
+     },
+     "output": "undefined"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -110,7 +140,37 @@
     "lang": "js",
     "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nconsole.log(fruits.length);"
    },
-   "output": "3"
+   "output": "3",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "0",
+      "1",
+      "undefined",
+      "[]"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let cart = [];\nconsole.log(cart.length);"
+     },
+     "output": "0"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "4",
+      "3",
+      "5",
+      "mango"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nfruits.push(\"mango\");\nconsole.log(fruits.length);"
+     },
+     "output": "4"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +190,35 @@
    "code": {
     "lang": "js",
     "src": "let cart = [\"shoes\"];\ncart.push(\"hat\");"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "shoes,hat,scarf",
+      "scarf,hat,shoes",
+      "shoes,scarf",
+      "scarf"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let cart = [\"shoes\", \"hat\"];\ncart.push(\"scarf\");\nconsole.log(cart.join(\",\"));"
+     }
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "hat",
+      "shoes",
+      "2",
+      "undefined"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let cart = [\"shoes\"];\ncart.push(\"hat\");\nconsole.log(cart[1]);"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -151,7 +239,35 @@
     "lang": "js",
     "src": "for (let i = 0; i < 3; i++) {\n  console.log(\"Hi\");\n}"
    },
-   "output": "Hi\nHi\nHi"
+   "output": "Hi\nHi\nHi",
+   "variants": [
+    {
+     "prompt": "How many times is Go printed?",
+     "choices": [
+      "5",
+      "4",
+      "6",
+      "Once"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "for (let i = 0; i < 5; i++) {\n  console.log(\"Go\");\n}"
+     }
+    },
+    {
+     "prompt": "How many times is Go printed?",
+     "choices": [
+      "2",
+      "3",
+      "1",
+      "Never"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "for (let i = 1; i < 3; i++) {\n  console.log(\"Go\");\n}"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -172,7 +288,37 @@
     "lang": "js",
     "src": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}"
    },
-   "output": "1\n2\n3"
+   "output": "1\n2\n3",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "0\n1\n2",
+      "1\n2\n3",
+      "0\n1\n2\n3",
+      "3"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}"
+     },
+     "output": "0\n1\n2"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "2\n4\n6",
+      "1\n2\n3",
+      "2\n4",
+      "6"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "for (let i = 2; i <= 6; i += 2) {\n  console.log(i);\n}"
+     },
+     "output": "2\n4\n6"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -193,13 +339,55 @@
     "lang": "js",
     "src": "let colors = [\"red\", \"blue\"];\nfor (const c of colors) {\n  console.log(c);\n}"
    },
-   "output": "red\nblue"
+   "output": "red\nblue",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "RED\nBLUE",
+      "red\nblue",
+      "RED",
+      "0\n1"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let colors = [\"red\", \"blue\"];\nfor (const c of colors) {\n  console.log(c.toUpperCase());\n}"
+     },
+     "output": "RED\nBLUE"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "2",
+      "abc",
+      "0"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let count = 0;\nfor (const letter of [\"a\", \"b\", \"c\"]) {\n  count++;\n}\nconsole.log(count);"
+     },
+     "output": "3"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "In [\"a\", \"b\", \"c\"], the item \"c\" is at index 3.",
    "isTrue": false,
-   "explain": "Counting starts at 0: \"a\" is at 0, \"b\" at 1 and \"c\" at 2."
+   "explain": "Counting starts at 0: \"a\" is at 0, \"b\" at 1 and \"c\" at 2.",
+   "variants": [
+    {
+     "prompt": "In [\"a\", \"b\", \"c\"], the item \"a\" is at index 0.",
+     "isTrue": true,
+     "explain": "True. Indexes start at 0, so the last item of 3 is at index 2."
+    },
+    {
+     "prompt": "The last item of an array of 5 items is at index 5.",
+     "isTrue": false,
+     "explain": "False. It is at index 4: indexes run from 0 to length - 1."
+    }
+   ]
   },
   {
    "kind": "compose",
@@ -250,7 +438,37 @@
     "lang": "js",
     "src": "let total = 0;\nfor (const price of [5, 10, 15]) {\n  total = total + price;\n}\nconsole.log(total);"
    },
-   "output": "30"
+   "output": "30",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "60",
+      "30",
+      "102030",
+      "0"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let total = 0;\nfor (const price of [10, 20, 30]) {\n  total = total + price;\n}\nconsole.log(total);"
+     },
+     "output": "60"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "9",
+      "0",
+      "345"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "let biggest = 0;\nfor (const n of [3, 1, 2]) {\n  if (n > biggest) biggest = n;\n}\nconsole.log(biggest);"
+     },
+     "output": "3"
+    }
+   ]
   },
   {
    "kind": "compose",

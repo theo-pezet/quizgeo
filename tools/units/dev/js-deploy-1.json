@@ -89,7 +89,27 @@
     "A copy of node_modules for the server",
     "The test report of the project"
    ],
-   "explain": "The build compiles, bundles and minifies. The host serves or runs that output."
+   "explain": "The build compiles, bundles and minifies. The host serves or runs that output.",
+   "variants": [
+    {
+     "prompt": "What does npm run dev usually start?",
+     "choices": [
+      "A local development server",
+      "A production build",
+      "A deployment",
+      "The tests in CI"
+     ]
+    },
+    {
+     "prompt": "Which folder usually holds the result of the build?",
+     "choices": [
+      "dist",
+      "node_modules",
+      ".git",
+      "src"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -100,7 +120,27 @@
     "Directly in the source code, in a constant",
     "In the README, for the next developer"
    ],
-   "explain": "Public prefixes (NEXT_PUBLIC_, VITE_) end up in the browser bundle. Secrets stay in server variables."
+   "explain": "Public prefixes (NEXT_PUBLIC_, VITE_) end up in the browser bundle. Secrets stay in server variables.",
+   "variants": [
+    {
+     "prompt": "Which variable is fine to expose to the browser?",
+     "choices": [
+      "The public site URL",
+      "The database password",
+      "The CMS write token",
+      "The Stripe secret key"
+     ]
+    },
+    {
+     "prompt": "Where do production secrets belong?",
+     "choices": [
+      "In the host settings, as environment variables",
+      "In a committed config file in the repo",
+      "In the frontend bundle, minified",
+      "In a public README for the team"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -111,7 +151,27 @@
     "Avoiding writing any automated test",
     "Hiding the code from the rest of the team"
    ],
-   "explain": "Product, marketing and QA can click through the change before merge. Bugs found there cost nothing."
+   "explain": "Product, marketing and QA can click through the change before merge. Bugs found there cost nothing.",
+   "variants": [
+    {
+     "prompt": "What is a staging environment for?",
+     "choices": [
+      "Testing a release in conditions close to production",
+      "Storing old backups of the database",
+      "Hosting the company blog for readers",
+      "Running the code editor of the team"
+     ]
+    },
+    {
+     "prompt": "Who usually checks a preview deployment?",
+     "choices": [
+      "The team and reviewers, before merging",
+      "Every customer, all at once",
+      "Only the Google crawler",
+      "Nobody ever looks at it"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -126,7 +186,35 @@
    "code": {
     "lang": "yaml",
     "src": "on: pull_request\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test\n      - run: npm run build"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "When does this workflow run?",
+     "choices": [
+      "On every push to main",
+      "On every pull request",
+      "Once a day",
+      "Never"
+     ],
+     "code": {
+      "lang": "yaml",
+      "src": "on:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm run build"
+     }
+    },
+    {
+     "prompt": "If npm test fails in this job, what happens to npm run build?",
+     "choices": [
+      "It does not run: the job stops",
+      "It runs anyway",
+      "It runs twice",
+      "It deploys to production"
+     ],
+     "code": {
+      "lang": "yaml",
+      "src": "steps:\n  - run: npm ci\n  - run: npm test\n  - run: npm run build"
+     }
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -137,7 +225,27 @@
     "A Kubernetes cluster",
     "A container with a database"
    ],
-   "explain": "Static files on a CDN are fast, cheap and nearly impossible to take down."
+   "explain": "Static files on a CDN are fast, cheap and nearly impossible to take down.",
+   "variants": [
+    {
+     "prompt": "An app needs a long-running background worker and a database. Which hosting fits?",
+     "choices": [
+      "Containers or a managed platform with a database",
+      "Static hosting on a CDN only",
+      "A shared folder on a laptop",
+      "An email server with a large inbox"
+     ]
+    },
+    {
+     "prompt": "What is serverless hosting good at?",
+     "choices": [
+      "Running small functions on demand",
+      "Hosting a database forever",
+      "Keeping a process running 24/7",
+      "Replacing DNS"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -148,7 +256,27 @@
     "The container is built first, then the image",
     "Images only work on Windows machines"
    ],
-   "explain": "Same image, same behaviour everywhere: no more it works on my machine."
+   "explain": "Same image, same behaviour everywhere: no more it works on my machine.",
+   "variants": [
+    {
+     "prompt": "Which file describes how to build a Docker image?",
+     "choices": [
+      "Dockerfile",
+      "package.json",
+      ".gitignore",
+      "docker.lock"
+     ]
+    },
+    {
+     "prompt": "Why use Docker containers?",
+     "choices": [
+      "The app runs the same on every machine",
+      "They make code private",
+      "They replace Git",
+      "They remove the need for tests"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -159,13 +287,45 @@
     "An MX record",
     "A TXT record"
    ],
-   "explain": "A CNAME points a name to another name. An A record points to an IP address; MX handles email."
+   "explain": "A CNAME points a name to another name. An A record points to an IP address; MX handles email.",
+   "variants": [
+    {
+     "prompt": "Which DNS record points example.com to the IP address 203.0.113.10?",
+     "choices": [
+      "An A record",
+      "A CNAME record",
+      "An MX record",
+      "A TXT record"
+     ]
+    },
+    {
+     "prompt": "Which DNS record is often used to prove you own a domain?",
+     "choices": [
+      "A TXT record",
+      "An MX record",
+      "An A record",
+      "A CNAME record"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "After a release breaks checkout, the first move is to roll back to the previous version, then investigate.",
    "isTrue": true,
-   "explain": "True. Restore service first, debug second. Good hosts keep previous builds one click away."
+   "explain": "True. Restore service first, debug second. Good hosts keep previous builds one click away.",
+   "variants": [
+    {
+     "prompt": "Error monitoring tools like Sentry help spot a broken release quickly.",
+     "isTrue": true,
+     "explain": "True. They report errors from real users, with the stack trace and the release."
+    },
+    {
+     "prompt": "After a broken release, fixing forward is always better than rolling back.",
+     "isTrue": false,
+     "explain": "False. Roll back first to protect users, then fix calmly."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -176,7 +336,27 @@
     "Dockerfile",
     ".github/workflows/ci.yml"
    ],
-   "explain": "The lock file, the Dockerfile and the workflows belong in Git. Secrets do not; list .env in .gitignore."
+   "explain": "The lock file, the Dockerfile and the workflows belong in Git. Secrets do not; list .env in .gitignore.",
+   "variants": [
+    {
+     "prompt": "Which file is safe and useful to commit?",
+     "choices": [
+      ".env.example with empty values",
+      ".env with production keys",
+      "id_rsa private key",
+      "credentials.json"
+     ]
+    },
+    {
+     "prompt": "A colleague committed a .env with keys. What must happen?",
+     "choices": [
+      "Rotate the keys and remove the file",
+      "Nothing if the repo is private",
+      "Rename the file",
+      "Add a comment"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -187,7 +367,27 @@
     "It skips the installation of dependencies",
     "It publishes the package to the registry"
    ],
-   "explain": "npm ci is strict and reproducible: it fails if package.json and the lock file disagree."
+   "explain": "npm ci is strict and reproducible: it fails if package.json and the lock file disagree.",
+   "variants": [
+    {
+     "prompt": "What does npm ci do if package.json and the lockfile disagree?",
+     "choices": [
+      "It stops with an error",
+      "It updates the lockfile",
+      "It ignores package.json",
+      "It installs the latest versions"
+     ]
+    },
+    {
+     "prompt": "Which command should a CI pipeline use to install dependencies?",
+     "choices": [
+      "npm ci",
+      "npm update",
+      "npm install --latest",
+      "npm audit fix --force"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",

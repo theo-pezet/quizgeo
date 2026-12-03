@@ -84,6 +84,26 @@
     "Colors and layout are the job of CSS.",
     "Headings and paragraphs are the job of HTML.",
     "Hosting is done by a server, not by a language in the page."
+   ],
+   "variants": [
+    {
+     "prompt": "A button must show a message when clicked. Which language does that?",
+     "choices": [
+      "JavaScript",
+      "HTML",
+      "CSS only",
+      "SQL"
+     ]
+    },
+    {
+     "prompt": "Which task needs JavaScript in a web page?",
+     "choices": [
+      "Checking a form before it is sent",
+      "Writing the headings of the page",
+      "Choosing the font of the text",
+      "Adding an image file to a folder"
+     ]
+    }
    ]
   },
   {
@@ -105,7 +125,37 @@
     "lang": "js",
     "src": "console.log(\"Hello\");"
    },
-   "output": "Hello"
+   "output": "Hello",
+   "variants": [
+    {
+     "prompt": "What does this line show in the console?",
+     "choices": [
+      "Bonjour",
+      "\"Bonjour\"",
+      "console.log",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Bonjour\");"
+     },
+     "output": "Bonjour"
+    },
+    {
+     "prompt": "What does this line show in the console?",
+     "choices": [
+      "42",
+      "\"42\"",
+      "forty-two",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(42);"
+     },
+     "output": "42"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -126,7 +176,37 @@
     "lang": "js",
     "src": "console.log(2 + 3);"
    },
-   "output": "5"
+   "output": "5",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "12",
+      "10 + 2",
+      "102",
+      "\"12\""
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(10 + 2);"
+     },
+     "output": "12"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "6",
+      "3 * 2",
+      "32",
+      "5"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(3 * 2);"
+     },
+     "output": "6"
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -147,13 +227,55 @@
     "lang": "js",
     "src": "console.log(\"2 + 3\");"
    },
-   "output": "2 + 3"
+   "output": "2 + 3",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "10 + 2",
+      "12",
+      "102",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"10 + 2\");"
+     },
+     "output": "10 + 2"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3 * 2",
+      "6",
+      "32",
+      "An error"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log('3 * 2');"
+     },
+     "output": "3 * 2"
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "\"42\" (with quotes) and 42 (without quotes) are the same kind of value in JavaScript.",
    "isTrue": false,
-   "explain": "\"42\" is a string (text) and 42 is a number. Only the number can be used in calculations."
+   "explain": "\"42\" is a string (text) and 42 is a number. Only the number can be used in calculations.",
+   "variants": [
+    {
+     "prompt": "\"7\" is a string, while 7 is a number.",
+     "isTrue": true,
+     "explain": "True. Quotes make it text; without quotes it is a number you can calculate with."
+    },
+    {
+     "prompt": "\"7\" * 2 and \"7\" + 2 give the same result in JavaScript.",
+     "isTrue": false,
+     "explain": "False. * converts to a number and gives 14; + with a string joins and gives \"72\"."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -174,7 +296,37 @@
     "lang": "js",
     "src": "// Say hello\nconsole.log(\"Hi\");"
    },
-   "output": "Hi"
+   "output": "Hi",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Done",
+      "Step two\nDone",
+      "An error",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "// Step two\nconsole.log(\"Done\");"
+     },
+     "output": "Done"
+    },
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "A",
+      "A\nB",
+      "B",
+      "Nothing"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"A\");\n/* console.log(\"B\"); */"
+     },
+     "output": "A"
+    }
+   ]
   },
   {
    "kind": "bugline",
@@ -219,6 +371,26 @@
     "Without quotes, blue is read as a name, not as text.",
     "42 is a number.",
     "3.5 is a number with a decimal point."
+   ],
+   "variants": [
+    {
+     "prompt": "Which of these is a number?",
+     "choices": [
+      "3.5",
+      "\"3.5\"",
+      "'3.5'",
+      "three"
+     ]
+    },
+    {
+     "prompt": "Which of these is a string?",
+     "choices": [
+      "'42'",
+      "42",
+      "4.2",
+      "true"
+     ]
+    }
    ]
   },
   {
@@ -240,7 +412,35 @@
     "lang": "js",
     "src": "console.log(\"One\");\nconsole.log(\"Two\");\n// console.log(\"Three\");"
    },
-   "output": "One\nTwo"
+   "output": "One\nTwo",
+   "variants": [
+    {
+     "prompt": "How many lines appear in the console?",
+     "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "// console.log(\"One\");\nconsole.log(\"Two\");\n// console.log(\"Three\");"
+     }
+    },
+    {
+     "prompt": "How many lines appear in the console?",
+     "choices": [
+      "3",
+      "2",
+      "1",
+      "0"
+     ],
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"A\");\nconsole.log(\"B\");\nconsole.log(\"C\");"
+     }
+    }
+   ]
   },
   {
    "kind": "compose",

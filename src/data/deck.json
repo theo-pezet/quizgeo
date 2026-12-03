@@ -626,6 +626,9 @@
    "example": "Recognizing the Apple logo or the Nike \"Swoosh\" immediately without seeing the name.",
    "tags": [
     "#Branding"
+   ],
+   "alts": [
+    "The share of people who know a brand, when prompted or on their own."
    ]
   },
   {
@@ -728,6 +731,9 @@
    "example": "Creating an email list specifically for \"Customers who haven't bought in 6 months\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A group within your market whose members share traits such as age, place or interests."
    ]
   },
   {
@@ -740,6 +746,9 @@
    "example": "Using HubSpot to track every conversation your sales team has with a lead.",
    "tags": [
     "#Tech"
+   ],
+   "alts": [
+    "Software that keeps every contact, conversation and deal with customers in one place."
    ]
   },
   {
@@ -1283,6 +1292,9 @@
    "example": "People being willing to pay $1000 for a phone just because it has an Apple logo.",
    "tags": [
     "#Branding"
+   ],
+   "alts": [
+    "The extra value a known name adds, letting a product sell more or at a higher price."
    ]
   },
   {
@@ -1653,6 +1665,9 @@
    "example": "A brand tracking the hashtag #Badminton to see what players are complaining about regarding their rackets.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Monitoring social networks for mentions of a brand, rivals and topics."
    ]
   },
   {
@@ -1665,6 +1680,9 @@
    "example": "Volvo positioning itself as the \"safest\" car brand in the world.",
    "tags": [
     "#Branding"
+   ],
+   "alts": [
+    "The distinct place a brand wants to hold in the minds of its target buyers, against rivals."
    ]
   },
   {
@@ -1911,6 +1929,9 @@
    "example": "Marketing a tool by saying \"Stop losing $100 every day\" instead of \"Save $100 every day\".",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "People feel a loss about twice as strongly as an equal gain."
    ]
   },
   {
@@ -1936,7 +1957,10 @@
    "tags": [
     "#Content_Strategy"
    ],
-   "cloze": "A classic marketing model: {{c1::Attention, Interest, Desire, Action}}."
+   "cloze": "A classic marketing model: {{c1::Attention, Interest, Desire, Action}}.",
+   "alts": [
+    "A four-step sequence for persuasive messages: catch the eye, spark interest, create want, ask to act."
+   ]
   },
   {
    "id": "marketing-pas-framework",
@@ -1949,7 +1973,10 @@
    "tags": [
     "#Copywriting"
    ],
-   "cloze": "A three-step copywriting framework: {{c1::Problem, Agitate, Solution}}. You name the reader's pain, make it feel unbearable, then present the offer as the way out."
+   "cloze": "A three-step copywriting framework: {{c1::Problem, Agitate, Solution}}. You name the reader's pain, make it feel unbearable, then present the offer as the way out.",
+   "alts": [
+    "A copy structure: state the pain, stir it up, then offer the fix."
+   ]
   },
   {
    "id": "marketing-social-currency",
@@ -2065,6 +2092,9 @@
    "example": "Choosing a Micro-influencer for higher engagement instead of a Mega-influencer for broad reach.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "The usual size bands of creators, from nano to mega, by follower count."
    ]
   },
   {
@@ -2287,6 +2317,9 @@
    "example": "Innocent Drinks talks like a funny friend on its bottles, its website and its social posts: the same playful personality is recognizable everywhere.",
    "tags": [
     "#Branding"
+   ],
+   "alts": [
+    "The stable personality a brand speaks with in every message."
    ]
   },
   {
@@ -2552,6 +2585,9 @@
    "example": "Comparing your email open rate of 20% to the industry average of 25%.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Comparing your results and methods with the best in your industry to find gaps."
    ]
   },
   {
@@ -2588,6 +2624,9 @@
    "example": "Warby Parker or Dollar Shave Club selling via their own websites.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A brand selling straight to buyers through its own channels, without retailers."
    ]
   },
   {
@@ -2600,6 +2639,9 @@
    "example": "A customer being able to buy online and return the product in a physical store.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "One joined-up customer experience across store, site, app and service."
    ]
   },
   {
@@ -2684,6 +2726,9 @@
    "example": "\"I'm spending too much on ads and not getting any sales.\"",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A concrete problem or frustration your target customers face and want solved."
    ]
   },
   {
@@ -2899,6 +2944,9 @@
    "example": "For Airbnb it's \"Nights Booked\"; for WhatsApp, \"Messages Sent\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The single metric that best reflects the value customers get, used to align teams."
    ]
   },
   {
@@ -2938,6 +2986,9 @@
    "example": "A lead who has downloaded 3 whitepapers and attended a webinar.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A lead that marketing judges ready for sales, based on profile and engagement."
    ]
   },
   {
@@ -2950,6 +3001,9 @@
    "example": "A lead who requested a pricing quote or a 1-on-1 demo.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A lead that sales has checked and confirmed as a real sales opportunity."
    ]
   },
   {
@@ -2962,6 +3016,9 @@
    "example": "A lead that the sales team agrees to work on after a quick manual review.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The step where sales agrees to take on a lead passed by marketing."
    ]
   },
   {
@@ -2975,7 +3032,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "A lead qualification framework: {{c1::Budget, Authority, Need, Timeline}}."
+   "cloze": "A lead qualification framework: {{c1::Budget, Authority, Need, Timeline}}.",
+   "alts": [
+    "A four-question check on a prospect: budget, decision power, need and timing."
+   ]
   },
   {
    "id": "marketing-champ",
@@ -3012,6 +3072,9 @@
    "example": "Getting a higher-quality list and keeping proof of each subscriber's consent, useful under GDPR, even though the regulation does not require this mechanism.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "Confirming a sign-up by clicking a link sent by email."
    ]
   },
   {
@@ -3024,6 +3087,9 @@
    "example": "If your reputation is low, your emails will go straight to the Spam folder.",
    "tags": [
     "#Email"
+   ],
+   "alts": [
+    "The trust score mailbox providers give a sender, based on complaints, bounces and engagement."
    ]
   },
   {
@@ -3036,6 +3102,9 @@
    "example": "Setting up DMARC to prevent hackers from spoofing your domain for phishing.",
    "tags": [
     "#Tech_Email"
+   ],
+   "alts": [
+    "A DNS record that tells mailbox providers what to do with emails failing authentication, and sends reports."
    ]
   },
   {
@@ -3048,6 +3117,9 @@
    "example": "A digital \"signature\" that proves an email was actually sent by your brand.",
    "tags": [
     "#Tech_Email"
+   ],
+   "alts": [
+    "A signature in each email header, checked with a public key in DNS, proving it was not altered."
    ]
   },
   {
@@ -3060,6 +3132,9 @@
    "example": "Adding Mailchimp's or Brevo's servers to your SPF record so they are allowed to send email on behalf of your domain.",
    "tags": [
     "#Tech_Email"
+   ],
+   "alts": [
+    "A DNS record listing the servers allowed to send email for a domain."
    ]
   },
   {
@@ -3404,6 +3479,9 @@
    "example": "Asking users \"Have you heard of this brand?\" after they saw a YouTube ad.",
    "tags": [
     "#Social_Ads"
+   ],
+   "alts": [
+    "A survey comparing exposed and unexposed people to measure an ad effect on perception."
    ]
   },
   {
@@ -3441,6 +3519,9 @@
    "example": "Théo posting about his company's new AI features on his personal LinkedIn.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Staff sharing company news and content on their own social accounts."
    ]
   },
   {
@@ -3453,6 +3534,9 @@
    "example": "Responding to every comment on a YouTube channel to build a loyal fanbase.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Animating and moderating an online community and its conversations."
    ]
   },
   {
@@ -3894,6 +3978,9 @@
    "example": "Analyzing mentions on X (formerly Twitter) to see if people are happy or angry about a new product launch.",
    "tags": [
     "#Social_Media"
+   ],
+   "alts": [
+    "Automatically sorting texts like reviews into positive, negative or neutral."
    ]
   },
   {
@@ -3942,6 +4029,9 @@
    "example": "Asking \"How satisfied were you with your support call today?\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A satisfaction score from a quick rating question right after an interaction."
    ]
   },
   {
@@ -3954,6 +4044,9 @@
    "example": "Asking \"How easy was it to get your refund?\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "A score of how much effort a customer needed to get something done."
    ]
   },
   {
@@ -4471,6 +4564,9 @@
    "example": "Airlines raising ticket prices as the plane fills up or as the date gets closer.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Prices that move in real time with demand, time or stock, like airline seats."
    ]
   },
   {
@@ -4483,6 +4579,9 @@
    "example": "If you raise prices by 10% and lose 50% of your customers, your price elasticity is high.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "How strongly the quantity bought reacts when the price changes."
    ]
   },
   {
@@ -4495,6 +4594,9 @@
    "example": "Mapping the path from \"Saw a LinkedIn post\" to \"Signed a $10k contract\".",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Drawing every step and contact a customer has with a brand, from first look to after purchase."
    ]
   },
   {
@@ -4507,6 +4609,9 @@
    "example": "A physical store, a Facebook ad, a support chat, or an unboxing experience.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Any moment where a customer interacts with a brand: an ad, a page, a call, a parcel."
    ]
   },
   {
@@ -4585,6 +4690,9 @@
    "example": "Showing a \"crossed out\" price of $100 so the $20 price looks like a huge bargain.",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "The first number seen shapes how later numbers are judged."
    ]
   },
   {
@@ -4597,6 +4705,9 @@
    "example": "Giving away a free high-quality e-book so the user feels \"obligated\" to buy your course.",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "The urge to give back after receiving something."
    ]
   },
   {
@@ -4609,6 +4720,9 @@
    "example": "\"Only 3 items left in stock!\".",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "Things seem more desirable when they are rare or about to run out."
    ]
   },
   {
@@ -4621,6 +4735,9 @@
    "example": "Using a doctor or a professional athlete to endorse a health product.",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "People tend to trust and follow experts and official figures."
    ]
   },
   {
@@ -4633,6 +4750,9 @@
    "example": "Asking a user for a small \"Yes\" (a free trial) to make them more likely to say a big \"Yes\" later.",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "People want to act in line with what they already said or did."
    ]
   },
   {
@@ -4645,6 +4765,9 @@
    "example": "Using \"About Us\" pages to show the human side of a marketing agency.",
    "tags": [
     "#Psychology"
+   ],
+   "alts": [
+    "People are more easily persuaded by those they like or feel close to."
    ]
   },
   {
@@ -4681,6 +4804,9 @@
    "example": "Being the first brand someone thinks of when they need \"Badminton shoes\".",
    "tags": [
     "#Branding"
+   ],
+   "alts": [
+    "How easily a brand comes to mind when someone is about to buy."
    ]
   },
   {
@@ -4964,6 +5090,9 @@
    "example": "Defining that you will use LinkedIn ads and cold email to launch your new SaaS tool.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The plan for launching an offer: target, message, channels, price and sales approach."
    ]
   },
   {
@@ -5013,7 +5142,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "A framework used to evaluate a company's competitive position: {{c1::Strengths, Weaknesses, Opportunities, Threats}}."
+   "cloze": "A framework used to evaluate a company's competitive position: {{c1::Strengths, Weaknesses, Opportunities, Threats}}.",
+   "alts": [
+    "A grid of internal strengths and weaknesses, and external opportunities and threats."
+   ]
   },
   {
    "id": "marketing-p-e-s-t-e-l-analysis",
@@ -5026,7 +5158,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "A framework to analyze the external environment: {{c1::Political, Economic, Social, Technological, Environmental, Legal}}."
+   "cloze": "A framework to analyze the external environment: {{c1::Political, Economic, Social, Technological, Environmental, Legal}}.",
+   "alts": [
+    "A scan of six outside forces: political, economic, social, technological, environmental and legal."
+   ]
   },
   {
    "id": "marketing-price-skimming",
@@ -5038,6 +5173,9 @@
    "example": "Apple releasing the newest iPhone at $1,200 and lowering the price when the next model comes out.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Launching at a high price for early buyers, then lowering it over time."
    ]
   },
   {
@@ -5050,6 +5188,9 @@
    "example": "A new streaming service launching at $1/month to steal users from Netflix.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Launching at a low price to win market share fast."
    ]
   },
   {
@@ -5150,7 +5291,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "A marketing technique used to determine which customers are the best ones by examining {{c1::Recency, Frequency, and Monetary Value}}."
+   "cloze": "A marketing technique used to determine which customers are the best ones by examining {{c1::Recency, Frequency, and Monetary Value}}.",
+   "alts": [
+    "Ranking customers by how recently, how often and how much they buy."
+   ]
   },
   {
    "id": "marketing-clv-cac-ratio-target",
@@ -5199,6 +5343,9 @@
    "example": "Tracking $1M worth of \"Potential Deals\" in your CRM.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The view of all open deals, grouped by stage of the sales process."
    ]
   },
   {
@@ -5211,6 +5358,9 @@
    "example": "If you have 100 deals in your pipeline and close 20, your win rate is 20%.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The share of closed deals that were won rather than lost."
    ]
   },
   {
@@ -5260,7 +5410,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "{{c1::Branding}} is about long-term awareness; Direct Response is about immediate action."
+   "cloze": "{{c1::Branding}} is about long-term awareness; Direct Response is about immediate action.",
+   "alts": [
+    "Long-term memory building versus ads that ask for an immediate action."
+   ]
   },
   {
    "id": "marketing-contextual-advertising",
@@ -6106,6 +6259,9 @@
    "example": "Conducting 1-on-1 interviews with your top 10% of customers to understand why they stay.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "Gathering what customers say about their needs and frustrations, in their own words."
    ]
   },
   {
@@ -6212,6 +6368,9 @@
    "example": "Knowing how much money is \"left over\" to pay for marketing after you pay for the product.",
    "tags": [
     "#Growth_Finance"
+   ],
+   "alts": [
+    "What each sale leaves after its variable costs, to cover fixed costs and profit."
    ]
   },
   {
@@ -6224,6 +6383,9 @@
    "example": "With $10,000 in fixed costs and a $50 margin per racket (price minus variable cost), you break even at 200 rackets sold.",
    "tags": [
     "#Strategy_Finance"
+   ],
+   "alts": [
+    "The sales level where revenue exactly covers all costs: no profit, no loss."
    ]
   },
   {
@@ -6333,6 +6495,9 @@
    "example": "Selling \"Standard shuttlecocks\" in a market where everyone already knows what they are.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The life cycle stage where sales flatten and competition shifts mostly to price."
    ]
   },
   {
@@ -6369,6 +6534,9 @@
    "example": "The struggle of making a complex AI tool simple enough for a non-technical small business owner.",
    "tags": [
     "#Strategy"
+   ],
+   "alts": [
+    "The hard move from early adopters to mainstream buyers, described by Geoffrey Moore."
    ]
   },
   {
@@ -6551,7 +6719,10 @@
    "tags": [
     "#Strategy"
    ],
-   "cloze": "Objectives and Key Results: A goal-setting framework used by companies like Google. Objective: where do we want to go? Key Result: {{c1::how do we know we got there?}}"
+   "cloze": "Objectives and Key Results: A goal-setting framework used by companies like Google. Objective: where do we want to go? Key Result: {{c1::how do we know we got there?}}",
+   "alts": [
+    "A goal-setting method pairing an ambition with a few measurable results."
+   ]
   },
   {
    "id": "marketing-kpi-vs-okr",
@@ -8507,7 +8678,10 @@
    "term": "Marketing Mix",
    "definition": "The set of levers a company combines to bring its offer to market, summarized as the 4Ps: Product, Price, Place (distribution) and Promotion (communication).",
    "example": "Deciding to sell a premium coaching service at $500 via social media with video ads.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The four levers of an offer: what you sell, what it costs, where it is sold and how you talk about it."
+   ]
   },
   {
    "id": "marketing-brand-identity",
@@ -8517,7 +8691,10 @@
    "term": "Brand Identity",
    "definition": "The visible elements of a brand, such as color and logo, that distinguish it in consumers' minds.",
    "example": "The specific blue color and bird logo that made Twitter instantly recognizable for years.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The visible signs of a brand: logo, colours, fonts and style."
+   ]
   },
   {
    "id": "marketing-niche-market",
@@ -8527,7 +8704,10 @@
    "term": "Niche Market",
    "definition": "A small, specialized section of the population that a specific product or service is focused on.",
    "example": "Selling high-end, eco-friendly badminton strings rather than general sports equipment.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A small, well-defined slice of a market with specific needs, served by a focused offer."
+   ]
   },
   {
    "id": "marketing-blogging",
@@ -8587,7 +8767,10 @@
    "term": "Micro-Influencer",
    "definition": "An influencer with a smaller but highly engaged following, typically between 10,000 and 100,000 followers (below that, they are called nano-influencers).",
    "example": "A badminton coach with 25,000 followers who are all extremely active and interested in his racket reviews.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A creator with roughly 10,000 to 100,000 engaged followers."
+   ]
   },
   {
    "id": "marketing-advocacy",
@@ -8747,7 +8930,10 @@
    "term": "Lifecycle Marketing",
    "definition": "The process of providing different content depending on where customers are in their relationship with you.",
    "example": "Sending a \"How-to\" guide to a new user and an \"Advanced Tips\" guide to an old customer.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Adapting messages to each stage of the customer relationship, from new to loyal."
+   ]
   },
   {
    "id": "marketing-buyer-intent",
@@ -8797,7 +8983,10 @@
    "term": "Drip Campaign",
    "definition": "A series of automated emails sent to people over a period of time based on specific triggers or schedules.",
    "example": "Sending a welcome email on day 1, a tips email on day 3, and a discount email on day 7.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A series of emails sent automatically over time to the same people."
+   ]
   },
   {
    "id": "marketing-cold-email",
@@ -8967,7 +9156,10 @@
    "term": "Storytelling",
    "definition": "The process of using a narrative to connect your brand to customers, focusing on linking what you stand for to the values you share.",
    "example": "Sharing the real story of how you failed at your first business and what you learned to build trust with your audience.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Using a narrative to make a brand memorable and link it to shared values."
+   ]
   },
   {
    "id": "marketing-branding",
@@ -9127,7 +9319,10 @@
    "term": "Multichannel",
    "definition": "Using several different channels (like social media, email, and print) to reach your customers, but not necessarily in a synchronized way.",
    "example": "Running a TV ad and a Facebook ad at the same time, but they don't share the same data.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Selling or talking through several channels that each work on their own."
+   ]
   },
   {
    "id": "marketing-swot-analysis",
@@ -9167,7 +9362,10 @@
    "term": "Qualitative Research",
    "definition": "Research that relies on non-numerical data like words and observations to understand concepts, thoughts, or experiences.",
    "example": "Conducting a 30-minute interview with a customer to understand why they decided to buy your course.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Research with words and observations, like interviews, to understand why people act."
+   ]
   },
   {
    "id": "marketing-quantitative-research",
@@ -9177,7 +9375,10 @@
    "term": "Quantitative Research",
    "definition": "The process of collecting and analyzing numerical data to find patterns, averages, and predictions.",
    "example": "Running a survey with 500 people to see what percentage of them use LinkedIn daily.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Research with numbers, like surveys of many people, to measure how many and how much."
+   ]
   },
   {
    "id": "marketing-primary-data",
@@ -9187,7 +9388,10 @@
    "term": "Primary Data",
    "definition": "Data that is collected by a researcher from first-hand sources, using methods like surveys, interviews, or experiments.",
    "example": "The results from a poll you personally posted on your LinkedIn profile yesterday.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Data you collect yourself, through surveys, interviews or tests."
+   ]
   },
   {
    "id": "marketing-secondary-data",
@@ -9197,7 +9401,10 @@
    "term": "Secondary Data",
    "definition": "Data that was collected by someone else in the past and is already available for you to use.",
    "example": "Reading a report by McKinsey or HubSpot about marketing trends in 2026.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Data that already exists, collected by someone else, such as reports or statistics."
+   ]
   },
   {
    "id": "marketing-monetization",
@@ -9247,7 +9454,10 @@
    "term": "Net Profit",
    "definition": "The actual profit left after operating expenses, taxes, and interest have been paid.",
    "example": "The money left in your bank account at the end of the year after paying for your ads, software, and taxes.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "What remains after all costs, interest and taxes are paid."
+   ]
   },
   {
    "id": "marketing-pitch-deck",
@@ -9337,7 +9547,10 @@
    "term": "Press Kit",
    "definition": "A pre-packaged set of promotional materials that provide information about a person, company, or cause, distributed to members of the media.",
    "example": "A folder on your website containing high-res photos of you and a one-page bio for journalists.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A ready pack of facts, images and contacts given to journalists."
+   ]
   },
   {
    "id": "marketing-media-buy",
@@ -9567,7 +9780,10 @@
    "term": "ABM",
    "definition": "Account-Based Marketing. A strategic approach that focuses on specific high-value target accounts rather than broad marketing to everyone.",
    "example": "Creating a personalized ad campaign specifically designed for the 10 decision-makers at Nike.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Marketing and sales focused on a short list of named high-value companies."
+   ]
   },
   {
    "id": "marketing-ssi",
@@ -9647,7 +9863,10 @@
    "term": "CMP",
    "definition": "Consent Management Platform. A tool used by websites to ask for user permission to collect and use their data (for GDPR compliance).",
    "example": "The banner that appears when you visit a site asking you to \"Accept\" or \"Reject\" cookies.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The tool behind a cookie banner that asks for and records consent."
+   ]
   },
   {
    "id": "marketing-social-proof-notification",
@@ -9827,7 +10046,10 @@
    "term": "Marketing Mix Modeling (MMM)",
    "definition": "A statistical analysis technique used to estimate the impact of various marketing tactics on sales and then forecast future results.",
    "example": "Analyzing 2 years of data to see how much of your sales growth was caused by LinkedIn vs. how much was caused by TV ads.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A statistical model estimating the sales effect of each channel from aggregate data."
+   ]
   },
   {
    "id": "marketing-marketing-orchestration",
@@ -9867,7 +10089,10 @@
    "term": "Psychographic Segmentation",
    "definition": "Dividing your market based on personality traits, values, attitudes, interests, and lifestyles.",
    "example": "Targeting \"high-achievers who value productivity\" rather than just \"people who work in marketing.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Grouping buyers by values, attitudes, interests and lifestyle rather than by age or income."
+   ]
   },
   {
    "id": "marketing-clutter",
@@ -9947,7 +10172,10 @@
    "term": "Cart Abandonment Rate",
    "definition": "The percentage of shoppers who add items to an online shopping cart but abandon it before completing the purchase.",
    "example": "If 100 people add a racket to their cart but only 30 buy it, your cart abandonment rate is 70%.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The share of shopping carts created that never become orders."
+   ]
   },
   {
    "id": "marketing-repeat-purchase-rate",
@@ -9957,7 +10185,10 @@
    "term": "Repeat Purchase Rate",
    "definition": "The percentage of customers who have made more than one purchase from your store compared to the total number of customers.",
    "example": "Seeing that 40% of your buyers come back to buy more badminton shuttlecocks every month.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The share of customers who have bought more than once."
+   ]
   },
   {
    "id": "marketing-gmv",
@@ -9967,7 +10198,10 @@
    "term": "GMV",
    "definition": "Gross Merchandise Value. The total value of merchandise sold over a given period through a marketplace or e-commerce site, before deducting commissions, fees and returns.",
    "example": "A marketplace announcing $1 million in GMV this year, while its actual revenue (its 10% commission) is only $100,000.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The total value of goods sold through a marketplace, before fees and returns."
+   ]
   },
   {
    "id": "marketing-inventory-turnover",
@@ -10007,7 +10241,10 @@
    "term": "Product Feed",
    "definition": "A digital file (CSV, XML, or TXT) that contains a list of products and their attributes (titles, images, prices) to be synced with ad platforms.",
    "example": "Uploading your Shopify product list to Google Merchant Center to run Shopping Ads.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A file listing products with title, price, image and stock, sent to ad platforms."
+   ]
   },
   {
    "id": "marketing-merchant-center",
@@ -10017,7 +10254,10 @@
    "term": "Merchant Center",
    "definition": "A tool which helps you upload your store and product data to Google and make it available for Shopping ads and other Google services.",
    "example": "Managing your product images and stock status so they appear correctly in Google search results.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The Google tool where shops upload product data for Shopping ads and listings."
+   ]
   },
   {
    "id": "marketing-sku",
@@ -10047,7 +10287,10 @@
    "term": "Progressive Profiling",
    "definition": "A method of gradually gathering information about a lead by asking for only 1 or 2 new details each time they interact with a form.",
    "example": "Asking for \"Email\" in the first form, and \"Job Title\" in the second form a week later.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Asking one or two new questions at each form fill, to build a profile over time."
+   ]
   },
   {
    "id": "marketing-behavioral-trigger",
@@ -10057,7 +10300,10 @@
    "term": "Behavioral Trigger",
    "definition": "An automated action (like an email) that is sent because a user performed a specific action on your website.",
    "example": "Automatically sending a \"Forgot something?\" email 2 hours after a user leaves an item in their cart.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "An automatic message set off by something a user did, like leaving a cart."
+   ]
   },
   {
    "id": "marketing-drip-sequence",
@@ -10117,7 +10363,10 @@
    "term": "Preference Center",
    "definition": "A webpage where subscribers can choose what types of emails they want to receive and how often.",
    "example": "Letting a user choose to receive \"Daily AI News\" but opt-out of \"Promotional Offers.\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A page where subscribers choose topics and frequency of the emails they receive."
+   ]
   },
   {
    "id": "marketing-list-hygiene",
@@ -10127,7 +10376,10 @@
    "term": "List Hygiene",
    "definition": "The process of removing inactive or incorrect email addresses from your marketing database to improve performance.",
    "example": "Deleting subscribers who haven't opened an email in over 6 months to avoid being marked as spam.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Cleaning an email list of inactive, wrong or bouncing addresses."
+   ]
   },
   {
    "id": "marketing-ip-warming",
@@ -10137,7 +10389,10 @@
    "term": "IP Warming",
    "definition": "The practice of gradually increasing, over days or weeks, the volume of emails sent from a new IP address to build it a good reputation with mailbox providers (Gmail, Outlook…).",
    "example": "Sending only 50 emails on day 1, 100 on day 2, and 500 on day 3 when starting a new server.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Raising email volumes from a new sending address slowly to build trust."
+   ]
   },
   {
    "id": "marketing-bimi",
@@ -10147,7 +10402,10 @@
    "term": "BIMI",
    "definition": "Brand Indicators for Message Identification. An email standard that displays your brand's logo next to your authenticated emails in the inbox.",
    "example": "Your logo appearing as a small icon in the Gmail app when you send your weekly newsletter.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "A standard that shows your logo next to authenticated emails in the inbox."
+   ]
   },
   {
    "id": "marketing-throttling",
@@ -10287,7 +10545,10 @@
    "term": "Customer Win-back Campaign",
    "definition": "A targeted marketing effort to re-engage past customers who have stopped buying from you.",
    "example": "Sending a \"We miss you\" email with a 30% discount to anyone who hasn't purchased in 6 months.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Messages and offers aimed at former customers to make them buy again."
+   ]
   },
   {
    "id": "marketing-churn-prevention-workflow",
@@ -10317,7 +10578,10 @@
    "term": "Lead Routing",
    "definition": "The process of automatically assigning new leads to the correct sales or marketing team based on their data.",
    "example": "Sending \"Enterprise\" leads to your senior sales team and \"Small Business\" leads to an automated nurture sequence.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Automatically sending each new lead to the right team or salesperson."
+   ]
   },
   {
    "id": "marketing-preference-based-segmentation",
@@ -10347,7 +10611,10 @@
    "term": "Choice Overload",
    "definition": "A psychological phenomenon where people have a difficult time making a decision when faced with too many options.",
    "example": "Reducing the number of coaching packages from 10 to 3 to help customers choose and buy faster.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Too many options make people hesitate or not choose at all."
+   ]
   },
   {
    "id": "marketing-decoy-effect",
@@ -10357,7 +10624,10 @@
    "term": "Decoy Effect",
    "definition": "A bias where adding a third, deliberately less attractive option (the decoy) shifts consumers' preference toward one of the two original options, usually the pricier one.",
    "example": "Offering a Small coffee for $3, a Large for $7, and a Medium for $6.50 so people feel the Large is the best deal.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Adding a less attractive option so that one of the others looks like the obvious choice."
+   ]
   },
   {
    "id": "marketing-zeigarnik-effect",
@@ -10387,7 +10657,10 @@
    "term": "Bandwagon Effect",
    "definition": "A psychological phenomenon where people do something primarily because other people are doing it.",
    "example": "Adding a \"Best Seller\" or \"Most Popular\" tag to one of your coaching programs.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Doing something because many others are doing it."
+   ]
   },
   {
    "id": "marketing-scarcity-principle",
@@ -10427,7 +10700,10 @@
    "term": "Framing Effect",
    "definition": "A cognitive bias where people decide on options based on whether the options are presented with positive or negative connotations.",
    "example": "Describing a product as \"90% fat-free\" instead of \"10% fat\" to make it sound healthier.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The same fact leads to different choices depending on how it is presented."
+   ]
   },
   {
    "id": "marketing-peak-end-rule",
@@ -10437,7 +10713,10 @@
    "term": "Peak-End Rule",
    "definition": "A psychological heuristic in which people judge an experience largely based on how they felt at its peak and at its end.",
    "example": "Ensuring the last session of your coaching program is extremely high-value so the client leaves with a great final impression.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "An experience is remembered mostly by its best or worst moment and its end."
+   ]
   },
   {
    "id": "marketing-ingroup-bias",
@@ -10497,7 +10776,10 @@
    "term": "Benefit-Driven Copy",
    "definition": "A style of copywriting that focuses on the positive outcomes for the customer rather than the technical features of the product.",
    "example": "Saying \"Save 5 hours a week\" (Benefit) instead of \"Fast automated reporting\" (Feature).",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Writing about what the customer gains rather than the technical features."
+   ]
   },
   {
    "id": "marketing-micro-copy",
@@ -10507,7 +10789,10 @@
    "term": "Micro-Copy",
    "definition": "The small bits of text on a website or app that guide the user, such as button labels, error messages, and form instructions.",
    "example": "Changing a button from \"Submit\" to \"Get My Free Guide Now\" to increase clicks.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The short texts that guide users, like button labels and error messages."
+   ]
   },
   {
    "id": "marketing-ad-copy",
@@ -10547,7 +10832,10 @@
    "term": "Inverted Pyramid",
    "definition": "A style of writing where the most important information is presented at the beginning, followed by supporting details.",
    "example": "Putting the main \"AI news of the day\" at the very top of your newsletter before the deep-dive analysis.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Writing with the key facts first, then the details."
+   ]
   },
   {
    "id": "marketing-curiosity-gap",
@@ -10557,7 +10845,10 @@
    "term": "Curiosity Gap",
    "definition": "The space between what a person knows and what they want to know, used in marketing to encourage clicks.",
    "example": "A headline like \"The one AI tool that saved me 10 hours last week (it's not ChatGPT)\" creates a curiosity gap.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Leaving out just enough information to make readers want to click."
+   ]
   },
   {
    "id": "marketing-objection-handling",
@@ -10567,7 +10858,10 @@
    "term": "Objection Handling",
    "definition": "The process of addressing and resolving a potential customer's concerns or doubts about your product during the sales process.",
    "example": "Adding an FAQ section to your site that explains why your premium price is worth the investment.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Answering the doubts that stop a prospect from buying."
+   ]
   },
   {
    "id": "marketing-value-based-pricing",
@@ -10577,7 +10871,10 @@
    "term": "Value-Based Pricing",
    "definition": "Setting prices primarily based on a consumer's perceived value of a product or service rather than the cost of production.",
    "example": "Charging $5,000 for a marketing audit because it will save the client $50,000, even if it only takes you 5 hours to do.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Setting the price from what the customer thinks the product is worth, not from its cost."
+   ]
   },
   {
    "id": "marketing-psychological-pricing",
@@ -10587,7 +10884,10 @@
    "term": "Psychological Pricing",
    "definition": "The family of pricing techniques that play on how customers perceive a price rather than on its actual value, such as charm pricing, prestige pricing or a crossed-out former price.",
    "example": "Showing $49.99 (charm pricing), setting a very high round price (prestige pricing) or displaying a crossed-out former price: three psychological pricing techniques.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Pricing tricks that play on perception, like 9.99 instead of 10."
+   ]
   },
   {
    "id": "marketing-charm-pricing",
@@ -10607,7 +10907,10 @@
    "term": "Prestige Pricing",
    "definition": "The practice of keeping the price of a product or service artificially high in order to encourage favorable (high-quality) perceptions among buyers.",
    "example": "Charging $2,000 for a one-day workshop so people assume it must be the \"best\" training available.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Keeping prices high on purpose so the product is seen as premium."
+   ]
   },
   {
    "id": "marketing-dynamic-creative",
@@ -10697,7 +11000,10 @@
    "term": "Reach & Frequency",
    "definition": "The strategy of balancing how many people see an ad (Reach) with how many times they see it (Frequency).",
    "example": "Deciding it's better to show an ad to 10,000 people twice each rather than 20,000 people only once.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "How many people see an ad, and how many times each of them sees it."
+   ]
   },
   {
    "id": "marketing-direct-to-consumer-dtc",
@@ -10837,7 +11143,10 @@
    "term": "Incrementality Testing",
    "definition": "A method of measuring the \"true lift\" of an ad by comparing a group that saw the ad to a \"control group\" that did not.",
    "example": "Proving that your ads actually caused new sales, rather than just showing ads to people who would have bought anyway.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Comparing exposed and control groups to measure the sales an ad really added."
+   ]
   },
   {
    "id": "marketing-ghost-ads",
@@ -11287,7 +11596,10 @@
    "term": "Retail Media Network",
    "definition": "An advertising business set up by a retailer that allows brands to show ads to shoppers on the retailer's own site.",
    "example": "A racket brand paying a major online store to show their ad at the top of the search results for badminton.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The ad business of a retailer, selling slots on its site, app or stores to brands."
+   ]
   },
   {
    "id": "marketing-share-of-search",
@@ -11427,7 +11739,10 @@
    "term": "Market Basket Analysis",
    "definition": "A data mining technique used to find purchase patterns by identifying which products are frequently bought together.",
    "example": "Discovering that people who buy rackets also buy grip tape 85% of the time, so you create a bundle offer.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Finding which products are often bought together, to suggest bundles."
+   ]
   },
   {
    "id": "marketing-propensity-to-churn",
@@ -11617,7 +11932,10 @@
    "term": "Blended CAC",
    "definition": "The total marketing spend divided by the total number of new customers acquired across all channels, paid and organic.",
    "example": "Combining your LinkedIn ad spend and your organic content costs to find the true average cost of a new student.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "All acquisition spend divided by all new customers, paid and organic together."
+   ]
   },
   {
    "id": "marketing-rule-of-40",
@@ -11907,7 +12225,10 @@
    "term": "PLG",
    "definition": "Product-Led Growth. A business methodology where user acquisition, expansion, and retention are driven primarily by the product itself.",
    "example": "Slack growing because people love the tool and invite their colleagues to join for free.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Growth driven mainly by the product itself, often with a free plan or trial."
+   ]
   },
   {
    "id": "marketing-slg",
@@ -11917,7 +12238,10 @@
    "term": "SLG",
    "definition": "Sales-Led Growth. A strategy where revenue growth is driven primarily by a sales team actively reaching out to and closing customers.",
    "example": "An enterprise software company hiring 50 sales reps to call big bank CEOs.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Growth driven mainly by salespeople who reach out and close deals."
+   ]
   },
   {
    "id": "marketing-marketing-efficiency-ratio",
@@ -11927,7 +12251,10 @@
    "term": "Marketing Efficiency Ratio",
    "definition": "A metric that measures the total revenue generated compared to the total marketing spend across all channels.",
    "example": "Generating 100,000 euros in revenue from a 20,000 euro total marketing budget (MER of 5.0).",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Total revenue divided by total marketing spend across all channels."
+   ]
   },
   {
    "id": "marketing-customer-cohort-analysis",
@@ -11997,7 +12324,10 @@
    "term": "Zero-Base Budgeting",
    "definition": "A method of budgeting where every new period starts from zero, and every single expense must be justified from scratch.",
    "example": "Instead of just adding 5% to last year's budget, the CMO must prove why they need every euro for 2026.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Rebuilding the budget from zero each period, justifying every line."
+   ]
   },
   {
    "id": "marketing-distinctive-brand-assets",
@@ -12007,7 +12337,10 @@
    "term": "Distinctive Brand Assets",
    "definition": "The elements other than the name itself, such as colors, the logo, a sound, a mascot or a slogan, that make customers recognize your brand instantly even when the name is not shown.",
    "example": "A specific whistle sound at the start of your videos that people associate with your coaching.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Colours, shapes, sounds or characters that people link to one brand only."
+   ]
   },
   {
    "id": "marketing-category-entry-points",
@@ -12017,7 +12350,10 @@
    "term": "Category Entry Points",
    "definition": "The specific cues or situations that trigger a customer to think of a category and then a specific brand.",
    "example": "A manager feeling overwhelmed (CEP) and immediately thinking of your AI productivity newsletter.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The needs and moments that make people think of a category, like a snack after sport."
+   ]
   },
   {
    "id": "marketing-mental-availability",
@@ -12027,7 +12363,10 @@
    "term": "Mental Availability",
    "definition": "The probability that a buyer will notice, recognize, or think of your brand in a buying situation.",
    "example": "Ensuring your brand is the first one that comes to mind when a company needs a digital marketing audit.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The chance that buyers think of your brand in buying situations."
+   ]
   },
   {
    "id": "marketing-physical-availability",
@@ -12037,7 +12376,10 @@
    "term": "Physical Availability",
    "definition": "How easy it is for a customer to find and buy your product or service in terms of space and time.",
    "example": "Having a Buy Now button on every page of your site and accepting all major payment methods.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "How easy a product is to find and buy, in stores and online, when people want it."
+   ]
   },
   {
    "id": "marketing-abm-tiers",
@@ -12047,7 +12389,10 @@
    "term": "ABM Tiers",
    "definition": "The classification of target accounts in Account-Based Marketing based on their value (1:1, 1:Few, 1:Many).",
    "example": "Creating a custom website for Nike (Tier 1) while sending a personalized PDF to 50 other sports brands (Tier 2).",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Levels of account-based marketing: one to one, one to few, one to many."
+   ]
   },
   {
    "id": "marketing-demand-generation",
@@ -12057,7 +12402,10 @@
    "term": "Demand Generation",
    "definition": "The process of creating awareness and interest in your products or services to build a long-term pipeline.",
    "example": "Hosting a free weekly podcast that teaches people about AI without asking them to buy anything yet.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Creating awareness and interest among people not yet looking to buy."
+   ]
   },
   {
    "id": "marketing-demand-capture",
@@ -12067,7 +12415,10 @@
    "term": "Demand Capture",
    "definition": "The process of reaching people who are already looking to buy and converting them into customers.",
    "example": "Running a Google Search ad on the keyword \"book badminton coach\" to find people ready to pay.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Reaching people already looking to buy, for example through search ads."
+   ]
   },
   {
    "id": "marketing-dark-funnel",
@@ -12077,7 +12428,10 @@
    "term": "Dark Funnel",
    "definition": "The part of the customer journey that happens in untrackable places like private Slack groups, podcasts, and DMs.",
    "example": "A CEO hearing about you on a podcast and then visiting your site directly; you can't track where they came from.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The part of the buying journey that tracking misses, like private chats and podcasts."
+   ]
   },
   {
    "id": "marketing-signal-to-noise-ratio",
@@ -12227,7 +12581,10 @@
    "term": "Competitive Advantage",
    "definition": "The unique attribute that allows a company to outperform its competitors consistently over time.",
    "example": "Having a private database of 50,000 high-value leads that no one else in the industry has access to.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "What lets a company beat its rivals over time, like lower costs or a unique offer."
+   ]
   },
   {
    "id": "marketing-unit-margin",
@@ -12267,7 +12624,10 @@
    "term": "Consent Mode V2",
    "definition": "Google's framework, required in the EEA since March 2024, that passes the visitor's consent choice to GA4 and Google Ads tags: without consent they send only cookieless pings and Google models the missing conversions.",
    "example": "A visitor clicks \"Refuse\" on your banner: your Google Ads tag stops setting cookies, but Google still estimates the lost conversions through modeling.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The Google system that passes consent choices to its tags, required in the EEA since 2024."
+   ]
   },
   {
    "id": "marketing-p-l-management",
@@ -12277,7 +12637,10 @@
    "term": "P&L Management",
    "definition": "Profit and Loss Management. The ability to oversee the entire marketing budget, including revenue, costs, and expenses, to ensure the department is profitable.",
    "example": "Balancing your LinkedIn ad spend and software costs against the total revenue generated by your newsletter to hit a 20% profit margin.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Steering revenue, costs and expenses so the business or department stays profitable."
+   ]
   },
   {
    "id": "marketing-community-led-growth",
