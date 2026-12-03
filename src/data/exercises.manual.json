@@ -1359,7 +1359,29 @@
     "None, as long as the colleague deletes the chat afterwards"
    ],
    "answer": 0,
-   "explain": "Confidentiality and compliance (GDPR): check the data usage terms before putting anything sensitive in."
+   "explain": "Confidentiality and compliance (GDPR): check the data usage terms before putting anything sensitive in.",
+   "variants": [
+    {
+     "prompt": "An employee wants to summarise a confidential client report with AI. What is the safe path?",
+     "choices": [
+      "A business AI plan whose data is not used for training",
+      "A free consumer chatbot in private browsing",
+      "A free chatbot after deleting the history",
+      "Any chatbot, if the file is renamed"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why are business AI plans preferred for confidential documents?",
+     "choices": [
+      "They contractually exclude using your data for training",
+      "They always produce longer summaries",
+      "They can read every file format",
+      "They never make any mistakes"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1373,7 +1395,29 @@
     "Switch to zero-shot by removing all passages from the prompt"
    ],
    "answer": 0,
-   "explain": "Latency depends mostly on the number of input and output tokens and on model size. Less useless context = a faster, cheaper answer."
+   "explain": "Latency depends mostly on the number of input and output tokens and on model size. Less useless context = a faster, cheaper answer.",
+   "variants": [
+    {
+     "prompt": "Which change usually cuts the latency of a RAG assistant?",
+     "choices": [
+      "Retrieve fewer, shorter passages",
+      "Add every document to each prompt",
+      "Raise the temperature to 2",
+      "Switch to the largest model available"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A RAG answer takes 10 seconds. Which part often costs the most time?",
+     "choices": [
+      "Generating a long answer from a long prompt",
+      "Reading the API key from the environment",
+      "Opening the database connection once",
+      "Printing the answer on screen"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1387,7 +1431,29 @@
     "Ask the model to check for itself that its JSON is valid"
    ],
    "answer": 0,
-   "explain": "The safest option is structured output: the JSON schema is enforced at decoding time, and the major APIs offer it in 2026. Failing that, example + low temperature + programmatic validation. In every case, the code does the checking."
+   "explain": "The safest option is structured output: the JSON schema is enforced at decoding time, and the major APIs offer it in 2026. Failing that, example + low temperature + programmatic validation. In every case, the code does the checking.",
+   "variants": [
+    {
+     "prompt": "Your code needs valid JSON every time from the model. What is the safest setup?",
+     "choices": [
+      "Structured outputs with a schema, plus validation in code",
+      "A polite request to return JSON at the end of the prompt",
+      "A higher temperature so the model tries harder",
+      "Trusting the model to self-check its JSON"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What should your code do if the JSON returned does not match the schema?",
+     "choices": [
+      "Reject it and retry or report the error",
+      "Use it anyway and hope for the best",
+      "Delete the schema to avoid errors",
+      "Raise the temperature and continue"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "order",
@@ -1693,7 +1759,29 @@
    "code": {
     "lang": "text",
     "src": "You are an extraction assistant.\nReturn only a JSON {name, email, company}.\n<document>\n…customer text…\n</document>"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "The prompt shown sets a role, asks for JSON only and wraps the input in tags. What do the tags add?",
+     "choices": [
+      "They separate the data from the instructions",
+      "They make the model answer in French",
+      "They raise the temperature of the model",
+      "They shorten the context window"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "To make the extraction in the prompt shown as repeatable as possible, which setting fits?",
+     "choices": [
+      "A temperature close to 0",
+      "A temperature close to 2",
+      "A very long system prompt",
+      "No output format at all"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1710,22 +1798,22 @@
    "explain": "Explicit reasoning greatly reduces logic errors. Reasoning models do it on their own.",
    "variants": [
     {
-     "prompt": "A model gets a logic puzzle wrong when it answers at once. What do you try first?",
+     "prompt": "A model gives a wrong total on a five-step budget question. What should you ask for first?",
      "choices": [
-      "Ask it to think step by step before answering",
-      "Raise the temperature to explore more",
-      "Remove all context from the prompt",
-      "Ask for a shorter answer"
+      "Reasoning step by step before the final answer",
+      "A much higher temperature on the same prompt",
+      "A shorter answer with no explanation at all",
+      "The same question again in capital letters"
      ],
      "answer": 0
     },
     {
-     "prompt": "What does chain of thought prompting ask the model to do?",
+     "prompt": "Why does chain of thought help on logic and math problems?",
      "choices": [
-      "Write out its reasoning steps before the answer",
-      "Answer with one single word, nothing else",
-      "Repeat the question twice before answering",
-      "Translate the prompt into English first"
+      "Intermediate steps give the model room to work it out",
+      "It makes the model download a calculator",
+      "It removes the need for any context",
+      "It lowers the cost of the API call"
      ],
      "answer": 0
     }
@@ -1780,22 +1868,22 @@
    "explain": "Self-critique catches obvious mistakes (numbers, format slips); a deep reasoning error is often reproduced on re-reading. You need external verification.",
    "variants": [
     {
-     "prompt": "Asking a model to check its answer can catch some slips, but it does not guarantee correct facts.",
+     "prompt": "A second pass of self-review catches surface slips, but facts still need checking against sources.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "explain": "True. Self-review helps with form and obvious mistakes; facts still need sources or tests."
+     "explain": "True. Self-critique helps with form and obvious errors; a wrong belief can survive the review."
     },
     {
-     "prompt": "A model that re-reads its own answer will always find its factual errors.",
+     "prompt": "Self-critique turns a model into a reliable fact-checker of its own answers.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 1,
-     "explain": "False. It may repeat the same wrong belief. Check facts against sources."
+     "explain": "False. The model may repeat the same mistaken belief. Verify facts with sources or tests."
     }
    ]
   },
@@ -1850,7 +1938,29 @@
     "One text file per order, stored in a folder by date"
    ],
    "answer": 0,
-   "explain": "Entities linked to each other, with transactions: that is the core business of relational databases."
+   "explain": "Entities linked to each other, with transactions: that is the core business of relational databases.",
+   "variants": [
+    {
+     "prompt": "You need to retrieve the passages closest in meaning to a question for RAG. Which store fits?",
+     "choices": [
+      "A vector index, such as pgvector",
+      "A single CSV file read line by line",
+      "A key-value cache keyed by date",
+      "A spreadsheet sorted by title"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A shop must keep customers, orders and payments consistent when money moves. Which database?",
+     "choices": [
+      "A relational SQL database with transactions",
+      "A vector database of embeddings",
+      "A folder of plain text files",
+      "A cache that expires every hour"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1864,7 +1974,29 @@
     "Reduce the number of customers"
    ],
    "answer": 0,
-   "explain": "Without an index, the database reads the whole table. A well-placed index often divides the time by a thousand."
+   "explain": "Without an index, the database reads the whole table. A well-placed index often divides the time by a thousand.",
+   "variants": [
+    {
+     "prompt": "A search filtered on email is slow on a huge table. What usually fixes it fastest?",
+     "choices": [
+      "An index on the email column",
+      "A new database engine",
+      "Deleting old customers",
+      "A bigger company laptop"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What does an index cost in return for faster reads?",
+     "choices": [
+      "Extra storage and slightly slower writes",
+      "The loss of all old data",
+      "A ban on using SQL queries",
+      "Nothing at all, ever"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1878,7 +2010,29 @@
     "One is necessarily the translation of the other"
    ],
    "answer": 0,
-   "explain": "Close to 1 = same direction in meaning space; it says nothing about the exact wording."
+   "explain": "Close to 1 = same direction in meaning space; it says nothing about the exact wording.",
+   "variants": [
+    {
+     "prompt": "Two embeddings have a cosine similarity close to 0. What does it suggest?",
+     "choices": [
+      "The texts are about unrelated things",
+      "The texts are exact copies",
+      "One text is the translation of the other",
+      "The texts share all their words"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which pair of texts should get the highest cosine similarity?",
+     "choices": [
+      "How to reset my password and I forgot my login",
+      "Reset my password and Recipe for lemon cake",
+      "Weather in Paris and Python list methods",
+      "Football scores and Tax return forms"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1890,7 +2044,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Up to a few million vectors, pgvector rivals the specialized services, with no extra infrastructure."
+   "explain": "Up to a few million vectors, pgvector rivals the specialized services, with no extra infrastructure.",
+   "variants": [
+    {
+     "prompt": "A dedicated vector database is mandatory as soon as you store a few thousand embeddings.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. For hundreds of thousands of documents, PostgreSQL with pgvector is usually enough."
+    },
+    {
+     "prompt": "Keeping embeddings in PostgreSQL with pgvector lets you query them next to business data in SQL.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Vectors and business data live in the same database and can be joined."
+    }
+   ]
   },
   {
    "kind": "order",
@@ -1920,7 +2094,29 @@
     "That beyond 100 billion parameters, nothing improves"
    ],
    "answer": 0,
-   "explain": "They drove the race for large models… and showed that a model too big for its data is a waste (Chinchilla, 2022)."
+   "explain": "They drove the race for large models… and showed that a model too big for its data is a waste (Chinchilla, 2022).",
+   "variants": [
+    {
+     "prompt": "According to scaling laws, what must grow together for predictable gains?",
+     "choices": [
+      "Model size, data and compute",
+      "Only the number of GPUs",
+      "Only the size of the tokenizer",
+      "Only the length of prompts"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "A team doubles model size but keeps the same small dataset. What do scaling laws suggest?",
+     "choices": [
+      "Gains will be limited without more data",
+      "Gains are guaranteed to double",
+      "The model will become smaller",
+      "Training cost will go down"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1934,7 +2130,29 @@
     "Rewrite the tokenizer with your brand's vocabulary"
    ],
    "answer": 0,
-   "explain": "Pre-training costs millions; a LoRA on 2,000 examples takes a few hours and a few dozen euros."
+   "explain": "Pre-training costs millions; a LoRA on 2,000 examples takes a few hours and a few dozen euros.",
+   "variants": [
+    {
+     "prompt": "You want a model to answer from your 500-page manual, updated monthly. Best first approach?",
+     "choices": [
+      "RAG over the manual, no retraining",
+      "A full pre-training on the manual",
+      "A LoRA run after every small edit",
+      "A new tokenizer for the manual"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which goal suits a LoRA fine-tuning best?",
+     "choices": [
+      "Adopting a consistent style or output format",
+      "Learning facts that change every day",
+      "Adding a much larger context window",
+      "Making the model forget its training"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1946,7 +2164,27 @@
     "False"
    ],
    "answer": 1,
-   "explain": "A few thousand euros is a fine-tuning. A state-of-the-art model is hundreds of millions, even billions, of euros in compute."
+   "explain": "A few thousand euros is a fine-tuning. A state-of-the-art model is hundreds of millions, even billions, of euros in compute.",
+   "variants": [
+    {
+     "prompt": "Training a frontier model today costs tens to hundreds of millions of euros in compute.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Frontier runs use thousands of GPUs for weeks; small LoRA fine-tunings, by contrast, can cost a few euros."
+    },
+    {
+     "prompt": "A small LoRA fine-tuning of an open model can cost as much as training a frontier model.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A LoRA can cost a few euros to a few hundred; frontier pre-training costs many millions."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1958,7 +2196,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "That is its whole point: simpler and cheaper than classic RLHF, which is why open models have adopted it."
+   "explain": "That is its whole point: simpler and cheaper than classic RLHF, which is why open models have adopted it.",
+   "variants": [
+    {
+     "prompt": "DPO trains directly on pairs of preferred and rejected answers.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It skips the separate reward model and reinforcement loop of classic RLHF."
+    },
+    {
+     "prompt": "DPO needs a separate reward model trained first, exactly like classic RLHF.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. DPO optimises directly on preference pairs, with no separate reward model."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1976,7 +2234,29 @@
    "code": {
     "lang": "text",
     "src": "{ \"tool\": \"get_ga4_report\",\n  \"arguments\": { \"metric\": \"sessions\", \"days\": 7 } }"
-   }
+   },
+   "variants": [
+    {
+     "prompt": "The model returned the JSON shown. Who actually fetches the GA4 report?",
+     "choices": [
+      "Your code, which runs the function and returns the result",
+      "The model itself, by logging into GA4 directly",
+      "Google, which reads the chat automatically",
+      "Nobody: the JSON is only a suggestion text"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "After your code runs the call shown, what happens next?",
+     "choices": [
+      "The result is sent back to the model in a new message",
+      "The model is retrained on the GA4 data",
+      "The conversation ends without an answer",
+      "The user must copy the result by hand"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -1990,7 +2270,29 @@
     "Measuring a model's hallucination rate in production"
    ],
    "answer": 0,
-   "explain": "An MCP server written once (for Google Analytics, for example) can be used by every compatible assistant."
+   "explain": "An MCP server written once (for Google Analytics, for example) can be used by every compatible assistant.",
+   "variants": [
+    {
+     "prompt": "Who created MCP?",
+     "choices": [
+      "Anthropic",
+      "NVIDIA",
+      "Mistral AI",
+      "Perplexity"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why does a common protocol like MCP help?",
+     "choices": [
+      "One connector works with many models and apps",
+      "It makes every model run twice as fast",
+      "It removes the need for any API key",
+      "It trains models on your own data"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "case",
@@ -2045,7 +2347,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "It's a classic: the agent retries, rephrases, retries… Always set a maximum number of steps and a budget."
+   "explain": "It's a classic: the agent retries, rephrases, retries… Always set a maximum number of steps and a budget.",
+   "variants": [
+    {
+     "prompt": "Setting a maximum number of steps and a budget stops an agent from looping forever.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Limits in code protect against runaway loops and unexpected bills."
+    },
+    {
+     "prompt": "An agent always knows when to stop, so no step limit is needed.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Agents can loop on errors or retries. Enforce step and cost limits in code."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2059,7 +2381,29 @@
     "Outside the regulation's scope, as it is internal"
    ],
    "answer": 0,
-   "explain": "Employment is one of the high-risk areas (Annex III). Prohibited: social scoring, manipulation, certain kinds of biometric recognition."
+   "explain": "Employment is one of the high-risk areas (Annex III). Prohibited: social scoring, manipulation, certain kinds of biometric recognition.",
+   "variants": [
+    {
+     "prompt": "Under the AI Act, which use is banned outright?",
+     "choices": [
+      "Social scoring of citizens by public authorities",
+      "A chatbot answering customer questions",
+      "A spam filter for company email",
+      "A tool that writes product descriptions"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Under the AI Act, a customer service chatbot mainly has which duty?",
+     "choices": [
+      "Telling users they are talking to an AI",
+      "Getting approval from a court first",
+      "Being certified like a medical device",
+      "None: chatbots are fully exempt"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2073,7 +2417,29 @@
     "None, as long as the columns are renamed before pasting"
    ],
    "answer": 0,
-   "explain": "You need a business or enterprise plan with a data processing agreement, or anonymize first."
+   "explain": "You need a business or enterprise plan with a data processing agreement, or anonymize first.",
+   "variants": [
+    {
+     "prompt": "A marketer wants to upload customer emails and purchase history to a free AI tool. What should come first?",
+     "choices": [
+      "Check the legal basis and use an approved business tool",
+      "Rename the columns so the data looks anonymous",
+      "Split the file into several smaller uploads",
+      "Nothing, the tool deletes data after use"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which data may usually be pasted into an approved AI tool without GDPR concerns?",
+     "choices": [
+      "Aggregated, anonymised sales figures",
+      "A list of customer names and emails",
+      "Employee health records",
+      "Copies of customer ID cards"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2085,7 +2451,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Google penalizes low-value content produced at scale, whoever the author is. Useful, reviewed content, written with AI help, is not a problem."
+   "explain": "Google penalizes low-value content produced at scale, whoever the author is. Useful, reviewed content, written with AI help, is not a problem.",
+   "variants": [
+    {
+     "prompt": "Google penalises content only because it was written with the help of AI.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Google targets low-value content made at scale, whoever wrote it. Useful, reviewed content can rank."
+    },
+    {
+     "prompt": "For Google, what matters is whether content is helpful and original, not whether AI helped write it.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Quality, expertise and usefulness count, not the tool used."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2097,7 +2483,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Since August 2025: technical documentation, a public summary of training data and respect for copyright. In 2026 the Digital Omnibus postponed most high-risk obligations to December 2027, but not these."
+   "explain": "Since August 2025: technical documentation, a public summary of training data and respect for copyright. In 2026 the Digital Omnibus postponed most high-risk obligations to December 2027, but not these.",
+   "variants": [
+    {
+     "prompt": "Under the AI Act, makers of general-purpose models must publish a summary of their training data.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. This duty, along with technical documentation and copyright policy, applies since August 2025."
+    },
+    {
+     "prompt": "General-purpose models like LLMs are outside the scope of the AI Act.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The AI Act has a specific category for them, with duties applying since August 2025."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -2154,7 +2560,29 @@
     "Predict the revenue of a product launch"
    ],
    "answer": 0,
-   "explain": "Useful for spotting obvious objections; an LLM doesn't replace a real person when it comes to deciding."
+   "explain": "Useful for spotting obvious objections; an LLM doesn't replace a real person when it comes to deciding.",
+   "variants": [
+    {
+     "prompt": "What should never be concluded from synthetic personas alone?",
+     "choices": [
+      "That a launch will succeed with real customers",
+      "That an idea deserves a real test",
+      "That a message needs rewording",
+      "That some objections may exist"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is a good use of a synthetic persona?",
+     "choices": [
+      "Stress-testing a message before real interviews",
+      "Writing fake reviews for the product page",
+      "Replacing all real customer research",
+      "Forecasting exact sales numbers"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -2166,7 +2594,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "Models learn the brand ↔ topic association from all mentions, links or not. Textual brand awareness becomes a lever."
+   "explain": "Models learn the brand ↔ topic association from all mentions, links or not. Textual brand awareness becomes a lever.",
+   "variants": [
+    {
+     "prompt": "Models can link a brand to a topic from mentions in articles and forums, even without links.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. LLMs learn associations from text, linked or not. Unlinked mentions build AI visibility."
+    },
+    {
+     "prompt": "Only backlinks can make a brand visible in AI assistants.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Brand mentions without links also shape what models associate with the brand."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4517,7 +4965,29 @@
     "Raise the temperature"
    ],
    "answer": 0,
-   "explain": "RAG reads the current articles at question time. Updating a document is instant; retraining a model is not."
+   "explain": "RAG reads the current articles at question time. Updating a document is instant; retraining a model is not.",
+   "variants": [
+    {
+     "prompt": "A legal assistant must cite the latest internal contracts, updated weekly. What do you build?",
+     "choices": [
+      "Retrieval over the contracts at answer time (RAG)",
+      "A new fine-tuning of the model each week",
+      "A longer system prompt with the old contracts",
+      "A higher temperature for more variety"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why is RAG better than fine-tuning for facts that change often?",
+     "choices": [
+      "Documents can be updated without retraining",
+      "Fine-tuning cannot learn any facts at all",
+      "RAG makes the model itself much larger",
+      "RAG removes the need for a prompt"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4531,7 +5001,29 @@
     "An API key"
    ],
    "answer": 0,
-   "explain": "The two phrases share no word, but their embeddings are close in meaning."
+   "explain": "The two phrases share no word, but their embeddings are close in meaning.",
+   "variants": [
+    {
+     "prompt": "A search for car finds a page about automobiles that never uses the word car. What makes this possible?",
+     "choices": [
+      "Semantic search with embeddings",
+      "Exact keyword matching",
+      "A larger context window",
+      "A lower temperature"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What does semantic search compare?",
+     "choices": [
+      "The meaning of query and documents",
+      "The exact letters in each word",
+      "The length of each document",
+      "The publication date of pages"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4543,7 +5035,27 @@
     "True"
    ],
    "answer": 0,
-   "explain": "False: it reduces them, but retrieval can miss the right passage and the model can misread it. Cite sources and test on real questions."
+   "explain": "False: it reduces them, but retrieval can miss the right passage and the model can misread it. Cite sources and test on real questions.",
+   "variants": [
+    {
+     "prompt": "RAG lowers hallucinations by grounding answers in sources, but a model can still misread or invent.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 1,
+     "explain": "True. Retrieval helps, yet the model may pick the wrong passage or add details. Citations and checks remain needed."
+    },
+    {
+     "prompt": "With RAG, every answer is guaranteed to be correct.",
+     "choices": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "False. Retrieval can miss the right passage and the model can still misread it. RAG reduces errors, it does not remove them."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4557,7 +5069,29 @@
     "It writes answers that are 90% shorter"
    ],
    "answer": 0,
-   "explain": "Top-p trims the unlikely tail of tokens. Like temperature, it shapes randomness, not accuracy."
+   "explain": "Top-p trims the unlikely tail of tokens. Like temperature, it shapes randomness, not accuracy.",
+   "variants": [
+    {
+     "prompt": "With top-p set to 0.5 instead of 0.95, what happens to the answers?",
+     "choices": [
+      "They become less varied: fewer tokens are candidates",
+      "They become longer on average",
+      "They use half of the context window",
+      "They are always correct"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Top-p and temperature both control what?",
+     "choices": [
+      "How random the choice of the next token is",
+      "How long the context window is",
+      "How many tools the model can call",
+      "How much the API call costs"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4571,7 +5105,29 @@
     "RLHF"
    ],
    "answer": 0,
-   "explain": "The model is memorizing its training data instead of generalizing. Stop earlier, add data or regularize."
+   "explain": "The model is memorizing its training data instead of generalizing. Stop earlier, add data or regularize.",
+   "variants": [
+    {
+     "prompt": "Both training and validation loss stay high and flat. What is the likely issue?",
+     "choices": [
+      "Underfitting",
+      "Overfitting",
+      "Data leakage",
+      "Quantization"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Validation loss rises while training loss falls. Which action helps?",
+     "choices": [
+      "Stop earlier or add regularisation",
+      "Train for twice as long",
+      "Remove the validation set",
+      "Raise the learning rate a lot"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4585,7 +5141,29 @@
     "Enlarges the size of its context window"
    ],
    "answer": 0,
-   "explain": "Fewer bits per weight: a model that needed a big GPU can run on a laptop."
+   "explain": "Fewer bits per weight: a model that needed a big GPU can run on a laptop.",
+   "variants": [
+    {
+     "prompt": "Why quantize a model to 4 bits before running it on a laptop?",
+     "choices": [
+      "It needs far less memory and runs faster",
+      "It learns new facts during the process",
+      "It gains a bigger context window",
+      "It becomes better at math"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is the usual cost of quantization?",
+     "choices": [
+      "A small loss of quality",
+      "A total loss of knowledge",
+      "A doubled memory use",
+      "A slower model"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4597,7 +5175,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "True: that is why it is fast and cheap, and why one base model can carry many small adapters."
+   "explain": "True: that is why it is fast and cheap, and why one base model can carry many small adapters.",
+   "variants": [
+    {
+     "prompt": "LoRA retrains all the weights of the model from scratch.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. LoRA freezes the original weights and trains small added matrices, which is cheap."
+    },
+    {
+     "prompt": "LoRA makes fine-tuning cheaper because only a small fraction of parameters is trained.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Small adapter matrices are trained while the base weights stay frozen."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4611,7 +5209,29 @@
     "Choosing the learning rate of training"
    ],
    "answer": 0,
-   "explain": "Their rankings train a reward model, which then guides the model toward helpful, harmless answers."
+   "explain": "Their rankings train a reward model, which then guides the model toward helpful, harmless answers.",
+   "variants": [
+    {
+     "prompt": "In RLHF, what does the reward model learn from?",
+     "choices": [
+      "Human rankings of model answers",
+      "Raw web text with no labels",
+      "The source code of the model",
+      "The prices of API calls"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which stage comes right after pre-training to turn a model into an assistant?",
+     "choices": [
+      "Supervised fine-tuning on instructions",
+      "A second pre-training on the web",
+      "Quantization to 4 bits",
+      "Tokenizer training"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4625,7 +5245,29 @@
     "It is always quantized"
    ],
    "answer": 0,
-   "explain": "Only a fraction of the weights work for each token: the knowledge of a huge model at the compute cost of a smaller one."
+   "explain": "Only a fraction of the weights work for each token: the knowledge of a huge model at the compute cost of a smaller one.",
+   "variants": [
+    {
+     "prompt": "Why is a Mixture-of-Experts model cheaper per token than a dense model of the same total size?",
+     "choices": [
+      "A router activates only a few experts per token",
+      "Its experts are trained on less data",
+      "It ignores the second half of the prompt",
+      "It always runs at 2-bit precision"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "In a Mixture of Experts, what does the router do?",
+     "choices": [
+      "Pick which experts handle each token",
+      "Send requests to other companies",
+      "Translate prompts into English",
+      "Delete the least used experts"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4639,7 +5281,29 @@
     "A reward model"
    ],
    "answer": 0,
-   "explain": "Small models fit the memory of a phone and keep data on the device, at the cost of capability."
+   "explain": "Small models fit the memory of a phone and keep data on the device, at the cost of capability.",
+   "variants": [
+    {
+     "prompt": "A smart watch must run a model with no network. What fits?",
+     "choices": [
+      "A small model, quantized, running on device",
+      "The largest model available in the cloud",
+      "A model that needs a GPU cluster",
+      "A model with a 10 million token context"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What do you usually give up with a small language model on device?",
+     "choices": [
+      "Some quality on complex tasks",
+      "All privacy for the user",
+      "The ability to work offline",
+      "Low latency on answers"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4651,7 +5315,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "True: this is model collapse. Fresh human data and filtering keep it in check."
+   "explain": "True: this is model collapse. Fresh human data and filtering keep it in check.",
+   "variants": [
+    {
+     "prompt": "Model collapse is a risk when models learn mostly from text written by other models.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Rare patterns fade generation after generation and outputs grow bland and wrong."
+    },
+    {
+     "prompt": "Training only on AI-generated text always improves the next generation of models.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It can shrink diversity and degrade quality: this is model collapse."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4665,7 +5349,29 @@
     "Whether text is really split into tokens"
    ],
    "answer": 0,
-   "explain": "With smoother metrics, some jumps look gradual. Abilities do grow with scale; how suddenly is the open question."
+   "explain": "With smoother metrics, some jumps look gradual. Abilities do grow with scale; how suddenly is the open question.",
+   "variants": [
+    {
+     "prompt": "Some researchers argue emergent abilities are partly an artefact. Of what?",
+     "choices": [
+      "Metrics that score answers as all or nothing",
+      "Bugs in the GPU drivers used",
+      "Users who write prompts in English",
+      "Models that are quantized too much"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "What is meant by an emergent ability of a large model?",
+     "choices": [
+      "A skill that seems to appear suddenly with scale",
+      "A skill added by hand by engineers",
+      "A skill that only works offline",
+      "A skill bought from another company"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4679,7 +5385,29 @@
     "Prompt chaining"
    ],
    "answer": 0,
-   "explain": "Red teamers attack the model on purpose, so weaknesses are fixed before real attackers find them."
+   "explain": "Red teamers attack the model on purpose, so weaknesses are fixed before real attackers find them.",
+   "variants": [
+    {
+     "prompt": "A lab hires people to try to make its model leak data or give harmful advice before release. What is it?",
+     "choices": [
+      "Red teaming",
+      "Fine-tuning",
+      "Quantization",
+      "Prompt caching"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why run red teaming before a launch?",
+     "choices": [
+      "To find failures before real users do",
+      "To make the model answer faster",
+      "To lower the cost per token",
+      "To train the tokenizer"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4693,7 +5421,29 @@
     "Mixture of Experts"
    ],
    "answer": 0,
-   "explain": "Explainability gives reasons a person can check and contest, which the law often requires for such decisions."
+   "explain": "Explainability gives reasons a person can check and contest, which the law often requires for such decisions.",
+   "variants": [
+    {
+     "prompt": "A doctor must understand why a model flags a scan as risky. Which field helps?",
+     "choices": [
+      "Explainable AI",
+      "Quantization",
+      "Prompt caching",
+      "Speech synthesis"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Why does explainability matter for a credit scoring model?",
+     "choices": [
+      "People affected must get reasons for decisions",
+      "It makes the model run faster",
+      "It removes the need for data",
+      "It doubles the approval rate"
+     ],
+     "answer": 0
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4705,7 +5455,27 @@
     "False"
    ],
    "answer": 0,
-   "explain": "True: other fields act as proxies (first name, school, gaps in the CV). Bias must be measured on outcomes, not assumed away."
+   "explain": "True: other fields act as proxies (first name, school, gaps in the CV). Bias must be measured on outcomes, not assumed away.",
+   "variants": [
+    {
+     "prompt": "Removing the gender column from hiring data guarantees a model with no gender bias.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Other features, like career gaps or past job titles, can act as proxies and keep the bias."
+    },
+    {
+     "prompt": "Variables like postcode can act as proxies and carry bias even when sensitive data is removed.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Bias can flow through correlated features; audits on outcomes are needed."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -4719,7 +5489,29 @@
     "No training at all, only output filters"
    ],
    "answer": 0,
-   "explain": "The model critiques its own drafts against a written constitution, which needs far fewer human labels than classic RLHF."
+   "explain": "The model critiques its own drafts against a written constitution, which needs far fewer human labels than classic RLHF.",
+   "variants": [
+    {
+     "prompt": "In Constitutional AI, what does the model use to critique and revise its answers?",
+     "choices": [
+      "A written list of principles",
+      "A list of banned words only",
+      "The opinions of random users",
+      "The source code of the app"
+     ],
+     "answer": 0
+    },
+    {
+     "prompt": "Which company introduced Constitutional AI?",
+     "choices": [
+      "Anthropic",
+      "NVIDIA",
+      "Hugging Face",
+      "Perplexity"
+     ],
+     "answer": 0
+    }
+   ]
   }
  ]
 }
