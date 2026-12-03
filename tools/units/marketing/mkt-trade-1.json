@@ -13,56 +13,80 @@
    "level": "debutant",
    "term": "Trade marketing",
    "definition": "Marketing aimed at retailers and at the shopper in store: listing products, shelf space, displays, promotions, joint plans with each retailer. It turns brand demand into sales at the shelf.",
-   "example": "A yoghurt brand negotiates an end cap display and a coupon in the Carrefour app for the summer."
+   "example": "A yoghurt brand negotiates an end cap display and a coupon in the Carrefour app for the summer.",
+   "alts": [
+    "Marketing aimed at retailers and in-store shoppers: listings, shelf space, displays and promotions with each chain."
+   ]
   },
   {
    "slug": "category-management",
    "level": "debutant",
    "term": "Category management",
    "definition": "Managing a whole category (all yoghurts, all shampoos) as a business unit with the retailer: range, prices, shelf layout and promotions are set to grow the category, not just one brand.",
-   "example": "The category captain analyses data for the retailer and proposes the new yoghurt shelf, competitors included."
+   "example": "The category captain analyses data for the retailer and proposes the new yoghurt shelf, competitors included.",
+   "alts": [
+    "Running a whole category with the retailer, setting range, prices, layout and promotions to grow it as a whole."
+   ]
   },
   {
    "slug": "planogram",
    "level": "debutant",
    "term": "Planogram and facings",
    "definition": "The plan showing where each product sits on the shelf. Facings are the number of product fronts visible; shelf share is the space a brand gets in the category. Eye level sells more than the bottom shelf.",
-   "example": "Going from 2 to 4 facings at eye level often lifts sales more than an ad."
+   "example": "Going from 2 to 4 facings at eye level often lifts sales more than an ad.",
+   "alts": [
+    "A shelf plan showing where each product sits, how many fronts it gets and how much space each brand holds."
+   ]
   },
   {
    "slug": "end-cap",
    "level": "debutant",
    "term": "End cap and POS displays",
    "definition": "An end cap (tete de gondole) is the display at the end of an aisle, the most visible spot of a store; brands pay for it, usually with a promotion. POS materials (PLV in French) are the signs, stands and stickers around products.",
-   "example": "A two-week end cap for a new chocolate bar, with a stand and a price promotion."
+   "example": "A two-week end cap for a new chocolate bar, with a stand and a price promotion.",
+   "alts": [
+    "The paid display at the end of an aisle, the most visible place in a store, often with a promotion and signs."
+   ]
   },
   {
    "slug": "private-label",
    "level": "debutant",
    "term": "Private labels",
    "definition": "Brands owned by the retailer (Reflets de France, Marque Repere, U) sold next to national brands, usually cheaper. They are both a competitor and a customer for many manufacturers.",
-   "example": "A dairy makes yoghurts under its own brand and under a retailer private label."
+   "example": "A dairy makes yoghurts under its own brand and under a retailer private label.",
+   "alts": [
+    "Brands owned by a retailer and sold next to national brands, usually cheaper, often made by manufacturers."
+   ]
   },
   {
    "slug": "annual-negotiations",
    "level": "debutant",
    "term": "Annual negotiations",
    "definition": "In France, suppliers and big retailers negotiate a yearly agreement on prices and conditions, between 1 December and 1 March. Since a law of August 2026, suppliers under 350 million euros of turnover sign by 31 January, as a trial until the end of 2029. The general terms of sale (CGV) of the supplier are the basis of the talks.",
-   "example": "A cheese maker sends its new tariffs in the autumn and signs with each retailer before the deadline."
+   "example": "A cheese maker sends its new tariffs in the autumn and signs with each retailer before the deadline.",
+   "alts": [
+    "The yearly talks in France between suppliers and large retailers on prices and terms, held from December to March."
+   ]
   },
   {
    "slug": "srp-plus-10",
    "level": "debutant",
    "term": "SRP+10",
    "definition": "Under EGalim, retailers must resell food at least 10 percent above the price they paid (the loss threshold raised by 10 percent). Extended until 15 April 2028.",
-   "example": "A product bought 1 euro by the retailer cannot be sold under 1.10 euros."
+   "example": "A product bought 1 euro by the retailer cannot be sold under 1.10 euros.",
+   "alts": [
+    "The EGalim rule forcing retailers to resell food at least 10 percent above what they paid for it."
+   ]
   },
   {
    "slug": "promotion-caps",
    "level": "debutant",
    "term": "Promotion caps",
    "definition": "Promotions on food and on hygiene, cleaning and beauty products in French retail are capped at 34 percent of the price and 25 percent of the yearly volume of the product, until 15 April 2028.",
-   "example": "Buy two, get the third free (33 percent) is allowed; buy one, get one free (50 percent) is not."
+   "example": "Buy two, get the third free (33 percent) is allowed; buy one, get one free (50 percent) is not.",
+   "alts": [
+    "French limits on retail promotions for food, hygiene and cleaning items: 34 percent of the price, 25 percent of the volume."
+   ]
   }
  ],
  "exercises": [
@@ -75,7 +99,27 @@
     "Writing posts for the social accounts of the brand",
     "Setting the salaries of the sales team"
    ],
-   "explain": "Brand marketing creates demand; trade marketing makes sure the product is listed, visible and chosen in store."
+   "explain": "Brand marketing creates demand; trade marketing makes sure the product is listed, visible and chosen in store.",
+   "variants": [
+    {
+     "prompt": "Which task belongs to trade marketing?",
+     "choices": [
+      "Negotiating a display with a supermarket chain",
+      "Shooting a brand film for cinema",
+      "Writing the annual report",
+      "Recruiting software engineers"
+     ]
+    },
+    {
+     "prompt": "Trade marketing targets two audiences. Which ones?",
+     "choices": [
+      "The retailer and the shopper in store",
+      "Investors and journalists",
+      "Employees and suppliers",
+      "Bloggers and podcasters"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -86,7 +130,27 @@
     "Its legal status as a national brand",
     "Nothing, shoppers ignore the shelf"
    ],
-   "explain": "Physical availability: more visible fronts in the best spot get more attention at the moment of choice."
+   "explain": "Physical availability: more visible fronts in the best spot get more attention at the moment of choice.",
+   "variants": [
+    {
+     "prompt": "On a planogram, what is a facing?",
+     "choices": [
+      "One visible product front on the shelf",
+      "The price label of a product",
+      "The back of the store",
+      "The legal name of the brand"
+     ]
+    },
+    {
+     "prompt": "Which shelf position usually sells the most?",
+     "choices": [
+      "Eye level",
+      "The bottom shelf",
+      "The very top shelf",
+      "Behind the checkout"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -97,7 +161,27 @@
     "The checkout area at the front of the store",
     "The back room where the stock is kept"
    ],
-   "explain": "End caps (tetes de gondole) are paid for and usually come with a promotion. They can multiply weekly sales."
+   "explain": "End caps (tetes de gondole) are paid for and usually come with a promotion. They can multiply weekly sales.",
+   "variants": [
+    {
+     "prompt": "A brand pays for a display with a promotion at the end of a supermarket aisle. Where is it?",
+     "choices": [
+      "On an end cap",
+      "On the bottom shelf",
+      "In the stock room",
+      "In the parking lot"
+     ]
+    },
+    {
+     "prompt": "What are POS materials?",
+     "choices": [
+      "Signs, stands and stickers near products",
+      "The contracts signed with retailers",
+      "The cash registers of the store",
+      "The trucks that deliver goods"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -108,7 +192,27 @@
     "Labels certifying organic food",
     "Brands sold only online"
    ],
-   "explain": "Private labels are retailer brands. Manufacturers often compete with them and produce them at the same time."
+   "explain": "Private labels are retailer brands. Manufacturers often compete with them and produce them at the same time.",
+   "variants": [
+    {
+     "prompt": "Who owns a private label brand?",
+     "choices": [
+      "The retailer that sells it",
+      "A national food group",
+      "A farming cooperative",
+      "The state"
+     ]
+    },
+    {
+     "prompt": "Why are private labels both rivals and clients for manufacturers?",
+     "choices": [
+      "Many makers produce them for retailers",
+      "They are always more expensive",
+      "They are sold only abroad",
+      "They are banned in supermarkets"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -119,7 +223,27 @@
     "1 September to 31 December",
     "All year, with no deadline"
    ],
-   "explain": "The agreement must be signed by 1 March, or by 31 January for suppliers under 350 million euros since the law of August 2026, as a trial."
+   "explain": "The agreement must be signed by 1 March, or by 31 January for suppliers under 350 million euros since the law of August 2026, as a trial.",
+   "variants": [
+    {
+     "prompt": "French suppliers and big retailers must sign their yearly agreement by which date?",
+     "choices": [
+      "1 March",
+      "30 June",
+      "31 December",
+      "1 September"
+     ]
+    },
+    {
+     "prompt": "What document is the starting point of the yearly talks with French retailers?",
+     "choices": [
+      "The general terms of sale of the supplier",
+      "The annual report of the retailer",
+      "The brand guidelines of the supplier",
+      "The planogram of each store"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +254,27 @@
     "2.10 euros",
     "1.80 euros"
    ],
-   "explain": "Food must be resold at least 10 percent above the purchase price, until April 2028."
+   "explain": "Food must be resold at least 10 percent above the purchase price, until April 2028.",
+   "variants": [
+    {
+     "prompt": "A retailer buys a jar of honey at 5 euros. What is the lowest resale price under SRP+10?",
+     "choices": [
+      "5.50 euros",
+      "5.00 euros",
+      "5.10 euros",
+      "6.00 euros"
+     ]
+    },
+    {
+     "prompt": "What does SRP+10 require from French retailers on food?",
+     "choices": [
+      "Reselling at least 10 percent above the purchase price",
+      "Selling 10 percent below the price of rivals",
+      "Adding 10 products to each shelf",
+      "Discounting 10 percent every month"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -141,13 +285,45 @@
     "Minus 60 percent on the whole range",
     "Free product for every customer"
    ],
-   "explain": "Promotions are capped at 34 percent of the price: the third free is about 33 percent, one free for one bought is 50 percent."
+   "explain": "Promotions are capped at 34 percent of the price: the third free is about 33 percent, one free for one bought is 50 percent.",
+   "variants": [
+    {
+     "prompt": "Which promotion breaks the French cap on a detergent?",
+     "choices": [
+      "Minus 50 percent on the bottle",
+      "Minus 20 percent on the bottle",
+      "Buy two, get the third free",
+      "Minus 30 percent on the bottle"
+     ]
+    },
+    {
+     "prompt": "What is the maximum promotion rate on food in French supermarkets?",
+     "choices": [
+      "34 percent of the price",
+      "50 percent of the price",
+      "10 percent of the price",
+      "There is no limit"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Promotion caps in France apply only to food, never to shampoo or detergent.",
    "isTrue": false,
-   "explain": "False. Since March 2024 they also cover hygiene, cleaning and beauty products, and they were extended to April 2028."
+   "explain": "False. Since March 2024 they also cover hygiene, cleaning and beauty products, and they were extended to April 2028.",
+   "variants": [
+    {
+     "prompt": "French promotion caps also cover hygiene, cleaning and beauty products.",
+     "isTrue": true,
+     "explain": "True. Since March 2024 the caps of 34 percent in value and 25 percent in volume apply to these products as well as to food."
+    },
+    {
+     "prompt": "A shampoo can be sold at minus 60 percent in a French supermarket since caps cover only food.",
+     "isTrue": false,
+     "explain": "False. Hygiene, cleaning and beauty products are capped at 34 percent too."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -158,7 +334,27 @@
     "Removes every rival brand from the shelves",
     "Buys and manages the stock for each store"
    ],
-   "explain": "The captain works for the growth of the category; a self-serving plan quickly loses the trust of the retailer."
+   "explain": "The captain works for the growth of the category; a self-serving plan quickly loses the trust of the retailer.",
+   "variants": [
+    {
+     "prompt": "A supermarket asks one supplier to propose the whole shelf plan for shampoos. What is that supplier?",
+     "choices": [
+      "The category captain",
+      "The private label",
+      "The end cap",
+      "The buying committee"
+     ]
+    },
+    {
+     "prompt": "What is the goal of category management?",
+     "choices": [
+      "Growing the whole category, not one brand only",
+      "Removing rival brands from the shelf",
+      "Setting prices for all rivals",
+      "Cutting the number of stores"
+     ]
+    }
+   ]
   },
   {
    "kind": "case",
