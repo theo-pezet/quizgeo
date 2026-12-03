@@ -13,28 +13,40 @@
    "level": "debutant",
    "term": "Feature, advantage, benefit",
    "definition": "A feature is what the product has, an advantage what it does, a benefit what the customer gains. Copy that sells leads with the benefit and proves it with the feature.",
-   "example": "Feature: 5,000 mAh battery. Advantage: lasts two days. Benefit: no more searching for a socket at 6 pm."
+   "example": "Feature: 5,000 mAh battery. Advantage: lasts two days. Benefit: no more searching for a socket at 6 pm.",
+   "alts": [
+    "Moving from what the product has, to what it does, to what the customer gains from it."
+   ]
   },
   {
    "slug": "specificity",
    "level": "debutant",
    "term": "Specificity",
    "definition": "Precise claims beat vague ones: numbers, names, timeframes and concrete details make copy believable.",
-   "example": "Cut your reporting time from 4 hours to 20 minutes beats Save a lot of time."
+   "example": "Cut your reporting time from 4 hours to 20 minutes beats Save a lot of time.",
+   "alts": [
+    "Using precise numbers, names and details instead of vague claims, so the copy feels credible."
+   ]
   },
   {
    "slug": "customer-language",
    "level": "debutant",
    "term": "Customer language",
    "definition": "The best copy reuses the exact words customers use in interviews, reviews and support tickets, not the jargon of the company.",
-   "example": "Customers say I never know what to cook tonight; the page headline becomes No more what do we eat tonight."
+   "example": "Customers say I never know what to cook tonight; the page headline becomes No more what do we eat tonight.",
+   "alts": [
+    "Writing with the phrases buyers actually use in reviews and interviews, rather than internal jargon."
+   ]
   },
   {
    "slug": "one-reader",
    "level": "debutant",
    "term": "Writing for one reader",
    "definition": "Good copy speaks to a single, precise person with one main idea and one call to action per piece.",
-   "example": "An email to restaurant owners about one problem (empty tables on Tuesday) with one button."
+   "example": "An email to restaurant owners about one problem (empty tables on Tuesday) with one button.",
+   "alts": [
+    "Writing each piece for one precise person, with one main idea and one call to action."
+   ]
   }
  ],
  "exercises": [
@@ -47,7 +59,27 @@
     "Awareness, Intent, Decision, Approval",
     "Attention, Information, Discount, Action"
    ],
-   "explain": "A classic structure from the advertising of the early 20th century, still used for pages, emails and videos."
+   "explain": "A classic structure from the advertising of the early 20th century, still used for pages, emails and videos.",
+   "variants": [
+    {
+     "prompt": "In AIDA, which step comes right before Action?",
+     "choices": [
+      "Desire",
+      "Interest",
+      "Attention",
+      "Awareness"
+     ]
+    },
+    {
+     "prompt": "An ad grabs the eye, makes the reader curious, makes them want it, then asks them to buy. Which model?",
+     "choices": [
+      "AIDA",
+      "PAS",
+      "BANT",
+      "RFM"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -58,7 +90,27 @@
     "Promise, Action, Signature",
     "Plan, Attract, Sell"
    ],
-   "explain": "Name the pain, make it felt, then offer the way out. Use it with care: agitation must stay honest."
+   "explain": "Name the pain, make it felt, then offer the way out. Use it with care: agitation must stay honest.",
+   "variants": [
+    {
+     "prompt": "A copywriter names the pain, makes it feel worse, then offers the fix. Which framework?",
+     "choices": [
+      "PAS",
+      "AIDA",
+      "SWOT",
+      "FAB"
+     ]
+    },
+    {
+     "prompt": "In PAS, what is the Agitate step for?",
+     "choices": [
+      "Making the cost of the problem felt",
+      "Listing the product features",
+      "Giving the final price",
+      "Thanking the reader for reading"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -69,7 +121,27 @@
     "An AI engine with 40 connectors",
     "Data refreshed every 15 minutes"
    ],
-   "explain": "Benefits describe the result in the life of the customer. Features are proof that come after."
+   "explain": "Benefits describe the result in the life of the customer. Features are proof that come after.",
+   "variants": [
+    {
+     "prompt": "Which line states a benefit?",
+     "choices": [
+      "Get your evenings back",
+      "Syncs with 40 apps",
+      "Built on a cloud server",
+      "Exports to CSV files"
+     ]
+    },
+    {
+     "prompt": "A vacuum has a 90-minute battery. What is the benefit for the customer?",
+     "choices": [
+      "Clean the whole flat in one go",
+      "A battery of 90 minutes",
+      "A lithium-ion battery",
+      "A charger in the box"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -80,7 +152,27 @@
     "The best tool for hotels on the market",
     "Hotels love our innovative platform"
    ],
-   "explain": "Numbers, a precise target and a timeframe make the claim concrete and believable."
+   "explain": "Numbers, a precise target and a timeframe make the claim concrete and believable.",
+   "variants": [
+    {
+     "prompt": "Which subject line is the most specific?",
+     "choices": [
+      "How Lea cut her ad cost by 22 percent in 6 weeks",
+      "Tips to improve your ads today",
+      "The secret to better marketing",
+      "You will love these ideas"
+     ]
+    },
+    {
+     "prompt": "Why do specific claims convert better than vague ones?",
+     "choices": [
+      "Numbers and details make them believable",
+      "Vague claims are banned by law",
+      "Specific claims are always shorter",
+      "Readers skip anything with numbers"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -91,7 +183,27 @@
     "Send the form",
     "OK"
    ],
-   "explain": "Buttons that state what the user gets reduce doubt. Microcopy is small text with a big impact on conversion."
+   "explain": "Buttons that state what the user gets reduce doubt. Microcopy is small text with a big impact on conversion.",
+   "variants": [
+    {
+     "prompt": "Which button text usually performs best on a trial sign-up?",
+     "choices": [
+      "Start my free trial",
+      "Submit the form",
+      "Click here now",
+      "Continue to next"
+     ]
+    },
+    {
+     "prompt": "Why does Get my free guide beat Submit on a button?",
+     "choices": [
+      "It says what the reader gets",
+      "It is shorter to read",
+      "It uses fewer letters",
+      "It hides the action"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -102,13 +214,45 @@
     "The homepage of the market leader",
     "A list of trendy marketing buzzwords"
    ],
-   "explain": "Voice of customer copy: when visitors read their own words, they feel understood."
+   "explain": "Voice of customer copy: when visitors read their own words, they feel understood.",
+   "variants": [
+    {
+     "prompt": "Which source gives the best words for a new ad?",
+     "choices": [
+      "Phrases taken from customer reviews",
+      "The jargon of the engineering team",
+      "A thesaurus of rare synonyms",
+      "The slogan of a competitor"
+     ]
+    },
+    {
+     "prompt": "Customers say stops my phone dying at night; the team writes optimized battery management. Which do you use?",
+     "choices": [
+      "The words the customers use",
+      "The words the team uses",
+      "Neither: use a technical code",
+      "Both, mixed in each line"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "A curiosity gap headline is fine even if the article never delivers on its promise.",
    "isTrue": false,
-   "explain": "False. That is clickbait: it may win the click but loses trust, raises bounce and hurts the brand. Curiosity must be paid back."
+   "explain": "False. That is clickbait: it may win the click but loses trust, raises bounce and hurts the brand. Curiosity must be paid back.",
+   "variants": [
+    {
+     "prompt": "A headline that teases a reveal the article never gives is clickbait that damages trust.",
+     "isTrue": true,
+     "explain": "True. Curiosity works only if you pay it off. Broken promises raise bounces and hurt the brand."
+    },
+    {
+     "prompt": "A curiosity gap headline must always be avoided, even when the article delivers.",
+     "isTrue": false,
+     "explain": "False. Curiosity is fine when the content keeps the promise. The problem is teasing something that is never delivered."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -119,7 +263,27 @@
     "A list of every feature of the product",
     "Links to the social profiles of the brand"
    ],
-   "explain": "Objection handling removes the last doubts: guarantee, ROI, testimonials, what happens after the purchase."
+   "explain": "Objection handling removes the last doubts: guarantee, ROI, testimonials, what happens after the purchase.",
+   "variants": [
+    {
+     "prompt": "Visitors fear the product will not work for them. What do you place near the button?",
+     "choices": [
+      "A guarantee and answers to common doubts",
+      "The full biography of the founder",
+      "A list of every technical setting",
+      "A gallery of office photos"
+     ]
+    },
+    {
+     "prompt": "What does handling objections on a landing page mean?",
+     "choices": [
+      "Answering the doubts that stop people buying",
+      "Deleting negative comments on social media",
+      "Arguing with unhappy customers in public",
+      "Hiding the price until the very end"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -130,7 +294,27 @@
     "In the middle",
     "In a footnote"
    ],
-   "explain": "Readers skim. Lead with the key point, then details. It also helps search engines and AI answers quote you."
+   "explain": "Readers skim. Lead with the key point, then details. It also helps search engines and AI answers quote you.",
+   "variants": [
+    {
+     "prompt": "A news release follows the inverted pyramid. What does the first paragraph hold?",
+     "choices": [
+      "The key facts: who, what, when, why",
+      "Background on the company history",
+      "Quotes from minor partners",
+      "The contact details of the press team"
+     ]
+    },
+    {
+     "prompt": "Why use the inverted pyramid on the web?",
+     "choices": [
+      "Many readers stop after the first lines",
+      "Search engines read only the last line",
+      "Short articles are not allowed",
+      "It makes the text longer"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",

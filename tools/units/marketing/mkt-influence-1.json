@@ -13,21 +13,30 @@
    "level": "debutant",
    "term": "Content usage rights",
    "definition": "The clause of an influencer contract that says whether the brand may reuse the content (ads, website, newsletters), for how long and in which countries. Without it, boosting a creator video as an ad can breach their rights.",
-   "example": "Rights to use two Reels in paid social ads in France for 3 months, against an extra fee."
+   "example": "Rights to use two Reels in paid social ads in France for 3 months, against an extra fee.",
+   "alts": [
+    "The contract terms saying where, how long and in which countries a brand may reuse content made by a creator."
+   ]
   },
   {
    "slug": "creator-fit",
    "level": "debutant",
    "term": "Creator fit",
    "definition": "Choosing creators on audience match (age, country, interests), engagement quality and values, not on follower count. Fake followers and bought engagement are common; check audience data.",
-   "example": "A 30,000 follower cooking creator with 80 percent French followers beats a 500,000 lifestyle account with 70 percent abroad."
+   "example": "A 30,000 follower cooking creator with 80 percent French followers beats a 500,000 lifestyle account with 70 percent abroad.",
+   "alts": [
+    "How well an influencer matches your audience, values and engagement goals, beyond the raw follower count."
+   ]
   },
   {
    "slug": "ugc-content",
    "level": "debutant",
    "term": "UGC (user-generated content)",
    "definition": "Content created by customers or paid creators in a customer style: reviews, unboxings, tutorials. It feels authentic and often outperforms polished ads on social platforms.",
-   "example": "A shampoo brand running ads made of short videos filmed by real users in their bathroom."
+   "example": "A shampoo brand running ads made of short videos filmed by real users in their bathroom.",
+   "alts": [
+    "Reviews, unboxings and tutorials made by real customers, or by creators in that style, that feel authentic."
+   ]
   }
  ],
  "exercises": [
@@ -40,7 +49,27 @@
     "Macro-influencer",
     "Celebrity"
    ],
-   "explain": "Common convention: nano under 10k, micro 10k to 100k, then mid, macro and mega. Thresholds vary by agency."
+   "explain": "Common convention: nano under 10k, micro 10k to 100k, then mid, macro and mega. Thresholds vary by agency.",
+   "variants": [
+    {
+     "prompt": "A creator has 800,000 followers. In the usual tiers, which category?",
+     "choices": [
+      "Macro-influencer",
+      "Micro-influencer",
+      "Nano-influencer",
+      "Mid-tier creator"
+     ]
+    },
+    {
+     "prompt": "Which tier usually has the smallest audience?",
+     "choices": [
+      "Nano-influencer",
+      "Micro-influencer",
+      "Macro-influencer",
+      "Mega-influencer"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -51,7 +80,27 @@
     "The price per post: the cheapest one wins",
     "Whoever answers the first email the fastest"
    ],
-   "explain": "Reach is worthless if the audience is abroad or fake. Ask for audience statistics and check comments."
+   "explain": "Reach is worthless if the audience is abroad or fake. Ask for audience statistics and check comments.",
+   "variants": [
+    {
+     "prompt": "Two creators: one has 300,000 followers mostly abroad, the other 30,000 in your target country. Who fits a local launch?",
+     "choices": [
+      "The one with 30,000 in your target country",
+      "The one with 300,000 followers abroad",
+      "Neither: only celebrities sell",
+      "Both equally, follower count is all"
+     ]
+    },
+    {
+     "prompt": "What should you check first to spot fake followers?",
+     "choices": [
+      "Audience data and engagement quality",
+      "The colour of the profile photo",
+      "How many posts they made last year",
+      "The length of their bio"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -62,7 +111,27 @@
     "20 percent",
     "50 percent"
    ],
-   "explain": "100 divided by 2,000. Rate per reach is fairer than per follower, since most followers never see a given post."
+   "explain": "100 divided by 2,000. Rate per reach is fairer than per follower, since most followers never see a given post.",
+   "variants": [
+    {
+     "prompt": "A post reaches 5,000 people and gets 250 interactions. What is the engagement rate per reach?",
+     "choices": [
+      "5 percent",
+      "2.5 percent",
+      "20 percent",
+      "50 percent"
+     ]
+    },
+    {
+     "prompt": "How is engagement rate per reach calculated?",
+     "choices": [
+      "Interactions divided by people reached",
+      "Followers divided by interactions",
+      "Likes divided by number of posts",
+      "Reach divided by followers"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -73,7 +142,27 @@
     "Only the date and the price of the post",
     "The password of the brand account"
    ],
-   "explain": "A good brief frames without killing the creator voice. Usage rights avoid disputes when you reuse content in ads."
+   "explain": "A good brief frames without killing the creator voice. Usage rights avoid disputes when you reuse content in ads.",
+   "variants": [
+    {
+     "prompt": "A creator delivers a video without the required ad disclosure. What was missing from the brief?",
+     "choices": [
+      "The mandatory mentions",
+      "The color of the logo",
+      "The bank details of the brand",
+      "The full script word for word"
+     ]
+    },
+    {
+     "prompt": "Why should a brief not impose a word for word script?",
+     "choices": [
+      "Creators know how to speak to their audience",
+      "Scripts are forbidden in contracts",
+      "Audiences prefer reading scripts",
+      "Brands never know their message"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -84,13 +173,45 @@
     "Buying followers to look more popular",
     "Listening to podcasts about social media"
    ],
-   "explain": "Listening covers brand, competitors and topics, even without tags. It feeds product, crisis management and content ideas."
+   "explain": "Listening covers brand, competitors and topics, even without tags. It feeds product, crisis management and content ideas.",
+   "variants": [
+    {
+     "prompt": "A brand tracks mentions of its name and competitors across social media and forums. What is it doing?",
+     "choices": [
+      "Social listening",
+      "Social selling",
+      "Community seeding",
+      "Influencer vetting"
+     ]
+    },
+    {
+     "prompt": "What can social listening reveal?",
+     "choices": [
+      "Complaints, trends and words customers use",
+      "The passwords of competitor accounts",
+      "The salaries of rival employees",
+      "Private messages of other users"
+     ]
+    }
+   ]
   },
   {
    "kind": "vf",
    "prompt": "Employees sharing company news on their own LinkedIn often reach more people than the company page.",
    "isTrue": true,
-   "explain": "True. Personal profiles usually get more reach and trust than brand pages. Advocacy must stay voluntary and authentic."
+   "explain": "True. Personal profiles usually get more reach and trust than brand pages. Advocacy must stay voluntary and authentic.",
+   "variants": [
+    {
+     "prompt": "An employee advocacy programme invites staff to share company content on their personal profiles.",
+     "isTrue": true,
+     "explain": "True. Personal profiles often get more reach and trust than a brand page."
+    },
+    {
+     "prompt": "On LinkedIn, the company page always reaches more people than employees sharing the same news.",
+     "isTrue": false,
+     "explain": "False. Posts from people usually get more reach and engagement than brand pages, which is why employee advocacy works."
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -101,7 +222,27 @@
     "The number of comments in one day",
     "The cost per thousand impressions"
    ],
-   "explain": "Brand lift compares awareness or consideration between people who saw the ads and a control group."
+   "explain": "Brand lift compares awareness or consideration between people who saw the ads and a control group.",
+   "variants": [
+    {
+     "prompt": "You want to know if an influencer campaign improved how people see your brand. What do you run?",
+     "choices": [
+      "A brand lift study with a control group",
+      "A count of the comments on posts",
+      "A tally of the shares in a week",
+      "A check of the CPM paid per post"
+     ]
+    },
+    {
+     "prompt": "In a brand lift study, what is the control group?",
+     "choices": [
+      "People not exposed to the campaign",
+      "People who clicked the ad",
+      "The team that made the ad",
+      "Customers who already bought"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -112,7 +253,27 @@
     "Ignore it so it is buried by new posts",
     "Reply with a joke to lighten things up"
    ],
-   "explain": "Others read your answer. A fast, human, public reply plus a private fix often turns a critic into a fan."
+   "explain": "Others read your answer. A fast, human, public reply plus a private fix often turns a critic into a fan.",
+   "variants": [
+    {
+     "prompt": "A complaint goes viral under your post. What should you avoid?",
+     "choices": [
+      "Deleting it and blocking the author",
+      "Answering quickly and politely",
+      "Moving the talk to a private chat",
+      "Fixing the actual problem fast"
+     ]
+    },
+    {
+     "prompt": "Why answer a complaint publicly before solving it in private?",
+     "choices": [
+      "Others see that the brand cares and acts",
+      "Public answers are required by law",
+      "Private messages are always ignored",
+      "It hides the complaint from others"
+     ]
+    }
+   ]
   },
   {
    "kind": "qcm",
@@ -123,7 +284,27 @@
     "The platform forbids studio videos",
     "They never need a hook in the first seconds"
    ],
-   "explain": "Ads that look like the content around them get watched. They still need a strong hook and a clear offer."
+   "explain": "Ads that look like the content around them get watched. They still need a strong hook and a clear offer.",
+   "variants": [
+    {
+     "prompt": "Why do ads filmed on a phone by real users often perform well on TikTok?",
+     "choices": [
+      "They blend in with organic posts",
+      "TikTok bans studio footage",
+      "They need no hook at all",
+      "They cost nothing to promote"
+     ]
+    },
+    {
+     "prompt": "What is UGC in advertising?",
+     "choices": [
+      "Content made by customers or creators in a customer style",
+      "Polished ads made only by large agencies",
+      "Content written by search engines",
+      "Videos made and posted by the CEO of the brand"
+     ]
+    }
+   ]
   },
   {
    "kind": "order",
