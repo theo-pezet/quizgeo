@@ -108,7 +108,8 @@
       "AES encryption with the key in the code",
       "MD5 without any salt",
       "Plain text in a hidden table"
-     ]
+     ],
+     "explain": "A slow, salted hash such as bcrypt cannot be reversed, and the unique salt makes each hash different. Encryption can be undone with the key, and MD5 is far too fast."
     },
     {
      "prompt": "Which algorithm is designed for storing passwords?",
@@ -188,7 +189,8 @@
       "To save disk space",
       "To be reversible later",
       "To work in every browser"
-     ]
+     ],
+     "explain": "Password hashes are slow on purpose: one check takes a fraction of a second for a user, but billions of guesses become far too costly for an attacker."
     },
     {
      "prompt": "Which hash is too fast to store passwords safely on its own?",

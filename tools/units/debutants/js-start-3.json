@@ -117,7 +117,8 @@
       "lang": "js",
       "src": "console.log(8 / 2);"
      },
-     "output": "4"
+     "output": "4",
+     "explain": "/ divides: 8 / 2 = 4. * is the multiplication sign in JavaScript (not x)."
     }
    ]
   },
@@ -205,7 +206,8 @@
       "lang": "js",
       "src": "console.log(5 + 2);"
      },
-     "output": "7"
+     "output": "7",
+     "explain": "Both sides are numbers, so + adds: 5 + 2 = 7. With text on one side (\"5\" + 2), it would join them into \"52\"."
     },
     {
      "prompt": "What does this print?",
@@ -219,7 +221,8 @@
       "lang": "js",
       "src": "console.log(\"5\" - 2);"
      },
-     "output": "3"
+     "output": "3",
+     "explain": "Unlike +, the minus sign only works on numbers: JavaScript converts \"5\" to 5, then 5 - 2 = 3."
     }
    ]
   },
@@ -256,7 +259,8 @@
       "lang": "js",
       "src": "let price = 20;\nconsole.log(\"Price: \" + price + \" EUR\");"
      },
-     "output": "Price: 20 EUR"
+     "output": "Price: 20 EUR",
+     "explain": "Text and variables can be joined with +. price is replaced by its value, 20, between the two pieces of text."
     },
     {
      "prompt": "What does this print?",
@@ -270,7 +274,8 @@
       "lang": "js",
       "src": "let name = \"Leo\";\nconsole.log(\"Bye \" + name + \".\");"
      },
-     "output": "Bye Leo."
+     "output": "Bye Leo.",
+     "explain": "Text and variables can be joined with +. name is replaced by its value, \"Leo\", and the final \".\" is added after it."
     }
    ]
   },
@@ -358,7 +363,8 @@
       "lang": "js",
       "src": "console.log(14 % 4);"
      },
-     "output": "2"
+     "output": "2",
+     "explain": "% gives the remainder: 4 fits 3 times in 14 (that makes 12), and 2 is left."
     },
     {
      "prompt": "What does this print?",
@@ -372,7 +378,8 @@
       "lang": "js",
       "src": "console.log(10 % 5);"
      },
-     "output": "0"
+     "output": "0",
+     "explain": "% gives the remainder: 5 fits exactly twice in 10, so nothing is left: 0. A remainder of 0 means 10 is divisible by 5."
     }
    ]
   },

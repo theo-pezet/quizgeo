@@ -344,7 +344,8 @@
       "5 percent",
       "50 percent",
       "45 percent"
-     ]
+     ],
+     "explain": "5 divided by 50 = 10 percent. Market share can be measured in value (euros) or in volume (units); always say which one."
     },
     {
      "prompt": "You sold 300,000 units in a market of 1.2 million units. What is your volume share?",
@@ -353,7 +354,8 @@
       "30 percent",
       "12 percent",
       "4 percent"
-     ]
+     ],
+     "explain": "300,000 divided by 1.2 million = 25 percent. This share is in volume (units); in value (euros) it could differ if your prices are higher or lower."
     }
    ]
   },

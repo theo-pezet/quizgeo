@@ -182,7 +182,8 @@
       "Sending requests faster after an error",
       "Switching to a new key on every error",
       "Retrying all requests at the same time"
-     ]
+     ],
+     "explain": "Exponential backoff doubles the wait after each failed try (1 s, 2 s, 4 s). It gives an overloaded or rate-limited API time to recover instead of hammering it."
     },
     {
      "prompt": "Which HTTP status code signals that you are sending too many requests?",

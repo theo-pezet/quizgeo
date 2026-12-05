@@ -289,7 +289,8 @@
       "lang": "js",
       "src": "console.log(5 === 5);"
      },
-     "output": "true"
+     "output": "true",
+     "explain": "=== checks the value AND the type: both sides are the number 5, so true."
     },
     {
      "prompt": "What does this print?",
@@ -303,7 +304,8 @@
       "lang": "js",
       "src": "console.log(\"5\" !== 5);"
      },
-     "output": "true"
+     "output": "true",
+     "explain": "!== means \"not strictly equal\". \"5\" is a string and 5 a number: different types, so !== gives true."
     }
    ]
   },
@@ -358,7 +360,8 @@
       "lang": "js",
       "src": "let age = 25;\nlet hasTicket = false;\nconsole.log(age >= 18 || hasTicket);"
      },
-     "output": "true"
+     "output": "true",
+     "explain": "|| (or) is true when at least one side is: age >= 18 is true, so the result is true even without a ticket. && would need both."
     },
     {
      "prompt": "What does this print?",

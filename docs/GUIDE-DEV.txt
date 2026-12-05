@@ -357,6 +357,19 @@ et fusionne dans code.extra.json ; puis `npm test`.
 4. `npm test` : les tests de contenu doivent rester verts.
 5. Optionnel : ajouter le sujet dans docs/play-store/fiche.md.
 
+VARIANTES D'UN QCM (`variants`, v1.7.24) : chaque nouvelle variante a son
+propre `explain`. Sans lui, l'app affiche l'explication de l'originale, qui
+cite souvent d'autres chiffres ou un autre code (la cause des questions
+incohérentes de la 1.7.23). Le test src/content/__tests__/variant-explains.test.ts
+l'impose : seules les variantes déjà publiées sans explication, listées dans
+variants-inherited.json, héritent encore ; aucune ne doit citer un chiffre,
+un code ou un texte absent (règle dans src/content/variantAudit.ts).
+- Audit : `python3 tools/audit_variants.py [--strong] [--list]`.
+- Écrire des explications de variantes existantes : les ajouter dans
+  tools/review/variant_explains.json ("<clé>#<rang de la variante>" → texte),
+  puis `python3 tools/apply_variant_explains.py` (écrit dans src/data et dans
+  les sources tools/units, et retire ces variantes de variants-inherited.json).
+
 Pour une carte seule : cards.extra.ts (+ xcards.en/es.json). Pour un
 exercice seul dans une unité existante : extras.ts (+ extras.en/es.json).
 

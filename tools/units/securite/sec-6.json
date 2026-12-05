@@ -333,7 +333,8 @@
       "Injection",
       "Cryptographic failures",
       "Software supply chain failures"
-     ]
+     ],
+     "explain": "IDOR (Insecure Direct Object Reference) means reaching someone else's data just by changing an ID in the request. It is a classic case of broken access control."
     }
    ]
   }

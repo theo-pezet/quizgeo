@@ -78,7 +78,8 @@
       "45",
       "8",
       "400"
-     ]
+     ],
+     "explain": "GRP = reach percent × average frequency = 40 × 5 = 200. It describes pressure, not whether people remembered the ad."
     },
     {
      "prompt": "A plan delivers 300 GRP with an average frequency of 3. What reach does it get on the target?",
@@ -87,7 +88,8 @@
       "30 percent",
       "33 percent",
       "900 percent"
-     ]
+     ],
+     "explain": "GRP = reach × frequency, so reach = GRP / frequency = 300 / 3 = 100 percent: the whole target, three times on average."
     }
    ]
   },
@@ -233,7 +235,8 @@
       "500 euros",
       "40 euros",
       "12.5 euros"
-     ]
+     ],
+     "explain": "40,000 divided by 500 = 80 euros. Blended CAC includes all channels, paid and organic, which keeps everyone honest."
     },
     {
      "prompt": "Why use a blended CAC across all channels?",
@@ -242,7 +245,8 @@
       "It is always lower than any channel CAC",
       "Ad platforms forbid channel figures",
       "It ignores the cost of brand spend"
-     ]
+     ],
+     "explain": "Each ad platform counts the conversions it touched, so the same customer is often claimed several times. Total spend divided by total new customers cannot be inflated that way."
     }
    ]
   },

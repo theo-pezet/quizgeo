@@ -103,7 +103,8 @@
       "lang": "js",
       "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nconsole.log(fruits[2]);"
      },
-     "output": "kiwi"
+     "output": "kiwi",
+     "explain": "Positions (indexes) start at 0: fruits[0] is apple, fruits[1] pear, and fruits[2], the third item, is kiwi."
     },
     {
      "prompt": "What does this print?",
@@ -117,7 +118,8 @@
       "lang": "js",
       "src": "let fruits = [\"apple\", \"pear\", \"kiwi\"];\nconsole.log(fruits[3]);"
      },
-     "output": "undefined"
+     "output": "undefined",
+     "explain": "Positions start at 0, so a list of 3 items goes from fruits[0] to fruits[2]. fruits[3] does not exist: JavaScript gives undefined, not an error."
     }
    ]
   },
@@ -252,7 +254,8 @@
      "code": {
       "lang": "js",
       "src": "for (let i = 0; i < 5; i++) {\n  console.log(\"Go\");\n}"
-     }
+     },
+     "explain": "i starts at 0, the loop runs while i < 5, and i++ adds 1 after each turn: 0, 1, 2, 3, 4. Five turns."
     },
     {
      "prompt": "How many times is Go printed?",
@@ -265,7 +268,8 @@
      "code": {
       "lang": "js",
       "src": "for (let i = 1; i < 3; i++) {\n  console.log(\"Go\");\n}"
-     }
+     },
+     "explain": "i starts at 1 and the loop runs while i < 3: i takes 1 then 2. Two turns."
     }
    ]
   },
@@ -302,7 +306,8 @@
       "lang": "js",
       "src": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}"
      },
-     "output": "0\n1\n2"
+     "output": "0\n1\n2",
+     "explain": "The counter starts at 0 and the loop runs while i < 3, so i takes 0, 1, then 2. The loop stops before 3."
     },
     {
      "prompt": "What does this print?",
@@ -367,7 +372,8 @@
       "lang": "js",
       "src": "let count = 0;\nfor (const letter of [\"a\", \"b\", \"c\"]) {\n  count++;\n}\nconsole.log(count);"
      },
-     "output": "3"
+     "output": "3",
+     "explain": "for...of runs the block once per item: three letters, so count++ runs three times and count ends at 3."
     }
    ]
   },
@@ -452,7 +458,8 @@
       "lang": "js",
       "src": "let total = 0;\nfor (const price of [10, 20, 30]) {\n  total = total + price;\n}\nconsole.log(total);"
      },
-     "output": "60"
+     "output": "60",
+     "explain": "The loop adds each price to total: 0 + 10, then + 20, then + 30. A classic way to add up a list: 60."
     },
     {
      "prompt": "What does this print?",
@@ -466,7 +473,8 @@
       "lang": "js",
       "src": "let biggest = 0;\nfor (const n of [3, 1, 2]) {\n  if (n > biggest) biggest = n;\n}\nconsole.log(biggest);"
      },
-     "output": "3"
+     "output": "3",
+     "explain": "The loop keeps the largest value seen so far: 3 beats 0, then neither 1 nor 2 beats 3. So biggest ends at 3."
     }
    ]
   },

@@ -524,15 +524,37 @@ export function generateExercises(
         const sameHead = myHead !== undefined && headWord(c.term) === myHead;
         const sameTag = myGeneric !== undefined && genericTag(c.term) === myGeneric;
         const alike = sameHead || sameTag || (hinted && sharesStem(stemsOf(c.term), defStems));
-        return tier + (alike ? 0 : 1) + (lengthRatio(c.term.length, card.term.length) > 2.5 ? 0.5 : 0) + closenessBonus(card, c);
+        // Un terme juste 1,6 fois plus long que le piège se devine à sa longueur.
+        const tooShort = card.term.length > 1.6 * c.term.length ? 1 : 0;
+        return tier + (alike ? 0 : 1) + (lengthRatio(c.term.length, card.term.length) > 2.5 ? 0.5 : 0) + tooShort + closenessBonus(card, c);
       };
+      // Un piège cité dans la définition affichée (ou une autre forme de la
+      // question) s'élimine d'un coup d'œil : « Border » face à « …between its
+      // content and its border ».
+      const shownTexts = [shown.text, ...(card.alts ?? []).map((alt) => shownDefinition({ ...card, definition: alt }, lang).text), card.example ?? ''];
+      const citedIn = (c: Card) => shownTexts.some((t) => mentionsTerm(t, variantsOf(c, lang)));
       const taken = new Set([foldKey(card.term), foldKey(termBase(card.term))]);
       const wrong = pickTiered(pool, 3, rng, rank, ({ card: c }) => {
         const ks = [foldKey(c.term), foldKey(termBase(c.term))];
-        if (ks.some((k) => taken.has(k))) return false;
+        if (ks.some((k) => taken.has(k)) || citedIn(c)) return false;
         for (const k of ks) taken.add(k);
         return true;
       });
+      // Aucun piège assez long : on remplace le plus court par le premier
+      // candidat d'au moins 1/1,6 de la longueur du terme, pris dans l'unité
+      // ou son sous-thème (au-delà, le piège serait hors sujet, donc éliminé
+      // aussi vite).
+      const minLength = card.term.length / 1.6;
+      if (wrong.length > 0 && Math.max(...wrong.map((c) => c.term.length)) < minLength) {
+        const long = pool
+          .filter((t) => t.tier <= 1)
+          .flatMap((t) => t.cards())
+          .find((c) => c.term.length >= minLength && ![foldKey(c.term), foldKey(termBase(c.term))].some((k) => taken.has(k)) && !citedIn(c));
+        if (long) {
+          const shortest = wrong.reduce((a, b) => (b.term.length < a.term.length ? b : a));
+          wrong[wrong.indexOf(shortest)] = long;
+        }
+      }
       const typed = typedFor(card, lang, shown.trailing);
       const qcm: QcmExercise = {
         kind: 'qcm',

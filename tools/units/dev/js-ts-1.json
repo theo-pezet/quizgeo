@@ -408,7 +408,8 @@
      "code": {
       "lang": "typescript",
       "src": "function money(x) {\n  return x.toFixed(2);\n}\nconsole.log(money(7));"
-     }
+     },
+     "explain": "toFixed(2) formats a number with exactly two decimals and returns a string: 7 becomes \"7.00\"."
     }
    ]
   },

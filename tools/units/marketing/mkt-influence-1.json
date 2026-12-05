@@ -120,7 +120,8 @@
       "2.5 percent",
       "20 percent",
       "50 percent"
-     ]
+     ],
+     "explain": "250 interactions divided by 5,000 people reached = 5 percent. Rate per reach is fairer than per follower, since most followers never see a given post."
     },
     {
      "prompt": "How is engagement rate per reach calculated?",
@@ -129,7 +130,8 @@
       "Followers divided by interactions",
       "Likes divided by number of posts",
       "Reach divided by followers"
-     ]
+     ],
+     "explain": "Engagement rate per reach = interactions / people reached. It is fairer than per follower, since most followers never see a given post."
     }
    ]
   },

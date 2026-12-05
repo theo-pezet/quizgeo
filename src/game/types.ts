@@ -105,6 +105,12 @@ export interface ExerciseBase {
    * en priorité dans les leçons de l'unité, avant les exercices de vocabulaire.
    */
   priority?: boolean;
+  /**
+   * Forme posée, quand ce n'est pas l'originale (voir variants.ts) :
+   * « variant 2 », « check », « typed ». Le signalement la garde, pour
+   * retrouver ce qui était à l'écran.
+   */
+  form?: string;
 }
 
 export interface CodeBlock {

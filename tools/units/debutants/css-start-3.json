@@ -139,7 +139,8 @@
       ".footer",
       "footer-id",
       "@footer"
-     ]
+     ],
+     "explain": "A hash means id: #footer targets the one element with id=\"footer\". A dot (.footer) would target a class."
     },
     {
      "prompt": "What does #logo target?",
@@ -148,7 +149,8 @@
       "Every element with class logo",
       "Every <logo> tag",
       "Every image"
-     ]
+     ],
+     "explain": "A hash means id: #logo targets the one element with id=\"logo\". An id must be unique on the page."
     }
    ]
   },
@@ -241,7 +243,8 @@
       "At the end of <body>",
       "Inside a <p>",
       "After </html>"
-     ]
+     ],
+     "explain": "The <link> to a stylesheet goes inside <head>, so the styles load before the page is shown."
     },
     {
      "prompt": "Which attribute of <link> gives the path of the CSS file?",
@@ -250,7 +253,8 @@
       "src",
       "rel",
       "file"
-     ]
+     ],
+     "explain": "In <link rel=\"stylesheet\" href=\"style.css\">, href gives the path of the file and rel says it is a stylesheet. src is used by <img> and <script>."
     }
    ]
   },
@@ -285,7 +289,8 @@
      "code": {
       "lang": "html",
       "src": "<style>\n  p, li { font-weight: bold; }\n</style>\n<p>Intro</p>\n<li>Item</li>\n<h2>Title</h2>"
-     }
+     },
+     "explain": "A comma groups selectors: p, li { } applies the same declarations to both. The h2 is not in the list."
     },
     {
      "prompt": "Which headings turn red?",

@@ -103,7 +103,8 @@
       "lang": "python",
       "src": "fruits = [\"apple\", \"pear\", \"kiwi\"]\nprint(fruits[1])"
      },
-     "output": "pear"
+     "output": "pear",
+     "explain": "Indexes start at 0: fruits[0] is apple, fruits[1] is pear, the second item."
     }
    ]
   },
@@ -248,7 +249,8 @@
      "code": {
       "lang": "python",
       "src": "numbers = [1, 2, 3]\nfor n in numbers:\n    print(n)"
-     }
+     },
+     "explain": "for hands each item of the list to the loop variable in turn: n is 1, then 2, then 3, and each one is printed."
     }
    ]
   },
@@ -284,7 +286,8 @@
      "code": {
       "lang": "python",
       "src": "for i in range(5):\n    print(\"Go\")"
-     }
+     },
+     "explain": "range(5) gives 0, 1, 2, 3 and 4: five values, so five turns. The stop value 5 is not included."
     }
    ]
   },
@@ -334,7 +337,8 @@
       "lang": "python",
       "src": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)"
      },
-     "output": "6"
+     "output": "6",
+     "explain": "The loop adds each number to total: 0 + 1, then + 2, then + 3. A classic way to add up a list: 6."
     }
    ]
   },

@@ -102,7 +102,8 @@
      "code": {
       "lang": "python",
       "src": "def wave():\n    print(\"Hi!\")\n\nwave()\nwave()\nwave()"
-     }
+     },
+     "explain": "Defining a function does not run it. Each call, wave(), runs its body once: three calls, three Hi!."
     }
    ]
   },
@@ -137,7 +138,8 @@
      "code": {
       "lang": "python",
       "src": "def start():\n    print(\"Ready\")\n\nstart()"
-     }
+     },
+     "explain": "def only defines the function; the call start() runs it once, so Ready is printed once."
     }
    ]
   },
@@ -174,7 +176,8 @@
       "lang": "python",
       "src": "def square(n):\n    return n * n\n\nprint(square(3))"
      },
-     "output": "9"
+     "output": "9",
+     "explain": "The argument 3 goes into the parameter n. return sends back 3 * 3, and print shows 9."
     }
    ]
   },
@@ -201,7 +204,8 @@
       "The values sent back by the function",
       "Texts shown on the screen",
       "Reserved words of Python"
-     ]
+     ],
+     "explain": "Parameters are listed between the parentheses of def: price and qty receive the values passed at each call, as in total(10, 2)."
     }
    ]
   },
@@ -238,7 +242,8 @@
       "lang": "python",
       "src": "def bye(name):\n    return \"Bye \" + name\n\nprint(bye(\"Leo\"))"
      },
-     "output": "Bye Leo"
+     "output": "Bye Leo",
+     "explain": "\"Leo\" is the argument: it fills the parameter name, and return sends back \"Bye Leo\"."
     }
    ]
   },

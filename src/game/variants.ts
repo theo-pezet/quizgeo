@@ -29,8 +29,16 @@ export interface VariantTexts {
   correctIs: (answer: string) => string;
 }
 
+/**
+ * Énoncé négatif (« Which is NOT… », « What is wrong with… ») : jugé « Right »
+ * ou « Wrong », il devient une double négation. Pas de forme « vérifie » pour
+ * eux (audit 1.7.23). La règle ratisse large : elle écarte aussi quelques
+ * énoncés qui ne gênaient pas, ce qui ne coûte qu'une forme de moins.
+ */
+const NEGATIVE = /\b(not|never|except|wrong|false|incorrect)\b|n't\b/i;
+
 function hasCheck(exercise: QcmExercise): boolean {
-  return exercise.choices.length >= 3;
+  return exercise.choices.length >= 3 && !NEGATIVE.test(exercise.prompt);
 }
 
 /** Nombre de formes d'un QCM : l'originale, ses variantes, « vérifie » s'il y a assez de choix, « tape » s'il y a une réponse courte. */
@@ -56,6 +64,7 @@ function checkForm(exercise: QcmExercise, rng: Rng, texts: VariantTexts): QcmExe
   const { variants: _v, whyWrong: _w, choiceCards: _c, ...base } = exercise;
   return {
     ...base,
+    form: 'check',
     prompt: texts.proposed(exercise.prompt, exercise.choices[shown]),
     choices: [texts.right, texts.wrong],
     answer: honest ? 0 : 1,
@@ -83,6 +92,7 @@ export function presentVariant(exercise: Exercise, question: QuestionProgress | 
     const base = v.code ? rest : { ...rest, ...(exercise.output !== undefined ? { output: exercise.output } : {}) };
     return {
       ...base,
+      form: `variant ${index}`,
       prompt: v.prompt,
       choices: [...v.choices],
       answer: v.answer,
@@ -93,5 +103,5 @@ export function presentVariant(exercise: Exercise, question: QuestionProgress | 
     };
   }
   if (index === variants.length + 1 && hasCheck(exercise)) return checkForm(exercise, rng, texts);
-  return { ...exercise, typedNow: true };
+  return { ...exercise, typedNow: true, form: 'typed' };
 }

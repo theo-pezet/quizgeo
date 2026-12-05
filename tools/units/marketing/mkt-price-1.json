@@ -202,7 +202,8 @@
       "It rises: any price cut grows revenue",
       "It stays exactly the same",
       "It doubles thanks to the promotion"
-     ]
+     ],
+     "explain": "Revenue = price × volume: 0.90 × 1.02 = 0.918, so revenue falls by about 8 percent. When sales barely react, a price cut loses money."
     },
     {
      "prompt": "Demand for salt barely changes when its price rises. How is it described?",
@@ -211,7 +212,8 @@
       "Very elastic",
       "Perfectly elastic",
       "Seasonal"
-     ]
+     ],
+     "explain": "Demand is inelastic when volume barely moves with price, as for salt or fuel: elasticity is close to 0. A price rise then increases revenue."
     }
    ]
   },
@@ -295,7 +297,8 @@
       "67 percent",
       "20 percent",
       "60 percent"
-     ]
+     ],
+     "explain": "Margin rate = margin divided by the selling price: (50 - 30) / 50 = 40 percent. The markup, 20 divided by the cost 30, is 67 percent: do not confuse them."
     },
     {
      "prompt": "You buy at 30 euros and sell at 50 euros. What is your markup rate?",
@@ -304,7 +307,8 @@
       "40 percent",
       "20 percent",
       "60 percent"
-     ]
+     ],
+     "explain": "Markup rate = margin divided by the cost: (50 - 30) / 30 = 67 percent. The margin rate, 20 divided by the selling price 50, is 40 percent."
     }
    ]
   },
@@ -326,7 +330,8 @@
       "300",
       "1,800",
       "50"
-     ]
+     ],
+     "explain": "Break-even = fixed costs divided by unit contribution: 30,000 divided by 60 = 500 units. Beyond that, each sale is profit."
     },
     {
      "prompt": "Fixed costs 12,000 euros, price 50 euros, variable cost 20 euros per unit. Break-even volume?",
@@ -335,7 +340,8 @@
       "240",
       "600",
       "1,200"
-     ]
+     ],
+     "explain": "First the unit contribution: price minus variable cost, 50 minus 20 = 30 euros. Then fixed costs divided by it: 12,000 divided by 30 = 400 units."
     }
    ]
   },

@@ -153,7 +153,8 @@
       "lang": "js",
       "src": "let city = \"Lyon\";\nconsole.log(\"city\");"
      },
-     "output": "city"
+     "output": "city",
+     "explain": "\"city\" in quotes is text, not the variable: console.log prints the word city itself. Without quotes, console.log(city) would print Lyon."
     }
    ]
   },
@@ -190,7 +191,8 @@
       "lang": "js",
       "src": "let level = 9;\nlevel = 3;\nconsole.log(level);"
      },
-     "output": "3"
+     "output": "3",
+     "explain": "let allows a new value: level = 3 replaces 9. The value stored last is the one printed."
     },
     {
      "prompt": "What does this print?",
@@ -204,7 +206,8 @@
       "lang": "js",
       "src": "let score = 5;\nscore = score + 2;\nconsole.log(score);"
      },
-     "output": "7"
+     "output": "7",
+     "explain": "score + 2 is computed with the current value, 5, and the result 7 is stored back in score."
     }
    ]
   },
@@ -424,7 +427,8 @@
       "lang": "js",
       "src": "let price = 10;\nlet total = price * 3;\nconsole.log(total);"
      },
-     "output": "30"
+     "output": "30",
+     "explain": "A variable can be used in a calculation: price * 3 uses the value of price, 10, so total is 30."
     },
     {
      "prompt": "What does this print?",
@@ -438,7 +442,8 @@
       "lang": "js",
       "src": "let a = 5;\nlet b = 10;\nconsole.log(a + b);"
      },
-     "output": "15"
+     "output": "15",
+     "explain": "a and b hold numbers, so + adds their values: 5 + 10 = 15."
     }
    ]
   },

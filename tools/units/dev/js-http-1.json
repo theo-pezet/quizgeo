@@ -139,7 +139,8 @@
       "You are not logged in at all",
       "The resource does not exist",
       "The server crashed"
-     ]
+     ],
+     "explain": "403 means \"I know you, but you may not do this\". 401 would mean \"who are you?\", that is, not logged in."
     },
     {
      "prompt": "The API answers 404. What does it mean?",
@@ -148,7 +149,8 @@
       "You are not logged in",
       "The server crashed",
       "The request worked"
-     ]
+     ],
+     "explain": "404 means the resource was not found at that address. 401 is about login, 500 about a server crash."
     }
    ]
   },
@@ -170,7 +172,8 @@
       "200",
       "204",
       "302"
-     ]
+     ],
+     "explain": "201 Created confirms that a new resource was created, often with its address in a \"Location\" header. 200 is a generic success, 204 a success with no body."
     },
     {
      "prompt": "The server crashes while saving. Which status does it return?",
@@ -258,7 +261,8 @@
      "code": {
       "lang": "javascript",
       "src": "const res = await fetch(\"/api/leads/1\");\nif (!res.ok) console.log(\"HTTP \" + res.status);\nelse console.log(\"ok\");"
-     }
+     },
+     "explain": "200 is a success, so res.ok is true and the else branch prints ok. res.ok is true for any status from 200 to 299."
     },
     {
      "prompt": "What does this code print when the network is down?",

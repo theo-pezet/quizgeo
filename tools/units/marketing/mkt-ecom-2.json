@@ -58,7 +58,8 @@
       "60,000 euros",
       "10,000 euros",
       "3,000 euros"
-     ]
+     ],
+     "explain": "20,000 × 0.03 = 600 orders, × 50 euros = 30,000 euros. Every lever of the equation multiplies the others."
     },
     {
      "prompt": "Revenue equals sessions times conversion rate times what?",
@@ -67,7 +68,8 @@
       "Cost per click",
       "Bounce rate",
       "Number of products"
-     ]
+     ],
+     "explain": "Revenue = sessions × conversion rate × average order value. Every lever multiplies the others: raising one by 10 percent raises revenue by 10 percent."
     }
    ]
   },
@@ -182,7 +184,8 @@
       "25 percent",
       "60 percent",
       "20 percent"
-     ]
+     ],
+     "explain": "600 carts abandoned (800 - 200) divided by 800 = 75 percent. Typical causes: surprise shipping costs, forced account creation, slow checkout."
     },
     {
      "prompt": "Cart abandonment rate equals what?",
@@ -191,7 +194,8 @@
       "Orders divided by sessions on the site",
       "Returns divided by orders shipped",
       "Visitors who never add anything"
-     ]
+     ],
+     "explain": "Cart abandonment rate = carts not turned into orders / carts created. Typical causes: surprise shipping costs, forced account creation, slow checkout."
     }
    ]
   },

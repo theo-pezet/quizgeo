@@ -103,7 +103,8 @@
       "lang": "python",
       "src": "town = \"Lyon\"\nprint(town)"
      },
-     "output": "Lyon"
+     "output": "Lyon",
+     "explain": "print(town) prints the value stored in the variable town, Lyon, not the word town."
     }
    ]
   },
@@ -140,7 +141,8 @@
       "lang": "python",
       "src": "stock = 7\nstock = 3\nprint(stock)"
      },
-     "output": "3"
+     "output": "3",
+     "explain": "stock = 3 replaces the old value 7. The value stored last is the one printed."
     }
    ]
   },
@@ -204,7 +206,8 @@
       "lang": "python",
       "src": "name = \"Tom\"\nprint(\"Hi \" + name)"
      },
-     "output": "Hi Tom"
+     "output": "Hi Tom",
+     "explain": "With two strings, + joins them. The space inside \"Hi \" is kept, so Hi Tom."
     }
    ]
   },
@@ -239,7 +242,8 @@
      "code": {
       "lang": "python",
       "src": "print(\"Items: \" + 3)"
-     }
+     },
+     "explain": "Python never mixes text and numbers with +: this raises a TypeError. Turn the number into text first: \"Items: \" + str(3)."
     }
    ]
   },
@@ -276,7 +280,8 @@
       "lang": "python",
       "src": "print(\"ab\" * 3)"
      },
-     "output": "ababab"
+     "output": "ababab",
+     "explain": "A string times a whole number repeats the text: \"ab\" * 3 gives \"ababab\", without spaces."
     }
    ]
   },
@@ -326,7 +331,8 @@
       "lang": "python",
       "src": "price = 10\ntotal = price + 5\nprint(total)"
      },
-     "output": "15"
+     "output": "15",
+     "explain": "A variable can be used in a calculation: price + 5 uses the value of price, 10, so total is 15."
     }
    ]
   },

@@ -117,7 +117,8 @@
       "Revenue minus all expenses and taxes",
       "Profit divided by number of employees",
       "Cash in the bank minus debts"
-     ]
+     ],
+     "explain": "Gross margin = revenue minus cost of goods sold (COGS). Other expenses and taxes come later, in operating and net margin."
     }
    ]
   },
@@ -170,7 +171,8 @@
       "120 euros",
       "96 euros",
       "144 euros"
-     ]
+     ],
+     "explain": "120 divided by 1.2 = 100 euros excluding VAT. The 20 euros of VAT are collected for the State; they are not revenue."
     },
     {
      "prompt": "A B2B supplier quotes 500 euros HT. What does the client pay with 20 percent VAT?",
@@ -263,7 +265,8 @@
       "2 months",
       "24 months",
       "6 months"
-     ]
+     ],
+     "explain": "24,000 divided by 2,000 = 12 months. Payback is easy to explain to a finance team; add risks and assumptions."
     },
     {
      "prompt": "What does the payback period measure?",
@@ -272,7 +275,8 @@
       "The time to pay suppliers",
       "The duration of a campaign",
       "The time a customer stays"
-     ]
+     ],
+     "explain": "The payback period is the time needed for the gains to cover the money invested: investment divided by monthly margin."
     }
    ]
   },
@@ -294,7 +298,8 @@
       "300 percent",
       "33 percent",
       "20 percent"
-     ]
+     ],
+     "explain": "ROI = (gain minus cost) divided by cost = (30,000 - 10,000) / 10,000 = 200 percent. Compute it on margin, not on revenue."
     },
     {
      "prompt": "Why compute marketing ROI on margin rather than revenue?",
@@ -303,7 +308,8 @@
       "Revenue is always lower than margin",
       "Margin includes the ad spend",
       "The law requires it"
-     ]
+     ],
+     "explain": "Revenue still includes the cost of the goods sold: a campaign can bring a lot of sales and still lose money. Margin shows what the campaign really earned."
     }
    ]
   },
