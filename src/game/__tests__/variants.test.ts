@@ -30,6 +30,13 @@ describe('formes d’une question', () => {
     expect(formCount({ ...q, variants: undefined, choices: ['True', 'False'], answer: 0 })).toBe(1);
   });
 
+  it('ne propose pas « vérifie » sur un énoncé négatif (double négation)', () => {
+    for (const prompt of ['Which of these is NOT one of the 4 Ps?', 'What is wrong with this code?', "Which one doesn't belong?"]) {
+      expect(formCount({ ...q, prompt, variants: undefined })).toBe(1);
+    }
+    expect(formCount({ ...q, variants: undefined })).toBe(2);
+  });
+
   it('montre l’originale au premier passage et pour les autres exercices', () => {
     expect(presentVariant(q, undefined, () => 0, texts)).toBe(q);
     expect(presentVariant(q, seen(0), () => 0, texts)).toBe(q);
@@ -40,7 +47,7 @@ describe('formes d’une question', () => {
 
   it('pose la variante rédigée au deuxième passage', () => {
     const v = presentVariant(q, seen(1), () => 0, texts) as QcmExercise;
-    expect(v).toEqual({ kind: 'qcm', key: q.key, unitId: 'u', cardId: 'c0', prompt: 'Google Ads belong to which P?', choices: ['Place', 'Promotion', 'Price'], answer: 1, explain: q.explain });
+    expect(v).toEqual({ kind: 'qcm', key: q.key, unitId: 'u', cardId: 'c0', prompt: 'Google Ads belong to which P?', choices: ['Place', 'Promotion', 'Price'], answer: 1, explain: q.explain, form: 'variant 1' });
     const withOwn = presentVariant({ ...q, variants: [{ prompt: 'p2', choices: ['a', 'b', 'c'], answer: 0, explain: 'own', choiceCards: ['x', 'y', 'z'] }] }, seen(1), () => 0, texts) as QcmExercise;
     expect(withOwn.explain).toBe('own');
     expect(withOwn.choiceCards).toEqual(['x', 'y', 'z']);
@@ -54,6 +61,7 @@ describe('formes d’une question', () => {
     expect(v.explain).toBe(q.explain);
     expect(v.choiceCards).toEqual(['c0', 'c0']);
     expect(v.whyWrong).toBeUndefined();
+    expect(v.form).toBe('check');
   });
 
   it('ou un piège, avec la bonne réponse en tête de l’explication', () => {
@@ -78,6 +86,7 @@ describe('la forme à taper', () => {
     const v = presentVariant(typed, seen(3), () => 0, texts) as QcmExercise;
     expect(v.typedNow).toBe(true);
     expect(v.prompt).toBe(q.prompt);
+    expect(v.form).toBe('typed');
     expect(presentVariant(typed, seen(4), () => 0, texts)).toBe(typed);
   });
 

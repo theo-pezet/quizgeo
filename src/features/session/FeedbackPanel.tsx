@@ -6,6 +6,7 @@ import { Platform, Pressable, ScrollView, Share, StyleSheet, TextInput, View, us
 import type { Exercise } from '@/game';
 import { useT } from '@/i18n';
 import { buildAskPrompt, claudeUrl, deviceLocale } from '@/lib/askClaude';
+import { shownForm } from '@/lib/reports';
 import { sandboxSource } from '@/lib/sandbox';
 import { useReports } from '@/store/reports';
 import { Button, FadeUp, Icon, Shake, Text, fonts, radius, space, useColors } from '@/ui';
@@ -200,7 +201,7 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
         </Text>
       </Pressable>
       <Pressable
-        onPress={() => toggleReport(exercise.key, unitTitle)}
+        onPress={() => toggleReport(exercise.key, unitTitle, shownForm(exercise))}
         accessibilityRole="button"
         accessibilityState={{ selected: reported }}
         accessibilityHint={t('session.report.hint')}

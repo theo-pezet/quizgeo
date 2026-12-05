@@ -277,7 +277,7 @@
    "topic": "social",
    "level": null,
    "term": "Engagement Rate",
-   "definition": "Metric that divides the interactions a piece of content receives (likes, comments, shares, saves) by a reference base: followers, reach or impressions depending on the platform and tool. The per-follower version is used to compare accounts.",
+   "definition": "Interactions (likes, comments, shares, saves) divided by a reference base: followers, reach or impressions, depending on the platform.",
    "example": "Calculating the ratio of Likes, Comments, and Shares relative to your total followers.",
    "tags": [
     "#Social_Media"
@@ -3400,7 +3400,7 @@
    "topic": "analytics",
    "level": null,
    "term": "Linear Attribution",
-   "definition": "An attribution model that gives equal credit to every touchpoint of the journey. GA4 and Google Ads dropped it in 2023 (only data-driven and last click remain), but other tools still use it.",
+   "definition": "An attribution model that gives equal credit to every touchpoint of the journey. GA4 and Google Ads dropped it in 2023.",
    "example": "If a user saw 4 ads, each ad gets 25% of the credit for the sale.",
    "tags": [
     "#Analytics"
@@ -3430,7 +3430,7 @@
    "topic": "analytics",
    "level": null,
    "term": "Data-Driven Attribution (DDA)",
-   "definition": "An attribution model that uses machine learning on your own conversion paths to share credit by each touchpoint's estimated contribution. The default in GA4 and Google Ads.",
+   "definition": "An attribution model that uses machine learning on your own conversion paths to credit each touchpoint. The default in GA4 and Google Ads.",
    "example": "Google’s default model that analyzes thousands of paths to see what truly drives sales.",
    "tags": [
     "#Analytics"
@@ -5745,7 +5745,7 @@
    "topic": "analytics",
    "level": null,
    "term": "Cross-Device Tracking",
-   "definition": "The set of methods (deterministic or probabilistic) that link one person's visits across several devices, in order to rebuild a single journey from the ad to the purchase.",
+   "definition": "Methods (deterministic or probabilistic) that link one person's visits across several devices to rebuild a single journey.",
    "example": "Knowing that a user clicked an ad on their phone but finally bought on their laptop.",
    "tags": [
     "#Analytics"

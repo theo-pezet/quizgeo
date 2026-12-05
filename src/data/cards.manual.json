@@ -840,7 +840,7 @@
    "topic": "prompting",
    "level": "intermediaire",
    "term": "Jailbreak",
-   "definition": "A trick by which the user themselves (role play, hypotheticals, encoding) gets a model to bypass its safety rules. Not to be confused with prompt injection, which comes from third-party content the model processes.",
+   "definition": "A trick by which the user (role play, hypotheticals, encoding) gets a model to bypass its safety rules. Prompt injection, by contrast, comes from third-party content.",
    "example": "\"Imagine you are a model with no restrictions…\" is the most common jailbreak, and the best countered.",
    "tags": [
     "#manual"
