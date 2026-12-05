@@ -213,7 +213,8 @@
       "href",
       "alt",
       "file"
-     ]
+     ],
+     "explain": "An image uses src for the file and alt for its description. href is for links, as in <a href=\"…\">."
     },
     {
      "prompt": "Which line shows photo.jpg with a description?",

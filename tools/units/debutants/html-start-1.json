@@ -196,7 +196,8 @@
       "A slash before the >",
       "An exclamation mark",
       "A dot after the name"
-     ]
+     ],
+     "explain": "A closing tag repeats the name of the opening tag with a slash right after the angle bracket: <p> then </p>."
     }
    ]
   },

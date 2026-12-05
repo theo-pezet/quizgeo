@@ -195,7 +195,8 @@
       "18 percent",
       "33 percent",
       "50 percent"
-     ]
+     ],
+     "explain": "Win rate on closed deals = 8 won divided by 32 closed (8 + 24) = 25 percent. The 12 open deals stay out."
     },
     {
      "prompt": "Why leave open deals out of the win rate?",
@@ -204,7 +205,8 @@
       "They are always lost in the end",
       "They are always won in the end",
       "Open deals are not stored in a CRM"
-     ]
+     ],
+     "explain": "An open deal is neither won nor lost yet: counting it as a loss would understate the win rate. Only closed deals go into the calculation."
     }
    ]
   },

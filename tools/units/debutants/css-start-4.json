@@ -184,7 +184,8 @@
      "code": {
       "lang": "css",
       "src": ".box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}"
-     }
+     },
+     "explain": "By default, padding and border are added to the width: 200 + 20 + 20 + 5 + 5 = 250px."
     },
     {
      "prompt": "How wide is this box, borders included?",
@@ -197,7 +198,8 @@
      "code": {
       "lang": "css",
       "src": ".box {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}"
-     }
+     },
+     "explain": "With box-sizing: border-box, the width already includes padding and border: the box stays 200px, and the content shrinks to make room."
     }
    ]
   },
@@ -224,7 +226,8 @@
       "A thick solid gray line",
       "A gray background for the box",
       "Gray text with a dashed underline"
-     ]
+     ],
+     "explain": "The border shorthand gives the width (1px, thin), the style (dashed) and the color (gray) in one line."
     },
     {
      "prompt": "Which declaration draws a solid blue line 3px thick?",
@@ -233,7 +236,8 @@
       "border: blue 3;",
       "line: 3px blue;",
       "outline-color: 3px;"
-     ]
+     ],
+     "explain": "The border shorthand gives the width (3px), the style (solid) and the color (blue) in one line."
     }
    ]
   },

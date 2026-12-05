@@ -139,7 +139,8 @@
       "lang": "js",
       "src": "function bye() {\n  console.log(\"Bye!\");\n}\n\nbye();\nbye();\nbye();"
      },
-     "output": "Bye!\nBye!\nBye!"
+     "output": "Bye!\nBye!\nBye!",
+     "explain": "Writing a function does not run it. Each call, bye(), runs its code once: three calls, three lines."
     },
     {
      "prompt": "What does this code print?",
@@ -201,7 +202,8 @@
      "code": {
       "lang": "js",
       "src": "function welcome() {\n  console.log(\"Welcome\");\n}"
-     }
+     },
+     "explain": "Writing a function only defines it. To run it, call it with its name and parentheses: welcome();"
     }
    ]
   },
@@ -238,7 +240,8 @@
       "lang": "js",
       "src": "function square(n) {\n  return n * n;\n}\n\nconsole.log(square(3));"
      },
-     "output": "9"
+     "output": "9",
+     "explain": "The argument 3 goes into the parameter n. return sends back 3 * 3, and console.log prints 9."
     },
     {
      "prompt": "What does this print?",
@@ -288,7 +291,8 @@
       "1",
       "0",
       "3"
-     ]
+     ],
+     "explain": "Parameters are listed between the parentheses, separated by commas: a and b, so 2."
     }
    ]
   },
@@ -325,7 +329,8 @@
       "lang": "js",
       "src": "function add(a, b) {\n  return \"Total: \" + (a + b);\n}\n\nconsole.log(add(5, 10));"
      },
-     "output": "Total: 15"
+     "output": "Total: 15",
+     "explain": "5 and 10 fill the parameters a and b. The parentheses make (a + b) compute 15 first, then return joins it to \"Total: \"."
     },
     {
      "prompt": "What does this print?",
@@ -339,7 +344,8 @@
       "lang": "js",
       "src": "function greet(name) {\n  return \"Hi \" + name;\n}\n\nconsole.log(greet());"
      },
-     "output": "Hi undefined"
+     "output": "Hi undefined",
+     "explain": "greet() is called without an argument, so the parameter name is undefined. return joins it to \"Hi \", giving Hi undefined."
     }
    ]
   },

@@ -915,7 +915,8 @@
       "Run PMax and expect it to sell on its own",
       "Spend it all on a single day of display"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "With 200 euros, a campaign gets only a handful of clicks, far too few to close a 3,000 euro sale. Aim for a few qualified leads and measure those, not sales."
     },
     {
      "prompt": "Why is a tiny budget for an expensive product risky?",
@@ -925,7 +926,8 @@
       "Expensive products cannot be advertised",
       "Small budgets always cost more per click"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A campaign needs enough clicks and conversions to learn and to sell. A tiny budget on an expensive product buys too few of either, so results stay at zero or pure chance."
     }
    ]
   },
@@ -1104,7 +1106,8 @@
       "Dassault Systemes",
       "Orange"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Le Chat is the assistant of Mistral AI, founded in Paris in 2023 and known for its open-weights models. Hugging Face is a model-hosting platform born in New York."
     }
    ]
   },
@@ -1593,7 +1596,8 @@
       "$0.30",
       "$0.03"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "100,000 × $3 / 1,000,000 = $0.30 for input; 2,000 × $15 / 1,000,000 = $0.03 for output. Total $0.33: here the long input costs more than the expensive output."
     },
     {
      "prompt": "Output tokens cost $15 per million. What do 20,000 output tokens cost?",
@@ -1603,7 +1607,8 @@
       "$0.03",
       "$30"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "20,000 × $15 / 1,000,000 = $0.30. Prices are per million tokens, so divide the token count by one million before multiplying."
     }
    ]
   },
@@ -2140,7 +2145,8 @@
       "A LoRA run after every small edit",
       "A new tokenizer for the manual"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Knowledge that changes every month belongs in RAG: the model reads the current manual at answer time. Retraining after each update would cost far more and always lag behind."
     },
     {
      "prompt": "Which goal suits a LoRA fine-tuning best?",
@@ -2150,7 +2156,8 @@
       "Adding a much larger context window",
       "Making the model forget its training"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A LoRA teaches a model a behavior, such as a style, tone or output format, cheaply and in a few hours. Facts that change often are better served by RAG."
     }
    ]
   },
@@ -2647,7 +2654,8 @@
       "lang": "python",
       "src": "orders = [\"A12\"]\nprint(bool(orders))"
      },
-     "output": "True"
+     "output": "True",
+     "explain": "A list that holds at least one item counts as True: bool([\"A12\"]) is True. Only the empty list [] counts as False."
     }
    ]
   },
@@ -2808,7 +2816,8 @@
      "code": {
       "lang": "python",
       "src": "nums = [1, 2, 3, 4]\nprint([n * 10 for n in nums if n % 2 == 0])"
-     }
+     },
+     "explain": "The comprehension keeps the even numbers (n % 2 == 0, so 2 and 4) and multiplies each by 10: [20, 40]."
     },
     {
      "prompt": "What does this code print?",
@@ -2822,7 +2831,8 @@
      "code": {
       "lang": "python",
       "src": "tags = [\"seo\", \"sea\"]\nprint([t.upper() for t in tags])"
-     }
+     },
+     "explain": "A comprehension applies the expression to every item: t.upper() turns \"seo\" and \"sea\" into 'SEO' and 'SEA', still inside a list."
     }
    ]
   },
@@ -2870,7 +2880,8 @@
      "code": {
       "lang": "python",
       "src": "channels = {\"seo\", \"sea\", \"geo\"}\nprint(\"sea\" in channels)"
-     }
+     },
+     "explain": "\"in\" checks whether a value belongs to the set: \"sea\" is one of the three channels, so it prints True."
     }
    ]
   },
@@ -2904,7 +2915,8 @@
      "code": {
       "lang": "python",
       "src": "print(\"campaign\"[0:4])"
-     }
+     },
+     "explain": "Slicing [0:4] takes indices 0, 1, 2 and 3 (end excluded): \"c\", \"a\", \"m\", \"p\", so camp."
     },
     {
      "prompt": "What does this code print?",
@@ -2918,7 +2930,8 @@
      "code": {
       "lang": "python",
       "src": "print(\"campaign\"[-3:])"
-     }
+     },
+     "explain": "A negative start counts from the end: [-3:] takes the last three characters of \"campaign\", so ign."
     }
    ]
   },
@@ -2952,7 +2965,8 @@
      "code": {
       "lang": "python",
       "src": "words = [\"abc\", \"ab\", \"abcd\"]\nprint(sorted(words, key=lambda w: len(w)))"
-     }
+     },
+     "explain": "key=lambda w: len(w) sorts the words by their length, shortest first: 'ab' (2), 'abc' (3), 'abcd' (4). The words themselves are returned, not their lengths."
     },
     {
      "prompt": "What does this code print?",
@@ -3320,7 +3334,8 @@
       "It prints every variable and continues",
       "It restarts the script from the top"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "breakpoint() pauses the program at that line and opens the debugger (pdb), so you can look at the exact state at that moment."
     },
     {
      "prompt": "In the debugger opened by breakpoint(), what can you do?",
@@ -3330,7 +3345,8 @@
       "Install missing packages",
       "Change the Python version"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "In the debugger you inspect variables and move step by step (n for next line, s to step into, c to continue). It replaces a pile of print() calls."
     }
    ]
   },
@@ -3412,7 +3428,8 @@
      "code": {
       "lang": "python",
       "src": "import pandas as pd\ncampaigns = pd.DataFrame({\"id\": [1, 2, 3]})\ncosts = pd.DataFrame({\"id\": [1, 2], \"cost\": [10, 20]})\nprint(len(pd.merge(campaigns, costs, on=\"id\", how=\"left\")))"
-     }
+     },
+     "explain": "how=\"left\" keeps every row of the left table: all 3 campaigns, with NaN as the cost of the third. how=\"inner\" would keep only the 2 shared ids."
     },
     {
      "prompt": "After this merge, how many rows?",
@@ -3426,7 +3443,8 @@
      "code": {
       "lang": "python",
       "src": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2, 3]})\nb = pd.DataFrame({\"id\": [3, 4]})\nprint(len(pd.merge(a, b, on=\"id\", how=\"outer\")))"
-     }
+     },
+     "explain": "how=\"outer\" keeps every id found in either table: 1, 2, 3 and 4, so 4 rows. Only 3 is shared; the others get NaN on the missing side."
     }
    ]
   },
@@ -3500,7 +3518,8 @@
       "df.mean(campaign)",
       "df.groupby(\"cost\")[\"campaign\"].mean()"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Group by the dimension (campaign), pick the measure (cost), then aggregate with mean(): df.groupby(\"campaign\")[\"cost\"].mean()."
     },
     {
      "prompt": "You want the number of rows per channel. Which line?",
@@ -3672,7 +3691,8 @@
      "code": {
       "lang": "python",
       "src": "soup = BeautifulSoup(html, \"html.parser\")\ntitle = soup.find(\"h1\")"
-     }
+     },
+     "explain": "find() returns the first matching element, here the first <h1>, or None when there is none. find_all() would return a list of every match."
     },
     {
      "prompt": "What does this line return?",
@@ -3686,7 +3706,8 @@
      "code": {
       "lang": "python",
       "src": "soup = BeautifulSoup(html, \"html.parser\")\nlinks = soup.select(\"div.menu a\")"
-     }
+     },
+     "explain": "select() takes a CSS selector and returns every matching element: \"div.menu a\" means every <a> inside a div with class menu. select_one() would return only the first."
     }
    ]
   },
@@ -4015,7 +4036,8 @@
      "code": {
       "lang": "html",
       "src": "<link rel=\"stylesheet\" href=\"style.css\">"
-     }
+     },
+     "explain": "<link> loads a resource for the page, here a stylesheet with rel=\"stylesheet\". It shows nothing on screen; a clickable link is <a href=\"…\">."
     }
    ]
   },
@@ -4599,7 +4621,8 @@
      "code": {
       "lang": "js",
       "src": "const a = \"1\";\nconst b = 2;\nconsole.log(a + b);"
-     }
+     },
+     "explain": "a holds the string \"1\": with a string, + concatenates instead of adding. \"1\" + 2 gives \"12\", printed as 12."
     },
     {
      "prompt": "What does this code print?",
@@ -4613,7 +4636,8 @@
      "code": {
       "lang": "js",
       "src": "const a = 1;\nconst b = 2;\nconsole.log(a - b);"
-     }
+     },
+     "explain": "Both are numbers, so - subtracts: 1 - 2 = -1. Unlike +, the minus sign never concatenates."
     }
    ]
   },
@@ -4819,7 +4843,8 @@
      "code": {
       "lang": "js",
       "src": "console.log(1 == \"1\");"
-     }
+     },
+     "explain": "== converts before comparing: the string \"1\" becomes the number 1, so it prints true. === would compare the types too and return false, hence the rule: always ===."
     },
     {
      "prompt": "What does this code print?",
@@ -5153,7 +5178,8 @@
      "code": {
       "lang": "css",
       "src": ".grid { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 600px) {\n  .grid { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .grid { grid-template-columns: repeat(4, 1fr); }\n}"
-     }
+     },
+     "explain": "Mobile-first: the base rule gives 1 column, the first media query switches to 2 from 600 px, and 4 columns only start at 1000 px. At 700 px, that makes 2."
     }
    ]
   },
@@ -5201,7 +5227,8 @@
      "code": {
       "lang": "css",
       "src": ".card {\n  box-sizing: border-box;\n  width: 300px;\n  border: 5px solid;\n}"
-     }
+     },
+     "explain": "With box-sizing: border-box, width already includes padding and border: the box takes 300 px. Without it, it would be 300 + 2 × 5 = 310 px."
     }
    ]
   },
@@ -5809,7 +5836,8 @@
       "A paid search session",
       "Nothing at all is recorded"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Without UTM parameters, GA4 looks at where the visitor came from: a link on another site is recorded as a referral from that domain."
     },
     {
      "prompt": "Which UTM parameter names the specific campaign?",
@@ -5819,7 +5847,8 @@
       "utm_medium",
       "utm_term"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "utm_campaign names the specific campaign. utm_source says where the click came from (the site or newsletter) and utm_medium the kind of channel (email, cpc…)."
     }
    ]
   },
@@ -5845,7 +5874,8 @@
       "It breaks HTTPS on the whole site",
       "It deletes the homepage from Google"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Google treats a mass redirect to the homepage like a 404 (a soft 404): the old pages lose their authority and visitors land far from what they wanted. Map each old URL to its closest new page."
     },
     {
      "prompt": "Which status code means a permanent redirect?",
@@ -5957,7 +5987,8 @@
       "lang": "python",
       "src": "x = 42\nprint(type(x))"
      },
-     "output": "<class 'int'>"
+     "output": "<class 'int'>",
+     "explain": "Without quotes, 42 is an integer: type(42) is <class 'int'>. \"42\" in quotes would be a str."
     }
    ]
   },
@@ -6027,7 +6058,8 @@
       "lang": "python",
       "src": "budget = 8\nif budget > 10:\n    print(\"Big\")\nelse:\n    print(\"Small\")"
      },
-     "output": "Small"
+     "output": "Small",
+     "explain": "The condition is false (8 is not greater than 10), so the else branch runs and prints Small."
     }
    ]
   },
@@ -6061,7 +6093,8 @@
      "code": {
       "lang": "python",
       "src": "def times_five(n):\n    return n * 5\n\ntimes_five(4)"
-     }
+     },
+     "explain": "The function multiplies its argument by 5 and RETURNS the result: times_five(4) gives 20. Without return, it would return None."
     }
    ]
   },
@@ -6239,7 +6272,8 @@
      "code": {
       "lang": "python",
       "src": "print(14 // 3, 14 % 3)"
-     }
+     },
+     "explain": "// is integer division (quotient), % is the modulo (remainder). 14 = 3 × 4 + 2, so it prints 4 2."
     },
     {
      "prompt": "What does this code print?",
@@ -6253,7 +6287,8 @@
      "code": {
       "lang": "python",
       "src": "print(5 / 2, 5 // 2)"
-     }
+     },
+     "explain": "/ is true division and always gives a float: 5 / 2 = 2.5. // is integer division and keeps the quotient: 5 // 2 = 2."
     }
    ]
   },
@@ -6287,7 +6322,8 @@
      "code": {
       "lang": "python",
       "src": "clicks = [12, 30]\nprint(clicks[5])"
-     }
+     },
+     "explain": "The list has 2 items (indexes 0 and 1), so index 5 does not exist: IndexError. KeyError would concern a missing dictionary key."
     },
     {
      "prompt": "What error does this code produce?",
@@ -6301,7 +6337,8 @@
      "code": {
       "lang": "python",
       "src": "print(\"Leads: \" + 5)"
-     }
+     },
+     "explain": "+ cannot join a str and an int: TypeError. Convert first, with str(5) or an f-string such as f\"Leads: {5}\"."
     }
    ]
   },

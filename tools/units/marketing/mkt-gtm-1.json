@@ -58,7 +58,8 @@
       "A persona",
       "A segment of one",
       "A buying committee"
-     ]
+     ],
+     "explain": "An ICP (ideal customer profile) describes companies: size, sector, region, tools. A persona describes a person inside them, such as the head of logistics."
     },
     {
      "prompt": "Sophie, 42, head of HR, worried about turnover: is this an ICP or a persona?",
@@ -67,7 +68,8 @@
       "An ICP",
       "A tier 1 launch",
       "A north star metric"
-     ]
+     ],
+     "explain": "A persona describes a person inside the target companies: role, age, worries. The ICP (ideal customer profile) describes the companies themselves."
     }
    ]
   },

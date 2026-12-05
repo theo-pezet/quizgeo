@@ -189,7 +189,8 @@
      "code": {
       "lang": "python",
       "src": "r = requests.get(url, timeout=10)\nr.raise_for_status()\ndata = r.json()\nprint(len(data[\"items\"]))"
-     }
+     },
+     "explain": ".json() decodes the body into a dict; data[\"items\"] is an empty list, so len gives 0."
     },
     {
      "prompt": "What does this code print if the API returns {\"items\": [1, 2, 3], \"next\": null}?",
@@ -294,7 +295,8 @@
      "code": {
       "lang": "python",
       "src": "url = \"https://api.example.com/contacts?limit=200\"\nwhile url:\n    r = requests.get(url, timeout=10)\n    r.raise_for_status()\n    page = r.json()\n    save(page[\"results\"])\n    url = page[\"next\"]"
-     }
+     },
+     "explain": "Pages of 200, 200 and 50, then next is empty and the loop stops: 3 requests."
     },
     {
      "prompt": "What stops this loop?",
@@ -355,7 +357,8 @@
      "code": {
       "lang": "python",
       "src": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\ndef read(item_id: int):\n    return {\"id\": item_id, \"double\": item_id * 2}"
-     }
+     },
+     "explain": "item_id is declared as an int, and \"abc\" cannot be converted: FastAPI answers 422 with a validation error, before your function even runs."
     },
     {
      "prompt": "What does GET /hello?name=Ana return with this FastAPI app?",
@@ -368,7 +371,8 @@
      "code": {
       "lang": "python",
       "src": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/hello\")\ndef hello(name: str):\n    return {\"msg\": f\"Hi {name}\"}"
-     }
+     },
+     "explain": "A parameter that is not in the path is read from the query string: name is \"Ana\", so the function returns {\"msg\": \"Hi Ana\"}."
     }
    ]
   },

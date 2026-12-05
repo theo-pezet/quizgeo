@@ -131,7 +131,8 @@
       "The page only shows the user 1",
       "The input is rejected by HTTP",
       "Nothing, numbers are safe"
-     ]
+     ],
+     "explain": "Glued into the SQL, the input ends the first statement and adds a second one: DROP TABLE users. Parameterized queries treat the input as a value, never as code."
     },
     {
      "prompt": "Why does  ' OR '1'='1  return every row when glued into a WHERE clause?",

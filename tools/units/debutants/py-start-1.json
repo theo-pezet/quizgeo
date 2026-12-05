@@ -167,7 +167,8 @@
       "lang": "python",
       "src": "print(4 * 3)"
      },
-     "output": "12"
+     "output": "12",
+     "explain": "Without quotes, Python computes 4 * 3 first, then prints the result, 12."
     }
    ]
   },

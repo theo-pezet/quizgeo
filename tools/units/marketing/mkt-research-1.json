@@ -220,7 +220,8 @@
       "50",
       "80",
       "30"
-     ]
+     ],
+     "explain": "NPS = promoters minus detractors = 50 minus 30 = 20. Passives count in the total but not in the subtraction."
     },
     {
      "prompt": "40 percent promoters, 40 percent passives and 20 percent detractors. What is the NPS?",
@@ -229,7 +230,8 @@
       "40",
       "60",
       "80"
-     ]
+     ],
+     "explain": "NPS = promoters minus detractors = 40 minus 20 = 20. Passives count in the total but not in the subtraction."
     }
    ]
   },
@@ -251,7 +253,8 @@
       "Passive",
       "Promoter",
       "Neutral"
-     ]
+     ],
+     "explain": "Scores from 0 to 6 are detractors, so a 6 counts as one. 7 and 8 are passives, only 9 and 10 are promoters."
     },
     {
      "prompt": "Which scores make a promoter?",
@@ -344,7 +347,8 @@
       "100,000 answers is far too few",
       "The answers were never counted",
       "Elections cannot be studied at all"
-     ]
+     ],
+     "explain": "Readers of one magazine are not the voting population, however many there are. Representativeness matters more than size."
     },
     {
      "prompt": "What matters more than sample size for a reliable poll?",
@@ -353,7 +357,8 @@
       "The length of the questionnaire",
       "The colour of the survey form",
       "The day of the week it is sent"
-     ]
+     ],
+     "explain": "Representativeness matters more than size: the sample must look like the population (age, region, habits). A biased 100,000 can be wrong where 1,000 quota-based answers are right."
     }
    ]
   },

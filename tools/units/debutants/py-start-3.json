@@ -355,7 +355,8 @@
       "lang": "python",
       "src": "print(\"blue\" != \"blue\")"
      },
-     "output": "False"
+     "output": "False",
+     "explain": "!= means different. Both sides are \"blue\", so they are not different: False."
     }
    ]
   },

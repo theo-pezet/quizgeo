@@ -288,7 +288,8 @@
       "Regular expressions are too slow",
       "Browsers ignore regex",
       "HTML has no tags"
-     ]
+     ],
+     "explain": "Attackers have endless variants (onerror, svg, javascript links). A maintained sanitizer knows them; a homemade regex does not."
     },
     {
      "prompt": "Which tool is made to clean user HTML safely?",
@@ -297,7 +298,8 @@
       "Base64",
       "JSON.stringify",
       "encodeURI"
-     ]
+     ],
+     "explain": "DOMPurify is a maintained sanitizer: it keeps safe HTML and removes scripts, event handlers and dangerous links. Base64 and encodeURI only encode text."
     }
    ]
   },

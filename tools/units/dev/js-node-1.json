@@ -306,7 +306,8 @@
      "code": {
       "lang": "javascript",
       "src": "app.get(\"/api/leads/:id\", (req, res) => {\n  res.json({ id: req.params.id });\n});"
-     }
+     },
+     "explain": "res.json serializes the object and sends it with status 200. URL parameters always arrive as strings, so id is \"7\", in quotes."
     },
     {
      "prompt": "What does this route return to POST /api/leads?",

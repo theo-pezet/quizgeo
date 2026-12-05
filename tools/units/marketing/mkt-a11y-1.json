@@ -107,7 +107,8 @@
       "No, only sites launched after 2025",
       "No, only public sector sites",
       "Only shops selling devices"
-     ]
+     ],
+     "explain": "Since 28 June 2025, consumer e-commerce services must meet accessibility requirements, and that includes sites that already existed."
     }
    ]
   },
@@ -262,7 +263,8 @@
       "Keyboard access",
       "Alt text",
       "Captions"
-     ]
+     ],
+     "explain": "Light grey on white usually falls below the 4.5 to 1 contrast ratio required for body text. Check with a contrast tool before validating a design."
     }
    ]
   },

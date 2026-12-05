@@ -394,7 +394,8 @@
       "git tag --push",
       "git commit --tags",
       "git send tags"
-     ]
+     ],
+     "explain": "\"git push\" sends commits but not tags. \"git push --tags\" sends all of them; \"git push origin v1.5.0\" sends a single one."
     },
     {
      "prompt": "What is a tag usually used for?",
