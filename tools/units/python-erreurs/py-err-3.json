@@ -1,0 +1,364 @@
+{
+ "unit": {
+  "id": "py-err-3",
+  "subjectId": "python",
+  "topic": "erreurs",
+  "world": "python-errors",
+  "title": "Errors in real scripts",
+  "description": "Warnings, JSONDecodeError, network errors, pandas column errors, logging.exception, exit codes, silent failures, retries, failing fast"
+ },
+ "cards": [
+  {
+   "slug": "warning",
+   "level": "debutant",
+   "term": "Warning",
+   "definition": "A message printed in the terminal that does NOT stop the program, such as a DeprecationWarning: something will break in a future version.",
+   "example": "pandas prints a FutureWarning about a changing default, and the script still finishes. Read it before upgrading.",
+   "alts": [
+    "A notice that something is risky or outdated, while the program keeps running."
+   ]
+  },
+  {
+   "slug": "jsondecodeerror",
+   "level": "intermediaire",
+   "term": "JSONDecodeError",
+   "definition": "The text is not valid JSON: often an HTML error page or an empty answer where an API should have returned data. It is a kind of ValueError.",
+   "example": "json.loads(\"<html>Error 502</html>\") raises JSONDecodeError: Expecting value: line 1 column 1 (char 0).",
+   "alts": [
+    "Raised when the text you try to read as JSON is not valid JSON."
+   ]
+  },
+  {
+   "slug": "requests-connectionerror",
+   "level": "intermediaire",
+   "term": "ConnectionError (requests)",
+   "definition": "requests could not reach the server at all: no network, wrong domain name, or a server that refuses the connection. No status code exists, since no answer came back.",
+   "example": "requests.get(\"https://api.exmaple.com\") with a misspelled domain raises requests.exceptions.ConnectionError.",
+   "alts": [
+    "The requests error raised when the server cannot be reached and no response comes back."
+   ]
+  },
+  {
+   "slug": "pandas-column-keyerror",
+   "level": "debutant",
+   "term": "KeyError on a DataFrame column",
+   "definition": "df[\"Price\"] fails when the column is actually called \"price\" or \" price\": names are case-sensitive and spaces count. Print df.columns to see the real names.",
+   "example": "After read_csv, df[\"Email\"] raises KeyError: 'Email' because the header says email.",
+   "alts": [
+    "The error pandas raises when you select a column name that does not exist exactly as written."
+   ]
+  },
+  {
+   "slug": "logging-exception",
+   "level": "intermediaire",
+   "term": "logging.exception()",
+   "definition": "Inside an except, logs your message AND the full traceback at the ERROR level. The script can go on while the details stay in the log.",
+   "example": "except Exception: logging.exception(\"sync failed for %s\", client_id)",
+   "alts": [
+    "The logging call that records a message together with the traceback of the current exception."
+   ]
+  },
+  {
+   "slug": "exit-code",
+   "level": "intermediaire",
+   "term": "Exit code",
+   "definition": "The number a script returns to the system when it ends: 0 means success, anything else means failure. An uncaught exception ends Python with code 1, which schedulers and CI use to detect a crash.",
+   "example": "sys.exit(2) ends the script with code 2. A cron job or GitHub Actions marks the run as failed.",
+   "alts": [
+    "The number a finished program hands to the system: 0 for success, another value for failure."
+   ]
+  },
+  {
+   "slug": "silent-failure",
+   "level": "intermediaire",
+   "term": "Silent failure",
+   "definition": "An error caught and ignored (except: pass), so the script looks fine while it skipped work or produced wrong data. Always log or re-raise what you catch.",
+   "example": "A loop with except Exception: pass skips 300 malformed leads, and the report says import complete.",
+   "alts": [
+    "A problem that is caught and thrown away, so nobody notices the script went wrong."
+   ]
+  },
+  {
+   "slug": "transient-error",
+   "level": "avance",
+   "term": "Transient vs permanent error",
+   "definition": "A transient error (timeout, 503, 429) may succeed if you retry after a pause. A permanent one (404, 401, invalid data) will fail again: retrying only wastes time.",
+   "example": "Retry a 503 three times with a growing pause; stop at once on a 401 and fix the API key.",
+   "alts": [
+    "The difference between errors worth retrying, because they may pass, and errors that will repeat."
+   ]
+  },
+  {
+   "slug": "fail-fast",
+   "level": "avance",
+   "term": "Fail fast",
+   "definition": "Check inputs at the start and raise a clear error right away, instead of letting bad data travel through the program and break much later, far from the cause.",
+   "example": "if not api_key: raise RuntimeError(\"API_KEY is not set\") at startup, rather than a confusing 401 an hour later.",
+   "alts": [
+    "Detecting a problem as early as possible and stopping with a clear message."
+   ]
+  },
+  {
+   "slug": "error-message",
+   "level": "debutant",
+   "term": "Good error message",
+   "definition": "Says what went wrong, with the value involved and, if possible, what to do. \"price cannot be negative: -3\" beats \"error\".",
+   "example": "raise ValueError(f\"unknown channel {channel!r}, expected one of: seo, ads, email\")",
+   "alts": [
+    "A message that names the problem, the value that caused it and how to fix it."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "vf",
+   "prompt": "A DeprecationWarning printed in the terminal stops the script, like an error.",
+   "isTrue": false,
+   "explain": "False. A warning is only a notice: the script keeps running. It announces that something will change or break in a future version.",
+   "variants": [
+    {
+     "prompt": "An exception that nothing catches stops the script and prints a traceback.",
+     "isTrue": true,
+     "explain": "True. Unlike a warning, an uncaught exception ends the program, prints the traceback and returns exit code 1."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "import pandas as pd\n\ndf = pd.DataFrame({\"email\": [\"ana@shop.fr\"], \"price\": [20]})\nprint(df[\"Email\"])"
+   },
+   "choices": [
+    "KeyError",
+    "NameError",
+    "AttributeError",
+    "IndexError"
+   ],
+   "explain": "Column names are case-sensitive: the column is email, so df[\"Email\"] raises KeyError: 'Email'. Print df.columns to check the real names.",
+   "whyWrong": [
+    "df exists; the column name is wrong.",
+    "Square brackets select a column; no attribute is read.",
+    "Columns are looked up by name, not by position."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "import pandas as pd\n\ndf = pd.DataFrame({\" price\": [20, 30]})\nprint(list(df.columns))"
+     },
+     "choices": [
+      "[' price']",
+      "['price']",
+      "[20, 30]",
+      "KeyError: 'price'"
+     ],
+     "explain": "The header has a leading space, and pandas keeps it. That is why df[\"price\"] would fail; df.columns.str.strip() cleans the names."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "import json\n\nbody = \"<html>502 Bad Gateway</html>\"\ndata = json.loads(body)"
+   },
+   "choices": [
+    "JSONDecodeError",
+    "KeyError",
+    "TypeError",
+    "ConnectionError"
+   ],
+   "explain": "The server sent an HTML error page instead of JSON, so json.loads fails at the very first character: JSONDecodeError: Expecting value: line 1 column 1 (char 0).",
+   "whyWrong": [
+    "No key is looked up.",
+    "body is a string, the right type for json.loads; its content is the problem.",
+    "The server answered; only its answer is unreadable as JSON."
+   ],
+   "variants": [
+    {
+     "prompt": "Which except catches this error?",
+     "code": {
+      "lang": "python",
+      "src": "import json\n\njson.loads(\"\")"
+     },
+     "choices": [
+      "except ValueError:",
+      "except KeyError:",
+      "except TypeError:",
+      "except OSError:"
+     ],
+     "explain": "An empty string is not valid JSON either. JSONDecodeError inherits from ValueError, so except ValueError: catches it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "requests.get(\"https://api.exmaple.com/leads\") raises ConnectionError. What does that tell you?",
+   "choices": [
+    "No answer came back: check the domain, the network or the server",
+    "The API answered 404: the page does not exist",
+    "The JSON in the answer is invalid",
+    "The API key was refused (401)"
+   ],
+   "explain": "ConnectionError means the request never got a response, here because of the misspelled domain exmaple. A 404 or a 401 is an answer, with a status code.",
+   "whyWrong": [
+    "A 404 is a response; with ConnectionError there is none.",
+    "Invalid JSON gives JSONDecodeError, after a response arrived.",
+    "A refused key comes back as a 401 response."
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Inside an except block, which call logs the message AND the full traceback?",
+   "choices": [
+    "logging.exception(\"sync failed\")",
+    "logging.info(\"sync failed\")",
+    "print(\"sync failed\")",
+    "logging.debug(\"sync failed\")"
+   ],
+   "explain": "logging.exception logs at the ERROR level and adds the traceback of the exception being handled. The other calls only record the text.",
+   "whyWrong": [
+    "info logs the text only, at a lower level.",
+    "print shows the text in the terminal, with no traceback and nothing in the log.",
+    "debug logs the text only, and is often hidden."
+   ]
+  },
+  {
+   "kind": "bugline",
+   "prompt": "The import says complete, but 300 leads are missing from the database. Which line hides the problem?",
+   "lang": "python",
+   "lines": [
+    "for row in rows:",
+    "    try:",
+    "        save(row)",
+    "    except Exception:",
+    "        pass",
+    "print(\"import complete\")"
+   ],
+   "answer": 4,
+   "explain": "pass throws every error away: the failed rows vanish silently. Log them (logging.exception) and count them, so the final message tells the truth."
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your nightly script hits an error that nothing catches. What exit code does Python return to the scheduler?",
+   "choices": [
+    "1",
+    "0",
+    "404",
+    "-1"
+   ],
+   "explain": "An uncaught exception ends Python with exit code 1. 0 means success; cron, CI or GitHub Actions treat anything else as a failure.",
+   "whyWrong": [
+    "0 would tell the scheduler that everything went fine.",
+    "404 is an HTTP status, not an exit code.",
+    "Python uses 1 for an uncaught exception."
+   ],
+   "variants": [
+    {
+     "prompt": "Which exit code means that a script ended successfully?",
+     "choices": [
+      "0",
+      "1",
+      "200",
+      "-1"
+     ],
+     "explain": "0 means success. Any other number, such as the 1 of an uncaught exception, signals a failure to the scheduler or the CI."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An API call fails. Which error is worth retrying after a short pause?",
+   "choices": [
+    "503 Service Unavailable",
+    "401 Unauthorized",
+    "404 Not Found",
+    "400 Bad Request"
+   ],
+   "explain": "503 means the server is temporarily unable to answer: a transient error that may pass. The others will fail again until you change the key, the URL or the data.",
+   "whyWrong": [
+    "401 repeats until you fix the credentials.",
+    "404 repeats: the resource is not there.",
+    "400 repeats: the request itself is wrong."
+   ],
+   "variants": [
+    {
+     "prompt": "An API call fails. Which error is NOT worth retrying?",
+     "choices": [
+      "401 Unauthorized",
+      "503 Service Unavailable",
+      "429 Too Many Requests",
+      "A read timeout"
+     ],
+     "explain": "401 means the credentials are refused: retrying sends the same bad key again. 503, 429 and timeouts are transient and may pass after a pause."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error message helps most when it shows up in a log a week later?",
+   "choices": [
+    "unknown channel 'facebok', expected seo, ads or email",
+    "error while processing the data, please check",
+    "invalid input received from the user",
+    "something went wrong, try again later"
+   ],
+   "explain": "A good message names the problem, shows the value that caused it (here a typo) and says what was expected.",
+   "whyWrong": [
+    "Which data, and what is wrong with it?",
+    "Which input, and what was wrong with it?",
+    "Gives no clue to start from."
+   ]
+  },
+  {
+   "kind": "order",
+   "prompt": "Put the steps of reading a crash in order.",
+   "steps": [
+    "Read the last line: the error type and its message",
+    "Find the deepest frame that points at your own code",
+    "Look at the values used on that line",
+    "Fix the cause, then rerun to check"
+   ],
+   "explain": "The bottom line says what; the last frame in your code says where; the values say why. Then fix and verify."
+  },
+  {
+   "kind": "case",
+   "title": "The script that waits for its key",
+   "scenario": "Your sync script reads API_KEY from the environment. One morning the key is missing: the script runs for an hour, then every call fails with 401 and the log fills with the same line.",
+   "steps": [
+    {
+     "prompt": "What would have caught this at once?",
+     "choices": [
+      "Check API_KEY at startup and raise a clear error",
+      "Retry every 401 call ten times",
+      "Remove the log lines"
+     ],
+     "feedback": "Fail fast: one check at the start stops the run in a second, with a message that names the missing variable."
+    },
+    {
+     "prompt": "Which message do you raise?",
+     "choices": [
+      "RuntimeError(\"API_KEY is not set\")",
+      "RuntimeError(\"something is wrong\")",
+      "RuntimeError(\"error in the script\")"
+     ],
+     "feedback": "Name the variable and the problem. A vague message sends whoever reads the log on a search."
+    },
+    {
+     "prompt": "How should the scheduler learn that the run failed?",
+     "choices": [
+      "Let the error end it with a non-zero exit code",
+      "Catch it and print ok at the end",
+      "Catch it and call sys.exit(0) to finish"
+     ],
+     "feedback": "An uncaught exception ends with code 1, and the scheduler marks the run as failed. Code 0 would report a success."
+    }
+   ],
+   "explain": "Check early, raise a precise error, and let the exit code tell the scheduler."
+  }
+ ]
+}

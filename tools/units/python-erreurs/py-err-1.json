@@ -1,0 +1,502 @@
+{
+ "unit": {
+  "id": "py-err-1",
+  "subjectId": "python",
+  "topic": "erreurs",
+  "world": "python-errors",
+  "title": "More error types",
+  "description": "Reading a traceback, AttributeError, IndentationError, ModuleNotFoundError, UnboundLocalError, RecursionError, file and encoding errors"
+ },
+ "cards": [
+  {
+   "slug": "attributeerror",
+   "level": "debutant",
+   "term": "AttributeError",
+   "definition": "The object has no attribute or method with that name: often a typo, or a value of another type than you think.",
+   "example": "\"hi\".push(\"!\") raises AttributeError: 'str' object has no attribute 'push'. Lists have append, strings do not.",
+   "alts": [
+    "You ask an object for a method or attribute it does not have."
+   ]
+  },
+  {
+   "slug": "indentationerror",
+   "level": "debutant",
+   "term": "IndentationError",
+   "definition": "A line is not indented the way Python expects, for example a function body that is not shifted to the right. Python refuses to run the file at all.",
+   "example": "def greet():\nprint(\"hi\") raises IndentationError: expected an indented block.",
+   "alts": [
+    "The spaces at the start of a line do not match the block structure, so the file does not run."
+   ]
+  },
+  {
+   "slug": "modulenotfounderror",
+   "level": "debutant",
+   "term": "ModuleNotFoundError",
+   "definition": "import cannot find the module: it is misspelled, or not installed in the environment that runs the script.",
+   "example": "import pandaz raises ModuleNotFoundError: No module named 'pandaz'. For a real package, run pip install in the right environment.",
+   "alts": [
+    "An import names a module that Python cannot find, because of a typo or a missing install."
+   ]
+  },
+  {
+   "slug": "unboundlocalerror",
+   "level": "intermediaire",
+   "term": "UnboundLocalError",
+   "definition": "A function reads a variable before giving it a value. Because the function also assigns that name, Python treats it as local and ignores the global one.",
+   "example": "count = 0, then def add(): count += 1 raises UnboundLocalError: count is local inside add and has no value yet.",
+   "alts": [
+    "A local variable is used inside a function before it has received a value."
+   ]
+  },
+  {
+   "slug": "recursionerror",
+   "level": "intermediaire",
+   "term": "RecursionError",
+   "definition": "A function calls itself too many times without stopping, past Python's limit of about 1,000 nested calls. The usual cause is a missing or unreachable base case.",
+   "example": "def countdown(n): return countdown(n - 1) never stops: RecursionError: maximum recursion depth exceeded.",
+   "alts": [
+    "A function keeps calling itself until Python's limit on nested calls is reached."
+   ]
+  },
+  {
+   "slug": "permissionerror",
+   "level": "intermediaire",
+   "term": "PermissionError",
+   "definition": "The operating system refuses the operation: the file is read-only, protected, or open in another program.",
+   "example": "open(\"/etc/passwd\", \"w\") raises PermissionError: the system does not let a normal user write there.",
+   "alts": [
+    "The system forbids reading, writing or deleting a file or folder."
+   ]
+  },
+  {
+   "slug": "fileexistserror",
+   "level": "intermediaire",
+   "term": "FileExistsError",
+   "definition": "You ask to create a file or folder that is already there, with a mode or function that refuses to overwrite it.",
+   "example": "os.mkdir(\"reports\") a second time, or open(\"a.txt\", \"x\") on an existing file, raises FileExistsError.",
+   "alts": [
+    "Creating something on disk fails because a file or folder of that name is already there."
+   ]
+  },
+  {
+   "slug": "unicodedecodeerror",
+   "level": "intermediaire",
+   "term": "UnicodeDecodeError",
+   "definition": "Bytes cannot be read as text with the chosen encoding, typically a Latin-1 or Windows CSV opened as UTF-8.",
+   "example": "open(\"export.csv\", encoding=\"utf-8\").read() on a Windows export fails; try encoding=\"cp1252\" or \"latin-1\".",
+   "alts": [
+    "Reading a file as text fails because its bytes do not match the encoding you chose."
+   ]
+  },
+  {
+   "slug": "assertionerror",
+   "level": "intermediaire",
+   "term": "AssertionError",
+   "definition": "The condition of an assert statement is false. It signals a broken assumption in the code, not a bad input from a user.",
+   "example": "assert total >= 0, \"total cannot be negative\" raises AssertionError: total cannot be negative when total is -5.",
+   "alts": [
+    "Raised when the condition written after the keyword assert turns out to be false."
+   ]
+  },
+  {
+   "slug": "keyboardinterrupt",
+   "level": "avance",
+   "term": "KeyboardInterrupt",
+   "definition": "Raised when you press Ctrl+C in the terminal. It does not inherit from Exception, so except Exception lets it through and the script can still be stopped.",
+   "example": "A long loop stops with KeyboardInterrupt when you press Ctrl+C. A bare except: would swallow it.",
+   "alts": [
+    "The exception Python raises when the user presses Ctrl+C to stop a running script."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "This traceback appears in the terminal. What kind of error is it?",
+   "code": {
+    "lang": "text",
+    "src": "Traceback (most recent call last):\n  File \"report.py\", line 4, in <module>\n    print(total / count)\nZeroDivisionError: division by zero"
+   },
+   "choices": [
+    "ZeroDivisionError",
+    "Traceback (most recent call last)",
+    "File \"report.py\"",
+    "print(total / count)"
+   ],
+   "explain": "Read a traceback from the bottom: the last line gives the type of error, then its message after the colon.",
+   "whyWrong": [
+    "That is the title of the report, not the error itself.",
+    "That is the file where the error happened.",
+    "That is the line that failed, not the kind of error."
+   ],
+   "variants": [
+    {
+     "prompt": "This traceback appears in the terminal. What kind of error is it?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"leads.py\", line 7, in <module>\n    print(lead[\"email\"])\nKeyError: 'email'"
+     },
+     "choices": [
+      "KeyError",
+      "leads.py",
+      "Traceback",
+      "line 7"
+     ],
+     "explain": "The last line gives the error type, KeyError, then its message: the missing key, 'email'."
+    },
+    {
+     "prompt": "In this traceback, what is the error message (the explanation of the error)?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"app.py\", line 2, in <module>\n    age = int(\"twelve\")\nValueError: invalid literal for int() with base 10: 'twelve'"
+     },
+     "choices": [
+      "invalid literal for int() with base 10: 'twelve'",
+      "ValueError",
+      "age = int(\"twelve\")",
+      "File \"app.py\", line 2, in <module>"
+     ],
+     "explain": "On the last line, the type comes first (ValueError), then a colon, then the message: here, 'twelve' cannot be turned into an int."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On which line of prices.py did the error happen?",
+   "code": {
+    "lang": "text",
+    "src": "Traceback (most recent call last):\n  File \"prices.py\", line 9, in <module>\n    total = add_vat(\"100\")\n  File \"prices.py\", line 3, in add_vat\n    return price * 1.2\nTypeError: can't multiply sequence by non-int of type 'float'"
+   },
+   "choices": [
+    "Line 3, inside add_vat",
+    "Line 9, at the top of the file",
+    "Line 1, where the file starts",
+    "Nowhere: it is only a warning"
+   ],
+   "explain": "\"Most recent call last\": the deepest frame, just above the error line, is where it broke. Line 9 only called add_vat with a string.",
+   "whyWrong": [
+    "Line 9 is the call that led there; the error itself is raised deeper, in the last frame listed.",
+    "A traceback never points at line 1 unless the error is there.",
+    "A warning does not print \"Traceback\" and does not stop the script."
+   ],
+   "variants": [
+    {
+     "prompt": "Which line called the function that failed?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"main.py\", line 12, in <module>\n    send_report(leads)\n  File \"main.py\", line 5, in send_report\n    print(leads[10])\nIndexError: list index out of range"
+     },
+     "choices": [
+      "Line 12, the call send_report(leads)",
+      "Line 5, the print inside send_report",
+      "Line 10, because of leads[10]",
+      "Line 1, where main.py starts"
+     ],
+     "explain": "Frames go from the first call to the last. Line 12 called send_report, and line 5, inside it, raised the IndexError."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "names = [\"Ana\", \"Bo\"]\nnames.push(\"Lea\")"
+   },
+   "choices": [
+    "AttributeError",
+    "NameError",
+    "TypeError",
+    "IndexError"
+   ],
+   "explain": "Python lists add items with append. push does not exist on a list: AttributeError: 'list' object has no attribute 'push'.",
+   "whyWrong": [
+    "names exists; it is the method push that does not.",
+    "The type is fine for a list; the method name is the problem.",
+    "No position is read here."
+   ],
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "price = 19.9\nprint(price.upper())"
+     },
+     "choices": [
+      "AttributeError",
+      "TypeError",
+      "ValueError",
+      "NameError"
+     ],
+     "explain": "upper is a string method. A float has no attribute upper: AttributeError: 'float' object has no attribute 'upper'."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "result = None\nprint(result.strip())"
+     },
+     "choices": [
+      "AttributeError",
+      "NameError",
+      "KeyError",
+      "SyntaxError"
+     ],
+     "explain": "result is None, not a string. None has no method strip: AttributeError: 'NoneType' object has no attribute 'strip'. A classic sign that a function returned nothing."
+    }
+   ]
+  },
+  {
+   "kind": "bugline",
+   "prompt": "Python refuses to run this file. Which line is the problem?",
+   "lang": "python",
+   "lines": [
+    "def greet(name):",
+    "print(\"Hi\", name)",
+    "",
+    "greet(\"Ana\")"
+   ],
+   "answer": 1,
+   "explain": "The body of a function must be indented. Line 2 starts at the left edge: IndentationError: expected an indented block after function definition on line 1."
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The script stops with ModuleNotFoundError: No module named 'requests'. What is the most likely fix?",
+   "choices": [
+    "pip install requests, in the script's environment",
+    "Rename your own file to requests.py",
+    "Add try / except around every line",
+    "Restart the computer and run it again"
+   ],
+   "explain": "The package is not installed where this Python looks. Check that the right virtual environment is active, then install it there.",
+   "whyWrong": [
+    "A file of yours named requests.py would hide the real package and cause other errors.",
+    "Catching the error does not make the module appear.",
+    "Python searches the same places after a restart."
+   ],
+   "variants": [
+    {
+     "prompt": "Which error does this line raise if the name is misspelled?",
+     "code": {
+      "lang": "python",
+      "src": "import pandaz as pd"
+     },
+     "choices": [
+      "ModuleNotFoundError",
+      "NameError",
+      "AttributeError",
+      "SyntaxError"
+     ],
+     "explain": "import looks for a module called pandaz and finds none: ModuleNotFoundError: No module named 'pandaz'."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "count = 0\n\ndef add_lead():\n    count += 1\n\nadd_lead()"
+   },
+   "choices": [
+    "UnboundLocalError",
+    "NameError",
+    "TypeError",
+    "No error: count becomes 1"
+   ],
+   "explain": "count += 1 assigns count, so inside the function count is local, and it has no value yet. Use a parameter and a return value (or, rarely, global count).",
+   "whyWrong": [
+    "The name exists outside; the problem is that the function treats it as a separate local variable.",
+    "The types are fine: an int plus 1.",
+    "The global count is never touched by the function."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "count = 0\n\ndef show():\n    print(count + 1)\n\nshow()"
+     },
+     "choices": [
+      "1",
+      "UnboundLocalError",
+      "0",
+      "NameError"
+     ],
+     "explain": "show only READS count and never assigns it, so Python uses the global value: 0 + 1 = 1. The error appears only when the function also assigns the name."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Why does this function end with RecursionError?",
+   "code": {
+    "lang": "python",
+    "src": "def countdown(n):\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)"
+   },
+   "choices": [
+    "There is no base case: nothing stops the calls at 0",
+    "Printing inside a function is forbidden",
+    "n - 1 is not allowed on an int",
+    "A function cannot call itself in Python"
+   ],
+   "explain": "It prints 3, 2, 1, 0, -1… until about 1,000 nested calls. Add a stop: if n == 0: return.",
+   "whyWrong": [
+    "print works anywhere.",
+    "n - 1 is a normal subtraction.",
+    "A function may call itself (recursion); it just needs a way to stop."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "def countdown(n):\n    if n == 0:\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)"
+     },
+     "choices": [
+      "3, 2, 1 on separate lines",
+      "RecursionError",
+      "3, 2, 1, 0 on separate lines",
+      "Nothing"
+     ],
+     "output": "3\n2\n1",
+     "explain": "The base case if n == 0: return stops the calls before printing 0. So 3, 2 and 1 are printed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CSV comes from an old Windows tool. Which error is this line likely to raise?",
+   "code": {
+    "lang": "python",
+    "src": "text = open(\"export.csv\", encoding=\"utf-8\").read()"
+   },
+   "choices": [
+    "UnicodeDecodeError",
+    "FileNotFoundError",
+    "PermissionError",
+    "ValueError: wrong extension"
+   ],
+   "explain": "Windows tools often write cp1252 (Latin-1 style) text. Accented letters are then invalid UTF-8 bytes. Open it with encoding=\"cp1252\".",
+   "whyWrong": [
+    "The file exists; it is its content that cannot be decoded.",
+    "Reading is allowed; the bytes are the problem.",
+    "Python does not check file extensions."
+   ],
+   "variants": [
+    {
+     "prompt": "Which error does this code raise if reports already exists?",
+     "code": {
+      "lang": "python",
+      "src": "import os\nos.mkdir(\"reports\")"
+     },
+     "choices": [
+      "FileExistsError",
+      "FileNotFoundError",
+      "PermissionError",
+      "No error: the folder is emptied"
+     ],
+     "explain": "os.mkdir refuses to create a folder that is already there. os.makedirs(\"reports\", exist_ok=True) accepts it."
+    },
+    {
+     "prompt": "Which error does this line raise if notes.txt already exists?",
+     "code": {
+      "lang": "python",
+      "src": "f = open(\"notes.txt\", \"x\")"
+     },
+     "choices": [
+      "FileExistsError",
+      "No error: the file is overwritten",
+      "PermissionError",
+      "ValueError"
+     ],
+     "explain": "Mode \"x\" means create, and only if the file does not exist yet. Mode \"w\" would overwrite it silently."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What happens when this code runs?",
+   "code": {
+    "lang": "python",
+    "src": "total = -5\nassert total >= 0, \"total cannot be negative\"\nprint(\"ok\")"
+   },
+   "choices": [
+    "AssertionError: total cannot be negative",
+    "It prints ok",
+    "It prints total cannot be negative and then ok",
+    "ValueError: total cannot be negative"
+   ],
+   "explain": "The condition is false, so assert raises AssertionError with the given message and print is never reached.",
+   "whyWrong": [
+    "print comes after the failed assert, so it never runs.",
+    "The message is not printed like a print: it becomes the error's message, and the script stops.",
+    "assert always raises AssertionError, never ValueError."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "total = 12\nassert total >= 0, \"total cannot be negative\"\nprint(\"ok\")"
+     },
+     "choices": [
+      "ok",
+      "AssertionError: total cannot be negative",
+      "total cannot be negative",
+      "Nothing"
+     ],
+     "explain": "12 >= 0 is true, so assert does nothing and the script goes on to print ok."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "except Exception catches Ctrl+C (KeyboardInterrupt), so a script wrapped in it can no longer be stopped from the keyboard.",
+   "isTrue": false,
+   "explain": "False. KeyboardInterrupt inherits from BaseException, not from Exception, precisely so that except Exception lets it through. A bare except: is the one that swallows it.",
+   "variants": [
+    {
+     "prompt": "A bare except: (with no error type) also catches KeyboardInterrupt, the error raised by Ctrl+C.",
+     "isTrue": true,
+     "explain": "True. A bare except catches everything, BaseException included, so Ctrl+C can be swallowed. Catch Exception, or better, a precise type."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The script that broke overnight",
+   "scenario": "Your nightly script crashed. The end of the log shows File \"sync.py\", line 18, in load_clients, then the line rows = json.load(f), then PermissionError: [Errno 13] Permission denied: 'clients.json'.",
+   "steps": [
+    {
+     "prompt": "What do you read first?",
+     "choices": [
+      "The last line: PermissionError on clients.json",
+      "The first line of the file sync.py",
+      "Nothing: rerun it and hope"
+     ],
+     "feedback": "The last line names the error and the file. The frames above it show the path the code took to get there."
+    },
+    {
+     "prompt": "What is the most likely cause?",
+     "choices": [
+      "File permissions, or another program locking it",
+      "A typo in the name of the variable rows",
+      "The JSON content inside the file is invalid"
+     ],
+     "feedback": "PermissionError comes from the operating system: rights on the file, or a lock held by another program. Invalid JSON would be a JSONDecodeError."
+    },
+    {
+     "prompt": "How do you make the next failure easier to understand?",
+     "choices": [
+      "Catch PermissionError at the open and log the path",
+      "Wrap the whole script in except: pass",
+      "Delete the traceback from the log files"
+     ],
+     "feedback": "Catch the precise error where you can act on it, and say what failed and where. except: pass would hide the next problem completely."
+    }
+   ],
+   "explain": "Bottom line of the traceback for the what, the frames above for the where, then a precise except with a useful message."
+  }
+ ]
+}

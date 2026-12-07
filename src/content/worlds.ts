@@ -83,7 +83,10 @@ const BASE_WORLDS: World[] = [
     'py-3',
   ]),
   w('python', 2, '🧱', '#0891B2', 'Structures', 'Lists, dictionaries, text', ['py-4', 'py-concepts-2', 'py-5', 'py-6']),
-  w('python', 3, '🛠️', '#A16207', 'Good code', 'Errors, operators, practices', ['py-7', 'py-8', 'py-pratiques-1', 'py-outils-1']),
+  // 1.8 : un chapitre qui réunit les erreurs (py-7 vient de « Good code », py-err-* dans units.extra.json).
+  // Son id ne suit pas le numéro : les mondes suivants gardent python-w3, -w4, -w5 (référencés par les unités).
+  { ...w('python', 3, '🐞', '#DC2626', 'Errors', 'Every error type, reading and handling them', ['py-7']), id: 'python-errors' },
+  w('python', 3, '🛠️', '#A16207', 'Good code', 'Operators, practices, tools', ['py-8', 'py-pratiques-1', 'py-outils-1']),
   w('python', 4, '📈', '#16A34A', 'Data', 'Pandas from A to Z', ['py-9', 'py-10', 'py-11', 'py-data-1']),
   w('python', 5, '🌐', '#7C3AED', 'Python and the web', 'Requests, files, APIs, automation', ['py-12', 'py-13', 'py-web-1', 'py-http-1', 'py-case-1']),
 
@@ -129,6 +132,10 @@ for (const extra of EXTRA_UNIT_WORLDS) {
   const world = BASE_WORLDS.find((wd) => wd.id === extra.world);
   if (world && !world.unitIds.includes(extra.id)) (world.unitIds as string[]).push(extra.id);
 }
+
+// Le numéro affiché (« Section n ») suit l'ordre des mondes dans la matière,
+// même quand un monde s'insère au milieu (les identifiants, eux, ne bougent pas).
+for (const wd of BASE_WORLDS) wd.index = BASE_WORLDS.filter((o) => o.subjectId === wd.subjectId).indexOf(wd) + 1;
 
 export const WORLDS: readonly World[] = BASE_WORLDS;
 

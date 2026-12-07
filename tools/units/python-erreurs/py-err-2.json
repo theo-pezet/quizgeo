@@ -1,0 +1,423 @@
+{
+ "unit": {
+  "id": "py-err-2",
+  "subjectId": "python",
+  "topic": "erreurs",
+  "world": "python-errors",
+  "title": "Handling errors",
+  "description": "try, except as e, several types, else, finally, raise, re-raise, the exception family tree, raise from, EAFP"
+ },
+ "cards": [
+  {
+   "slug": "except-as",
+   "level": "debutant",
+   "term": "except … as e",
+   "definition": "Gives a name to the caught exception, so you can read its message with str(e) or log it.",
+   "example": "except ValueError as e: print(\"Bad price:\", e) shows the reason the conversion failed.",
+   "alts": [
+    "The form of except that stores the caught exception in a variable to read its message."
+   ]
+  },
+  {
+   "slug": "several-excepts",
+   "level": "debutant",
+   "term": "Catching several error types",
+   "definition": "Either one except per type, checked from top to bottom (the first match wins), or one except with a tuple: except (ValueError, TypeError):",
+   "example": "except FileNotFoundError: handles a missing file, then except PermissionError: handles a locked one, each with its own message.",
+   "alts": [
+    "Handling different exceptions with a tuple in one except, or with several except blocks in order."
+   ]
+  },
+  {
+   "slug": "try-else",
+   "level": "intermediaire",
+   "term": "else (after try)",
+   "definition": "A block that runs only if the try block raised nothing. It keeps the try short, so you only catch errors from the risky line.",
+   "example": "try: n = int(text) / except ValueError: print(\"not a number\") / else: print(n * 2)",
+   "alts": [
+    "The optional block of a try statement that runs only when no exception occurred."
+   ]
+  },
+  {
+   "slug": "finally",
+   "level": "intermediaire",
+   "term": "finally",
+   "definition": "A block that always runs at the end of a try, error or not, even after a return. Used to release a resource: close a file or a connection.",
+   "example": "try: data = conn.fetch() / finally: conn.close(): the connection is closed even if fetch fails.",
+   "alts": [
+    "The block of a try statement that runs in every case, error or not."
+   ]
+  },
+  {
+   "slug": "raise",
+   "level": "debutant",
+   "term": "raise",
+   "definition": "Triggers an exception yourself, with a type and a clear message, when your code meets a situation it must not accept.",
+   "example": "if price < 0: raise ValueError(f\"price cannot be negative: {price}\")",
+   "alts": [
+    "The keyword that throws an exception on purpose, with a type and a message."
+   ]
+  },
+  {
+   "slug": "re-raise",
+   "level": "avance",
+   "term": "Re-raising (bare raise)",
+   "definition": "A raise with nothing after it, inside an except: it throws the same exception again, with its original traceback, after you have logged or cleaned up.",
+   "example": "except Exception: logger.error(\"sync failed\"); raise",
+   "alts": [
+    "Writing raise alone in an except block to pass the same exception on after handling part of it."
+   ]
+  },
+  {
+   "slug": "bare-except",
+   "level": "intermediaire",
+   "term": "Bare except",
+   "definition": "An except with no type. It catches everything, Ctrl+C and typos included, and hides real bugs. Name the error you expect instead.",
+   "example": "try: run() / except: pass turns a NameError in run into silence. except ValueError: would let it show.",
+   "alts": [
+    "An except written without any exception type, which catches absolutely everything."
+   ]
+  },
+  {
+   "slug": "exception-hierarchy",
+   "level": "avance",
+   "term": "Exception family tree",
+   "definition": "Exceptions are classes that inherit from each other. Catching a parent also catches its children: LookupError covers IndexError and KeyError, OSError covers FileNotFoundError and PermissionError.",
+   "example": "except LookupError: handles both data[\"x\"] on a dict and items[9] on a short list.",
+   "alts": [
+    "The inheritance between exception classes, which lets one except catch a whole group of errors."
+   ]
+  },
+  {
+   "slug": "raise-from",
+   "level": "avance",
+   "term": "raise … from",
+   "definition": "Raises a new, clearer exception while keeping the original as its cause. The traceback then shows both, linked by \"The above exception was the direct cause\".",
+   "example": "except KeyError as e: raise ConfigError(\"missing API_KEY\") from e",
+   "alts": [
+    "Raising a new exception that keeps the original one attached as its cause."
+   ]
+  },
+  {
+   "slug": "eafp",
+   "level": "avance",
+   "term": "EAFP",
+   "definition": "\"Easier to ask forgiveness than permission\": the usual Python style is to try the action and catch the error, rather than check every condition first (LBYL, look before you leap).",
+   "example": "try: email = lead[\"email\"] / except KeyError: email = None, instead of if \"email\" in lead: before each access.",
+   "alts": [
+    "The Python habit of trying an action and catching the error instead of checking everything beforehand."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    n = int(\"abc\")\n    print(\"converted\")\nexcept ValueError:\n    print(\"not a number\")"
+   },
+   "choices": [
+    "not a number",
+    "converted",
+    "converted, then not a number",
+    "ValueError, and the script stops"
+   ],
+   "explain": "int(\"abc\") raises ValueError, so the rest of the try is skipped and the matching except runs.",
+   "whyWrong": [
+    "The line after the failing one never runs.",
+    "Once the try fails, its remaining lines are skipped.",
+    "The except catches the ValueError, so the script keeps going."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    n = int(\"42\")\n    print(\"converted\")\nexcept ValueError:\n    print(\"not a number\")"
+     },
+     "choices": [
+      "converted",
+      "not a number",
+      "converted, then not a number",
+      "Nothing"
+     ],
+     "explain": "\"42\" converts fine, so the try runs to the end and the except is skipped."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    price = float(\"12,5\")\nexcept ValueError as e:\n    print(\"Error:\", e)"
+   },
+   "choices": [
+    "Error: could not convert string to float: '12,5'",
+    "Error: ValueError: invalid float",
+    "12.5, the comma is read as a dot",
+    "Error: e, the name of the variable"
+   ],
+   "explain": "as e names the exception; printing it shows its message. float() expects a dot, not a comma, as decimal separator.",
+   "whyWrong": [
+    "Printing e shows the message, not the class name.",
+    "The comma makes the conversion fail.",
+    "e is a variable here, so its value is printed, not the letter e."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "lead = {\"name\": \"Ana\"}\ntry:\n    print(lead[\"email\"])\nexcept KeyError as e:\n    print(\"Missing:\", e)"
+     },
+     "choices": [
+      "Missing: 'email'",
+      "Missing: KeyError",
+      "Missing: e",
+      "Ana"
+     ],
+     "output": "Missing: 'email'",
+     "explain": "For a KeyError, the message is the missing key itself, shown with its quotes: 'email'."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "items = [10, 20]\ntry:\n    print(items[5])\nexcept KeyError:\n    print(\"key\")\nexcept IndexError:\n    print(\"index\")"
+   },
+   "choices": [
+    "index",
+    "key",
+    "key, then index",
+    "20"
+   ],
+   "explain": "Python tries each except from top to bottom and runs the first one whose type matches: a list position raises IndexError.",
+   "whyWrong": [
+    "KeyError is for dictionaries; a list raises IndexError.",
+    "Only one except block runs, the first that matches.",
+    "Position 5 does not exist in a two-item list."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    total = \"3\" + 4\nexcept (ValueError, TypeError):\n    print(\"bad input\")"
+     },
+     "choices": [
+      "bad input",
+      "7",
+      "34",
+      "TypeError, and the script stops"
+     ],
+     "explain": "\"3\" + 4 raises TypeError. The tuple (ValueError, TypeError) catches either type, so bad input is printed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    n = int(\"7\")\nexcept ValueError:\n    print(\"error\")\nelse:\n    print(\"ok\", n)\nfinally:\n    print(\"done\")"
+   },
+   "choices": [
+    "ok 7, then done",
+    "done only",
+    "error, then done",
+    "ok 7 only"
+   ],
+   "output": "ok 7\ndone",
+   "explain": "No error: the except is skipped, else runs (ok 7), and finally always runs (done).",
+   "whyWrong": [
+    "else runs too, because the try succeeded.",
+    "The conversion of \"7\" works, so except is skipped.",
+    "finally runs in every case."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    n = int(\"seven\")\nexcept ValueError:\n    print(\"error\")\nelse:\n    print(\"ok\", n)\nfinally:\n    print(\"done\")"
+     },
+     "choices": [
+      "error, then done",
+      "ok, then done",
+      "done only",
+      "error only"
+     ],
+     "output": "error\ndone",
+     "explain": "\"seven\" raises ValueError: except runs (error), else is skipped because there was an error, and finally runs anyway (done)."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "def load():\n    try:\n        return \"data\"\n    finally:\n        print(\"closing\")\n\nprint(load())"
+   },
+   "choices": [
+    "closing, then data",
+    "data, then closing",
+    "data only",
+    "closing only"
+   ],
+   "output": "closing\ndata",
+   "explain": "finally runs before the function actually returns, so closing is printed first, then print shows the returned data.",
+   "whyWrong": [
+    "The return waits for finally, and the outer print only runs once load() has returned.",
+    "finally runs even after a return.",
+    "The returned value is still printed after finally."
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which line raises a clear error when the price is negative?",
+   "choices": [
+    "raise ValueError(f\"negative price: {price}\")",
+    "print(\"error: negative price\")",
+    "return ValueError(\"negative price\")",
+    "except ValueError: print(\"negative\")"
+   ],
+   "explain": "raise stops the function with an exception the caller can catch, and the message says what and which value. print and return let the code go on with bad data.",
+   "whyWrong": [
+    "print only displays text; the code continues with the bad price.",
+    "return hands back the exception object like any value; nothing is raised.",
+    "except catches errors; it does not create one."
+   ],
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "def set_price(p):\n    if p < 0:\n        raise ValueError(\"negative price\")\n    return p\n\ntry:\n    set_price(-3)\nexcept ValueError as e:\n    print(\"Refused:\", e)"
+     },
+     "choices": [
+      "Refused: negative price",
+      "-3",
+      "Refused: ValueError",
+      "Nothing"
+     ],
+     "explain": "-3 < 0, so set_price raises ValueError(\"negative price\"). The caller catches it, and e prints as its message."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which except catches BOTH errors, data[\"x\"] on a dict and items[9] on a short list?",
+   "choices": [
+    "except LookupError:",
+    "except KeyError:",
+    "except IndexError:",
+    "except ValueError:"
+   ],
+   "explain": "KeyError and IndexError both inherit from LookupError. Catching the parent catches all its children.",
+   "whyWrong": [
+    "KeyError covers only the dict case.",
+    "IndexError covers only the list case.",
+    "ValueError is in another branch of the family tree."
+   ],
+   "variants": [
+    {
+     "prompt": "Which except catches both FileNotFoundError and PermissionError?",
+     "choices": [
+      "except OSError:",
+      "except ValueError:",
+      "except LookupError:",
+      "except TypeError:"
+     ],
+     "explain": "File and system errors such as FileNotFoundError and PermissionError inherit from OSError."
+    }
+   ]
+  },
+  {
+   "kind": "bugline",
+   "prompt": "This code hides a bug: the typo in the function name never shows. Which line is responsible?",
+   "lang": "python",
+   "lines": [
+    "def send(lead):",
+    "    pirnt(\"sending\", lead)",
+    "",
+    "try:",
+    "    send(\"ana@shop.fr\")",
+    "except:",
+    "    pass"
+   ],
+   "answer": 5,
+   "explain": "A bare except catches everything, including the NameError caused by pirnt, and pass throws it away. Catch only the error you expect, such as except ConnectionError:."
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        print(\"logging the error\")\n        raise\n\ntry:\n    parse(\"x\")\nexcept ValueError:\n    print(\"caught again\")"
+   },
+   "choices": [
+    "logging the error, then caught again",
+    "logging the error, then nothing",
+    "caught again, without the log",
+    "Nothing"
+   ],
+   "output": "logging the error\ncaught again",
+   "explain": "The inner except logs, then the bare raise throws the same ValueError again, and the outer except catches it.",
+   "whyWrong": [
+    "raise passes the error on, so the caller's except runs too.",
+    "The inner except runs first and prints its line.",
+    "Both except blocks print something."
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Why write raise ConfigError(\"missing API_KEY\") from e inside except KeyError as e?",
+   "choices": [
+    "To give a clear error while keeping the KeyError as its cause",
+    "To hide the original KeyError completely",
+    "To retry the line that failed",
+    "To turn the error into a warning"
+   ],
+   "explain": "from e links the two: the traceback shows the KeyError, then \"The above exception was the direct cause of the following exception\", then ConfigError.",
+   "whyWrong": [
+    "Hiding it would be raise ConfigError(...) from None.",
+    "Nothing is retried; a new exception is raised.",
+    "An exception still stops the code unless something catches it."
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which version follows the EAFP style (try first, handle the error)?",
+   "choices": [
+    "try: email = lead[\"email\"] / except KeyError: email = None",
+    "if \"email\" in lead: email = lead[\"email\"]",
+    "email = lead[\"email\"] if lead else None",
+    "assert \"email\" in lead"
+   ],
+   "explain": "EAFP tries the access and catches the precise error. Checking first with if is LBYL. Both work; EAFP is the usual Python style.",
+   "whyWrong": [
+    "Checking before acting is the opposite style, LBYL.",
+    "This tests whether lead is empty, not whether the key exists.",
+    "assert stops the program; it does not handle the missing key."
+   ],
+   "variants": [
+    {
+     "prompt": "Which version follows the LBYL style (look before you leap)?",
+     "choices": [
+      "if \"email\" in lead: email = lead[\"email\"]",
+      "try: email = lead[\"email\"] / except KeyError: email = None",
+      "email = lead[\"email\"]",
+      "except KeyError: email = None"
+     ],
+     "explain": "LBYL checks the condition first, here with in, before the access. EAFP would try the access and catch KeyError."
+    }
+   ]
+  }
+ ]
+}
