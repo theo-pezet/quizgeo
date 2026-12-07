@@ -187,7 +187,8 @@
       "<h2>",
       "<h2/>",
       "<end h2>"
-     ]
+     ],
+     "explain": "A closing tag repeats the name of the opening tag with a slash after the <: <h2> then </h2>."
     },
     {
      "prompt": "What marks a closing tag?",

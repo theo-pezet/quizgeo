@@ -119,7 +119,8 @@
       "import fs from \"node:fs\";",
       "export default fs;",
       "import { readFile } from \"fs\";"
-     ]
+     ],
+     "explain": "require and module.exports are CommonJS, still found in older Node code. import and export are ES modules."
     },
     {
      "prompt": "What in package.json makes .js files load as ES modules?",
@@ -128,7 +129,8 @@
       "\"module\": true",
       "\"esm\": \"yes\"",
       "\"import\": \"on\""
-     ]
+     ],
+     "explain": "\"type\": \"module\" in package.json makes Node load .js files as ES modules. Without it, .js files are CommonJS."
     }
    ]
   },
@@ -360,7 +362,8 @@
       "A small database that is built into Express",
       "A CSS framework used for Express pages",
       "A special kind of HTTP status code for routes"
-     ]
+     ],
+     "explain": "A middleware is a function that runs on each request before your routes, for example to parse the body or check a login."
     },
     {
      "prompt": "Without express.json(), what is req.body in a POST handler?",

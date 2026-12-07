@@ -223,7 +223,8 @@
       "<img href=\"photo.jpg\" alt=\"Team photo\">",
       "<img alt=\"photo.jpg\">",
       "<photo src=\"photo.jpg\">"
-     ]
+     ],
+     "explain": "An image uses src for the file and alt for its description. <img> has no closing tag."
     }
    ]
   },

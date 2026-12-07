@@ -295,7 +295,8 @@
       "Black",
       "Red",
       "Blue"
-     ]
+     ],
+     "explain": "In a hex code, ff is the maximum of that light. Full red, full green and full blue together give white."
     },
     {
      "prompt": "What colour is #0000ff?",

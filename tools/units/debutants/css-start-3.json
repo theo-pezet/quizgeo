@@ -103,7 +103,8 @@
       "#btn",
       "btn",
       "[btn]"
-     ]
+     ],
+     "explain": "A dot means class: .btn targets every element whose class attribute contains btn. A hash would mean an id."
     },
     {
      "prompt": "An element has class=\"card featured\". Which selector does NOT match it?",
@@ -112,7 +113,8 @@
       ".card",
       ".featured",
       ".card.featured"
-     ]
+     ],
+     "explain": "The element has no id, so #card matches nothing. .card, .featured and .card.featured all match its two classes."
     }
    ]
   },
@@ -203,7 +205,8 @@
      "code": {
       "lang": "html",
       "src": "<style>\n  .new { font-weight: bold; }\n</style>\n<p>Sale</p>\n<p class=\"new\">New</p>"
-     }
+     },
+     "explain": ".new only targets the elements whose class is new. The first paragraph has no class, so it keeps its normal weight."
     },
     {
      "prompt": "Which elements turn red?",
@@ -216,7 +219,8 @@
      "code": {
       "lang": "html",
       "src": "<style>\n  .alert { color: red; }\n</style>\n<p class=\"alert\">Stock low</p>\n<span class=\"alert\">!</span>"
-     }
+     },
+     "explain": "A class selector ignores the tag: any element with class=\"alert\", paragraph or span, turns red."
     }
    ]
   },

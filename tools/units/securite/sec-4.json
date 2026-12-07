@@ -256,7 +256,8 @@
       "Glue the input into one command string",
       "Run the command as root",
       "Put the input in quotes by hand"
-     ]
+     ],
+     "explain": "With a list of arguments and no shell, the input is passed as one argument and cannot add a second command."
     }
    ]
   },

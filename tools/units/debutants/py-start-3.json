@@ -266,7 +266,8 @@
       "lang": "python",
       "src": "age = 15\nhas_parent = True\nprint(age < 18 and has_parent)"
      },
-     "output": "True"
+     "output": "True",
+     "explain": "and is True only when both tests are True. Here age < 18 is True and has_parent is True, so the result is True."
     }
    ]
   },

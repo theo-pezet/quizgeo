@@ -129,7 +129,8 @@
       "The database password",
       "The CMS write token",
       "The Stripe secret key"
-     ]
+     ],
+     "explain": "The public site URL is no secret. Passwords and secret keys must never reach the browser bundle."
     },
     {
      "prompt": "Where do production secrets belong?",
@@ -138,7 +139,8 @@
       "In a committed config file in the repo",
       "In the frontend bundle, minified",
       "In a public README for the team"
-     ]
+     ],
+     "explain": "Secrets go in the environment variables of the host, never in the repo or the frontend bundle."
     }
    ]
   },

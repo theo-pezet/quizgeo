@@ -235,7 +235,8 @@
       "It is the most popular offer by far",
       "The law requires a print only option",
       "It lowers the average price paid"
-     ]
+     ],
+     "explain": "The decoy effect: print only costs as much as print plus web, so almost nobody takes it, but it makes the web access look free."
     },
     {
      "prompt": "Plans: Basic 10 euros, Pro 30 euros with few features, Pro Plus 32 euros with many more. What role does Pro play?",
@@ -244,7 +245,8 @@
       "The plan the company wants most people to take",
       "A plan required by consumer law",
       "A plan for people who never pay"
-     ]
+     ],
+     "explain": "The decoy effect: Pro costs almost as much as Pro Plus with far fewer features, so it makes Pro Plus look like a bargain."
     }
    ]
   },
