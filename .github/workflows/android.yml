@@ -38,6 +38,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      # Cache des dépendances et du build Gradle entre deux versions (audit 1.7.23).
+      - uses: gradle/actions/setup-gradle@v4
       - uses: android-actions/setup-android@v3
         with:
           # Le paquet « tools » n'existe plus dans les cmdline-tools récents
@@ -63,10 +65,11 @@ jobs:
         run: |
           echo "::warning::Secret ANDROID_KEYSTORE_BASE64 absent : APK signé en debug (Chrome le bloquera). Voir docs/play-store/signature.md"
           echo "SIGNING=debug" >> "$GITHUB_ENV"
-      - name: Compiler l'App Bundle (toutes architectures, pour la Play Console)
-        run: cd android && chmod +x gradlew && ./gradlew bundleRelease --no-daemon
-      - name: Compiler l'APK de téléchargement direct (arm64 seulement, tous les téléphones depuis 2019)
-        run: cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+      # Un seul passage Gradle pour l'App Bundle et l'APK (1.8) : le code natif
+      # n'est compilé qu'une fois, pour les deux architectures arm. Avant, l'APK
+      # (arm64 seul) relançait toute la compilation native dans un second passage.
+      - name: Compiler l'App Bundle (Play Console) et l'APK (téléchargement direct)
+        run: cd android && chmod +x gradlew && ./gradlew bundleRelease assembleRelease --no-daemon
       - name: Nom de version
         id: version
         run: echo "tag=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
