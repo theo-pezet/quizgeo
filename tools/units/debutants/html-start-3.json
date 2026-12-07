@@ -93,7 +93,8 @@
       "Load the CSS file",
       "Show the title in the tab",
       "Start the JavaScript"
-     ]
+     ],
+     "explain": "<!DOCTYPE html> tells the browser to use the modern HTML rules (standards mode) instead of an old compatibility mode."
     },
     {
      "prompt": "Where does <!DOCTYPE html> go?",
@@ -102,7 +103,8 @@
       "Inside the body, at the end",
       "Inside the title",
       "In the CSS file"
-     ]
+     ],
+     "explain": "<!DOCTYPE html> goes on the very first line, before <html>, which then contains <head> and <body>."
     }
    ]
   },
@@ -336,7 +338,8 @@
      "code": {
       "lang": "html",
       "src": "<p>Open daily</p>\n<p>Free parking</p>"
-     }
+     },
+     "explain": "Each <p> is its own paragraph: the browser shows them as two blocks, with space between them."
     }
    ]
   },

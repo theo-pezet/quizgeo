@@ -309,7 +309,8 @@
      "code": {
       "lang": "python",
       "src": "url = \"https://api.example.com/contacts?limit=100\"\nwhile url:\n    page = requests.get(url, timeout=10).json()\n    url = page[\"next\"]"
-     }
+     },
+     "explain": "The loop runs while url holds a value. On the last page the API returns null for next, so url becomes None and the loop ends."
     }
    ]
   },

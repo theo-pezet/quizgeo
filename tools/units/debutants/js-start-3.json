@@ -452,7 +452,8 @@
       "lang": "js",
       "src": "let word = \"PROMO\";\nconsole.log(word.toLowerCase());"
      },
-     "output": "promo"
+     "output": "promo",
+     "explain": "toLowerCase() gives a copy written in small letters. toUpperCase() does the opposite."
     },
     {
      "prompt": "What does this print?",

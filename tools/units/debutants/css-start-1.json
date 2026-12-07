@@ -402,7 +402,8 @@
       "Browsers cannot read CSS inside HTML",
       "It makes the HTML files bigger",
       "It hides the CSS from visitors"
-     ]
+     ],
+     "explain": "One stylesheet linked from every page gives the whole site the same look, and a single edit changes every page."
     },
     {
      "prompt": "What extension does a stylesheet file usually have?",

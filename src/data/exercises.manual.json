@@ -3062,7 +3062,8 @@
      "code": {
       "lang": "python",
       "src": "try:\n    n = int(\"abc\")\nexcept ValueError:\n    print(\"not a number\")"
-     }
+     },
+     "explain": "int(\"abc\") raises ValueError, which the except catches: the message is printed and the program continues."
     },
     {
      "prompt": "What does this code print?",
@@ -3076,7 +3077,8 @@
      "code": {
       "lang": "python",
       "src": "try:\n    x = 10 / 2\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(\"done\")"
-     }
+     },
+     "explain": "No error occurs in the try block, so except is skipped and the else block runs: it prints done."
     }
    ]
   },
@@ -3266,7 +3268,8 @@
       "A comment at the top of the file",
       "A settings file pushed to GitHub"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A password written in code ends up in git history and in every copy of the script. Read it from an environment variable or a secrets manager."
     },
     {
      "prompt": "Which file must stay out of git when it holds secrets?",
@@ -3276,7 +3279,8 @@
       "README.md",
       "main.py"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "List .env in .gitignore: a secret committed to git stays in its history forever, even after it is deleted."
     }
    ]
   },
@@ -3478,7 +3482,8 @@
      "code": {
       "lang": "python",
       "src": "import numpy as np\nimport pandas as pd\ns = pd.Series([10, np.nan, 30])\nprint(s.sum())"
-     }
+     },
+     "explain": "sum() skips NaN: 10 + 30 = 40.0."
     },
     {
      "prompt": "What does this code print?",
@@ -3492,7 +3497,8 @@
      "code": {
       "lang": "python",
       "src": "import numpy as np\nimport pandas as pd\ns = pd.Series([10, np.nan, 30])\nprint(s.count())"
-     }
+     },
+     "explain": "count() counts the values that are not NaN: 2 out of 3."
     }
    ]
   },
@@ -4022,7 +4028,8 @@
      "code": {
       "lang": "html",
       "src": "<a href=\"https://example.com\" target=\"_blank\">Visit the site</a>"
-     }
+     },
+     "explain": "href holds the destination address. target=\"_blank\" only asks to open it in a new tab."
     },
     {
      "prompt": "What does this tag do?",
@@ -4107,7 +4114,8 @@
      "code": {
       "lang": "html",
       "src": "<ol>\n  <li>SEO</li>\n  <li>GEO</li>\n</ol>"
-     }
+     },
+     "explain": "<ol> is an ordered list, shown with numbers; <ul> would show bullets. <li> is each item."
     },
     {
      "prompt": "What does this code produce?",
@@ -4121,7 +4129,8 @@
      "code": {
       "lang": "html",
       "src": "<table>\n  <tr><td>SEO</td><td>GEO</td></tr>\n</table>"
-     }
+     },
+     "explain": "<table> holds rows (<tr>), and each row holds cells (<td>): here one row of two cells."
     }
    ]
   },
@@ -4193,7 +4202,8 @@
       "<title>",
       "<meta>"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "<main> wraps the main content of the page, once per page, inside <body>. <head>, <title> and <meta> hold metadata."
     }
    ]
   },
@@ -4725,7 +4735,8 @@
      "code": {
       "lang": "js",
       "src": "const channels = [\"seo\", \"sea\", \"geo\"];\nconsole.log(channels.indexOf(\"sea\"));"
-     }
+     },
+     "explain": "indexOf returns the position of the first match, counting from 0: \"sea\" is at index 1. It returns -1 when the item is missing."
     }
    ]
   },
@@ -4924,7 +4935,8 @@
      "code": {
       "lang": "html",
       "src": "<h1>SEO guide</h1>\n<h3>Keywords</h3>\n<p>Text</p>"
-     }
+     },
+     "explain": "Headings should not skip levels: after an h1 comes an h2, then h3 inside it. Screen readers and audit tools rely on that order."
     },
     {
      "prompt": "Which heading structure is correct?",
@@ -5130,7 +5142,8 @@
      "code": {
       "lang": "css",
       "src": ".title { color: orange; }\nh1 { color: purple; }"
-     }
+     },
+     "explain": "Specificity: a class (.title) weighs more than a tag (h1), whatever the order of the rules."
     }
    ]
   },
@@ -5378,7 +5391,8 @@
      "code": {
       "lang": "js",
       "src": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");"
-     }
+     },
+     "explain": "setTimeout puts its callback in a queue, even with 0 ms: it runs only after the current code, so B comes after C."
     },
     {
      "prompt": "What does this code print when the API answers [1, 2]?",
@@ -5392,7 +5406,8 @@
      "code": {
       "lang": "js",
       "src": "async function load() {\n  const r = await fetch(\"/api/products\");\n  const products = await r.json();\n  console.log(products.length);\n}\nload();"
-     }
+     },
+     "explain": "await pauses the async function until the promise resolves, so products holds the array [1, 2] when it is logged."
     }
    ]
   },
@@ -5952,7 +5967,8 @@
       "lang": "python",
       "src": "name = \"Sam\"\ncount = 3\nprint(f\"Hi {name}, {count} new leads\")"
      },
-     "output": "Hi Sam, 3 new leads"
+     "output": "Hi Sam, 3 new leads",
+     "explain": "The f before the string enables interpolation: {name} and {count} are replaced by the values of the variables."
     }
    ]
   },

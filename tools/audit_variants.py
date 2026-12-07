@@ -40,13 +40,13 @@ STOP = set(
     first second last new old""".split()
 )
 
-TOKEN = re.compile(r"\"[^\"]{1,40}\"|'[^']{1,40}'|\d+(?:[.,]\d+)?|[A-Za-z_][A-Za-z0-9_.$#-]*\(?\)?|[<>=!%+*/&|]{1,3}")
+TOKEN = re.compile(r"\"[^\"]{1,40}\"|'[^']{1,40}'|</?[A-Za-z][A-Za-z0-9]*>|\.[A-Za-z_][A-Za-z0-9_]*\(?\)?|\d+(?:[.,]\d+)?|[A-Za-z_][A-Za-z0-9_.$#-]*\(?\)?|[<>=!%+*/&|]{1,3}")
 
 
-# Élément « fort » : chiffre, guillemet ou symbole de code. Une explication qui
+# Élément « fort » : chiffre, guillemet, symbole de code, balise, sélecteur ou nom en snake_case. Une explication qui
 # cite un tel élément absent de la variante est fausse à coup sûr ; un simple
 # mot absent peut n'être qu'une reformulation.
-STRONG = re.compile(r"[0-9\"'()<>=!%+*/&|]")
+STRONG = re.compile(r"[0-9\"'()<>=!%+*/&|]|^\.|[a-z0-9]_[a-z0-9]")
 
 
 def norm(t: str) -> str:

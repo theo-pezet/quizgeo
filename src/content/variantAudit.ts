@@ -7,8 +7,8 @@
  * montrait des centaines (« Lequel est un nombre ? » suivi d'une explication
  * sur le texte "blue").
  *
- * Règle : un élément « fort » (chiffre, texte entre guillemets, symbole ou
- * appel de code) cité dans l'explication d'origine ET présent dans l'énoncé,
+ * Règle : un élément « fort » (chiffre, texte entre guillemets, symbole,
+ * appel de code, balise, sélecteur ou nom de variable en snake_case) cité dans l'explication d'origine ET présent dans l'énoncé,
  * les choix ou le code de l'originale, mais absent de la variante, signale une
  * explication héritée qui ne lui correspond pas.
  */
@@ -35,8 +35,9 @@ export interface AuditExercise {
   variants?: AuditVariant[];
 }
 
-const TOKEN = /"[^"]{1,40}"|'[^']{1,40}'|\d+(?:[.,]\d+)?|[A-Za-z_][A-Za-z0-9_.$#-]*\(?\)?|[<>=!%+*/&|]{1,3}/g;
-const STRONG = /[0-9"'()<>=!%+*/&|]/;
+const TOKEN = /"[^"]{1,40}"|'[^']{1,40}'|<\/?[A-Za-z][A-Za-z0-9]*>|\.[A-Za-z_][A-Za-z0-9_]*\(?\)?|\d+(?:[.,]\d+)?|[A-Za-z_][A-Za-z0-9_.$#-]*\(?\)?|[<>=!%+*/&|]{1,3}/g;
+/** Fort : chiffre, guillemet, symbole, appel, balise (<p>), sélecteur ou propriété (.promo, .length), nom en snake_case (has_ticket). */
+const STRONG = /[0-9"'()<>=!%+*/&|]|^\.|[a-z0-9]_[a-z0-9]/;
 
 /** Les éléments d'un texte, en minuscules ; « "blue" » compte aussi comme « blue ». */
 export function tokens(text: string | undefined): Set<string> {
