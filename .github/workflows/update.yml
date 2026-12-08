@@ -1,0 +1,41 @@
+# Mise à jour à distance (EAS Update) : envoie le JavaScript et le contenu
+# de main aux téléphones qui ont l'APK de la même version, sans nouvel APK.
+# Un changement natif (dépendance, plugin, permission, app.config.ts) exige
+# au contraire une nouvelle version et un build « Android APK ».
+name: Mise à jour à distance
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: Ce que contient la mise à jour (une ligne)
+        required: true
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Vérifier le jeton Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::Secret EXPO_TOKEN absent (Settings > Secrets and variables > Actions)"; exit 1; fi
+      - run: npm ci
+      - name: Vérifier le projet Expo
+        run: |
+          grep -q "EAS_PROJECT_ID = '[0-9a-f-]\{36\}'" app.config.ts || { echo "::error::EAS_PROJECT_ID vide dans app.config.ts"; exit 1; }
+      - run: npm run typecheck
+      - run: npm test
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Publier sur le canal production (Android)
+        env:
+          MESSAGE: ${{ inputs.message }}
+        run: eas update --channel production --platform android --message "$MESSAGE" --non-interactive

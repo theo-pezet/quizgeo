@@ -9,10 +9,22 @@ import type { ExpoConfig } from 'expo/config';
  */
 const basePath = process.env.EXPO_PUBLIC_BASE_PATH ?? '';
 
+/**
+ * Mises à jour à distance (EAS Update). Identifiant du projet sur expo.dev :
+ * pas un secret, il est lu par l'app pour savoir où chercher ses mises à jour.
+ * Vide = mises à jour désactivées (l'app tourne sur le code de l'APK).
+ */
+const EAS_PROJECT_ID = '';
+const EXPO_OWNER = '';
+
 const config: ExpoConfig = {
   name: 'Skilltrail',
   slug: 'quizgeo',
   version: '1.7.26',
+  // Une mise à jour à distance n'atteint que les APK de la même version :
+  // tout changement natif (dépendance, plugin, permission) = nouvelle version
+  // et nouvel APK ; le JavaScript et le contenu seuls = mise à jour à distance.
+  runtimeVersion: { policy: 'appVersion' },
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'quizgeo',
@@ -72,6 +84,19 @@ const config: ExpoConfig = {
       },
     ],
   ],
+  ...(EAS_PROJECT_ID
+    ? {
+        owner: EXPO_OWNER,
+        extra: { eas: { projectId: EAS_PROJECT_ID } },
+        updates: {
+          url: `https://u.expo.dev/${EAS_PROJECT_ID}`,
+          // Vérifie au lancement ; la mise à jour téléchargée s'applique au lancement suivant.
+          checkAutomatically: 'ON_LOAD' as const,
+          fallbackToCacheTimeout: 0,
+          requestHeaders: { 'expo-channel-name': 'production' },
+        },
+      }
+    : { updates: { enabled: false } }),
   experiments: {
     baseUrl: basePath,
     typedRoutes: false,

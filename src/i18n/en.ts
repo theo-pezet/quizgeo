@@ -402,7 +402,7 @@ export const en = {
   'profile.settings.reset': 'Reset my progress',
   'profile.reset.title': 'Erase everything?',
   'profile.reset.body': 'XP, streak, crowns, badges, deck and placement tests start from zero. Your settings are kept. This cannot be undone.',
-  'profile.footer': 'Skilltrail · {units} units · {exercises} exercises · {cards} cards · no ads',
+  'profile.footer': 'Skilltrail {version} · {units} units · {exercises} exercises · {cards} cards · no ads',
 
   'blitz.title': 'Blitz · {subject}',
   'blitz.correct': '{count} correct answer(one:|other:s)',

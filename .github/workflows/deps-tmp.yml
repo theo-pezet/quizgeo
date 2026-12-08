@@ -1,0 +1,28 @@
+# TEMPORAIRE : ajoute expo-updates (version de l'Expo SDK) et pousse
+# package.json + package-lock.json. Retiré avant la fusion.
+name: Ajout de dépendances (temporaire)
+on:
+  push:
+    branches: [ota-updates]
+permissions:
+  contents: write
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Installer si absent
+        run: |
+          if grep -q '"expo-updates"' package.json; then echo "déjà là"; exit 0; fi
+          npx expo install expo-updates
+          ls node_modules/expo-updates
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "Dépendance : expo-updates (npx expo install)"
+          git push
