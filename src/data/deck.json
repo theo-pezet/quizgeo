@@ -14059,7 +14059,10 @@
    "term": "ZeroDivisionError",
    "definition": "You are trying to divide a number by zero.",
    "example": "Calculating the Cost Per Click (CPC) when you have 0 clicks.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "The error raised when a number is divided by zero."
+   ]
   }
  ]
 }

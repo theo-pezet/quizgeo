@@ -1,0 +1,542 @@
+{
+ "unit": {
+  "id": "py-err-1",
+  "subjectId": "python",
+  "topic": "errors",
+  "world": "python-w3",
+  "title": "Read an error",
+  "description": "Tracebacks, error type and message, the ^ marker, SyntaxError, IndentationError, NameError, run-time errors"
+ },
+ "cards": [
+  {
+   "slug": "exception",
+   "level": "debutant",
+   "term": "Exception",
+   "definition": "An error raised while the program runs. If nothing catches it, Python stops and prints a traceback. Each kind has its own name: KeyError, TypeError, and so on.",
+   "example": "ZeroDivisionError is the exception raised by 10 / 0.",
+   "alts": [
+    "An error object raised at run time that stops the program unless it is caught."
+   ]
+  },
+  {
+   "slug": "error-message",
+   "level": "debutant",
+   "term": "Error type and message",
+   "definition": "The last line of a traceback: the name of the exception, a colon, then a message that explains it. It is the first line to read.",
+   "example": "KeyError: 'email'   (type KeyError, message: the missing key)",
+   "alts": [
+    "The last line of a traceback, giving the exception name and what went wrong."
+   ]
+  },
+  {
+   "slug": "caret",
+   "level": "debutant",
+   "term": "Caret marker (^)",
+   "definition": "The small ^ signs Python prints under a line of code to point at the exact place of a SyntaxError, or at the part of a line that failed.",
+   "example": "print(\"hi\"\n      ^  (the bracket that is never closed)",
+   "alts": [
+    "The ^ signs under a line of code that point to where the problem is."
+   ]
+  },
+  {
+   "slug": "runtime-error",
+   "level": "debutant",
+   "term": "Run-time error",
+   "definition": "An error that happens while the program runs, after the code was read correctly: the lines before it have already run. The opposite of a SyntaxError.",
+   "example": "print(\"start\") runs, then the next line raises KeyError.",
+   "alts": [
+    "An error raised during execution, once the lines before it have already run."
+   ]
+  },
+  {
+   "slug": "indentationerror",
+   "level": "debutant",
+   "term": "IndentationError",
+   "definition": "A block is not shifted to the right as expected, for example the body of an if, a for or a def. It is a kind of SyntaxError, so nothing runs.",
+   "example": "def greet():\nprint(\"hi\")   (the print line should be indented)",
+   "alts": [
+    "An error raised when the body of a block is not indented as Python expects."
+   ]
+  },
+  {
+   "slug": "call-stack",
+   "level": "debutant",
+   "term": "Call stack",
+   "definition": "The chain of function calls active when the error happened, from the first call at the top of the traceback to the line that failed at the bottom.",
+   "example": "main() called load() which called parse(): three levels in the traceback.",
+   "alts": [
+    "The chain of function calls in progress, shown from top to bottom in a traceback."
+   ]
+  }
+ ],
+ "deckCards": [
+  "python-syntaxerror",
+  "python-nameerror"
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Which line made the program stop?",
+   "code": {
+    "lang": "text",
+    "src": "Traceback (most recent call last):\n  File \"report.py\", line 9, in <module>\n    print(average([]))\n  File \"report.py\", line 4, in average\n    return total / len(values)\nZeroDivisionError: division by zero"
+   },
+   "choices": [
+    "Line 4, inside average",
+    "Line 9, the print call",
+    "Line 1 of report.py",
+    "The traceback does not say"
+   ],
+   "explain": "The last File line is where Python stopped: line 4, inside average. Line 9 is only the call that led there.",
+   "variants": [
+    {
+     "prompt": "Which line made the program stop?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"crm.py\", line 12, in <module>\n    send(lead)\n  File \"crm.py\", line 7, in send\n    to = lead[\"email\"]\nKeyError: 'email'"
+     },
+     "choices": [
+      "Line 7, inside send",
+      "Line 12, the send call",
+      "Line 1 of crm.py",
+      "The traceback does not say"
+     ],
+     "explain": "Read from the bottom: the last File line, line 7 inside send, is where the error happened. Line 12 only called send."
+    },
+    {
+     "prompt": "What type of error stopped this program?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"crm.py\", line 12, in <module>\n    send(lead)\n  File \"crm.py\", line 7, in send\n    to = lead[\"email\"]\nKeyError: 'email'"
+     },
+     "choices": [
+      "KeyError",
+      "TypeError",
+      "IndexError",
+      "NameError"
+     ],
+     "explain": "The type is the first word of the last line: KeyError. The message after it, 'email', is the missing key."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A long traceback fills your terminal. Where do you start reading?",
+   "choices": [
+    "The last line: error type and message",
+    "The first line: Traceback",
+    "The middle File lines, at random",
+    "Nowhere: run the script again"
+   ],
+   "explain": "The last line names the error and explains it. The File lines just above show where it happened.",
+   "variants": [
+    {
+     "prompt": "What does the last line of a traceback contain?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"top.py\", line 3, in <module>\n    print(scores[5])\nIndexError: list index out of range"
+     },
+     "choices": [
+      "The error type and its message",
+      "The name of the file that was run",
+      "The line that called the function",
+      "The Python version in use"
+     ],
+     "explain": "Here the last line says IndexError: list index out of range, the type then the message."
+    },
+    {
+     "prompt": "In a traceback, what does the line just above the error message show?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"top.py\", line 3, in <module>\n    print(scores[5])\nIndexError: list index out of range"
+     },
+     "choices": [
+      "The code of the line that failed",
+      "The fix proposed by Python",
+      "The value of every variable",
+      "The previous error"
+     ],
+     "explain": "Python prints the faulty line itself, here print(scores[5]), right above the error message."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "price = 120\nif price > 100\n    print(\"expensive\")"
+   },
+   "choices": [
+    "SyntaxError",
+    "NameError",
+    "TypeError",
+    "ValueError"
+   ],
+   "explain": "The colon is missing at the end of the if line. Python cannot read the code, so it raises SyntaxError.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "def total(a, b)\n    return a + b"
+     },
+     "choices": [
+      "SyntaxError",
+      "NameError",
+      "TypeError",
+      "ValueError"
+     ],
+     "explain": "A def line must end with a colon. Without it the code is not valid Python: SyntaxError."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "print(\"Welcome back\""
+     },
+     "choices": [
+      "SyntaxError",
+      "NameError",
+      "TypeError",
+      "IndexError"
+     ],
+     "explain": "The bracket opened after print is never closed. Python reports SyntaxError."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What appears in the terminal when you run this file?",
+   "code": {
+    "lang": "python",
+    "src": "print(\"start\")\nprint(\"end\""
+   },
+   "choices": [
+    "Only a SyntaxError, nothing is printed",
+    "start, then a SyntaxError",
+    "start and end, then a warning",
+    "end, then a SyntaxError"
+   ],
+   "explain": "Python reads the whole file before running it. A SyntaxError anywhere stops everything, even the lines before it.",
+   "variants": [
+    {
+     "prompt": "What appears in the terminal when you run this file?",
+     "code": {
+      "lang": "python",
+      "src": "print(\"one\")\nprint(\"two\")\nfor i in range(3)\n    print(i)"
+     },
+     "choices": [
+      "Only a SyntaxError, nothing is printed",
+      "one and two, then a SyntaxError",
+      "one, two, 0, 1, 2",
+      "one, then a SyntaxError"
+     ],
+     "explain": "The for line lacks its colon. Python checks the syntax of the whole file first, so neither one nor two is printed."
+    },
+    {
+     "prompt": "What appears in the terminal when you run this file?",
+     "code": {
+      "lang": "python",
+      "src": "print(\"Loading\")\ntotal = 10 +\nprint(total)"
+     },
+     "choices": [
+      "Only a SyntaxError, nothing is printed",
+      "Loading, then a SyntaxError",
+      "Loading, then 10",
+      "Loading, then an empty line"
+     ],
+     "explain": "10 + has nothing after the plus: invalid syntax on line 2. The whole file is checked first, so Loading is never printed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "def greet():\nprint(\"hi\")"
+   },
+   "choices": [
+    "IndentationError",
+    "NameError",
+    "TypeError",
+    "AttributeError"
+   ],
+   "explain": "The body of a def must be shifted to the right. Here print is at the start of the line: IndentationError.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "for n in [1, 2]:\nprint(n)"
+     },
+     "choices": [
+      "IndentationError",
+      "NameError",
+      "ValueError",
+      "IndexError"
+     ],
+     "explain": "The line under for must be indented to belong to the loop. It is not, so Python raises IndentationError."
+    },
+    {
+     "prompt": "How do you fix this code?",
+     "code": {
+      "lang": "python",
+      "src": "if True:\nprint(\"ok\")"
+     },
+     "choices": [
+      "Add 4 spaces before print",
+      "Remove the colon after True",
+      "Put print on the if line",
+      "Write If with a capital I"
+     ],
+     "explain": "The body of the if must be indented, usually by 4 spaces. The colon is correct and must stay."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "total = 30\nprint(totl)"
+   },
+   "choices": [
+    "NameError",
+    "SyntaxError",
+    "TypeError",
+    "KeyError"
+   ],
+   "explain": "totl is a typo: no variable has that name. The code is valid Python, so it starts, then stops with NameError.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "print(price)\nprice = 20"
+     },
+     "choices": [
+      "NameError",
+      "SyntaxError",
+      "TypeError",
+      "ValueError"
+     ],
+     "explain": "Python runs from top to bottom: when print runs, price is not assigned yet, so NameError."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "print(math.sqrt(16))"
+     },
+     "choices": [
+      "NameError",
+      "ImportError",
+      "SyntaxError",
+      "AttributeError"
+     ],
+     "explain": "math is never imported, so the name math does not exist: NameError. Add import math at the top."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This code raises NameError. How do you fix it?",
+   "code": {
+    "lang": "python",
+    "src": "prices = [10, 20]\nprint(sum(price))"
+   },
+   "choices": [
+    "Write prices instead of price",
+    "Write Sum instead of sum",
+    "Put quotes around price",
+    "Import the sum function first"
+   ],
+   "explain": "The list is called prices, with an s. price does not exist. sum is built in and needs no import.",
+   "variants": [
+    {
+     "prompt": "This code raises NameError. How do you fix it?",
+     "code": {
+      "lang": "python",
+      "src": "def welcome(name):\n    return \"Hi \" + name\n\nprint(Welcome(\"Ana\"))"
+     },
+     "choices": [
+      "Call welcome with a small w",
+      "Put quotes around Welcome",
+      "Remove the return line",
+      "Add a second parameter"
+     ],
+     "explain": "Names are case sensitive: the function is welcome, so Welcome does not exist."
+    },
+    {
+     "prompt": "This code raises NameError. How do you fix it?",
+     "code": {
+      "lang": "python",
+      "src": "today = datetime.date.today()\nprint(today)"
+     },
+     "choices": [
+      "Add import datetime at the top",
+      "Write Datetime with a capital D",
+      "Put quotes around today",
+      "Remove the parentheses after today"
+     ],
+     "explain": "datetime is a module of the standard library: it exists only after import datetime."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How many levels does the call stack of this error have?",
+   "code": {
+    "lang": "text",
+    "src": "Traceback (most recent call last):\n  File \"app.py\", line 14, in <module>\n    main()\n  File \"app.py\", line 11, in main\n    load(\"leads.csv\")\n  File \"app.py\", line 6, in load\n    rows = parse(text)\nNameError: name 'parse' is not defined"
+   },
+   "choices": [
+    "3: the module, main, then load",
+    "1: only load",
+    "2: main and load",
+    "4: one per line shown"
+   ],
+   "explain": "Each File line is one level of the call stack: the module called main, main called load, and load failed on line 6.",
+   "variants": [
+    {
+     "prompt": "In which function did this error happen?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"app.py\", line 14, in <module>\n    main()\n  File \"app.py\", line 11, in main\n    load(\"leads.csv\")\n  File \"app.py\", line 6, in load\n    rows = parse(text)\nNameError: name 'parse' is not defined"
+     },
+     "choices": [
+      "load",
+      "main",
+      "parse",
+      "The module itself"
+     ],
+     "explain": "The last File line names the function: line 6, in load. parse is the missing name, not the place."
+    },
+    {
+     "prompt": "Which function called load?",
+     "code": {
+      "lang": "text",
+      "src": "Traceback (most recent call last):\n  File \"app.py\", line 14, in <module>\n    main()\n  File \"app.py\", line 11, in main\n    load(\"leads.csv\")\n  File \"app.py\", line 6, in load\n    rows = parse(text)\nNameError: name 'parse' is not defined"
+     },
+     "choices": [
+      "main",
+      "parse",
+      "print",
+      "Nothing called it"
+     ],
+     "explain": "Read the stack from the top down: the module called main, and main called load on line 11."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Python points at the problem with a ^ under the line. What is wrong?",
+   "code": {
+    "lang": "text",
+    "src": "  File \"shop.py\", line 2\n    total = price * * 2\n                    ^\nSyntaxError: invalid syntax"
+   },
+   "choices": [
+    "Two * signs follow each other",
+    "price is not defined",
+    "The line is not indented",
+    "The number 2 is too small"
+   ],
+   "explain": "The ^ points at the second *. Two operators in a row are not valid Python, so the file is rejected before it runs.",
+   "variants": [
+    {
+     "prompt": "What does the ^ in this message point at?",
+     "code": {
+      "lang": "text",
+      "src": "  File \"app.py\", line 1\n    print(\"Hello\"\n         ^\nSyntaxError: '(' was never closed"
+     },
+     "choices": [
+      "The bracket that is never closed",
+      "The word print, which is misspelled",
+      "The text Hello, which needs quotes",
+      "The end of the file"
+     ],
+     "explain": "The ^ sits under the opening bracket, and the message confirms it: '(' was never closed."
+    },
+    {
+     "prompt": "What does the ^ in this message point at?",
+     "code": {
+      "lang": "text",
+      "src": "  File \"app.py\", line 3\n    if total = 100:\n       ^^^^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+     },
+     "choices": [
+      "A single = used to compare",
+      "A missing colon after 100",
+      "The variable total, unknown",
+      "The if line, wrongly indented"
+     ],
+     "explain": "= assigns a value, == compares two values. Python marks the whole test and even suggests ==."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "A NameError on line 20 means that lines 1 to 19 have already run.",
+   "isTrue": true,
+   "explain": "NameError is a run-time error: the code was read correctly and ran line by line until line 20.",
+   "variants": [
+    {
+     "prompt": "A SyntaxError on line 20 means that lines 1 to 19 have already run.",
+     "isTrue": false,
+     "explain": "A SyntaxError is found while reading the file, before anything runs. No line runs at all."
+    },
+    {
+     "prompt": "When a KeyError stops a script, what it printed before the error stays on screen.",
+     "isTrue": true,
+     "explain": "KeyError happens at run time, so every print before the failing line has already run and stays visible."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "if True:\n    print(\"a\")\n      print(\"b\")"
+   },
+   "choices": [
+    "IndentationError",
+    "SyntaxError, missing colon",
+    "NameError",
+    "No error: it prints a then b"
+   ],
+   "explain": "The two lines of the same block must start at the same column. print(\"b\") is shifted further: unexpected indent.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "    total = 10\nprint(total)"
+     },
+     "choices": [
+      "IndentationError",
+      "NameError",
+      "TypeError",
+      "No error: it prints 10"
+     ],
+     "explain": "The first line starts with spaces although it opens no block. Python reports an unexpected indent."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "for n in [1, 2]:\n    print(n)\nprint(\"done\")"
+     },
+     "choices": [
+      "1, 2 then done",
+      "1 then done",
+      "done only",
+      "An IndentationError"
+     ],
+     "explain": "The indentation is correct here: print(n) belongs to the loop, and print(\"done\") runs once after it."
+    }
+   ]
+  }
+ ]
+}

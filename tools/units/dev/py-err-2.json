@@ -1,0 +1,519 @@
+{
+ "unit": {
+  "id": "py-err-2",
+  "subjectId": "python",
+  "topic": "errors",
+  "world": "python-w3",
+  "title": "Everyday errors",
+  "description": "TypeError, ValueError, IndexError, KeyError, AttributeError, ZeroDivisionError, UnboundLocalError, RecursionError"
+ },
+ "cards": [
+  {
+   "slug": "attributeerror",
+   "level": "debutant",
+   "term": "AttributeError",
+   "definition": "The code asks an object for a method or attribute it does not have: append on a string, upper on None.",
+   "example": "name = None, then name.upper()",
+   "alts": [
+    "An error raised when an object has no method or attribute with that name."
+   ]
+  },
+  {
+   "slug": "unboundlocalerror",
+   "level": "debutant",
+   "term": "UnboundLocalError",
+   "definition": "Inside a function, a variable is read before it gets a value, because an assignment later in the function makes it local.",
+   "example": "count = 0, then def add(): count += 1",
+   "alts": [
+    "An error raised when a function reads a local variable before assigning it."
+   ]
+  },
+  {
+   "slug": "recursionerror",
+   "level": "debutant",
+   "term": "RecursionError",
+   "definition": "A function calls itself too many times, usually because it never reaches a stopping case. Python stops it after about 1,000 levels.",
+   "example": "def countdown(n): return countdown(n - 1)   (no stop at 0)",
+   "alts": [
+    "An error raised when a function calls itself too deeply, often with no stopping case."
+   ]
+  }
+ ],
+ "deckCards": [
+  "python-typeerror",
+  "python-valueerror",
+  "python-indexerror",
+  "python-keyerror",
+  "python-zerodivisionerror"
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "items = 3\nprint(\"Items: \" + items)"
+   },
+   "choices": [
+    "TypeError",
+    "ValueError",
+    "NameError",
+    "SyntaxError"
+   ],
+   "explain": "+ cannot join text and a number. Both values exist, but their types do not fit: TypeError.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "print(len(2026))"
+     },
+     "choices": [
+      "TypeError",
+      "ValueError",
+      "IndexError",
+      "NameError"
+     ],
+     "explain": "len() works on lists, strings or dictionaries, not on a number. The type is wrong: TypeError."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "def greet(name):\n    return \"Hi \" + name\n\nprint(greet(\"Ana\", \"Leo\"))"
+     },
+     "choices": [
+      "TypeError",
+      "ValueError",
+      "NameError",
+      "SyntaxError"
+     ],
+     "explain": "greet takes one argument and receives two. A wrong number of arguments is a TypeError."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "print(int(\"12.5\"))"
+   },
+   "choices": [
+    "ValueError",
+    "TypeError",
+    "SyntaxError",
+    "NameError"
+   ],
+   "explain": "int() does accept a string, so the type is fine. But \"12.5\" is not a whole number: ValueError.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "a, b = [1, 2, 3]"
+     },
+     "choices": [
+      "ValueError",
+      "TypeError",
+      "IndexError",
+      "SyntaxError"
+     ],
+     "explain": "Three values cannot fit into two variables. The list is fine, its size is not: ValueError."
+    },
+    {
+     "prompt": "This code raises ValueError, not TypeError. Why?",
+     "code": {
+      "lang": "python",
+      "src": "print(int(\"abc\"))"
+     },
+     "choices": [
+      "A string is accepted, but this one is no number",
+      "int() does not accept strings at all",
+      "abc is not a defined variable",
+      "The quotes are not valid Python"
+     ],
+     "explain": "TypeError means the wrong kind of value. Here the kind is right, a string, but its content cannot become a number."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This code raises TypeError. Which line fixes it?",
+   "code": {
+    "lang": "python",
+    "src": "age = \"30\"\nprint(age + 1)"
+   },
+   "choices": [
+    "print(int(age) + 1)",
+    "print(age + \"1\")",
+    "print(str(age) + 1)",
+    "print(age + int)"
+   ],
+   "explain": "age holds the text \"30\". int(age) turns it into the number 30, so the result is 31. age + \"1\" would print 301.",
+   "variants": [
+    {
+     "prompt": "This code raises TypeError. Which line fixes it?",
+     "code": {
+      "lang": "python",
+      "src": "count = 5\nprint(\"Leads: \" + count)"
+     },
+     "choices": [
+      "print(\"Leads: \" + str(count))",
+      "print(\"Leads: \" + int(count))",
+      "print(\"Leads: \" - count)",
+      "print(Leads + count)"
+     ],
+     "explain": "str(count) turns 5 into the text \"5\", which can be joined: Leads: 5. An f-string also works."
+    },
+    {
+     "prompt": "This code prints 19.9019.90 instead of 39.8. Which line fixes it?",
+     "code": {
+      "lang": "python",
+      "src": "price = \"19.90\"\nprint(price * 2)"
+     },
+     "choices": [
+      "print(float(price) * 2)",
+      "print(int(price) * 2)",
+      "print(price * \"2\")",
+      "print(str(price) * 2)"
+     ],
+     "explain": "Trick: price * 2 does not fail, it repeats the text: 19.9019.90. float(price) turns it into a number, so 39.8."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "items = [\"a\", \"b\", \"c\"]\nprint(items[3])"
+   },
+   "choices": [
+    "IndexError",
+    "KeyError",
+    "ValueError",
+    "TypeError"
+   ],
+   "explain": "Three items have the indexes 0, 1 and 2. Index 3 does not exist: IndexError: list index out of range.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "leads = []\nprint(leads[0])"
+     },
+     "choices": [
+      "IndexError",
+      "KeyError",
+      "ValueError",
+      "NameError"
+     ],
+     "explain": "An empty list has no first item, so even index 0 is out of range: IndexError."
+    },
+    {
+     "prompt": "Which index gives the last item without any risk of IndexError?",
+     "code": {
+      "lang": "python",
+      "src": "items = [\"a\", \"b\", \"c\"]"
+     },
+     "choices": [
+      "items[-1]",
+      "items[3]",
+      "items[len(items)]",
+      "items[last]"
+     ],
+     "explain": "-1 always points to the last item. len(items) is 3, one past the last index, so it fails."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "lead = {\"email\": \"ana@shop.fr\"}\nprint(lead[\"name\"])"
+   },
+   "choices": [
+    "KeyError",
+    "IndexError",
+    "NameError",
+    "AttributeError"
+   ],
+   "explain": "The dictionary has only the key \"email\". Asking for \"name\" raises KeyError: 'name'.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "lead = {\"email\": \"ana@shop.fr\"}\nprint(lead.get(\"name\"))"
+     },
+     "choices": [
+      "None",
+      "KeyError",
+      "name",
+      "An empty line"
+     ],
+     "explain": "get() returns None when the key is missing, instead of raising KeyError."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "lead = {\"email\": \"ana@shop.fr\"}\nprint(lead.get(\"name\", \"unknown\"))"
+     },
+     "choices": [
+      "unknown",
+      "None",
+      "KeyError",
+      "name"
+     ],
+     "explain": "The second argument of get() is the default value returned when the key is missing: unknown."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "tags = \"seo\"\ntags.append(\"ads\")"
+   },
+   "choices": [
+    "AttributeError",
+    "TypeError",
+    "NameError",
+    "KeyError"
+   ],
+   "explain": "append belongs to lists. A string has no append method: AttributeError: 'str' object has no attribute 'append'.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "name = None\nprint(name.upper())"
+     },
+     "choices": [
+      "AttributeError",
+      "TypeError",
+      "NameError",
+      "ValueError"
+     ],
+     "explain": "name holds None, which has no upper method. A common case: a function returned None instead of a text."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "scores = [3, 1, 2]\nscores.add(4)"
+     },
+     "choices": [
+      "AttributeError",
+      "TypeError",
+      "IndexError",
+      "NameError"
+     ],
+     "explain": "Lists use append, not add (add belongs to sets). A missing method is an AttributeError."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "In Python, 10 / 0 returns infinity.",
+   "isTrue": false,
+   "explain": "Dividing by zero raises ZeroDivisionError: division by zero. Check the divisor first, or catch the error.",
+   "variants": [
+    {
+     "prompt": "In Python, 10 % 0 raises ZeroDivisionError too.",
+     "isTrue": true,
+     "explain": "The remainder needs a division too, so % by zero raises ZeroDivisionError, like / and //."
+    },
+    {
+     "prompt": "A conversion rate computed as orders / visits fails when visits is 0.",
+     "isTrue": true,
+     "explain": "0 visits means a division by zero: ZeroDivisionError. Test if visits before dividing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "total = 5\nprint(total())"
+   },
+   "choices": [
+    "TypeError",
+    "NameError",
+    "AttributeError",
+    "ValueError"
+   ],
+   "explain": "The parentheses try to call total like a function, but it holds the number 5: 'int' object is not callable.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "names = [\"ana\", \"leo\"]\nprint(names(0))"
+     },
+     "choices": [
+      "TypeError",
+      "IndexError",
+      "NameError",
+      "KeyError"
+     ],
+     "explain": "A list is read with square brackets, names[0]. Round brackets call it, and a list is not callable: TypeError."
+    },
+    {
+     "prompt": "How do you fix this code?",
+     "code": {
+      "lang": "python",
+      "src": "price = 20\nprint(price(2))"
+     },
+     "choices": [
+      "print(price * 2)",
+      "print(price[2])",
+      "print(price.2)",
+      "print(Price(2))"
+     ],
+     "explain": "price is a number, not a function. To multiply, use *: price * 2 gives 40."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "clicks = 0\n\ndef add_click():\n    clicks += 1\n\nadd_click()"
+   },
+   "choices": [
+    "UnboundLocalError",
+    "NameError",
+    "TypeError",
+    "No error: clicks becomes 1"
+   ],
+   "explain": "clicks += 1 assigns clicks inside the function, which makes it local. It is read before having a local value.",
+   "variants": [
+    {
+     "prompt": "Which line fixes this function?",
+     "code": {
+      "lang": "python",
+      "src": "clicks = 0\n\ndef add_click():\n    clicks += 1\n\nadd_click()"
+     },
+     "choices": [
+      "global clicks, first line of the function",
+      "clicks = clicks, before the function",
+      "return clicks, last line of the function",
+      "del clicks, first line of the function"
+     ],
+     "explain": "global clicks tells Python to use the variable of the module. Even better: pass the value in and return the new one."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "clicks = 0\n\ndef show():\n    print(clicks)\n\nshow()"
+     },
+     "choices": [
+      "0",
+      "UnboundLocalError",
+      "None",
+      "NameError"
+     ],
+     "explain": "The function only reads clicks and never assigns it, so it uses the module variable: 0."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "def countdown(n):\n    return countdown(n - 1)\n\ncountdown(3)"
+   },
+   "choices": [
+    "RecursionError",
+    "ZeroDivisionError",
+    "ValueError",
+    "No error: it returns 0"
+   ],
+   "explain": "countdown calls itself forever: nothing stops it at 0. After about 1,000 calls Python raises RecursionError.",
+   "variants": [
+    {
+     "prompt": "Which line, added at the start of the function, stops the recursion?",
+     "code": {
+      "lang": "python",
+      "src": "def countdown(n):\n    return countdown(n - 1)"
+     },
+     "choices": [
+      "if n == 0: return 0",
+      "n = n - 1 before the call",
+      "print(n) to follow the calls",
+      "return n before anything else"
+     ],
+     "explain": "A recursive function needs a stopping case. With if n == 0: return 0, countdown(3) ends after 4 calls."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "def countdown(n):\n    if n == 0:\n        return \"go\"\n    return countdown(n - 1)\n\nprint(countdown(3))"
+     },
+     "choices": [
+      "go",
+      "0",
+      "RecursionError",
+      "None"
+     ],
+     "explain": "Each call lowers n by 1. At n == 0 the function returns go, and every call above passes it back up."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "scores = {\"ana\": 12, \"leo\": 9}\nprint(scores[0])"
+   },
+   "choices": [
+    "KeyError",
+    "IndexError",
+    "TypeError",
+    "ValueError"
+   ],
+   "explain": "A dictionary is read by key, not by position. 0 is not one of its keys, so KeyError: 0.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "scores = [12, 9]\nprint(scores[2])"
+     },
+     "choices": [
+      "IndexError",
+      "KeyError",
+      "TypeError",
+      "ValueError"
+     ],
+     "explain": "This time it is a list: positions 0 and 1 exist, 2 does not. A list raises IndexError, a dictionary KeyError."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "scores = {\"ana\": 12}\nprint(scores[\"Ana\"])"
+     },
+     "choices": [
+      "KeyError",
+      "NameError",
+      "IndexError",
+      "No error: it prints 12"
+     ],
+     "explain": "Keys are case sensitive: \"Ana\" and \"ana\" are two different keys. \"Ana\" is missing: KeyError."
+    }
+   ]
+  }
+ ]
+}

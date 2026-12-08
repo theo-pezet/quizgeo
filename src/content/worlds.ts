@@ -83,7 +83,17 @@ const BASE_WORLDS: World[] = [
     'py-3',
   ]),
   w('python', 2, '🧱', '#0891B2', 'Structures', 'Lists, dictionaries, text', ['py-4', 'py-concepts-2', 'py-5', 'py-6']),
-  w('python', 3, '🛠️', '#A16207', 'Good code', 'Errors, operators, practices', ['py-7', 'py-8', 'py-pratiques-1', 'py-outils-1']),
+  // 1.7.26 : le chapitre « erreurs » (units.extra.json, py-err-1 à 4) ouvre ce monde.
+  w('python', 3, '🛠️', '#A16207', 'Errors and good code', 'Reading and handling errors, operators, practices', [
+    'py-err-1',
+    'py-err-2',
+    'py-err-3',
+    'py-err-4',
+    'py-7',
+    'py-8',
+    'py-pratiques-1',
+    'py-outils-1',
+  ]),
   w('python', 4, '📈', '#16A34A', 'Data', 'Pandas from A to Z', ['py-9', 'py-10', 'py-11', 'py-data-1']),
   w('python', 5, '🌐', '#7C3AED', 'Python and the web', 'Requests, files, APIs, automation', ['py-12', 'py-13', 'py-web-1', 'py-http-1', 'py-case-1']),
 
