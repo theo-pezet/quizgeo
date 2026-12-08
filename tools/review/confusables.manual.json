@@ -727,5 +727,17 @@
  [
   "html-x-html-tag",
   "html-x-open-close"
+ ],
+ [
+  "python-x-modulenotfounderror",
+  "python-x-importerror"
+ ],
+ [
+  "python-x-indentationerror",
+  "python-syntaxerror"
+ ],
+ [
+  "python-x-exception",
+  "python-x-runtime-error"
  ]
 ]

@@ -1,0 +1,510 @@
+{
+ "unit": {
+  "id": "py-err-3",
+  "subjectId": "python",
+  "topic": "errors",
+  "world": "python-w3",
+  "title": "Files, modules and network errors",
+  "description": "FileNotFoundError, PermissionError, FileExistsError, IsADirectoryError, ModuleNotFoundError, ImportError, JSONDecodeError, requests errors"
+ },
+ "cards": [
+  {
+   "slug": "permissionerror",
+   "level": "debutant",
+   "term": "PermissionError",
+   "definition": "The file or folder exists, but the system refuses the action: writing to a read-only folder, opening a file another program has locked.",
+   "example": "Writing a report into a system folder such as /etc.",
+   "alts": [
+    "An error raised when the system refuses access to an existing file or folder."
+   ]
+  },
+  {
+   "slug": "fileexistserror",
+   "level": "debutant",
+   "term": "FileExistsError",
+   "definition": "Raised when creating something that is already there: open(path, \"x\") on an existing file, or os.mkdir on an existing folder.",
+   "example": "os.mkdir(\"exports\") run twice.",
+   "alts": [
+    "An error raised when you try to create a file or folder that already exists."
+   ]
+  },
+  {
+   "slug": "isadirectoryerror",
+   "level": "debutant",
+   "term": "IsADirectoryError",
+   "definition": "The path given to open() is a folder, not a file. Python can only open files for reading or writing.",
+   "example": "open(\"exports\") when exports is a folder.",
+   "alts": [
+    "An error raised when open() receives the path of a folder instead of a file."
+   ]
+  },
+  {
+   "slug": "modulenotfounderror",
+   "level": "debutant",
+   "term": "ModuleNotFoundError",
+   "definition": "The module named in an import cannot be found: it is not installed in this environment, or its name is misspelled.",
+   "example": "import pandsa, or import pandas before pip install pandas.",
+   "alts": [
+    "An error raised when an import names a module that is not installed or does not exist."
+   ]
+  },
+  {
+   "slug": "importerror",
+   "level": "debutant",
+   "term": "ImportError",
+   "definition": "The module exists, but the name imported from it does not: from math import squareroot. ModuleNotFoundError is a special case of it.",
+   "example": "from datetime import today   (today is not in the module)",
+   "alts": [
+    "An error raised when a name cannot be imported from a module that exists."
+   ]
+  },
+  {
+   "slug": "connectionerror",
+   "level": "debutant",
+   "term": "requests ConnectionError",
+   "definition": "requests could not reach the server at all: no network, a wrong domain name, or a server that is down. No HTTP status exists.",
+   "example": "requests.get(\"https://api.exmaple.com\") with a typo in the domain.",
+   "alts": [
+    "The requests error raised when the server cannot be reached at all."
+   ]
+  },
+  {
+   "slug": "jsondecodeerror",
+   "level": "debutant",
+   "term": "JSONDecodeError",
+   "definition": "The text given to json.loads() or response.json() is not valid JSON: an empty body, an HTML error page, single quotes.",
+   "example": "json.loads(\"\") or json.loads(\"{'a': 1}\")",
+   "alts": [
+    "An error raised when text that should be JSON cannot be parsed."
+   ]
+  }
+ ],
+ "deckCards": [
+  "python-filenotfounderror"
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "with open(\"missing_report.csv\") as f:\n    print(f.read())"
+   },
+   "choices": [
+    "FileNotFoundError",
+    "PermissionError",
+    "NameError",
+    "ValueError"
+   ],
+   "explain": "No file has this name in the folder where the script runs. Check the name, and the current folder.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "with open(\"data/2026/leads.csv\") as f:\n    rows = f.readlines()"
+     },
+     "choices": [
+      "FileNotFoundError",
+      "IsADirectoryError",
+      "PermissionError",
+      "KeyError"
+     ],
+     "explain": "The data/2026 folder does not exist here, so neither does the file: FileNotFoundError."
+    },
+    {
+     "prompt": "The script works from its own folder but fails from another one with FileNotFoundError. Why?",
+     "code": {
+      "lang": "python",
+      "src": "open(\"leads.csv\")"
+     },
+     "choices": [
+      "The path is relative to the current folder",
+      "The file is deleted after each run",
+      "Python caches the old folder",
+      "open() only works in your home folder"
+     ],
+     "explain": "A relative path like leads.csv is looked up from the folder you run the script from, not from the script itself."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise the second time it runs?",
+   "code": {
+    "lang": "python",
+    "src": "import os\nos.mkdir(\"exports\")\nos.mkdir(\"exports\")"
+   },
+   "choices": [
+    "FileExistsError",
+    "FileNotFoundError",
+    "PermissionError",
+    "No error: mkdir is skipped"
+   ],
+   "explain": "The first mkdir creates the folder, the second finds it already there: FileExistsError.",
+   "variants": [
+    {
+     "prompt": "Which line creates the folder without failing if it already exists?",
+     "code": {
+      "lang": "python",
+      "src": "import os"
+     },
+     "choices": [
+      "os.makedirs(\"exports\", exist_ok=True)",
+      "os.mkdir(\"exports\", force=True)",
+      "os.mkdir(\"exports\") twice",
+      "open(\"exports\", \"w\")"
+     ],
+     "explain": "makedirs with exist_ok=True creates the folder only when needed and raises nothing if it is there."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"a\")\nwith open(\"log.txt\", \"x\") as f:\n    f.write(\"b\")"
+     },
+     "choices": [
+      "FileExistsError",
+      "PermissionError",
+      "ValueError",
+      "No error: the file now holds b"
+     ],
+     "explain": "Mode \"x\" creates a new file only. log.txt was just created by the first block, so FileExistsError."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "import os\nos.makedirs(\"exports\", exist_ok=True)\nopen(\"exports\")"
+   },
+   "choices": [
+    "IsADirectoryError",
+    "FileNotFoundError",
+    "FileExistsError",
+    "PermissionError"
+   ],
+   "explain": "exports is a folder. open() only opens files, so IsADirectoryError. Open a file inside it instead.",
+   "variants": [
+    {
+     "prompt": "Which line fixes the bug?",
+     "code": {
+      "lang": "python",
+      "src": "import os\nos.makedirs(\"exports\", exist_ok=True)\nopen(\"exports\")"
+     },
+     "choices": [
+      "open(\"exports/report.txt\", \"w\")",
+      "open(\"exports\", \"x\")",
+      "open(\"exports/\")",
+      "os.open(\"exports\")"
+     ],
+     "explain": "Give the path of a file inside the folder. With \"w\", report.txt is created if it is not there yet."
+    },
+    {
+     "prompt": "Which error does writing into a read-only system folder raise?",
+     "code": {
+      "lang": "python",
+      "src": "open(\"/proc/report.txt\", \"w\")"
+     },
+     "choices": [
+      "PermissionError",
+      "IsADirectoryError",
+      "FileExistsError",
+      "ValueError"
+     ],
+     "explain": "The folder exists, but the system refuses to let your script write there: PermissionError."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "import pandsa"
+   },
+   "choices": [
+    "ModuleNotFoundError",
+    "NameError",
+    "SyntaxError",
+    "AttributeError"
+   ],
+   "explain": "pandsa is a typo: no module has that name. The same error appears when a module is not installed.",
+   "variants": [
+    {
+     "prompt": "import requests raises ModuleNotFoundError although pip install requests worked. Most likely cause?",
+     "code": {
+      "lang": "python",
+      "src": "import requests"
+     },
+     "choices": [
+      "pip and python use different environments",
+      "requests needs a restart of the computer",
+      "The module name needs a capital R",
+      "requests only works inside a function"
+     ],
+     "explain": "pip installed the package for one Python, the script runs with another. Run python -m pip install requests, or activate the right venv."
+    },
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "import maths"
+     },
+     "choices": [
+      "ModuleNotFoundError",
+      "ImportError: no name maths",
+      "NameError",
+      "No error: it is math"
+     ],
+     "explain": "The standard module is math, without s. Python never corrects a name: maths is not found."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "from math import squareroot"
+   },
+   "choices": [
+    "ImportError",
+    "ModuleNotFoundError",
+    "NameError",
+    "AttributeError"
+   ],
+   "explain": "The module math exists, but it has no squareroot. The function is called sqrt.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "from datetime import today"
+     },
+     "choices": [
+      "ImportError",
+      "ModuleNotFoundError",
+      "NameError",
+      "TypeError"
+     ],
+     "explain": "datetime exists, today does not exist at its top level. Use from datetime import date, then date.today()."
+    },
+    {
+     "prompt": "Why does this raise ImportError and not ModuleNotFoundError?",
+     "code": {
+      "lang": "python",
+      "src": "from math import squareroot"
+     },
+     "choices": [
+      "math was found, only the name is missing",
+      "math is not installed on this computer",
+      "squareroot is a reserved word",
+      "from imports are not allowed for math"
+     ],
+     "explain": "ModuleNotFoundError means the module itself is missing. Here math is found; only squareroot is not in it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which error does this code raise?",
+   "code": {
+    "lang": "python",
+    "src": "import json\nprint(json.loads(\"\"))"
+   },
+   "choices": [
+    "JSONDecodeError",
+    "ValueError: empty string",
+    "TypeError",
+    "KeyError"
+   ],
+   "explain": "An empty text is not valid JSON. It often happens when an API returns an empty body.",
+   "variants": [
+    {
+     "prompt": "Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "import json\nprint(json.loads(\"{'a': 1}\"))"
+     },
+     "choices": [
+      "JSONDecodeError",
+      "KeyError",
+      "SyntaxError",
+      "No error: it prints the dict"
+     ],
+     "explain": "JSON requires double quotes around keys and strings. Single quotes are valid Python, not valid JSON."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "import json\nprint(json.loads('{\"a\": 1}')[\"a\"])"
+     },
+     "choices": [
+      "1",
+      "a",
+      "JSONDecodeError",
+      "{\"a\": 1}"
+     ],
+     "explain": "This time the keys use double quotes: valid JSON. loads returns a dict, and [\"a\"] reads 1."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "response.json() raises JSONDecodeError on a 500 response. Most likely cause?",
+   "code": {
+    "lang": "python",
+    "src": "import requests\nr = requests.get(\"https://api.example.com/leads\")\nprint(r.json())"
+   },
+   "choices": [
+    "The server sent an HTML error page",
+    "The json module is not installed",
+    "r.json needs no parentheses",
+    "The URL must end with .json"
+   ],
+   "explain": "On a server error the body is often an HTML page, not JSON. Call r.raise_for_status() before r.json().",
+   "variants": [
+    {
+     "prompt": "Which line, placed before r.json(), gives a clearer error when the API fails?",
+     "code": {
+      "lang": "python",
+      "src": "import requests\nr = requests.get(\"https://api.example.com/leads\")"
+     },
+     "choices": [
+      "r.raise_for_status()",
+      "r.close()",
+      "print(r.url)",
+      "r.encoding = \"utf-8\""
+     ],
+     "explain": "raise_for_status() raises HTTPError with the status code, for example 500, instead of a confusing JSONDecodeError."
+    },
+    {
+     "prompt": "Which test avoids parsing an empty body?",
+     "code": {
+      "lang": "python",
+      "src": "import requests\nr = requests.delete(\"https://api.example.com/leads/7\")"
+     },
+     "choices": [
+      "if r.text: data = r.json()",
+      "if r.json: data = r.json()",
+      "if r: data = r.text()",
+      "if r.status_code: data = r"
+     ],
+     "explain": "A 204 No Content answer has an empty body. r.text is empty, so the test skips r.json()."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "requests.get raises ConnectionError. What does it mean?",
+   "code": {
+    "lang": "python",
+    "src": "import requests\nrequests.get(\"https://api.exmaple.com/leads\")"
+   },
+   "choices": [
+    "The server could not be reached at all",
+    "The server answered with a 404",
+    "The JSON in the answer is invalid",
+    "The request took longer than usual"
+   ],
+   "explain": "ConnectionError means no answer at all: here the domain has a typo. A 404 is an answer, with a status code.",
+   "variants": [
+    {
+     "prompt": "The API answers 404 Not Found. Which error does this code raise?",
+     "code": {
+      "lang": "python",
+      "src": "import requests\nr = requests.get(\"https://api.example.com/old-page\")\nr.raise_for_status()"
+     },
+     "choices": [
+      "HTTPError",
+      "ConnectionError",
+      "Timeout",
+      "No error at all"
+     ],
+     "explain": "The server answered, with status 404. raise_for_status() turns any status from 400 upward into HTTPError."
+    },
+    {
+     "prompt": "The same 404 page is fetched, without raise_for_status(). What happens?",
+     "code": {
+      "lang": "python",
+      "src": "import requests\nr = requests.get(\"https://api.example.com/old-page\")\nprint(r.status_code)"
+     },
+     "choices": [
+      "No error: it prints 404",
+      "HTTPError is raised",
+      "ConnectionError is raised",
+      "It prints 200"
+     ],
+     "explain": "requests never raises on its own for a 4xx or 5xx status. You must check r.status_code or call raise_for_status()."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Without a timeout, what can happen to this script if the server never answers?",
+   "code": {
+    "lang": "python",
+    "src": "import requests\nr = requests.get(\"https://api.example.com/leads\")"
+   },
+   "choices": [
+    "It waits forever",
+    "It stops after 30 seconds",
+    "It raises ConnectionError at once",
+    "It retries on another server"
+   ],
+   "explain": "requests has no default timeout. Pass timeout=10 so that a silent server raises Timeout instead of freezing the script.",
+   "variants": [
+    {
+     "prompt": "Which error does this call raise if the server takes 20 seconds to answer?",
+     "code": {
+      "lang": "python",
+      "src": "import requests\nr = requests.get(\"https://api.example.com/leads\", timeout=5)"
+     },
+     "choices": [
+      "Timeout",
+      "ConnectionError",
+      "HTTPError",
+      "No error: it waits"
+     ],
+     "explain": "timeout=5 allows 5 seconds. Past that, requests raises Timeout (here ReadTimeout)."
+    },
+    {
+     "prompt": "Which except catches a connection failure and a timeout, but not a 404?",
+     "code": {
+      "lang": "python",
+      "src": "import requests"
+     },
+     "choices": [
+      "except (requests.ConnectionError, requests.Timeout):",
+      "except requests.HTTPError as error:",
+      "except (ValueError, TypeError, KeyError):",
+      "except (KeyError, IndexError, NameError):"
+     ],
+     "explain": "A tuple lists several exceptions. A 404 only becomes HTTPError through raise_for_status(), which is not in the tuple."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "requests.get() raises an error by itself when the server answers 404.",
+   "isTrue": false,
+   "explain": "A 404 is a valid answer for requests. It raises HTTPError only when you call r.raise_for_status().",
+   "variants": [
+    {
+     "prompt": "A PermissionError means the file does not exist.",
+     "isTrue": false,
+     "explain": "PermissionError means the file or folder exists, but the system refuses the action. A missing file is FileNotFoundError."
+    },
+    {
+     "prompt": "ModuleNotFoundError is a kind of ImportError.",
+     "isTrue": true,
+     "explain": "ModuleNotFoundError is a subclass of ImportError, so except ImportError catches both."
+    }
+   ]
+  }
+ ]
+}

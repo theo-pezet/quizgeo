@@ -156,20 +156,14 @@
 "web-x-attributs-data"
 ],
 "html-x-balise-picture": [
-"html-x-button-submit",
 "html-x-html-element",
-"html-x-label-for",
 "html-x-srcset-sizes-formats",
 "html-x-table-structure",
-"html-x-void",
-"web-x-balise-semantique",
-"web-x-balise-title"
+"html-x-void"
 ],
 "html-x-button-submit": [
-"html-x-balise-picture",
 "html-x-html-tag",
 "html-x-label-for",
-"web-x-balise-semantique",
 "web-x-balise-title",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
@@ -224,7 +218,6 @@
 "html-x-aria-label-role",
 "html-x-attribute",
 "html-x-attributs-lang-dir",
-"html-x-balise-picture",
 "html-x-button-submit",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
@@ -232,7 +225,6 @@
 "html-x-link-target-rel",
 "web-x-attribut-alt",
 "web-x-attributs-data",
-"web-x-balise-semantique",
 "web-x-balise-title",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
@@ -326,12 +318,7 @@
 ],
 "ia-closed-source-ai": [
 "ia-open-source-ai",
-"ia-x-assistant-de-code-vibe-coding",
-"ia-x-modele-ferme-vs-poids-ouverts",
-"ia-x-verification-des-sources-usage-pro"
-],
-"ia-compute": [
-"ia-gpu"
+"ia-x-modele-ferme-vs-poids-ouverts"
 ],
 "ia-constitutional-ai": [
 "ia-rlaif"
@@ -347,20 +334,10 @@
 "ia-x-ia-suite-bureautique"
 ],
 "ia-data-leakage-ai": [
-"ia-data-privacy-ai",
-"ia-synthetic-data",
-"ia-training-data",
-"ia-vector-database",
-"ia-x-base-de-donnees-relationnelle-sql",
-"ia-x-charte-usage-ia-donnees-confidentielles"
+"ia-data-privacy-ai"
 ],
 "ia-data-privacy-ai": [
-"ia-data-leakage-ai",
-"ia-synthetic-data",
-"ia-training-data",
-"ia-vector-database",
-"ia-x-base-de-donnees-relationnelle-sql",
-"ia-x-charte-usage-ia-donnees-confidentielles"
+"ia-data-leakage-ai"
 ],
 "ia-embedding": [
 "ia-x-embedding"
@@ -387,12 +364,10 @@
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-product-lever",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
-],
-"ia-gpu": [
-"ia-compute"
 ],
 "ia-gradient-descent": [
 "ia-backpropagation"
@@ -473,8 +448,7 @@
 ],
 "ia-open-source-ai": [
 "ia-closed-source-ai",
-"ia-x-modele-ferme-vs-poids-ouverts",
-"ia-x-verification-des-sources-usage-pro"
+"ia-x-modele-ferme-vs-poids-ouverts"
 ],
 "ia-output": [
 "ia-x-format-de-sortie",
@@ -495,8 +469,7 @@
 ],
 "ia-personalized-generative-ai": [
 "ia-x-generative-ai",
-"ia-x-geo-generative-engine-optimization",
-"ia-x-instructions-personnalisees-memoire-projets"
+"ia-x-geo-generative-engine-optimization"
 ],
 "ia-pre-training": [
 "ia-training-data",
@@ -567,18 +540,13 @@
 "ia-x-template-de-prompt-equipe"
 ],
 "ia-regression-analysis": [
-"ia-survival-analysis",
 "ia-x-ai-regression",
 "ia-x-classification-vs-regression",
 "ia-x-error-analysis",
 "ia-x-regression-lineaire-logistique"
 ],
 "ia-rlaif": [
-"ia-constitutional-ai",
-"ia-rlhf"
-],
-"ia-rlhf": [
-"ia-rlaif"
+"ia-constitutional-ai"
 ],
 "ia-safety-guardrails": [
 "ia-x-garde-fous-guardrails"
@@ -594,7 +562,6 @@
 "ia-moe"
 ],
 "ia-survival-analysis": [
-"ia-regression-analysis",
 "marketing-causal-impact-analysis",
 "marketing-churn-analysis",
 "marketing-cohort-analysis",
@@ -614,12 +581,6 @@
 "marketing-swot-analysis"
 ],
 "ia-synthetic-data": [
-"ia-data-leakage-ai",
-"ia-data-privacy-ai",
-"ia-training-data",
-"ia-vector-database",
-"ia-x-base-de-donnees-relationnelle-sql",
-"ia-x-charte-usage-ia-donnees-confidentielles",
 "ia-x-persona-synthetique"
 ],
 "ia-system-prompt": [
@@ -656,6 +617,7 @@
 "marketing-first-party-cookies",
 "marketing-first-party-data-strategy",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-place-lever",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -666,13 +628,7 @@
 "ia-x-rate-limit-retry"
 ],
 "ia-training-data": [
-"ia-data-leakage-ai",
-"ia-data-privacy-ai",
 "ia-pre-training",
-"ia-synthetic-data",
-"ia-vector-database",
-"ia-x-base-de-donnees-relationnelle-sql",
-"ia-x-charte-usage-ia-donnees-confidentielles",
 "ia-x-corpus-d-entrainement",
 "ia-x-cout-d-entrainement",
 "ia-x-droit-d-auteur-et-entrainement",
@@ -690,12 +646,7 @@
 "ia-x-upscale-et-export-hd"
 ],
 "ia-vector-database": [
-"ia-data-leakage-ai",
-"ia-data-privacy-ai",
-"ia-synthetic-data",
-"ia-training-data",
-"ia-x-base-de-donnees-relationnelle-sql",
-"ia-x-charte-usage-ia-donnees-confidentielles"
+"ia-x-base-de-donnees-relationnelle-sql"
 ],
 "ia-vision-language-model": [
 "ia-small-language-model-slm",
@@ -753,7 +704,6 @@
 "ia-x-supervise-vs-non-supervise"
 ],
 "ia-x-assistant-de-code-vibe-coding": [
-"ia-closed-source-ai",
 "ia-x-assistant-ia-generaliste",
 "ia-x-coding-agent"
 ],
@@ -784,12 +734,7 @@
 "ia-autoregressive-model"
 ],
 "ia-x-base-de-donnees-relationnelle-sql": [
-"ia-data-leakage-ai",
-"ia-data-privacy-ai",
-"ia-synthetic-data",
-"ia-training-data",
-"ia-vector-database",
-"ia-x-charte-usage-ia-donnees-confidentielles"
+"ia-vector-database"
 ],
 "ia-x-batchs-seeds-et-cout-d-iteration": [
 "ia-inference-cost",
@@ -844,16 +789,6 @@
 "ia-x-modele-de-raisonnement",
 "ia-zero-shot-chain-of-thought"
 ],
-"ia-x-charte-usage-ia-donnees-confidentielles": [
-"ia-data-leakage-ai",
-"ia-data-privacy-ai",
-"ia-synthetic-data",
-"ia-training-data",
-"ia-vector-database",
-"ia-x-base-de-donnees-relationnelle-sql",
-"ia-x-modele-a-usage-general-gpai",
-"ia-x-verification-des-sources-usage-pro"
-],
 "ia-x-choisir-son-generateur-d-image": [
 "ia-text-to-image",
 "ia-x-droits-d-auteur-des-images-generees",
@@ -864,9 +799,6 @@
 "ia-regression-analysis",
 "ia-x-ai-regression",
 "ia-x-regression-lineaire-logistique"
-],
-"ia-x-clonage-de-voix-et-consentement": [
-"ia-x-synthese-vocale"
 ],
 "ia-x-clustering": [
 "ia-k-means-clustering"
@@ -1075,7 +1007,6 @@
 "ia-x-template-de-prompt-equipe"
 ],
 "ia-x-instructions-personnalisees-memoire-projets": [
-"ia-personalized-generative-ai",
 "ia-x-memoire-d-agent",
 "ia-x-project-instructions"
 ],
@@ -1083,8 +1014,7 @@
 "ia-x-prompt-injection"
 ],
 "ia-x-jeu-d-evaluation": [
-"ia-x-evaluation-d-agent",
-"ia-x-train-validation-test"
+"ia-x-evaluation-d-agent"
 ],
 "ia-x-least-privilege-agent": [
 "ia-agent",
@@ -1135,22 +1065,16 @@
 "ia-x-least-privilege-agent",
 "ia-x-multi-agents"
 ],
-"ia-x-mention-de-marque": [
-"ia-x-mention-genere-par-ia"
-],
 "ia-x-mention-genere-par-ia": [
 "ia-x-contenu-genere-par-ia-et-seo",
 "ia-x-droits-d-auteur-des-images-generees",
-"ia-x-features-et-labels",
-"ia-x-mention-de-marque"
+"ia-x-features-et-labels"
 ],
 "ia-x-messages-roles": [
 "ia-x-role-persona"
 ],
 "ia-x-modele-a-usage-general-gpai": [
-"ia-x-assistant-ia-generaliste",
-"ia-x-charte-usage-ia-donnees-confidentielles",
-"ia-x-verification-des-sources-usage-pro"
+"ia-x-assistant-ia-generaliste"
 ],
 "ia-x-modele-de-raisonnement": [
 "ia-x-chain-of-thought"
@@ -1282,7 +1206,6 @@
 "ia-x-machine-learning-plain"
 ],
 "ia-x-synthese-vocale": [
-"ia-x-clonage-de-voix-et-consentement",
 "ia-x-speech-to-text"
 ],
 "ia-x-temperature": [
@@ -1315,8 +1238,7 @@
 "ia-training-data",
 "ia-x-corpus-d-entrainement",
 "ia-x-cout-d-entrainement",
-"ia-x-droit-d-auteur-et-entrainement",
-"ia-x-jeu-d-evaluation"
+"ia-x-droit-d-auteur-et-entrainement"
 ],
 "ia-x-untrusted-mcp": [
 "ia-x-mcp-model-context-protocol"
@@ -1325,12 +1247,8 @@
 "ia-upscaling"
 ],
 "ia-x-verification-des-sources-usage-pro": [
-"ia-closed-source-ai",
-"ia-open-source-ai",
 "ia-output",
-"ia-x-charte-usage-ia-donnees-confidentielles",
-"ia-x-format-de-sortie",
-"ia-x-modele-a-usage-general-gpai"
+"ia-x-format-de-sortie"
 ],
 "ia-x-vision-par-ordinateur": [
 "ia-vision-language-model",
@@ -1412,23 +1330,47 @@
 "js-x-let"
 ],
 "js-x-customevent-delegation": [
+"js-x-event-loop",
 "web-x-evenement"
 ],
 "js-x-debugger-points-arret-network": [
 "web-x-console-du-navigateur"
 ],
 "js-x-deploy-vercel-env": [
+"js-x-environments",
 "web-variable"
 ],
 "js-x-destructuring-et-spread": [
 "js-x-fonction-pure-immutabilite",
 "js-x-reference-vs-valeur"
 ],
+"js-x-docker": [
+"js-x-hosting-types"
+],
 "js-x-document-cookie-httponly": [
 "web-cookie-technical"
 ],
+"js-x-domain-https": [
+"js-x-http-methods",
+"js-x-http-request",
+"web-dns"
+],
+"js-x-environments": [
+"js-x-deploy-vercel-env"
+],
+"js-x-esm-cjs": [
+"js-x-modules-es"
+],
+"js-x-event-loop": [
+"js-x-customevent-delegation",
+"js-x-for-loop",
+"js-x-for-of",
+"web-x-evenement"
+],
 "js-x-fetch-avance-post-abort": [
+"js-x-node-fetch",
 "js-x-npm-package-json-semver",
+"js-x-status-codes",
 "web-x-fetch",
 "web-x-objet-et-json"
 ],
@@ -1439,21 +1381,46 @@
 "web-x-methodes-de-tableau"
 ],
 "js-x-fonction-ordre-superieur": [
-"js-x-closure",
-"js-x-sort"
+"js-x-closure"
 ],
 "js-x-fonction-pure-immutabilite": [
 "js-x-destructuring-et-spread",
 "js-x-reference-vs-valeur"
 ],
 "js-x-for-loop": [
+"js-x-event-loop",
 "js-x-for-of"
 ],
 "js-x-for-of": [
+"js-x-event-loop",
 "js-x-for-loop"
+],
+"js-x-fs-promises": [
+"js-x-promise-then-catch-all"
 ],
 "js-x-function-call": [
 "js-x-this-et-contexte"
+],
+"js-x-git-conflict": [
+"js-x-git-merge-rebase"
+],
+"js-x-git-merge-rebase": [
+"js-x-git-conflict"
+],
+"js-x-git-stash": [
+"web-git"
+],
+"js-x-hosting-types": [
+"js-x-docker"
+],
+"js-x-http-methods": [
+"js-x-domain-https",
+"js-x-http-request"
+],
+"js-x-http-request": [
+"js-x-domain-https",
+"js-x-http-methods",
+"js-x-pull-request"
 ],
 "js-x-let": [
 "js-x-const-let-portee-de-bloc"
@@ -1470,6 +1437,13 @@
 "js-x-set-et-map",
 "web-x-methodes-de-tableau"
 ],
+"js-x-modules-es": [
+"js-x-esm-cjs"
+],
+"js-x-node-fetch": [
+"js-x-fetch-avance-post-abort",
+"web-x-fetch"
+],
 "js-x-not-equal": [
 "js-x-strict-equality"
 ],
@@ -1483,15 +1457,20 @@
 "web-x-script-async-defer"
 ],
 "js-x-optional-chaining-et-nullish": [
-"js-x-chainage-methodes"
+"js-x-chainage-methodes",
+"js-x-ts-optional"
 ],
 "js-x-parameter": [
 "js-x-argument"
 ],
 "js-x-promise-then-catch-all": [
 "js-x-async-await-gestion-erreur",
+"js-x-fs-promises",
 "js-x-try-catch-finally-throw",
 "web-x-asynchrone-async-await"
+],
+"js-x-pull-request": [
+"js-x-http-request"
 ],
 "js-x-reduce": [
 "js-x-chainage-methodes",
@@ -1503,17 +1482,21 @@
 "js-x-destructuring-et-spread",
 "js-x-fonction-pure-immutabilite"
 ],
+"js-x-revert-reset": [
+"js-x-ts-any-unknown"
+],
 "js-x-sessionstorage-vs-localstorage": [
 "web-x-localstorage"
 ],
 "js-x-set-et-map": [
 "js-x-map"
 ],
-"js-x-sort": [
-"js-x-fonction-ordre-superieur"
+"js-x-status-codes": [
+"js-x-fetch-avance-post-abort"
 ],
 "js-x-strict-equality": [
-"js-x-not-equal"
+"js-x-not-equal",
+"js-x-ts-strict"
 ],
 "js-x-string": [
 "web-query-string"
@@ -1534,6 +1517,25 @@
 "js-x-try-catch-finally-throw": [
 "js-x-async-await-gestion-erreur",
 "js-x-promise-then-catch-all"
+],
+"js-x-ts-any-unknown": [
+"js-x-revert-reset"
+],
+"js-x-ts-interface-type": [
+"js-x-typescript-types-interfaces"
+],
+"js-x-ts-optional": [
+"js-x-optional-chaining-et-nullish"
+],
+"js-x-ts-strict": [
+"js-x-strict-equality"
+],
+"js-x-ts-what": [
+"js-x-typescript-types-interfaces"
+],
+"js-x-typescript-types-interfaces": [
+"js-x-ts-interface-type",
+"js-x-ts-what"
 ],
 "marketing-301-redirect": [
 "marketing-redirect-301",
@@ -1580,23 +1582,25 @@
 "marketing-aarrr-referral-viral-coefficient",
 "marketing-expansion-revenue",
 "marketing-gross-revenue-retention-grr",
-"marketing-lead-nurturing",
 "marketing-net-revenue-retention-nrr",
 "marketing-recurring-revenue",
-"marketing-revenue-churn"
+"marketing-revenue-churn",
+"marketing-x-ecom-revenue-equation"
 ],
 "marketing-abm": [
 "marketing-abm-tiers"
 ],
 "marketing-abm-tiers": [
 "marketing-abm",
-"marketing-cookie-deprecation",
 "marketing-influencer-tiers",
-"marketing-third-party-cookies-deprecation",
-"marketing-tiered-pricing"
+"marketing-x-good-better-best",
+"marketing-x-launch-tiers"
 ],
 "marketing-above-the-fold": [
 "marketing-below-the-fold"
+],
+"marketing-accessibility-a11y": [
+"marketing-x-eaa"
 ],
 "marketing-actionable-metrics": [
 "marketing-custom-metric",
@@ -1612,92 +1616,22 @@
 "marketing-activation"
 ],
 "marketing-ad-copy": [
-"marketing-ad-exhaustion",
-"marketing-ad-fatigue",
-"marketing-ad-fraud-sivt",
-"marketing-ad-inventory",
-"marketing-ad-spend",
 "marketing-benefit-driven-copy",
-"marketing-clutter",
-"marketing-micro-copy",
-"marketing-native-ad-unit"
-],
-"marketing-ad-exchange": [
-"marketing-ad-inventory",
-"marketing-inventory",
-"marketing-ssp"
-],
-"marketing-ad-exhaustion": [
-"marketing-ad-copy",
-"marketing-ad-fatigue",
-"marketing-ad-fraud-sivt",
-"marketing-ad-inventory",
-"marketing-ad-spend",
-"marketing-clutter",
-"marketing-native-ad-unit"
+"marketing-micro-copy"
 ],
 "marketing-ad-extension": [
-"marketing-ad-extensions-assets",
-"marketing-dynamic-search-ads-dsa",
-"marketing-interstitial-ad",
-"marketing-mid-roll-ad",
-"marketing-native-ad-unit",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad"
+"marketing-ad-extensions-assets"
 ],
 "marketing-ad-extensions-assets": [
 "marketing-ad-extension",
-"marketing-distinctive-brand-assets",
-"marketing-dynamic-search-ads-dsa",
-"marketing-interstitial-ad",
-"marketing-mid-roll-ad",
-"marketing-native-ad-unit",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad"
-],
-"marketing-ad-fatigue": [
-"marketing-ad-copy",
-"marketing-ad-exhaustion",
-"marketing-ad-fraud-sivt",
-"marketing-ad-inventory",
-"marketing-ad-spend",
-"marketing-clutter",
-"marketing-native-ad-unit"
-],
-"marketing-ad-fraud-sivt": [
-"marketing-ad-copy",
-"marketing-ad-exhaustion",
-"marketing-ad-fatigue",
-"marketing-ad-inventory",
-"marketing-ad-spend",
-"marketing-clutter",
-"marketing-native-ad-unit"
+"marketing-distinctive-brand-assets"
 ],
 "marketing-ad-inventory": [
-"marketing-ad-copy",
-"marketing-ad-exchange",
-"marketing-ad-exhaustion",
-"marketing-ad-fatigue",
-"marketing-ad-fraud-sivt",
-"marketing-ad-spend",
-"marketing-clutter",
 "marketing-inventory",
-"marketing-inventory-turnover",
-"marketing-native-ad-unit",
-"marketing-ssp"
+"marketing-inventory-turnover"
 ],
 "marketing-ad-load": [
-"marketing-cognitive-load",
-"marketing-contextual-advertising"
-],
-"marketing-ad-spend": [
-"marketing-ad-copy",
-"marketing-ad-exhaustion",
-"marketing-ad-fatigue",
-"marketing-ad-fraud-sivt",
-"marketing-ad-inventory",
-"marketing-clutter",
-"marketing-native-ad-unit"
+"marketing-cognitive-load"
 ],
 "marketing-advocacy": [
 "marketing-brand-advocacy",
@@ -1706,23 +1640,21 @@
 ],
 "marketing-affiliate-commission": [
 "marketing-affiliate-marketing",
-"marketing-affiliate-network"
+"marketing-affiliate-network",
+"marketing-x-affiliate-creators"
 ],
 "marketing-affiliate-marketing": [
 "marketing-affiliate-commission",
-"marketing-affiliate-network"
+"marketing-affiliate-network",
+"marketing-x-affiliate-creators"
 ],
 "marketing-affiliate-network": [
 "marketing-affiliate-commission",
 "marketing-affiliate-marketing",
-"marketing-marketing-automation-platform-map",
-"marketing-x-plateforme-crm",
-"marketing-x-plateforme-de-marque"
+"marketing-x-affiliate-creators"
 ],
 "marketing-agentic-workflows": [
-"marketing-chatbot-flow",
-"marketing-churn-prevention-workflow",
-"marketing-data-stream"
+"marketing-churn-prevention-workflow"
 ],
 "marketing-agile-marketing": [
 "marketing-scrum-in-marketing"
@@ -1738,13 +1670,11 @@
 "marketing-amp",
 "marketing-cold-email",
 "marketing-email-deliverability",
-"marketing-email-marketing"
-],
-"marketing-anchor-text": [
-"marketing-anchoring-bias"
+"marketing-email-marketing",
+"marketing-x-email-b2b",
+"marketing-x-email-b2c"
 ],
 "marketing-anchoring-bias": [
-"marketing-anchor-text",
 "marketing-attribution-bias",
 "marketing-authority-bias",
 "marketing-cognitive-bias",
@@ -1752,7 +1682,8 @@
 "marketing-ingroup-bias",
 "marketing-lookback-window-bias",
 "marketing-selection-bias",
-"marketing-survivorship-bias"
+"marketing-survivorship-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-anti-churn-campaign": [
 "marketing-churn-analysis",
@@ -1789,7 +1720,8 @@
 "marketing-first-principles-thinking",
 "marketing-headless-cms-architecture",
 "marketing-information-architecture",
-"marketing-mobile-first-indexing"
+"marketing-mobile-first-indexing",
+"marketing-x-product-lever"
 ],
 "marketing-api-first-strategy": [
 "ia-first-party-data",
@@ -1804,7 +1736,8 @@
 "marketing-first-price-auction",
 "marketing-first-principles-thinking",
 "marketing-microservices",
-"marketing-mobile-first-indexing"
+"marketing-mobile-first-indexing",
+"marketing-x-product-lever"
 ],
 "marketing-arppu": [
 "marketing-arpu"
@@ -1834,7 +1767,6 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
-"marketing-x-notoriete-assistee-spontanee",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-assisted-conversions": [
@@ -1849,7 +1781,6 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
-"marketing-x-notoriete-assistee-spontanee",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-attribution-bias": [
@@ -1865,7 +1796,6 @@
 "marketing-ingroup-bias",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
 "marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
@@ -1874,7 +1804,8 @@
 "marketing-selection-bias",
 "marketing-shapley-value-attribution",
 "marketing-survivorship-bias",
-"marketing-time-decay-attribution"
+"marketing-time-decay-attribution",
+"marketing-x-survey-bias"
 ],
 "marketing-attribution-model": [
 "marketing-attribution-bias",
@@ -1884,8 +1815,6 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -1912,8 +1841,7 @@
 ],
 "marketing-authority": [
 "marketing-authority-bias",
-"marketing-domain-authority",
-"marketing-internal-link-equity"
+"marketing-domain-authority"
 ],
 "marketing-authority-bias": [
 "marketing-anchoring-bias",
@@ -1923,10 +1851,10 @@
 "marketing-confirmation-bias",
 "marketing-domain-authority",
 "marketing-ingroup-bias",
-"marketing-internal-link-equity",
 "marketing-lookback-window-bias",
 "marketing-selection-bias",
-"marketing-survivorship-bias"
+"marketing-survivorship-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-automation": [
 "marketing-marketing-automation",
@@ -1939,14 +1867,8 @@
 "marketing-b2b"
 ],
 "marketing-backlink": [
-"marketing-contextual-advertising",
 "marketing-dofollow-link",
-"marketing-external-link",
-"marketing-external-linking",
-"marketing-internal-link",
-"marketing-internal-link-equity",
-"marketing-internal-linking",
-"marketing-sitemap"
+"marketing-external-linking"
 ],
 "marketing-bandwagon-effect": [
 "marketing-decoy-effect",
@@ -1972,56 +1894,45 @@
 "marketing-media-mix-modeling-mmm",
 "marketing-predictive-modeling",
 "marketing-propensity-modeling",
-"marketing-uplift-modeling"
+"marketing-uplift-modeling",
+"marketing-x-mix-coherence",
+"marketing-x-mmm-modern",
+"marketing-x-seven-ps"
 ],
 "marketing-behavioral-targeting": [
 "marketing-behavioral-trigger",
-"marketing-behaviors",
 "marketing-cohort-analysis-behavioral",
 "marketing-contextual-keyword-targeting",
 "marketing-contextual-targeting",
-"marketing-customer-segmentation",
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
 "marketing-list-segmentation-behavioral",
-"marketing-preference-based-segmentation",
-"marketing-psychographic-segmentation",
-"marketing-segmentation",
 "marketing-targeting",
-"marketing-x-liste-dynamique"
+"marketing-x-targeting-strategies"
 ],
 "marketing-behavioral-trigger": [
 "marketing-behavioral-targeting",
-"marketing-behaviors",
 "marketing-cohort-analysis-behavioral",
 "marketing-drip-sequence",
 "marketing-list-segmentation-behavioral",
 "marketing-urgency-trigger",
-"marketing-x-declencheur-condition-action",
-"marketing-x-liste-dynamique"
-],
-"marketing-behaviors": [
-"marketing-behavioral-targeting",
-"marketing-behavioral-trigger",
-"marketing-list-segmentation-behavioral"
+"marketing-x-declencheur-condition-action"
 ],
 "marketing-below-the-fold": [
 "marketing-above-the-fold"
 ],
 "marketing-benefit-driven-copy": [
 "marketing-ad-copy",
-"marketing-copywriting",
 "marketing-data-driven-attribution-dda",
 "marketing-micro-copy",
-"marketing-net-profit"
+"marketing-x-feature-advantage-benefit"
 ],
 "marketing-black-hat-link-farm": [
 "marketing-black-hat-seo",
 "marketing-broken-link",
 "marketing-dofollow-link",
 "marketing-external-link",
-"marketing-external-linking",
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-link-building",
@@ -2048,9 +1959,6 @@
 "marketing-marginal-cac",
 "marketing-marketing-efficiency-ratio"
 ],
-"marketing-blogging": [
-"marketing-guest-posting"
-],
 "marketing-blue-ocean-strategy": [
 "marketing-red-ocean-strategy"
 ],
@@ -2060,7 +1968,6 @@
 "marketing-bounce-rate": [
 "marketing-bounce-rate-ga4",
 "marketing-engagement-rate-ga4",
-"marketing-exit-rate",
 "marketing-hard-bounce",
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-soft-bounce"
@@ -2094,6 +2001,7 @@
 "marketing-employee-advocacy",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2113,15 +2021,13 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-notoriete-assistee-spontanee",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
-"marketing-x-pyramide-de-keller-cbbe",
-"marketing-zero-knowledge-proofs"
+"marketing-x-pyramide-de-keller-cbbe"
 ],
 "marketing-brand-dilution": [
 "marketing-brand-advocacy",
@@ -2138,10 +2044,9 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2162,11 +2067,9 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-internal-link-equity",
-"marketing-venture-capital",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2189,11 +2092,9 @@
 "marketing-internal-link-equity",
 "marketing-pca-principal-component-analysis",
 "marketing-quality-score-components",
-"marketing-venture-capital",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2221,11 +2122,10 @@
 "marketing-predictive-modeling",
 "marketing-propensity-modeling",
 "marketing-uplift-modeling",
-"marketing-venture-capital",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
+"marketing-x-mmm-modern",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2245,10 +2145,9 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2268,10 +2167,9 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2293,10 +2191,9 @@
 "marketing-distinctive-brand-assets",
 "marketing-identity-resolution",
 "marketing-social-identity-theory",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2319,6 +2216,7 @@
 "marketing-incrementality-lift",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2338,12 +2236,11 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-keyword-ranking",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
+"marketing-x-positioning-statement",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
 ],
@@ -2362,10 +2259,9 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-notoriete-assistee-spontanee",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
@@ -2388,6 +2284,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2412,11 +2309,10 @@
 "marketing-voice-of-the-customer-voc",
 "marketing-voice-search",
 "marketing-voice-search-optimization",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-esov-excess-share-of-voice",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe",
@@ -2441,14 +2337,11 @@
 "marketing-programmatic-direct",
 "marketing-x-avis-google"
 ],
-"marketing-breadcrumbs": [
-"marketing-feed"
-],
 "marketing-break-even-point": [
 "marketing-category-entry-points",
 "marketing-pain-point",
 "marketing-saturation-point",
-"marketing-touchpoint"
+"marketing-x-grp"
 ],
 "marketing-broad-match": [
 "marketing-exact-match",
@@ -2458,7 +2351,6 @@
 "marketing-black-hat-link-farm",
 "marketing-dofollow-link",
 "marketing-external-link",
-"marketing-external-linking",
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-link-building",
@@ -2477,7 +2369,8 @@
 "marketing-buyer-intent": [
 "marketing-buyer-persona",
 "marketing-exit-intent",
-"marketing-user-intent"
+"marketing-user-intent",
+"marketing-x-fit-intent-scoring"
 ],
 "marketing-buyer-persona": [
 "marketing-buyer-intent",
@@ -2512,7 +2405,8 @@
 "marketing-api-call"
 ],
 "marketing-canonical-conflict": [
-"marketing-canonical-tag"
+"marketing-canonical-tag",
+"marketing-x-channel-conflict"
 ],
 "marketing-canonical-tag": [
 "marketing-canonical-conflict",
@@ -2520,8 +2414,6 @@
 "marketing-h1-tag",
 "marketing-h2-tag",
 "marketing-hreflang-tag",
-"marketing-hreflang-tags",
-"marketing-tagging",
 "marketing-title-tag"
 ],
 "marketing-canonicalization": [
@@ -2531,8 +2423,6 @@
 "marketing-conversions-api-capi"
 ],
 "marketing-cart-abandonment-rate": [
-"marketing-market-basket-analysis",
-"marketing-x-leviers-panier-moyen",
 "marketing-x-relance-panier-abandonne"
 ],
 "marketing-category-entry-points": [
@@ -2540,7 +2430,8 @@
 "marketing-mental-availability",
 "marketing-pain-point",
 "marketing-saturation-point",
-"marketing-touchpoint"
+"marketing-x-category-management",
+"marketing-x-grp"
 ],
 "marketing-causal-impact-analysis": [
 "ia-survival-analysis",
@@ -2595,30 +2486,24 @@
 "marketing-change-management": [
 "marketing-community-management",
 "marketing-p-l-management",
-"marketing-stakeholder-management"
+"marketing-stakeholder-management",
+"marketing-x-category-management"
 ],
 "marketing-charm-pricing": [
 "marketing-dynamic-pricing",
-"marketing-first-price-auction",
 "marketing-penetration-pricing",
 "marketing-prestige-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
 "marketing-psychological-pricing",
-"marketing-second-price-auction",
 "marketing-tiered-pricing",
-"marketing-value-based-pricing"
+"marketing-value-based-pricing",
+"marketing-x-cost-plus-pricing"
 ],
 "marketing-chatbot": [
 "marketing-bot",
 "marketing-chatbot-flow"
 ],
 "marketing-chatbot-flow": [
-"marketing-agentic-workflows",
-"marketing-chatbot",
-"marketing-data-stream",
-"marketing-product-feed",
-"marketing-x-flux-google-shopping"
+"marketing-chatbot"
 ],
 "marketing-churn-analysis": [
 "ia-survival-analysis",
@@ -2662,7 +2547,6 @@
 "marketing-negative-churn",
 "marketing-net-churn",
 "marketing-propensity-to-churn",
-"marketing-retention-rate",
 "marketing-revenue-churn",
 "marketing-x-score-de-churn"
 ],
@@ -2719,11 +2603,7 @@
 ],
 "marketing-click-rate": [
 "marketing-first-click-attribution",
-"marketing-keyword-density",
 "marketing-last-click-attribution",
-"marketing-open-rate",
-"marketing-repeat-purchase-rate",
-"marketing-unsubscribe-rate",
 "marketing-zero-click-search"
 ],
 "marketing-closed-loop-attribution": [
@@ -2736,39 +2616,22 @@
 "marketing-first-click-attribution",
 "marketing-growth-loop",
 "marketing-last-click-attribution",
-"marketing-lifecycle-marketing",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
 "marketing-omnichannel-attribution",
-"marketing-sales-cycle",
 "marketing-shapley-value-attribution",
 "marketing-time-decay-attribution",
 "marketing-viral-loop",
-"marketing-x-etapes-du-cycle-de-vie"
+"marketing-x-closed-loop"
 ],
 "marketing-closed-loop-marketing": [
 "marketing-closed-loop-attribution",
 "marketing-customer-feedback-loop",
 "marketing-growth-loop",
-"marketing-lifecycle-marketing",
-"marketing-sales-cycle",
 "marketing-viral-loop",
-"marketing-x-etapes-du-cycle-de-vie"
-],
-"marketing-clutter": [
-"marketing-ad-copy",
-"marketing-ad-exhaustion",
-"marketing-ad-fatigue",
-"marketing-ad-fraud-sivt",
-"marketing-ad-inventory",
-"marketing-ad-spend",
-"marketing-market-saturation",
-"marketing-native-ad-unit",
-"marketing-saturation-point"
+"marketing-x-closed-loop"
 ],
 "marketing-clv-cac-ratio-target": [
 "marketing-blended-cac",
@@ -2780,9 +2643,9 @@
 "marketing-ltv-cac-ratio-2",
 "marketing-marginal-cac",
 "marketing-marketing-efficiency-ratio",
-"marketing-s-m-a-r-t-goals",
 "marketing-signal-to-noise-ratio",
-"marketing-target-audience"
+"marketing-target-audience",
+"marketing-x-stp"
 ],
 "marketing-clv-prediction": [
 "marketing-churn-prediction",
@@ -2807,8 +2670,7 @@
 "marketing-emotional-branding"
 ],
 "marketing-co-creation": [
-"marketing-crowdsourcing",
-"marketing-programmatic-creative"
+"marketing-crowdsourcing"
 ],
 "marketing-cognitive-bias": [
 "marketing-anchoring-bias",
@@ -2820,7 +2682,8 @@
 "marketing-ingroup-bias",
 "marketing-lookback-window-bias",
 "marketing-selection-bias",
-"marketing-survivorship-bias"
+"marketing-survivorship-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-cognitive-dissonance": [
 "marketing-cognitive-bias",
@@ -2874,8 +2737,7 @@
 "marketing-rfm-analysis",
 "marketing-s-w-o-t-analysis",
 "marketing-sentiment-analysis",
-"marketing-swot-analysis",
-"marketing-x-liste-dynamique"
+"marketing-swot-analysis"
 ],
 "marketing-cohort-retention-curve": [
 "marketing-cohort-analysis",
@@ -2904,15 +2766,11 @@
 "marketing-crm",
 "marketing-email-deliverability",
 "marketing-email-marketing",
-"marketing-pain-point"
+"marketing-x-email-b2b",
+"marketing-x-email-b2c"
 ],
 "marketing-commitment-and-consistency": [
-"marketing-engagement",
-"marketing-engagement-bait",
-"marketing-engagement-rate",
-"marketing-engagement-rate-formula",
-"marketing-engagement-rate-ga4",
-"marketing-engagement-rate-per-reach",
+"marketing-x-brand-consistency",
 "marketing-x-coherence-omnicanale-marque"
 ],
 "marketing-community-led-growth": [
@@ -2927,11 +2785,13 @@
 "marketing-change-management",
 "marketing-community-led-growth",
 "marketing-p-l-management",
-"marketing-stakeholder-management"
+"marketing-stakeholder-management",
+"marketing-x-category-management"
 ],
 "marketing-competitive-advantage": [
 "marketing-competitive-analysis",
-"marketing-first-mover-advantage"
+"marketing-first-mover-advantage",
+"marketing-x-feature-advantage-benefit"
 ],
 "marketing-competitive-analysis": [
 "ia-survival-analysis",
@@ -2940,7 +2800,6 @@
 "marketing-cohort-analysis",
 "marketing-cohort-analysis-behavioral",
 "marketing-competitive-advantage",
-"marketing-core-competency",
 "marketing-customer-cohort-analysis",
 "marketing-keyword-gap-analysis",
 "marketing-latent-class-analysis",
@@ -2966,15 +2825,11 @@
 "marketing-composable-cdp",
 "marketing-full-stack-marketer",
 "marketing-microservices",
-"marketing-skyscraper-technique",
-"marketing-tech-stack-audit",
-"marketing-technical-audit",
-"marketing-technical-seo-audit"
+"marketing-tech-stack-audit"
 ],
 "marketing-confidence-level": [
-"marketing-quality-score",
-"marketing-quality-score-components",
-"marketing-statistical-significance"
+"marketing-statistical-significance",
+"marketing-x-product-levels"
 ],
 "marketing-confirmation-bias": [
 "marketing-anchoring-bias",
@@ -2984,34 +2839,26 @@
 "marketing-ingroup-bias",
 "marketing-lookback-window-bias",
 "marketing-selection-bias",
-"marketing-survivorship-bias"
+"marketing-survivorship-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-consent-mode-v2": [
-"marketing-x-consentement-dans-le-crm"
-],
-"marketing-content-calendar": [
-"marketing-editorial-policy"
+"marketing-x-consentement-dans-le-crm",
+"marketing-x-cookie-consent-france"
 ],
 "marketing-content-decay": [
 "marketing-decay-rate",
-"marketing-evergreen-content-strategy",
 "marketing-lead-decay",
 "marketing-time-decay-attribution"
 ],
 "marketing-contextual-advertising": [
-"marketing-ad-load",
-"marketing-backlink",
 "marketing-contextual-commerce",
 "marketing-contextual-intelligence",
 "marketing-contextual-keyword-targeting",
 "marketing-contextual-targeting",
-"marketing-internal-linking",
-"marketing-interstitial-ad",
-"marketing-mid-roll-ad",
 "marketing-native-advertising",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad",
-"marketing-programmatic-advertising"
+"marketing-programmatic-advertising",
+"marketing-x-comparative-ads"
 ],
 "marketing-contextual-commerce": [
 "marketing-contextual-advertising",
@@ -3019,7 +2866,8 @@
 "marketing-contextual-keyword-targeting",
 "marketing-contextual-targeting",
 "marketing-headless-commerce",
-"marketing-headless-e-commerce"
+"marketing-headless-e-commerce",
+"marketing-x-ecom-revenue-equation"
 ],
 "marketing-contextual-intelligence": [
 "marketing-artificial-intelligence-ai",
@@ -3034,8 +2882,6 @@
 "marketing-contextual-commerce",
 "marketing-contextual-intelligence",
 "marketing-contextual-targeting",
-"marketing-core-competency",
-"marketing-customer-segmentation",
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
@@ -3045,16 +2891,13 @@
 "marketing-keyword-gap-analysis",
 "marketing-keyword-ranking",
 "marketing-keyword-stuffing",
-"marketing-list-segmentation-behavioral",
 "marketing-long-tail-keyword",
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
-"marketing-preference-based-segmentation",
-"marketing-psychographic-segmentation",
-"marketing-segmentation",
 "marketing-targeting",
-"marketing-x-pages-locales"
+"marketing-x-pages-locales",
+"marketing-x-targeting-strategies"
 ],
 "marketing-contextual-targeting": [
 "marketing-behavioral-targeting",
@@ -3062,15 +2905,11 @@
 "marketing-contextual-commerce",
 "marketing-contextual-intelligence",
 "marketing-contextual-keyword-targeting",
-"marketing-customer-segmentation",
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
-"marketing-list-segmentation-behavioral",
-"marketing-preference-based-segmentation",
-"marketing-psychographic-segmentation",
-"marketing-segmentation",
-"marketing-targeting"
+"marketing-targeting",
+"marketing-x-targeting-strategies"
 ],
 "marketing-continuous-learning": [
 "marketing-federated-learning",
@@ -3078,11 +2917,9 @@
 "marketing-machine-learning-ml"
 ],
 "marketing-contribution-margin": [
-"marketing-cost-per-mille-cpm",
 "marketing-gross-margin",
-"marketing-opportunity-cost",
-"marketing-sunk-cost-fallacy",
-"marketing-unit-margin"
+"marketing-unit-margin",
+"marketing-x-margin-vs-markup"
 ],
 "marketing-conversion": [
 "marketing-assisted-conversion",
@@ -3105,8 +2942,6 @@
 "marketing-conversion",
 "marketing-conversion-rate",
 "marketing-conversions-api-capi",
-"marketing-customer-journey",
-"marketing-customer-journey-mapping",
 "marketing-freemium-conversion-rate",
 "marketing-lead-magnet-conversion-rate",
 "marketing-macro-conversion",
@@ -3127,7 +2962,6 @@
 "marketing-macro-conversion",
 "marketing-micro-conversion",
 "marketing-micro-conversions",
-"marketing-thank-you-page",
 "marketing-view-through-conversion",
 "marketing-x-store-conversion-rate"
 ],
@@ -3149,58 +2983,36 @@
 ],
 "marketing-cookie": [
 "marketing-cookie-deprecation",
-"marketing-cookieless-tracking",
 "marketing-first-party-cookies",
-"marketing-third-party-cookies-deprecation"
+"marketing-third-party-cookies-deprecation",
+"marketing-x-cookie-consent-france"
 ],
 "marketing-cookie-deprecation": [
-"marketing-abm-tiers",
 "marketing-cookie",
-"marketing-cookieless-tracking",
 "marketing-first-party-cookies",
-"marketing-influencer-tiers",
-"marketing-peak-end-rule",
-"marketing-third-party-cookies-deprecation"
+"marketing-third-party-cookies-deprecation",
+"marketing-x-cookie-consent-france"
 ],
 "marketing-cookieless-tracking": [
-"marketing-cookie",
-"marketing-cookie-deprecation",
 "marketing-cross-device-tracking",
 "marketing-deterministic-tracking",
 "marketing-event-tracking",
 "marketing-eye-tracking",
-"marketing-first-party-cookies",
 "marketing-probabilistic-tracking",
-"marketing-server-side-tracking",
-"marketing-third-party-cookies-deprecation"
-],
-"marketing-copywriting": [
-"marketing-benefit-driven-copy"
+"marketing-server-side-tracking"
 ],
 "marketing-core-competency": [
-"marketing-competitive-analysis",
-"marketing-contextual-keyword-targeting",
-"marketing-core-web-vitals",
-"marketing-exact-match",
-"marketing-keyword",
-"marketing-keyword-density",
-"marketing-keyword-difficulty",
-"marketing-keyword-ranking",
-"marketing-long-tail-keyword",
-"marketing-lsi-keywords",
-"marketing-negative-keyword",
-"marketing-negative-keywords",
-"marketing-x-pages-locales"
+"marketing-core-web-vitals"
 ],
 "marketing-core-web-vitals": [
 "marketing-core-competency"
 ],
 "marketing-cost-per-mille-cpm": [
-"marketing-contribution-margin",
 "marketing-cpm",
 "marketing-engagement-rate-per-reach",
 "marketing-opportunity-cost",
 "marketing-sunk-cost-fallacy",
+"marketing-x-cost-plus-pricing",
 "marketing-x-frais-de-port-et-livraison"
 ],
 "marketing-cpa": [
@@ -3214,7 +3026,8 @@
 ],
 "marketing-crawl-budget": [
 "marketing-crawl-depth",
-"marketing-zero-base-budgeting"
+"marketing-guerilla-marketing",
+"marketing-x-budget-vs-actual"
 ],
 "marketing-crawl-depth": [
 "marketing-crawl-budget"
@@ -3240,10 +3053,12 @@
 "marketing-event-tracking",
 "marketing-eye-tracking",
 "marketing-probabilistic-tracking",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-cross-sell-upsell"
 ],
 "marketing-cross-selling": [
-"marketing-cross-device-tracking"
+"marketing-cross-device-tracking",
+"marketing-x-cross-sell-upsell"
 ],
 "marketing-crowdsourcing": [
 "marketing-co-creation"
@@ -3318,12 +3133,12 @@
 "marketing-quality-score",
 "marketing-quality-score-components",
 "marketing-readability-score",
+"marketing-x-nps",
 "marketing-x-score-de-churn",
 "marketing-x-score-rfm"
 ],
 "marketing-customer-experience-cx": [
-"marketing-search-generative-experience-sge",
-"marketing-x-store-listing-experiments"
+"marketing-search-generative-experience-sge"
 ],
 "marketing-customer-feedback": [
 "marketing-customer-feedback-loop"
@@ -3333,12 +3148,9 @@
 "marketing-closed-loop-marketing",
 "marketing-customer-feedback",
 "marketing-growth-loop",
-"marketing-lifecycle-marketing",
-"marketing-retention-rate",
-"marketing-sales-cycle",
 "marketing-viral-loop",
 "marketing-voice-of-the-customer-voc",
-"marketing-x-etapes-du-cycle-de-vie"
+"marketing-x-closed-loop"
 ],
 "marketing-customer-health-score": [
 "marketing-customer-effort-score-ces",
@@ -3347,18 +3159,16 @@
 "marketing-quality-score",
 "marketing-quality-score-components",
 "marketing-readability-score",
+"marketing-x-nps",
 "marketing-x-score-de-churn",
 "marketing-x-score-rfm"
 ],
 "marketing-customer-journey": [
-"marketing-conversion-path",
 "marketing-customer-journey-mapping",
 "marketing-funnel"
 ],
 "marketing-customer-journey-mapping": [
-"marketing-conversion-path",
-"marketing-customer-journey",
-"marketing-site-map"
+"marketing-customer-journey"
 ],
 "marketing-customer-persona-detailed": [
 "marketing-buyer-persona",
@@ -3369,23 +3179,16 @@
 "marketing-progressive-profiling"
 ],
 "marketing-customer-segmentation": [
-"marketing-behavioral-targeting",
-"marketing-contextual-keyword-targeting",
-"marketing-contextual-targeting",
-"marketing-hyperlocal-targeting",
-"marketing-interest-targeting",
 "marketing-list-segmentation-behavioral",
 "marketing-preference-based-segmentation",
 "marketing-psychographic-segmentation",
 "marketing-segment",
 "marketing-segmentation",
-"marketing-targeting"
+"marketing-x-segmentation-criteria"
 ],
 "marketing-customer-win-back-campaign": [
 "marketing-churn-prevention-workflow",
-"marketing-payback-period",
-"marketing-win-rate",
-"marketing-x-relance-panier-abandonne"
+"marketing-win-rate"
 ],
 "marketing-cx-architecture": [
 "marketing-api-first-architecture",
@@ -3399,11 +3202,13 @@
 "marketing-dark-funnel": [
 "marketing-dark-social",
 "marketing-evergreen-funnel",
-"marketing-funnel"
+"marketing-funnel",
+"marketing-x-dark-patterns"
 ],
 "marketing-dark-social": [
 "marketing-dark-funnel",
-"marketing-direct-traffic"
+"marketing-direct-traffic",
+"marketing-x-dark-patterns"
 ],
 "marketing-dashboard": [
 "marketing-data-visualization"
@@ -3417,93 +3222,28 @@
 "marketing-attribution-window",
 "marketing-benefit-driven-copy",
 "marketing-closed-loop-attribution",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
 "marketing-omnichannel-attribution",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
 "marketing-shapley-value-attribution",
-"marketing-time-decay-attribution",
-"marketing-value-based-pricing",
-"marketing-x-donnees-structurees-product"
+"marketing-time-decay-attribution"
 ],
 "marketing-data-enrichment": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product",
 "marketing-zero-party-data-enrichment"
 ],
 "marketing-data-governance": [
 "marketing-ai-governance",
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-governance-policy",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
+"marketing-governance-policy"
 ],
 "marketing-data-lakehouse": [
 "marketing-data-warehouse"
 ],
-"marketing-data-lineage": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
-],
 "marketing-data-orchestration": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-marketing-orchestration",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
+"marketing-marketing-orchestration"
 ],
 "marketing-data-privacy-vault": [
 "marketing-differential-privacy",
@@ -3511,52 +3251,8 @@
 "marketing-privacy-sandbox",
 "marketing-privacy-sandbox-topics"
 ],
-"marketing-data-sovereignty": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
-],
-"marketing-data-stream": [
-"marketing-agentic-workflows",
-"marketing-chatbot-flow",
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-product-feed",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product",
-"marketing-x-flux-google-shopping"
-],
 "marketing-data-visualization": [
-"marketing-dashboard",
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
+"marketing-dashboard"
 ],
 "marketing-data-warehouse": [
 "marketing-data-lakehouse"
@@ -3565,7 +3261,8 @@
 "marketing-dynamic-creative-optimization-dco"
 ],
 "marketing-deal-size": [
-"marketing-sample-size"
+"marketing-sample-size",
+"marketing-x-opportunity"
 ],
 "marketing-decay-rate": [
 "marketing-content-decay",
@@ -3582,25 +3279,13 @@
 "marketing-zeigarnik-effect"
 ],
 "marketing-demand-capture": [
-"marketing-demand-generation"
+"marketing-demand-generation",
+"marketing-x-needs-wants-demand"
 ],
 "marketing-demand-generation": [
 "marketing-demand-capture",
-"marketing-lead-generation"
-],
-"marketing-demographics": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
+"marketing-lead-generation",
+"marketing-x-needs-wants-demand"
 ],
 "marketing-desktop-traffic": [
 "marketing-direct-traffic",
@@ -3641,7 +3326,8 @@
 ],
 "marketing-dimension-reduction": [
 "marketing-custom-dimension",
-"marketing-pca-principal-component-analysis"
+"marketing-pca-principal-component-analysis",
+"marketing-x-price-reduction-30-days"
 ],
 "marketing-direct-mail": [
 "marketing-branding-vs-direct-response",
@@ -3651,7 +3337,6 @@
 "marketing-direct-to-consumer-d2c-advanced",
 "marketing-direct-to-consumer-dtc",
 "marketing-direct-traffic",
-"marketing-email-deliverability",
 "marketing-programmatic-direct"
 ],
 "marketing-direct-message-dm": [
@@ -3663,7 +3348,6 @@
 "marketing-direct-to-consumer-dtc",
 "marketing-direct-traffic",
 "marketing-programmatic-direct",
-"marketing-sequential-messaging",
 "marketing-social-graph"
 ],
 "marketing-direct-response": [
@@ -3697,7 +3381,8 @@
 "marketing-direct-response-marketing",
 "marketing-direct-to-consumer-dtc",
 "marketing-direct-traffic",
-"marketing-programmatic-direct"
+"marketing-programmatic-direct",
+"marketing-x-email-b2c"
 ],
 "marketing-direct-to-consumer-dtc": [
 "marketing-branding-vs-direct-response",
@@ -3708,7 +3393,8 @@
 "marketing-direct-response-marketing",
 "marketing-direct-to-consumer-d2c-advanced",
 "marketing-direct-traffic",
-"marketing-programmatic-direct"
+"marketing-programmatic-direct",
+"marketing-x-email-b2c"
 ],
 "marketing-direct-traffic": [
 "marketing-branding-vs-direct-response",
@@ -3745,10 +3431,9 @@
 "marketing-brand-salience",
 "marketing-brand-suitability",
 "marketing-brand-voice",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -3766,9 +3451,7 @@
 "marketing-domain-rating-dr"
 ],
 "marketing-dofollow": [
-"marketing-dofollow-link",
-"marketing-nofollow",
-"marketing-nofollow-link"
+"marketing-dofollow-link"
 ],
 "marketing-dofollow-link": [
 "marketing-backlink",
@@ -3787,13 +3470,12 @@
 "marketing-authority",
 "marketing-authority-bias",
 "marketing-dns-domain-name-system",
-"marketing-domain-rating-dr",
-"marketing-internal-link-equity",
-"marketing-keyword-ranking"
+"marketing-domain-rating-dr"
 ],
 "marketing-domain-rating-dr": [
 "marketing-dns-domain-name-system",
 "marketing-domain-authority",
+"marketing-x-grp",
 "marketing-x-store-ratings"
 ],
 "marketing-drip-campaign": [
@@ -3802,10 +3484,8 @@
 "marketing-drip-sequence": [
 "marketing-behavioral-trigger",
 "marketing-drip-campaign",
-"marketing-x-sequence-de-nurturing"
-],
-"marketing-dsp": [
-"marketing-ssp"
+"marketing-x-sequence-de-nurturing",
+"marketing-x-welcome-sequence"
 ],
 "marketing-dwell-time": [
 "marketing-pogo-sticking",
@@ -3819,7 +3499,6 @@
 "marketing-dynamic-pricing",
 "marketing-dynamic-remarketing",
 "marketing-dynamic-search-ads-dsa",
-"marketing-interest-targeting",
 "marketing-x-liste-dynamique"
 ],
 "marketing-dynamic-creative": [
@@ -3855,15 +3534,12 @@
 "marketing-dynamic-creative-optimization-dco",
 "marketing-dynamic-remarketing",
 "marketing-dynamic-search-ads-dsa",
-"marketing-first-price-auction",
 "marketing-penetration-pricing",
 "marketing-prestige-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
 "marketing-psychological-pricing",
-"marketing-second-price-auction",
 "marketing-tiered-pricing",
 "marketing-value-based-pricing",
+"marketing-x-cost-plus-pricing",
 "marketing-x-liste-dynamique"
 ],
 "marketing-dynamic-remarketing": [
@@ -3877,29 +3553,18 @@
 "marketing-x-liste-dynamique"
 ],
 "marketing-dynamic-search-ads-dsa": [
-"marketing-ad-extension",
-"marketing-ad-extensions-assets",
 "marketing-dynamic-content",
 "marketing-dynamic-creative",
 "marketing-dynamic-creative-optimization-dco",
 "marketing-dynamic-pricing",
 "marketing-dynamic-remarketing",
-"marketing-interstitial-ad",
-"marketing-mid-roll-ad",
-"marketing-native-ad-unit",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad",
 "marketing-x-liste-dynamique"
 ],
 "marketing-economies-of-scale": [
 "marketing-economies-of-scope"
 ],
 "marketing-economies-of-scope": [
-"marketing-economies-of-scale",
-"marketing-engagement-rate-per-reach",
-"marketing-organic-reach",
-"marketing-reach",
-"marketing-reach-frequency"
+"marketing-economies-of-scale"
 ],
 "marketing-edge-computing": [
 "marketing-edge-personalization"
@@ -3910,7 +3575,6 @@
 "marketing-personalization"
 ],
 "marketing-editorial-policy": [
-"marketing-content-calendar",
 "marketing-governance-policy",
 "marketing-privacy-policy",
 "marketing-style-guide"
@@ -3918,13 +3582,16 @@
 "marketing-email-deliverability": [
 "marketing-amp-for-email",
 "marketing-cold-email",
-"marketing-direct-mail",
-"marketing-email-marketing"
+"marketing-email-marketing",
+"marketing-x-email-b2b",
+"marketing-x-email-b2c"
 ],
 "marketing-email-marketing": [
 "marketing-amp-for-email",
 "marketing-cold-email",
-"marketing-email-deliverability"
+"marketing-email-deliverability",
+"marketing-x-email-b2b",
+"marketing-x-email-b2c"
 ],
 "marketing-emotional-branding": [
 "marketing-branding",
@@ -3937,33 +3604,32 @@
 "marketing-customer-advocacy"
 ],
 "marketing-engagement": [
-"marketing-commitment-and-consistency",
 "marketing-engagement-bait",
 "marketing-engagement-rate",
 "marketing-engagement-rate-formula",
 "marketing-engagement-rate-ga4",
-"marketing-engagement-rate-per-reach"
+"marketing-engagement-rate-per-reach",
+"marketing-x-re-engagement"
 ],
 "marketing-engagement-bait": [
-"marketing-commitment-and-consistency",
 "marketing-engagement",
 "marketing-engagement-rate",
 "marketing-engagement-rate-formula",
 "marketing-engagement-rate-ga4",
-"marketing-engagement-rate-per-reach"
+"marketing-engagement-rate-per-reach",
+"marketing-x-re-engagement"
 ],
 "marketing-engagement-rate": [
-"marketing-commitment-and-consistency",
 "marketing-engagement",
 "marketing-engagement-bait",
 "marketing-engagement-rate-formula",
 "marketing-engagement-rate-ga4",
-"marketing-engagement-rate-per-reach"
+"marketing-engagement-rate-per-reach",
+"marketing-x-re-engagement"
 ],
 "marketing-engagement-rate-formula": [
 "marketing-cac-payback-formula",
 "marketing-churn-rate-formula",
-"marketing-commitment-and-consistency",
 "marketing-engagement",
 "marketing-engagement-bait",
 "marketing-engagement-rate",
@@ -3971,24 +3637,23 @@
 "marketing-engagement-rate-per-reach",
 "marketing-headline-formula",
 "marketing-ltv-formula-simple",
-"marketing-payback-period-formula"
+"marketing-payback-period-formula",
+"marketing-x-re-engagement"
 ],
 "marketing-engagement-rate-ga4": [
 "marketing-bounce-rate",
 "marketing-bounce-rate-ga4",
-"marketing-commitment-and-consistency",
 "marketing-engagement",
 "marketing-engagement-bait",
 "marketing-engagement-rate",
 "marketing-engagement-rate-formula",
 "marketing-engagement-rate-per-reach",
 "marketing-exploration-ga4",
-"marketing-ga4"
+"marketing-ga4",
+"marketing-x-re-engagement"
 ],
 "marketing-engagement-rate-per-reach": [
-"marketing-commitment-and-consistency",
 "marketing-cost-per-mille-cpm",
-"marketing-economies-of-scope",
 "marketing-engagement",
 "marketing-engagement-bait",
 "marketing-engagement-rate",
@@ -3996,10 +3661,11 @@
 "marketing-engagement-rate-ga4",
 "marketing-organic-reach",
 "marketing-reach",
-"marketing-reach-frequency"
+"marketing-reach-frequency",
+"marketing-x-re-engagement"
 ],
-"marketing-entity-relationship-diagram-erd": [
-"marketing-signal-to-noise-ratio"
+"marketing-enhanced-measurement": [
+"marketing-x-closed-loop"
 ],
 "marketing-etl": [
 "marketing-reverse-etl"
@@ -4017,7 +3683,6 @@
 "marketing-evergreen-funnel"
 ],
 "marketing-evergreen-content-strategy": [
-"marketing-content-decay",
 "marketing-evergreen-content",
 "marketing-evergreen-funnel"
 ],
@@ -4029,22 +3694,16 @@
 ],
 "marketing-exact-match": [
 "marketing-broad-match",
-"marketing-core-competency",
-"marketing-keyword",
-"marketing-keyword-difficulty",
-"marketing-keyword-ranking",
-"marketing-long-tail-keyword",
-"marketing-negative-keyword",
 "marketing-phrase-match"
 ],
 "marketing-exit-intent": [
 "marketing-buyer-intent",
 "marketing-exit-rate",
 "marketing-exit-strategy",
-"marketing-user-intent"
+"marketing-user-intent",
+"marketing-x-fit-intent-scoring"
 ],
 "marketing-exit-rate": [
-"marketing-bounce-rate",
 "marketing-exit-intent",
 "marketing-exit-strategy"
 ],
@@ -4055,10 +3714,10 @@
 "marketing-expansion-revenue": [
 "marketing-aarrr-revenue",
 "marketing-gross-revenue-retention-grr",
-"marketing-net-churn",
 "marketing-net-revenue-retention-nrr",
 "marketing-recurring-revenue",
-"marketing-revenue-churn"
+"marketing-revenue-churn",
+"marketing-x-ecom-revenue-equation"
 ],
 "marketing-exploration-ga4": [
 "marketing-bounce-rate-ga4",
@@ -4066,29 +3725,20 @@
 "marketing-ga4"
 ],
 "marketing-external-link": [
-"marketing-backlink",
 "marketing-black-hat-link-farm",
 "marketing-broken-link",
 "marketing-dofollow-link",
 "marketing-external-linking",
 "marketing-internal-link",
 "marketing-internal-link-equity",
-"marketing-internal-linking",
 "marketing-link-building",
 "marketing-nofollow-link"
 ],
 "marketing-external-linking": [
 "marketing-backlink",
-"marketing-black-hat-link-farm",
-"marketing-broken-link",
 "marketing-dofollow-link",
 "marketing-external-link",
-"marketing-internal-link",
-"marketing-internal-link-equity",
-"marketing-internal-linking",
-"marketing-link-building",
-"marketing-nofollow-link",
-"marketing-referral-traffic"
+"marketing-internal-linking"
 ],
 "marketing-eye-tracking": [
 "marketing-cookieless-tracking",
@@ -4099,14 +3749,15 @@
 "marketing-server-side-tracking"
 ],
 "marketing-f-pattern": [
+"marketing-x-dark-patterns",
 "marketing-z-pattern"
 ],
 "marketing-feature-flags": [
-"marketing-serp-features"
+"marketing-serp-features",
+"marketing-x-feature-advantage-benefit"
 ],
 "marketing-featured-snippet": [
-"marketing-rich-snippets",
-"marketing-serp"
+"marketing-rich-snippets"
 ],
 "marketing-federated-learning": [
 "marketing-continuous-learning",
@@ -4114,7 +3765,6 @@
 "marketing-machine-learning-ml"
 ],
 "marketing-feed": [
-"marketing-breadcrumbs",
 "marketing-product-feed",
 "marketing-x-flux-google-shopping"
 ],
@@ -4142,8 +3792,6 @@
 "marketing-first-principles-thinking",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-mobile-first-indexing",
@@ -4151,6 +3799,7 @@
 "marketing-omnichannel-attribution",
 "marketing-shapley-value-attribution",
 "marketing-time-decay-attribution",
+"marketing-x-product-lever",
 "marketing-zero-click-search"
 ],
 "marketing-first-contentful-paint": [
@@ -4164,7 +3813,8 @@
 "marketing-first-price-auction",
 "marketing-first-principles-thinking",
 "marketing-inp-interaction-to-next-paint",
-"marketing-mobile-first-indexing"
+"marketing-mobile-first-indexing",
+"marketing-x-product-lever"
 ],
 "marketing-first-mover-advantage": [
 "ia-first-party-data",
@@ -4177,7 +3827,9 @@
 "marketing-first-party-data-strategy",
 "marketing-first-price-auction",
 "marketing-first-principles-thinking",
-"marketing-mobile-first-indexing"
+"marketing-mobile-first-indexing",
+"marketing-x-feature-advantage-benefit",
+"marketing-x-product-lever"
 ],
 "marketing-first-party-cookies": [
 "ia-first-party-data",
@@ -4187,7 +3839,6 @@
 "marketing-api-first-strategy",
 "marketing-cookie",
 "marketing-cookie-deprecation",
-"marketing-cookieless-tracking",
 "marketing-first-click-attribution",
 "marketing-first-contentful-paint",
 "marketing-first-mover-advantage",
@@ -4196,6 +3847,8 @@
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-cookie-consent-france",
+"marketing-x-product-lever",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -4214,6 +3867,7 @@
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-product-lever",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -4222,8 +3876,6 @@
 "ia-first-party-data",
 "marketing-api-first-architecture",
 "marketing-api-first-strategy",
-"marketing-charm-pricing",
-"marketing-dynamic-pricing",
 "marketing-first-click-attribution",
 "marketing-first-contentful-paint",
 "marketing-first-mover-advantage",
@@ -4231,14 +3883,12 @@
 "marketing-first-party-data-strategy",
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
-"marketing-penetration-pricing",
-"marketing-prestige-pricing",
 "marketing-price-elasticity",
 "marketing-price-skimming",
-"marketing-psychological-pricing",
 "marketing-second-price-auction",
-"marketing-tiered-pricing",
-"marketing-value-based-pricing"
+"marketing-x-price-lever",
+"marketing-x-price-reduction-30-days",
+"marketing-x-product-lever"
 ],
 "marketing-first-principles-thinking": [
 "ia-first-party-data",
@@ -4251,10 +3901,14 @@
 "marketing-first-party-data-strategy",
 "marketing-first-price-auction",
 "marketing-mobile-first-indexing",
-"marketing-scarcity-principle"
+"marketing-scarcity-principle",
+"marketing-x-cialdini-principles",
+"marketing-x-crisis-principles",
+"marketing-x-product-lever"
 ],
 "marketing-fitts-law": [
-"marketing-hicks-law"
+"marketing-hicks-law",
+"marketing-x-influencer-law"
 ],
 "marketing-flywheel-effect": [
 "marketing-bandwagon-effect",
@@ -4279,7 +3933,6 @@
 "marketing-halo-effect",
 "marketing-network-effect",
 "marketing-network-effects",
-"marketing-pact-framework",
 "marketing-zeigarnik-effect"
 ],
 "marketing-freemium": [
@@ -4303,13 +3956,15 @@
 "marketing-frequency": [
 "marketing-frequency-capping",
 "marketing-purchase-frequency",
-"marketing-reach-frequency"
+"marketing-reach-frequency",
+"marketing-x-effective-frequency"
 ],
 "marketing-frequency-capping": [
 "marketing-frequency",
 "marketing-growth-rate",
 "marketing-purchase-frequency",
-"marketing-reach-frequency"
+"marketing-reach-frequency",
+"marketing-x-effective-frequency"
 ],
 "marketing-full-stack-marketer": [
 "marketing-composable-tech-stack",
@@ -4331,7 +3986,8 @@
 "marketing-lead-magnet-advanced"
 ],
 "marketing-gdpr": [
-"marketing-x-consentement-dans-le-crm"
+"marketing-x-consentement-dans-le-crm",
+"marketing-x-legal-bases"
 ],
 "marketing-generative-ai": [
 "marketing-llm",
@@ -4345,7 +4001,8 @@
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
 "marketing-targeting",
-"marketing-x-pages-locales"
+"marketing-x-pages-locales",
+"marketing-x-targeting-strategies"
 ],
 "marketing-geofencing": [
 "marketing-hyperlocal-targeting"
@@ -4365,7 +4022,9 @@
 "marketing-gross-margin": [
 "marketing-contribution-margin",
 "marketing-gross-revenue-retention-grr",
-"marketing-unit-margin"
+"marketing-unit-margin",
+"marketing-x-grp",
+"marketing-x-margin-vs-markup"
 ],
 "marketing-gross-revenue-retention-grr": [
 "marketing-aarrr-revenue",
@@ -4379,7 +4038,9 @@
 "marketing-retention",
 "marketing-retention-marketing",
 "marketing-retention-rate",
-"marketing-revenue-churn"
+"marketing-revenue-churn",
+"marketing-x-ecom-revenue-equation",
+"marketing-x-grp"
 ],
 "marketing-growth-hacking": [
 "marketing-community-led-growth",
@@ -4397,7 +4058,8 @@
 "marketing-growth-rate",
 "marketing-product-led-growth-plg",
 "marketing-viral-growth",
-"marketing-viral-loop"
+"marketing-viral-loop",
+"marketing-x-closed-loop"
 ],
 "marketing-growth-rate": [
 "marketing-community-led-growth",
@@ -4416,32 +4078,24 @@
 "marketing-server-side-gtm"
 ],
 "marketing-guerilla-marketing": [
-"marketing-guerrilla-marketing"
+"marketing-crawl-budget",
+"marketing-guerrilla-marketing",
+"marketing-x-budget-vs-actual"
 ],
 "marketing-guerrilla-marketing": [
 "marketing-disruption-marketing",
 "marketing-guerilla-marketing"
 ],
-"marketing-guest-posting": [
-"marketing-blogging"
-],
 "marketing-h1-tag": [
 "marketing-canonical-tag",
 "marketing-h2-tag",
 "marketing-hreflang-tag",
-"marketing-hreflang-tags",
-"marketing-meta-description",
-"marketing-nofollow",
-"marketing-nofollow-link",
-"marketing-tagging",
 "marketing-title-tag"
 ],
 "marketing-h2-tag": [
 "marketing-canonical-tag",
 "marketing-h1-tag",
 "marketing-hreflang-tag",
-"marketing-hreflang-tags",
-"marketing-tagging",
 "marketing-title-tag"
 ],
 "marketing-halo-effect": [
@@ -4476,7 +4130,8 @@
 "marketing-hard-bounce",
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-hard-skills",
-"marketing-soft-sell"
+"marketing-soft-sell",
+"marketing-x-cross-sell-upsell"
 ],
 "marketing-hard-skills": [
 "marketing-hard-bounce",
@@ -4503,13 +4158,15 @@
 "marketing-contextual-commerce",
 "marketing-headless-cms",
 "marketing-headless-cms-architecture",
-"marketing-headless-e-commerce"
+"marketing-headless-e-commerce",
+"marketing-x-ecom-revenue-equation"
 ],
 "marketing-headless-e-commerce": [
 "marketing-contextual-commerce",
 "marketing-headless-cms",
 "marketing-headless-cms-architecture",
-"marketing-headless-commerce"
+"marketing-headless-commerce",
+"marketing-x-ecom-revenue-equation"
 ],
 "marketing-headline-formula": [
 "marketing-cac-payback-formula",
@@ -4519,7 +4176,8 @@
 "marketing-payback-period-formula"
 ],
 "marketing-hicks-law": [
-"marketing-fitts-law"
+"marketing-fitts-law",
+"marketing-x-influencer-law"
 ],
 "marketing-horizontal-integration": [
 "marketing-vertical-integration"
@@ -4529,15 +4187,10 @@
 "marketing-h1-tag",
 "marketing-h2-tag",
 "marketing-hreflang-tags",
-"marketing-tagging",
 "marketing-title-tag"
 ],
 "marketing-hreflang-tags": [
-"marketing-canonical-tag",
-"marketing-h1-tag",
-"marketing-h2-tag",
-"marketing-hreflang-tag",
-"marketing-title-tag"
+"marketing-hreflang-tag"
 ],
 "marketing-hyper-personalization": [
 "marketing-edge-personalization",
@@ -4547,38 +4200,30 @@
 "marketing-behavioral-targeting",
 "marketing-contextual-keyword-targeting",
 "marketing-contextual-targeting",
-"marketing-customer-segmentation",
 "marketing-geo-targeting",
 "marketing-geofencing",
 "marketing-interest-targeting",
-"marketing-list-segmentation-behavioral",
-"marketing-preference-based-segmentation",
-"marketing-psychographic-segmentation",
-"marketing-segmentation",
-"marketing-targeting"
+"marketing-targeting",
+"marketing-x-targeting-strategies"
 ],
 "marketing-identity-resolution": [
 "marketing-brand-identity",
 "marketing-deterministic-matching",
 "marketing-probabilistic-matching",
-"marketing-social-identity-theory",
-"marketing-x-charte-graphique"
+"marketing-social-identity-theory"
 ],
 "marketing-impression-share": [
 "marketing-impressions",
 "marketing-market-share",
-"marketing-open-rate",
 "marketing-repeat-purchase-rate",
 "marketing-share-of-search",
 "marketing-share-of-voice-sov",
-"marketing-view-through-conversion",
 "marketing-x-esov-excess-share-of-voice"
 ],
 "marketing-impressions": [
 "marketing-impression-share",
 "marketing-organic-reach",
-"marketing-reach",
-"marketing-view-through-conversion"
+"marketing-reach"
 ],
 "marketing-incremental-roas": [
 "marketing-roas"
@@ -4608,8 +4253,7 @@
 "marketing-server-side-a-b-testing"
 ],
 "marketing-indexability": [
-"marketing-crawlability",
-"marketing-serp-volatility"
+"marketing-crawlability"
 ],
 "marketing-influencer": [
 "marketing-influencer-marketing",
@@ -4617,6 +4261,7 @@
 "marketing-influencer-tiers",
 "marketing-micro-influencer",
 "marketing-x-brief-d-influence",
+"marketing-x-influencer-law",
 "marketing-x-nano-influenceur"
 ],
 "marketing-influencer-marketing": [
@@ -4625,6 +4270,7 @@
 "marketing-influencer-tiers",
 "marketing-micro-influencer",
 "marketing-x-brief-d-influence",
+"marketing-x-influencer-law",
 "marketing-x-nano-influenceur"
 ],
 "marketing-influencer-outreach": [
@@ -4634,18 +4280,19 @@
 "marketing-micro-influencer",
 "marketing-outreach",
 "marketing-x-brief-d-influence",
+"marketing-x-influencer-law",
 "marketing-x-nano-influenceur"
 ],
 "marketing-influencer-tiers": [
 "marketing-abm-tiers",
-"marketing-cookie-deprecation",
 "marketing-influencer",
 "marketing-influencer-marketing",
 "marketing-influencer-outreach",
 "marketing-micro-influencer",
-"marketing-third-party-cookies-deprecation",
-"marketing-tiered-pricing",
 "marketing-x-brief-d-influence",
+"marketing-x-good-better-best",
+"marketing-x-influencer-law",
+"marketing-x-launch-tiers",
 "marketing-x-nano-influenceur"
 ],
 "marketing-information-architecture": [
@@ -4665,7 +4312,8 @@
 "marketing-confirmation-bias",
 "marketing-lookback-window-bias",
 "marketing-selection-bias",
-"marketing-survivorship-bias"
+"marketing-survivorship-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-inp-interaction-to-next-paint": [
 "marketing-first-contentful-paint",
@@ -4675,73 +4323,42 @@
 "marketing-behavioral-targeting",
 "marketing-contextual-keyword-targeting",
 "marketing-contextual-targeting",
-"marketing-customer-segmentation",
-"marketing-dynamic-content",
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
-"marketing-list-segmentation-behavioral",
-"marketing-preference-based-segmentation",
-"marketing-preference-center",
-"marketing-psychographic-segmentation",
-"marketing-segmentation",
-"marketing-targeting"
+"marketing-targeting",
+"marketing-x-targeting-strategies"
 ],
 "marketing-internal-link": [
-"marketing-backlink",
 "marketing-black-hat-link-farm",
 "marketing-broken-link",
 "marketing-dofollow-link",
 "marketing-external-link",
-"marketing-external-linking",
 "marketing-internal-link-equity",
 "marketing-internal-linking",
 "marketing-link-building",
 "marketing-nofollow-link"
 ],
 "marketing-internal-link-equity": [
-"marketing-authority",
-"marketing-authority-bias",
-"marketing-backlink",
 "marketing-black-hat-link-farm",
 "marketing-brand-equity",
 "marketing-brand-equity-components",
 "marketing-brand-equity-modeling",
 "marketing-broken-link",
 "marketing-dofollow-link",
-"marketing-domain-authority",
 "marketing-external-link",
-"marketing-external-linking",
 "marketing-internal-link",
 "marketing-internal-linking",
 "marketing-link-building",
 "marketing-nofollow-link"
 ],
 "marketing-internal-linking": [
-"marketing-backlink",
-"marketing-contextual-advertising",
-"marketing-external-link",
 "marketing-external-linking",
 "marketing-internal-link",
-"marketing-internal-link-equity",
-"marketing-sitemap"
-],
-"marketing-interstitial-ad": [
-"marketing-ad-extension",
-"marketing-ad-extensions-assets",
-"marketing-contextual-advertising",
-"marketing-dynamic-search-ads-dsa",
-"marketing-mid-roll-ad",
-"marketing-native-ad-unit",
-"marketing-native-advertising",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad",
-"marketing-programmatic-advertising"
+"marketing-internal-link-equity"
 ],
 "marketing-inventory": [
-"marketing-ad-exchange",
 "marketing-ad-inventory",
-"marketing-inventory-turnover",
-"marketing-ssp"
+"marketing-inventory-turnover"
 ],
 "marketing-inventory-turnover": [
 "marketing-ad-inventory",
@@ -4755,14 +4372,10 @@
 ],
 "marketing-k-factor": [
 "marketing-aarrr-referral-viral-coefficient",
-"marketing-viral-coefficient",
-"marketing-viral-growth",
-"marketing-virality-coefficient"
+"marketing-viral-growth"
 ],
 "marketing-keyword": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
-"marketing-exact-match",
 "marketing-keyword-density",
 "marketing-keyword-difficulty",
 "marketing-keyword-gap-analysis",
@@ -4775,9 +4388,7 @@
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-density": [
-"marketing-click-rate",
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
 "marketing-keyword",
 "marketing-keyword-difficulty",
 "marketing-keyword-gap-analysis",
@@ -4787,14 +4398,10 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
-"marketing-open-rate",
-"marketing-repeat-purchase-rate",
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-difficulty": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
-"marketing-exact-match",
 "marketing-keyword",
 "marketing-keyword-density",
 "marketing-keyword-gap-analysis",
@@ -4838,11 +4445,7 @@
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-ranking": [
-"marketing-brand-positioning",
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
-"marketing-domain-authority",
-"marketing-exact-match",
 "marketing-keyword",
 "marketing-keyword-density",
 "marketing-keyword-difficulty",
@@ -4853,7 +4456,6 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-organic-traffic",
-"marketing-serp-volatility",
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-stuffing": [
@@ -4899,8 +4501,7 @@
 ],
 "marketing-kpi-vs-okr": [
 "marketing-kpi",
-"marketing-okr",
-"marketing-okrs"
+"marketing-okr"
 ],
 "marketing-landing-page": [
 "marketing-x-pages-locales"
@@ -4914,8 +4515,6 @@
 "marketing-data-driven-attribution-dda",
 "marketing-first-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -5047,7 +4646,6 @@
 "marketing-x-store-conversion-rate"
 ],
 "marketing-lead-nurturing": [
-"marketing-aarrr-revenue",
 "marketing-lead",
 "marketing-lead-decay",
 "marketing-lead-generation",
@@ -5085,6 +4683,7 @@
 "marketing-lead-routing",
 "marketing-lead-velocity",
 "marketing-lead-velocity-rate-lvr",
+"marketing-x-fit-intent-scoring",
 "marketing-x-scoring-explicite-implicite"
 ],
 "marketing-lead-velocity": [
@@ -5111,14 +4710,9 @@
 "marketing-lead-routing",
 "marketing-lead-scoring",
 "marketing-lead-velocity",
-"marketing-mom",
 "marketing-x-scoring-explicite-implicite"
 ],
 "marketing-lifecycle-marketing": [
-"marketing-closed-loop-attribution",
-"marketing-closed-loop-marketing",
-"marketing-customer-feedback-loop",
-"marketing-sales-cycle",
 "marketing-x-etapes-du-cycle-de-vie"
 ],
 "marketing-linear-attribution": [
@@ -5129,8 +4723,6 @@
 "marketing-data-driven-attribution-dda",
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -5143,7 +4735,6 @@
 "marketing-broken-link",
 "marketing-dofollow-link",
 "marketing-external-link",
-"marketing-external-linking",
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-nofollow-link"
@@ -5151,18 +4742,12 @@
 "marketing-list-segmentation-behavioral": [
 "marketing-behavioral-targeting",
 "marketing-behavioral-trigger",
-"marketing-behaviors",
 "marketing-cohort-analysis-behavioral",
-"marketing-contextual-keyword-targeting",
-"marketing-contextual-targeting",
 "marketing-customer-segmentation",
-"marketing-hyperlocal-targeting",
-"marketing-interest-targeting",
 "marketing-preference-based-segmentation",
 "marketing-psychographic-segmentation",
 "marketing-segmentation",
-"marketing-targeting",
-"marketing-x-liste-dynamique"
+"marketing-x-segmentation-criteria"
 ],
 "marketing-llm": [
 "marketing-generative-ai",
@@ -5195,7 +4780,6 @@
 "marketing-p-e-s-t-e-l-analysis",
 "marketing-pca-principal-component-analysis",
 "marketing-rfm-analysis",
-"marketing-robots-txt",
 "marketing-s-w-o-t-analysis",
 "marketing-sentiment-analysis",
 "marketing-sitemap",
@@ -5216,13 +4800,11 @@
 ],
 "marketing-long-form-content": [
 "marketing-long-tail-keyword",
-"marketing-native-ad-unit",
-"marketing-pillar-content"
+"marketing-pillar-content",
+"marketing-x-long-and-short"
 ],
 "marketing-long-tail-keyword": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
-"marketing-exact-match",
 "marketing-keyword",
 "marketing-keyword-density",
 "marketing-keyword-difficulty",
@@ -5233,6 +4815,7 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-long-and-short",
 "marketing-x-pages-locales"
 ],
 "marketing-lookalike-audience": [
@@ -5251,48 +4834,25 @@
 "marketing-media-mix-modeling-mmm",
 "marketing-predictive-modeling",
 "marketing-propensity-modeling",
-"marketing-uplift-modeling"
+"marketing-uplift-modeling",
+"marketing-x-mmm-modern"
 ],
 "marketing-lookback-window": [
-"marketing-attribution-bias",
-"marketing-attribution-model",
 "marketing-attribution-window",
-"marketing-closed-loop-attribution",
-"marketing-data-driven-attribution-dda",
-"marketing-first-click-attribution",
-"marketing-last-click-attribution",
-"marketing-linear-attribution",
-"marketing-lookback-window-bias",
-"marketing-machine-learning-attribution",
-"marketing-markov-chain-attribution",
-"marketing-multi-touch-attribution",
-"marketing-omnichannel-attribution",
-"marketing-shapley-value-attribution",
-"marketing-time-decay-attribution"
+"marketing-lookback-window-bias"
 ],
 "marketing-lookback-window-bias": [
 "marketing-anchoring-bias",
 "marketing-attribution-bias",
-"marketing-attribution-model",
 "marketing-attribution-window",
 "marketing-authority-bias",
-"marketing-closed-loop-attribution",
 "marketing-cognitive-bias",
 "marketing-confirmation-bias",
-"marketing-data-driven-attribution-dda",
-"marketing-first-click-attribution",
 "marketing-ingroup-bias",
-"marketing-last-click-attribution",
-"marketing-linear-attribution",
 "marketing-lookback-window",
-"marketing-machine-learning-attribution",
-"marketing-markov-chain-attribution",
-"marketing-multi-touch-attribution",
-"marketing-omnichannel-attribution",
 "marketing-selection-bias",
-"marketing-shapley-value-attribution",
 "marketing-survivorship-bias",
-"marketing-time-decay-attribution"
+"marketing-x-survey-bias"
 ],
 "marketing-looker-studio": [
 "marketing-looker-studio-advanced"
@@ -5302,7 +4862,6 @@
 ],
 "marketing-lsi-keywords": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
 "marketing-keyword",
 "marketing-keyword-density",
 "marketing-keyword-difficulty",
@@ -5364,8 +4923,6 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-ml",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -5395,8 +4952,7 @@
 "marketing-x-store-conversion-rate"
 ],
 "marketing-magic-number": [
-"marketing-burn-multiple",
-"marketing-roas"
+"marketing-burn-multiple"
 ],
 "marketing-marginal-cac": [
 "marketing-blended-cac",
@@ -5408,7 +4964,6 @@
 ],
 "marketing-market-basket-analysis": [
 "ia-survival-analysis",
-"marketing-cart-abandonment-rate",
 "marketing-causal-impact-analysis",
 "marketing-churn-analysis",
 "marketing-cohort-analysis",
@@ -5432,9 +4987,7 @@
 "marketing-rfm-analysis",
 "marketing-s-w-o-t-analysis",
 "marketing-sentiment-analysis",
-"marketing-swot-analysis",
-"marketing-x-leviers-panier-moyen",
-"marketing-x-relance-panier-abandonne"
+"marketing-swot-analysis"
 ],
 "marketing-market-cannibalization": [
 "marketing-market-basket-analysis",
@@ -5443,7 +4996,6 @@
 "marketing-market-saturation",
 "marketing-market-share",
 "marketing-niche-market",
-"marketing-private-marketplace-pmp",
 "marketing-product-market-fit-pmf",
 "marketing-product-market-fit-score"
 ],
@@ -5454,7 +5006,6 @@
 "marketing-market-saturation",
 "marketing-market-share",
 "marketing-niche-market",
-"marketing-private-marketplace-pmp",
 "marketing-product-market-fit-pmf",
 "marketing-product-market-fit-score",
 "marketing-saturation-point"
@@ -5467,19 +5018,16 @@
 "marketing-market-share",
 "marketing-niche-market",
 "marketing-penetration-pricing",
-"marketing-private-marketplace-pmp",
 "marketing-product-market-fit-pmf",
 "marketing-product-market-fit-score"
 ],
 "marketing-market-saturation": [
-"marketing-clutter",
 "marketing-market-basket-analysis",
 "marketing-market-cannibalization",
 "marketing-market-maturity",
 "marketing-market-penetration",
 "marketing-market-share",
 "marketing-niche-market",
-"marketing-private-marketplace-pmp",
 "marketing-product-market-fit-pmf",
 "marketing-product-market-fit-score",
 "marketing-saturation-point"
@@ -5492,7 +5040,6 @@
 "marketing-market-penetration",
 "marketing-market-saturation",
 "marketing-niche-market",
-"marketing-private-marketplace-pmp",
 "marketing-product-market-fit-pmf",
 "marketing-product-market-fit-score",
 "marketing-share-of-search",
@@ -5504,11 +5051,11 @@
 "marketing-marketing-automation-platform-map"
 ],
 "marketing-marketing-automation-platform-map": [
-"marketing-affiliate-network",
 "marketing-automation",
 "marketing-marketing-automation",
 "marketing-site-map",
 "marketing-x-local-pack",
+"marketing-x-perceptual-map",
 "marketing-x-plateforme-crm",
 "marketing-x-plateforme-de-marque"
 ],
@@ -5522,7 +5069,10 @@
 "marketing-marketing-mix": [
 "marketing-bayesian-media-mix-modeling",
 "marketing-marketing-mix-modeling-mmm",
-"marketing-media-mix-modeling-mmm"
+"marketing-media-mix-modeling-mmm",
+"marketing-x-mix-coherence",
+"marketing-x-mmm-modern",
+"marketing-x-seven-ps"
 ],
 "marketing-marketing-mix-modeling-mmm": [
 "marketing-bayesian-media-mix-modeling",
@@ -5532,7 +5082,10 @@
 "marketing-media-mix-modeling-mmm",
 "marketing-predictive-modeling",
 "marketing-propensity-modeling",
-"marketing-uplift-modeling"
+"marketing-uplift-modeling",
+"marketing-x-mix-coherence",
+"marketing-x-mmm-modern",
+"marketing-x-seven-ps"
 ],
 "marketing-marketing-ops": [
 "marketing-marketing-ops-mops"
@@ -5553,8 +5106,6 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-multi-touch-attribution",
 "marketing-omnichannel-attribution",
@@ -5562,14 +5113,6 @@
 "marketing-shapley-value",
 "marketing-shapley-value-attribution",
 "marketing-time-decay-attribution"
-],
-"marketing-media-arbitrage": [
-"marketing-media-buy",
-"marketing-x-leviers-panier-moyen"
-],
-"marketing-media-buy": [
-"marketing-media-arbitrage",
-"marketing-x-leviers-panier-moyen"
 ],
 "marketing-media-mix-modeling-mmm": [
 "marketing-bayesian-media-mix-modeling",
@@ -5579,23 +5122,23 @@
 "marketing-marketing-mix-modeling-mmm",
 "marketing-predictive-modeling",
 "marketing-propensity-modeling",
-"marketing-uplift-modeling"
+"marketing-uplift-modeling",
+"marketing-x-mix-coherence",
+"marketing-x-mmm-modern",
+"marketing-x-seven-ps"
 ],
 "marketing-mental-availability": [
 "marketing-category-entry-points",
 "marketing-physical-availability"
 ],
 "marketing-mention": [
-"marketing-tagging",
-"marketing-x-mention-collaboration"
+"marketing-tagging"
 ],
 "marketing-merchant-center": [
 "marketing-preference-center"
 ],
 "marketing-meta-description": [
-"marketing-h1-tag",
-"marketing-serp",
-"marketing-title-tag"
+"marketing-serp"
 ],
 "marketing-micro-conversion": [
 "marketing-assisted-conversion",
@@ -5611,6 +5154,7 @@
 "marketing-micro-copy",
 "marketing-micro-influencer",
 "marketing-view-through-conversion",
+"marketing-x-eaa-exemption",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-micro-conversions": [
@@ -5627,6 +5171,7 @@
 "marketing-micro-copy",
 "marketing-micro-influencer",
 "marketing-view-through-conversion",
+"marketing-x-eaa-exemption",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-micro-copy": [
@@ -5634,7 +5179,8 @@
 "marketing-benefit-driven-copy",
 "marketing-micro-conversion",
 "marketing-micro-conversions",
-"marketing-micro-influencer"
+"marketing-micro-influencer",
+"marketing-x-eaa-exemption"
 ],
 "marketing-micro-influencer": [
 "marketing-influencer",
@@ -5645,6 +5191,8 @@
 "marketing-micro-conversions",
 "marketing-micro-copy",
 "marketing-x-brief-d-influence",
+"marketing-x-eaa-exemption",
+"marketing-x-influencer-law",
 "marketing-x-nano-influenceur"
 ],
 "marketing-microservices": [
@@ -5653,16 +5201,8 @@
 "marketing-composable-tech-stack"
 ],
 "marketing-mid-roll-ad": [
-"marketing-ad-extension",
-"marketing-ad-extensions-assets",
-"marketing-contextual-advertising",
-"marketing-dynamic-search-ads-dsa",
-"marketing-interstitial-ad",
-"marketing-native-ad-unit",
-"marketing-native-advertising",
 "marketing-post-roll-ad",
-"marketing-pre-roll-ad",
-"marketing-programmatic-advertising"
+"marketing-pre-roll-ad"
 ],
 "marketing-mobile-first-indexing": [
 "ia-first-party-data",
@@ -5676,7 +5216,8 @@
 "marketing-first-price-auction",
 "marketing-first-principles-thinking",
 "marketing-latent-semantic-indexing",
-"marketing-mobile-traffic"
+"marketing-mobile-traffic",
+"marketing-x-product-lever"
 ],
 "marketing-mobile-traffic": [
 "marketing-conversion",
@@ -5688,7 +5229,6 @@
 "marketing-referral-traffic"
 ],
 "marketing-mom": [
-"marketing-lead-velocity-rate-lvr",
 "marketing-yoy"
 ],
 "marketing-mql": [
@@ -5717,8 +5257,6 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-armed-bandit",
@@ -5742,33 +5280,15 @@
 "marketing-server-side-a-b-testing"
 ],
 "marketing-native-ad-unit": [
-"marketing-ad-copy",
-"marketing-ad-exhaustion",
-"marketing-ad-extension",
-"marketing-ad-extensions-assets",
-"marketing-ad-fatigue",
-"marketing-ad-fraud-sivt",
-"marketing-ad-inventory",
-"marketing-ad-spend",
-"marketing-clutter",
-"marketing-dynamic-search-ads-dsa",
-"marketing-interstitial-ad",
-"marketing-long-form-content",
-"marketing-mid-roll-ad",
 "marketing-native-advertising",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad",
 "marketing-unit-economics",
 "marketing-unit-margin"
 ],
 "marketing-native-advertising": [
 "marketing-contextual-advertising",
-"marketing-interstitial-ad",
-"marketing-mid-roll-ad",
 "marketing-native-ad-unit",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad",
-"marketing-programmatic-advertising"
+"marketing-programmatic-advertising",
+"marketing-x-comparative-ads"
 ],
 "marketing-negative-audience": [
 "marketing-custom-audience",
@@ -5799,8 +5319,6 @@
 ],
 "marketing-negative-keyword": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
-"marketing-exact-match",
 "marketing-keyword",
 "marketing-keyword-density",
 "marketing-keyword-difficulty",
@@ -5817,7 +5335,6 @@
 ],
 "marketing-negative-keywords": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
 "marketing-keyword",
 "marketing-keyword-density",
 "marketing-keyword-difficulty",
@@ -5853,7 +5370,6 @@
 "marketing-churn-prevention-workflow",
 "marketing-churn-rate",
 "marketing-churn-rate-formula",
-"marketing-expansion-revenue",
 "marketing-gross-revenue-retention-grr",
 "marketing-logo-churn",
 "marketing-negative-churn",
@@ -5861,12 +5377,14 @@
 "marketing-net-revenue-retention-nrr",
 "marketing-propensity-to-churn",
 "marketing-revenue-churn",
+"marketing-x-nps",
 "marketing-x-score-de-churn"
 ],
 "marketing-net-profit": [
-"marketing-benefit-driven-copy",
 "marketing-net-churn",
-"marketing-net-revenue-retention-nrr"
+"marketing-net-revenue-retention-nrr",
+"marketing-x-cash-vs-profit",
+"marketing-x-nps"
 ],
 "marketing-net-revenue-retention-nrr": [
 "marketing-aarrr-revenue",
@@ -5880,7 +5398,9 @@
 "marketing-retention",
 "marketing-retention-marketing",
 "marketing-retention-rate",
-"marketing-revenue-churn"
+"marketing-revenue-churn",
+"marketing-x-ecom-revenue-equation",
+"marketing-x-nps"
 ],
 "marketing-network-effect": [
 "marketing-bandwagon-effect",
@@ -5901,7 +5421,8 @@
 "marketing-zeigarnik-effect"
 ],
 "marketing-next-best-action": [
-"marketing-inp-interaction-to-next-paint"
+"marketing-inp-interaction-to-next-paint",
+"marketing-x-good-better-best"
 ],
 "marketing-niche-market": [
 "marketing-market-basket-analysis",
@@ -5910,7 +5431,6 @@
 "marketing-market-penetration",
 "marketing-market-saturation",
 "marketing-market-share",
-"marketing-private-marketplace-pmp",
 "marketing-product-market-fit-pmf",
 "marketing-product-market-fit-score"
 ],
@@ -5921,23 +5441,18 @@
 ],
 "marketing-nlp-natural-language-processing": [
 "marketing-nlp",
-"marketing-objection-handling",
-"marketing-sql-structured-query-language"
+"marketing-sql-structured-query-language",
+"marketing-x-customer-language"
 ],
 "marketing-nofollow": [
-"marketing-dofollow",
 "marketing-dofollow-link",
-"marketing-h1-tag",
 "marketing-nofollow-link"
 ],
 "marketing-nofollow-link": [
 "marketing-black-hat-link-farm",
 "marketing-broken-link",
-"marketing-dofollow",
 "marketing-dofollow-link",
 "marketing-external-link",
-"marketing-external-linking",
-"marketing-h1-tag",
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-link-building",
@@ -5953,32 +5468,32 @@
 "marketing-csat",
 "marketing-nps-detractors",
 "marketing-nps-passives",
-"marketing-nps-promoters"
+"marketing-nps-promoters",
+"marketing-x-nps"
 ],
 "marketing-nps-detractors": [
 "marketing-nps",
 "marketing-nps-passives",
-"marketing-nps-promoters"
+"marketing-nps-promoters",
+"marketing-x-nps"
 ],
 "marketing-nps-passives": [
 "marketing-nps",
 "marketing-nps-detractors",
-"marketing-nps-promoters"
+"marketing-nps-promoters",
+"marketing-x-nps"
 ],
 "marketing-nps-promoters": [
 "marketing-nps",
 "marketing-nps-detractors",
-"marketing-nps-passives"
-],
-"marketing-objection-handling": [
-"marketing-nlp-natural-language-processing"
+"marketing-nps-passives",
+"marketing-x-nps"
 ],
 "marketing-okr": [
 "marketing-kpi-vs-okr",
 "marketing-okrs"
 ],
 "marketing-okrs": [
-"marketing-kpi-vs-okr",
 "marketing-okr"
 ],
 "marketing-omnichannel": [
@@ -5995,8 +5510,6 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -6014,20 +5527,12 @@
 "marketing-omtm": [
 "marketing-north-star-metric"
 ],
-"marketing-open-rate": [
-"marketing-click-rate",
-"marketing-impression-share",
-"marketing-keyword-density",
-"marketing-organic-reach",
-"marketing-reach",
-"marketing-repeat-purchase-rate",
-"marketing-unsubscribe-rate"
-],
 "marketing-opportunity-cost": [
-"marketing-contribution-margin",
 "marketing-cost-per-mille-cpm",
 "marketing-sunk-cost-fallacy",
-"marketing-x-frais-de-port-et-livraison"
+"marketing-x-cost-plus-pricing",
+"marketing-x-frais-de-port-et-livraison",
+"marketing-x-opportunity"
 ],
 "marketing-order-gap-analysis": [
 "ia-survival-analysis",
@@ -6057,10 +5562,8 @@
 "marketing-organic-traffic"
 ],
 "marketing-organic-reach": [
-"marketing-economies-of-scope",
 "marketing-engagement-rate-per-reach",
 "marketing-impressions",
-"marketing-open-rate",
 "marketing-organic-ctr",
 "marketing-organic-result",
 "marketing-organic-traffic",
@@ -6070,8 +5573,7 @@
 "marketing-organic-result": [
 "marketing-organic-ctr",
 "marketing-organic-reach",
-"marketing-organic-traffic",
-"marketing-sem"
+"marketing-organic-traffic"
 ],
 "marketing-organic-traffic": [
 "marketing-desktop-traffic",
@@ -6109,32 +5611,31 @@
 "marketing-p-l-management": [
 "marketing-change-management",
 "marketing-community-management",
-"marketing-stakeholder-management"
+"marketing-stakeholder-management",
+"marketing-x-category-management"
 ],
 "marketing-pact-framework": [
 "marketing-aarrr-framework",
-"marketing-framing-effect",
 "marketing-pas-framework"
 ],
 "marketing-page-view": [
-"marketing-thank-you-page",
 "marketing-view-through-conversion",
-"marketing-x-pages-locales"
+"marketing-x-four-cs"
 ],
 "marketing-paid-traffic": [
 "marketing-desktop-traffic",
 "marketing-direct-traffic",
 "marketing-mobile-traffic",
 "marketing-organic-traffic",
-"marketing-referral-traffic"
+"marketing-referral-traffic",
+"marketing-x-earned-media"
 ],
 "marketing-pain-point": [
 "marketing-break-even-point",
 "marketing-category-entry-points",
 "marketing-churn-analysis",
-"marketing-cold-email",
 "marketing-saturation-point",
-"marketing-touchpoint"
+"marketing-x-grp"
 ],
 "marketing-pas-framework": [
 "marketing-aarrr-framework",
@@ -6142,9 +5643,7 @@
 ],
 "marketing-payback-period": [
 "marketing-cac-payback-formula",
-"marketing-customer-win-back-campaign",
-"marketing-payback-period-formula",
-"marketing-x-relance-panier-abandonne"
+"marketing-payback-period-formula"
 ],
 "marketing-payback-period-formula": [
 "marketing-cac-payback-formula",
@@ -6177,22 +5676,21 @@
 "marketing-swot-analysis"
 ],
 "marketing-peak-end-rule": [
-"marketing-cookie-deprecation",
 "marketing-rule-of-40",
-"marketing-third-party-cookies-deprecation"
+"marketing-x-bulk-sender-rules",
+"marketing-x-cookie-consent-france",
+"marketing-x-end-cap",
+"marketing-x-price-reduction-30-days"
 ],
 "marketing-penetration-pricing": [
 "marketing-charm-pricing",
 "marketing-dynamic-pricing",
-"marketing-first-price-auction",
 "marketing-market-penetration",
 "marketing-prestige-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
 "marketing-psychological-pricing",
-"marketing-second-price-auction",
 "marketing-tiered-pricing",
-"marketing-value-based-pricing"
+"marketing-value-based-pricing",
+"marketing-x-cost-plus-pricing"
 ],
 "marketing-persona": [
 "marketing-buyer-persona",
@@ -6222,37 +5720,19 @@
 "marketing-product-led-growth-plg"
 ],
 "marketing-pogo-sticking": [
-"marketing-dwell-time",
-"marketing-zero-click-search"
+"marketing-dwell-time"
 ],
 "marketing-post-roll-ad": [
-"marketing-ad-extension",
-"marketing-ad-extensions-assets",
-"marketing-contextual-advertising",
-"marketing-dynamic-search-ads-dsa",
-"marketing-interstitial-ad",
 "marketing-mid-roll-ad",
-"marketing-native-ad-unit",
-"marketing-native-advertising",
-"marketing-pre-roll-ad",
-"marketing-programmatic-advertising",
-"marketing-view-through-conversion"
+"marketing-pre-roll-ad"
 ],
 "marketing-ppc": [
 "marketing-cpc"
 ],
 "marketing-pre-roll-ad": [
-"marketing-ad-extension",
-"marketing-ad-extensions-assets",
 "marketing-bumper-ad",
-"marketing-contextual-advertising",
-"marketing-dynamic-search-ads-dsa",
-"marketing-interstitial-ad",
 "marketing-mid-roll-ad",
-"marketing-native-ad-unit",
-"marketing-native-advertising",
-"marketing-post-roll-ad",
-"marketing-programmatic-advertising"
+"marketing-post-roll-ad"
 ],
 "marketing-predictive-analytics": [
 "marketing-clean-room-analytics",
@@ -6269,76 +5749,47 @@
 "marketing-media-mix-modeling-mmm",
 "marketing-predictive-analytics",
 "marketing-propensity-modeling",
-"marketing-uplift-modeling"
+"marketing-uplift-modeling",
+"marketing-x-mmm-modern"
 ],
 "marketing-preference-based-segmentation": [
-"marketing-behavioral-targeting",
-"marketing-contextual-keyword-targeting",
-"marketing-contextual-targeting",
 "marketing-customer-segmentation",
-"marketing-hyperlocal-targeting",
-"marketing-interest-targeting",
 "marketing-list-segmentation-behavioral",
 "marketing-preference-center",
 "marketing-psychographic-segmentation",
 "marketing-segmentation",
-"marketing-targeting",
-"marketing-value-based-pricing"
+"marketing-value-based-pricing",
+"marketing-x-segmentation-criteria"
 ],
 "marketing-preference-center": [
-"marketing-interest-targeting",
 "marketing-merchant-center",
 "marketing-preference-based-segmentation"
+],
+"marketing-press-kit": [
+"marketing-x-press-release"
 ],
 "marketing-prestige-pricing": [
 "marketing-charm-pricing",
 "marketing-dynamic-pricing",
-"marketing-first-price-auction",
 "marketing-penetration-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
 "marketing-psychological-pricing",
-"marketing-second-price-auction",
 "marketing-tiered-pricing",
-"marketing-value-based-pricing"
+"marketing-value-based-pricing",
+"marketing-x-cost-plus-pricing"
 ],
 "marketing-price-elasticity": [
-"marketing-charm-pricing",
-"marketing-dynamic-pricing",
 "marketing-first-price-auction",
-"marketing-penetration-pricing",
-"marketing-prestige-pricing",
 "marketing-price-skimming",
-"marketing-psychological-pricing",
 "marketing-second-price-auction",
-"marketing-tiered-pricing",
-"marketing-value-based-pricing"
+"marketing-x-price-lever",
+"marketing-x-price-reduction-30-days"
 ],
 "marketing-price-skimming": [
-"marketing-charm-pricing",
-"marketing-dynamic-pricing",
 "marketing-first-price-auction",
-"marketing-penetration-pricing",
-"marketing-prestige-pricing",
 "marketing-price-elasticity",
-"marketing-psychological-pricing",
 "marketing-second-price-auction",
-"marketing-tiered-pricing",
-"marketing-value-based-pricing"
-],
-"marketing-primary-data": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-psychographics",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
+"marketing-x-price-lever",
+"marketing-x-price-reduction-30-days"
 ],
 "marketing-privacy-policy": [
 "marketing-data-privacy-vault",
@@ -6364,13 +5815,9 @@
 "marketing-topic-clusters"
 ],
 "marketing-private-marketplace-pmp": [
-"marketing-market-cannibalization",
-"marketing-market-maturity",
-"marketing-market-penetration",
-"marketing-market-saturation",
-"marketing-market-share",
-"marketing-niche-market",
-"marketing-programmatic-guaranteed"
+"marketing-programmatic-guaranteed",
+"marketing-x-marketplace",
+"marketing-x-private-label"
 ],
 "marketing-probabilistic-matching": [
 "marketing-deterministic-matching",
@@ -6387,8 +5834,6 @@
 "marketing-server-side-tracking"
 ],
 "marketing-product-feed": [
-"marketing-chatbot-flow",
-"marketing-data-stream",
 "marketing-feed",
 "marketing-x-flux-google-shopping"
 ],
@@ -6408,7 +5853,9 @@
 "marketing-market-saturation",
 "marketing-market-share",
 "marketing-niche-market",
-"marketing-product-market-fit-score"
+"marketing-product-market-fit-score",
+"marketing-x-creator-fit",
+"marketing-x-fit-intent-scoring"
 ],
 "marketing-product-market-fit-score": [
 "marketing-customer-effort-score-ces",
@@ -6424,23 +5871,22 @@
 "marketing-quality-score",
 "marketing-quality-score-components",
 "marketing-readability-score",
+"marketing-x-creator-fit",
+"marketing-x-fit-intent-scoring",
+"marketing-x-nps",
 "marketing-x-score-de-churn",
 "marketing-x-score-rfm"
 ],
 "marketing-programmatic-advertising": [
 "marketing-contextual-advertising",
-"marketing-interstitial-ad",
-"marketing-mid-roll-ad",
 "marketing-native-advertising",
-"marketing-post-roll-ad",
-"marketing-pre-roll-ad",
 "marketing-programmatic-creative",
 "marketing-programmatic-direct",
 "marketing-programmatic-guaranteed",
-"marketing-rtb"
+"marketing-rtb",
+"marketing-x-comparative-ads"
 ],
 "marketing-programmatic-creative": [
-"marketing-co-creation",
 "marketing-creative-refresh",
 "marketing-dynamic-creative",
 "marketing-dynamic-creative-optimization-dco",
@@ -6486,7 +5932,8 @@
 "marketing-media-mix-modeling-mmm",
 "marketing-predictive-modeling",
 "marketing-propensity-to-churn",
-"marketing-uplift-modeling"
+"marketing-uplift-modeling",
+"marketing-x-mmm-modern"
 ],
 "marketing-propensity-to-churn": [
 "marketing-anti-churn-campaign",
@@ -6511,50 +5958,31 @@
 "marketing-target-audience"
 ],
 "marketing-psychographic-segmentation": [
-"marketing-behavioral-targeting",
-"marketing-contextual-keyword-targeting",
-"marketing-contextual-targeting",
 "marketing-customer-segmentation",
-"marketing-hyperlocal-targeting",
-"marketing-interest-targeting",
 "marketing-list-segmentation-behavioral",
 "marketing-preference-based-segmentation",
 "marketing-psychographics",
 "marketing-segmentation",
-"marketing-targeting"
+"marketing-x-segmentation-criteria"
 ],
 "marketing-psychographics": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographic-segmentation",
-"marketing-secondary-data",
-"marketing-x-donnees-structurees-product"
+"marketing-psychographic-segmentation"
 ],
 "marketing-psychological-pricing": [
 "marketing-charm-pricing",
 "marketing-dynamic-pricing",
-"marketing-first-price-auction",
 "marketing-penetration-pricing",
 "marketing-prestige-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
-"marketing-second-price-auction",
 "marketing-tiered-pricing",
-"marketing-value-based-pricing"
+"marketing-value-based-pricing",
+"marketing-x-cost-plus-pricing"
 ],
 "marketing-purchase-frequency": [
 "marketing-frequency",
 "marketing-frequency-capping",
 "marketing-order-gap-analysis",
-"marketing-reach-frequency"
+"marketing-reach-frequency",
+"marketing-x-effective-frequency"
 ],
 "marketing-pwa": [
 "marketing-progressive-web-app-pwa"
@@ -6567,19 +5995,18 @@
 "marketing-quality-score-components"
 ],
 "marketing-quality-score": [
-"marketing-confidence-level",
 "marketing-customer-effort-score-ces",
 "marketing-customer-health-score",
 "marketing-product-market-fit-score",
 "marketing-quality-content",
 "marketing-quality-score-components",
 "marketing-readability-score",
+"marketing-x-nps",
 "marketing-x-score-de-churn",
 "marketing-x-score-rfm"
 ],
 "marketing-quality-score-components": [
 "marketing-brand-equity-components",
-"marketing-confidence-level",
 "marketing-customer-effort-score-ces",
 "marketing-customer-health-score",
 "marketing-pca-principal-component-analysis",
@@ -6587,6 +6014,7 @@
 "marketing-quality-content",
 "marketing-quality-score",
 "marketing-readability-score",
+"marketing-x-nps",
 "marketing-x-score-de-churn",
 "marketing-x-score-rfm"
 ],
@@ -6607,25 +6035,22 @@
 "marketing-causal-inference",
 "marketing-difference-in-differences",
 "marketing-ghost-ads",
-"marketing-incrementality-testing",
-"marketing-synthetic-control"
+"marketing-incrementality-testing"
 ],
 "marketing-reach": [
-"marketing-economies-of-scope",
 "marketing-engagement-rate-per-reach",
 "marketing-impressions",
-"marketing-open-rate",
 "marketing-organic-reach",
 "marketing-reach-frequency"
 ],
 "marketing-reach-frequency": [
-"marketing-economies-of-scope",
 "marketing-engagement-rate-per-reach",
 "marketing-frequency",
 "marketing-frequency-capping",
 "marketing-organic-reach",
 "marketing-purchase-frequency",
-"marketing-reach"
+"marketing-reach",
+"marketing-x-effective-frequency"
 ],
 "marketing-readability-score": [
 "marketing-customer-effort-score-ces",
@@ -6633,6 +6058,7 @@
 "marketing-product-market-fit-score",
 "marketing-quality-score",
 "marketing-quality-score-components",
+"marketing-x-nps",
 "marketing-x-score-de-churn",
 "marketing-x-score-rfm"
 ],
@@ -6647,7 +6073,8 @@
 "marketing-gross-revenue-retention-grr",
 "marketing-net-revenue-retention-nrr",
 "marketing-revenue-churn",
-"marketing-subscription-model"
+"marketing-subscription-model",
+"marketing-x-ecom-revenue-equation"
 ],
 "marketing-red-ocean-strategy": [
 "marketing-blue-ocean-strategy"
@@ -6677,7 +6104,6 @@
 "marketing-aarrr-referral-viral-coefficient",
 "marketing-desktop-traffic",
 "marketing-direct-traffic",
-"marketing-external-linking",
 "marketing-mobile-traffic",
 "marketing-organic-traffic",
 "marketing-paid-traffic",
@@ -6692,12 +6118,8 @@
 "marketing-total-blocking-time"
 ],
 "marketing-repeat-purchase-rate": [
-"marketing-click-rate",
 "marketing-impression-share",
-"marketing-keyword-density",
-"marketing-open-rate",
-"marketing-retention-rate",
-"marketing-x-abonnement-et-reachat"
+"marketing-retention-rate"
 ],
 "marketing-retail-media-network": [
 "marketing-retail-media-optimization"
@@ -6736,11 +6158,9 @@
 "marketing-retention-rate"
 ],
 "marketing-retention-rate": [
-"marketing-churn-prediction",
 "marketing-churn-rate",
 "marketing-cohort-retention-curve",
 "marketing-cohort-retention-rate",
-"marketing-customer-feedback-loop",
 "marketing-gross-revenue-retention-grr",
 "marketing-net-revenue-retention-nrr",
 "marketing-repeat-purchase-rate",
@@ -6763,6 +6183,7 @@
 "marketing-net-revenue-retention-nrr",
 "marketing-propensity-to-churn",
 "marketing-recurring-revenue",
+"marketing-x-ecom-revenue-equation",
 "marketing-x-score-de-churn"
 ],
 "marketing-reverse-etl": [
@@ -6805,21 +6226,16 @@
 ],
 "marketing-roas": [
 "marketing-incremental-roas",
-"marketing-magic-number",
 "marketing-troas"
-],
-"marketing-robots-txt": [
-"marketing-log-file-analysis"
 ],
 "marketing-rtb": [
 "marketing-programmatic-advertising"
 ],
 "marketing-rule-of-40": [
-"marketing-peak-end-rule"
-],
-"marketing-s-m-a-r-t-goals": [
-"marketing-clv-cac-ratio-target",
-"marketing-target-audience"
+"marketing-peak-end-rule",
+"marketing-x-bulk-sender-rules",
+"marketing-x-cookie-consent-france",
+"marketing-x-price-reduction-30-days"
 ],
 "marketing-s-w-o-t-analysis": [
 "ia-survival-analysis",
@@ -6845,27 +6261,25 @@
 "marketing-sql"
 ],
 "marketing-sales-cycle": [
-"marketing-closed-loop-attribution",
-"marketing-closed-loop-marketing",
-"marketing-customer-feedback-loop",
-"marketing-lifecycle-marketing",
 "marketing-sales-enablement",
-"marketing-x-etapes-du-cycle-de-vie"
+"marketing-x-product-life-cycle",
+"marketing-x-sla-marketing-sales"
 ],
 "marketing-sales-enablement": [
-"marketing-sales-cycle"
+"marketing-sales-cycle",
+"marketing-x-sla-marketing-sales"
 ],
 "marketing-sample-size": [
-"marketing-deal-size"
+"marketing-deal-size",
+"marketing-x-sample"
 ],
 "marketing-saturation-point": [
 "marketing-break-even-point",
 "marketing-category-entry-points",
-"marketing-clutter",
 "marketing-market-maturity",
 "marketing-market-saturation",
 "marketing-pain-point",
-"marketing-touchpoint"
+"marketing-x-grp"
 ],
 "marketing-scarcity": [
 "marketing-fomo",
@@ -6874,7 +6288,9 @@
 "marketing-scarcity-principle": [
 "marketing-first-principles-thinking",
 "marketing-scarcity",
-"marketing-urgency-trigger"
+"marketing-urgency-trigger",
+"marketing-x-cialdini-principles",
+"marketing-x-crisis-principles"
 ],
 "marketing-schema-graph": [
 "marketing-knowledge-graph",
@@ -6883,7 +6299,8 @@
 "marketing-social-graph"
 ],
 "marketing-schema-markup": [
-"marketing-schema-graph"
+"marketing-schema-graph",
+"marketing-x-margin-vs-markup"
 ],
 "marketing-scrum-in-marketing": [
 "marketing-agile-marketing"
@@ -6891,55 +6308,32 @@
 "marketing-search-generative-experience-sge": [
 "marketing-customer-experience-cx",
 "marketing-generative-ai",
-"marketing-sge",
-"marketing-x-store-listing-experiments"
+"marketing-sge"
 ],
 "marketing-search-query-mining": [
 "marketing-sql-structured-query-language"
 ],
 "marketing-second-price-auction": [
-"marketing-charm-pricing",
-"marketing-dynamic-pricing",
 "marketing-first-price-auction",
-"marketing-penetration-pricing",
-"marketing-prestige-pricing",
 "marketing-price-elasticity",
 "marketing-price-skimming",
-"marketing-psychological-pricing",
-"marketing-tiered-pricing",
-"marketing-value-based-pricing",
-"marketing-x-hook-3-secondes"
-],
-"marketing-secondary-data": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-x-donnees-structurees-product"
+"marketing-x-hook-3-secondes",
+"marketing-x-price-lever",
+"marketing-x-price-reduction-30-days"
 ],
 "marketing-segment": [
 "marketing-customer-segmentation",
 "marketing-lookalike-audience",
-"marketing-x-liste-dynamique"
+"marketing-x-good-segment",
+"marketing-x-liste-dynamique",
+"marketing-x-stp"
 ],
 "marketing-segmentation": [
-"marketing-behavioral-targeting",
-"marketing-contextual-keyword-targeting",
-"marketing-contextual-targeting",
 "marketing-customer-segmentation",
-"marketing-hyperlocal-targeting",
-"marketing-interest-targeting",
 "marketing-list-segmentation-behavioral",
 "marketing-preference-based-segmentation",
 "marketing-psychographic-segmentation",
-"marketing-targeting"
+"marketing-x-segmentation-criteria"
 ],
 "marketing-selection-bias": [
 "marketing-anchoring-bias",
@@ -6949,11 +6343,8 @@
 "marketing-confirmation-bias",
 "marketing-ingroup-bias",
 "marketing-lookback-window-bias",
-"marketing-survivorship-bias"
-],
-"marketing-sem": [
-"marketing-organic-result",
-"marketing-serp"
+"marketing-survivorship-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-semantic-seo": [
 "marketing-black-hat-seo",
@@ -6971,6 +6362,9 @@
 "marketing-knowledge-graph",
 "marketing-latent-semantic-indexing",
 "marketing-semantic-seo"
+],
+"marketing-sender-reputation": [
+"marketing-x-bulk-sender-rules"
 ],
 "marketing-sentiment-analysis": [
 "ia-survival-analysis",
@@ -7002,7 +6396,6 @@
 "marketing-x-youtube-seo"
 ],
 "marketing-sequential-messaging": [
-"marketing-direct-message-dm",
 "marketing-sequential-retargeting"
 ],
 "marketing-sequential-retargeting": [
@@ -7013,22 +6406,18 @@
 "marketing-sequential-messaging"
 ],
 "marketing-serp": [
-"marketing-featured-snippet",
 "marketing-meta-description",
-"marketing-sem",
 "marketing-serp-features",
 "marketing-serp-volatility",
-"marketing-user-intent",
-"marketing-zero-click-search"
+"marketing-user-intent"
 ],
 "marketing-serp-features": [
 "marketing-feature-flags",
 "marketing-serp",
-"marketing-serp-volatility"
+"marketing-serp-volatility",
+"marketing-x-feature-advantage-benefit"
 ],
 "marketing-serp-volatility": [
-"marketing-indexability",
-"marketing-keyword-ranking",
 "marketing-serp",
 "marketing-serp-features"
 ],
@@ -7084,8 +6473,6 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -7113,38 +6500,21 @@
 ],
 "marketing-signal-to-noise-ratio": [
 "marketing-clv-cac-ratio-target",
-"marketing-entity-relationship-diagram-erd",
 "marketing-ltv-cac-ratio",
 "marketing-ltv-cac-ratio-2",
 "marketing-marketing-efficiency-ratio"
 ],
 "marketing-site-map": [
-"marketing-customer-journey-mapping",
 "marketing-marketing-automation-platform-map",
-"marketing-sitemap",
 "marketing-x-local-pack",
-"marketing-xml-sitemap"
+"marketing-x-perceptual-map"
 ],
 "marketing-sitemap": [
-"marketing-backlink",
-"marketing-internal-linking",
 "marketing-log-file-analysis",
-"marketing-site-map",
 "marketing-xml-sitemap"
 ],
-"marketing-skyscraper-technique": [
-"marketing-composable-tech-stack",
-"marketing-tech-stack-audit",
-"marketing-technical-audit",
-"marketing-technical-seo-audit"
-],
-"marketing-social-currency": [
-"marketing-social-identity-theory",
-"marketing-social-proof",
-"marketing-social-proof-advanced",
-"marketing-social-proof-notification",
-"marketing-social-proof-testimonials",
-"marketing-social-proof-widget"
+"marketing-sla": [
+"marketing-x-sla-marketing-sales"
 ],
 "marketing-social-graph": [
 "marketing-direct-message-dm",
@@ -7154,59 +6524,47 @@
 ],
 "marketing-social-identity-theory": [
 "marketing-brand-identity",
-"marketing-identity-resolution",
-"marketing-social-currency",
-"marketing-social-proof",
-"marketing-social-proof-advanced",
-"marketing-social-proof-notification",
-"marketing-social-proof-testimonials",
-"marketing-social-proof-widget",
-"marketing-x-charte-graphique"
+"marketing-identity-resolution"
 ],
 "marketing-social-proof": [
 "marketing-bandwagon-effect",
-"marketing-social-currency",
-"marketing-social-identity-theory",
 "marketing-social-proof-advanced",
 "marketing-social-proof-notification",
 "marketing-social-proof-testimonials",
 "marketing-social-proof-widget",
+"marketing-x-similar-social-proof",
 "marketing-zero-knowledge-proofs"
 ],
 "marketing-social-proof-advanced": [
-"marketing-social-currency",
-"marketing-social-identity-theory",
 "marketing-social-proof",
 "marketing-social-proof-notification",
 "marketing-social-proof-testimonials",
 "marketing-social-proof-widget",
+"marketing-x-similar-social-proof",
 "marketing-zero-knowledge-proofs"
 ],
 "marketing-social-proof-notification": [
-"marketing-social-currency",
-"marketing-social-identity-theory",
 "marketing-social-proof",
 "marketing-social-proof-advanced",
 "marketing-social-proof-testimonials",
 "marketing-social-proof-widget",
+"marketing-x-similar-social-proof",
 "marketing-zero-knowledge-proofs"
 ],
 "marketing-social-proof-testimonials": [
-"marketing-social-currency",
-"marketing-social-identity-theory",
 "marketing-social-proof",
 "marketing-social-proof-advanced",
 "marketing-social-proof-notification",
 "marketing-social-proof-widget",
+"marketing-x-similar-social-proof",
 "marketing-zero-knowledge-proofs"
 ],
 "marketing-social-proof-widget": [
-"marketing-social-currency",
-"marketing-social-identity-theory",
 "marketing-social-proof",
 "marketing-social-proof-advanced",
 "marketing-social-proof-notification",
 "marketing-social-proof-testimonials",
+"marketing-x-similar-social-proof",
 "marketing-zero-knowledge-proofs"
 ],
 "marketing-soft-bounce": [
@@ -7222,14 +6580,16 @@
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-soft-bounce",
 "marketing-soft-sell",
-"marketing-soft-skills"
+"marketing-soft-skills",
+"marketing-x-launch-tiers"
 ],
 "marketing-soft-sell": [
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-hard-sell",
 "marketing-soft-bounce",
 "marketing-soft-launch",
-"marketing-soft-skills"
+"marketing-soft-skills",
+"marketing-x-cross-sell-upsell"
 ],
 "marketing-soft-skills": [
 "marketing-hard-bounce-vs-soft-bounce",
@@ -7265,13 +6625,8 @@
 "marketing-search-query-mining",
 "marketing-sql",
 "marketing-sql-joins",
+"marketing-x-customer-language",
 "marketing-x-donnees-structurees-product"
-],
-"marketing-ssp": [
-"marketing-ad-exchange",
-"marketing-ad-inventory",
-"marketing-dsp",
-"marketing-inventory"
 ],
 "marketing-stakeholder": [
 "marketing-stakeholder-management"
@@ -7280,24 +6635,22 @@
 "marketing-change-management",
 "marketing-community-management",
 "marketing-p-l-management",
-"marketing-stakeholder"
+"marketing-stakeholder",
+"marketing-x-category-management"
 ],
 "marketing-statistical-significance": [
 "marketing-confidence-level"
 ],
 "marketing-style-guide": [
-"marketing-editorial-policy",
-"marketing-x-charte-de-moderation",
-"marketing-x-charte-graphique"
+"marketing-editorial-policy"
 ],
 "marketing-subscription-model": [
-"marketing-recurring-revenue",
-"marketing-x-abonnement-et-reachat"
+"marketing-recurring-revenue"
 ],
 "marketing-sunk-cost-fallacy": [
-"marketing-contribution-margin",
 "marketing-cost-per-mille-cpm",
 "marketing-opportunity-cost",
+"marketing-x-cost-plus-pricing",
 "marketing-x-frais-de-port-et-livraison"
 ],
 "marketing-survivorship-bias": [
@@ -7308,7 +6661,8 @@
 "marketing-confirmation-bias",
 "marketing-ingroup-bias",
 "marketing-lookback-window-bias",
-"marketing-selection-bias"
+"marketing-selection-bias",
+"marketing-x-survey-bias"
 ],
 "marketing-swot-analysis": [
 "ia-survival-analysis",
@@ -7327,23 +6681,19 @@
 "marketing-pca-principal-component-analysis",
 "marketing-rfm-analysis",
 "marketing-s-w-o-t-analysis",
-"marketing-sentiment-analysis"
+"marketing-sentiment-analysis",
+"marketing-x-swot-to-action"
 ],
 "marketing-synthetic-control": [
 "marketing-causal-impact-model",
-"marketing-randomized-controlled-trial-rct"
+"marketing-x-a11y-enforcement"
 ],
 "marketing-t-shaped-marketer": [
 "marketing-full-stack-marketer"
 ],
 "marketing-tagging": [
-"marketing-canonical-tag",
-"marketing-h1-tag",
-"marketing-h2-tag",
-"marketing-hreflang-tag",
 "marketing-mention",
-"marketing-server-side-tagging",
-"marketing-title-tag"
+"marketing-server-side-tagging"
 ],
 "marketing-target-audience": [
 "marketing-clv-cac-ratio-target",
@@ -7351,20 +6701,16 @@
 "marketing-lookalike-audience",
 "marketing-negative-audience",
 "marketing-protected-audience-api",
-"marketing-s-m-a-r-t-goals"
+"marketing-x-stp"
 ],
 "marketing-targeting": [
 "marketing-behavioral-targeting",
 "marketing-contextual-keyword-targeting",
 "marketing-contextual-targeting",
-"marketing-customer-segmentation",
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
-"marketing-list-segmentation-behavioral",
-"marketing-preference-based-segmentation",
-"marketing-psychographic-segmentation",
-"marketing-segmentation"
+"marketing-x-targeting-strategies"
 ],
 "marketing-tcpa": [
 "marketing-troas"
@@ -7372,47 +6718,35 @@
 "marketing-tech-stack-audit": [
 "marketing-composable-tech-stack",
 "marketing-full-stack-marketer",
-"marketing-skyscraper-technique",
 "marketing-technical-audit",
 "marketing-technical-seo-audit"
 ],
 "marketing-technical-audit": [
-"marketing-composable-tech-stack",
-"marketing-skyscraper-technique",
 "marketing-tech-stack-audit",
 "marketing-technical-seo-audit"
 ],
 "marketing-technical-seo-audit": [
 "marketing-black-hat-seo",
-"marketing-composable-tech-stack",
 "marketing-local-seo",
 "marketing-negative-seo",
 "marketing-reverse-proxy-for-seo",
 "marketing-semantic-seo",
 "marketing-seo",
-"marketing-skyscraper-technique",
 "marketing-tech-stack-audit",
 "marketing-technical-audit",
 "marketing-white-hat-seo",
 "marketing-x-youtube-seo"
 ],
-"marketing-thank-you-page": [
-"marketing-conversion-rate",
-"marketing-page-view",
-"marketing-x-pages-locales"
-],
 "marketing-third-party-cookies-deprecation": [
 "ia-first-party-data",
 "ia-third-party-data",
 "ia-zero-party-data",
-"marketing-abm-tiers",
 "marketing-cookie",
 "marketing-cookie-deprecation",
-"marketing-cookieless-tracking",
 "marketing-first-party-cookies",
 "marketing-first-party-data-strategy",
-"marketing-influencer-tiers",
-"marketing-peak-end-rule",
+"marketing-x-cookie-consent-france",
+"marketing-x-place-lever",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -7421,18 +6755,13 @@
 "marketing-ip-warming"
 ],
 "marketing-tiered-pricing": [
-"marketing-abm-tiers",
 "marketing-charm-pricing",
 "marketing-dynamic-pricing",
-"marketing-first-price-auction",
-"marketing-influencer-tiers",
 "marketing-penetration-pricing",
 "marketing-prestige-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
 "marketing-psychological-pricing",
-"marketing-second-price-auction",
-"marketing-value-based-pricing"
+"marketing-value-based-pricing",
+"marketing-x-cost-plus-pricing"
 ],
 "marketing-time-decay-attribution": [
 "marketing-attribution-bias",
@@ -7447,8 +6776,6 @@
 "marketing-last-click-attribution",
 "marketing-lead-decay",
 "marketing-linear-attribution",
-"marketing-lookback-window",
-"marketing-lookback-window-bias",
 "marketing-machine-learning-attribution",
 "marketing-markov-chain-attribution",
 "marketing-multi-touch-attribution",
@@ -7461,10 +6788,7 @@
 "marketing-canonical-tag",
 "marketing-h1-tag",
 "marketing-h2-tag",
-"marketing-hreflang-tag",
-"marketing-hreflang-tags",
-"marketing-meta-description",
-"marketing-tagging"
+"marketing-hreflang-tag"
 ],
 "marketing-topic-cluster": [
 "marketing-privacy-sandbox-topics",
@@ -7480,18 +6804,13 @@
 "marketing-render-blocking",
 "marketing-time-decay-attribution"
 ],
-"marketing-touchpoint": [
-"marketing-break-even-point",
-"marketing-category-entry-points",
-"marketing-pain-point",
-"marketing-saturation-point"
-],
 "marketing-troas": [
 "marketing-roas",
 "marketing-tcpa"
 ],
 "marketing-ugc": [
-"marketing-x-createur-ugc"
+"marketing-x-createur-ugc",
+"marketing-x-ugc-content"
 ],
 "marketing-unit-economics": [
 "marketing-native-ad-unit",
@@ -7501,11 +6820,8 @@
 "marketing-contribution-margin",
 "marketing-gross-margin",
 "marketing-native-ad-unit",
-"marketing-unit-economics"
-],
-"marketing-unsubscribe-rate": [
-"marketing-click-rate",
-"marketing-open-rate"
+"marketing-unit-economics",
+"marketing-x-margin-vs-markup"
 ],
 "marketing-uplift-modeling": [
 "marketing-bayesian-media-mix-modeling",
@@ -7514,7 +6830,8 @@
 "marketing-marketing-mix-modeling-mmm",
 "marketing-media-mix-modeling-mmm",
 "marketing-predictive-modeling",
-"marketing-propensity-modeling"
+"marketing-propensity-modeling",
+"marketing-x-mmm-modern"
 ],
 "marketing-urgency-trigger": [
 "marketing-behavioral-trigger",
@@ -7524,7 +6841,8 @@
 "marketing-user-intent": [
 "marketing-buyer-intent",
 "marketing-exit-intent",
-"marketing-serp"
+"marketing-serp",
+"marketing-x-fit-intent-scoring"
 ],
 "marketing-usp": [
 "marketing-value-proposition"
@@ -7551,17 +6869,13 @@
 ],
 "marketing-value-based-pricing": [
 "marketing-charm-pricing",
-"marketing-data-driven-attribution-dda",
 "marketing-dynamic-pricing",
-"marketing-first-price-auction",
 "marketing-penetration-pricing",
 "marketing-preference-based-segmentation",
 "marketing-prestige-pricing",
-"marketing-price-elasticity",
-"marketing-price-skimming",
 "marketing-psychological-pricing",
-"marketing-second-price-auction",
-"marketing-tiered-pricing"
+"marketing-tiered-pricing",
+"marketing-x-cost-plus-pricing"
 ],
 "marketing-value-proposition": [
 "marketing-usp"
@@ -7571,17 +6885,16 @@
 "marketing-custom-metric",
 "marketing-north-star-metric"
 ],
+"marketing-veblen-good": [
+"marketing-x-good-better-best",
+"marketing-x-good-segment"
+],
 "marketing-vector-embeddings": [
 "marketing-vector-search"
 ],
 "marketing-vector-search": [
 "marketing-rag-pipeline",
 "marketing-vector-embeddings"
-],
-"marketing-venture-capital": [
-"marketing-brand-equity",
-"marketing-brand-equity-components",
-"marketing-brand-equity-modeling"
 ],
 "marketing-vertical-integration": [
 "marketing-horizontal-integration"
@@ -7594,19 +6907,16 @@
 "marketing-conversion-rate",
 "marketing-conversions-api-capi",
 "marketing-freemium-conversion-rate",
-"marketing-impression-share",
-"marketing-impressions",
 "marketing-lead-magnet-conversion-rate",
 "marketing-macro-conversion",
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-page-view",
-"marketing-post-roll-ad",
+"marketing-x-four-cs",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-viral-coefficient": [
 "marketing-aarrr-referral-viral-coefficient",
-"marketing-k-factor",
 "marketing-viral-growth",
 "marketing-viral-loop",
 "marketing-viral-marketing",
@@ -7634,7 +6944,8 @@
 "marketing-referral",
 "marketing-viral-coefficient",
 "marketing-viral-growth",
-"marketing-viral-marketing"
+"marketing-viral-marketing",
+"marketing-x-closed-loop"
 ],
 "marketing-viral-marketing": [
 "marketing-aarrr-referral-viral-coefficient",
@@ -7644,7 +6955,6 @@
 ],
 "marketing-virality-coefficient": [
 "marketing-aarrr-referral-viral-coefficient",
-"marketing-k-factor",
 "marketing-viral-coefficient"
 ],
 "marketing-voice-of-customer-voc": [
@@ -7706,49 +7016,46 @@
 "marketing-x-youtube-seo"
 ],
 "marketing-white-label": [
-"marketing-brand-awareness",
-"marketing-brand-dilution",
-"marketing-brand-equity",
-"marketing-brand-equity-components",
-"marketing-brand-equity-modeling",
-"marketing-brand-essence",
-"marketing-brand-hijacking",
-"marketing-brand-identity",
-"marketing-brand-positioning",
-"marketing-brand-salience",
-"marketing-brand-voice",
-"marketing-distinctive-brand-assets",
 "marketing-white-hat-seo",
 "marketing-white-labeling",
-"marketing-x-coherence-omnicanale-marque",
-"marketing-x-plateforme-de-marque",
-"marketing-x-promesse-de-marque"
+"marketing-x-private-label"
 ],
 "marketing-white-labeling": [
-"marketing-brand-awareness",
-"marketing-brand-dilution",
-"marketing-brand-equity",
-"marketing-brand-equity-components",
-"marketing-brand-equity-modeling",
-"marketing-brand-essence",
-"marketing-brand-hijacking",
-"marketing-brand-identity",
-"marketing-brand-positioning",
-"marketing-brand-salience",
-"marketing-brand-voice",
-"marketing-distinctive-brand-assets",
 "marketing-white-hat-seo",
-"marketing-white-label",
-"marketing-x-coherence-omnicanale-marque",
-"marketing-x-plateforme-de-marque",
-"marketing-x-promesse-de-marque"
+"marketing-white-label"
 ],
 "marketing-win-rate": [
 "marketing-customer-win-back-campaign"
 ],
-"marketing-x-abonnement-et-reachat": [
-"marketing-repeat-purchase-rate",
-"marketing-subscription-model"
+"marketing-x-a11y-enforcement": [
+"marketing-synthetic-control"
+],
+"marketing-x-affiliate-creators": [
+"marketing-affiliate-commission",
+"marketing-affiliate-marketing",
+"marketing-affiliate-network",
+"marketing-x-createur-ugc",
+"marketing-x-creator-fit"
+],
+"marketing-x-agency-brief": [
+"marketing-x-agency-evaluation",
+"marketing-x-agency-fees",
+"marketing-x-brief-d-influence"
+],
+"marketing-x-agency-evaluation": [
+"marketing-x-agency-brief",
+"marketing-x-agency-fees"
+],
+"marketing-x-agency-fees": [
+"marketing-x-agency-brief",
+"marketing-x-agency-evaluation"
+],
+"marketing-x-ai-act-labels": [
+"marketing-x-eaa",
+"marketing-x-phone-prospecting-2026"
+],
+"marketing-x-ansoff-matrix": [
+"marketing-x-bcg-matrix"
 ],
 "marketing-x-aso": [
 "marketing-dynamic-creative-optimization-dco",
@@ -7758,6 +7065,7 @@
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
 "marketing-x-play-store-vs-app-store",
+"marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
 "marketing-x-store-listing-experiments",
 "marketing-x-store-ratings"
@@ -7773,13 +7081,50 @@
 "marketing-x-avis-clients-verifies",
 "marketing-x-store-ratings"
 ],
+"marketing-x-bcg-matrix": [
+"marketing-x-ansoff-matrix"
+],
+"marketing-x-brand-consistency": [
+"marketing-commitment-and-consistency",
+"marketing-x-coherence-omnicanale-marque"
+],
 "marketing-x-brief-d-influence": [
 "marketing-influencer",
 "marketing-influencer-marketing",
 "marketing-influencer-outreach",
 "marketing-influencer-tiers",
 "marketing-micro-influencer",
+"marketing-x-agency-brief",
+"marketing-x-influencer-law",
 "marketing-x-nano-influenceur"
+],
+"marketing-x-budget-vs-actual": [
+"marketing-crawl-budget",
+"marketing-guerilla-marketing",
+"marketing-x-cash-vs-profit",
+"marketing-x-margin-vs-markup"
+],
+"marketing-x-bulk-sender-rules": [
+"marketing-peak-end-rule",
+"marketing-rule-of-40",
+"marketing-sender-reputation",
+"marketing-x-cookie-consent-france",
+"marketing-x-price-reduction-30-days"
+],
+"marketing-x-business-case": [
+"marketing-x-google-business-profile"
+],
+"marketing-x-cash-vs-profit": [
+"marketing-net-profit",
+"marketing-x-budget-vs-actual",
+"marketing-x-margin-vs-markup"
+],
+"marketing-x-category-management": [
+"marketing-category-entry-points",
+"marketing-change-management",
+"marketing-community-management",
+"marketing-p-l-management",
+"marketing-stakeholder-management"
 ],
 "marketing-x-cdp-vs-crm": [
 "marketing-cdp",
@@ -7787,8 +7132,11 @@
 "marketing-crm",
 "marketing-x-plateforme-crm"
 ],
+"marketing-x-channel-conflict": [
+"marketing-canonical-conflict",
+"marketing-x-distribution-channel"
+],
 "marketing-x-charte-de-moderation": [
-"marketing-style-guide",
 "marketing-x-charte-graphique"
 ],
 "marketing-x-charte-graphique": [
@@ -7807,14 +7155,25 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-identity-resolution",
-"marketing-social-identity-theory",
-"marketing-style-guide",
 "marketing-x-charte-de-moderation",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
+],
+"marketing-x-cialdini-principles": [
+"marketing-first-principles-thinking",
+"marketing-scarcity-principle",
+"marketing-x-crisis-principles"
+],
+"marketing-x-closed-loop": [
+"marketing-closed-loop-attribution",
+"marketing-closed-loop-marketing",
+"marketing-customer-feedback-loop",
+"marketing-enhanced-measurement",
+"marketing-growth-loop",
+"marketing-viral-loop"
 ],
 "marketing-x-coherence-omnicanale-marque": [
 "marketing-brand-advocacy",
@@ -7836,38 +7195,152 @@
 "marketing-omnichannel",
 "marketing-omnichannel-attribution",
 "marketing-omnichannel-marketing",
-"marketing-white-label",
-"marketing-white-labeling",
+"marketing-x-brand-consistency",
 "marketing-x-charte-graphique",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
 ],
+"marketing-x-comparative-ads": [
+"marketing-contextual-advertising",
+"marketing-native-advertising",
+"marketing-programmatic-advertising"
+],
 "marketing-x-consentement-dans-le-crm": [
 "marketing-consent-mode-v2",
-"marketing-gdpr"
+"marketing-gdpr",
+"marketing-x-cookie-consent-france",
+"marketing-x-legal-bases"
+],
+"marketing-x-cookie-consent-france": [
+"marketing-consent-mode-v2",
+"marketing-cookie",
+"marketing-cookie-deprecation",
+"marketing-first-party-cookies",
+"marketing-peak-end-rule",
+"marketing-rule-of-40",
+"marketing-third-party-cookies-deprecation",
+"marketing-x-bulk-sender-rules",
+"marketing-x-consentement-dans-le-crm",
+"marketing-x-price-reduction-30-days"
+],
+"marketing-x-cost-plus-pricing": [
+"marketing-charm-pricing",
+"marketing-cost-per-mille-cpm",
+"marketing-dynamic-pricing",
+"marketing-opportunity-cost",
+"marketing-penetration-pricing",
+"marketing-prestige-pricing",
+"marketing-psychological-pricing",
+"marketing-sunk-cost-fallacy",
+"marketing-tiered-pricing",
+"marketing-value-based-pricing",
+"marketing-x-frais-de-port-et-livraison"
 ],
 "marketing-x-createur-ugc": [
-"marketing-ugc"
+"marketing-ugc",
+"marketing-x-affiliate-creators",
+"marketing-x-creator-fit",
+"marketing-x-ugc-content"
+],
+"marketing-x-creator-fit": [
+"marketing-product-market-fit-pmf",
+"marketing-product-market-fit-score",
+"marketing-x-affiliate-creators",
+"marketing-x-createur-ugc",
+"marketing-x-fit-intent-scoring"
+],
+"marketing-x-crisis-principles": [
+"marketing-first-principles-thinking",
+"marketing-scarcity-principle",
+"marketing-x-cialdini-principles"
+],
+"marketing-x-cross-sell-upsell": [
+"marketing-cross-device-tracking",
+"marketing-cross-selling",
+"marketing-hard-sell",
+"marketing-soft-sell"
+],
+"marketing-x-customer-language": [
+"marketing-nlp-natural-language-processing",
+"marketing-sql-structured-query-language"
+],
+"marketing-x-dark-patterns": [
+"marketing-dark-funnel",
+"marketing-dark-social",
+"marketing-f-pattern",
+"marketing-z-pattern"
+],
+"marketing-x-data-rights": [
+"marketing-x-right-of-reply",
+"marketing-x-similar-social-proof",
+"marketing-x-usage-rights"
 ],
 "marketing-x-declencheur-condition-action": [
 "marketing-behavioral-trigger",
 "marketing-urgency-trigger"
 ],
+"marketing-x-distribution-channel": [
+"marketing-x-channel-conflict"
+],
 "marketing-x-donnees-structurees-product": [
-"marketing-data-driven-attribution-dda",
-"marketing-data-enrichment",
-"marketing-data-governance",
-"marketing-data-lineage",
-"marketing-data-orchestration",
-"marketing-data-sovereignty",
-"marketing-data-stream",
-"marketing-data-visualization",
-"marketing-demographics",
-"marketing-primary-data",
-"marketing-psychographics",
-"marketing-secondary-data",
 "marketing-sql-structured-query-language"
+],
+"marketing-x-eaa": [
+"marketing-accessibility-a11y",
+"marketing-x-ai-act-labels"
+],
+"marketing-x-eaa-exemption": [
+"marketing-micro-conversion",
+"marketing-micro-conversions",
+"marketing-micro-copy",
+"marketing-micro-influencer"
+],
+"marketing-x-earned-media": [
+"marketing-paid-traffic",
+"marketing-x-emv"
+],
+"marketing-x-ecom-revenue-equation": [
+"marketing-aarrr-revenue",
+"marketing-contextual-commerce",
+"marketing-expansion-revenue",
+"marketing-gross-revenue-retention-grr",
+"marketing-headless-commerce",
+"marketing-headless-e-commerce",
+"marketing-net-revenue-retention-nrr",
+"marketing-recurring-revenue",
+"marketing-revenue-churn"
+],
+"marketing-x-effective-frequency": [
+"marketing-frequency",
+"marketing-frequency-capping",
+"marketing-purchase-frequency",
+"marketing-reach-frequency"
+],
+"marketing-x-email-b2b": [
+"marketing-amp-for-email",
+"marketing-cold-email",
+"marketing-email-deliverability",
+"marketing-email-marketing",
+"marketing-x-email-b2c",
+"marketing-x-phone-prospecting-2026"
+],
+"marketing-x-email-b2c": [
+"marketing-amp-for-email",
+"marketing-cold-email",
+"marketing-direct-to-consumer-d2c-advanced",
+"marketing-direct-to-consumer-dtc",
+"marketing-email-deliverability",
+"marketing-email-marketing",
+"marketing-x-email-b2b",
+"marketing-x-phone-prospecting-2026"
+],
+"marketing-x-emv": [
+"marketing-x-earned-media"
+],
+"marketing-x-end-cap": [
+"marketing-peak-end-rule"
 ],
 "marketing-x-esov-excess-share-of-voice": [
 "marketing-brand-voice",
@@ -7882,61 +7355,142 @@
 "marketing-x-tone-of-voice"
 ],
 "marketing-x-etapes-du-cycle-de-vie": [
-"marketing-closed-loop-attribution",
-"marketing-closed-loop-marketing",
-"marketing-customer-feedback-loop",
-"marketing-lifecycle-marketing",
-"marketing-sales-cycle"
+"marketing-lifecycle-marketing"
 ],
-"marketing-x-fiche-produit-qui-convertit": [
-"marketing-x-google-business-profile",
-"marketing-x-play-store-vs-app-store",
-"marketing-x-store-conversion-rate",
-"marketing-x-store-listing-experiments"
+"marketing-x-feature-advantage-benefit": [
+"marketing-benefit-driven-copy",
+"marketing-competitive-advantage",
+"marketing-feature-flags",
+"marketing-first-mover-advantage",
+"marketing-serp-features"
+],
+"marketing-x-fit-intent-scoring": [
+"marketing-buyer-intent",
+"marketing-exit-intent",
+"marketing-lead-scoring",
+"marketing-product-market-fit-pmf",
+"marketing-product-market-fit-score",
+"marketing-user-intent",
+"marketing-x-creator-fit",
+"marketing-x-scoring-explicite-implicite"
 ],
 "marketing-x-flux-google-shopping": [
-"marketing-chatbot-flow",
-"marketing-data-stream",
 "marketing-feed",
 "marketing-product-feed",
 "marketing-x-live-shopping"
+],
+"marketing-x-four-cs": [
+"marketing-page-view",
+"marketing-view-through-conversion"
 ],
 "marketing-x-frais-de-port-et-livraison": [
 "marketing-cdn-content-delivery-network",
 "marketing-cost-per-mille-cpm",
 "marketing-opportunity-cost",
 "marketing-sunk-cost-fallacy",
+"marketing-x-cost-plus-pricing",
+"marketing-x-free-shipping-threshold",
 "marketing-x-promesse-de-marque"
 ],
+"marketing-x-free-shipping-threshold": [
+"marketing-x-frais-de-port-et-livraison"
+],
+"marketing-x-good-better-best": [
+"marketing-abm-tiers",
+"marketing-influencer-tiers",
+"marketing-next-best-action",
+"marketing-veblen-good",
+"marketing-x-good-segment",
+"marketing-x-launch-tiers"
+],
+"marketing-x-good-segment": [
+"marketing-segment",
+"marketing-veblen-good",
+"marketing-x-good-better-best",
+"marketing-x-liste-dynamique",
+"marketing-x-stp"
+],
 "marketing-x-google-business-profile": [
-"marketing-x-fiche-produit-qui-convertit",
-"marketing-x-play-store-vs-app-store",
-"marketing-x-store-conversion-rate",
-"marketing-x-store-listing-experiments"
+"marketing-x-business-case",
+"marketing-x-icp"
+],
+"marketing-x-grp": [
+"marketing-break-even-point",
+"marketing-category-entry-points",
+"marketing-domain-rating-dr",
+"marketing-gross-margin",
+"marketing-gross-revenue-retention-grr",
+"marketing-pain-point",
+"marketing-saturation-point",
+"marketing-x-store-ratings"
+],
+"marketing-x-holding-statement": [
+"marketing-x-p-and-l",
+"marketing-x-positioning-statement"
 ],
 "marketing-x-hook-3-secondes": [
-"marketing-second-price-auction"
+"marketing-second-price-auction",
+"marketing-x-price-lever"
+],
+"marketing-x-how-brands-grow": [
+"marketing-brand-advocacy",
+"marketing-brand-awareness",
+"marketing-brand-dilution",
+"marketing-brand-equity",
+"marketing-brand-equity-components",
+"marketing-brand-equity-modeling",
+"marketing-brand-essence",
+"marketing-brand-hijacking",
+"marketing-brand-identity",
+"marketing-brand-lift-study",
+"marketing-brand-positioning",
+"marketing-brand-salience",
+"marketing-brand-suitability",
+"marketing-brand-voice",
+"marketing-distinctive-brand-assets",
+"marketing-x-charte-graphique",
+"marketing-x-coherence-omnicanale-marque",
+"marketing-x-plateforme-de-marque",
+"marketing-x-promesse-de-marque",
+"marketing-x-pyramide-de-keller-cbbe"
+],
+"marketing-x-icp": [
+"marketing-x-google-business-profile"
+],
+"marketing-x-influencer-law": [
+"marketing-fitts-law",
+"marketing-hicks-law",
+"marketing-influencer",
+"marketing-influencer-marketing",
+"marketing-influencer-outreach",
+"marketing-influencer-tiers",
+"marketing-micro-influencer",
+"marketing-x-brief-d-influence",
+"marketing-x-nano-influenceur"
+],
+"marketing-x-launch-tiers": [
+"marketing-abm-tiers",
+"marketing-influencer-tiers",
+"marketing-soft-launch",
+"marketing-x-good-better-best"
+],
+"marketing-x-legal-bases": [
+"marketing-gdpr",
+"marketing-x-consentement-dans-le-crm"
 ],
 "marketing-x-leviers-panier-moyen": [
-"marketing-aov",
-"marketing-cart-abandonment-rate",
-"marketing-market-basket-analysis",
-"marketing-media-arbitrage",
-"marketing-media-buy",
-"marketing-x-relance-panier-abandonne"
+"marketing-aov"
 ],
 "marketing-x-liste-dynamique": [
-"marketing-behavioral-targeting",
-"marketing-behavioral-trigger",
-"marketing-cohort-analysis-behavioral",
 "marketing-dynamic-content",
 "marketing-dynamic-creative",
 "marketing-dynamic-creative-optimization-dco",
 "marketing-dynamic-pricing",
 "marketing-dynamic-remarketing",
 "marketing-dynamic-search-ads-dsa",
-"marketing-list-segmentation-behavioral",
-"marketing-segment"
+"marketing-segment",
+"marketing-x-good-segment",
+"marketing-x-stp"
 ],
 "marketing-x-live-shopping": [
 "marketing-x-flux-google-shopping"
@@ -7945,10 +7499,56 @@
 "marketing-local-seo",
 "marketing-marketing-automation-platform-map",
 "marketing-site-map",
-"marketing-x-pages-locales"
+"marketing-x-pages-locales",
+"marketing-x-perceptual-map"
 ],
-"marketing-x-mention-collaboration": [
-"marketing-mention"
+"marketing-x-loi-evin": [
+"marketing-x-loi-sapin",
+"marketing-x-loi-toubon"
+],
+"marketing-x-loi-sapin": [
+"marketing-x-loi-evin",
+"marketing-x-loi-toubon"
+],
+"marketing-x-loi-toubon": [
+"marketing-x-loi-evin",
+"marketing-x-loi-sapin"
+],
+"marketing-x-long-and-short": [
+"marketing-long-form-content",
+"marketing-long-tail-keyword"
+],
+"marketing-x-margin-vs-markup": [
+"marketing-contribution-margin",
+"marketing-gross-margin",
+"marketing-schema-markup",
+"marketing-unit-margin",
+"marketing-x-budget-vs-actual",
+"marketing-x-cash-vs-profit"
+],
+"marketing-x-marketplace": [
+"marketing-private-marketplace-pmp"
+],
+"marketing-x-mix-coherence": [
+"marketing-bayesian-media-mix-modeling",
+"marketing-marketing-mix",
+"marketing-marketing-mix-modeling-mmm",
+"marketing-media-mix-modeling-mmm",
+"marketing-x-mmm-modern",
+"marketing-x-seven-ps"
+],
+"marketing-x-mmm-modern": [
+"marketing-bayesian-media-mix-modeling",
+"marketing-brand-equity-modeling",
+"marketing-lookalike-modeling",
+"marketing-marketing-mix",
+"marketing-marketing-mix-modeling-mmm",
+"marketing-media-mix-modeling-mmm",
+"marketing-predictive-modeling",
+"marketing-propensity-modeling",
+"marketing-uplift-modeling",
+"marketing-x-mix-coherence",
+"marketing-x-seven-ps"
 ],
 "marketing-x-nano-influenceur": [
 "marketing-influencer",
@@ -7956,17 +7556,44 @@
 "marketing-influencer-outreach",
 "marketing-influencer-tiers",
 "marketing-micro-influencer",
-"marketing-x-brief-d-influence"
+"marketing-x-brief-d-influence",
+"marketing-x-influencer-law"
+],
+"marketing-x-needs-wants-demand": [
+"marketing-demand-capture",
+"marketing-demand-generation"
 ],
 "marketing-x-notoriete-assistee-spontanee": [
-"marketing-assisted-conversion",
-"marketing-assisted-conversions",
 "marketing-brand-awareness",
 "marketing-brand-salience"
 ],
+"marketing-x-nps": [
+"marketing-customer-effort-score-ces",
+"marketing-customer-health-score",
+"marketing-net-churn",
+"marketing-net-profit",
+"marketing-net-revenue-retention-nrr",
+"marketing-nps",
+"marketing-nps-detractors",
+"marketing-nps-passives",
+"marketing-nps-promoters",
+"marketing-product-market-fit-score",
+"marketing-quality-score",
+"marketing-quality-score-components",
+"marketing-readability-score",
+"marketing-x-score-de-churn",
+"marketing-x-score-rfm"
+],
+"marketing-x-opportunity": [
+"marketing-deal-size",
+"marketing-opportunity-cost"
+],
+"marketing-x-p-and-l": [
+"marketing-x-holding-statement",
+"marketing-x-positioning-statement"
+],
 "marketing-x-pages-locales": [
 "marketing-contextual-keyword-targeting",
-"marketing-core-competency",
 "marketing-geo-targeting",
 "marketing-keyword",
 "marketing-keyword-density",
@@ -7980,19 +7607,29 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
-"marketing-page-view",
-"marketing-thank-you-page",
 "marketing-x-local-pack"
 ],
+"marketing-x-perceptual-map": [
+"marketing-marketing-automation-platform-map",
+"marketing-site-map",
+"marketing-x-local-pack"
+],
+"marketing-x-phone-prospecting-2026": [
+"marketing-x-ai-act-labels",
+"marketing-x-email-b2b",
+"marketing-x-email-b2c"
+],
+"marketing-x-place-lever": [
+"ia-third-party-data",
+"marketing-third-party-cookies-deprecation"
+],
 "marketing-x-plateforme-crm": [
-"marketing-affiliate-network",
 "marketing-crm",
 "marketing-marketing-automation-platform-map",
 "marketing-x-cdp-vs-crm",
 "marketing-x-plateforme-de-marque"
 ],
 "marketing-x-plateforme-de-marque": [
-"marketing-affiliate-network",
 "marketing-brand-advocacy",
 "marketing-brand-awareness",
 "marketing-brand-dilution",
@@ -8009,10 +7646,9 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-marketing-automation-platform-map",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-crm",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -8020,11 +7656,65 @@
 "marketing-x-play-store-vs-app-store": [
 "marketing-progressive-web-app-pwa",
 "marketing-x-aso",
-"marketing-x-fiche-produit-qui-convertit",
-"marketing-x-google-business-profile",
+"marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
 "marketing-x-store-listing-experiments",
 "marketing-x-store-ratings"
+],
+"marketing-x-positioning-statement": [
+"marketing-brand-positioning",
+"marketing-x-holding-statement",
+"marketing-x-p-and-l"
+],
+"marketing-x-press-release": [
+"marketing-press-kit"
+],
+"marketing-x-price-lever": [
+"marketing-first-price-auction",
+"marketing-price-elasticity",
+"marketing-price-skimming",
+"marketing-second-price-auction",
+"marketing-x-hook-3-secondes",
+"marketing-x-price-reduction-30-days"
+],
+"marketing-x-price-promotion-risk": [
+"marketing-x-promotion-caps",
+"marketing-x-promotion-lever"
+],
+"marketing-x-price-reduction-30-days": [
+"marketing-dimension-reduction",
+"marketing-first-price-auction",
+"marketing-peak-end-rule",
+"marketing-price-elasticity",
+"marketing-price-skimming",
+"marketing-rule-of-40",
+"marketing-second-price-auction",
+"marketing-x-bulk-sender-rules",
+"marketing-x-cookie-consent-france",
+"marketing-x-price-lever"
+],
+"marketing-x-private-label": [
+"marketing-private-marketplace-pmp",
+"marketing-white-label"
+],
+"marketing-x-product-levels": [
+"marketing-confidence-level"
+],
+"marketing-x-product-lever": [
+"ia-first-party-data",
+"marketing-api-first-architecture",
+"marketing-api-first-strategy",
+"marketing-first-click-attribution",
+"marketing-first-contentful-paint",
+"marketing-first-mover-advantage",
+"marketing-first-party-cookies",
+"marketing-first-party-data-strategy",
+"marketing-first-price-auction",
+"marketing-first-principles-thinking",
+"marketing-mobile-first-indexing"
+],
+"marketing-x-product-life-cycle": [
+"marketing-sales-cycle"
 ],
 "marketing-x-promesse-de-marque": [
 "marketing-brand-advocacy",
@@ -8042,13 +7732,20 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
-"marketing-white-label",
-"marketing-white-labeling",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-frais-de-port-et-livraison",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
+],
+"marketing-x-promotion-caps": [
+"marketing-x-price-promotion-risk",
+"marketing-x-promotion-lever"
+],
+"marketing-x-promotion-lever": [
+"marketing-x-price-promotion-risk",
+"marketing-x-promotion-caps"
 ],
 "marketing-x-pyramide-de-keller-cbbe": [
 "marketing-brand-advocacy",
@@ -8069,15 +7766,34 @@
 "marketing-inverted-pyramid",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque"
 ],
+"marketing-x-re-engagement": [
+"marketing-engagement",
+"marketing-engagement-bait",
+"marketing-engagement-rate",
+"marketing-engagement-rate-formula",
+"marketing-engagement-rate-ga4",
+"marketing-engagement-rate-per-reach"
+],
 "marketing-x-relance-panier-abandonne": [
-"marketing-cart-abandonment-rate",
-"marketing-customer-win-back-campaign",
-"marketing-market-basket-analysis",
-"marketing-payback-period",
-"marketing-x-leviers-panier-moyen"
+"marketing-cart-abandonment-rate"
+],
+"marketing-x-retail-media-types": [
+"marketing-x-aso",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-store-conversion-rate",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-ratings"
+],
+"marketing-x-right-of-reply": [
+"marketing-x-data-rights",
+"marketing-x-usage-rights"
+],
+"marketing-x-sample": [
+"marketing-sample-size"
 ],
 "marketing-x-score-de-churn": [
 "marketing-anti-churn-campaign",
@@ -8097,6 +7813,7 @@
 "marketing-quality-score-components",
 "marketing-readability-score",
 "marketing-revenue-churn",
+"marketing-x-nps",
 "marketing-x-score-rfm"
 ],
 "marketing-x-score-rfm": [
@@ -8107,6 +7824,7 @@
 "marketing-quality-score-components",
 "marketing-readability-score",
 "marketing-rfm-analysis",
+"marketing-x-nps",
 "marketing-x-score-de-churn"
 ],
 "marketing-x-scoring-explicite-implicite": [
@@ -8120,11 +7838,42 @@
 "marketing-lead-routing",
 "marketing-lead-scoring",
 "marketing-lead-velocity",
-"marketing-lead-velocity-rate-lvr"
+"marketing-lead-velocity-rate-lvr",
+"marketing-x-fit-intent-scoring"
+],
+"marketing-x-segmentation-criteria": [
+"marketing-customer-segmentation",
+"marketing-list-segmentation-behavioral",
+"marketing-preference-based-segmentation",
+"marketing-psychographic-segmentation",
+"marketing-segmentation"
 ],
 "marketing-x-sequence-de-nurturing": [
 "marketing-drip-sequence",
-"marketing-lead-nurturing"
+"marketing-lead-nurturing",
+"marketing-x-welcome-sequence"
+],
+"marketing-x-seven-ps": [
+"marketing-bayesian-media-mix-modeling",
+"marketing-marketing-mix",
+"marketing-marketing-mix-modeling-mmm",
+"marketing-media-mix-modeling-mmm",
+"marketing-x-mix-coherence",
+"marketing-x-mmm-modern"
+],
+"marketing-x-similar-social-proof": [
+"marketing-social-proof",
+"marketing-social-proof-advanced",
+"marketing-social-proof-notification",
+"marketing-social-proof-testimonials",
+"marketing-social-proof-widget",
+"marketing-x-data-rights",
+"marketing-zero-knowledge-proofs"
+],
+"marketing-x-sla-marketing-sales": [
+"marketing-sales-cycle",
+"marketing-sales-enablement",
+"marketing-sla"
 ],
 "marketing-x-store-conversion-rate": [
 "marketing-assisted-conversion",
@@ -8140,21 +7889,17 @@
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
 "marketing-x-aso",
-"marketing-x-fiche-produit-qui-convertit",
-"marketing-x-google-business-profile",
 "marketing-x-play-store-vs-app-store",
+"marketing-x-retail-media-types",
 "marketing-x-store-listing-experiments",
 "marketing-x-store-ratings"
 ],
 "marketing-x-store-listing-experiments": [
 "marketing-bayesian-experiments",
-"marketing-customer-experience-cx",
 "marketing-quasi-experiments",
-"marketing-search-generative-experience-sge",
 "marketing-x-aso",
-"marketing-x-fiche-produit-qui-convertit",
-"marketing-x-google-business-profile",
 "marketing-x-play-store-vs-app-store",
+"marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
 "marketing-x-store-ratings"
 ],
@@ -8163,9 +7908,41 @@
 "marketing-x-aso",
 "marketing-x-avis-clients-verifies",
 "marketing-x-avis-google",
+"marketing-x-grp",
 "marketing-x-play-store-vs-app-store",
+"marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
 "marketing-x-store-listing-experiments"
+],
+"marketing-x-stp": [
+"marketing-clv-cac-ratio-target",
+"marketing-segment",
+"marketing-target-audience",
+"marketing-x-good-segment",
+"marketing-x-liste-dynamique"
+],
+"marketing-x-survey-bias": [
+"marketing-anchoring-bias",
+"marketing-attribution-bias",
+"marketing-authority-bias",
+"marketing-cognitive-bias",
+"marketing-confirmation-bias",
+"marketing-ingroup-bias",
+"marketing-lookback-window-bias",
+"marketing-selection-bias",
+"marketing-survivorship-bias"
+],
+"marketing-x-swot-to-action": [
+"marketing-swot-analysis"
+],
+"marketing-x-targeting-strategies": [
+"marketing-behavioral-targeting",
+"marketing-contextual-keyword-targeting",
+"marketing-contextual-targeting",
+"marketing-geo-targeting",
+"marketing-hyperlocal-targeting",
+"marketing-interest-targeting",
+"marketing-targeting"
 ],
 "marketing-x-tone-of-voice": [
 "marketing-brand-voice",
@@ -8175,6 +7952,18 @@
 "marketing-voice-search",
 "marketing-voice-search-optimization",
 "marketing-x-esov-excess-share-of-voice"
+],
+"marketing-x-ugc-content": [
+"marketing-ugc",
+"marketing-x-createur-ugc"
+],
+"marketing-x-usage-rights": [
+"marketing-x-data-rights",
+"marketing-x-right-of-reply"
+],
+"marketing-x-welcome-sequence": [
+"marketing-drip-sequence",
+"marketing-x-sequence-de-nurturing"
 ],
 "marketing-x-youtube-seo": [
 "marketing-black-hat-seo",
@@ -8187,14 +7976,14 @@
 "marketing-white-hat-seo"
 ],
 "marketing-xml-sitemap": [
-"marketing-site-map",
 "marketing-sitemap"
 ],
 "marketing-yoy": [
 "marketing-mom"
 ],
 "marketing-z-pattern": [
-"marketing-f-pattern"
+"marketing-f-pattern",
+"marketing-x-dark-patterns"
 ],
 "marketing-zeigarnik-effect": [
 "marketing-bandwagon-effect",
@@ -8205,19 +7994,12 @@
 "marketing-network-effect",
 "marketing-network-effects"
 ],
-"marketing-zero-base-budgeting": [
-"marketing-crawl-budget",
-"marketing-zero-knowledge-proofs"
-],
 "marketing-zero-click-search": [
 "marketing-click-rate",
 "marketing-first-click-attribution",
-"marketing-last-click-attribution",
-"marketing-pogo-sticking",
-"marketing-serp"
+"marketing-last-click-attribution"
 ],
 "marketing-zero-knowledge-proofs": [
-"marketing-brand-awareness",
 "marketing-knowledge-graph",
 "marketing-knowledge-graph-optimization",
 "marketing-knowledge-panel",
@@ -8226,7 +8008,7 @@
 "marketing-social-proof-notification",
 "marketing-social-proof-testimonials",
 "marketing-social-proof-widget",
-"marketing-zero-base-budgeting"
+"marketing-x-similar-social-proof"
 ],
 "marketing-zero-party-data-enrichment": [
 "ia-first-party-data",
@@ -8263,15 +8045,11 @@
 "marketing-few-shot-prompting"
 ],
 "python-capitalize": [
-"python-lower",
 "python-title",
 "python-upper"
 ],
 "python-count": [
 "python-df-value-counts"
-],
-"python-df-apply": [
-"python-df-drop"
 ],
 "python-df-astype": [
 "python-df-info",
@@ -8282,13 +8060,10 @@
 "python-x-if-name-main"
 ],
 "python-df-drop": [
-"python-df-apply",
 "python-df-column-name",
-"python-df-iloc",
 "python-df-sort-values"
 ],
 "python-df-iloc": [
-"python-df-drop",
 "python-df-loc"
 ],
 "python-df-info": [
@@ -8306,15 +8081,11 @@
 ],
 "python-df-sum": [
 "python-df-mean",
-"python-df-unique",
 "python-sum"
 ],
 "python-df-to-csv": [
 "python-pd-read-csv",
 "python-x-csv-dictreader-dictwriter"
-],
-"python-df-unique": [
-"python-df-sum"
 ],
 "python-df-value-counts": [
 "python-count"
@@ -8334,7 +8105,11 @@
 "python-x-loop-var"
 ],
 "python-headers": [
-"python-x-cle-d-api"
+"python-x-cle-d-api",
+"python-x-py-api-token"
+],
+"python-if-else": [
+"python-x-try-else"
 ],
 "python-import": [
 "python-import-pandas-as-pd"
@@ -8346,21 +8121,14 @@
 "python-nameerror"
 ],
 "python-int": [
-"python-round",
 "python-str",
 "python-x-number-py"
 ],
 "python-isalpha": [
-"python-isdigit",
-"python-isspace"
+"python-isdigit"
 ],
 "python-isdigit": [
-"python-isalpha",
-"python-isspace"
-],
-"python-isspace": [
-"python-isalpha",
-"python-isdigit"
+"python-isalpha"
 ],
 "python-join": [
 "python-join-2",
@@ -8381,16 +8149,11 @@
 "python-type"
 ],
 "python-lower": [
-"python-capitalize",
 "python-title",
 "python-upper"
 ],
-"python-ls": [
-"python-os-listdir"
-],
 "python-lstrip": [
-"python-rstrip",
-"python-strip"
+"python-rstrip"
 ],
 "python-max": [
 "python-len",
@@ -8409,9 +8172,6 @@
 ],
 "python-open": [
 "python-with-open-as-f"
-],
-"python-os-listdir": [
-"python-ls"
 ],
 "python-pd-merge": [
 "python-x-jointure-merge"
@@ -8438,10 +8198,14 @@
 "python-requests-get": [
 "python-requests-post",
 "python-x-api-rest",
-"python-x-endpoint"
+"python-x-connectionerror",
+"python-x-endpoint",
+"python-x-requests-lib"
 ],
 "python-requests-post": [
-"python-requests-get"
+"python-requests-get",
+"python-x-connectionerror",
+"python-x-requests-lib"
 ],
 "python-response-json": [
 "python-response-status-code",
@@ -8450,18 +8214,17 @@
 ],
 "python-response-status-code": [
 "python-response-json",
+"python-x-raise-for-status",
 "python-x-timeout-et-erreurs-http"
 ],
 "python-return": [
 "python-x-print-vs-return"
 ],
 "python-round": [
-"python-int",
 "python-x-number-py"
 ],
 "python-rstrip": [
-"python-lstrip",
-"python-strip"
+"python-lstrip"
 ],
 "python-sorted": [
 "python-len",
@@ -8483,21 +8246,26 @@
 "python-x-str-et-repr",
 "python-x-string-py"
 ],
-"python-strip": [
-"python-lstrip",
-"python-rstrip"
-],
 "python-sum": [
 "python-df-sum"
 ],
+"python-syntaxerror": [
+"python-x-indentationerror"
+],
 "python-time-sleep": [
 "python-x-rate-limiting",
+"python-x-runtime-error",
 "python-x-scraping-responsable"
 ],
 "python-title": [
 "python-capitalize",
 "python-lower",
 "python-upper"
+],
+"python-try-except": [
+"python-x-bare-except",
+"python-x-except-as",
+"python-x-try-else"
 ],
 "python-type": [
 "python-df-astype",
@@ -8540,17 +8308,23 @@
 "python-x-assign-py": [
 "python-x-affectation-multiple"
 ],
-"python-x-classe-et-instance": [
-"python-x-classes-quantificateurs",
-"python-x-quand-creer-une-classe"
+"python-x-bare-except": [
+"python-try-except",
+"python-x-except-as"
 ],
-"python-x-classes-quantificateurs": [
-"python-x-classe-et-instance",
+"python-x-call-py": [
+"python-x-call-stack"
+],
+"python-x-call-stack": [
+"python-x-call-py"
+],
+"python-x-classe-et-instance": [
 "python-x-quand-creer-une-classe"
 ],
 "python-x-cle-d-api": [
 "python-headers",
-"python-x-cle-primaire-etrangere"
+"python-x-cle-primaire-etrangere",
+"python-x-py-api-token"
 ],
 "python-x-cle-primaire-etrangere": [
 "python-x-cle-d-api"
@@ -8564,9 +8338,18 @@
 "python-x-composition-vs-heritage": [
 "python-x-heritage-et-super"
 ],
+"python-x-connectionerror": [
+"python-requests-get",
+"python-requests-post",
+"python-x-requests-lib"
+],
 "python-x-csv-dictreader-dictwriter": [
 "python-df-to-csv",
 "python-pd-read-csv"
+],
+"python-x-custom-exception": [
+"python-x-exception",
+"python-x-exception-hierarchy"
 ],
 "python-x-datetime": [
 "python-x-datetime-now-strftime"
@@ -8584,6 +8367,25 @@
 "python-x-equality-py": [
 "python-x-in-op"
 ],
+"python-x-error-message": [
+"python-x-gestion-d-erreurs",
+"python-x-runtime-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback"
+],
+"python-x-except-as": [
+"python-try-except",
+"python-x-bare-except"
+],
+"python-x-exception": [
+"python-x-custom-exception",
+"python-x-exception-hierarchy",
+"python-x-runtime-error"
+],
+"python-x-exception-hierarchy": [
+"python-x-custom-exception",
+"python-x-exception"
+],
 "python-x-func-body": [
 "python-x-param-py"
 ],
@@ -8591,6 +8393,8 @@
 "python-x-iterator-itertools"
 ],
 "python-x-gestion-d-erreurs": [
+"python-x-error-message",
+"python-x-runtime-error",
 "python-x-timeout-et-erreurs-http",
 "python-x-traceback"
 ],
@@ -8609,10 +8413,16 @@
 "python-x-if-name-main": [
 "python-df-column-name"
 ],
+"python-x-importerror": [
+"python-x-modulenotfounderror"
+],
 "python-x-in-op": [
 "python-endswith",
 "python-startswith",
 "python-x-equality-py"
+],
+"python-x-indentationerror": [
+"python-syntaxerror"
 ],
 "python-x-index": [
 "python-x-index-sql",
@@ -8660,6 +8470,9 @@
 "python-x-module": [
 "python-x-package",
 "python-x-re-search-findall-sub"
+],
+"python-x-modulenotfounderror": [
+"python-x-importerror"
 ],
 "python-x-mutable-default-trap": [
 "python-x-arg-py",
@@ -8709,10 +8522,33 @@
 "python-print",
 "python-return"
 ],
+"python-x-py-api-token": [
+"python-headers",
+"python-x-cle-d-api"
+],
+"python-x-pytest": [
+"python-x-pytest-raises"
+],
+"python-x-pytest-raises": [
+"python-x-pytest",
+"python-x-raise",
+"python-x-raise-for-status",
+"python-x-reraise"
+],
 "python-x-quand-creer-une-classe": [
 "python-write",
-"python-x-classe-et-instance",
-"python-x-classes-quantificateurs"
+"python-x-classe-et-instance"
+],
+"python-x-raise": [
+"python-x-pytest-raises",
+"python-x-raise-for-status",
+"python-x-reraise"
+],
+"python-x-raise-for-status": [
+"python-response-status-code",
+"python-x-pytest-raises",
+"python-x-raise",
+"python-x-reraise"
 ],
 "python-x-range-stop": [
 "python-range"
@@ -8724,8 +8560,26 @@
 "python-x-re-search-findall-sub": [
 "python-x-module"
 ],
+"python-x-requests-lib": [
+"python-requests-get",
+"python-requests-post",
+"python-x-connectionerror"
+],
 "python-x-requete-parametree-injection": [
 "python-x-pandas-read-sql"
+],
+"python-x-reraise": [
+"python-x-pytest-raises",
+"python-x-raise",
+"python-x-raise-for-status"
+],
+"python-x-runtime-error": [
+"python-time-sleep",
+"python-x-error-message",
+"python-x-exception",
+"python-x-gestion-d-erreurs",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback"
 ],
 "python-x-scraping-responsable": [
 "python-time-sleep",
@@ -8750,14 +8604,26 @@
 "python-str",
 "python-x-str-et-repr"
 ],
+"python-x-timeout": [
+"python-x-timeout-et-erreurs-http"
+],
 "python-x-timeout-et-erreurs-http": [
 "python-response-status-code",
+"python-x-error-message",
 "python-x-gestion-d-erreurs",
+"python-x-runtime-error",
+"python-x-timeout",
 "python-x-traceback"
 ],
 "python-x-traceback": [
+"python-x-error-message",
 "python-x-gestion-d-erreurs",
+"python-x-runtime-error",
 "python-x-timeout-et-erreurs-http"
+],
+"python-x-try-else": [
+"python-if-else",
+"python-try-except"
 ],
 "python-x-variable": [
 "python-x-loop-var",
@@ -8768,21 +8634,11 @@
 "python-x-loop-var",
 "python-x-variable"
 ],
-"python-x-y": [
-"python-x-y-3"
-],
 "python-x-y-2": [
 "python-x-y-4"
 ],
-"python-x-y-3": [
-"python-x-y"
-],
 "python-x-y-4": [
-"python-x-y-2",
-"python-x-y-5"
-],
-"python-x-y-5": [
-"python-x-y-4"
+"python-x-y-2"
 ],
 "secu-x-command-injection": [
 "secu-x-injection",
@@ -8887,12 +8743,18 @@
 "web-cookie-technical": [
 "js-x-document-cookie-httponly"
 ],
+"web-dns": [
+"js-x-domain-https"
+],
 "web-framework": [
 "web-library",
 "web-sdk"
 ],
 "web-front-end": [
 "web-back-end"
+],
+"web-git": [
+"js-x-git-stash"
 ],
 "web-library": [
 "web-framework",
@@ -8939,20 +8801,12 @@
 "web-x-attribut-alt"
 ],
 "web-x-balise-semantique": [
-"html-x-balise-picture",
-"html-x-button-submit",
-"html-x-label-for",
-"html-x-open-close",
-"web-x-balise-title",
-"web-x-google-tag-manager",
-"web-x-tag-declencheur-variable"
+"html-x-open-close"
 ],
 "web-x-balise-title": [
-"html-x-balise-picture",
 "html-x-button-submit",
 "html-x-html-tag",
 "html-x-label-for",
-"web-x-balise-semantique",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
 ],
@@ -8974,10 +8828,12 @@
 "web-x-mode-sombre-prefers-color-scheme"
 ],
 "web-x-evenement": [
-"js-x-customevent-delegation"
+"js-x-customevent-delegation",
+"js-x-event-loop"
 ],
 "web-x-fetch": [
-"js-x-fetch-avance-post-abort"
+"js-x-fetch-avance-post-abort",
+"js-x-node-fetch"
 ],
 "web-x-fonction-flechee": [
 "js-x-this-et-contexte"
@@ -8990,7 +8846,6 @@
 "html-x-button-submit",
 "html-x-html-tag",
 "html-x-label-for",
-"web-x-balise-semantique",
 "web-x-balise-title",
 "web-x-tag-declencheur-variable"
 ],
@@ -9071,7 +8926,6 @@
 "html-x-button-submit",
 "html-x-html-tag",
 "html-x-label-for",
-"web-x-balise-semantique",
 "web-x-balise-title",
 "web-x-google-tag-manager"
 ],

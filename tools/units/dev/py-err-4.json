@@ -1,0 +1,507 @@
+{
+ "unit": {
+  "id": "py-err-4",
+  "subjectId": "python",
+  "topic": "errors",
+  "world": "python-w3",
+  "title": "Handle errors",
+  "description": "try, except, as, else, finally, raise, custom exceptions, the exception hierarchy, bare except, re-raise"
+ },
+ "cards": [
+  {
+   "slug": "except-as",
+   "level": "debutant",
+   "term": "except E as e",
+   "definition": "Catches an exception and keeps it in a variable, so you can print or log its message: except ValueError as e: print(e).",
+   "example": "except KeyError as e: print(\"missing key\", e)",
+   "alts": [
+    "The except form that stores the caught exception in a variable to read its message."
+   ]
+  },
+  {
+   "slug": "try-else",
+   "level": "debutant",
+   "term": "else after try",
+   "definition": "The else block of a try runs only when no exception happened in the try block. It keeps the try block short.",
+   "example": "try: n = int(s), except ValueError: n = 0, else: save(n)",
+   "alts": [
+    "A block that runs after try only when no exception was raised."
+   ]
+  },
+  {
+   "slug": "finally",
+   "level": "debutant",
+   "term": "finally",
+   "definition": "A block that always runs at the end of a try, whether an exception happened or not, even after a return. Used to close or clean up.",
+   "example": "finally: f.close()",
+   "alts": [
+    "A block of a try statement that always runs, error or not."
+   ]
+  },
+  {
+   "slug": "raise",
+   "level": "debutant",
+   "term": "raise",
+   "definition": "Raises an exception on purpose, to stop with a clear message when a value is not acceptable: raise ValueError(\"price must be positive\").",
+   "example": "if price < 0: raise ValueError(\"negative price\")",
+   "alts": [
+    "The keyword that triggers an exception on purpose, with a clear message."
+   ]
+  },
+  {
+   "slug": "exception-hierarchy",
+   "level": "debutant",
+   "term": "Exception hierarchy",
+   "definition": "Exceptions form a family tree: except LookupError catches KeyError and IndexError, except Exception catches almost everything.",
+   "example": "KeyError and IndexError are both LookupError; ZeroDivisionError is an ArithmeticError.",
+   "alts": [
+    "The family tree of exceptions, where catching a parent also catches its children."
+   ]
+  },
+  {
+   "slug": "bare-except",
+   "level": "debutant",
+   "term": "Bare except",
+   "definition": "except: with no type catches everything, even Ctrl+C and typos in your own code, and hides the real bug. Catch the precise error instead.",
+   "example": "except: pass   (silently swallows every error)",
+   "alts": [
+    "An except with no exception type, which catches and hides every error."
+   ]
+  },
+  {
+   "slug": "reraise",
+   "level": "debutant",
+   "term": "raise alone (re-raise)",
+   "definition": "Inside an except block, raise with nothing after it sends the same exception on, after you have logged or cleaned up.",
+   "example": "except ValueError: log(\"bad row\"); raise",
+   "alts": [
+    "A bare raise inside except, which passes the caught exception on."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    n = int(\"abc\")\n    print(\"converted\")\nexcept ValueError:\n    print(\"not a number\")"
+   },
+   "choices": [
+    "not a number",
+    "converted then not a number",
+    "converted",
+    "A ValueError traceback"
+   ],
+   "explain": "int(\"abc\") raises ValueError, so the rest of the try block is skipped and the except block runs.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    n = int(\"42\")\n    print(\"converted\")\nexcept ValueError:\n    print(\"not a number\")"
+     },
+     "choices": [
+      "converted",
+      "not a number",
+      "converted then not a number",
+      "Nothing"
+     ],
+     "explain": "\"42\" is a valid number: no error, so the except block is skipped."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"bad value\")\nprint(\"end\")"
+     },
+     "choices": [
+      "A ZeroDivisionError traceback",
+      "bad value, then end",
+      "end only, the error is ignored",
+      "bad value only"
+     ],
+     "explain": "except ValueError does not match ZeroDivisionError. The error is not caught, so the program stops before end."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    total = 10 / 2\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"done\")"
+   },
+   "choices": [
+    "ok then done",
+    "done",
+    "error then done",
+    "ok"
+   ],
+   "explain": "No error: except is skipped, else runs because the try succeeded, and finally always runs at the end.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    total = 10 / 0\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"done\")"
+     },
+     "choices": [
+      "error then done",
+      "ok then done",
+      "error, ok then done",
+      "done"
+     ],
+     "explain": "The division fails: except runs, else is skipped because there was an error, and finally runs anyway."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "def load():\n    try:\n        return \"data\"\n    finally:\n        print(\"closed\")\n\nprint(load())"
+     },
+     "choices": [
+      "closed then data",
+      "data then closed",
+      "data",
+      "closed"
+     ],
+     "explain": "finally runs even after return, just before the function exits. So closed is printed first, then data."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    int(\"abc\")\nexcept ValueError as e:\n    print(e)"
+   },
+   "choices": [
+    "invalid literal for int() with base 10: 'abc'",
+    "ValueError('abc') as a raw object",
+    "e, the name of the variable",
+    "abc, the value that failed"
+   ],
+   "explain": "as e keeps the exception; printing it shows its message. Useful to log what went wrong.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "lead = {}\ntry:\n    lead[\"email\"]\nexcept KeyError as e:\n    print(\"missing\", e)"
+     },
+     "choices": [
+      "missing 'email'",
+      "missing email",
+      "missing KeyError",
+      "missing e"
+     ],
+     "explain": "The message of a KeyError is the missing key, with its quotes: missing 'email'."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    [1, 2][5]\nexcept IndexError as e:\n    print(type(e).__name__)"
+     },
+     "choices": [
+      "IndexError",
+      "list index out of range",
+      "e",
+      "Exception"
+     ],
+     "explain": "type(e).__name__ gives the name of the exception class: IndexError. print(e) would give the message."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This code can raise KeyError or IndexError. Which except catches both?",
+   "code": {
+    "lang": "python",
+    "src": "data = {\"a\": [1, 2]}\nkey = \"b\"\ndata[key][5]"
+   },
+   "choices": [
+    "except (KeyError, IndexError):",
+    "except [KeyError, IndexError]:",
+    "except KeyError or IndexError:",
+    "except KeyError and IndexError:"
+   ],
+   "explain": "Several exception types go in a tuple, with round brackets. A list is refused, and or or and keeps only one of the two types.",
+   "variants": [
+    {
+     "prompt": "Which single except catches both KeyError and IndexError?",
+     "code": {
+      "lang": "python",
+      "src": "data = {\"a\": [1, 2]}"
+     },
+     "choices": [
+      "except LookupError:",
+      "except ValueError:",
+      "except TypeError:",
+      "except ArithmeticError:"
+     ],
+     "explain": "KeyError and IndexError are both children of LookupError, so catching the parent catches both."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    print(1 / 0)\nexcept ArithmeticError:\n    print(\"math problem\")"
+     },
+     "choices": [
+      "math problem",
+      "A ZeroDivisionError traceback",
+      "inf",
+      "0"
+     ],
+     "explain": "ZeroDivisionError is a child of ArithmeticError, so this except catches it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    {}[\"x\"]\nexcept Exception:\n    print(\"general\")\nexcept KeyError:\n    print(\"key\")"
+   },
+   "choices": [
+    "general",
+    "key",
+    "general then key",
+    "A KeyError traceback"
+   ],
+   "explain": "Python uses the first except that matches. Exception matches KeyError, so the KeyError block is never reached.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    {}[\"x\"]\nexcept KeyError:\n    print(\"key\")\nexcept Exception:\n    print(\"general\")"
+     },
+     "choices": [
+      "key",
+      "general",
+      "key then general",
+      "A KeyError traceback"
+     ],
+     "explain": "The precise except comes first, so it wins. Put specific errors before general ones."
+    },
+    {
+     "prompt": "In which order should these except blocks be written?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    value = prices[name]\nexcept ..."
+     },
+     "choices": [
+      "KeyError, then LookupError, then Exception",
+      "Exception, then LookupError, then KeyError",
+      "LookupError, then Exception, then KeyError",
+      "Any order gives the same result"
+     ],
+     "explain": "From the most precise to the most general: otherwise the general block catches everything first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "def set_price(p):\n    if p < 0:\n        raise ValueError(\"negative price\")\n    return p\n\ntry:\n    set_price(-5)\nexcept ValueError as e:\n    print(e)"
+   },
+   "choices": [
+    "negative price",
+    "-5",
+    "ValueError",
+    "None"
+   ],
+   "explain": "raise stops set_price with a ValueError carrying the message. The caller catches it and prints the message.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "def set_price(p):\n    if p < 0:\n        raise ValueError(\"negative price\")\n    return p\n\nprint(set_price(12))"
+     },
+     "choices": [
+      "12",
+      "negative price",
+      "ValueError",
+      "None"
+     ],
+     "explain": "12 is not negative, so raise is never reached and the function returns 12."
+    },
+    {
+     "prompt": "Which line raises an error with a clear message when qty is 0?",
+     "code": {
+      "lang": "python",
+      "src": "def unit_price(total, qty):\n    ...\n    return total / qty"
+     },
+     "choices": [
+      "if qty == 0: raise ValueError(\"qty must be positive\")",
+      "if qty == 0: return ValueError(\"qty must be positive\")",
+      "if qty == 0: print(\"qty must be positive\")",
+      "if qty == 0: except ValueError(\"qty\")"
+     ],
+     "explain": "raise stops the function with a message that says what is wrong. Returning the class or printing lets the bug continue."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print?",
+   "code": {
+    "lang": "python",
+    "src": "class BudgetError(Exception):\n    pass\n\ntry:\n    raise BudgetError(\"over budget\")\nexcept BudgetError as e:\n    print(\"alert:\", e)"
+   },
+   "choices": [
+    "alert: over budget",
+    "alert: BudgetError",
+    "over budget",
+    "An Exception traceback"
+   ],
+   "explain": "A custom exception is a class that inherits from Exception. It is raised and caught like any other.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "class BudgetError(Exception):\n    pass\n\ntry:\n    raise BudgetError(\"over budget\")\nexcept Exception:\n    print(\"caught\")"
+     },
+     "choices": [
+      "caught",
+      "over budget",
+      "A BudgetError traceback",
+      "Nothing"
+     ],
+     "explain": "BudgetError inherits from Exception, so except Exception catches it too."
+    },
+    {
+     "prompt": "Which line defines a custom exception?",
+     "code": {
+      "lang": "python",
+      "src": "# a campaign has no budget left"
+     },
+     "choices": [
+      "class BudgetError(Exception): pass",
+      "def BudgetError(): raise",
+      "BudgetError = Exception()",
+      "exception BudgetError: pass"
+     ],
+     "explain": "A custom exception is a class whose parent is Exception. Its name usually ends with Error."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Why is this code dangerous?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    total = compute_totl(rows)\nexcept:\n    pass"
+   },
+   "choices": [
+    "It hides every error, even the typo",
+    "It runs compute_totl twice",
+    "pass stops the whole program",
+    "except needs a message"
+   ],
+   "explain": "A bare except catches everything, including the NameError of the typo. The script goes on silently with no total.",
+   "variants": [
+    {
+     "prompt": "Which version is safer?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    n = int(value)\nexcept:\n    n = 0"
+     },
+     "choices": [
+      "except ValueError: n = 0",
+      "except: pass",
+      "except Exception: pass",
+      "except BaseException: n = 0"
+     ],
+     "explain": "Catch only the error you expect, here ValueError. Any other bug will still show up."
+    },
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "try:\n    print(totl)\nexcept:\n    print(\"all good\")"
+     },
+     "choices": [
+      "all good",
+      "A NameError traceback",
+      "totl",
+      "Nothing"
+     ],
+     "explain": "The NameError of the typo is swallowed by the bare except, which prints a reassuring and false message."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does this code print before the traceback?",
+   "code": {
+    "lang": "python",
+    "src": "try:\n    int(\"abc\")\nexcept ValueError:\n    print(\"logging the error\")\n    raise"
+   },
+   "choices": [
+    "logging the error",
+    "Nothing, raise hides it",
+    "abc, the bad value",
+    "ValueError only"
+   ],
+   "explain": "The except block prints its line, then raise alone sends the same ValueError on, so the program still stops.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "code": {
+      "lang": "python",
+      "src": "def parse(s):\n    try:\n        return int(s)\n    except ValueError:\n        print(\"bad:\", s)\n        raise\n\ntry:\n    parse(\"x\")\nexcept ValueError:\n    print(\"caller handled it\")"
+     },
+     "choices": [
+      "bad: x then caller handled it",
+      "bad: x",
+      "caller handled it",
+      "A ValueError traceback"
+     ],
+     "explain": "parse logs the problem and re-raises it; the caller catches the same ValueError one level up."
+    },
+    {
+     "prompt": "Why write raise alone at the end of an except block?",
+     "code": {
+      "lang": "python",
+      "src": "except ValueError:\n    log(\"bad row\")\n    raise"
+     },
+     "choices": [
+      "To log the error, then let it go on",
+      "To restart the try block",
+      "To hide the error from the caller",
+      "To turn it into a warning"
+     ],
+     "explain": "raise alone re-raises the current exception: you note it locally and the caller still sees it."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "The finally block runs even when the try block raises an error that no except catches.",
+   "isTrue": true,
+   "explain": "finally always runs: after success, after a caught error, and before an uncaught error stops the program.",
+   "variants": [
+    {
+     "prompt": "The else block of a try runs when an error was caught by except.",
+     "isTrue": false,
+     "explain": "else runs only when the try block raised nothing. After a caught error, it is skipped."
+    },
+    {
+     "prompt": "except Exception catches a KeyError.",
+     "isTrue": true,
+     "explain": "KeyError, like almost every built-in error, inherits from Exception."
+    }
+   ]
+  }
+ ]
+}
