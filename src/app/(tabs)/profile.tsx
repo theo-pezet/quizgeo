@@ -10,6 +10,7 @@ import { monthLabel, useLang, useT, type Key } from '@/i18n';
 import { confirm } from '@/lib/confirm';
 import { requestReminderPermission } from '@/lib/notifications';
 import { claudeUrl } from '@/lib/askClaude';
+import { versionLabel } from '@/lib/appVersion';
 import { buildReport } from '@/lib/reports';
 import { useProgress, useSettings } from '@/store/progress';
 import { useReports } from '@/store/reports';
@@ -41,7 +42,7 @@ export default function ProfileScreen() {
   const reports = useReports((s) => s.items);
   const clearReports = useReports((s) => s.clear);
   const reportList = Object.values(reports);
-  const reportText = () => buildReport(reportList, EXERCISE_BY_KEY);
+  const reportText = () => buildReport(reportList, EXERCISE_BY_KEY, versionLabel());
   const sendReports = () => {
     // Une URL trop longue est refusée : au-delà, on passe par le partage.
     const text = reportText();
@@ -356,7 +357,7 @@ export default function ProfileScreen() {
       </Card>
 
       <Text variant="small" secondary style={styles.footer}>
-        {t('profile.footer', { units: UNITS.length, exercises: EXERCISES.length, cards: CARDS.length })}
+        {t('profile.footer', { version: versionLabel(), units: UNITS.length, exercises: EXERCISES.length, cards: CARDS.length })}
       </Text>
     </Screen>
   );

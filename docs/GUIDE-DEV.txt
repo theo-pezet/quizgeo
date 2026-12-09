@@ -497,15 +497,16 @@ release = « v » + version.
 8.2 GitHub Actions
 
 - ci.yml : à chaque push, types + tests.
+- update.yml : « Mise à jour à distance » (voir 8.3).
 - pages.yml : à chaque push sur main, `expo export --platform web` avec
   EXPO_PUBLIC_BASE_PATH=/quizgeo, publie sur la branche gh-pages
   → https://theo-pezet.github.io/quizgeo/ (privacy.html inclus).
 - android.yml : Actions → « Android APK » → Run workflow, saisir le tag
   (ex. v1.0.0). Étapes : prebuild (génère android/ à la volée, jamais
   commité), signature avec la clé du secret ANDROID_KEYSTORE_BASE64
-  (tools/android-signing.js patche build.gradle), bundleRelease (AAB,
-  arm64 + armeabi-v7a, pour la Play Console), assembleRelease en arm64 seul
-  (APK de téléchargement direct, plus léger), vérification du manifeste
+  (tools/android-signing.js patche build.gradle), bundleRelease et
+  assembleRelease en un seul passage Gradle, avec cache (AAB pour la Play
+  Console, APK de téléchargement direct, arm64 + armeabi-v7a), vérification du manifeste
   (aapt2 : permissions, targetSdk 36) et de la signature (apksigner), puis
   release GitHub avec les deux fichiers. Sans le secret, l'APK sort signé en
   debug (Chrome le bloque) : voir docs/play-store/signature.md.
@@ -514,7 +515,29 @@ release = « v » + version.
   (micro, stockage, fenêtre superposée, services de premier plan) sont
   bloquées dans app.config.ts (blockedPermissions).
 
-8.3 Play Store
+8.3 Mises à jour à distance (EAS Update, 1.7.27)
+
+Une mise à jour à distance envoie le JavaScript et le contenu (questions,
+cartes, textes) aux téléphones, sans nouvel APK. Elle n'atteint que les APK
+de la MÊME version (runtimeVersion = version, politique appVersion).
+
+- Contenu ou JavaScript seuls : ne PAS changer la version. Fusionner sur
+  main, puis Actions → « Mise à jour à distance » → Run workflow, avec une
+  ligne qui dit ce qu'elle contient. Les téléphones la téléchargent au
+  lancement suivant et l'appliquent au lancement d'après.
+- Changement natif (dépendance npm, plugin, permission, app.config.ts) :
+  nouvelle version + nouveau build « Android APK », comme avant. Une mise à
+  jour à distance envoyée à un APK dont le natif diffère le ferait planter ;
+  la version différente l'en empêche.
+- Si une mise à jour plante au démarrage, expo-updates revient tout seul au
+  code de l'APK.
+- Le pied du profil et les signalements montrent ce qui tourne :
+  « 1.7.27 » (code de l'APK) ou « 1.7.27, update 2026-12-09 ».
+- Configuration : EAS_PROJECT_ID et EXPO_OWNER en tête de app.config.ts
+  (pas des secrets), secret GitHub EXPO_TOKEN (jeton d'accès expo.dev).
+  Offre gratuite d'Expo : 1 000 utilisateurs par mois, jamais facturée.
+
+8.4 Play Store
 
 docs/play-store/publier.md détaille la marche à suivre (avec ou sans EAS),
 fiche.md contient les textes de la fiche (titre « Skilltrail: Marketing IA
@@ -523,7 +546,7 @@ targetSdk 36 (Android 16), minSdk 24. Politique de confidentialité :
 https://theo-pezet.github.io/quizgeo/privacy.html. Formulaire « Sécurité des
 données » : aucune donnée collectée ni partagée.
 
-8.4 Outils
+8.5 Outils
 
     python3 tools/make_icons.py assets/images     # icône, adaptative, splash, favicon, bannière
     python3 tools/make_sounds.py assets/sounds    # sons synthétisés

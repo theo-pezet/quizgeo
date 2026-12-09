@@ -42,10 +42,10 @@ export function shownForm(e: Exercise): ShownForm {
 
 const FORM_LABEL: Record<string, string> = { check: 'check this answer (right or wrong)', typed: 'typed answer, no choices shown' };
 
-/** Le texte d'un lot de signalements, dans l'ordre où ils ont été faits. */
-export function buildReport(items: readonly ReportItem[], byKey: ReadonlyMap<string, Exercise>): string {
+/** Le texte d'un lot de signalements, dans l'ordre où ils ont été faits ; `version` dit quel contenu tournait (APK, mise à jour à distance). */
+export function buildReport(items: readonly ReportItem[], byKey: ReadonlyMap<string, Exercise>, version?: string): string {
   const lines = [
-    `Skilltrail: ${items.length} question(s) reported as wrong, outdated or off-topic.`,
+    `Skilltrail${version ? ` ${version}` : ''}: ${items.length} question(s) reported as wrong, outdated or off-topic.`,
     'For each one, check the facts (search the web when it is about the present), then fix it in the content.',
   ];
   const sorted = [...items].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
