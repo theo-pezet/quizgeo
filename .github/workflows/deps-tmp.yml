@@ -19,7 +19,9 @@ jobs:
       - name: Installer si absent
         run: |
           if grep -q '"@sentry/react-native"' package.json; then echo "déjà là"; exit 0; fi
-          npx expo install @sentry/react-native
+          # expo install installe bien le paquet, puis échoue car il ne peut pas
+          # écrire dans app.config.ts (dynamique) : le plugin y est ajouté à la main.
+          npx expo install @sentry/react-native || true
           ls node_modules/@sentry/react-native
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
