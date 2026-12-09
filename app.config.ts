@@ -17,11 +17,19 @@ const basePath = process.env.EXPO_PUBLIC_BASE_PATH ?? '';
 const EAS_PROJECT_ID = '9de1566d-364e-4b0e-be9c-1a1a01ed0cb5';
 const EXPO_OWNER = 'ficohots-team';
 
+/**
+ * Suivi des plantages (Sentry, 1.7.28). Organisation et projet sur sentry.io,
+ * pour l'envoi des source maps au build (avec le secret SENTRY_AUTH_TOKEN).
+ * Le DSN, lui, est dans src/lib/crashReporting.native.ts. Vide = pas de plugin.
+ */
+const SENTRY_ORG = '';
+const SENTRY_PROJECT = 'skilltrail';
+
 const config: ExpoConfig = {
   name: 'Skilltrail',
   // Doit correspondre au projet expo.dev (ficohots-team/theo112211), sinon EAS refuse.
   slug: 'theo112211',
-  version: '1.7.27',
+  version: '1.7.28',
   // Une mise à jour à distance n'atteint que les APK de la même version :
   // tout changement natif (dépendance, plugin, permission) = nouvelle version
   // et nouvel APK ; le JavaScript et le contenu seuls = mise à jour à distance.
@@ -34,7 +42,7 @@ const config: ExpoConfig = {
     // Ne jamais changer : la fiche Play Store et l'app AdMob y seront liées.
     package: 'fr.citeparlia.quizgeo',
     // Incrémenté automatiquement par EAS en production (eas.json).
-    versionCode: 53,
+    versionCode: 54,
     adaptiveIcon: {
       backgroundColor: '#E8562B',
       foregroundImage: './assets/images/android-icon-foreground.png',
@@ -63,6 +71,7 @@ const config: ExpoConfig = {
   },
   plugins: [
     'expo-router',
+    ...(SENTRY_ORG ? [['@sentry/react-native/expo', { url: 'https://sentry.io/', organization: SENTRY_ORG, project: SENTRY_PROJECT }] as [string, object]] : []),
     ['expo-notifications', { color: '#E8562B', icon: './assets/images/notification-icon.png' }],
     [
       'expo-build-properties',

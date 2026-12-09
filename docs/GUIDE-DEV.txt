@@ -537,6 +537,24 @@ de la MÊME version (runtimeVersion = version, politique appVersion).
   (pas des secrets), secret GitHub EXPO_TOKEN (jeton d'accès expo.dev).
   Offre gratuite d'Expo : 1 000 utilisateurs par mois, jamais facturée.
 
+8.3 bis Suivi des plantages (Sentry, 1.7.28)
+
+Chaque plantage ou erreur non rattrapée de l'app Android est envoyé à Sentry
+(sentry.io, projet skilltrail), toujours actif (choix de Théo), sans donnée
+personnelle : sendDefaultPii à false, pas de performances ni d'enregistrement
+d'écran. Le web n'envoie rien (crashReporting.ts est vide).
+- Code : src/lib/crashReporting.native.ts (DSN, options, tags « update » et
+  « update.date » pour savoir si le code venait de l'APK ou d'une mise à jour
+  à distance), appelé depuis src/app/_layout.tsx. metro.config.js ajoute les
+  Debug IDs qui relient un plantage à sa source map.
+- app.config.ts : SENTRY_ORG et SENTRY_PROJECT (plugin @sentry/react-native/
+  expo, ajouté seulement si SENTRY_ORG est rempli).
+- Source maps : secret GitHub SENTRY_AUTH_TOKEN (jeton d'organisation Sentry).
+  Le build Android et le workflow « Mise à jour à distance » les envoient s'il
+  existe ; sinon ils sautent l'envoi et les piles d'appels restent minifiées.
+- Page Confidentialité (privacy.server) et fiche Play (Sécurité des données :
+  journaux de plantage et diagnostics) le déclarent.
+
 8.4 Play Store
 
 docs/play-store/publier.md détaille la marche à suivre (avec ou sans EAS),
@@ -544,7 +562,7 @@ fiche.md contient les textes de la fiche (titre « Skilltrail: Marketing IA
 Code », descriptions), screenshots/ et feature-graphic.png les visuels.
 targetSdk 36 (Android 16), minSdk 24. Politique de confidentialité :
 https://theo-pezet.github.io/quizgeo/privacy.html. Formulaire « Sécurité des
-données » : aucune donnée collectée ni partagée.
+données » : journaux de plantage et diagnostics (Sentry), voir fiche.md.
 
 8.5 Outils
 
