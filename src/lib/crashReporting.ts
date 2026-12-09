@@ -6,6 +6,6 @@ import type { ComponentType } from 'react';
 
 export function initCrashReporting(): void {}
 
-export function withCrashReporting<P extends object>(Root: ComponentType<P>): ComponentType<P> {
+export function withCrashReporting(Root: ComponentType): ComponentType {
   return Root;
 }

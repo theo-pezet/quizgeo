@@ -28,6 +28,7 @@ export function initCrashReporting(): void {
   if (Updates.createdAt) scope.setTag('update.date', Updates.createdAt.toISOString().slice(0, 10));
 }
 
-export function withCrashReporting<P extends object>(Root: ComponentType<P>): ComponentType<P> {
-  return SENTRY_DSN ? (Sentry.wrap(Root) as ComponentType<P>) : Root;
+/** Le layout racine n'a pas de props : Sentry.wrap ajoute la capture des erreurs de rendu. */
+export function withCrashReporting(Root: ComponentType): ComponentType {
+  return SENTRY_DSN ? Sentry.wrap(Root) : Root;
 }
