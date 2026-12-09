@@ -52,7 +52,7 @@ POUR TENIR DANS LA DURÉE
 • 18 badges, rappels facultatifs, sons et animations.
 
 SANS RIEN DEMANDER
-• Aucun compte, aucune donnée envoyée : tout reste sur ton téléphone.
+• Aucun compte, aucune donnée personnelle : ta progression reste sur ton téléphone.
 • Aucune publicité, aucun achat intégré.
 • Fonctionne hors ligne, dans le métro comme dans l'avion.
 
@@ -71,8 +71,15 @@ Résultat attendu : PEGI 3 / Tous publics.
 
 ## Sécurité des données (formulaire Play)
 
-- Collecte de données : **non**. Aucune donnée n'est collectée ni partagée.
-- Données chiffrées en transit : sans objet (aucune transmission).
+- Collecte de données : **oui, depuis la 1.7.28**, uniquement « Infos et
+  performances de l'appli → Journaux de plantage » et « Diagnostics »
+  (Sentry). Usage : analyse et correction des plantages. Non partagées, non
+  utilisées pour la publicité, pas associées à l'identité de l'utilisateur.
+  Collecte obligatoire (pas d'option pour la désactiver, choix de Théo).
+- Aucune autre donnée : pas de compte, pas d'e-mail, pas de localisation, pas
+  de progression envoyée. La vérification des mises à jour de contenu (Expo)
+  ne transmet aucune donnée personnelle.
+- Données chiffrées en transit : **oui** (HTTPS).
 - Suppression des données : désinstaller l'application, ou Profil →
   Réinitialiser.
 

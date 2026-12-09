@@ -517,8 +517,10 @@ export const en = {
   'gen.example': 'Example: {text}',
 
   'privacy.title': 'Privacy',
-  'privacy.local.title': 'No data leaves your device.',
-  'privacy.local.body': 'Skilltrail works entirely offline. Your progress (XP, streak, crowns, deck, gems, settings) is stored only on your phone or in your browser. The app creates no account, asks for no email address or name, sends nothing to a server and uses no analytics tool.',
+  'privacy.local.title': 'Your progress stays on your device.',
+  'privacy.local.body': 'Skilltrail works offline. Your progress (XP, streak, crowns, deck, gems, settings) is stored only on your phone or in your browser. The app creates no account, asks for no email address or name and uses no analytics or advertising tool.',
+  'privacy.server.title': 'What the app sends',
+  'privacy.server.body': 'Two technical exchanges, with no personal data: on the phone app, a check for content updates at launch (Expo), and an anonymous report when the app crashes (Sentry: app version, phone model and system, the part of the code that failed; no name, email, IP address or progress). The website version sends neither.',
   'privacy.permissions.title': 'Permissions',
   'privacy.permissions.body': 'Notifications (optional): only for the local reminders you enable in your Profile, scheduled on the device, without a server. Vibrations: for answer feedback. Nothing else.',
   'privacy.league.title': 'League',
@@ -526,6 +528,6 @@ export const en = {
   'privacy.ads.title': 'Advertising',
   'privacy.ads.body': 'This version contains no ads and no advertising SDK. If a future version adds some, your consent will be asked first and this page will be updated.',
   'privacy.delete.title': 'Erase my data',
-  'privacy.delete.body': 'Profile → “Reset my progress”, or uninstall the app: nothing remains anywhere else.',
-  'privacy.footer': 'Skilltrail · {units} units · {exercises} exercises · {cards} cards · publisher: Cité par l’IA (cite-par-lia.fr). Last update: November 2026.',
+  'privacy.delete.body': 'Profile → “Reset my progress”, or uninstall the app: your progress is kept nowhere else. Crash reports contain nothing that identifies you.',
+  'privacy.footer': 'Skilltrail · {units} units · {exercises} exercises · {cards} cards · publisher: Cité par l’IA (cite-par-lia.fr). Last update: December 2026.',
 } satisfies Record<string, string>;

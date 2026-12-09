@@ -7,12 +7,16 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useReminderSync } from '@/features/reminders/useReminderSync';
 import { useT } from '@/i18n';
+import { initCrashReporting, withCrashReporting } from '@/lib/crashReporting';
 import { useProgress, useSettings } from '@/store/progress';
 import { fonts, palette } from '@/ui';
 
 // L'écran de démarrage reste affiché jusqu'à ce que polices, réglages et
 // progression soient prêts (voir RootLayout) : pas d'éclair du parcours vide.
 void SplashScreen.preventAutoHideAsync()?.catch(() => undefined);
+
+// Suivi des plantages (Android et iOS seulement, voir lib/crashReporting).
+initCrashReporting();
 
 /**
  * Retour au premier plan : l'état est remis au présent (quêtes du jour,
@@ -36,7 +40,7 @@ function ReminderSync(): null {
   return null;
 }
 
-export default function RootLayout() {
+function RootLayout() {
   const scheme = useColorScheme();
   const t = useT();
   useTickOnResume();
@@ -79,3 +83,5 @@ export default function RootLayout() {
     </SafeAreaProvider>
   );
 }
+
+export default withCrashReporting(RootLayout);

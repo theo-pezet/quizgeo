@@ -72,6 +72,11 @@ jobs:
       # n'est compilé qu'une fois, pour les deux architectures arm. Avant, l'APK
       # (arm64 seul) relançait toute la compilation native dans un second passage.
       - name: Compiler l'App Bundle (Play Console) et l'APK (téléchargement direct)
+        env:
+          # Sentry (1.7.28) : envoie les source maps des plantages si le secret
+          # SENTRY_AUTH_TOKEN existe ; sinon l'envoi est sauté, le build passe.
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_DISABLE_AUTO_UPLOAD: ${{ secrets.SENTRY_AUTH_TOKEN == '' && 'true' || 'false' }}
         run: cd android && chmod +x gradlew && ./gradlew bundleRelease assembleRelease --no-daemon
       - name: Nom de version
         id: version

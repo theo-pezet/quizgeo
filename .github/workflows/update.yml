@@ -39,3 +39,11 @@ jobs:
         env:
           MESSAGE: ${{ inputs.message }}
         run: eas update --channel production --platform android --message "$MESSAGE" --non-interactive
+      # Sentry : source maps de la mise à jour, pour lire les plantages qu'elle
+      # provoquerait. Sauté sans le secret SENTRY_AUTH_TOKEN.
+      - name: Envoyer les source maps à Sentry
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$SENTRY_AUTH_TOKEN" ]; then echo "Pas de SENTRY_AUTH_TOKEN : source maps non envoyées"; exit 0; fi
+          npx sentry-expo-upload-sourcemaps dist
