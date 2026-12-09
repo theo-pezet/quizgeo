@@ -96,7 +96,8 @@
      "code": {
       "lang": "python",
       "src": "term = request.args[\"q\"]\nsql = \"SELECT name FROM products WHERE name LIKE '%\" + term + \"%'\"\ndb.execute(sql)"
-     }
+     },
+     "explain": "The search text is glued into the SQL string, so a quote in it can rewrite the query: SQL injection. Pass it as a parameter."
     },
     {
      "prompt": "Which version of this query is safe?",
@@ -109,7 +110,8 @@
      "code": {
       "lang": "python",
       "src": "uid = request.args[\"id\"]\n# pick the safe query"
-     }
+     },
+     "explain": "The ? placeholder with a tuple sends uid as a value the database never runs as SQL. +, f-strings and % glue it into the code."
     }
    ]
   },
@@ -141,7 +143,8 @@
       "It deletes the WHERE clause",
       "It logs in as the admin",
       "It sorts the table"
-     ]
+     ],
+     "explain": "The input closes the quote and adds OR '1'='1', which is always true, so the WHERE clause matches every row."
     }
    ]
   },
@@ -172,7 +175,8 @@
       "As part of the SQL text",
       "As a comment",
       "As a table name"
-     ]
+     ],
+     "explain": "With a parameterized query, the database receives the SQL and the values separately: the value is only data, never code."
     }
    ]
   },
@@ -279,7 +283,8 @@
       "Only the text of form fields",
       "Nothing once HTTPS is on",
       "Only hidden fields"
-     ]
+     ],
+     "explain": "Everything in a request can be forged: cookies, headers, URL and form fields, hidden or not. HTTPS protects the trip, not the content."
     },
     {
      "prompt": "A price is sent in a hidden form field. What should the server do?",
@@ -288,7 +293,8 @@
       "Trust the hidden field",
       "Round the price up",
       "Ask the browser to check it"
-     ]
+     ],
+     "explain": "A hidden field can be edited in the browser. The server must look up the real price itself and never trust the value sent."
     }
    ]
   },
@@ -334,7 +340,8 @@
       "Reading posts",
       "Inserting comments",
       "Updating view counts"
-     ]
+     ],
+     "explain": "A blog app reads posts and adds comments, but never needs to drop tables. Without that right, an injection cannot wipe the database."
     }
    ]
   }

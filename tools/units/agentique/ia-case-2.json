@@ -251,7 +251,8 @@
       "Accepting every change without looking",
       "Turning off CI to save time",
       "Asking for bigger commits"
-     ]
+     ],
+     "explain": "An agent can be wrong and sound sure of itself. Reading the diff and running the tests is how you catch it before it ships."
     },
     {
      "prompt": "What makes a good specification for an agent?",
@@ -260,7 +261,8 @@
       "A single word naming the feature",
       "The full source of every library",
       "A list of compliments for the agent"
-     ]
+     ],
+     "explain": "A good spec states the goal, the inputs, the rules and the cases to handle, so the agent knows what done looks like."
     }
    ]
   }

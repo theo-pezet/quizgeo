@@ -118,7 +118,8 @@
       "A small heart emoji at the end of the text",
       "No label if the creator likes the product",
       "The word partner in the comment section"
-     ]
+     ],
+     "explain": "Free products and money make it a commercial collaboration: the post must say Publicité or Collaboration commerciale, clearly visible throughout."
     },
     {
      "prompt": "What does the French influencer law of 2023 treat commercial influence as?",
@@ -127,7 +128,8 @@
       "Private opinion, with no rule",
       "Journalism, protected by the press law",
       "A hobby, unless paid over 1,000 euros"
-     ]
+     ],
+     "explain": "The 2023 law treats commercial influence as advertising, with the same duties: clear disclosure and banned or regulated products."
     }
    ]
   },
@@ -149,7 +151,8 @@
       "Running shoes",
       "A cooking app",
       "A travel guide"
-     ]
+     ],
+     "explain": "The French influencer law bans promoting nicotine products, cosmetic surgery and some other risky offers. Shoes or apps are fine."
     },
     {
      "prompt": "Who shares liability when an influencer breaks the French law on a paid post?",
@@ -158,7 +161,8 @@
       "Only the platform hosting it",
       "Only the followers who shared it",
       "Nobody, influencers are exempt"
-     ]
+     ],
+     "explain": "The law makes the brand that pays jointly liable with the influencer for the content of the paid post."
     }
    ]
   },
@@ -238,7 +242,8 @@
       "The highest price ever charged",
       "The price suggested by the maker",
       "The average price of rival shops"
-     ]
+     ],
+     "explain": "The reference price is the lowest price charged in the 30 days before the discount, and the percentage is computed from it."
     }
    ]
   },
@@ -260,7 +265,8 @@
       "Showing the real delivery date",
       "Displaying the full price with fees",
       "Ending a promotion on the date given"
-     ]
+     ],
+     "explain": "Fake reviews mislead consumers about the product: a misleading commercial practice. Real dates and full prices are simply honest information."
     },
     {
      "prompt": "In France, which body mainly checks misleading commercial practices?",
@@ -269,7 +275,8 @@
       "The CNIL",
       "The ARCOM",
       "The INPI"
-     ]
+     ],
+     "explain": "The DGCCRF is the French consumer protection authority: it checks misleading practices, prices and fake reviews."
     }
    ]
   },
@@ -322,7 +329,8 @@
       "Friends having fun at a party with the wine",
       "A claim that the wine boosts your mood",
       "A sports star drinking it after a match"
-     ]
+     ],
+     "explain": "The Loi Evin allows objective, factual information: origin, grape variety, degree. Linking alcohol to fun, mood or sport is banned."
     },
     {
      "prompt": "Where is alcohol advertising banned under the Loi Evin?",
@@ -331,7 +339,8 @@
       "In the press for adults",
       "On posters in the street",
       "On the website of the brand"
-     ]
+     ],
+     "explain": "The Loi Evin bans alcohol ads on TV and in cinemas. The press, posters and websites are allowed, within strict content rules."
     }
    ]
   },
@@ -353,7 +362,8 @@
       "The main slogan",
       "The product description",
       "The legal mentions"
-     ]
+     ],
+     "explain": "A registered trademark can stay as it is. Slogans, descriptions and legal mentions in English need an equally legible French version."
     },
     {
      "prompt": "A French ad uses an English slogan. What makes it lawful?",

@@ -155,7 +155,8 @@
      "code": {
       "lang": "css",
       "src": "h2 {\n  font-size: 24px;\n}"
-     }
+     },
+     "explain": "The selector comes first and says which elements the rule targets: h2 means every level-2 heading."
     },
     {
      "prompt": "In this rule, which part is the value?",
@@ -168,7 +169,8 @@
      "code": {
       "lang": "css",
       "src": "strong {\n  font-weight: bold;\n}"
-     }
+     },
+     "explain": "In a declaration, the property comes before the colon and the value after it: font-weight is the property, bold the value."
     }
    ]
   },
@@ -247,7 +249,8 @@
      "code": {
       "lang": "css",
       "src": "h1 {\n  color___ red;\n}"
-     }
+     },
+     "explain": "A declaration is written property: value; with a colon between the property and its value."
     },
     {
      "prompt": "Which line is written correctly?",
@@ -256,7 +259,8 @@
       "color = red;",
       "color red;",
       "color, red;"
-     ]
+     ],
+     "explain": "The correct form is property, colon, value, semicolon: color: red;."
     }
    ]
   },
@@ -287,7 +291,8 @@
      "code": {
       "lang": "css",
       "src": "p {\n  color: blue___\n  font-size: 16px;\n}"
-     }
+     },
+     "explain": "Each declaration ends with a semicolon, so the next one can start: color: blue; then font-size."
     },
     {
      "prompt": "Which character ends a CSS rule?",
@@ -296,7 +301,8 @@
       "; (semicolon)",
       ": (colon)",
       ") (parenthesis)"
-     ]
+     ],
+     "explain": "The closing brace ends the whole rule. Semicolons end the declarations inside it."
     }
    ]
   },
@@ -350,7 +356,8 @@
      "code": {
       "lang": "css",
       "src": "p {\n  font-size: 20px;\n}"
-     }
+     },
+     "explain": "A type selector targets every element with that tag: p means every paragraph, and font-size sets the size of their text."
     },
     {
      "prompt": "What does this rule do?",

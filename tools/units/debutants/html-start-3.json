@@ -179,7 +179,8 @@
       "The <title> in the head",
       "The file name",
       "The first <meta>"
-     ]
+     ],
+     "explain": "The big title at the top of the page content is the <h1>, in the body. <title> only shows in the tab and search results."
     },
     {
      "prompt": "Search engines often use which tag as the blue link text in results?",
@@ -188,7 +189,8 @@
       "<h6>",
       "<footer>",
       "<br>"
-     ]
+     ],
+     "explain": "Search engines usually show the <title> text as the clickable title of a result. That is why each page needs a clear, unique title."
     }
    ]
   },
@@ -223,7 +225,8 @@
      "code": {
       "lang": "html",
       "src": "<!-- TODO fix price -->\n<button>Save</button>"
-     }
+     },
+     "explain": "Everything between <!-- and --> is a comment, never displayed: only the Save button appears."
     },
     {
      "prompt": "What replaces ___ to start an HTML comment?",
@@ -263,7 +266,8 @@
       "<strong>",
       "<i-text>",
       "<stress>"
-     ]
+     ],
+     "explain": "<em> marks stressed text, shown in italics by default. <strong> marks important text, shown in bold."
     },
     {
      "prompt": "What is the difference between <strong> and <b>?",
@@ -272,7 +276,8 @@
       "They are exactly the same tag in every way",
       "<b> is reserved for headings only",
       "<strong> is reserved for links and buttons"
-     ]
+     ],
+     "explain": "<strong> adds meaning (this matters), which screen readers can convey; <b> only makes text bold, with no meaning attached."
     }
    ]
   },

@@ -158,7 +158,8 @@
       "They are identical",
       "One of them is empty",
       "They are both reversible"
-     ]
+     ],
+     "explain": "Each user gets a unique random salt, mixed into the hash: the same password gives two different hashes."
     },
     {
      "prompt": "What attack does a salt defeat?",
@@ -167,7 +168,8 @@
       "Phishing emails to users",
       "XSS in user comments",
       "A DDoS on the server"
-     ]
+     ],
+     "explain": "Precomputed tables (rainbow tables) map common passwords to their hashes. A unique salt per user makes them useless."
     }
    ]
   },
@@ -221,7 +223,8 @@
       "Credential stuffing",
       "XSS",
       "CSRF"
-     ]
+     ],
+     "explain": "Trying many passwords on one account is brute force. Credential stuffing reuses real email and password pairs leaked from other sites."
     },
     {
      "prompt": "Why does credential stuffing work so often?",
@@ -252,7 +255,8 @@
       "A longer username",
       "A new logo on the login page",
       "Monthly password changes"
-     ]
+     ],
+     "explain": "With two-factor login, a stolen password alone is not enough: the attacker would also need the second factor."
     },
     {
      "prompt": "Why check new passwords against lists of leaked ones?",
@@ -261,7 +265,8 @@
       "Leaked passwords are always shorter",
       "It speeds up every login a lot",
       "It replaces the need for hashing"
-     ]
+     ],
+     "explain": "Attackers try leaked passwords first, because many people reuse them. Refusing them at sign-up removes the easiest wins."
     }
    ]
   },

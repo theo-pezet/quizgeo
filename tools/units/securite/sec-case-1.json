@@ -202,7 +202,8 @@
       "The colours match the brand",
       "Each page has a footer",
       "The favicon is sharp"
-     ]
+     ],
+     "explain": "Making sure users cannot reach each other's data catches the most common serious flaw, broken access control. Looks can wait."
     },
     {
      "prompt": "How do you test access control before launch?",
@@ -211,7 +212,8 @@
       "Check the page speed score of each page",
       "Read the main CSS file line by line",
       "Count the lines of code in the project"
-     ]
+     ],
+     "explain": "Create two accounts, log in as A and try to open B's items by changing ids or URLs. If it works, access control is broken."
     }
    ]
   },

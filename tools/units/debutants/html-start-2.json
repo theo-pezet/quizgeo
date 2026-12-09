@@ -93,7 +93,8 @@
       "src",
       "alt",
       "link"
-     ]
+     ],
+     "explain": "href gives the address the link opens. src is for images and scripts, alt for image descriptions."
     },
     {
      "prompt": "Which line makes a clickable link to the contact page?",
@@ -102,7 +103,8 @@
       "<link href=\"contact.html\">Contact</link>",
       "<a src=\"contact.html\">Contact</a>",
       "<href=\"contact.html\">Contact</href>"
-     ]
+     ],
+     "explain": "A link is an <a> element with an href attribute, and the text between the tags is what people click."
     }
    ]
   },
@@ -177,7 +179,8 @@
       "Only the web designer",
       "Only the server",
       "Nobody, it is hidden"
-     ]
+     ],
+     "explain": "Screen readers read the alt text aloud to blind users, and search engines use it to understand the image."
     },
     {
      "prompt": "When is the alt text shown on screen?",
@@ -186,7 +189,8 @@
       "Always, under the image",
       "Only when printing",
       "Never"
-     ]
+     ],
+     "explain": "alt text is normally not shown; the browser displays it in place of the image when the image fails to load."
     }
    ]
   },
@@ -326,7 +330,8 @@
       "<ul>",
       "<ol>",
       "<item>"
-     ]
+     ],
+     "explain": "Each item of a list, numbered (<ol>) or bulleted (<ul>), goes in an <li> (list item)."
     }
    ]
   },
@@ -381,7 +386,8 @@
       "logo.png/images",
       "C:/images/logo.png",
       "www.images.logo.png"
-     ]
+     ],
+     "explain": "A relative path starts from the page's folder: go into images, then take logo.png."
     },
     {
      "prompt": "What is a relative path?",

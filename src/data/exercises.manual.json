@@ -22,7 +22,8 @@
       "Programmatic advertising",
       "Conversion rate optimization"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Getting quoted by ChatGPT, Perplexity or Google's AI answers is GEO (Generative Engine Optimization). SEO aims at ranking in a list of links; GEO aims at being cited inside the generated answer."
     },
     {
      "prompt": "What is the goal of GEO?",
@@ -94,7 +95,8 @@
       "The keyword running shoes in every single line",
       "One huge paragraph covering all possible topics"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "AI engines lift passages. A clear heading followed by a short, direct answer can be quoted as is; a long brand story or keyword stuffing gives them nothing clean to cite."
     },
     {
      "prompt": "Why do short, self-contained passages get cited more by AI engines?",
@@ -104,7 +106,8 @@
       "Short passages always rank first on Google",
       "They contain more keywords per sentence"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An answer engine copies a block into its reply. A passage that makes sense without the rest of the page can be quoted directly, with no rewriting."
     }
    ]
   },
@@ -130,7 +133,8 @@
       "A longer rewrite of the top Wikipedia article",
       "A list of links to existing guides on the topic"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Information gain is what your page adds that others do not: here, survey data nobody else has published. A summary or a rewrite of existing pages adds nothing new."
     },
     {
      "prompt": "Why does information gain matter for AI citations?",
@@ -140,7 +144,8 @@
       "AI engines only read pages published this week",
       "It raises the number of backlinks automatically"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "If ten pages say the same thing, an answer engine has no reason to pick yours. Original data, a real test or a new figure give it something it can only get from you."
     }
    ]
   },
@@ -166,7 +171,8 @@
       "A knowledge panel ad",
       "A Performance Max ad"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The AI summary shown above the links, with a few cited sources, is an AI Overview (formerly SGE). A featured snippet is an excerpt from one page, not a generated synthesis."
     },
     {
      "prompt": "Why do AI Overviews worry many publishers?",
@@ -176,7 +182,8 @@
       "They charge sites for every citation",
       "They block bots from crawling sites"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "When the summary already answers the question, many users never click a link: this zero-click effect takes traffic away from the sites that wrote the content."
     }
    ]
   },
@@ -212,7 +219,8 @@
       "Repeating the brand name on your own pages",
       "Adding the brand name to the alt text of images"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Language models learn which brands go with which topics from text they read. Being quoted in trade press and expert roundups creates those associations, link or not; hidden link networks and self-mentions do not."
     }
    ]
   },
@@ -455,7 +463,8 @@
       "A broken link in the newsletter footer",
       "A change of colour in the main button"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "When every campaign drops at once, the readers have not all changed their minds: the emails are probably landing in spam. Check authentication (SPF, DKIM, DMARC), reputation and blacklists first."
     }
    ]
   },
@@ -481,7 +490,8 @@
       "The number of followers on the brand page",
       "The colour of the footer on the landing page"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Visitors leaving at once usually means the page does not deliver what the ad promised, or loads too slowly on mobile. Check message match and load time before anything else."
     },
     {
      "prompt": "Why does a mismatch between ad and landing page raise bounces?",
@@ -656,7 +666,8 @@
       "Changing the font of the page headings",
       "Buying a domain with the keyword in it"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "When the content is already better, authority usually makes the difference. Study where the rival's links come from and earn links and mentions from trusted sites."
     }
    ]
   },
@@ -889,7 +900,8 @@
       "Cut the budget to zero for a month",
       "Switch off all conversion tracking"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Ad fatigue comes from showing the same creative too often to the same people. New creatives and a wider audience bring frequency down and clicks back up."
     }
    ]
   },
@@ -1133,7 +1145,8 @@
       "A fine-tuned API",
       "A public benchmark"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A model whose parameters you can download and run yourself is open-weights (Llama, Mistral, Gemma). Its training data and license may still be closed, so it is not always open source."
     }
    ]
   },
@@ -1159,7 +1172,8 @@
       "OpenAI",
       "Apple"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Llama comes from Meta, which released the first version in 2023 and built its AI strategy on open-weights models."
     }
    ]
   },
@@ -1408,7 +1422,8 @@
       "Raise the temperature to 2",
       "Switch to the largest model available"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Latency grows with the number of tokens to read and write, and with model size. Sending fewer, shorter passages makes the answer faster and cheaper."
     },
     {
      "prompt": "A RAG answer takes 10 seconds. Which part often costs the most time?",
@@ -1418,7 +1433,8 @@
       "Opening the database connection once",
       "Printing the answer on screen"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Most of the time goes into the model reading a long prompt and writing a long answer. Reading a key or opening a connection takes milliseconds."
     }
    ]
   },
@@ -1444,7 +1460,8 @@
       "A higher temperature so the model tries harder",
       "Trusting the model to self-check its JSON"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Structured outputs force the model to follow a JSON schema while it writes, and the code still validates the result. A polite request or a higher temperature guarantees nothing."
     },
     {
      "prompt": "What should your code do if the JSON returned does not match the schema?",
@@ -1454,7 +1471,8 @@
       "Delete the schema to avoid errors",
       "Raise the temperature and continue"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Never use output that fails validation: reject it, then retry or report an error. The code, not the model, decides whether the JSON is acceptable."
     }
    ]
   },
@@ -1570,7 +1588,8 @@
       "AlexNet 2012, Dartmouth 1956, Deep Blue 1997, ChatGPT 2022",
       "Dartmouth 1956, AlexNet 2012, Deep Blue 1997, ChatGPT 2022"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Dartmouth coined the term in 1956, Deep Blue beat Kasparov in 1997, AlexNet launched deep learning in 2012, and ChatGPT brought it to the public in 2022."
     }
    ]
   },
@@ -1634,7 +1653,8 @@
       "Write every message in capital letters",
       "Ask the model to answer faster"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The model has no memory: the whole history is sent again with each message. Summarizing or trimming it reduces the tokens paid on every call; prompt caching also helps."
     },
     {
      "prompt": "Each new message of a long chat costs more than the previous one. Why?",
@@ -1670,7 +1690,8 @@
       "Fine-tune the model again every morning",
       "Ask the model to guess the answers"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "No context window holds 5,000 pages. Split the base into passages, index them, and send only the relevant ones with each question: that is RAG."
     },
     {
      "prompt": "What does RAG add to a model?",
@@ -1680,7 +1701,8 @@
       "A higher temperature for creativity",
       "A bigger context window"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "RAG (retrieval-augmented generation) finds the relevant passages in your documents and adds them to the prompt at question time. The model's weights do not change."
     }
    ]
   },
@@ -1774,7 +1796,8 @@
       "They raise the temperature of the model",
       "They shorten the context window"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Tags around the input show the model where the data starts and ends, so it does not mistake the data for instructions."
     },
     {
      "prompt": "To make the extraction in the prompt shown as repeatable as possible, which setting fits?",
@@ -1784,7 +1807,8 @@
       "A very long system prompt",
       "No output format at all"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A temperature close to 0 makes the model pick the most likely tokens, so the same input gives nearly the same output each time: what you want for extraction."
     }
    ]
   },
@@ -1846,7 +1870,8 @@
       "Overfitting",
       "A benchmark"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Hidden instructions inside content the agent reads are a prompt injection. A jailbreak comes from the user; an injection comes from a document, page or email."
     },
     {
      "prompt": "What protects an agent best against prompt injection?",
@@ -1856,7 +1881,8 @@
       "A system prompt in capital letters",
       "Access to every tool it may need"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Give the agent only the tools it needs and require approval before risky actions. Then even an injected instruction cannot send data or emails on its own."
     }
    ]
   },
@@ -1953,7 +1979,8 @@
       "A key-value cache keyed by date",
       "A spreadsheet sorted by title"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Finding passages close in meaning means comparing embeddings: a vector index such as pgvector does that quickly. CSV files and caches can only match exact values."
     },
     {
      "prompt": "A shop must keep customers, orders and payments consistent when money moves. Which database?",
@@ -1963,7 +1990,8 @@
       "A folder of plain text files",
       "A cache that expires every hour"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Customers, orders and payments are linked entities, and money moves must succeed or fail as a whole: a relational database with transactions does exactly that."
     }
    ]
   },
@@ -1989,7 +2017,8 @@
       "Deleting old customers",
       "A bigger company laptop"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Without an index on email, the database reads every row to find a match. An index lets it jump straight to the right rows, often a thousand times faster."
     },
     {
      "prompt": "What does an index cost in return for faster reads?",
@@ -1999,7 +2028,8 @@
       "A ban on using SQL queries",
       "Nothing at all, ever"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An index takes disk space and must be updated on every insert, update and delete. So index the columns you search on, not every column."
     }
    ]
   },
@@ -2035,7 +2065,8 @@
       "Weather in Paris and Python list methods",
       "Football scores and Tax return forms"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Cosine similarity compares meaning, not words. Resetting a password and a forgotten login are about the same problem, even with different wording."
     }
    ]
   },
@@ -2398,7 +2429,8 @@
       "A spam filter for company email",
       "A tool that writes product descriptions"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The AI Act bans a few uses outright, such as social scoring by public authorities and manipulative systems. Chatbots, spam filters and writing tools are allowed."
     },
     {
      "prompt": "Under the AI Act, a customer service chatbot mainly has which duty?",
@@ -2408,7 +2440,8 @@
       "Being certified like a medical device",
       "None: chatbots are fully exempt"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A chatbot is a limited-risk system: its main duty is transparency, telling users they are talking to an AI. High-risk duties apply to areas such as hiring or credit."
     }
    ]
   },
@@ -2577,7 +2610,8 @@
       "That a message needs rewording",
       "That some objections may exist"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A synthetic persona is a language model playing a customer. It can surface objections, but it cannot prove that real customers will buy."
     },
     {
      "prompt": "What is a good use of a synthetic persona?",
@@ -2587,7 +2621,8 @@
       "Replacing all real customer research",
       "Forecasting exact sales numbers"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Use synthetic personas to stress-test a message and spot obvious objections before talking to real people. They do not replace research, reviews or sales forecasts."
     }
    ]
   },
@@ -2690,7 +2725,8 @@
       "lang": "python",
       "src": "def area(w, h):\n    result = w * h\n\nprint(area(3, 4))"
      },
-     "output": "None"
+     "output": "None",
+     "explain": "area computes result but never returns it, so the call gives None and print shows None. Add return result to get 12."
     }
    ]
   },
@@ -3014,7 +3050,8 @@
      "code": {
       "lang": "python",
       "src": "word = \"seo\"\nword[0] = \"S\""
-     }
+     },
+     "explain": "Strings are immutable: you cannot change one letter in place. word[0] = \"S\" raises TypeError: 'str' object does not support item assignment."
     },
     {
      "prompt": "Which line works to get Seo from the string seo?",
@@ -3028,7 +3065,8 @@
      "code": {
       "lang": "python",
       "src": "word = \"seo\"\n# you want \"Seo\""
-     }
+     },
+     "explain": "Since a string cannot be changed, build a new one: \"S\" plus everything from index 1 gives \"Seo\". word.capitalize() would work too."
     }
    ]
   },
@@ -3126,7 +3164,8 @@
      "code": {
       "lang": "python",
       "src": "leads = load_leads()\nassert len(leads) > 0, \"empty export\"\nprocess(leads)"
-     }
+     },
+     "explain": "assert checks an assumption that must hold before going further: an empty export stops the script at once with AssertionError: empty export, instead of failing later."
     }
    ]
   },
@@ -3228,7 +3267,8 @@
      "code": {
       "lang": "python",
       "src": "def send_report():\n    print(\"Report sent\")\n\nif __name__ == \"__main__\":\n    send_report()"
-     }
+     },
+     "explain": "Run directly, the file's __name__ is \"__main__\", so the condition is true and send_report() prints Report sent. Imported, it would print nothing."
     },
     {
      "prompt": "Why is the last block of this module guarded like this?",
@@ -3615,7 +3655,8 @@
      "code": {
       "lang": "python",
       "src": "r = requests.get(url, timeout=10)\ndata = r.json()\n# response: {\"active\": true}"
-     }
+     },
+     "explain": "r.json() turns the JSON into Python objects, and the JSON value true becomes the Python boolean True (null would become None)."
     }
    ]
   },
@@ -3663,7 +3704,8 @@
      "code": {
       "lang": "python",
       "src": "r = requests.get(\"https://api.example.com/leads\", timeout=10)"
-     }
+     },
+     "explain": "timeout=10 means: give up if the server has not answered within 10 seconds. Without it, a silent server can freeze the script forever."
     }
    ]
   },
@@ -3876,7 +3918,8 @@
       "Hide the bot behind fake browser headers",
       "Collect personal emails found on pages"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Responsible scraping follows robots.txt, goes slowly, identifies itself and uses an API when one exists. Hammering a site or collecting personal data risks a ban and legal trouble."
     },
     {
      "prompt": "A site offers an official API for its data. What should your script use?",
@@ -3886,7 +3929,8 @@
       "Both at full speed for safety",
       "A copy of the database from a forum"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An official API is the sanctioned, stable way to get the data. Scraping the pages anyway ignores the site's terms and breaks whenever the HTML changes."
     }
    ]
   },
@@ -3912,7 +3956,8 @@
       "GitHub deletes the history for you",
       "The key expires after one commit"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Git keeps every past version: anyone can still read the key in the commit that added it. A leaked key must be revoked, not just deleted."
     },
     {
      "prompt": "A secret was pushed to a public repo. What comes first?",
@@ -3922,7 +3967,8 @@
       "Add a comment saying it is old",
       "Delete the README file"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Revoke the leaked secret first and create a new one: bots scan public repos within minutes. Cleaning the code and history comes after."
     }
    ]
   },
@@ -3984,7 +4030,8 @@
       "Creative Site Styles",
       "Coded Style Syntax"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "CSS stands for Cascading Style Sheets: it controls how the page looks (colors, fonts, layout). HTML gives the structure, CSS the presentation."
     },
     {
      "prompt": "HTML is a markup language. What does markup mean here?",
@@ -4080,7 +4127,8 @@
       "<head>",
       "<h1>"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Headings form a hierarchy: one <h1> for the page topic, <h2> for its sections, <h3> inside them. <title> is the browser tab, not a heading in the page."
     }
    ]
   },
@@ -4192,7 +4240,8 @@
       "<main>",
       "<footer>"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "<head> holds information about the page that is not displayed: title, meta tags, CSS links. Everything visible goes in <body>."
     },
     {
      "prompt": "Which tag wraps the main content of the page, once per page?",
@@ -4229,7 +4278,8 @@
       "<share title=\"Title\">",
       "<p class=\"og\">Title</p>"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Social networks read Open Graph tags such as og:title, og:description and og:image to build the share preview."
     },
     {
      "prompt": "Does the meta description change the ranking of a page on Google?",
@@ -4387,7 +4437,8 @@
       "hero",
       "<hero>"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A hash targets an id: #hero selects the one element with id=\"hero\". A dot would target a class."
     },
     {
      "prompt": "Which selector targets every link inside the nav?",
@@ -4397,7 +4448,8 @@
       "nav, a",
       "a.nav"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A space between selectors means \"inside\": nav a selects every <a> inside a <nav>. nav, a would select all navs AND all links."
     }
    ]
   },
@@ -4505,7 +4557,8 @@
       "em",
       "px"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "1vw is 1 percent of the viewport width; vh is the same for the height. em and rem depend on font sizes, px is fixed."
     }
    ]
   },
@@ -4687,7 +4740,8 @@
      "code": {
       "lang": "js",
       "src": "const max = 10;\nmax = 20;"
-     }
+     },
+     "explain": "const forbids reassignment: max = 20 throws TypeError: Assignment to constant variable. Use let for a value that changes."
     }
    ]
   },
@@ -4806,7 +4860,8 @@
      "code": {
       "lang": "js",
       "src": "const input = document.querySelector(\"input\");\ninput.addEventListener(\"input\", () => {\n  console.log(input.value);\n});"
-     }
+     },
+     "explain": "The \"input\" event fires each time the field's value changes, so every keystroke logs the current text."
     },
     {
      "prompt": "When does the message appear?",
@@ -4820,7 +4875,8 @@
      "code": {
       "lang": "js",
       "src": "const form = document.querySelector(\"form\");\nform.addEventListener(\"submit\", () => {\n  console.log(\"Sent\");\n});"
-     }
+     },
+     "explain": "The \"submit\" event fires when the form is sent, by a submit button or Enter, so Sent is logged at that moment."
     }
    ]
   },
@@ -4950,7 +5006,8 @@
      "code": {
       "lang": "html",
       "src": "<h1>Guide</h1>\n<h2>Basics</h2>\n<h3>Tools</h3>\n<h2>Advanced</h2>"
-     }
+     },
+     "explain": "One <h1> for the page topic, <h2> for the main sections, <h3> inside a section: a clear hierarchy for readers, screen readers and search engines."
     }
    ]
   },
@@ -4998,7 +5055,8 @@
      "code": {
       "lang": "html",
       "src": "<meta name=\"robots\" content=\"___\">"
-     }
+     },
+     "explain": "noindex keeps the page out of Google's results. nofollow only concerns its links, and hidden or private are not valid values."
     }
    ]
   },
@@ -5060,7 +5118,8 @@
       "Changing the title of the page",
       "Adding more keywords to the text"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A canonical tag tells Google which URL is the preferred version of duplicate pages, so the signals add up on that one URL."
     },
     {
      "prompt": "Where does the canonical tag go?",
@@ -5070,7 +5129,8 @@
       "In the robots.txt file",
       "In the main CSS file"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The canonical is a <link rel=\"canonical\" href=\"…\"> tag placed in the <head>, like other information about the page."
     }
    ]
   },
@@ -5226,7 +5286,8 @@
      "code": {
       "lang": "css",
       "src": ".card {\n  box-sizing: content-box;\n  width: 300px;\n  padding: 20px;\n}"
-     }
+     },
+     "explain": "With content-box, the default, padding is added to the width: 300 + 2 × 20 = 340 px. border-box would keep it at 300 px."
     },
     {
      "prompt": "What total width does this box take up?",
@@ -5441,7 +5502,8 @@
      "code": {
       "lang": "js",
       "src": "form.addEventListener(\"submit\", (e) => {\n  console.log(form.email.value);\n});"
-     }
+     },
+     "explain": "A form's default action is to send its data and load a new page. Without preventDefault(), that happens right after the log."
     },
     {
      "prompt": "What does this code do on click?",
@@ -5455,7 +5517,8 @@
      "code": {
       "lang": "js",
       "src": "link.addEventListener(\"click\", (e) => {\n  e.preventDefault();\n  console.log(\"Clicked\");\n});"
-     }
+     },
+     "explain": "preventDefault() cancels the link's default action, opening the address, and the handler then logs Clicked."
     }
    ]
   },
@@ -5529,7 +5592,8 @@
       "Blocks rendering until it loads",
       "Never runs it"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "defer downloads the script in parallel and runs it after the HTML has been parsed, in the order of the tags. It never blocks rendering."
     },
     {
      "prompt": "Which attribute runs a script as soon as it is downloaded, in any order?",
@@ -5539,7 +5603,8 @@
       "lazy",
       "module"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "async runs the script as soon as it has downloaded, whatever the order. Fine for independent tags such as analytics; defer keeps the order."
     }
    ]
   },
@@ -5623,7 +5688,8 @@
       "Which container is used",
       "Who can log in to GTM"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "In GTM, the tag says what to send and the trigger says when: a click, a page view, a form submit."
     }
    ]
   },
@@ -5697,7 +5763,8 @@
       "alt",
       "twitter:site"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "og:image sets the picture of the share preview. Without it, the platform picks one itself, often the logo."
     },
     {
      "prompt": "A shared link shows the wrong title on Facebook. What do you check?",
@@ -5707,7 +5774,8 @@
       "The XML sitemap",
       "The robots.txt file"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Facebook and LinkedIn take the title of the preview from og:title. Check it, then refresh the preview with the platform's debugger."
     }
    ]
   },
@@ -6416,7 +6484,8 @@
       "Closed source",
       "Proprietary but free"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Strictly open source means the weights, training code and data are all public, under an open license. Most \"open\" models only share their weights."
     },
     {
      "prompt": "A model is only available through the API of its maker. How is it described?",
@@ -6426,7 +6495,8 @@
       "A fully open source model",
       "A public domain model"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A model you can only reach through its maker's API, with no downloadable weights, is closed (proprietary)."
     }
    ]
   },
@@ -6484,7 +6554,8 @@
       "Yes, and it is also cheaper to run",
       "No: bigger models cannot write text"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "More parameters give more capacity, but also more cost and latency. A smaller, well-trained model often does as well on a narrow task: test before choosing."
     },
     {
      "prompt": "What do the parameters of a model store?",
@@ -6494,7 +6565,8 @@
       "The web pages it can visit",
       "The price of each token"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Parameters, or weights, are the numbers learned during training. They hold what the model learned, not the questions users ask it."
     }
    ]
   },
@@ -6530,7 +6602,8 @@
       "Remove people from every single image",
       "Use the shortest prompt possible"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Image models repeat the imbalances of their training data. Describe the diversity you want in the prompt and review every image before publishing."
     }
    ]
   },
@@ -6588,7 +6661,8 @@
       "A search engine",
       "A fine-tuned model"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An agent chooses its own next step, calls tools (search, reading pages), looks at the results and keeps going until the task is done."
     },
     {
      "prompt": "Which ability turns a model into an agent?",
@@ -6624,7 +6698,8 @@
       "The colours are too saturated",
       "The prompt was written in English"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A generated face that looks like a real person, famous or not, can break image rights. Without consent, do not use it in an ad."
     },
     {
      "prompt": "Before publishing an AI image of your product, what do you check first?",
@@ -6634,7 +6709,8 @@
       "That the prompt was very long",
       "That the seed was random"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An ad must show the product as it really is, and you must be sure of the rights: no stray logos, no lookalikes, no misleading details."
     }
    ]
   },
@@ -6660,7 +6736,8 @@
       "Number of parameters",
       "Training cutoff"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Temperature controls randomness: higher values make the model pick less likely words, so answers vary more."
     },
     {
      "prompt": "What does a low temperature do?",
@@ -6670,7 +6747,8 @@
       "Makes the model learn from your messages",
       "Makes the model cheaper per token"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A low temperature makes the model stick to the most likely tokens: outputs are steadier and more focused. It does not make them more accurate."
     }
    ]
   },
@@ -6696,7 +6774,8 @@
       "How long the model was trained",
       "How many languages it speaks"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The context window is the maximum number of tokens the model can read in one request, prompt and history included."
     },
     {
      "prompt": "A model loses track of the start of a very long chat. Why?",
@@ -6706,7 +6785,8 @@
       "The temperature drops over time",
       "Its training data expired"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Once a chat exceeds the context window, the earliest messages are dropped or cut, so the model no longer sees them."
     }
    ]
   },
@@ -6764,7 +6844,8 @@
       "Rule-based parsing",
       "Keyword matching"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Attention lets each token weigh every other token of the text at once. It is the core of the Transformer, and it made training on GPUs massively parallel."
     },
     {
      "prompt": "Which 2017 paper introduced the Transformer?",
@@ -6774,7 +6855,8 @@
       "Playing Atari with Deep RL",
       "Computing Machinery and Intelligence"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "\"Attention Is All You Need\" (Google, 2017) introduced the Transformer, the architecture behind today's language models."
     }
    ]
   },
@@ -6800,7 +6882,8 @@
       "Fine-tuning",
       "Prompt chaining"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Zero-shot means asking without any example: the model relies only on the instruction. With a few examples first, it would be few-shot."
     },
     {
      "prompt": "Why add a few examples to a prompt?",
@@ -6836,7 +6919,8 @@
       "Fine-tuning",
       "A jailbreak"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Prompt chaining splits a task into steps you fixed in advance, each prompt using the output of the previous one: facts first, then the email."
     },
     {
      "prompt": "What is the main benefit of prompt chaining?",
@@ -6846,7 +6930,8 @@
       "It retrains the model at each step",
       "It always costs less than one prompt"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Each prompt in a chain does one simple job, so its output is easier to check and fix before the next step. The model is not retrained."
     }
    ]
   },
@@ -6940,7 +7025,8 @@
       "A longer system prompt with the old contracts",
       "A higher temperature for more variety"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Contracts that change every week should be read at answer time: RAG retrieves the current versions. A weekly fine-tune would cost more and still lag behind."
     },
     {
      "prompt": "Why is RAG better than fine-tuning for facts that change often?",
@@ -6950,7 +7036,8 @@
       "RAG makes the model itself much larger",
       "RAG removes the need for a prompt"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "With RAG, updating a fact means updating a document, instantly. Fine-tuning would need a new training run each time something changes."
     }
    ]
   },
@@ -6986,7 +7073,8 @@
       "The length of each document",
       "The publication date of pages"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Semantic search compares embeddings, numbers that capture meaning. So a query can find a document that shares no word with it."
     }
    ]
   },
@@ -7220,7 +7308,8 @@
       "It ignores the second half of the prompt",
       "It always runs at 2-bit precision"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "In a Mixture of Experts, a router sends each token to a few experts only. Just a fraction of the weights do the work, so each token costs much less than in a dense model of the same size."
     },
     {
      "prompt": "In a Mixture of Experts, what does the router do?",
@@ -7230,7 +7319,8 @@
       "Translate prompts into English",
       "Delete the least used experts"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The router is a small network that chooses, for each token, which experts process it. The other experts stay idle for that token."
     }
    ]
   },
@@ -7256,7 +7346,8 @@
       "A model that needs a GPU cluster",
       "A model with a 10 million token context"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A watch has little memory and no network: only a small model, quantized to shrink it, can run on the device itself."
     },
     {
      "prompt": "What do you usually give up with a small language model on device?",
@@ -7266,7 +7357,8 @@
       "The ability to work offline",
       "Low latency on answers"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A small on-device model is private, offline and fast, but it is less capable than large cloud models on complex reasoning or long texts."
     }
    ]
   },
@@ -7324,7 +7416,8 @@
       "Users who write prompts in English",
       "Models that are quantized too much"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Scored as all or nothing (an exact match, say), progress looks like a sudden jump. With smoother metrics, the same progress often looks gradual."
     },
     {
      "prompt": "What is meant by an emergent ability of a large model?",
@@ -7334,7 +7427,8 @@
       "A skill that only works offline",
       "A skill bought from another company"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An emergent ability is a skill that seems absent in smaller models and appears in larger ones. How sudden that really is remains debated."
     }
    ]
   },
@@ -7464,7 +7558,8 @@
       "The opinions of random users",
       "The source code of the app"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The model critiques and revises its own drafts against a written constitution, a list of principles, which needs far fewer human labels than classic RLHF."
     },
     {
      "prompt": "Which company introduced Constitutional AI?",
@@ -7474,7 +7569,8 @@
       "Hugging Face",
       "Perplexity"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Anthropic introduced Constitutional AI in 2022 and uses it to train its Claude models."
     }
    ]
   }

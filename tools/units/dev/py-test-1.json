@@ -172,7 +172,8 @@
       "import client from pytest",
       "client = fixture(\"client\")",
       "global client inside the test"
-     ]
+     ],
+     "explain": "pytest injects a fixture when a test names it as a parameter: def test_home(client): receives the test client."
     },
     {
      "prompt": "Which decorator turns a function into a pytest fixture?",
@@ -181,7 +182,8 @@
       "@pytest.mark.parametrize",
       "@pytest.raises",
       "@pytest.test"
-     ]
+     ],
+     "explain": "@pytest.fixture marks a function as a fixture; tests then receive its return value by naming it as a parameter."
     }
    ]
   },
@@ -335,7 +337,8 @@
       "pip install venv .venv",
       "python3 --env .venv",
       "venv create .venv"
-     ]
+     ],
+     "explain": "python3 -m venv .venv creates a virtual environment in the .venv folder. Activate it before installing packages."
     }
    ]
   },

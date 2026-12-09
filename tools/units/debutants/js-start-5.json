@@ -205,7 +205,8 @@
      "code": {
       "lang": "js",
       "src": "let cart = [\"shoes\", \"hat\"];\ncart.push(\"scarf\");\nconsole.log(cart.join(\",\"));"
-     }
+     },
+     "explain": "push adds \"scarf\" at the end of the list, and join(\",\") turns the list into text with commas: shoes,hat,scarf."
     },
     {
      "prompt": "What does this print?",
@@ -218,7 +219,8 @@
      "code": {
       "lang": "js",
       "src": "let cart = [\"shoes\"];\ncart.push(\"hat\");\nconsole.log(cart[1]);"
-     }
+     },
+     "explain": "push adds \"hat\" at the end: the list becomes [\"shoes\", \"hat\"], and index 1 is the second item, hat."
     }
    ]
   },

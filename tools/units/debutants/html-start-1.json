@@ -103,7 +103,8 @@
       "CSS",
       "JavaScript",
       "SQL"
-     ]
+     ],
+     "explain": "HTML says what each piece of content is: heading, paragraph, link. CSS styles it and JavaScript makes it react."
     },
     {
      "prompt": "A page needs a heading, two paragraphs and a picture. Which language writes that structure?",
@@ -112,7 +113,8 @@
       "CSS",
       "Python",
       "JSON"
-     ]
+     ],
+     "explain": "Headings, paragraphs and pictures are the structure of the page, and structure is written in HTML."
     }
    ]
   },
@@ -252,7 +254,8 @@
       "None",
       "One per paragraph",
       "Six"
-     ]
+     ],
+     "explain": "A page usually has one <h1>, its main title. Sections then use <h2>, sub-sections <h3>."
     }
    ]
   },

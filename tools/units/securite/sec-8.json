@@ -181,7 +181,8 @@
       "Injection",
       "Supply chain failures",
       "Broken access control"
-     ]
+     ],
+     "explain": "Debug mode in production is a setting that should have been off: a security misconfiguration. It exposes internal details to attackers."
     },
     {
      "prompt": "A storage bucket with customer files is open to anyone. Which category?",
@@ -190,7 +191,8 @@
       "Injection",
       "Cryptographic failures",
       "Logging failures"
-     ]
+     ],
+     "explain": "A bucket left open to anyone is a wrong setting, not a code bug: a security misconfiguration."
     }
    ]
   },
@@ -212,7 +214,8 @@
       "Accept the payment: fail open",
       "Retry forever",
       "Hide the error and continue"
-     ]
+     ],
+     "explain": "A security check that errors must fail closed: refuse, then retry or alert. Letting the payment through is failing open."
     },
     {
      "prompt": "An error page shows a full stack trace to visitors. Which category also applies?",
@@ -221,7 +224,8 @@
       "Injection of user input",
       "Software supply chain failures",
       "Broken access control"
-     ]
+     ],
+     "explain": "Showing a stack trace to visitors is mishandling an exceptional condition: show a generic error page and log the details privately."
     }
    ]
   },
@@ -261,7 +265,8 @@
       "Content-Security-Policy",
       "Cache-Control",
       "Accept-Language"
-     ]
+     ],
+     "explain": "Strict-Transport-Security (HSTS) tells browsers to always use HTTPS for the site, even from an http link."
     },
     {
      "prompt": "Which header stops browsers from guessing a different content type?",

@@ -89,7 +89,8 @@
       "The one with 300,000 followers abroad",
       "Neither: only celebrities sell",
       "Both equally, follower count is all"
-     ]
+     ],
+     "explain": "For a local launch, only an audience in your country can buy. 30,000 followers in the right place beat 300,000 abroad."
     },
     {
      "prompt": "What should you check first to spot fake followers?",
@@ -153,7 +154,8 @@
       "The color of the logo",
       "The bank details of the brand",
       "The full script word for word"
-     ]
+     ],
+     "explain": "The brief must list the mandatory mentions, such as the ad disclosure required by law. Without them, the creator may forget it."
     },
     {
      "prompt": "Why should a brief not impose a word for word script?",
@@ -162,7 +164,8 @@
       "Scripts are forbidden in contracts",
       "Audiences prefer reading scripts",
       "Brands never know their message"
-     ]
+     ],
+     "explain": "Creators know how their audience talks. A brief frames the message and the musts, but leaves room for their own voice."
     }
    ]
   },
@@ -264,7 +267,8 @@
       "Answering quickly and politely",
       "Moving the talk to a private chat",
       "Fixing the actual problem fast"
-     ]
+     ],
+     "explain": "Deleting a viral complaint and blocking its author looks like hiding the problem, and usually makes it worse. Answer, then fix."
     },
     {
      "prompt": "Why answer a complaint publicly before solving it in private?",
@@ -273,7 +277,8 @@
       "Public answers are required by law",
       "Private messages are always ignored",
       "It hides the complaint from others"
-     ]
+     ],
+     "explain": "Other people read the reply: a quick, human public answer shows the brand cares. The details are then solved in private."
     }
    ]
   },
@@ -295,7 +300,8 @@
       "TikTok bans studio footage",
       "They need no hook at all",
       "They cost nothing to promote"
-     ]
+     ],
+     "explain": "Videos that look like ordinary posts do not trigger the ad reflex, so people keep watching. They still need a hook and a clear offer."
     },
     {
      "prompt": "What is UGC in advertising?",
@@ -304,7 +310,8 @@
       "Polished ads made only by large agencies",
       "Content written by search engines",
       "Videos made and posted by the CEO of the brand"
-     ]
+     ],
+     "explain": "UGC (user-generated content) is content made by customers, or by creators in a customer's style, rather than polished studio work."
     }
    ]
   },

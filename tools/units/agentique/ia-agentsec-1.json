@@ -119,7 +119,8 @@
       "Prompts are always too long",
       "Models ignore system prompts",
       "Attackers never use text"
-     ]
+     ],
+     "explain": "A model reads instructions and data as the same stream of text, so a prompt cannot reliably make it ignore orders hidden in data. Limit what the agent can do instead."
     },
     {
      "prompt": "Which measure actually limits damage from a hijacked agent?",
@@ -168,7 +169,8 @@
       "A user jailbreak attempt",
       "A model hallucination",
       "A rate limit error"
-     ]
+     ],
+     "explain": "The order is hidden in content the agent reads, not typed by the user: that is an indirect prompt injection. A jailbreak would come from the user."
     },
     {
      "prompt": "What separates indirect prompt injection from a jailbreak?",
@@ -199,7 +201,8 @@
       "Admin rights to work faster",
       "Your password for convenience",
       "Every tool, just in case"
-     ]
+     ],
+     "explain": "Least privilege means giving the agent only the access its task needs. If it is hijacked or wrong, the damage stays small."
     },
     {
      "prompt": "An agent writes weekly reports from a spreadsheet. Which access fits?",
@@ -230,7 +233,8 @@
       "Writing code in Python",
       "Reading the project instructions",
       "Running the tests"
-     ]
+     ],
+     "explain": "A sandbox keeps the agent away from your real files, secrets and network: it can still make mistakes, but only inside the box."
     },
     {
      "prompt": "Which is an example of a sandbox for an agent?",
@@ -239,7 +243,8 @@
       "Your main laptop with admin rights",
       "A shared drive with all company files",
       "A production server"
-     ]
+     ],
+     "explain": "A container with no access to your secrets or real data is a sandbox. Your laptop, a shared drive or a production server would expose everything."
     }
    ]
   },
@@ -300,7 +305,8 @@
       "rm -rf /",
       "curl to any domain",
       "sudo with any argument"
-     ]
+     ],
+     "explain": "An allowlist names the only commands allowed. npm test runs the tests and nothing more; the others delete files, reach the network or gain admin rights."
     }
    ]
   },
@@ -322,7 +328,8 @@
       "Keys make prompts too long",
       "Models cannot read numbers",
       "Keys slow down the model"
-     ]
+     ],
+     "explain": "Anything in the prompt can come out in the model's answer, for example if injected text asks for it. Keep keys out of the context."
     },
     {
      "prompt": "Which place is right for a secret an agent tool uses?",

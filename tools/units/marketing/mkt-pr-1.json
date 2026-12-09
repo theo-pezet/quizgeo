@@ -191,7 +191,8 @@
       "They respected the embargo",
       "They used a holding statement",
       "They exercised a right of reply"
-     ]
+     ],
+     "explain": "An embargo is an agreed publication time. Publishing before it breaks the agreement and damages the relationship with the source."
     },
     {
      "prompt": "Why use an embargo?",
@@ -253,7 +254,8 @@
       "Within a month",
       "After the annual report",
       "Only once sales drop"
-     ]
+     ],
+     "explain": "A fast holding statement, within about an hour, shows you are aware and acting, even before you have every fact."
     },
     {
      "prompt": "Why speak fast in a crisis, even without all the facts?",
@@ -262,7 +264,8 @@
       "The law requires a full report in 1 hour",
       "Journalists never wait more than 5 minutes",
       "Speed makes the crisis disappear"
-     ]
+     ],
+     "explain": "If the brand stays silent, others fill the gap with rumors and guesses. A quick, honest first statement keeps control of the story."
     }
    ]
   },
@@ -333,7 +336,8 @@
       "The right to erasure",
       "The right of portability",
       "A cookie consent request"
-     ]
+     ],
+     "explain": "In France, the right of reply lets a person or company named in an article have its answer published in the same medium."
     },
     {
      "prompt": "Which French law creates the right of reply in the press?",
@@ -342,7 +346,8 @@
       "The Loi Evin of 1991",
       "The Loi Toubon of 1994",
       "The Loi Sapin of 1993"
-     ]
+     ],
+     "explain": "The right of reply in the press comes from the press freedom law of 29 July 1881."
     }
    ]
   },

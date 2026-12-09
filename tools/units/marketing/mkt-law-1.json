@@ -108,7 +108,8 @@
       "The ARPP",
       "The INPI",
       "The AMF"
-     ]
+     ],
+     "explain": "Cookies and personal data are the CNIL's domain: it can fine a site that sets ad cookies without consent."
     },
     {
      "prompt": "What is the CNIL?",
@@ -117,7 +118,8 @@
       "The French advertising standards body",
       "The French competition authority",
       "The French financial markets authority"
-     ]
+     ],
+     "explain": "The CNIL is the French data protection authority: it enforces the GDPR and the cookie rules."
     }
    ]
   },
@@ -148,7 +150,8 @@
       "As soon as the page loads",
       "After the visitor scrolls down",
       "Once the visitor closes the banner"
-     ]
+     ],
+     "explain": "Consent must be a clear, positive act, such as clicking Accept. Loading, scrolling or closing the banner do not count."
     }
    ]
   },
@@ -201,7 +204,8 @@
       "A cookie keeping the user logged in",
       "A cookie storing the consent choice",
       "A cookie for load balancing"
-     ]
+     ],
+     "explain": "Retargeting pixels track people for advertising, so they need consent. Login, consent-storage and load-balancing cookies are strictly necessary."
     },
     {
      "prompt": "Why can a login session cookie be set without consent?",
@@ -210,7 +214,8 @@
       "All cookies are exempt in France",
       "It is used for ads only",
       "Users never refuse it"
-     ]
+     ],
+     "explain": "Without that cookie, the user could not stay logged in: it is strictly necessary for the service they asked for, so it is exempt."
     }
    ]
   },
@@ -232,7 +237,8 @@
       "About 1 week",
       "About 1 day",
       "About 5 years"
-     ]
+     ],
+     "explain": "The CNIL recommends keeping a refusal for about 6 months before asking again, so people are not pushed into accepting."
     },
     {
      "prompt": "What is the maximum lifetime of a tracker under CNIL guidance?",
@@ -241,7 +247,8 @@
       "6 months",
       "3 years",
       "Unlimited"
-     ]
+     ],
+     "explain": "The CNIL recommends a maximum lifetime of 13 months for trackers; after that, consent must be asked again."
     }
    ]
   },
@@ -294,7 +301,8 @@
       "Any product from any partner",
       "Products from a sister company",
       "Only products they never bought"
-     ]
+     ],
+     "explain": "Soft opt-in only covers products similar to what the customer bought from you. Partners and sister companies need consent."
     },
     {
      "prompt": "What must hold for soft opt-in to apply?",
@@ -303,7 +311,8 @@
       "They opened at least one email",
       "They bought within the past week",
       "They follow the brand on social media"
-     ]
+     ],
+     "explain": "Soft opt-in applies only if the customer was informed and could easily object when they gave their address, and every email must offer a way out."
     }
    ]
   },
@@ -325,7 +334,8 @@
       "A signed paper consent form sent by post",
       "A phone call to her before every email",
       "Nothing at all, since any content is fine"
-     ]
+     ],
+     "explain": "B2B emailing is opt-out: the offer must relate to the person's job, they must have been informed, and each email must make objecting easy."
     },
     {
      "prompt": "Can you email a pro address about a product unrelated to their job without consent?",
@@ -334,7 +344,8 @@
       "Yes, pro addresses have no rules",
       "Yes, if you add a logo",
       "Yes, if it is sent at night"
-     ]
+     ],
+     "explain": "Opt-out only works when the message relates to the person's job. Unrelated offers to a work address need prior consent."
     }
    ]
   },
@@ -374,7 +385,8 @@
       "A box ticked in advance by the site for the user",
       "A consent hidden in the terms of a contest",
       "No objection from the user to any calls"
-     ]
+     ],
+     "explain": "Valid consent is specific, informed and given by a positive act: an empty box the person ticks, naming who will call and why."
     },
     {
      "prompt": "How long does a consent to phone prospecting last at most?",
@@ -383,7 +395,8 @@
       "Five years, renewed each call",
       "For life, unless withdrawn",
       "One month after the form"
-     ]
+     ],
+     "explain": "In France, consent to phone prospecting lasts at most one year and cannot be renewed silently."
     }
    ]
   },
@@ -414,7 +427,8 @@
       "Rectification",
       "Objection",
       "Restriction"
-     ]
+     ],
+     "explain": "Portability lets a person get their data back in a structured, reusable format, to take it elsewhere."
     }
    ]
   },

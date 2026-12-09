@@ -220,7 +220,8 @@
       "Ads are forbidden for most products",
       "Price does not influence what customers buy",
       "Ads always cost more than they bring"
-     ]
+     ],
+     "explain": "Price is the only P that brings money in: a small increase adds straight to profit, while ads cost money first."
     }
    ]
   },
@@ -273,7 +274,8 @@
       "Process (the service flow)",
       "Physical evidence",
       "Place (distribution)"
-     ]
+     ],
+     "explain": "People covers everyone who delivers the service: their training and attitude shape the customer's experience."
     },
     {
      "prompt": "The steps a customer goes through to open a bank account online belong to which of the 7Ps?",
@@ -282,7 +284,8 @@
       "People (the staff)",
       "Physical evidence",
       "Promotion (communication)"
-     ]
+     ],
+     "explain": "Process is the way the service is delivered, step by step: here, opening an account online."
     }
    ]
   },
@@ -322,7 +325,8 @@
       "Only the margin the seller keeps on each sale",
       "The VAT rate that applies to the product",
       "The budget the brand spends on its ads"
-     ]
+     ],
+     "explain": "Cost in the 4Cs is everything the customer gives up: the price, but also delivery fees, time, effort and the risk of a bad choice."
     },
     {
      "prompt": "Two online shops sell the same jacket at the same price. Why can one cost the customer more?",
@@ -331,7 +335,8 @@
       "The law fixes a higher price for some shops",
       "Customers never compare delivery conditions",
       "The jacket has a different VAT rate there"
-     ]
+     ],
+     "explain": "Same price, different total cost: slow delivery and paid returns add time and money for the customer."
     }
    ]
   },
@@ -353,7 +358,8 @@
       "Training its staff to welcome guests by name",
       "Adding a spa reserved for its guests",
       "Partnering with a premium travel agency"
-     ]
+     ],
+     "explain": "Permanent deep discounts on a flash-sale site say cheap, which clashes with a luxury positioning. Customers believe the cheapest signal."
     },
     {
      "prompt": "A discount supermarket chain keeps prices very low. Which move fits its mix?",
@@ -362,7 +368,8 @@
       "Marble floors and valet parking at each shop",
       "Private concerts for loyalty members",
       "Luxury packaging designed by an artist"
-     ]
+     ],
+     "explain": "Low prices need low costs: simple shops, a short range and own brands keep the whole mix coherent."
     }
    ]
   },
@@ -384,7 +391,8 @@
       "The passion for languages, every day since 1990",
       "Number one in language learning, all over Europe",
       "Innovation and quality for each and every learner"
-     ]
+     ],
+     "explain": "A value proposition names a target, a concrete benefit and an edge: here, a short daily habit on the phone with a native coach. The others are slogans."
     },
     {
      "prompt": "A value proposition must say three things. Which ones?",
@@ -393,7 +401,8 @@
       "The founding date, the logo and the slogan",
       "The price, the VAT and the delivery delay",
       "The list of all features and the team names"
-     ]
+     ],
+     "explain": "A value proposition says who it is for, what they gain, and why choose you over the alternatives."
     }
    ]
   },

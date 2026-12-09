@@ -149,7 +149,8 @@
       "The list of all customers and their addresses",
       "The value of each employee",
       "The prices of competitors"
-     ]
+     ],
+     "explain": "The P&L (income statement) shows revenue and costs over a period, and whether the business made a profit or a loss."
     }
    ]
   },
@@ -212,7 +213,8 @@
       "Its number of followers",
       "Its logo",
       "Its office size"
-     ]
+     ],
+     "explain": "In the short term, a company survives as long as it has cash to pay its bills. Profit on paper does not pay suppliers."
     }
    ]
   },
@@ -234,7 +236,8 @@
       "A new warehouse bought for 10 years",
       "A custom app built to last years",
       "A delivery truck bought outright"
-     ]
+     ],
+     "explain": "A monthly subscription is used up within the period: it is opex. Warehouses, trucks and long-lasting apps are capex."
     },
     {
      "prompt": "Why is capex spread over several years in accounts?",
@@ -243,7 +246,8 @@
       "It is cheaper that way",
       "The law bans paying it at once",
       "It is a marketing expense"
-     ]
+     ],
+     "explain": "Capex buys an asset that serves for several years, so its cost is spread over those years through depreciation."
     }
    ]
   },

@@ -89,7 +89,8 @@
       "Join now and get a bonus pack of fifty templates",
       "Our tool is rated 4.8 out of 5 by its users",
       "A new version of the tool is available this week"
-     ]
+     ],
+     "explain": "Framing the end of the trial as losing saved projects plays on loss aversion: people work harder to avoid a loss than to win a gain."
     },
     {
      "prompt": "Losing 50 euros hurts more than winning 50 euros pleases. What is this bias?",
@@ -98,7 +99,8 @@
       "Anchoring",
       "Framing",
       "Peak-end rule"
-     ]
+     ],
+     "explain": "Losses weigh about twice as much as equal gains (Kahneman and Tversky): that is loss aversion."
     }
    ]
   },
@@ -120,7 +122,8 @@
       "Scarcity",
       "Reciprocity",
       "Social proof"
-     ]
+     ],
+     "explain": "The 300 euro bottle sets a reference point, so 60 euros feels modest by comparison: anchoring."
     },
     {
      "prompt": "What does anchoring mean in pricing?",
@@ -129,7 +132,8 @@
       "Prices ending in 9 always sell more",
       "Buyers ignore any price they see first",
       "Customers prefer round prices"
-     ]
+     ],
+     "explain": "Anchoring means the first number people see becomes the reference against which every later price is judged."
     }
    ]
   },
@@ -253,7 +257,8 @@
       "Similar people always write longer reviews",
       "Famous people are banned from testimonials",
       "Similar people are cheaper to film"
-     ]
+     ],
+     "explain": "People trust others who face the same situation: a baker convinces bakers better than a celebrity does."
     }
    ]
   },
@@ -293,7 +298,8 @@
       "Scarcity of the offer",
       "Authority",
       "Liking and similarity"
-     ]
+     ],
+     "explain": "People like to act in line with what they already did: after signing the petition, giving feels consistent. That is commitment and consistency."
     },
     {
      "prompt": "Why does a small first yes make a bigger yes more likely?",

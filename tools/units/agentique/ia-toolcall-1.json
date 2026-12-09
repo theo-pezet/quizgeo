@@ -108,7 +108,8 @@
       "The type object field",
       "The required list",
       "The string type"
-     ]
+     ],
+     "explain": "The model decides when to use a tool from its name and its description: say what it does and when to use it."
     }
    ]
   },
@@ -173,7 +174,8 @@
       "A temperature that is too low",
       "A context window that is too big",
       "An API key with too many rights"
-     ]
+     ],
+     "explain": "Models choose tools from their names and descriptions. Vague or overlapping descriptions cause most wrong choices."
     },
     {
      "prompt": "Which tool description is clearest?",
@@ -182,7 +184,8 @@
       "Does various stuff with the orders",
       "Tool for anything about orders",
       "Use this tool whenever it is needed"
-     ]
+     ],
+     "explain": "A good description says exactly what the tool does and what it needs: the status of one order, by its id. Vague wording leaves the model guessing."
     }
    ]
   },
@@ -269,7 +272,8 @@
       "An invented answer so the user sees something",
       "Nothing at all, and end the program",
       "The full stack trace pasted to the user"
-     ]
+     ],
+     "explain": "Return a short, readable error such as \"timed out, try again later\": the model can then retry or tell the user. A made-up answer would mislead them."
     },
     {
      "prompt": "Why return errors to the model as tool results?",
@@ -278,7 +282,8 @@
       "So it learns to never call tools again",
       "So the user never sees any message",
       "So the API key gets refreshed"
-     ]
+     ],
+     "explain": "With the error as a tool result, the model knows what went wrong and can retry, try another way or explain the problem to the user."
     }
    ]
   },
@@ -318,7 +323,8 @@
       "send_email",
       "make_payment",
       "post_on_linkedin"
-     ]
+     ],
+     "explain": "Reading changes nothing, so running read_calendar twice is harmless. Sending, paying or posting twice would duplicate the action."
     },
     {
      "prompt": "What does an idempotency key prevent?",
@@ -327,7 +333,8 @@
       "Users reading the API key",
       "The model choosing a wrong tool",
       "Long answers being cut off"
-     ]
+     ],
+     "explain": "An idempotency key gives each action a unique id: if the same request arrives twice, the service carries it out only once."
     }
    ]
   }

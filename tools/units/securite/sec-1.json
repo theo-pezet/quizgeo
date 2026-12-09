@@ -107,7 +107,8 @@
       "A backup tested every month",
       "An admin page behind two-factor login",
       "A server updated last week"
-     ]
+     ],
+     "explain": "A weakness an attacker can use is a vulnerability: with no limit on attempts, a bot can try passwords endlessly."
     }
    ]
   },
@@ -271,7 +272,8 @@
       "One very strong password and nothing else",
       "A firewall instead of updates",
       "Hiding the admin URL only"
-     ]
+     ],
+     "explain": "Defense in depth stacks several protections: if one fails (a stolen password, a missed patch), the others still hold."
     },
     {
      "prompt": "Why stack several independent protections?",

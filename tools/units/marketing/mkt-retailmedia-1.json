@@ -98,7 +98,8 @@
       "Trade show marketing",
       "Programmatic TV",
       "Direct mail"
-     ]
+     ],
+     "explain": "A retailer selling ad space on its app or site, targeted with its shoppers' purchase data, is retail media."
     },
     {
      "prompt": "What makes retail media valuable to brands?",
@@ -107,7 +108,8 @@
       "Retailers own every TV channel",
       "Ads on retail sites are always free",
       "Shoppers never compare prices"
-     ]
+     ],
+     "explain": "Retailers know what their shoppers actually buy, and reach them right before purchase: precise targeting and measurable sales."
     }
    ]
   },
@@ -191,7 +193,8 @@
       "Amazon and its marketplaces",
       "Leclerc and its drive service",
       "Fnac and Darty only"
-     ]
+     ],
+     "explain": "Unlimitail was created by Carrefour and Publicis to sell advertising across Carrefour and partner retailers."
     },
     {
      "prompt": "When was Unlimitail created?",
@@ -200,7 +203,8 @@
       "2015",
       "2019",
       "2026"
-     ]
+     ],
+     "explain": "Unlimitail was launched in 2023 as a joint venture between Carrefour and Publicis."
     }
    ]
   },
@@ -231,7 +235,8 @@
       "Per printed copy",
       "Per store visit",
       "Per hour of radio"
-     ]
+     ],
+     "explain": "Sponsored products are usually sold per click, like search ads: the brand pays when a shopper clicks."
     }
    ]
   },
@@ -253,7 +258,8 @@
       "Only in a partner store in town",
       "Only by calling the brand",
       "Only on the website of the brand"
-     ]
+     ],
+     "explain": "TikTok Shop lets viewers buy without leaving the app: from videos, from live streams or from the shop tab."
     },
     {
      "prompt": "TikTok Shop opened in France in which year?",
@@ -302,7 +308,8 @@
       "It forces buyers to compare many offers",
       "It is shown only to professional buyers",
       "It hides the price until the end"
-     ]
+     ],
+     "explain": "Shoppable content lets people buy right where they see the product, in a few taps: fewer steps means fewer moments to change their mind."
     },
     {
      "prompt": "Which product fits a live shopping session best?",
@@ -333,7 +340,8 @@
       "Whether the ads were shown in colour",
       "How many staff saw the campaign",
       "Nothing, a ROAS of 12 is enough"
-     ]
+     ],
+     "explain": "A high ROAS can include sales that would have happened anyway. Ask for incrementality, measured against a control group, and look at margin."
     },
     {
      "prompt": "Why is reported ROAS in retail media not enough?",

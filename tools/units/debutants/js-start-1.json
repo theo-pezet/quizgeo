@@ -93,7 +93,8 @@
       "HTML",
       "CSS only",
       "SQL"
-     ]
+     ],
+     "explain": "Reacting to a click is behavior, and behavior is JavaScript's job. HTML gives the content and CSS the look."
     },
     {
      "prompt": "Which task needs JavaScript in a web page?",
@@ -102,7 +103,8 @@
       "Writing the headings of the page",
       "Choosing the font of the text",
       "Adding an image file to a folder"
-     ]
+     ],
+     "explain": "Checking a form before it is sent means reacting to what the user types: that is JavaScript. Headings are HTML, fonts are CSS."
     }
    ]
   },
@@ -312,7 +314,8 @@
       "lang": "js",
       "src": "// Step two\nconsole.log(\"Done\");"
      },
-     "output": "Done"
+     "output": "Done",
+     "explain": "// starts a comment: JavaScript ignores the rest of the line. Only console.log runs and prints Done."
     },
     {
      "prompt": "What does this print?",

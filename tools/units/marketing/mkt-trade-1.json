@@ -117,7 +117,8 @@
       "Investors and journalists",
       "Employees and suppliers",
       "Bloggers and podcasters"
-     ]
+     ],
+     "explain": "Trade marketing works with the retailer (listing, shelf space, promotions) and on the shopper in store, at the moment of choice."
     }
    ]
   },
@@ -148,7 +149,8 @@
       "The bottom shelf",
       "The very top shelf",
       "Behind the checkout"
-     ]
+     ],
+     "explain": "Products at eye level are seen first and sell the most; that is why brands negotiate for it."
     }
    ]
   },
@@ -201,7 +203,8 @@
       "A national food group",
       "A farming cooperative",
       "The state"
-     ]
+     ],
+     "explain": "A private label is the retailer's own brand, sold only in its stores, often made by manufacturers that also sell their own brands."
     },
     {
      "prompt": "Why are private labels both rivals and clients for manufacturers?",
@@ -232,7 +235,8 @@
       "30 June",
       "31 December",
       "1 September"
-     ]
+     ],
+     "explain": "In France, the annual agreement between a supplier and a large retailer must be signed by 1 March."
     },
     {
      "prompt": "What document is the starting point of the yearly talks with French retailers?",
@@ -304,7 +308,8 @@
       "50 percent of the price",
       "10 percent of the price",
       "There is no limit"
-     ]
+     ],
+     "explain": "French law caps food promotions at 34 percent of the price: the third free (about 33 percent) is allowed, one bought one free (50 percent) is not."
     }
    ]
   },
@@ -353,7 +358,8 @@
       "Removing rival brands from the shelf",
       "Setting prices for all rivals",
       "Cutting the number of stores"
-     ]
+     ],
+     "explain": "Category management aims to grow the whole category with the retailer. A captain who only pushes its own brand quickly loses the retailer's trust."
     }
    ]
   },

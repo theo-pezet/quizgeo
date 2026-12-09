@@ -178,7 +178,8 @@
      "code": {
       "lang": "typescript",
       "src": "type Plan = \"free\" | \"pro\";\nconst p: Plan = ???;"
-     }
+     },
+     "explain": "A union of literal strings accepts exactly those values, case included: \"pro\" fits, \"Pro\" and \"premium\" do not."
     },
     {
      "prompt": "Which value is rejected by this type?",
@@ -191,7 +192,8 @@
      "code": {
       "lang": "typescript",
       "src": "type Size = \"small\" | \"large\";\nconst s: Size = ???;"
-     }
+     },
+     "explain": "Only \"small\" and \"large\" are allowed: \"medium\" is not in the union, so the compiler rejects it."
     }
    ]
   },
@@ -221,7 +223,8 @@
      "code": {
       "lang": "typescript",
       "src": "function show(id: string | number) {\n  return id.toUpperCase();\n}"
-     }
+     },
+     "explain": "id may be a number, which has no toUpperCase. Checking typeof id === \"string\" first narrows the type, so the call is allowed inside the if."
     },
     {
      "prompt": "After this check, what type is id inside the if?",
@@ -234,7 +237,8 @@
      "code": {
       "lang": "typescript",
       "src": "function show(id: string | number) {\n  if (typeof id === \"number\") {\n    // here\n  }\n}"
-     }
+     },
+     "explain": "After typeof id === \"number\", TypeScript narrows id to number inside the if."
     }
    ]
   },
@@ -260,7 +264,8 @@
      "code": {
       "lang": "js",
       "src": "interface Lead { email: string; phone?: string }\ndeclare const lead: Lead;\nconst p = lead.phone;"
-     }
+     },
+     "explain": "phone is optional, so reading it gives string | undefined: the compiler makes you handle the missing case."
     },
     {
      "prompt": "Which object is rejected by this interface?",
@@ -273,7 +278,8 @@
      "code": {
       "lang": "js",
       "src": "interface Lead { email: string; phone?: string }"
-     }
+     },
+     "explain": "email is required: an object with only phone is missing it, so TypeScript rejects it. phone may be left out."
     }
    ]
   },
@@ -295,7 +301,8 @@
       "Forces a check before use",
       "Allows only strings",
       "Means no value at all"
-     ]
+     ],
+     "explain": "any switches type checking off for that value: anything goes, mistakes included. unknown forces a check before use."
     },
     {
      "prompt": "What must you do with an unknown value before using its properties?",
@@ -347,7 +354,8 @@
      "code": {
       "lang": "typescript",
       "src": "function first<T>(items: T[]): T {\n  return items[0];\n}"
-     }
+     },
+     "explain": "T is a type parameter: each call fills it in from the argument, so first([\"seo\"]) returns a string and first([1, 2]) a number."
     }
    ]
   },
@@ -431,7 +439,8 @@
       "Rust",
       "C++",
       "Python"
-     ]
+     ],
+     "explain": "The TypeScript 7 compiler was rewritten in Go, which makes type checking and builds much faster. The language itself stays the same."
     },
     {
      "prompt": "What changed for developers with the TypeScript 7 compiler?",

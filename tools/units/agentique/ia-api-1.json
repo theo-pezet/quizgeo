@@ -102,7 +102,8 @@
       "So the model can read the key in its answer",
       "So each user types the key in the prompt",
       "So the key is shared publicly on GitHub"
-     ]
+     ],
+     "explain": "os.environ reads the key from an environment variable set outside the code, so the script can be shared without exposing the secret."
     },
     {
      "prompt": "In the script shown, what will the program print?",
@@ -111,7 +112,8 @@
       "The value of the API key",
       "The list of available models",
       "The number of tokens used"
-     ]
+     ],
+     "explain": "The script prints the text of the first content block of the reply, that is, the model's answer, not the key or the token count."
     }
    ]
   },
@@ -133,7 +135,8 @@
       "temperature",
       "model",
       "messages"
-     ]
+     ],
+     "explain": "max_tokens caps how many tokens the model may generate in its answer. temperature controls randomness, model picks the model."
     },
     {
      "prompt": "Lowering max_tokens from 1,000 to 200 mainly changes what?",
@@ -142,7 +145,8 @@
       "The size of the prompt it may read",
       "The number of calls allowed per day",
       "The quality of the model weights"
-     ]
+     ],
+     "explain": "max_tokens limits only the output: with 200, the answer stops at 200 tokens. The prompt size is limited by the context window."
     }
    ]
   },
@@ -236,7 +240,8 @@
       "system",
       "user",
       "developer"
-     ]
+     ],
+     "explain": "In a messages list, assistant holds the model's earlier answers, user the requests, and system the standing rules."
     }
    ]
   },
@@ -278,7 +283,8 @@
       "Lower the temperature to zero",
       "Switch to a new API key",
       "Send the request twice at once"
-     ]
+     ],
+     "explain": "The answer hit the max_tokens cap. Allow more tokens, or ask for a format that fits, such as five short bullet points."
     }
    ]
   },

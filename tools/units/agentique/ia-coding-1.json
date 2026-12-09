@@ -95,7 +95,8 @@
       "Accepting all changes without reading them",
       "Typing everything by hand, never using AI",
       "Using the most expensive model for all"
-     ]
+     ],
+     "explain": "An agentic engineer still writes clear specs, runs tests and reads every diff, even when an agent writes the code."
     },
     {
      "prompt": "What does vibe coding skip that engineering keeps?",
@@ -104,7 +105,8 @@
       "Using natural language at all",
       "Running the program even once",
       "Saving files to disk"
-     ]
+     ],
+     "explain": "Vibe coding accepts what the AI writes as is. Engineering checks it, with tests and reviews, and stays able to understand the code."
     }
    ]
   },
@@ -138,7 +140,8 @@
       "The confident tone of the agent",
       "A second agent agreeing with it",
       "The commit message saying fixed"
-     ]
+     ],
+     "explain": "Trust evidence, not the agent's words: a test that failed before the fix and passes now in CI shows the bug is really gone."
     },
     {
      "prompt": "Why review the diff even when tests pass?",
@@ -218,7 +221,8 @@
       "git diff",
       "git clone",
       "git status"
-     ]
+     ],
+     "explain": "git commit records the staged changes as a snapshot in the history. diff shows changes, clone copies a repository, status lists files."
     },
     {
      "prompt": "Which git command lists modified files without showing the lines?",
@@ -227,7 +231,8 @@
       "git diff",
       "git log",
       "git push"
-     ]
+     ],
+     "explain": "git status lists the modified, staged and untracked files without showing the lines. git diff shows the lines themselves."
     }
    ]
   },

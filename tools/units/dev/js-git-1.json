@@ -108,7 +108,8 @@
       "git push",
       "git clone",
       "git tag"
-     ]
+     ],
+     "explain": "git status lists the modified files, which are staged for the next commit, and which are untracked."
     },
     {
      "prompt": "You staged a file by mistake. Which command removes it from the stage but keeps your edits?",
@@ -117,7 +118,8 @@
       "git reset --hard HEAD",
       "git rm --cached -r .",
       "git push --force origin"
-     ]
+     ],
+     "explain": "git restore --staged takes the file out of the staging area but keeps your edits in the working copy."
     }
    ]
   },
@@ -139,7 +141,8 @@
       "git log",
       "git status",
       "git switch"
-     ]
+     ],
+     "explain": "git branch with no argument lists the local branches and marks the current one with an asterisk."
     },
     {
      "prompt": "What does git switch main do?",
@@ -148,7 +151,8 @@
       "Creates a new branch called main",
       "Deletes the main branch",
       "Merges main into nothing"
-     ]
+     ],
+     "explain": "git switch main moves you onto the existing main branch. git switch -c would create a new branch."
     }
    ]
   },
@@ -174,7 +178,8 @@
      "code": {
       "lang": "text",
       "src": "git log --oneline -1\n# a1b2c3d Fix pricng table"
-     }
+     },
+     "explain": "git commit --amend rewrites the last commit, message included. Fine as long as it has not been pushed."
     },
     {
      "prompt": "Why is git revert safe on a shared branch?",
@@ -183,7 +188,8 @@
       "It deletes the bad commit everywhere",
       "It works only offline",
       "It skips code review"
-     ]
+     ],
+     "explain": "git revert adds a new commit that cancels the bad one: nobody's history is rewritten, so colleagues can keep pulling normally."
     }
    ]
   },
@@ -213,7 +219,8 @@
      "code": {
       "lang": "text",
       "src": "<<<<<<< HEAD\n<h1>Start free</h1>\n=======\n<h1>Try it for 14 days</h1>\n>>>>>>> feature/hero"
-     }
+     },
+     "explain": "Between <<<<<<< HEAD and ======= is the version of the current branch; after it, the version from the branch being merged."
     },
     {
      "prompt": "After editing the file to keep one version, what comes next?",
@@ -283,7 +290,8 @@
      "code": {
       "lang": "text",
       "src": "git stash\ngit switch main\n# fix and commit\ngit switch feature\ngit stash pop"
-     }
+     },
+     "explain": "git stash pop reapplies the changes you set aside with git stash and removes them from the stash list."
     },
     {
      "prompt": "Which command lists the changes you set aside?",
@@ -292,7 +300,8 @@
       "git log --stash",
       "git branch -a",
       "git status --all"
-     ]
+     ],
+     "explain": "git stash list shows every set of changes you have set aside, newest first."
     }
    ]
   },
@@ -363,7 +372,8 @@
       "git log",
       "git tag",
       "git fetch"
-     ]
+     ],
+     "explain": "git diff shows, line by line, the changes not yet staged. git diff --staged shows those that are."
     },
     {
      "prompt": "What does git log --oneline -3 show?",
@@ -372,7 +382,8 @@
       "Three random commits",
       "The three oldest commits",
       "Three branches"
-     ]
+     ],
+     "explain": "--oneline prints each commit on one line (short id and message), and -3 limits the list to the three most recent."
     }
    ]
   },

@@ -93,7 +93,8 @@
       "padding",
       "border",
       "gap-out"
-     ]
+     ],
+     "explain": "margin is the space outside the border, between the box and its neighbors; it is always transparent. padding is the space inside."
     },
     {
      "prompt": "Which space shows the background colour of the box?",
@@ -102,7 +103,8 @@
       "margin",
       "outline",
       "gap"
-     ]
+     ],
+     "explain": "padding is inside the box, so it shows the box's background color. margin, outside the border, is always transparent."
     }
    ]
   },
@@ -264,7 +266,8 @@
       "<span>",
       "<a>",
       "<strong>"
-     ]
+     ],
+     "explain": "<p> is a block element: it starts on a new line and takes the full width. span, a and strong are inline: they stay within the line."
     },
     {
      "prompt": "Which element is INLINE by default?",
@@ -273,7 +276,8 @@
       "<div>",
       "<section>",
       "<h2>"
-     ]
+     ],
+     "explain": "<a> is inline by default: it flows inside a line of text. div, section and h2 are block elements that stack."
     }
    ]
   },

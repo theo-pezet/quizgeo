@@ -140,7 +140,8 @@
       "Price skimming",
       "Prestige pricing",
       "Value-based pricing"
-     ]
+     ],
+     "explain": "Entering well below the leaders to win share fast is penetration pricing. Skimming would start high and lower the price later."
     },
     {
      "prompt": "What is the main risk of penetration pricing?",
@@ -149,7 +150,8 @@
       "The product sells too slowly at first",
       "Margins are too high to stay credible",
       "Competitors cannot follow such prices"
-     ]
+     ],
+     "explain": "Customers won by a low price may leave when it rises. Penetration pricing works only if they stay, or if scale lowers costs."
     }
    ]
   },
@@ -171,7 +173,8 @@
       "Prestige pricing",
       "Price skimming",
       "Cost-plus pricing"
-     ]
+     ],
+     "explain": "29.90 instead of 30 is charm pricing: people read the left digit first, so the price feels like \"twenty-something\"."
     },
     {
      "prompt": "Why do luxury brands often prefer round prices like 500 euros?",
@@ -268,7 +271,8 @@
       "The law requires at least three plans",
       "Three plans always lower the average price",
       "One plan cannot be shown on a website"
-     ]
+     ],
+     "explain": "Several plans let each buyer choose the level they are willing to pay for, and the top plan makes the middle one look reasonable."
     },
     {
      "prompt": "In good, better, best pricing, which plan is often the real target?",
@@ -277,7 +281,8 @@
       "The cheapest one",
       "The most expensive one",
       "None of them"
-     ]
+     ],
+     "explain": "The middle plan is usually the one the company wants to sell: the cheap one looks limited, the top one makes it look like good value."
     }
    ]
   },
@@ -392,7 +397,8 @@
       "It always leads to a loss",
       "It is forbidden for retailers",
       "It needs a complex survey first"
-     ]
+     ],
+     "explain": "Cost-plus starts from costs and adds a margin, without asking what customers would pay: it can leave money on the table or price you out."
     }
    ]
   },
