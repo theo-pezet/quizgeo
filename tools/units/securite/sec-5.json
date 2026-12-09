@@ -127,7 +127,8 @@
      "code": {
       "lang": "js",
       "src": "const q = new URLSearchParams(location.search).get(\"q\");\ndocument.querySelector(\"#search\").textContent = \"Results for \" + q;"
-     }
+     },
+     "explain": "textContent inserts the value as plain text: the tags are shown as typed and nothing runs. innerHTML would have parsed and run them."
     },
     {
      "prompt": "What is dangerous in this line?",
@@ -140,7 +141,8 @@
      "code": {
       "lang": "js",
       "src": "div.innerHTML = comment.text;"
-     }
+     },
+     "explain": "innerHTML parses the string as HTML: a comment containing a tag with an event handler would run its code in every reader's browser."
     }
    ]
   },
@@ -162,7 +164,8 @@
       "el.innerHTML = name",
       "el.outerHTML = name",
       "document.write(name)"
-     ]
+     ],
+     "explain": "textContent displays the name as text, never as HTML. innerHTML, outerHTML and document.write would parse any tags in it."
     },
     {
      "prompt": "Why is textContent safe for user data?",
@@ -171,7 +174,8 @@
       "It removes every letter",
       "It encrypts the text",
       "It shortens the text"
-     ]
+     ],
+     "explain": "textContent always inserts plain text: tags in the data are shown as characters, never turned into elements or run."
     }
    ]
   },
@@ -217,7 +221,8 @@
       "Install an app",
       "Share their password",
       "Visit the server room"
-     ]
+     ],
+     "explain": "In reflected XSS, the payload sits in a link: the victim must open that crafted link for it to run."
     }
    ]
   },
@@ -239,7 +244,8 @@
       "Cache-Control",
       "Accept-Language",
       "X-Powered-By"
-     ]
+     ],
+     "explain": "A Content-Security-Policy header tells the browser which scripts may run; a strict policy blocks injected inline scripts."
     },
     {
      "prompt": "Where does a CSP with script-src 'self' allow scripts from?",
@@ -248,7 +254,8 @@
       "Any domain",
       "No source at all",
       "Only Google"
-     ]
+     ],
+     "explain": "'self' means the page's own origin: only scripts served from your own domain may run. Other domains need to be listed."
     }
    ]
   },
@@ -339,7 +346,8 @@
       "Escape it for SQL",
       "Nothing, attributes are safe",
       "Encode it in base64"
-     ]
+     ],
+     "explain": "Each context needs its own escaping: an attribute needs quotes and special characters escaped for that context. SQL escaping or base64 do not protect HTML."
     },
     {
      "prompt": "Why escape at output rather than only at input?",
@@ -348,7 +356,8 @@
       "Input escaping is illegal",
       "Output escaping is faster",
       "Databases reject escaped data"
-     ]
+     ],
+     "explain": "The same data may end up in HTML, an attribute, JavaScript or a URL, and each needs different escaping. Only at output do you know which one applies."
     }
    ]
   }

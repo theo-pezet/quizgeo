@@ -112,7 +112,8 @@
       "background-color: orange;",
       "text-color: orange;",
       "font-color: orange;"
-     ]
+     ],
+     "explain": "color sets the color of the text itself, links included. background-color fills the box behind the text."
     }
    ]
   },
@@ -160,7 +161,8 @@
      "code": {
       "lang": "css",
       "src": "p {\n  color: red;\n}"
-     }
+     },
+     "explain": "color only changes the letters: the text turns red, and with no background-color the background stays as it was."
     }
    ]
   },
@@ -223,7 +225,8 @@
       "align: right;",
       "float-text: right;",
       "text-position: right;"
-     ]
+     ],
+     "explain": "text-align places the lines inside their box: left, right, center or justify. right aligns the text to the right edge."
     },
     {
      "prompt": "What does text-align: justify; do?",
@@ -259,7 +262,8 @@
       "font-weight: italic;",
       "text-style: italic;",
       "font-size: italic;"
-     ]
+     ],
+     "explain": "font-style sets italics (italic or normal); font-weight sets the thickness, such as bold."
     },
     {
      "prompt": "Which value of font-weight is the boldest?",
@@ -400,7 +404,8 @@
      "code": {
       "lang": "css",
       "src": "p {\n  ___\n  color: gray;\n}"
-     }
+     },
+     "explain": "CSS comments go between /* and */. <!-- --> is for HTML, and // or # do not work in CSS."
     }
    ]
   },
@@ -435,7 +440,8 @@
      "code": {
       "lang": "css",
       "src": "p {\n  font-size: 14px;\n  font-size: 18px;\n}"
-     }
+     },
+     "explain": "When a property is repeated in a rule, the declaration written last wins: 18px."
     },
     {
      "prompt": "What background colour does the box get?",
@@ -448,7 +454,8 @@
      "code": {
       "lang": "css",
       "src": ".box {\n  background-color: black;\n  background-color: white;\n}"
-     }
+     },
+     "explain": "The same property appears twice, so the last declaration wins: white."
     }
    ]
   },

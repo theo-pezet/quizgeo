@@ -89,7 +89,8 @@
       "The signature key that proves emails are untouched",
       "The logo shown next to your emails",
       "The MX record that receives your mail"
-     ]
+     ],
+     "explain": "SPF is the DNS record that lists the servers allowed to send email for your domain: add any new sending service to it."
     },
     {
      "prompt": "SPF, DKIM and DMARC: which one is a list of servers allowed to send for a domain?",
@@ -98,7 +99,8 @@
       "DKIM",
       "DMARC",
       "None of them"
-     ]
+     ],
+     "explain": "SPF lists the allowed sending servers. DKIM signs each message, and DMARC says what to do when the checks fail."
     }
    ]
   },
@@ -129,7 +131,8 @@
       "Deliver every email to the inbox",
       "Send all emails to the spam folder",
       "Remove the sender from every list"
-     ]
+     ],
+     "explain": "p=reject asks providers to refuse messages that fail SPF and DKIM alignment. quarantine sends them to spam, none only monitors."
     }
    ]
   },
@@ -160,7 +163,8 @@
       "The oldest inactive addresses",
       "Purchased lists of new contacts",
       "Addresses that bounced before"
-     ]
+     ],
+     "explain": "A new IP has no reputation yet. Start with your most engaged recent openers: their opens and clicks build a good reputation."
     }
    ]
   },
@@ -209,7 +213,8 @@
       "A sudden doubling of the sending frequency",
       "Selling the list to another company",
       "Moving them to a new sending domain"
-     ]
+     ],
+     "explain": "Before removing inactive subscribers, a short re-engagement sequence gives them a last chance to come back."
     }
    ]
   },
@@ -293,7 +298,8 @@
       "Lead routing rules",
       "List cleaning",
       "IP address warm-up"
-     ]
+     ],
+     "explain": "Asking a few new questions at each visit, instead of all at once, is progressive profiling."
     },
     {
      "prompt": "Why use progressive profiling instead of one long form?",
@@ -302,7 +308,8 @@
       "Long forms are illegal in Europe",
       "It hides the privacy policy from users",
       "It avoids storing any data at all"
-     ]
+     ],
+     "explain": "Short forms get filled in more often, and each new visit adds a little more data about the contact."
     }
    ]
   },

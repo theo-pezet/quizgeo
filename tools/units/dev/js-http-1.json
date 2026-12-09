@@ -297,7 +297,8 @@
       "Content-Type",
       "Accept",
       "Cookie-Token"
-     ]
+     ],
+     "explain": "Bearer tokens travel in the Authorization header: Authorization: Bearer <token>."
     },
     {
      "prompt": "Why must a secret API key never be called from the browser?",
@@ -306,7 +307,8 @@
       "Browsers cannot send headers",
       "It makes requests slower",
       "APIs block browsers"
-     ]
+     ],
+     "explain": "Every request the browser sends, headers included, can be read in the developer tools' network tab. A secret key must stay on a server."
     }
    ]
   },
@@ -328,7 +330,8 @@
       "Content-Security-Policy",
       "Cache-Control",
       "Authorization"
-     ]
+     ],
+     "explain": "The API's server must send Access-Control-Allow-Origin naming your site; only then does the browser let your page read the response."
     },
     {
      "prompt": "Does a CORS rule stop a Node script on a server from calling the API?",
@@ -368,7 +371,8 @@
       "Resource not found",
       "Not authenticated",
       "Internal server error"
-     ]
+     ],
+     "explain": "429 Too Many Requests means you hit a rate limit. Wait, respecting Retry-After if given, before trying again."
     }
    ]
   },

@@ -119,7 +119,8 @@
       "XSS, through the user id",
       "SQL injection in the URL",
       "CSRF from another site"
-     ]
+     ],
+     "explain": "The API returns any user's profile when you change the id, without checking that it is yours: an IDOR, a form of broken access control."
     },
     {
      "prompt": "What makes an IDOR possible?",
@@ -128,7 +129,8 @@
       "The IDs in the URL are numbers",
       "The site is served over HTTPS",
       "The page has no style sheet at all"
-     ]
+     ],
+     "explain": "An IDOR exists when the server fetches an object by its id without checking that it belongs to the logged-in user. Numeric ids only make guessing easier."
     }
    ]
   },
@@ -150,7 +152,8 @@
       "Random IDs slow the database down",
       "Random IDs are illegal in Europe",
       "Browsers reject random-looking IDs"
-     ]
+     ],
+     "explain": "Random ids are harder to guess, but they still leak through links, logs or shares. Only a server-side ownership check really closes the hole."
     },
     {
      "prompt": "Where must the ownership check happen?",
@@ -159,7 +162,8 @@
       "In the page, by hiding links",
       "In the URL, by encoding it",
       "In the user email"
-     ]
+     ],
+     "explain": "The server must check, on every request, that the object belongs to the logged-in user. Hidden links or encoded URLs can be bypassed."
     }
    ]
   },
@@ -199,7 +203,8 @@
       "XSS",
       "SQL injection",
       "IDOR"
-     ]
+     ],
+     "explain": "The malicious page makes the logged-in user's browser send a request to the bank, with the bank's cookies attached: that is CSRF."
     },
     {
      "prompt": "Why does CSRF work without stealing the cookie?",
@@ -208,7 +213,8 @@
       "The attacker guesses the password",
       "The server sends the cookie to the attacker",
       "The attacker reads the database"
-     ]
+     ],
+     "explain": "The browser adds the bank's cookies to any request to the bank, even one launched from another site. The attacker never needs to see them."
     }
    ]
   },
@@ -230,7 +236,8 @@
       "It encrypts the whole page",
       "It blocks every POST request",
       "It logs the user out"
-     ]
+     ],
+     "explain": "The anti-CSRF token is a random value placed in your own pages: a forged request from another site cannot include it, so the server refuses it."
     },
     {
      "prompt": "Which change reduces CSRF risk on a modern site?",
@@ -261,7 +268,8 @@
       "Content-Security-Policy",
       "Strict-Transport-Security",
       "Set-Cookie"
-     ]
+     ],
+     "explain": "Access-Control-Allow-Origin names the origins allowed to read the response in a browser."
     },
     {
      "prompt": "Does CORS stop a script or server from calling your API directly?",
@@ -270,7 +278,8 @@
       "Yes: it blocks every caller",
       "Yes, if the API uses HTTPS",
       "Only for GET requests"
-     ]
+     ],
+     "explain": "CORS rules are applied by browsers. A script or server outside a browser ignores them: protect the API with authentication."
     }
    ]
   },

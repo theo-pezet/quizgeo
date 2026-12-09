@@ -307,7 +307,8 @@
      "code": {
       "lang": "html",
       "src": "<style>\n  h1, h3 { color: red; }\n</style>\n<h1>A</h1>\n<h2>B</h2>\n<h3>C</h3>"
-     }
+     },
+     "explain": "A comma groups selectors: h1, h3 { } applies the rule to both. h2 is not in the list."
     }
    ]
   },

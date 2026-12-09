@@ -78,7 +78,8 @@
       "Three interviews with friends",
       "A single focus group of 8 people",
       "Reading one online review"
-     ]
+     ],
+     "explain": "\"What share\" asks for a number: a quantitative survey on a large sample measures how common each reason is."
     },
     {
      "prompt": "Which research best explores the words customers use about a problem?",
@@ -87,7 +88,8 @@
       "A large quantitative survey",
       "Counting website visits",
       "Analysing the ad budget"
-     ]
+     ],
+     "explain": "Qualitative interviews let customers describe the problem in their own words, which you can reuse in your messages."
     }
    ]
   },
@@ -294,7 +296,8 @@
       "How easy was it to solve your issue?",
       "How satisfied are you with this order?",
       "How much did you spend this year?"
-     ]
+     ],
+     "explain": "NPS asks how likely people are to recommend you, on a 0 to 10 scale. Effort questions are CES, satisfaction questions CSAT."
     }
    ]
   },
@@ -316,7 +319,8 @@
       "Would you use an app that solves this?",
       "Do you think our idea is good?",
       "How much would you pay for it?"
-     ]
+     ],
+     "explain": "The Mom Test asks about real past behavior, not opinions or predictions about your idea: what did you do last time?"
     },
     {
      "prompt": "Why ask about past behaviour rather than future intentions?",

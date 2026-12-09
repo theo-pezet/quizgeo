@@ -122,7 +122,8 @@
       "A cheap app anyone can try alone",
       "A free game sold through app stores",
       "A newsletter with a free plan"
-     ]
+     ],
+     "explain": "Expensive, complex deals with many decision makers need people to guide them: that is sales-led growth. A cheap self-serve app suits product-led growth."
     },
     {
      "prompt": "In sales-led growth, who mainly closes the deals?",
@@ -131,7 +132,8 @@
       "The product itself",
       "Users inviting colleagues",
       "An app store"
-     ]
+     ],
+     "explain": "In sales-led growth, account executives run the long buying process and close the deals."
     }
    ]
   },
@@ -193,7 +195,8 @@
       "Catching only people searching right now",
       "Scoring leads in the CRM",
       "Reducing prices at the end of a quarter"
-     ]
+     ],
+     "explain": "Demand generation teaches the market about a problem and about you, to create future buyers. Capturing people already searching is demand capture."
     }
    ]
   },

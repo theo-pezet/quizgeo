@@ -192,7 +192,8 @@
       "Submit the form",
       "Click here now",
       "Continue to next"
-     ]
+     ],
+     "explain": "A button that says what the user gets, such as Start my free trial, removes doubt. Submit or Click here say nothing about the result."
     },
     {
      "prompt": "Why does Get my free guide beat Submit on a button?",
@@ -201,7 +202,8 @@
       "It is shorter to read",
       "It uses fewer letters",
       "It hides the action"
-     ]
+     ],
+     "explain": "Get my free guide names the benefit, so the reader knows what happens after the click. Submit only describes a technical action."
     }
    ]
   },

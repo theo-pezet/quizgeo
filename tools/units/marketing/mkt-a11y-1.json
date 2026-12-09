@@ -139,7 +139,8 @@
       "A simple email to the regulator",
       "A tweet explaining why",
       "Nothing at all"
-     ]
+     ],
+     "explain": "A company that claims a disproportionate burden must document the assessment and be able to show it to the authorities."
     }
    ]
   },
@@ -170,7 +171,8 @@
       "A",
       "AAA",
       "B"
-     ]
+     ],
+     "explain": "Level AA is the usual target, required by most laws and by the RGAA. AAA is stricter and rarely required for a whole site."
     }
    ]
   },
@@ -201,7 +203,8 @@
       "Only the web designer of the site",
       "Only the payment system",
       "Nobody, it stays hidden forever"
-     ]
+     ],
+     "explain": "Screen readers read the alt text aloud to blind and low-vision users, so they know what the image shows."
     }
    ]
   },
@@ -335,7 +338,8 @@
       "Autoplay with no sound",
       "A smaller player on mobile",
       "Bright flashing colours"
-     ]
+     ],
+     "explain": "Audio description narrates the important visual content, so blind users can follow what happens on screen."
     },
     {
      "prompt": "Captions on a product video mainly help which users?",
@@ -344,7 +348,8 @@
       "Blind users",
       "Colour blind users",
       "Users without a mouse"
-     ]
+     ],
+     "explain": "Captions put dialogue and key sounds into text: they serve deaf and hard of hearing users, and everyone watching without sound."
     }
    ]
   },

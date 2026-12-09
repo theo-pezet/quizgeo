@@ -58,7 +58,8 @@
       "Heavy buyers who buy it every week",
       "Fans who buy only that brand",
       "Professionals who buy in bulk"
-     ]
+     ],
+     "explain": "Byron Sharp shows that most of a brand's buyers are light buyers who buy it rarely. Growth comes from reaching more of them."
     },
     {
      "prompt": "Which growth plan fits How Brands Grow?",
@@ -120,7 +121,8 @@
       "A category entry point",
       "A brand promise",
       "A price signal"
-     ]
+     ],
+     "explain": "A color, sound or character linked to one brand only, recognized even without the name, is a distinctive brand asset."
     },
     {
      "prompt": "Which of these can be a distinctive brand asset?",
@@ -129,7 +131,8 @@
       "A discount code for new buyers",
       "A list of product features",
       "The address of the head office"
-     ]
+     ],
+     "explain": "A jingle used consistently for years can become a distinctive asset: people recognize the brand from it alone."
     }
    ]
   },
@@ -182,7 +185,8 @@
       "Recognizing the logo on a poster",
       "Knowing the name of the CEO",
       "Remembering an ad from last year"
-     ]
+     ],
+     "explain": "Salience is coming to mind when people are about to buy. Recognizing a logo is only awareness."
     },
     {
      "prompt": "Awareness is recognizing a brand when prompted. What is salience?",
@@ -231,7 +235,8 @@
       "Cutting brand spend to zero",
       "Spending everything on promotions",
       "Changing the logo every year"
-     ]
+     ],
+     "explain": "Binet and Field found that roughly 60 percent brand and 40 percent activation is a common starting point. Living almost only on promotions hurts long-term growth."
     },
     {
      "prompt": "In Binet and Field, what does activation spending mainly drive?",
@@ -271,7 +276,8 @@
       "Customers have seen it far too often",
       "Old campaigns lose their legal rights",
       "New campaigns cost nothing to make"
-     ]
+     ],
+     "explain": "The team sees its campaign every day; most customers have seen it only a few times. Dropping it too soon throws away the memory it was building."
     }
    ]
   },

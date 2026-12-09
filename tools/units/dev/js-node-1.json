@@ -88,7 +88,8 @@
       "document",
       "window",
       "localStorage"
-     ]
+     ],
+     "explain": "process (environment, arguments, exit code) is a Node object. document, window and localStorage belong to browsers."
     },
     {
      "prompt": "Which task suits Node rather than the browser?",
@@ -203,7 +204,8 @@
      "code": {
       "lang": "javascript",
       "src": "console.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nconsole.log(\"end\");"
-     }
+     },
+     "explain": "setTimeout schedules its callback for later, even at 0 ms: the synchronous logs come first (start, end), then timer."
     },
     {
      "prompt": "In which order are the lines printed?",
@@ -216,7 +218,8 @@
      "code": {
       "lang": "javascript",
       "src": "console.log(\"A\");\nsetImmediate(() => console.log(\"B\"));\nconsole.log(\"C\");"
-     }
+     },
+     "explain": "setImmediate runs its callback after the current code has finished: A and C print first, then B."
     }
    ]
   },
@@ -247,7 +250,8 @@
       "Each request gets its own CPU",
       "Node runs in the browser",
       "Requests are processed one by one"
-     ]
+     ],
+     "explain": "While a request waits for the network or a file, the event loop serves other requests. Only CPU-heavy work blocks it."
     }
    ]
   },
@@ -278,7 +282,8 @@
       "Rename it to env.txt",
       "Delete it in a new commit only",
       "Make the repo bigger"
-     ]
+     ],
+     "explain": "Once committed, the secrets must be considered leaked: rotate every one of them first, then remove the file and add .env to .gitignore."
     }
    ]
   },
@@ -394,7 +399,8 @@
       "node --reload server.js",
       "npm watch server.js",
       "node -r server.js"
-     ]
+     ],
+     "explain": "node --watch, built into recent Node, restarts the script whenever a file it uses changes. No nodemon needed."
     },
     {
      "prompt": "Which file should list .env so it is never committed?",
@@ -403,7 +409,8 @@
       "package.json",
       "README.md",
       "tsconfig.json"
-     ]
+     ],
+     "explain": ".gitignore lists the files Git must ignore: add .env there so it is never committed."
     }
    ]
   },

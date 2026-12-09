@@ -109,7 +109,8 @@
       "Social",
       "Legal",
       "Political"
-     ]
+     ],
+     "explain": "Inflation and household budgets are economic factors in a PESTEL."
     },
     {
      "prompt": "Consumers adopt AI assistants very fast. In which PESTEL box does it go first?",
@@ -118,7 +119,8 @@
       "Environmental",
       "Legal",
       "Economic"
-     ]
+     ],
+     "explain": "A new technology and how fast people adopt it go first in the Technological box."
     }
    ]
   },
@@ -140,7 +142,8 @@
       "The quality of your logo",
       "The number of your employees",
       "The age of your CEO"
-     ]
+     ],
+     "explain": "The supplier's bargaining power is one of Porter's five forces, with rivalry, new entrants, substitutes and buyer power. Your own logo or staff are internal."
     },
     {
      "prompt": "What do Porter five forces describe?",
@@ -149,7 +152,8 @@
       "The internal culture of one company",
       "The steps of a sales funnel",
       "The seven Ps of the services mix"
-     ]
+     ],
+     "explain": "The five forces describe the industry's structure: how much profit it leaves to the companies in it."
     }
    ]
   },
@@ -171,7 +175,8 @@
       "Bargaining power of suppliers",
       "Threat of new entrants",
       "Bargaining power of buyers"
-     ]
+     ],
+     "explain": "Flights and car-sharing meet the same need, going from Paris to Lyon, in a different way: they are substitutes."
     },
     {
      "prompt": "Video calls reduce business travel. For airlines, what are they?",
@@ -180,7 +185,8 @@
       "A new entrant",
       "A supplier",
       "A buyer"
-     ]
+     ],
+     "explain": "Video calls meet the need to meet without flying: for airlines, they are a substitute."
     }
    ]
   },
@@ -211,7 +217,8 @@
       "The question mark",
       "The star",
       "The dog"
-     ]
+     ],
+     "explain": "A cash cow has a high share of a slow-growing market: it needs little investment and generates the cash that funds stars and question marks."
     }
    ]
   },
@@ -295,7 +302,8 @@
       "Cutting costs to fight on price",
       "Stopping all marketing investment",
       "Defending share against many rivals"
-     ]
+     ],
+     "explain": "At introduction, few people know the product: the priority is explaining what it does and building awareness."
     },
     {
      "prompt": "At which stage of the life cycle do sales grow fast and many competitors arrive?",
@@ -304,7 +312,8 @@
       "Introduction",
       "Maturity",
       "Decline"
-     ]
+     ],
+     "explain": "In the growth stage, sales rise fast and many competitors arrive. Maturity is the plateau that follows."
     }
    ]
   },

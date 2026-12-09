@@ -77,7 +77,8 @@
       "A huge reach with no effort at all",
       "Free delivery paid by retailers",
       "Shelf space in every supermarket"
-     ]
+     ],
+     "explain": "Selling direct keeps the full margin and the customer data, but the brand must build its own reach."
     }
    ]
   },
@@ -130,7 +131,8 @@
       "Intensive",
       "Exclusive",
       "Direct"
-     ]
+     ],
+     "explain": "Several approved shops per city is selective distribution: wider than exclusive, more controlled than intensive."
     },
     {
      "prompt": "Why choose exclusive distribution?",
@@ -161,7 +163,8 @@
       "To pay a higher commission to the platform",
       "Because marketplaces forbid repeat buyers",
       "To make delivery slower and cheaper"
-     ]
+     ],
+     "explain": "On a marketplace, the platform owns the relationship and most of the data. Bringing buyers to your own site lets you contact them again."
     },
     {
      "prompt": "What does a marketplace offer a new brand?",
@@ -170,7 +173,8 @@
       "Full control of its customer data",
       "Free advertising with no commission",
       "A physical shop in every city"
-     ]
+     ],
+     "explain": "A marketplace brings a new brand many buyers fast, in exchange for a commission and limited access to its customers."
     }
    ]
   },
@@ -201,7 +205,8 @@
       "Two websites with different prices",
       "A shop that ignores online orders",
       "A catalogue sent once a year"
-     ]
+     ],
+     "explain": "Omnichannel links the channels so the customer can move between them freely, for example returning an online order in a shop."
     }
    ]
   },
@@ -272,7 +277,8 @@
       "Buy more ads to bring more visitors",
       "Remove all the product photos",
       "Add two more steps to the checkout"
-     ]
+     ],
+     "explain": "The map shows where buyers drop out: surprise delivery fees. Show them earlier or offer free shipping above a threshold."
     },
     {
      "prompt": "What does a customer journey map list?",
@@ -281,7 +287,8 @@
       "Only the ad budget spent per channel",
       "The salaries of the whole sales team",
       "The legal terms and conditions of the site"
-     ]
+     ],
+     "explain": "A journey map lists each step the customer goes through, the touchpoints they use and how they feel, to find friction."
     }
    ]
   },

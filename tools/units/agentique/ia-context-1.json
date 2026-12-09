@@ -98,7 +98,8 @@
       "Raise the temperature a lot",
       "Paste the whole history twice",
       "Use a longer API key"
-     ]
+     ],
+     "explain": "A long, cluttered context makes answers worse (context rot). Summarize what matters, then continue in a fresh session from that summary."
     },
     {
      "prompt": "What is context rot?",
@@ -129,7 +130,8 @@
       "The command to run the tests",
       "The coding conventions",
       "Folders the agent must not edit"
-     ]
+     ],
+     "explain": "The instruction file lives in the repository and is read by every session, so it must never hold secrets. Keys belong in environment variables."
     },
     {
      "prompt": "When does a coding agent read the project instruction file?",
@@ -138,7 +140,8 @@
       "Only after the code is deployed",
       "Never: it is meant for humans only",
       "Only when a test fails"
-     ]
+     ],
+     "explain": "The agent reads CLAUDE.md or AGENTS.md when it starts working in the repository, as a short brief of commands, rules and traps."
     }
    ]
   },
@@ -178,7 +181,8 @@
       "Its whole raw history of steps",
       "A copy of every file it opened",
       "A new API key for the session"
-     ]
+     ],
+     "explain": "A subagent works in its own context and hands back only a short result, so the main agent keeps room for the real work."
     },
     {
      "prompt": "Which task is a good fit for a subagent?",
@@ -187,7 +191,8 @@
       "Saying hello to the user politely",
       "Choosing the right temperature",
       "Storing the API key in memory"
-     ]
+     ],
+     "explain": "Searching many files fills a context fast. A subagent can do that search and return only where the bug starts."
     }
    ]
   },
@@ -220,7 +225,8 @@
       "Skills train the model on the fly",
       "Skills remove the need for any tests",
       "Skills make API calls free"
-     ]
+     ],
+     "explain": "With skills, the agent sees only a short list of names and descriptions, and loads a full procedure only when the task needs it."
     },
     {
      "prompt": "What is an agent skill?",
@@ -229,7 +235,8 @@
       "A paid upgrade to a much bigger model",
       "A badge earned by the agent over time",
       "A setting that controls the temperature"
-     ]
+     ],
+     "explain": "A skill is a folder of instructions, and sometimes scripts, that the agent opens only when a task calls for it."
     }
    ]
   },
@@ -269,7 +276,8 @@
       "Compact every single message at once",
       "Never write anything down anywhere",
       "Raise the temperature before compacting"
-     ]
+     ],
+     "explain": "Compaction summarizes the history and loses details. Writing key decisions and open problems to notes or files keeps them safe."
     },
     {
      "prompt": "What does compaction replace the long history with?",
@@ -300,7 +308,8 @@
       "Give the agent a bigger budget",
       "Lower max_tokens on the answer",
       "Add more tools of the same kind"
-     ]
+     ],
+     "explain": "Whole pages fill the context with text the agent does not need. A tool that returns short, relevant extracts is cheaper and gives better results."
     },
     {
      "prompt": "Why keep tool results short and focused?",
@@ -309,7 +318,8 @@
       "Long results crash the API",
       "Short results are always correct",
       "Models cannot read JSON"
-     ]
+     ],
+     "explain": "Every token a tool returns is added to the context: it costs money and pushes out useful information. Lean results keep runs cheap and focused."
     }
    ]
   },

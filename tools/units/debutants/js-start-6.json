@@ -255,7 +255,8 @@
       "lang": "js",
       "src": "function double(n) {\n  n * 2;\n}\n\nconsole.log(double(4));"
      },
-     "output": "undefined"
+     "output": "undefined",
+     "explain": "The function computes n * 2 but never returns it. Without return, a function gives back undefined, and that is what is printed."
     }
    ]
   },
@@ -430,7 +431,8 @@
       "Do Run Yearly",
       "Data Ready Yet",
       "Delete Repeated Years"
-     ]
+     ],
+     "explain": "DRY means Don't Repeat Yourself: write the logic once, in a function, and call it wherever you need it."
     }
    ]
   },

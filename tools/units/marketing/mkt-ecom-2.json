@@ -122,7 +122,8 @@
       "About 30 euros",
       "Exactly 70 euros",
       "About 300 euros"
-     ]
+     ],
+     "explain": "Set the threshold a little above the AOV: at 80 euros, many baskets around 70 need just one more item. Too low gives margin away, too high motivates nobody."
     },
     {
      "prompt": "Why set the free shipping threshold a little above the AOV?",
@@ -131,7 +132,8 @@
       "To make sure nobody ever reaches it",
       "Because the law sets it that way",
       "To lower the average order value"
-     ]
+     ],
+     "explain": "Just above the average basket, many buyers are close enough to add one more item to save on shipping."
     }
    ]
   },
@@ -153,7 +155,8 @@
       "Cross-sell",
       "Downsell",
       "Bundling"
-     ]
+     ],
+     "explain": "Offering a better, pricier version of the same product is an upsell. A complementary product would be a cross-sell."
     },
     {
      "prompt": "Which offer is a cross-sell?",
@@ -162,7 +165,8 @@
       "The bigger model of the same phone",
       "A cheaper phone when the buyer hesitates",
       "A discount for a returning customer"
-     ]
+     ],
+     "explain": "A cross-sell adds a complementary product, such as a case for a phone. The bigger model of the same phone would be an upsell."
     }
    ]
   },
@@ -257,7 +261,8 @@
       "A blog post about new arrivals",
       "A list of customer reviews",
       "A social media post with products"
-     ]
+     ],
+     "explain": "A product feed is a file listing each product with its title, price, stock, image and link, used by Google Shopping and marketplaces."
     }
    ]
   },
@@ -297,7 +302,8 @@
       "1.5 million euros",
       "8.5 million euros",
       "15 million euros"
-     ]
+     ],
+     "explain": "GMV is the total value of goods sold on the platform: 10 million euros. The 15 percent commission, 1.5 million, is its revenue."
     },
     {
      "prompt": "What separates GMV from the revenue of a marketplace?",
@@ -306,7 +312,8 @@
       "They are always exactly the same number",
       "GMV counts only refunds and returns",
       "Revenue counts goods sold by rivals"
-     ]
+     ],
+     "explain": "GMV counts everything buyers pay sellers; the marketplace's revenue is only the share it keeps, its commission."
     }
    ]
   },

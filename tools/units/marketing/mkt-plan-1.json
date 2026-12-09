@@ -111,7 +111,8 @@
       "Clicks and bounce rate",
       "Likes and shares",
       "CPC and CTR"
-     ]
+     ],
+     "explain": "Reach is how many people in the target see the ad; frequency is how many times each one sees it on average."
     },
     {
      "prompt": "What does reach measure in a media plan?",
@@ -151,7 +152,8 @@
       "The number of ads a brand runs per year",
       "The speed at which a page loads",
       "The number of channels in a plan"
-     ]
+     ],
+     "explain": "Effective frequency is the number of exposures needed for people to notice and remember the message. Beyond it, extra impressions mostly annoy."
     }
    ]
   },
@@ -182,7 +184,8 @@
       "Continuity",
       "Pulsing",
       "Dayparting"
-     ]
+     ],
+     "explain": "Bursts of advertising with complete pauses in between is flighting. Pulsing keeps a light base between the peaks."
     }
    ]
   },
@@ -204,7 +207,8 @@
       "0.2",
       "4",
       "20"
-     ]
+     ],
+     "explain": "MER = total revenue divided by total marketing spend: 2,000,000 / 400,000 = 5."
     },
     {
      "prompt": "How is MER calculated?",
@@ -277,7 +281,8 @@
       "It never counts any sales at all",
       "It is always below one",
       "It only counts offline sales"
-     ]
+     ],
+     "explain": "Platform ROAS credits the ads for every buyer who saw them, including people who would have bought anyway. Only a holdout test measures the real lift."
     }
    ]
   },

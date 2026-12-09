@@ -108,7 +108,8 @@
       "Delete the file in a new commit",
       "Rename the variable",
       "Make the repository private"
-     ]
+     ],
+     "explain": "Bots scan public repositories within minutes. Revoke the leaked secret and issue a new one first; cleaning the history comes after."
     },
     {
      "prompt": "Why does deleting a leaked key in a new commit not help?",
@@ -117,7 +118,8 @@
       "Git encrypts deleted lines",
       "GitHub removes it for you",
       "Keys expire at each commit"
-     ]
+     ],
+     "explain": "Git keeps every past commit: the key is still readable in the one that added it. Revoke it."
     }
    ]
   },
@@ -139,7 +141,8 @@
       "Browsers delete secrets",
       "Minifying makes it public",
       "Secrets are too long for JavaScript"
-     ]
+     ],
+     "explain": "Everything sent to the browser can be read by the user, even minified. A secret in frontend code is public."
     },
     {
      "prompt": "A frontend needs to call a paid API with a secret key. What is the safe design?",
@@ -148,7 +151,8 @@
       "Put the key in the minified bundle",
       "Store the key in localStorage",
       "Ask users to type the key"
-     ]
+     ],
+     "explain": "The browser calls your own server, which holds the key and calls the paid API for it: the key never reaches the user."
     }
    ]
   },
@@ -188,7 +192,8 @@
       "A phishing attack",
       "A DDoS attack",
       "An IDOR"
-     ]
+     ],
+     "explain": "Attacking the software you depend on, here a popular package, to reach all the apps that install it is a supply chain attack."
     },
     {
      "prompt": "Which practice limits supply chain risk?",
@@ -197,7 +202,8 @@
       "Installing every package you find",
       "Never updating anything",
       "Copying code from random gists"
-     ]
+     ],
+     "explain": "Fewer, well-maintained dependencies mean fewer ways in, and a lockfile ensures you install exactly the versions you reviewed."
     }
    ]
   },
@@ -250,7 +256,8 @@
       "README.md",
       ".gitignore",
       "tsconfig.json"
-     ]
+     ],
+     "explain": "package-lock.json records the exact version of every installed package, so each install gets the same, reviewed versions."
     },
     {
      "prompt": "Why commit the lockfile?",
@@ -281,7 +288,8 @@
       "Removes unused code from the project automatically",
       "Writes the missing tests for you",
       "Hosts your app on its own servers"
-     ]
+     ],
+     "explain": "Dependabot watches your dependencies and opens pull requests to update the ones with known vulnerabilities."
     },
     {
      "prompt": "A security update breaks one test. Best move?",
@@ -353,7 +361,8 @@
       "It keeps working as a backup",
       "It becomes public",
       "It is given to the team"
-     ]
+     ],
+     "explain": "Rotating means issuing a new key and revoking the old one: from then on, the old key no longer works."
     }
    ]
   }

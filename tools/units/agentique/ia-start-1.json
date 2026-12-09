@@ -150,7 +150,8 @@
       "Rules written by hand for each case",
       "Generative AI",
       "A search engine"
-     ]
+     ],
+     "explain": "Nobody wrote a rule for each fraud: the model found the patterns itself in millions of labeled payments. That is machine learning."
     },
     {
      "prompt": "What is the core idea of machine learning?",
@@ -159,7 +160,8 @@
       "A programmer writes a rule for every possible case",
       "The computer copies answers from the internet",
       "The system only works with images"
-     ]
+     ],
+     "explain": "In machine learning, the program finds the rules itself from many examples, instead of a programmer writing them one by one."
     }
    ]
   },
@@ -195,7 +197,8 @@
       "A full paragraph",
       "A web page",
       "An image"
-     ]
+     ],
+     "explain": "An LLM predicts one token at a time, a word or a piece of a word, each time picking a likely continuation of everything before it."
     }
    ]
   },
@@ -266,7 +269,8 @@
       "Classifying support tickets by topic",
       "Forecasting the stock level for next week",
       "Flagging a fraudulent card payment"
-     ]
+     ],
+     "explain": "Writing three new posts creates content: that is generative AI. Sorting tickets, forecasting stock and flagging fraud are classic prediction tasks."
     },
     {
      "prompt": "What does generative AI do that a classifier does not?",
@@ -275,7 +279,8 @@
       "It sorts items into fixed categories",
       "It only predicts numbers",
       "It only works offline"
-     ]
+     ],
+     "explain": "A classifier puts things into fixed categories; generative AI creates new content, such as text, images or sound."
     }
    ]
   },
@@ -346,7 +351,8 @@
       "No AI model can read laws",
       "It refuses every legal question",
       "It forgets laws every week"
-     ]
+     ],
+     "explain": "A model only knows its training data, which stops at a cutoff date. A law from last week came after it, so without search it cannot know about it."
     },
     {
      "prompt": "How can an assistant answer about recent events?",
@@ -355,7 +361,8 @@
       "By raising its temperature",
       "By asking it the question twice",
       "By writing the prompt in English"
-     ]
+     ],
+     "explain": "Recent facts are not in the training data: the assistant needs a tool such as web search, or the documents you give it."
     }
    ]
   },

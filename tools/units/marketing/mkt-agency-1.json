@@ -88,7 +88,8 @@
       "A media agency",
       "A PR agency",
       "A recruitment agency"
-     ]
+     ],
+     "explain": "A creative agency designs the message: the concept, the visuals and the copy. A media agency plans and buys the space."
     },
     {
      "prompt": "Which agency deals with journalists and press coverage?",
@@ -97,7 +98,8 @@
       "A media agency",
       "A creative agency",
       "A data agency"
-     ]
+     ],
+     "explain": "A PR agency handles relations with journalists to earn press coverage, rather than paid space."
     }
    ]
   },
@@ -128,7 +130,8 @@
       "The salaries of the client team",
       "The age of the client CEO",
       "The history of each office"
-     ]
+     ],
+     "explain": "A good brief states the goal, the target, the key message and the KPIs, so the agency knows whom to reach and with what."
     }
    ]
   },
@@ -150,7 +153,8 @@
       "Retainer",
       "Performance fee",
       "Media commission"
-     ]
+     ],
+     "explain": "Paying per deliverable, a website or a video, is a project fee. A retainer is a fixed monthly fee for ongoing work."
     },
     {
      "prompt": "You pay for the days the agency actually works. Which fee model?",
@@ -261,7 +265,8 @@
       "The agency must always be fired",
       "Briefs do not matter at all",
       "KPIs should not be agreed"
-     ]
+     ],
+     "explain": "Poor results often come from both sides: vague briefs and slow approvals hurt as much as weak execution. Review both."
     },
     {
      "prompt": "What should a regular agency review cover?",
@@ -270,7 +275,8 @@
       "Only the price paid to it each month",
       "Only the personal opinion of the CEO",
       "The holiday plans of the agency team"
-     ]
+     ],
+     "explain": "A regular review checks the results against the agreed KPIs and how the two teams work together, so problems are fixed early."
     }
    ]
   },

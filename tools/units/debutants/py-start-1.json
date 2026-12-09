@@ -93,7 +93,8 @@
       "Choosing the font of a website",
       "Designing a logo in a drawing app",
       "Hosting photos on a phone"
-     ]
+     ],
+     "explain": "Cleaning a large CSV automatically is typical Python work: scripts, data, automation. Fonts and logos are design tools' job."
     }
    ]
   },
@@ -254,7 +255,8 @@
      "code": {
       "lang": "python",
       "src": "# Check the stock\nprint(\"Done\")"
-     }
+     },
+     "explain": "A # starts a comment: Python ignores the rest of the line, so only Done is printed."
     }
    ]
   },
@@ -344,7 +346,8 @@
      "code": {
       "lang": "text",
       "src": "Print(\"Total\")\n\nNameError: name 'Print' is not defined"
-     }
+     },
+     "explain": "Python is case-sensitive: Print with a capital P is a different name, which does not exist. Write print."
     }
    ]
   },

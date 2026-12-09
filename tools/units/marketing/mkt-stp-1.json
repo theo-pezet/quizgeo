@@ -222,7 +222,8 @@
       "Undifferentiated",
       "Differentiated",
       "Mass marketing"
-     ]
+     ],
+     "explain": "Serving only one narrow segment, dental clinics, is concentrated (niche) marketing."
     },
     {
      "prompt": "What is the main risk of a concentrated strategy?",
@@ -231,7 +232,8 @@
       "Spending too much on many segments",
       "Having no clear positioning at all",
       "Being too big for its niche"
-     ]
+     ],
+     "explain": "A niche player depends on one segment: if that market shrinks or a big rival enters, it has nothing else to fall back on."
     }
    ]
   },
@@ -364,7 +366,8 @@
       "Lower the price of the drill below all rivals",
       "Target only professional builders",
       "Add more features to the drill"
-     ]
+     ],
+     "explain": "People do not want a drill, they want a hole. Competing on the result opens new ideas: adhesive hooks, a fitting service."
     },
     {
      "prompt": "What does jobs to be done mainly look at to explain choices?",
@@ -373,7 +376,8 @@
       "The age and income of the customer",
       "The colour preferences of the customer",
       "The advertising budget of the brand"
-     ]
+     ],
+     "explain": "Jobs to be done explains choices by the job the customer wants done in a given situation, rather than by their age or income."
     }
    ]
   },

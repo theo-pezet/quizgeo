@@ -93,7 +93,8 @@
       "Prints a value",
       "Ends the program",
       "Imports a file"
-     ]
+     ],
+     "explain": "let declares a variable, a name for a value you can change later: let score = 0;."
     },
     {
      "prompt": "Why store a value in a variable?",
@@ -102,7 +103,8 @@
       "To make the page faster",
       "To hide it from the browser",
       "To print it automatically"
-     ]
+     ],
+     "explain": "A variable gives a name to a value so you can use it again, and change it in one place."
     }
    ]
   },
@@ -242,7 +244,8 @@
      "code": {
       "lang": "js",
       "src": "let tax = 0.2;\ntax = 0.1;\nconsole.log(tax);"
-     }
+     },
+     "explain": "A variable declared with let can get a new value: tax = 0.1 replaces 0.2, and console.log prints 0.1."
     },
     {
      "prompt": "Which keyword should replace ___ for a value that must never change?",

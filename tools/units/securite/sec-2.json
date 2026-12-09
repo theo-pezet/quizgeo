@@ -117,7 +117,8 @@
       "A faster web server",
       "A filter for spam emails",
       "A login page for users"
-     ]
+     ],
+     "explain": "The S stands for secure: HTTPS runs HTTP over an encrypted TLS connection. It protects the data in transit, not the site's code."
     }
    ]
   },
@@ -157,7 +158,8 @@
       "Only the owner of the site",
       "Nobody: forms are always encrypted",
       "Only Google"
-     ]
+     ],
+     "explain": "Over plain HTTP, form data travels in clear text: anyone on the network path, on a public Wi-Fi for example, can read or change it."
     },
     {
      "prompt": "Why should even simple pages use HTTPS?",
@@ -166,7 +168,8 @@
       "HTTP pages cannot show images",
       "HTTPS pages need no server",
       "HTTP is forbidden by law"
-     ]
+     ],
+     "explain": "Without HTTPS, anyone on the path can read the traffic or change it, for example by injecting ads or malware into a harmless page."
     }
    ]
   },
@@ -188,7 +191,8 @@
       "Secure",
       "SameSite",
       "Max-Age"
-     ]
+     ],
+     "explain": "HttpOnly hides the cookie from JavaScript, so an injected script cannot read the session ID. Secure only limits it to HTTPS."
     },
     {
      "prompt": "A session cookie lacks HttpOnly and the site has an XSS flaw. What can happen?",
@@ -197,7 +201,8 @@
       "Nothing, cookies are always hidden",
       "The cookie expires at once",
       "The browser blocks all scripts"
-     ]
+     ],
+     "explain": "Without HttpOnly, the injected script can read document.cookie and send the session ID to the attacker, who then takes over the session."
     }
    ]
   },
@@ -298,7 +303,8 @@
       "The password of the user",
       "The full name and address of the user",
       "The credit card number"
-     ]
+     ],
+     "explain": "The session cookie holds only a long random ID; the real data (who you are, your rights) stays on the server."
     },
     {
      "prompt": "Why must a session ID be long and random?",
@@ -307,7 +313,8 @@
       "So the page loads a little faster",
       "So it fits nicely inside a URL",
       "So users can remember it easily"
-     ]
+     ],
+     "explain": "Whoever has the session ID is logged in as you. A long, random ID cannot be guessed."
     }
    ]
   },
@@ -347,7 +354,8 @@
       "Content-Security-Policy",
       "Cache-Control",
       "X-Content-Type-Options"
-     ]
+     ],
+     "explain": "Strict-Transport-Security (HSTS) tells the browser to use only HTTPS for the site, even when a link or a typed address says http."
     },
     {
      "prompt": "What risk does HSTS reduce?",

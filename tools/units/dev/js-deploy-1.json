@@ -162,7 +162,8 @@
       "Storing old backups of the database",
       "Hosting the company blog for readers",
       "Running the code editor of the team"
-     ]
+     ],
+     "explain": "Staging mirrors production closely, so you can test a release there before real users see it."
     },
     {
      "prompt": "Who usually checks a preview deployment?",
@@ -171,7 +172,8 @@
       "Every customer, all at once",
       "Only the Google crawler",
       "Nobody ever looks at it"
-     ]
+     ],
+     "explain": "Teammates and reviewers click through the preview to check the change before it is merged. Customers only see production."
     }
    ]
   },
@@ -201,7 +203,8 @@
      "code": {
       "lang": "yaml",
       "src": "on:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm run build"
-     }
+     },
+     "explain": "on: push with branches: [main] runs the workflow on each push to main, not on pull requests."
     },
     {
      "prompt": "If npm test fails in this job, what happens to npm run build?",
@@ -214,7 +217,8 @@
      "code": {
       "lang": "yaml",
       "src": "steps:\n  - run: npm ci\n  - run: npm test\n  - run: npm run build"
-     }
+     },
+     "explain": "Steps run in order and the job stops at the first failure: if npm test fails, npm run build never runs."
     }
    ]
   },
@@ -245,7 +249,8 @@
       "Hosting a database forever",
       "Keeping a process running 24/7",
       "Replacing DNS"
-     ]
+     ],
+     "explain": "Serverless platforms run small functions on demand and scale them automatically. Long-running processes and databases need other services."
     }
    ]
   },
@@ -276,7 +281,8 @@
       "They make code private",
       "They replace Git",
       "They remove the need for tests"
-     ]
+     ],
+     "explain": "A container packs the app with everything it needs, so it runs the same on a laptop, in CI and in production."
     }
    ]
   },
@@ -307,7 +313,8 @@
       "An MX record",
       "An A record",
       "A CNAME record"
-     ]
+     ],
+     "explain": "A TXT record holds free text: providers ask you to add a specific value there to prove you control the domain."
     }
    ]
   },
@@ -347,7 +354,8 @@
       ".env with production keys",
       "id_rsa private key",
       "credentials.json"
-     ]
+     ],
+     "explain": ".env.example lists the variable names with empty values, so others know what to set. Real keys never go in Git."
     },
     {
      "prompt": "A colleague committed a .env with keys. What must happen?",
@@ -356,7 +364,8 @@
       "Nothing if the repo is private",
       "Rename the file",
       "Add a comment"
-     ]
+     ],
+     "explain": "Keys in a committed file must be considered leaked, even in a private repo: rotate them, then remove the file and add .env to .gitignore."
     }
    ]
   },
@@ -387,7 +396,8 @@
       "npm update",
       "npm install --latest",
       "npm audit fix --force"
-     ]
+     ],
+     "explain": "npm ci installs exactly what the lock file lists and fails if it disagrees with package.json: reproducible installs for CI."
     }
    ]
   },

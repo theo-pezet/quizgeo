@@ -98,7 +98,8 @@
       "A screenshot of one good answer",
       "A vote of the team in a meeting",
       "A switch to a bigger model"
-     ]
+     ],
+     "explain": "A few examples prove little: answers vary and a change can break other cases. Compare scores on the same eval set, before and after."
     },
     {
      "prompt": "What makes an eval repeatable?",
@@ -107,7 +108,8 @@
       "A new random set of questions each time",
       "A different grader on every run",
       "Only checking results by feel"
-     ]
+     ],
+     "explain": "An eval is repeatable when the same inputs, the same expected behavior and the same scoring are used on every run."
     }
    ]
   },
@@ -160,7 +162,8 @@
       "Whether the output is valid JSON",
       "Whether the number is in range",
       "Whether a test passes"
-     ]
+     ],
+     "explain": "Helpfulness and politeness cannot be checked by exact matching: an LLM judge with a clear rubric can score them. JSON, ranges and tests are checked by code."
     },
     {
      "prompt": "What must an LLM judge be given to grade well?",
@@ -221,7 +224,8 @@
       "Only the final answer of the run",
       "Only the API key that was used",
       "Only the name of the user"
-     ]
+     ],
+     "explain": "A trace records every step of the run: each prompt, tool call and output, with its cost and duration."
     },
     {
      "prompt": "An agent made a costly mistake at step 7 of 12. What tool helps you see why?",
@@ -230,7 +234,8 @@
       "A bigger context window",
       "A new API key",
       "A lower temperature"
-     ]
+     ],
+     "explain": "A trace replays every step: you can see what the agent read and decided at step 7, and why it went wrong."
     }
    ]
   },
@@ -301,7 +306,8 @@
       "Only the easiest examples",
       "Only cases that already pass",
       "Random text from the web"
-     ]
+     ],
+     "explain": "A golden dataset should also hold the hard cases, edge cases and past failures. Only easy examples give a perfect score that proves nothing."
     },
     {
      "prompt": "An eval passes 100 percent but users report failures. What is likely?",
@@ -310,7 +316,8 @@
       "Users are always wrong about it",
       "The model is now simply perfect",
       "The grader is far too strict"
-     ]
+     ],
+     "explain": "If users hit failures the eval never sees, the eval does not reflect real use. Add their cases to it."
     }
    ]
   },
@@ -332,7 +339,8 @@
       "Switch at once to save some money",
       "Read its marketing page and nothing else",
       "Wait for a friend to try it first"
-     ]
+     ],
+     "explain": "A cheaper model is worth it only if it still handles your cases: run your evals and compare quality, cost and speed before switching."
     },
     {
      "prompt": "Why not rely on public benchmarks to pick a model?",
@@ -341,7 +349,8 @@
       "They are always fake",
       "They only test images",
       "They cost too much to read"
-     ]
+     ],
+     "explain": "Public benchmarks test generic skills. Only your own cases tell whether a model is better for your task."
     }
    ]
   }

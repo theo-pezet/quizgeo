@@ -102,7 +102,8 @@
       "AIDA",
       "SWOT",
       "RFM"
-     ]
+     ],
+     "explain": "Who signs (authority), is there money (budget), is there a problem (need), by when (timing): that is BANT."
     },
     {
      "prompt": "In BANT, what does the A stand for?",
@@ -111,7 +112,8 @@
       "Audience: who sees the ads",
       "Action: the next step",
       "Awareness: who knows us"
-     ]
+     ],
+     "explain": "In BANT, the A stands for Authority: can this contact make or influence the buying decision?"
     }
    ]
   },
@@ -133,7 +135,8 @@
       "Following the brand on Instagram",
       "Opening a newsletter once",
       "Watching a short video"
-     ]
+     ],
+     "explain": "Asking for a quote shows a clear intent to buy. Follows, opens and short videos show interest at most."
     },
     {
      "prompt": "A student downloads a guide; a head of IT at a target company books a demo. Who gets the higher score?",
@@ -142,7 +145,8 @@
       "The student, who acted first",
       "Both get exactly the same score",
       "Neither: guides and demos score zero"
-     ]
+     ],
+     "explain": "Scoring weighs both fit and intent: a decision maker at a target company who books a demo scores far higher than a student downloading a guide."
     }
    ]
   },
@@ -277,7 +281,8 @@
       "Campaign A, because it brings more leads",
       "Both are equal, as they cost the same",
       "Neither, since leads cannot be compared"
-     ]
+     ],
+     "explain": "Leads only matter if they turn into deals: campaign B creates revenue, campaign A only fills the CRM."
     },
     {
      "prompt": "Which metric best links marketing spend to business results?",
@@ -286,7 +291,8 @@
       "Number of form fills",
       "Number of page views",
       "Number of followers"
-     ]
+     ],
+     "explain": "Pipeline and revenue, tracked by source, connect marketing spend to money earned. Form fills and page views stop halfway."
     }
    ]
   },
