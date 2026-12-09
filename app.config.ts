@@ -14,13 +14,14 @@ const basePath = process.env.EXPO_PUBLIC_BASE_PATH ?? '';
  * pas un secret, il est lu par l'app pour savoir où chercher ses mises à jour.
  * Vide = mises à jour désactivées (l'app tourne sur le code de l'APK).
  */
-const EAS_PROJECT_ID = '';
-const EXPO_OWNER = '';
+const EAS_PROJECT_ID = '9de1566d-364e-4b0e-be9c-1a1a01ed0cb5';
+const EXPO_OWNER = 'ficohots-team';
 
 const config: ExpoConfig = {
   name: 'Skilltrail',
-  slug: 'quizgeo',
-  version: '1.7.26',
+  // Doit correspondre au projet expo.dev (ficohots-team/theo112211), sinon EAS refuse.
+  slug: 'theo112211',
+  version: '1.7.27',
   // Une mise à jour à distance n'atteint que les APK de la même version :
   // tout changement natif (dépendance, plugin, permission) = nouvelle version
   // et nouvel APK ; le JavaScript et le contenu seuls = mise à jour à distance.
@@ -33,7 +34,7 @@ const config: ExpoConfig = {
     // Ne jamais changer : la fiche Play Store et l'app AdMob y seront liées.
     package: 'fr.citeparlia.quizgeo',
     // Incrémenté automatiquement par EAS en production (eas.json).
-    versionCode: 52,
+    versionCode: 53,
     adaptiveIcon: {
       backgroundColor: '#E8562B',
       foregroundImage: './assets/images/android-icon-foreground.png',
