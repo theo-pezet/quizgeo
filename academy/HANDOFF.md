@@ -23,3 +23,31 @@ Independently verify financial definitions, rounding edge cases, case realism, n
 - Run from a checked-out branch: `python -m http.server 8000` from repository root; open http://localhost:8000/academy/ . Do not use file:// because the ES module import requires HTTP.
 - Next acceptance tests: empty/invalid input, correct and wrong submission, duplicate submit, retry classification, new case, reload persistence, JSON export, keyboard navigation, narrow viewport, blocked storage, malformed stored data. Review storage recovery and cross-tab conflicts before treating progress as reliable. Strategic text is saved locally, not evaluated.
 - No production changes, no merge, no additional dependencies or paid resources. Browser prototype remains experimental.
+
+## Tranche CAC du 12 décembre 2026 — point de reprise
+
+Branche locale academy/finance-lab, base 892fef2. Aucun push, déploiement, changement mobile, CI, Cloudflare ou facturation. Coût supplémentaire 0 €. Lire le diff avec `git diff 892fef2 HEAD -- academy`. Les notes v0.1 ci-dessus décrivent l'ancien prototype.
+
+- bdfa954 — progress.mjs et progress.test.mjs. État de pratique distinct du moteur financier inchangé. Lecture de skilltrail.academy.finance.v1 si v2 absente, conservation de la clé v1. Aucune fusion ultérieure des deux versions. Les essais v1 restent identifiables par leur ancien schéma et portent sur cinq KPI.
+- 8538007 — index.html, academy.css et academy.mjs reprennent le HTML, les styles, les icônes et les interactions de la référence v0.2. Séparation pour tester la logique sans DOM, aucun paquet applicatif ajouté. Durcissement de la validation des sauvegardes et sixième test. Six destinations, deux thèmes, autres laboratoires Planned. L’Overview masque la formule pendant un essai ouvert. Le passeport montre les résultats observés par indicateur et le journal exportable.
+- Light explique le périmètre, la fraction, le contrôle inverse et deux scénarios de contribution. Training commence à la graine 100001 (18 000 / 597 ≈ 30,15 €), Deep work reprend la graine historique ou 1. Cas mensuels fictifs HT. Arrondir uniquement le résultat final au centième, demi-unités à l'écart de zéro. Point ou virgule, aucun séparateur de milliers. Aucun score pour saisie invalide. Les cinq KPI du cas 1 valent 34 560 €, 72 %, 15,04 €, 1,62 × et 26 560 €. La recommandation est séparée de la note numérique.
+- Un essai commence à l'ouverture du mode pratique. Les modes gardent des brouillons séparés en mémoire. Les aides sont persistées immédiatement. Un indice CAC ou une leçon concerne aussi tout cas Deep work ouvert. Une autre formule concerne uniquement Deep work. Recherche seule et calculatrice neutres. Les corrections consultées marquent aussi les essais ouverts concernés. Une nouvelle soumission sur un identifiant corrigé est assistée. Le changement de mode seul ne crée aucun score. Skip abandonne les calculs en cours. Les réponses déjà soumises, les notes enregistrées et les aides survivent au rechargement normal.
+- Export Skill passport en JSON v2 avec historique, identifiants, réponses, aides, dates ISO, recommandations et versions. Données locales en clair, éviter toute information sensible. Web Locks réserve l'écriture à un onglet. En cas de conflit, stockage inaccessible, illisible ou plein, exporter la session en mémoire puis recharger après résolution. Ne pas effacer l'original avant sauvegarde. Sans Web Locks utiliser localhost ou HTTPS avec un navigateur compatible. L'export de secours ne récupère pas les octets illisibles.
+
+### Reproduire depuis la racine
+
+```sh
+node academy/finance-engine.test.mjs
+node --test academy/progress.test.mjs
+python3 -m http.server 3000 --bind 127.0.0.1 --directory academy
+```
+
+Ouvrir http://127.0.0.1:3000/ dans le navigateur. Les données dépendent de l’origine exacte, port inclus. Pour relire une ancienne sauvegarde utiliser sa même origine. Le double-clic file:// ne charge pas les modules.
+
+Résultats exécutés sur cette version — 17/17 moteur et 6/6 logique, git diff --check propre. Chromium Linux sans interface via Playwright externe au dépôt, serveur HTTP local. Parcours des quatre étapes, recherche CAC et ouverture avec Entrée, trois indices, erreur et correction, relance assistée, saut de cas, saisie invalide, essai indépendant, cinq bonnes réponses dont virgule, note, rechargement, lecture de l'export téléchargé (trois essais), deuxième onglet bloqué, thème sombre, vérification de largeur à 320 px sur six destinations et mission, calculatrice et JSON corrompu laissé intact. Premier passage bloqué sur le changement de cas après relance, bouton ajouté. Deux erreurs du script de test (contexte multi-onglet, navigation vers Missions) corrigées avant le passage complet. Stockage indisponible et quota simulés en tests Node.
+
+### Revue indépendante proposée
+
+- ChatGPT — relire la clarté des indices, les distinctions CAC complet, attribution et rentabilité marginale. Tester avec une personne débutante. Vérifier les contrastes et l'ergonomie avec clavier seul et lecteur d'écran.
+- Claude — contrôler la migration, la pertinence des aides entre modes, les arrondis et les cas négatifs. Vérifier notamment les collisions de graines à très longue échéance et les écritures concurrentes d'une ancienne version.
+- Limites — aucun audit WCAG, comparaison pixel par pixel, test Safari/Firefox, appareil physique, CI ou suite mobile. Les cases de la grille, le thème et les brouillons non enregistrés sont temporaires. Pas d'import JSON, de synchronisation ni de certification. Une aide extérieure ou consultée avant le début d'un essai ne peut être déduite. La validation structurelle ne garantit pas l'intégrité de données modifiées manuellement.
