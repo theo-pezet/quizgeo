@@ -16,3 +16,10 @@ No dependency changes, no main merge, no Cloudflare changes, no paid resources. 
 
 ## Review request for Claude
 Independently verify financial definitions, rounding edge cases, case realism, numeric input usability and the distinction between practice scores and demonstrated mastery. Review changes in `academy/finance-lab` before proposing a merge. Preserve the mobile application.
+
+## UI implementation — 2026-12-12
+- Added `academy/index.html` with responsive English UI, native browser modules, mission form, deterministic feedback, independent vs assisted attempts, local progress, per-metric practice accuracy, recommendation notes, and versioned JSON export.
+- Read-back equality verified. Static checks: unique HTML IDs, all literal DOM ID references present, engine import present, no external scripts. Browser execution not yet verified (local environment cannot resolve GitHub). No CI or deployment performed.
+- Run from a checked-out branch: `python -m http.server 8000` from repository root; open http://localhost:8000/academy/ . Do not use file:// because the ES module import requires HTTP.
+- Next acceptance tests: empty/invalid input, correct and wrong submission, duplicate submit, retry classification, new case, reload persistence, JSON export, keyboard navigation, narrow viewport, blocked storage, malformed stored data. Review storage recovery and cross-tab conflicts before treating progress as reliable. Strategic text is saved locally, not evaluated.
+- No production changes, no merge, no additional dependencies or paid resources. Browser prototype remains experimental.
