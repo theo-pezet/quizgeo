@@ -84,3 +84,27 @@ test("calculator", () => {
   assert.equal(compute("2,5", "×", "4"), 10);
   assert.equal(compute("1", "÷", "0"), null);
 });
+test("Deep work requires five valid values and records each skill", () => {
+  const s = fresh();
+  begin(s, "pro");
+  const inputs = {
+    grossProfit: "34560",
+    grossMarginRate: "72",
+    paidMediaCAC: "15,04",
+    roas: "1.62",
+  };
+  assert.equal(submit(s, "pro", inputs), null);
+  const { attempt } = submit(s, "pro", {
+    ...inputs,
+    grossProfitLessAds: "26560",
+  });
+  assert.equal(attempt.score, 5);
+  assert.equal(attempt.skillIds.length, 5);
+  assert.equal(attempt.kind, "independent");
+  assert.throws(() =>
+    load(
+      JSON.stringify({ ...s, pending: { train: { hint: 3, help: [] } } }),
+      null,
+    ),
+  );
+});

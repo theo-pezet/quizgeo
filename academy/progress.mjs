@@ -26,6 +26,9 @@ export function load(raw, old) {
     !s.attempts.every(
       (a) =>
         typeof a.caseId === "string" &&
+        (a.help === undefined || strings(a.help)) &&
+        (a.skillIds === undefined || strings(a.skillIds)) &&
+        (a.contentVersion !== 2 || (strings(a.help) && strings(a.skillIds))) &&
         strings(a.correctKeys) &&
         Number.isInteger(a.score) &&
         ["independent", "assisted"].includes(a.kind) &&
@@ -33,13 +36,21 @@ export function load(raw, old) {
     )
   )
     throw Error("Invalid history");
-  if (raw === null) return { ...initial(), ...s, version: 2 };
+  if (raw === null)
+    return {
+      ...initial(),
+      seed: s.seed,
+      attempts: s.attempts,
+      recommendations: s.recommendations,
+    };
   generateCase(s.trainingSeed);
   if (
     !record(s.pending) ||
+    !Object.keys(s.pending).every((m) => ["train", "pro"].includes(m)) ||
     !Object.values(s.pending).every(
       (p) =>
         strings(p.help) &&
+        (!p.hint || p.help.length > 0) &&
         Number.isInteger(p.hint) &&
         p.hint >= 0 &&
         p.hint <= 3,
@@ -102,9 +113,9 @@ export function begin(s, m) {
     hint: 0,
   });
 }
-export function assist(s, reason, cacOnly = false) {
+export function assist(s, reason, otherMetricsOnly = false) {
   for (const [m, p] of Object.entries(s.pending)) {
-    if (cacOnly && m === "train") continue;
+    if (otherMetricsOnly && m === "train") continue;
     if (!p.help.includes(reason)) p.help.push(reason);
   }
 }

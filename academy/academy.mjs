@@ -1,0 +1,591 @@
+import {
+  begin,
+  assist,
+  openStore,
+  scenario,
+  submit,
+  compute,
+} from "./progress.mjs";
+import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
+
+const icons = {
+  home: '<path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/>',
+  route:
+    '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9"/>',
+  lab: '<path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M7 15h10"/>',
+  mission:
+    '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/>',
+  book: '<path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/>',
+  skill: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>',
+  chart: '<path d="M4 20h16M6 17V9m6 8V4m6 13v-5"/>',
+  code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/>',
+  search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+  ai: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+};
+const icon = (k) =>
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  icons[k] +
+  "</svg>";
+const nav = [
+  ["home", "Overview"],
+  ["route", "Career path"],
+  ["lab", "Laboratories"],
+  ["mission", "Missions"],
+  ["book", "Formula library"],
+  ["skill", "Skill passport"],
+];
+const labs = [
+  [
+    "chart",
+    "Finance & Analytics",
+    "Profitability, acquisition economics, statistics",
+    "Available",
+  ],
+  ["search", "SEO & GEO", "Organic acquisition and visibility", "Planned"],
+  [
+    "mission",
+    "Paid Acquisition",
+    "Campaign economics and experiments",
+    "Planned",
+  ],
+  [
+    "route",
+    "Marketing Strategy",
+    "Positioning, segmentation and growth",
+    "Planned",
+  ],
+  ["code", "Web Development", "Build and ship real projects", "Planned"],
+  ["ai", "AI Engineering", "AI workflows and evaluation", "Planned"],
+  [
+    "skill",
+    "CMO Leadership",
+    "Budget, teams and executive decisions",
+    "Planned",
+  ],
+];
+const formulas = [
+  [
+    "Paid-media CAC",
+    "Advertising spend ÷ ad-attributed new customers",
+    "€12,000 ÷ 300 = €40",
+    "Advertising-only acquisition cost; excludes other acquisition expenses.",
+  ],
+  [
+    "Gross Profit",
+    "Net revenue − cost of goods sold",
+    "€50,000 − €20,000 = €30,000",
+    "Profit before operating costs.",
+  ],
+  [
+    "Gross Margin Rate",
+    "Gross profit ÷ net revenue × 100",
+    "€30,000 ÷ €50,000 × 100 = 60%",
+    "Share of revenue remaining after COGS.",
+  ],
+  [
+    "ROAS",
+    "Ad-attributed revenue ÷ advertising spend",
+    "€30,000 ÷ €10,000 = 3×",
+    "Revenue ratio, not profit or causal incremental impact.",
+  ],
+  [
+    "Gross Profit Less Ads",
+    "Gross profit − advertising spend",
+    "€30,000 − €10,000 = €20,000",
+    "Not net profit; other costs are excluded.",
+  ],
+];
+let page = "home",
+  session = 0,
+  mode = "learn",
+  step = 0;
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const btn = (label, action, primary = false) =>
+  `<button class="btn ${primary ? "primary" : ""}" data-action="${action}">${label}</button>`;
+const heading = (label, title, desc) =>
+  `<div class="eyebrow">${label}</div><h1>${title}</h1><p class="intro">${desc}</p>`;
+const labrows = (all = false) =>
+  `<div class="rows">${(all ? labs : labs.slice(0, 4)).map((l, i) => `<button class="listrow" data-action="lab-${i}"><span class="labicon">${icon(l[0])}</span><span class="grow"><strong>${l[1]}</strong><small>${l[2]}</small></span><span class="status">${l[3]}</span><span aria-hidden="true">›</span></button>`).join("")}</div>`;
+const sessions = [
+  ["Light", "5–10 min", "Explore a worked example. No test."],
+  ["Training", "15–25 min", "Practice with help when you need it."],
+  ["Deep work", "30–60 min", "Work through a professional case."],
+];
+function home() {
+  return (
+    heading(
+      "YOUR WORKSPACE",
+      "Build skills that transfer.",
+      "Your path toward becoming a marketing director with expertise in web development and AI.",
+    ) +
+    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${pending() ? btn("Reveal CAC formula · assisted", "reveal") : `<div class="formula">Paid-media CAC = <span class="fraction"><span>Advertising spend</span><span>New attributed customers</span></span></div>`}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
+  );
+}
+function workspace() {
+  const learn = mode === "learn",
+    train = mode === "train";
+  const labels = [
+    "Understand the concept",
+    "See the formula",
+    "Follow the calculation",
+    "Interpret the result",
+  ];
+  return (
+    heading(
+      "FINANCE & ANALYTICS / 01",
+      "Customer acquisition cost",
+      "All amounts exclude VAT. A fictional retailer invests in paid advertising. Understand the economics before making a decision.",
+    ) +
+    `<div class="tabs" role="group" aria-label="Learning mode">${[
+      ["learn", "Light"],
+      ["train", "Training"],
+      ["pro", "Deep work"],
+    ]
+      .map(
+        ([m, l]) =>
+          `<button class="${mode === m ? "active" : ""}" aria-pressed="${mode === m}" data-action="mode-${m}">${l}</button>`,
+      )
+      .join(
+        "",
+      )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Assisted practice is separate from independent evidence." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
+  );
+}
+function library() {
+  return (
+    heading(
+      "REFERENCE",
+      "Formula library",
+      "Find the definition, formula, worked example and professional limitations of a metric.",
+    ) +
+    `${resume()}<input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, ROAS…"><div class="panel" id="formulaList">${formulaItems("")}</div>`
+  );
+}
+function formulaItems(q) {
+  const a = formulas.filter((f) =>
+    f.join(" ").toLowerCase().includes(q.toLowerCase()),
+  );
+  return a.length
+    ? a
+        .map(
+          (f) =>
+            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p><strong>Example:</strong> ${f[2]}</p><p class="muted">${f[3]}</p></details>`,
+        )
+        .join("")
+    : "<p>No matching formula.</p>";
+}
+function career() {
+  return (
+    heading(
+      "YOUR CAREER",
+      "Marketing director",
+      "A progressive pathway from foundational knowledge to real-world decisions and projects.",
+    ) +
+    `<div class="section rows">${[
+      [
+        "01",
+        "Financial fundamentals",
+        "Learn how revenue, costs and acquisition interact.",
+      ],
+      ["02", "Acquisition & measurement", "Evaluate channels and experiments."],
+      [
+        "03",
+        "Strategy & leadership",
+        "Allocate resources and defend decisions.",
+      ],
+      [
+        "04",
+        "Web development & AI",
+        "Build and evaluate useful digital systems.",
+      ],
+    ]
+      .map(
+        (r, i) =>
+          `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${i === 0 ? btn("Explore", "start") : '<span class="status">Planned</span>'}</div>`,
+      )
+      .join("")}</div>`
+  );
+}
+function missions() {
+  return (
+    heading(
+      "PRACTICAL WORK",
+      "Missions",
+      "Practice in realistic business contexts, with support before independent assessment.",
+    ) +
+    `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
+  );
+}
+function render() {
+  const active = page === "workspace" ? "lab" : page;
+  $("nav").innerHTML = nav
+    .map(
+      ([k, l], i) =>
+        `${i === 0 ? '<div class="navlabel">Workspace</div>' : i === 4 ? '<div class="navlabel">Knowledge</div>' : ""}<button class="nav ${active === k ? "active" : ""}" ${active === k ? 'aria-current="page"' : ""} data-action="${k}">${icon(k)}${l}</button>`,
+    )
+    .join("");
+  $("crumb").textContent =
+    page === "workspace"
+      ? "Finance & Analytics"
+      : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
+  $("main").innerHTML =
+    page === "home"
+      ? home()
+      : page === "workspace"
+        ? workspace()
+        : page === "book"
+          ? library()
+          : page === "skill"
+            ? passport()
+            : page === "route"
+              ? career()
+              : page === "mission"
+                ? missions()
+                : heading(
+                    "EXPLORE",
+                    "Laboratories",
+                    "Choose a domain to develop through practice.",
+                  ) +
+                  '<div class="section">' +
+                  labrows(true) +
+                  '</div><div class="notice" id="labNote">Finance & Analytics is the only available laboratory. Other laboratories are planned.</div>';
+}
+const definitions = [
+  "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
+  "Money left after paying for goods sold. Advertising and overhead still need to be covered.",
+  "Cents left per euro of sales after product costs. Dividing by cost instead would give markup.",
+  "Revenue credited to ads per euro spent. A high ratio can still hide a loss when product costs are high.",
+  "Amount left across the store after product and advertising costs. This cannot isolate the campaign’s contribution.",
+];
+const keys = [
+  "paidMediaCAC",
+  "grossProfit",
+  "grossMarginRate",
+  "roas",
+  "grossProfitLessAds",
+];
+const units = ["€", "€", "%", "×", "€"];
+const drafts = { train: {}, pro: {} },
+  results = {};
+let store, state, returnMode;
+const pending = () => Object.keys(state.pending).length > 0;
+const fmt = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+function calculator() {
+  return `<details><summary>Calculator</summary><form id="calc">
+ <label>First number<input class="field" name="left"></label>
+ <label>Operation<select class="field" name="op">${["÷", "×", "+", "−"].map((op) => `<option>${op}</option>`).join("")}</select></label>
+ <label>Second number<input class="field" name="right"></label>
+ <button class="btn">Calculate</button> <output></output></form></details>`;
+}
+function resume() {
+  return `<div class="actions">${returnMode ? btn("← Return to session", "mode-" + returnMode) : ""}</div>
+ ${pending() ? '<p class="notice" id="aid" role="status">Opening a relevant formula counts as assisted practice for each open case.</p>' : ""}`;
+}
+function feedback(result, d) {
+  const v = calculate(d);
+  const expressions = [
+    d.adSpend + " ÷ " + d.newCustomers,
+    d.revenue + " − " + d.cogs,
+    v.grossProfit + " ÷ " + d.revenue + " × 100",
+    d.attributedRevenue + " ÷ " + d.adSpend,
+    v.grossProfit + " − " + d.adSpend,
+  ];
+  return `<div class="explain" id="review" tabindex="-1"><h3>${result.attempt.score}/${result.items.length} correct · ${result.attempt.kind}</h3>
+ ${result.items
+   .map((item) => {
+     const i = keys.indexOf(item.key);
+     return `<p><strong>${formulas[i][0]} · ${item.status}</strong><br>Your answer: ${item.answer}. ${expressions[i]} = ${item.expected.toFixed(2)} ${units[i]}<br>${definitions[i]}</p>`;
+   })
+   .join("")}
+ <p>${mode === "train" ? "Compare this cost per buyer with contribution per buyer before ads. Revenue alone cannot tell you whether acquisition pays back." : v.grossProfitLessAds < 0 ? "Store gross profit cannot cover ads this month. Check product costs and attribution before increasing spend." : "Covering ads at store level does not prove that the next euro of ad spend will pay back."}</p></div>
+ <div class="actions">${btn("Retry · assisted", "retry")}${btn("New case →", "next", true)}</div>`;
+}
+function practice(train) {
+  const d = scenario(state, mode),
+    r = results[mode],
+    p = state.pending[mode];
+  const rows = [
+    ["Net revenue", d.revenue],
+    ["Cost of goods sold", d.cogs],
+    ["Ad-attributed revenue", d.attributedRevenue],
+    ["Advertising spend", d.adSpend],
+    ["Ad-attributed new customers", d.newCustomers],
+  ];
+  const hints = [
+    "Think in euros per first-time buyer. Ignore repeat orders and keep both figures in the same month.",
+    "Paid-media CAC = advertising spend ÷ ad-attributed new customers.",
+    `€${fmt(d.adSpend)} ÷ ${d.newCustomers} ≈ €${round2(calculate(d).paidMediaCAC).toFixed(2)} per buyer. Round only after dividing.`,
+  ];
+  return `<p class="tiny muted">${d.id} · One month · Fictional data. Attribution assigns credit and cannot establish incremental sales.</p>
+ <div class="data">${rows
+   .slice(train ? 3 : 0)
+   .map(
+     ([label, n]) =>
+       `<div class="datum"><small>${label}</small><strong>${label.endsWith("customers") ? "" : "€"}${fmt(n)}</strong></div>`,
+   )
+   .join("")}</div>
+ ${
+   r
+     ? feedback(r, d)
+     : `<p class="tag">${p.help.length ? "Assisted · " + esc(p.help.join(", ")) : "Independent first attempt"}</p>
+ <p class="muted tiny">Round to two decimal places. Use a dot or comma without units or thousands separators. Relevant hints, lessons and formulas mark this attempt as assisted.</p>
+ <form id="answers">${(train ? [0] : [1, 2, 0, 3, 4]).map((i) => `<label><strong>${formulas[i][0]} (${units[i]})</strong><input class="field" name="${keys[i]}" autocomplete="off" maxlength="24" value="${esc(drafts[mode][keys[i]] ?? "")}"></label>`).join("")}
+ <p role="alert" id="error"></p><button class="btn primary">${train ? "Check answer" : "Submit calculations"}</button></form><div class="actions">${btn("Skip to new case", "next")}</div>
+ ${
+   train
+     ? `<div class="actions">${btn(["I need a hint", "Show formula", "Show calculation", "Review example"][p.hint], "hint")}</div>
+ ${
+   p.hint
+     ? `<div class="explain" tabindex="-1" id="hint">${hints
+         .slice(0, p.hint)
+         .map((text, i) => `<p><strong>Hint ${i + 1}</strong> · ${text}</p>`)
+         .join("")}</div>`
+     : ""
+ }`
+     : ""
+ }`
+ }
+ ${
+   train
+     ? ""
+     : `<h2>Budget decision</h2><p>Would you double ad spend? Cite two KPIs, explain one limitation and propose a test. Your recommendation is for human review only.</p>
+ <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? state.recommendations[d.id] ?? "")}</textarea></label>
+ ${btn("Save recommendation", "note")}<p role="status" id="saved"></p>
+ <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
+ }`;
+}
+function passport() {
+  return (
+    heading(
+      "COMPETENCY RECORD",
+      "Skill passport",
+      "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
+    ) +
+    `<div class="section panel"><h2>Finance & Analytics</h2><div class="tablewrap"><table class="table"><thead><tr><th>Correct / attempted</th><th>Independent</th><th>Assisted</th></tr></thead><tbody>
+ ${keys
+   .map(
+     (k, i) =>
+       `<tr><th>${formulas[i][0]}</th>${["independent", "assisted"]
+         .map((kind) => {
+           const a = state.attempts.filter(
+             (x) => x.kind === kind && (x.skillIds ?? keys).includes(k),
+           );
+           return `<td>${a.length ? a.filter((x) => x.correctKeys.includes(k)).length + "/" + a.length : "—"}</td>`;
+         })
+         .join("")}</tr>`,
+   )
+   .join("")}</tbody></table></div></div>
+ <div class="section panel"><div class="sectionhead"><h2>Practice history</h2>${btn("Export JSON", "export")}</div>
+ ${
+   state.attempts
+     .slice()
+     .reverse()
+     .map(
+       (a) =>
+         `<p>${esc(a.at.slice(0, 10))} · ${esc(a.mode ?? "Finance v1")} · ${esc(a.caseId)} · ${a.score}/${esc(a.total ?? 5)} · ${a.kind} ${esc(a.help?.join(", ") ?? "")}</p>`,
+     )
+     .join("") || "No completed attempts yet."
+ }
+ ${Object.entries(state.recommendations)
+   .map(
+     ([id, n]) =>
+       `<details><summary>Recommendation · ${esc(id)}</summary><p>${esc(n)}</p></details>`,
+   )
+   .join("")}</div>`
+  );
+}
+function go(target, focus = "h1") {
+  page = target;
+  render();
+  const el = document.querySelector(focus);
+  if (el) {
+    if (!el.matches("button,input")) el.tabIndex = -1;
+    el.focus();
+  }
+  if (focus === "h1") window.scrollTo(0, 0);
+}
+function setMode(m) {
+  mode = m;
+  session = ["learn", "train", "pro"].indexOf(m);
+  returnMode = m;
+  if (m === "learn") assist(state, "worked lesson");
+  else if (!results[m]) begin(state, m);
+  else assist(state, "worked correction", m === "train");
+  store.save();
+  go("workspace");
+}
+function note() {
+  const id = scenario(state, "pro").id;
+  const value = drafts.pro.note ?? state.recommendations[id] ?? "";
+  if (value !== state.recommendations[id]) {
+    state.recommendations[id] = value;
+    state.notes.push({ caseId: id, at: new Date().toISOString(), text: value });
+  }
+  return store.save();
+}
+function download() {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "skilltrail-finance-v2.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
+  if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
+  if (t.id === "decision") drafts.pro.note = t.value;
+});
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const values = Object.fromEntries(new FormData(form));
+  if (form.id === "calc") {
+    form.querySelector("output").textContent =
+      compute(values.left, values.op, values.right) ??
+      "Use valid numbers and a nonzero divisor.";
+    return;
+  }
+  if (form.id !== "answers" || results[mode]) return;
+  const invalid = Object.keys(values).filter(
+    (k) => parseAnswer(values[k]) === null,
+  );
+  for (const k of Object.keys(values))
+    form.elements[k].setAttribute("aria-invalid", invalid.includes(k));
+  if (invalid.length) {
+    $("error").textContent =
+      "Enter a number in every field, with at most two decimal places.";
+    form.elements[invalid[0]].focus();
+    return;
+  }
+  results[mode] = submit(state, mode, values);
+  if (mode === "pro" && drafts.pro.note !== undefined) note();
+  else store.save();
+  go("workspace", "#review");
+});
+document.addEventListener("click", (e) => {
+  const detail = e.target.closest("details[data-index] summary")?.parentElement;
+  if (detail && !detail.open && pending()) {
+    const i = Number(detail.dataset.index);
+    assist(state, formulas[i][0], i !== 0);
+    store.save();
+    $("aid").textContent =
+      Object.entries(state.pending)
+        .filter(([, p]) => p.help.includes(formulas[i][0]))
+        .map(([m]) => (m === "train" ? "Training" : "Deep work"))
+        .join(" and ") || "No relevant case";
+    $("aid").textContent +=
+      " · " +
+      (i !== 0 && !state.pending.pro
+        ? "Training remains unchanged."
+        : "assisted practice recorded.");
+  }
+  const a = e.target.closest("[data-action]")?.dataset.action;
+  if (!a) return;
+  if (nav.some(([k]) => k === a)) return go(a);
+  if (a.startsWith("session-")) {
+    session = Number(a.slice(8));
+    return go("home", ".selected");
+  }
+  if (a.startsWith("mode-")) return setMode(a.slice(5));
+  if (a.startsWith("lab-")) {
+    const i = Number(a.slice(4));
+    if (!i) return setMode("learn");
+    go("lab", "#labNote");
+    $("labNote").textContent = labs[i][1] + " is planned.";
+    return;
+  }
+  switch (a) {
+    case "theme":
+      document.body.classList.toggle("dark");
+      break;
+    case "start":
+      setMode(["learn", "train", "pro"][session]);
+      break;
+    case "professional":
+      setMode("pro");
+      break;
+    case "reveal":
+      step = 1;
+      setMode("learn");
+      break;
+    case "step-next":
+    case "step-back":
+      step += a === "step-next" ? 1 : -1;
+      go("workspace", ".lesson h2");
+      break;
+    case "hint": {
+      const p = state.pending.train;
+      if (p.hint === 3) return setMode("learn");
+      p.hint++;
+      assist(state, "CAC hint " + p.hint);
+      store.save();
+      go("workspace", "#hint");
+      break;
+    }
+    case "retry":
+    case "next": {
+      const k = mode === "train" ? "trainingSeed" : "seed";
+      if (a === "next" && state[k] === 4294967295) {
+        $("warning").textContent = "Case limit reached.";
+        return;
+      }
+      if (mode === "pro" && drafts.pro.note !== undefined) note();
+      if (a === "next") {
+        state[k]++;
+        delete state.pending[mode];
+      }
+      drafts[mode] = {};
+      delete results[mode];
+      setMode(mode);
+      break;
+    }
+    case "note":
+      $("saved").textContent = note()
+        ? "Saved locally."
+        : "In memory only. Export before leaving.";
+      break;
+    case "export":
+      download();
+      break;
+  }
+});
+$("theme").dataset.action = "theme";
+function start(writable) {
+  let storage;
+  try {
+    storage = window.localStorage;
+  } catch {}
+  store = openStore(
+    storage,
+    writable,
+    (message) => ($("warning").textContent = message),
+  );
+  state = store.state;
+  returnMode = Object.keys(state.pending).at(-1);
+  render();
+}
+if (navigator.locks) {
+  navigator.locks
+    .request("skilltrail.finance.v2", { ifAvailable: true }, (lock) => {
+      start(Boolean(lock));
+      if (lock)
+        return new Promise((resolve) =>
+          window.addEventListener("pagehide", resolve, { once: true }),
+        );
+    })
+    .catch(() => start(false));
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) location.reload();
+  });
+} else start(false);
