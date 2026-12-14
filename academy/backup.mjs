@@ -104,15 +104,13 @@ function sessionOf(state) {
   return { seeds: { ...state.seeds }, pending: structuredClone(state.pending) };
 }
 
-// Full restore, on top of the merge: an explicit learner choice. Case
-// numbers come from the backup; an open exercise is restored only where
-// none is open now (the current one is never replaced). Returns what was
+// Full restore, on top of the merge: an explicit learner choice. An open
+// exercise is restored only where none is open now (the current one is
+// never replaced); case numbers move forward only. Returns what was
 // restored and what was kept.
 export function restoreSession(state, session) {
   const report = { seeds: false, restored: [], kept: [] };
   if (!session) return report;
-  state.seeds = { ...session.seeds };
-  report.seeds = true;
   for (const [m, p] of Object.entries(session.pending)) {
     if (state.pending[m]) report.kept.push(m);
     else {
@@ -120,6 +118,13 @@ export function restoreSession(state, session) {
       report.restored.push(m);
     }
   }
+  // Case numbers never go back: take the furthest of here, the backup and
+  // any open exercise, so a case already seen is not served again as new.
+  for (const [m, seed] of Object.entries(session.seeds)) {
+    const open = state.pending[m]?.generator?.seed ?? -1;
+    state.seeds[m] = Math.max(state.seeds[m] ?? 0, seed, open);
+  }
+  report.seeds = true;
   return report;
 }
 

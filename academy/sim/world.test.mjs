@@ -158,3 +158,16 @@ test("first lessons get figures to the cent, advanced missions rounded ones", ()
   assert.equal(report.adSpend % 100, 0);
   assert.throws(() => observe(m, "finance-kpis", { precision: "approx" }));
 });
+
+test("Summit: zero budget gives zero attributed customers and undefined ratios", async () => {
+  const { kpis } = await import("./world.mjs");
+  const o = observe(simulateMonth(createWorld("apparel", 1), 0));
+  assert.equal(o.newCustomers, 0);
+  assert.equal(o.attributedRevenue, 0);
+  const k = kpis(o);
+  assert.equal(k.paidMediaCAC.value, null);
+  assert.match(k.paidMediaCAC.reason, /No advertising/);
+  assert.equal(k.roas.value, null);
+  assert.ok(k.grossMarginRate.value > 0);
+  assert.equal(kpis({ ...o, revenue: 0, cogs: 0 }).grossMarginRate.value, null);
+});

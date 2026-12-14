@@ -189,3 +189,18 @@ test("set aside under storage faults: original or verified copy always survives"
     else assert.ok(verified, "final write failed after a verified copy");
   }
 });
+
+test("Summit: restoring while an exercise stays open never moves case numbers back", () => {
+  const s = load({}).state;
+  s.seeds.train = 100005;
+  const open = begin(s, "train");
+  const r = restoreSession(s, { seeds: { pro: 7, train: 100003 }, pending: { train: { ...open, id: "other" } } });
+  assert.deepEqual(r.kept, ["train"]);
+  assert.equal(s.pending.train.id, open.id);
+  assert.equal(s.seeds.train, 100005, "not back to 100003");
+  assert.equal(s.seeds.pro, 7, "forward is fine");
+  const t = load({}).state;
+  t.seeds.train = 100010;
+  restoreSession(t, { seeds: { pro: 1, train: 100003 }, pending: {} });
+  assert.equal(t.seeds.train, 100010);
+});

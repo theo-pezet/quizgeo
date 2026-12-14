@@ -217,3 +217,12 @@ Evidence policy is now **v2** (labels, exposures, legacy rule). Facts are unchan
 4. *Simulator*: with variable costs, 63–72 % of shops have ads that do not pay back on the first order. Without repeat purchases this overstates reality; to revisit with the LTV chapter.
 
 Tests after the review: unit 64/64, browser 24/24.
+
+# Mission SUMMIT — Finance & Marketing Analytics Lab (Claude, from 14 Dec 2026)
+
+Branch `academy/summit`, created from `e54457e` (Bedrock as validated). PR #40 stays as the Bedrock review reference. No merge into `main`, no deployment, no paid service, no mobile change.
+
+## Lot S1 — Two review observations (both reproduced, fixed)
+
+- `observe()` forced at least one attributed new customer, even with a zero budget (reproduced: 1 customer for €0). Now 0 is possible, and `kpis(observation)` returns ratios with `{ value: null, reason }` when a denominator is 0 (CAC with no ads or no customers, ROAS with no spend, margin with no revenue) — never 0 or Infinity.
+- Restore while an exercise stays open: case numbers could go back (reproduced: open case 100005 kept, counter reset to 100003, so the learner met 100005 again two cases later). Now case numbers only move forward: max of here, the backup and any open exercise.
