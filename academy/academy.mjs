@@ -1,3 +1,4 @@
+import { coach } from "./coaching.mjs";
 import {
   begin,
   help,
@@ -310,7 +311,7 @@ function feedback(result, d) {
  ${result.items
    .map((item) => {
      const i = keys.indexOf(item.key);
-     return `<p><strong>${formulas[i][0]} · ${item.status}</strong><br>Your answer: ${item.answer}. ${expressions[i]} = ${item.expected.toFixed(2)} ${units[i]}<br>${definitions[i]}</p>`;
+     return `<p><strong>${formulas[i][0]} · ${item.status}</strong><br>Your answer: ${item.answer} ${units[i]}. ${coach(item, d)}<br>${expressions[i]} ≈ ${item.expected.toFixed(2)} ${units[i]}<br>${definitions[i]}</p>`;
    })
    .join("")}
  <p>${mode === "train" ? "Compare this cost per buyer with contribution per buyer before ads. Revenue alone cannot tell you whether acquisition pays back." : v.grossProfitLessAds < 0 ? "Store gross profit cannot cover ads this month. Check product costs and attribution before increasing spend." : "Covering ads at store level does not prove that the next euro of ad spend will pay back."}</p></div>
@@ -355,7 +356,7 @@ function practice(train) {
      ? `<div class="explain" tabindex="-1" id="hint">${hints
          .slice(0, p.hint)
          .map((text, i) => `<p><strong>Hint ${i + 1}</strong> · ${text}</p>`)
-         .join("")}</div>`
+         .join("")}${btn("Back to answer","answer-focus")}</div>`
      : ""
  }`
      : ""
@@ -554,6 +555,9 @@ document.addEventListener("click", (e) => {
     case "step-back":
       step += a === "step-next" ? 1 : -1;
       go("workspace", ".lesson h2");
+      break;
+    case "answer-focus":
+      $("answers").elements.paidMediaCAC.focus();
       break;
     case "hint": {
       const p = state.pending.train;
