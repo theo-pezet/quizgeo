@@ -274,7 +274,7 @@ Order chosen: **A → C → B → D** rather than A → B → C → D. Reason: t
 ## Lot A — Consolidation
 
 Confirmed observations (reproduced first):
-- **All 13 quick checks had `answer: 0` and options were never shuffled** (reproduced: "0000000000000"). New generator `bank.<lesson>@1`: each lesson has a bank of 3 or more concept questions (`content/banks.mjs`, 31 new questions); the seed rotates through the bank and shuffles the options; the case id is the question, so the same question again is a retry and another question is another case. The skill comes from the question (recall or interpret). `check.<lesson>.<id>@1` (phase 1) is **kept unchanged** for attempts and open items that use it, but no longer offered.
+- **All 13 quick checks had `answer: 0` and options were never shuffled** (reproduced: "0000000000000"). New generator `bank.<lesson>@1`: each lesson has a bank of 3 or more concept questions (`content/banks.mjs`, 32 new questions); the seed rotates through the bank and shuffles the options; the case id is the question, so the same question again is a retry and another question is another case. The skill comes from the question (recall or interpret). `check.<lesson>.<id>@1` (phase 1) is **kept unchanged** for attempts and open items that use it, but no longer offered.
 - **Restore ignored `exerciseSeeds`** (reproduced: lost after restore). Now exported in the session and restored forward-only per item, like case numbers; open items here are never replaced; a restored open item is graded on its frozen figures (tested).
 
 Wording and hypotheses:
@@ -306,7 +306,7 @@ Tests: unit 90/90 (`review.test.mjs`: intervals, wrong answer, no penalty, reten
 
 Chapter 3 now has 7 lessons, in this order: **Impressions, clicks and conversions** (CTR, conversion rate, funnel) · **CPM, CPC and CPA** (and how they chain; a campaign with no conversion has no CPA) · **Customer acquisition cost** (existing workspace) · **Paid-media and blended CAC** (and CPA ≠ CAC) · **ROAS and MER** (double counting across platforms) · **First-order profitability** (first-order profit, break-even ROAS = 1 ÷ contribution rate, maximum CAC) · **Attributed vs incremental performance** (reading a holdout test; attributed vs incremental CPA).
 
-- 17 new generators (`exercises/acquisition.mjs`), each with independent-formula tests, typical-mistake diagnoses (11 tested) and corrections with the real figures; 21 concept questions (3 per lesson); 21 new skills (`acquisition.*`, registry v4). Existing ids kept: the ROAS exercise and the CAC questions credit `finance.roas.apply` and `finance.paid-media-cac.apply`, the same skills as the CAC workspace, so the passport and reviews see one competence.
+- 17 new generators (`exercises/acquisition.mjs`), each with independent-formula tests, typical-mistake diagnoses (11 tested) and corrections with the real figures; 18 concept questions (3 per lesson); 21 new skills (`acquisition.*`, registry v4). Existing ids kept: the ROAS exercise and the CAC questions credit `finance.roas.apply` and `finance.paid-media-cac.apply`, the same skills as the CAC workspace, so the passport and reviews see one competence.
 - Scopes and units made explicit in the lessons: CPA counts all conversions, CAC first-time customers only; blended CAC = advertising + other marketing costs ÷ all new customers (definitions vary, ours is stated); MER = total revenue ÷ total marketing spend (some tools publish the inverse — stated); zero denominators shown as "not defined".
 - The simulator is used where it helps (level 2 of the incrementality lesson): the case and the lesson say the gap comes from teaching assumptions and must be measured in a real business.
 - First-order profitability ends on the LTV question, which is left to Customer Economics as decided.
@@ -329,7 +329,7 @@ Tests: unit 98/98 (`sheet/formula.test.mjs`: precedence, functions, every error,
 ## End of Summit phase 2 — state for the next session
 
 - Branch `academy/summit`, PR #41 (base `academy/bedrock`, draft). No merge into `main`, no deployment.
-- Content: 3 chapters available or partly available, **24 lessons** (6 + 10 + 7, plus the CAC workspace counted in the 7), 63 exercise generators, 70 concept questions, reviews, a teaching spreadsheet. Chapters 4–9 planned.
+- Content: 3 chapters, **23 lessons** (6 + 10 + 7, the CAC workspace included), 60 exercise generators, 66 concept questions, reviews, a teaching spreadsheet. Chapters 4–9 planned.
 - Tests: unit 98/98, browser 35/35; CI green; single-file preview built by CI (artifact `skilltrail-academy-preview`).
 - Saves: still format v3; new optional data only (attempts on new items, `exerciseSeeds`). Bedrock and Summit phase 1 saves load unchanged; phase-1 quick-check attempts keep their generator `check.*@1`.
 - Opinions and next steps: `content/PROGRAM.md` §3 and §5.
