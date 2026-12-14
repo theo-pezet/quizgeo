@@ -1,6 +1,6 @@
 // Chapter 2 — Business Finance. Amounts exclude VAT unless stated.
 // Definitions follow standard management-accounting usage; the VAT rate
-// used (20%) is the standard rate in France.
+// used (20%) is the standard rate in mainland France (CGI art. 278; see PROGRAM.md).
 
 const ex = (id, level, title, generator, skillOf) => ({ id, level, title, generator: { id: generator, version: 1 }, skillOf });
 

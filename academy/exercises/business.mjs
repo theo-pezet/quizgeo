@@ -71,7 +71,7 @@ export function excludingVat(seed) {
   return {
     id: `fin.vat@1-${seed}`,
     raw: { incl },
-    context: `Customers paid ${eur(incl)} including VAT. Use a VAT rate of 20% (the standard rate in France).`,
+    context: `Customers paid ${eur(incl)} including VAT. Use a VAT rate of 20% (the standard rate in mainland France).`,
     data: [
       { label: "Paid by customers (incl. VAT)", value: eur(incl) },
       { label: "VAT rate", value: pct(20) },

@@ -39,3 +39,11 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Browser tests
         run: python -m pytest academy/tests/browser -v -p no:cacheprovider
+      - name: Build the single-file preview
+        run: node academy/tools/build-standalone.mjs academy/dist/skilltrail-academy.html
+      # Downloadable from the run page for 30 days. Not a deployment.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skilltrail-academy-preview
+          path: academy/dist/skilltrail-academy.html
+          retention-days: 30

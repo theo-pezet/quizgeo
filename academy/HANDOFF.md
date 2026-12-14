@@ -255,3 +255,14 @@ Verification (`content.test.mjs`): every generator recomputed by an **independen
 - Help recorded by lessons (same policy v2): opening a lesson = reference (definition) for its skills; showing the worked example = guidance; hints 1/2/3 = hint / definition / solution. The practice tag shows how the attempt will count.
 
 Browser tests (`tests/browser/test_lessons.py`): programme and statuses; learning without calculation then quick check; hints, diagnosis of a typical mistake, new case; unit mismatch on the field; **every level of every lesson solved in the browser**; chart from zero with a text description; resume and passport; contrast (light and dark), accessible names, 320 px. Browser total 32/32, unit 80/80.
+
+## Lot S7 — Preview file, programme notes, end of the first Summit slice
+
+- `tools/build-standalone.mjs` builds **one HTML file** (`dist/skilltrail-academy.html`, about 230 KB, not committed) that opens by double click: every module is embedded and loaded through Blob URLs, so modules keep their exact code (no concatenation). Tested from `file://` in Chromium: Web Locks and localStorage work, progress survives a reload, no network request. CI builds it after the tests and attaches it to the run as the artifact `skilltrail-academy-preview` (30 days; an artifact, not a deployment).
+- `content/PROGRAM.md`: what is available, review status of the content, sources, and Claude's opinions on chapter split, prerequisites, lesson data structure, exercise generation and a future teaching spreadsheet.
+
+### State at the end of this slice
+- Available: Mathematical Foundations (6 lessons), Business Finance (7 lessons), Acquisition Economics → CAC (existing workspace, new cases from the simulator). Chapters 4–9 shown as planned.
+- Tests: unit 80/80 (`node --test "academy/**/*.test.mjs"`), browser 33/33 (`python -m pytest academy/tests/browser`).
+- Saves: v3 unchanged in shape (new optional fields: `exerciseSeeds`, `prefs.last`, attempts with `mode: "exercise"`); Bedrock saves load as before; a CAC case opened before Summit keeps finance@1.
+- Not done in this slice (next): CPM / CTR / CPC / CPA / ROAS lessons; question banks for quick checks; review queue; teaching spreadsheet; human review of the content wording.
