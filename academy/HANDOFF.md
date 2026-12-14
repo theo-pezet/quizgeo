@@ -301,3 +301,15 @@ Tests: unit 84/84, browser 33/33.
 - Interface: "Reviews" in the navigation; a banner on Home and on the programme when reviews are ready; "Ready now" and "Coming up" lists; after an answer, "Next review →".
 
 Tests: unit 90/90 (`review.test.mjs`: intervals, wrong answer, no penalty, retention via reviews, bank question on the right skill, CAC excluded), browser 34/34 (review three days later: new case, no formula, counts as on your own).
+
+## Lot B — Acquisition Economics
+
+Chapter 3 now has 7 lessons, in this order: **Impressions, clicks and conversions** (CTR, conversion rate, funnel) · **CPM, CPC and CPA** (and how they chain; a campaign with no conversion has no CPA) · **Customer acquisition cost** (existing workspace) · **Paid-media and blended CAC** (and CPA ≠ CAC) · **ROAS and MER** (double counting across platforms) · **First-order profitability** (first-order profit, break-even ROAS = 1 ÷ contribution rate, maximum CAC) · **Attributed vs incremental performance** (reading a holdout test; attributed vs incremental CPA).
+
+- 17 new generators (`exercises/acquisition.mjs`), each with independent-formula tests, typical-mistake diagnoses (11 tested) and corrections with the real figures; 21 concept questions (3 per lesson); 21 new skills (`acquisition.*`, registry v4). Existing ids kept: the ROAS exercise and the CAC questions credit `finance.roas.apply` and `finance.paid-media-cac.apply`, the same skills as the CAC workspace, so the passport and reviews see one competence.
+- Scopes and units made explicit in the lessons: CPA counts all conversions, CAC first-time customers only; blended CAC = advertising + other marketing costs ÷ all new customers (definitions vary, ours is stated); MER = total revenue ÷ total marketing spend (some tools publish the inverse — stated); zero denominators shown as "not defined".
+- The simulator is used where it helps (level 2 of the incrementality lesson): the case and the lesson say the gap comes from teaching assumptions and must be measured in a real business.
+- First-order profitability ends on the LTV question, which is left to Customer Economics as decided.
+- Reviews now cover CAC through these lessons (a CAC skill practised in the workspace is reviewed with a "Paid-media vs blended CAC" case). Skills only practised in the workspace (e.g. gross profit less ads) stay with the workspace.
+
+Tests: unit 90/90; browser 34/34, including every level of every acquisition lesson solved in the browser.

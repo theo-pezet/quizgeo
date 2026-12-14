@@ -3,6 +3,7 @@
 // snapshot either way, but open exercises are regenerated from it).
 import * as math from "./math.mjs";
 import * as business from "./business.mjs";
+import * as acq from "./acquisition.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -45,6 +46,23 @@ export const EXERCISES = {
   "fin.average-cost@1": business.averageCost,
   "fin.month@1": business.monthCase,
   "fin.price-cut@1": business.priceCut,
+  "acq.ctr@1": acq.ctr,
+  "acq.cvr@1": acq.conversionRate,
+  "acq.funnel@1": acq.funnel,
+  "acq.cpm@1": acq.cpm,
+  "acq.cpc-cpa@1": acq.cpcCpa,
+  "acq.chain@1": acq.costChain,
+  "acq.blended@1": acq.blendedCac,
+  "acq.paid-blended@1": acq.paidVsBlended,
+  "acq.cpa-cac@1": acq.cpaVsCac,
+  "acq.roas@1": acq.roas,
+  "acq.mer@1": acq.mer,
+  "acq.double@1": acq.doubleCounting,
+  "acq.first-order@1": acq.firstOrderProfit,
+  "acq.be-roas@1": acq.breakEvenRoas,
+  "acq.max-cac@1": acq.maxCac,
+  "acq.holdout@1": acq.holdout,
+  "acq.incremental@1": acq.incrementalCpa,
 };
 
 export function exerciseFor(ref) {

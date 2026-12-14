@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 3;
+export const registryVersion = 4;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -51,6 +51,28 @@ export const skills = {
   "finance.cost-behaviour.interpret": { label: "Explain how volume changes the average cost", facet: "interpret" },
   "finance.unit-economics.apply": { label: "Build a month from orders to result", facet: "apply" },
   "finance.unit-economics.interpret": { label: "Judge a pricing decision on contribution", facet: "interpret" },
+  // Summit phase 2 — Acquisition Economics
+  "acquisition.funnel.recall": { label: "Know the ad funnel ratios", facet: "recall" },
+  "acquisition.funnel.interpret": { label: "Locate a funnel problem", facet: "interpret" },
+  "acquisition.ctr.apply": { label: "Compute CTR and clicks", facet: "apply" },
+  "acquisition.conversion-rate.apply": { label: "Compute conversion rate and orders", facet: "apply" },
+  "acquisition.cost-metrics.recall": { label: "Know what CPM, CPC and CPA measure", facet: "recall" },
+  "acquisition.cost-metrics.interpret": { label: "Explain what moves acquisition costs", facet: "interpret" },
+  "acquisition.cpm.apply": { label: "Compute CPM", facet: "apply" },
+  "acquisition.cpc.apply": { label: "Compute CPC", facet: "apply" },
+  "acquisition.cpa.apply": { label: "Compute CPA", facet: "apply" },
+  "acquisition.cac.recall": { label: "Tell CPA from CAC", facet: "recall" },
+  "acquisition.cac.interpret": { label: "Compare paid-media and blended CAC", facet: "interpret" },
+  "acquisition.blended-cac.apply": { label: "Compute blended CAC", facet: "apply" },
+  "acquisition.mer.apply": { label: "Compute MER", facet: "apply" },
+  "acquisition.roas-mer.recall": { label: "Know what ROAS and MER compare", facet: "recall" },
+  "acquisition.roas-mer.interpret": { label: "Read ROAS against MER", facet: "interpret" },
+  "acquisition.first-order.apply": { label: "Compute first-order profit and break-even ROAS", facet: "apply" },
+  "acquisition.first-order.recall": { label: "Know the break-even ROAS rule", facet: "recall" },
+  "acquisition.first-order.interpret": { label: "Judge a campaign on first-order payback", facet: "interpret" },
+  "acquisition.incrementality.apply": { label: "Compute incremental results", facet: "apply" },
+  "acquisition.incrementality.recall": { label: "Know what a holdout measures", facet: "recall" },
+  "acquisition.incrementality.interpret": { label: "Tell attributed from incremental", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

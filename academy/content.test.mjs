@@ -70,6 +70,36 @@ const FORMULAS = {
     assert.ok(after > 0, "contribution stays positive after the cut");
     return { before: Math.ceil(fixed / unit(price)), after: Math.ceil(fixed / after) };
   },
+  "acq.ctr": ({ impressions, clicks }) => ({ ctr: (100 * clicks) / impressions }),
+  "acq.cvr": ({ clicks, orders }) => ({ cvr: (100 * orders) / clicks }),
+  "acq.funnel": ({ impressions, ctrRate, cvr }) => ({ clicks: (impressions * ctrRate) / 100, orders: (impressions * ctrRate * cvr) / 10000 }),
+  "acq.cpm": ({ spend, impressions }) => ({ cpm: (1000 * spend) / impressions }),
+  "acq.cpc-cpa": ({ spend, clicks, conversions }) => ({ cpc: spend / clicks, cpa: spend / conversions }),
+  "acq.chain": ({ cpmValue, ctrRate, cvr }) => ({ cpc: cpmValue / (10 * ctrRate), cpa: cpmValue / (10 * ctrRate) / (cvr / 100) }),
+  "acq.blended": ({ ads, other, customers }) => ({ cac: (ads + other) / customers }),
+  "acq.paid-blended": ({ ads, other, paidCustomers, organic }) => ({ paid: ads / paidCustomers, blended: (ads + other) / (paidCustomers + organic), choice: ads / paidCustomers < (ads + other) / (paidCustomers + organic) ? 0 : 1 }),
+  "acq.cpa-cac": ({ spend, conversions, newCustomers }) => ({ cpa: spend / conversions, cac: spend / newCustomers }),
+  "acq.roas": ({ spend, attributed }) => ({ roas: attributed / spend }),
+  "acq.mer": ({ revenue, marketing }) => ({ mer: revenue / marketing }),
+  "acq.double": ({ revenue, a, b, spend }) => {
+    assert.ok(a + b > revenue, "the case must show overlapping attribution");
+    return { sum: a + b, mer: revenue / spend };
+  },
+  "acq.first-order": ({ aov, rate, cac }) => ({ contribution: (aov * rate) / 100, profit: (aov * rate) / 100 - cac }),
+  "acq.be-roas": ({ rate, actual }) => ({ be: 100 / rate, choice: actual >= 100 / rate ? 0 : 1 }),
+  "acq.max-cac": ({ aov, cost, shipping, feeRate, current }) => {
+    const max = r2(aov - cost - shipping - r2((aov * feeRate) / 100));
+    return { max, choice: current <= max ? 0 : 1 };
+  },
+  "acq.holdout": ({ exposed, held, exposedConv, heldConv, attributed }) => {
+    const incremental = Math.round((exposedConv / exposed - heldConv / held) * exposed);
+    assert.ok(incremental > 0 && incremental <= attributed * 2);
+    return { incremental, share: (100 * incremental) / attributed };
+  },
+  "acq.incremental": ({ spend, attributed, incremental }) => {
+    assert.ok(incremental >= 1 && incremental <= attributed, "incremental never exceeds attributed");
+    return { attributedCpa: spend / attributed, incrementalCpa: spend / incremental };
+  },
   "fin.break-even-ads": ({ fixed, ads, unit, current }) => {
     const needed = Math.ceil((fixed + ads) / unit);
     return { units: needed, choice: current >= needed ? 0 : 1 };
@@ -96,6 +126,20 @@ const MISTAKES = {
   "fin.margin-markup": ({ margin }) => ["markup", margin],
   "fin.break-even": ({ fixed, unit }) => ["units", Math.floor(fixed / unit)],
   "fin.break-even-revenue": ({ fixed, rate }) => ["revenue", fixed * (1 + rate / 100)],
+  "acq.ctr": ({ impressions, clicks }) => ["ctr", (100 * impressions) / clicks],
+  "acq.cpm": ({ spend, impressions }) => ["cpm", spend / impressions],
+  "acq.chain": ({ cpmValue, ctrRate, cvr }) => ["cpa", (cpmValue / (10 * ctrRate)) * (cvr / 100)],
+  "acq.blended": ({ ads, customers }) => ["cac", ads / customers],
+  "acq.cpa-cac": ({ spend, conversions }) => ["cac", spend / conversions],
+  "acq.roas": ({ spend, attributed }) => ["roas", spend / attributed],
+  "acq.mer": ({ revenue, marketing }) => ["mer", marketing / revenue],
+  "acq.first-order": ({ aov, cac }) => ["profit", aov - cac],
+  "acq.be-roas": ({ rate }) => ["be", rate / 100],
+  "acq.max-cac": ({ aov, cost }) => ["max", aov - cost],
+  "acq.holdout": ({ exposedConv, heldConv }) => ["incremental", exposedConv - heldConv],
+  "fin.cost-classify": ({ product }) => ["variable", product],
+  "fin.total-cost": ({ variable }) => ["average", variable],
+  "fin.month": ({ orders, price, cost }) => ["contribution", orders * (price - cost)],
 };
 
 const numbersIn = (text) =>
@@ -195,6 +239,12 @@ test("worked examples are arithmetically right", () => {
     "fin.contribution": [[60 * 0.02, 1.2], [60 - 24 - 6 - 1.2, 28.8], [(28.8 / 60) * 100, 48], [((60 - 24) / 60) * 100, 60]],
     "fin.break-even": [[9000 / 24, 375], [12000 / 24, 500], [500 - 375, 125]],
     "fin.cost-behaviour": [[6000 + 300 * 20, 12000], [12000 / 300, 40], [6000 + 600 * 20, 18000], [18000 / 600, 30]],
+    "acq.funnel": [[400000 * 0.015, 6000], [6000 * 0.02, 120]],
+    "acq.costs": [[(3000 / 500000) * 1000, 6], [3000 / 5000, 0.6], [3000 / 100, 30], [6 / (1000 * 0.01), 0.6], [0.6 / 0.02, 30]],
+    "acq.blended": [[12000 / 300, 40], [15000 / 500, 30]],
+    "acq.roas-mer": [[60000 / 10000, 6], [50000 / 10000, 5], [60000 + 50000, 110000], [80000 / 20000, 4], [1 / 0.25, 4]],
+    "acq.first-order": [[80 * 0.3, 24], [24 - 30, -6], [1 / 0.3, 3.33], [1 / 0.4, 2.5], [1 / 0.5, 2]],
+    "acq.incrementality": [[(1250 / 50000) * 100, 2.5], [(200 / 10000) * 100, 2], [0.005 * 50000, 250], [9000 / 900, 10], [9000 / 250, 36]],
     "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {

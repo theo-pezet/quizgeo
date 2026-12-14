@@ -574,8 +574,12 @@ document.addEventListener("click", (e) => {
   const detail = e.target.closest("summary")?.parentElement;
   if (detail && !detail.open && detail.dataset.lesson) {
     const l = lessonById[detail.dataset.lesson];
-    help(state, "definition", lessonSkills(l), l.title + " formula");
+    const modes = help(state, "definition", lessonSkills(l), l.title + " formula");
     store.save();
+    if ($("aid"))
+      $("aid").textContent = modes.length
+        ? modes.map((m) => (m === "train" ? "Training" : m === "pro" ? "Deep work" : "Open exercise")).join(" and ") + " · reference recorded for " + l.title + "."
+        : "No open case uses this formula. Noted as recent study.";
   }
   const entry = detail?.dataset.index ?? detail?.dataset.example;
   if (detail && !detail.open && entry !== undefined) {

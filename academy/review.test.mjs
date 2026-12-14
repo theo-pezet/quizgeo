@@ -80,8 +80,12 @@ test("a review of a recall skill draws a question on that skill", () => {
   assert.equal(p.generator.seed, seed);
 });
 
-test("CAC workspace skills are not scheduled here (they have their own Training)", () => {
+test("skills only practised in the CAC workspace are not scheduled; shared ones are, through lessons", () => {
   const s = load({}).state;
-  s.attempts.push({ id: "x", caseId: "c", mode: "train", at: at(0), skills: ["finance.paid-media-cac.apply"], results: { "finance.paid-media-cac.apply": "correct" }, answers: {}, generator: null, snapshot: null });
-  assert.deepEqual(schedule(s, T0 + 100 * DAY).filter((r) => r.skill === "finance.paid-media-cac.apply"), []);
+  const only = "finance.gross-profit-less-ads.apply";
+  const shared = "finance.paid-media-cac.apply";
+  s.attempts.push({ id: "x", caseId: "c", mode: "pro", at: at(0), skills: [only, shared], results: { [only]: "correct", [shared]: "correct" }, answers: {}, generator: null, snapshot: null });
+  const due = schedule(s, T0 + 100 * DAY);
+  assert.deepEqual(due.filter((r) => r.skill === only), []);
+  assert.equal(due.find((r) => r.skill === shared).lessonId, "acq.blended");
 });

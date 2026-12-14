@@ -45,9 +45,15 @@ def test_programme_lists_nine_chapters_with_status(page):
     for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
         assert title in text
     assert text.count("Planned") == 6
+    assert text.count("Partly available") == 1, "Business Finance still has planned lessons"
     act(page, "l-chapter-acquisition")
+    text = page.locator("main").inner_text()
+    for title in ["CPM, CPC and CPA", "ROAS and MER", "First-order profitability", "Attributed vs incremental performance"]:
+        assert title in text
+    act(page, "l-overview")
+    act(page, "l-chapter-business")
     assert "Planned in this chapter" in page.locator("main").inner_text()
-    assert "ROAS" in page.locator("main").inner_text()
+    assert "Income statement" in page.locator("main").inner_text()
 
 
 def test_learn_without_calculation_then_quick_check(page):
