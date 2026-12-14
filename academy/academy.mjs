@@ -1,11 +1,22 @@
+import { coach } from "./coaching.mjs";
 import {
   begin,
-  assist,
+  help,
+  helpOf,
+  score,
   openStore,
   scenario,
   submit,
+  nextCase,
+  note as saveNote,
+  recommendation,
+  recommendations,
   compute,
+  readAnswer,
 } from "./progress.mjs";
+import { metricSkill } from "./skills.mjs";
+import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
+import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
 const icons = {
@@ -126,7 +137,7 @@ function home() {
       "Build skills that transfer.",
       "Your path toward becoming a marketing director with expertise in web development and AI.",
     ) +
-    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${pending() ? btn("Reveal CAC formula · assisted", "reveal") : `<div class="formula">Paid-media CAC = <span class="fraction"><span>Advertising spend</span><span>New attributed customers</span></span></div>`}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
+    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
   );
 }
 function workspace() {
@@ -155,7 +166,7 @@ function workspace() {
       )
       .join(
         "",
-      )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Assisted practice is separate from independent evidence." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
+      )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Your passport shows what you solved with support and what you solved on your own." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
   );
 }
 function library() {
@@ -176,7 +187,7 @@ function formulaItems(q) {
     ? a
         .map(
           (f) =>
-            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p><strong>Example:</strong> ${f[2]}</p><p class="muted">${f[3]}</p></details>`,
+            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p class="muted">${f[3]}</p><details data-example="${formulas.indexOf(f)}"><summary>Worked example</summary><p>${f[2]}</p></details></details>`,
         )
         .join("")
     : "<p>No matching formula.</p>";
@@ -276,17 +287,33 @@ const drafts = { train: {}, pro: {} },
   results = {};
 let store, state, returnMode;
 const pending = () => Object.keys(state.pending).length > 0;
+const fmtPlain = (n) => String(n);
 const fmt = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+// Help recorded for an open attempt, plus help seen just before it started.
+function supportOf(p) {
+  const skills = (p.mode === "train" ? ["paidMediaCAC"] : keys).map((k) => metricSkill[k]);
+  const start = Date.parse(p.startedAt);
+  const before = state.helpEvents
+    .filter(
+      (e) =>
+        e.attemptId === null &&
+        e.skills.some((k) => skills.includes(k)) &&
+        start - Date.parse(e.at) >= 0 &&
+        start - Date.parse(e.at) <= POLICY.exposureWindowMinutes * 60000,
+    )
+    .map((e) => e.label + " (just before)");
+  return [...before, ...helpOf(state, p.id).map((e) => e.label)];
+}
 function calculator() {
   return `<details><summary>Calculator</summary><form id="calc">
  <label>First number<input class="field" name="left"></label>
  <label>Operation<select class="field" name="op">${["÷", "×", "+", "−"].map((op) => `<option>${op}</option>`).join("")}</select></label>
  <label>Second number<input class="field" name="right"></label>
- <button class="btn">Calculate</button> <output></output></form></details>`;
+ <button class="btn">Calculate</button> <output aria-live="polite"></output><p class="tiny muted" id="calcExact"></p><button type="button" class="btn" data-action="calc-reuse" hidden>Use as first number</button></form></details>`;
 }
 function resume() {
   return `<div class="actions">${returnMode ? btn("← Return to session", "mode-" + returnMode) : ""}</div>
- ${pending() ? '<p class="notice" id="aid" role="status">Opening a relevant formula counts as assisted practice for each open case.</p>' : ""}`;
+ ${pending() ? '<p class="notice" id="aid" role="status">Opening a formula is recorded as using a reference, and its worked example as guidance, for that metric only. The calculator is never counted.</p>' : ""}`;
 }
 function feedback(result, d) {
   const v = calculate(d);
@@ -297,15 +324,15 @@ function feedback(result, d) {
     d.attributedRevenue + " ÷ " + d.adSpend,
     v.grossProfit + " − " + d.adSpend,
   ];
-  return `<div class="explain" id="review" tabindex="-1"><h3>${result.attempt.score}/${result.items.length} correct · ${result.attempt.kind}</h3>
+  return `<div class="explain" id="review" tabindex="-1"><h3>${score(result.attempt)}/${result.items.length} correct · ${attemptLabel(state, result.attempt)}</h3>
  ${result.items
    .map((item) => {
      const i = keys.indexOf(item.key);
-     return `<p><strong>${formulas[i][0]} · ${item.status}</strong><br>Your answer: ${item.answer}. ${expressions[i]} = ${item.expected.toFixed(2)} ${units[i]}<br>${definitions[i]}</p>`;
+     return `<p><strong>${formulas[i][0]} · ${item.status}</strong><br>Your answer: ${item.answer} ${units[i]}. ${coach(item, d)}<br>${expressions[i]} ≈ ${item.expected.toFixed(2)} ${units[i]}<br>${definitions[i]}</p>`;
    })
    .join("")}
  <p>${mode === "train" ? "Compare this cost per buyer with contribution per buyer before ads. Revenue alone cannot tell you whether acquisition pays back." : v.grossProfitLessAds < 0 ? "Store gross profit cannot cover ads this month. Check product costs and attribution before increasing spend." : "Covering ads at store level does not prove that the next euro of ad spend will pay back."}</p></div>
- <div class="actions">${btn("Retry · assisted", "retry")}${btn("New case →", "next", true)}</div>`;
+ <div class="actions">${btn("Retry this case", "retry")}${btn("New case →", "next", true)}</div>`;
 }
 function practice(train) {
   const d = scenario(state, mode),
@@ -334,8 +361,8 @@ function practice(train) {
  ${
    r
      ? feedback(r, d)
-     : `<p class="tag">${p.help.length ? "Assisted · " + esc(p.help.join(", ")) : "Independent first attempt"}</p>
- <p class="muted tiny">Round to two decimal places. Use a dot or comma without units or thousands separators. Relevant hints, lessons and formulas mark this attempt as assisted.</p>
+     : `<p class="tag">Counts as: ${pendingLabel(state, p, (train ? ["paidMediaCAC"] : keys).map((k) => metricSkill[k]))}${supportOf(p).length ? " · " + esc(supportOf(p).join(", ")) : ""}</p>
+ <p class="muted tiny">Round to two decimal places. Use a dot or comma, no thousands separators. A unit is optional (€, %, ×) but must match the metric. Hints, lessons and formulas are recorded for the metric they cover. The calculator is never counted.</p>
  <form id="answers">${(train ? [0] : [1, 2, 0, 3, 4]).map((i) => `<label><strong>${formulas[i][0]} (${units[i]})</strong><input class="field" name="${keys[i]}" autocomplete="off" maxlength="24" value="${esc(drafts[mode][keys[i]] ?? "")}"></label>`).join("")}
  <p role="alert" id="error"></p><button class="btn primary">${train ? "Check answer" : "Submit calculations"}</button></form><div class="actions">${btn("Skip to new case", "next")}</div>
  ${
@@ -346,7 +373,7 @@ function practice(train) {
      ? `<div class="explain" tabindex="-1" id="hint">${hints
          .slice(0, p.hint)
          .map((text, i) => `<p><strong>Hint ${i + 1}</strong> · ${text}</p>`)
-         .join("")}</div>`
+         .join("")}${btn("Back to answer","answer-focus")}</div>`
      : ""
  }`
      : ""
@@ -356,7 +383,7 @@ function practice(train) {
    train
      ? ""
      : `<h2>Budget decision</h2><p>Would you double ad spend? Cite two KPIs, explain one limitation and propose a test. Your recommendation is for human review only.</p>
- <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? state.recommendations[d.id] ?? "")}</textarea></label>
+ <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? recommendation(state, d.id) ?? "")}</textarea></label>
  ${btn("Save recommendation", "note")}<p role="status" id="saved"></p>
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
@@ -368,32 +395,29 @@ function passport() {
       "Skill passport",
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
-    `<div class="section panel"><h2>Finance & Analytics</h2><div class="tablewrap"><table class="table"><thead><tr><th>Correct / attempted</th><th>Independent</th><th>Assisted</th></tr></thead><tbody>
+    `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row shows the best evidence so far for one calculation. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Calculation</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
  ${keys
-   .map(
-     (k, i) =>
-       `<tr><th>${formulas[i][0]}</th>${["independent", "assisted"]
-         .map((kind) => {
-           const a = state.attempts.filter(
-             (x) => x.kind === kind && (x.skillIds ?? keys).includes(k),
-           );
-           return `<td>${a.length ? a.filter((x) => x.correctKeys.includes(k)).length + "/" + a.length : "—"}</td>`;
-         })
-         .join("")}</tr>`,
-   )
-   .join("")}</tbody></table></div></div>
- <div class="section panel"><div class="sectionhead"><h2>Practice history</h2>${btn("Export JSON", "export")}</div>
+   .map((k, i) => {
+     const e = skillEvidence(state, metricSkill[k]);
+     return `<tr><th>${formulas[i][0]}</th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
+   })
+   .join("")}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
+ <div class="section panel"><div class="sectionhead"><h2>Backup</h2>${btn("Export backup", "export")}</div>
+ <p class="muted tiny">Your progress lives only in this browser. A backup file keeps everything, including saves that could not be read. Importing adds what is missing and never replaces what you already have.</p>
+ <label class="tiny">Import a backup file <input type="file" id="importFile" accept=".json,application/json"></label>
+ <div id="importPreview" role="status">${importView()}</div></div>
+ <div class="section panel"><div class="sectionhead"><h2>Practice history</h2></div>
  ${
    state.attempts
      .slice()
      .reverse()
      .map(
        (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${esc(a.mode ?? "Finance v1")} · ${esc(a.caseId)} · ${a.score}/${esc(a.total ?? 5)} · ${a.kind} ${esc(a.help?.join(", ") ?? "")}</p>`,
+         `<p>${esc(a.at.slice(0, 10))} · ${a.legacy?.sourceVersion === 1 ? "Finance v1" : a.mode === "train" ? "Training" : "Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
      )
      .join("") || "No completed attempts yet."
  }
- ${Object.entries(state.recommendations)
+ ${Object.entries(recommendations(state))
    .map(
      ([id, n]) =>
        `<details><summary>Recommendation · ${esc(id)}</summary><p>${esc(n)}</p></details>`,
@@ -411,35 +435,68 @@ function go(target, focus = "h1") {
   }
   if (focus === "h1") window.scrollTo(0, 0);
 }
+// The Light lesson reveals the method step by step: step 0 is context only,
+// step 1 shows the formula (a reference), steps 2–3 solve an example
+// (guidance). Help is recorded only once it is actually on screen.
+function lessonSeen() {
+  if (step >= 1) help(state, "definition", [metricSkill.paidMediaCAC], "lesson formula");
+  if (step >= 2) help(state, "worked-example", [metricSkill.paidMediaCAC], "worked lesson");
+}
 function setMode(m) {
   mode = m;
   session = ["learn", "train", "pro"].indexOf(m);
   returnMode = m;
-  if (m === "learn") assist(state, "worked lesson");
+  if (m === "learn") lessonSeen();
   else if (!results[m]) begin(state, m);
-  else assist(state, "worked correction", m === "train");
   store.save();
   go("workspace");
 }
 function note() {
   const id = scenario(state, "pro").id;
-  const value = drafts.pro.note ?? state.recommendations[id] ?? "";
-  if (value !== state.recommendations[id]) {
-    state.recommendations[id] = value;
-    state.notes.push({ caseId: id, at: new Date().toISOString(), text: value });
-  }
+  if (drafts.pro.note !== undefined) saveNote(state, id, drafts.pro.note);
   return store.save();
 }
+let importing = null,
+  importResult = "";
+function importView() {
+  if (!importing) return importResult;
+  if (importing.error) return `<p class="notice">${esc(importing.error)}</p>`;
+  const { preview, parsed } = importing;
+  const conflicts = preview.conflicts.length + parsed.internalConflicts.length;
+  return `<div class="notice"><p><strong>${preview.added} new record${preview.added === 1 ? "" : "s"}</strong> to add · ${preview.duplicates} already here${conflicts ? ` · ${conflicts} conflict${conflicts === 1 ? "" : "s"}: your current version will be kept` : ""}${parsed.unreadable.length ? ` · ${parsed.unreadable.length} unreadable part${parsed.unreadable.length === 1 ? "" : "s"} left in the file` : ""}.</p>
+ ${parsed.session || Object.keys(parsed.prefs).length ? `<label class="tiny"><input type="checkbox" id="restoreSession"> Also restore where I was: case numbers, open exercises (if none is open here) and theme</label>` : ""}
+ <div class="actions">${store.blocked() ? "<span class=\"tiny\">Import is unavailable while saving is disabled.</span>" : btn("Import " + preview.added, "import-confirm", true)}${btn("Cancel", "import-cancel")}</div></div>`;
+}
+function recovery() {
+  const keys = store.unreadable();
+  if (!keys.length) return "";
+  return `<div class="actions">${btn("Download a backup", "export")}${btn("Set the unreadable save aside…", "aside-ask")}</div><p class="tiny" id="asideText" hidden>The unreadable data is copied to a separate place in this browser, kept in your backups, and you continue with everything that can still be read. Nothing is deleted. ${btn("Set aside and continue", "aside-confirm", true)}</p>`;
+}
 function download() {
+  const bundle = exportBundle(store.raw(), store.unreadable().length ? null : state);
   const url = URL.createObjectURL(
-    new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }),
+    new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }),
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "skilltrail-finance-v2.json";
+  link.download = `skilltrail-academy-backup-${bundle.exportedAt.slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+document.addEventListener("change", async (e) => {
+  if (e.target.id !== "importFile" || !e.target.files[0]) return;
+  const file = e.target.files[0];
+  try {
+    if (file.size > 5_000_000) throw Error("File too large.");
+    const parsed = parseBackup(await file.text());
+    importing = { parsed, preview: previewImport(state, parsed.records) };
+  } catch (err) {
+    importing = { error: err.message };
+  }
+  importResult = "";
+  $("importPreview").innerHTML = importView();
+  $("importPreview").querySelector("button")?.focus();
+});
 document.addEventListener("input", (e) => {
   const t = e.target;
   if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
@@ -451,20 +508,28 @@ document.addEventListener("submit", (e) => {
   const form = e.target;
   const values = Object.fromEntries(new FormData(form));
   if (form.id === "calc") {
+    const r = compute(values.left, values.op, values.right);
+    const rounded = r === null ? null : round2(r);
     form.querySelector("output").textContent =
-      compute(values.left, values.op, values.right) ??
-      "Use valid numbers and a nonzero divisor.";
+      r === null ? "Use valid numbers and a nonzero divisor." : fmtPlain(rounded);
+    $("calcExact").textContent =
+      r !== null && r !== rounded ? "Rounded to 2 decimals. Exact: " + String(+r.toPrecision(12)) : "";
+    form.querySelector('[data-action="calc-reuse"]').hidden = r === null;
+    form.dataset.result = r === null ? "" : String(+r.toPrecision(12));
     return;
   }
   if (form.id !== "answers" || results[mode]) return;
+  const read = Object.fromEntries(Object.keys(values).map((k) => [k, readAnswer(values[k], k)]));
   const invalid = Object.keys(values).filter(
-    (k) => parseAnswer(values[k]) === null,
+    (k) => read[k].error || parseAnswer(read[k].text) === null,
   );
+  const unitError = invalid.map((k) => read[k].error).find(Boolean);
   for (const k of Object.keys(values))
     form.elements[k].setAttribute("aria-invalid", invalid.includes(k));
   if (invalid.length) {
     $("error").textContent =
-      "Enter a number in every field, with at most two decimal places.";
+      unitError ??
+      "Enter a number in every field, with at most two decimal places and no thousands separators.";
     form.elements[invalid[0]].focus();
     return;
   }
@@ -474,21 +539,25 @@ document.addEventListener("submit", (e) => {
   go("workspace", "#review");
 });
 document.addEventListener("click", (e) => {
-  const detail = e.target.closest("details[data-index] summary")?.parentElement;
-  if (detail && !detail.open && pending()) {
-    const i = Number(detail.dataset.index);
-    assist(state, formulas[i][0], i !== 0);
+  // Library: the definition and the worked example are two levels of help
+  // (with reference / guided), recorded separately for that metric only.
+  const detail = e.target.closest("summary")?.parentElement;
+  const entry = detail?.dataset.index ?? detail?.dataset.example;
+  if (detail && !detail.open && entry !== undefined) {
+    const i = Number(entry);
+    const example = detail.dataset.example !== undefined;
+    const modes = help(
+      state,
+      example ? "worked-example" : "definition",
+      [metricSkill[keys[i]]],
+      formulas[i][0] + (example ? " worked example" : ""),
+    );
     store.save();
-    $("aid").textContent =
-      Object.entries(state.pending)
-        .filter(([, p]) => p.help.includes(formulas[i][0]))
-        .map(([m]) => (m === "train" ? "Training" : "Deep work"))
-        .join(" and ") || "No relevant case";
-    $("aid").textContent +=
-      " · " +
-      (i !== 0 && !state.pending.pro
-        ? "Training remains unchanged."
-        : "assisted practice recorded.");
+    if ($("aid"))
+      $("aid").textContent = modes.length
+        ? modes.map((m) => (m === "train" ? "Training" : "Deep work")).join(" and ") +
+          (example ? " · worked example" : " · reference") + " recorded for " + formulas[i][0] + " only."
+        : "No open case uses this formula. Noted as recent study.";
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
@@ -507,7 +576,7 @@ document.addEventListener("click", (e) => {
   }
   switch (a) {
     case "theme":
-      document.body.classList.toggle("dark");
+      setTheme(!document.body.classList.contains("dark"), true);
       break;
     case "start":
       setMode(["learn", "train", "pro"][session]);
@@ -522,28 +591,40 @@ document.addEventListener("click", (e) => {
     case "step-next":
     case "step-back":
       step += a === "step-next" ? 1 : -1;
+      lessonSeen();
+      store.save();
       go("workspace", ".lesson h2");
+      break;
+    case "calc-reuse": {
+      const form = $("calc");
+      form.elements.left.value = form.dataset.result;
+      form.elements.right.value = "";
+      form.elements.right.focus();
+      break;
+    }
+    case "answer-focus":
+      $("answers").elements.paidMediaCAC.focus();
       break;
     case "hint": {
       const p = state.pending.train;
       if (p.hint === 3) return setMode("learn");
       p.hint++;
-      assist(state, "CAC hint " + p.hint);
+      help(
+        state,
+        ["hint", "definition", "solution"][p.hint - 1],
+        [metricSkill.paidMediaCAC],
+        "CAC hint " + p.hint,
+      );
       store.save();
       go("workspace", "#hint");
       break;
     }
     case "retry":
     case "next": {
-      const k = mode === "train" ? "trainingSeed" : "seed";
-      if (a === "next" && state[k] === 4294967295) {
+      if (mode === "pro" && drafts.pro.note !== undefined) note();
+      if (a === "next" && !nextCase(state, mode)) {
         $("warning").textContent = "Case limit reached.";
         return;
-      }
-      if (mode === "pro" && drafts.pro.note !== undefined) note();
-      if (a === "next") {
-        state[k]++;
-        delete state.pending[mode];
       }
       drafts[mode] = {};
       delete results[mode];
@@ -558,9 +639,55 @@ document.addEventListener("click", (e) => {
     case "export":
       download();
       break;
+    case "import-cancel":
+      importing = null;
+      importResult = "";
+      $("importPreview").innerHTML = importView();
+      break;
+    case "import-confirm": {
+      const report = applyImport(state, importing.parsed.records);
+      let restored = "";
+      if ($("restoreSession")?.checked) {
+        const r = restoreSession(state, importing.parsed.session);
+        for (const [k, v] of Object.entries(importing.parsed.prefs))
+          if (k === THEME_KEY) setTheme(v === "dark", true);
+        restored =
+          " Case numbers restored." +
+          (r.restored.length ? ` Open exercise restored: ${r.restored.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ")}.` : "") +
+          (r.kept.length ? ` Your current open exercise was kept: ${r.kept.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ")}.` : "");
+        for (const m of r.restored) delete results[m];
+      }
+      const ok = store.save();
+      importing = null;
+      importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}.${restored}` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
+      go("skill", "#importPreview");
+      break;
+    }
+    case "aside-ask":
+      $("asideText").hidden = false;
+      $("asideText").querySelector("button").focus();
+      break;
+    case "aside-confirm":
+      if (store.setAside()) location.reload();
+      else $("warning").textContent = "Could not set the save aside. Download a backup, then close other Academy tabs and try again.";
+      break;
   }
 });
 $("theme").dataset.action = "theme";
+// Display preference only: kept apart from progress so read-only tabs can
+// still remember it. Defaults to the system setting.
+const THEME_KEY = "skilltrail.academy.prefs.theme";
+function setTheme(dark, remember) {
+  document.body.classList.toggle("dark", dark);
+  if (remember)
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    } catch {}
+}
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, false);
+} catch {}
 function start(writable) {
   let storage;
   try {
@@ -572,6 +699,13 @@ function start(writable) {
     (message) => ($("warning").textContent = message),
   );
   state = store.state;
+  $("recovery").innerHTML = recovery();
+  const differ = store.conflicts().length;
+  if (differ)
+    $("recovery").insertAdjacentHTML(
+      "beforeend",
+      `<p class="tiny">${differ} record${differ === 1 ? "" : "s"} from an older save differ${differ === 1 ? "s" : ""} from the version already saved here. The saved version was kept; the older save is unchanged. ${btn("Export backup", "export")}</p>`,
+    );
   returnMode = Object.keys(state.pending).at(-1);
   render();
 }
@@ -588,4 +722,8 @@ if (navigator.locks) {
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) location.reload();
   });
-} else start(false);
+} else {
+  start(false);
+  $("warning").textContent =
+    "This browser cannot guarantee safe saving across tabs, so progress is read-only here. Please use a recent version of Chrome, Edge, Firefox or Safari. You can still export a backup.";
+}

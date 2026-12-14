@@ -51,3 +51,169 @@ Résultats exécutés sur cette version — 17/17 moteur et 6/6 logique, git dif
 - ChatGPT — relire la clarté des indices, les distinctions CAC complet, attribution et rentabilité marginale. Tester avec une personne débutante. Vérifier les contrastes et l'ergonomie avec clavier seul et lecteur d'écran.
 - Claude — contrôler la migration, la pertinence des aides entre modes, les arrondis et les cas négatifs. Vérifier notamment les collisions de graines à très longue échéance et les écritures concurrentes d'une ancienne version.
 - Limites — aucun audit WCAG, comparaison pixel par pixel, test Safari/Firefox, appareil physique, CI ou suite mobile. Les cases de la grille, le thème et les brouillons non enregistrés sont temporaires. Pas d'import JSON, de synchronisation ni de certification. Une aide extérieure ou consultée avant le début d'un essai ne peut être déduite. La validation structurelle ne garantit pas l'intégrité de données modifiées manuellement.
+
+# Mission Bedrock — Les fondations (Claude, from 14 Dec 2026)
+
+Branch `academy/bedrock`, created from `abb5743` (`academy/finance-lab`, left untouched as the prototype reference). Codex's local commit `a3a95f5` is **not** included automatically; see lot 5. No merge into `main`, no deployment, no paid service, no mobile app change, no Expo code touched.
+
+## How to run every test
+
+```sh
+node --test "academy/**/*.test.mjs"                    # unit tests
+pip install -r academy/tests/requirements.txt           # pytest + Playwright (Python)
+python -m playwright install chromium                   # or set CHROME_PATH to a local Chrome
+python -m pytest academy/tests/browser -v -p no:cacheprovider
+```
+
+CI: `.github/workflows/academy-tests.yml` runs both on pushes to `academy/**` branches and on pull requests touching `academy/`. It has read-only permissions, no secrets, no deployment.
+
+## Lot 1 — Safety net (done)
+
+- `academy/tests/browser/`: pytest + Playwright. Fresh browser context per test, local HTTP server on a free port.
+  - `test_core.py`: the 13 scenarios of the 14 Dec audit (one test each).
+  - `test_codex_flow.py`: Codex's end-to-end scenario (`originaux/check.py` from his handoff archive), adapted to the shared fixtures. Its keyboard-return step only runs once the "Back to answer" button exists.
+  - `test_known_defects.py`: the three real defects of the audit, as **strict xfail** — D1 calculator shows 15 decimals, D2 export after an unreadable save holds no original data, D3 missing favicon. When a defect is fixed the test turns red until its marker is removed, so a fix cannot go unnoticed and the markers cannot hide other regressions. The fourth audit failure (unnamed controls) was a false positive of the audit script: now a normal passing test.
+- Results (Chrome, local): unit 7/7 files (17/17 engine checks + 6/6 progress), browser 14 passed, 3 xfailed.
+
+## Lot 2 — Save format v3 (done)
+
+New key `skilltrail.academy.finance.v3`. Files: `progress.mjs` (rewritten), `ids.mjs`, `skills.mjs`, fixtures in `tests/fixtures/`.
+
+- **Facts, not verdicts.** An attempt stores `results` per skill, `answers`, `generator {id, version, seed}`, `snapshot` (the five figures shown) and `startedAt`/`at`. Help is a separate list `helpEvents {id, attemptId, caseId, type, skills, label, at}`. Help types: `retry`, `solution`, `worked-example`, `hint`, `definition`, `tool`, `unknown`.
+- **Four separate versions:** `registryVersion` (skills.mjs), `contentVersion` (3, per attempt), generator version (per attempt), and the evaluation policy version (lot 4).
+- **Skill ids** `<domain>.<concept>.<facet>` with facets recall / apply / interpret / decide, e.g. `finance.paid-media-cac.apply`. Ids are permanent; renames go through `aliases`. Format chosen so the mobile app can adopt the same registry later (not done: mobile untouched).
+- **Ids.** New attempts, help events and notes: `crypto.randomUUID()` (fallback `getRandomValues`). The pending attempt gets its id at `begin`, so help is linked to it before submission. Migrated records: `legacy-<64-bit hash of their canonical content>`.
+- **Migration.** v1 and v2 keys are never written or deleted. They are re-read and merged on every start; the merge is idempotent (same id + same content = duplicate, skipped). Consequence: an old v2 tab that keeps writing is picked up at the next start. Seeds and pending attempts come from v2 only on the first migration. Seed 0 is now accepted. Old attempts keep their old verdict (`legacy.kind`); old help labels are mapped to types and skills (`CAC hint 1/2/3` → hint/definition/solution, formula names → definition of that metric, lessons/corrections → worked-example).
+- **Scoped help.** Help is recorded only on open attempts that evaluate the same skill: the margin formula no longer touches Training; a Training correction marks only the CAC skill of an open Deep work case (as a worked example from another case, `sourceCaseId`).
+- **Recommendations** are versioned notes (max 4,000 characters, last 20 versions per case kept).
+- **Web Lock name unchanged** (`skilltrail.finance.v2`) on purpose: a tab still running the old code and a tab running v3 exclude each other.
+
+Limits (documented, not fixed):
+- Deduplication of old history relies on content: two old attempts identical in every field, including the millisecond timestamp, become one. They could not be told apart anyway.
+- Old help scope is reconstructed from labels; for `retry`, `worked correction` and unknown labels it covers every skill of the attempt.
+- Snapshots of old attempts are regenerated from generator finance@1 (`snapshotSource: "regenerated"`); this is exact as long as finance@1 is never modified — it is frozen.
+- If a v1 or v2 save is unreadable, the app blocks writes (as before). Lot 3 adds the recovery path.
+
+Tests: unit 16/16 (`progress.test.mjs` rewritten around the two real fixtures) + engine 17/17; browser 15 passed, 3 xfailed (new: v2 save migrates in the browser and stays byte-identical).
+
+## Lot 3 — Backups and recovery (done)
+
+Files: `backup.mjs` (new), `progress.mjs` (`unreadable()`, `raw()`, `setAside()`), UI in the Skill passport and under the warning banner.
+
+- **Export** (`Export backup`, also offered in the warning banner): a bundle `{format: "skilltrail.academy.backup", version: 1, exportedAt, raw, state}`. `raw` holds the exact text of the Academy keys only (v3, v2, v1 and quarantine copies), so an unreadable save travels byte for byte. `state` is omitted when a save is unreadable.
+- **Import** (file field in the passport): accepts bundles and older exports (plain v3, v2 or v1 saves; the v0.2 "Export JSON" files are plain v2). A **preview** shows records to add, those already present, conflicts and unreadable parts; nothing changes until "Import". Records are merged by id: duplicates skipped, a same id with different content is a **conflict, reported, current version kept**. Pending attempts, seeds and preferences are not imported. Limit 5 MB.
+- **Unreadable save:** writes stay blocked as before, and two explicit actions appear: download a backup, or "Set the unreadable save aside…" (two-step confirmation, no browser dialog). Setting aside copies the unreadable text under `skilltrail.academy.finance.quarantine.<time>.<v1|v2|v3>`, verifies the copy, then continues with what can still be read. An unreadable v3 save is replaced only after its copy is verified; v1/v2 keys are never modified — they are skipped while their content hash is unchanged (`ignoredLegacy`). Nothing is deleted. Needs this tab's lock.
+- We do not claim to repair corrupted data: it is preserved, not restored.
+
+Decision: a backup's internal duplicates (the same record in `raw` and `state`) are merged; their conflicts are counted in the preview.
+
+Tests: unit 24/24 (new `backup.test.mjs`: export→wipe→import identity, double import adds nothing, conflict kept, old formats, key filtering, set-aside of v3 and legacy, set-aside refused without lock). Browser 17 passed, 2 xfailed. **Audit defect D2 fixed** (its xfail marker removed, the scenario is now a normal test).
+
+## Lot 4 — Evidence levels, policy v1 (done)
+
+File: `evidence.mjs` (new). Nothing it computes is saved: change the policy, bump `POLICY.version`, and every history is re-evaluated with no migration.
+
+| Level | Learner-facing label | Reached when, for one skill of one attempt |
+|---|---|---|
+| 0 exposed | Correction reviewed | Wrong answer (the correction was shown) |
+| 1 assisted | Solved with the worked solution | Correct after `solution`, `retry` (case already corrected) or `unknown` help |
+| 2 guided | Solved with guidance | Correct after `hint` or `worked-example` (lesson, correction of another case) |
+| 3 with-reference | Solved with a reference | Correct after `definition` (formula library, "Show formula") |
+| 4 independent | Solved on your own | Correct with no help, or only neutral `tool` use |
+| 5 durable | Retained over time | Skill level 4 at least twice, on different cases, ≥ 3 days apart |
+
+- Each help caps only the skills it concerns: help on gross margin does not touch CAC (tested).
+- Thresholds (`ceiling` per help type, `durable.successes`, `durable.minDaysApart`, `durable.distinctCases`) are data in `POLICY`, tested with other values. Durability uses an exact search, not a greedy pass (a greedy pass missed valid pairs; tested).
+- What levels mean is stated in the code and in the passport: levels 0–4 describe one exercise; level 5 is a first sign of retention; **no level is a professional certification**.
+- UI: the open attempt says how it will count ("Counts as: Solved with guidance · CAC hint 1"); the correction, the history and the passport use the same words. The passport table now shows best evidence, correct/attempted and the number of successes on your own per calculation, plus the policy version. The word "assisted" no longer appears to the learner.
+- Facets: the registry separates recall / apply / interpret / decide; today only "apply" skills are evaluated. The Deep work recommendation (`finance.ad-budget.decide`) stays unscored: open-ended reasoning needs a rubric and review.
+
+Change of behaviour to review: an old v2 attempt marked "assisted" only because of a formula opened for another metric is now shown as "Solved on your own" for the metrics that formula did not cover.
+
+Tests: unit 32/32 (`evidence.test.mjs`: every help type's ceiling, wrong answers, scope, durability rules, configurable thresholds, encouraging labels). Browser 17 passed, 2 xfailed (wording updated in Codex's scenario, each change commented).
+
+## Lot 5 — Quick fixes and review of Codex's a3a95f5 (done)
+
+**Codex's a3a95f5** (recovered from his bundle, object id verified, diff identical to his `a3a95f5.diff`). Reviewed, then integrated **partially** in commit `7e61aec`, which keeps Codex as author:
+- Taken: `coaching.mjs` + `coaching.test.mjs` (targeted advice after a wrong KPI: inverted ratio, revenue instead of spend, 0.72 instead of 72 %, total revenue instead of attributed revenue), and the "Back to answer" button after hints (keyboard return to the answer field; his browser scenario's keyboard step now runs and passes).
+- Left out: `offline.mjs`. It bundles modules by deleting `import` lines with a regular expression and concatenating files; with the new modules it breaks (aliased imports such as `note as saveNote`, shared top-level names). A standalone/offline build should come from a real build step or an import map, decided later. Also left out: his HANDOFF notes about his preview server (still readable in a3a95f5).
+- Review remark: the coaching guesses one likely error from the number only; its wording ("Check…") stays suggestive, which is right.
+
+**Fixes:**
+- D1 calculator: result shown rounded to 2 decimals with the exact value below; "Use as first number" chains operations on the exact value; calculator inputs accept up to 12 decimals.
+- Units: answers such as `72%`, `€30.15`, `1.6×` are understood (`normalizeAnswer`); thousands separators stay refused because `1,000` is ambiguous with a decimal comma. Error message says so.
+- D3 favicon: inline SVG icon, no extra file, no 404.
+- Theme: remembered in `skilltrail.academy.prefs.theme` (kept apart from progress, so read-only tabs remember it too); defaults to the system setting.
+- Browsers without Web Locks: still read-only (integrity first, as ChatGPT asked: a localStorage lock is not atomic), with a clear message and backup export available.
+- Already done in lot 2: seed 0, note validation and volume cap.
+- Not done (low value now): persisting the self-review checklist.
+
+**Known defects file is now empty**: D1, D2, D3 all fixed and covered by normal tests.
+
+Tests: unit 36/36 (+ coaching 2, units, calculator chaining); browser 20 passed, 0 xfailed.
+
+## Lot 6 — Economic simulator, design and skeleton (done, not wired)
+
+Folder `academy/sim/`: `DESIGN.md` (read this first), `prng.mjs`, `archetypes.mjs`, `world.mjs`, `world.test.mjs`. **No exercise uses it**; `index.html` does not load it.
+
+- "Hidden world, visible observations": `createWorld(archetype, seed)` → `simulateMonth(world, budget)` (truth + reported) → `observe(month, view)`. One month, one paid channel, three archetypes.
+- Sourced data, teaching assumptions, simulated parameters, observations, and attributed vs incremental effects are kept apart (DESIGN.md §3). Each range is tagged `sourced` (with source ids) or `pedagogical`; a test enforces it. Only 4 ranges are sourced today; sources are public summaries, listed with their reliability and disagreements; primary documents still to read.
+- Result on 30,000 simulated shops: median attributed ROAS 3.2–4.2, no accidental negative gross margin, and in about half the shops a reassuring ROAS hides ads that do not pay back on the first order — an intended lesson that depends on two teaching assumptions to review.
+- The `finance-kpis` view has the exact shape of a finance@1 case: a future `finance@2` generator can reuse every exercise.
+- Questions for ChatGPT and Théo at the end of DESIGN.md.
+
+Tests: 8 property tests on 30,000 worlds (accounting identities, diminishing returns, plausible ranges, no seed pattern, determinism). Unit total 44/44.
+
+## End of Bedrock — state for the next session
+
+- Branch `academy/bedrock`, draft PR #40 against `academy/finance-lab`. Not merged anywhere. `academy/finance-lab` untouched.
+- Tests at the end: unit 44/44 (`node --test "academy/**/*.test.mjs"`), browser 20/20 with no known defect left (`python -m pytest academy/tests/browser`). Both also run in CI (`academy-tests.yml`).
+- Files changed outside `academy/`: only `.github/workflows/academy-tests.yml`. Mobile app, Expo code and its CI untouched.
+
+**Decisions that need review before final integration** (structural, as agreed):
+1. Save format v3 and its migration (lot 2): legacy keys read and merged on every start, never written.
+2. Set-aside of unreadable saves (lot 3): the only path where the app writes over an unreadable v3 save, after a verified copy.
+3. Evidence policy v1 (lot 4): help ceilings and durability rule; old attempts can move from "assisted" to "on your own" for metrics their help did not cover.
+4. Skill id format `<domain>.<concept>.<facet>` (lot 2), meant to be shared with the mobile app later.
+5. Simulator teaching assumptions (lot 6, DESIGN.md §9).
+
+**Disagreement documented** (ChatGPT asked for them): none blocking. One nuance on lot 5: ChatGPT suggested a localStorage lock for browsers without Web Locks; I kept them read-only, which is what ChatGPT's own integrity caveat implies.
+
+**Suggested next mission:** wire `finance@2` (simulator) behind the existing exercises for new cases only, after the review of DESIGN.md; then the first interpret/decide exercises with a rubric.
+
+## Final review by ChatGPT (PR #40 at 2f0e8d2) — what was confirmed and fixed
+
+Each observation was first reproduced with a script, then fixed with a targeted test (unit tests named `R1`–`R5` in `progress.test.mjs`, plus `backup.test.mjs`, `evidence.test.mjs`, `sim/world.test.mjs`, browser tests).
+
+| Observation | Verdict | Fix |
+|---|---|---|
+| Same old attempt in v1 and v2 → artificial conflict | **Confirmed** (3 conflicts on the real fixture) | `legacy.sourceVersion` removed: the converted record no longer depends on which key it came from (`legacy.mode: null` marks the v1 prototype). R1 |
+| Merge reports from `load()` ignored | **Confirmed** | `store.conflicts()`; a non-blocking notice says the saved version was kept and offers a backup. R2 |
+| Old help ambiguous; absence of info ≠ autonomy | **Confirmed in part.** v1 had no hints at all; v1/v2 never recorded help seen *before* an attempt | Old "independent" results stay visible but **no longer count for "Retained over time"** (`legacyCountsForDurable: false`). The same gap existed in v3: help seen with no exercise open is now kept as a dated exposure (`attemptId: null`) and caps an attempt started within 30 minutes on that skill. R5 + evidence tests |
+| Import restores only records | **Confirmed** | "Merge" stays the default. New explicit option in the preview: "Also restore where I was" (case numbers, open exercises if none is open here — never replaced —, theme). Tested: restore, then resume the exercise with its hints still counted (unit + browser) |
+| `setAside()` under storage faults | **Not reproduced** — the code already returned `false` without touching the original | Fault tests added: copy fails (quota), copy corrupted, final write fails. In each case the original or a verified copy remains |
+| Import validation | **Confirmed**: bad dates, duplicate ids, skills/results mismatch were accepted | `validate()` checks dates, unique ids per collection, exactly one result per skill, help events on a finished attempt must match its case, open exercises must use a known generator. `merge()` refuses help attached to an attempt of another case (reported as conflict). R3 |
+| Unknown skills | **Already correct** (tested now): kept, never credited — the passport only reads registry skills | R3 |
+| "Correction reviewed" for any wrong answer | **Agree**: the app always *displays* the correction, it cannot know it was read | Label now "Not solved yet · correction shown" |
+| Library: definition vs worked example | **Confirmed**: the library entry showed a worked example but was recorded as a definition | The worked example is a separate disclosure, recorded as `worked-example` (guided); the definition stays a reference. Consistently, the Light lesson records help only when shown (step 1 formula = reference, step 2+ worked example = guided; step 0 records nothing), and the home page formula is behind "Reveal CAC formula" |
+| `isDurable()` 200 cap | **Confirmed**: a valid early pair was missed after 200 later successes | Cap removed; exact linear check for the default rule, cross-checked against the exhaustive search on 500 random sets |
+| Units not checked | **Confirmed**: "30.15%" was accepted as a CAC | `readAnswer(value, metric)`: unit optional, must match (€, %, ×), explanatory message otherwise. Input instructions updated |
+| Calculation tools neutral | Unchanged (tested) | — |
+
+Evidence policy is now **v2** (labels, exposures, legacy rule). Facts are unchanged, so all histories re-evaluate without migration. Label "Solved with a hint" became "Solved with guidance" because worked examples share that level.
+
+**Simulator** (`sim/DESIGN.md` updated, `SIM_VERSION` 1):
+- **Confirmed defect:** v0 added every paid order on top of the no-ads month, which contradicted its own incrementality. Now `orders(budget) = baseline + incremental`, non-incremental paid orders are taken from the baseline, and `counterfactual(world)` = the zero-budget month (tested on 30,000 worlds).
+- Budgets limited to 0–€1,000,000; overrides checked against physical bounds; intentional deficit scenario tested.
+- Contribution margin: new teaching parameter `variableCostShare` (6–16 %); `truth.incrementalContribution`.
+- Precision: cents by default (first lessons), `"report"` rounding for advanced missions.
+- ROAS: the test is now a sanity band (median 1–10), not a target; medians are reported as outcomes.
+- Sources table now gives period, population, limits; marked as not yet verified by ChatGPT.
+
+**Points I put up for discussion (not blocking):**
+1. *Exposure window of 30 minutes* (`POLICY.exposureWindowMinutes`): a reasonable default, not a researched value.
+2. *Asymmetry*: a correction of another case seen **during** an open attempt counts as guidance on the shared skill, but the learner's own correction seen **just before** the next case does not. I kept it on purpose: feedback on your own work is the normal practice loop, and retention is measured by "Retained over time" anyway. Counting it would make almost every consecutive exercise "guided".
+3. *Home page*: the CAC formula is now behind a button (UX change, for consistency with the policy). Théo may prefer another layout.
+4. *Simulator*: with variable costs, 63–72 % of shops have ads that do not pay back on the first order. Without repeat purchases this overstates reality; to revisit with the LTV chapter.
+
+Tests after the review: unit 64/64, browser 24/24.

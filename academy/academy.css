@@ -696,6 +696,14 @@ textarea:focus-visible {
   background: var(--soft);
   border-left: 4px solid var(--accent);
 }
+#recovery:not(:empty) {
+  padding: 0 12px 12px 16px;
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+}
+#recovery .actions {
+  margin-top: 0;
+}
 [aria-invalid="true"] {
   border: 2px solid currentColor;
 }

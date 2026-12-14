@@ -1,4 +1,8 @@
-# Skilltrail Academy — Finance Lab v0.1
+# Skilltrail Academy — Finance Lab
+
+> Current state, tests and decisions: see `HANDOFF.md` (section *Mission Bedrock*). Save format v3, backups, evidence levels and the simulator design (`sim/DESIGN.md`) were added on branch `academy/bedrock`. The text below is the original v0.1 brief.
+
+## Original brief (v0.1)
 
 Status: proposed MVP, isolated branch; no production deployment or paid services.
 
