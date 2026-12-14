@@ -151,3 +151,15 @@ Tests: unit 32/32 (`evidence.test.mjs`: every help type's ceiling, wrong answers
 **Known defects file is now empty**: D1, D2, D3 all fixed and covered by normal tests.
 
 Tests: unit 36/36 (+ coaching 2, units, calculator chaining); browser 20 passed, 0 xfailed.
+
+## Lot 6 — Economic simulator, design and skeleton (done, not wired)
+
+Folder `academy/sim/`: `DESIGN.md` (read this first), `prng.mjs`, `archetypes.mjs`, `world.mjs`, `world.test.mjs`. **No exercise uses it**; `index.html` does not load it.
+
+- "Hidden world, visible observations": `createWorld(archetype, seed)` → `simulateMonth(world, budget)` (truth + reported) → `observe(month, view)`. One month, one paid channel, three archetypes.
+- Sourced data, teaching assumptions, simulated parameters, observations, and attributed vs incremental effects are kept apart (DESIGN.md §3). Each range is tagged `sourced` (with source ids) or `pedagogical`; a test enforces it. Only 4 ranges are sourced today; sources are public summaries, listed with their reliability and disagreements; primary documents still to read.
+- Result on 30,000 simulated shops: median attributed ROAS 3.2–4.2, no accidental negative gross margin, and in about half the shops a reassuring ROAS hides ads that do not pay back on the first order — an intended lesson that depends on two teaching assumptions to review.
+- The `finance-kpis` view has the exact shape of a finance@1 case: a future `finance@2` generator can reuse every exercise.
+- Questions for ChatGPT and Théo at the end of DESIGN.md.
+
+Tests: 8 property tests on 30,000 worlds (accounting identities, diminishing returns, plausible ranges, no seed pattern, determinism). Unit total 44/44.
