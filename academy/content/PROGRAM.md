@@ -2,21 +2,22 @@
 
 For review by ChatGPT and Théo. What exists, how it is built, and Claude's opinions on the questions asked.
 
-## 1. What is available
+## 1. What is available (after Summit phase 2)
 
-| Chapter | Lessons available | Exercises (levels) | Quick checks |
+| Chapter | Lessons available | Exercises | Concept questions |
 |---|---|---|---|
-| 1 Mathematical Foundations | Fractions and ratios · Percentages · Percentage change · Percentage points · Simple and weighted averages · Reading data and charts | 14 generators (1 → 3) | 6 |
-| 2 Business Finance | Revenue · COGS · Gross profit · Gross margin rate · Markup · Contribution margin · Break-even point | 21 generators (1 → 3) | 7 |
-| 3 Acquisition Economics | Customer acquisition cost (existing Light / Training / Deep work workspace, new cases now from the simulator) | — | — |
+| 1 Mathematical Foundations | Fractions and ratios · Percentages · Percentage change · Percentage points · Simple and weighted averages · Reading data and charts | 14 generators | 18 |
+| 2 Business Finance | Revenue · COGS · Gross profit · Gross margin rate · Markup · Fixed and variable costs · Contribution margin · Break-even point · Case: one month of a shop · Working in a spreadsheet | 29 generators (3 spreadsheet) | 31 |
+| 3 Acquisition Economics | Impressions, clicks and conversions · CPM, CPC and CPA · CAC (workspace) · Paid-media and blended CAC · ROAS and MER · First-order profitability · Attributed vs incremental performance | 17 generators (1 simulated) | 21 |
 | 4–9 | Planned (titles and summaries shown, marked "Planned") | | |
 
-Each lesson: plain-English explanation, formula, worked example (shown on demand), frequent mistakes, a quick check that needs no calculation, two or three levelled exercises with three progressive hints, a correction with the real figures and a diagnosis of typical mistakes, and a professional interpretation. A tired learner can read the whole Learn tab and answer the quick check without calculating.
+Each lesson: plain-English explanation, formula, worked example (shown on demand), frequent mistakes, a bank of concept questions that need no calculation, levelled exercises with three progressive hints, a correction with the real figures and a diagnosis of typical mistakes, and a professional interpretation. Practised skills come back in **Reviews**.
 
 ## 2. Content review and sources
 
 - Written by Claude. **Arithmetic is machine-checked** (`content.test.mjs`): every generator recomputed by an independent formula on 300 seeds, every worked example recomputed, corrections always show the expected value, 18 typical mistakes each get a specific diagnosis.
 - **Not yet reviewed by a human teacher or accountant.** Definitions follow standard management-accounting usage (revenue net of returns and discounts and excluding VAT; COGS including inbound freight and product packaging; gross margin on revenue; markup on cost; contribution after variable costs; break-even = fixed costs ÷ contribution). ChatGPT's review of wording and pedagogy is requested.
+- Acquisition definitions follow common platform usage: CTR = clicks ÷ impressions, average CPC = cost ÷ clicks (Google Ads help: https://support.google.com/google-ads/answer/1722084); MER = total revenue ÷ total marketing spend (e.g. https://www.shopify.com/blog/marketing-efficiency-ratio), noting that some tools publish the inverse (https://www.triplewhale.com/blog/marketing-efficiency-ratio.md). Where usage varies (blended CAC, MER), the lesson states the convention used.
 - Only one external fact is used: the standard VAT rate of 20% in mainland France (Code général des impôts, art. 278 — https://bofip.impots.gouv.fr/doctrine/pgp/1376-PGP ; https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien).
 - All other figures are fictional and labelled as such. Simulator cases say they come from teaching assumptions.
 
@@ -56,3 +57,10 @@ Risks: scope creep (a spreadsheet engine is a product in itself) and accessibili
 - Exercises are opened (and timed) as soon as the Practice tab shows them; skipping is free but recorded as a new case.
 - Safari and Firefox not tested here (Chromium only); screen readers not tested.
 - Lessons are in English only, as required.
+
+## 5. Summit phase 2 — opinion on the four lots
+
+- **Order.** Done as A → C → B → D (ChatGPT proposed A → B → C → D). Reviews needed A's question banks and were small; building them before B meant the acquisition lessons were written with banks and reviews from the start. The spreadsheet, the most self-contained and the riskiest in scope, came last.
+- **Feasibility.** All four are delivered in a first usable version. The parts I would deepen next, in this order: (1) Customer Economics, because first-order profitability now ends on the LTV question; (2) a second question per *skill* rather than per lesson in some banks (a few skills have only one recall question, so recall durability is reachable but on few cases); (3) CSV export and "fill down" in the sheet; (4) an income statement lesson.
+- **Simpler alternatives considered and rejected.** Reviews could have been stored as a queue in the save; computing them from facts avoids a new format and migrations. The spreadsheet could have accepted any number typed in a cell; requiring a formula and checking hidden variants is what makes it a skill, not a calculator.
+- **Pedagogical risk to watch.** Opening a lesson counts as a reference for 30 minutes (policy v2), so first practice right after reading is rarely "on your own". Reviews are the intended path to independent evidence; the interface says so. If learners find this discouraging, the window can be shortened without touching data.

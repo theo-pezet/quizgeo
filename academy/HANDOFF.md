@@ -325,3 +325,16 @@ New lesson **Working in a spreadsheet** (end of Business Finance): margin rates 
 - Not done (next): CSV export (with protection against formula injection in text fields), copying a formula down a column, ROUNDUP, more functions.
 
 Tests: unit 98/98 (`sheet/formula.test.mjs`: precedence, functions, every error, refused syntax, no eval, grading kinds, reference formulas pass on 200 seeds × 3 variants); browser 35/35 (live result, keyboard moves, syntax error on the cell, typed number refused).
+
+## End of Summit phase 2 — state for the next session
+
+- Branch `academy/summit`, PR #41 (base `academy/bedrock`, draft). No merge into `main`, no deployment.
+- Content: 3 chapters available or partly available, **24 lessons** (6 + 10 + 7, plus the CAC workspace counted in the 7), 63 exercise generators, 70 concept questions, reviews, a teaching spreadsheet. Chapters 4–9 planned.
+- Tests: unit 98/98, browser 35/35; CI green; single-file preview built by CI (artifact `skilltrail-academy-preview`).
+- Saves: still format v3; new optional data only (attempts on new items, `exerciseSeeds`). Bedrock and Summit phase 1 saves load unchanged; phase-1 quick-check attempts keep their generator `check.*@1`.
+- Opinions and next steps: `content/PROGRAM.md` §3 and §5.
+
+### Preview file: compatibility and data
+- Tested in Chromium (Chrome / Edge) from `file://` and over HTTP. Firefox and Safari were not tested here; Safari may restrict storage for local files.
+- Progress is stored in the browser only (localStorage), separately for each way of opening the app: the file and a served copy do not share progress. Private windows and "clear site data" erase it. Use **Skill passport → Export backup** before switching browser or computer, and import it on the other side.
+- Two tabs of the app: only the first can save (the second is read-only, by design).
