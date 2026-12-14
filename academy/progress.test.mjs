@@ -291,3 +291,95 @@ test("calculator results can be chained without rounding", () => {
   assert.equal(compute(String(+exact.toPrecision(12)), "×", "597").toFixed(6), "18000.000000");
   assert.equal(compute("1e3", "+", "1"), null);
 });
+
+// ---------- Final Bedrock review (ChatGPT, 14 Dec 2026) ----------
+
+test("R1 the same old attempt in v1 and v2 merges without conflict", () => {
+  const v2 = JSON.parse(V2);
+  const v1 = { version: 1, seed: v2.seed, attempts: v2.attempts.filter((a) => !a.mode), recommendations: {} };
+  const { state: s, reports } = load(raw(null, V2, JSON.stringify(v1)));
+  assert.deepEqual(reports.flatMap((r) => r.conflicts), []);
+  assert.equal(s.attempts.length, v2.attempts.length);
+});
+
+test("R2 real migration conflicts are reported by the store, saved version kept", () => {
+  const first = load(raw(null, V2)).state;
+  first.attempts[0].results[metricSkill.roas] = "incorrect"; // saved copy differs
+  const storage = memory({ [key]: JSON.stringify(first), [legacyKeys[0]]: V2 });
+  const store = openStore(storage, true, () => {});
+  assert.deepEqual(store.conflicts(), [{ kind: "attempts", id: first.attempts[0].id }]);
+  assert.equal(store.state.attempts[0].results[metricSkill.roas], "incorrect");
+});
+
+test("R3 validation: dates, duplicate ids, skills vs results, help vs case, open generator", () => {
+  const s = fresh();
+  begin(s, "train");
+  help(s, "definition", [CAC], "Paid-media CAC");
+  submit(s, "train", { paidMediaCAC: "30.15" });
+  begin(s, "train");
+  help(s, "hint", [CAC], "CAC hint 1");
+  const broken = [
+    (x) => (x.attempts[0].at = "yesterday"),
+    (x) => x.attempts.push(structuredClone(x.attempts[0])),
+    (x) => (x.attempts[0].skills = [metricSkill.roas]),
+    (x) => (x.attempts[0].results[metricSkill.roas] = "correct"),
+    (x) => (x.helpEvents.find((e) => e.attemptId === x.attempts[0].id).caseId = "finance-v1-9"),
+    (x) => (x.helpEvents[0].at = "never"),
+    (x) => (x.pending.train.generator = { id: "finance", version: 99, seed: 1 }),
+    (x) => x.notes.push({ id: "n", caseId: "c", at: "soon", text: "" }),
+  ];
+  assert.doesNotThrow(() => validate(structuredClone(s)));
+  for (const breakIt of broken) {
+    const copy = structuredClone(s);
+    breakIt(copy);
+    assert.throws(() => validate(copy), breakIt.toString());
+  }
+});
+
+test("R3 merge refuses help attached to an attempt of another case", () => {
+  const s = fresh();
+  begin(s, "train");
+  const { attempt } = submit(s, "train", { paidMediaCAC: "30.15" });
+  const odd = { id: "e1", attemptId: attempt.id, caseId: "finance-v1-7", type: "solution", skills: [CAC], label: "x", at: attempt.at };
+  const report = merge(s, { helpEvents: [odd] });
+  assert.equal(report.conflicts[0].reason, "case mismatch");
+  assert.ok(!s.helpEvents.some((e) => e.id === "e1"));
+});
+
+test("R3 unknown skills are preserved but never credited", async () => {
+  const { skillEvidence } = await import("./evidence.mjs");
+  const s = fresh();
+  begin(s, "train");
+  const { attempt } = submit(s, "train", { paidMediaCAC: "30.15" });
+  const future = { ...structuredClone(attempt), id: "future-1", skills: ["finance.unknown.apply"], results: { "finance.unknown.apply": "correct" } };
+  merge(s, { attempts: [future] });
+  assert.doesNotThrow(() => validate(structuredClone(s)));
+  assert.ok(s.attempts.some((a) => a.id === "future-1"));
+  assert.equal(skillEvidence(s, CAC).attempts, 1);
+});
+
+test("R4 units must match the metric", async () => {
+  const { readAnswer } = await import("./progress.mjs");
+  assert.deepEqual(readAnswer("30,15 €", "paidMediaCAC"), { text: "30,15" });
+  assert.deepEqual(readAnswer("EUR 30.15", "paidMediaCAC"), { text: "30.15" });
+  assert.deepEqual(readAnswer("72 %", "grossMarginRate"), { text: "72" });
+  assert.deepEqual(readAnswer("1.62x", "roas"), { text: "1.62" });
+  assert.deepEqual(readAnswer("26560", "grossProfitLessAds"), { text: "26560" });
+  assert.match(readAnswer("30.15%", "paidMediaCAC").error, /percentage.*euros/);
+  assert.match(readAnswer("72 €", "grossMarginRate").error, /euros.*percentage/);
+  assert.match(readAnswer("€1.6x", "roas").error, /one unit/);
+  const s = fresh();
+  begin(s, "train");
+  assert.equal(submit(s, "train", { paidMediaCAC: "30.15%" }), null);
+  assert.equal(score(submit(s, "train", { paidMediaCAC: "30.15 €" }).attempt), 1);
+});
+
+test("R5 help seen with no exercise open is kept as a dated exposure", () => {
+  const s = fresh();
+  assert.deepEqual(help(s, "worked-example", [CAC], "worked lesson"), []);
+  help(s, "worked-example", [CAC], "worked lesson");
+  const exposures = s.helpEvents.filter((e) => e.attemptId === null);
+  assert.equal(exposures.length, 1, "deduplicated within the window");
+  assert.equal(exposures[0].caseId, null);
+  assert.doesNotThrow(() => validate(structuredClone(s)));
+});

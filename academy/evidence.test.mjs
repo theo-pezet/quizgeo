@@ -87,7 +87,7 @@ test("skill evidence: exercise success, then retention", () => {
   assert.equal(e.label, "Retained over time");
   assert.equal(e.attempts, 3);
   assert.equal(e.independent, 2);
-  assert.equal(e.policyVersion, 1);
+  assert.equal(e.policyVersion, 2);
 });
 
 test("pending label tells the learner how the attempt will count", () => {
@@ -103,4 +103,51 @@ test("pending label tells the learner how the attempt will count", () => {
 test("labels stay encouraging", () => {
   for (const label of Object.values(POLICY.labels))
     assert.doesNotMatch(label, /fail|wrong|cheat|assisted/i);
+});
+
+// ---------- Policy v2 (final Bedrock review) ----------
+
+test("a wrong answer says the correction was shown, not read", () => {
+  assert.equal(POLICY.labels.exposed, "Not solved yet · correction shown");
+});
+
+test("help seen just before an attempt counts, older help does not", () => {
+  for (const [minutes, level] of [[5, 3], [29, 3], [31, 4]]) {
+    const s = fresh();
+    help(s, "definition", [CAC], "Paid-media CAC");
+    const exposure = s.helpEvents.at(-1);
+    const p = begin(s, "train");
+    exposure.at = new Date(Date.parse(p.startedAt) - minutes * 60000).toISOString();
+    const answer = String(round2(calculate(scenario(s, "train")).paidMediaCAC));
+    const { attempt } = submit(s, "train", { paidMediaCAC: answer });
+    assert.equal(attemptLevel(attempt, s.helpEvents, CAC), level, minutes + " min");
+  }
+});
+
+test("the library worked example counts as guidance, the definition as a reference", () => {
+  assert.equal(POLICY.ceiling["worked-example"], 2);
+  assert.equal(POLICY.ceiling.definition, 3);
+});
+
+test("old attempts do not prove retention", () => {
+  const s = fresh();
+  const base = { mode: "pro", generator: null, snapshot: null, skills: [CAC], results: { [CAC]: "correct" }, answers: {}, legacy: { kind: "independent", help: [], mode: null } };
+  s.attempts.push({ ...base, id: "l1", caseId: "finance-v1-1", at: day(0) }, { ...base, id: "l2", caseId: "finance-v1-2", at: day(5) });
+  const e = skillEvidence(s, CAC);
+  assert.equal(e.level, 4);
+  assert.equal(skillEvidence(s, CAC, { ...POLICY, legacyCountsForDurable: true }).level, 5);
+});
+
+test("durability: no cap on history, fast path agrees with exhaustive search", () => {
+  const a = (caseId, n) => ({ caseId, at: day(n) });
+  const many = [a("a", 0), a("b", 5), ...Array.from({ length: 300 }, (_, i) => a("c" + i, 10))];
+  assert.equal(isDurable(many), true);
+  // Compare the default fast path with the generic search on random sets.
+  const generic = { ...POLICY.durable, successes: 2, distinctCases: true, minDaysApart: 3, forceSearch: true };
+  let seed = 7;
+  const rand = () => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296);
+  for (let t = 0; t < 500; t++) {
+    const list = Array.from({ length: 1 + Math.floor(rand() * 6) }, () => a("k" + Math.floor(rand() * 3), Math.floor(rand() * 8)));
+    assert.equal(isDurable(list), isDurable(list, generic), JSON.stringify(list));
+  }
 });

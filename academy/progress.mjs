@@ -22,6 +22,8 @@ export const legacyKeys = [
   "skilltrail.academy.finance.v1",
 ];
 export const storageKeys = [key, ...legacyKeys];
+// Display preferences, kept apart from progress (see academy.mjs).
+export const prefKeys = ["skilltrail.academy.prefs.theme"];
 // Unreadable saves set aside by the learner are copied under this prefix.
 export const quarantinePrefix = "skilltrail.academy.finance.quarantine.";
 export const CONTENT_VERSION = 3;
@@ -48,6 +50,8 @@ const now = () => new Date().toISOString();
 const isRecord = (x) => x && typeof x === "object" && !Array.isArray(x);
 const strings = (a) => Array.isArray(a) && a.every((x) => typeof x === "string");
 const isSeed = (n) => Number.isInteger(n) && n >= 0 && n <= MAX_SEED;
+const isDate = (t) => typeof t === "string" && Number.isFinite(Date.parse(t));
+const unique = (list) => new Set(list).size === list.length;
 const fail = (what) => {
   throw Error("Invalid " + what);
 };
@@ -106,9 +110,14 @@ export function validate(s) {
       typeof a.id !== "string" ||
       typeof a.caseId !== "string" ||
       !["train", "pro"].includes(a.mode) ||
-      typeof a.at !== "string" ||
+      !isDate(a.at) ||
+      (a.startedAt !== undefined && !isDate(a.startedAt)) ||
       !strings(a.skills) ||
+      !unique(a.skills) ||
       !isRecord(a.results) ||
+      // Every evaluated skill has exactly one result.
+      Object.keys(a.results).length !== a.skills.length ||
+      !a.skills.every((k) => k in a.results) ||
       !Object.values(a.results).every((r) => ["correct", "incorrect"].includes(r)) ||
       !isRecord(a.answers ?? {})
     )
@@ -116,14 +125,18 @@ export function validate(s) {
     checkGenerator(a.generator);
     checkSnapshot(a.snapshot);
   }
+  const attemptsById = new Map(s.attempts.map((a) => [a.id, a]));
   for (const e of s.helpEvents)
     if (
       !isRecord(e) ||
       typeof e.id !== "string" ||
-      typeof e.attemptId !== "string" ||
+      // null: help seen while no exercise was open (exposure before an attempt).
+      !(e.attemptId === null || typeof e.attemptId === "string") ||
       !HELP_TYPES.includes(e.type) ||
       !strings(e.skills) ||
-      typeof e.at !== "string"
+      !isDate(e.at) ||
+      // Help attached to a finished attempt must concern the same case.
+      (attemptsById.has(e.attemptId) && e.caseId !== attemptsById.get(e.attemptId).caseId)
     )
       fail("help event");
   for (const n of s.notes)
@@ -133,9 +146,11 @@ export function validate(s) {
       typeof n.caseId !== "string" ||
       typeof n.text !== "string" ||
       n.text.length > TEXT_LIMIT ||
-      !(n.at === null || typeof n.at === "string")
+      !(n.at === null || isDate(n.at))
     )
       fail("note");
+  for (const kind of ["attempts", "helpEvents", "notes"])
+    if (!unique(s[kind].map((r) => r.id))) fail("duplicate " + kind + " id");
   for (const [m, p] of Object.entries(s.pending)) {
     if (
       !["train", "pro"].includes(m) ||
@@ -144,7 +159,10 @@ export function validate(s) {
       typeof p.caseId !== "string" ||
       !Number.isInteger(p.hint) ||
       p.hint < 0 ||
-      p.hint > 3
+      p.hint > 3 ||
+      !isRecord(p.generator) ||
+      // An open exercise must be displayable: its generator must exist here.
+      !generators[`${p.generator.id}@${p.generator.version}`]
     )
       fail("pending attempt");
     checkGenerator(p.generator);
@@ -223,7 +241,10 @@ export function legacyHelpSkills(label, skills) {
   return skills;
 }
 
-function legacyAttempt(a, sourceVersion) {
+// The converted record must not depend on which old key it was read from:
+// v2 saves contain the v1 history unchanged, so both copies must give the
+// exact same record (same id, same content) and merge as duplicates.
+function legacyAttempt(a) {
   const metrics = (a.skillIds ?? METRICS).filter((k) => metricSkill[k]);
   const id =
     "legacy-" +
@@ -255,7 +276,8 @@ function legacyAttempt(a, sourceVersion) {
     ),
     answers: isRecord(a.answers) ? a.answers : {},
     at: a.at,
-    legacy: { sourceVersion, kind: a.kind, help: a.help ?? [] },
+    // `mode: null` marks the v1 prototype, which had one five-metric exercise.
+    legacy: { kind: a.kind, help: a.help ?? [], mode: a.mode ?? null },
   };
   const labels = a.help?.length ? a.help : a.kind === "assisted" ? ["retry"] : [];
   const events = labels.map((label) => ({
@@ -293,7 +315,7 @@ export function fromLegacy(s, version) {
   const attempts = [],
     helpEvents = [];
   for (const a of s.attempts) {
-    const r = legacyAttempt(a, version);
+    const r = legacyAttempt(a);
     attempts.push(r.attempt);
     helpEvents.push(...r.events);
   }
@@ -307,11 +329,16 @@ export function fromLegacy(s, version) {
 // it is reported and the existing record is kept, never silently replaced.
 export function merge(s, incoming) {
   const report = { added: 0, duplicates: 0, conflicts: [] };
+  const caseOf = new Map(
+    [...s.attempts, ...(incoming.attempts ?? [])].map((a) => [a.id, a.caseId]),
+  );
   for (const kind of ["attempts", "helpEvents", "notes"]) {
     const byId = new Map(s[kind].map((r) => [r.id, r]));
     for (const r of incoming[kind] ?? []) {
       const existing = byId.get(r.id);
-      if (!existing) {
+      if (kind === "helpEvents" && caseOf.has(r.attemptId) && caseOf.get(r.attemptId) !== r.caseId)
+        report.conflicts.push({ kind, id: r.id, reason: "case mismatch" });
+      else if (!existing) {
         s[kind].push(r);
         byId.set(r.id, r);
         report.added++;
@@ -371,7 +398,8 @@ export function openStore(storage, writable, warn) {
   let snapshot = {},
     state = initial(),
     blocked = false,
-    unreadable = [];
+    unreadable = [],
+    conflicts = [];
   const read = () => Object.fromEntries(storageKeys.map((k) => [k, storage.getItem(k)]));
   function stop(message) {
     blocked = true;
@@ -379,7 +407,11 @@ export function openStore(storage, writable, warn) {
   }
   try {
     snapshot = read();
-    state = load(snapshot).state;
+    const loaded = load(snapshot);
+    state = loaded.state;
+    // Old records whose converted form differs from the one already saved:
+    // the saved version is kept and the learner is told.
+    conflicts = loaded.reports.flatMap((r) => r.conflicts);
     if (!writable) stop("Another tab is active or browser locks are unavailable.");
   } catch (e) {
     unreadable = e.keys ?? [];
@@ -388,6 +420,7 @@ export function openStore(storage, writable, warn) {
   return {
     state,
     blocked: () => blocked,
+    conflicts: () => [...conflicts],
     // Keys holding a save that could not be read (empty if storage itself failed).
     unreadable: () => [...unreadable],
     // Current text of every Academy key, for backups. Never throws.
@@ -477,12 +510,27 @@ export function begin(s, m) {
   return p;
 }
 
+export const EXPOSURE_TYPES = ["worked-example", "definition", "solution"];
+export const EXPOSURE_DEDUP_MINUTES = 30;
+
 // Records help for every open attempt that evaluates one of `skills`.
-// Returns the modes it was recorded for.
+// Returns the modes it was recorded for. Help seen while no exercise uses
+// that skill (a lesson, a formula) is kept as an exposure with attemptId
+// null, so an attempt started soon after is not mistaken for independent
+// work (the evidence policy decides how much that counts).
 export function help(s, type, skills, label, extra) {
-  return Object.entries(s.pending)
+  const modes = Object.entries(s.pending)
     .filter(([, p]) => addHelpTo(s, p, type, skills, label, extra))
     .map(([m]) => m);
+  if (!modes.length && EXPOSURE_TYPES.includes(type) && !extra?.sourceCaseId) {
+    const since = Date.now() - EXPOSURE_DEDUP_MINUTES * 60000;
+    const recent = s.helpEvents.some(
+      (e) => e.attemptId === null && e.label === label && e.type === type && Date.parse(e.at) > since,
+    );
+    if (!recent)
+      s.helpEvents.push({ id: uuid(), attemptId: null, caseId: null, type, skills: [...skills], label, at: now() });
+  }
+  return modes;
 }
 
 export const helpOf = (s, attemptId) => s.helpEvents.filter((e) => e.attemptId === attemptId);
@@ -493,7 +541,9 @@ export function submit(s, m, answers) {
   const p = s.pending[m];
   if (!p) return null;
   const data = caseFor(p.generator);
-  answers = Object.fromEntries(Object.entries(answers ?? {}).map(([k, v]) => [k, normalizeAnswer(v)]));
+  const read = Object.fromEntries(Object.entries(answers ?? {}).map(([k, v]) => [k, readAnswer(v, k)]));
+  if (Object.values(read).some((r) => r.error)) return null;
+  answers = Object.fromEntries(Object.entries(read).map(([k, r]) => [k, r.text]));
   const items = grade(data, answers).items.filter((i) => MODE_METRICS[m].includes(i.key));
   if (items.some((i) => i.status === "invalid")) return null;
   const attempt = {
@@ -552,6 +602,42 @@ export function note(s, caseId, text) {
 
 // ---------- Answers and calculator ----------
 
+// Unit expected for each metric, and the unit words a learner may type.
+export const METRIC_UNIT = {
+  grossProfit: "€",
+  grossMarginRate: "%",
+  paidMediaCAC: "€",
+  roas: "×",
+  grossProfitLessAds: "€",
+};
+const UNIT_WORDS = { "€": "€", eur: "€", euro: "€", euros: "€", "%": "%", x: "×", "×": "×" };
+const UNIT_NAME = { "€": "euros", "%": "a percentage", "×": "a multiple (×)" };
+
+// Reads an answer for one metric. A unit is optional; if one is typed it
+// must be the metric's unit: "30.15 %" is not accepted as a CAC in euros.
+// Returns { text } (without the unit) or { error } explaining the mismatch.
+export function readAnswer(value, metric) {
+  let t = String(value ?? "").trim();
+  let unit = null;
+  const lead = /^(€|eur)\s*/i.exec(t);
+  if (lead) {
+    unit = "€";
+    t = t.slice(lead[0].length);
+  }
+  const tail = /\s*(€|eur|euros?|%|x|×)$/i.exec(t);
+  if (tail) {
+    const u = UNIT_WORDS[tail[1].toLowerCase()];
+    if (unit && u !== unit) return { error: "Use one unit only." };
+    unit = u;
+    t = t.slice(0, -tail[0].length).trim();
+  }
+  const expected = METRIC_UNIT[metric];
+  if (unit && expected && unit !== expected)
+    return { error: `This value is in ${UNIT_NAME[unit]}, but this metric is expressed in ${UNIT_NAME[expected]}.` };
+  return { text: t };
+}
+
+// Calculator input: the unit is ignored (no metric involved).
 // Learners often type the unit. "72%", "€30.15", "1.6x" and "1.6 ×" are
 // read as 72, 30.15, 1.6 and 1.6. Grouping separators stay refused:
 // "1,000" could mean one thousand or one.

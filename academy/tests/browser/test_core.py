@@ -41,7 +41,7 @@ def test_retry_next_case_and_hint_are_labelled(page):
     act(page, "next")
     assert page.locator(".tag").first.inner_text() == "Counts as: Solved on your own"
     act(page, "hint")
-    assert "Solved with a hint · CAC hint 1" in page.locator(".tag").first.inner_text()
+    assert "Solved with guidance · CAC hint 1" in page.locator(".tag").first.inner_text()
     page.reload()
     page.wait_for_selector("#nav button")
     s = saved(page)
@@ -218,3 +218,59 @@ def test_theme_is_remembered(page):
     page.reload()
     page.wait_for_selector("#nav button")
     assert page.evaluate("document.body.classList.contains('dark')") != dark
+
+
+def test_unit_mismatch_explained(page):
+    open_mode(page, "train")
+    page.fill('input[name="paidMediaCAC"]', "30.15 %")
+    page.click("#answers button.primary")
+    assert "percentage" in page.locator("#error").inner_text()
+    assert page.get_attribute('input[name="paidMediaCAC"]', "aria-invalid") == "true"
+    assert "A unit is optional" in page.locator("main").inner_text()
+
+
+def test_lesson_records_help_only_when_shown(page):
+    act(page, "lab")
+    act(page, "lab-0")  # Light lesson, step 0: context only
+    act(page, "mode-train")
+    assert page.locator(".tag").first.inner_text() == "Counts as: Solved on your own"
+    act(page, "mode-learn")
+    act(page, "step-next")  # formula shown
+    act(page, "mode-train")
+    assert "Solved with a reference · lesson formula" in page.locator(".tag").first.inner_text()
+
+
+def test_library_example_is_separate_from_definition(page):
+    open_mode(page, "train")
+    act(page, "book")
+    page.fill("#search", "cac")
+    page.locator("#formulaList > details > summary").first.click()
+    assert "reference recorded" in page.locator("#aid").inner_text()
+    page.locator("#formulaList details[data-example] summary").first.click()
+    assert "worked example recorded" in page.locator("#aid").inner_text()
+    act(page, "mode-train")
+    assert "Solved with guidance" in page.locator(".tag").first.inner_text()
+
+
+def test_full_restore_resumes_open_exercise(page, context, base_url, tmp_path):
+    open_mode(page, "train")
+    act(page, "hint")
+    act(page, "skill")
+    with page.expect_download() as dl:
+        act(page, "export")
+    file = tmp_path / "backup.json"
+    file.write_text(open(dl.value.path()).read())
+    other = context.browser.new_context(accept_downloads=True).new_page()
+    other.goto(base_url)
+    other.wait_for_selector("#nav button")
+    act(other, "skill")
+    other.set_input_files("#importFile", str(file))
+    other.wait_for_selector("#restoreSession")
+    other.check("#restoreSession")
+    other.locator('[data-action="import-confirm"]').click()
+    assert "Open exercise restored: Training" in other.locator("#importPreview").inner_text()
+    open_mode(other, "train")
+    assert "CAC hint 1" in other.locator(".tag").first.inner_text()
+    other.fill('input[name="paidMediaCAC"]', "30.15")
+    other.click("#answers button.primary")
+    assert "Solved with guidance" in other.locator("#review").inner_text()

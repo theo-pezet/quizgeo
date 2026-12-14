@@ -11,13 +11,17 @@
 //   realistic work assessed by a person; the Academy does not claim it.
 
 export const POLICY = Object.freeze({
-  version: 1,
+  // v2 (final Bedrock review): "Correction shown" instead of "reviewed",
+  // exposures before an attempt, old attempts not counted for retention,
+  // library split into definition and worked example.
+  version: 2,
   levels: ["exposed", "assisted", "guided", "with-reference", "independent", "durable"],
   // Learner-facing words: describe what happened, never a fault.
   labels: {
-    exposed: "Correction reviewed",
+    // A wrong answer only proves the correction was displayed, not read.
+    exposed: "Not solved yet · correction shown",
     assisted: "Solved with the worked solution",
-    guided: "Solved with a hint",
+    guided: "Solved with guidance",
     "with-reference": "Solved with a reference",
     independent: "Solved on your own",
     durable: "Retained over time",
@@ -34,6 +38,13 @@ export const POLICY = Object.freeze({
     tool: 4,
   },
   durable: { successes: 2, distinctCases: true, minDaysApart: 3 },
+  // Help seen with no exercise open (lesson, formula) still caps an attempt
+  // on the same skill started within this many minutes.
+  exposureWindowMinutes: 30,
+  // v1/v2 saves did not record help seen before an attempt started, so an
+  // old "independent" result is shown as such but is not enough to claim
+  // retention.
+  legacyCountsForDurable: false,
 });
 
 const DAY = 86400000;
@@ -45,9 +56,15 @@ export function attemptLevel(attempt, events, skill, policy = POLICY) {
   if (!(skill in attempt.results)) return null;
   if (attempt.results[skill] !== "correct") return 0;
   let level = 4;
-  for (const e of events)
-    if (e.attemptId === attempt.id && e.skills.includes(skill))
-      level = Math.min(level, policy.ceiling[e.type] ?? 1);
+  const start = Date.parse(attempt.startedAt ?? attempt.at);
+  const window = policy.exposureWindowMinutes * 60000;
+  for (const e of events) {
+    if (!e.skills.includes(skill)) continue;
+    const mine = e.attemptId === attempt.id;
+    const t = Date.parse(e.at);
+    const justBefore = e.attemptId === null && t <= start && start - t <= window;
+    if (mine || justBefore) level = Math.min(level, policy.ceiling[e.type] ?? 1);
+  }
   return level;
 }
 
@@ -55,11 +72,11 @@ export function attemptLevel(attempt, events, skill, policy = POLICY) {
 // `minDaysApart` days after the previous one, on distinct cases if asked.
 export function isDurable(independent, rule = POLICY.durable) {
   const list = [...independent]
-    .slice(-200)
     .map((a) => ({ caseId: a.caseId, t: Date.parse(a.at) }))
     .filter((a) => Number.isFinite(a.t))
     .sort((a, b) => a.t - b.t);
   const gap = rule.minDaysApart * DAY;
+  if (rule.successes === 2 && rule.distinctCases && !rule.forceSearch) return pairExists(list, gap);
   // Depth-first search over chains; lists are short (one learner, one skill).
   const search = (from, chain) => {
     if (chain.length >= rule.successes) return true;
@@ -75,6 +92,23 @@ export function isDurable(independent, rule = POLICY.durable) {
   return search(0, []);
 }
 
+// Exact linear check for the default rule (two successes, distinct cases):
+// only the earliest success of each case can start the best pair and only
+// the latest can end it, so comparing the two earliest starts with the two
+// latest ends (from different cases) is enough. Replaces a cap on the
+// number of successes searched, which could miss an old valid pair.
+function pairExists(list, gap) {
+  const first = new Map(),
+    last = new Map();
+  for (const a of list) {
+    if (!first.has(a.caseId) || a.t < first.get(a.caseId)) first.set(a.caseId, a.t);
+    if (!last.has(a.caseId) || a.t > last.get(a.caseId)) last.set(a.caseId, a.t);
+  }
+  const starts = [...first].sort((a, b) => a[1] - b[1]).slice(0, 2);
+  const ends = [...last].sort((a, b) => b[1] - a[1]).slice(0, 2);
+  return starts.some(([c1, t1]) => ends.some(([c2, t2]) => c1 !== c2 && t2 - t1 >= gap));
+}
+
 // Summary of one skill across every attempt.
 export function skillEvidence(state, skill, policy = POLICY) {
   const rows = [];
@@ -83,8 +117,11 @@ export function skillEvidence(state, skill, policy = POLICY) {
     if (level !== null) rows.push({ attempt: a, level });
   }
   const independent = rows.filter((r) => r.level === 4).map((r) => r.attempt);
+  const forRetention = policy.legacyCountsForDurable
+    ? independent
+    : independent.filter((a) => !a.legacy);
   const best = rows.reduce((m, r) => Math.max(m, r.level), -1);
-  const level = best === 4 && isDurable(independent, policy.durable) ? 5 : best;
+  const level = best === 4 && isDurable(forRetention, policy.durable) ? 5 : best;
   return {
     skill,
     attempts: rows.length,
@@ -107,7 +144,11 @@ export function attemptLabel(state, attempt, policy = POLICY) {
 
 // What an attempt still open would count as if answered correctly now.
 export function pendingLabel(state, pending, skills, policy = POLICY) {
-  const fake = { id: pending.id, results: Object.fromEntries(skills.map((k) => [k, "correct"])) };
+  const fake = {
+    id: pending.id,
+    startedAt: pending.startedAt,
+    results: Object.fromEntries(skills.map((k) => [k, "correct"])),
+  };
   const level = Math.min(...skills.map((k) => attemptLevel(fake, state.helpEvents, k, policy)));
   return policy.labels[policy.levels[level]];
 }

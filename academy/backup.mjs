@@ -7,18 +7,19 @@
 // saves). Records are merged by id: known ids are skipped, ids with a
 // different content are reported as conflicts and the current version wins.
 
-import { merge, validate, fromLegacy, quarantinePrefix, storageKeys } from "./progress.mjs";
+import { merge, validate, fromLegacy, quarantinePrefix, storageKeys, prefKeys } from "./progress.mjs";
 
 export const FORMAT = "skilltrail.academy.backup";
 export const MAX_IMPORT_BYTES = 5_000_000;
 
 export function exportBundle(raw, state, at = new Date().toISOString()) {
   const keys = Object.keys(raw).filter(
-    (k) => storageKeys.includes(k) || k.startsWith(quarantinePrefix),
+    (k) => storageKeys.includes(k) || prefKeys.includes(k) || k.startsWith(quarantinePrefix),
   );
   return {
     format: FORMAT,
     version: 1,
+    notice: "Practice data recorded by this browser. Not a certificate and not tamper-proof.",
     exportedAt: at,
     raw: Object.fromEntries(keys.map((k) => [k, raw[k]])),
     state,
@@ -55,11 +56,17 @@ export function parseBackup(text) {
   const records = empty(),
     sources = [],
     unreadable = [];
+  let session = null;
+  const prefs = {};
   if (obj?.format === FORMAT) {
     if (obj.version !== 1 || !obj.raw || typeof obj.raw !== "object")
       throw Error("Unsupported backup version.");
     for (const [k, value] of Object.entries(obj.raw)) {
       if (value === null) continue;
+      if (prefKeys.includes(k)) {
+        if (typeof value === "string" && value.length < 100) prefs[k] = value;
+        continue;
+      }
       try {
         addAll(records, extract(JSON.parse(value)));
         sources.push(k);
@@ -70,6 +77,7 @@ export function parseBackup(text) {
     if (obj.state) {
       try {
         addAll(records, extract(obj.state));
+        session = sessionOf(obj.state);
         sources.push("state");
       } catch {
         unreadable.push("state");
@@ -78,6 +86,7 @@ export function parseBackup(text) {
   } else {
     try {
       addAll(records, extract(obj));
+      if (obj.version === 3) session = sessionOf(obj);
       sources.push(`save v${obj.version}`);
     } catch {
       throw Error("This file is not a Skilltrail Academy backup.");
@@ -86,7 +95,32 @@ export function parseBackup(text) {
   // The same record may appear in several sources of one file.
   const dedup = empty();
   const inside = merge(dedup, records);
-  return { records: dedup, sources, unreadable, internalConflicts: inside.conflicts };
+  return { records: dedup, sources, unreadable, internalConflicts: inside.conflicts, session, prefs };
+}
+
+// Where the learner was: case numbers and open exercises (v3 only; the
+// state was validated by extract()).
+function sessionOf(state) {
+  return { seeds: { ...state.seeds }, pending: structuredClone(state.pending) };
+}
+
+// Full restore, on top of the merge: an explicit learner choice. Case
+// numbers come from the backup; an open exercise is restored only where
+// none is open now (the current one is never replaced). Returns what was
+// restored and what was kept.
+export function restoreSession(state, session) {
+  const report = { seeds: false, restored: [], kept: [] };
+  if (!session) return report;
+  state.seeds = { ...session.seeds };
+  report.seeds = true;
+  for (const [m, p] of Object.entries(session.pending)) {
+    if (state.pending[m]) report.kept.push(m);
+    else {
+      state.pending[m] = structuredClone(p);
+      report.restored.push(m);
+    }
+  }
+  return report;
 }
 
 // What an import would do, computed on a copy. Nothing is changed.

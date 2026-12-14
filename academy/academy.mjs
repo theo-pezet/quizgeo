@@ -12,11 +12,11 @@ import {
   recommendation,
   recommendations,
   compute,
-  normalizeAnswer,
+  readAnswer,
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
-import { exportBundle, parseBackup, previewImport, applyImport } from "./backup.mjs";
+import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
 const icons = {
@@ -137,7 +137,7 @@ function home() {
       "Build skills that transfer.",
       "Your path toward becoming a marketing director with expertise in web development and AI.",
     ) +
-    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${pending() ? btn("Reveal CAC formula", "reveal") : `<div class="formula">Paid-media CAC = <span class="fraction"><span>Advertising spend</span><span>New attributed customers</span></span></div>`}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
+    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
   );
 }
 function workspace() {
@@ -187,7 +187,7 @@ function formulaItems(q) {
     ? a
         .map(
           (f) =>
-            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p><strong>Example:</strong> ${f[2]}</p><p class="muted">${f[3]}</p></details>`,
+            `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p class="muted">${f[3]}</p><details data-example="${formulas.indexOf(f)}"><summary>Worked example</summary><p>${f[2]}</p></details></details>`,
         )
         .join("")
     : "<p>No matching formula.</p>";
@@ -289,6 +289,21 @@ let store, state, returnMode;
 const pending = () => Object.keys(state.pending).length > 0;
 const fmtPlain = (n) => String(n);
 const fmt = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+// Help recorded for an open attempt, plus help seen just before it started.
+function supportOf(p) {
+  const skills = (p.mode === "train" ? ["paidMediaCAC"] : keys).map((k) => metricSkill[k]);
+  const start = Date.parse(p.startedAt);
+  const before = state.helpEvents
+    .filter(
+      (e) =>
+        e.attemptId === null &&
+        e.skills.some((k) => skills.includes(k)) &&
+        start - Date.parse(e.at) >= 0 &&
+        start - Date.parse(e.at) <= POLICY.exposureWindowMinutes * 60000,
+    )
+    .map((e) => e.label + " (just before)");
+  return [...before, ...helpOf(state, p.id).map((e) => e.label)];
+}
 function calculator() {
   return `<details><summary>Calculator</summary><form id="calc">
  <label>First number<input class="field" name="left"></label>
@@ -298,7 +313,7 @@ function calculator() {
 }
 function resume() {
   return `<div class="actions">${returnMode ? btn("← Return to session", "mode-" + returnMode) : ""}</div>
- ${pending() ? '<p class="notice" id="aid" role="status">Opening a formula is recorded as using a reference, for that metric only. The calculator is never counted.</p>' : ""}`;
+ ${pending() ? '<p class="notice" id="aid" role="status">Opening a formula is recorded as using a reference, and its worked example as guidance, for that metric only. The calculator is never counted.</p>' : ""}`;
 }
 function feedback(result, d) {
   const v = calculate(d);
@@ -346,8 +361,8 @@ function practice(train) {
  ${
    r
      ? feedback(r, d)
-     : `<p class="tag">Counts as: ${pendingLabel(state, p, (train ? ["paidMediaCAC"] : keys).map((k) => metricSkill[k]))}${helpOf(state, p.id).length ? " · " + esc(helpOf(state, p.id).map((e) => e.label).join(", ")) : ""}</p>
- <p class="muted tiny">Round to two decimal places. Use a dot or comma without units or thousands separators. Hints, lessons and formulas are recorded for the metric they cover. The calculator is never counted.</p>
+     : `<p class="tag">Counts as: ${pendingLabel(state, p, (train ? ["paidMediaCAC"] : keys).map((k) => metricSkill[k]))}${supportOf(p).length ? " · " + esc(supportOf(p).join(", ")) : ""}</p>
+ <p class="muted tiny">Round to two decimal places. Use a dot or comma, no thousands separators. A unit is optional (€, %, ×) but must match the metric. Hints, lessons and formulas are recorded for the metric they cover. The calculator is never counted.</p>
  <form id="answers">${(train ? [0] : [1, 2, 0, 3, 4]).map((i) => `<label><strong>${formulas[i][0]} (${units[i]})</strong><input class="field" name="${keys[i]}" autocomplete="off" maxlength="24" value="${esc(drafts[mode][keys[i]] ?? "")}"></label>`).join("")}
  <p role="alert" id="error"></p><button class="btn primary">${train ? "Check answer" : "Submit calculations"}</button></form><div class="actions">${btn("Skip to new case", "next")}</div>
  ${
@@ -420,12 +435,18 @@ function go(target, focus = "h1") {
   }
   if (focus === "h1") window.scrollTo(0, 0);
 }
+// The Light lesson reveals the method step by step: step 0 is context only,
+// step 1 shows the formula (a reference), steps 2–3 solve an example
+// (guidance). Help is recorded only once it is actually on screen.
+function lessonSeen() {
+  if (step >= 1) help(state, "definition", [metricSkill.paidMediaCAC], "lesson formula");
+  if (step >= 2) help(state, "worked-example", [metricSkill.paidMediaCAC], "worked lesson");
+}
 function setMode(m) {
   mode = m;
   session = ["learn", "train", "pro"].indexOf(m);
   returnMode = m;
-  if (m === "learn")
-    help(state, "worked-example", [metricSkill.paidMediaCAC], "worked lesson");
+  if (m === "learn") lessonSeen();
   else if (!results[m]) begin(state, m);
   store.save();
   go("workspace");
@@ -443,6 +464,7 @@ function importView() {
   const { preview, parsed } = importing;
   const conflicts = preview.conflicts.length + parsed.internalConflicts.length;
   return `<div class="notice"><p><strong>${preview.added} new record${preview.added === 1 ? "" : "s"}</strong> to add · ${preview.duplicates} already here${conflicts ? ` · ${conflicts} conflict${conflicts === 1 ? "" : "s"}: your current version will be kept` : ""}${parsed.unreadable.length ? ` · ${parsed.unreadable.length} unreadable part${parsed.unreadable.length === 1 ? "" : "s"} left in the file` : ""}.</p>
+ ${parsed.session || Object.keys(parsed.prefs).length ? `<label class="tiny"><input type="checkbox" id="restoreSession"> Also restore where I was: case numbers, open exercises (if none is open here) and theme</label>` : ""}
  <div class="actions">${store.blocked() ? "<span class=\"tiny\">Import is unavailable while saving is disabled.</span>" : btn("Import " + preview.added, "import-confirm", true)}${btn("Cancel", "import-cancel")}</div></div>`;
 }
 function recovery() {
@@ -497,14 +519,17 @@ document.addEventListener("submit", (e) => {
     return;
   }
   if (form.id !== "answers" || results[mode]) return;
+  const read = Object.fromEntries(Object.keys(values).map((k) => [k, readAnswer(values[k], k)]));
   const invalid = Object.keys(values).filter(
-    (k) => parseAnswer(normalizeAnswer(values[k])) === null,
+    (k) => read[k].error || parseAnswer(read[k].text) === null,
   );
+  const unitError = invalid.map((k) => read[k].error).find(Boolean);
   for (const k of Object.keys(values))
     form.elements[k].setAttribute("aria-invalid", invalid.includes(k));
   if (invalid.length) {
     $("error").textContent =
-      "Enter a number in every field, with at most two decimal places. Units such as % or € are fine; thousands separators are not.";
+      unitError ??
+      "Enter a number in every field, with at most two decimal places and no thousands separators.";
     form.elements[invalid[0]].focus();
     return;
   }
@@ -514,20 +539,25 @@ document.addEventListener("submit", (e) => {
   go("workspace", "#review");
 });
 document.addEventListener("click", (e) => {
-  const detail = e.target.closest("details[data-index] summary")?.parentElement;
-  if (detail && !detail.open && pending()) {
-    const i = Number(detail.dataset.index);
+  // Library: the definition and the worked example are two levels of help
+  // (with reference / guided), recorded separately for that metric only.
+  const detail = e.target.closest("summary")?.parentElement;
+  const entry = detail?.dataset.index ?? detail?.dataset.example;
+  if (detail && !detail.open && entry !== undefined) {
+    const i = Number(entry);
+    const example = detail.dataset.example !== undefined;
     const modes = help(
       state,
-      "definition",
+      example ? "worked-example" : "definition",
       [metricSkill[keys[i]]],
-      formulas[i][0],
+      formulas[i][0] + (example ? " worked example" : ""),
     );
     store.save();
-    $("aid").textContent = modes.length
-      ? modes.map((m) => (m === "train" ? "Training" : "Deep work")).join(" and ") +
-        " · reference use recorded for " + formulas[i][0] + " only."
-      : "No open case uses this formula. Nothing recorded.";
+    if ($("aid"))
+      $("aid").textContent = modes.length
+        ? modes.map((m) => (m === "train" ? "Training" : "Deep work")).join(" and ") +
+          (example ? " · worked example" : " · reference") + " recorded for " + formulas[i][0] + " only."
+        : "No open case uses this formula. Noted as recent study.";
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
@@ -561,6 +591,8 @@ document.addEventListener("click", (e) => {
     case "step-next":
     case "step-back":
       step += a === "step-next" ? 1 : -1;
+      lessonSeen();
+      store.save();
       go("workspace", ".lesson h2");
       break;
     case "calc-reuse": {
@@ -614,9 +646,20 @@ document.addEventListener("click", (e) => {
       break;
     case "import-confirm": {
       const report = applyImport(state, importing.parsed.records);
+      let restored = "";
+      if ($("restoreSession")?.checked) {
+        const r = restoreSession(state, importing.parsed.session);
+        for (const [k, v] of Object.entries(importing.parsed.prefs))
+          if (k === THEME_KEY) setTheme(v === "dark", true);
+        restored =
+          " Case numbers restored." +
+          (r.restored.length ? ` Open exercise restored: ${r.restored.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ")}.` : "") +
+          (r.kept.length ? ` Your current open exercise was kept: ${r.kept.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ")}.` : "");
+        for (const m of r.restored) delete results[m];
+      }
       const ok = store.save();
       importing = null;
-      importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}.` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
+      importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}.${restored}` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
       go("skill", "#importPreview");
       break;
     }
@@ -657,6 +700,12 @@ function start(writable) {
   );
   state = store.state;
   $("recovery").innerHTML = recovery();
+  const differ = store.conflicts().length;
+  if (differ)
+    $("recovery").insertAdjacentHTML(
+      "beforeend",
+      `<p class="tiny">${differ} record${differ === 1 ? "" : "s"} from an older save differ${differ === 1 ? "s" : ""} from the version already saved here. The saved version was kept; the older save is unchanged. ${btn("Export backup", "export")}</p>`,
+    );
   returnMode = Object.keys(state.pending).at(-1);
   render();
 }

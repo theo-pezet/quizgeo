@@ -26,7 +26,10 @@ def test_codex_full_flow(page, context, base_url):
     p.fill("#search", "cac")
     p.locator("#formulaList summary").first.press("Enter")
     act(p, "mode-train")
-    check("Solved with a reference")  # was "Assisted" before the lot 4 policy
+    # Was "Assisted" (v0.2). Policy v2: the lesson's worked example was seen
+    # just before, so the attempt counts as guided.
+    check("Solved with guidance")
+    check("worked lesson (just before)")
     for _ in range(3):
         act(p, "hint")
     check("30.15")
@@ -42,10 +45,12 @@ def test_codex_full_flow(page, context, base_url):
     p.fill("[name=paidMediaCAC]", "abc")
     p.click("#answers button")
     check("Enter a number")
-    check("Counts as: Solved on your own")  # was check("independent") after submit
+    # Was check("independent"). The lesson seen minutes ago still counts
+    # for a new case started within the 30-minute window (policy v2).
+    check("Counts as: Solved with guidance")
     p.fill("[name=paidMediaCAC]", "0")
     p.click("#answers button")
-    check("Correction reviewed")
+    check("correction shown")
     act(p, "mode-pro")
     p.fill("#decision", "Test <safe>")
     act(p, "note")
