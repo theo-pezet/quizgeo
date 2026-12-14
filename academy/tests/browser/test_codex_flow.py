@@ -26,7 +26,7 @@ def test_codex_full_flow(page, context, base_url):
     p.fill("#search", "cac")
     p.locator("#formulaList summary").first.press("Enter")
     act(p, "mode-train")
-    check("Assisted")
+    check("Solved with a reference")  # was "Assisted" before the lot 4 policy
     for _ in range(3):
         act(p, "hint")
     check("30.15")
@@ -42,9 +42,10 @@ def test_codex_full_flow(page, context, base_url):
     p.fill("[name=paidMediaCAC]", "abc")
     p.click("#answers button")
     check("Enter a number")
+    check("Counts as: Solved on your own")  # was check("independent") after submit
     p.fill("[name=paidMediaCAC]", "0")
     p.click("#answers button")
-    check("independent")
+    check("Correction reviewed")
     act(p, "mode-pro")
     p.fill("#decision", "Test <safe>")
     act(p, "note")

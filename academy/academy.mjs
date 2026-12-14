@@ -2,7 +2,6 @@ import {
   begin,
   help,
   helpOf,
-  attemptKind,
   score,
   openStore,
   scenario,
@@ -14,6 +13,7 @@ import {
   compute,
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
+import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
@@ -135,7 +135,7 @@ function home() {
       "Build skills that transfer.",
       "Your path toward becoming a marketing director with expertise in web development and AI.",
     ) +
-    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${pending() ? btn("Reveal CAC formula · assisted", "reveal") : `<div class="formula">Paid-media CAC = <span class="fraction"><span>Advertising spend</span><span>New attributed customers</span></span></div>`}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
+    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${pending() ? btn("Reveal CAC formula", "reveal") : `<div class="formula">Paid-media CAC = <span class="fraction"><span>Advertising spend</span><span>New attributed customers</span></span></div>`}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
   );
 }
 function workspace() {
@@ -164,7 +164,7 @@ function workspace() {
       )
       .join(
         "",
-      )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Assisted practice is separate from independent evidence." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
+      )}</div><div class="workspace"><div class="lesson"><span class="eyebrow">${learn ? "WORKED EXAMPLE · NO TEST" : train ? "GUIDED PRACTICE" : "E-COMMERCE PROFITABILITY"}</span><h2>${learn ? labels[step] : train ? "Calculate paid-media CAC" : "Should the business scale its campaign?"}</h2><p>${learn ? ["Imagine 300 first-time buyers and 100 returning buyers from one month of ads. Only the 300 new buyers count here. We measure ad spend alone. Full CAC would also include costs such as staff and agency fees.", "Divide the advertising spend by the number of new customers attributed to those ads.", "Split €12,000 equally across 300 buyers. Cancel two zeros on each side to get 120 ÷ 3. Check by multiplying €40 by 300 to recover the budget.", "If each first order contributes €32 after variable costs but before ads, you are €8 short per buyer. At €50 contribution, €10 remains before overhead. The same €40 CAC can lead to different decisions."][step] : train ? "Calculate the advertising-only cost per new customer. Hints are available at any time." : "Your manager proposes doubling the advertising budget. Explain whether the information provided is enough to support that decision."}</p>${learn ? `<div class="data"><div class="datum"><small>Advertising spend</small><strong>€12,000</strong></div><div class="datum"><small>Ad-attributed new customers</small><strong>300</strong></div></div>${step >= 1 ? '<div class="explain"><div class="formula">Paid-media CAC = <span class="fraction"><span>Ad spend</span><span>New attributed customers</span></span></div>' + (step >= 2 ? "<strong>€12,000 ÷ 300 = €40</strong>" : "") + "</div>" : ""}${step === 3 ? '<div class="notice">Next evidence: contribution margin per customer, retention, full acquisition costs and incremental lift.</div>' : ""}<div class="actions">${step > 0 ? btn("← Back", "step-back") : ""}${step < 3 ? btn("Continue →", "step-next", true) : btn("Continue to training →", "mode-train", true)}</div>` : practice(train)}</div><aside><div class="panel"><h3>${learn ? "Lesson outline" : train ? "Your support toolkit" : "Decision toolkit"}</h3>${learn ? `<ol class="steps">${labels.map((l, i) => `<li class="${i === step ? "current" : ""}"><span class="stepnum">${i < step ? "✓" : i + 1}</span>${l}</li>`).join("")}</ol>` : `<p class="muted tiny">${train ? "Use hints whenever you need them. Your passport shows what you solved with support and what you solved on your own." : "Open-ended reasoning requires a rubric and review; no automatic mastery claim."}</p>`}<div class="actions">${btn("Formula library", "book")}</div>${calculator()}</div><div class="panel" style="margin-top:12px"><h3>Why this matters</h3><p class="muted tiny">As a marketing director, you need to connect acquisition costs to the economics of the business, not simply memorize a KPI.</p></div></aside></div>`
   );
 }
 function library() {
@@ -295,7 +295,7 @@ function calculator() {
 }
 function resume() {
   return `<div class="actions">${returnMode ? btn("← Return to session", "mode-" + returnMode) : ""}</div>
- ${pending() ? '<p class="notice" id="aid" role="status">Opening a relevant formula counts as assisted practice for each open case.</p>' : ""}`;
+ ${pending() ? '<p class="notice" id="aid" role="status">Opening a formula is recorded as using a reference, for that metric only. The calculator is never counted.</p>' : ""}`;
 }
 function feedback(result, d) {
   const v = calculate(d);
@@ -306,7 +306,7 @@ function feedback(result, d) {
     d.attributedRevenue + " ÷ " + d.adSpend,
     v.grossProfit + " − " + d.adSpend,
   ];
-  return `<div class="explain" id="review" tabindex="-1"><h3>${score(result.attempt)}/${result.items.length} correct · ${result.kind}</h3>
+  return `<div class="explain" id="review" tabindex="-1"><h3>${score(result.attempt)}/${result.items.length} correct · ${attemptLabel(state, result.attempt)}</h3>
  ${result.items
    .map((item) => {
      const i = keys.indexOf(item.key);
@@ -314,7 +314,7 @@ function feedback(result, d) {
    })
    .join("")}
  <p>${mode === "train" ? "Compare this cost per buyer with contribution per buyer before ads. Revenue alone cannot tell you whether acquisition pays back." : v.grossProfitLessAds < 0 ? "Store gross profit cannot cover ads this month. Check product costs and attribution before increasing spend." : "Covering ads at store level does not prove that the next euro of ad spend will pay back."}</p></div>
- <div class="actions">${btn("Retry · assisted", "retry")}${btn("New case →", "next", true)}</div>`;
+ <div class="actions">${btn("Retry this case", "retry")}${btn("New case →", "next", true)}</div>`;
 }
 function practice(train) {
   const d = scenario(state, mode),
@@ -343,8 +343,8 @@ function practice(train) {
  ${
    r
      ? feedback(r, d)
-     : `<p class="tag">${helpOf(state, p.id).length ? "Assisted · " + esc(helpOf(state, p.id).map((e) => e.label).join(", ")) : "Independent first attempt"}</p>
- <p class="muted tiny">Round to two decimal places. Use a dot or comma without units or thousands separators. Relevant hints, lessons and formulas mark this attempt as assisted.</p>
+     : `<p class="tag">Counts as: ${pendingLabel(state, p, (train ? ["paidMediaCAC"] : keys).map((k) => metricSkill[k]))}${helpOf(state, p.id).length ? " · " + esc(helpOf(state, p.id).map((e) => e.label).join(", ")) : ""}</p>
+ <p class="muted tiny">Round to two decimal places. Use a dot or comma without units or thousands separators. Hints, lessons and formulas are recorded for the metric they cover. The calculator is never counted.</p>
  <form id="answers">${(train ? [0] : [1, 2, 0, 3, 4]).map((i) => `<label><strong>${formulas[i][0]} (${units[i]})</strong><input class="field" name="${keys[i]}" autocomplete="off" maxlength="24" value="${esc(drafts[mode][keys[i]] ?? "")}"></label>`).join("")}
  <p role="alert" id="error"></p><button class="btn primary">${train ? "Check answer" : "Submit calculations"}</button></form><div class="actions">${btn("Skip to new case", "next")}</div>
  ${
@@ -377,21 +377,13 @@ function passport() {
       "Skill passport",
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
-    `<div class="section panel"><h2>Finance & Analytics</h2><div class="tablewrap"><table class="table"><thead><tr><th>Correct / attempted</th><th>Independent</th><th>Assisted</th></tr></thead><tbody>
+    `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row shows the best evidence so far for one calculation. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Calculation</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
  ${keys
-   .map(
-     (k, i) =>
-       `<tr><th>${formulas[i][0]}</th>${["independent", "assisted"]
-         .map((kind) => {
-           const id = metricSkill[k];
-           const a = state.attempts.filter(
-             (x) => attemptKind(state, x) === kind && x.skills.includes(id),
-           );
-           return `<td>${a.length ? a.filter((x) => x.results[id] === "correct").length + "/" + a.length : "—"}</td>`;
-         })
-         .join("")}</tr>`,
-   )
-   .join("")}</tbody></table></div></div>
+   .map((k, i) => {
+     const e = skillEvidence(state, metricSkill[k]);
+     return `<tr><th>${formulas[i][0]}</th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
+   })
+   .join("")}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
  <div class="section panel"><div class="sectionhead"><h2>Backup</h2>${btn("Export backup", "export")}</div>
  <p class="muted tiny">Your progress lives only in this browser. A backup file keeps everything, including saves that could not be read. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Import a backup file <input type="file" id="importFile" accept=".json,application/json"></label>
@@ -403,7 +395,7 @@ function passport() {
      .reverse()
      .map(
        (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${a.legacy?.sourceVersion === 1 ? "Finance v1" : a.mode === "train" ? "Training" : "Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptKind(state, a)} ${esc(helpOf(state, a.id).map((e) => e.label).join(", "))}</p>`,
+         `<p>${esc(a.at.slice(0, 10))} · ${a.legacy?.sourceVersion === 1 ? "Finance v1" : a.mode === "train" ? "Training" : "Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
      )
      .join("") || "No completed attempts yet."
  }

@@ -108,3 +108,26 @@ Files: `backup.mjs` (new), `progress.mjs` (`unreadable()`, `raw()`, `setAside()`
 Decision: a backup's internal duplicates (the same record in `raw` and `state`) are merged; their conflicts are counted in the preview.
 
 Tests: unit 24/24 files' checks (`backup.test.mjs`: export→wipe→import identity, double import adds nothing, conflict kept, old formats, key filtering, set-aside of v3 and legacy, set-aside refused without lock). Browser 17 passed, 2 xfailed. **Audit defect D2 fixed** (its xfail marker removed, the scenario is now a normal test).
+
+## Lot 4 — Evidence levels, policy v1 (done)
+
+File: `evidence.mjs` (new). Nothing it computes is saved: change the policy, bump `POLICY.version`, and every history is re-evaluated with no migration.
+
+| Level | Learner-facing label | Reached when, for one skill of one attempt |
+|---|---|---|
+| 0 exposed | Correction reviewed | Wrong answer (the correction was shown) |
+| 1 assisted | Solved with the worked solution | Correct after `solution`, `retry` (case already corrected) or `unknown` help |
+| 2 guided | Solved with a hint | Correct after `hint` or `worked-example` (lesson, correction of another case) |
+| 3 with-reference | Solved with a reference | Correct after `definition` (formula library, "Show formula") |
+| 4 independent | Solved on your own | Correct with no help, or only neutral `tool` use |
+| 5 durable | Retained over time | Skill level 4 at least twice, on different cases, ≥ 3 days apart |
+
+- Each help caps only the skills it concerns: help on gross margin does not touch CAC (tested).
+- Thresholds (`ceiling` per help type, `durable.successes`, `durable.minDaysApart`, `durable.distinctCases`) are data in `POLICY`, tested with other values. Durability uses an exact search, not a greedy pass (a greedy pass missed valid pairs; tested).
+- What levels mean is stated in the code and in the passport: levels 0–4 describe one exercise; level 5 is a first sign of retention; **no level is a professional certification**.
+- UI: the open attempt says how it will count ("Counts as: Solved with a hint · CAC hint 1"); the correction, the history and the passport use the same words. The passport table now shows best evidence, correct/attempted and the number of successes on your own per calculation, plus the policy version. The word "assisted" no longer appears to the learner.
+- Facets: the registry separates recall / apply / interpret / decide; today only "apply" skills are evaluated. The Deep work recommendation (`finance.ad-budget.decide`) stays unscored: open-ended reasoning needs a rubric and review.
+
+Change of behaviour to review: an old v2 attempt marked "assisted" only because of a formula opened for another metric is now shown as "Solved on your own" for the metrics that formula did not cover.
+
+Tests: unit 32/32 (`evidence.test.mjs`: every help type's ceiling, wrong answers, scope, durability rules, configurable thresholds, encouraging labels). Browser 17 passed, 2 xfailed (wording updated in Codex's scenario, each change commented).

@@ -19,7 +19,7 @@ def test_correct_answer_is_independent_and_focus_moves(page):
     open_mode(page, "train")
     page.fill('input[name="paidMediaCAC"]', "30.15")
     page.click("#answers button.primary")
-    assert "1/1 correct · independent" in page.locator("#review").inner_text()
+    assert "1/1 correct · Solved on your own" in page.locator("#review").inner_text()
     assert page.evaluate("document.activeElement.id") == "review"
 
 
@@ -32,16 +32,16 @@ def test_double_submit_records_one_attempt(page):
     assert len(saved(page)["attempts"]) == 1
 
 
-def test_retry_assisted_next_case_independent_hint_assisted(page):
+def test_retry_next_case_and_hint_are_labelled(page):
     open_mode(page, "train")
     page.fill('input[name="paidMediaCAC"]', "30.15")
     page.click("#answers button.primary")
     act(page, "retry")
-    assert "Assisted" in page.locator(".tag").first.inner_text()
+    assert "Solved with the worked solution" in page.locator(".tag").first.inner_text()
     act(page, "next")
-    assert "Independent" in page.locator(".tag").first.inner_text()
+    assert page.locator(".tag").first.inner_text() == "Counts as: Solved on your own"
     act(page, "hint")
-    assert "Assisted" in page.locator(".tag").first.inner_text()
+    assert "Solved with a hint · CAC hint 1" in page.locator(".tag").first.inner_text()
     page.reload()
     page.wait_for_selector("#nav button")
     s = saved(page)

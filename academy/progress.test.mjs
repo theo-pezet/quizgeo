@@ -9,7 +9,6 @@ import {
   begin,
   help,
   helpOf,
-  attemptKind,
   score,
   submit,
   nextCase,
@@ -25,6 +24,10 @@ import {
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { generateCase } from "./finance-engine.mjs";
+import { attemptLevel } from "./evidence.mjs";
+
+// The v1/v2 meaning of "assisted": any help recorded for the attempt.
+const kindOf = (s, a) => (helpOf(s, a.id).length ? "assisted" : "independent");
 
 const fixture = (name) =>
   readFileSync(new URL(`./tests/fixtures/${name}`, import.meta.url), "utf8");
@@ -60,7 +63,7 @@ test("invalid input, first answer, duplicate submit, retry after reload", () => 
   assert.equal(submit(s, "train", { paidMediaCAC: "1e2" }), null);
   const r = submit(s, "train", { paidMediaCAC: "30,15" });
   assert.equal(score(r.attempt), 1);
-  assert.equal(r.kind, "independent");
+  assert.equal(attemptLevel(r.attempt, s.helpEvents, CAC), 4);
   assert.equal(submit(s, "train", {}), null);
   const again = load(raw(JSON.stringify(s))).state;
   const p = begin(again, "train");
@@ -95,7 +98,8 @@ test("help is scoped to the skills it concerns", () => {
   assert.equal(helpOf(s, train.id).length, 1, "same help recorded once");
   assert.ok(helpOf(s, train.id).every((e) => e.id && e.attemptId === train.id));
   const reloaded = load(raw(JSON.stringify(s))).state;
-  assert.equal(submit(reloaded, "train", { paidMediaCAC: "0" }).kind, "assisted");
+  const { attempt } = submit(reloaded, "train", { paidMediaCAC: "30.15" });
+  assert.equal(attemptLevel(attempt, reloaded.helpEvents, CAC), 3, "with reference");
 });
 
 test("a Training correction only touches the CAC skill of an open Deep work case", () => {
@@ -115,10 +119,10 @@ test("Deep work requires five valid values and records each skill", () => {
   begin(s, "pro");
   const { grossProfitLessAds, ...four } = FIVE;
   assert.equal(submit(s, "pro", four), null);
-  const { attempt, kind } = submit(s, "pro", FIVE);
+  const { attempt } = submit(s, "pro", FIVE);
   assert.equal(score(attempt), 5);
   assert.equal(attempt.skills.length, 5);
-  assert.equal(kind, "independent");
+  assert.equal(kindOf(s, attempt), "independent");
   assert.throws(() =>
     validate({ ...s, pending: { train: { id: "x", caseId: "y", hint: 4, generator: null } } }),
   );
@@ -131,7 +135,7 @@ test("v1 save migrates with seed 0, deterministic ids and its verdicts", () => {
   assert.deepEqual(a.attempts.map((x) => x.id), b.attempts.map((x) => x.id));
   assert.ok(a.attempts.every((x) => x.id.startsWith("legacy-")));
   assert.equal(a.seeds.pro, 0);
-  assert.deepEqual(a.attempts.map((x) => attemptKind(a, x)), ["independent", "assisted"]);
+  assert.deepEqual(a.attempts.map((x) => kindOf(a, x)), ["independent", "assisted"]);
   assert.equal(a.attempts[0].snapshot.revenue, generateCase(0).revenue);
   assert.equal(a.attempts[0].snapshotSource, "regenerated");
   assert.equal(score(a.attempts[0]), 2);
@@ -147,7 +151,7 @@ test("v2 save from abb5743 migrates without loss", () => {
     assert.equal(n.caseId, o.caseId);
     assert.equal(n.at, o.at);
     assert.equal(score(n), o.score);
-    assert.equal(attemptKind(s, n), o.kind);
+    assert.equal(kindOf(s, n), o.kind);
     assert.deepEqual(n.legacy.help, o.help ?? []);
   });
   assert.deepEqual(s.seeds, { pro: old.seed, train: old.trainingSeed });

@@ -487,13 +487,6 @@ export function help(s, type, skills, label, extra) {
 
 export const helpOf = (s, attemptId) => s.helpEvents.filter((e) => e.attemptId === attemptId);
 
-// Temporary rule until the evidence policy (lot 4): any help except a
-// neutral tool makes the attempt assisted. Old attempts keep their verdict.
-export function attemptKind(s, a) {
-  if (a.legacy) return a.legacy.kind;
-  return helpOf(s, a.id).some((e) => e.type !== "tool") ? "assisted" : "independent";
-}
-
 export const score = (a) => Object.values(a.results).filter((r) => r === "correct").length;
 
 export function submit(s, m, answers) {
@@ -519,7 +512,7 @@ export function submit(s, m, answers) {
   s.attempts.push(attempt);
   delete s.pending[m];
   help(s, "worked-example", attempt.skills, "worked correction", { sourceCaseId: attempt.caseId });
-  return { attempt, items, kind: attemptKind(s, attempt) };
+  return { attempt, items };
 }
 
 export function nextCase(s, m) {
