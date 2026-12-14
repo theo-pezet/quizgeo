@@ -289,3 +289,15 @@ New content:
 Safeguard: **published generators cannot change silently.** `tests/fixtures/generator-fingerprints.json` holds a fingerprint of every generator's output (seeds 1–20); a test fails if one changes, or if a new one is not registered with `node academy/tools/fingerprints.mjs` (which only adds). Checked: all 48 phase-1 generators produce exactly what they produced at 0c3dfa5.
 
 Tests: unit 84/84, browser 33/33.
+
+## Lot C — Reviews by skill
+
+`review.mjs` (computed from stored facts, nothing saved; `REVIEW.version` 1):
+- Every practised skill gets a due date: latest answer + `intervalsDays[stage]` = 1, 3, 7, 21 days, where the stage is the number of distinct cases solved on your own (not counting old v1/v2 results). A wrong last answer brings it back after 1 day. Thresholds are data, tested.
+- **No penalty:** a missed review stays due; evidence never changes because of a review not done (tested).
+- The item: for "apply" skills, an exercise — the easiest first, harder ones once the skill has been solved on your own; for recall and interpret, the lesson's question bank, drawing a question on that exact skill (`seedForSkill`). A review always opens a case not answered before.
+- **No lesson shown first**: the review page shows the item, hints and calculator only. So a correct review answer can count as "Solved on your own", and two of them on different cases ≥ 3 days apart reach "Retained over time" (tested end to end: lesson day 0 = with reference; reviews day 2 and 6 = retained). Hints remain available and are recorded as usual — learning with support is never blocked.
+- CAC workspace skills are not scheduled here: the workspace keeps its own Training loop.
+- Interface: "Reviews" in the navigation; a banner on Home and on the programme when reviews are ready; "Ready now" and "Coming up" lists; after an answer, "Next review →".
+
+Tests: unit 90/90 (`review.test.mjs`: intervals, wrong answer, no penalty, retention via reviews, bank question on the right skill, CAC excluded), browser 34/34 (review three days later: new case, no formula, counts as on your own).

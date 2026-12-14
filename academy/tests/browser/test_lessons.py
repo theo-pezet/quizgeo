@@ -152,3 +152,36 @@ def test_lesson_pages_are_accessible(page):
     assert unnamed == 0
     page.set_viewport_size({"width": 320, "height": 700})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_review_queue_opens_new_cases_without_the_lesson(page):
+    # Practise once, then pretend three days have passed.
+    open_lesson(page, "business", "fin.markup")
+    act(page, "l-tab-practice")
+    fill_expected(page, "ex:fin.markup/markup")
+    page.click("#item button.primary")
+    first_case = saved(page)["attempts"][-1]["caseId"]
+    page.evaluate("""() => {
+      const s = JSON.parse(localStorage.getItem('skilltrail.academy.finance.v3'));
+      const back = (t) => new Date(Date.parse(t) - 3 * 86400000).toISOString();
+      for (const a of s.attempts) { a.at = back(a.at); a.startedAt = back(a.startedAt); }
+      for (const e of s.helpEvents) e.at = back(e.at);
+      localStorage.setItem('skilltrail.academy.finance.v3', JSON.stringify(s));
+    }""")
+    page.reload()
+    page.wait_for_selector("#nav button")
+    assert "ready" in page.locator("main").inner_text()
+    act(page, "review")
+    assert "Compute and convert markup" in page.locator("main").inner_text()
+    button = page.locator('[data-action^="l-review-fin.markup|"]').first
+    item = button.get_attribute("data-action").split("|")[1]
+    button.click()
+    assert "REVIEW" in page.locator("main").inner_text().upper()
+    assert "Markup (%) = (price − cost)" not in page.locator("main").inner_text(), "no formula shown first"
+    slot = f"ex:fin.markup/{item}"
+    assert saved(page)["pending"][slot]["caseId"] != first_case
+    assert "Counts as: Solved on your own" in page.locator(".item .tag").inner_text()
+    fill_expected(page, slot)
+    page.click("#item button.primary")
+    assert "Solved on your own" in page.locator("#review").inner_text()
+    assert page.errors == []

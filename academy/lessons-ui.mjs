@@ -11,6 +11,7 @@ import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./conte
 import { beginItem, submitItem, nextItem, slotOf, help, helpOf } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { skills as REGISTRY } from "./skills.mjs";
+import { schedule, dueReviews, startReview, REVIEW } from "./review.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -23,6 +24,7 @@ export function createLessonsUI(ctx) {
   const drafts = {}; // slot -> { field: value }
   let tab = "learn";
   let currentLesson = null;
+  let currentPage = "finance";
   const currentItem = {}; // lessonId -> exercise id shown in Practice
   const shownExample = new Set();
   const exercise = (ref) => {
@@ -54,6 +56,7 @@ export function createLessonsUI(ctx) {
     return (
       heading("FINANCE & ANALYTICS", "Finance & Marketing Analytics", "Nine chapters, from the arithmetic behind KPIs to executive decisions. Start anywhere: prerequisites are recommendations, not locks.") +
       (lastLesson ? `<div class="section notice"><strong>Continue where you left off:</strong> ${esc(lastLesson.title)} ${btn("Resume →", "l-lesson-" + lastLesson.id, true)}</div>` : "") +
+      reviewBanner() +
       `<div class="section"><div class="rows">${CHAPTERS.map((c, i) => {
         const available = c.lessons.length > 0;
         return `<button class="listrow" data-action="l-chapter-${c.id}"${available ? "" : ' aria-disabled="true"'}><span class="labicon" aria-hidden="true">${i + 1}</span><span class="grow"><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small></span><span class="status">${available ? (c.planned.length ? "Partly available" : "Available") : "Planned"}</span><span aria-hidden="true">›</span></button>`;
@@ -197,6 +200,7 @@ export function createLessonsUI(ctx) {
     const expected = (it) =>
       it.type === "choice" ? esc(it.options[it.expected]) : esc(String(it.expected)) + (it.unit ? " " + unitText(it.unit) : "");
     const next = l.exercises.find((e) => e.level > (l.exercises.find((x) => x.id === itemId)?.level ?? 99));
+    const inReview = currentPage.startsWith("review-item:");
     return `<div class="explain" id="review" tabindex="-1"><h3>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h3>
  ${r.items
    .map(
@@ -206,7 +210,12 @@ export function createLessonsUI(ctx) {
    .join("")}
  <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
  ${ex?.takeaway ? `<p><strong>In practice:</strong> ${esc(ex.takeaway)}</p>` : ""}</div>
- <div class="actions">${isCheck ? btn("Try another question", "l-next-" + l.id + "|" + itemId, true) : btn("Retry this case", "l-retry-" + l.id + "|" + itemId) + btn("New case →", "l-next-" + l.id + "|" + itemId, !next)}${!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : ""}</div>`;
+ <div class="actions">${
+   inReview
+     ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)
+     : (isCheck ? btn("Try another question", "l-next-" + l.id + "|" + itemId, true) : btn("Retry this case", "l-retry-" + l.id + "|" + itemId) + btn("New case →", "l-next-" + l.id + "|" + itemId, !next)) +
+       (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : "")
+ }</div>`;
   }
 
   // ---------- Actions ----------
@@ -222,6 +231,39 @@ export function createLessonsUI(ctx) {
     ctx.save();
   }
 
+  const here = (lessonId) => (currentPage.startsWith("review-item:") ? currentPage : "lesson:" + lessonId);
+
+  // ---------- Reviews ----------
+
+  const day = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  function reviewBanner() {
+    const due = dueReviews(st());
+    return due.length
+      ? `<div class="section notice"><strong>${due.length} review${due.length === 1 ? "" : "s"} ready.</strong> A few minutes, no lesson shown first: the best way to check what has stuck. ${btn("Start reviewing →", "l-reviews", true)}</div>`
+      : "";
+  }
+  function reviews() {
+    const all = schedule(st());
+    const due = dueReviews(st());
+    const later = all.filter((r) => !r.isDue).slice(0, 6);
+    const row = (r, open) =>
+      `<div class="listrow"><span class="grow"><strong>${esc(REGISTRY[r.skill].label)}</strong><small>${esc(lessonById[r.lessonId].title)} · ${r.kind === "check" ? "concept question" : "new case"} · last practised ${day(Date.parse(r.lastAt))}${r.independent ? ` · solved on your own ${r.independent}×` : ""}</small></span>${open ? btn("Review", `l-review-${r.lessonId}|${r.itemId}|${r.skill}`, true) : `<span class="status">From ${day(r.due)}</span>`}</div>`;
+    return (
+      heading("FINANCE & ANALYTICS", "Reviews", "Skills you practised come back after a few days, as new cases with no lesson shown first. Missing a review costs nothing: it simply waits.") +
+      `<div class="section"><h2>Ready now</h2>${due.length ? `<div class="rows">${due.map((r) => row(r, true)).join("")}</div>` : `<p class="muted">Nothing to review right now.${all.length ? "" : " Practise a lesson first: its skills will come back here."}</p>`}</div>` +
+      (later.length ? `<div class="section"><h2>Coming up</h2><div class="rows">${later.map((r) => row(r, false)).join("")}</div></div>` : "") +
+      `<p class="muted tiny">Intervals after each success on your own: ${REVIEW.intervalsDays.join(", ")} days (review schedule v${REVIEW.version}). Two successes on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart, show a skill as “Retained over time”.</p>`
+    );
+  }
+  function reviewItem(lessonId, itemId) {
+    const l = lessonById[lessonId];
+    return (
+      `<div class="actions back">${btn("← Reviews", "l-reviews")}</div>` +
+      heading("REVIEW", esc(itemOf(lessonId, itemId).title), esc(l.title) + " · no lesson shown first. Hints are available; they are recorded as usual.") +
+      `<div class="workspace"><div class="lesson">${item(l, itemId)}</div><aside><div class="panel"><h3>Tools</h3><p class="muted tiny">The calculator is never counted as help.</p>${calculator()}</div></aside></div>`
+    );
+  }
+
   function click(action) {
     const rest = action.slice(2);
     const dash = rest.indexOf("-");
@@ -232,6 +274,22 @@ export function createLessonsUI(ctx) {
     switch (verb) {
       case "overview":
         return ctx.go("finance");
+      case "reviews": {
+        const next = dueReviews(st())[0];
+        if (next && currentPage.startsWith("review-item:")) return click(`l-review-${next.lessonId}|${next.itemId}|${next.skill}`);
+        return ctx.go("review");
+      }
+      case "review": {
+        const [lid, iid, skill] = arg.split("|");
+        const r = schedule(st()).find((x) => x.skill === skill && x.lessonId === lid && x.itemId === iid);
+        if (!r) return ctx.go("review");
+        const slot2 = slotOf(lid, iid);
+        delete results[slot2];
+        delete drafts[slot2];
+        startReview(st(), r);
+        ctx.save();
+        return ctx.go(`review-item:${lid}|${iid}`, "#item-" + iid);
+      }
       case "chapter":
         return ctx.go("chapter:" + arg);
       case "lesson": {
@@ -261,14 +319,14 @@ export function createLessonsUI(ctx) {
         p.hint++;
         help(st(), HINT_TYPES[p.hint - 1], p.skills, "hint " + p.hint);
         ctx.save();
-        return ctx.go("lesson:" + lessonId, "#hint");
+        return ctx.go(here(lessonId), "#hint");
       }
       case "focus":
         return document.querySelector("#item [data-first], #item input")?.focus();
       case "retry":
         delete results[slot];
         delete drafts[slot];
-        return ctx.go("lesson:" + lessonId, "#item-" + itemId);
+        return ctx.go(here(lessonId), "#item-" + itemId);
       case "next":
         delete results[slot];
         delete drafts[slot];
@@ -286,14 +344,14 @@ export function createLessonsUI(ctx) {
     if (!r) return;
     if (r.errors) {
       errors[slot] = r.errors;
-      ctx.go("lesson:" + currentLesson, "#item [aria-invalid=true]");
+      ctx.go(currentPage, "#item [aria-invalid=true]");
       return;
     }
     delete errors[slot];
     delete drafts[slot];
     results[slot] = r;
     ctx.save();
-    ctx.go("lesson:" + currentLesson, "#review");
+    ctx.go(currentPage, "#review");
   }
 
   function input(el) {
@@ -323,7 +381,14 @@ export function createLessonsUI(ctx) {
 
   return {
     render(page) {
+      currentPage = page;
       if (page === "finance") return overview();
+      if (page === "review") return reviews();
+      if (page.startsWith("review-item:")) {
+        const [lid, iid] = page.slice(12).split("|");
+        currentLesson = lid;
+        return reviewItem(lid, iid);
+      }
       if (page.startsWith("chapter:")) return chapter(page.slice(8));
       if (page.startsWith("lesson:")) {
         currentLesson = page.slice(7);
@@ -336,7 +401,9 @@ export function createLessonsUI(ctx) {
     submit,
     input,
     passportRows,
+    reviewBanner: () => reviewBanner(),
     crumb(page) {
+      if (page === "review" || page.startsWith("review-item:")) return "Reviews";
       if (page.startsWith("chapter:")) return CHAPTERS.find((c) => c.id === page.slice(8))?.title;
       if (page.startsWith("lesson:")) return lessonById[page.slice(7)]?.title;
       return "Finance & Analytics";
