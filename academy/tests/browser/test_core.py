@@ -142,3 +142,45 @@ def test_v2_save_migrates_and_stays_untouched(page):
     assert len(saved(page)["attempts"]) == len(json.loads(v2)["attempts"]) + 1
     act(page, "skill")
     assert "Keep the budget until retention data arrives." in page.locator("main").text_content()
+
+
+def test_backup_keeps_unreadable_save_and_set_aside_recovers(page):
+    """Fixed audit defect D2 (Bedrock lot 3)."""
+    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v3','{broken')")
+    page.reload()
+    page.wait_for_selector("#warning:not(:empty)")
+    with page.expect_download() as dl:
+        page.locator('#recovery [data-action="export"]').click()
+    bundle = json.loads(open(dl.value.path()).read())
+    assert bundle["raw"]["skilltrail.academy.finance.v3"] == "{broken"
+    act(page, "aside-ask")
+    page.locator('[data-action="aside-confirm"]').click()
+    page.wait_for_load_state()
+    page.wait_for_selector("#nav button")
+    assert page.locator("#warning").inner_text().strip() == ""
+    kept = page.evaluate("""Object.keys(localStorage).filter(k => k.startsWith('skilltrail.academy.finance.quarantine.'))
+        .map(k => localStorage.getItem(k))""")
+    assert kept == ["{broken"]
+
+
+def test_import_preview_then_merge_without_duplicates(page, tmp_path):
+    import pathlib
+    v2 = (pathlib.Path(__file__).parents[1] / "fixtures" / "v2-abb5743.json").read_text()
+    file = tmp_path / "old-export.json"
+    file.write_text(v2)
+    act(page, "skill")
+    page.set_input_files("#importFile", str(file))
+    page.wait_for_selector('[data-action="import-confirm"]')
+    preview = page.locator("#importPreview").inner_text()
+    assert "new records" in preview
+    assert saved(page) is None, "preview changes nothing"
+    page.locator('[data-action="import-confirm"]').click()
+    assert "Imported" in page.locator("#importPreview").inner_text()
+    n = len(saved(page)["attempts"])
+    assert n == len(json.loads(v2)["attempts"])
+    page.set_input_files("#importFile", str(file))
+    page.wait_for_selector('[data-action="import-confirm"]')
+    assert "0 new records" in page.locator("#importPreview").inner_text()
+    page.locator('[data-action="import-cancel"]').click()
+    assert len(saved(page)["attempts"]) == n
+    assert page.errors == []

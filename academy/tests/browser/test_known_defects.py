@@ -22,18 +22,6 @@ def test_calculator_result_can_be_reused(page):
     assert len(out.split(".")[-1]) <= 2, out
 
 
-@pytest.mark.xfail(strict=True, reason="D2 export after an unreadable save contains no original data")
-def test_export_keeps_unreadable_save(page):
-    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v3','{broken')")
-    page.reload()
-    page.wait_for_selector("#warning:not(:empty)")
-    act(page, "skill")
-    with page.expect_download() as dl:
-        act(page, "export")
-    text = open(dl.value.path()).read()
-    assert "{broken" in text
-
-
 @pytest.mark.xfail(strict=True, reason="D3 favicon.ico missing (404)")
 def test_favicon_served(page, base_url):
     # Browsers request /favicon.ico when the page declares no icon.

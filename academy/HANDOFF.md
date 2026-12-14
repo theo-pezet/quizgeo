@@ -95,3 +95,16 @@ Limits (documented, not fixed):
 - If a v1 or v2 save is unreadable, the app blocks writes (as before). Lot 3 adds the recovery path.
 
 Tests: unit 16/16 (`progress.test.mjs` rewritten around the two real fixtures) + engine 17/17; browser 15 passed, 3 xfailed (new: v2 save migrates in the browser and stays byte-identical).
+
+## Lot 3 — Backups and recovery (done)
+
+Files: `backup.mjs` (new), `progress.mjs` (`unreadable()`, `raw()`, `setAside()`), UI in the Skill passport and under the warning banner.
+
+- **Export** (`Export backup`, also offered in the warning banner): a bundle `{format: "skilltrail.academy.backup", version: 1, exportedAt, raw, state}`. `raw` holds the exact text of the Academy keys only (v3, v2, v1 and quarantine copies), so an unreadable save travels byte for byte. `state` is omitted when a save is unreadable.
+- **Import** (file field in the passport): accepts bundles and older exports (plain v3, v2 or v1 saves; the v0.2 "Export JSON" files are plain v2). A **preview** shows records to add, those already present, conflicts and unreadable parts; nothing changes until "Import". Records are merged by id: duplicates skipped, a same id with different content is a **conflict, reported, current version kept**. Pending attempts, seeds and preferences are not imported. Limit 5 MB.
+- **Unreadable save:** writes stay blocked as before, and two explicit actions appear: download a backup, or "Set the unreadable save aside…" (two-step confirmation, no browser dialog). Setting aside copies the unreadable text under `skilltrail.academy.finance.quarantine.<time>.<v1|v2|v3>`, verifies the copy, then continues with what can still be read. An unreadable v3 save is replaced only after its copy is verified; v1/v2 keys are never modified — they are skipped while their content hash is unchanged (`ignoredLegacy`). Nothing is deleted. Needs this tab's lock.
+- We do not claim to repair corrupted data: it is preserved, not restored.
+
+Decision: a backup's internal duplicates (the same record in `raw` and `state`) are merged; their conflicts are counted in the preview.
+
+Tests: unit 24/24 files' checks (`backup.test.mjs`: export→wipe→import identity, double import adds nothing, conflict kept, old formats, key filtering, set-aside of v3 and legacy, set-aside refused without lock). Browser 17 passed, 2 xfailed. **Audit defect D2 fixed** (its xfail marker removed, the scenario is now a normal test).

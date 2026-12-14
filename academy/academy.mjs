@@ -14,6 +14,7 @@ import {
   compute,
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
+import { exportBundle, parseBackup, previewImport, applyImport } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
 const icons = {
@@ -391,7 +392,11 @@ function passport() {
          .join("")}</tr>`,
    )
    .join("")}</tbody></table></div></div>
- <div class="section panel"><div class="sectionhead"><h2>Practice history</h2>${btn("Export JSON", "export")}</div>
+ <div class="section panel"><div class="sectionhead"><h2>Backup</h2>${btn("Export backup", "export")}</div>
+ <p class="muted tiny">Your progress lives only in this browser. A backup file keeps everything, including saves that could not be read. Importing adds what is missing and never replaces what you already have.</p>
+ <label class="tiny">Import a backup file <input type="file" id="importFile" accept=".json,application/json"></label>
+ <div id="importPreview" role="status">${importView()}</div></div>
+ <div class="section panel"><div class="sectionhead"><h2>Practice history</h2></div>
  ${
    state.attempts
      .slice()
@@ -435,16 +440,46 @@ function note() {
   if (drafts.pro.note !== undefined) saveNote(state, id, drafts.pro.note);
   return store.save();
 }
+let importing = null,
+  importResult = "";
+function importView() {
+  if (!importing) return importResult;
+  if (importing.error) return `<p class="notice">${esc(importing.error)}</p>`;
+  const { preview, parsed } = importing;
+  const conflicts = preview.conflicts.length + parsed.internalConflicts.length;
+  return `<div class="notice"><p><strong>${preview.added} new record${preview.added === 1 ? "" : "s"}</strong> to add · ${preview.duplicates} already here${conflicts ? ` · ${conflicts} conflict${conflicts === 1 ? "" : "s"}: your current version will be kept` : ""}${parsed.unreadable.length ? ` · ${parsed.unreadable.length} unreadable part${parsed.unreadable.length === 1 ? "" : "s"} left in the file` : ""}.</p>
+ <div class="actions">${store.blocked() ? "<span class=\"tiny\">Import is unavailable while saving is disabled.</span>" : btn("Import " + preview.added, "import-confirm", true)}${btn("Cancel", "import-cancel")}</div></div>`;
+}
+function recovery() {
+  const keys = store.unreadable();
+  if (!keys.length) return "";
+  return `<div class="actions">${btn("Download a backup", "export")}${btn("Set the unreadable save aside…", "aside-ask")}</div><p class="tiny" id="asideText" hidden>The unreadable data is copied to a separate place in this browser, kept in your backups, and you continue with everything that can still be read. Nothing is deleted. ${btn("Set aside and continue", "aside-confirm", true)}</p>`;
+}
 function download() {
+  const bundle = exportBundle(store.raw(), store.unreadable().length ? null : state);
   const url = URL.createObjectURL(
-    new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }),
+    new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }),
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "skilltrail-finance-v3.json";
+  link.download = `skilltrail-academy-backup-${bundle.exportedAt.slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+document.addEventListener("change", async (e) => {
+  if (e.target.id !== "importFile" || !e.target.files[0]) return;
+  const file = e.target.files[0];
+  try {
+    if (file.size > 5_000_000) throw Error("File too large.");
+    const parsed = parseBackup(await file.text());
+    importing = { parsed, preview: previewImport(state, parsed.records) };
+  } catch (err) {
+    importing = { error: err.message };
+  }
+  importResult = "";
+  $("importPreview").innerHTML = importView();
+  $("importPreview").querySelector("button")?.focus();
+});
 document.addEventListener("input", (e) => {
   const t = e.target;
   if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
@@ -562,6 +597,27 @@ document.addEventListener("click", (e) => {
     case "export":
       download();
       break;
+    case "import-cancel":
+      importing = null;
+      importResult = "";
+      $("importPreview").innerHTML = importView();
+      break;
+    case "import-confirm": {
+      const report = applyImport(state, importing.parsed.records);
+      const ok = store.save();
+      importing = null;
+      importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}.` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
+      go("skill", "#importPreview");
+      break;
+    }
+    case "aside-ask":
+      $("asideText").hidden = false;
+      $("asideText").querySelector("button").focus();
+      break;
+    case "aside-confirm":
+      if (store.setAside()) location.reload();
+      else $("warning").textContent = "Could not set the save aside. Download a backup, then close other Academy tabs and try again.";
+      break;
   }
 });
 $("theme").dataset.action = "theme";
@@ -576,6 +632,7 @@ function start(writable) {
     (message) => ($("warning").textContent = message),
   );
   state = store.state;
+  $("recovery").innerHTML = recovery();
   returnMode = Object.keys(state.pending).at(-1);
   render();
 }

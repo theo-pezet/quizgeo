@@ -59,7 +59,7 @@ def test_codex_full_flow(page, context, base_url):
     check("Recommendation")
     with p.expect_download() as dl:
         act(p, "export")
-    data = json.load(open(dl.value.path()))
+    data = json.load(open(dl.value.path()))["state"]  # backup bundle (lot 3)
     assert len(data["attempts"]) == 3
     # Save format v3 (Bedrock lot 2): recommendations are versioned notes.
     assert [n["text"] for n in data["notes"] if n["caseId"] == "finance-v1-1"][-1] == "Test <safe>"

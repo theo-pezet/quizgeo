@@ -22,6 +22,8 @@ export const legacyKeys = [
   "skilltrail.academy.finance.v1",
 ];
 export const storageKeys = [key, ...legacyKeys];
+// Unreadable saves set aside by the learner are copied under this prefix.
+export const quarantinePrefix = "skilltrail.academy.finance.quarantine.";
 export const CONTENT_VERSION = 3;
 export const GENERATOR = Object.freeze({ id: "finance", version: 1 });
 export const MAX_SEED = 4294967295;
@@ -90,6 +92,14 @@ export function validate(s) {
   if (!Array.isArray(s.attempts) || !Array.isArray(s.helpEvents) || !Array.isArray(s.notes))
     fail("collections");
   if (!isRecord(s.pending) || !isRecord(s.prefs ?? {})) fail("session");
+  if (
+    s.ignoredLegacy !== undefined &&
+    (!isRecord(s.ignoredLegacy) ||
+      !Object.entries(s.ignoredLegacy).every(
+        ([k, h]) => legacyKeys.includes(k) && typeof h === "string",
+      ))
+  )
+    fail("ignored saves");
   for (const a of s.attempts) {
     if (
       !isRecord(a) ||
@@ -312,16 +322,38 @@ export function merge(s, incoming) {
   return report;
 }
 
-// raw: { [storage key]: string | null }. Throws if any present save is
-// unreadable, so the caller can block writes and leave everything untouched.
-export function load(raw) {
+// raw: { [storage key]: string | null }. Throws if a present save is
+// unreadable (error.keys lists them), so the caller can block writes and
+// leave everything untouched. A legacy save the learner chose to set aside
+// is skipped while its content is unchanged (`ignoredLegacy`, by hash).
+export function load(raw, setAside = {}) {
   const fresh = raw[key] == null;
-  const s = fresh ? initial() : validate(JSON.parse(raw[key]));
-  const v2 = raw[legacyKeys[0]] != null ? JSON.parse(raw[legacyKeys[0]]) : null;
-  const v1 = raw[legacyKeys[1]] != null ? JSON.parse(raw[legacyKeys[1]]) : null;
+  const bad = [];
+  let s = initial();
+  if (!fresh)
+    try {
+      s = validate(JSON.parse(raw[key]));
+    } catch {
+      bad.push(key);
+    }
+  const ignored = { ...s.ignoredLegacy, ...setAside };
+  const legacy = legacyKeys.map((k, i) => {
+    if (raw[k] == null || ignored[k] === hash(raw[k])) return null;
+    try {
+      return fromLegacy(JSON.parse(raw[k]), 2 - i);
+    } catch {
+      bad.push(k);
+      return null;
+    }
+  });
+  if (bad.length) throw Object.assign(Error("Unreadable save"), { keys: bad });
+  if (Object.keys(ignored).length) s.ignoredLegacy = ignored;
+  const [m2, m1] = legacy;
+  const v2 = m2 && JSON.parse(raw[legacyKeys[0]]);
+  const v1 = m1 && JSON.parse(raw[legacyKeys[1]]);
   const reports = [];
-  if (v2) reports.push(merge(s, fromLegacy(v2, 2)));
-  if (v1) reports.push(merge(s, fromLegacy(v1, 1)));
+  if (m2) reports.push(merge(s, m2));
+  if (m1) reports.push(merge(s, m1));
   if (fresh && v2) {
     s.seeds = { pro: v2.seed, train: v2.trainingSeed };
     for (const [m, p] of Object.entries(v2.pending)) {
@@ -338,7 +370,8 @@ export function load(raw) {
 export function openStore(storage, writable, warn) {
   let snapshot = {},
     state = initial(),
-    blocked = false;
+    blocked = false,
+    unreadable = [];
   const read = () => Object.fromEntries(storageKeys.map((k) => [k, storage.getItem(k)]));
   function stop(message) {
     blocked = true;
@@ -348,13 +381,52 @@ export function openStore(storage, writable, warn) {
     snapshot = read();
     state = load(snapshot).state;
     if (!writable) stop("Another tab is active or browser locks are unavailable.");
-  } catch {
+  } catch (e) {
+    unreadable = e.keys ?? [];
     stop("Storage unavailable or unreadable. Existing data left untouched.");
   }
   return {
     state,
-    raw: () => ({ ...snapshot }),
     blocked: () => blocked,
+    // Keys holding a save that could not be read (empty if storage itself failed).
+    unreadable: () => [...unreadable],
+    // Current text of every Academy key, for backups. Never throws.
+    raw() {
+      const out = {};
+      try {
+        for (const k of storageKeys) out[k] = storage.getItem(k);
+        for (let i = 0; i < storage.length; i++) {
+          const k = storage.key(i);
+          if (k?.startsWith(quarantinePrefix)) out[k] = storage.getItem(k);
+        }
+      } catch {}
+      return out;
+    },
+    // Explicit learner action: copy each unreadable save under the
+    // quarantine prefix, verify the copy, then continue without it. Legacy
+    // keys stay untouched (skipped by hash); an unreadable v3 save is
+    // replaced only after its copy is verified. Needs this tab's lock.
+    setAside() {
+      if (!writable || !unreadable.length) return false;
+      try {
+        const current = read();
+        if (storageKeys.some((k) => current[k] !== snapshot[k])) return false;
+        const stamp = now().replace(/[:.]/g, "-");
+        const ignore = {};
+        for (const k of unreadable) {
+          const copy = quarantinePrefix + stamp + "." + k.split(".").pop();
+          storage.setItem(copy, current[k]);
+          if (storage.getItem(copy) !== current[k]) return false;
+          if (k !== key) ignore[k] = hash(current[k]);
+        }
+        const base = unreadable.includes(key) ? { ...current, [key]: null } : current;
+        const next = load(base, ignore).state;
+        storage.setItem(key, JSON.stringify(next));
+        return true;
+      } catch {
+        return false;
+      }
+    },
     save() {
       if (blocked) return false;
       try {
