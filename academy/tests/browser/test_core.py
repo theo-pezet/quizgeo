@@ -44,7 +44,9 @@ def test_retry_assisted_next_case_independent_hint_assisted(page):
     assert "Assisted" in page.locator(".tag").first.inner_text()
     page.reload()
     page.wait_for_selector("#nav button")
-    assert "CAC hint 1" in saved(page)["pending"]["train"]["help"]
+    s = saved(page)
+    labels = [e["label"] for e in s["helpEvents"] if e["attemptId"] == s["pending"]["train"]["id"]]
+    assert labels == ["CAC hint 1"]
 
 
 def test_invalid_input_refused_accessibly(page):
@@ -73,11 +75,11 @@ def test_second_tab_is_read_only(page, context, base_url):
 
 
 def test_corrupt_save_left_untouched(page):
-    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v2','{broken')")
+    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v3','{broken')")
     page.reload()
     page.wait_for_selector("#warning:not(:empty)")
     assert "unreadable" in page.locator("#warning").inner_text()
-    assert page.evaluate("localStorage.getItem('skilltrail.academy.finance.v2')") == "{broken"
+    assert page.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") == "{broken"
 
 
 def test_v1_history_visible_in_passport(page):
@@ -88,7 +90,7 @@ def test_v1_history_visible_in_passport(page):
     page.reload()
     page.wait_for_selector("#nav button")
     act(page, "skill")
-    assert "finance-v1-3" in page.locator("main").inner_text()
+    assert "finance-v1-3" in page.locator("main").text_content()
 
 
 def test_no_horizontal_overflow_at_320px(page):
@@ -124,3 +126,19 @@ def test_controls_have_accessible_names(page):
         !(e.getAttribute('aria-label') || [...(e.labels || [])].map(l => l.textContent).join('') || e.textContent).trim()
       ).map(e => e.outerHTML.slice(0, 80))""")
     assert unnamed == []
+
+
+def test_v2_save_migrates_and_stays_untouched(page):
+    import pathlib
+    v2 = (pathlib.Path(__file__).parents[1] / "fixtures" / "v2-abb5743.json").read_text()
+    page.evaluate("v => localStorage.setItem('skilltrail.academy.finance.v2', v)", v2)
+    page.reload()
+    page.wait_for_selector("#nav button")
+    assert page.locator("#warning").inner_text().strip() == ""
+    open_mode(page, "train")
+    page.fill('input[name="paidMediaCAC"]', "1")
+    page.click("#answers button.primary")
+    assert page.evaluate("localStorage.getItem('skilltrail.academy.finance.v2')") == v2
+    assert len(saved(page)["attempts"]) == len(json.loads(v2)["attempts"]) + 1
+    act(page, "skill")
+    assert "Keep the budget until retention data arrives." in page.locator("main").text_content()

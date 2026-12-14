@@ -74,3 +74,24 @@ CI: `.github/workflows/academy-tests.yml` runs both on pushes to `academy/**` br
   - `test_codex_flow.py`: Codex's end-to-end scenario (`originaux/check.py` from his handoff archive), adapted to the shared fixtures. Its keyboard-return step only runs once the "Back to answer" button exists.
   - `test_known_defects.py`: the three real defects of the audit, as **strict xfail** — D1 calculator shows 15 decimals, D2 export after an unreadable save holds no original data, D3 missing favicon. When a defect is fixed the test turns red until its marker is removed, so a fix cannot go unnoticed and the markers cannot hide other regressions. The fourth audit failure (unnamed controls) was a false positive of the audit script: now a normal passing test.
 - Results (Chrome, local): unit 7/7 files (17/17 engine checks + 6/6 progress), browser 14 passed, 3 xfailed.
+
+## Lot 2 — Save format v3 (done)
+
+New key `skilltrail.academy.finance.v3`. Files: `progress.mjs` (rewritten), `ids.mjs`, `skills.mjs`, fixtures in `tests/fixtures/`.
+
+- **Facts, not verdicts.** An attempt stores `results` per skill, `answers`, `generator {id, version, seed}`, `snapshot` (the five figures shown) and `startedAt`/`at`. Help is a separate list `helpEvents {id, attemptId, caseId, type, skills, label, at}`. Help types: `retry`, `solution`, `worked-example`, `hint`, `definition`, `tool`, `unknown`.
+- **Four separate versions:** `registryVersion` (skills.mjs), `contentVersion` (3, per attempt), generator version (per attempt), and the evaluation policy version (lot 4).
+- **Skill ids** `<domain>.<concept>.<facet>` with facets recall / apply / interpret / decide, e.g. `finance.paid-media-cac.apply`. Ids are permanent; renames go through `aliases`. Format chosen so the mobile app can adopt the same registry later (not done: mobile untouched).
+- **Ids.** New attempts, help events and notes: `crypto.randomUUID()` (fallback `getRandomValues`). The pending attempt gets its id at `begin`, so help is linked to it before submission. Migrated records: `legacy-<64-bit hash of their canonical content>`.
+- **Migration.** v1 and v2 keys are never written or deleted. They are re-read and merged on every start; the merge is idempotent (same id + same content = duplicate, skipped). Consequence: an old v2 tab that keeps writing is picked up at the next start. Seeds and pending attempts come from v2 only on the first migration. Seed 0 is now accepted. Old attempts keep their old verdict (`legacy.kind`); old help labels are mapped to types and skills (`CAC hint 1/2/3` → hint/definition/solution, formula names → definition of that metric, lessons/corrections → worked-example).
+- **Scoped help.** Help is recorded only on open attempts that evaluate the same skill: the margin formula no longer touches Training; a Training correction marks only the CAC skill of an open Deep work case (as a worked example from another case, `sourceCaseId`).
+- **Recommendations** are versioned notes (max 4,000 characters, last 20 versions per case kept).
+- **Web Lock name unchanged** (`skilltrail.finance.v2`) on purpose: a tab still running the old code and a tab running v3 exclude each other.
+
+Limits (documented, not fixed):
+- Deduplication of old history relies on content: two old attempts identical in every field, including the millisecond timestamp, become one. They could not be told apart anyway.
+- Old help scope is reconstructed from labels; for `retry`, `worked correction` and unknown labels it covers every skill of the attempt.
+- Snapshots of old attempts are regenerated from generator finance@1 (`snapshotSource: "regenerated"`); this is exact as long as finance@1 is never modified — it is frozen.
+- If a v1 or v2 save is unreadable, the app blocks writes (as before). Lot 3 adds the recovery path.
+
+Tests: unit 16/16 (`progress.test.mjs` rewritten around the two real fixtures) + engine 17/17; browser 15 passed, 3 xfailed (new: v2 save migrates in the browser and stays byte-identical).

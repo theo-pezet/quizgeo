@@ -61,7 +61,8 @@ def test_codex_full_flow(page, context, base_url):
         act(p, "export")
     data = json.load(open(dl.value.path()))
     assert len(data["attempts"]) == 3
-    assert data["recommendations"]["finance-v1-1"] == "Test <safe>"
+    # Save format v3 (Bedrock lot 2): recommendations are versioned notes.
+    assert [n["text"] for n in data["notes"] if n["caseId"] == "finance-v1-1"][-1] == "Test <safe>"
     q = context.new_page()
     q.goto(base_url)
     q.wait_for_selector("#warning:not(:empty)")
@@ -78,8 +79,8 @@ def test_codex_full_flow(page, context, base_url):
     p.fill("[name=right]", "2")
     p.click("#calc button")
     check("6.25")
-    p.evaluate("localStorage.setItem('skilltrail.academy.finance.v2','{')")
+    p.evaluate("localStorage.setItem('skilltrail.academy.finance.v3','{')")
     p.reload()
     p.wait_for_selector("#warning:not(:empty)")
-    assert p.evaluate("localStorage.getItem('skilltrail.academy.finance.v2')") == "{"
+    assert p.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") == "{"
     assert p.errors == []

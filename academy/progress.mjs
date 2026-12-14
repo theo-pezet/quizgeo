@@ -1,100 +1,371 @@
+// Learner progress, save format v3 (Mission Bedrock).
+//
+// Principles
+// - Store facts, not verdicts: attempts, answers and help events. Whether an
+//   attempt counts as independent is computed later by a versioned policy.
+// - Every record has an id. New ids are random; ids of records migrated from
+//   v1/v2 are derived from their content (see ids.mjs), so re-migrating or
+//   re-importing the same history never duplicates it.
+// - An attempt stores the figures the learner actually saw (`snapshot`) and
+//   the generator that produced them, so a future generator cannot rewrite
+//   past cases.
+// - Old saves (v1, v2) are never modified or deleted. They are read and
+//   merged into v3 on every start, which is idempotent.
+
 import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
-export const key = "skilltrail.academy.finance.v2";
-export const legacy = "skilltrail.academy.finance.v1";
-const initial = () => ({
-  version: 2,
-  seed: 1,
-  trainingSeed: 100001,
-  attempts: [],
-  recommendations: {},
-  pending: {},
-  notes: [],
-});
-const strings = (a) =>
-  Array.isArray(a) && a.every((x) => typeof x === "string");
-const record = (x) => x && typeof x === "object" && !Array.isArray(x);
-export function load(raw, old) {
-  if (raw === null && old === null) return initial();
-  const s = JSON.parse(raw ?? old);
-  generateCase(s.seed);
+import { uuid, hash, canonical } from "./ids.mjs";
+import { metricSkill, registryVersion } from "./skills.mjs";
+
+export const key = "skilltrail.academy.finance.v3";
+export const legacyKeys = [
+  "skilltrail.academy.finance.v2",
+  "skilltrail.academy.finance.v1",
+];
+export const storageKeys = [key, ...legacyKeys];
+export const CONTENT_VERSION = 3;
+export const GENERATOR = Object.freeze({ id: "finance", version: 1 });
+export const MAX_SEED = 4294967295;
+export const TEXT_LIMIT = 4000;
+export const NOTES_PER_CASE = 20;
+
+const generators = { "finance@1": generateCase };
+const METRICS = Object.keys(metricSkill);
+export const MODE_METRICS = { train: ["paidMediaCAC"], pro: METRICS };
+const FIELDS = ["revenue", "cogs", "adSpend", "attributedRevenue", "newCustomers"];
+export const HELP_TYPES = [
+  "retry",
+  "solution",
+  "worked-example",
+  "hint",
+  "definition",
+  "tool",
+  "unknown",
+];
+
+const now = () => new Date().toISOString();
+const isRecord = (x) => x && typeof x === "object" && !Array.isArray(x);
+const strings = (a) => Array.isArray(a) && a.every((x) => typeof x === "string");
+const isSeed = (n) => Number.isInteger(n) && n >= 0 && n <= MAX_SEED;
+const fail = (what) => {
+  throw Error("Invalid " + what);
+};
+
+export function initial() {
+  return {
+    schema: "skilltrail.academy.finance",
+    version: 3,
+    registryVersion,
+    seeds: { pro: 1, train: 100001 },
+    attempts: [],
+    helpEvents: [],
+    pending: {},
+    notes: [],
+    prefs: {},
+  };
+}
+
+export function caseFor(ref) {
+  const make = generators[`${ref.id}@${ref.version}`];
+  if (!make) throw Error(`Unknown generator ${ref.id}@${ref.version}`);
+  return make(ref.seed);
+}
+
+const snapshotOf = (data) => Object.fromEntries(FIELDS.map((f) => [f, data[f]]));
+const skillsOf = (mode) => MODE_METRICS[mode].map((k) => metricSkill[k]);
+
+// ---------- Validation of v3 ----------
+
+function checkGenerator(g) {
+  if (g === null) return;
+  if (!isRecord(g) || typeof g.id !== "string" || !Number.isInteger(g.version) || !isSeed(g.seed))
+    fail("generator");
+}
+function checkSnapshot(x) {
+  if (x === null) return;
+  if (!isRecord(x) || !FIELDS.every((f) => Number.isFinite(x[f]))) fail("snapshot");
+}
+export function validate(s) {
+  if (!isRecord(s) || s.schema !== "skilltrail.academy.finance" || s.version !== 3) fail("save");
+  if (!isRecord(s.seeds) || !isSeed(s.seeds.pro) || !isSeed(s.seeds.train)) fail("seeds");
+  if (!Array.isArray(s.attempts) || !Array.isArray(s.helpEvents) || !Array.isArray(s.notes))
+    fail("collections");
+  if (!isRecord(s.pending) || !isRecord(s.prefs ?? {})) fail("session");
+  for (const a of s.attempts) {
+    if (
+      !isRecord(a) ||
+      typeof a.id !== "string" ||
+      typeof a.caseId !== "string" ||
+      !["train", "pro"].includes(a.mode) ||
+      typeof a.at !== "string" ||
+      !strings(a.skills) ||
+      !isRecord(a.results) ||
+      !Object.values(a.results).every((r) => ["correct", "incorrect"].includes(r)) ||
+      !isRecord(a.answers ?? {})
+    )
+      fail("attempt");
+    checkGenerator(a.generator);
+    checkSnapshot(a.snapshot);
+  }
+  for (const e of s.helpEvents)
+    if (
+      !isRecord(e) ||
+      typeof e.id !== "string" ||
+      typeof e.attemptId !== "string" ||
+      !HELP_TYPES.includes(e.type) ||
+      !strings(e.skills) ||
+      typeof e.at !== "string"
+    )
+      fail("help event");
+  for (const n of s.notes)
+    if (
+      !isRecord(n) ||
+      typeof n.id !== "string" ||
+      typeof n.caseId !== "string" ||
+      typeof n.text !== "string" ||
+      n.text.length > TEXT_LIMIT ||
+      !(n.at === null || typeof n.at === "string")
+    )
+      fail("note");
+  for (const [m, p] of Object.entries(s.pending)) {
+    if (
+      !["train", "pro"].includes(m) ||
+      !isRecord(p) ||
+      typeof p.id !== "string" ||
+      typeof p.caseId !== "string" ||
+      !Number.isInteger(p.hint) ||
+      p.hint < 0 ||
+      p.hint > 3
+    )
+      fail("pending attempt");
+    checkGenerator(p.generator);
+  }
+  return s;
+}
+
+// ---------- Legacy saves (v1, v2) ----------
+
+// Same rules as the v2 loader written by Codex, except that seed 0 is valid.
+function checkLegacy(s, version) {
   if (
-    !s.seed ||
-    s.version !== (raw === null ? 1 : 2) ||
-    !record(s.recommendations) ||
+    !isRecord(s) ||
+    s.version !== version ||
+    !isSeed(s.seed) ||
+    !isRecord(s.recommendations) ||
     !strings(Object.values(s.recommendations)) ||
     !Array.isArray(s.attempts) ||
     !s.attempts.every(
       (a) =>
+        isRecord(a) &&
         typeof a.caseId === "string" &&
         (a.help === undefined || strings(a.help)) &&
         (a.skillIds === undefined || strings(a.skillIds)) &&
-        (a.contentVersion !== 2 || (strings(a.help) && strings(a.skillIds))) &&
         strings(a.correctKeys) &&
         Number.isInteger(a.score) &&
         ["independent", "assisted"].includes(a.kind) &&
         typeof a.at === "string",
     )
   )
-    throw Error("Invalid history");
-  if (raw === null)
-    return {
-      ...initial(),
-      seed: s.seed,
-      attempts: s.attempts,
-      recommendations: s.recommendations,
-    };
-  generateCase(s.trainingSeed);
-  if (
-    !record(s.pending) ||
-    !Object.keys(s.pending).every((m) => ["train", "pro"].includes(m)) ||
-    !Object.values(s.pending).every(
-      (p) =>
-        strings(p.help) &&
-        (!p.hint || p.help.length > 0) &&
-        Number.isInteger(p.hint) &&
-        p.hint >= 0 &&
-        p.hint <= 3,
-    ) ||
-    !Array.isArray(s.notes)
-  )
-    throw Error("Invalid session");
+    fail(`v${version} history`);
+  if (version === 2) {
+    if (
+      !isSeed(s.trainingSeed) ||
+      !isRecord(s.pending) ||
+      !Object.entries(s.pending).every(
+        ([m, p]) =>
+          ["train", "pro"].includes(m) &&
+          isRecord(p) &&
+          strings(p.help) &&
+          Number.isInteger(p.hint) &&
+          p.hint >= 0 &&
+          p.hint <= 3,
+      ) ||
+      !Array.isArray(s.notes) ||
+      !s.notes.every(
+        (n) => isRecord(n) && typeof n.caseId === "string" && typeof n.text === "string",
+      )
+    )
+      fail("v2 session");
+  }
   return s;
 }
+
+// Old help labels -> help types and skills (see legacyHelpSkills).
+export function legacyHelpType(label) {
+  if (label === "retry") return "retry";
+  const hint = /^CAC hint (\d)$/.exec(label);
+  if (hint) return ["hint", "definition", "solution"][Number(hint[1]) - 1] ?? "unknown";
+  if (label === "worked lesson" || label === "worked correction") return "worked-example";
+  if (FORMULA_METRIC[label]) return "definition";
+  return "unknown";
+}
+
+const FORMULA_METRIC = {
+  "Paid-media CAC": "paidMediaCAC",
+  "Gross Profit": "grossProfit",
+  "Gross Margin Rate": "grossMarginRate",
+  ROAS: "roas",
+  "Gross Profit Less Ads": "grossProfitLessAds",
+};
+// Which skills an old help label concerned. When unknown, all of them.
+export function legacyHelpSkills(label, skills) {
+  if (FORMULA_METRIC[label]) return [metricSkill[FORMULA_METRIC[label]]];
+  if (/^CAC hint \d$/.test(label) || label === "worked lesson") return [metricSkill.paidMediaCAC];
+  return skills;
+}
+
+function legacyAttempt(a, sourceVersion) {
+  const metrics = (a.skillIds ?? METRICS).filter((k) => metricSkill[k]);
+  const id =
+    "legacy-" +
+    hash(
+      canonical({
+        caseId: a.caseId,
+        at: a.at,
+        answers: a.answers,
+        score: a.score,
+        correctKeys: a.correctKeys,
+        kind: a.kind,
+        help: a.help,
+        mode: a.mode,
+      }),
+    );
+  const seed = /^finance-v1-(\d+)$/.exec(a.caseId);
+  const generator = seed && isSeed(Number(seed[1])) ? { ...GENERATOR, seed: Number(seed[1]) } : null;
+  const attempt = {
+    id,
+    caseId: a.caseId,
+    mode: a.mode === "Training" ? "train" : "pro",
+    generator,
+    snapshot: generator ? snapshotOf(caseFor(generator)) : null,
+    snapshotSource: "regenerated",
+    contentVersion: a.contentVersion ?? 1,
+    skills: metrics.map((k) => metricSkill[k]),
+    results: Object.fromEntries(
+      metrics.map((k) => [metricSkill[k], a.correctKeys.includes(k) ? "correct" : "incorrect"]),
+    ),
+    answers: isRecord(a.answers) ? a.answers : {},
+    at: a.at,
+    legacy: { sourceVersion, kind: a.kind, help: a.help ?? [] },
+  };
+  const labels = a.help?.length ? a.help : a.kind === "assisted" ? ["retry"] : [];
+  const events = labels.map((label) => ({
+    id: "legacy-" + hash(id + "|" + label),
+    attemptId: id,
+    caseId: a.caseId,
+    type: legacyHelpType(label),
+    skills: legacyHelpSkills(label, attempt.skills).filter((k) => attempt.skills.includes(k)),
+    label,
+    at: a.at,
+  }));
+  return { attempt, events };
+}
+
+function legacyNotes(s) {
+  const notes = (s.notes ?? []).map((n) => ({
+    id: "legacy-" + hash(canonical({ caseId: n.caseId, at: n.at ?? null, text: n.text })),
+    caseId: n.caseId,
+    at: typeof n.at === "string" ? n.at : null,
+    text: n.text.slice(0, TEXT_LIMIT),
+  }));
+  for (const [caseId, text] of Object.entries(s.recommendations))
+    if (!notes.some((n) => n.caseId === caseId && n.text === text))
+      notes.push({
+        id: "legacy-" + hash(canonical({ caseId, recommendation: text })),
+        caseId,
+        at: null,
+        text: text.slice(0, TEXT_LIMIT),
+      });
+  return notes;
+}
+
+export function fromLegacy(s, version) {
+  checkLegacy(s, version);
+  const attempts = [],
+    helpEvents = [];
+  for (const a of s.attempts) {
+    const r = legacyAttempt(a, version);
+    attempts.push(r.attempt);
+    helpEvents.push(...r.events);
+  }
+  return { attempts, helpEvents, notes: legacyNotes(s) };
+}
+
+// ---------- Merging (migration and import) ----------
+
+// Adds records whose id is unknown. A known id with identical content is a
+// duplicate and is skipped. A known id with different content is a conflict:
+// it is reported and the existing record is kept, never silently replaced.
+export function merge(s, incoming) {
+  const report = { added: 0, duplicates: 0, conflicts: [] };
+  for (const kind of ["attempts", "helpEvents", "notes"]) {
+    const byId = new Map(s[kind].map((r) => [r.id, r]));
+    for (const r of incoming[kind] ?? []) {
+      const existing = byId.get(r.id);
+      if (!existing) {
+        s[kind].push(r);
+        byId.set(r.id, r);
+        report.added++;
+      } else if (canonical(existing) === canonical(r)) report.duplicates++;
+      else report.conflicts.push({ kind, id: r.id });
+    }
+  }
+  return report;
+}
+
+// raw: { [storage key]: string | null }. Throws if any present save is
+// unreadable, so the caller can block writes and leave everything untouched.
+export function load(raw) {
+  const fresh = raw[key] == null;
+  const s = fresh ? initial() : validate(JSON.parse(raw[key]));
+  const v2 = raw[legacyKeys[0]] != null ? JSON.parse(raw[legacyKeys[0]]) : null;
+  const v1 = raw[legacyKeys[1]] != null ? JSON.parse(raw[legacyKeys[1]]) : null;
+  const reports = [];
+  if (v2) reports.push(merge(s, fromLegacy(v2, 2)));
+  if (v1) reports.push(merge(s, fromLegacy(v1, 1)));
+  if (fresh && v2) {
+    s.seeds = { pro: v2.seed, train: v2.trainingSeed };
+    for (const [m, p] of Object.entries(v2.pending)) {
+      const pending = begin(s, m);
+      pending.hint = p.hint;
+      for (const label of p.help)
+        if (label !== "retry")
+          addHelpTo(s, pending, legacyHelpType(label), legacyHelpSkills(label, skillsOf(m)), label);
+    }
+  } else if (fresh && v1) s.seeds.pro = v1.seed;
+  return { state: s, reports };
+}
+
 export function openStore(storage, writable, warn) {
-  let snapshot,
-    old,
+  let snapshot = {},
     state = initial(),
     blocked = false;
+  const read = () => Object.fromEntries(storageKeys.map((k) => [k, storage.getItem(k)]));
   function stop(message) {
     blocked = true;
-    warn(
-      message + " Local writes disabled. Export this session before reloading.",
-    );
+    warn(message + " Local writes disabled. Export this session before reloading.");
   }
   try {
-    snapshot = storage.getItem(key);
-    old = storage.getItem(legacy);
-    state = load(snapshot, old);
-    if (!writable)
-      stop("Another tab is active or browser locks are unavailable.");
+    snapshot = read();
+    state = load(snapshot).state;
+    if (!writable) stop("Another tab is active or browser locks are unavailable.");
   } catch {
     stop("Storage unavailable or unreadable. Existing data left untouched.");
   }
   return {
     state,
+    raw: () => ({ ...snapshot }),
+    blocked: () => blocked,
     save() {
       if (blocked) return false;
       try {
-        if (
-          storage.getItem(key) !== snapshot ||
-          storage.getItem(legacy) !== old
-        ) {
+        const current = read();
+        if (storageKeys.some((k) => current[k] !== snapshot[k])) {
           stop("Progress changed elsewhere.");
           return false;
         }
         const next = JSON.stringify(state);
         storage.setItem(key, next);
-        snapshot = next;
+        snapshot[key] = next;
         return true;
       } catch {
         stop("Could not save progress.");
@@ -103,57 +374,121 @@ export function openStore(storage, writable, warn) {
     },
   };
 }
+
+// ---------- Practice ----------
+
 export function scenario(s, m) {
-  return generateCase(m === "train" ? s.trainingSeed : s.seed);
+  const p = s.pending[m];
+  return caseFor(p?.generator ?? { ...GENERATOR, seed: s.seeds[m] });
 }
+
+function addHelpTo(s, p, type, skills, label, extra = {}) {
+  const evaluated = skillsOf(p.mode ?? (p === s.pending.train ? "train" : "pro"));
+  const scope = skills.filter((k) => evaluated.includes(k));
+  if (!scope.length) return null;
+  const same = s.helpEvents.find(
+    (e) => e.attemptId === p.id && e.type === type && e.label === label,
+  );
+  if (same) return same;
+  const event = { id: uuid(), attemptId: p.id, caseId: p.caseId, type, skills: scope, label, at: now(), ...extra };
+  s.helpEvents.push(event);
+  return event;
+}
+
 export function begin(s, m) {
-  const id = scenario(s, m).id;
-  return (s.pending[m] ??= {
-    help: s.attempts.some((a) => a.caseId === id) ? ["retry"] : [],
-    hint: 0,
-  });
+  if (s.pending[m]) return s.pending[m];
+  const generator = { ...GENERATOR, seed: s.seeds[m] };
+  const data = caseFor(generator);
+  const p = (s.pending[m] = { id: uuid(), mode: m, caseId: data.id, generator, startedAt: now(), hint: 0 });
+  if (s.attempts.some((a) => a.caseId === data.id))
+    addHelpTo(s, p, "retry", skillsOf(m), "retry");
+  return p;
 }
-export function assist(s, reason, otherMetricsOnly = false) {
-  for (const [m, p] of Object.entries(s.pending)) {
-    if (otherMetricsOnly && m === "train") continue;
-    if (!p.help.includes(reason)) p.help.push(reason);
-  }
+
+// Records help for every open attempt that evaluates one of `skills`.
+// Returns the modes it was recorded for.
+export function help(s, type, skills, label, extra) {
+  return Object.entries(s.pending)
+    .filter(([, p]) => addHelpTo(s, p, type, skills, label, extra))
+    .map(([m]) => m);
 }
+
+export const helpOf = (s, attemptId) => s.helpEvents.filter((e) => e.attemptId === attemptId);
+
+// Temporary rule until the evidence policy (lot 4): any help except a
+// neutral tool makes the attempt assisted. Old attempts keep their verdict.
+export function attemptKind(s, a) {
+  if (a.legacy) return a.legacy.kind;
+  return helpOf(s, a.id).some((e) => e.type !== "tool") ? "assisted" : "independent";
+}
+
+export const score = (a) => Object.values(a.results).filter((r) => r === "correct").length;
+
 export function submit(s, m, answers) {
   const p = s.pending[m];
   if (!p) return null;
-  const data = scenario(s, m);
-  const items = grade(data, answers).items.filter(
-    (i) => m === "pro" || i.key === "paidMediaCAC",
-  );
+  const data = caseFor(p.generator);
+  const items = grade(data, answers).items.filter((i) => MODE_METRICS[m].includes(i.key));
   if (items.some((i) => i.status === "invalid")) return null;
-  const correctKeys = items
-    .filter((i) => i.status === "correct")
-    .map((i) => i.key);
   const attempt = {
-    caseId: data.id,
-    mode: m === "train" ? "Training" : "Deep work",
-    skillIds: items.map((i) => i.key),
-    contentVersion: 2,
-    help: [...p.help],
-    kind: p.help.length ? "assisted" : "independent",
-    score: correctKeys.length,
-    total: items.length,
-    correctKeys,
-    answers,
-    at: new Date().toISOString(),
+    id: p.id,
+    caseId: p.caseId,
+    mode: m,
+    generator: p.generator,
+    snapshot: snapshotOf(data),
+    snapshotSource: "shown",
+    contentVersion: CONTENT_VERSION,
+    skills: items.map((i) => metricSkill[i.key]),
+    results: Object.fromEntries(items.map((i) => [metricSkill[i.key], i.status])),
+    answers: Object.fromEntries(items.map((i) => [i.key, String(answers[i.key])])),
+    startedAt: p.startedAt,
+    at: now(),
   };
   s.attempts.push(attempt);
   delete s.pending[m];
-  assist(s, "worked correction", m === "train");
-  return { attempt, items };
+  help(s, "worked-example", attempt.skills, "worked correction", { sourceCaseId: attempt.caseId });
+  return { attempt, items, kind: attemptKind(s, attempt) };
 }
+
+export function nextCase(s, m) {
+  if (s.seeds[m] >= MAX_SEED) return false;
+  s.seeds[m]++;
+  delete s.pending[m];
+  return true;
+}
+
+// ---------- Recommendations ----------
+
+// Stable sort: equal times keep insertion order.
+const byTime = (a, b) => (a.at ?? "").localeCompare(b.at ?? "");
+
+export function recommendation(s, caseId) {
+  return s.notes.filter((n) => n.caseId === caseId).sort(byTime).at(-1)?.text;
+}
+
+export function recommendations(s) {
+  const ids = [...new Set(s.notes.map((n) => n.caseId))];
+  return Object.fromEntries(ids.map((id) => [id, recommendation(s, id)]));
+}
+
+// Saves a new version of the recommendation for a case. Keeps the
+// NOTES_PER_CASE most recent versions per case.
+export function note(s, caseId, text) {
+  if (typeof text !== "string") return false;
+  text = text.slice(0, TEXT_LIMIT);
+  if (text === (recommendation(s, caseId) ?? "")) return false;
+  s.notes.push({ id: uuid(), caseId, at: now(), text });
+  const mine = s.notes.filter((n) => n.caseId === caseId).sort(byTime);
+  const drop = new Set(mine.slice(0, -NOTES_PER_CASE).map((n) => n.id));
+  if (drop.size) s.notes = s.notes.filter((n) => !drop.has(n.id));
+  return true;
+}
+
+// ---------- Calculator ----------
+
 export function compute(a, op, b) {
   const x = parseAnswer(a),
     y = parseAnswer(b);
   if (x === null || y === null) return null;
-  return (
-    { "+": x + y, "−": x - y, "×": x * y, "÷": y === 0 ? null : x / y }[op] ??
-    null
-  );
+  return { "+": x + y, "−": x - y, "×": x * y, "÷": y === 0 ? null : x / y }[op] ?? null;
 }

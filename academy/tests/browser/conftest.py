@@ -74,4 +74,4 @@ def open_mode(p, mode):
 
 
 def saved(p):
-    return p.evaluate("JSON.parse(localStorage.getItem('skilltrail.academy.finance.v2'))")
+    return p.evaluate("JSON.parse(localStorage.getItem('skilltrail.academy.finance.v3'))")

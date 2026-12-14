@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "seed": 0,
+ "attempts": [
+  {"caseId": "finance-v1-0", "kind": "independent", "score": 2, "correctKeys": ["grossProfit", "roas"], "answers": {"grossProfit": "1", "grossMarginRate": "2", "paidMediaCAC": "3", "roas": "4", "grossProfitLessAds": "5"}, "at": "2026-12-09T08:00:00.000Z"},
+  {"caseId": "finance-v1-0", "kind": "assisted", "score": 5, "correctKeys": ["grossProfit", "grossMarginRate", "paidMediaCAC", "roas", "grossProfitLessAds"], "answers": {}, "at": "2026-12-09T08:10:00.000Z"}
+ ],
+ "recommendations": {"finance-v1-0": "Pause the campaign."}
+}

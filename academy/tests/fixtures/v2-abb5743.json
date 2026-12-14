@@ -1,0 +1,129 @@
+{
+ "version": 2,
+ "seed": 3,
+ "trainingSeed": 100003,
+ "attempts": [
+  {
+   "caseId": "finance-v1-1",
+   "kind": "independent",
+   "score": 5,
+   "correctKeys": [
+    "grossProfit",
+    "grossMarginRate",
+    "paidMediaCAC",
+    "roas",
+    "grossProfitLessAds"
+   ],
+   "answers": {
+    "grossProfit": "34560",
+    "grossMarginRate": "72",
+    "paidMediaCAC": "15.04",
+    "roas": "1.62",
+    "grossProfitLessAds": "26560"
+   },
+   "at": "2026-12-10T09:00:00.000Z"
+  },
+  {
+   "caseId": "finance-v1-1",
+   "kind": "assisted",
+   "score": 4,
+   "correctKeys": [
+    "grossProfit",
+    "paidMediaCAC",
+    "roas",
+    "grossProfitLessAds"
+   ],
+   "answers": {
+    "grossProfit": "34560",
+    "grossMarginRate": "0.72",
+    "paidMediaCAC": "15.04",
+    "roas": "1.62",
+    "grossProfitLessAds": "26560"
+   },
+   "at": "2026-12-10T09:05:00.000Z"
+  },
+  {
+   "caseId": "finance-v1-2",
+   "kind": "independent",
+   "score": 3,
+   "correctKeys": [
+    "grossProfit",
+    "roas",
+    "grossProfitLessAds"
+   ],
+   "answers": {
+    "grossProfit": "1",
+    "grossMarginRate": "2",
+    "paidMediaCAC": "3",
+    "roas": "4",
+    "grossProfitLessAds": "5"
+   },
+   "at": "2026-12-11T18:00:00.000Z"
+  },
+  {
+   "caseId": "finance-v1-100001",
+   "mode": "Training",
+   "skillIds": [
+    "paidMediaCAC"
+   ],
+   "contentVersion": 2,
+   "help": [],
+   "kind": "independent",
+   "score": 1,
+   "total": 1,
+   "correctKeys": [
+    "paidMediaCAC"
+   ],
+   "answers": {
+    "paidMediaCAC": "30.15"
+   },
+   "at": "2026-12-14T17:53:05.906Z"
+  },
+  {
+   "caseId": "finance-v1-100002",
+   "mode": "Training",
+   "skillIds": [
+    "paidMediaCAC"
+   ],
+   "contentVersion": 2,
+   "help": [
+    "CAC hint 1",
+    "CAC hint 2"
+   ],
+   "kind": "assisted",
+   "score": 0,
+   "total": 1,
+   "correctKeys": [],
+   "answers": {
+    "paidMediaCAC": "0"
+   },
+   "at": "2026-12-14T17:53:05.908Z"
+  }
+ ],
+ "recommendations": {
+  "finance-v1-1": "Keep the budget until retention data arrives.",
+  "finance-v1-3": "Double the budget? Not yet."
+ },
+ "pending": {
+  "pro": {
+   "help": [
+    "Gross Margin Rate",
+    "CAC hint 1"
+   ],
+   "hint": 0
+  },
+  "train": {
+   "help": [
+    "CAC hint 1"
+   ],
+   "hint": 1
+  }
+ },
+ "notes": [
+  {
+   "caseId": "finance-v1-3",
+   "at": "2026-12-12T10:00:00.000Z",
+   "text": "Double the budget? Not yet."
+  }
+ ]
+}

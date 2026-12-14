@@ -1,11 +1,19 @@
 import {
   begin,
-  assist,
+  help,
+  helpOf,
+  attemptKind,
+  score,
   openStore,
   scenario,
   submit,
+  nextCase,
+  note as saveNote,
+  recommendation,
+  recommendations,
   compute,
 } from "./progress.mjs";
+import { metricSkill } from "./skills.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
 const icons = {
@@ -297,7 +305,7 @@ function feedback(result, d) {
     d.attributedRevenue + " ÷ " + d.adSpend,
     v.grossProfit + " − " + d.adSpend,
   ];
-  return `<div class="explain" id="review" tabindex="-1"><h3>${result.attempt.score}/${result.items.length} correct · ${result.attempt.kind}</h3>
+  return `<div class="explain" id="review" tabindex="-1"><h3>${score(result.attempt)}/${result.items.length} correct · ${result.kind}</h3>
  ${result.items
    .map((item) => {
      const i = keys.indexOf(item.key);
@@ -334,7 +342,7 @@ function practice(train) {
  ${
    r
      ? feedback(r, d)
-     : `<p class="tag">${p.help.length ? "Assisted · " + esc(p.help.join(", ")) : "Independent first attempt"}</p>
+     : `<p class="tag">${helpOf(state, p.id).length ? "Assisted · " + esc(helpOf(state, p.id).map((e) => e.label).join(", ")) : "Independent first attempt"}</p>
  <p class="muted tiny">Round to two decimal places. Use a dot or comma without units or thousands separators. Relevant hints, lessons and formulas mark this attempt as assisted.</p>
  <form id="answers">${(train ? [0] : [1, 2, 0, 3, 4]).map((i) => `<label><strong>${formulas[i][0]} (${units[i]})</strong><input class="field" name="${keys[i]}" autocomplete="off" maxlength="24" value="${esc(drafts[mode][keys[i]] ?? "")}"></label>`).join("")}
  <p role="alert" id="error"></p><button class="btn primary">${train ? "Check answer" : "Submit calculations"}</button></form><div class="actions">${btn("Skip to new case", "next")}</div>
@@ -356,7 +364,7 @@ function practice(train) {
    train
      ? ""
      : `<h2>Budget decision</h2><p>Would you double ad spend? Cite two KPIs, explain one limitation and propose a test. Your recommendation is for human review only.</p>
- <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? state.recommendations[d.id] ?? "")}</textarea></label>
+ <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? recommendation(state, d.id) ?? "")}</textarea></label>
  ${btn("Save recommendation", "note")}<p role="status" id="saved"></p>
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
@@ -374,10 +382,11 @@ function passport() {
      (k, i) =>
        `<tr><th>${formulas[i][0]}</th>${["independent", "assisted"]
          .map((kind) => {
+           const id = metricSkill[k];
            const a = state.attempts.filter(
-             (x) => x.kind === kind && (x.skillIds ?? keys).includes(k),
+             (x) => attemptKind(state, x) === kind && x.skills.includes(id),
            );
-           return `<td>${a.length ? a.filter((x) => x.correctKeys.includes(k)).length + "/" + a.length : "—"}</td>`;
+           return `<td>${a.length ? a.filter((x) => x.results[id] === "correct").length + "/" + a.length : "—"}</td>`;
          })
          .join("")}</tr>`,
    )
@@ -389,11 +398,11 @@ function passport() {
      .reverse()
      .map(
        (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${esc(a.mode ?? "Finance v1")} · ${esc(a.caseId)} · ${a.score}/${esc(a.total ?? 5)} · ${a.kind} ${esc(a.help?.join(", ") ?? "")}</p>`,
+         `<p>${esc(a.at.slice(0, 10))} · ${a.legacy?.sourceVersion === 1 ? "Finance v1" : a.mode === "train" ? "Training" : "Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptKind(state, a)} ${esc(helpOf(state, a.id).map((e) => e.label).join(", "))}</p>`,
      )
      .join("") || "No completed attempts yet."
  }
- ${Object.entries(state.recommendations)
+ ${Object.entries(recommendations(state))
    .map(
      ([id, n]) =>
        `<details><summary>Recommendation · ${esc(id)}</summary><p>${esc(n)}</p></details>`,
@@ -415,19 +424,15 @@ function setMode(m) {
   mode = m;
   session = ["learn", "train", "pro"].indexOf(m);
   returnMode = m;
-  if (m === "learn") assist(state, "worked lesson");
+  if (m === "learn")
+    help(state, "worked-example", [metricSkill.paidMediaCAC], "worked lesson");
   else if (!results[m]) begin(state, m);
-  else assist(state, "worked correction", m === "train");
   store.save();
   go("workspace");
 }
 function note() {
   const id = scenario(state, "pro").id;
-  const value = drafts.pro.note ?? state.recommendations[id] ?? "";
-  if (value !== state.recommendations[id]) {
-    state.recommendations[id] = value;
-    state.notes.push({ caseId: id, at: new Date().toISOString(), text: value });
-  }
+  if (drafts.pro.note !== undefined) saveNote(state, id, drafts.pro.note);
   return store.save();
 }
 function download() {
@@ -436,7 +441,7 @@ function download() {
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "skilltrail-finance-v2.json";
+  link.download = "skilltrail-finance-v3.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -477,18 +482,17 @@ document.addEventListener("click", (e) => {
   const detail = e.target.closest("details[data-index] summary")?.parentElement;
   if (detail && !detail.open && pending()) {
     const i = Number(detail.dataset.index);
-    assist(state, formulas[i][0], i !== 0);
+    const modes = help(
+      state,
+      "definition",
+      [metricSkill[keys[i]]],
+      formulas[i][0],
+    );
     store.save();
-    $("aid").textContent =
-      Object.entries(state.pending)
-        .filter(([, p]) => p.help.includes(formulas[i][0]))
-        .map(([m]) => (m === "train" ? "Training" : "Deep work"))
-        .join(" and ") || "No relevant case";
-    $("aid").textContent +=
-      " · " +
-      (i !== 0 && !state.pending.pro
-        ? "Training remains unchanged."
-        : "assisted practice recorded.");
+    $("aid").textContent = modes.length
+      ? modes.map((m) => (m === "train" ? "Training" : "Deep work")).join(" and ") +
+        " · reference use recorded for " + formulas[i][0] + " only."
+      : "No open case uses this formula. Nothing recorded.";
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
@@ -528,22 +532,22 @@ document.addEventListener("click", (e) => {
       const p = state.pending.train;
       if (p.hint === 3) return setMode("learn");
       p.hint++;
-      assist(state, "CAC hint " + p.hint);
+      help(
+        state,
+        ["hint", "definition", "solution"][p.hint - 1],
+        [metricSkill.paidMediaCAC],
+        "CAC hint " + p.hint,
+      );
       store.save();
       go("workspace", "#hint");
       break;
     }
     case "retry":
     case "next": {
-      const k = mode === "train" ? "trainingSeed" : "seed";
-      if (a === "next" && state[k] === 4294967295) {
+      if (mode === "pro" && drafts.pro.note !== undefined) note();
+      if (a === "next" && !nextCase(state, mode)) {
         $("warning").textContent = "Case limit reached.";
         return;
-      }
-      if (mode === "pro" && drafts.pro.note !== undefined) note();
-      if (a === "next") {
-        state[k]++;
-        delete state.pending[mode];
       }
       drafts[mode] = {};
       delete results[mode];

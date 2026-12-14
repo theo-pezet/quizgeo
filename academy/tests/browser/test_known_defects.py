@@ -24,7 +24,7 @@ def test_calculator_result_can_be_reused(page):
 
 @pytest.mark.xfail(strict=True, reason="D2 export after an unreadable save contains no original data")
 def test_export_keeps_unreadable_save(page):
-    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v2','{broken')")
+    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v3','{broken')")
     page.reload()
     page.wait_for_selector("#warning:not(:empty)")
     act(page, "skill")
