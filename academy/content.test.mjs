@@ -255,3 +255,11 @@ test("the passport can only credit skills that some item really evaluates", () =
   assert.ok(itemOf("math.ratios", "nope") === null);
   assert.ok(Object.keys(GENERATORS).length > Object.keys(EXERCISES).length);
 });
+
+test("browser test list of lessons is in sync with the content", async () => {
+  const { readFileSync } = await import("node:fs");
+  const py = readFileSync(new URL("./tests/browser/content_ids.py", import.meta.url), "utf8");
+  const rows = [];
+  for (const c of CHAPTERS) for (const id of c.lessons) if (!lessonById[id].kind) rows.push([c.id, id, lessonById[id].exercises.map((e) => e.id)]);
+  assert.equal(py.split("LESSONS = ")[1].trim(), JSON.stringify(rows), "regenerate tests/browser/content_ids.py");
+});

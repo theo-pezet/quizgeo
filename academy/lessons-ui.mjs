@@ -1,0 +1,346 @@
+// Finance Lab interface: programme overview, chapters, lessons and lesson
+// items (exercises and quick checks). Content comes from content/; this
+// module only renders it and turns learner actions into progress calls.
+//
+// academy.mjs keeps the shell (navigation, CAC workspace, passport,
+// backups) and delegates to createLessonsUI(ctx) for pages "finance",
+// "chapter:<id>" and "lesson:<id>", for actions starting with "l-", and
+// for the form "item".
+
+import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
+import { beginItem, submitItem, nextItem, slotOf, help, helpOf } from "./progress.mjs";
+import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
+import { skills as REGISTRY } from "./skills.mjs";
+
+const HINT_TYPES = ["hint", "definition", "solution"];
+const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
+const unitText = (u) => ({ "€": "€", "%": "%", "×": "×", pp: "points", "": "" })[u] ?? u;
+
+export function createLessonsUI(ctx) {
+  const { esc, btn, heading, calculator } = ctx;
+  const results = {}; // slot -> graded result shown once
+  const errors = {}; // slot -> { field: message }
+  const drafts = {}; // slot -> { field: value }
+  let tab = "learn";
+  let currentLesson = null;
+  const currentItem = {}; // lessonId -> exercise id shown in Practice
+  const shownExample = new Set();
+  const exercise = (ref) => {
+    try {
+      return exerciseFor(ref.generator);
+    } catch {
+      return null;
+    }
+  };
+
+  const st = () => ctx.state();
+  // Formulas list several equations separated by wide spaces: one per line.
+  const lines = (t) => t.split(/\s{3,}/).map(esc).join("<br>");
+  const attemptsOf = (lessonId) => st().attempts.filter((a) => a.lessonId === lessonId || (lessonId === "acq.cac" && a.mode !== "exercise"));
+
+  function status(lesson) {
+    const done = attemptsOf(lesson.id).length;
+    const items = (lesson.exercises?.length ?? 0) + (lesson.checks?.length ?? 0);
+    const practised = new Set(attemptsOf(lesson.id).map((a) => a.itemId)).size;
+    if (lesson.kind === "workspace") return done ? `${done} attempt${done === 1 ? "" : "s"}` : "Not started";
+    return practised ? `${practised}/${items} practised` : "Not started";
+  }
+
+  // ---------- Pages ----------
+
+  function overview() {
+    const last = st().prefs?.last;
+    const lastLesson = last && lessonById[last.lessonId];
+    return (
+      heading("FINANCE & ANALYTICS", "Finance & Marketing Analytics", "Nine chapters, from the arithmetic behind KPIs to executive decisions. Start anywhere: prerequisites are recommendations, not locks.") +
+      (lastLesson ? `<div class="section notice"><strong>Continue where you left off:</strong> ${esc(lastLesson.title)} ${btn("Resume →", "l-lesson-" + lastLesson.id, true)}</div>` : "") +
+      `<div class="section"><div class="rows">${CHAPTERS.map((c, i) => {
+        const available = c.lessons.length > 0;
+        return `<button class="listrow" data-action="l-chapter-${c.id}"${available ? "" : ' aria-disabled="true"'}><span class="labicon" aria-hidden="true">${i + 1}</span><span class="grow"><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small></span><span class="status">${available ? (c.planned.length ? "Partly available" : "Available") : "Planned"}</span><span aria-hidden="true">›</span></button>`;
+      }).join("")}</div></div>`
+    );
+  }
+
+  function chapter(id) {
+    const c = CHAPTERS.find((x) => x.id === id);
+    if (!c) return overview();
+    const n = CHAPTERS.indexOf(c) + 1;
+    return (
+      `<div class="actions back">${btn("← All chapters", "l-overview")}</div>` +
+      heading(`CHAPTER ${n}`, esc(c.title), esc(c.summary)) +
+      (c.lessons.length
+        ? `<div class="section"><div class="rows">${c.lessons
+            .map((lid) => {
+              const l = lessonById[lid];
+              const pre = l.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean);
+              return `<button class="listrow" data-action="l-lesson-${l.id}"><span class="grow"><strong>${esc(l.title)}</strong><small>${esc(l.summary)} · ${l.minutes} min${pre.length ? " · Builds on: " + esc(pre.join(", ")) : ""}</small></span><span class="status">${status(l)}</span><span aria-hidden="true">›</span></button>`;
+            })
+            .join("")}</div></div>`
+        : "") +
+      (c.planned.length
+        ? `<div class="section"><h2>Planned in this chapter</h2><ul class="muted">${c.planned.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
+        : "")
+    );
+  }
+
+  function lessonPage(id) {
+    const l = lessonById[id];
+    if (!l) return overview();
+    const c = CHAPTERS.find((x) => x.id === l.chapter);
+    return (
+      `<div class="actions back">${btn("← " + esc(c.title), "l-chapter-" + c.id)}</div>` +
+      heading(esc(c.title.toUpperCase()), esc(l.title), esc(l.summary)) +
+      `<div class="tabs" role="group" aria-label="Lesson part">${[
+        ["learn", "Learn · no calculation"],
+        ["practice", "Practice"],
+      ]
+        .map(([k, label]) => `<button class="${tab === k ? "active" : ""}" aria-pressed="${tab === k}" data-action="l-tab-${k}">${label}</button>`)
+        .join("")}</div>` +
+      (tab === "learn" ? learn(l) : practice(l))
+    );
+  }
+
+  function learn(l) {
+    const exampleOpen = shownExample.has(l.id);
+    return `<div class="workspace"><div class="lesson">
+ <span class="eyebrow">EXPLANATION · ${l.minutes} MIN</span>
+ ${l.explain.map((p) => `<p>${esc(p)}</p>`).join("")}
+ <div class="explain"><div class="formula">${lines(l.formula.text)}</div>${l.formula.note ? `<p class="tiny muted">${lines(l.formula.note)}</p>` : ""}</div>
+ <h2>Worked example</h2>
+ <p>${esc(l.example.context)}</p>
+ ${exampleOpen ? `<ol class="workedsteps">${l.example.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p><strong>Answer:</strong> ${esc(l.example.answer)}</p>` : btn("Show the worked example", "l-example-" + l.id)}
+ <h2>Frequent mistakes</h2>
+ ${l.mistakes.map((m) => `<p><strong>${esc(m.title)}.</strong> ${esc(m.text)}</p>`).join("")}
+ <h2>In practice</h2>
+ <p>${esc(l.professional)}</p>
+ <div class="actions">${btn("Practise this →", "l-tab-practice", true)}</div>
+ </div><aside><div class="panel"><h3>Quick check</h3><p class="muted tiny">No calculation. Checks that the idea is clear.</p>
+ ${l.checks.map((c) => item(l, "check-" + c.id)).join("")}</div></aside></div>`;
+  }
+
+  function practice(l) {
+    const list = l.exercises
+      .map((e) => {
+        const done = attemptsOf(l.id).filter((a) => a.itemId === e.id);
+        const best = done.length ? done.map((a) => attemptLabel(st(), a)).at(-1) : "Not tried yet";
+        return `<li><strong>Level ${e.level} · ${esc(e.title)}</strong><br><span class="tiny muted">${esc(best)}</span></li>`;
+      })
+      .join("");
+    const current = currentItem[l.id] ?? l.exercises[0].id;
+    return `<div class="workspace"><div class="lesson">
+ <div class="tabs" role="group" aria-label="Exercise">${l.exercises.map((e) => `<button class="${e.id === current ? "active" : ""}" aria-pressed="${e.id === current}" data-action="l-item-${l.id}|${e.id}">Level ${e.level}</button>`).join("")}</div>
+ ${item(l, current)}
+ </div><aside><div class="panel"><h3>Progression</h3><ol class="steps plain">${list}</ol>
+ <p class="muted tiny">Each level adds a step. Hints are always available; the passport records what you solved with support and on your own.</p>
+ <div class="actions">${btn("Formula library", "book")}${btn("Review the lesson", "l-tab-learn")}</div>${calculator()}</div></aside></div>`;
+  }
+
+  // ---------- One item: exercise or quick check ----------
+
+  function chart(c) {
+    const max = Math.max(...c.values);
+    const w = 52,
+      h = 160;
+    const bars = c.values
+      .map((v, i) => {
+        const bh = Math.round((v / max) * (h - 30));
+        return `<g><rect x="${i * w + 8}" y="${h - bh}" width="${w - 16}" height="${bh}" rx="3"></rect><text x="${i * w + w / 2}" y="${h - bh - 6}" text-anchor="middle">${(v / 1000).toLocaleString("en-GB")}k</text><text x="${i * w + w / 2}" y="${h + 16}" text-anchor="middle">${esc(c.labels[i])}</text></g>`;
+      })
+      .join("");
+    const label = `${c.title}. Axis starts at zero. ` + c.labels.map((l, i) => `${l}: ${c.values[i].toLocaleString("en-GB")}`).join(", ");
+    return `<figure class="chart"><figcaption class="tiny muted">${esc(c.title)} · axis starts at 0</figcaption><svg viewBox="0 0 ${c.values.length * w} ${h + 24}" role="img" aria-label="${esc(label)}">${bars}<line x1="0" x2="${c.values.length * w}" y1="${h}" y2="${h}"></line></svg></figure>`;
+  }
+
+  function field(slot, f, i) {
+    const err = errors[slot]?.[f.key];
+    const value = drafts[slot]?.[f.key] ?? "";
+    if (f.type === "choice")
+      return `<fieldset class="choice"${err ? ' aria-invalid="true"' : ""}><legend><strong>${esc(f.label)}</strong></legend>${f.options
+        .map((o, j) => `<label><input type="radio" name="${f.key}" value="${j}"${String(value) === String(j) ? " checked" : ""}> ${esc(o)}</label>`)
+        .join("")}${err ? `<p class="fielderror" id="err-${f.key}">${esc(err)}</p>` : ""}</fieldset>`;
+    return `<label><strong>${esc(f.label)}</strong><input class="field" name="${f.key}" inputmode="decimal" autocomplete="off" maxlength="24" value="${esc(value)}"${err ? ` aria-invalid="true" aria-describedby="err-${f.key}"` : ""}${i === 0 ? " data-first" : ""}>${err ? `<span class="fielderror" id="err-${f.key}">${esc(err)}</span>` : ""}</label>`;
+  }
+
+  function item(l, itemId) {
+    const slot = slotOf(l.id, itemId);
+    const meta = itemOf(l.id, itemId);
+    const isCheck = meta.kind === "check";
+    const r = results[slot];
+    if (r) return correction(l, itemId, r, isCheck);
+    const p = beginItem(st(), l.id, itemId);
+    ctx.save();
+    const shown = p.snapshot;
+    const support = helpOf(st(), p.id).map((e) => e.label);
+    const hints = isCheck ? [] : (exercise(p)?.hints ?? []);
+    return `<div class="item" id="item-${esc(itemId)}">
+ ${isCheck ? "" : `<p class="tag">Counts as: ${pendingLabel(st(), p, p.skills)}${support.length ? " · " + esc(support.join(", ")) : ""}</p>`}
+ ${shown.context ? `<p>${esc(shown.context)}</p>` : ""}
+ ${shown.chart ? chart(shown.chart) : ""}
+ ${shown.data.length ? `<div class="data">${shown.data.map((d) => `<div class="datum"><small>${esc(d.label)}</small><strong>${esc(d.value)}</strong></div>`).join("")}</div>` : ""}
+ <p><strong>${esc(shown.question)}</strong></p>
+ ${isCheck ? "" : '<p class="muted tiny">Round to two decimals unless asked otherwise. A unit is optional but must match (€, %, ×, points). No thousands separators.</p>'}
+ <form id="item" data-slot="${esc(slot)}">${shown.fields.map((f, i) => field(slot, f, i)).join("")}
+ <p role="alert" class="fielderror" id="itemError"></p><button class="btn primary">${isCheck ? "Check" : "Check my answer"}</button></form>
+ ${
+   isCheck
+     ? ""
+     : `<div class="actions">${p.hint < 3 ? btn(HINT_BUTTONS[p.hint], "l-hint-" + l.id + "|" + itemId) : ""}${btn("Skip to a new case", "l-next-" + l.id + "|" + itemId)}</div>
+ ${p.hint ? `<div class="explain" tabindex="-1" id="hint">${hints.slice(0, p.hint).map((h, i) => `<p><strong>Hint ${i + 1}</strong> · ${esc(h)}</p>`).join("")}${btn("Back to answer", "l-focus")}</div>` : ""}`
+ }</div>`;
+  }
+
+  function correction(l, itemId, r, isCheck) {
+    const ex = exercise(r.attempt);
+    const score = r.items.filter((i) => i.status === "correct").length;
+    const show = (it) =>
+      it.type === "choice" ? esc(it.options[it.answer]) : esc(String(it.answer)) + (it.unit ? " " + unitText(it.unit) : "");
+    const expected = (it) =>
+      it.type === "choice" ? esc(it.options[it.expected]) : esc(String(it.expected)) + (it.unit ? " " + unitText(it.unit) : "");
+    const next = l.exercises.find((e) => e.level > (l.exercises.find((x) => x.id === itemId)?.level ?? 99));
+    return `<div class="explain" id="review" tabindex="-1"><h3>${score}/${r.items.length} correct · ${attemptLabel(st(), r.attempt)}</h3>
+ ${r.items
+   .map(
+     (it) =>
+       `<p><strong>${esc(it.label)} · ${it.status}</strong><br>Your answer: ${show(it)}${it.status === "correct" ? "" : `. Expected: ${expected(it)}`}${it.message ? `<br>${esc(it.message)}` : ""}</p>`,
+   )
+   .join("")}
+ <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+ ${ex?.takeaway ? `<p><strong>In practice:</strong> ${esc(ex.takeaway)}</p>` : ""}</div>
+ <div class="actions">${isCheck ? btn("Try again", "l-retry-" + l.id + "|" + itemId) : btn("Retry this case", "l-retry-" + l.id + "|" + itemId) + btn("New case →", "l-next-" + l.id + "|" + itemId, !next)}${!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : ""}</div>`;
+  }
+
+  // ---------- Actions ----------
+
+  // Opening a lesson shows its explanation and formula: recorded as a
+  // reference (definition) for its skills, like the library. The worked
+  // example is recorded separately, only when shown.
+  function enter(id) {
+    const l = lessonById[id];
+    st().prefs ??= {};
+    st().prefs.last = { lessonId: id };
+    help(st(), "definition", lessonSkills(l), l.title + " lesson");
+    ctx.save();
+  }
+
+  function click(action) {
+    const rest = action.slice(2);
+    const dash = rest.indexOf("-");
+    const verb = dash < 0 ? rest : rest.slice(0, dash);
+    const arg = dash < 0 ? "" : rest.slice(dash + 1);
+    const [lessonId, itemId] = arg.split("|");
+    const slot = itemId ? slotOf(lessonId, itemId) : null;
+    switch (verb) {
+      case "overview":
+        return ctx.go("finance");
+      case "chapter":
+        return ctx.go("chapter:" + arg);
+      case "lesson": {
+        const l = lessonById[arg];
+        if (!l) return;
+        if (l.kind === "workspace") return ctx.openWorkspace();
+        tab = "learn";
+        enter(arg);
+        return ctx.go("lesson:" + arg);
+      }
+      case "tab":
+        tab = arg;
+        if (arg === "learn") enter(currentLesson);
+        return ctx.go("lesson:" + currentLesson, ".tabs .active");
+      case "example":
+        shownExample.add(arg);
+        help(st(), "worked-example", lessonSkills(lessonById[arg]), lessonById[arg].title + " worked example");
+        ctx.save();
+        return ctx.go("lesson:" + arg, ".workedsteps");
+      case "item":
+        currentItem[lessonId] = itemId;
+        tab = "practice";
+        return ctx.go("lesson:" + lessonId, "#item-" + itemId);
+      case "hint": {
+        const p = st().pending[slot];
+        if (!p || p.hint >= 3) return;
+        p.hint++;
+        help(st(), HINT_TYPES[p.hint - 1], p.skills, "hint " + p.hint);
+        ctx.save();
+        return ctx.go("lesson:" + lessonId, "#hint");
+      }
+      case "focus":
+        return document.querySelector("#item [data-first], #item input")?.focus();
+      case "retry":
+        delete results[slot];
+        delete drafts[slot];
+        return ctx.go("lesson:" + lessonId, "#item-" + itemId);
+      case "next":
+        delete results[slot];
+        delete drafts[slot];
+        nextItem(st(), slot);
+        ctx.save();
+        return ctx.go("lesson:" + lessonId, "#item-" + itemId);
+    }
+  }
+
+  function submit(form) {
+    const slot = form.dataset.slot;
+    const values = Object.fromEntries(new FormData(form));
+    drafts[slot] = values;
+    const r = submitItem(st(), slot, values);
+    if (!r) return;
+    if (r.errors) {
+      errors[slot] = r.errors;
+      ctx.go("lesson:" + currentLesson, "#item [aria-invalid=true]");
+      return;
+    }
+    delete errors[slot];
+    delete drafts[slot];
+    results[slot] = r;
+    ctx.save();
+    ctx.go("lesson:" + currentLesson, "#review");
+  }
+
+  function input(el) {
+    const form = el.form;
+    if (form?.id !== "item") return;
+    drafts[form.dataset.slot] ??= {};
+    drafts[form.dataset.slot][el.name] = el.value;
+  }
+
+  // ---------- Passport ----------
+
+  function passportRows() {
+    return CHAPTERS.filter((c) => c.lessons.length)
+      .map((c) => {
+        const rows = c.lessons
+          .flatMap((lid) => lessonSkills(lessonById[lid]).map((k) => [lid, k]))
+          .filter(([, k], i, all) => all.findIndex(([, x]) => x === k) === i)
+          .map(([lid, k]) => {
+            const e = skillEvidence(st(), k);
+            return `<tr><th>${esc(REGISTRY[k].label)}<br><small class="muted">${esc(lessonById[lid].title)} · ${REGISTRY[k].facet}</small></th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
+          })
+          .join("");
+        return `<tr><th colspan="4" class="grouphead">${esc(c.title)}</th></tr>${rows}`;
+      })
+      .join("");
+  }
+
+  return {
+    render(page) {
+      if (page === "finance") return overview();
+      if (page.startsWith("chapter:")) return chapter(page.slice(8));
+      if (page.startsWith("lesson:")) {
+        currentLesson = page.slice(7);
+        return lessonPage(currentLesson);
+      }
+      return null;
+    },
+    click,
+    resume: () => st().prefs?.last?.lessonId && lessonById[st().prefs.last.lessonId],
+    submit,
+    input,
+    passportRows,
+    crumb(page) {
+      if (page.startsWith("chapter:")) return CHAPTERS.find((c) => c.id === page.slice(8))?.title;
+      if (page.startsWith("lesson:")) return lessonById[page.slice(7)]?.title;
+      return "Finance & Analytics";
+    },
+    policyNote: () => `Evidence policy v${POLICY.version}`,
+  };
+}

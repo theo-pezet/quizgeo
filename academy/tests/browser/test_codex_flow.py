@@ -4,7 +4,7 @@ targets commit a3a95f5 and is skipped until that feature exists here.
 """
 import json
 
-from conftest import act
+from conftest import act, cac_answer, pro_answers, saved
 
 
 def test_codex_full_flow(page, context, base_url):
@@ -32,7 +32,7 @@ def test_codex_full_flow(page, context, base_url):
     check("worked lesson (just before)")
     for _ in range(3):
         act(p, "hint")
-    check("30.15")
+    check(cac_answer(p))  # was "30.15": new cases come from finance@2 (Summit)
     if p.locator('[data-action="answer-focus"]').count():
         p.keyboard.press("Tab")
         p.keyboard.press("Enter")
@@ -54,9 +54,10 @@ def test_codex_full_flow(page, context, base_url):
     act(p, "mode-pro")
     p.fill("#decision", "Test <safe>")
     act(p, "note")
-    for k, v in zip(["grossProfit", "grossMarginRate", "paidMediaCAC", "roas", "grossProfitLessAds"],
-                    ["34560", "72", "15,04", "1.62", "26560"]):
-        p.fill(f"[name={k}]", v)
+    # Was the fixed finance@1 case 1; answers now come from the figures shown.
+    pro_case = saved(p)["pending"]["pro"]["caseId"]
+    for k, v in pro_answers(p).items():
+        p.fill(f"[name={k}]", v.replace(".", ",") if k == "paidMediaCAC" else v)
     p.click("#answers button")
     check("5/5")
     p.reload()
@@ -68,7 +69,7 @@ def test_codex_full_flow(page, context, base_url):
     data = json.load(open(dl.value.path()))["state"]  # backup bundle (lot 3)
     assert len(data["attempts"]) == 3
     # Save format v3 (Bedrock lot 2): recommendations are versioned notes.
-    assert [n["text"] for n in data["notes"] if n["caseId"] == "finance-v1-1"][-1] == "Test <safe>"
+    assert [n["text"] for n in data["notes"] if n["caseId"] == pro_case][-1] == "Test <safe>"
     q = context.new_page()
     q.goto(base_url)
     q.wait_for_selector("#warning:not(:empty)")

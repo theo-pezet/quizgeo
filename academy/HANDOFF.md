@@ -236,3 +236,22 @@ Branch `academy/summit`, created from `e54457e` (Bedrock as validated). PR #40 s
 - Skills: registry v2 adds 26 skills (recall / apply / interpret facets) for the two chapters. Existing ids unchanged.
 
 Verification (`content.test.mjs`): every generator recomputed by an **independent formula** on 300 seeds; corrections always show the expected value; ≥10 distinct cases per generator; 18 typical mistakes each get a specific diagnosis; every worked example's arithmetic recomputed and found in the lesson text; lessons complete and prerequisites ordered; grading per skill, on the frozen snapshot, with units and choices. Unit total 76/76.
+
+## Lot S3 — finance@2 connected (new CAC cases only)
+
+- `sim/finance2.mjs`: generator `finance@2` = one simulated month (`observe`, cents) of an apparel, beauty or home-goods shop chosen from the hashed seed. Cases always have spend, revenue and customers (deterministic guard loop).
+- New Training and Deep work cases use finance@2 (`GENERATOR`). Old attempts (snapshots), exercises opened before Summit (their stored generator, finance@1) and migrated history are untouched (`LEGACY_GENERATOR`).
+- Training and Deep work now freeze the figures shown when the case opens (`pending.snapshot`) and are graded on them; pre-Summit open cases without snapshot regenerate from their frozen finance@1 generator.
+- The workspace says "Simulated … shop. The figures are consistent with each other but come from teaching assumptions, not sector statistics."
+- Tests (`sim/finance2.test.mjs`): 3,000 cases coherent (no zero denominator, positive margin, attributed ≤ total, cents), three archetypes; a Bedrock save with a finance@1 case open is still graded on finance@1 figures, the next case is finance@2; grading uses the frozen figures.
+
+## Lot S6 — Finance Lab interface
+
+- `lessons-ui.mjs` renders the programme (9 chapters, available / partly available / planned), chapters (lessons, duration, "builds on"), lessons with two tabs: **Learn · no calculation** (explanation, formula, worked example on demand, frequent mistakes, in practice, quick check) and **Practice** (levels 1–3, progressive hints, per-field correction with diagnosis, worked correction with the real figures, takeaway, retry / new case / next level; calculator and library always at hand).
+- Laboratories → Finance & Analytics now opens the programme. The CAC workspace is reached from Acquisition Economics → Customer acquisition cost.
+- Home: "Continue: <last lesson>" or "Start with the foundations". The last lesson is kept in `prefs.last`.
+- Formula library: lesson formulas added (search "markup", "break-even"…); opening one records a reference for that lesson.
+- Skill passport: one row per skill, grouped by chapter, with its facet (recall / apply / interpret), best evidence, correct/attempted, successes on your own.
+- Help recorded by lessons (same policy v2): opening a lesson = reference (definition) for its skills; showing the worked example = guidance; hints 1/2/3 = hint / definition / solution. The practice tag shows how the attempt will count.
+
+Browser tests (`tests/browser/test_lessons.py`): programme and statuses; learning without calculation then quick check; hints, diagnosis of a typical mistake, new case; unit mismatch on the field; **every level of every lesson solved in the browser**; chart from zero with a text description; resume and passport; contrast (light and dark), accessible names, 320 px. Browser total 32/32, unit 80/80.

@@ -732,3 +732,77 @@ textarea:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Summit: lessons */
+.grouphead {
+  background: var(--soft);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.workedsteps {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.workedsteps li {
+  margin: 4px 0;
+}
+.steps.plain {
+  list-style: none;
+  padding: 0;
+}
+.steps.plain li {
+  margin: 8px 0;
+}
+.fielderror {
+  display: block;
+  color: inherit;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.fielderror:empty {
+  display: none;
+}
+fieldset.choice {
+  border: 1px solid var(--line, currentColor);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+fieldset.choice label {
+  display: block;
+  margin: 6px 0;
+  font-weight: 400;
+}
+fieldset.choice[aria-invalid="true"] {
+  border: 2px solid currentColor;
+}
+.chart {
+  margin: 12px 0;
+}
+.chart svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+.chart rect {
+  fill: var(--accent);
+}
+.chart text {
+  font-size: 11px;
+  fill: currentColor;
+}
+.chart line {
+  stroke: currentColor;
+}
+.item + .item {
+  margin-top: 16px;
+  border-top: 1px solid var(--line, #ddd);
+  padding-top: 12px;
+}
+.labicon {
+  font-weight: 700;
+}
+.actions.back {
+  margin: 0 0 20px;
+}

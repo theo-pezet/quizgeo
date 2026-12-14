@@ -16,6 +16,8 @@ import {
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
+import { createLessonsUI } from "./lessons-ui.mjs";
+import { lessonById, LESSONS, lessonSkills } from "./content/index.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
@@ -130,6 +132,10 @@ const sessions = [
   ["Training", "15–25 min", "Practice with help when you need it."],
   ["Deep work", "30–60 min", "Work through a professional case."],
 ];
+function programmeCard() {
+  const last = lessonsUI.resume();
+  return `<div class="section panel"><span class="eyebrow">FINANCE & MARKETING ANALYTICS</span><h2>${last ? "Continue: " + esc(last.title) : "Start with the foundations"}</h2><p class="muted">${last ? "Pick up the lesson you opened last, or browse the programme." : "Ratios, percentages, margins and break-even: short lessons you can read without calculating, then practise step by step."}</p><div class="actions">${last ? btn("Resume →", "l-lesson-" + last.id, true) : btn("Start: Fractions and ratios →", "l-lesson-math.ratios", true)}${btn("Open the programme", "l-overview")}</div></div>`;
+}
 function home() {
   return (
     heading(
@@ -137,6 +143,7 @@ function home() {
       "Build skills that transfer.",
       "Your path toward becoming a marketing director with expertise in web development and AI.",
     ) +
+    programmeCard() +
     `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
   );
 }
@@ -176,15 +183,23 @@ function library() {
       "Formula library",
       "Find the definition, formula, worked example and professional limitations of a metric.",
     ) +
-    `${resume()}<input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, ROAS…"><div class="panel" id="formulaList">${formulaItems("")}</div>`
+    `${resume()}<input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div>`
   );
+}
+// Lesson formulas, after the acquisition formulas. Opening one records a
+// reference for that lesson's skills, like opening the lesson.
+function lessonFormulaItems(q) {
+  return LESSONS.filter((l) => l.formula && [l.title, l.formula.text, l.formula.note ?? ""].join(" ").toLowerCase().includes(q.toLowerCase()))
+    .map((l) => `<details data-lesson="${l.id}"><summary>${esc(l.title)}</summary><div class="formula">${l.formula.text.split(/\s{3,}/).map(esc).join("<br>")}</div>${l.formula.note ? `<p class="muted">${l.formula.note.split(/\s{3,}/).map(esc).join("<br>")}</p>` : ""}<p>${btn("Open the lesson", "l-lesson-" + l.id)}</p></details>`)
+    .join("");
 }
 function formulaItems(q) {
   const a = formulas.filter((f) =>
     f.join(" ").toLowerCase().includes(q.toLowerCase()),
   );
-  return a.length
-    ? a
+  const extra = lessonFormulaItems(q);
+  return a.length || extra
+    ? extra + a
         .map(
           (f) =>
             `<details data-index="${formulas.indexOf(f)}"><summary>${f[0]}</summary><p>${definitions[formulas.indexOf(f)]}</p><div class="formula">${f[1]}</div><p class="muted">${f[3]}</p><details data-example="${formulas.indexOf(f)}"><summary>Worked example</summary><p>${f[2]}</p></details></details>`,
@@ -235,7 +250,8 @@ function missions() {
   );
 }
 function render() {
-  const active = page === "workspace" ? "lab" : page;
+  const lessonHtml = lessonsUI.render(page);
+  const active = page === "workspace" || lessonHtml !== null ? "lab" : page;
   $("nav").innerHTML = nav
     .map(
       ([k, l], i) =>
@@ -244,10 +260,14 @@ function render() {
     .join("");
   $("crumb").textContent =
     page === "workspace"
-      ? "Finance & Analytics"
-      : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
+      ? "Finance & Analytics · CAC"
+      : lessonHtml !== null
+        ? lessonsUI.crumb(page)
+        : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
   $("main").innerHTML =
-    page === "home"
+    lessonHtml !== null
+      ? lessonHtml
+      : page === "home"
       ? home()
       : page === "workspace"
         ? workspace()
@@ -350,7 +370,7 @@ function practice(train) {
     "Paid-media CAC = advertising spend ÷ ad-attributed new customers.",
     `€${fmt(d.adSpend)} ÷ ${d.newCustomers} ≈ €${round2(calculate(d).paidMediaCAC).toFixed(2)} per buyer. Round only after dividing.`,
   ];
-  return `<p class="tiny muted">${d.id} · One month · Fictional data. Attribution assigns credit and cannot establish incremental sales.</p>
+  return `${d.simulated ? `<p class="notice tiny">Simulated ${esc(d.label.toLowerCase())}. The figures are consistent with each other but come from teaching assumptions, not sector statistics.</p>` : ""}<p class="tiny muted">${d.id} · One month · Fictional data. Attribution assigns credit and cannot establish incremental sales.</p>
  <div class="data">${rows
    .slice(train ? 3 : 0)
    .map(
@@ -395,13 +415,8 @@ function passport() {
       "Skill passport",
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
-    `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row shows the best evidence so far for one calculation. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Calculation</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
- ${keys
-   .map((k, i) => {
-     const e = skillEvidence(state, metricSkill[k]);
-     return `<tr><th>${formulas[i][0]}</th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
-   })
-   .join("")}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
+    `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row is one skill: recall (knows it), apply (computes it), interpret (explains it). It shows the best evidence so far. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are a record of your exercises, not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
+ ${lessonsUI.passportRows()}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
  <div class="section panel"><div class="sectionhead"><h2>Backup</h2>${btn("Export backup", "export")}</div>
  <p class="muted tiny">Your progress lives only in this browser. A backup file keeps everything, including saves that could not be read. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Import a backup file <input type="file" id="importFile" accept=".json,application/json"></label>
@@ -413,7 +428,7 @@ function passport() {
      .reverse()
      .map(
        (a) =>
-         `<p>${esc(a.at.slice(0, 10))} · ${a.legacy?.sourceVersion === 1 ? "Finance v1" : a.mode === "train" ? "Training" : "Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
+         `<p>${esc(a.at.slice(0, 10))} · ${a.mode === "exercise" ? esc(lessonById[a.lessonId]?.title ?? a.lessonId) : a.legacy && a.legacy.mode === null ? "Finance v1" : a.mode === "train" ? "CAC · Training" : "CAC · Deep work"} · ${esc(a.caseId)} · ${score(a)}/${a.skills.length} · ${attemptLabel(state, a)}${helpOf(state, a.id).length ? " · support used: " + esc(helpOf(state, a.id).map((e) => e.label).join(", ")) : ""}</p>`,
      )
      .join("") || "No completed attempts yet."
  }
@@ -425,6 +440,16 @@ function passport() {
    .join("")}</div>`
   );
 }
+const lessonsUI = createLessonsUI({
+  esc,
+  btn,
+  heading,
+  calculator: () => calculator(),
+  state: () => state,
+  save: () => store.save(),
+  go: (target, focus) => go(target, focus),
+  openWorkspace: () => setMode("learn"),
+});
 function go(target, focus = "h1") {
   page = target;
   render();
@@ -498,6 +523,7 @@ document.addEventListener("change", async (e) => {
   $("importPreview").querySelector("button")?.focus();
 });
 document.addEventListener("input", (e) => {
+  lessonsUI.input(e.target);
   const t = e.target;
   if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
@@ -506,6 +532,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.target;
+  if (form.id === "item") return lessonsUI.submit(form);
   const values = Object.fromEntries(new FormData(form));
   if (form.id === "calc") {
     const r = compute(values.left, values.op, values.right);
@@ -542,6 +569,11 @@ document.addEventListener("click", (e) => {
   // Library: the definition and the worked example are two levels of help
   // (with reference / guided), recorded separately for that metric only.
   const detail = e.target.closest("summary")?.parentElement;
+  if (detail && !detail.open && detail.dataset.lesson) {
+    const l = lessonById[detail.dataset.lesson];
+    help(state, "definition", lessonSkills(l), l.title + " formula");
+    store.save();
+  }
   const entry = detail?.dataset.index ?? detail?.dataset.example;
   if (detail && !detail.open && entry !== undefined) {
     const i = Number(entry);
@@ -561,6 +593,7 @@ document.addEventListener("click", (e) => {
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
+  if (a.startsWith("l-")) return lessonsUI.click(a);
   if (nav.some(([k]) => k === a)) return go(a);
   if (a.startsWith("session-")) {
     session = Number(a.slice(8));
@@ -569,7 +602,7 @@ document.addEventListener("click", (e) => {
   if (a.startsWith("mode-")) return setMode(a.slice(5));
   if (a.startsWith("lab-")) {
     const i = Number(a.slice(4));
-    if (!i) return setMode("learn");
+    if (!i) return go("finance");
     go("lab", "#labNote");
     $("labNote").textContent = labs[i][1] + " is planned.";
     return;

@@ -24,7 +24,7 @@ test("each kind of help caps the level; tools cost nothing", () => {
     const s = fresh();
     begin(s, "train");
     help(s, type, [CAC], type);
-    const { attempt } = submit(s, "train", { paidMediaCAC: "30.15" });
+    const { attempt } = submit(s, "train", { paidMediaCAC: String(round2(calculate(scenario(s, "train")).paidMediaCAC)) });
     assert.equal(attemptLevel(attempt, s.helpEvents, CAC), level, type);
   }
 });
@@ -41,9 +41,7 @@ test("help on gross margin does not lower CAC evidence", () => {
   const s = fresh();
   begin(s, "pro");
   help(s, "solution", [MARGIN], "margin");
-  const { attempt } = submit(s, "pro", {
-    grossProfit: "34560", grossMarginRate: "72", paidMediaCAC: "15.04", roas: "1.62", grossProfitLessAds: "26560",
-  });
+  const { attempt } = submit(s, "pro", Object.fromEntries(Object.entries(calculate(scenario(s, "pro"))).map(([k, v]) => [k, String(round2(v))])));
   assert.equal(attemptLevel(attempt, s.helpEvents, CAC), 4);
   assert.equal(attemptLevel(attempt, s.helpEvents, MARGIN), 1);
   assert.equal(attemptLabel(s, attempt), POLICY.labels.assisted);

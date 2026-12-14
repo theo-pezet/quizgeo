@@ -1,0 +1,151 @@
+"""Finance Lab lessons (Summit): navigation, learning without calculation,
+levelled practice with hints, corrections, resume and passport."""
+import json
+
+from conftest import act, saved
+
+CONTRAST = """() => {
+  const lum = c => { const [r,g,b] = c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v => { v/=255; return v<=0.03928 ? v/12.92 : ((v+0.055)/1.055)**2.4 }); return 0.2126*r+0.7152*g+0.0722*b };
+  const bg = e => { while (e) { const c = getComputedStyle(e).backgroundColor; if (c && !c.endsWith(', 0)') && c !== 'transparent') return c; e = e.parentElement } return 'rgb(255,255,255)' };
+  const bad = [];
+  for (const e of document.querySelectorAll('main *')) {
+    if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') continue;
+    const a = lum(s.color), b = lum(bg(e)); const r = (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    const big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
+    if (r < (big ? 3 : 4.5)) bad.push(e.tagName + ' ' + r.toFixed(2) + ' ' + e.textContent.trim().slice(0, 30));
+  }
+  return bad;
+}"""
+
+
+def open_lesson(page, chapter, lesson):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, f"l-chapter-{chapter}")
+    act(page, f"l-lesson-{lesson}")
+
+
+def fill_expected(page, slot, wrong=False):
+    fields = saved(page)["pending"][slot]["snapshot"]["fields"]
+    for f in fields:
+        if f["type"] == "choice":
+            choice = f["expected"] if not wrong else (f["expected"] + 1) % len(f["options"])
+            page.locator(f'#item input[name="{f["key"]}"][value="{choice}"]').check()
+        else:
+            value = f["expected"] + (1 if wrong else 0)
+            page.fill(f'#item input[name="{f["key"]}"]', str(round(value, f["decimals"])))
+    return fields
+
+
+def test_programme_lists_nine_chapters_with_status(page):
+    act(page, "lab")
+    act(page, "lab-0")
+    text = page.locator("main").inner_text()
+    for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
+        assert title in text
+    assert text.count("Planned") == 6
+    act(page, "l-chapter-acquisition")
+    assert "Planned in this chapter" in page.locator("main").inner_text()
+    assert "ROAS" in page.locator("main").inner_text()
+
+
+def test_learn_without_calculation_then_quick_check(page):
+    open_lesson(page, "math", "math.ratios")
+    main = page.locator("main")
+    assert "Ratio = quantity A ÷ quantity B" in main.inner_text()
+    assert page.locator(".workedsteps").count() == 0, "worked example hidden until asked"
+    act(page, "l-example-math.ratios")
+    assert "€6,000 ÷ 150 = €40" in main.inner_text()
+    page.locator('#item input[name="choice"][value="0"]').check()
+    page.click("#item button.primary")
+    assert "1/1 correct" in page.locator("#review").inner_text()
+    labels = [e["label"] for e in saved(page)["helpEvents"]]
+    assert "Fractions and ratios lesson" in labels and "Fractions and ratios worked example" in labels
+
+
+def test_practice_levels_hints_diagnosis_and_new_case(page):
+    open_lesson(page, "math", "math.percentages")
+    act(page, "l-tab-practice")
+    slot = "ex:math.percentages/percent-of"
+    assert "Counts as:" in page.locator(".lesson .item .tag").inner_text()
+    act(page, "l-hint-math.percentages|percent-of")
+    act(page, "l-hint-math.percentages|percent-of")
+    assert "Hint 2" in page.locator("#hint").inner_text()
+    data = saved(page)["pending"][slot]["snapshot"]
+    case = saved(page)["pending"][slot]["caseId"]
+    # Typical mistake: multiply by the rate without dividing by 100.
+    f = data["fields"][0]
+    base = float(data["data"][0]["value"].replace("€", "").replace(",", ""))
+    rate = float(data["data"][1]["value"].replace("%", ""))
+    page.fill('#item input[name="value"]', str(round(base * rate, 2)))
+    page.click("#item button.primary")
+    review = page.locator("#review").inner_text()
+    assert "0/1 correct" in review and "divide by 100" in review
+    assert "Expected: " + str(f["expected"]) in review.replace(".0 ", " ")
+    act(page, "l-next-math.percentages|percent-of")
+    assert saved(page)["pending"][slot]["caseId"] != case
+    assert page.locator('[data-action^="l-item-math.percentages|"]').count() == 3
+
+
+def test_unit_mismatch_is_explained_on_the_field(page):
+    open_lesson(page, "math", "math.points")
+    act(page, "l-tab-practice")
+    fields = saved(page)["pending"]["ex:math.points/points"]["snapshot"]["fields"]
+    page.fill('#item input[name="pp"]', f'{fields[0]["expected"]} %')
+    page.fill('#item input[name="rel"]', str(fields[1]["expected"]))
+    page.click("#item button.primary")
+    assert page.get_attribute('#item input[name="pp"]', "aria-invalid") == "true"
+    assert "percentage points" in page.locator("#err-pp").inner_text()
+
+
+def test_every_lesson_and_level_can_be_completed_in_the_browser(page):
+    from content_ids import LESSONS
+    for chapter, lesson, items in LESSONS:
+        open_lesson(page, chapter, lesson)
+        act(page, "l-tab-practice")
+        for item in items:
+            act(page, f"l-item-{lesson}|{item}")
+            slot = f"ex:{lesson}/{item}"
+            fields = fill_expected(page, slot)
+            page.click("#item button.primary")
+            review = page.locator("#review").inner_text()
+            assert f"{len(fields)}/{len(fields)} correct" in review, f"{lesson}/{item}: {review[:120]}"
+    assert page.errors == []
+
+
+def test_chart_is_drawn_from_zero_and_described(page):
+    open_lesson(page, "math", "math.data")
+    act(page, "l-tab-practice")
+    label = page.get_attribute(".chart svg", "aria-label")
+    assert "Axis starts at zero" in label and "Jan:" in label
+
+
+def test_resume_and_passport(page):
+    open_lesson(page, "business", "fin.markup")
+    act(page, "home")
+    assert "Continue: Markup" in page.locator("main").inner_text()
+    act(page, "l-lesson-fin.markup")
+    act(page, "l-tab-practice")
+    fill_expected(page, "ex:fin.markup/markup")
+    page.click("#item button.primary")
+    act(page, "skill")
+    row = page.locator("tr", has_text="Compute and convert markup").inner_text()
+    assert "Solved with a reference" in row and "1/1" in row
+    assert "BUSINESS FINANCE" in page.locator("table").inner_text().upper()
+
+
+def test_lesson_pages_are_accessible(page):
+    open_lesson(page, "business", "fin.contribution")
+    act(page, "l-example-fin.contribution")
+    assert page.evaluate(CONTRAST) == []
+    act(page, "l-tab-practice")
+    assert page.evaluate(CONTRAST) == []
+    page.evaluate("document.body.classList.add('dark')")
+    assert page.evaluate(CONTRAST) == []
+    unnamed = page.evaluate("""[...document.querySelectorAll('main input, main button')].filter(e =>
+        !(e.getAttribute('aria-label') || [...(e.labels || [])].map(l => l.textContent).join('') || e.textContent).trim()
+      ).length""")
+    assert unnamed == 0
+    page.set_viewport_size({"width": 320, "height": 700})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

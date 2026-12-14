@@ -13,6 +13,7 @@
 //   merged into v3 on every start, which is idempotent.
 
 import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
+import { generateCase2 } from "./sim/finance2.mjs";
 import { uuid, hash, canonical } from "./ids.mjs";
 import { metricSkill, registryVersion } from "./skills.mjs";
 import { GENERATORS as CONTENT_GENERATORS, exerciseFor, itemOf } from "./content/index.mjs";
@@ -28,12 +29,15 @@ export const prefKeys = ["skilltrail.academy.prefs.theme"];
 // Unreadable saves set aside by the learner are copied under this prefix.
 export const quarantinePrefix = "skilltrail.academy.finance.quarantine.";
 export const CONTENT_VERSION = 3;
-export const GENERATOR = Object.freeze({ id: "finance", version: 1 });
+// New Training and Deep work cases use the simulator (finance@2). Old
+// attempts, and exercises opened before Summit, keep finance@1.
+export const GENERATOR = Object.freeze({ id: "finance", version: 2 });
+export const LEGACY_GENERATOR = Object.freeze({ id: "finance", version: 1 });
 export const MAX_SEED = 4294967295;
 export const TEXT_LIMIT = 4000;
 export const NOTES_PER_CASE = 20;
 
-const generators = { "finance@1": generateCase };
+const generators = { "finance@1": generateCase, "finance@2": generateCase2 };
 const knownGenerator = (g) =>
   isRecord(g) && Boolean(generators[`${g.id}@${g.version}`] || CONTENT_GENERATORS[`${g.id}@${g.version}`]);
 const isSlot = (m) => m === "train" || m === "pro" || /^ex:[\w.-]+\/[\w.-]+$/.test(m);
@@ -178,6 +182,7 @@ export function validate(s) {
     )
       fail("pending attempt");
     checkGenerator(p.generator);
+    if (!m.startsWith("ex:") && p.snapshot !== undefined) checkSnapshot(p.snapshot, m);
   }
   return s;
 }
@@ -273,7 +278,7 @@ function legacyAttempt(a) {
       }),
     );
   const seed = /^finance-v1-(\d+)$/.exec(a.caseId);
-  const generator = seed && isSeed(Number(seed[1])) ? { ...GENERATOR, seed: Number(seed[1]) } : null;
+  const generator = seed && isSeed(Number(seed[1])) ? { ...LEGACY_GENERATOR, seed: Number(seed[1]) } : null;
   const attempt = {
     id,
     caseId: a.caseId,
@@ -494,9 +499,12 @@ export function openStore(storage, writable, warn) {
 
 // ---------- Practice ----------
 
+// The case for a mode: the open one (with the figures frozen when it was
+// opened, if any), or the next one.
 export function scenario(s, m) {
   const p = s.pending[m];
-  return caseFor(p?.generator ?? { ...GENERATOR, seed: s.seeds[m] });
+  const data = caseFor(p?.generator ?? { ...GENERATOR, seed: s.seeds[m] });
+  return p?.snapshot ? { ...data, ...p.snapshot } : data;
 }
 
 function addHelpTo(s, p, type, skills, label, extra = {}) {
@@ -516,7 +524,7 @@ export function begin(s, m) {
   if (s.pending[m]) return s.pending[m];
   const generator = { ...GENERATOR, seed: s.seeds[m] };
   const data = caseFor(generator);
-  const p = (s.pending[m] = { id: uuid(), mode: m, caseId: data.id, generator, startedAt: now(), hint: 0 });
+  const p = (s.pending[m] = { id: uuid(), mode: m, caseId: data.id, generator, snapshot: snapshotOf(data), startedAt: now(), hint: 0 });
   if (s.attempts.some((a) => a.caseId === data.id))
     addHelpTo(s, p, "retry", skillsOf(m), "retry");
   return p;
@@ -552,7 +560,9 @@ export const score = (a) => Object.values(a.results).filter((r) => r === "correc
 export function submit(s, m, answers) {
   const p = s.pending[m];
   if (!p) return null;
-  const data = caseFor(p.generator);
+  // Grade on the figures shown (frozen at begin); exercises opened before
+  // Summit have no snapshot and regenerate from their frozen generator.
+  const data = p.snapshot ?? snapshotOf(caseFor(p.generator));
   const read = Object.fromEntries(Object.entries(answers ?? {}).map(([k, v]) => [k, readAnswer(v, k)]));
   if (Object.values(read).some((r) => r.error)) return null;
   answers = Object.fromEntries(Object.entries(read).map(([k, r]) => [k, r.text]));

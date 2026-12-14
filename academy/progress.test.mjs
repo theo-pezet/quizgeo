@@ -23,7 +23,12 @@ import {
   TEXT_LIMIT,
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
-import { generateCase } from "./finance-engine.mjs";
+import { generateCase, calculate, round2 } from "./finance-engine.mjs";
+import { scenario, caseFor } from "./progress.mjs";
+
+// Correct answers for the case open (or next) in a mode, whatever generator.
+const cac = (s) => String(round2(calculate(scenario(s, "train")).paidMediaCAC));
+const five = (s) => Object.fromEntries(Object.entries(calculate(scenario(s, "pro"))).map(([k, v]) => [k, String(round2(v))]));
 import { attemptLevel } from "./evidence.mjs";
 
 // The v1/v2 meaning of "assisted": any help recorded for the attempt.
@@ -41,13 +46,6 @@ const raw = (v3 = null, v2 = null, v1 = null) => ({
 const fresh = () => load(raw()).state;
 const CAC = metricSkill.paidMediaCAC;
 const MARGIN = metricSkill.grossMarginRate;
-const FIVE = {
-  grossProfit: "34560",
-  grossMarginRate: "72",
-  paidMediaCAC: "15,04",
-  roas: "1.62",
-  grossProfitLessAds: "26560",
-};
 function memory(entries = {}) {
   const map = new Map(Object.entries(entries));
   return {
@@ -61,7 +59,7 @@ test("invalid input, first answer, duplicate submit, retry after reload", () => 
   const s = fresh();
   begin(s, "train");
   assert.equal(submit(s, "train", { paidMediaCAC: "1e2" }), null);
-  const r = submit(s, "train", { paidMediaCAC: "30,15" });
+  const r = submit(s, "train", { paidMediaCAC: cac(s).replace(".", ",") });
   assert.equal(score(r.attempt), 1);
   assert.equal(attemptLevel(r.attempt, s.helpEvents, CAC), 4);
   assert.equal(submit(s, "train", {}), null);
@@ -77,8 +75,8 @@ test("attempts have unique ids and keep the figures shown", () => {
     begin(s, "train");
     const { attempt } = submit(s, "train", { paidMediaCAC: "1" });
     ids.add(attempt.id);
-    assert.deepEqual(attempt.generator, { id: "finance", version: 1, seed: s.seeds.train });
-    const shown = generateCase(s.seeds.train);
+    assert.deepEqual(attempt.generator, { id: "finance", version: 2, seed: s.seeds.train });
+    const shown = caseFor(attempt.generator);
     assert.equal(attempt.snapshot.adSpend, shown.adSpend);
     assert.equal(attempt.snapshotSource, "shown");
     nextCase(s, "train");
@@ -98,7 +96,7 @@ test("help is scoped to the skills it concerns", () => {
   assert.equal(helpOf(s, train.id).length, 1, "same help recorded once");
   assert.ok(helpOf(s, train.id).every((e) => e.id && e.attemptId === train.id));
   const reloaded = load(raw(JSON.stringify(s))).state;
-  const { attempt } = submit(reloaded, "train", { paidMediaCAC: "30.15" });
+  const { attempt } = submit(reloaded, "train", { paidMediaCAC: cac(reloaded) });
   assert.equal(attemptLevel(attempt, reloaded.helpEvents, CAC), 3, "with reference");
 });
 
@@ -106,20 +104,20 @@ test("a Training correction only touches the CAC skill of an open Deep work case
   const s = fresh();
   begin(s, "train");
   const pro = begin(s, "pro");
-  submit(s, "train", { paidMediaCAC: "30.15" });
+  submit(s, "train", { paidMediaCAC: cac(s) });
   const events = helpOf(s, pro.id);
   assert.equal(events.length, 1);
   assert.equal(events[0].type, "worked-example");
   assert.deepEqual(events[0].skills, [CAC]);
-  assert.equal(events[0].sourceCaseId, "finance-v1-100001");
+  assert.match(events[0].sourceCaseId, /^finance-v2-\w+-100001$/);
 });
 
 test("Deep work requires five valid values and records each skill", () => {
   const s = fresh();
   begin(s, "pro");
-  const { grossProfitLessAds, ...four } = FIVE;
+  const { grossProfitLessAds, ...four } = five(s);
   assert.equal(submit(s, "pro", four), null);
-  const { attempt } = submit(s, "pro", FIVE);
+  const { attempt } = submit(s, "pro", five(s));
   assert.equal(score(attempt), 5);
   assert.equal(attempt.skills.length, 5);
   assert.equal(kindOf(s, attempt), "independent");
@@ -200,7 +198,7 @@ test("an old tab writing v2 after migration is merged on next start", () => {
 test("merge reports conflicts and never replaces a record", () => {
   const s = fresh();
   begin(s, "train");
-  const { attempt } = submit(s, "train", { paidMediaCAC: "30.15" });
+  const { attempt } = submit(s, "train", { paidMediaCAC: cac(s) });
   const copy = structuredClone(s);
   assert.deepEqual(merge(s, copy), { added: 0, duplicates: s.attempts.length + s.helpEvents.length + s.notes.length, conflicts: [] });
   const changed = { attempts: [{ ...attempt, results: { [CAC]: "incorrect" } }] };
@@ -282,7 +280,7 @@ test("answers with units are understood, grouping separators are not", async () 
   assert.equal(parseNumber("1 000"), null);
   const s = fresh();
   begin(s, "train");
-  assert.equal(score(submit(s, "train", { paidMediaCAC: "€30.15" }).attempt), 1);
+  assert.equal(score(submit(s, "train", { paidMediaCAC: "€" + cac(s) }).attempt), 1);
 });
 
 test("calculator results can be chained without rounding", () => {
@@ -315,7 +313,7 @@ test("R3 validation: dates, duplicate ids, skills vs results, help vs case, open
   const s = fresh();
   begin(s, "train");
   help(s, "definition", [CAC], "Paid-media CAC");
-  submit(s, "train", { paidMediaCAC: "30.15" });
+  submit(s, "train", { paidMediaCAC: cac(s) });
   begin(s, "train");
   help(s, "hint", [CAC], "CAC hint 1");
   const broken = [
@@ -339,7 +337,7 @@ test("R3 validation: dates, duplicate ids, skills vs results, help vs case, open
 test("R3 merge refuses help attached to an attempt of another case", () => {
   const s = fresh();
   begin(s, "train");
-  const { attempt } = submit(s, "train", { paidMediaCAC: "30.15" });
+  const { attempt } = submit(s, "train", { paidMediaCAC: cac(s) });
   const odd = { id: "e1", attemptId: attempt.id, caseId: "finance-v1-7", type: "solution", skills: [CAC], label: "x", at: attempt.at };
   const report = merge(s, { helpEvents: [odd] });
   assert.equal(report.conflicts[0].reason, "case mismatch");
@@ -350,7 +348,7 @@ test("R3 unknown skills are preserved but never credited", async () => {
   const { skillEvidence } = await import("./evidence.mjs");
   const s = fresh();
   begin(s, "train");
-  const { attempt } = submit(s, "train", { paidMediaCAC: "30.15" });
+  const { attempt } = submit(s, "train", { paidMediaCAC: cac(s) });
   const future = { ...structuredClone(attempt), id: "future-1", skills: ["finance.unknown.apply"], results: { "finance.unknown.apply": "correct" } };
   merge(s, { attempts: [future] });
   assert.doesNotThrow(() => validate(structuredClone(s)));
@@ -370,8 +368,8 @@ test("R4 units must match the metric", async () => {
   assert.match(readAnswer("€1.6x", "roas").error, /one unit/);
   const s = fresh();
   begin(s, "train");
-  assert.equal(submit(s, "train", { paidMediaCAC: "30.15%" }), null);
-  assert.equal(score(submit(s, "train", { paidMediaCAC: "30.15 €" }).attempt), 1);
+  assert.equal(submit(s, "train", { paidMediaCAC: cac(s) + "%" }), null);
+  assert.equal(score(submit(s, "train", { paidMediaCAC: cac(s) + " €" }).attempt), 1);
 });
 
 test("R5 help seen with no exercise open is kept as a dated exposure", () => {
