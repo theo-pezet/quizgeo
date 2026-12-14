@@ -51,3 +51,26 @@ Résultats exécutés sur cette version — 17/17 moteur et 6/6 logique, git dif
 - ChatGPT — relire la clarté des indices, les distinctions CAC complet, attribution et rentabilité marginale. Tester avec une personne débutante. Vérifier les contrastes et l'ergonomie avec clavier seul et lecteur d'écran.
 - Claude — contrôler la migration, la pertinence des aides entre modes, les arrondis et les cas négatifs. Vérifier notamment les collisions de graines à très longue échéance et les écritures concurrentes d'une ancienne version.
 - Limites — aucun audit WCAG, comparaison pixel par pixel, test Safari/Firefox, appareil physique, CI ou suite mobile. Les cases de la grille, le thème et les brouillons non enregistrés sont temporaires. Pas d'import JSON, de synchronisation ni de certification. Une aide extérieure ou consultée avant le début d'un essai ne peut être déduite. La validation structurelle ne garantit pas l'intégrité de données modifiées manuellement.
+
+# Mission Bedrock — Les fondations (Claude, from 14 Dec 2026)
+
+Branch `academy/bedrock`, created from `abb5743` (`academy/finance-lab`, left untouched as the prototype reference). Codex's local commit `a3a95f5` is **not** included automatically; see lot 5. No merge into `main`, no deployment, no paid service, no mobile app change, no Expo code touched.
+
+## How to run every test
+
+```sh
+node --test "academy/**/*.test.mjs"                    # unit tests
+pip install -r academy/tests/requirements.txt           # pytest + Playwright (Python)
+python -m playwright install chromium                   # or set CHROME_PATH to a local Chrome
+python -m pytest academy/tests/browser -v -p no:cacheprovider
+```
+
+CI: `.github/workflows/academy-tests.yml` runs both on pushes to `academy/**` branches and on pull requests touching `academy/`. It has read-only permissions, no secrets, no deployment.
+
+## Lot 1 — Safety net (done)
+
+- `academy/tests/browser/`: pytest + Playwright. Fresh browser context per test, local HTTP server on a free port.
+  - `test_core.py`: the 13 scenarios of the 14 Dec audit (one test each).
+  - `test_codex_flow.py`: Codex's end-to-end scenario (`originaux/check.py` from his handoff archive), adapted to the shared fixtures. Its keyboard-return step only runs once the "Back to answer" button exists.
+  - `test_known_defects.py`: the three real defects of the audit, as **strict xfail** — D1 calculator shows 15 decimals, D2 export after an unreadable save holds no original data, D3 missing favicon. When a defect is fixed the test turns red until its marker is removed, so a fix cannot go unnoticed and the markers cannot hide other regressions. The fourth audit failure (unnamed controls) was a false positive of the audit script: now a normal passing test.
+- Results (Chrome, local): unit 7/7 files (17/17 engine checks + 6/6 progress), browser 14 passed, 3 xfailed.
