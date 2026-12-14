@@ -15,6 +15,7 @@
 import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
 import { uuid, hash, canonical } from "./ids.mjs";
 import { metricSkill, registryVersion } from "./skills.mjs";
+import { GENERATORS as CONTENT_GENERATORS, exerciseFor, itemOf } from "./content/index.mjs";
 
 export const key = "skilltrail.academy.finance.v3";
 export const legacyKeys = [
@@ -33,6 +34,9 @@ export const TEXT_LIMIT = 4000;
 export const NOTES_PER_CASE = 20;
 
 const generators = { "finance@1": generateCase };
+const knownGenerator = (g) =>
+  isRecord(g) && Boolean(generators[`${g.id}@${g.version}`] || CONTENT_GENERATORS[`${g.id}@${g.version}`]);
+const isSlot = (m) => m === "train" || m === "pro" || /^ex:[\w.-]+\/[\w.-]+$/.test(m);
 const METRICS = Object.keys(metricSkill);
 export const MODE_METRICS = { train: ["paidMediaCAC"], pro: METRICS };
 const FIELDS = ["revenue", "cogs", "adSpend", "attributedRevenue", "newCustomers"];
@@ -86,9 +90,13 @@ function checkGenerator(g) {
   if (!isRecord(g) || typeof g.id !== "string" || !Number.isInteger(g.version) || !isSeed(g.seed))
     fail("generator");
 }
-function checkSnapshot(x) {
+function checkSnapshot(x, mode) {
   if (x === null) return;
-  if (!isRecord(x) || !FIELDS.every((f) => Number.isFinite(x[f]))) fail("snapshot");
+  if (!isRecord(x)) fail("snapshot");
+  if (mode === "exercise") {
+    if (!Array.isArray(x.fields) || !x.fields.every((f) => isRecord(f) && typeof f.key === "string" && Number.isFinite(f.expected)))
+      fail("exercise snapshot");
+  } else if (!FIELDS.every((f) => Number.isFinite(x[f]))) fail("snapshot");
 }
 export function validate(s) {
   if (!isRecord(s) || s.schema !== "skilltrail.academy.finance" || s.version !== 3) fail("save");
@@ -96,6 +104,8 @@ export function validate(s) {
   if (!Array.isArray(s.attempts) || !Array.isArray(s.helpEvents) || !Array.isArray(s.notes))
     fail("collections");
   if (!isRecord(s.pending) || !isRecord(s.prefs ?? {})) fail("session");
+  if (s.exerciseSeeds !== undefined && (!isRecord(s.exerciseSeeds) || !Object.entries(s.exerciseSeeds).every(([k, v]) => isSlot(k) && isSeed(v))))
+    fail("exercise seeds");
   if (
     s.ignoredLegacy !== undefined &&
     (!isRecord(s.ignoredLegacy) ||
@@ -109,7 +119,8 @@ export function validate(s) {
       !isRecord(a) ||
       typeof a.id !== "string" ||
       typeof a.caseId !== "string" ||
-      !["train", "pro"].includes(a.mode) ||
+      !["train", "pro", "exercise"].includes(a.mode) ||
+      (a.mode === "exercise" && (typeof a.lessonId !== "string" || typeof a.itemId !== "string")) ||
       !isDate(a.at) ||
       (a.startedAt !== undefined && !isDate(a.startedAt)) ||
       !strings(a.skills) ||
@@ -123,7 +134,7 @@ export function validate(s) {
     )
       fail("attempt");
     checkGenerator(a.generator);
-    checkSnapshot(a.snapshot);
+    checkSnapshot(a.snapshot, a.mode);
   }
   const attemptsById = new Map(s.attempts.map((a) => [a.id, a]));
   for (const e of s.helpEvents)
@@ -153,7 +164,8 @@ export function validate(s) {
     if (!unique(s[kind].map((r) => r.id))) fail("duplicate " + kind + " id");
   for (const [m, p] of Object.entries(s.pending)) {
     if (
-      !["train", "pro"].includes(m) ||
+      !isSlot(m) ||
+      (m.startsWith("ex:") && (p?.mode !== "exercise" || !strings(p.skills) || !isRecord(p.skillOf) || !isRecord(p.snapshot))) ||
       !isRecord(p) ||
       typeof p.id !== "string" ||
       typeof p.caseId !== "string" ||
@@ -162,7 +174,7 @@ export function validate(s) {
       p.hint > 3 ||
       !isRecord(p.generator) ||
       // An open exercise must be displayable: its generator must exist here.
-      !generators[`${p.generator.id}@${p.generator.version}`]
+      !knownGenerator(p.generator)
     )
       fail("pending attempt");
     checkGenerator(p.generator);
@@ -488,7 +500,7 @@ export function scenario(s, m) {
 }
 
 function addHelpTo(s, p, type, skills, label, extra = {}) {
-  const evaluated = skillsOf(p.mode ?? (p === s.pending.train ? "train" : "pro"));
+  const evaluated = p.skills ?? skillsOf(p.mode ?? (p === s.pending.train ? "train" : "pro"));
   const scope = skills.filter((k) => evaluated.includes(k));
   if (!scope.length) return null;
   const same = s.helpEvents.find(
@@ -610,8 +622,11 @@ export const METRIC_UNIT = {
   roas: "×",
   grossProfitLessAds: "€",
 };
-const UNIT_WORDS = { "€": "€", eur: "€", euro: "€", euros: "€", "%": "%", x: "×", "×": "×" };
-const UNIT_NAME = { "€": "euros", "%": "a percentage", "×": "a multiple (×)" };
+const UNIT_WORDS = {
+  "€": "€", eur: "€", euro: "€", euros: "€", "%": "%", x: "×", "×": "×",
+  pp: "pp", pts: "pp", points: "pp", "percentage points": "pp",
+};
+const UNIT_NAME = { "€": "euros", "%": "a percentage", "×": "a multiple (×)", pp: "percentage points", "": "a plain number" };
 
 // Reads an answer for one metric. A unit is optional; if one is typed it
 // must be the metric's unit: "30.15 %" is not accepted as a CAC in euros.
@@ -624,16 +639,22 @@ export function readAnswer(value, metric) {
     unit = "€";
     t = t.slice(lead[0].length);
   }
-  const tail = /\s*(€|eur|euros?|%|x|×)$/i.exec(t);
+  const tail = /\s*(€|eur|euros?|%|x|×|pp|pts|points|percentage points)$/i.exec(t);
   if (tail) {
     const u = UNIT_WORDS[tail[1].toLowerCase()];
     if (unit && u !== unit) return { error: "Use one unit only." };
     unit = u;
     t = t.slice(0, -tail[0].length).trim();
   }
-  const expected = METRIC_UNIT[metric];
-  if (unit && expected && unit !== expected)
-    return { error: `This value is in ${UNIT_NAME[unit]}, but this metric is expressed in ${UNIT_NAME[expected]}.` };
+  // `metric` is a finance metric key, or directly a unit ("€", "%", "×", "pp", "").
+  const expected = METRIC_UNIT[metric] ?? metric;
+  if (unit && expected !== undefined && unit !== expected)
+    return {
+      error:
+        expected === "pp" && unit === "%"
+          ? "This answer is a change in percentage points (pp), not a percentage."
+          : `This value is in ${UNIT_NAME[unit]}, but the answer is expected in ${UNIT_NAME[expected]}.`,
+    };
   return { text: t };
 }
 
@@ -663,4 +684,124 @@ export function compute(a, op, b) {
   if (x === null || y === null) return null;
   const r = { "+": x + y, "−": x - y, "×": x * y, "÷": y === 0 ? null : x / y }[op] ?? null;
   return r === null || !Number.isFinite(r) ? null : r;
+}
+
+// ---------- Lesson items (exercises and quick checks) ----------
+
+export const slotOf = (lessonId, itemId) => `ex:${lessonId}/${itemId}`;
+
+// What the learner sees, frozen when the item opens. Grading always uses
+// these figures, never a regenerated case.
+function shownOf(ex) {
+  return {
+    context: ex.context,
+    question: ex.question,
+    data: ex.data,
+    chart: ex.chart ?? null,
+    fields: ex.fields.map(({ key, label, unit, expected, decimals, type, options }) => ({ key, label, unit: unit ?? "", expected, decimals: decimals ?? 2, type: type ?? "number", options: options ?? null })),
+  };
+}
+
+export function beginItem(s, lessonId, itemId) {
+  const slot = slotOf(lessonId, itemId);
+  if (s.pending[slot]) return s.pending[slot];
+  const item = itemOf(lessonId, itemId);
+  if (!item) throw Error("Unknown item " + slot);
+  const seed = s.exerciseSeeds?.[slot] ?? 1;
+  const generator = { ...item.ref, seed };
+  const ex = exerciseFor(generator);
+  const p = (s.pending[slot] = {
+    id: uuid(),
+    mode: "exercise",
+    lessonId,
+    itemId,
+    caseId: ex.id,
+    generator,
+    skills: [...new Set(Object.values(item.skillOf))],
+    skillOf: { ...item.skillOf },
+    snapshot: shownOf(ex),
+    startedAt: now(),
+    hint: 0,
+  });
+  if (s.attempts.some((a) => a.caseId === ex.id)) addHelpTo(s, p, "retry", p.skills, "retry");
+  return p;
+}
+
+// Generic checks that apply to any numeric answer, after the exercise's own.
+function generalDiagnosis(f, x) {
+  if (f.unit === "%" && Math.abs(x * 100 - f.expected) < 0.01 && f.expected !== 0)
+    return "This looks like a decimal; multiply by 100 for a percentage.";
+  if (f.expected !== 0 && Math.abs(x + f.expected) < 0.01) return "Right size, wrong sign.";
+  if (f.expected !== 0 && Math.abs(x - f.expected) / Math.abs(f.expected) < 0.01)
+    return "Very close: round only at the end of the calculation.";
+  return null;
+}
+
+// Returns null if nothing is open, { errors } if an answer cannot be read,
+// or { attempt, items } once graded.
+export function submitItem(s, slot, answers) {
+  const p = s.pending[slot];
+  if (!p) return null;
+  const errors = {},
+    read = {};
+  for (const f of p.snapshot.fields) {
+    const raw = String(answers?.[f.key] ?? "").trim();
+    if (f.type === "choice") {
+      const i = Number(raw);
+      if (raw === "" || !Number.isInteger(i) || i < 0 || i >= f.options.length) errors[f.key] = "Choose one option.";
+      else read[f.key] = i;
+      continue;
+    }
+    const r = readAnswer(raw, f.unit);
+    const x = r.error ? null : parseNumber(r.text);
+    if (r.error) errors[f.key] = r.error;
+    else if (x === null) errors[f.key] = "Enter a number, using a dot or a comma for decimals and no thousands separators.";
+    else read[f.key] = x;
+  }
+  if (Object.keys(errors).length) return { errors };
+  let ex = null;
+  try {
+    ex = exerciseFor(p.generator);
+  } catch {}
+  const items = p.snapshot.fields.map((f) => {
+    const x = read[f.key];
+    const ok = f.type === "choice" ? x === f.expected : Math.abs(x - f.expected) <= 0.5 * 10 ** -f.decimals + 1e-9;
+    const message = ok || f.type === "choice" ? null : (ex?.diagnose?.(f.key, x) ?? generalDiagnosis(f, x));
+    return { key: f.key, label: f.label, unit: f.unit, type: f.type, options: f.options, status: ok ? "correct" : "incorrect", answer: x, expected: f.expected, message };
+  });
+  const results = {};
+  for (const it of items) {
+    const skill = p.skillOf[it.key];
+    results[skill] = results[skill] === "incorrect" || it.status === "incorrect" ? "incorrect" : "correct";
+  }
+  const attempt = {
+    id: p.id,
+    caseId: p.caseId,
+    mode: "exercise",
+    lessonId: p.lessonId,
+    itemId: p.itemId,
+    generator: p.generator,
+    snapshot: p.snapshot,
+    snapshotSource: "shown",
+    contentVersion: CONTENT_VERSION,
+    skills: p.skills,
+    results,
+    fieldResults: Object.fromEntries(items.map((i) => [i.key, i.status])),
+    answers: Object.fromEntries(p.snapshot.fields.map((f) => [f.key, String(answers[f.key])])),
+    startedAt: p.startedAt,
+    at: now(),
+  };
+  s.attempts.push(attempt);
+  delete s.pending[slot];
+  help(s, "worked-example", attempt.skills, "worked correction", { sourceCaseId: attempt.caseId });
+  return { attempt, items };
+}
+
+export function nextItem(s, slot) {
+  s.exerciseSeeds ??= {};
+  const seed = s.exerciseSeeds[slot] ?? 1;
+  if (seed >= MAX_SEED) return false;
+  s.exerciseSeeds[slot] = seed + 1;
+  delete s.pending[slot];
+  return true;
 }

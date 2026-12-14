@@ -1,0 +1,31 @@
+// The Finance & Marketing Analytics programme: nine chapters. Only the
+// lessons listed in `lessons` exist; `planned` lists what comes next.
+export const CHAPTERS = [
+  {
+    id: "math",
+    title: "Mathematical Foundations",
+    summary: "Ratios, percentages, changes, points, averages and charts: the arithmetic behind every KPI.",
+    lessons: ["math.ratios", "math.percentages", "math.change", "math.points", "math.averages", "math.data"],
+    planned: [],
+  },
+  {
+    id: "business",
+    title: "Business Finance",
+    summary: "From revenue to contribution and break-even: what a sale really brings.",
+    lessons: ["fin.revenue", "fin.cogs", "fin.gross-profit", "fin.gross-margin", "fin.markup", "fin.contribution", "fin.break-even"],
+    planned: ["Fixed and variable costs", "Income statement", "Net profit"],
+  },
+  {
+    id: "acquisition",
+    title: "Acquisition Economics",
+    summary: "What it costs to win a customer, and whether it pays back.",
+    lessons: ["acq.cac"],
+    planned: ["CPM and CTR", "CPC", "Conversion rate and CPA", "ROAS", "Campaign profitability"],
+  },
+  { id: "customer", title: "Customer Economics", summary: "Retention, repeat purchase and customer lifetime value.", lessons: [], planned: ["Retention", "LTV", "LTV to CAC"] },
+  { id: "budgeting", title: "Budgeting & Forecasting", summary: "Plan budgets and forecast results.", lessons: [], planned: [] },
+  { id: "statistics", title: "Applied Statistics", summary: "Variation, samples and confidence.", lessons: [], planned: [] },
+  { id: "experimentation", title: "Marketing Experimentation", summary: "A/B tests, holdouts and incrementality.", lessons: [], planned: [] },
+  { id: "advanced", title: "Advanced Marketing Analytics", summary: "Attribution, cohorts and media mix.", lessons: [], planned: [] },
+  { id: "executive", title: "Executive Decision-Making", summary: "Turn analysis into budget decisions.", lessons: [], planned: [] },
+];

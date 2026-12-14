@@ -226,3 +226,13 @@ Branch `academy/summit`, created from `e54457e` (Bedrock as validated). PR #40 s
 
 - `observe()` forced at least one attributed new customer, even with a zero budget (reproduced: 1 customer for €0). Now 0 is possible, and `kpis(observation)` returns ratios with `{ value: null, reason }` when a denominator is 0 (CAC with no ads or no customers, ROAS with no spend, margin with no revenue) — never 0 or Infinity.
 - Restore while an exercise stays open: case numbers could go back (reproduced: open case 100005 kept, counter reset to 100003, so the learner met 100005 again two cases later). Now case numbers only move forward: max of here, the backup and any open exercise.
+
+## Lot S2 — Content architecture, generic exercises, two chapters of content (engine side)
+
+- `content/` holds the programme as data: `program.mjs` (nine chapters, available lessons and planned topics), `math.mjs` (6 lessons), `business.mjs` (7 lessons), `acquisition.mjs` (the CAC lesson, which keeps its Light / Training / Deep work workspace), `index.mjs` (lookups, quick checks as generators). No lesson is written in the interface module.
+- A lesson: explanation, formula, fully worked example, frequent mistakes, quick checks (no calculation), levelled exercises (1 → 3, from one operation to combined indicators), professional interpretation, prerequisites, and for each exercise field the skill it evaluates (`skillOf`).
+- `exercises/`: 35 seeded generators (`math.*`, `fin.*`) with three progressive hints (method, formula, calculation), a correction that shows the real figures, targeted diagnoses of typical mistakes, and a professional takeaway. Registered by `id@version`; a generator is never changed in place.
+- `progress.mjs`: `beginItem` / `submitItem` / `nextItem`. An open item freezes what is shown (`snapshot`) and is graded on it. Tolerance: half a unit of the requested precision. Units are optional but must match (€, %, ×, pp, none). A field maps to a skill; a skill is correct only if all its fields are. Help, hints, retries and exposures reuse the Bedrock evidence machinery unchanged.
+- Skills: registry v2 adds 26 skills (recall / apply / interpret facets) for the two chapters. Existing ids unchanged.
+
+Verification (`content.test.mjs`): every generator recomputed by an **independent formula** on 300 seeds; corrections always show the expected value; ≥10 distinct cases per generator; 18 typical mistakes each get a specific diagnosis; every worked example's arithmetic recomputed and found in the lesson text; lessons complete and prerequisites ordered; grading per skill, on the frozen snapshot, with units and choices. Unit total 76/76.

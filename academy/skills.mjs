@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 1;
+export const registryVersion = 2;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -17,6 +17,34 @@ export const skills = {
   "finance.gross-profit-less-ads.apply": { label: "Calculate gross profit less ads", facet: "apply" },
   "finance.paid-media-cac.interpret": { label: "Interpret paid-media CAC against contribution", facet: "interpret" },
   "finance.ad-budget.decide": { label: "Recommend an advertising budget decision", facet: "decide" },
+  // Summit — Mathematical Foundations
+  "math.fraction-ratio.apply": { label: "Compute shares and per-unit ratios", facet: "apply" },
+  "math.fraction-ratio.recall": { label: "Know how to set up a ratio", facet: "recall" },
+  "math.fraction-ratio.interpret": { label: "Compare options with ratios", facet: "interpret" },
+  "math.percentage.apply": { label: "Compute percentages", facet: "apply" },
+  "math.percentage.recall": { label: "Know which base a percentage applies to", facet: "recall" },
+  "math.percent-change.apply": { label: "Compute percentage changes", facet: "apply" },
+  "math.percent-change.recall": { label: "Know the base of a percentage change", facet: "recall" },
+  "math.percentage-points.apply": { label: "Compute changes in percentage points", facet: "apply" },
+  "math.percentage-points.interpret": { label: "Tell points from percent", facet: "interpret" },
+  "math.average.apply": { label: "Compute a simple average", facet: "apply" },
+  "math.weighted-average.apply": { label: "Compute a weighted average", facet: "apply" },
+  "math.weighted-average.recall": { label: "Know when to weight an average", facet: "recall" },
+  "math.data-reading.apply": { label: "Read values from charts and tables", facet: "apply" },
+  "math.data-reading.interpret": { label: "Spot misleading charts", facet: "interpret" },
+  // Summit — Business Finance
+  "finance.revenue.apply": { label: "Compute net revenue", facet: "apply" },
+  "finance.revenue.recall": { label: "Know what revenue includes", facet: "recall" },
+  "finance.cogs.apply": { label: "Compute COGS", facet: "apply" },
+  "finance.cogs.recall": { label: "Know what COGS includes", facet: "recall" },
+  "finance.gross-profit.recall": { label: "Know what gross profit covers", facet: "recall" },
+  "finance.gross-margin-rate.recall": { label: "Know what a margin rate means", facet: "recall" },
+  "finance.markup.apply": { label: "Compute and convert markup", facet: "apply" },
+  "finance.margin-vs-markup.interpret": { label: "Tell margin from markup", facet: "interpret" },
+  "finance.contribution-margin.apply": { label: "Compute contribution margin", facet: "apply" },
+  "finance.contribution-margin.recall": { label: "Know which costs are variable", facet: "recall" },
+  "finance.break-even.apply": { label: "Compute a break-even point", facet: "apply" },
+  "finance.break-even.interpret": { label: "Explain what moves break-even", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

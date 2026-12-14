@@ -1,0 +1,257 @@
+// Content quality and mathematical checks for every lesson and generator.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { CHAPTERS, LESSONS, lessonById, GENERATORS, exerciseFor, itemOf, lessonSkills } from "./content/index.mjs";
+import { EXERCISES } from "./exercises/registry.mjs";
+import { skills } from "./skills.mjs";
+import { load, beginItem, submitItem, nextItem, slotOf, help, helpOf, validate } from "./progress.mjs";
+import { attemptLevel } from "./evidence.mjs";
+
+const SEEDS = 300;
+const r2 = (n) => Math.round(n * 100) / 100;
+
+// Independent formulas: each recomputes the expected answers from `raw`.
+const FORMULAS = {
+  "math.share": ({ part, total }) => ({ share: part / total }),
+  "math.per-unit": ({ spend, clicks }) => ({ perUnit: spend / clicks }),
+  "math.compare": ({ a, b }) => ({ a: a.spend / a.customers, b: b.spend / b.customers, choice: a.spend / a.customers < b.spend / b.customers ? 0 : 1 }),
+  "math.percent-of": ({ base, rate }) => ({ value: (base * rate) / 100 }),
+  "math.rate": ({ buyers, visitors }) => ({ rate: (100 * buyers) / visitors }),
+  "math.reverse": ({ sale, discount }) => ({ original: sale / (1 - discount / 100) }),
+  "math.change": ({ before, after }) => ({ change: (100 * (after - before)) / before }),
+  "math.successive": ({ up, down }) => ({ net: 100 * ((1 + up / 100) * (1 - down / 100) - 1) }),
+  "math.points": ({ before, after }) => ({ pp: after - before, rel: (100 * (after - before)) / before }),
+  "math.headline": () => ({}),
+  "math.mean": ({ values }) => ({ mean: values.reduce((a, b) => a + b) / values.length }),
+  "math.weighted": ({ a, b }) => ({ aov: (a.orders * a.aov + b.orders * b.aov) / (a.orders + b.orders) }),
+  "math.chart": ({ values }) => ({ choice: values.indexOf(Math.max(...values)), gap: Math.max(...values) - Math.min(...values) }),
+  "math.table": ({ revenue }) => {
+    const total = revenue.reduce((a, b) => a + b);
+    const top = revenue.indexOf(Math.max(...revenue));
+    return { choice: top, share: (100 * revenue[top]) / total };
+  },
+  "fin.units-price": ({ units, price }) => ({ revenue: units * price }),
+  "fin.net-revenue": ({ gross, returns, discounts }) => ({ net: gross - returns - discounts }),
+  "fin.vat": ({ incl }) => ({ net: incl / 1.2 }),
+  "fin.unit-cogs": ({ units, cost }) => ({ cogs: units * cost }),
+  "fin.landed": ({ purchase, freight, packaging, units }) => ({ unit: purchase + freight + packaging, cogs: r2(purchase + freight + packaging) * units }),
+  "fin.inventory": ({ opening, purchases, closing }) => ({ cogs: opening + purchases - closing }),
+  "fin.gp": ({ revenue, cogs }) => ({ gp: revenue - cogs }),
+  "fin.gp-units": ({ units, price, cost }) => ({ revenue: units * price, cogs: units * cost, gp: units * (price - cost) }),
+  "fin.gp-loss": ({ units, price, cost }) => ({ gp: units * (price - cost) }),
+  "fin.gmr": ({ revenue, cogs }) => ({ gmr: (100 * (revenue - cogs)) / revenue }),
+  "fin.gmr-unit": ({ price, cost }) => ({ gmr: (100 * (price - cost)) / price }),
+  "fin.price-margin": ({ cost, target }) => ({ price: cost / (1 - target / 100) }),
+  "fin.markup": ({ price, cost }) => ({ markup: (100 * (price - cost)) / cost }),
+  "fin.margin-markup": ({ margin }) => ({ markup: (100 * margin) / (100 - margin) }),
+  "fin.price-markup": ({ cost, markup }) => {
+    const price = cost * (1 + markup / 100);
+    return { price, gmr: (100 * (price - cost)) / price };
+  },
+  "fin.contribution": ({ price, cost, shipping, feeRate }) => ({ gp: price - cost, contribution: price - cost - shipping - r2((price * feeRate) / 100) }),
+  "fin.contribution-rate": ({ price, cost, shipping, feeRate }) => ({
+    gmr: (100 * (price - cost)) / price,
+    rate: (100 * r2(price - cost - shipping - r2((price * feeRate) / 100))) / price,
+  }),
+  "fin.operating": ({ orders, unit, fixed }) => ({ total: orders * unit, result: orders * unit - fixed }),
+  "fin.break-even": ({ fixed, unit }) => ({ units: Math.ceil(fixed / unit) }),
+  "fin.break-even-revenue": ({ fixed, rate }) => ({ revenue: fixed / (rate / 100) }),
+  "fin.break-even-ads": ({ fixed, ads, unit, current }) => {
+    const needed = Math.ceil((fixed + ads) / unit);
+    return { units: needed, choice: current >= needed ? 0 : 1 };
+  },
+};
+
+// Typical mistakes each generator must recognise: raw -> [field, wrong value].
+const MISTAKES = {
+  "math.share": ({ part, total }) => ["share", total / part],
+  "math.percent-of": ({ base, rate }) => ["value", base * rate],
+  "math.rate": ({ buyers, visitors }) => ["rate", buyers / visitors],
+  "math.reverse": ({ sale, discount }) => ["original", sale * (1 + discount / 100)],
+  "math.change": ({ before, after }) => ["change", (100 * (after - before)) / after],
+  "math.successive": ({ up, down }) => ["net", up - down],
+  "math.weighted": ({ a, b }) => ["aov", (a.aov + b.aov) / 2],
+  "fin.net-revenue": ({ gross, returns }) => ["net", gross - returns],
+  "fin.vat": ({ incl }) => ["net", incl * 0.8],
+  "fin.inventory": ({ purchases }) => ["cogs", purchases],
+  "fin.gp-loss": ({ units, price, cost }) => ["gp", units * (cost - price)],
+  "fin.gmr": ({ revenue, cogs }) => ["gmr", (100 * (revenue - cogs)) / cogs],
+  "fin.gmr-unit": ({ price, cost }) => ["gmr", (100 * (price - cost)) / cost],
+  "fin.price-margin": ({ cost, target }) => ["price", cost * (1 + target / 100)],
+  "fin.markup": ({ price, cost }) => ["markup", (100 * (price - cost)) / price],
+  "fin.margin-markup": ({ margin }) => ["markup", margin],
+  "fin.break-even": ({ fixed, unit }) => ["units", Math.floor(fixed / unit)],
+  "fin.break-even-revenue": ({ fixed, rate }) => ["revenue", fixed * (1 + rate / 100)],
+};
+
+const numbersIn = (text) =>
+  [...text.replaceAll(",", "").replaceAll("−€", "-").replaceAll("€", "").replaceAll("−", "-").matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+
+test("every generator: answers match an independent formula on 300 seeds", () => {
+  for (const [key, make] of Object.entries(EXERCISES)) {
+    const id = key.split("@")[0];
+    assert.ok(FORMULAS[id], "missing formula for " + id);
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const ex = make(seed);
+      const expected = FORMULAS[id](ex.raw);
+      for (const f of ex.fields) {
+        if (!(f.key in expected)) continue;
+        const want = f.type === "choice" ? expected[f.key] : Number(expected[f.key].toFixed(f.decimals ?? 2));
+        assert.ok(Math.abs(f.expected - want) < 1e-9, `${id} seed ${seed} ${f.key}: ${f.expected} vs ${want}`);
+      }
+    }
+  }
+});
+
+test("every generator: complete, deterministic, varied, correction shows the answer", () => {
+  for (const [key, make] of Object.entries(EXERCISES)) {
+    const ids = new Set();
+    for (let seed = 1; seed <= 60; seed++) {
+      const ex = make(seed);
+      assert.deepEqual(make(seed).fields, ex.fields, key + " deterministic");
+      ids.add(JSON.stringify(ex.fields.map((f) => f.expected)) + JSON.stringify(ex.data));
+      assert.ok(ex.context && ex.question && ex.takeaway, key + " texts");
+      assert.equal(ex.hints.length, 3, key + " three hints");
+      assert.ok(ex.steps.length >= 1, key + " correction");
+      const shown = numbersIn(ex.steps.join(" ") + " " + ex.hints[2]);
+      for (const f of ex.fields)
+        if (f.type !== "choice")
+          assert.ok(shown.some((n) => Math.abs(n - f.expected) < 0.006), `${key} seed ${seed}: correction never shows ${f.expected}`);
+      for (const f of ex.fields) if (f.type === "choice") assert.ok(f.expected >= 0 && f.expected < f.options.length);
+    }
+    assert.ok(ids.size >= 10, key + " too few distinct cases: " + ids.size);
+  }
+});
+
+test("typical mistakes get a specific explanation", () => {
+  for (const [id, mistake] of Object.entries(MISTAKES)) {
+    let checked = 0;
+    for (let seed = 1; seed <= 100; seed++) {
+      const ex = EXERCISES[id + "@1"](seed);
+      const [key, wrong] = mistake(ex.raw);
+      const f = ex.fields.find((x) => x.key === key);
+      if (Math.abs(wrong - f.expected) <= 0.006) continue; // the mistake happens to give the right answer
+      assert.ok(ex.diagnose?.(key, Number(wrong.toFixed(2))), `${id} seed ${seed}: no diagnosis for ${wrong}`);
+      checked++;
+    }
+    assert.ok(checked > 50, id);
+  }
+});
+
+test("lessons are complete and consistent", () => {
+  const order = CHAPTERS.flatMap((c) => c.lessons);
+  for (const lesson of LESSONS) {
+    assert.ok(order.includes(lesson.id), lesson.id + " listed in a chapter");
+    for (const p of lesson.prerequisites) {
+      assert.ok(lessonById[p], lesson.id + " prerequisite " + p);
+      assert.ok(order.indexOf(p) < order.indexOf(lesson.id), lesson.id + " prerequisite comes first");
+    }
+    for (const k of lessonSkills(lesson)) assert.ok(skills[k], lesson.id + " unknown skill " + k);
+    if (lesson.kind === "workspace") continue;
+    assert.ok(lesson.explain.length && lesson.formula.text && lesson.example.steps.length && lesson.example.answer, lesson.id);
+    assert.ok(lesson.mistakes.length >= 1 && lesson.checks.length >= 1 && lesson.professional, lesson.id);
+    assert.ok(lesson.exercises.length >= 2, lesson.id + " needs at least two exercises");
+    const levels = lesson.exercises.map((e) => e.level);
+    assert.deepEqual(levels, [...levels].sort(), lesson.id + " levels increase");
+    for (const e of lesson.exercises) {
+      const ex = exerciseFor({ ...e.generator, seed: 1 });
+      assert.deepEqual(Object.keys(e.skillOf).sort(), ex.fields.map((f) => f.key).sort(), `${lesson.id}/${e.id} skills per field`);
+    }
+    for (const c of lesson.checks) assert.ok(c.answer >= 0 && c.answer < c.options.length && c.explanation);
+  }
+  // Each facet the brief asks for exists: recall, apply, interpret.
+  const facets = new Set(LESSONS.flatMap(lessonSkills).map((k) => skills[k].facet));
+  for (const f of ["recall", "apply", "interpret"]) assert.ok(facets.has(f), f);
+});
+
+test("worked examples are arithmetically right", () => {
+  const checks = {
+    "math.ratios": [[6000 / 150, 40], [4000 / 80, 50]],
+    "math.percentages": [[60 / 0.75, 80], [80 * 0.25, 20], [120 / 1.2, 100]],
+    "math.change": [[(40000 - 50000) / 500, -20], [40000 * 1.2, 48000], [(0.8 * 1.2 - 1) * 100, -4], [40000 * 1.25, 50000]],
+    "math.points": [[36 - 40, -4], [(-4 / 40) * 100, -10]],
+    "math.averages": [[(300 * 40 + 100 * 80) / 400, 50], [(40 + 80) / 2, 60]],
+    "math.data": [[(30000 / 50000) * 100, 60]],
+    "fin.revenue": [[50000 - 3000 - 2000, 45000], [12000 / 1.2, 10000], [12000 * 0.8, 9600]],
+    "fin.cogs": [[20000 + 30000 - 15000, 35000]],
+    "fin.gross-profit": [[400 * 45, 18000], [400 * 18, 7200], [400 * (45 - 18), 10800]],
+    "fin.gross-margin": [[12 / 0.4, 30], [((30 - 12) / 30) * 100, 60], [12 * 1.6, 19.2], [((19.2 - 12) / 19.2) * 100, 37.5]],
+    "fin.markup": [[25 - 10, 15], [(15 / 10) * 100, 150], [(15 / 25) * 100, 60], [(40 / 60) * 100, 66.67]],
+    "fin.contribution": [[60 * 0.02, 1.2], [60 - 24 - 6 - 1.2, 28.8], [(28.8 / 60) * 100, 48], [((60 - 24) / 60) * 100, 60]],
+    "fin.break-even": [[9000 / 24, 375], [12000 / 24, 500], [500 - 375, 125]],
+  };
+  for (const [id, pairs] of Object.entries(checks)) {
+    const lesson = lessonById[id];
+    const text = [lesson.example.context, ...lesson.example.steps, lesson.example.answer, ...lesson.checks.map((c) => c.explanation), ...lesson.mistakes.map((m) => m.text)].join(" ");
+    const shown = numbersIn(text);
+    for (const [computed, stated] of pairs) {
+      assert.ok(Math.abs(computed - stated) < 0.01, `${id}: ${computed} ≠ ${stated}`);
+      assert.ok(shown.some((n) => Math.abs(n - stated) < 0.01), `${id}: ${stated} not in the lesson text`);
+    }
+  }
+  assert.equal(Object.keys(checks).length, LESSONS.filter((l) => l.kind !== "workspace").length);
+});
+
+// ---------- Attempts on lesson items ----------
+
+test("an item is graded on the figures shown, per skill, and opens a new case after", () => {
+  const s = load({}).state;
+  const p = beginItem(s, "fin.gross-profit", "gp-units");
+  assert.deepEqual(p.skills.sort(), ["finance.cogs.apply", "finance.gross-profit.apply", "finance.revenue.apply"]);
+  const [rev, cogs, gp] = p.snapshot.fields;
+  const res = submitItem(s, p ? slotOf("fin.gross-profit", "gp-units") : "", { revenue: String(rev.expected), cogs: String(cogs.expected), gp: "1" });
+  assert.equal(res.attempt.results["finance.revenue.apply"], "correct");
+  assert.equal(res.attempt.results["finance.gross-profit.apply"], "incorrect");
+  assert.equal(res.items.find((i) => i.key === "gp").status, "incorrect");
+  assert.doesNotThrow(() => validate(structuredClone(s)));
+  const slot = slotOf("fin.gross-profit", "gp-units");
+  assert.ok(nextItem(s, slot));
+  const q = beginItem(s, "fin.gross-profit", "gp-units");
+  assert.notEqual(q.caseId, p.caseId);
+  assert.equal(helpOf(s, q.id).length, 0, "a new case is not a retry");
+});
+
+test("grading uses the frozen snapshot, not a regenerated case", () => {
+  const s = load({}).state;
+  const p = beginItem(s, "math.percentages", "percent-of");
+  p.snapshot.fields[0].expected = 123.45; // as if the generator had changed since
+  const res = submitItem(s, slotOf("math.percentages", "percent-of"), { value: "123.45" });
+  assert.equal(res.items[0].status, "correct");
+});
+
+test("units, choices and unreadable answers", () => {
+  const s = load({}).state;
+  beginItem(s, "math.points", "points");
+  const slot = slotOf("math.points", "points");
+  const f = s.pending[slot].snapshot.fields;
+  assert.match(submitItem(s, slot, { pp: f[0].expected + " %", rel: String(f[1].expected) }).errors.pp, /percentage points/);
+  assert.ok(submitItem(s, slot, { pp: "abc", rel: "1" }).errors.pp);
+  const ok = submitItem(s, slot, { pp: f[0].expected + " pp", rel: f[1].expected + "%" });
+  assert.ok(ok.items.every((i) => i.status === "correct"));
+  beginItem(s, "math.points", "check-pp");
+  assert.ok(submitItem(s, slotOf("math.points", "check-pp"), { choice: "7" }).errors.choice);
+  const check = submitItem(s, slotOf("math.points", "check-pp"), { choice: "0" });
+  assert.equal(check.attempt.results["math.percentage-points.interpret"], "correct");
+});
+
+test("hints on an item cap only its skills and follow the evidence policy", () => {
+  const s = load({}).state;
+  const p = beginItem(s, "fin.markup", "markup");
+  beginItem(s, "math.ratios", "share");
+  assert.deepEqual(help(s, "hint", p.skills, "hint 1"), [slotOf("fin.markup", "markup")]);
+  const f = p.snapshot.fields[0];
+  const { attempt } = submitItem(s, slotOf("fin.markup", "markup"), { markup: String(f.expected) });
+  assert.equal(attemptLevel(attempt, s.helpEvents, "finance.markup.apply"), 2);
+});
+
+test("the passport can only credit skills that some item really evaluates", () => {
+  const evaluated = new Set();
+  for (const l of LESSONS) {
+    for (const e of l.exercises ?? []) Object.values(e.skillOf).forEach((k) => evaluated.add(k));
+    for (const c of l.checks ?? []) evaluated.add(c.skill);
+    for (const k of l.skills ?? []) evaluated.add(k);
+  }
+  for (const l of LESSONS) for (const k of lessonSkills(l)) assert.ok(evaluated.has(k));
+  assert.ok(itemOf("math.ratios", "nope") === null);
+  assert.ok(Object.keys(GENERATORS).length > Object.keys(EXERCISES).length);
+});
