@@ -107,7 +107,7 @@ Files: `backup.mjs` (new), `progress.mjs` (`unreadable()`, `raw()`, `setAside()`
 
 Decision: a backup's internal duplicates (the same record in `raw` and `state`) are merged; their conflicts are counted in the preview.
 
-Tests: unit 24/24 files' checks (`backup.test.mjs`: export→wipe→import identity, double import adds nothing, conflict kept, old formats, key filtering, set-aside of v3 and legacy, set-aside refused without lock). Browser 17 passed, 2 xfailed. **Audit defect D2 fixed** (its xfail marker removed, the scenario is now a normal test).
+Tests: unit 24/24 (new `backup.test.mjs`: export→wipe→import identity, double import adds nothing, conflict kept, old formats, key filtering, set-aside of v3 and legacy, set-aside refused without lock). Browser 17 passed, 2 xfailed. **Audit defect D2 fixed** (its xfail marker removed, the scenario is now a normal test).
 
 ## Lot 4 — Evidence levels, policy v1 (done)
 
@@ -163,3 +163,20 @@ Folder `academy/sim/`: `DESIGN.md` (read this first), `prng.mjs`, `archetypes.mj
 - Questions for ChatGPT and Théo at the end of DESIGN.md.
 
 Tests: 8 property tests on 30,000 worlds (accounting identities, diminishing returns, plausible ranges, no seed pattern, determinism). Unit total 44/44.
+
+## End of Bedrock — state for the next session
+
+- Branch `academy/bedrock`, draft PR #40 against `academy/finance-lab`. Not merged anywhere. `academy/finance-lab` untouched.
+- Tests at the end: unit 44/44 (`node --test "academy/**/*.test.mjs"`), browser 20/20 with no known defect left (`python -m pytest academy/tests/browser`). Both also run in CI (`academy-tests.yml`).
+- Files changed outside `academy/`: only `.github/workflows/academy-tests.yml`. Mobile app, Expo code and its CI untouched.
+
+**Decisions that need review before final integration** (structural, as agreed):
+1. Save format v3 and its migration (lot 2): legacy keys read and merged on every start, never written.
+2. Set-aside of unreadable saves (lot 3): the only path where the app writes over an unreadable v3 save, after a verified copy.
+3. Evidence policy v1 (lot 4): help ceilings and durability rule; old attempts can move from "assisted" to "on your own" for metrics their help did not cover.
+4. Skill id format `<domain>.<concept>.<facet>` (lot 2), meant to be shared with the mobile app later.
+5. Simulator teaching assumptions (lot 6, DESIGN.md §9).
+
+**Disagreement documented** (ChatGPT asked for them): none blocking. One nuance on lot 5: ChatGPT suggested a localStorage lock for browsers without Web Locks; I kept them read-only, which is what ChatGPT's own integrity caveat implies.
+
+**Suggested next mission:** wire `finance@2` (simulator) behind the existing exercises for new cases only, after the review of DESIGN.md; then the first interpret/decide exercises with a rubric.
