@@ -493,6 +493,7 @@ export function submit(s, m, answers) {
   const p = s.pending[m];
   if (!p) return null;
   const data = caseFor(p.generator);
+  answers = Object.fromEntries(Object.entries(answers ?? {}).map(([k, v]) => [k, normalizeAnswer(v)]));
   const items = grade(data, answers).items.filter((i) => MODE_METRICS[m].includes(i.key));
   if (items.some((i) => i.status === "invalid")) return null;
   const attempt = {
@@ -549,11 +550,31 @@ export function note(s, caseId, text) {
   return true;
 }
 
-// ---------- Calculator ----------
+// ---------- Answers and calculator ----------
+
+// Learners often type the unit. "72%", "€30.15", "1.6x" and "1.6 ×" are
+// read as 72, 30.15, 1.6 and 1.6. Grouping separators stay refused:
+// "1,000" could mean one thousand or one.
+export function normalizeAnswer(value) {
+  return String(value ?? "")
+    .trim()
+    .replace(/^€\s*/, "")
+    .replace(/\s*(%|€|x|×|EUR)$/i, "")
+    .trim();
+}
+
+// Calculator input: dot or comma, up to 12 decimals, so a previous result
+// can be reused without rounding it first.
+export function parseNumber(value) {
+  const t = normalizeAnswer(value);
+  if (!/^[+-]?(?:\d+(?:[.,]\d{1,12})?|[.,]\d{1,12})$/.test(t)) return null;
+  return Number(t.replace(",", "."));
+}
 
 export function compute(a, op, b) {
-  const x = parseAnswer(a),
-    y = parseAnswer(b);
+  const x = parseNumber(a),
+    y = parseNumber(b);
   if (x === null || y === null) return null;
-  return { "+": x + y, "−": x - y, "×": x * y, "÷": y === 0 ? null : x / y }[op] ?? null;
+  const r = { "+": x + y, "−": x - y, "×": x * y, "÷": y === 0 ? null : x / y }[op] ?? null;
+  return r === null || !Number.isFinite(r) ? null : r;
 }

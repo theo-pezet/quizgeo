@@ -12,6 +12,7 @@ import {
   recommendation,
   recommendations,
   compute,
+  normalizeAnswer,
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
@@ -286,13 +287,14 @@ const drafts = { train: {}, pro: {} },
   results = {};
 let store, state, returnMode;
 const pending = () => Object.keys(state.pending).length > 0;
+const fmtPlain = (n) => String(n);
 const fmt = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
 function calculator() {
   return `<details><summary>Calculator</summary><form id="calc">
  <label>First number<input class="field" name="left"></label>
  <label>Operation<select class="field" name="op">${["÷", "×", "+", "−"].map((op) => `<option>${op}</option>`).join("")}</select></label>
  <label>Second number<input class="field" name="right"></label>
- <button class="btn">Calculate</button> <output></output></form></details>`;
+ <button class="btn">Calculate</button> <output aria-live="polite"></output><p class="tiny muted" id="calcExact"></p><button type="button" class="btn" data-action="calc-reuse" hidden>Use as first number</button></form></details>`;
 }
 function resume() {
   return `<div class="actions">${returnMode ? btn("← Return to session", "mode-" + returnMode) : ""}</div>
@@ -484,20 +486,25 @@ document.addEventListener("submit", (e) => {
   const form = e.target;
   const values = Object.fromEntries(new FormData(form));
   if (form.id === "calc") {
+    const r = compute(values.left, values.op, values.right);
+    const rounded = r === null ? null : round2(r);
     form.querySelector("output").textContent =
-      compute(values.left, values.op, values.right) ??
-      "Use valid numbers and a nonzero divisor.";
+      r === null ? "Use valid numbers and a nonzero divisor." : fmtPlain(rounded);
+    $("calcExact").textContent =
+      r !== null && r !== rounded ? "Rounded to 2 decimals. Exact: " + String(+r.toPrecision(12)) : "";
+    form.querySelector('[data-action="calc-reuse"]').hidden = r === null;
+    form.dataset.result = r === null ? "" : String(+r.toPrecision(12));
     return;
   }
   if (form.id !== "answers" || results[mode]) return;
   const invalid = Object.keys(values).filter(
-    (k) => parseAnswer(values[k]) === null,
+    (k) => parseAnswer(normalizeAnswer(values[k])) === null,
   );
   for (const k of Object.keys(values))
     form.elements[k].setAttribute("aria-invalid", invalid.includes(k));
   if (invalid.length) {
     $("error").textContent =
-      "Enter a number in every field, with at most two decimal places.";
+      "Enter a number in every field, with at most two decimal places. Units such as % or € are fine; thousands separators are not.";
     form.elements[invalid[0]].focus();
     return;
   }
@@ -539,7 +546,7 @@ document.addEventListener("click", (e) => {
   }
   switch (a) {
     case "theme":
-      document.body.classList.toggle("dark");
+      setTheme(!document.body.classList.contains("dark"), true);
       break;
     case "start":
       setMode(["learn", "train", "pro"][session]);
@@ -556,6 +563,13 @@ document.addEventListener("click", (e) => {
       step += a === "step-next" ? 1 : -1;
       go("workspace", ".lesson h2");
       break;
+    case "calc-reuse": {
+      const form = $("calc");
+      form.elements.left.value = form.dataset.result;
+      form.elements.right.value = "";
+      form.elements.right.focus();
+      break;
+    }
     case "answer-focus":
       $("answers").elements.paidMediaCAC.focus();
       break;
@@ -617,6 +631,20 @@ document.addEventListener("click", (e) => {
   }
 });
 $("theme").dataset.action = "theme";
+// Display preference only: kept apart from progress so read-only tabs can
+// still remember it. Defaults to the system setting.
+const THEME_KEY = "skilltrail.academy.prefs.theme";
+function setTheme(dark, remember) {
+  document.body.classList.toggle("dark", dark);
+  if (remember)
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    } catch {}
+}
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, false);
+} catch {}
 function start(writable) {
   let storage;
   try {
@@ -645,4 +673,8 @@ if (navigator.locks) {
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) location.reload();
   });
-} else start(false);
+} else {
+  start(false);
+  $("warning").textContent =
+    "This browser cannot guarantee safe saving across tabs, so progress is read-only here. Please use a recent version of Chrome, Edge, Firefox or Safari. You can still export a backup.";
+}

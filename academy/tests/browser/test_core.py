@@ -184,3 +184,37 @@ def test_import_preview_then_merge_without_duplicates(page, tmp_path):
     page.locator('[data-action="import-cancel"]').click()
     assert len(saved(page)["attempts"]) == n
     assert page.errors == []
+
+
+def test_calculator_rounds_and_chains(page):
+    """Fixed audit defect D1 (Bedrock lot 5)."""
+    open_mode(page, "train")
+    page.locator("#calc").evaluate("f => f.closest('details').open = true")
+    page.fill('#calc input[name="left"]', "18000")
+    page.fill('#calc input[name="right"]', "597")
+    page.click("#calc button.btn:not([data-action])")
+    assert page.locator("#calc output").inner_text() == "30.15"
+    assert "Exact: 30.1507537688" in page.locator("#calcExact").inner_text()
+    act(page, "calc-reuse")
+    page.select_option('#calc select[name="op"]', "×")
+    page.fill('#calc input[name="right"]', "597")
+    page.click("#calc button.btn:not([data-action])")
+    assert page.locator("#calc output").inner_text() == "18000"
+    page.fill('input[name="paidMediaCAC"]', "30.15 €")
+    page.click("#answers button.primary")
+    assert "1/1 correct · Solved on your own" in page.locator("#review").inner_text()
+
+
+def test_favicon_and_no_missing_resources(page, base_url):
+    """Fixed audit defect D3 (Bedrock lot 5)."""
+    assert page.evaluate("!!document.querySelector('link[rel~=icon]')")
+    page.wait_for_timeout(300)
+    assert page.failed == []
+
+
+def test_theme_is_remembered(page):
+    dark = page.evaluate("document.body.classList.contains('dark')")
+    act(page, "theme")
+    page.reload()
+    page.wait_for_selector("#nav button")
+    assert page.evaluate("document.body.classList.contains('dark')") != dark

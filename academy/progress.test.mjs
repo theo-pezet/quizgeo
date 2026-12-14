@@ -271,3 +271,23 @@ test("calculator", () => {
   assert.equal(compute("2,5", "×", "4"), 10);
   assert.equal(compute("1", "÷", "0"), null);
 });
+
+test("answers with units are understood, grouping separators are not", async () => {
+  const { normalizeAnswer, parseNumber } = await import("./progress.mjs");
+  assert.equal(normalizeAnswer(" 72% "), "72");
+  assert.equal(normalizeAnswer("€30.15"), "30.15");
+  assert.equal(normalizeAnswer("1.6 ×"), "1.6");
+  assert.equal(normalizeAnswer("1,6x"), "1,6");
+  assert.equal(parseNumber("1,000"), 1, "a comma is a decimal separator");
+  assert.equal(parseNumber("1 000"), null);
+  const s = fresh();
+  begin(s, "train");
+  assert.equal(score(submit(s, "train", { paidMediaCAC: "€30.15" }).attempt), 1);
+});
+
+test("calculator results can be chained without rounding", () => {
+  const exact = compute("18000", "÷", "597");
+  assert.ok(Math.abs(exact - 30.150753768844) < 1e-9);
+  assert.equal(compute(String(+exact.toPrecision(12)), "×", "597").toFixed(6), "18000.000000");
+  assert.equal(compute("1e3", "+", "1"), null);
+});

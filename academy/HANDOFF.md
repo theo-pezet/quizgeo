@@ -131,3 +131,23 @@ File: `evidence.mjs` (new). Nothing it computes is saved: change the policy, bum
 Change of behaviour to review: an old v2 attempt marked "assisted" only because of a formula opened for another metric is now shown as "Solved on your own" for the metrics that formula did not cover.
 
 Tests: unit 32/32 (`evidence.test.mjs`: every help type's ceiling, wrong answers, scope, durability rules, configurable thresholds, encouraging labels). Browser 17 passed, 2 xfailed (wording updated in Codex's scenario, each change commented).
+
+## Lot 5 — Quick fixes and review of Codex's a3a95f5 (done)
+
+**Codex's a3a95f5** (recovered from his bundle, object id verified, diff identical to his `a3a95f5.diff`). Reviewed, then integrated **partially** in commit `7e61aec`, which keeps Codex as author:
+- Taken: `coaching.mjs` + `coaching.test.mjs` (targeted advice after a wrong KPI: inverted ratio, revenue instead of spend, 0.72 instead of 72 %, total revenue instead of attributed revenue), and the "Back to answer" button after hints (keyboard return to the answer field; his browser scenario's keyboard step now runs and passes).
+- Left out: `offline.mjs`. It bundles modules by deleting `import` lines with a regular expression and concatenating files; with the new modules it breaks (aliased imports such as `note as saveNote`, shared top-level names). A standalone/offline build should come from a real build step or an import map, decided later. Also left out: his HANDOFF notes about his preview server (still readable in a3a95f5).
+- Review remark: the coaching guesses one likely error from the number only; its wording ("Check…") stays suggestive, which is right.
+
+**Fixes:**
+- D1 calculator: result shown rounded to 2 decimals with the exact value below; "Use as first number" chains operations on the exact value; calculator inputs accept up to 12 decimals.
+- Units: answers such as `72%`, `€30.15`, `1.6×` are understood (`normalizeAnswer`); thousands separators stay refused because `1,000` is ambiguous with a decimal comma. Error message says so.
+- D3 favicon: inline SVG icon, no extra file, no 404.
+- Theme: remembered in `skilltrail.academy.prefs.theme` (kept apart from progress, so read-only tabs remember it too); defaults to the system setting.
+- Browsers without Web Locks: still read-only (integrity first, as ChatGPT asked: a localStorage lock is not atomic), with a clear message and backup export available.
+- Already done in lot 2: seed 0, note validation and volume cap.
+- Not done (low value now): persisting the self-review checklist.
+
+**Known defects file is now empty**: D1, D2, D3 all fixed and covered by normal tests.
+
+Tests: unit 36/36 (+ coaching 2, units, calculator chaining); browser 20 passed, 0 xfailed.
