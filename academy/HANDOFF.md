@@ -266,3 +266,26 @@ Browser tests (`tests/browser/test_lessons.py`): programme and statuses; learnin
 - Tests: unit 80/80 (`node --test "academy/**/*.test.mjs"`), browser 33/33 (`python -m pytest academy/tests/browser`).
 - Saves: v3 unchanged in shape (new optional fields: `exerciseSeeds`, `prefs.last`, attempts with `mode: "exercise"`); Bedrock saves load as before; a CAC case opened before Summit keeps finance@1.
 - Not done in this slice (next): CPM / CTR / CPC / CPA / ROAS lessons; question banks for quick checks; review queue; teaching spreadsheet; human review of the content wording.
+
+# Summit phase 2 (Claude, 14 Dec 2026)
+
+Order chosen: **A → C → B → D** rather than A → B → C → D. Reason: the review queue (C) is small and builds directly on A's question banks; doing it before B lets the acquisition lessons be written with review in mind, and leaves the self-contained spreadsheet (D) last, where a shortage of time would cost least. ChatGPT's four lots are all kept.
+
+## Lot A — Consolidation
+
+Confirmed observations (reproduced first):
+- **All 13 quick checks had `answer: 0` and options were never shuffled** (reproduced: "0000000000000"). New generator `bank.<lesson>@1`: each lesson has a bank of 3 or more concept questions (`content/banks.mjs`, 31 new questions); the seed rotates through the bank and shuffles the options; the case id is the question, so the same question again is a retry and another question is another case. The skill comes from the question (recall or interpret). `check.<lesson>.<id>@1` (phase 1) is **kept unchanged** for attempts and open items that use it, but no longer offered.
+- **Restore ignored `exerciseSeeds`** (reproduced: lost after restore). Now exported in the session and restored forward-only per item, like case numbers; open items here are never replaced; a restored open item is graded on its frozen figures (tested).
+
+Wording and hypotheses:
+- COGS: scope stated (online shops that buy and resell), with the manufacturer case explained (production wages and factory overheads can be part of the cost of goods made). New quick-check question on it.
+- Contribution: variable costs now listed consistently with every formula and generator — product cost (COGS, which already includes product packaging), shipping, payment fee. Simulator comment aligned.
+- Break-even: needs a positive contribution per order; assumes constant price and unit costs and fixed costs that stay fixed — stated in the lesson, its formula note and a new bank question. Generators only produce positive contributions (tested, including after a price cut).
+
+New content:
+- **Fixed and variable costs** (before Contribution): classify costs, total and average cost, quiet vs busy month.
+- **Case: one month of a shop** (end of chapter 2): revenue → gross profit → contribution → result → break-even in one case (5 fields), then a price-cut decision (break-even before/after).
+
+Safeguard: **published generators cannot change silently.** `tests/fixtures/generator-fingerprints.json` holds a fingerprint of every generator's output (seeds 1–20); a test fails if one changes, or if a new one is not registered with `node academy/tools/fingerprints.mjs` (which only adds). Checked: all 48 phase-1 generators produce exactly what they produced at 0c3dfa5.
+
+Tests: unit 84/84, browser 33/33.

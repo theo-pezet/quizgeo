@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 2;
+export const registryVersion = 3;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -45,6 +45,12 @@ export const skills = {
   "finance.contribution-margin.recall": { label: "Know which costs are variable", facet: "recall" },
   "finance.break-even.apply": { label: "Compute a break-even point", facet: "apply" },
   "finance.break-even.interpret": { label: "Explain what moves break-even", facet: "interpret" },
+  // Summit phase 2
+  "finance.cost-behaviour.apply": { label: "Compute fixed, variable and average costs", facet: "apply" },
+  "finance.cost-behaviour.recall": { label: "Tell fixed from variable costs", facet: "recall" },
+  "finance.cost-behaviour.interpret": { label: "Explain how volume changes the average cost", facet: "interpret" },
+  "finance.unit-economics.apply": { label: "Build a month from orders to result", facet: "apply" },
+  "finance.unit-economics.interpret": { label: "Judge a pricing decision on contribution", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

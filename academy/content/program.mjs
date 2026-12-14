@@ -12,8 +12,8 @@ export const CHAPTERS = [
     id: "business",
     title: "Business Finance",
     summary: "From revenue to contribution and break-even: what a sale really brings.",
-    lessons: ["fin.revenue", "fin.cogs", "fin.gross-profit", "fin.gross-margin", "fin.markup", "fin.contribution", "fin.break-even"],
-    planned: ["Fixed and variable costs", "Income statement", "Net profit"],
+    lessons: ["fin.revenue", "fin.cogs", "fin.gross-profit", "fin.gross-margin", "fin.markup", "fin.cost-behaviour", "fin.contribution", "fin.break-even", "fin.month"],
+    planned: ["Income statement", "Net profit"],
   },
   {
     id: "acquisition",

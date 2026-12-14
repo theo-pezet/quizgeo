@@ -6,9 +6,10 @@ import { EXERCISES } from "./exercises/registry.mjs";
 import { skills } from "./skills.mjs";
 import { load, beginItem, submitItem, nextItem, slotOf, help, helpOf, validate } from "./progress.mjs";
 import { attemptLevel } from "./evidence.mjs";
+import { round2 } from "./finance-engine.mjs";
 
 const SEEDS = 300;
-const r2 = (n) => Math.round(n * 100) / 100;
+const r2 = (n) => round2(n); // the rounding rule used by the generators
 
 // Independent formulas: each recomputes the expected answers from `raw`.
 const FORMULAS = {
@@ -56,6 +57,19 @@ const FORMULAS = {
   "fin.operating": ({ orders, unit, fixed }) => ({ total: orders * unit, result: orders * unit - fixed }),
   "fin.break-even": ({ fixed, unit }) => ({ units: Math.ceil(fixed / unit) }),
   "fin.break-even-revenue": ({ fixed, rate }) => ({ revenue: fixed / (rate / 100) }),
+  "fin.cost-classify": ({ product, shipping, fee, rent, software }) => ({ variable: product + shipping + fee, fixed: rent + software }),
+  "fin.total-cost": ({ fixed, variable, orders }) => ({ total: fixed + orders * variable, average: (fixed + orders * variable) / orders }),
+  "fin.average-cost": ({ fixed, variable, low, high }) => ({ quiet: fixed / low + variable, busy: fixed / high + variable }),
+  "fin.month": ({ orders, price, cost, shipping, feeRate, fixed }) => {
+    const unit = r2(price - cost - shipping - r2((price * feeRate) / 100));
+    return { revenue: orders * price, gp: orders * (price - cost), contribution: orders * unit, result: orders * unit - fixed, breakEven: Math.ceil(fixed / unit) };
+  },
+  "fin.price-cut": ({ price, cost, shipping, feeRate, fixed, cut }) => {
+    const unit = (p) => r2(p - cost - shipping - r2((p * feeRate) / 100));
+    const after = unit(r2(price * (1 - cut / 100)));
+    assert.ok(after > 0, "contribution stays positive after the cut");
+    return { before: Math.ceil(fixed / unit(price)), after: Math.ceil(fixed / after) };
+  },
   "fin.break-even-ads": ({ fixed, ads, unit, current }) => {
     const needed = Math.ceil((fixed + ads) / unit);
     return { units: needed, choice: current >= needed ? 0 : 1 };
@@ -96,7 +110,8 @@ test("every generator: answers match an independent formula on 300 seeds", () =>
       const expected = FORMULAS[id](ex.raw);
       for (const f of ex.fields) {
         if (!(f.key in expected)) continue;
-        const want = f.type === "choice" ? expected[f.key] : Number(expected[f.key].toFixed(f.decimals ?? 2));
+        // Same rounding rule as the answers: half away from zero (round2).
+        const want = f.type === "choice" ? expected[f.key] : f.decimals === 0 ? expected[f.key] : round2(expected[f.key]);
         assert.ok(Math.abs(f.expected - want) < 1e-9, `${id} seed ${seed} ${f.key}: ${f.expected} vs ${want}`);
       }
     }
@@ -179,6 +194,8 @@ test("worked examples are arithmetically right", () => {
     "fin.markup": [[25 - 10, 15], [(15 / 10) * 100, 150], [(15 / 25) * 100, 60], [(40 / 60) * 100, 66.67]],
     "fin.contribution": [[60 * 0.02, 1.2], [60 - 24 - 6 - 1.2, 28.8], [(28.8 / 60) * 100, 48], [((60 - 24) / 60) * 100, 60]],
     "fin.break-even": [[9000 / 24, 375], [12000 / 24, 500], [500 - 375, 125]],
+    "fin.cost-behaviour": [[6000 + 300 * 20, 12000], [12000 / 300, 40], [6000 + 600 * 20, 18000], [18000 / 600, 30]],
+    "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {
     const lesson = lessonById[id];
@@ -262,4 +279,56 @@ test("browser test list of lessons is in sync with the content", async () => {
   const rows = [];
   for (const c of CHAPTERS) for (const id of c.lessons) if (!lessonById[id].kind) rows.push([c.id, id, lessonById[id].exercises.map((e) => e.id)]);
   assert.equal(py.split("LESSONS = ")[1].trim(), JSON.stringify(rows), "regenerate tests/browser/content_ids.py");
+});
+
+// ---------- Summit phase 2 ----------
+
+test("question banks: at least three questions per lesson, options shuffled, answer kept", () => {
+  const positions = new Set();
+  for (const lesson of LESSONS) {
+    if (lesson.kind === "workspace") continue;
+    assert.ok(lesson.checks.length >= 3, lesson.id + " bank has " + lesson.checks.length);
+    assert.equal(new Set(lesson.checks.map((c) => c.id)).size, lesson.checks.length, lesson.id + " unique ids");
+    for (const c of lesson.checks) assert.ok(skills[c.skill], lesson.id + " " + c.skill);
+    const seen = new Set();
+    for (let seed = 1; seed <= 3 * lesson.checks.length; seed++) {
+      const ex = GENERATORS[`bank.${lesson.id}@1`](seed);
+      const c = lesson.checks.find((x) => ex.id === `bank.${lesson.id}.${x.id}`);
+      const f = ex.fields[0];
+      assert.equal(f.options[f.expected], c.options[c.answer], "the right answer survives the shuffle");
+      assert.deepEqual([...f.options].sort(), [...c.options].sort());
+      assert.equal(ex.skillOf.choice, c.skill);
+      positions.add(f.expected);
+      seen.add(c.id);
+    }
+    assert.equal(seen.size, lesson.checks.length, lesson.id + " every question is reachable");
+  }
+  assert.ok(positions.size === 3, "the right answer is not always in the same place");
+});
+
+test("phase-1 quick checks stay available, unchanged, for attempts that used them", () => {
+  const ex = GENERATORS["check.math.ratios.per@1"](1);
+  assert.equal(ex.fields[0].expected, 0);
+  assert.equal(itemOf("math.ratios", "check-per").ref.id, "check.math.ratios.per");
+  assert.equal(itemOf("math.ratios", "check").ref.id, "bank.math.ratios");
+});
+
+test("published generators never change silently", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { canonical, hash } = await import("./ids.mjs");
+  const file = new URL("./tests/fixtures/generator-fingerprints.json", import.meta.url);
+  const published = JSON.parse(readFileSync(file, "utf8"));
+  const now = {};
+  for (const [key, make] of Object.entries(GENERATORS)) {
+    const out = [];
+    for (let seed = 1; seed <= 20; seed++) {
+      const { diagnose, ...rest } = make(seed);
+      out.push(rest);
+    }
+    now[key] = hash(canonical(out));
+  }
+  for (const [key, h] of Object.entries(published))
+    assert.equal(now[key], h, `${key} changed: publish a new version instead of editing it`);
+  const unpublished = Object.keys(now).filter((k) => !(k in published));
+  assert.deepEqual(unpublished, [], "new generators: add their fingerprint (node academy/tools/fingerprints.mjs)");
 });

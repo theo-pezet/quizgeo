@@ -19,7 +19,10 @@ def test_standalone_file_works_offline(browser, tmp_path):
     page.wait_for_selector("#nav button")
     assert page.locator("#warning").inner_text().strip() == "", "writable: Web Locks and storage work from file://"
     act(page, "l-lesson-math.ratios")
-    page.locator('#item input[name="choice"][value="0"]').check()
+    import json
+    state = json.loads(page.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))
+    expected = state["pending"]["ex:math.ratios/check"]["snapshot"]["fields"][0]["expected"]
+    page.locator(f'#item input[name="choice"][value="{expected}"]').check()
     page.click("#item button.primary")
     assert "1/1 correct" in page.locator("#review").inner_text()
     page.reload()

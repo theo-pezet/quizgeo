@@ -5,13 +5,25 @@ import { MATH_LESSONS } from "./math.mjs";
 import { BUSINESS_LESSONS } from "./business.mjs";
 import { ACQUISITION_LESSONS } from "./acquisition.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
+import { BANKS } from "./banks.mjs";
+import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS];
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS].map((l) =>
+  l.kind === "workspace" ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
+);
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
 
 // Quick checks (no calculation) become one-question choice exercises, so
 // they share the attempt, help and evidence machinery.
+//
+// check.<lesson>.<id>@1 — one fixed question, options in written order.
+//   Published in Summit phase 1; kept unchanged for attempts and open
+//   items that use it. No longer offered for new items.
+// bank.<lesson>@1 — the lesson's question bank: the seed picks a question
+//   (rotating through the bank) and shuffles its options. The case id is the
+//   question, so meeting the same question again counts as a retry, and a
+//   different question counts as a different case.
 const CHECKS = {};
 for (const l of LESSONS)
   for (const c of l.checks ?? [])
@@ -26,6 +38,25 @@ for (const l of LESSONS)
       takeaway: "",
     });
 
+for (const l of LESSONS) {
+  if (!l.checks?.length) continue;
+  CHECKS[`bank.${l.id}@1`] = (seed) => {
+    const c = l.checks[(seed - 1 + l.checks.length * 1000) % l.checks.length];
+    const order = rng(`bank.${l.id}.${c.id}`, seed).shuffle(c.options, c.answer);
+    return {
+      id: `bank.${l.id}.${c.id}`,
+      context: "",
+      data: [],
+      question: c.question,
+      fields: [{ key: "choice", type: "choice", label: "Your answer", options: order.options, expected: order.expected }],
+      skillOf: { choice: c.skill },
+      hints: [],
+      steps: [c.explanation],
+      takeaway: "",
+    };
+  };
+}
+
 export const GENERATORS = { ...EXERCISES, ...CHECKS };
 
 export function exerciseFor(ref) {
@@ -38,6 +69,8 @@ export function exerciseFor(ref) {
 export function itemOf(lessonId, itemId) {
   const lesson = lessonById[lessonId];
   if (!lesson) return null;
+  if (itemId === "check" && lesson.checks?.length)
+    return { kind: "check", ref: { id: `bank.${lessonId}`, version: 1 }, skillOf: null, title: "Quick check" };
   const check = lesson.checks?.find((c) => "check-" + c.id === itemId);
   if (check)
     return { kind: "check", ref: { id: `check.${lessonId}.${check.id}`, version: 1 }, skillOf: { choice: check.skill }, title: "Quick check" };

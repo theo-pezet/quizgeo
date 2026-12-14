@@ -57,9 +57,12 @@ def test_learn_without_calculation_then_quick_check(page):
     assert page.locator(".workedsteps").count() == 0, "worked example hidden until asked"
     act(page, "l-example-math.ratios")
     assert "€6,000 ÷ 150 = €40" in main.inner_text()
-    page.locator('#item input[name="choice"][value="0"]').check()
+    fill_expected(page, "ex:math.ratios/check")
     page.click("#item button.primary")
     assert "1/1 correct" in page.locator("#review").inner_text()
+    first = saved(page)["attempts"][-1]["caseId"]
+    act(page, "l-next-math.ratios|check")
+    assert saved(page)["pending"]["ex:math.ratios/check"]["caseId"] != first, "another question from the bank"
     labels = [e["label"] for e in saved(page)["helpEvents"]]
     assert "Fractions and ratios lesson" in labels and "Fractions and ratios worked example" in labels
 

@@ -204,3 +204,32 @@ test("Summit: restoring while an exercise stays open never moves case numbers ba
   restoreSession(t, { seeds: { pro: 1, train: 100003 }, pending: {} });
   assert.equal(t.seeds.train, 100010);
 });
+
+test("Summit phase 2: restore brings lesson item seeds forward and keeps open items", async () => {
+  const { beginItem, nextItem, slotOf } = await import("./progress.mjs");
+  const s = load({}).state;
+  const markup = slotOf("fin.markup", "markup");
+  beginItem(s, "fin.markup", "markup");
+  nextItem(s, markup);
+  nextItem(s, markup); // case 3 next
+  const share = beginItem(s, "math.ratios", "share");
+  const parsed = parseBackup(JSON.stringify(exportBundle({}, s)));
+  assert.equal(parsed.session.exerciseSeeds[markup], 3);
+  // Restore into a browser where the learner already opened another share case.
+  const t = load({}).state;
+  const mine = beginItem(t, "math.ratios", "share");
+  t.exerciseSeeds = { [slotOf("math.ratios", "share")]: 5 };
+  const r = restoreSession(t, parsed.session);
+  assert.deepEqual(r.kept, [slotOf("math.ratios", "share")]);
+  assert.equal(t.pending[slotOf("math.ratios", "share")].id, mine.id);
+  assert.equal(t.exerciseSeeds[markup], 3, "brought forward from the backup");
+  assert.equal(t.exerciseSeeds[slotOf("math.ratios", "share")], 5, "never back");
+  assert.ok(share.id !== mine.id);
+  // A restored open item can be answered on its frozen figures.
+  const u = load({}).state;
+  restoreSession(u, parsed.session);
+  const p = u.pending[slotOf("math.ratios", "share")];
+  const { submitItem } = await import("./progress.mjs");
+  const res = submitItem(u, slotOf("math.ratios", "share"), { share: String(p.snapshot.fields[0].expected) });
+  assert.equal(res.items[0].status, "correct");
+});

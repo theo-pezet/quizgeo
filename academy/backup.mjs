@@ -101,7 +101,7 @@ export function parseBackup(text) {
 // Where the learner was: case numbers and open exercises (v3 only; the
 // state was validated by extract()).
 function sessionOf(state) {
-  return { seeds: { ...state.seeds }, pending: structuredClone(state.pending) };
+  return { seeds: { ...state.seeds }, exerciseSeeds: { ...(state.exerciseSeeds ?? {}) }, pending: structuredClone(state.pending) };
 }
 
 // Full restore, on top of the merge: an explicit learner choice. An open
@@ -123,6 +123,13 @@ export function restoreSession(state, session) {
   for (const [m, seed] of Object.entries(session.seeds)) {
     const open = state.pending[m]?.generator?.seed ?? -1;
     state.seeds[m] = Math.max(state.seeds[m] ?? 0, seed, open);
+  }
+  // Same rule for lesson items (Summit): per item, never back.
+  const slots = new Set([...Object.keys(session.exerciseSeeds ?? {}), ...Object.keys(state.exerciseSeeds ?? {})]);
+  for (const slot of slots) {
+    const open = state.pending[slot]?.generator?.seed ?? 0;
+    const seed = Math.max(state.exerciseSeeds?.[slot] ?? 1, session.exerciseSeeds?.[slot] ?? 1, open);
+    if (seed > 1 || state.exerciseSeeds?.[slot]) (state.exerciseSeeds ??= {})[slot] = seed;
   }
   report.seeds = true;
   return report;

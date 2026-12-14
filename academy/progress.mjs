@@ -727,8 +727,9 @@ export function beginItem(s, lessonId, itemId) {
     itemId,
     caseId: ex.id,
     generator,
-    skills: [...new Set(Object.values(item.skillOf))],
-    skillOf: { ...item.skillOf },
+    // A question bank decides per case which skill it evaluates.
+    skills: [...new Set(Object.values(ex.skillOf ?? item.skillOf))],
+    skillOf: { ...(ex.skillOf ?? item.skillOf) },
     snapshot: shownOf(ex),
     startedAt: now(),
     hint: 0,

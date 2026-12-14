@@ -40,6 +40,11 @@ export const EXERCISES = {
   "fin.break-even@1": business.breakEvenUnits,
   "fin.break-even-revenue@1": business.breakEvenRevenue,
   "fin.break-even-ads@1": business.breakEvenWithAds,
+  "fin.cost-classify@1": business.costClassify,
+  "fin.total-cost@1": business.totalCost,
+  "fin.average-cost@1": business.averageCost,
+  "fin.month@1": business.monthCase,
+  "fin.price-cut@1": business.priceCut,
 };
 
 export function exerciseFor(ref) {

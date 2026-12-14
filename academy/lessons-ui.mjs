@@ -115,7 +115,7 @@ export function createLessonsUI(ctx) {
  <p>${esc(l.professional)}</p>
  <div class="actions">${btn("Practise this →", "l-tab-practice", true)}</div>
  </div><aside><div class="panel"><h3>Quick check</h3><p class="muted tiny">No calculation. Checks that the idea is clear.</p>
- ${l.checks.map((c) => item(l, "check-" + c.id)).join("")}</div></aside></div>`;
+ ${l.checks.length ? item(l, "check") : ""}<p class="muted tiny">${l.checks.length} questions in this lesson's bank: “Try another question” draws the next one.</p></div></aside></div>`;
   }
 
   function practice(l) {
@@ -206,7 +206,7 @@ export function createLessonsUI(ctx) {
    .join("")}
  <ol class="workedsteps">${(ex?.steps ?? r.attempt.snapshot.steps ?? []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
  ${ex?.takeaway ? `<p><strong>In practice:</strong> ${esc(ex.takeaway)}</p>` : ""}</div>
- <div class="actions">${isCheck ? btn("Try again", "l-retry-" + l.id + "|" + itemId) : btn("Retry this case", "l-retry-" + l.id + "|" + itemId) + btn("New case →", "l-next-" + l.id + "|" + itemId, !next)}${!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : ""}</div>`;
+ <div class="actions">${isCheck ? btn("Try another question", "l-next-" + l.id + "|" + itemId, true) : btn("Retry this case", "l-retry-" + l.id + "|" + itemId) + btn("New case →", "l-next-" + l.id + "|" + itemId, !next)}${!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : ""}</div>`;
   }
 
   // ---------- Actions ----------

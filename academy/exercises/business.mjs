@@ -604,3 +604,206 @@ export function breakEvenWithAds(seed) {
     takeaway: "If the ads do not bring enough extra orders to pay for themselves, they move break-even further away. The Acquisition Economics chapter measures that.",
   };
 }
+
+// ---------- Fixed and variable costs ----------
+
+export function costClassify(seed) {
+  const r = rng("fin.cost-classify", seed);
+  const product = r.pick([12, 15.5, 18, 22, 27]);
+  const shipping = r.pick([4.5, 5.9, 6.5]);
+  const fee = r.pick([0.6, 0.9, 1.2]);
+  const rent = r.step(1500, 4000, 100);
+  const software = r.step(200, 900, 50);
+  const variable = round2(product + shipping + fee);
+  return {
+    id: `fin.cost-classify@1-${seed}`,
+    raw: { product, shipping, fee, rent, software },
+    context: "An online shop lists its costs:",
+    data: [
+      { label: "Product cost (per order)", value: eur(product) },
+      { label: "Warehouse rent (per month)", value: eur(rent) },
+      { label: "Shipping paid by the shop (per order)", value: eur(shipping) },
+      { label: "E-commerce software (per month)", value: eur(software) },
+      { label: "Payment fee (per order)", value: eur(fee) },
+    ],
+    question: "What are the variable costs per order, and the fixed costs per month?",
+    fields: [money("variable", "Variable costs per order", variable), money("fixed", "Fixed costs per month", rent + software)],
+    hints: [
+      "Ask of each cost: does it change if one more order comes in?",
+      "Variable = costs per order added together; fixed = monthly costs added together.",
+      `${eur(product)} + ${eur(shipping)} + ${eur(fee)} = ${eur(variable)}; ${eur(rent)} + ${eur(software)} = ${eur(rent + software)}`,
+    ],
+    steps: [`Per order: ${eur(product)} + ${eur(shipping)} + ${eur(fee)} = ${eur(variable)}`, `Per month: ${eur(rent)} + ${eur(software)} = ${eur(rent + software)}`],
+    diagnose: (k, v) =>
+      k === "variable" && near(v, product)
+        ? "Shipping and the payment fee also come with each order."
+        : k === "fixed" && near(v, rent + software + variable)
+          ? "Costs per order do not belong in the monthly fixed costs."
+          : null,
+    takeaway: "Sorting costs this way is the first step of every break-even or budget discussion.",
+  };
+}
+
+export function totalCost(seed) {
+  const r = rng("fin.total-cost", seed);
+  const fixed = r.step(3000, 15000, 500);
+  const variable = r.pick([14, 18.5, 22, 26.4, 31]);
+  const orders = r.step(200, 1500, 50);
+  const total = fixed + orders * variable;
+  return {
+    id: `fin.total-cost@1-${seed}`,
+    raw: { fixed, variable, orders },
+    context: `A shop has ${eur(fixed)} of fixed costs per month and ${eur(variable)} of variable costs per order. It shipped ${plain(orders)} orders.`,
+    data: [
+      { label: "Fixed costs per month", value: eur(fixed) },
+      { label: "Variable costs per order", value: eur(variable) },
+      { label: "Orders", value: plain(orders) },
+    ],
+    question: "What is the total cost of the month, and the average cost per order?",
+    fields: [money("total", "Total cost", total), money("average", "Average cost per order", total / orders)],
+    hints: [
+      "Fixed costs are paid once; variable costs once per order.",
+      "Total = fixed + orders × variable; average = total ÷ orders.",
+      `${eur(fixed)} + ${plain(orders)} × ${eur(variable)} = ${eur(total)}; ÷ ${plain(orders)} = ${eur(total / orders)}`,
+    ],
+    steps: [`Variable part: ${plain(orders)} × ${eur(variable)} = ${eur(orders * variable)}`, `Total: ${eur(fixed)} + ${eur(orders * variable)} = ${eur(total)}`, `Average per order: ${eur(total)} ÷ ${plain(orders)} = ${eur(total / orders)}`],
+    diagnose: (k, v) => (k === "average" && near(v, variable) ? "The average also carries a share of the fixed costs." : null),
+    takeaway: "The average cost per order includes fixed costs, so it falls as volume grows. The variable cost per order does not.",
+  };
+}
+
+export function averageCost(seed) {
+  const r = rng("fin.average-cost", seed);
+  const fixed = r.step(4000, 12000, 1000);
+  const variable = r.pick([10, 12.5, 16, 20]);
+  const low = r.step(200, 600, 50);
+  const high = low * r.pick([2, 3, 4]);
+  const a = fixed / low + variable,
+    b = fixed / high + variable;
+  return {
+    id: `fin.average-cost@1-${seed}`,
+    raw: { fixed, variable, low, high },
+    context: `Fixed costs: ${eur(fixed)} per month. Variable costs: ${eur(variable)} per order. Compare a quiet month and a busy month.`,
+    data: [
+      { label: "Fixed costs per month", value: eur(fixed) },
+      { label: "Variable costs per order", value: eur(variable) },
+      { label: "Orders in a quiet month", value: plain(low) },
+      { label: "Orders in a busy month", value: plain(high) },
+    ],
+    question: "What is the average cost per order in each month?",
+    fields: [money("quiet", "Quiet month", a), money("busy", "Busy month", b)],
+    hints: [
+      "The same fixed costs are shared by more or fewer orders.",
+      "Average = fixed ÷ orders + variable per order.",
+      `${eur(fixed)} ÷ ${plain(low)} + ${eur(variable)} = ${eur(a)}; ${eur(fixed)} ÷ ${plain(high)} + ${eur(variable)} = ${eur(b)}`,
+    ],
+    steps: [`Quiet: ${eur(fixed)} ÷ ${plain(low)} = ${eur(fixed / low)} of fixed cost per order, + ${eur(variable)} = ${eur(a)}`, `Busy: ${eur(fixed)} ÷ ${plain(high)} = ${eur(fixed / high)}, + ${eur(variable)} = ${eur(b)}`],
+    takeaway: "Spreading fixed costs over more orders is why volume matters, and why a quiet month can look unprofitable per order.",
+  };
+}
+
+// ---------- Putting it together: one month of a shop ----------
+
+function monthFigures(r) {
+  const orders = r.step(400, 2000, 50);
+  const price = r.pick([39, 45, 52, 60, 68]);
+  const cost = round2(price * r.pick([0.32, 0.38, 0.44]));
+  const shipping = r.pick([4.9, 5.5, 6.2]);
+  const feeRate = r.pick([1.5, 2, 2.5]);
+  const fee = round2((price * feeRate) / 100);
+  const unit = round2(price - cost - shipping - fee);
+  const fixed = r.step(6000, 24000, 500);
+  return { orders, price, cost, shipping, feeRate, fee, unit, fixed };
+}
+
+export function monthCase(seed) {
+  const r = rng("fin.month", seed);
+  const m = monthFigures(r);
+  const revenue = m.orders * m.price,
+    gp = m.orders * (m.price - m.cost),
+    contribution = m.orders * m.unit,
+    result = contribution - m.fixed,
+    breakEven = Math.ceil(m.fixed / m.unit);
+  return {
+    id: `fin.month@1-${seed}`,
+    raw: m,
+    context: `One month of an online shop that buys and resells products (amounts excluding VAT). Each order is one product.`,
+    data: [
+      { label: "Orders", value: plain(m.orders) },
+      { label: "Price per order", value: eur(m.price) },
+      { label: "Product cost per order", value: eur(m.cost) },
+      { label: "Shipping per order", value: eur(m.shipping) },
+      { label: "Payment fee", value: pct(m.feeRate) + " of the price" },
+      { label: "Fixed costs per month", value: eur(m.fixed) },
+    ],
+    question: "Build the month: revenue, gross profit, total contribution, result after fixed costs, and the break-even number of orders.",
+    fields: [
+      money("revenue", "Revenue", revenue),
+      money("gp", "Gross profit", gp),
+      money("contribution", "Total contribution", contribution),
+      money("result", "Result after fixed costs", result),
+      { key: "breakEven", label: "Break-even orders", unit: "", expected: breakEven, decimals: 0 },
+    ],
+    hints: [
+      "Work per order first (price, product cost, shipping, fee), then multiply by the orders.",
+      "Gross profit = orders × (price − product cost); contribution = orders × (price − product cost − shipping − fee); result = contribution − fixed; break-even = fixed ÷ contribution per order, rounded up.",
+      `Per order: ${eur(m.price)} − ${eur(m.cost)} − ${eur(m.shipping)} − ${eur(m.fee)} = ${eur(m.unit)}; × ${plain(m.orders)} = ${eur(contribution)}; − ${eur(m.fixed)} = ${eur(result)}`,
+    ],
+    steps: [
+      `Revenue: ${plain(m.orders)} × ${eur(m.price)} = ${eur(revenue)}`,
+      `Gross profit: ${plain(m.orders)} × (${eur(m.price)} − ${eur(m.cost)}) = ${eur(gp)}`,
+      `Fee per order: ${eur(m.price)} × ${pct(m.feeRate)} = ${eur(m.fee)}; contribution per order: ${eur(m.price)} − ${eur(m.cost)} − ${eur(m.shipping)} − ${eur(m.fee)} = ${eur(m.unit)}`,
+      `Total contribution: ${plain(m.orders)} × ${eur(m.unit)} = ${eur(contribution)}`,
+      `Result: ${eur(contribution)} − ${eur(m.fixed)} = ${eur(result)}`,
+      `Break-even: ${eur(m.fixed)} ÷ ${eur(m.unit)} = ${plain(m.fixed / m.unit)} → ${breakEven} orders`,
+    ],
+    diagnose: (k, v) =>
+      k === "contribution" && near(v, gp)
+        ? "That is gross profit. Contribution also removes shipping and the payment fee."
+        : k === "breakEven" && v === Math.ceil(m.fixed / (m.price - m.cost))
+          ? "Divide by contribution per order, not gross profit per order."
+          : null,
+    takeaway: "Each layer removes one family of costs. Knowing where the money goes tells you which lever (price, product cost, shipping, volume) matters most.",
+  };
+}
+
+export function priceCut(seed) {
+  const r = rng("fin.price-cut", seed);
+  const m = monthFigures(r);
+  const cut = r.pick([5, 10, 15]);
+  const newPrice = round2(m.price * (1 - cut / 100));
+  const newFee = round2((newPrice * m.feeRate) / 100);
+  const newUnit = round2(newPrice - m.cost - m.shipping - newFee);
+  const before = Math.ceil(m.fixed / m.unit),
+    after = Math.ceil(m.fixed / newUnit);
+  return {
+    id: `fin.price-cut@1-${seed}`,
+    raw: { ...m, cut },
+    context: `The shop considers a ${cut}% price cut. Costs per order stay the same, except the payment fee, which follows the price.`,
+    data: [
+      { label: "Current price", value: eur(m.price) },
+      { label: "Product cost per order", value: eur(m.cost) },
+      { label: "Shipping per order", value: eur(m.shipping) },
+      { label: "Payment fee", value: pct(m.feeRate) + " of the price" },
+      { label: "Fixed costs per month", value: eur(m.fixed) },
+      { label: "Price cut", value: pct(cut) },
+    ],
+    question: "What are the break-even orders before and after the cut?",
+    fields: [
+      { key: "before", label: "Break-even orders now", unit: "", expected: before, decimals: 0 },
+      { key: "after", label: "Break-even orders after the cut", unit: "", expected: after, decimals: 0 },
+    ],
+    hints: [
+      "A price cut comes straight out of the contribution of every order.",
+      "Contribution per order = price − product cost − shipping − fee; break-even = fixed ÷ contribution, rounded up.",
+      `Now ${eur(m.unit)} → ${before} orders; after: ${eur(newPrice)} − ${eur(m.cost)} − ${eur(m.shipping)} − ${eur(newFee)} = ${eur(newUnit)} → ${after} orders`,
+    ],
+    steps: [
+      `Now: contribution ${eur(m.unit)} per order; ${eur(m.fixed)} ÷ ${eur(m.unit)} → ${before} orders`,
+      `New price: ${eur(m.price)} × ${plain(1 - cut / 100)} = ${eur(newPrice)}; fee ${eur(newFee)}`,
+      `New contribution: ${eur(newPrice)} − ${eur(m.cost)} − ${eur(m.shipping)} − ${eur(newFee)} = ${eur(newUnit)}`,
+      `After: ${eur(m.fixed)} ÷ ${eur(newUnit)} → ${after} orders (${pct(((after - before) / before) * 100, 0)} more)`,
+    ],
+    takeaway: `A ${cut}% price cut needs far more than ${cut}% extra orders just to stay level, because it comes entirely out of contribution.`,
+  };
+}
