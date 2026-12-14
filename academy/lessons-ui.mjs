@@ -12,6 +12,7 @@ import { beginItem, submitItem, nextItem, slotOf, help, helpOf } from "./progres
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { skills as REGISTRY } from "./skills.mjs";
 import { schedule, dueReviews, startReview, REVIEW } from "./review.mjs";
+import { evaluateSheet, isError, MAX_COLS } from "./sheet/formula.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -164,6 +165,41 @@ export function createLessonsUI(ctx) {
     return `<label><strong>${esc(f.label)}</strong><input class="field" name="${f.key}" inputmode="decimal" autocomplete="off" maxlength="24" value="${esc(value)}"${err ? ` aria-invalid="true" aria-describedby="err-${f.key}"` : ""}${i === 0 ? " data-first" : ""}>${err ? `<span class="fielderror" id="err-${f.key}">${esc(err)}</span>` : ""}</label>`;
   }
 
+  // ---------- Spreadsheet grid ----------
+
+  const cellText = (v) =>
+    v === undefined || v === null || v === "" ? "" : isError(v) ? v.code : typeof v === "number" ? (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) : String(v);
+  function grid(slot, sheet, fields) {
+    const answer = new Set(fields.map((f) => f.key));
+    const names = [...Object.keys(sheet.cells), ...answer];
+    const cols = Math.min(MAX_COLS, Math.max(...names.map((n) => n.charCodeAt(0) - 64)));
+    const rows = Math.max(...names.map((n) => Number(n.slice(1))));
+    const values = livePreview(slot, sheet, fields);
+    let html = `<div class="sheetwrap"><table class="sheet" role="grid" aria-label="Spreadsheet"><thead><tr><th scope="col"></th>${Array.from({ length: cols }, (_, c) => `<th scope="col">${String.fromCharCode(65 + c)}</th>`).join("")}</tr></thead><tbody>`;
+    for (let r = 1; r <= rows; r++) {
+      html += `<tr><th scope="row">${r}</th>`;
+      for (let c = 0; c < cols; c++) {
+        const name = String.fromCharCode(65 + c) + r;
+        if (answer.has(name)) {
+          const f = fields.find((x) => x.key === name);
+          const err = errors[slot]?.[name];
+          html += `<td class="answer"><input class="sheetcell" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name])}</span></td>`;
+        } else {
+          const v = sheet.cells[name];
+          html += `<td class="${typeof v === "number" ? "num" : "label"}">${esc(cellText(v))}</td>`;
+        }
+      }
+      html += "</tr>";
+    }
+    html += `</tbody></table></div>`;
+    html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>`;
+    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells.</p>`;
+  }
+  function livePreview(slot, sheet, fields) {
+    const formulas = Object.fromEntries(fields.map((f) => [f.key, drafts[slot]?.[f.key] ?? ""]).filter(([, v]) => v));
+    return evaluateSheet({ ...sheet.cells, ...formulas });
+  }
+
   function item(l, itemId) {
     const slot = slotOf(l.id, itemId);
     const meta = itemOf(l.id, itemId);
@@ -181,8 +217,8 @@ export function createLessonsUI(ctx) {
  ${shown.chart ? chart(shown.chart) : ""}
  ${shown.data.length ? `<div class="data">${shown.data.map((d) => `<div class="datum"><small>${esc(d.label)}</small><strong>${esc(d.value)}</strong></div>`).join("")}</div>` : ""}
  <p><strong>${esc(shown.question)}</strong></p>
- ${isCheck ? "" : '<p class="muted tiny">Round to two decimals unless asked otherwise. A unit is optional but must match (€, %, ×, points). No thousands separators.</p>'}
- <form id="item" data-slot="${esc(slot)}">${shown.fields.map((f, i) => field(slot, f, i)).join("")}
+ ${isCheck || shown.sheet ? "" : '<p class="muted tiny">Round to two decimals unless asked otherwise. A unit is optional but must match (€, %, ×, points). No thousands separators.</p>'}
+ <form id="item" data-slot="${esc(slot)}"${shown.sheet ? " data-sheet" : ""}>${shown.sheet ? grid(slot, shown.sheet, shown.fields) : shown.fields.map((f, i) => field(slot, f, i)).join("")}
  <p role="alert" class="fielderror" id="itemError"></p><button class="btn primary">${isCheck ? "Check" : "Check my answer"}</button></form>
  ${
    isCheck
@@ -196,7 +232,11 @@ export function createLessonsUI(ctx) {
     const ex = exercise(r.attempt);
     const score = r.items.filter((i) => i.status === "correct").length;
     const show = (it) =>
-      it.type === "choice" ? esc(it.options[it.answer]) : esc(String(it.answer)) + (it.unit ? " " + unitText(it.unit) : "");
+      it.type === "choice"
+        ? esc(it.options[it.answer])
+        : it.type === "formula"
+          ? `<code>${esc(it.answer)}</code>${it.answer.startsWith("=") ? " → " + esc(it.value) : ""}`
+          : esc(String(it.answer)) + (it.unit ? " " + unitText(it.unit) : "");
     const expected = (it) =>
       it.type === "choice" ? esc(it.options[it.expected]) : esc(String(it.expected)) + (it.unit ? " " + unitText(it.unit) : "");
     const next = l.exercises.find((e) => e.level > (l.exercises.find((x) => x.id === itemId)?.level ?? 99));
@@ -357,8 +397,47 @@ export function createLessonsUI(ctx) {
   function input(el) {
     const form = el.form;
     if (form?.id !== "item") return;
-    drafts[form.dataset.slot] ??= {};
-    drafts[form.dataset.slot][el.name] = el.value;
+    const slot = form.dataset.slot;
+    drafts[slot] ??= {};
+    drafts[slot][el.name] = el.value;
+    if (form.dataset.sheet !== undefined) {
+      const p = st().pending[slot];
+      if (!p) return;
+      const values = livePreview(slot, p.snapshot.sheet, p.snapshot.fields);
+      for (const span of form.querySelectorAll("[data-live]")) span.textContent = cellText(values[span.dataset.live]);
+    }
+  }
+
+  // Spreadsheet keyboard: arrows move between answer cells; Enter moves
+  // down and submits from the last cell.
+  function keydown(e) {
+    const el = e.target;
+    if (!el.classList?.contains("sheetcell")) return;
+    const cells = [...el.form.querySelectorAll(".sheetcell")];
+    const i = cells.indexOf(el);
+    const pos = (c) => [c.dataset.cell.charCodeAt(0), Number(c.dataset.cell.slice(1))];
+    // Nearest answer cell in a direction (dc, dr), on the same row or column.
+    const by = (dc, dr) => {
+      const [col, row] = pos(el);
+      return cells
+        .map((c) => [c, ...pos(c)])
+        .filter(([, cc, rr]) => (dc ? rr === row && Math.sign(cc - col) === dc : cc === col && Math.sign(rr - row) === dr))
+        .sort((a, b) => Math.abs(a[1] - col) + Math.abs(a[2] - row) - (Math.abs(b[1] - col) + Math.abs(b[2] - row)))[0]?.[0];
+    };
+    let target = null;
+    if (e.key === "ArrowDown") target = by(0, 1) ?? cells[i + 1];
+    else if (e.key === "ArrowUp") target = by(0, -1) ?? cells[i - 1];
+    else if (e.key === "ArrowRight" && el.selectionStart === el.value.length) target = by(1, 0);
+    else if (e.key === "ArrowLeft" && el.selectionStart === 0) target = by(-1, 0);
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (cells[i + 1]) target = cells[i + 1];
+      else el.form.requestSubmit();
+    } else return;
+    if (target) {
+      e.preventDefault();
+      target.focus();
+    }
   }
 
   // ---------- Passport ----------
@@ -397,6 +476,7 @@ export function createLessonsUI(ctx) {
       return null;
     },
     click,
+    keydown,
     resume: () => st().prefs?.last?.lessonId && lessonById[st().prefs.last.lessonId],
     submit,
     input,

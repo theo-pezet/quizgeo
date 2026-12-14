@@ -331,4 +331,39 @@ export const BUSINESS_LESSONS = [
     ],
     professional: "This is the reasoning behind most commercial decisions: promotions, free shipping, supplier negotiations. Always bring it back to contribution per order.",
   },
+  {
+    id: "fin.sheet",
+    chapter: "business",
+    title: "Working in a spreadsheet",
+    minutes: 15,
+    summary: "Write formulas with cell references: margins, totals and a break-even model.",
+    prerequisites: ["fin.month"],
+    explain: [
+      "A spreadsheet formula starts with = and uses cell references such as B2 (column B, row 2). When a figure changes, every formula that uses its cell follows.",
+      "This sheet understands + − × ÷ (type * and /), parentheses, SUM(B2:B5), AVERAGE(B2:B5) and ROUND(value, decimals). It is a teaching tool, not a full spreadsheet.",
+      "Your answers are checked twice: on the figures shown, and on hidden variants of those figures. A number typed instead of a formula, or a figure typed inside a formula, works once and fails when the data change.",
+      "The live result next to the grid is a calculation tool: using it is never counted as help.",
+    ],
+    formula: { name: "Formulas", text: "=(B2-C2)/B2*100     =SUM(B2:B5)     =B6/C6", note: "Multiplication and division come before addition and subtraction: use parentheses." },
+    example: {
+      context: "B2 holds a price of €40 and C2 a cost of €16. Write the margin rate in D2.",
+      steps: ["Margin = price − cost: B2-C2", "Rate = margin ÷ price × 100: (B2-C2)/B2*100", "D2: =(B2-C2)/B2*100 gives 60"],
+      answer: "=(B2-C2)/B2*100, which shows 60 and updates if B2 or C2 changes.",
+    },
+    mistakes: [
+      { title: "Missing parentheses", text: "=B2-C2/B2*100 computes B2 − (C2 ÷ B2 × 100): division comes first." },
+      { title: "Typing the result", text: "Typing 60 in D2 looks right today and silently breaks tomorrow." },
+    ],
+    checks: [
+      { id: "start", skill: "analytics.spreadsheet.recall", question: "What does a formula start with?", options: ["=", "+", "#"], answer: 0, explanation: "Without =, the cell holds text or a number." },
+      { id: "order", skill: "analytics.spreadsheet.recall", question: "What does =10-4/2 give?", options: ["8", "3", "6"], answer: 0, explanation: "Division first: 4 ÷ 2 = 2, then 10 − 2 = 8." },
+      { id: "why", skill: "analytics.spreadsheet.interpret", question: "Why use =B6/C6 rather than typing the result?", options: ["It updates when the figures change", "It is more precise", "Typed numbers are not allowed"], answer: 0, explanation: "References keep the model alive." },
+    ],
+    exercises: [
+      ex("margins", 1, "Margin rates by product", "sheet.margins", { D2: "analytics.spreadsheet.apply", D3: "analytics.spreadsheet.apply", D4: "analytics.spreadsheet.apply" }),
+      ex("totals", 2, "Totals and MER", "sheet.totals", { B6: "analytics.spreadsheet.apply", C6: "analytics.spreadsheet.apply", E6: "analytics.spreadsheet.apply" }),
+      ex("break-even", 3, "A break-even model", "sheet.break-even", { B7: "analytics.spreadsheet.apply", B8: "analytics.spreadsheet.apply" }),
+    ],
+    professional: "Most finance and marketing analysis lives in spreadsheets. A model built with references can be checked, reused and trusted; one built with typed numbers cannot.",
+  },
 ];

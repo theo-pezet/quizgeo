@@ -17,6 +17,7 @@ import { generateCase2 } from "./sim/finance2.mjs";
 import { uuid, hash, canonical } from "./ids.mjs";
 import { metricSkill, registryVersion } from "./skills.mjs";
 import { GENERATORS as CONTENT_GENERATORS, exerciseFor, itemOf } from "./content/index.mjs";
+import { gradeSheet } from "./sheet/grade.mjs";
 
 export const key = "skilltrail.academy.finance.v3";
 export const legacyKeys = [
@@ -708,6 +709,9 @@ function shownOf(ex) {
     question: ex.question,
     data: ex.data,
     chart: ex.chart ?? null,
+    // Spreadsheet items: the grid shown, and hidden variants used to check
+    // that formulas follow the cells.
+    sheet: ex.sheet ?? null,
     fields: ex.fields.map(({ key, label, unit, expected, decimals, type, options }) => ({ key, label, unit: unit ?? "", expected, decimals: decimals ?? 2, type: type ?? "number", options: options ?? null })),
   };
 }
@@ -753,6 +757,7 @@ function generalDiagnosis(f, x) {
 export function submitItem(s, slot, answers) {
   const p = s.pending[slot];
   if (!p) return null;
+  if (p.snapshot.sheet) return finish(s, slot, p, gradeSheet(p.snapshot.sheet, p.snapshot.fields, answers), answers);
   const errors = {},
     read = {};
   for (const f of p.snapshot.fields) {
@@ -780,6 +785,14 @@ export function submitItem(s, slot, answers) {
     const message = ok || f.type === "choice" ? null : (ex?.diagnose?.(f.key, x) ?? generalDiagnosis(f, x));
     return { key: f.key, label: f.label, unit: f.unit, type: f.type, options: f.options, status: ok ? "correct" : "incorrect", answer: x, expected: f.expected, message };
   });
+  return finish(s, slot, p, { items }, answers);
+}
+
+// Records a graded item: one result per skill (correct only if all of its
+// fields are), then closes the open item.
+function finish(s, slot, p, graded, answers) {
+  if (graded.errors) return { errors: graded.errors };
+  const { items } = graded;
   const results = {};
   for (const it of items) {
     const skill = p.skillOf[it.key];
@@ -798,7 +811,7 @@ export function submitItem(s, slot, answers) {
     skills: p.skills,
     results,
     fieldResults: Object.fromEntries(items.map((i) => [i.key, i.status])),
-    answers: Object.fromEntries(p.snapshot.fields.map((f) => [f.key, String(answers[f.key])])),
+    answers: Object.fromEntries(p.snapshot.fields.map((f) => [f.key, String(answers?.[f.key] ?? "")])),
     startedAt: p.startedAt,
     at: now(),
   };

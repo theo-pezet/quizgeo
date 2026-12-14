@@ -1,0 +1,255 @@
+// A small, safe spreadsheet formula language for teaching.
+//
+// Never evaluates learner input as JavaScript: no eval, no Function, no
+// dynamic import. A formula is tokenised, parsed into a tree by a
+// recursive-descent parser that only knows the allowed grammar, then
+// evaluated by walking that tree.
+//
+// Grammar (case-insensitive):
+//   formula    := "=" expr
+//   expr       := term (("+" | "-") term)*
+//   term       := factor (("*" | "/") factor)*
+//   factor     := ("-" | "+") factor | primary
+//   primary    := number | cell | function | "(" expr ")"
+//   function   := ("SUM" | "AVERAGE" | "ROUND") "(" args ")"
+//   args       := arg (("," | ";") arg)*      arg := expr | cell ":" cell
+//   number     := digits ["." digits]          cell := A–H then 1–30
+// ×, ÷ and − are accepted as *, / and -.
+//
+// Errors are values, as in spreadsheets: #SYNTAX!, #NAME?, #REF!, #VALUE!,
+// #DIV/0!, #CIRC!. They propagate through calculations.
+
+export const MAX_COLS = 8; // A–H
+export const MAX_ROWS = 30;
+const FUNCTIONS = ["SUM", "AVERAGE", "ROUND"];
+
+export class FormulaError {
+  constructor(code, message) {
+    this.code = code;
+    this.message = message;
+  }
+}
+const err = (code, message) => new FormulaError(code, message);
+export const isError = (v) => v instanceof FormulaError;
+
+const colIndex = (letter) => letter.charCodeAt(0) - 65;
+export const cellName = (col, row) => String.fromCharCode(65 + col) + row;
+
+function tokenize(text) {
+  const src = text.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  const tokens = [];
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === " ") {
+      i++;
+      continue;
+    }
+    if ("+-*/(),;:".includes(c)) {
+      tokens.push({ t: c });
+      i++;
+      continue;
+    }
+    const num = /^\d+(\.\d+)?/.exec(src.slice(i));
+    if (num) {
+      tokens.push({ t: "num", v: Number(num[0]) });
+      i += num[0].length;
+      continue;
+    }
+    const word = /^[A-Za-z]+\d*/.exec(src.slice(i));
+    if (word) {
+      const w = word[0].toUpperCase();
+      const cell = /^([A-Z])(\d+)$/.exec(w);
+      if (cell) tokens.push({ t: "cell", col: colIndex(cell[1]), row: Number(cell[2]), text: w });
+      else tokens.push({ t: "name", v: w });
+      i += word[0].length;
+      continue;
+    }
+    throw err("#SYNTAX!", `Unexpected character “${c}”.`);
+  }
+  return tokens;
+}
+
+export function parse(text) {
+  if (typeof text !== "string" || !text.trim().startsWith("=")) throw err("#SYNTAX!", "A formula starts with =.");
+  const tokens = tokenize(text.trim().slice(1));
+  if (!tokens.length) throw err("#SYNTAX!", "The formula is empty.");
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const take = (t) => {
+    if (peek()?.t !== t) throw err("#SYNTAX!", peek() ? `Unexpected “${peek().text ?? peek().v ?? peek().t}”.` : "The formula ends too early.");
+    return tokens[pos++];
+  };
+  function expr() {
+    let node = term();
+    while (peek() && (peek().t === "+" || peek().t === "-")) node = { type: "bin", op: tokens[pos++].t, a: node, b: term() };
+    return node;
+  }
+  function term() {
+    let node = factor();
+    while (peek() && (peek().t === "*" || peek().t === "/")) node = { type: "bin", op: tokens[pos++].t, a: node, b: factor() };
+    return node;
+  }
+  function factor() {
+    if (peek()?.t === "-") {
+      pos++;
+      return { type: "neg", a: factor() };
+    }
+    if (peek()?.t === "+") {
+      pos++;
+      return factor();
+    }
+    return primary();
+  }
+  function primary() {
+    const tok = peek();
+    if (!tok) throw err("#SYNTAX!", "The formula ends too early.");
+    if (tok.t === "num") return pos++, { type: "num", v: tok.v };
+    if (tok.t === "cell") return pos++, { type: "ref", col: tok.col, row: tok.row, text: tok.text };
+    if (tok.t === "(") {
+      pos++;
+      const inner = expr();
+      take(")");
+      return inner;
+    }
+    if (tok.t === "name") {
+      pos++;
+      if (!FUNCTIONS.includes(tok.v)) throw err("#NAME?", `Unknown function “${tok.v}”. Available: ${FUNCTIONS.join(", ")}.`);
+      take("(");
+      const args = [];
+      if (peek()?.t !== ")")
+        do {
+          if (peek()?.t === "cell" && tokens[pos + 1]?.t === ":") {
+            const from = tokens[pos];
+            pos += 2;
+            const to = take("cell");
+            args.push({ type: "range", from: { col: from.col, row: from.row }, to: { col: to.col, row: to.row }, text: `${from.text}:${to.text}` });
+          } else args.push(expr());
+        } while ((peek()?.t === "," || peek()?.t === ";") && pos++ >= 0);
+      take(")");
+      return { type: "call", name: tok.v, args };
+    }
+    throw err("#SYNTAX!", `Unexpected “${tok.t}”.`);
+  }
+  const tree = expr();
+  if (tokens[pos]?.t === ":") throw err("#SYNTAX!", "A range like B2:B5 only works inside SUM or AVERAGE.");
+  if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
+  return tree;
+}
+
+// Cells a formula reads (ranges expanded).
+export function references(tree) {
+  const out = new Set();
+  (function walk(n) {
+    if (!n) return;
+    if (n.type === "ref") out.add(cellName(n.col, n.row));
+    if (n.type === "range")
+      for (let c = Math.min(n.from.col, n.to.col); c <= Math.max(n.from.col, n.to.col); c++)
+        for (let r = Math.min(n.from.row, n.to.row); r <= Math.max(n.from.row, n.to.row); r++) out.add(cellName(c, r));
+    if (n.a) walk(n.a);
+    if (n.b) walk(n.b);
+    (n.args ?? []).forEach(walk);
+  })(tree);
+  return [...out];
+}
+
+const inGrid = (col, row) => col >= 0 && col < MAX_COLS && row >= 1 && row <= MAX_ROWS;
+
+// Evaluates every cell of a sheet. `cells` maps "B2" to a number, a text
+// label, or a string starting with "=" (a formula). Returns name -> value
+// (number, string or FormulaError).
+export function evaluateSheet(cells) {
+  const values = {},
+    visiting = new Set();
+  function valueOf(name) {
+    if (name in values) return values[name];
+    const raw = cells[name];
+    if (raw === undefined || raw === null || raw === "") return (values[name] = 0);
+    if (typeof raw === "number") return (values[name] = raw);
+    if (typeof raw === "string" && raw.trim().startsWith("=")) {
+      if (visiting.has(name)) return err("#CIRC!", `${name} depends on itself (circular reference).`);
+      visiting.add(name);
+      let v;
+      try {
+        v = evalNode(parse(raw));
+      } catch (e) {
+        v = isError(e) ? e : err("#SYNTAX!", "This formula cannot be read.");
+      }
+      visiting.delete(name);
+      return (values[name] = v);
+    }
+    return (values[name] = String(raw));
+  }
+  function num(v) {
+    if (isError(v)) return v;
+    if (typeof v === "string") return err("#VALUE!", `“${v}” is text, not a number.`);
+    return v;
+  }
+  function cellValue(col, row, text) {
+    if (!inGrid(col, row)) return err("#REF!", `${text} is outside the sheet.`);
+    return valueOf(cellName(col, row));
+  }
+  function list(args) {
+    const out = [];
+    for (const a of args) {
+      if (a.type === "range") {
+        if (!inGrid(a.from.col, a.from.row) || !inGrid(a.to.col, a.to.row)) return err("#REF!", `${a.text} is outside the sheet.`);
+        for (let c = Math.min(a.from.col, a.to.col); c <= Math.max(a.from.col, a.to.col); c++)
+          for (let r = Math.min(a.from.row, a.to.row); r <= Math.max(a.from.row, a.to.row); r++) {
+            const name = cellName(c, r);
+            if (cells[name] === undefined || cells[name] === null || cells[name] === "") continue; // empty cells are skipped
+            const v = valueOf(name);
+            if (isError(v)) return v;
+            if (typeof v === "number") out.push(v); // text in a range is skipped, as in spreadsheets
+          }
+      } else {
+        const v = num(evalNode(a));
+        if (isError(v)) return v;
+        out.push(v);
+      }
+    }
+    return out;
+  }
+  function evalNode(n) {
+    switch (n.type) {
+      case "num":
+        return n.v;
+      case "ref":
+        return num(cellValue(n.col, n.row, n.text));
+      case "neg": {
+        const v = num(evalNode(n.a));
+        return isError(v) ? v : -v;
+      }
+      case "bin": {
+        const a = num(evalNode(n.a));
+        if (isError(a)) return a;
+        const b = num(evalNode(n.b));
+        if (isError(b)) return b;
+        if (n.op === "/" && b === 0) return err("#DIV/0!", "Division by zero.");
+        return { "+": a + b, "-": a - b, "*": a * b, "/": a / b }[n.op];
+      }
+      case "call": {
+        if (n.name === "ROUND") {
+          if (n.args.length < 1 || n.args.length > 2 || n.args.some((a) => a.type === "range")) return err("#VALUE!", "ROUND takes a number and, optionally, a number of decimals.");
+          const x = num(evalNode(n.args[0]));
+          const d = n.args[1] ? num(evalNode(n.args[1])) : 0;
+          if (isError(x)) return x;
+          if (isError(d)) return d;
+          if (!Number.isInteger(d) || d < 0 || d > 10) return err("#VALUE!", "ROUND needs 0 to 10 decimals.");
+          const f = 10 ** d;
+          return (Math.sign(x) * Math.round(Math.abs(x) * f + Number.EPSILON)) / f;
+        }
+        const xs = list(n.args);
+        if (isError(xs)) return xs;
+        if (n.name === "SUM") return xs.reduce((s, x) => s + x, 0);
+        if (!xs.length) return err("#DIV/0!", "AVERAGE of no numbers.");
+        return xs.reduce((s, x) => s + x, 0) / xs.length;
+      }
+      case "range":
+        return err("#VALUE!", `A range like ${n.text} only works inside SUM or AVERAGE.`);
+    }
+    return err("#SYNTAX!", "This formula cannot be read.");
+  }
+  for (const name of Object.keys(cells)) valueOf(name);
+  return values;
+}

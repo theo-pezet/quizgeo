@@ -26,10 +26,20 @@ def open_lesson(page, chapter, lesson):
     act(page, f"l-lesson-{lesson}")
 
 
+# Reference formulas for spreadsheet items (their answers are formulas).
+SHEET_ANSWERS = {
+    "D2": "=(B2-C2)/B2*100", "D3": "=(B3-C3)/B3*100", "D4": "=(B4-C4)/B4*100",
+    "B6": "=SUM(B2:B5)", "C6": "=SUM(C2:C5)", "E6": "=B6/C6",
+    "B7": "=B1-B2-B3-B1*B4/100", "B8": "=B5/B7",
+}
+
+
 def fill_expected(page, slot, wrong=False):
     fields = saved(page)["pending"][slot]["snapshot"]["fields"]
     for f in fields:
-        if f["type"] == "choice":
+        if f["type"] == "formula":
+            page.fill(f'#item input[name="{f["key"]}"]', SHEET_ANSWERS[f["key"]])
+        elif f["type"] == "choice":
             choice = f["expected"] if not wrong else (f["expected"] + 1) % len(f["options"])
             page.locator(f'#item input[name="{f["key"]}"][value="{choice}"]').check()
         else:
@@ -190,4 +200,28 @@ def test_review_queue_opens_new_cases_without_the_lesson(page):
     fill_expected(page, slot)
     page.click("#item button.primary")
     assert "Solved on your own" in page.locator("#review").inner_text()
+    assert page.errors == []
+
+
+def test_spreadsheet_live_results_keyboard_and_typed_values(page):
+    open_lesson(page, "business", "fin.sheet")
+    act(page, "l-tab-practice")
+    cell = page.locator('#item input[name="D2"]')
+    cell.fill("=(B2-C2)/B2*100")
+    expected = saved(page)["pending"]["ex:fin.sheet/margins"]["snapshot"]["fields"][0]["expected"]
+    live = page.locator('[data-live="D2"]').inner_text().replace(",", "")
+    assert abs(float(live) - expected) < 0.01, "live result shown while typing"
+    cell.press("ArrowDown")
+    assert page.evaluate("document.activeElement.name") == "D3"
+    page.keyboard.type(str(saved(page)["pending"]["ex:fin.sheet/margins"]["snapshot"]["fields"][1]["expected"]))
+    page.keyboard.press("Enter")
+    assert page.evaluate("document.activeElement.name") == "D4"
+    page.keyboard.type("=(B4-C4")
+    page.keyboard.press("Enter")  # last cell: submits
+    assert "#SYNTAX!" in page.locator("#err-D4").inner_text()
+    page.fill('#item input[name="D4"]', "=(B4-C4)/B4*100")
+    page.click("#item button.primary")
+    review = page.locator("#review").inner_text()
+    assert "2/3 correct" in review
+    assert "typed in" in review, "a typed number is not accepted as a formula"
     assert page.errors == []

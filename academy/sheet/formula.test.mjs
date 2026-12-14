@@ -1,0 +1,96 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parse, evaluateSheet, references, isError } from "./formula.mjs";
+import { gradeSheet } from "./grade.mjs";
+import { EXERCISES } from "../exercises/registry.mjs";
+
+const val = (cells, name) => evaluateSheet(cells)[name];
+
+test("arithmetic, precedence, parentheses, unary minus, aliases", () => {
+  assert.equal(val({ A1: "=10-4/2" }, "A1"), 8);
+  assert.equal(val({ A1: "=(10-4)/2" }, "A1"), 3);
+  assert.equal(val({ A1: "=-2*-3+1" }, "A1"), 7);
+  assert.equal(val({ A1: "=6×2÷4−1" }, "A1"), 2);
+  assert.equal(val({ B2: 40, C2: 16, D2: "=(b2-c2)/B2*100" }, "D2"), 60);
+});
+
+test("functions and ranges", () => {
+  const cells = { B2: 1, B3: 2, B4: 3, B5: "text", C1: "=SUM(B2:B5)", C2: "=AVERAGE(B2:B4)", C3: "=ROUND(2/3, 2)", C4: "=SUM(B2, 10; B3)", C5: "=ROUND(-2.5)" };
+  const v = evaluateSheet(cells);
+  assert.equal(v.C1, 6, "text in a range is skipped");
+  assert.equal(v.C2, 2);
+  assert.equal(v.C3, 0.67);
+  assert.equal(v.C4, 13);
+  assert.equal(v.C5, -3, "half away from zero");
+});
+
+test("errors are values, with explanations", () => {
+  const v = evaluateSheet({ A1: "=1/0", A2: "=A1+1", A3: "=A3+1", B1: "=B2", B2: "=B1", A4: "=Z9", A5: "=B9*2", B9: "label", A6: "=AVERAGE(C1:C3)", A7: "=B2:B3" });
+  assert.equal(v.A1.code, "#DIV/0!");
+  assert.equal(v.A2.code, "#DIV/0!", "errors propagate");
+  assert.equal(v.A3.code, "#CIRC!");
+  assert.equal(v.B1.code, "#CIRC!");
+  assert.equal(v.A4.code, "#REF!");
+  assert.equal(v.A5.code, "#VALUE!");
+  assert.equal(v.A6.code, "#DIV/0!", "empty cells are skipped by AVERAGE, as in spreadsheets");
+  assert.equal(v.A7.code, "#SYNTAX!");
+  assert.match(v.A7.message, /only works inside SUM or AVERAGE/);
+});
+
+test("syntax errors and unknown names are refused by the parser", () => {
+  for (const bad of ["1+1", "=", "=1+", "=(1", "=1)", "=2**3", "=FOO(1)", "=alert(1)", "=B2 C2", "=1;2", "=\"x\""])
+    assert.throws(() => parse(bad), (e) => isError(e) && /#SYNTAX!|#NAME\?/.test(e.code), bad);
+  assert.deepEqual(references(parse("=SUM(B2:B3)+C4")).sort(), ["B2", "B3", "C4"]);
+});
+
+test("formulas are never executed as JavaScript", () => {
+  for (const file of ["formula.mjs", "grade.mjs"]) {
+    const src = readFileSync(new URL(file, import.meta.url), "utf8").replace(/\/\/.*$/gm, "");
+    assert.doesNotMatch(src, /\beval\s*\(|new\s+Function|Function\s*\(|import\s*\(/, file);
+  }
+  const v = evaluateSheet({ A1: "=constructor", A2: "=__proto__", A3: "=toString(1)" });
+  for (const k of ["A1", "A2", "A3"]) assert.ok(isError(v[k]), k);
+});
+
+test("grading: formula, typed value, constant formula, error, not general", () => {
+  const ex = EXERCISES["sheet.margins@1"](7);
+  const right = { D2: "=(B2-C2)/B2*100", D3: "=(B3-C3)/B3*100", D4: "=(B4-C4)/B4*100" };
+  assert.ok(gradeSheet(ex.sheet, ex.fields, right).items.every((i) => i.status === "correct"));
+  const typed = String(ex.fields[0].expected);
+  const r = gradeSheet(ex.sheet, ex.fields, { ...right, D2: typed, D3: "=" + typed, D4: "=(B4-C4)/C4*100" }).items;
+  assert.equal(r[0].method, "value");
+  assert.match(r[0].message, /typed in/);
+  assert.equal(r[1].method, "constant");
+  assert.equal(r[2].method, "formula", "markup instead of margin: wrong value");
+  const hard = `=(${ex.raw.rows[0].price}-C2)/B2*100`;
+  assert.equal(gradeSheet(ex.sheet, ex.fields, { ...right, D2: hard }).items[0].method, "not-general");
+  assert.match(gradeSheet(ex.sheet, ex.fields, { ...right, D2: "=(B2-C2" }).errors.D2, /#SYNTAX!/);
+  assert.match(gradeSheet(ex.sheet, ex.fields, { ...right, D2: "" }).errors.D2, /Type a formula/);
+  const zero = gradeSheet(ex.sheet, ex.fields, { ...right, D2: "=(B2-C2)/(B2-B2)" }).items[0];
+  assert.equal(zero.method, "error");
+  assert.match(zero.message, /#DIV\/0!/);
+});
+
+test("every sheet exercise: reference formulas pass on 200 seeds, including hidden variants", () => {
+  const reference = {
+    "sheet.margins@1": { D2: "=(B2-C2)/B2*100", D3: "=(B3-C3)/B3*100", D4: "=(B4-C4)/B4*100" },
+    "sheet.totals@1": { B6: "=SUM(B2:B5)", C6: "=C2+C3+C4+C5", E6: "=B6/C6" },
+    "sheet.break-even@1": { B7: "=B1-B2-B3-B1*B4/100", B8: "=B5/B7" },
+  };
+  for (const [key, answers] of Object.entries(reference))
+    for (let seed = 1; seed <= 200; seed++) {
+      const ex = EXERCISES[key](seed);
+      assert.equal(ex.sheet.variants.length, 3);
+      const items = gradeSheet(ex.sheet, ex.fields, answers).items;
+      assert.ok(items.every((i) => i.status === "correct"), `${key} seed ${seed}: ${JSON.stringify(items.map((i) => i.method))}`);
+      for (const v of ex.sheet.variants) assert.notDeepEqual(v.cells, Object.fromEntries(Object.keys(v.cells).map((k) => [k, ex.sheet.cells[k]])), "variants differ from the sheet shown");
+    }
+});
+
+test("a formula built on a wrong answer cell says which one to fix", () => {
+  const ex = EXERCISES["sheet.totals@1"](3);
+  const items = gradeSheet(ex.sheet, ex.fields, { B6: "=SUM(B2:B5)", C6: "=C2+C3", E6: "=B6/C6" }).items;
+  assert.equal(items[1].status, "incorrect");
+  assert.match(items[2].message, /uses C6, which is not right yet/);
+});

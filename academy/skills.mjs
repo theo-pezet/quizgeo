@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 4;
+export const registryVersion = 5;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -73,6 +73,10 @@ export const skills = {
   "acquisition.incrementality.apply": { label: "Compute incremental results", facet: "apply" },
   "acquisition.incrementality.recall": { label: "Know what a holdout measures", facet: "recall" },
   "acquisition.incrementality.interpret": { label: "Tell attributed from incremental", facet: "interpret" },
+  // Summit phase 2 — spreadsheet
+  "analytics.spreadsheet.apply": { label: "Build spreadsheet formulas with references", facet: "apply" },
+  "analytics.spreadsheet.recall": { label: "Know formula syntax and order of operations", facet: "recall" },
+  "analytics.spreadsheet.interpret": { label: "Explain why references beat typed numbers", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

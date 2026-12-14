@@ -100,6 +100,16 @@ const FORMULAS = {
     assert.ok(incremental >= 1 && incremental <= attributed, "incremental never exceeds attributed");
     return { attributedCpa: spend / attributed, incrementalCpa: spend / incremental };
   },
+  "sheet.margins": ({ rows }) => Object.fromEntries(rows.map((p, i) => [`D${i + 2}`, (100 * (p.price - p.cost)) / p.price])),
+  "sheet.totals": ({ rows }) => {
+    const rev = rows.reduce((s, x) => s + x.revenue, 0),
+      sp = rows.reduce((s, x) => s + x.spend, 0);
+    return { B6: rev, C6: sp, E6: rev / sp };
+  },
+  "sheet.break-even": ({ price, cost, shipping, fee, fixed }) => {
+    const unit = price - cost - shipping - (price * fee) / 100;
+    return { B7: unit, B8: fixed / unit };
+  },
   "fin.break-even-ads": ({ fixed, ads, unit, current }) => {
     const needed = Math.ceil((fixed + ads) / unit);
     return { units: needed, choice: current >= needed ? 0 : 1 };
@@ -174,7 +184,8 @@ test("every generator: complete, deterministic, varied, correction shows the ans
       assert.ok(ex.steps.length >= 1, key + " correction");
       const shown = numbersIn(ex.steps.join(" ") + " " + ex.hints[2]);
       for (const f of ex.fields)
-        if (f.type !== "choice")
+        // Spreadsheet corrections show formulas; their values are checked in sheet/formula.test.mjs.
+        if (f.type !== "choice" && f.type !== "formula")
           assert.ok(shown.some((n) => Math.abs(n - f.expected) < 0.006), `${key} seed ${seed}: correction never shows ${f.expected}`);
       for (const f of ex.fields) if (f.type === "choice") assert.ok(f.expected >= 0 && f.expected < f.options.length);
     }
@@ -245,6 +256,7 @@ test("worked examples are arithmetically right", () => {
     "acq.roas-mer": [[60000 / 10000, 6], [50000 / 10000, 5], [60000 + 50000, 110000], [80000 / 20000, 4], [1 / 0.25, 4]],
     "acq.first-order": [[80 * 0.3, 24], [24 - 30, -6], [1 / 0.3, 3.33], [1 / 0.4, 2.5], [1 / 0.5, 2]],
     "acq.incrementality": [[(1250 / 50000) * 100, 2.5], [(200 / 10000) * 100, 2], [0.005 * 50000, 250], [9000 / 900, 10], [9000 / 250, 36]],
+    "fin.sheet": [[((40 - 16) / 40) * 100, 60], [10 - 4 / 2, 8]],
     "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {

@@ -4,6 +4,7 @@
 import * as math from "./math.mjs";
 import * as business from "./business.mjs";
 import * as acq from "./acquisition.mjs";
+import * as sheet from "./sheet.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -63,6 +64,9 @@ export const EXERCISES = {
   "acq.max-cac@1": acq.maxCac,
   "acq.holdout@1": acq.holdout,
   "acq.incremental@1": acq.incrementalCpa,
+  "sheet.margins@1": sheet.sheetMargins,
+  "sheet.totals@1": sheet.sheetTotals,
+  "sheet.break-even@1": sheet.sheetBreakEven,
 };
 
 export function exerciseFor(ref) {

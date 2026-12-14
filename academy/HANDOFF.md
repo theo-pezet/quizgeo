@@ -313,3 +313,15 @@ Chapter 3 now has 7 lessons, in this order: **Impressions, clicks and conversion
 - Reviews now cover CAC through these lessons (a CAC skill practised in the workspace is reviewed with a "Paid-media vs blended CAC" case). Skills only practised in the workspace (e.g. gross profit less ads) stay with the workspace.
 
 Tests: unit 90/90; browser 34/34, including every level of every acquisition lesson solved in the browser.
+
+## Lot D — Teaching spreadsheet (first version)
+
+New lesson **Working in a spreadsheet** (end of Business Finance): margin rates by product (D2:D4), totals and MER (SUM, a ratio on totals), a break-even model (contribution and break-even from five inputs). Three concept questions; skills `analytics.spreadsheet.*` (registry v5).
+
+- `sheet/formula.mjs`: a tokeniser and a recursive-descent parser for a fixed grammar — numbers, cell references A1–H30, `+ − × ÷` (`*` `/`), parentheses, unary minus, `SUM`, `AVERAGE` (ranges or lists, empty and text cells skipped), `ROUND(x, d)` (half away from zero). **No `eval`, no `Function`, no dynamic import** (a test scans the sources; `=constructor`, `=toString(1)`… are refused). Errors are values with an explanation: `#SYNTAX!`, `#NAME?`, `#REF!`, `#VALUE!`, `#DIV/0!`, `#CIRC!` (circular references detected), and they propagate.
+- `sheet/grade.mjs`: an answer counts only if it is a **formula with references**. A typed number ("the number is right, but it is typed in"), a formula of constants, a formula error, or a formula that is right on the figures shown but wrong on **three hidden variants** ("a figure may be typed inside the formula") are each told apart. A formula built on another answer cell that is wrong names that cell. As agreed, variants check that formulas follow the cells; the lesson does not claim they prove understanding.
+- Interface: a real grid (column letters, row numbers, labelled figures, answer cells as inputs with accessible names), **live results** while typing (a calculation tool, never counted as help), arrow keys and Enter between answer cells (Enter on the last one submits), formula errors shown on the cell before grading. Corrections show the learner's formula and its value, then the reference formulas.
+- Spreadsheet items reuse the generic item engine: frozen snapshot (grid and hidden variants), hints, reviews, passport.
+- Not done (next): CSV export (with protection against formula injection in text fields), copying a formula down a column, ROUNDUP, more functions.
+
+Tests: unit 98/98 (`sheet/formula.test.mjs`: precedence, functions, every error, refused syntax, no eval, grading kinds, reference formulas pass on 200 seeds × 3 variants); browser 35/35 (live result, keyboard moves, syntax error on the cell, typed number refused).
