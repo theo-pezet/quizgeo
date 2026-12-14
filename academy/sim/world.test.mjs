@@ -1,7 +1,7 @@
 // Property tests: invariants that must hold for every simulated world.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createWorld, simulateMonth, observe, cpcFor, SIM_VERSION } from "./world.mjs";
+import { createWorld, simulateMonth, observe, cpcFor, counterfactual, SIM_VERSION, MAX_BUDGET, PARAM_BOUNDS } from "./world.mjs";
 import { ARCHETYPES } from "./archetypes.mjs";
 import { stream, triangular } from "./prng.mjs";
 
@@ -46,6 +46,12 @@ test("accounting identities hold on 10,000 worlds per archetype", () => {
       assert.ok(t.paidOrders <= r.attributedOrders + 1e-9, "platform never under-reports here");
       assert.ok(r.attributedOrders <= t.orders + 1e-9);
       assert.ok(r.attributedRevenue <= r.revenue + 1e-6);
+      // Counterfactual: the extra orders over a no-ads month are exactly the
+      // incremental orders.
+      const none = counterfactual(createWorld(id, seed));
+      assert.ok(Math.abs(t.orders - none.truth.orders - t.incrementalOrders) < 1e-6);
+      assert.equal(none.truth.paidOrders, 0);
+      assert.ok(t.organicOrders >= 0 && t.cannibalised >= 0);
       const o = observe(m);
       assert.ok(o.newCustomers >= 1 && Number.isInteger(o.newCustomers));
       assert.ok(o.adSpend > 0 && o.revenue > 0);
@@ -64,14 +70,16 @@ test("diminishing returns: CPC rises and clicks grow sublinearly with budget", (
     }
 });
 
-test("reported figures stay in plausible ranges", () => {
+// A sanity band, not a target: archetypes are not tuned to give every sector
+// the same ROAS. Medians observed today are listed in DESIGN.md §5.
+test("reported figures stay in a sanity band", () => {
   for (const id of ids) {
     const roas = [];
     for (let seed = 0; seed < N; seed++) {
       const o = observe(simulateMonth(createWorld(id, seed)));
       roas.push(o.attributedRevenue / o.adSpend);
     }
-    assert.ok(quantile(roas, 0.5) > 2 && quantile(roas, 0.5) < 6, `${id} median ROAS`);
+    assert.ok(quantile(roas, 0.5) > 1 && quantile(roas, 0.5) < 10, `${id} median ROAS`);
     assert.ok(quantile(roas, 0.01) > 0.5, `${id} low ROAS`);
     assert.ok(quantile(roas, 0.99) < 20, `${id} high ROAS`);
   }
@@ -85,10 +93,9 @@ test("attributed ROAS often hides ads that do not pay back on the first order", 
     const w = createWorld("apparel", seed);
     const m = simulateMonth(w);
     const roas = m.reported.attributedRevenue / m.adSpend;
-    const incrementalProfit = m.truth.incrementalRevenue * w.params.grossMargin - m.adSpend;
-    if (roas > 2 && incrementalProfit < 0) hidden++;
+    if (roas > 2 && m.truth.incrementalContribution < 0) hidden++;
   }
-  assert.ok(hidden / N > 0.2 && hidden / N < 0.7, String(hidden / N));
+  assert.ok(hidden / N > 0.2 && hidden / N < 0.85, String(hidden / N));
 });
 
 test("consecutive seeds show no visible pattern", () => {
@@ -115,4 +122,39 @@ test("the finance-kpis view has the shape of a finance@1 case", () => {
   assert.deepEqual(Object.keys(o).sort(), ["adSpend", "attributedRevenue", "cogs", "newCustomers", "revenue"]);
   assert.ok("incrementalOrders" in observe(simulateMonth(createWorld("beauty", 5)), "holdout-test"));
   assert.throws(() => observe(simulateMonth(createWorld("beauty", 5)), "secret"));
+});
+
+test("budgets and overrides are validated", () => {
+  const w = createWorld("apparel", 3);
+  assert.doesNotThrow(() => simulateMonth(w, 0));
+  assert.doesNotThrow(() => simulateMonth(w, MAX_BUDGET));
+  for (const bad of [-1, MAX_BUDGET + 1, NaN, Infinity]) assert.throws(() => simulateMonth(w, bad), String(bad));
+  assert.throws(() => createWorld("apparel", 3, { grossMargin: 7 }));
+  assert.throws(() => createWorld("apparel", 3, { madeUp: 1 }));
+  assert.throws(() => createWorld("apparel", 3, { incrementality: NaN }));
+  for (const name of Object.keys(ARCHETYPES.apparel)) if (name !== "label") assert.ok(PARAM_BOUNDS[name], name);
+});
+
+test("intentional deficit scenario through overrides", () => {
+  const w = createWorld("apparel", 3, { grossMargin: 0.2, adBudget: 30000 });
+  const m = simulateMonth(w);
+  assert.ok(m.reported.revenue - m.reported.cogs - m.adSpend < 0);
+  assert.deepEqual(m.world.overrides, { grossMargin: 0.2, adBudget: 30000 });
+});
+
+test("contribution margin is below gross margin", () => {
+  for (let seed = 0; seed < 1000; seed++) {
+    const m = simulateMonth(createWorld("beauty", seed));
+    assert.ok(m.reported.variableCosts > 0);
+    assert.ok(m.reported.revenue - m.reported.cogs - m.reported.variableCosts < m.reported.revenue - m.reported.cogs);
+  }
+});
+
+test("first lessons get figures to the cent, advanced missions rounded ones", () => {
+  const m = simulateMonth(createWorld("homeGoods", 9));
+  const cent = observe(m);
+  assert.ok(Object.values(cent).every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6));
+  const report = observe(m, "finance-kpis", { precision: "report" });
+  assert.equal(report.adSpend % 100, 0);
+  assert.throws(() => observe(m, "finance-kpis", { precision: "approx" }));
 });

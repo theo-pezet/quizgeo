@@ -117,7 +117,7 @@ File: `evidence.mjs` (new). Nothing it computes is saved: change the policy, bum
 |---|---|---|
 | 0 exposed | Correction reviewed | Wrong answer (the correction was shown) |
 | 1 assisted | Solved with the worked solution | Correct after `solution`, `retry` (case already corrected) or `unknown` help |
-| 2 guided | Solved with a hint | Correct after `hint` or `worked-example` (lesson, correction of another case) |
+| 2 guided | Solved with guidance | Correct after `hint` or `worked-example` (lesson, correction of another case) |
 | 3 with-reference | Solved with a reference | Correct after `definition` (formula library, "Show formula") |
 | 4 independent | Solved on your own | Correct with no help, or only neutral `tool` use |
 | 5 durable | Retained over time | Skill level 4 at least twice, on different cases, ≥ 3 days apart |
@@ -125,7 +125,7 @@ File: `evidence.mjs` (new). Nothing it computes is saved: change the policy, bum
 - Each help caps only the skills it concerns: help on gross margin does not touch CAC (tested).
 - Thresholds (`ceiling` per help type, `durable.successes`, `durable.minDaysApart`, `durable.distinctCases`) are data in `POLICY`, tested with other values. Durability uses an exact search, not a greedy pass (a greedy pass missed valid pairs; tested).
 - What levels mean is stated in the code and in the passport: levels 0–4 describe one exercise; level 5 is a first sign of retention; **no level is a professional certification**.
-- UI: the open attempt says how it will count ("Counts as: Solved with a hint · CAC hint 1"); the correction, the history and the passport use the same words. The passport table now shows best evidence, correct/attempted and the number of successes on your own per calculation, plus the policy version. The word "assisted" no longer appears to the learner.
+- UI: the open attempt says how it will count ("Counts as: Solved with guidance · CAC hint 1"); the correction, the history and the passport use the same words. The passport table now shows best evidence, correct/attempted and the number of successes on your own per calculation, plus the policy version. The word "assisted" no longer appears to the learner.
 - Facets: the registry separates recall / apply / interpret / decide; today only "apply" skills are evaluated. The Deep work recommendation (`finance.ad-budget.decide`) stays unscored: open-ended reasoning needs a rubric and review.
 
 Change of behaviour to review: an old v2 attempt marked "assisted" only because of a formula opened for another metric is now shown as "Solved on your own" for the metrics that formula did not cover.
@@ -180,3 +180,40 @@ Tests: 8 property tests on 30,000 worlds (accounting identities, diminishing ret
 **Disagreement documented** (ChatGPT asked for them): none blocking. One nuance on lot 5: ChatGPT suggested a localStorage lock for browsers without Web Locks; I kept them read-only, which is what ChatGPT's own integrity caveat implies.
 
 **Suggested next mission:** wire `finance@2` (simulator) behind the existing exercises for new cases only, after the review of DESIGN.md; then the first interpret/decide exercises with a rubric.
+
+## Final review by ChatGPT (PR #40 at 2f0e8d2) — what was confirmed and fixed
+
+Each observation was first reproduced with a script, then fixed with a targeted test (unit tests named `R1`–`R5` in `progress.test.mjs`, plus `backup.test.mjs`, `evidence.test.mjs`, `sim/world.test.mjs`, browser tests).
+
+| Observation | Verdict | Fix |
+|---|---|---|
+| Same old attempt in v1 and v2 → artificial conflict | **Confirmed** (3 conflicts on the real fixture) | `legacy.sourceVersion` removed: the converted record no longer depends on which key it came from (`legacy.mode: null` marks the v1 prototype). R1 |
+| Merge reports from `load()` ignored | **Confirmed** | `store.conflicts()`; a non-blocking notice says the saved version was kept and offers a backup. R2 |
+| Old help ambiguous; absence of info ≠ autonomy | **Confirmed in part.** v1 had no hints at all; v1/v2 never recorded help seen *before* an attempt | Old "independent" results stay visible but **no longer count for "Retained over time"** (`legacyCountsForDurable: false`). The same gap existed in v3: help seen with no exercise open is now kept as a dated exposure (`attemptId: null`) and caps an attempt started within 30 minutes on that skill. R5 + evidence tests |
+| Import restores only records | **Confirmed** | "Merge" stays the default. New explicit option in the preview: "Also restore where I was" (case numbers, open exercises if none is open here — never replaced —, theme). Tested: restore, then resume the exercise with its hints still counted (unit + browser) |
+| `setAside()` under storage faults | **Not reproduced** — the code already returned `false` without touching the original | Fault tests added: copy fails (quota), copy corrupted, final write fails. In each case the original or a verified copy remains |
+| Import validation | **Confirmed**: bad dates, duplicate ids, skills/results mismatch were accepted | `validate()` checks dates, unique ids per collection, exactly one result per skill, help events on a finished attempt must match its case, open exercises must use a known generator. `merge()` refuses help attached to an attempt of another case (reported as conflict). R3 |
+| Unknown skills | **Already correct** (tested now): kept, never credited — the passport only reads registry skills | R3 |
+| "Correction reviewed" for any wrong answer | **Agree**: the app always *displays* the correction, it cannot know it was read | Label now "Not solved yet · correction shown" |
+| Library: definition vs worked example | **Confirmed**: the library entry showed a worked example but was recorded as a definition | The worked example is a separate disclosure, recorded as `worked-example` (guided); the definition stays a reference. Consistently, the Light lesson records help only when shown (step 1 formula = reference, step 2+ worked example = guided; step 0 records nothing), and the home page formula is behind "Reveal CAC formula" |
+| `isDurable()` 200 cap | **Confirmed**: a valid early pair was missed after 200 later successes | Cap removed; exact linear check for the default rule, cross-checked against the exhaustive search on 500 random sets |
+| Units not checked | **Confirmed**: "30.15%" was accepted as a CAC | `readAnswer(value, metric)`: unit optional, must match (€, %, ×), explanatory message otherwise. Input instructions updated |
+| Calculation tools neutral | Unchanged (tested) | — |
+
+Evidence policy is now **v2** (labels, exposures, legacy rule). Facts are unchanged, so all histories re-evaluate without migration. Label "Solved with a hint" became "Solved with guidance" because worked examples share that level.
+
+**Simulator** (`sim/DESIGN.md` updated, `SIM_VERSION` 1):
+- **Confirmed defect:** v0 added every paid order on top of the no-ads month, which contradicted its own incrementality. Now `orders(budget) = baseline + incremental`, non-incremental paid orders are taken from the baseline, and `counterfactual(world)` = the zero-budget month (tested on 30,000 worlds).
+- Budgets limited to 0–€1,000,000; overrides checked against physical bounds; intentional deficit scenario tested.
+- Contribution margin: new teaching parameter `variableCostShare` (6–16 %); `truth.incrementalContribution`.
+- Precision: cents by default (first lessons), `"report"` rounding for advanced missions.
+- ROAS: the test is now a sanity band (median 1–10), not a target; medians are reported as outcomes.
+- Sources table now gives period, population, limits; marked as not yet verified by ChatGPT.
+
+**Points I put up for discussion (not blocking):**
+1. *Exposure window of 30 minutes* (`POLICY.exposureWindowMinutes`): a reasonable default, not a researched value.
+2. *Asymmetry*: a correction of another case seen **during** an open attempt counts as guidance on the shared skill, but the learner's own correction seen **just before** the next case does not. I kept it on purpose: feedback on your own work is the normal practice loop, and retention is measured by "Retained over time" anyway. Counting it would make almost every consecutive exercise "guided".
+3. *Home page*: the CAC formula is now behind a button (UX change, for consistency with the policy). Théo may prefer another layout.
+4. *Simulator*: with variable costs, 63–72 % of shops have ads that do not pay back on the first order. Without repeat purchases this overstates reality; to revisit with the LTV chapter.
+
+Tests after the review: unit 64/64, browser 24/24.

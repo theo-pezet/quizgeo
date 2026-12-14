@@ -7,7 +7,7 @@
 //                         explicitly validated by ChatGPT and Théo.
 // Status of every range: DRAFT, not validated. Do not use for real advice.
 
-export const ARCHETYPES_VERSION = 0;
+export const ARCHETYPES_VERSION = 1;
 
 const shared = {
   // Share of visits that buy: public e-commerce averages sit around 1–3 %.
@@ -23,6 +23,10 @@ const shared = {
   cpcElasticity: { min: 0.15, mode: 0.35, max: 0.6, basis: "pedagogical" },
   organicVisits: { min: 15000, mode: 40000, max: 120000, basis: "pedagogical" },
   adBudget: { min: 4000, mode: 12000, max: 30000, basis: "pedagogical" },
+  // Variable costs per euro of revenue beyond product cost: shipping,
+  // payment fees, packaging. Gross margin minus this = contribution margin.
+  // Returns are not modelled yet.
+  variableCostShare: { min: 0.06, mode: 0.1, max: 0.16, basis: "pedagogical" },
   saturationBudget: { min: 8000, mode: 20000, max: 50000, basis: "pedagogical" },
 };
 
