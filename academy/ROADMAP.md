@@ -188,3 +188,18 @@ Next (tranche 3, to agree):
 3. Show Python statuses in the Skill passport, with the same evidence rules.
 4. Measure the scientific stack (Benchmark page) before Module 3 (pandas).
 5. Hosting decision (PYTHON-WORKSPACE.md §4): needs Théo's go.
+
+## 10. Forge tranche 3
+
+**Done:**
+- Review fixes.
+- Module 2.
+- The Python section of the Skill passport (policy `python@1`).
+- Independent evolution of mobile and Academy (snapshot plus drift report).
+- Module 3: standard-library first look, dataset and expected results. The pandas project is prepared but not offered.
+
+**Next, to agree:**
+1. Théo's measurement of the scientific stack (Benchmark page) and the decision to offer pandas.
+2. IndexedDB storage and multi-file projects (PYTHON-WORKSPACE.md §6), before the pandas project.
+3. A "Python reviews" page built on the passport's next-activity suggestions. It first needs a second activity for every skill.
+4. Hosting decision (unchanged: needs Théo's go).

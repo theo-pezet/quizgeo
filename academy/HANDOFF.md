@@ -483,3 +483,26 @@ Notes for the next developer:
   After adding exercises, run `node academy/tools/python-activities.mjs`.
 - **Changing an exercise.** A published exercise changes with a new `version` (attempts record it). Code saves are kept as they are.
 - **Do not serve `python-runner/` from Academy's origin.** The local server refuses it, and the client refuses a runner on its own origin.
+
+# Mission FORGE, tranche 3 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R | 4d42b14 | Store: consistent and bounded attempts, unique ids across collections, import on a copy with caps, autosave drafts; client start timeout, failure report and Try again; fresh interpreter for every test run plus a partial reset for plain runs; only the exercise's own tests are reported |
+| A + B | 59f8ca9 | Module 2 (12 activities: questions, repair, write, test-writing with mutation checks, regression); Python skills by facet, policy `python@1`, a Python section in the Skill passport |
+| C | 0eea495 | Mobile ↔ Academy independence: tests on the committed snapshot, drift report (broken / aliased / new / reworded), `mobile-aliases.json`, non-blocking CI step, policy in curriculum/README.md |
+| D + docs | (this commit) | Module 3 first look (standard library), dataset with 11 defects, reference results computed twice, pandas project prepared but not offered; PYTHON-WORKSPACE.md §2–6, PYTHON-CURRICULUM.md §4 |
+
+Notes for the next developer:
+- **Python exercise kinds:**
+  - `guided`, `function`, `program`, `project`, `debug`, `regression`: code plus tests;
+  - `questions`: answered in Academy, no runner;
+  - `tests`: the learner writes `test_` functions; checkers use `LEARNER_TESTS` and `_run_learner_tests(impl_src)`.
+- **Each exercise declares the skill of its tests:**
+  - `skill` (the default), with optional per-test `objectives`;
+  - questions carry their own `skill`;
+  - Modules 0–1 have theirs in `OBJECTIVES` in `python/skills.mjs`.
+  
+  The content test refuses an expected test without a known skill, and a registry skill that no activity evidences.
+- **Datasets:** after changing the generator or the rules, run `python3 academy/tools/make-campaign-dataset.py …`, `python3 academy/python/datasets/reference.py … > ….expected.json`, then `node academy/tools/make-dataset-module.mjs`.
+- **Mobile drift:** `node academy/tools/curriculum-drift.mjs`. To refresh the snapshot, run `node academy/tools/mobile-inventory.mjs`, then fix any broken references (with an alias or a remap), then the tests.

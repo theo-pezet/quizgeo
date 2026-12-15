@@ -117,3 +117,27 @@ In `curriculum/python.json`, a project is `available` exactly when Academy has i
 - A URL that is not http(s), or has no host or contains spaces, is reported as invalid with a reason, never silently skipped.
 
 **How the content is checked.** Each solution runs in real Python (Pyodide in Node, the same runtime and harness as in the browser) on four seeds and must pass. Each starter and each listed wrong answer must fail. The exported project runs with the system Python and passes its pytest tests (browser test).
+
+## 4. Built in Forge tranche 3
+
+**Module 2 · Errors, debugging and tests (12 activities).** It builds on `py-err-1`…`4`, `py-7`, `py-pratiques-1`, `py-test-1` and `py-audit-1`.
+
+| Kind | Activities |
+|---|---|
+| Read and explain (questions, no Python run) | A traceback: the line, the type, the cause (case-sensitive key). AI audit: a mutable default argument (predict, cause, fix) |
+| Repair | A report that will not start (syntax, indentation); KeyError and IndexError on incomplete data (fixed without changing how ties are resolved); AI-written deduplication with two bugs |
+| Write | Amounts typed by people (`€1 204,50`; raise `ValueError` quoting the text; never return 0.0); row validation that lists every problem; raise where detected, handle where decided (the report keeps going) |
+| Build tests | The learner writes `test_` functions. They must pass on the correct code and catch hidden faulty versions (mutation checks): `cpa()` (zero case, rounding, inverted division) and the UTM cleaner's `normalise_value` (case, repeated `_`, trimming, edges) |
+| Change safely | `roas_action` gains a "learning" rule with a default parameter, and the old tests stay green. The UTM cleaner gains source aliases (fb → facebook); the earlier tests catch the tempting shortcut of aliasing every UTM value |
+
+Tests are plain functions with `assert`, in the pytest style. **pytest is not offered in the browser**; the exported project keeps its pytest file for a local run.
+
+**Module 3 · Data analysis.**
+- **Offered now: a first look with the standard library.** It is presented as a transition, not as pandas.
+  - Profile the export: rows, empty cells per column, channel spellings.
+  - Compute channel KPIs under written cleaning rules: drop the TOTAL line and duplicates, normalise channels, read `€1 204,50`, leave out (and report) rows with missing or impossible values, and compute ratios from totals.
+- **The dataset:** `python/datasets/campaigns-2026-q3.csv`, a fictional shop over 13 weeks: 7 campaigns, 5 channels, 93 rows. It has 11 deliberate defects, listed by `academy/tools/make-campaign-dataset.py`.
+- **Expected results** (`campaigns-2026-q3.expected.json`) come from `datasets/reference.py` (standard library). A second, independent JavaScript implementation recomputes them in the content tests.
+- **Prepared, not offered: the Campaign Performance Report with pandas and matplotlib.** Five steps (read, clean, aggregate, chart, conclude and export) and a six-point review grid, in `PANDAS_DRAFT`. It is offered once the scientific stack is available and measured (PYTHON-WORKSPACE.md §5). The pandas steps must reach the same figures as the standard-library reference.
+
+**Skills.** `curriculum/python-activities.json` now also lists, for each activity, the skills its tests evidence.

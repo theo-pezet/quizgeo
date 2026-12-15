@@ -1,0 +1,109 @@
+{
+ "rows_in_file": 93,
+ "dropped": {
+  "total_line": 1,
+  "duplicates": 1
+ },
+ "rows_used": 86,
+ "problems": [
+  {
+   "date": "2026-07-27",
+   "campaign": "Generic shoes",
+   "channel": "Search",
+   "problems": [
+    "missing spend"
+   ]
+  },
+  {
+   "date": "2026-07-27",
+   "campaign": "Prospecting banners",
+   "channel": "Display",
+   "problems": [
+    "missing conversions"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "campaign": "Retargeting",
+   "channel": "Social",
+   "problems": [
+    "negative spend"
+   ]
+  },
+  {
+   "date": "2026-08-17",
+   "campaign": "Lookalike 1%",
+   "channel": "Social",
+   "problems": [
+    "conversions exceed clicks"
+   ]
+  },
+  {
+   "date": "2026-08-24",
+   "campaign": "Generic shoes",
+   "channel": "Search",
+   "problems": [
+    "missing revenue"
+   ]
+  }
+ ],
+ "channels": {
+  "Affiliates": {
+   "spend": 44831.75,
+   "impressions": 1313614,
+   "clicks": 40442,
+   "conversions": 3143,
+   "revenue": 223343.67,
+   "ctr": 3.08,
+   "conversion_rate": 7.77,
+   "cpa": 14.26,
+   "roas": 4.98
+  },
+  "Display": {
+   "spend": 3978.09,
+   "impressions": 1324983,
+   "clicks": 5426,
+   "conversions": 49,
+   "revenue": 3407.07,
+   "ctr": 0.41,
+   "conversion_rate": 0.9,
+   "cpa": 81.19,
+   "roas": 0.86
+  },
+  "Email": {
+   "spend": 2368.89,
+   "impressions": 139555,
+   "clicks": 10653,
+   "conversions": 552,
+   "revenue": 40667.87,
+   "ctr": 7.63,
+   "conversion_rate": 5.18,
+   "cpa": 4.29,
+   "roas": 17.17
+  },
+  "Search": {
+   "spend": 112186.17,
+   "impressions": 2164691,
+   "clicks": 91657,
+   "conversions": 5576,
+   "revenue": 391875.12,
+   "ctr": 4.23,
+   "conversion_rate": 6.08,
+   "cpa": 20.12,
+   "roas": 3.49
+  },
+  "Social": {
+   "spend": 24378.99,
+   "impressions": 2195076,
+   "clicks": 26447,
+   "conversions": 634,
+   "revenue": 46487.42,
+   "ctr": 1.2,
+   "conversion_rate": 2.4,
+   "cpa": 38.45,
+   "roas": 1.91
+  }
+ },
+ "weeks": 13,
+ "spend_excluded_rows": 5
+}

@@ -541,6 +541,36 @@
     "python.urls-and-tracking-parameters.write",
     "python.testing-with-pytest.debug"
    ]
+  },
+  {
+   "id": "python:py3.profile",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.channel-kpis",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.dictionaries.write"
+   ]
   }
  ],
  "links": [
@@ -1028,6 +1058,41 @@
    "from": "python:py2.utm-aliases",
    "type": "practises",
    "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
   }
  ]
 }

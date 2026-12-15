@@ -1,4 +1,4 @@
-# Python Workspace — v1 (Forge tranche 2)
+# Python Workspace — v1 (Forge tranches 2–3)
 
 **Status:**
 - Built in Academy, in `academy/python/` (interface, storage, content) and `academy/python-runner/` (the runner, served on its own origin).
@@ -19,7 +19,7 @@ Related documents:
 | Actions | Run, Run the tests, Stop, Reset (with confirmation; the old code stays in the history), Export `main.py`, Export the project (`.zip`, last UTM step), backup export and import (Python page) |
 | Error explanations | Plain English for 16 error types plus frequent special cases (text mixed with numbers, a `...` left in the code, `None` from a missing `return`, `int('12.5')`). They give the line in the learner's file and the mobile units that teach the error |
 | Storage | `skilltrail.python.v1`, independent of the Finance Lab save (STORAGE.md): autosave, revision history, test runs, hints and solution, project grids, validated import |
-| Content | Module 0 (12 exercises), Module 1 (6 exercises) and Project 1, the UTM cleaner, in 6 steps (PYTHON-CURRICULUM.md §3) |
+| Content | Module 0 (12 exercises), Module 1 (6 exercises), Project 1 (the UTM cleaner, 6 steps), Module 2 (12 activities on errors, debugging and tests), and Module 3's first look at a dataset with the standard library (2 exercises). See PYTHON-CURRICULUM.md §3–4 |
 
 **Python loads only when an exercise page opens.** The Finance Lab never creates the runner iframe and never requests Pyodide (tested). The Finance Lab single-file preview has no runner: its Python page explains how to start the local server.
 
@@ -55,14 +55,56 @@ Related documents:
 - **A strict memory limit:** `terminate()` stops code, it does not cap memory, and a tab can still be killed by the browser.
 - **Tamper-proof tests:** learner code runs before the tests in the same interpreter and can interfere with them.
 
-## 3. Evidence (Bedrock rules, applied)
+### Interpreter state (tranche 3)
 
-- Running a program is not evidence.
-- A test run is evidence of correct behaviour **on the tested cases**. Each function exercise also tests **new data drawn at every test run** (seeded).
-- Hints and the solution are recorded separately, and the status says what happened: *on your own*, *with n hints*, *after the solution*, then *again on new data*.
-- Documentation, Stop and runtime crashes are never held against the learner.
-- The project is assessed with a grid of seven criteria: self-assessment and review, not evidence.
-- Python results are not yet shown in the Skill passport. Linking them is a tranche 3 decision.
+A new Python namespace is **not** a new interpreter. Learner code can change modules, builtins, `sys` settings, the environment, and files outside `/data`. What we do:
+
+- **Every test run uses a fresh interpreter.** A spare worker is prepared after each run, so the switch is usually instant.
+- **Plain runs reuse the interpreter after a partial reset:**
+  - modules first imported by learner code are dropped;
+  - builtins, `sys.path`, the recursion limit, trace and profile functions, the environment and the current folder are restored;
+  - `/tmp` and `/home/learner` are emptied.
+- **Not reset:** a change to a module that Pyodide itself had already loaded (for example `json`) survives a plain run. A test proves this limit; it is the reason why test runs start fresh.
+
+**Test reports.** Only the exercise's own tests are run and reported. Their names are parsed from the exercise's test source, on both sides. A `test_` function written by the learner is never reported, and a missing expected test fails. Learner code still runs before the tests in the same interpreter and could interfere with them: the tests remain feedback, not tamper-proof certification.
+
+**Start-up.** A runner that does not answer within 60 s is removed, the learner sees why, and a "Try again" button starts it again. When Python cannot load at all, the runner says so instead of retrying forever.
+
+## 3. Evidence: Python policy `python@1` (`python/evidence.mjs`, tranche 3)
+
+**Skills.** Skills are named `python.<concept>.<facet>` (`python/skills.mjs`). The facets are:
+- **read**: read and understand code;
+- **write**: write code;
+- **debug**: debug and repair;
+- **test**: build tests;
+- **apply**: apply in a project;
+- **interpret**: interpret professionally.
+
+Every expected test or question of every activity names **one** skill. A program that passes does not show every notion it uses: it shows the skills its tests were written for, on the cases they check.
+
+**What counts:**
+- Test runs and answered questions are evidence. Plain runs are not.
+- A skill is shown in an attempt when all its tests in that attempt pass, and it has at least one test.
+
+**Help is contextual:**
+- Hints or the solution seen on the **same** activity make an attempt "with help".
+- That help stops counting once the learner has reset the activity **and** at least 7 days have passed. Writing it again from the start later is independent. Seeing a solution therefore never blocks a future independent proof forever.
+- Documentation, Stop and crashes never count against the learner.
+
+**Generalisation versus new proof.** The same code passing again on new data (a new seed, with no reset since an earlier success) checks generalisation. It is shown separately and is not a new proof. Running a saved program again is not writing a new one.
+
+**Retention.** It requires independent success on **two different activities** that show the same skill, **at least 7 days apart**. The passport suggests the next activity, dated from when it would count.
+
+**Records:**
+- Records are never rewritten: the policy is computed from them, and its version is shown.
+- Attempts recorded before policy 1 (without per-test results) are kept and not read.
+- The Finance Lab's evidence policy is separate and unchanged.
+
+**Projects** are assessed by a review grid (self-assessment, and a reviewer if there is one). They are never scored automatically.
+
+**In the Skill passport:**
+- A separate "Python" section lists the skills by facet, with their status, proofs, generalisations, the next useful activity, and the project grid.
+- Finance and Python evidence are never mixed.
 
 ## 4. Hosting proposal (no change made; needs Théo's go)
 
@@ -79,7 +121,44 @@ Related documents:
   - the access (public or private alpha).
 - **Local development does not depend on any of this:** `python3 academy/tools/serve-python.py`.
 
-## 5. Measurements
+## 5. Scientific stack (tranche 3 check): not available here, not claimed
+
+| Package | In Pyodide 314.0.8's lock file | Licence (as published by each project; to confirm from the wheel metadata at download) | Size and load time |
+|---|---|---|---|
+| NumPy 2.4.6 | yes | BSD-3-Clause | not measured |
+| pandas 3.0.2 (+ python-dateutil, pytz, six, tzdata) | yes | BSD-3-Clause (dateutil: Apache-2.0/BSD; pytz: MIT) | not measured |
+| matplotlib 3.10.8 (+ contourpy, cycler, fonttools, kiwisolver, packaging, pillow, pyparsing) | yes | Matplotlib licence (PSF-based, BSD-compatible); dependencies MIT/BSD/Apache-2.0/HPND | not measured |
+| Pyodide itself | — | MPL-2.0 | core measured in tranche 1 |
+
+**Why nothing is measured.** These wheels are built for Pyodide's platform (`pyemscripten_2026_0_wasm32`) and are not published on npm or PyPI. They come from the Pyodide CDN or the GitHub release archive, and this environment cannot reach either (blocked by its network policy, checked in tranche 1). Nothing is claimed beyond the lock file's contents.
+
+**What is ready instead:**
+- the dataset;
+- its expected results, computed twice independently (Python standard library and JavaScript);
+- Module 3's standard-library first look (offered);
+- the pandas project, specified step by step but not offered (`PANDAS_DRAFT`).
+
+**To unlock it:**
+1. Run `FULL=1 ./fetch-pyodide.sh` and the Benchmark (`prototypes/python-runner/`) on Théo's computer.
+2. Copy the wheels into `python-runner/pyodide/` with their sha256 checked.
+3. Allow them in `worker.mjs` (`PACKAGES`).
+4. Measure the load time when cached and uncached.
+5. Then write the pandas steps' tests against the same expected figures.
+
+## 6. Opinions requested (tranche 3)
+
+- **A Python review mode: yes, but as "new activity for the same skill", not as replaying an old exercise.** Re-running saved code proves nothing about memory. The passport already proposes the next activity once 7 days have passed. A light "Python reviews" page (due skills, one new activity each) can reuse it. It needs about two activities per skill; Modules 0–2 have that for the main *write* and *debug* skills, but not yet for every one.
+- **Behaviour tests versus competence.** Tests prove behaviour on the tested cases, with new data drawn each run to catch hard-coding. Competence is a claim about the person; it needs the context of how the tests were passed (help, reset, interval, a different activity). That is why each test names a skill, and why the passport separates *shown with help*, *on your own*, *generalises* and *retained*.
+- **IndexedDB: before Module 3 offers datasets or multi-file projects, not before.** Today's data (code under 100 kB, a few thousand records) fits `localStorage`, and the format is versioned. The migration will copy `skilltrail.python.v1` into IndexedDB, keep the old key until the copy is verified (as Academy did for its saves), and be tested on real exported backups.
+- **Multi-file projects.** A project is a set of files (`main.py`, modules, `tests/`, `data/`) with one entry point, all stored in Academy and sent per run within the existing message limits. The runner writes them under `/project`, puts it on `sys.path`, and runs the entry point. Tests import the learner's modules. The export is the `.zip` that already exists. Build this with Module 3, together with IndexedDB.
+- **Independent mobile updates.** Settled in curriculum/README.md:
+  - Academy reads a committed snapshot;
+  - drift is reported, not imposed;
+  - aliases preserve old links;
+  - evidence never depends on mobile question keys.
+- **Transition to scientific analysis.** Standard library first (offered now), then pandas on the **same** dataset and the **same** expected figures. The learner sees that pandas gives the same answer faster, not a different one. Charts come last, with honest-chart checks (axis from zero, titles, units).
+
+## 7. Measurements
 
 The only figures are those of tranche 1, measured on a cloud VM with headless Chrome. They are **not** Théo's computer or phone.
 

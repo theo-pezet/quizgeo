@@ -2,8 +2,9 @@
 import { MODULE0 } from "./module0.mjs";
 import { MODULE1 } from "./module1.mjs";
 import { MODULE2 } from "./module2.mjs";
+import { MODULE3_FIRST_LOOK } from "./module3.mjs";
 
-export const MODULES = [MODULE0, MODULE1, MODULE2];
+export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK];
 export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
 export const exerciseById = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 export const moduleOf = (id) => MODULES.find((m) => m.exercises.some((e) => e.id === id));

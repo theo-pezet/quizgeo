@@ -152,3 +152,66 @@ test("harness: only the exercise's tests are reported; the interpreter is partly
   // runs always use a fresh interpreter (runner.mjs).
   assert.equal(out.join(""), "2 2 True False False True");
 });
+
+test("Module 3 dataset: the reference figures are recomputed independently (JavaScript) and the pandas draft is not offered", async () => {
+  const { CAMPAIGNS_CSV, CAMPAIGNS_EXPECTED } = await import("./datasets/campaigns-2026-q3.mjs");
+  const { readFileSync } = await import("node:fs");
+  assert.equal(CAMPAIGNS_CSV, readFileSync(new URL("./datasets/campaigns-2026-q3.csv", import.meta.url), "utf8"), "regenerate the dataset module");
+  assert.deepEqual(CAMPAIGNS_EXPECTED, JSON.parse(readFileSync(new URL("./datasets/campaigns-2026-q3.expected.json", import.meta.url), "utf8")));
+  // A second, independent implementation of the written rules, with its own
+  // small CSV reader (quoted fields without embedded quotes, as in this file).
+  const split = (line) => [...line.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].filter((m) => m.index < line.length || m[0] === "").map((m) => (m[2] ?? m[1])).slice(0, 8);
+  const lines = CAMPAIGNS_CSV.trim().split(/\r?\n/);
+  const head = split(lines[0]);
+  const rows = lines.slice(1).map((l) => Object.fromEntries(split(l).map((v, i) => [head[i], v])));
+  assert.ok(rows.every((r) => Object.keys(r).length === 8), "every row has 8 fields");
+  const amount = (t) => {
+    let s = (t ?? "").replaceAll(" ", "").replaceAll(" ", "").replace(/^€/, "");
+    if ((s.match(/,/g) ?? []).length === 1 && !s.includes(".")) s = s.replace(",", ".");
+    if (!/^-?\d+(\.\d+)?$/.test(s)) throw Error("bad");
+    return Number(s);
+  };
+  const seen = new Set();
+  const tot = {};
+  let used = 0;
+  for (const r of rows) {
+    const key = Object.values(r).join("|");
+    if (r.campaign.trim().toUpperCase() === "TOTAL" || seen.has(key)) continue;
+    seen.add(key);
+    let s, v, c;
+    try {
+      s = amount(r.spend);
+      v = amount(r.revenue);
+      if (!/^\d+$/.test(r.conversions)) throw Error();
+      c = Number(r.conversions);
+    } catch {
+      continue;
+    }
+    if (s < 0 || c > Number(r.clicks)) continue;
+    used++;
+    const ch = r.channel.trim()[0].toUpperCase() + r.channel.trim().slice(1).toLowerCase();
+    const t = (tot[ch] ??= { spend: 0, impressions: 0, clicks: 0, conversions: 0, revenue: 0 });
+    t.spend += s;
+    t.impressions += Number(r.impressions);
+    t.clicks += Number(r.clicks);
+    t.conversions += c;
+    t.revenue += v;
+  }
+  const r2 = (x) => Math.round(x * 100) / 100;
+  assert.equal(used, CAMPAIGNS_EXPECTED.rows_used);
+  for (const [ch, t] of Object.entries(tot)) {
+    const e = CAMPAIGNS_EXPECTED.channels[ch];
+    assert.equal(r2(t.spend), e.spend, ch);
+    assert.equal(r2(t.revenue), e.revenue, ch);
+    assert.equal(t.conversions, e.conversions, ch);
+    assert.equal(r2((t.spend / t.conversions) * 1), e.cpa, ch);
+    assert.equal(r2(t.revenue / t.spend), e.roas, ch);
+    assert.equal(r2((t.clicks / t.impressions) * 100), e.ctr, ch);
+  }
+  // The pandas draft exists, is specified, and is not in any offered module.
+  const { PANDAS_DRAFT } = await import("./content/module3.mjs");
+  assert.ok(PANDAS_DRAFT.requires.includes("pandas") && PANDAS_DRAFT.steps.length >= 5);
+  for (const st of PANDAS_DRAFT.steps) assert.ok(!EXERCISES.some((e) => e.id === st.id), st.id + " must not be offered yet");
+  const concepts = new Set(map.concepts.map((c) => c.id));
+  for (const st of PANDAS_DRAFT.steps) assert.ok(concepts.has(st.skill.split(".")[1]), st.skill);
+});
