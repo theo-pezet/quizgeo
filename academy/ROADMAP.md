@@ -123,3 +123,29 @@ skill   acquisition.roas-mer.interpret  practises ← academy acq.roas-mer quick
 project mission.qbr   applies  → customer.ltv-cac.apply, budget.marginal.apply, budget.scenario.apply …
 status  roas: taught and practised; applied in mission.qbr through LTV/CAC
 ```
+
+## 6. Depth tracks (recorded in Summit phase 4, slice 2)
+
+Skilltrail will offer three depths. They are recorded here so that the shared map can tag skills by depth; **none of them is built now.**
+
+| Track | For | Content | Environment |
+|---|---|---|---|
+| **Essential** | Marketing and business roles | Applied maths and statistics for marketing: the current Finance Lab, chapters 1–7 | Academy (sheets, demos) |
+| **Advanced** | Analysts | Data analysis and deeper statistics: regression, bootstrap, sequential tests, Bayesian A/B, clustered and ratio metrics | Python workspace (pandas, SciPy, statsmodels; Pyodide or local) |
+| **Engineering** | ML/AI builders | Mathematics for machine learning: vectors and matrices, derivatives and gradients, optimisation, probability distributions, information theory; evaluation statistics (paired tests, McNemar, bootstrap, multiple comparisons) | AI Engineering Lab (Python) |
+
+- The same concept appears at several depths. For example, a confidence interval is computed in a sheet (Essential), by bootstrap (Advanced), and for model accuracy across benchmark samples (Engineering).
+- In `curriculum/`, a skill will carry a `depth` tag. `requires` links will cross tracks (e.g. `ml.evaluation.paired.apply` requires `stats.confidence.apply`).
+- **AI model comparisons:**
+  - randomised user experiments use chapter 7's methods;
+  - paired evaluations (two models, same examples) use paired methods (McNemar, paired bootstrap).
+  - Taught in the Engineering track (PROGRAM.md §9).
+
+## 7. After this slice: closing the Finance Lab v1, then other labs
+
+1. **Scope the last two Finance Lab chapters**, small, to close v1. Proposal:
+   - **Advanced Marketing Analytics** (5–6 lessons): attribution models and their biases; marketing mix modelling, the ideas behind it without fitting; geo experiments; customer segmentation (RFM); forecasting with seasonality. Each is linked to an Advanced-track Python follow-up.
+   - **Executive Decision-Making** (4–5 lessons plus the "Run a quarter" mission on the multi-period simulator, SIM_VERSION 2): decisions under uncertainty, expected value and downside, portfolio of bets, communicating uncertainty to a board.
+2. **Personal alpha hosting**, at zero cost, with Théo's explicit go (conditions in PROGRAM.md §7).
+3. **The real mobile curriculum map**: concepts, decisions and links, reviewed.
+4. **Web Development Lab**, **Python Workspace**, **AI Engineering Lab**, in an order set after the map. The Python Workspace is the natural next step, because it serves Advanced statistics and AI Engineering alike.

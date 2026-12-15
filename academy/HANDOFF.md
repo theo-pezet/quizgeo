@@ -415,3 +415,16 @@ Notes for the next developer:
 - Mission steps and demos never produce review items or evidence.
 
 Slice 2: chapter 7 Marketing Experimentation + Experimentation Review mission.
+
+# Summit phase 4, slice 2 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R4 | 6cefa1f | `stats/num.mjs` validation (RangeError on impossible inputs), degenerate z-test, log Γ (Lanczos) + exact small factorials (binomCdf 21 s → 30 ms), hypergeometric + Fisher (R/SciPy two-sided convention), z-test, Newcombe, power, sample size, MDE, SRM; SciPy references extended; `sim/stats.mjs` A/B and peeking simulations with bounded draws; `stat.skew@2`, `stat.ci-mean@2` (wording) |
+| B + D | efb3606 | Chapter 7 Marketing Experimentation: 11 lessons, 22 generators `exp.*@1`, 44 questions, 30 `experiment.*` skills (registry v9); demos `ab`, `power`, `peeking`, `value`; chart `diff`; mission `mission.exp` (`content/mission-exp.mjs`, dossier table in the brief); tests for the language rules |
+| Docs | (this commit) | PROGRAM.md §9, ROADMAP.md §6–7 (depth tracks, AI comparisons, next steps), this file |
+
+Notes for the next developer:
+- Missions are generic: `kind: "mission"`, `brief`, optional `dossier` table, `exercises` (generators registered in GENERATORS, not EXERCISES), `recommendation` {prompt, limit, criteria, modelAnswer, alternatives}. Notes `<id>@1` and `<id>@1#self-assessment`.
+- Choice fields need distinct keys when a generator has several (see `exp.small-win`: `sig`, `worth`).
+- Fields with 2 decimals should use `round2` (consistent with the content tests).

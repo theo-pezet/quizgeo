@@ -2,7 +2,7 @@
 
 For review by ChatGPT and Théo. What exists, how it is built, and Claude's opinions on the questions asked.
 
-## 1. What is available (after Summit phase 4, slice 1)
+## 1. What is available (after Summit phase 4, slice 2)
 
 | Chapter | Lessons available | Exercises | Concept questions |
 |---|---|---|---|
@@ -12,7 +12,8 @@ For review by ChatGPT and Théo. What exists, how it is built, and Claude's opin
 | 4 Customer Economics | Customers, orders and revenue · Repeat purchase, retention and churn · Reading a cohort table · Customer lifetime value (LTV, with an interactive demo) · LTV/CAC and payback period · Subscriptions: churn and lifetime | 17 generators (6 from the cohort model) | 24 |
 | 5 Budgeting & Forecasting | The income statement · Operating profit and margin · Building a marketing budget · Forecasting revenue · Forecasting costs · Actual vs budget · Allocating a budget · Marginal returns on advertising (interactive demo) · Scenario analysis · Sensitivity analysis · Introduction to cash flow — plus the professional mission **Quarterly Marketing Budget Review** | 23 generators (4 spreadsheet models, 3 from the forecast model) + 4 mission steps | 44 |
 | 6 Applied Statistics | Mean, median and mode · Quartiles and percentiles · Variance and standard deviation · Population vs sample · Outliers and shape · Probability, conditional probability and independence · Binomial · Normal · Sampling, selection bias and the law of large numbers · Standard error · Confidence intervals · Correlation and causation — five interactive demos | 24 generators + 2 spreadsheet exercises | 48 |
-| 7–9 | Planned (titles and summaries shown, marked "Planned") | | |
+| 7 Marketing Experimentation | Designing an experiment · Primary metrics, guardrails and lift · Hypotheses, MDE and stopping rules · Significance, p-values and errors · The z-test and the Newcombe interval · Power and sample size · Fisher's exact test · Statistical vs business significance · Peeking and multiple comparisons · Sample ratio mismatch and other biases · Holdouts and incrementality — plus the mission **Experimentation Review**; four demos | 22 generators + 4 mission steps | 44 |
+| 8–9 | Planned (titles and summaries shown, marked "Planned") | | |
 
 Each lesson: plain-English explanation, formula, worked example (shown on demand), frequent mistakes, a bank of concept questions that need no calculation, levelled exercises with three progressive hints, a correction with the real figures and a diagnosis of typical mistakes, and a professional interpretation. Practised skills come back in **Reviews**.
 
@@ -269,3 +270,63 @@ The curriculum map (`curriculum/`) is where these `requires` links between skill
 - **Mean intervals** use z (n ≥ 30); t intervals are not implemented.
 - **Simulations** are illustrations with fixed seeds, not inference tools.
 - **Statistics sheets** have 8 and 7 rows. Larger datasets wait for the Python environment.
+
+## 9. Summit phase 4, slice 2 — Marketing Experimentation
+
+### Review observations (reproduced, then fixed)
+- **Validation.**
+  - Reproduced: `waldInterval(0, 0)` returned NaN bounds; `wilsonInterval(12, 10)` accepted more successes than trials; a negative SD gave an inverted interval; `binomPmf` accepted p = 1.2.
+  - Now every function validates whole-number counts (up to `MAX_N` = 10⁷), successes ≤ trials, probabilities in [0, 1], confidence levels in (0, 1) and finite data, and throws a clear `RangeError`.
+- **Edge cases.** Wilson intervals at 0% and 100% stay inside [0, 1]. A z-test where both groups are 0% (or both 100%) has zero pooled variance: it returns z = 0, p = 1 and `degenerate: true` — no evidence either way — instead of dividing by zero.
+- **Performance.**
+  - Reproduced: `binomCdf(50,000; 100,000)` took **21 s**, because log C(n, k) was a sum of k logarithms.
+  - Now log C uses log Γ (Lanczos, about 1e-15 relative), with exact log-factorials up to 256. The CDF sums the tail on the side of k and takes about 30 ms.
+  - Fisher's test is limited to 100,000 units. Simulations cap the total draws at 2 × 10⁶ (each demo stays under about 100 ms).
+- **Fisher.** It is implemented with the **hypergeometric distribution conditional on the margins**, as ChatGPT noted (not binomials). Two-sided p-value: the sum of the probabilities of the tables no more likely than the observed one, with a 1e-7 relative tolerance for ties (the R and SciPy convention). The lesson names other conventions.
+- **Wording.**
+  - The links between mean, median and skew are now "usually" / "a tendency, not a rule", with a paragraph on exceptions.
+  - n ≥ 30 is "a minimum, not a guarantee" for skewed data.
+  - Published generators were not edited: `stat.skew@2` and `stat.ci-mean@2` carry the new wording, and @1 stays unchanged. One published check's explanation was kept as it was, after the fingerprint test caught the edit.
+
+### Methods and their references
+All values are checked in `stats/num.test.mjs` against SciPy 1.18.1 and NumPy 2.5.3, regenerated by `tools/stats-reference.py`:
+- **Two-proportion z-test, pooled:** z and p written out from scratch in Python with `scipy.stats.norm`; agreement to 1e-10.
+- **Newcombe hybrid score interval** (Newcombe, "Interval estimation for the difference between independent proportions", *Statistics in Medicine* 17, 1998, method 10): built in Python from `scipy.stats.binomtest(...).proportion_ci(method="wilson")`. The paper's published example is reproduced exactly: 56/70 vs 48/80 gives 0.0524 to 0.3339.
+- **Fisher's exact test:** `scipy.stats.fisher_exact`, two-sided and one-sided, to 1e-10, plus exact products in the content tests.
+- **Power and sample size** (normal approximation, two-sided): the formula is re-implemented with SciPy. Power is also checked against **20,000 simulated tests in NumPy** (independent generator): 80.0% observed at n = 3,841 per group for 10% → 12%.
+- **SRM:** `scipy.stats.chisquare`.
+- **Large-n binomial and log Γ:** `scipy.stats.binom`, `scipy.special.gammaln`.
+- **Seeded A/B and peeking simulations** (`sim/stats.mjs`, STATS_SIM_VERSION 1). Tests check that A/A tests fire at about α, that A/B tests reach about the computed power, and that peeking at 10 looks raises false positives well above 5%.
+
+### Content choices
+- **Three blocks** (validated split): designing (unit, contamination, sessions vs users, metrics, MDE, stopping rules), reading (p-values, errors, z-test with Newcombe, power, Fisher, business significance), and what goes wrong (peeking, multiple comparisons, SRM, measurement and selection bias, novelty, seasonality, holdouts, incrementality).
+- **Language rules, enforced by a test:**
+  - a p-value is never presented as the probability that H0 is true;
+  - "not significant" is never "no effect";
+  - post-hoc "observed power" is explained as a re-expression of the p-value, not as evidence (Hoenig & Heisey, "The abuse of power", *The American Statistician* 55(1), 2001);
+  - significance is kept apart from value (Wasserstein & Lazar, "The ASA statement on p-values", *The American Statistician* 70(2), 2016).
+- **Practice:** SRM, peeking, novelty effects and holdouts follow industry practice as described by Kohavi, Tang & Xu, *Trustworthy Online Controlled Experiments* (Cambridge University Press, 2020). The SRM threshold of p < 0.001 is presented as a common convention.
+- **Demos (seeded, never evidence):**
+  - a difference with its Newcombe interval on an axis that always shows 0;
+  - 200 simulated tests showing power, or false positives when the lift is 0, with the p-value histogram;
+  - peeking inflation by number of looks;
+  - the net value of an interval against the deployment cost.
+- **Mission *Experimentation Review*:** four experiments with four different verdicts.
+  - E1 is significant, but even its optimistic bound does not pay the licence.
+  - E2 is promising and inconclusive: its interval includes 0 and a large gain, and the test was 14 times too small.
+  - E3 has a sample ratio mismatch: no reading.
+  - E4 pays across its interval once the guardrail cost (shipping) is counted.
+  - Graded steps cover effects, z, SRM and sample size, and value. The recommendation is self-assessed against a nine-point grid and a model answer that shows alternative defensible choices.
+
+### Opinions and disagreements
+- **One small disagreement, about Fisher in practice.** I kept Fisher as the small-sample method, as validated. For B2B-size tests, though, I would also teach that exactness does not fix low power (the lesson says so). In the future Python environment I would add a Bayesian beta-binomial comparison, labelled as such, because product teams meet "probability to beat control" in their tools and need to know it is a different quantity from a p-value.
+- **Sequential testing.** It is named, not taught (alpha-spending, always-valid p-values). It belongs in the Advanced track, with code, where its assumptions can be shown.
+- **AI model comparisons (Engineering track, later).** Two situations need different statistics:
+  - **Randomised experiments on users**, for example model A vs model B in production on randomly assigned users: the methods of this chapter apply (unit = user, guardrails, SRM, power).
+  - **Paired evaluations**, where both models answer the same test examples: outcomes are paired, so use paired methods — McNemar's test for right/wrong answers, the paired bootstrap or a sign test for scores. Report the variance due to the sampling of examples, and correct for multiple comparisons across benchmarks and prompts. Treating paired outcomes as two independent samples wastes most of the precision; treating user-randomised outcomes as paired is simply wrong.
+
+### Known limits (this slice)
+- Normal-approximation power and sample size: no continuity correction and no exact power, and the lesson says so.
+- The z-test assumes independent units: there is no ratio-metric or clustered (delta-method) analysis yet.
+- Peeking is shown, not corrected: sequential methods are named only.
+- Mission data are fixed, with one case. Language rules are tested on chapter 7 texts and on 20 seeds per generator.
