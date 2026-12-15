@@ -9,15 +9,29 @@ feedback; it is not tamper-proof: learner code can interfere with it.
 import traceback as _tb
 
 
+def expected_tests(tests_src):
+    """The test functions the exercise defines, in order (parsed, not run)."""
+    import ast
+
+    return [n.name for n in ast.parse(tests_src).body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
+
+
 def run_tests(learner_ns, tests_src, seed, output):
+    """Runs exactly the exercise's tests. A test_* function written by the
+    learner is never run nor reported; a missing expected test fails."""
+    expected = expected_tests(tests_src)
     ns = dict(learner_ns)
+    for name in [k for k in ns if k.startswith("test_")]:
+        del ns[name]
     ns["SEED"] = seed
     ns["OUTPUT"] = output
     ns["__name__"] = "skilltrail_tests"
     exec(compile(tests_src, "tests.py", "exec"), ns)
     results = []
-    for name, fn in list(ns.items()):
-        if not (name.startswith("test_") and callable(fn)):
+    for name in expected:
+        fn = ns.get(name)
+        if not callable(fn):
+            results.append({"name": name, "doc": name, "ok": False, "message": "This test could not be found."})
             continue
         doc = (fn.__doc__ or name).strip()
         try:
@@ -47,3 +61,44 @@ async def run_main(code, ns):
             return 0
         return e.code if isinstance(e.code, int) else 1
     return 0
+
+
+# ---------- Partial reset between plain runs ----------
+# A new namespace is not a new interpreter: modules, builtins, sys settings
+# and files outside /data would survive from one run to the next. This puts
+# back what we know how to put back. It is not a complete reset: test runs
+# use a fresh interpreter instead (see runner.mjs).
+_baseline = None
+
+
+def take_baseline():
+    import builtins, os, sys
+    global _baseline
+    _baseline = {
+        "modules": set(sys.modules),
+        "builtins": dict(vars(builtins)),
+        "path": list(sys.path),
+        "recursion": sys.getrecursionlimit(),
+        "environ": dict(os.environ),
+    }
+
+
+def restore_baseline():
+    import builtins, os, shutil, sys
+    b = _baseline
+    for name in [m for m in sys.modules if m not in b["modules"]]:
+        del sys.modules[name]  # modules first imported by learner code are imported fresh next time
+    d = vars(builtins)
+    for k in [k for k in d if k not in b["builtins"]]:
+        del d[k]
+    d.update(b["builtins"])
+    sys.path[:] = b["path"]
+    sys.setrecursionlimit(b["recursion"])
+    sys.settrace(None)
+    sys.setprofile(None)
+    os.environ.clear()
+    os.environ.update(b["environ"])
+    os.chdir("/")
+    for folder in ("/tmp", "/home/learner"):
+        shutil.rmtree(folder, ignore_errors=True)
+        os.makedirs(folder, exist_ok=True)

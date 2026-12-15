@@ -16,7 +16,7 @@ export const KEY = "skilltrail.python.v1";
 export const SCHEMA = "skilltrail.python";
 export const VERSION = 1;
 export const BACKUP_FORMAT = "skilltrail.python.backup";
-export const LIMITS = Object.freeze({ codeChars: 100_000, revisionsPerExercise: 40, attempts: 5000, help: 5000, importBytes: 5_000_000 });
+export const LIMITS = Object.freeze({ codeChars: 100_000, revisionsPerExercise: 40, attempts: 5000, help: 5000, importBytes: 5_000_000, version: 1000, seed: 2 ** 31, testsPerAttempt: 50 });
 const AUTOSAVE_MERGE_MS = 120_000;
 const KINDS = ["autosave", "run", "test", "reset", "import", "start"];
 const HELP = ["hint-1", "hint-2", "hint-3", "solution"];
@@ -41,9 +41,24 @@ export function validate(s) {
     }
     if (!ids.has(e.head)) fail("head of " + ex);
   }
+  // Ids are unique across all collections (an id names one record).
   const seen = new Set();
+  const names = (x) => Array.isArray(x) && x.length <= LIMITS.testsPerAttempt && x.every((n) => typeof n === "string" && /^[A-Za-z0-9_]{1,80}$/.test(n)) && new Set(x).size === x.length;
   for (const a of s.attempts) {
-    if (!isRecord(a) || !isId(a.id) || seen.has(a.id) || !isId(a.exerciseId) || !Number.isInteger(a.version) || !isDate(a.at) || !Number.isInteger(a.seed) || !Number.isInteger(a.passed) || !Number.isInteger(a.total) || a.passed < 0 || a.passed > a.total || typeof a.ok !== "boolean") fail("attempt");
+    if (
+      !isRecord(a) || !isId(a.id) || seen.has(a.id) || !isId(a.exerciseId) ||
+      !Number.isInteger(a.version) || a.version < 1 || a.version > LIMITS.version ||
+      !isDate(a.at) ||
+      !Number.isInteger(a.seed) || a.seed < 0 || a.seed > LIMITS.seed ||
+      !Number.isInteger(a.total) || a.total < 0 || a.total > LIMITS.testsPerAttempt ||
+      !Number.isInteger(a.passed) || a.passed < 0 || a.passed > a.total ||
+      // ok is derived, never trusted on its own: all expected tests passed, and there was at least one.
+      a.ok !== (a.total > 0 && a.passed === a.total) ||
+      (a.failed !== undefined && !names(a.failed)) ||
+      (a.passedTests !== undefined && (!names(a.passedTests) || a.passedTests.length !== a.passed)) ||
+      (a.mode !== undefined && !["tests", "questions"].includes(a.mode))
+    )
+      fail("attempt");
     seen.add(a.id);
   }
   if (s.reviews !== undefined) {
@@ -55,6 +70,12 @@ export function validate(s) {
     if (!isRecord(h) || !isId(h.id) || seen.has(h.id) || !isId(h.exerciseId) || !HELP.includes(h.type) || !isDate(h.at)) fail("help");
     seen.add(h.id);
   }
+  for (const e of Object.values(s.exercises)) for (const r of e.revisions) {
+    if (seen.has(r.id)) fail("revision id used elsewhere");
+    seen.add(r.id);
+  }
+  if (s.attempts.length > LIMITS.attempts || s.help.length > LIMITS.help) fail("too many records");
+  for (const e of Object.values(s.exercises)) if (e.revisions.length > LIMITS.revisionsPerExercise) fail("too many revisions");
   return s;
 }
 
@@ -142,9 +163,12 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       return persist();
     },
     helpOf: (exerciseId) => data.help.filter((h) => h.exerciseId === exerciseId),
-    attempt(exerciseId, version, seed, results) {
-      const passed = results.filter((r) => r.ok).length;
-      const a = { id: uuid(), exerciseId, version, at: now(), seed, passed, total: results.length, ok: results.length > 0 && passed === results.length, failed: results.filter((r) => !r.ok).map((r) => r.name).slice(0, 20) };
+    // results: one { name, ok } per EXPECTED test (the caller drops extra
+    // results and counts missing ones as failed). mode: tests | questions.
+    attempt(exerciseId, version, seed, results, mode = "tests") {
+      const list = results.slice(0, LIMITS.testsPerAttempt);
+      const passedTests = list.filter((r) => r.ok).map((r) => r.name);
+      const a = { id: uuid(), exerciseId, version, at: now(), seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name) };
       data.attempts.push(a);
       if (data.attempts.length > LIMITS.attempts) data.attempts.splice(0, data.attempts.length - LIMITS.attempts);
       persist();
@@ -159,6 +183,11 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       return persist();
     },
     persist,
+    // Replaces everything at once (used by import, after validation).
+    replace(next) {
+      data = validate(next);
+      return persist();
+    },
   };
   return api;
 }
@@ -168,11 +197,11 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
 export function status(store, exerciseId) {
   const attempts = store.attemptsOf(exerciseId);
   const help = store.helpOf(exerciseId);
-  const firstOk = attempts.find((a) => a.ok);
+  const firstOk = attempts.find((a) => a.total > 0 && a.passed === a.total);
   if (!firstOk) return { level: attempts.length ? "tried" : "new", label: attempts.length ? "Not passed yet" : "Not started" };
   const before = help.filter((h) => h.at <= firstOk.at);
   if (before.some((h) => h.type === "solution")) {
-    const later = attempts.find((a) => a.ok && a.at > firstOk.at && a.seed !== firstOk.seed);
+    const later = attempts.find((a) => a.total > 0 && a.passed === a.total && a.at > firstOk.at && a.seed !== firstOk.seed);
     return { level: "after-solution", label: later ? "Passed after the solution, then again on new data" : "Passed after seeing the solution" };
   }
   if (before.length) return { level: "with-hints", label: `Passed with ${before.length} hint${before.length > 1 ? "s" : ""}` };
@@ -197,48 +226,75 @@ export function mergeBackup(store, text) {
   }
   if (obj?.format !== BACKUP_FORMAT || obj.version !== 1) throw Error("This file is not a Skilltrail Python backup.");
   const incoming = validate(structuredClone(obj.data));
-  const d = store.data;
-  const report = { revisions: 0, attempts: 0, help: 0, duplicates: 0, conflicts: [] };
+  // Work on a copy: if anything is wrong, the current data stay as they are.
+  const d = structuredClone(store.data);
+  const report = { revisions: 0, attempts: 0, help: 0, duplicates: 0, updated: 0, dropped: 0, conflicts: [] };
+  const allIds = () => new Set([...d.attempts.map((x) => x.id), ...d.help.map((x) => x.id), ...Object.values(d.exercises).flatMap((e) => e.revisions.map((r) => r.id))]);
+  let taken = allIds();
   for (const [ex, e] of Object.entries(incoming.exercises)) {
-    const mine = d.exercises[ex];
-    if (!mine) {
-      d.exercises[ex] = e;
-      report.revisions += e.revisions.length;
-      continue;
-    }
+    const mine = (d.exercises[ex] ??= { revisions: [], head: e.head });
     const byId = new Map(mine.revisions.map((r) => [r.id, r]));
     for (const r of e.revisions) {
       const have = byId.get(r.id);
       if (!have) {
+        if (taken.has(r.id)) {
+          report.conflicts.push({ kind: "id used elsewhere", id: r.id });
+          continue;
+        }
         mine.revisions.push({ ...r });
+        taken.add(r.id);
         report.revisions++;
       } else if (canonical(have) === canonical(r)) report.duplicates++;
-      else report.conflicts.push({ kind: "revision", exerciseId: ex, id: r.id });
+      else if (have.kind === "autosave" && r.kind === "autosave") {
+        // An autosave is a draft that keeps changing under the same id: the
+        // later one is the newer state of the same draft.
+        if (r.at > have.at) Object.assign(have, r);
+        report.updated++;
+      } else report.conflicts.push({ kind: "revision", exerciseId: ex, id: r.id });
     }
     mine.revisions.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    if (!mine.revisions.some((r) => r.id === mine.head)) mine.head = mine.revisions.at(-1)?.id ?? null;
     if (mine.head !== e.head) {
       const theirs = mine.revisions.find((r) => r.id === e.head);
       const ours = mine.revisions.find((r) => r.id === mine.head);
       if (theirs && ours && theirs.code !== ours.code) report.conflicts.push({ kind: "head", exerciseId: ex, kept: "current", other: e.head });
     }
+    // Same cap as when saving: the oldest go first; the head and "start" stay.
+    while (mine.revisions.length > LIMITS.revisionsPerExercise) {
+      const i = mine.revisions.findIndex((x) => x.id !== mine.head && x.kind !== "start");
+      if (i < 0) break;
+      mine.revisions.splice(i, 1);
+      report.dropped++;
+    }
+    if (!mine.revisions.length) delete d.exercises[ex];
   }
+  taken = allIds();
   for (const k of ["attempts", "help"]) {
     const byId = new Map(d[k].map((x) => [x.id, x]));
     for (const x of incoming[k]) {
       const have = byId.get(x.id);
       if (!have) {
+        if (taken.has(x.id)) {
+          report.conflicts.push({ kind: "id used elsewhere", id: x.id });
+          continue;
+        }
         d[k].push(x);
+        taken.add(x.id);
         report[k]++;
       } else if (canonical(have) === canonical(x)) report.duplicates++;
       else report.conflicts.push({ kind: k, id: x.id });
     }
     d[k].sort((a, b) => (a.at < b.at ? -1 : 1));
+    const cap = LIMITS[k];
+    if (d[k].length > cap) {
+      report.dropped += d[k].length - cap;
+      d[k].splice(0, d[k].length - cap); // the oldest records go first
+    }
   }
   for (const [k, r] of Object.entries(incoming.reviews ?? {})) {
     if (!d.reviews?.[k]) (d.reviews ??= {})[k] = r;
     else if (canonical(d.reviews[k]) !== canonical(r)) report.conflicts.push({ kind: "review", id: k });
   }
-  validate(d);
-  store.persist();
+  store.replace(d); // validates, then saves; throws (changing nothing) if invalid
   return report;
 }

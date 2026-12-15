@@ -20,6 +20,7 @@ self.onmessage = async (e) => {
     if (m.interrupt) py.setInterruptBuffer(new Int32Array(m.interrupt));
     harness = py.globals.get("dict")();
     py.runPython(await (await fetch(new URL("./harness.py", import.meta.url))).text(), { globals: harness });
+    harness.get("take_baseline")();
     // Defence in depth (the separate origin and its CSP are the boundary):
     // remove network and storage APIs learner code has no use for.
     for (const k of ["XMLHttpRequest", "WebSocket", "EventSource", "indexedDB", "caches", "BroadcastChannel", "WebTransport", "importScripts"])
@@ -37,6 +38,7 @@ self.onmessage = async (e) => {
   let outputChars = 0;
   let ns = null;
   try {
+    harness.get("restore_baseline")();
     py.runPython("import shutil, os\nos.chdir('/')\nshutil.rmtree('/data', ignore_errors=True)\nos.makedirs('/data', exist_ok=True)\nos.chdir('/data')");
     for (const f of m.files) py.FS.writeFile("/data/" + f.name, new Uint8Array(f.bytes));
     // Output is sent in blocks (one message per line would flood the page)

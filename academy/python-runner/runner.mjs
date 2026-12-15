@@ -22,23 +22,76 @@ let worker = null;
 let workerReady = null;
 let current = null;
 let sentReady = false;
+let initFailure = null; // set when Python could not be loaded at all
+let initFailures = 0;
 const sab = typeof SharedArrayBuffer === "function" && self.crossOriginIsolated ? new SharedArrayBuffer(4) : null;
 const interrupt = sab ? new Int32Array(sab) : null;
 
 const send = (msg) => host && parent.postMessage({ v: 1, ...msg }, host);
 
-function startWorker() {
-  worker?.terminate();
-  worker = new Worker("worker.mjs", { type: "module" });
-  workerReady = new Promise((resolve) => {
-    worker.onmessage = (e) => (e.data?.type === "loaded" ? resolve(e.data) : onWorker(e.data));
-  });
-  worker.onerror = () => {
+// One active worker. A test run never reuses an interpreter that already
+// ran code: it switches to a fresh one (a spare is prepared in the
+// background after each run, so this is usually instant). Plain runs reuse
+// the active interpreter after a partial reset done in the worker.
+let workerUsed = false;
+let spare = null; // { worker, ready }
+
+function spawn() {
+  const w = new Worker("worker.mjs", { type: "module" });
+  let resolveReady;
+  const ready = new Promise((r) => (resolveReady = r));
+  let loaded = false;
+  ready.then(() => (loaded = true));
+  w.onmessage = (e) => (e.data?.type === "loaded" ? resolveReady(e.data) : w === worker && onWorker(e.data));
+  w.onerror = (e) => {
+    e?.preventDefault?.();
+    if (w !== worker) {
+      // A spare that failed: forget it; the next fresh start will say why.
+      if (spare?.worker === w) spare = null;
+      return;
+    }
+    if (!loaded) {
+      // Python never loaded (missing files, blocked download, old browser):
+      // say so instead of restarting forever.
+      initFailures++;
+      if (initFailures >= 2) {
+        initFailure = "Python could not be loaded in this browser" + (e?.message ? ` (${String(e.message).slice(0, 120)})` : "") + ".";
+        w.terminate();
+        return send({ type: "failed", reason: initFailure });
+      }
+      return startWorker();
+    }
     if (current) finish("stopped", { message: "Python stopped unexpectedly (often: not enough memory). It was restarted; your code is safe." });
     startWorker().then(() => send({ type: "restarted" }));
   };
-  worker.postMessage({ type: "init", interrupt: sab });
+  w.postMessage({ type: "init", interrupt: sab });
+  return { worker: w, ready };
+}
+
+function startWorker() {
+  worker?.terminate();
+  const s = spawn();
+  worker = s.worker;
+  workerReady = s.ready;
+  workerUsed = false;
   return workerReady;
+}
+
+function useFreshWorker() {
+  if (!workerUsed) return workerReady;
+  worker?.terminate();
+  if (spare) {
+    ({ worker, ready: workerReady } = spare);
+    spare = null;
+    workerUsed = false;
+    return workerReady;
+  }
+  return startWorker();
+}
+
+function prepareSpare() {
+  if (spare || initFailure) return;
+  spare = spawn();
 }
 
 function onWorker(m) {
@@ -67,6 +120,7 @@ function finish(type, extra = {}) {
   clearTimeout(current.kill);
   send({ type, id: current.id, ...extra });
   current = null;
+  setTimeout(prepareSpare, 500);
 }
 
 function stop(reason) {
@@ -108,6 +162,7 @@ addEventListener("message", async (e) => {
   const problem = validate(m);
   if (problem) return host && send({ type: "rejected", reason: problem, id: typeof m?.id === "string" ? m.id.slice(0, 64) : undefined });
   if (m.type === "hello") {
+    if (initFailure) return (host = e.origin), send({ type: "failed", reason: initFailure });
     if (host && sentReady) return; // repeated hellos while starting
     host = e.origin;
     sentReady = true;
@@ -118,7 +173,9 @@ addEventListener("message", async (e) => {
   if (m.type === "stop") return stop("Stopped.");
   if (current) return send({ type: "rejected", reason: "busy", id: m.id });
   current = { id: m.id, chars: 0, figures: 0 };
-  await workerReady;
+  if (m.tests) await useFreshWorker();
+  else await workerReady;
+  workerUsed = true;
   if (interrupt) Atomics.store(interrupt, 0, 0);
   current.timer = setTimeout(() => stop(`Time limit reached (${m.timeoutMs / 1000} s).`), m.timeoutMs);
   worker.postMessage({

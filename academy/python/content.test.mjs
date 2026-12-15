@@ -113,3 +113,28 @@ test("in real Python: solutions pass on several seeds; starters and wrong answer
     }
   }
 });
+
+test("harness: only the exercise's tests are reported; the interpreter is partly reset between runs", { timeout: 120_000 }, async (t) => {
+  const env = await python();
+  if (!env) return t.skip("Pyodide not found");
+  const { py, harness } = env;
+  // A test_ function written by the learner is neither run nor reported.
+  const ns = py.globals.get("dict")();
+  await harness.get("run_main")("def f():\n    return 1\ndef test_fake():\n    pass\n", ns);
+  const r = harness.get("run_tests")(ns, 'def test_real():\n    """f returns 2."""\n    assert f() == 2\n', 1, "").toJs({ dict_converter: Object.fromEntries });
+  assert.deepEqual(r.map((x) => [x.name, x.ok]), [["test_real", false]]);
+  // Expected tests are parsed, not trusted from what runs.
+  assert.deepEqual(harness.get("expected_tests")("def test_a():\n    pass\ndef helper():\n    pass\ndef test_b():\n    pass\n").toJs(), ["test_a", "test_b"]);
+  // Partial reset: modules, builtins, files outside /data, sys settings.
+  harness.get("take_baseline")();
+  const run = (code) => harness.get("run_main")(code, py.globals.get("dict")());
+  await run("import statistics, json, builtins, sys, os\nstatistics.mean = None\njson.dumps = None\nbuiltins.len = lambda x: 42\nsys.setrecursionlimit(50)\nos.makedirs('/home/learner', exist_ok=True)\nopen('/home/learner/secret.txt', 'w').write('x')\nos.environ['X'] = '1'\n");
+  harness.get("restore_baseline")();
+  const out = [];
+  py.setStdout({ batched: (x) => out.push(x) });
+  await run("import statistics, json, sys, os\nprint(statistics.mean([1, 3]), len([1, 2]), sys.getrecursionlimit() > 50, os.path.exists('/home/learner/secret.txt'), 'X' in os.environ, json.dumps is None)\n");
+  // json was already loaded by Pyodide itself, so a change to it survives a
+  // plain run: the known limit of a partial reset, and the reason why test
+  // runs always use a fresh interpreter (runner.mjs).
+  assert.equal(out.join(""), "2 2 True False False True");
+});

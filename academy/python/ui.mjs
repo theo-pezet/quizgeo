@@ -50,6 +50,7 @@ export function createPythonUI(ctx) {
     );
   }
 
+  const expectedTests = (ex) => [...ex.tests.matchAll(/^def (test_\w+)\(/gm)].map((m) => m[1]);
   const kindLabel = (k) => ({ guided: "Guided", function: "Write a function", program: "Write a program", project: "Project step" })[k] ?? k;
 
   function exercisePage(ex) {
@@ -107,6 +108,7 @@ export function createPythonUI(ctx) {
   }
 
   function runnerLine() {
+    if (runnerState === "failed") return "Python did not start";
     if (runnerState === "unavailable") return "Python is not available here (see the note below the console).";
     if (runnerState === "ready") return `Python ${client.info()?.pyodide ?? ""} ready`;
     return "Loading Python…";
@@ -122,6 +124,13 @@ export function createPythonUI(ctx) {
     setStatus("Loading Python… (a few seconds the first time)");
     const t0 = performance.now();
     const info = await client.start();
+    if (info?.error) {
+      runnerState = "failed";
+      setStatus("Python did not start");
+      const ex = document.getElementById("pyExplain");
+      if (ex) ex.innerHTML = `<div class="notice" role="alert"><p>${esc(info.error)}</p><p class="tiny">Your code is saved on this device. The Finance Lab is not affected.</p>${btn("Try again", "py-retry")}</div>`;
+      return false;
+    }
     if (!info) {
       runnerState = "unavailable";
       setStatus("Python is not available here.");
@@ -218,7 +227,13 @@ export function createPythonUI(ctx) {
       return;
     }
     const s = st();
-    const a = s.attempt(ex.id, ex.version, lastSeed, r.tests);
+    // Only the exercise's own tests count: extra results (e.g. a test_
+    // function written by the learner) are ignored, and a missing one fails.
+    const expected = expectedTests(ex);
+    const byName = new Map(r.tests.map((t) => [t.name, t]));
+    const results = expected.map((name) => byName.get(name) ?? { name, doc: name, ok: false, message: "This test did not report a result." });
+    r = { ...r, tests: results };
+    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })));
     el.innerHTML =
       r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br><span class="tiny">${esc(t.message)}</span>`}</li>`).join("") +
       `<li class="muted tiny">${a.passed} / ${a.total} passed. ${a.ok ? esc(status(s, ex.id).label) + "." : "Fix one test at a time, starting with the first."}</li>`;
@@ -261,6 +276,9 @@ export function createPythonUI(ctx) {
         return ex && execute(ex, true);
       case "stop":
         return client.stop();
+      case "retry":
+        document.getElementById("pyExplain").textContent = "";
+        return ensureRunner();
       case "hint": {
         const v = view[arg];
         if (!ex || v.hints >= 3) return;

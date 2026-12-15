@@ -3,7 +3,7 @@
 // the Finance Lab), checks the origin and the source of every message, and
 // matches replies to the current request id: anything stale is dropped.
 
-export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50 });
+export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50, startMs: 60_000 });
 
 let configPromise = null;
 export function runnerOrigin() {
@@ -36,11 +36,13 @@ export function createClient() {
     const m = e.data;
     if (!m || typeof m !== "object" || m.v !== 1 || typeof m.type !== "string") return;
     if (m.type === "ready") {
+      clearTimeout(startTimer);
       readyInfo = { pyodide: String(m.pyodide).slice(0, 20), loadMs: Number(m.loadMs) || 0, isolated: m.isolated === true, interrupt: m.interrupt === true };
       readyWaiters.splice(0).forEach((r) => r(readyInfo));
       return emit({ type: "ready", info: readyInfo });
     }
     if (m.type === "restarted") return emit({ type: "restarted" });
+    if (m.type === "failed") return fail(typeof m.reason === "string" ? m.reason.slice(0, 200) : "Python could not be loaded.");
     if (!current || m.id !== current.id) return; // stale reply from an earlier request
     const run = current;
     if (m.type === "stdout" || m.type === "stderr") {
@@ -62,6 +64,21 @@ export function createClient() {
     }
   }
   const emit = (ev) => listeners.forEach((f) => f(ev));
+  let startTimer = null;
+  // Gives up on starting: removes the iframe and its listener so that a new
+  // attempt starts clean, and tells every waiter why.
+  function fail(reason) {
+    clearTimeout(startTimer);
+    teardown();
+    readyWaiters.splice(0).forEach((r) => r({ error: reason }));
+    emit({ type: "failed", reason });
+  }
+  function teardown() {
+    frame?.remove();
+    frame = null;
+    readyInfo = null;
+    removeEventListener("message", onMessage);
+  }
 
   return {
     on: (f) => (listeners.add(f), () => listeners.delete(f)),
@@ -70,11 +87,18 @@ export function createClient() {
     busy: () => !!current,
     // Starts the runner if needed. Resolves with ready info, or null if no
     // runner is configured for this Academy (e.g. the single-file preview).
+    // Resolves with the ready info; with null if no runner is configured
+    // here (single-file preview); or with { error } if it did not start in
+    // time or Python could not load. Call start() again to retry.
     async start() {
       if (readyInfo) return readyInfo;
       origin ??= await runnerOrigin();
       if (!origin) return null;
       if (!frame) {
+        clearTimeout(startTimer);
+        // (globalThis.__skilltrailPythonStartMs shortens the wait in browser tests.)
+        const limit = Number(globalThis.__skilltrailPythonStartMs) || HOST_LIMITS.startMs;
+        startTimer = setTimeout(() => fail(`Python did not start within ${Math.round(limit / 1000)} s. Check that the Python runner is running (serve-python.py), then try again.`), limit);
         addEventListener("message", onMessage);
         frame = document.createElement("iframe");
         frame.title = "Python runner";
@@ -87,6 +111,7 @@ export function createClient() {
           const hello = () => !readyInfo && frame && (frame.contentWindow.postMessage({ v: 1, type: "hello" }, origin), setTimeout(hello, 300));
           hello();
         });
+        frame.addEventListener("error", () => fail("The Python runner page could not be opened."));
         frame.src = origin + "/index.html";
         document.body.append(frame);
       }
@@ -104,10 +129,7 @@ export function createClient() {
           if (current?.id !== id) return;
           const run = current;
           current = null;
-          frame.remove();
-          frame = null;
-          readyInfo = null;
-          removeEventListener("message", onMessage);
+          teardown();
           emit({ type: "lost" });
           resolve({ type: "stopped", error: null, message: "The Python runner stopped answering. It will be restarted; your code is safe.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
         }, timeoutMs + 15000);

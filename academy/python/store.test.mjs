@@ -117,3 +117,47 @@ test("zip export opens with a standard unzip tool", () => {
   assert.match(listing, /^None\nprint\('é'\)/);
   assert.throws(() => zip([["../evil", "x"]]));
 });
+
+test("tranche 3 review: attempts are consistent, bounded, and ok is never trusted alone", async () => {
+  const { validate } = await import("./store.mjs");
+  const base = { schema: "skilltrail.python", version: 1, exercises: {}, attempts: [], help: [] };
+  const att = (o) => ({ id: "a1", exerciseId: "py0.ctr", version: 1, at: "2026-12-15T10:00:00Z", seed: 1, passed: 1, total: 1, ok: true, ...o });
+  assert.doesNotThrow(() => validate({ ...base, attempts: [att({})] }));
+  for (const bad of [{ passed: 0, total: 0, ok: true }, { passed: 1, total: 3, ok: true }, { passed: 3, total: 3, ok: false }, { version: 0 }, { version: 1001 }, { seed: -5 }, { seed: 2 ** 31 + 1 }, { total: 51, passed: 51 }, { passedTests: ["test_a", "test_a"] }, { passedTests: ["test_a", "test_b"] }, { mode: "magic" }])
+    assert.throws(() => validate({ ...base, attempts: [att(bad)] }), JSON.stringify(bad));
+  // A record id is unique across collections.
+  assert.throws(() => validate({ ...base, attempts: [att({ id: "X" })], help: [{ id: "X", exerciseId: "py0.ctr", type: "hint-1", at: "2026-12-15T09:00:00Z" }] }));
+});
+
+test("tranche 3 review: merging works on a copy, enforces caps, skips cross-collection ids, updates autosaves", () => {
+  const a = openPythonStore(memory(), { now });
+  const b = openPythonStore(memory(), { now });
+  for (let i = 0; i < 30; i++) a.save("py0.ctr", "a" + i, "run");
+  for (let i = 0; i < 30; i++) b.save("py0.ctr", "b" + i, "run");
+  const r = mergeBackup(b, JSON.stringify(exportBackup(a)));
+  assert.equal(b.revisions("py0.ctr").length, LIMITS.revisionsPerExercise);
+  assert.ok(r.dropped > 0);
+  // Cross-collection id: skipped and reported, current data untouched.
+  const c = openPythonStore(memory(), { now });
+  c.attempt("py0.ctr", 1, 1, [{ name: "test_a", ok: true }]);
+  const id = c.data.attempts[0].id;
+  const foreign = { format: "skilltrail.python.backup", version: 1, data: { schema: "skilltrail.python", version: 1, exercises: {}, attempts: [], help: [{ id, exerciseId: "py0.ctr", type: "hint-1", at: "2026-12-15T09:00:00Z" }] } };
+  const r2 = mergeBackup(c, JSON.stringify(foreign));
+  assert.equal(c.data.help.length, 0);
+  assert.equal(r2.conflicts[0].kind, "id used elsewhere");
+  // An invalid file changes nothing, even after partial work.
+  const before = JSON.stringify(c.data);
+  assert.throws(() => mergeBackup(c, JSON.stringify({ ...foreign, data: { ...foreign.data, attempts: [{ id: "z" }] } })));
+  assert.equal(JSON.stringify(c.data), before);
+  // An autosave that kept changing under the same id: the later state wins, no conflict.
+  const p = openPythonStore(memory(), { now });
+  p.save("py0.ctr", "v1");
+  const first = JSON.stringify(exportBackup(p));
+  p.save("py0.ctr", "v1 edited");
+  const q = openPythonStore(memory(), { now });
+  mergeBackup(q, first);
+  const r3 = mergeBackup(q, JSON.stringify(exportBackup(p)));
+  assert.deepEqual(r3.conflicts, []);
+  assert.equal(r3.updated, 1);
+  assert.equal(q.code("py0.ctr"), "v1 edited");
+});

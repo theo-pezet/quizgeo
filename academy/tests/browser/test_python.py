@@ -243,3 +243,35 @@ def test_utm_project_runs_exports_and_works_locally(page, origins, tmp_path, pyb
     if importlib.util.find_spec("pytest"):
         t = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=proj, capture_output=True, text=True)
         assert t.returncode == 0, t.stdout[-500:]
+
+
+def test_start_failure_is_explained_and_retry_works(pybrowser, origins):
+    ctx = pybrowser.new_context()
+    p = ctx.new_page()
+    p.set_default_timeout(20000)
+    p.goto(origins[0] + "/")
+    p.wait_for_selector("#nav button")
+    p.evaluate("window.__skilltrailPythonStartMs = 2500")
+    ctx.route(origins[1] + "/**", lambda route: route.abort())
+    act(p, "lab")
+    p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(p, "py-open-py0.ctr")
+    wait_until(p, "document.getElementById('pyStatus').textContent === 'Python did not start'", 15000)
+    assert "did not start within" in p.inner_text("#pyExplain")
+    assert p.locator('iframe[title="Python runner"]').count() == 0, "the failed iframe is removed"
+    ctx.unroute(origins[1] + "/**")
+    p.evaluate("window.__skilltrailPythonStartMs = 60000")
+    act(p, "py-retry")
+    wait_until(p, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    ctx.close()
+
+
+def test_learner_tests_are_ignored_and_test_runs_are_fresh(page):
+    open_exercise(page)
+    run(page, "import json\njson.loads = None\nprint('patched')")
+    solution = page.evaluate("import('/python/content/module0.mjs').then(m => m.MODULE0.exercises[0].solution)")
+    code = solution + "\nimport json\nprint(json.loads('[1]'))\n\ndef test_fake():\n    pass\n"
+    out = run(page, code, tests=True)
+    assert "[1]" in out, "a test run starts in a fresh interpreter"
+    tests = page.inner_text("#pyTests")
+    assert "test_fake" not in tests and "2 / 2 passed" in tests
