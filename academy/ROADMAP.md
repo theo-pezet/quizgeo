@@ -149,3 +149,16 @@ Skilltrail will offer three depths. They are recorded here so that the shared ma
 2. **Personal alpha hosting**, at zero cost, with Théo's explicit go (conditions in PROGRAM.md §7).
 3. **The real mobile curriculum map**: concepts, decisions and links, reviewed.
 4. **Web Development Lab**, **Python Workspace**, **AI Engineering Lab**, in an order set after the map. The Python Workspace is the natural next step, because it serves Advanced statistics and AI Engineering alike.
+
+**Update (Summit phase 5).** Item 1 is done.
+
+- Chapters 8 and 9 and the mission *Run a quarter* are written.
+- The Finance Lab v1 is closed for personal alpha use (FINANCE-LAB-V1.md).
+- The quarter simulator is QUARTER_SIM v1, separate from SIM_VERSION 1, which stays unchanged.
+
+Next, in this order:
+
+1. Théo's daily use for one to two weeks.
+2. Alpha hosting, only with his explicit go.
+3. The mobile curriculum map, starting with the Python content.
+4. The Python Workspace prototype (PYTHON-WORKSPACE.md).

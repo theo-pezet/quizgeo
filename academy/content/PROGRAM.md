@@ -330,3 +330,85 @@ All values are checked in `stats/num.test.mjs` against SciPy 1.18.1 and NumPy 2.
 - The z-test assumes independent units: there is no ratio-metric or clustered (delta-method) analysis yet.
 - Peeking is shown, not corrected: sequential methods are named only.
 - Mission data are fixed, with one case. Language rules are tested on chapter 7 texts and on 20 seeds per generator.
+
+## 10. Summit phase 5 — Advanced Marketing Analytics, Executive Decision-Making, Run a quarter
+
+### Review observations (reproduced, then fixed)
+- **`powerTwoProp(0, 0, n)` returned 0.05.** That is the nominal α, but a test of 0 vs 0 never rejects, so its effective rejection rate is 0. It now returns 0 when p₁ = p₂ ∈ {0, 1}, and α when p₁ = p₂ otherwise (nominal and effective rates match there, under the normal approximation). The code comment explains the difference.
+- **`srmTest(100, 0)` was refused.** An empty group is the most serious mismatch, so it must be flagged: χ² = 100, p ≈ 1.5 × 10⁻²³. Only (0, 0) is refused.
+- **`sim/stats.mjs` validation.** Probabilities must be in [0, 1]. Counts, repetitions and looks must be whole numbers within bounds. Histogram bounds must be finite with lo < hi, and 1–500 bins.
+- **Bounds and performance.** `binomCdf` is capped at n ≤ 10⁶: 60 ms, where n = 10⁷ took 640 ms. All other functions stay below 1 s at their maximum sizes (tested).
+- **Mission Experimentation Review, version 2 of two steps.** Steps `quality@2` and `value@2` compute from the figures as displayed (intervals with three decimals), so a learner who uses the table is right. The constants 1.96 and 0.8416 give the same sample size as the exact quantiles (20,915). Version 1 stays published and unchanged.
+- **Model answer.** E2 no longer suggests an opportunistic extension. The valid options are a protocol-planned extension, a sequential method, or a new independent test of about 20,915 users per group. "The lift is real" was replaced by conditional wording ("under the test's assumptions…", "if it held after deployment…"). The projected gains are stated as depending on the effect's stability, traffic and costs. A test now forbids "the lift is real".
+
+### Chapter 8 — Advanced Marketing Analytics (6 lessons, 12 generators, 24 questions)
+- **Attribution.** Rules (last-click, linear) split credit; they do not measure incrementality. The over-credit ratio, attributed ÷ incremental (from a holdout), shows which channels rules flatter: typically brand search and retargeting. No model proves incrementality; experiments calibrate models.
+- **Simple regression.** OLS checked against `scipy.stats.linregress`. Covered:
+  - slope, intercept, prediction, residuals, R²;
+  - extrapolation outside the observed range;
+  - confounders, such as season driving both spend and sales.
+  
+  Simple regression comes before any multivariate model, which is left to Python.
+- **MMM ideas.** Adstock (carry-over, λ) and saturation (half-saturation point), plus collinearity and why a reliable causal model is not claimed on small data. Nothing is fitted in the Academy.
+- **Geo experiments.** Regions are the units, compared over a reference period. The expected value is ratio-adjusted, unlike the naive before/after. Contamination and the small number of units are discussed.
+- **RFM.** Scores with explicit cuts (lower recency is better), segments, the value share of each segment, and a win-back action that is valued and then tested.
+- **Forecasting.**
+  - Naive and seasonal-naive baselines.
+  - A chronological train/test split (the last three months held out), measured with MAE and MAPE (MAPE is undefined at zero).
+  - Leakage, such as random splits of time series.
+  
+  A model that does not beat the seasonal-naive baseline adds nothing.
+- **Demos (never evidence):**
+  - a regression with one unusual week and far extrapolation;
+  - carry-over and saturation;
+  - expected value against downside, simulated over 1,000 companies.
+
+### Chapter 9 — Executive Decision-Making (5 lessons, 9 generators, 20 questions)
+- **Lessons:**
+  - dashboards built from the objective (indicator → decision), with the information that is missing;
+  - allocation between growth, profit and cash under a cash floor;
+  - expected value against downside, scenario trees and the value of information;
+  - reporting: answer first, honest axes;
+  - decision quality against outcome.
+- **What is graded:** calculations and the identification of what is missing. Open recommendations are self-assessed with grids, never auto-graded.
+
+### Mission Run a quarter (`sim/quarter.mjs`, QUARTER_SIM v1; `games.mjs`)
+- **Realism level.** Three channels with diminishing returns (customers ∝ spend^e, e between 0.45 and 0.85) and different loyalty. Repeat purchases come from `cohort.mjs`'s return curve. The rest of the model:
+  - a declining base of older customers;
+  - variable costs, of which 70% are paid to suppliers the following month: the only timing difference, enough to separate cash from profit;
+  - fixed costs.
+  
+  Deliberately left out: stock, VAT, financing, seasonality and competitors' reactions — all stated in the brief.
+- **Determinism and fairness.** Luck depends only on (seed, month): common random numbers.
+  - A later decision cannot change an earlier month.
+  - Reference strategies (keep last quarter, full cap, hindsight) face the same luck as the learner.
+  - A noise-free replay gives the expected figures for the same decisions.
+- **Persistence.** Only decisions are saved, and a game replays with the model version it was played with.
+  - Months are append-only, and recording is idempotent: a double click or a re-sent form records one month.
+  - A month is recorded only if the save succeeds.
+  - A second tab is read-only.
+  - An unknown model version is kept and shown read-only.
+  - On import, a copy that extends ours is taken; a divergent copy is a conflict, and ours is kept.
+- **Evaluating decisions without confusing competence and luck.** Four distinct things are kept apart:
+  1. **Calculations:** graded preparation steps on a fixed dossier, independent of the game.
+  2. **Risk understanding and justification:** written each month, self-assessed.
+  3. **The simulated result:** shown, never rated.
+  4. **The post-decision analysis:** self-assessed.
+  
+  The debrief shows, for each month, observed against expected figures, so luck is visible.
+  
+  The hindsight reference is labelled as using knowledge the learner did not have.
+  
+  The "value ahead" figure (contribution expected from the customers acquired) is an estimate that depends on loyalty holding.
+
+### Opinions requested
+- **Chapter 8 scope.** Six lessons is right for the Essential track. Each lesson is meant to make a marketer a sharp *reader* of these analyses, not a modeller. Anything that needs fitting, such as multivariate regression, MMM, bootstrap or proper time-series models, goes to the Python Workspace, where assumptions can be shown in code. I resisted adding a "cohort-based LTV model" lesson because chapter 4 already covers it.
+- **Realism of Run a quarter.** Deliberately thin: one timing difference and three channels are enough to create real trade-offs between growth, profit and cash. A stock or financing model would double the explanations without teaching more marketing finance. The engine is pure and versioned, so a v2 (seasonality, a promotion lever, price) can come later without touching saved games. **One disagreement with the spec:** I did not model a "stock" in a simplified form. A fake stock would teach wrong intuitions, so it is listed as out of scope instead.
+- **Competence against luck.** No single score: the result is never converted into a grade. Common random numbers make the comparison with references fair. Expected values make luck visible. The self-assessment rates the process. Automatic grading of the decision itself would reward knowing the hidden curves.
+- **Closure criteria for Finance Lab v1.** An audit as a test (no blocking finding), green suites, the documented known gaps, and the alpha checklist in FINANCE-LAB-V1.md. Then use it before adding content.
+- **Python Workspace.** Pyodide in a Web Worker, separate storage, termination on timeout, packages pinned and self-hosted (PYTHON-WORKSPACE.md). Built only after the mobile Python content is mapped and a throwaway prototype has measured mobile performance.
+
+### Known limits (this phase)
+- Regression is single-variable only, MMM is explained but not fitted, and forecasts use baselines only.
+- The quarter model has one market and no seasonality. Its per-seed calibration makes some companies profitable and some not at last quarter's budgets, so the absolute result says little.
+- The "value ahead" figure uses the hidden loyalty parameters (shown only in the debrief, labelled as an estimate).

@@ -1088,3 +1088,12 @@ test("mission Run a quarter: preparation figures recomputed independently; corre
   assert.ok(m.recommendation.modelAnswer[0].includes("your figures will differ"));
   assert.ok(m.brief.some((p) => /simplifies/.test(p) && /no stock/.test(p)));
 });
+
+test("Finance Lab v1 closure audit: no blocking finding", async () => {
+  const { audit } = await import("./tools/audit.mjs");
+  const r = audit();
+  assert.deepEqual(r.blocking, []);
+  assert.equal(r.stats.chapters, 9);
+  // Known and documented: two legacy registry skills with no item (HANDOFF.md).
+  assert.deepEqual(r.stats.unevaluated.sort(), ["finance.ad-budget.decide", "finance.paid-media-cac.interpret"]);
+});

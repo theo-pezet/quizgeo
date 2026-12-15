@@ -1129,3 +1129,9 @@ td.answer .live {
   gap: 6px;
   margin-right: 14px;
 }
+.quarter .datatable th {
+  white-space: nowrap;
+}
+.quarter .tablewrap {
+  overflow-x: auto;
+}

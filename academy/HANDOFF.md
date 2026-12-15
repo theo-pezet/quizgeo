@@ -428,3 +428,19 @@ Notes for the next developer:
 - Missions are generic: `kind: "mission"`, `brief`, optional `dossier` table, `exercises` (generators registered in GENERATORS, not EXERCISES), `recommendation` {prompt, limit, criteria, modelAnswer, alternatives}. Notes `<id>@1` and `<id>@1#self-assessment`.
 - Choice fields need distinct keys when a generator has several (see `exp.small-win`: `sig`, `worth`).
 - Fields with 2 decimals should use `round2` (consistent with the content tests).
+
+# Summit phase 5 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R5 | 6065e48 | `powerTwoProp` degenerate cases (effective rate 0), `srmTest` empty group flagged, `binomCdf` n ≤ 10⁶, `sim/stats.mjs` validation; mission `mission.exp` steps `quality@2`/`value@2` (displayed figures), conditional model answer, no opportunistic extension |
+| A + B | 5425e78 | Chapter 8 Advanced Marketing Analytics (6 lessons, `ana.*@1` ×12) and chapter 9 Executive Decision-Making (5 lessons, `exec.*@1` ×9); `linearRegression`, `mae`, `mape` in `stats/num.mjs` (SciPy references); demos `regression`, `mmm`, `risk`; registry v10 |
+| C | df3fc9e | Mission Run a quarter: `sim/quarter.mjs` (QUARTER_SIM v1), `games.mjs` (saved games), mission content `content/mission-quarter.mjs` (`mission.quarter.*@1`), debrief UI |
+| D + docs | (this commit) | `tools/audit.mjs` (+ test), FINANCE-LAB-V1.md (closure, alpha checklist), PYTHON-WORKSPACE.md (proposal only), PROGRAM.md §10, ROADMAP.md §7 |
+
+Notes for the next developer:
+- **Games.** A save may contain `games` (absent in older saves, which need no migration). Only decisions are stored, and figures are always replayed.
+  - To change the economy, publish `QUARTER_SIM_VERSION 2` alongside v1 and register it in `GAME_MISSIONS`. Never edit v1: old games must replay identically.
+  - `playMonth` is idempotent; the UI rolls a month back if the save fails.
+- **Missions** can declare `game: "<mission id>"`: they then get a "The quarter" tab, and the recommendation tab is renamed "Quarter review".
+- **Closure audit.** `node academy/tools/audit.mjs` prints the report; `content.test.mjs` fails on any blocking finding.
