@@ -7,14 +7,18 @@ export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars:
 
 let configPromise = null;
 export function runnerOrigin() {
-  configPromise ??= fetch(new URL("./runner-origin.json", import.meta.url), { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : {}))
-    .then((c) => {
+  configPromise ??= (async () => {
+    try {
+      // In the single-file preview there is no file next to this module.
+      const r = await fetch(new URL("./runner-origin.json", import.meta.url), { cache: "no-store" });
+      const c = r.ok ? await r.json() : {};
       const o = typeof c.runnerOrigin === "string" ? new URL(c.runnerOrigin).origin : null;
       // The runner must never run on Academy's own origin.
-      return o && o !== location.origin ? o : null;
-    })
-    .catch(() => null);
+      return o && o !== location.origin && /^https?:$/.test(location.protocol) ? o : null;
+    } catch {
+      return null;
+    }
+  })();
   return configPromise;
 }
 
