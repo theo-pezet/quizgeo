@@ -89,7 +89,10 @@ export const expectedCustomers = (w, channel, spend) => (spend <= 0 ? 0 : w.chan
 
 // ---------- Decisions ----------
 // { budgets: { Search, Social, Affiliates } } in whole euros.
-export function checkDecisions(w, state, decisions) {
+// `cash: false` (counterfactual replays only) skips the cash rule: a
+// replay with other luck or another strategy may have less cash than the
+// game really had; it is then flagged (result.overdraft), never refused.
+export function checkDecisions(w, state, decisions, { cash = true } = {}) {
   const b = decisions?.budgets;
   if (!b || typeof b !== "object") throw RangeError("budgets are required");
   let total = 0;
@@ -101,7 +104,7 @@ export function checkDecisions(w, state, decisions) {
   }
   if (Object.keys(b).some((k) => !CHANNELS.includes(k))) throw RangeError("unknown channel");
   if (total > w.budgetCap) throw RangeError(`total budget at most €${w.budgetCap.toLocaleString("en-GB")} a month`);
-  if (total > Math.max(0, state.cash)) throw RangeError("the total budget cannot exceed the cash available at the start of the month");
+  if (cash && total > Math.max(0, state.cash)) throw RangeError("the total budget cannot exceed the cash available at the start of the month");
   return total;
 }
 
@@ -121,11 +124,15 @@ export function initialState(seed) {
 
 // One month. `noise` = false gives the expected (noise-free) result of the
 // same decisions: used to separate luck from decision in the debrief.
-export function step(state, decisions, seed = state.seed, { noise = true } = {}) {
+// `counterfactual` = true (debrief replays only) flags a budget above the
+// cash available instead of refusing it. A played game never uses it, so
+// results of recorded games are unchanged.
+export function step(state, decisions, seed = state.seed, { noise = true, counterfactual = false } = {}) {
   if (state.seed !== seed) throw RangeError("this game belongs to another seed");
   if (state.month >= MONTHS) throw RangeError("the quarter is over");
   const w = world(seed);
-  const total = checkDecisions(w, state, decisions);
+  const total = checkDecisions(w, state, decisions, { cash: !counterfactual });
+  const overdraft = counterfactual && total > Math.max(0, state.cash);
   const m = state.month + 1;
   const channels = {};
   let newRevenue = 0;
@@ -154,6 +161,7 @@ export function step(state, decisions, seed = state.seed, { noise = true } = {})
   const cash = state.cash + cashIn - cashOut;
   const result = { month: m, budgets: { ...decisions.budgets }, channels, newCustomers: CHANNELS.reduce((s, ch) => s + channels[ch].customers, 0), newRevenue, repeatRevenue, baseRevenue, revenue, variableCosts, contribution, adSpend: total, fixed: w.fixed, operatingProfit, cashIn, cashOut, cash, payableNext: variableCosts - paidNow };
   for (const v of Object.values(result)) if (typeof v === "number" && !Number.isFinite(v)) throw RangeError("non-finite result");
+  if (overdraft) result.overdraft = true;
   return Object.freeze({ ...state, month: m, cash, payable: result.payableNext, cohorts, results: [...state.results, result] });
 }
 

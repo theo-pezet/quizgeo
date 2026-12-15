@@ -138,3 +138,16 @@ test("acquired customers still bring contribution after the quarter", () => {
   assert.equal(Q.contributionAhead(none), 0);
   assert.ok(Q.contributionAhead(some) > 0);
 });
+
+test("counterfactual replays never refuse for lack of cash; they flag it", () => {
+  const s = { ...Q.initialState(2), cash: 30000 };
+  const d = plan(30000, 10000, 0);
+  assert.throws(() => Q.step(s, d), /cash/); // a played month is refused
+  const r = Q.step(s, d, 2, { noise: false, counterfactual: true });
+  assert.equal(r.results[0].overdraft, true);
+  const ok = Q.step(s, plan(10000, 0, 0), 2, { counterfactual: true });
+  assert.equal(ok.results[0].overdraft, undefined);
+  // Recorded games: identical results with or without the option when cash suffices.
+  const ds = [keep(2), keep(2), keep(2)];
+  assert.deepEqual(Q.replay(2, ds), Q.replay(2, ds, { counterfactual: true }));
+});
