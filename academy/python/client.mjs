@@ -88,7 +88,7 @@ export function createClient() {
       }
       return new Promise((r) => readyWaiters.push(r));
     },
-    run(code, { files = [], tests = null, timeoutMs = 10000, onOutput } = {}) {
+    run(code, { files = [], tests = null, timeoutMs = 10000, argv = [], onOutput } = {}) {
       if (!readyInfo) return Promise.resolve({ type: "rejected", message: "not ready", out: [], tests: null, figures: [] });
       if (current) return Promise.resolve({ type: "rejected", message: "busy", out: [], tests: null, figures: [] });
       const id = "r" + ++seq + "-" + Math.random().toString(36).slice(2, 10);
@@ -107,7 +107,7 @@ export function createClient() {
           emit({ type: "lost" });
           resolve({ type: "stopped", error: null, message: "The Python runner stopped answering. It will be restarted; your code is safe.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
         }, timeoutMs + 15000);
-        frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs }, origin);
+        frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs, argv }, origin);
       });
     },
     stop() {

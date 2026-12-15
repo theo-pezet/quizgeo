@@ -46,6 +46,11 @@ export function validate(s) {
     if (!isRecord(a) || !isId(a.id) || seen.has(a.id) || !isId(a.exerciseId) || !Number.isInteger(a.version) || !isDate(a.at) || !Number.isInteger(a.seed) || !Number.isInteger(a.passed) || !Number.isInteger(a.total) || a.passed < 0 || a.passed > a.total || typeof a.ok !== "boolean") fail("attempt");
     seen.add(a.id);
   }
+  if (s.reviews !== undefined) {
+    if (!isRecord(s.reviews)) fail("reviews");
+    for (const [k, r] of Object.entries(s.reviews))
+      if (!isId(k) || !isRecord(r) || !Array.isArray(r.checked) || !r.checked.every((n) => Number.isInteger(n) && n >= 0 && n < 50) || !isDate(r.at)) fail("review " + k);
+  }
   for (const h of s.help) {
     if (!isRecord(h) || !isId(h.id) || seen.has(h.id) || !isId(h.exerciseId) || !HELP.includes(h.type) || !isDate(h.at)) fail("help");
     seen.add(h.id);
@@ -146,6 +151,13 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       return a;
     },
     attemptsOf: (exerciseId) => data.attempts.filter((a) => a.exerciseId === exerciseId),
+    // Self-assessment of an open project (not evidence).
+    review: (projectId) => data.reviews?.[projectId] ?? null,
+    saveReview(projectId, checked) {
+      if (!isId(projectId)) throw Error("bad project");
+      (data.reviews ??= {})[projectId] = { checked: [...new Set(checked)].sort((a, b) => a - b), at: now() };
+      return persist();
+    },
     persist,
   };
   return api;
@@ -221,6 +233,10 @@ export function mergeBackup(store, text) {
       else report.conflicts.push({ kind: k, id: x.id });
     }
     d[k].sort((a, b) => (a.at < b.at ? -1 : 1));
+  }
+  for (const [k, r] of Object.entries(incoming.reviews ?? {})) {
+    if (!d.reviews?.[k]) (d.reviews ??= {})[k] = r;
+    else if (canonical(d.reviews[k]) !== canonical(r)) report.conflicts.push({ kind: "review", id: k });
   }
   validate(d);
   store.persist();

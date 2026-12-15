@@ -282,6 +282,21 @@
    }
   },
   {
+   "id": "urls-and-tracking-parameters",
+   "labels": {
+    "en": "URLs and tracking parameters (urllib.parse, UTM)"
+   },
+   "skills": [
+    "python.urls-and-tracking-parameters.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Added in Forge tranche 2 for Module 1 and the UTM cleaner; the cards are also linked to their main concepts.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
    "id": "regular-expressions",
    "labels": {
     "en": "Regular expressions (search, findall, sub, groups)"
@@ -748,7 +763,7 @@
    "labels": {
     "en": "UTM and URL cleaner: normalise tracking parameters in an analytics export and flag anomalies, with tests"
    },
-   "status": "proposed"
+   "status": "available"
   },
   {
    "id": "weekly-report-automation",
@@ -1116,6 +1131,24 @@
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
    "cards": [
     "python-x-json"
+   ]
+  },
+  {
+   "from": "mobile:py-regex-1",
+   "type": "teaches",
+   "to": "concept:urls-and-tracking-parameters",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-regex-email-utm"
+   ]
+  },
+  {
+   "from": "mobile:py-12",
+   "type": "teaches",
+   "to": "concept:urls-and-tracking-parameters",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-params"
    ]
   },
   {
@@ -1587,6 +1620,12 @@
   {
    "from": "project:utm-url-cleaner",
    "type": "applies",
+   "to": "concept:urls-and-tracking-parameters",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
    "to": "concept:dictionaries",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
@@ -1594,6 +1633,12 @@
    "from": "project:utm-url-cleaner",
    "type": "applies",
    "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:files-and-paths",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {
@@ -1618,6 +1663,12 @@
    "from": "project:utm-url-cleaner",
    "type": "applies",
    "to": "concept:data-validation",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:local-dev-environment",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {

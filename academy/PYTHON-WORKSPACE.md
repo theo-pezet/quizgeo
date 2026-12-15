@@ -1,171 +1,86 @@
-# Python Workspace — architecture (Forge tranche 1: prototype results and decisions to review)
+# Python Workspace — v1 (Forge tranche 2)
 
 **Status:**
-- The proposal from Summit phase 5 has been revised after ChatGPT's review and after a throwaway prototype (`prototypes/python-runner/`).
-- No workspace exists in Academy yet. The real interface and the first module will be validated together after this tranche.
-- The programme and the map of the mobile content are in PYTHON-CURRICULUM.md.
+- Built in Academy, in `academy/python/` (interface, storage, content) and `academy/python-runner/` (the runner, served on its own origin).
+- The throwaway prototype of tranche 1 is still in `prototypes/python-runner/`, for reference and for its device **Benchmark** page.
+- Nothing is deployed.
 
-## 1. Decisions already validated (ChatGPT, Forge brief)
+Related documents:
+- `python/PROTOCOL.md`: the messages between Academy and the runner.
+- `python/STORAGE.md`: the save format.
+- `PYTHON-CURRICULUM.md`: the content and the map.
+- `TESTING-PYTHON.md`: Théo's test procedure.
 
-- Real Python with Pyodide, loaded only when the workspace opens and never on the Academy home page.
-- Execution off the main thread.
-- The learner's code stored separately from Academy saves.
-- Exercises and environments versioned.
-- Export to a local Python for heavier projects.
+## 1. What exists
 
-## 2. Isolation: correction to the Summit proposal
-
-**ChatGPT is right: a Web Worker alone is not a security boundary.** In the prototype, without further measures, Python could reach these worker APIs through `import js`:
-
-- `fetch`;
-- IndexedDB and the Cache API;
-- `pyodide.code.run_js` (JavaScript `eval`).
-
-None of them gives access to the page's DOM or `localStorage`, but they share the page's **origin**. If the worker ran on Academy's origin, Python could read and write anything Academy stores in IndexedDB or the Cache API, and could send it anywhere.
-
-**Proposed design (tested in the prototype):**
-
-```
-Academy page (origin A)                         Runner page (origin B, iframe)            Worker (origin B)
- editor · tests · saves (skilltrail.python.v1)   validates messages · limits · restarts     Pyodide · learner code
-        └── postMessage {v:1,…} ──────────────▶  checks e.origin === A, e.source === parent ──▶ run
-        ◀── output / figures / done ─────────── capped, schema-checked ◀──────────────── stdout/stderr
-Academy checks e.origin === B and e.source === the iframe.
-```
-
-1. **A distinct origin for the runner.** Python then runs where nothing private exists: Academy's storage is on another origin, which the same-origin policy keeps out of reach.
-2. **A strict Content-Security-Policy on every runner response:**
-   - `default-src 'none'`;
-   - `script-src 'self' 'wasm-unsafe-eval'` (WebAssembly allowed, JavaScript `eval` refused);
-   - `connect-src 'self'` (no request to any other origin);
-   - `worker-src 'self'`;
-   - `frame-ancestors <Academy origin>` (only Academy can embed it).
-3. **Explicit, validated messages in both directions.** Each side checks the exact origin and the source window, the version, the type, the sizes and the file names. Anything else is ignored or rejected.
-4. **Defence in depth inside the worker.** Network and storage APIs the learner does not need are removed along the prototype chain: XMLHttpRequest, WebSocket, EventSource, IndexedDB, the Cache API, BroadcastChannel and WebTransport. `fetch` stays (Pyodide needs it to load packages), but the CSP limits it to the runner's own static files.
-5. **Limits:**
-   - time per run, enforced first by a gentle `KeyboardInterrupt` when the pages are cross-origin isolated, then by `terminate()` and a restart;
-   - output capped at 200,000 characters;
-   - 5 files of at most 5 MB each, and 5 figures;
-   - a clean `/data` for every run.
-6. **The runner stores nothing.** Saves stay in Academy, so a compromised runner can at worst lie about one run's output. Local tests are therefore feedback, never certification.
-
-**Verified in the prototype** (headless Chrome 158, 33/33 checks): Python could not reach any of the following:
-
-- `localStorage`, the Academy save, or the DOM;
-- `fetch` to Academy's origin or to the internet;
-- `run_js`, IndexedDB, the Cache API, WebSocket or XMLHttpRequest.
-
-Message forgeries are rejected or ignored in both directions, the limits hold, and the runtime recovers after a forced stop.
-
-**Not proven, and not promised:**
-- absolute isolation in every browser (only Chrome was tested);
-- a strict memory limit (`terminate()` stops code; it does not cap memory, and the browser may still kill the tab);
-- resistance to browser bugs.
-
-The design must be tested again in Firefox and Safari before any learner uses it.
-
-**What the second origin costs.** It must be a really different origin: another host name, not another path.
-- **Locally:** another port or host name is enough.
-- **Online:** a second free static site (another project on the same zero-cost host), or a sandboxed iframe with an opaque origin (to evaluate: it complicates workers and caching).
-
-The hosting choice is Théo's decision, as is everything about hosting.
-
-## 3. Measurements (prototype, `prototypes/python-runner/results.json`)
-
-**Conditions:**
-- Headless Chrome 158 on a cloud VM: Linux, 2 vCPU Xeon at 2.1 GHz, no GPU.
-- Both origins on loopback.
-- **No phone and no laptop of Théo's was used.** These numbers are a floor for downloads (loopback) and a rough reference for CPU.
-
-| | Median |
+| Part | Content |
 |---|---|
-| Python ready, first visit | 2.6 s (compiling WebAssembly and starting CPython dominate; downloads are free on loopback) |
-| Python ready, later visits | 2.6–2.9 s (caching saves the download, not the start-up) |
-| Python ready offline (service worker) | 1.7 s |
-| Small program | 23 ms |
-| Restart after `terminate()` | ≈ 2.0 s |
-| Core download | 13.5 MB unpacked, 6.4 MB gzipped (WebAssembly 3.6 MB, standard library 2.5 MB) |
+| Workspace page | Three columns: instructions (goal, "seen on mobile" units, files, three progressive hints, free documentation, the tests in full, solution on request); editor (a textarea: Tab and Shift+Tab indent, Enter keeps the indentation, Ctrl/⌘+Enter runs, Esc then Tab leaves the editor); results (status, console, error explanation, tests, images) |
+| Actions | Run, Run the tests, Stop, Reset (with confirmation; the old code stays in the history), Export `main.py`, Export the project (`.zip`, last UTM step), backup export and import (Python page) |
+| Error explanations | Plain English for 16 error types plus frequent special cases (text mixed with numbers, a `...` left in the code, `None` from a missing `return`, `int('12.5')`). They give the line in the learner's file and the mobile units that teach the error |
+| Storage | `skilltrail.python.v1`, independent of the Finance Lab save (STORAGE.md): autosave, revision history, test runs, hints and solution, project grids, validated import |
+| Content | Module 0 (12 exercises), Module 1 (6 exercises) and Project 1, the UTM cleaner, in 6 steps (PYTHON-CURRICULUM.md §3) |
 
-**Not measured, because this environment cannot download them:** NumPy, pandas, matplotlib and SciPy. They are not on npm or PyPI for Pyodide's platform, and the Pyodide CDN and GitHub release files are blocked here.
+**Python loads only when an exercise page opens.** The Finance Lab never creates the runner iframe and never requests Pyodide (tested). The Finance Lab single-file preview has no runner: its Python page explains how to start the local server.
 
-To get these figures, run `FULL=1 ./fetch-pyodide.sh`, then the prototype's **Benchmark** button, on Théo's computer and, through `adb reverse`, on an Android phone. The button prints a JSON report to paste into the review.
+**CodeMirror: not adopted, for now.** The enhanced textarea covers indentation, running from the keyboard and leaving the editor with the keyboard. CodeMirror 6 (MIT) would add syntax colours, bracket matching and line numbers, at the cost of a dependency to bundle and keep accessible. Proposal: decide after Théo's first week of daily use, if the textarea is the main friction.
 
-**Consequences for the design:**
-1. Python start-up (~2.5 s here, likely more on a phone) must happen **once per workspace visit, in the background**, while the learner reads the instructions. It never happens on the Academy home page.
-2. After a forced stop, the restart costs another 2 s. A gentle interrupt (cross-origin isolation) avoids it in the common case.
-3. Exercises that need only the standard library are much cheaper. The programme starts with them on purpose (PYTHON-CURRICULUM.md: first project, the UTM cleaner).
+## 2. Isolation and security (verified)
 
-## 4. Availability in Pyodide 314.0.8 (checked in the lock file and by running it)
+**Architecture** (validated in tranche 1):
+- Academy embeds the runner, from **another origin**, in a hidden iframe.
+- The runner runs Pyodide 314.0.8 in a module **Web Worker**.
+- Messages follow protocol v1 and are validated on both sides.
 
-- **Works:**
-  - the standard library, including `sqlite3`, `zoneinfo`, `csv`, `unittest`, `doctest` and `ssl`;
-  - from the lock file: NumPy, pandas, matplotlib, SciPy, scikit-learn, statsmodels, BeautifulSoup and lxml, polars, duckdb, pytest.
-- **Does not work:**
-  - threads (`RuntimeError: can't start new thread`);
-  - `tkinter`;
-  - PyTorch (not in the distribution);
-  - live HTTP to third-party sites (by design here, and also limited by CORS in general).
+| Requirement | What is in place | How it was checked |
+|---|---|---|
+| CSPs actually applied | Runner, as headers: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; frame-ancestors <Academy>; base-uri 'none'; form-action 'none'`, plus a `<meta>` fallback. Academy (proposed for hosting and applied by the local server): `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src <runner>; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` | The headers are read back in the browser tests. Finance Lab and Python pages are used under Academy's CSP with no violation reported |
+| Origin and source of messages | Academy: `event.source` must be the iframe and `event.origin` the configured runner. Runner: `event.source` must be its parent and `event.origin` must be listed in `config.json`, then the first one is fixed | A message posted by Academy's own window during a run is ignored. Malformed messages are rejected with their reason |
+| Request ids, stale replies | One run at a time, each with a random id. A reply with another id is dropped. A second run while one is active gets `busy`. A watchdog drops the run and rebuilds the runner if it stops answering | Code review and browser tests |
+| Message sizes | Code ≤ 100,000 characters, tests ≤ 60,000, 5 files of at most 2 MB each, timeout 0.1–60 s, `argv` ≤ 10 × 200. Output in blocks of at most 16,000 characters, 100,000 per run, then a visible truncation note. At most 50 test results, with each field capped | Browser tests (rejections, output cap) |
+| Files given to Python | Only the files of the open exercise, copied into a `/data` folder that is emptied before every run | Browser test: `os.listdir('/data')` shows only those files |
+| Text and image output | Text is inserted with `textContent` only, and test results are escaped. An image must be base64 PNG and is shown in an `<img>`. **HTML or SVG from Python is never inserted** | Code review. No figure-producing package is offered yet |
+| Academy saves protected | The runner never receives a save. Python cannot read `localStorage`, the DOM, IndexedDB or the Cache API, cannot evaluate JavaScript, and cannot fetch Academy's files | The isolation probes run in Chromium, Firefox and WebKit (below), and the Academy save is checked unchanged |
+| Cookies | Neither Academy nor the runner sets any cookie, and no response carries `Set-Cookie`. For hosting, see §4: the runner should not share a site with anything that has cookies | Browser test (headers, `document.cookie`) |
+| Network | The CSP blocks every connection outside the runner origin. The runner origin holds only static, public files | Probes: fetch to Academy, fetch to the internet, WebSocket |
+| Forced stop and recovery | `KeyboardInterrupt` first (with isolation), then `terminate()` and a new worker. The code is saved by Academy before each run | Browser test: an endless loop is stopped, then code runs again |
 
-  Projects that need these run through the export path.
+**Browsers:**
+- **Chromium:** Chrome 158, the environment of this work.
+- **Firefox and WebKit:** Playwright's builds, in GitHub Actions; this environment cannot download them. In WebKit, a fetch refused by the CSP did not fail: it never answered, and the time limit stopped the run. Nothing was read either way.
+- **Playwright's WebKit is not Safari.** No real Safari test was done.
 
-## 5. Alternatives considered
+**Not promised:**
+- **Absolute isolation:** it rests on browsers' same-origin policy and CSP.
+- **A strict memory limit:** `terminate()` stops code, it does not cap memory, and a tab can still be killed by the browser.
+- **Tamper-proof tests:** learner code runs before the tests in the same interpreter and can interfere with them.
 
-| Option | Verdict |
-|---|---|
-| **Pyodide in an isolated runner** (above) | **Recommended.** Real CPython and the data stack, free, offline after one visit |
-| JupyterLite (notebooks on Pyodide) | Same runtime with a full notebook interface. It is heavy, has its own storage and interface, and is hard to fit into Academy's identity and evidence model. It may be offered later as a free-play notebook, never for graded work |
-| MicroPython in the browser | Starts fast but has no pandas or SciPy. Rejected for data work |
-| A server per learner (containers) | Costs money, needs a backend, and the data leaves the device. Rejected (zero euro, no paid backend) |
-| The learner's local Python only | Full power, but setup friction and no in-app feedback. **Kept as the export path** for projects 4 and 6 and for AI Engineering |
+## 3. Evidence (Bedrock rules, applied)
 
-## 6. Storage of Python projects
+- Running a program is not evidence.
+- A test run is evidence of correct behaviour **on the tested cases**. Each function exercise also tests **new data drawn at every test run** (seeded).
+- Hints and the solution are recorded separately, and the status says what happened: *on your own*, *with n hints*, *after the solution*, then *again on new data*.
+- Documentation, Stop and runtime crashes are never held against the learner.
+- The project is assessed with a grid of seven criteria: self-assessment and review, not evidence.
+- Python results are not yet shown in the Skill passport. Linking them is a tranche 3 decision.
 
-**In the prototype:** one `localStorage` key, `skilltrail.python.v1`, separate from every Academy key. It holds versioned projects with the last 20 versions of each file. This storage was verified to survive a reload and a worker crash.
+## 4. Hosting proposal (no change made; needs Théo's go)
 
-**For the real workspace:**
-- **IndexedDB** (on Academy's origin, never the runner's), with one object store per entity:
-  - projects (id, exercise version, environment version, files, `savedAt`);
-  - an append-only history of saves;
-  - imported datasets (bytes, name, sha256, at most 5 MB each).
-- **The same single-writer rule as Academy** (one tab writes), and a quarantine for unreadable data.
-- **Export and import** as one `.zip`: files, datasets and a `manifest.json` with versions. The import merges by project id and revision, never by overwriting, like Academy games. The same export runs with a local Python.
-- **Evidence** (attempts, hints, test results) would go into the Academy save through the normal progress API, by the page and never by the runner. A test result stays practice data, not a certificate.
+| | Proposal | Why |
+|---|---|---|
+| Academy | `academy.<Théo's domain>`: a free static project (for example Cloudflare Pages) with `academy/_headers.example` filled in | Théo's domain and brand; static files only |
+| Runner | A **separate registrable domain**, e.g. the free `<project>.pages.dev` address of a second static project, with `python-runner/_headers` (CSP with `frame-ancestors https://academy.<domain>`) | A subdomain of the same domain is the same *site*: cookies set for the parent domain would be sent to it, and some protections apply per site. A different site avoids both, at zero cost |
+| Configuration | Academy: `python/runner-origin.json` holds the runner's origin. Runner: `config.json` → `hostOrigins` holds Academy's origin. Pyodide files are copied into the runner project by `fetch-pyodide.sh` before upload | Both are static files, and nothing secret is involved |
 
-## 7. Offline
+- **Zero euro:** two free static projects, with no backend and no paid add-on.
+- **To decide with Théo:**
+  - the domain;
+  - whether the Pyodide files (13.5 MB) live in the runner project (preferred: offline use and no third party) or come from the Pyodide CDN;
+  - the access (public or private alpha).
+- **Local development does not depend on any of this:** `python3 academy/tools/serve-python.py`.
 
-Feasible and measured. A service worker on the runner's origin precaches the runtime on install. After one online visit, the runner reloads and runs code with the network off: ready in 1.7 s. The scientific packages would be cached on first use.
+## 5. Measurements
 
-Academy's own page would need its own offline cache. That is a separate decision, not needed for alpha use.
+The only figures are those of tranche 1, measured on a cloud VM with headless Chrome. They are **not** Théo's computer or phone.
 
-## 8. UX proposal (lot D)
-
-The prototype's host page is a first, deliberately plain version (`prototypes/python-runner/host/`). It uses the Academy palette, type and buttons, and a three-column desktop layout:
-
-1. **Instructions:** the objective, the "seen on mobile" recap (unit ids), progressive hints (`details`, each opening recorded as help, as in Finance Lab items), documentation excerpts, files and datasets, import.
-2. **Editor:** a textarea in the prototype, with these behaviours:
-   - Tab inserts four spaces;
-   - Ctrl/⌘ + Enter runs the code;
-   - no wrapping;
-   - saved on this device after 400 ms.
-
-   Buttons: Run, Run the tests, Stop, Export. A code editor (for example CodeMirror 6, MIT licence; size to measure) is worth evaluating in tranche 2 for indentation, brackets and highlighting, but only if the textarea proves painful in daily use.
-3. **Results:** the console (stderr in a different colour, a "Finished / Stopped" line with the time), tests with ✓/✗ and an explanation for each failure, and figures.
-
-**Rules carried over from the Finance Lab:**
-- Python loads only inside the workspace, never on the home page.
-- Nothing is evidence unless graded.
-- Open projects are assessed with a grid, never auto-graded.
-- A stop is never a failure.
-- On a phone, the workspace is read-only (code and results) until phone measurements say otherwise.
-
-## 9. Recommendations for Forge tranche 2
-
-1. **Théo runs `FULL=1`** and the Benchmark on his computer and on an Android phone, then pastes the reports. Packages are decided on those figures.
-2. **Decide the runner's origin for alpha hosting** (Théo). Locally, the second port already works.
-3. **Port the runner into Academy** as `academy/python/`, a lazily loaded module with its own tests:
-   - message protocol v1 and its validation;
-   - the CSP (as `<meta>` where headers are not available, with `frame-ancestors` handled by the host, because a `<meta>` CSP cannot set it);
-   - IndexedDB storage, export and import.
-   Rerun the 33 checks in CI. Pyodide would be fetched in CI from npm; the packages would be cached, or their tests skipped with a visible notice.
-4. **Module 0, "From reading to writing"** (about 12 exercises), then **Project 1, the UTM cleaner**: standard library only, so the whole first module works with the 6.4 MB core.
-5. **Test the isolation in Firefox** (Playwright) and, if possible, Safari, before any outside tester.
+The scientific stack (NumPy, pandas, matplotlib, SciPy) is not offered and not measured. It will be measured before it is integrated, with the prototype's Benchmark page (`prototypes/python-runner/`, procedure in `TESTING-PYTHON.md`, optional).

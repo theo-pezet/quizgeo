@@ -1,0 +1,633 @@
+{
+ "generatedBy": "academy/tools/python-activities.mjs",
+ "activities": [
+  {
+   "id": "python:py0.ctr",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-2",
+    "py-2",
+    "py-8"
+   ]
+  },
+  {
+   "id": "python:py0.text-to-numbers",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-2",
+    "py-2",
+    "py-err-2"
+   ]
+  },
+  {
+   "id": "python:py0.pacing",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-8",
+    "py-start-5",
+    "py-3"
+   ]
+  },
+  {
+   "id": "python:py0.roas-action",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-3",
+    "py-3"
+   ]
+  },
+  {
+   "id": "python:py0.conversion-rate",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-5",
+    "py-3",
+    "py-err-2"
+   ]
+  },
+  {
+   "id": "python:py0.daily-spend",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-4",
+    "py-3",
+    "py-4"
+   ]
+  },
+  {
+   "id": "python:py0.losing",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-4",
+    "py-4",
+    "py-concepts-1"
+   ]
+  },
+  {
+   "id": "python:py0.runway",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-3",
+    "py-start-4"
+   ]
+  },
+  {
+   "id": "python:py0.by-channel",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4"
+   ]
+  },
+  {
+   "id": "python:py0.split-budget",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4",
+    "py-8",
+    "py-start-5"
+   ]
+  },
+  {
+   "id": "python:py0.report",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-2",
+    "py-4",
+    "py-6"
+   ]
+  },
+  {
+   "id": "python:py0.channel-summary",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4",
+    "py-concepts-2",
+    "py-start-5"
+   ]
+  },
+  {
+   "id": "python:py1.campaign-name",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-5",
+    "py-6"
+   ]
+  },
+  {
+   "id": "python:py1.kpi-line",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-2",
+    "py-6"
+   ]
+  },
+  {
+   "id": "python:py1.query-pairs",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4",
+    "py-5",
+    "py-12"
+   ]
+  },
+  {
+   "id": "python:py1.urls",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-12",
+    "py-regex-1"
+   ]
+  },
+  {
+   "id": "python:py1.regex",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ]
+  },
+  {
+   "id": "python:py1.csv-totals",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13",
+    "py-regex-1",
+    "py-err-3"
+   ]
+  },
+  {
+   "id": "python:py1.utm-1",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-5",
+    "py-regex-1"
+   ]
+  },
+  {
+   "id": "python:py1.utm-2",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-regex-1",
+    "py-err-4"
+   ]
+  },
+  {
+   "id": "python:py1.utm-3",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-4",
+    "py-regex-1",
+    "py-5"
+   ]
+  },
+  {
+   "id": "python:py1.utm-4",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-regex-1",
+    "py-12"
+   ]
+  },
+  {
+   "id": "python:py1.utm-5",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-13",
+    "py-regex-1",
+    "py-err-3"
+   ]
+  },
+  {
+   "id": "python:py1.utm-6",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-outils-1",
+    "py-case-1",
+    "py-err-4"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "python:py0.ctr",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.ctr",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.ctr",
+   "type": "practises",
+   "to": "concept:python-programs"
+  },
+  {
+   "from": "python:py0.text-to-numbers",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.text-to-numbers",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.pacing",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.pacing",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.roas-action",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.roas-action",
+   "type": "practises",
+   "to": "concept:comparisons-and-logic"
+  },
+  {
+   "from": "python:py0.roas-action",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.conversion-rate",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.conversion-rate",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.conversion-rate",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.daily-spend",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.daily-spend",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.daily-spend",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py0.runway",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.runway",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.runway",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.by-channel",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.by-channel",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py1.campaign-name",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py1.campaign-name",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py1.kpi-line",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py1.kpi-line",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py1.query-pairs",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py1.query-pairs",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py1.query-pairs",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.urls",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.urls",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py1.regex",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py1.regex",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py1.csv-totals",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py1.csv-totals",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py1.csv-totals",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py1.utm-1",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py1.utm-1",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py1.utm-1",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py1.utm-2",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.utm-2",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py1.utm-3",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.utm-3",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py1.utm-3",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py1.utm-4",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.utm-4",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py1.utm-4",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py1.utm-5",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py1.utm-5",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py1.utm-5",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py1.utm-6",
+   "type": "practises",
+   "to": "concept:local-dev-environment"
+  },
+  {
+   "from": "python:py1.utm-6",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py1.utm-6",
+   "type": "practises",
+   "to": "concept:writing-code-from-scratch"
+  }
+ ]
+}

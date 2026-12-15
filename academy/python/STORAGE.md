@@ -7,7 +7,8 @@ The Python workspace keeps its data in its own `localStorage` key, on Academy's 
   "schema": "skilltrail.python", "version": 1,
   "exercises": { "py0.ctr": { "head": "<revision id>", "revisions": [ { "id": "…", "at": "ISO date", "kind": "autosave|run|test|reset|import|start", "code": "…" } ] } },
   "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "at": "…", "seed": 123, "passed": 2, "total": 2, "ok": true, "failed": [] } ],
-  "help": [ { "id": "…", "exerciseId": "py0.ctr", "type": "hint-1|hint-2|hint-3|solution", "at": "…" } ]
+  "help": [ { "id": "…", "exerciseId": "py0.ctr", "type": "hint-1|hint-2|hint-3|solution", "at": "…" } ],
+  "reviews": { "utm-url-cleaner": { "checked": [0, 2], "at": "…" } }
 }
 ```
 
@@ -29,6 +30,8 @@ The Python workspace keeps its data in its own `localStorage` key, on Academy's 
 | *Passed with n hints* | Hints were seen before the first passing test run |
 | *Passed after seeing the solution* | The solution was seen before the first passing test run |
 | *…then again on new data* | After the solution, another passing test run used a different seed |
+
+`reviews` is optional: the self-assessment grid of an open project. It is not evidence. On import, ours is kept when both sides differ, and the difference is reported as a conflict.
 
 ## Failures
 

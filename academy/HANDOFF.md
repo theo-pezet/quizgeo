@@ -461,3 +461,25 @@ Notes for the next developer:
   - `curriculum.test.mjs` fails if either is stale or if a mobile id disappears.
 - **The prototype is outside every build and CI job.** Its Pyodide files are git-ignored, so run `./fetch-pyodide.sh` first.
 - **The prototype's measurements come from a 2-vCPU cloud VM with headless Chrome.** Package figures (NumPy, pandas, matplotlib) and phone figures are still missing: see `prototypes/python-runner/README.md`.
+
+# Mission FORGE, tranche 2 (Claude, 15 Dec 2026)
+
+| Delivery | Commit | Content |
+|---|---|---|
+| 1 | bc204aa | Python Workspace v1: runner on its own origin (`python-runner/`), protocol v1, storage `skilltrail.python.v1`, workspace page, Module 0 (12 exercises), content tests in Pyodide (Node), browser tests including isolation probes; CI fetches Pyodide and runs the isolation tests in Firefox and WebKit |
+| 2 | (this commit) | Module 1 (6 exercises) and Project 1, the UTM cleaner (6 steps, `.zip` export with pytest tests); `argv` and `sys.exit(0)` support; output sent in blocks; Academy's proposed CSP applied by the local server and tested; hosting proposal; `curriculum/python-activities.json`; docs (PYTHON-WORKSPACE.md rewritten, PYTHON-CURRICULUM.md §3, TESTING-PYTHON.md, `python/PROTOCOL.md`, `python/STORAGE.md`) |
+
+Notes for the next developer:
+- **Running locally.**
+  - `./academy/python-runner/fetch-pyodide.sh`, then `python3 academy/tools/serve-python.py`.
+  - Unit tests: `node --test "academy/**/*.test.mjs"`. The Python checks are skipped, with a message, if Pyodide is missing.
+  - Browser tests: `CHROME_PATH=… python3 -m pytest academy/tests/browser`; `PY_BROWSERS=chromium,firefox,webkit` where those are installed.
+- **Python content is data** (`python/content/*.mjs`). An exercise needs:
+  - mobile unit ids and concepts from the map;
+  - three hints and a solution;
+  - Python tests (`test_*` functions with a docstring; `SEED` for new data);
+  - at least one wrong answer that the tests must reject.
+  
+  After adding exercises, run `node academy/tools/python-activities.mjs`.
+- **Changing an exercise.** A published exercise changes with a new `version` (attempts record it). Code saves are kept as they are.
+- **Do not serve `python-runner/` from Academy's origin.** The local server refuses it, and the client refuses a runner on its own origin.

@@ -1,0 +1,9 @@
+# Proposed response headers for Academy when hosted as a static site
+# (Cloudflare Pages / Netlify format). NOT deployed: hosting needs Théo's go.
+# Replace RUNNER_ORIGIN with the runner's real origin. The local server
+# (tools/serve-python.py) sends the same policy, so it is tested.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src RUNNER_ORIGIN; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

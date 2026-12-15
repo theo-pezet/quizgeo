@@ -57,10 +57,23 @@ def page(pybrowser, origins):
     p.errors, p.requests = [], []
     p.on("pageerror", lambda e: p.errors.append(str(e)))
     p.on("request", lambda r: p.requests.append(r.url))
+    p.csp = []
+    p.on("console", lambda m: p.csp.append(m.text) if "Content Security Policy" in m.text or "Content-Security-Policy" in m.text else None)
     p.goto(origins[0] + "/")
     p.wait_for_selector("#nav button")
     yield p
     ctx.close()
+
+
+def wait_until(p, expr, timeout=20000):
+    # Academy runs under a strict CSP (no eval), which Playwright's
+    # wait_for_function needs: poll with evaluate instead.
+    end = time.time() + timeout / 1000
+    while time.time() < end:
+        if p.evaluate(expr):
+            return
+        time.sleep(0.1)
+    raise AssertionError("timed out waiting for: " + expr)
 
 
 def act(p, action):
@@ -71,14 +84,14 @@ def open_exercise(p, ex="py0.ctr"):
     act(p, "lab")
     p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
     act(p, f"py-open-{ex}")
-    p.wait_for_function("document.getElementById('pyStatus').textContent.includes('ready')", timeout=60000)
+    wait_until(p, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
 
 
 def run(p, code, tests=False, ex="py0.ctr"):
     p.fill("#pyCode", code)
     p.locator("#pyConsole").evaluate("e => e.textContent = ''")
     act(p, f"py-{'test' if tests else 'run'}-{ex}")
-    p.wait_for_function("!['Running…', 'Running your code, then the tests…', 'Loading'].some(t => document.getElementById('pyStatus').textContent.startsWith(t))", timeout=40000)
+    wait_until(p, "!['Running…', 'Running your code, then the tests…', 'Loading'].some(t => document.getElementById('pyStatus').textContent.startsWith(t))", 40000)
     return p.inner_text("#pyConsole")
 
 
@@ -89,6 +102,13 @@ def test_finance_lab_never_loads_python(page, origins):
     act(page, "l-lesson-math.percentages")
     assert not [u for u in page.requests if origins[1] in u or "pyodide" in u]
     assert page.locator("iframe").count() == 0
+    # The Finance Lab runs under Academy's proposed CSP without violations.
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-executive")
+    act(page, "l-lesson-exec.risk")
+    act(page, "skill")
+    assert page.csp == [] and page.errors == []
 
 
 def test_flow_error_explained_tests_saved(page, origins):
@@ -129,8 +149,8 @@ def test_stop_and_recover(page):
     act(page, "py-run-py0.ctr")
     time.sleep(1)
     act(page, "py-stop")
-    page.wait_for_function("document.getElementById('pyStatus').textContent.startsWith('Stopped')", timeout=20000)
-    page.wait_for_function("document.getElementById('pyStatus').textContent.includes('restarted')", timeout=30000)
+    wait_until(page, "document.getElementById('pyStatus').textContent.startsWith('Stopped')", 20000)
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('restarted')", 30000)
     assert "alive" in run(page, "print('alive')")
 
 
@@ -152,7 +172,10 @@ def test_isolation_probes(page, origins, pybrowser):
     for name, code in PROBES.items():
         out = run(page, code.replace("ACADEMY", origins[0]))
         assert "academy-save" not in out and "runnerOrigin" not in out, f"{pybrowser.kind}: Python reached {name}: {out}"
-        assert "Error" in out or "error" in out, f"{pybrowser.kind}: {name} did not fail: {out}"
+        # Blocked either way: an error, or (seen in Playwright's WebKit for a
+        # fetch refused by the CSP) a request that never answers until the
+        # time limit stops the run. In both cases nothing was read.
+        assert "Error" in out or "error" in out or "Time limit reached" in out, f"{pybrowser.kind}: {name} did not fail: {out}"
     assert "academy-save" in page.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')")
     assert page.evaluate("document.cookie") == ""
 
@@ -165,7 +188,7 @@ def test_messages_and_limits(page, origins):
     page.evaluate("window.postMessage({v: 1, type: 'done', id: 'r1'}, '*')")
     time.sleep(0.3)
     assert page.inner_text("#pyStatus").startswith("Running")
-    page.wait_for_function("document.getElementById('pyStatus').textContent.startsWith('Finished')")
+    wait_until(page, "document.getElementById('pyStatus').textContent.startsWith('Finished')")
     # The runner rejects malformed messages from the page.
     rejected = page.evaluate("""() => new Promise(res => {
       const f = document.querySelector('iframe[title="Python runner"]'); const got = [];
@@ -194,3 +217,28 @@ def test_headers_and_origin_separation(page, origins):
     assert "set-cookie" not in r.headers
     assert page.request.get(origins[0] + "/python-runner/index.html").status == 404
     assert json.loads(page.request.get(origins[1] + "/config.json").text())["hostOrigins"] == [origins[0]]
+
+
+def test_utm_project_runs_exports_and_works_locally(page, origins, tmp_path, pybrowser):
+    if pybrowser.kind != "chromium":
+        pytest.skip("export flow checked once")
+    open_exercise(page, "py1.utm-6")
+    script = page.evaluate("import('/python/content/module1.mjs').then(m => m.UTM_SCRIPT)")
+    out = run(page, script, ex="py1.utm-6")
+    assert "6 URLs: 1 ok, 2 fixed, 2 needs attention, 1 invalid" in out
+    run(page, script, tests=True, ex="py1.utm-6")
+    assert "passed" in page.inner_text("#pyTests") and "✗" not in page.inner_text("#pyTests")
+    page.locator('#pyGrid input[value="0"]').check()
+    assert page.evaluate("JSON.parse(localStorage.getItem('skilltrail.python.v1')).reviews['utm-url-cleaner'].checked") == [0]
+    with page.expect_download() as d:
+        act(page, "py-zip-py1.utm-6")
+    z = tmp_path / "p.zip"
+    d.value.save_as(z)
+    import subprocess, sys, zipfile
+    zipfile.ZipFile(z).extractall(tmp_path)
+    proj = tmp_path / "utm_cleaner"
+    r = subprocess.run([sys.executable, "utm_cleaner.py", "urls.csv", "report.csv"], cwd=proj, capture_output=True, text=True)
+    assert r.returncode == 0 and "6 URLs" in r.stdout, r.stderr
+    if importlib.util.find_spec("pytest"):
+        t = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=proj, capture_output=True, text=True)
+        assert t.returncode == 0, t.stdout[-500:]

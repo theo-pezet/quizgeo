@@ -67,12 +67,20 @@ self.onmessage = async (e) => {
     }
     ns = py.globals.get("dict")();
     ns.set("__name__", "__main__");
+    // Command-line arguments for scripts (e.g. python utm_cleaner.py in.csv out.csv).
+    py.pyimport("sys").argv = py.toPy(["main.py", ...(m.argv ?? [])]);
+    let exitCode = 0;
     try {
-      await py.runPythonAsync(m.code, { globals: ns, filename: "main.py" });
+      exitCode = await harness.get("run_main")(m.code, ns);
     } catch (err) {
       flushAll();
       post({ type: "stderr", id, text: cleanTraceback(String(err.message ?? err)) });
       return post({ type: "error", id, error: String(err.type ?? "Error"), ms: performance.now() - t0 });
+    }
+    if (exitCode !== 0) {
+      flushAll();
+      post({ type: "stderr", id, text: `[The program exited with code ${exitCode}.]\n` });
+      return post({ type: "error", id, error: "SystemExit", ms: performance.now() - t0 });
     }
     flushAll();
     if (m.tests) {
@@ -98,7 +106,7 @@ function cleanTraceback(text) {
   const out = [];
   let skip = false;
   for (const line of lines) {
-    if (/^\s+File "\/lib\/python/.test(line)) {
+    if (/^\s+File "(\/lib\/python|<exec>)/.test(line)) {
       skip = true;
       continue;
     }

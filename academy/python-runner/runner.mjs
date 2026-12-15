@@ -94,6 +94,7 @@ export function validate(m) {
   if (!Number.isInteger(m.timeoutMs) || m.timeoutMs < LIMITS.timeoutMs.min || m.timeoutMs > LIMITS.timeoutMs.max) return "bad timeout";
   if (!Array.isArray(m.files) || m.files.length > LIMITS.files) return "too many files";
   for (const f of m.files) if (!f || typeof f !== "object" || !isName(f.name) || !(f.bytes instanceof ArrayBuffer) || f.bytes.byteLength > LIMITS.fileBytes) return "bad file";
+  if (m.argv !== undefined && (!Array.isArray(m.argv) || m.argv.length > 10 || !m.argv.every((a) => typeof a === "string" && a.length <= 200))) return "bad argv";
   if (m.tests !== undefined && m.tests !== null) {
     if (typeof m.tests !== "object" || typeof m.tests.code !== "string" || m.tests.code.length > LIMITS.testsChars || !Number.isInteger(m.tests.seed)) return "bad tests";
   }
@@ -126,6 +127,7 @@ addEventListener("message", async (e) => {
     code: m.code,
     files: m.files.map((f) => ({ name: f.name, bytes: f.bytes.slice(0) })), // copies: the worker never shares the host's buffers
     tests: m.tests ? { code: m.tests.code, seed: m.tests.seed } : null,
+    argv: m.argv ?? [],
   });
 });
 

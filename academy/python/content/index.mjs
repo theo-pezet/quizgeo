@@ -1,7 +1,50 @@
 // Python workspace content: modules and their exercises, in order.
 import { MODULE0 } from "./module0.mjs";
+import { MODULE1 } from "./module1.mjs";
 
-export const MODULES = [MODULE0];
+export const MODULES = [MODULE0, MODULE1];
 export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
 export const exerciseById = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 export const moduleOf = (id) => MODULES.find((m) => m.exercises.some((e) => e.id === id));
+
+// Titles of the mobile Python units (as in the app; checked against
+// curriculum/inventory/mobile-python.json by content.test.mjs).
+export const MOBILE_TITLES = {
+ "py-start-1": "Python: first lines",
+ "py-start-2": "Python: variables and types",
+ "py-start-3": "Python: making decisions",
+ "py-start-4": "Python: lists and loops",
+ "py-start-5": "Python: functions",
+ "py-1": "The terminal",
+ "py-2": "First steps",
+ "py-concepts-1": "Variables, booleans and None",
+ "py-3": "Conditions, loops, functions",
+ "py-4": "Lists and dictionaries",
+ "py-concepts-2": "Collections and comprehensions",
+ "py-5": "Working with text",
+ "py-6": "Checking and formatting text",
+ "py-oop-1": "Classes and objects",
+ "py-regex-1": "Regex, dates and files",
+ "py-err-1": "Read an error",
+ "py-err-2": "Everyday errors",
+ "py-err-3": "Files, modules and network errors",
+ "py-err-4": "Handle errors",
+ "py-7": "Reading errors",
+ "py-8": "Operators",
+ "py-pratiques-1": "Writing clean code",
+ "py-outils-1": "The developer’s workshop",
+ "py-advanced-1": "Advanced functions, idiomatic Python",
+ "py-audit-1": "The AI wrote this for you",
+ "py-test-1": "Testing Python code",
+ "py-9": "Pandas: reading data",
+ "py-10": "Pandas: cleaning and aggregating",
+ "py-11": "Pandas: analyzing",
+ "py-data-1": "Pandas: the concepts",
+ "py-sql-1": "SQL from Python",
+ "py-ia-1": "Python for AI",
+ "py-12": "HTTP requests",
+ "py-13": "Files",
+ "py-web-1": "APIs, JSON and scraping",
+ "py-http-1": "Python and HTTP APIs",
+ "py-case-1": "Case studies"
+};

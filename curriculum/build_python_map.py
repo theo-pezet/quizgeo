@@ -41,6 +41,7 @@ C = {
  # ---------- Files and data formats
  "files-and-paths": ("Files and paths: open, with, pathlib, listing folders", "practice", [("py-13", None), ("py-regex-1", ["pathlib.Path"])]),
  "csv-and-json-stdlib": ("CSV and JSON with the standard library", "practice", [("py-regex-1", ["json.loads() / json.dumps()", "csv.DictReader / DictWriter"]), ("py-web-1", ["JSON"])]),
+ "urls-and-tracking-parameters": ("URLs and tracking parameters (urllib.parse, UTM)", "practice", [("py-regex-1", ["Business regexes: email and UTM"]), ("py-12", ["params={}"])], "Added in Forge tranche 2 for Module 1 and the UTM cleaner; the cards are also linked to their main concepts."),
  "regular-expressions": ("Regular expressions (search, findall, sub, groups)", "practice", [("py-regex-1", ["re module: search, findall, sub", "Character classes and quantifiers", "Capture groups", "Business regexes: email and UTM"])]),
  "dates-and-times": ("Dates and times: datetime, strptime, timedelta, time zones", "practice", [("py-regex-1", ["datetime.now() and strftime()", "strptime() and timedelta", "zoneinfo and ISO 8601"]), ("py-data-1", ["datetime"])]),
  # ---------- Errors, debugging, quality
@@ -107,7 +108,7 @@ P = {
  "campaign-performance-report": ("Campaign performance report: from a raw ads export to CPA and ROAS by channel, a chart and a written conclusion",
    ["writing-code-from-scratch", "files-and-paths", "csv-and-json-stdlib", "functions", "dictionaries", "pandas-reading-data", "pandas-cleaning", "pandas-aggregating", "charts-with-matplotlib", "data-validation", "descriptive-statistics-in-python"]),
  "utm-url-cleaner": ("UTM and URL cleaner: normalise tracking parameters in an analytics export and flag anomalies, with tests",
-   ["string-methods", "regular-expressions", "dictionaries", "csv-and-json-stdlib", "functions", "testing-with-pytest", "exception-handling", "data-validation"]),
+   ["string-methods", "regular-expressions", "urls-and-tracking-parameters", "dictionaries", "csv-and-json-stdlib", "files-and-paths", "functions", "testing-with-pytest", "exception-handling", "data-validation", "local-dev-environment"]),
  "weekly-report-automation": ("Weekly report automation: a folder of exports becomes a week-over-week report, logged and robust; run on a schedule on your own computer",
    ["files-and-paths", "dates-and-times", "pandas-joining", "pandas-aggregating", "time-series-in-pandas", "exception-handling", "debugging-and-logging", "code-quality", "local-dev-environment", "automation-and-scheduling"]),
  "ab-test-reanalysis": ("A/B test re-analysis: recompute a test's effect, interval and power in code and compare with the Finance Lab",
@@ -121,8 +122,9 @@ P = {
 }
 ids = {c["id"] for c in concepts}
 projects = []
+AVAILABLE = {"utm-url-cleaner"}  # built in Academy (python/content/module1.mjs); checked by academy/python/content.test.mjs
 for pid, (label, applied) in P.items():
-    projects.append({"id": pid, "labels": {"en": label}, "status": "proposed"})
+    projects.append({"id": pid, "labels": {"en": label}, "status": "available" if pid in AVAILABLE else "proposed"})
     for cid in applied:
         assert cid in ids, cid
         links.append({"from": f"project:{pid}", "type": "applies", "to": f"concept:{cid}", "reviewedBy": BY})

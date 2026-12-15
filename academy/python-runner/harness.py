@@ -30,3 +30,20 @@ def run_tests(learner_ns, tests_src, seed, output):
             where = f" (line {frames[-1].lineno} of your code)" if frames else ""
             results.append({"name": name, "doc": doc, "ok": False, "message": f"{type(e).__name__}: {e}{where}"})
     return results
+
+
+async def run_main(code, ns):
+    """Run the learner's program (top-level await allowed). Returns the exit
+    code: sys.exit(0) or no exit is 0; other exceptions propagate."""
+    import ast
+
+    compiled = compile(code, "main.py", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    try:
+        result = eval(compiled, ns)
+        if result is not None and hasattr(result, "__await__"):
+            await result
+    except SystemExit as e:
+        if e.code in (None, 0):
+            return 0
+        return e.code if isinstance(e.code, int) else 1
+    return 0

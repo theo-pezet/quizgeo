@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { MODULES, EXERCISES } from "./content/index.mjs";
+import { MODULES, EXERCISES, MOBILE_TITLES } from "./content/index.mjs";
 
 const root = new URL("../../", import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -33,6 +33,7 @@ test("exercises are well formed and linked to real mobile units and mapped conce
     if (e.kind === "function") assert.ok(e.tests.includes("SEED"), e.id + ": functions are also tested on new data");
   }
   for (const m of MODULES) assert.ok(m.exercises.length && m.title && m.recap);
+  assert.deepEqual(MOBILE_TITLES, Object.fromEntries(inventory.units.map((u) => [u.id, u.title])), "mobile titles follow the inventory");
 });
 
 async function python() {
@@ -70,12 +71,15 @@ async function runWithTests(env, ex, code, seed) {
   for (const [name, text] of Object.entries(ex.files ?? {})) py.FS.writeFile("/data/" + name, text);
   const ns = py.globals.get("dict")();
   ns.set("__name__", "__main__");
+  py.pyimport("sys").argv = py.toPy(["main.py", ...(ex.argv ?? [])]);
   harness.get("arm")();
   try {
-    await py.runPythonAsync(code, { globals: ns, filename: "main.py" });
+    const exit = await harness.get("run_main")(code, ns);
+    if (exit !== 0) return { error: "exit code " + exit, results: [] };
   } catch (e) {
-    harness.get("disarm")();
     return { error: String(e.message).trim().split("\n").at(-1), results: [] };
+  } finally {
+    harness.get("disarm")();
   }
   harness.get("arm")();
   let r;

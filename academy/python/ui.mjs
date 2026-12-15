@@ -7,18 +7,14 @@
 // evidence of correct behaviour on the tested cases only; hints and the
 // solution are recorded and shown; documentation and Stop cost nothing.
 
-import { MODULES, EXERCISES, exerciseById, moduleOf } from "./content/index.mjs";
+import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
+import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup } from "./store.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
 
-const MOBILE_TITLES = {
-  "py-start-1": "Python: first lines", "py-start-2": "Python: variables and types", "py-start-3": "Python: making decisions", "py-start-4": "Python: lists and loops", "py-start-5": "Python: functions",
-  "py-1": "The terminal", "py-2": "First steps", "py-concepts-1": "Variables, booleans and None", "py-3": "Conditions, loops, functions", "py-4": "Lists and dictionaries", "py-concepts-2": "Collections and comprehensions",
-  "py-5": "Working with text", "py-6": "Checking and formatting text", "py-regex-1": "Regex, dates and files", "py-err-1": "Read an error", "py-err-2": "Everyday errors", "py-err-3": "Files, modules and network errors",
-  "py-err-4": "Handle errors", "py-7": "Reading errors", "py-8": "Operators", "py-pratiques-1": "Writing clean code", "py-test-1": "Testing Python code", "py-13": "Files", "py-web-1": "APIs, JSON and scraping", "py-case-1": "Case studies",
-};
+
 
 export function createPythonUI(ctx) {
   const { esc, btn, heading } = ctx;
@@ -85,6 +81,7 @@ export function createPythonUI(ctx) {
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Ctrl/⌘+Enter runs · Esc then Tab leaves the editor</p>
   <div class="actions">
    ${btn("Run", "py-run-" + ex.id, true)}${btn("Run the tests", "py-test-" + ex.id)}${btn("Stop", "py-stop")}${btn("Export main.py", "py-export-" + ex.id)}
+   ${ex.export ? btn("Export the project (.zip)", "py-zip-" + ex.id) : ""}
    ${v.confirmReset ? `<span class="pyconfirm">Replace your code with the starting code? Your current code stays in the history. ${btn("Yes, reset", "py-resetyes-" + ex.id)} ${btn("Cancel", "py-resetno-" + ex.id)}</span>` : btn("Reset…", "py-reset-" + ex.id)}
   </div>
  </section>
@@ -96,9 +93,16 @@ export function createPythonUI(ctx) {
   <h2>Tests</h2>
   <ul id="pyTests" class="pytests"><li class="muted">${esc(stt.label)}. Tests check your code on the examples and on new data.</li></ul>
   <div id="pyFigures"></div>
+  ${ex.export ? projectGrid(ex) : ""}
   <div class="actions">${i > 0 ? btn("← Previous", "py-open-" + list[i - 1].id) : ""}${i < list.length - 1 ? btn("Next →", "py-open-" + list[i + 1].id) : ""}</div>
  </section>
 </div>`;
+  }
+
+  // Open project: self-assessed with a grid and reviewed, never auto-graded.
+  function projectGrid(ex) {
+    const checked = new Set(st().review(ex.project)?.checked ?? []);
+    return `<form id="pyGrid" data-project="${esc(ex.project)}"><h2>Project review</h2><p class="tiny muted">For you (and a reviewer): passing the tests does not show everything below. Not recorded as evidence.</p><fieldset class="choice"><legend><strong>My cleaner…</strong></legend>${PROJECT_GRID.map((c, k) => `<label><input type="checkbox" name="c${k}" value="${k}"${checked.has(k) ? " checked" : ""}> ${esc(c)}</label>`).join("")}</fieldset><p class="tiny muted" role="status" id="pyGridScore">${checked.size}/${PROJECT_GRID.length}</p></form>`;
   }
 
   function runnerLine() {
@@ -175,7 +179,7 @@ export function createPythonUI(ctx) {
     lastSeed = 1 + Math.floor(Math.random() * 2_000_000_000);
     const files = Object.entries(ex.files ?? {}).map(([name, text]) => ({ name, bytes: new TextEncoder().encode(text).buffer }));
     pending = [];
-    const r = await client.run(code, { files, tests: withTests ? { code: ex.tests, seed: lastSeed } : null, timeoutMs: ex.timeoutMs ?? 8000, onOutput: out });
+    const r = await client.run(code, { files, tests: withTests ? { code: ex.tests, seed: lastSeed } : null, timeoutMs: ex.timeoutMs ?? 8000, argv: ex.argv ?? [], onOutput: out });
     running = false;
     flushOut();
     if (r.type === "rejected") return setStatus(r.message === "busy" ? "Python is still busy: wait or press Stop." : "The runner refused this run (" + r.message + ").");
@@ -279,6 +283,19 @@ export function createPythonUI(ctx) {
         return rerender(ex, "#pyCode", true);
       case "export":
         return ex && download("main.py", new Blob([document.getElementById("pyCode").value], { type: "text/x-python" }));
+      case "zip": {
+        if (!ex?.export) return;
+        const code = document.getElementById("pyCode").value;
+        saveNow(ex.id, code, "run");
+        const files = [
+          ["utm_cleaner/utm_cleaner.py", code],
+          ["utm_cleaner/test_utm_cleaner.py", EXPORT_TESTS],
+          ["utm_cleaner/urls.csv", EXPORT_DATA],
+          ["utm_cleaner/README.md", EXPORT_README + (code.includes('if __name__ == "__main__"') ? "" : "\nNote: your script has no if __name__ == \"__main__\": block yet, so running it from the command line does nothing.\n")],
+          ["utm_cleaner/skilltrail-project.json", JSON.stringify({ format: "skilltrail.python.project", version: 1, project: ex.project, exercise: ex.id, exerciseVersion: ex.version, exportedAt: new Date().toISOString(), python: ">=3.10" }, null, 1)],
+        ];
+        return download("utm_cleaner.zip", new Blob([zip(files)], { type: "application/zip" }));
+      }
       case "backup":
         return download(`skilltrail-python-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(exportBackup(st()), null, 1)], { type: "application/json" }));
     }
@@ -294,6 +311,12 @@ export function createPythonUI(ctx) {
   }
 
   function input(el) {
+    if (el.form?.id === "pyGrid") {
+      const ticked = [...el.form.querySelectorAll("input:checked")].map((x) => Number(x.value));
+      st().saveReview(el.form.dataset.project, ticked);
+      document.getElementById("pyGridScore").textContent = `${ticked.length}/${PROJECT_GRID.length}`;
+      return;
+    }
     if (el.id !== "pyCode") return;
     clearTimeout(timer);
     timer = setTimeout(() => saveNow(el.dataset.exercise, el.value), 500);

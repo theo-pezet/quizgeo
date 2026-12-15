@@ -34,6 +34,23 @@ def runner_csp(academy_origin):
     ])
 
 
+def academy_csp(runner_origin):
+    # Proposed policy for Academy itself (also in academy/_headers.example):
+    # only its own scripts, the runner as the only frame, no other connection.
+    return "; ".join([
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline'",  # a few style="" attributes
+        "img-src 'self' data: blob:",
+        "connect-src 'self'",
+        f"frame-src {runner_origin}",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+        "frame-ancestors 'none'",
+    ])
+
+
 def make_handler(role, cfg, isolated):
     class H(http.server.SimpleHTTPRequestHandler):
         extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, **TYPES}
@@ -49,6 +66,7 @@ def make_handler(role, cfg, isolated):
                 self.send_header("Cross-Origin-Resource-Policy", "cross-origin" if isolated else "same-origin")
                 self.send_header("Cache-Control", "no-cache")
             else:
+                self.send_header("Content-Security-Policy", academy_csp(cfg["runner"]))
                 self.send_header("Cache-Control", "no-cache")
             if isolated:
                 self.send_header("Cross-Origin-Opener-Policy", "same-origin")

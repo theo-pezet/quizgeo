@@ -82,3 +82,14 @@ test("python map: every concept is either taught on mobile or an explicit Academ
   }
   for (const p of map.projects) assert.ok(map.links.filter((l) => l.from === "project:" + p.id).length >= 5, p.id);
 });
+
+test("python activities: the generated list is current, and every concept it practises exists", async () => {
+  const { activities } = await import("./tools/python-activities.mjs");
+  const file = json("curriculum/python-activities.json");
+  assert.deepEqual(file, JSON.parse(JSON.stringify(activities())), "run: node academy/tools/python-activities.mjs");
+  const concepts = new Set(map.concepts.map((c) => c.id));
+  for (const l of file.links) assert.ok(concepts.has(l.to.slice(8)), l.to);
+  // A project is "available" in the map exactly when Academy has its steps.
+  const built = new Set(file.activities.map((a) => a.project).filter(Boolean));
+  for (const p of map.projects) assert.equal(p.status === "available", built.has(p.id), p.id);
+});

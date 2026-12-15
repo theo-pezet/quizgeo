@@ -174,3 +174,17 @@ Next, in this order:
   4. Module 0 and the first project (UTM cleaner).
   5. Firefox and Safari isolation tests.
 - **The Finance Lab is in use and maintenance:** observations are fixed when they come up, with no new chapters.
+
+## 9. Forge tranche 2 — Python Workspace v1
+
+Built:
+- **The workspace:** runner on a separate origin, strict CSPs, validated messages, independent storage.
+- **Content:** Module 0, Module 1 and the first project (UTM cleaner), all tested in real Python.
+- **Isolation tests:** run in Chromium, Firefox and WebKit (CI).
+
+Next (tranche 3, to agree):
+1. Théo's daily use of Modules 0–1 and of the project on his own data.
+2. Module 2 (errors, debugging, tests). Its debugging exercises can reuse `py-audit-1`'s style.
+3. Show Python statuses in the Skill passport, with the same evidence rules.
+4. Measure the scientific stack (Benchmark page) before Module 3 (pandas).
+5. Hosting decision (PYTHON-WORKSPACE.md §4): needs Théo's go.
