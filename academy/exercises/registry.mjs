@@ -8,6 +8,8 @@ import * as sheet from "./sheet.mjs";
 import * as cust from "./customer.mjs";
 import * as bud from "./budget.mjs";
 import * as budSheet from "./budget-sheet.mjs";
+import * as stat from "./stats.mjs";
+import * as statSheet from "./stats-sheet.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -110,6 +112,32 @@ export const EXERCISES = {
   "sheet.cohorts@1": budSheet.sheetCohorts,
   "sheet.scenarios@1": budSheet.sheetScenarios,
   "sheet.variance@1": budSheet.sheetVariance,
+  "stat.centre@1": stat.centreOutlier,
+  "stat.mode@1": stat.modeBasket,
+  "stat.quartiles@1": stat.quartiles,
+  "stat.percentile@1": stat.percentile,
+  "stat.spread@1": stat.spreadTwo,
+  "stat.sample@1": stat.sampleSd,
+  "stat.which@1": stat.whichVariance,
+  "stat.fences@1": stat.fencesOutliers,
+  "stat.skew@1": stat.skewShape,
+  "stat.conditional@1": stat.conditional,
+  "stat.independence@1": stat.independence,
+  "stat.binomial@1": stat.binomial,
+  "stat.binomial-spread@1": stat.binomialSpread,
+  "stat.normal@1": stat.normalBelow,
+  "stat.normal-range@1": stat.normalRange,
+  "stat.bias@1": stat.selectionBias,
+  "stat.lln@1": stat.lawLargeNumbers,
+  "stat.se@1": stat.standardError,
+  "stat.se-mean@1": stat.sdVsSe,
+  "stat.ci@1": stat.ciProportion,
+  "stat.ci-mean@1": stat.ciMean,
+  "stat.n@1": stat.sampleSize,
+  "stat.correlation@1": stat.correlation,
+  "stat.selection@1": stat.selfSelection,
+  "sheet.stats-spread@1": statSheet.sheetSpread,
+  "sheet.stats-compare@1": statSheet.sheetCompare,
 };
 
 export function exerciseFor(ref) {

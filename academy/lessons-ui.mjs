@@ -15,6 +15,9 @@ import { schedule, dueReviews, startReview, reviewSlot, REVIEW } from "./review.
 import { evaluateSheet, isError, sheetBounds, shiftFormula, toCSV } from "./sheet/formula.mjs";
 import { cohortCurve } from "./sim/cohort.mjs";
 import { customersFor, marginalCac } from "./sim/forecast.mjs";
+import * as SN from "./stats/num.mjs";
+import { samplingDistribution, runningRate, histogram as histo, normalDraw } from "./sim/stats.mjs";
+import { stream } from "./sim/prng.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -209,6 +212,9 @@ export function createLessonsUI(ctx) {
 
   function chart(c) {
     if (c.type === "line") return lineChart(c);
+    if (c.type === "hist") return histChart(c);
+    if (c.type === "strip") return stripChart(c);
+    if (c.type === "intervals") return intervalChart(c);
     const max = Math.max(...c.values);
     const w = 52,
       h = 160;
@@ -220,6 +226,46 @@ export function createLessonsUI(ctx) {
       .join("");
     const label = `${c.title}. Axis starts at zero. ` + c.labels.map((l, i) => `${l}: ${c.values[i].toLocaleString("en-GB")}`).join(", ");
     return `<figure class="chart"><figcaption class="tiny muted">${esc(c.title)} · axis starts at 0</figcaption><svg viewBox="0 0 ${c.values.length * w} ${h + 24}" role="img" aria-label="${esc(label)}">${bars}<line x1="0" x2="${c.values.length * w}" y1="${h}" y2="${h}"></line></svg></figure>`;
+  }
+
+  // Histogram: counts per bin, with optional vertical markers (a mean, the
+  // true value). Text alternative lists every bin.
+  const fmtNum = (v, unit) => (unit === "%" ? (Math.round(v * 100) / 100).toLocaleString("en-GB") + "%" : (Math.round(v * 100) / 100).toLocaleString("en-GB"));
+  function histChart(c) {
+    const W = 420, H = 170, L = 8, B = 24, T = 10;
+    const max = Math.max(...c.bins.map((b) => b.count), 1);
+    const lo = c.bins[0].from, hi = c.bins[c.bins.length - 1].to;
+    const x = (v) => L + ((v - lo) / (hi - lo)) * (W - 2 * L);
+    const bw = (W - 2 * L) / c.bins.length;
+    const bars = c.bins.map((b, i) => { const h = ((H - T - B) * b.count) / max; return `<rect x="${(L + i * bw + 1).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="1"></rect>`; }).join("");
+    const marks = (c.markers ?? []).map((m, k) => `<line class="ref m${k}" x1="${x(m.value).toFixed(1)}" x2="${x(m.value).toFixed(1)}" y1="${T}" y2="${H - B}"></line>`).join("");
+    const ticks = [lo, (lo + hi) / 2, hi].map((v, i) => `<text x="${x(v).toFixed(1)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][i]}">${fmtNum(v, c.unit)}</text>`).join("");
+    const legend = (c.markers ?? []).length ? `<p class="legend tiny">${c.markers.map((m, k) => `<span class="km${k}">${esc(m.name)}: ${fmtNum(m.value, c.unit)}</span>`).join(" ")}</p>` : "";
+    const label = `${c.title}. ` + c.bins.map((b) => `${fmtNum(b.from, c.unit)} to ${fmtNum(b.to, c.unit)}: ${b.count}`).join("; ") + (c.markers ?? []).map((m) => `. ${m.name}: ${fmtNum(m.value, c.unit)}`).join("");
+    return `<figure class="chart hist"><figcaption class="tiny muted">${esc(c.title)}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="${L}" x2="${W - L}" y1="${H - B}" y2="${H - B}"></line>${bars}${marks}${ticks}</svg>${legend}</figure>`;
+  }
+  // Strip: each value as a dot on one axis, with markers (mean, median).
+  function stripChart(c) {
+    const W = 420, H = 90, L = 16;
+    const lo = Math.min(...c.values, ...(c.markers ?? []).map((m) => m.value)), hi = Math.max(...c.values, ...(c.markers ?? []).map((m) => m.value));
+    const x = (v) => L + ((v - lo) / (hi - lo || 1)) * (W - 2 * L);
+    const dots = c.values.map((v) => `<circle cx="${x(v).toFixed(1)}" cy="40" r="5"></circle>`).join("");
+    const marks = (c.markers ?? []).map((m, k) => `<line class="ref m${k}" x1="${x(m.value).toFixed(1)}" x2="${x(m.value).toFixed(1)}" y1="18" y2="62"></line>`).join("");
+    const ticks = [lo, hi].map((v, i) => `<text x="${x(v).toFixed(1)}" y="${H - 8}" text-anchor="${i ? "end" : "start"}">${fmtNum(v, c.unit)}</text>`).join("");
+    const legend = `<p class="legend tiny">${(c.markers ?? []).map((m, k) => `<span class="km${k}">${esc(m.name)}: ${fmtNum(m.value, c.unit)}</span>`).join(" ")}</p>`;
+    const label = `${c.title}. Values: ${c.values.map((v) => fmtNum(v, c.unit)).join(", ")}` + (c.markers ?? []).map((m) => `. ${m.name}: ${fmtNum(m.value, c.unit)}`).join("");
+    return `<figure class="chart strip"><figcaption class="tiny muted">${esc(c.title)}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="${L}" x2="${W - L}" y1="40" y2="40"></line>${marks}${dots}${ticks}</svg>${legend}</figure>`;
+  }
+  // Confidence intervals as horizontal segments around a vertical true value;
+  // the ones that miss it are drawn dashed (not by colour alone).
+  function intervalChart(c) {
+    const W = 420, row = 3.2, T = 8, H = T * 2 + c.intervals.length * row + 16;
+    const lo = Math.min(c.truth, ...c.intervals.map((i) => i.low)), hi = Math.max(c.truth, ...c.intervals.map((i) => i.high));
+    const x = (v) => 10 + ((v - lo) / (hi - lo || 1)) * (W - 20);
+    const segs = c.intervals.map((iv, k) => `<line class="${iv.hit ? "hit" : "miss"}" x1="${x(iv.low).toFixed(1)}" x2="${x(iv.high).toFixed(1)}" y1="${T + k * row}" y2="${T + k * row}"></line>`).join("");
+    const misses = c.intervals.filter((i) => !i.hit).length;
+    const label = `${c.title}. ${c.intervals.length - misses} of ${c.intervals.length} intervals contain the true value ${fmtNum(c.truth, c.unit)}; ${misses} miss it (dashed).`;
+    return `<figure class="chart intervals"><figcaption class="tiny muted">${esc(c.title)}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${segs}<line class="ref" x1="${x(c.truth).toFixed(1)}" x2="${x(c.truth).toFixed(1)}" y1="2" y2="${H - 14}"></line><text x="${x(c.truth).toFixed(1)}" y="${H - 2}" text-anchor="middle">true ${fmtNum(c.truth, c.unit)}</text></svg><p class="legend tiny"><span class="khit">contains the true value</span> <span class="kmiss">misses it (dashed)</span></p></figure>`;
   }
 
   // Line chart: one or two series and an optional horizontal reference
@@ -257,6 +303,68 @@ export function createLessonsUI(ctx) {
   // exploring a demo is not evidence of competence.
   const eur2 = (n) => (n < 0 ? "−€" : "€") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const DEMOS = {
+    outlier: {
+      title: "Try it: one extreme day",
+      note: "Nine days of orders. Move the biggest day and watch the mean and the median. Nothing here is recorded in your passport.",
+      fields: [{ key: "big", label: "Orders on the biggest day", min: 70, max: 1500, step: 10, value: 70, show: (v) => String(v) }],
+      output(v) {
+        const xs = [50, 52, 55, 58, 60, 61, 64, 66, v.big];
+        const m = SN.mean(xs), md = SN.median(xs);
+        return `<dl class="demoout"><div><dt>Mean</dt><dd>${fmtNum(m)}</dd></div><div><dt>Median</dt><dd>${fmtNum(md)}</dd></div><div><dt>Mean − median</dt><dd>${fmtNum(m - md)}</dd></div></dl>${stripChart({ title: "Orders per day", values: xs, markers: [{ name: "Mean", value: m }, { name: "Median", value: md }] })}<p class="tiny muted">${m > md * 1.3 ? "The mean now describes almost no real day; the median still does." : "With no extreme day, mean and median agree."}</p>`;
+      },
+    },
+    spread: {
+      title: "Try it: same average, different spread",
+      note: "Daily revenue simulated from a normal model (an assumption) with the same mean; change the spread. A target of €800 a day is needed to break even. Nothing here is recorded.",
+      seeded: true,
+      fields: [{ key: "sd", label: "Standard deviation of daily revenue", min: 0, max: 400, step: 10, value: 100, show: (v) => "€" + v }],
+      output(v, seed) {
+        const rand = stream(seed, "demo.spread");
+        const days = Array.from({ length: 120 }, () => 1000 + v.sd * normalDraw(rand));
+        const below = days.filter((d) => d < 800).length;
+        const model = v.sd ? 100 * SN.normalCdf((800 - 1000) / v.sd) : 0;
+        return `<dl class="demoout"><div><dt>Mean of the model</dt><dd>€1,000</dd></div><div><dt>Days below €800 (simulated, 120 days)</dt><dd>${below}</dd></div><div><dt>Share below €800 (normal model)</dt><dd>${fmtNum(model, "%")}</dd></div></dl>${histChart({ title: "120 simulated days of revenue (€)", bins: histo(days, 0, 2000, 40), markers: [{ name: "Break-even", value: 800 }] })}`;
+      },
+    },
+    lln: {
+      title: "Try it: watching a rate settle",
+      note: "Simulated visitors arrive one by one; each converts with the true rate you set (known only because we simulate). Draw again to see another run. Nothing here is recorded.",
+      seeded: true,
+      fields: [
+        { key: "p", label: "True conversion rate", min: 1, max: 20, step: 1, value: 5, show: (v) => v + "%" },
+        { key: "n", label: "Visitors", min: 50, max: 5000, step: 50, value: 1000, show: (v) => v.toLocaleString("en-GB") },
+      ],
+      output(v, seed) {
+        const run = runningRate(seed, v.p / 100, v.n);
+        const pts = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000].filter((k) => k <= v.n);
+        return `<dl class="demoout"><div><dt>After 10 visitors</dt><dd>${fmtNum(100 * run[9], "%")}</dd></div><div><dt>After ${v.n.toLocaleString("en-GB")}</dt><dd>${fmtNum(100 * run[v.n - 1], "%")}</dd></div><div><dt>True rate</dt><dd>${v.p}%</dd></div></dl>${lineChart({ title: "Observed conversion rate so far (%)", unit: "%", labels: pts.map(String), series: [{ name: "Observed rate", values: pts.map((k) => Math.round(1e4 * run[k - 1]) / 100) }], reference: { name: "True rate", value: v.p } })}`;
+      },
+    },
+    sampling: {
+      title: "Try it: small vs large samples",
+      note: "The same test repeated 500 times on a page with a 5% true rate. Each bar counts how many repetitions observed a given rate. Nothing here is recorded.",
+      seeded: true,
+      fields: [{ key: "n", label: "Visitors per test", min: 20, max: 4000, step: 20, value: 200, show: (v) => v.toLocaleString("en-GB") }],
+      output(v, seed) {
+        const rates = samplingDistribution(seed, 0.05, v.n, 500).map((x) => 100 * x);
+        const observed = SN.sd(rates);
+        const theory = 100 * SN.seProportion(0.05, v.n);
+        return `<dl class="demoout"><div><dt>Standard error (formula)</dt><dd>${fmtNum(theory)} points</dd></div><div><dt>SD of the 500 observed rates</dt><dd>${fmtNum(observed)} points</dd></div><div><dt>Range observed</dt><dd>${fmtNum(Math.min(...rates), "%")} – ${fmtNum(Math.max(...rates), "%")}</dd></div></dl>${histChart({ title: "Observed rates in 500 repeated tests (%)", unit: "%", bins: histo(rates, 0, 15, 30), markers: [{ name: "True rate", value: 5 }] })}`;
+      },
+    },
+    ci: {
+      title: "Try it: what “95%” refers to",
+      note: "100 simulated samples from a page whose true rate is 5%. Each line is one 95% Wilson interval. About 95 of 100 should contain the true rate — but any single one either does or does not. Nothing here is recorded.",
+      seeded: true,
+      fields: [{ key: "n", label: "Visitors per sample", min: 50, max: 4000, step: 50, value: 400, show: (v) => v.toLocaleString("en-GB") }],
+      output(v, seed) {
+        const rates = samplingDistribution(seed, 0.05, v.n, 100);
+        const ivs = rates.map((r) => { const w = SN.wilsonInterval(Math.round(r * v.n), v.n); return { low: 100 * w.low, high: 100 * w.high, hit: w.low <= 0.05 && w.high >= 0.05 }; });
+        const hits = ivs.filter((i) => i.hit).length;
+        const width = SN.mean(ivs.map((i) => i.high - i.low));
+        return `<dl class="demoout"><div><dt>Intervals containing 5%</dt><dd>${hits} of 100</dd></div><div><dt>Average width</dt><dd>${fmtNum(width)} points</dd></div></dl>${intervalChart({ title: "100 intervals, one per sample (%)", unit: "%", truth: 5, intervals: ivs })}`;
+      },
+    },
     ltv: {
       title: "Try it: what moves LTV and payback",
       note: "A teaching model: every customer orders in month 0; returns then fade month after month. Move the assumptions and watch the curve. Nothing here is recorded in your passport.",
@@ -307,14 +415,19 @@ export function createLessonsUI(ctx) {
     },
   };
   const demoValues = {};
+  // Simulated demos are reproducible: a seed per lesson, 1 at first, moved
+  // on by "Draw again" (STATS_SIM_VERSION fixes what each seed draws).
+  const demoSeed = {};
   function demo(l) {
     const d = DEMOS[l.demo?.type];
     if (!d) return "";
     const v = (demoValues[l.id] ??= Object.fromEntries(d.fields.map((f) => [f.key, f.value])));
+    const seed = (demoSeed[l.id] ??= 1);
     return `<h2>${esc(d.title)}</h2>
  <p class="muted tiny">${esc(d.note)}</p>
  <form id="demo" class="demo" data-lesson="${esc(l.id)}">${d.fields.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
- <div id="demoOut" aria-live="polite">${d.output(v)}</div>`;
+ ${d.seeded ? `<div class="actions">${btn("Draw again", "l-redraw-" + l.id)}<span class="tiny muted">Simulation ${seed}</span></div>` : ""}
+ <div id="demoOut" aria-live="polite">${d.output(v, seed)}</div>`;
   }
 
   function field(slot, f, i) {
@@ -596,6 +709,9 @@ export function createLessonsUI(ctx) {
         ctx.save();
         return ctx.go(here(lessonId), "#hint");
       }
+      case "redraw":
+        demoSeed[arg] = (demoSeed[arg] ?? 1) + 1;
+        return ctx.go("lesson:" + arg, `[data-action="l-redraw-${arg}"]`);
       case "model":
         shownModel.add(arg);
         return ctx.go("lesson:" + arg, ".explain");
@@ -668,7 +784,7 @@ export function createLessonsUI(ctx) {
       if (!v || !f) return;
       v[f.key] = Math.min(f.max, Math.max(f.min, Number(el.value)));
       form.querySelector(`[data-for="${f.key}"]`).textContent = f.show(v[f.key]);
-      document.getElementById("demoOut").innerHTML = d.output(v);
+      document.getElementById("demoOut").innerHTML = d.output(v, demoSeed[form.dataset.lesson] ?? 1);
       return;
     }
     if (form?.id !== "item") return;

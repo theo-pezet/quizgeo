@@ -7,12 +7,13 @@ import { ACQUISITION_LESSONS } from "./acquisition.mjs";
 import { CUSTOMER_LESSONS } from "./customer.mjs";
 import { BUDGET_LESSONS } from "./budget.mjs";
 import { MISSIONS, STEPS as MISSION_STEPS } from "./mission-qbr.mjs";
+import { STATS_LESSONS } from "./stats.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { BANKS } from "./banks.mjs";
 import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));

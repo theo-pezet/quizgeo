@@ -38,6 +38,9 @@ BUDGET_SHEETS = {
     "sheet-cohorts": {**{f"F{r}": f"=SUM(B{r}:E{r})" for r in range(2, 6)}, "E6": "=SUM(E2:E5)", "E7": "=(E6-E5)/E6*100"},
     "sheet-scenarios": {**{f"{c}4": f"={c}2*$B$7*$B$8/100" for c in "BCD"}, **{f"{c}5": f"={c}4-$B$9" for c in "BCD"}},
     "sheet-variance": {**{f"D{r}": f"=C{r}-B{r}" for r in range(2, 5)}, **{f"E{r}": f"=D{r}/B{r}*100" for r in range(2, 5)}},
+    # Statistics sheets (exercises/stats-sheet.mjs SHEET_SOLUTIONS)
+    "sheet-spread": {"B11": "=AVERAGE(B2:B9)", **{f"C{r}": f"=(B{r}-$B$11)*(B{r}-$B$11)" for r in range(2, 10)}, "B12": "=SUM(C2:C9)/7", "B13": "=SQRT(B12)", "B14": "=MAX(B2:B9)-MIN(B2:B9)"},
+    "sheet-compare": {**{f"{c}11": f"=AVERAGE({c}3:{c}9)" for c in "BC"}, **{f"{c}12": f"=MIN({c}3:{c}9)" for c in "BC"}, **{f"{c}13": f"=MAX({c}3:{c}9)" for c in "BC"}, **{f"D{r}": f"=IF(B{r}<$E$1,1,0)" for r in range(3, 10)}, "D11": "=SUM(D3:D9)"},
 }
 
 
@@ -63,7 +66,7 @@ def test_programme_lists_nine_chapters_with_status(page):
     text = page.locator("main").inner_text()
     for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
         assert title in text
-    assert text.count("Planned") == 4
+    assert text.count("Planned") == 3
     assert text.count("Partly available") == 1, "Business Finance still has planned lessons"
     act(page, "l-chapter-acquisition")
     text = page.locator("main").inner_text()
@@ -346,4 +349,36 @@ def test_mission_steps_recommendation_grid_and_model_answer(page):
     act(page, "lab-0")
     act(page, "l-chapter-budgeting")
     assert "recommendation written" in page.locator("main").inner_text()
+    assert page.errors == []
+
+
+def test_statistics_demos_are_reproducible_and_not_recorded(page):
+    open_lesson(page, "statistics", "stat.centre")
+    before = json.dumps(saved(page).get("attempts"))
+    big = page.locator('#demo input[name="big"]')
+    big.fill("1500")
+    big.dispatch_event("input")
+    text = page.locator("#demoOut").inner_text()
+    assert "Median\n60" in text
+    assert "almost no real day" in text
+    act(page, "l-chapter-statistics")
+    act(page, "l-lesson-stat.confidence")
+    first = page.locator("#demoOut").inner_text()
+    assert "of 100" in first
+    label = page.get_attribute("#demoOut .chart.intervals svg", "aria-label")
+    assert "intervals contain the true value" in label
+    act(page, "l-redraw-stat.confidence")
+    assert "Simulation 2" in page.locator("main").inner_text()
+    second = page.locator("#demoOut").inner_text()
+    act(page, "l-chapter-statistics")
+    act(page, "l-lesson-stat.confidence")
+    assert page.locator("#demoOut").inner_text() == second, "same seed, same draw"
+    act(page, "l-chapter-statistics")
+    act(page, "l-lesson-stat.standard-error")
+    n = page.locator('#demo input[name="n"]')
+    n.fill("4000")
+    n.dispatch_event("input")
+    assert "Standard error (formula)" in page.locator("#demoOut").inner_text()
+    assert json.dumps(saved(page).get("attempts")) == before
+    assert page.evaluate(CONTRAST) == []
     assert page.errors == []

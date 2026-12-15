@@ -12,6 +12,29 @@ const SEEDS = 300;
 const r2 = (n) => round2(n); // the rounding rule used by the generators
 
 // Independent formulas: each recomputes the expected answers from `raw`.
+
+// ---------- Independent helpers for the statistics formulas (no import
+// from stats/num.mjs): plain loops, Simpson integration for the normal. ----------
+const iMean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const iSorted = (xs) => [...xs].sort((a, b) => a - b);
+const iQuant = (xs, q) => {
+  const s = iSorted(xs), pos = (s.length - 1) * q, lo = Math.floor(pos);
+  return s[lo] + (pos - lo) * ((s[lo + 1] ?? s[lo]) - s[lo]);
+};
+const iVar = (xs, sample) => xs.reduce((a, x) => a + (x - iMean(xs)) ** 2, 0) / (xs.length - (sample ? 1 : 0));
+const iPhi = (z) => {
+  // Simpson's rule on the density from 0 to |z|, 20,000 intervals.
+  const f = (t) => Math.exp((-t * t) / 2) / Math.sqrt(2 * Math.PI), a = Math.abs(z), n = 20000, h = a / n;
+  let s = f(0) + f(a);
+  for (let i = 1; i < n; i++) s += f(i * h) * (i % 2 ? 4 : 2);
+  const half = (s * h) / 3;
+  return z >= 0 ? 0.5 + half : 0.5 - half;
+};
+const iBinom = (k, n, p) => {
+  let c = 1;
+  for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+  return c * p ** k * (1 - p) ** (n - k);
+};
 const FORMULAS = {
   "math.share": ({ part, total }) => ({ share: part / total }),
   "math.per-unit": ({ spend, clicks }) => ({ perUnit: spend / clicks }),
@@ -266,6 +289,90 @@ const FORMULAS = {
     return out;
   },
   "sheet.variance": ({ bud, act }) => Object.fromEntries(bud.flatMap((b, i) => [["D" + (i + 2), act[i] - b], ["E" + (i + 2), (100 * (act[i] - b)) / b]])),
+  // Summit phase 4 — Applied Statistics
+  "stat.centre": ({ xs }) => {
+    assert.ok(iMean(xs) > iQuant(xs, 0.5) * 1.3, "the viral day pulls the mean well above the median");
+    return { mean: iMean(xs), median: iSorted(xs)[4] };
+  },
+  "stat.mode": ({ xs }) => {
+    const c = {};
+    for (const x of xs) c[x] = (c[x] ?? 0) + 1;
+    const top = Math.max(...Object.values(c));
+    const winners = Object.keys(c).filter((k) => c[k] === top);
+    assert.equal(winners.length, 1, "a single mode");
+    return { mode: Number(winners[0]), mean: iMean(xs) };
+  },
+  "stat.quartiles": ({ xs }) => {
+    const s = iSorted(xs);
+    return { q1: s[2], median: s[4], q3: s[6], iqr: s[6] - s[2] };
+  },
+  "stat.percentile": ({ xs }) => ({ p90: iSorted(xs)[18] }),
+  "stat.spread": ({ a, b }) => {
+    assert.equal(iMean(a), iMean(b));
+    assert.ok(iVar(b) > iVar(a));
+    return { mean: iMean(a), sdA: Math.sqrt(iVar(a, false)), sdB: Math.sqrt(iVar(b, false)) };
+  },
+  "stat.sample": ({ xs }) => ({ var: iVar(xs, true), sd: Math.sqrt(iVar(xs, true)) }),
+  "stat.which": ({ xs, population }) => ({ choice: population ? 0 : 1, sd: Math.sqrt(iVar(xs, !population)) }),
+  "stat.fences": ({ xs }) => {
+    const s = iSorted(xs), iqr = s[6] - s[2];
+    const count = xs.filter((x) => x > s[6] + 1.5 * iqr || x < s[2] - 1.5 * iqr).length;
+    assert.ok(count >= 1, "the big session is flagged");
+    return { iqr, high: s[6] + 1.5 * iqr, count };
+  },
+  "stat.skew": ({ mean, median }) => ({ gap: mean - median }),
+  "stat.conditional": ({ mobile, desktop, cm, cd }) => ({ p: (100 * (cm + cd)) / (mobile + desktop), pm: (100 * cm) / mobile, mc: (100 * cm) / (cm + cd) }),
+  "stat.independence": ({ total, a, b, both }) => {
+    const independent = Math.abs(both / a - b / total) < 0.005;
+    assert.ok(independent || both / a > 1.5 * (b / total), "clearly one case or the other");
+    return { pb: (100 * b) / total, pba: (100 * both) / a, choice: independent ? 0 : 1 };
+  },
+  "stat.binomial": ({ n, p, k }) => ({ exact: 100 * iBinom(k, n, p), atLeast: 100 * (1 - iBinom(0, n, p)) }),
+  "stat.binomial-spread": ({ n, p, k }) => {
+    let cdf = 0;
+    for (let i = 0; i <= k; i++) cdf += iBinom(i, n, p);
+    return { mean: n * p, sd: Math.sqrt(n * p * (1 - p)), cdf: 100 * cdf };
+  },
+  "stat.normal": ({ mu, sigma, x }) => ({ z: (x - mu) / sigma, below: 100 * iPhi((x - mu) / sigma) }),
+  "stat.normal-range": ({ mu, sigma, k }) => ({ low: mu - k * sigma, high: mu + k * sigma, share: 100 * (iPhi(k) - iPhi(-k)) }),
+  "stat.bias": ({ shareSubs, satSubs, satOthers }) => ({ survey: satSubs, all: (shareSubs * satSubs + (100 - shareSubs) * satOthers) / 100 }),
+  "stat.lln": ({ p, at }) => {
+    assert.ok(Math.abs(at[0] - 100 * p) >= 2 * Math.abs(at[2] - 100 * p) && Math.abs(at[2] - 100 * p) < 1.5, "after 5,000 visitors the rate is close");
+    return { gap20: Math.abs(at[0] - 100 * p), gap5000: Math.abs(at[2] - 100 * p) };
+  },
+  "stat.se": ({ n, k }) => {
+    const p = k / n;
+    return { p: (100 * k) / n, se: 100 * Math.sqrt((p * (1 - p)) / n), se4: 100 * Math.sqrt((p * (1 - p)) / (4 * n)) };
+  },
+  "stat.se-mean": ({ n, s }) => ({ se: s / Math.sqrt(n) }),
+  "stat.ci": ({ n, k }) => {
+    const p = k / n, m = 1.96 * Math.sqrt((p * (1 - p)) / n);
+    assert.ok(k >= 10 && n - k >= 10, "conditions of the normal approximation hold");
+    return { margin: 100 * m, low: 100 * (p - m), high: 100 * (p + m) };
+  },
+  "stat.ci-mean": ({ n, s, m }) => {
+    assert.ok(n >= 30);
+    return { low: m - (1.96 * s) / Math.sqrt(n), high: m + (1.96 * s) / Math.sqrt(n) };
+  },
+  "stat.n": ({ p, mPts }) => {
+    // Smallest n whose margin is at most the target.
+    let n = 1;
+    while (1.96 * Math.sqrt((p * (1 - p)) / n) > mPts / 100 + 1e-12) n++;
+    let n2 = n;
+    while (1.96 * Math.sqrt((p * (1 - p)) / n2) > mPts / 200 + 1e-12) n2++;
+    return { n, n2 };
+  },
+  "stat.correlation": ({ sx, sy, cov }) => ({ r: cov / (sx * sy) }),
+  "stat.selection": ({ spendApp, spendOthers }) => ({ diff: spendApp - spendOthers, ratio: spendApp / spendOthers }),
+  "sheet.stats-spread": ({ xs }) => {
+    const m = iMean(xs);
+    return { B11: m, ...Object.fromEntries(xs.map((x, i) => ["C" + (i + 2), (x - m) ** 2])), B12: iVar(xs, true), B13: Math.sqrt(iVar(xs, true)), B14: Math.max(...xs) - Math.min(...xs) };
+  },
+  "sheet.stats-compare": ({ target, a, b }) => ({
+    B11: iMean(a), C11: iMean(b), B12: Math.min(...a), C12: Math.min(...b), B13: Math.max(...a), C13: Math.max(...b),
+    ...Object.fromEntries(a.map((v, i) => ["D" + (i + 3), v < target ? 1 : 0])),
+    D11: a.filter((v) => v < target).length,
+  }),
 };
 
 // Typical mistakes each generator must recognise: raw -> [field, wrong value].
@@ -325,6 +432,14 @@ const MISTAKES = {
   "bud.variance": ({ budRev, actRev }) => ["revPct", (100 * (actRev - budRev)) / actRev],
   "bud.marginal": ({ levels, customers, k }) => ["marginal", levels[k] / customers[k]],
   "bud.cash": ({ sales }) => ["receipts", sales],
+  "stat.spread": ({ a }) => ["sdA", iVar(a, false)],
+  "stat.sample": ({ xs }) => ["sd", Math.sqrt(iVar(xs, false))],
+  "stat.conditional": ({ cm, cd }) => ["pm", (100 * cm) / (cm + cd)],
+  "stat.binomial": ({ n, p }) => ["atLeast", 100 * n * p],
+  "stat.normal": ({ mu, sigma, x }) => ["below", 100 - 100 * iPhi((x - mu) / sigma)],
+  "stat.se": ({ n, k }) => ["se4", (100 * Math.sqrt(((k / n) * (1 - k / n)) / n)) / 4],
+  "stat.se-mean": ({ n, s }) => ["se", s / n],
+  "stat.ci-mean": ({ s, m }) => ["low", m - 1.96 * s],
 };
 
 const numbersIn = (text) =>
@@ -340,7 +455,7 @@ test("every generator: answers match an independent formula on 300 seeds", () =>
       for (const f of ex.fields) {
         if (!(f.key in expected)) continue;
         // Same rounding rule as the answers: half away from zero (round2).
-        const want = f.type === "choice" ? expected[f.key] : f.decimals === 0 ? expected[f.key] : round2(expected[f.key]);
+        const want = f.type === "choice" ? expected[f.key] : f.decimals === 0 ? expected[f.key] : f.decimals > 2 ? Math.round(expected[f.key] * 10 ** f.decimals) / 10 ** f.decimals : round2(expected[f.key]);
         assert.ok(Math.abs(f.expected - want) < 1e-9, `${id} seed ${seed} ${f.key}: ${f.expected} vs ${want}`);
       }
     }
@@ -449,6 +564,18 @@ test("worked examples are arithmetically right", () => {
     "bud.scenarios": [[3000 * 50 * 0.4 - 45000, 15000], [3000 * 0.85, 2550], [2550 * 50 * 0.4 - 45000, 6000], [3000 * 1.15, 3450], [3450 * 50 * 0.4 - 45000, 24000]],
     "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
     "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],
+    "stat.centre": [[50 + 52 + 55 + 58 + 60 + 61 + 64 + 66 + 400, 866], [866 / 9, 96.22], [466 / 8, 58.25]],
+    "stat.quantiles": [[1 + 8 * 0.25, 3], [63 - 35, 28]],
+    "stat.spread": [[4 + 1 + 0 + 1 + 4, 10], [10 / 5, 2], [Math.sqrt(2), 1.41], [400 + 100 + 0 + 100 + 400, 1000], [1000 / 5, 200], [Math.sqrt(200), 14.14]],
+    "stat.sample": [[30 + 42 + 50 + 58 + 66 + 78, 324], [324 / 6, 54], [576 + 144 + 16 + 16 + 144 + 576, 1472], [1472 / 5, 294.4], [Math.sqrt(294.4), 17.16], [Math.sqrt(1472 / 6), 15.66]],
+    "stat.outliers": [[70 - 45, 25], [45 - 1.5 * 25, 7.5], [70 + 1.5 * 25, 107.5]],
+    "stat.probability": [[(195 / 9000) * 100, 2.17], [(90 / 6000) * 100, 1.5], [(105 / 3000) * 100, 3.5], [(90 / 195) * 100, 46.15]],
+    "stat.binomial": [[120 * 0.008 * 0.2097152 * 100, 20.13], [0.8 ** 10 * 100, 10.74], [100 - 10.74, 89.26], [Math.sqrt(1.6), 1.26], [10 * 0.2, 2]],
+    "stat.normal": [[(3000 - 4000) / 500, -2], [100 * iPhi(-2), 2.28]],
+    "stat.sampling": [[0.3 * 85 + 0.7 * 55, 64], [85 - 64, 21]],
+    "stat.standard-error": [[(27 / 900) * 100, 3], [100 * Math.sqrt((0.03 * 0.97) / 900), 0.57], [100 * Math.sqrt((0.03 * 0.97) / 3600), 0.28]],
+    "stat.confidence": [[100 * Math.sqrt((0.05 * 0.95) / 1000), 0.69], [1.96 * 0.69, 1.35], [5 - 1.35, 3.65], [5 + 1.35, 6.35]],
+    "stat.correlation": [[3200000 / (1000 * 4000), 0.8]],
     "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {

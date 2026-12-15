@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 7;
+export const registryVersion = 8;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -132,6 +132,43 @@ export const skills = {
   "budget.cash.apply": { label: "Forecast a month of cash", facet: "apply" },
   "budget.cash.recall": { label: "Know how cash differs from profit", facet: "recall" },
   "budget.cash.interpret": { label: "Judge whether growth is cash-safe", facet: "interpret" },
+  // Summit phase 4 — Applied Statistics
+  "stats.centre.apply": { label: "Compute mean, median and mode", facet: "apply" },
+  "stats.centre.recall": { label: "Know mean, median and mode", facet: "recall" },
+  "stats.centre.interpret": { label: "Choose the right measure of centre", facet: "interpret" },
+  "stats.quantile.apply": { label: "Compute quartiles and percentiles", facet: "apply" },
+  "stats.quantile.recall": { label: "Know what percentiles mean", facet: "recall" },
+  "stats.quantile.interpret": { label: "Use percentiles for service promises", facet: "interpret" },
+  "stats.spread.apply": { label: "Compute variance and standard deviation", facet: "apply" },
+  "stats.spread.recall": { label: "Know what spread measures", facet: "recall" },
+  "stats.spread.interpret": { label: "Judge risk from spread", facet: "interpret" },
+  "stats.sample.apply": { label: "Compute sample variance and SD (n − 1)", facet: "apply" },
+  "stats.sample.recall": { label: "Tell population from sample statistics", facet: "recall" },
+  "stats.sample.interpret": { label: "Choose N or n − 1 for the situation", facet: "interpret" },
+  "stats.outlier.apply": { label: "Flag outliers and read skew", facet: "apply" },
+  "stats.outlier.recall": { label: "Know Tukey's fences and skew", facet: "recall" },
+  "stats.outlier.interpret": { label: "Decide what to do with outliers", facet: "interpret" },
+  "stats.probability.apply": { label: "Compute conditional probabilities", facet: "apply" },
+  "stats.probability.recall": { label: "Know conditional probability and independence", facet: "recall" },
+  "stats.probability.interpret": { label: "Avoid swapped conditions and causal readings", facet: "interpret" },
+  "stats.binomial.apply": { label: "Compute binomial probabilities", facet: "apply" },
+  "stats.binomial.recall": { label: "Know the binomial model", facet: "recall" },
+  "stats.binomial.interpret": { label: "Judge results against chance", facet: "interpret" },
+  "stats.normal.apply": { label: "Use z-scores and the normal distribution", facet: "apply" },
+  "stats.normal.recall": { label: "Know the normal distribution", facet: "recall" },
+  "stats.normal.interpret": { label: "Judge when the normal model fits", facet: "interpret" },
+  "stats.sampling.apply": { label: "Correct for selection bias; read convergence", facet: "apply" },
+  "stats.sampling.recall": { label: "Know selection bias and the law of large numbers", facet: "recall" },
+  "stats.sampling.interpret": { label: "Spot biased samples and early noise", facet: "interpret" },
+  "stats.standard-error.apply": { label: "Compute standard errors", facet: "apply" },
+  "stats.standard-error.recall": { label: "Know what a standard error is", facet: "recall" },
+  "stats.standard-error.interpret": { label: "Tell SD from SE", facet: "interpret" },
+  "stats.confidence.apply": { label: "Compute confidence intervals and sample sizes", facet: "apply" },
+  "stats.confidence.recall": { label: "Know what a confidence interval means", facet: "recall" },
+  "stats.confidence.interpret": { label: "Interpret intervals and their conditions", facet: "interpret" },
+  "stats.correlation.apply": { label: "Compute and read a correlation", facet: "apply" },
+  "stats.correlation.recall": { label: "Know what correlation measures", facet: "recall" },
+  "stats.correlation.interpret": { label: "Tell correlation from causation", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

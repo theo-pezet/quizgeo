@@ -5,6 +5,7 @@ import { parse, evaluateSheet, references, isError, shiftFormula, toCSV, csvFiel
 import { gradeSheet } from "./grade.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { SHEET_SOLUTIONS } from "../exercises/budget-sheet.mjs";
+import { SHEET_SOLUTIONS as STAT_SOLUTIONS } from "../exercises/stats-sheet.mjs";
 
 const val = (cells, name) => evaluateSheet(cells)[name];
 
@@ -78,7 +79,7 @@ test("every sheet exercise: reference formulas pass on 200 seeds, including hidd
     "sheet.margins@1": { D2: "=(B2-C2)/B2*100", D3: "=(B3-C3)/B3*100", D4: "=(B4-C4)/B4*100" },
     "sheet.totals@1": { B6: "=SUM(B2:B5)", C6: "=C2+C3+C4+C5", E6: "=B6/C6" },
     "sheet.break-even@1": { B7: "=B1-B2-B3-B1*B4/100", B8: "=B5/B7" },
-    ...Object.fromEntries(Object.entries(SHEET_SOLUTIONS).map(([k, v]) => [k + "@1", v])),
+    ...Object.fromEntries(Object.entries({ ...SHEET_SOLUTIONS, ...STAT_SOLUTIONS }).map(([k, v]) => [k + "@1", v])),
   };
   for (const [key, answers] of Object.entries(reference))
     for (let seed = 1; seed <= 200; seed++) {

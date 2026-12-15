@@ -997,3 +997,54 @@ td.answer .live {
   gap: 8px;
   align-items: baseline;
 }
+/* Summit phase 4: histograms, strips, interval charts */
+.chart.hist rect {
+  fill: var(--accent);
+  opacity: 0.75;
+}
+.chart.strip circle {
+  fill: var(--accent);
+  fill-opacity: 0.7;
+  stroke: var(--ink);
+  stroke-width: 0.5;
+}
+.chart line.ref.m0 {
+  stroke: currentColor;
+  stroke-dasharray: 6 3;
+  stroke-width: 2;
+}
+.chart line.ref.m1 {
+  stroke: var(--accent);
+  stroke-dasharray: 2 2;
+  stroke-width: 2;
+}
+.legend .km0::before,
+.legend .km1::before,
+.legend .khit::before,
+.legend .kmiss::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-top: 2px dashed currentColor;
+}
+.legend .km1::before {
+  border-top: 2px dotted var(--accent);
+}
+.legend .khit::before {
+  border-top: 2px solid var(--accent);
+}
+.chart.intervals line.hit {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+.chart.intervals line.miss {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+}
+.chart.intervals line.ref {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
