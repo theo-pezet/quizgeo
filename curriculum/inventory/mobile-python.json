@@ -1,0 +1,6143 @@
+{
+ "generatedBy": "academy/tools/mobile_python_inventory.py",
+ "readOnlyFrom": [
+  "src/content/units.ts",
+  "src/content/worlds.ts",
+  "src/data/deck.json",
+  "src/data/cards.manual.json",
+  "src/data/units.extra.json",
+  "src/data/exercises.manual.json",
+  "src/data/code.extra.json"
+ ],
+ "sourceHash": "400fbb66d465cc49",
+ "worlds": [
+  {
+   "world": 1,
+   "title": "Getting started",
+   "tagline": "First lines, variables, decisions, loops, functions, terminal",
+   "units": [
+    "py-start-1",
+    "py-start-2",
+    "py-start-3",
+    "py-start-4",
+    "py-start-5",
+    "py-1",
+    "py-2",
+    "py-concepts-1",
+    "py-3"
+   ]
+  },
+  {
+   "world": 2,
+   "title": "Structures",
+   "tagline": "Lists, dictionaries, text",
+   "units": [
+    "py-4",
+    "py-concepts-2",
+    "py-5",
+    "py-6",
+    "py-oop-1",
+    "py-regex-1"
+   ]
+  },
+  {
+   "world": 3,
+   "title": "Errors and good code",
+   "tagline": "Reading and handling errors, operators, practices",
+   "units": [
+    "py-err-1",
+    "py-err-2",
+    "py-err-3",
+    "py-err-4",
+    "py-7",
+    "py-8",
+    "py-pratiques-1",
+    "py-outils-1",
+    "py-advanced-1",
+    "py-audit-1",
+    "py-test-1"
+   ]
+  },
+  {
+   "world": 4,
+   "title": "Data",
+   "tagline": "Pandas from A to Z",
+   "units": [
+    "py-9",
+    "py-10",
+    "py-11",
+    "py-data-1",
+    "py-sql-1",
+    "py-ia-1"
+   ]
+  },
+  {
+   "world": 5,
+   "title": "Python and the web",
+   "tagline": "Requests, files, APIs, automation",
+   "units": [
+    "py-12",
+    "py-13",
+    "py-web-1",
+    "py-http-1",
+    "py-case-1"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "py-start-1",
+   "world": 1,
+   "title": "Python: first lines",
+   "description": "What Python does, printing with print(), text in quotes, numbers, comments, running a script",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-python-lang",
+     "term": "Python",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-script",
+     "term": "Script (.py file)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-string-py",
+     "term": "String (str)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-number-py",
+     "term": "Integer and float",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-hash-comment",
+     "term": "Comment (#)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-traceback",
+     "term": "Error message (traceback)",
+     "topic": "py-start",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-start-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-1:x:5",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-1:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-1:x:7",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-1:x:8",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-1:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-1:x:10",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-1:x:11",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-1:x:12",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 8,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 2
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-start-2",
+   "world": 1,
+   "title": "Python: variables and types",
+   "description": "Giving a name to a value, changing it, naming rules, text and numbers, joining text",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-assign-py",
+     "term": "Assignment (=)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-snake-case",
+     "term": "snake_case",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-reassign",
+     "term": "Reassignment",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-concat-py",
+     "term": "Joining text (+)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-repeat-str",
+     "term": "Repeating text (*)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-type-mix",
+     "term": "Mixing text and numbers",
+     "topic": "py-start",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-start-2:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-2:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-2:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-2:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-2:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-2:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-2:x:7",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-2:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-2:x:9",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-2:x:10",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-2:x:11",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "compose": 2,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-start-3",
+   "world": 1,
+   "title": "Python: making decisions",
+   "description": "True and False, comparing values, if, elif and else, the colon and indentation, and / or",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-comparison-py",
+     "term": "Comparison operators",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-equality-py",
+     "term": "Equality (==)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-elif",
+     "term": "elif",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-colon-block",
+     "term": "Colon and indented block",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-and-or",
+     "term": "and / or / not",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-true-false",
+     "term": "True and False",
+     "topic": "py-start",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-start-3:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-3:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-3:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-3:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-3:x:5",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-3:x:6",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-3:x:7",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-3:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-3:x:9",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-3:x:10",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-3:x:11",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 2
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-start-4",
+   "world": 1,
+   "title": "Python: lists and loops",
+   "description": "Lists, positions counted from 0, len, append, repeating code with for and range",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-list-index",
+     "term": "List index",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-neg-index",
+     "term": "Negative index",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-loop-var",
+     "term": "Loop variable",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-in-op",
+     "term": "in (membership test)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-counter-py",
+     "term": "Counter (+= 1)",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-range-stop",
+     "term": "range(n)",
+     "topic": "py-start",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-start-4:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-4:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:7",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-4:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:9",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-4:x:10",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-4:x:11",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-4:x:12",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 8,
+    "vf": 1,
+    "compose": 2,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 11
+   }
+  },
+  {
+   "id": "py-start-5",
+   "world": 1,
+   "title": "Python: functions",
+   "description": "Writing a function with def, calling it, parameters and arguments, return versus print",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-call-py",
+     "term": "Function call",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-param-py",
+     "term": "Parameter",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-arg-py",
+     "term": "Argument",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-print-vs-return",
+     "term": "print vs return",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-func-body",
+     "term": "Function body",
+     "topic": "py-start",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-none-return",
+     "term": "None (no result)",
+     "topic": "py-start",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-start-5:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-5:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-5:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-start-5:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:7",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:8",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:9",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:10",
+     "kind": "compose",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-start-5:x:11",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "compose": 2,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 8
+   }
+  },
+  {
+   "id": "py-1",
+   "world": 1,
+   "title": "The terminal",
+   "description": "pwd, ls, cd, mkdir: moving around and creating files.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-pwd",
+     "term": "pwd",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-ls",
+     "term": "ls",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-cd",
+     "term": "cd",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-mkdir",
+     "term": "mkdir",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-touch",
+     "term": "touch",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-cp",
+     "term": "cp",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-mv",
+     "term": "mv",
+     "topic": "terminal",
+     "level": null
+    },
+    {
+     "id": "python-rm",
+     "term": "rm",
+     "topic": "terminal",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-1:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-1:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-1:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-1:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-1:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-1:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "text": 9
+   }
+  },
+  {
+   "id": "py-2",
+   "world": 1,
+   "title": "First steps",
+   "description": "print, type, int / str / float, input, f-strings.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-print",
+     "term": "print()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-type",
+     "term": "type()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-int",
+     "term": "int()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-str",
+     "term": "str()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-float",
+     "term": "float()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-input",
+     "term": "input()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-f-strings-f",
+     "term": "f-strings (f\"\")",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-len",
+     "term": "len()",
+     "topic": "bases",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-2:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-2:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-2:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-2:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-2:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-2:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-2:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-2:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-2:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-2:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-2:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-2:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 9,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 11
+   }
+  },
+  {
+   "id": "py-concepts-1",
+   "world": 1,
+   "title": "Variables, booleans and None",
+   "description": "Assignment, True / False, None, comments, indentation, mutable or not.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-x-variable",
+     "term": "Variable",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-affectation-multiple",
+     "term": "Multiple assignment",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-booleen",
+     "term": "Boolean",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-none",
+     "term": "None",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-commentaire",
+     "term": "Comment",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-indentation",
+     "term": "Indentation",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-mutable-immuable",
+     "term": "Mutable / immutable",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-tuple",
+     "term": "Tuple",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-set-ensemble",
+     "term": "Set",
+     "topic": "concepts",
+     "level": "intermediaire"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-concepts-1:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:x:104",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:x:105",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:c:9",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-1:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-1:c:11",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 14,
+    "vf": 1,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 14
+   }
+  },
+  {
+   "id": "py-3",
+   "world": 1,
+   "title": "Conditions, loops, functions",
+   "description": "if / else, for, while, range, def, return, import.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-if-else",
+     "term": "if / else",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-for-loop",
+     "term": "for loop",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-while-loop",
+     "term": "while loop",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-range",
+     "term": "range()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-try-except",
+     "term": "try / except",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-def",
+     "term": "def",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-return",
+     "term": "return",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-import",
+     "term": "import",
+     "topic": "bases",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-3:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:11",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:12",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:13",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:14",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:15",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:16",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:17",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-3:c:18",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:19",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-3:c:20",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 17,
+    "vf": 2,
+    "bugline": 2,
+    "compose": 2
+   },
+   "codeLanguages": {
+    "python": 21
+   }
+  },
+  {
+   "id": "py-4",
+   "world": 2,
+   "title": "Lists and dictionaries",
+   "description": "list, dict, append, split, join, sum, max, sorted.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-list",
+     "term": "list []",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-dict",
+     "term": "dict {}",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-append",
+     "term": "append()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-split",
+     "term": "split()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-join",
+     "term": "join()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-sum",
+     "term": "sum()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-max",
+     "term": "max()",
+     "topic": "bases",
+     "level": null
+    },
+    {
+     "id": "python-sorted",
+     "term": "sorted()",
+     "topic": "bases",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-4:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:9",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:11",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:c:12",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:c:13",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:14",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:15",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:16",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:17",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:18",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:19",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:c:20",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-4:c:21",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-4:c:22",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 21,
+    "bugline": 2,
+    "compose": 1,
+    "vf": 1
+   },
+   "codeLanguages": {
+    "python": 24
+   }
+  },
+  {
+   "id": "py-concepts-2",
+   "world": 2,
+   "title": "Collections and comprehensions",
+   "description": "Tuples, sets, slicing, comprehensions, lambda, scope, modules, PEP 8.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-x-slicing",
+     "term": "Slicing",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-comprehension-de-liste",
+     "term": "List comprehension",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-fonction-lambda",
+     "term": "Lambda function",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-argument-par-defaut",
+     "term": "Default argument",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-portee-scope",
+     "term": "Scope",
+     "topic": "concepts",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-module",
+     "term": "Module",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-package",
+     "term": "Package",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-pip-et-pypi",
+     "term": "pip and PyPI",
+     "topic": "concepts",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-pep-8",
+     "term": "PEP 8",
+     "topic": "concepts",
+     "level": "intermediaire"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-concepts-2:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:x:104",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:x:105",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:7",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:11",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:12",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:13",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:14",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:15",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:16",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-concepts-2:c:17",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-concepts-2:c:18",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 19,
+    "vf": 2,
+    "bugline": 2
+   },
+   "codeLanguages": {
+    "python": 21
+   }
+  },
+  {
+   "id": "py-5",
+   "world": 2,
+   "title": "Working with text",
+   "description": "upper, lower, strip, replace, split, join, capitalize, title.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-upper",
+     "term": ".upper()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-lower",
+     "term": ".lower()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-strip",
+     "term": ".strip()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-replace",
+     "term": ".replace()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-split-2",
+     "term": ".split()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-join-2",
+     "term": ".join()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-capitalize",
+     "term": ".capitalize()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-title",
+     "term": ".title()",
+     "topic": "chaines",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-5:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-5:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:9",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-5:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:11",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-5:c:12",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 10,
+    "vf": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 11
+   }
+  },
+  {
+   "id": "py-6",
+   "world": 2,
+   "title": "Checking and formatting text",
+   "description": "startswith, find, count, isdigit, format, lstrip.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-startswith",
+     "term": ".startswith()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-endswith",
+     "term": ".endswith()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-find",
+     "term": ".find()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-count",
+     "term": ".count()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-isdigit",
+     "term": ".isdigit()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-isalpha",
+     "term": ".isalpha()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-isspace",
+     "term": ".isspace()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-format",
+     "term": ".format()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-lstrip",
+     "term": ".lstrip()",
+     "topic": "chaines",
+     "level": null
+    },
+    {
+     "id": "python-rstrip",
+     "term": ".rstrip()",
+     "topic": "chaines",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-6:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-6:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-6:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-6:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-6:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-6:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-6:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-6:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-6:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-6:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-oop-1",
+   "world": 2,
+   "title": "Classes and objects",
+   "description": "class, __init__, self, attributes and methods, __str__, inheritance, super(), @dataclass, @property, class methods, composition",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-classe-et-instance",
+     "term": "Class and instance",
+     "topic": "classes",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-init-et-self",
+     "term": "__init__ and self",
+     "topic": "classes",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-attributs-et-methodes",
+     "term": "Attributes and methods",
+     "topic": "classes",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-str-et-repr",
+     "term": "__str__ and __repr__",
+     "topic": "classes",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-heritage-et-super",
+     "term": "Inheritance and super()",
+     "topic": "classes",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-dataclass",
+     "term": "@dataclass",
+     "topic": "classes",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-property",
+     "term": "@property",
+     "topic": "classes",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-classmethod-staticmethod",
+     "term": "@classmethod and @staticmethod",
+     "topic": "classes",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-composition-vs-heritage",
+     "term": "Composition vs inheritance",
+     "topic": "classes",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-quand-creer-une-classe",
+     "term": "When to write a class",
+     "topic": "classes",
+     "level": "intermediaire"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-oop-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:c:3",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:w:5",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:w:6",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:c:6",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-oop-1:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:5",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:6",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:7",
+     "kind": "order",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-oop-1:x:8",
+     "kind": "case",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 14,
+    "vf": 3,
+    "bugline": 2,
+    "compose": 1,
+    "order": 1,
+    "case": 1
+   },
+   "codeLanguages": {
+    "python": 16
+   }
+  },
+  {
+   "id": "py-regex-1",
+   "world": 2,
+   "title": "Regex, dates and files",
+   "description": "re.search / findall / sub, classes and quantifiers, groups, email and UTM, strftime / strptime, timedelta, zoneinfo, ISO 8601, json, csv, pathlib",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-re-search-findall-sub",
+     "term": "re module: search, findall, sub",
+     "topic": "regex-dates",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-classes-quantificateurs",
+     "term": "Character classes and quantifiers",
+     "topic": "regex-dates",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-groupes-capture",
+     "term": "Capture groups",
+     "topic": "regex-dates",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-regex-email-utm",
+     "term": "Business regexes: email and UTM",
+     "topic": "regex-dates",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-datetime-now-strftime",
+     "term": "datetime.now() and strftime()",
+     "topic": "regex-dates",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-strptime-timedelta",
+     "term": "strptime() and timedelta",
+     "topic": "regex-dates",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-zoneinfo-iso-8601",
+     "term": "zoneinfo and ISO 8601",
+     "topic": "regex-dates",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-json-loads-dumps",
+     "term": "json.loads() / json.dumps()",
+     "topic": "regex-dates",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-csv-dictreader-dictwriter",
+     "term": "csv.DictReader / DictWriter",
+     "topic": "regex-dates",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-pathlib-path",
+     "term": "pathlib.Path",
+     "topic": "regex-dates",
+     "level": "intermediaire"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-regex-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-regex-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-regex-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-regex-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-regex-1:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-regex-1:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-regex-1:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:5",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:6",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:7",
+     "kind": "order",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-regex-1:x:8",
+     "kind": "case",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 11,
+    "vf": 3,
+    "bugline": 1,
+    "compose": 1,
+    "order": 1,
+    "case": 1
+   },
+   "codeLanguages": {
+    "python": 12
+   }
+  },
+  {
+   "id": "py-err-1",
+   "world": 3,
+   "title": "Read an error",
+   "description": "Tracebacks, error type and message, the ^ marker, SyntaxError, IndentationError, NameError, run-time errors",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-exception",
+     "term": "Exception",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-error-message",
+     "term": "Error type and message",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-caret",
+     "term": "Caret marker (^)",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-runtime-error",
+     "term": "Run-time error",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-indentationerror",
+     "term": "IndentationError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-call-stack",
+     "term": "Call stack",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-syntaxerror",
+     "term": "SyntaxError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-nameerror",
+     "term": "NameError",
+     "topic": "erreurs",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-err-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:7",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:10",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-1:x:11",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 10,
+    "vf": 1
+   },
+   "codeLanguages": {
+    "text": 3,
+    "python": 6
+   }
+  },
+  {
+   "id": "py-err-2",
+   "world": 3,
+   "title": "Everyday errors",
+   "description": "TypeError, ValueError, IndexError, KeyError, AttributeError, ZeroDivisionError, UnboundLocalError, RecursionError",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-attributeerror",
+     "term": "AttributeError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-unboundlocalerror",
+     "term": "UnboundLocalError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-recursionerror",
+     "term": "RecursionError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-typeerror",
+     "term": "TypeError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-valueerror",
+     "term": "ValueError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-indexerror",
+     "term": "IndexError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-keyerror",
+     "term": "KeyError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-zerodivisionerror",
+     "term": "ZeroDivisionError",
+     "topic": "erreurs",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-err-2:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:7",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:10",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-2:x:11",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 10,
+    "vf": 1
+   },
+   "codeLanguages": {
+    "python": 10
+   }
+  },
+  {
+   "id": "py-err-3",
+   "world": 3,
+   "title": "Files, modules and network errors",
+   "description": "FileNotFoundError, PermissionError, FileExistsError, IsADirectoryError, ModuleNotFoundError, ImportError, JSONDecodeError, requests errors",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-permissionerror",
+     "term": "PermissionError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-fileexistserror",
+     "term": "FileExistsError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-isadirectoryerror",
+     "term": "IsADirectoryError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-modulenotfounderror",
+     "term": "ModuleNotFoundError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-importerror",
+     "term": "ImportError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-connectionerror",
+     "term": "requests ConnectionError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-jsondecodeerror",
+     "term": "JSONDecodeError",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-filenotfounderror",
+     "term": "FileNotFoundError",
+     "topic": "erreurs",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-err-3:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:7",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-3:x:10",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 9,
+    "vf": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-err-4",
+   "world": 3,
+   "title": "Handle errors",
+   "description": "try, except, as, else, finally, raise, custom exceptions, the exception hierarchy, bare except, re-raise",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-except-as",
+     "term": "except E as e",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-try-else",
+     "term": "else after try",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-finally",
+     "term": "finally",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-raise",
+     "term": "raise",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-exception-hierarchy",
+     "term": "Exception hierarchy",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-bare-except",
+     "term": "Bare except",
+     "topic": "errors",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-reraise",
+     "term": "raise alone (re-raise)",
+     "topic": "errors",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-err-4:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:7",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-err-4:x:10",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 9,
+    "vf": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-7",
+   "world": 3,
+   "title": "Reading errors",
+   "description": "SyntaxError, NameError, TypeError, KeyError…",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-syntaxerror",
+     "term": "SyntaxError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-nameerror",
+     "term": "NameError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-typeerror",
+     "term": "TypeError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-valueerror",
+     "term": "ValueError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-indexerror",
+     "term": "IndexError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-keyerror",
+     "term": "KeyError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-filenotfounderror",
+     "term": "FileNotFoundError",
+     "topic": "erreurs",
+     "level": null
+    },
+    {
+     "id": "python-zerodivisionerror",
+     "term": "ZeroDivisionError",
+     "topic": "erreurs",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-7:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-7:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:7",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-7:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-7:c:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-7:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 9,
+    "vf": 1,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 10
+   }
+  },
+  {
+   "id": "py-8",
+   "world": 3,
+   "title": "Operators",
+   "description": "+ − × ÷, integer division, modulo, booleans.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-vars",
+     "term": "vars()",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-x-y",
+     "term": "x + y",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-x-y-2",
+     "term": "x - y",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-x-y-3",
+     "term": "x * y",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-x-y-4",
+     "term": "x / y",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-x-y-5",
+     "term": "x // y",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-x-y-6",
+     "term": "x % y",
+     "topic": "operateurs",
+     "level": null
+    },
+    {
+     "id": "python-bool",
+     "term": "bool",
+     "topic": "operateurs",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-8:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-8:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:5",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-8:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-8:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:9",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-8:c:10",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-8:c:11",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 9,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 11
+   }
+  },
+  {
+   "id": "py-pratiques-1",
+   "world": 3,
+   "title": "Writing clean code",
+   "description": "try / except, assert, pytest, docstrings, type hints, DRY, naming.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-x-gestion-d-erreurs",
+     "term": "Error handling",
+     "topic": "pratiques",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-assert",
+     "term": "assert",
+     "topic": "pratiques",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-pytest",
+     "term": "pytest",
+     "topic": "pratiques",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-docstring",
+     "term": "Docstring",
+     "topic": "pratiques",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-type-hints",
+     "term": "Type hints",
+     "topic": "pratiques",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-dry",
+     "term": "DRY",
+     "topic": "pratiques",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-commit-git",
+     "term": "Git commit",
+     "topic": "pratiques",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-nommage",
+     "term": "Naming conventions",
+     "topic": "pratiques",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-pratiques-1:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:x:104",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-pratiques-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-pratiques-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-pratiques-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-pratiques-1:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-pratiques-1:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-pratiques-1:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-pratiques-1:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 11,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 11
+   }
+  },
+  {
+   "id": "py-outils-1",
+   "world": 3,
+   "title": "The developer’s workshop",
+   "description": "venv, requirements.txt, notebooks, __main__, breakpoint, logging, .env.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-x-environnement-virtuel",
+     "term": "Virtual environment",
+     "topic": "outils",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-requirements-txt",
+     "term": "requirements.txt",
+     "topic": "outils",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-notebook-jupyter",
+     "term": "Jupyter notebook",
+     "topic": "outils",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-script-vs-notebook",
+     "term": "Script vs notebook",
+     "topic": "outils",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-if-name-main",
+     "term": "if __name__ == \"__main__\"",
+     "topic": "outils",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-breakpoint",
+     "term": "breakpoint()",
+     "topic": "outils",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-logging",
+     "term": "logging",
+     "topic": "outils",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-variables-d-environnement-et-env",
+     "term": "Environment variables and .env",
+     "topic": "outils",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-outils-1:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:x:104",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-outils-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-outils-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-outils-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-outils-1:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-outils-1:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-outils-1:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-outils-1:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 11,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 8,
+    "text": 2
+   }
+  },
+  {
+   "id": "py-advanced-1",
+   "world": 3,
+   "title": "Advanced functions, idiomatic Python",
+   "description": "*args and **kwargs, mutable default trap, generators, itertools, decorators, closures, enumerate and zip, context managers, advanced typing, custom exceptions",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-args-kwargs",
+     "term": "*args and **kwargs",
+     "topic": "avance",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-mutable-default-trap",
+     "term": "Mutable default argument",
+     "topic": "avance",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-generator-yield",
+     "term": "Generator and yield",
+     "topic": "avance",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-iterator-itertools",
+     "term": "Iterator and itertools",
+     "topic": "avance",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-decorator",
+     "term": "Decorator (@)",
+     "topic": "avance",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-closure-first-class",
+     "term": "Closure",
+     "topic": "avance",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-enumerate-zip",
+     "term": "enumerate() and zip()",
+     "topic": "avance",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-context-manager",
+     "term": "Context manager",
+     "topic": "avance",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-advanced-typing",
+     "term": "Advanced typing (Optional, TypedDict)",
+     "topic": "avance",
+     "level": "avance"
+    },
+    {
+     "id": "python-x-custom-exception",
+     "term": "Custom exception",
+     "topic": "avance",
+     "level": "intermediaire"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-advanced-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:6",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:9",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-advanced-1:c:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:c:11",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:5",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:6",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:7",
+     "kind": "order",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-advanced-1:x:8",
+     "kind": "case",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 12,
+    "vf": 3,
+    "compose": 1,
+    "bugline": 1,
+    "order": 1,
+    "case": 1
+   },
+   "codeLanguages": {
+    "python": 13
+   }
+  },
+  {
+   "id": "py-audit-1",
+   "world": 3,
+   "title": "The AI wrote this for you",
+   "description": "Twelve AI-generated scripts, each with a flaw. Read, find, fix.",
+   "source": "src/data/units.extra.json",
+   "cards": [],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-audit-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:9",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:11",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-audit-1:c:12",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 12
+   },
+   "codeLanguages": {
+    "python": 12
+   }
+  },
+  {
+   "id": "py-test-1",
+   "world": 3,
+   "title": "Testing Python code",
+   "description": "pytest, assert, test functions and files, fixtures, parametrize, testing exceptions, mocks, test-driven development, coverage, virtual environments",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-unit-vs-integration",
+     "term": "Unit and integration tests",
+     "topic": "tests",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-fixture",
+     "term": "Fixture",
+     "topic": "tests",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-parametrize",
+     "term": "parametrize",
+     "topic": "tests",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-pytest-raises",
+     "term": "pytest.raises",
+     "topic": "tests",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-mock",
+     "term": "Mock",
+     "topic": "tests",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-tdd",
+     "term": "TDD (test-driven development)",
+     "topic": "tests",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-coverage",
+     "term": "Test coverage",
+     "topic": "tests",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-test-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:7",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:8",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-test-1:x:10",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 8,
+    "vf": 1,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 3
+   }
+  },
+  {
+   "id": "py-9",
+   "world": 4,
+   "title": "Pandas: reading data",
+   "description": "read_csv, read_excel, head, info, describe.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-import-pandas-as-pd",
+     "term": "import pandas as pd",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-pd-read-csv",
+     "term": "pd.read_csv()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-pd-read-excel",
+     "term": "pd.read_excel()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-to-csv",
+     "term": "df.to_csv()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-head",
+     "term": "df.head()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-info",
+     "term": "df.info()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-describe",
+     "term": "df.describe()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-column-name",
+     "term": "df['column_name']",
+     "topic": "pandas",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-9:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-9:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-9:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-9:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-9:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-9:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-9:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-9:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-9:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-9:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-10",
+   "world": 4,
+   "title": "Pandas: cleaning and aggregating",
+   "description": "rename, drop, dropna, fillna, groupby, sum, mean.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-df-rename",
+     "term": "df.rename()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-drop",
+     "term": "df.drop()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-dropna",
+     "term": "df.dropna()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-fillna",
+     "term": "df.fillna()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-groupby",
+     "term": "df.groupby()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-sum",
+     "term": "df.sum()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-mean",
+     "term": "df.mean()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-sort-values",
+     "term": "df.sort_values()",
+     "topic": "pandas",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-10:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-10:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-10:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-10:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-10:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-10:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-10:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-10:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-10:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-10:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-11",
+   "world": 4,
+   "title": "Pandas: analyzing",
+   "description": "loc, iloc, apply, merge, value_counts, pivot_table.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-df-loc",
+     "term": "df.loc[]",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-iloc",
+     "term": "df.iloc[]",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-apply",
+     "term": "df.apply()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-pd-merge",
+     "term": "pd.merge()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-unique",
+     "term": "df['col'].unique()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-value-counts",
+     "term": "df.value_counts()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-astype",
+     "term": "df.astype()",
+     "topic": "pandas",
+     "level": null
+    },
+    {
+     "id": "python-df-pivot-table",
+     "term": "df.pivot_table()",
+     "topic": "pandas",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-11:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-11:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-11:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-11:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-11:w:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-11:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-11:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-11:w:8",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-11:w:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-11:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 7,
+    "vf": 1,
+    "bugline": 1,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 9
+   }
+  },
+  {
+   "id": "py-data-1",
+   "world": 4,
+   "title": "Pandas: the concepts",
+   "description": "DataFrame, Series, dtype, NaN, index, joins, dates, charts, export.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-x-dataframe",
+     "term": "DataFrame",
+     "topic": "donnees-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-series",
+     "term": "Series",
+     "topic": "donnees-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-dtype",
+     "term": "dtype",
+     "topic": "donnees-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-nan",
+     "term": "NaN",
+     "topic": "donnees-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-index",
+     "term": "Index",
+     "topic": "donnees-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-jointure-merge",
+     "term": "Join (merge)",
+     "topic": "donnees-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-agregation",
+     "term": "Aggregation",
+     "topic": "donnees-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-datetime",
+     "term": "datetime",
+     "topic": "donnees-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-matplotlib",
+     "term": "matplotlib",
+     "topic": "donnees-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-export",
+     "term": "Export",
+     "topic": "donnees-py",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-data-1:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:x:104",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:x:105",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-data-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-data-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-data-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-data-1:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-data-1:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-data-1:c:9",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-data-1:c:10",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 13,
+    "vf": 1,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 12
+   }
+  },
+  {
+   "id": "py-sql-1",
+   "world": 4,
+   "title": "SQL from Python",
+   "description": "SELECT, JOIN, GROUP BY, INSERT / UPDATE / DELETE, keys, indexes, sqlite3, parameterized queries, pd.read_sql, ORM",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-select-where-order-limit",
+     "term": "SELECT / WHERE / ORDER BY / LIMIT",
+     "topic": "sql",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-join-inner-left",
+     "term": "JOIN (INNER and LEFT)",
+     "topic": "sql",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-group-by-agregats",
+     "term": "GROUP BY and aggregates",
+     "topic": "sql",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-insert-update-delete",
+     "term": "INSERT / UPDATE / DELETE",
+     "topic": "sql",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-cle-primaire-etrangere",
+     "term": "Primary key and foreign key",
+     "topic": "sql",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-index-sql",
+     "term": "Index",
+     "topic": "sql",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-sqlite3-connect-cursor",
+     "term": "sqlite3: connect, cursor, execute, commit",
+     "topic": "sql",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-requete-parametree-injection",
+     "term": "Parameterized query and SQL injection",
+     "topic": "sql",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-pandas-read-sql",
+     "term": "pd.read_sql()",
+     "topic": "sql",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-orm-sqlalchemy",
+     "term": "ORM (SQLAlchemy)",
+     "topic": "sql",
+     "level": "avance"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-sql-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-sql-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-sql-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-sql-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:w:5",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:w:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-sql-1:w:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-sql-1:w:8",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:w:9",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-sql-1:w:10",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:5",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:6",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:7",
+     "kind": "order",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-sql-1:x:8",
+     "kind": "case",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 11,
+    "vf": 3,
+    "bugline": 1,
+    "compose": 1,
+    "order": 1,
+    "case": 1
+   },
+   "codeLanguages": {
+    "python": 8,
+    "text": 5
+   }
+  },
+  {
+   "id": "py-ia-1",
+   "world": 4,
+   "title": "Python for AI",
+   "description": "numpy, vectors and matrices, loss and gradient, the PyTorch training loop, tokens and transformers, line by line.",
+   "source": "src/data/units.extra.json",
+   "cards": [],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-ia-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:7",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:9",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:10",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:11",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:12",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:13",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:14",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:15",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:16",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:17",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:18",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:19",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:20",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:21",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:22",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:23",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:24",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:25",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:26",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:27",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:28",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:29",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:30",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:31",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:32",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:33",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:34",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-ia-1:c:35",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-ia-1:c:36",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 29,
+    "vf": 4,
+    "bugline": 2,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 32
+   }
+  },
+  {
+   "id": "py-12",
+   "world": 5,
+   "title": "HTTP requests",
+   "description": "requests.get / post, status_code, json, headers, params.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-requests-get",
+     "term": "requests.get()",
+     "topic": "requests",
+     "level": null
+    },
+    {
+     "id": "python-requests-post",
+     "term": "requests.post()",
+     "topic": "requests",
+     "level": null
+    },
+    {
+     "id": "python-response-status-code",
+     "term": "response.status_code",
+     "topic": "requests",
+     "level": null
+    },
+    {
+     "id": "python-response-json",
+     "term": "response.json()",
+     "topic": "requests",
+     "level": null
+    },
+    {
+     "id": "python-headers",
+     "term": "headers={}",
+     "topic": "requests",
+     "level": null
+    },
+    {
+     "id": "python-params",
+     "term": "params={}",
+     "topic": "requests",
+     "level": null
+    },
+    {
+     "id": "python-time-sleep",
+     "term": "time.sleep()",
+     "topic": "requests",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-12:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-12:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-12:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-12:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-12:c:3",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-12:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-12:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:w:5",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:w:6",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:c:7",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-12:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 10,
+    "vf": 1,
+    "bugline": 2,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 13
+   }
+  },
+  {
+   "id": "py-13",
+   "world": 5,
+   "title": "Files",
+   "description": "open, with, write, os.listdir.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-open",
+     "term": "open()",
+     "topic": "fichiers",
+     "level": null
+    },
+    {
+     "id": "python-with-open-as-f",
+     "term": "with open(...) as f:",
+     "topic": "fichiers",
+     "level": null
+    },
+    {
+     "id": "python-write",
+     "term": ".write()",
+     "topic": "fichiers",
+     "level": null
+    },
+    {
+     "id": "python-os-listdir",
+     "term": "os.listdir()",
+     "topic": "fichiers",
+     "level": null
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-13:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:c:2",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-13:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:c:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-13:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-13:w:5",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-13:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:w:6",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-13:c:7",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-13:c:8",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 10,
+    "vf": 1,
+    "bugline": 2,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 13
+   }
+  },
+  {
+   "id": "py-web-1",
+   "world": 5,
+   "title": "APIs, JSON and scraping",
+   "description": "REST, endpoints, API keys, timeouts, BeautifulSoup, gspread, cron.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "python-x-api-rest",
+     "term": "REST API",
+     "topic": "web-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-endpoint",
+     "term": "Endpoint",
+     "topic": "web-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-json",
+     "term": "JSON",
+     "topic": "web-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-cle-d-api",
+     "term": "API key",
+     "topic": "web-py",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-timeout-et-erreurs-http",
+     "term": "Timeout and HTTP errors",
+     "topic": "web-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-beautifulsoup",
+     "term": "BeautifulSoup",
+     "topic": "web-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-scraping-responsable",
+     "term": "Responsible scraping",
+     "topic": "web-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-gspread",
+     "term": "gspread",
+     "topic": "web-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-planification-cron",
+     "term": "Scheduling (cron)",
+     "topic": "web-py",
+     "level": "intermediaire"
+    },
+    {
+     "id": "python-x-rate-limiting",
+     "term": "Rate limiting",
+     "topic": "web-py",
+     "level": "avance"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-web-1:x:101",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:x:102",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:x:103",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:x:104",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:x:105",
+     "kind": "order",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:c:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:w:1",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:c:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:w:2",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:c:3",
+     "kind": "vf",
+     "priority": true,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:w:3",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:c:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:w:4",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:c:5",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:w:5",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:c:6",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": true
+    },
+    {
+     "key": "py-web-1:w:6",
+     "kind": "compose",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:c:7",
+     "kind": "bugline",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-web-1:c:8",
+     "kind": "qcm",
+     "priority": true,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 14,
+    "order": 1,
+    "vf": 1,
+    "bugline": 2,
+    "compose": 1
+   },
+   "codeLanguages": {
+    "python": 15,
+    "text": 1
+   }
+  },
+  {
+   "id": "py-http-1",
+   "world": 5,
+   "title": "Python and HTTP APIs",
+   "description": "requests, GET and POST with JSON, status codes and raise_for_status, timeouts, headers and tokens, pagination loops, retries and backoff, a FastAPI endpoint",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "python-x-requests-lib",
+     "term": "requests",
+     "topic": "api",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-raise-for-status",
+     "term": "raise_for_status()",
+     "topic": "api",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-timeout",
+     "term": "Timeout",
+     "topic": "api",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-py-api-token",
+     "term": "Tokens in headers",
+     "topic": "api",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-backoff",
+     "term": "Retries with exponential backoff",
+     "topic": "api",
+     "level": "debutant"
+    },
+    {
+     "id": "python-x-fastapi",
+     "term": "FastAPI",
+     "topic": "api",
+     "level": "debutant"
+    }
+   ],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-http-1:x:1",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:2",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:6",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:7",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:8",
+     "kind": "vf",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:9",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    },
+    {
+     "key": "py-http-1:x:10",
+     "kind": "bugline",
+     "priority": false,
+     "readsCode": true,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "qcm": 8,
+    "vf": 1,
+    "bugline": 1
+   },
+   "codeLanguages": {
+    "python": 4
+   }
+  },
+  {
+   "id": "py-case-1",
+   "world": 5,
+   "title": "Case studies",
+   "description": "Automate a report, clean an export, monitor prices.",
+   "source": "src/content/units.ts",
+   "cards": [],
+   "missingCards": [],
+   "exercises": [
+    {
+     "key": "py-case-1:x:1",
+     "kind": "case",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-case-1:x:2",
+     "kind": "case",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-case-1:x:3",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-case-1:x:4",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    },
+    {
+     "key": "py-case-1:x:5",
+     "kind": "qcm",
+     "priority": false,
+     "readsCode": false,
+     "hasOutput": false
+    }
+   ],
+   "exerciseKinds": {
+    "case": 2,
+    "qcm": 3
+   },
+   "codeLanguages": {}
+  }
+ ],
+ "totals": {
+  "units": 37,
+  "cards": 269,
+  "exercises": 523,
+  "exercisesReadingCode": 431,
+  "kinds": {
+   "qcm": 395,
+   "vf": 48,
+   "bugline": 38,
+   "compose": 31,
+   "order": 5,
+   "case": 6
+  }
+ }
+}

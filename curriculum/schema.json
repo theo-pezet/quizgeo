@@ -4,37 +4,97 @@
   "title": "Skilltrail common curriculum map (proposal v0, not in use)",
   "description": "Ids and typed links between mobile lessons, concepts, skills, Academy activities and projects. Never content. Availability statuses are computed from activities; pedagogical decisions are explicit, dated and revisable.",
   "type": "object",
-  "required": ["version", "concepts", "links"],
+  "required": [
+    "version",
+    "concepts",
+    "links"
+  ],
   "additionalProperties": false,
   "properties": {
-    "version": { "const": 0 },
+    "version": {
+      "const": 0
+    },
     "concepts": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "labels"],
+        "required": [
+          "id",
+          "labels"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Permanent, English, kebab-case." },
-          "aliases": { "type": "array", "items": { "type": "string" }, "description": "Former ids; never reused for another concept." },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Permanent, English, kebab-case."
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Former ids; never reused for another concept."
+          },
           "labels": {
             "type": "object",
-            "required": ["en"],
-            "properties": { "en": { "type": "string" }, "fr": { "type": "string" } },
+            "required": [
+              "en"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "fr": {
+                "type": "string"
+              }
+            },
             "additionalProperties": false
           },
-          "skills": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+\\.(recall|apply|interpret|decide)$" } },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+\\.(recall|apply|interpret|decide)$"
+            }
+          },
           "decision": {
             "description": "An explicit, reviewable pedagogical decision. Absent = no decision yet.",
             "type": "object",
-            "required": ["status", "reason", "by", "date"],
+            "required": [
+              "status",
+              "reason",
+              "by",
+              "date"
+            ],
             "additionalProperties": false,
             "properties": {
-              "status": { "enum": ["theory-only", "practice-planned", "academy-extension"] },
-              "reason": { "type": "string", "minLength": 10 },
-              "by": { "type": "string" },
-              "date": { "type": "string", "format": "date" }
+              "status": {
+                "enum": [
+                  "theory-only",
+                  "practice-planned",
+                  "academy-extension"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 10
+              },
+              "by": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
             }
+          },
+          "where": {
+            "enum": [
+              "local",
+              "later-lab"
+            ],
+            "description": "For practice that cannot happen in the browser workspace: on the learner's machine (export path) or in a later lab."
           }
         }
       }
@@ -43,16 +103,90 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["from", "type", "to"],
+        "required": [
+          "from",
+          "type",
+          "to"
+        ],
         "additionalProperties": false,
         "properties": {
-          "from": { "type": "string", "description": "mobile:<unit>[:<card key>] | academy:<lesson>[/<exercise>] | project:<id> | skill:<id>" },
-          "type": { "enum": ["teaches", "practises", "applies", "requires"] },
-          "to": { "type": "string", "description": "concept:<id> | skill:<id>" },
-          "reviewedBy": { "type": "string", "description": "Who confirmed the link. Links are never inferred from similar names." },
-          "note": { "type": "string" }
+          "from": {
+            "type": "string",
+            "description": "mobile:<unit>[:<card key>] | academy:<lesson>[/<exercise>] | project:<id> | skill:<id>"
+          },
+          "type": {
+            "enum": [
+              "teaches",
+              "practises",
+              "applies",
+              "requires"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "description": "concept:<id> | skill:<id>"
+          },
+          "reviewedBy": {
+            "type": "string",
+            "description": "Who confirmed the link. Links are never inferred from similar names."
+          },
+          "note": {
+            "type": "string"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mobile card ids the link relies on, when a unit teaches several concepts. Absent = the whole unit."
+          }
         }
       }
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Subject of the map file (e.g. python). Optional."
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "labels",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "labels": {
+            "type": "object",
+            "required": [
+              "en"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "fr": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "available"
+            ]
+          }
+        }
+      },
+      "description": "Projects that `applies` links may name (project:<id>)."
     }
   }
 }

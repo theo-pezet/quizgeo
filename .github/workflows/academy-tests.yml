@@ -1,13 +1,15 @@
 name: Academy tests
 
 # Academy only: unit tests (Node) and browser tests (Playwright, Chromium).
+# Also runs when the mobile content files that curriculum/ maps change, so a
+# renamed or removed mobile unit or card shows up as a failing map check.
 # No build, no deployment, no secrets. Does not touch the mobile app CI.
 on:
   push:
     branches: ['academy/**']
-    paths: ['academy/**', '.github/workflows/academy-tests.yml']
+    paths: ['academy/**', 'curriculum/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   pull_request:
-    paths: ['academy/**', '.github/workflows/academy-tests.yml']
+    paths: ['academy/**', 'curriculum/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   workflow_dispatch:
 
 permissions:

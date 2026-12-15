@@ -1,0 +1,1846 @@
+{
+ "version": 0,
+ "domain": "python",
+ "concepts": [
+  {
+   "id": "python-programs",
+   "labels": {
+    "en": "Running a Python program and printing output"
+   },
+   "skills": [
+    "python.python-programs.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "variables-and-types",
+   "labels": {
+    "en": "Variables and basic types (int, float, str, bool, None)"
+   },
+   "skills": [
+    "python.variables-and-types.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "user-input",
+   "labels": {
+    "en": "Reading user input"
+   },
+   "decision": {
+    "status": "theory-only",
+    "reason": "Mobile coverage is enough; practised in passing in other exercises. input() is rarely used in data work; scripts read files and arguments instead.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "arithmetic-operators",
+   "labels": {
+    "en": "Arithmetic operators (/, //, %, **)"
+   },
+   "skills": [
+    "python.arithmetic-operators.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "comparisons-and-logic",
+   "labels": {
+    "en": "Comparisons and boolean logic"
+   },
+   "skills": [
+    "python.comparisons-and-logic.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "conditionals",
+   "labels": {
+    "en": "Conditions: if, elif, else"
+   },
+   "skills": [
+    "python.conditionals.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "loops",
+   "labels": {
+    "en": "Loops: for, while, range"
+   },
+   "skills": [
+    "python.loops.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "functions",
+   "labels": {
+    "en": "Functions: def, parameters, return"
+   },
+   "skills": [
+    "python.functions.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "lists",
+   "labels": {
+    "en": "Lists: indexing, append, sorting"
+   },
+   "skills": [
+    "python.lists.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "dictionaries",
+   "labels": {
+    "en": "Dictionaries"
+   },
+   "skills": [
+    "python.dictionaries.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "tuples-and-sets",
+   "labels": {
+    "en": "Tuples, sets, mutability"
+   },
+   "skills": [
+    "python.tuples-and-sets.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "slicing-and-comprehensions",
+   "labels": {
+    "en": "Slicing and comprehensions"
+   },
+   "skills": [
+    "python.slicing-and-comprehensions.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "string-methods",
+   "labels": {
+    "en": "Working with text: string methods"
+   },
+   "skills": [
+    "python.string-methods.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "string-formatting",
+   "labels": {
+    "en": "Formatting text: f-strings and format()"
+   },
+   "skills": [
+    "python.string-formatting.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "modules-and-packages",
+   "labels": {
+    "en": "Modules, packages, imports, pip"
+   },
+   "decision": {
+    "status": "theory-only",
+    "reason": "Mobile coverage is enough; practised in passing in other exercises. Imports are practised everywhere; packaging and pip belong to the local environment.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "classes-and-objects",
+   "labels": {
+    "en": "Classes, objects, dataclasses"
+   },
+   "skills": [
+    "python.classes-and-objects.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "advanced-functions",
+   "labels": {
+    "en": "Idiomatic Python: *args, generators, decorators, context managers, enumerate and zip"
+   },
+   "skills": [
+    "python.advanced-functions.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "files-and-paths",
+   "labels": {
+    "en": "Files and paths: open, with, pathlib, listing folders"
+   },
+   "skills": [
+    "python.files-and-paths.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "csv-and-json-stdlib",
+   "labels": {
+    "en": "CSV and JSON with the standard library"
+   },
+   "skills": [
+    "python.csv-and-json-stdlib.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "regular-expressions",
+   "labels": {
+    "en": "Regular expressions (search, findall, sub, groups)"
+   },
+   "skills": [
+    "python.regular-expressions.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "dates-and-times",
+   "labels": {
+    "en": "Dates and times: datetime, strptime, timedelta, time zones"
+   },
+   "skills": [
+    "python.dates-and-times.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "reading-tracebacks",
+   "labels": {
+    "en": "Reading tracebacks and error types"
+   },
+   "skills": [
+    "python.reading-tracebacks.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "exception-handling",
+   "labels": {
+    "en": "Handling errors: try, except, else, finally, raise"
+   },
+   "skills": [
+    "python.exception-handling.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "debugging-and-logging",
+   "labels": {
+    "en": "Debugging and logging"
+   },
+   "skills": [
+    "python.debugging-and-logging.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "code-quality",
+   "labels": {
+    "en": "Clean code: names, docstrings, type hints, DRY"
+   },
+   "skills": [
+    "python.code-quality.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "testing-with-pytest",
+   "labels": {
+    "en": "Testing: assert, pytest, fixtures, parametrize"
+   },
+   "skills": [
+    "python.testing-with-pytest.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "reviewing-generated-code",
+   "labels": {
+    "en": "Reviewing code written by an AI assistant"
+   },
+   "skills": [
+    "python.reviewing-generated-code.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "local-dev-environment",
+   "labels": {
+    "en": "Local environment: terminal, venv, requirements, notebooks, .env"
+   },
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Needs practice on a computer, outside the browser workspace or in a later lab. Needs a real machine: practised through the export path and the local setup guide, not in the browser.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   },
+   "where": "local"
+  },
+  {
+   "id": "version-control",
+   "labels": {
+    "en": "Version control with Git"
+   },
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Needs practice on a computer, outside the browser workspace or in a later lab. Practised in the future Web Development Lab, on a real repository.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   },
+   "where": "later-lab"
+  },
+  {
+   "id": "pandas-reading-data",
+   "labels": {
+    "en": "pandas: reading and inspecting data"
+   },
+   "skills": [
+    "python.pandas-reading-data.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "pandas-selecting",
+   "labels": {
+    "en": "pandas: selecting rows and columns (loc, iloc, filters)"
+   },
+   "skills": [
+    "python.pandas-selecting.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "pandas-cleaning",
+   "labels": {
+    "en": "pandas: cleaning (missing values, types, renaming)"
+   },
+   "skills": [
+    "python.pandas-cleaning.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "pandas-aggregating",
+   "labels": {
+    "en": "pandas: grouping, aggregating, pivot tables"
+   },
+   "skills": [
+    "python.pandas-aggregating.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "pandas-joining",
+   "labels": {
+    "en": "pandas: joining tables"
+   },
+   "skills": [
+    "python.pandas-joining.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "charts-with-matplotlib",
+   "labels": {
+    "en": "Charts with matplotlib"
+   },
+   "skills": [
+    "python.charts-with-matplotlib.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Mobile has one card: practice and chart choices are mostly an Academy extension.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "sql-from-python",
+   "labels": {
+    "en": "SQL from Python (sqlite3, parameterised queries, read_sql)"
+   },
+   "skills": [
+    "python.sql-from-python.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "http-requests",
+   "labels": {
+    "en": "HTTP requests and status codes"
+   },
+   "skills": [
+    "python.http-requests.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer. In the browser workspace, practised on recorded responses (no live network).",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "web-apis-and-secrets",
+   "labels": {
+    "en": "Web APIs, authentication and secrets"
+   },
+   "skills": [
+    "python.web-apis-and-secrets.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Secrets are never typed into the workspace; practised with fake tokens and recorded responses.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "web-scraping",
+   "labels": {
+    "en": "Web scraping, responsibly"
+   },
+   "skills": [
+    "python.web-scraping.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Practised on saved HTML files, never on live sites.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "automation-and-scheduling",
+   "labels": {
+    "en": "Automating recurring tasks (scheduling, spreadsheets)"
+   },
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Needs practice on a computer, outside the browser workspace or in a later lab. Scheduling needs a machine that keeps running: designed in Academy, run through the export path.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   },
+   "where": "local"
+  },
+  {
+   "id": "web-backends",
+   "labels": {
+    "en": "Serving an API (FastAPI)"
+   },
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Needs practice on a computer, outside the browser workspace or in a later lab. Web Development Lab.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   },
+   "where": "later-lab"
+  },
+  {
+   "id": "numpy-arrays",
+   "labels": {
+    "en": "NumPy arrays, vectors and matrices"
+   },
+   "skills": [
+    "python.numpy-arrays.apply"
+   ],
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Taught on mobile by reading code; needs writing and running code on a computer. py-ia-1 also covers the next two concepts; its exercises are not split by card.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "model-training-loop",
+   "labels": {
+    "en": "A model's training loop (loss, gradient, PyTorch)"
+   },
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Needs practice on a computer, outside the browser workspace or in a later lab. AI Engineering Lab; PyTorch is not available in the browser runtime.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   },
+   "where": "later-lab"
+  },
+  {
+   "id": "tokens-and-transformers-in-code",
+   "labels": {
+    "en": "Tokens and transformers, read in code"
+   },
+   "decision": {
+    "status": "practice-planned",
+    "reason": "Needs practice on a computer, outside the browser workspace or in a later lab. AI Engineering Lab.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   },
+   "where": "later-lab"
+  },
+  {
+   "id": "writing-code-from-scratch",
+   "labels": {
+    "en": "Writing code from a blank file"
+   },
+   "skills": [
+    "python.writing-code-from-scratch.apply"
+   ],
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile exercises read, predict, order and fix code (431 of 523 read code) but never ask the learner to write and run a program. This is the main gap the workspace fills.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "descriptive-statistics-in-python",
+   "labels": {
+    "en": "Descriptive statistics with pandas and NumPy"
+   },
+   "skills": [
+    "python.descriptive-statistics-in-python.apply"
+   ],
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Bridges the Finance Lab (Applied Statistics) and Python.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "statistical-tests-in-python",
+   "labels": {
+    "en": "Statistical tests and intervals with SciPy"
+   },
+   "skills": [
+    "python.statistical-tests-in-python.apply"
+   ],
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Bridges the Finance Lab (Marketing Experimentation): re-analyse an A/B test in code.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "time-series-in-pandas",
+   "labels": {
+    "en": "Time series in pandas (resample, rolling, seasonality)"
+   },
+   "skills": [
+    "python.time-series-in-pandas.apply"
+   ],
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Needed for marketing reporting and forecasting (Finance Lab chapter 8).",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "data-validation",
+   "labels": {
+    "en": "Checking data before trusting it (schemas, ranges, duplicates)"
+   },
+   "skills": [
+    "python.data-validation.apply"
+   ],
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile teaches cleaning functions, not systematic checks; reports built on unchecked exports are the usual failure.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "reproducible-analysis",
+   "labels": {
+    "en": "Reproducible analysis (seeds, pinned versions, scripts over notebooks)"
+   },
+   "skills": [
+    "python.reproducible-analysis.apply"
+   ],
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Partly touched by py-outils-1 (notebooks) and py-ia-1 (seeds); not taught as a practice.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  }
+ ],
+ "projects": [
+  {
+   "id": "campaign-performance-report",
+   "labels": {
+    "en": "Campaign performance report: from a raw ads export to CPA and ROAS by channel, a chart and a written conclusion"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "utm-url-cleaner",
+   "labels": {
+    "en": "UTM and URL cleaner: normalise tracking parameters in an analytics export and flag anomalies, with tests"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "weekly-report-automation",
+   "labels": {
+    "en": "Weekly report automation: a folder of exports becomes a week-over-week report, logged and robust; run on a schedule on your own computer"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "ab-test-reanalysis",
+   "labels": {
+    "en": "A/B test re-analysis: recompute a test's effect, interval and power in code and compare with the Finance Lab"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "seo-crawl-audit",
+   "labels": {
+    "en": "SEO crawl audit: status codes, titles, canonicals and duplicates from a crawl export and saved pages (prepares the SEO track)"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "api-data-pipeline",
+   "labels": {
+    "en": "API data pipeline: paginate, retry and store recorded API responses in SQLite, tested with fakes; run live on your own computer"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "churn-model-from-scratch",
+   "labels": {
+    "en": "Churn model from scratch: logistic regression in NumPy, a time-ordered split, honest evaluation (bridge to AI Engineering)"
+   },
+   "status": "proposed"
+  }
+ ],
+ "links": [
+  {
+   "from": "mobile:py-start-1",
+   "type": "teaches",
+   "to": "concept:python-programs",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-2",
+   "type": "teaches",
+   "to": "concept:python-programs",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-print",
+    "python-len"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-1",
+   "type": "teaches",
+   "to": "concept:python-programs",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-commentaire"
+   ]
+  },
+  {
+   "from": "mobile:py-start-2",
+   "type": "teaches",
+   "to": "concept:variables-and-types",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-2",
+   "type": "teaches",
+   "to": "concept:variables-and-types",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-type",
+    "python-int",
+    "python-str",
+    "python-float"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-1",
+   "type": "teaches",
+   "to": "concept:variables-and-types",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-variable",
+    "python-x-affectation-multiple",
+    "python-x-booleen",
+    "python-x-none"
+   ]
+  },
+  {
+   "from": "mobile:py-2",
+   "type": "teaches",
+   "to": "concept:user-input",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-input"
+   ]
+  },
+  {
+   "from": "mobile:py-8",
+   "type": "teaches",
+   "to": "concept:arithmetic-operators",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-start-3",
+   "type": "teaches",
+   "to": "concept:comparisons-and-logic",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-comparison-py",
+    "python-x-equality-py",
+    "python-x-and-or",
+    "python-x-true-false"
+   ]
+  },
+  {
+   "from": "mobile:py-start-3",
+   "type": "teaches",
+   "to": "concept:conditionals",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-elif",
+    "python-x-colon-block"
+   ]
+  },
+  {
+   "from": "mobile:py-3",
+   "type": "teaches",
+   "to": "concept:conditionals",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-if-else"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-1",
+   "type": "teaches",
+   "to": "concept:conditionals",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-indentation"
+   ]
+  },
+  {
+   "from": "mobile:py-start-4",
+   "type": "teaches",
+   "to": "concept:loops",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-loop-var",
+    "python-x-counter-py",
+    "python-x-range-stop"
+   ]
+  },
+  {
+   "from": "mobile:py-3",
+   "type": "teaches",
+   "to": "concept:loops",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-for-loop",
+    "python-while-loop",
+    "python-range"
+   ]
+  },
+  {
+   "from": "mobile:py-start-5",
+   "type": "teaches",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-3",
+   "type": "teaches",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-def",
+    "python-return"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-2",
+   "type": "teaches",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-argument-par-defaut",
+    "python-x-portee-scope",
+    "python-x-fonction-lambda"
+   ]
+  },
+  {
+   "from": "mobile:py-start-4",
+   "type": "teaches",
+   "to": "concept:lists",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-list-index",
+    "python-x-neg-index",
+    "python-x-in-op"
+   ]
+  },
+  {
+   "from": "mobile:py-4",
+   "type": "teaches",
+   "to": "concept:lists",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-list",
+    "python-append",
+    "python-sum",
+    "python-max",
+    "python-sorted"
+   ]
+  },
+  {
+   "from": "mobile:py-4",
+   "type": "teaches",
+   "to": "concept:dictionaries",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-dict"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-1",
+   "type": "teaches",
+   "to": "concept:tuples-and-sets",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-tuple",
+    "python-x-set-ensemble",
+    "python-x-mutable-immuable"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-2",
+   "type": "teaches",
+   "to": "concept:slicing-and-comprehensions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-slicing",
+    "python-x-comprehension-de-liste"
+   ]
+  },
+  {
+   "from": "mobile:py-5",
+   "type": "teaches",
+   "to": "concept:string-methods",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-6",
+   "type": "teaches",
+   "to": "concept:string-methods",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-startswith",
+    "python-endswith",
+    "python-find",
+    "python-count",
+    "python-isdigit",
+    "python-isalpha",
+    "python-isspace",
+    "python-lstrip",
+    "python-rstrip"
+   ]
+  },
+  {
+   "from": "mobile:py-4",
+   "type": "teaches",
+   "to": "concept:string-methods",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-split",
+    "python-join"
+   ]
+  },
+  {
+   "from": "mobile:py-2",
+   "type": "teaches",
+   "to": "concept:string-formatting",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-f-strings-f"
+   ]
+  },
+  {
+   "from": "mobile:py-6",
+   "type": "teaches",
+   "to": "concept:string-formatting",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-format"
+   ]
+  },
+  {
+   "from": "mobile:py-3",
+   "type": "teaches",
+   "to": "concept:modules-and-packages",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-import"
+   ]
+  },
+  {
+   "from": "mobile:py-concepts-2",
+   "type": "teaches",
+   "to": "concept:modules-and-packages",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-module",
+    "python-x-package",
+    "python-x-pip-et-pypi",
+    "python-x-pep-8"
+   ]
+  },
+  {
+   "from": "mobile:py-oop-1",
+   "type": "teaches",
+   "to": "concept:classes-and-objects",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-advanced-1",
+   "type": "teaches",
+   "to": "concept:advanced-functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-13",
+   "type": "teaches",
+   "to": "concept:files-and-paths",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-regex-1",
+   "type": "teaches",
+   "to": "concept:files-and-paths",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-pathlib-path"
+   ]
+  },
+  {
+   "from": "mobile:py-regex-1",
+   "type": "teaches",
+   "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-json-loads-dumps",
+    "python-x-csv-dictreader-dictwriter"
+   ]
+  },
+  {
+   "from": "mobile:py-web-1",
+   "type": "teaches",
+   "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-json"
+   ]
+  },
+  {
+   "from": "mobile:py-regex-1",
+   "type": "teaches",
+   "to": "concept:regular-expressions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-re-search-findall-sub",
+    "python-x-classes-quantificateurs",
+    "python-x-groupes-capture",
+    "python-x-regex-email-utm"
+   ]
+  },
+  {
+   "from": "mobile:py-regex-1",
+   "type": "teaches",
+   "to": "concept:dates-and-times",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-datetime-now-strftime",
+    "python-x-strptime-timedelta",
+    "python-x-zoneinfo-iso-8601"
+   ]
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:dates-and-times",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-datetime"
+   ]
+  },
+  {
+   "from": "mobile:py-err-1",
+   "type": "teaches",
+   "to": "concept:reading-tracebacks",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-err-2",
+   "type": "teaches",
+   "to": "concept:reading-tracebacks",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-err-3",
+   "type": "teaches",
+   "to": "concept:reading-tracebacks",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-7",
+   "type": "teaches",
+   "to": "concept:reading-tracebacks",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-start-1",
+   "type": "teaches",
+   "to": "concept:reading-tracebacks",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-traceback"
+   ]
+  },
+  {
+   "from": "mobile:py-err-4",
+   "type": "teaches",
+   "to": "concept:exception-handling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-3",
+   "type": "teaches",
+   "to": "concept:exception-handling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-try-except"
+   ]
+  },
+  {
+   "from": "mobile:py-pratiques-1",
+   "type": "teaches",
+   "to": "concept:exception-handling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-gestion-d-erreurs"
+   ]
+  },
+  {
+   "from": "mobile:py-outils-1",
+   "type": "teaches",
+   "to": "concept:debugging-and-logging",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-breakpoint",
+    "python-x-logging"
+   ]
+  },
+  {
+   "from": "mobile:py-pratiques-1",
+   "type": "teaches",
+   "to": "concept:code-quality",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-docstring",
+    "python-x-type-hints",
+    "python-x-dry",
+    "python-x-nommage"
+   ]
+  },
+  {
+   "from": "mobile:py-test-1",
+   "type": "teaches",
+   "to": "concept:testing-with-pytest",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-pratiques-1",
+   "type": "teaches",
+   "to": "concept:testing-with-pytest",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-assert",
+    "python-x-pytest"
+   ]
+  },
+  {
+   "from": "mobile:py-audit-1",
+   "type": "teaches",
+   "to": "concept:reviewing-generated-code",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-1",
+   "type": "teaches",
+   "to": "concept:local-dev-environment",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-outils-1",
+   "type": "teaches",
+   "to": "concept:local-dev-environment",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-environnement-virtuel",
+    "python-x-requirements-txt",
+    "python-x-notebook-jupyter",
+    "python-x-script-vs-notebook",
+    "python-x-if-name-main",
+    "python-x-variables-d-environnement-et-env"
+   ]
+  },
+  {
+   "from": "mobile:py-pratiques-1",
+   "type": "teaches",
+   "to": "concept:version-control",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-commit-git"
+   ]
+  },
+  {
+   "from": "mobile:py-9",
+   "type": "teaches",
+   "to": "concept:pandas-reading-data",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:pandas-reading-data",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-dataframe",
+    "python-x-series",
+    "python-x-dtype",
+    "python-x-export"
+   ]
+  },
+  {
+   "from": "mobile:py-11",
+   "type": "teaches",
+   "to": "concept:pandas-selecting",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-df-loc",
+    "python-df-iloc",
+    "python-df-unique"
+   ]
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:pandas-selecting",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-index"
+   ]
+  },
+  {
+   "from": "mobile:py-10",
+   "type": "teaches",
+   "to": "concept:pandas-cleaning",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-df-rename",
+    "python-df-drop",
+    "python-df-dropna",
+    "python-df-fillna"
+   ]
+  },
+  {
+   "from": "mobile:py-11",
+   "type": "teaches",
+   "to": "concept:pandas-cleaning",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-df-astype"
+   ]
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:pandas-cleaning",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-nan"
+   ]
+  },
+  {
+   "from": "mobile:py-10",
+   "type": "teaches",
+   "to": "concept:pandas-aggregating",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-df-groupby",
+    "python-df-sum",
+    "python-df-mean",
+    "python-df-sort-values"
+   ]
+  },
+  {
+   "from": "mobile:py-11",
+   "type": "teaches",
+   "to": "concept:pandas-aggregating",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-df-value-counts",
+    "python-df-pivot-table",
+    "python-df-apply"
+   ]
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:pandas-aggregating",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-agregation"
+   ]
+  },
+  {
+   "from": "mobile:py-11",
+   "type": "teaches",
+   "to": "concept:pandas-joining",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-pd-merge"
+   ]
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:pandas-joining",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-jointure-merge"
+   ]
+  },
+  {
+   "from": "mobile:py-data-1",
+   "type": "teaches",
+   "to": "concept:charts-with-matplotlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-matplotlib"
+   ]
+  },
+  {
+   "from": "mobile:py-sql-1",
+   "type": "teaches",
+   "to": "concept:sql-from-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-12",
+   "type": "teaches",
+   "to": "concept:http-requests",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-http-1",
+   "type": "teaches",
+   "to": "concept:http-requests",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-requests-lib",
+    "python-x-raise-for-status",
+    "python-x-timeout",
+    "python-x-backoff"
+   ]
+  },
+  {
+   "from": "mobile:py-web-1",
+   "type": "teaches",
+   "to": "concept:web-apis-and-secrets",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-api-rest",
+    "python-x-endpoint",
+    "python-x-cle-d-api",
+    "python-x-timeout-et-erreurs-http",
+    "python-x-rate-limiting"
+   ]
+  },
+  {
+   "from": "mobile:py-http-1",
+   "type": "teaches",
+   "to": "concept:web-apis-and-secrets",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-py-api-token"
+   ]
+  },
+  {
+   "from": "mobile:py-web-1",
+   "type": "teaches",
+   "to": "concept:web-scraping",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-beautifulsoup",
+    "python-x-scraping-responsable"
+   ]
+  },
+  {
+   "from": "mobile:py-web-1",
+   "type": "teaches",
+   "to": "concept:automation-and-scheduling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-gspread",
+    "python-x-planification-cron"
+   ]
+  },
+  {
+   "from": "mobile:py-case-1",
+   "type": "teaches",
+   "to": "concept:automation-and-scheduling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-http-1",
+   "type": "teaches",
+   "to": "concept:web-backends",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+   "cards": [
+    "python-x-fastapi"
+   ]
+  },
+  {
+   "from": "mobile:py-ia-1",
+   "type": "teaches",
+   "to": "concept:numpy-arrays",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-ia-1",
+   "type": "teaches",
+   "to": "concept:model-training-loop",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "mobile:py-ia-1",
+   "type": "teaches",
+   "to": "concept:tokens-and-transformers-in-code",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:writing-code-from-scratch",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:files-and-paths",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:dictionaries",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:pandas-reading-data",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:pandas-cleaning",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:pandas-aggregating",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:charts-with-matplotlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:data-validation",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:campaign-performance-report",
+   "type": "applies",
+   "to": "concept:descriptive-statistics-in-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:string-methods",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:regular-expressions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:dictionaries",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:testing-with-pytest",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:exception-handling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:utm-url-cleaner",
+   "type": "applies",
+   "to": "concept:data-validation",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:files-and-paths",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:dates-and-times",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:pandas-joining",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:pandas-aggregating",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:time-series-in-pandas",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:exception-handling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:debugging-and-logging",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:code-quality",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:local-dev-environment",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:weekly-report-automation",
+   "type": "applies",
+   "to": "concept:automation-and-scheduling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:ab-test-reanalysis",
+   "type": "applies",
+   "to": "concept:statistical-tests-in-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:ab-test-reanalysis",
+   "type": "applies",
+   "to": "concept:descriptive-statistics-in-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:ab-test-reanalysis",
+   "type": "applies",
+   "to": "concept:numpy-arrays",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:ab-test-reanalysis",
+   "type": "applies",
+   "to": "concept:charts-with-matplotlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:ab-test-reanalysis",
+   "type": "applies",
+   "to": "concept:reproducible-analysis",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:ab-test-reanalysis",
+   "type": "applies",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:web-scraping",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:http-requests",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:regular-expressions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:pandas-cleaning",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:pandas-aggregating",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:data-validation",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:http-requests",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:web-apis-and-secrets",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:exception-handling",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:testing-with-pytest",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:classes-and-objects",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:advanced-functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:sql-from-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:local-dev-environment",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:numpy-arrays",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:functions",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:reproducible-analysis",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:statistical-tests-in-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:reviewing-generated-code",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:model-training-loop",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  }
+ ]
+}
