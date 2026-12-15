@@ -713,6 +713,10 @@ function shownOf(ex) {
     question: ex.question,
     data: ex.data,
     chart: ex.chart ?? null,
+    // Customer Economics: a small read-only table, and a flag for figures
+    // that come from the cohort model rather than from real data.
+    table: ex.table ?? null,
+    simulated: ex.simulated ?? false,
     // Spreadsheet items: the grid shown, and hidden variants used to check
     // that formulas follow the cells.
     sheet: ex.sheet ?? null,

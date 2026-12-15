@@ -864,3 +864,98 @@ td.answer .live {
 .sheethelp {
   padding-left: 18px;
 }
+/* Summit phase 3: line charts, data tables, interactive demo */
+.chart.line polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.chart.line polyline.s1 {
+  stroke: currentColor;
+  stroke-dasharray: 6 4;
+}
+.chart.line line.ref {
+  stroke: currentColor;
+  stroke-dasharray: 2 4;
+}
+.chart.line line.axis {
+  stroke: currentColor;
+  opacity: 0.5;
+}
+.legend span {
+  margin-right: 12px;
+}
+.legend .k0::before,
+.legend .k1::before,
+.legend .kref::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-top: 3px solid var(--accent);
+}
+.legend .k1::before {
+  border-top: 3px dashed currentColor;
+}
+.legend .kref::before {
+  border-top: 2px dotted currentColor;
+}
+.tablewrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.datatable {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.datatable caption {
+  text-align: left;
+  padding-bottom: 4px;
+}
+.datatable th,
+.datatable td {
+  border-bottom: 1px solid var(--line, #ddd);
+  padding: 4px 10px;
+  text-align: right;
+}
+.datatable th[scope="row"],
+.datatable thead th:first-child {
+  text-align: left;
+}
+.demo {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+.demo label {
+  display: grid;
+  gap: 2px;
+}
+.demo label span {
+  display: flex;
+  justify-content: space-between;
+}
+.demo input[type="range"] {
+  width: 100%;
+  max-width: 420px;
+}
+.demoout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.demoout div {
+  border: 1px solid var(--line, #ddd);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.demoout dt {
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+.demoout dd {
+  margin: 0;
+  font-weight: 600;
+}

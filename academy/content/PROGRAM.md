@@ -2,14 +2,15 @@
 
 For review by ChatGPT and Théo. What exists, how it is built, and Claude's opinions on the questions asked.
 
-## 1. What is available (after Summit phase 2)
+## 1. What is available (after Summit phase 3, slice 1)
 
 | Chapter | Lessons available | Exercises | Concept questions |
 |---|---|---|---|
 | 1 Mathematical Foundations | Fractions and ratios · Percentages · Percentage change · Percentage points · Simple and weighted averages · Reading data and charts | 14 generators | 18 |
 | 2 Business Finance | Revenue · COGS · Gross profit · Gross margin rate · Markup · Fixed and variable costs · Contribution margin · Break-even point · Case: one month of a shop · Working in a spreadsheet | 29 generators (3 spreadsheet) | 30 |
 | 3 Acquisition Economics | Impressions, clicks and conversions · CPM, CPC and CPA · CAC (workspace) · Paid-media and blended CAC · ROAS and MER · First-order profitability · Attributed vs incremental performance | 17 generators (1 simulated) | 18 |
-| 4–9 | Planned (titles and summaries shown, marked "Planned") | | |
+| 4 Customer Economics | Customers, orders and revenue · Repeat purchase, retention and churn · Reading a cohort table · Customer lifetime value (LTV, with an interactive demo) · LTV/CAC and payback period · Subscriptions: churn and lifetime | 17 generators (6 from the cohort model) | 24 |
+| 5–9 | Planned (titles and summaries shown, marked "Planned") | | |
 
 Each lesson: plain-English explanation, formula, worked example (shown on demand), frequent mistakes, a bank of concept questions that need no calculation, levelled exercises with three progressive hints, a correction with the real figures and a diagnosis of typical mistakes, and a professional interpretation. Practised skills come back in **Reviews**.
 
@@ -64,3 +65,41 @@ Risks: scope creep (a spreadsheet engine is a product in itself) and accessibili
 - **Feasibility.** All four are delivered in a first usable version. The parts I would deepen next, in this order: (1) Customer Economics, because first-order profitability now ends on the LTV question; (2) a second question per *skill* rather than per lesson in some banks (a few skills have only one recall question, so recall durability is reachable but on few cases); (3) CSV export and "fill down" in the sheet; (4) an income statement lesson.
 - **Simpler alternatives considered and rejected.** Reviews could have been stored as a queue in the save; computing them from facts avoids a new format and migrations. The spreadsheet could have accepted any number typed in a cell; requiring a formula and checking hidden variants is what makes it a skill, not a calculator.
 - **Pedagogical risk to watch.** Opening a lesson counts as a reference for 30 minutes (policy v2), so first practice right after reading is rarely "on your own". Reviews are the intended path to independent evidence; the interface says so. If learners find this discouraging, the window can be shortened without touching data.
+
+## 6. Summit phase 3 — Customer Economics (slice 1)
+
+### What was built
+- **Six lessons** (above), 17 generators, 24 concept questions (every question-tested skill has at least two), 20 new skills (`customer.*`, registry v6).
+- **Cohort model** `sim/cohort.mjs` (COHORT_VERSION 1), separate from the one-month simulator (SIM_VERSION 1 untouched). It takes the shop's first-order value and contribution rate from the existing archetypes and adds repeat-purchase assumptions: the share of a cohort ordering in month *m* is `firstReturn × m^−decay` (a fading power curve), repeat orders at a ratio of the first order value. Expected values only (no sampling noise), horizon up to 24 months. A subscription archetype (constant monthly churn) is prepared and used by one exercise.
+- **Contrasted cases are built deliberately** with overrides rather than hoped for from random draws: a cohort that loses money on the first order and pays back in month *n*; a discount cohort that looks better in month 1 and worse by month 6; a plan built on optimistic retention whose real cohort does not pay back; a subscription whose payback is later once churn is counted. Tests assert each contrast on 300 seeds.
+- **Interactive demo** in the LTV lesson: five sliders (order value, contribution rate, month-1 return rate, fade speed, CAC) update the first-order result, 12- and 24-month contribution LTV, LTV/CAC and payback month, with a cumulative-contribution curve against the CAC. Usable without any calculation; **nothing is recorded** (tested).
+- **Tables and line charts** in exercises (y axis from zero, text alternative listing every value, legend not relying on colour alone). Simulated items carry a visible "Simulated data" tag and say so in their first sentence.
+
+### Content choices and sources
+- **Customers ≠ orders ≠ revenue ≠ contribution** is the spine of the chapter: AOV per order, frequency per customer and period, revenue per customer = AOV × frequency, contribution per customer = revenue per customer × contribution rate.
+- **Retention** is measured on the customers present at the start (new customers removed), churn = 1 − retention; churn compounds ((1 − c)^n).
+- **LTV is always stated with a horizon and as an estimate.** The chapter computes revenue LTV and contribution LTV, and only contribution LTV is compared with CAC. Months beyond the observed cohort are called a forecast.
+- **LTV/CAC = 3 is presented as a rule of thumb, never as a rule**: the lessons and the quick checks say the right level depends on payback, cash, fixed costs and how reliable the LTV is. Practitioners criticise the single ratio for hiding channel differences and cash timing and recommend tracking payback alongside it (Jason Cohen, https://longform.asmartbear.com/ltv/ ; Tomasz Tunguz, https://tomtunguz.com/challenge-of-cac-ltv/ ; RevenueCat, https://www.revenuecat.com/blog/growth/ltv-cac-subscription-apps-alternatives ; Search Engine Land, https://searchengineland.com/ltvcac-explained-why-you-shouldnt-rely-on-this-kpi-450478). The lab follows that line.
+- **Subscription vs e-commerce**: the 1 ÷ churn lifetime is taught only for subscriptions, with its constant-churn assumption stated. For online shops (no observable cancellation) LTV comes from cohorts over a horizon. This is the contractual / non-contractual distinction of the CLV literature (Fader & Hardie, "How to project customer retention", 2007, https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Fader_hardie_jim_07.pdf ; Fader, Hardie & Shang, Marketing Science 2010, https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Fader_et_al_mksc_10.pdf).
+- **Simple before probabilistic**: no discounting and no BG/NBD-type model in this chapter; both are named as "later" in the lesson text.
+- All cohort figures are teaching assumptions, not sector statistics, and say so.
+
+### Opinions requested
+
+**LTV definition and modelling.** One definition in the lab: *expected contribution per acquired customer over a stated horizon, before fixed costs and without discounting.* Revenue LTV is taught only to show why it must not be compared with CAC. I would not teach a "lifetime" LTV for e-commerce at all at this level: the horizon is what makes the number checkable. Discounting belongs in Executive Decision-Making (with cost of capital); probabilistic models (BG/NBD, Pareto/NBD) in Advanced Analytics, as an explanation of why the simple curve over- or underestimates, not as a formula to compute by hand.
+
+**Cohort architecture.** A cohort model separate from the monthly simulator, deterministic and expected-value only, was the smallest thing that makes cohort tables, retention curves, payback and contrasts possible without touching the published simulator. Reasons: (1) the published `finance@2` cases stay byte-identical; (2) exercises need exact, reproducible figures that a learner can recompute from the table; (3) noise is a statistics topic and should arrive with chapter 6, where the same model can sample cohorts of 40 vs 4,000 customers to show why small cohorts mislead. Answers are computed from the rounded figures displayed, never from hidden precision.
+
+**Retention hypotheses.** Power-law fading (`firstReturn × m^−decay`) rather than constant churn for shops, because e-commerce repeat curves typically drop fast then flatten; constant churn would teach the subscription intuition in the wrong place. Ranges per archetype are plausible-looking teaching values, not benchmarks; with default draws most cohorts recover CAC on the first order (attributed paid-media CAC is often below first-order contribution in these archetypes), which is why the payback and "optimistic retention" exercises set their CAC and retention explicitly. I would rather keep these overrides visible in the generator than tune the archetypes until random cases happen to be interesting.
+
+**E-commerce → subscription transition.** Taught as a contrast at the end of the chapter, not as a second track: same vocabulary (cohort, contribution, CAC, payback), one different assumption (cancellation is observed). The subscription archetype is prepared in the model (price, contribution rate, churn) so that a later "subscription box" case can reuse every exercise type. A full subscription track (MRR, expansion, net revenue retention) would be a chapter of its own and is not needed for a marketing analyst profile now.
+
+**Phase split.** Slice 1 (review fixes + Customer Economics) and slice 2 (Budgeting & Forecasting + spreadsheet enrichment) is the right order: forecasting a marketing budget needs cohort revenue curves, and the spreadsheet's next features (absolute references, fill-down, CSV export) are most useful for exactly those cohort and forecast tables.
+
+**Future multi-period simulator.** Recommended shape: a new `SIM_VERSION 2` that composes the existing one-month model with the cohort model — each month acquires a cohort (from spend and CAC), every earlier cohort contributes repeat orders, and the P&L adds them up. That gives "revenue this month = new + returning" for free and makes budgeting cases honest (cutting acquisition lowers revenue for months, not just this month). Keep v1 and its generators frozen; add sampling noise only behind an explicit option used by the statistics chapter.
+
+### Known limits (this slice)
+- The cohort model has no seasonality, no discounting and no noise.
+- Payback is shown in whole months (cumulative contribution at the end of each month).
+- The demo is a model to explore assumptions, not evidence of competence; it is not recorded.
+- Not reviewed by a human teacher; the wording review by ChatGPT is requested, in particular for the LTV and LTV/CAC lessons.

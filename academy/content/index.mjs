@@ -4,12 +4,13 @@ import { CHAPTERS } from "./program.mjs";
 import { MATH_LESSONS } from "./math.mjs";
 import { BUSINESS_LESSONS } from "./business.mjs";
 import { ACQUISITION_LESSONS } from "./acquisition.mjs";
+import { CUSTOMER_LESSONS } from "./customer.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { BANKS } from "./banks.mjs";
 import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS].map((l) =>
   l.kind === "workspace" ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));

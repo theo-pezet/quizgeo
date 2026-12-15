@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 5;
+export const registryVersion = 6;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -77,6 +77,27 @@ export const skills = {
   "analytics.spreadsheet.apply": { label: "Build spreadsheet formulas with references", facet: "apply" },
   "analytics.spreadsheet.recall": { label: "Know formula syntax and order of operations", facet: "recall" },
   "analytics.spreadsheet.interpret": { label: "Explain why references beat typed numbers", facet: "interpret" },
+  // Summit phase 3 — Customer Economics
+  "customer.metrics.recall": { label: "Tell AOV, frequency and revenue per customer apart", facet: "recall" },
+  "customer.metrics.interpret": { label: "Explain revenue by customers, frequency and AOV", facet: "interpret" },
+  "customer.revenue-per-customer.apply": { label: "Compute AOV, frequency and value per customer", facet: "apply" },
+  "customer.repeat.apply": { label: "Compute the repeat purchase rate", facet: "apply" },
+  "customer.churn.apply": { label: "Compute retention and churn", facet: "apply" },
+  "customer.retention.recall": { label: "Know how retention and repeat rate are counted", facet: "recall" },
+  "customer.retention.interpret": { label: "Read retention, churn and their compounding", facet: "interpret" },
+  "customer.cohort.apply": { label: "Read figures from a cohort table", facet: "apply" },
+  "customer.cohort.recall": { label: "Know what a cohort table shows", facet: "recall" },
+  "customer.cohort.interpret": { label: "Compare cohorts and judge their reliability", facet: "interpret" },
+  "customer.ltv.apply": { label: "Compute revenue and contribution LTV", facet: "apply" },
+  "customer.ltv.recall": { label: "Know what an LTV figure needs: horizon, contribution", facet: "recall" },
+  "customer.ltv.interpret": { label: "Judge LTV assumptions", facet: "interpret" },
+  "customer.ltv-cac.apply": { label: "Compute LTV/CAC", facet: "apply" },
+  "customer.ltv-cac.recall": { label: "Know what LTV/CAC and payback measure", facet: "recall" },
+  "customer.ltv-cac.interpret": { label: "Judge acquisition with LTV/CAC and payback", facet: "interpret" },
+  "customer.payback.apply": { label: "Find the payback month", facet: "apply" },
+  "customer.subscription.apply": { label: "Compute subscription lifetime and LTV", facet: "apply" },
+  "customer.subscription.recall": { label: "Know the constant-churn lifetime rule", facet: "recall" },
+  "customer.subscription.interpret": { label: "Tell when the churn formula fits", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

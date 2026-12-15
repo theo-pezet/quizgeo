@@ -54,7 +54,7 @@ def test_programme_lists_nine_chapters_with_status(page):
     text = page.locator("main").inner_text()
     for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
         assert title in text
-    assert text.count("Planned") == 6
+    assert text.count("Planned") == 5
     assert text.count("Partly available") == 1, "Business Finance still has planned lessons"
     act(page, "l-chapter-acquisition")
     text = page.locator("main").inner_text()
@@ -225,3 +225,39 @@ def test_spreadsheet_live_results_keyboard_and_typed_values(page):
     assert "2/3 correct" in review
     assert "typed in" in review, "a typed number is not accepted as a formula"
     assert page.errors == []
+
+
+def test_ltv_demo_updates_and_records_nothing(page):
+    open_lesson(page, "customer", "cust.ltv")
+    before = json.dumps(saved(page))
+    out = page.locator("#demoOut").inner_text()
+    assert "12-month contribution LTV" in out and "Payback" in out
+    slider = page.locator('#demo input[name="ret"]')
+    slider.fill("35")
+    slider.dispatch_event("input")
+    after = page.locator("#demoOut").inner_text()
+    assert after != out
+    assert "35%" in page.locator('#demo output[data-for="ret"]').inner_text()
+    label = page.get_attribute("#demoOut .chart svg", "aria-label")
+    assert "Axis starts at zero" in label and "CAC" in label
+    page.locator('#demo input[name="cac"]').fill("120")
+    page.locator('#demo input[name="cac"]').dispatch_event("input")
+    assert "First order, after CAC" in page.locator("#demoOut").inner_text()
+    # Exploring the demo is not evidence: attempts and help are unchanged.
+    a, b = json.loads(before), saved(page)
+    assert a.get("attempts") == b.get("attempts") and a.get("helpEvents") == b.get("helpEvents")
+    assert page.evaluate(CONTRAST) == []
+
+
+def test_cohort_items_show_simulated_table_and_line_chart(page):
+    open_lesson(page, "customer", "cust.cohorts")
+    act(page, "l-tab-practice")
+    text = page.locator(".item").first.inner_text()
+    assert "Simulated data" in text and "0 (first order)" in text
+    assert page.locator(".datatable th[scope=col]").count() == 3
+    act(page, "l-item-cust.cohorts|cohort-compare")
+    label = page.get_attribute(".chart.line svg", "aria-label")
+    assert "Discount campaign" in label and "Search ads" in label and "Axis starts at zero" in label
+    assert page.evaluate(CONTRAST) == []
+    page.set_viewport_size({"width": 320, "height": 700})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -114,6 +114,58 @@ const FORMULAS = {
     const needed = Math.ceil((fixed + ads) / unit);
     return { units: needed, choice: current >= needed ? 0 : 1 };
   },
+  // Summit phase 3 — Customer Economics
+  "cust.aov-freq": ({ customers, orders, revenue }) => ({ aov: revenue / orders, freq: orders / customers, perCustomer: revenue / customers }),
+  "cust.driver": ({ c0, o0, rev0, c1, o1, rev1, driver }) => {
+    const growth = [c1 / c0, o1 / c1 / (o0 / c0), rev1 / o1 / (rev0 / o0)];
+    const top = growth.indexOf(Math.max(...growth));
+    assert.equal(top, driver, "the stated driver is the largest change");
+    assert.ok(growth[top] >= 1.15, "the driver clearly moved");
+    return { aov: rev1 / o1, freq: o1 / c1, choice: top };
+  },
+  "cust.contrib-customer": ({ aov, freq, rate }) => ({ value: (aov * freq * rate) / 100 }),
+  "cust.repeat": ({ customers, repeaters, orders }) => ({ rate: (100 * repeaters) / customers, perCustomer: orders / customers }),
+  "cust.retention": ({ start, added, end }) => ({ retention: (100 * (end - added)) / start, churn: 100 - (100 * (end - added)) / start }),
+  "cust.churn-compound": ({ start, churn, months }) => {
+    let share = 1;
+    for (let m = 0; m < months; m++) share -= share * (churn / 100);
+    return { active: Math.round(start * share), share: 100 * share };
+  },
+  "cust.cohort-read": ({ shown, m }) => {
+    assert.equal(shown[0].active, 100, "everyone orders in month 0");
+    for (let i = 2; i < shown.length; i++) assert.ok(shown[i].active <= shown[i - 1].active, "returns fade");
+    return { active: shown[m].active, total: shown.slice(0, 7).reduce((t, x) => t + x.revenue, 0) };
+  },
+  "cust.cohort-compare": ({ a, b }) => {
+    assert.ok(a[1].active > b[1].active, "the discount cohort looks better in month 1");
+    assert.ok(b[6].active > a[6].active, "the search cohort is better by month 6");
+    return { pp: b[6].active - a[6].active };
+  },
+  "cust.ltv-revenue": ({ first, repeatOrders, repeatAov }) => ({ ltv: first + repeatOrders * repeatAov }),
+  "cust.ltv-contribution": ({ revenueLtv, rate }) => ({ ltv: (revenueLtv * rate) / 100 }),
+  "cust.ltv-cohort": ({ cum, rate }) => ({ ltv: (cum * rate) / 100 }),
+  "cust.ltv-cac": ({ ltv, cac }) => ({ ratio: ltv / cac }),
+  "cust.payback": ({ cum, cac }) => {
+    let month = 0;
+    while (cum[month] < cac) month++;
+    assert.ok(month >= 1 && month < cum.length, "loses on the first order, pays back within 12 months");
+    return { first: cum[0] - cac, month };
+  },
+  "cust.optimistic": ({ ltvA, ltvO, cac }) => {
+    assert.ok(ltvO / cac < 1 && ltvA / cac > ltvO / cac, "real retention does not pay back");
+    return { planned: ltvA / cac, real: ltvO / cac };
+  },
+  "cust.sub-ltv": ({ price, rate, churn }) => ({ lifetime: 100 / churn, ltv: (price * rate) / churn }),
+  "cust.churn-change": ({ monthly, before, after }) => ({ before: (100 * monthly) / before, after: (100 * monthly) / after, change: 100 * (before / after - 1) }),
+  "cust.sub-payback": ({ cac, monthly, cum }) => {
+    let paid = 0,
+      naive = -1;
+    while (paid < cac - 1e-6) (paid += monthly), naive++;
+    let real = 0;
+    while (cum[real] < cac) real++;
+    assert.ok(real > naive && real < cum.length, "churn delays payback, still within 12 months");
+    return { naive, real };
+  },
 };
 
 // Typical mistakes each generator must recognise: raw -> [field, wrong value].
@@ -150,6 +202,19 @@ const MISTAKES = {
   "fin.cost-classify": ({ product }) => ["variable", product],
   "fin.total-cost": ({ variable }) => ["average", variable],
   "fin.month": ({ orders, price, cost }) => ["contribution", orders * (price - cost)],
+  "cust.aov-freq": ({ orders, revenue }) => ["perCustomer", revenue / orders],
+  "cust.contrib-customer": ({ aov, freq }) => ["value", aov * freq],
+  "cust.repeat": ({ customers, orders }) => ["rate", (100 * (orders - customers)) / customers],
+  "cust.retention": ({ start, end }) => ["retention", (100 * end) / start],
+  "cust.churn-compound": ({ churn, months }) => ["share", 100 - churn * months],
+  "cust.cohort-read": ({ shown }) => ["total", shown[0].revenue],
+  "cust.ltv-revenue": ({ repeatOrders, repeatAov }) => ["ltv", repeatOrders * repeatAov],
+  "cust.ltv-contribution": ({ revenueLtv }) => ["ltv", revenueLtv],
+  "cust.ltv-cohort": ({ cum }) => ["ltv", cum],
+  "cust.ltv-cac": ({ ltv, cac }) => ["ratio", cac / ltv],
+  "cust.payback": ({ cum, cac }) => ["month", cum.findIndex((c) => c >= cac) + 1],
+  "cust.sub-ltv": ({ price, churn }) => ["ltv", price / (churn / 100)],
+  "cust.churn-change": ({ before, after }) => ["change", (100 * (before - after)) / before],
 };
 
 const numbersIn = (text) =>
@@ -257,6 +322,12 @@ test("worked examples are arithmetically right", () => {
     "acq.first-order": [[80 * 0.3, 24], [24 - 30, -6], [1 / 0.3, 3.33], [1 / 0.4, 2.5], [1 / 0.5, 2]],
     "acq.incrementality": [[(1250 / 50000) * 100, 2.5], [(200 / 10000) * 100, 2], [0.005 * 50000, 250], [9000 / 900, 10], [9000 / 250, 36]],
     "fin.sheet": [[((40 - 16) / 40) * 100, 60], [10 - 4 / 2, 8]],
+    "cust.basics": [[150000 / 3000, 50], [3000 / 2000, 1.5], [150000 / 2000, 75], [50 * 1.5, 75]],
+    "cust.retention": [[5100 - 600, 4500], [(4500 / 5000) * 100, 90], [100 - 90, 10], [(5100 / 5000) * 100, 102], [Math.round(0.95 ** 12 * 100), 54], [5 * 12, 60]],
+    "cust.cohorts": [[0.15 * 60, 9], [0.1 * 60, 6], [0.08 * 60, 4.8], [60 + 9 + 6 + 4.8, 79.8]],
+    "cust.ltv": [[0.8 * 55, 44], [60 + 44, 104], [104 * 0.3, 31.2]],
+    "cust.ltv-cac": [[31.2 / 26, 1.2], [18 - 26, -8]],
+    "cust.subscription": [[30 * 0.6, 18], [1 / 0.06, 16.67], [18 / 0.06, 300], [18 / 0.05, 360], [(360 / 300 - 1) * 100, 20], [1 / 0.1, 10], [(1 / 0.08 / (1 / 0.1) - 1) * 100, 25]],
     "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {

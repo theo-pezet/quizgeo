@@ -5,6 +5,7 @@ import * as math from "./math.mjs";
 import * as business from "./business.mjs";
 import * as acq from "./acquisition.mjs";
 import * as sheet from "./sheet.mjs";
+import * as cust from "./customer.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -67,6 +68,23 @@ export const EXERCISES = {
   "sheet.margins@1": sheet.sheetMargins,
   "sheet.totals@1": sheet.sheetTotals,
   "sheet.break-even@1": sheet.sheetBreakEven,
+  "cust.aov-freq@1": cust.aovFrequency,
+  "cust.driver@1": cust.growthDriver,
+  "cust.contrib-customer@1": cust.contributionPerCustomer,
+  "cust.repeat@1": cust.repeatRate,
+  "cust.retention@1": cust.retentionChurn,
+  "cust.churn-compound@1": cust.churnCompound,
+  "cust.cohort-read@1": cust.cohortRead,
+  "cust.cohort-compare@1": cust.cohortCompare,
+  "cust.ltv-revenue@1": cust.ltvRevenue,
+  "cust.ltv-contribution@1": cust.ltvContribution,
+  "cust.ltv-cohort@1": cust.ltvFromCohort,
+  "cust.ltv-cac@1": cust.ltvCacRatio,
+  "cust.payback@1": cust.paybackFromCohort,
+  "cust.optimistic@1": cust.optimisticRetention,
+  "cust.sub-ltv@1": cust.subscriptionLtv,
+  "cust.churn-change@1": cust.churnSensitivity,
+  "cust.sub-payback@1": cust.subscriptionPayback,
 };
 
 export function exerciseFor(ref) {

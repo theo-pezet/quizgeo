@@ -13,6 +13,7 @@ import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mj
 import { skills as REGISTRY } from "./skills.mjs";
 import { schedule, dueReviews, startReview, reviewSlot, REVIEW } from "./review.mjs";
 import { evaluateSheet, isError, sheetBounds } from "./sheet/formula.mjs";
+import { cohortCurve } from "./sim/cohort.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -113,6 +114,7 @@ export function createLessonsUI(ctx) {
  <h2>Worked example</h2>
  <p>${esc(l.example.context)}</p>
  ${exampleOpen ? `<ol class="workedsteps">${l.example.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p><strong>Answer:</strong> ${esc(l.example.answer)}</p>` : btn("Show the worked example", "l-example-" + l.id)}
+ ${demo(l)}
  <h2>Frequent mistakes</h2>
  ${l.mistakes.map((m) => `<p><strong>${esc(m.title)}.</strong> ${esc(m.text)}</p>`).join("")}
  <h2>In practice</h2>
@@ -142,6 +144,7 @@ export function createLessonsUI(ctx) {
   // ---------- One item: exercise or quick check ----------
 
   function chart(c) {
+    if (c.type === "line") return lineChart(c);
     const max = Math.max(...c.values);
     const w = 52,
       h = 160;
@@ -153,6 +156,74 @@ export function createLessonsUI(ctx) {
       .join("");
     const label = `${c.title}. Axis starts at zero. ` + c.labels.map((l, i) => `${l}: ${c.values[i].toLocaleString("en-GB")}`).join(", ");
     return `<figure class="chart"><figcaption class="tiny muted">${esc(c.title)} · axis starts at 0</figcaption><svg viewBox="0 0 ${c.values.length * w} ${h + 24}" role="img" aria-label="${esc(label)}">${bars}<line x1="0" x2="${c.values.length * w}" y1="${h}" y2="${h}"></line></svg></figure>`;
+  }
+
+  // Line chart: one or two series and an optional horizontal reference
+  // (a CAC). The y axis starts at zero so curves are not exaggerated.
+  const fmtAxis = (v, unit) => (unit === "€" ? "€" : "") + (Math.round(v * 10) / 10).toLocaleString("en-GB") + (unit === "%" ? "%" : "");
+  function lineChart(c) {
+    const W = 420,
+      H = 180,
+      L = 44,
+      B = 22,
+      T = 10;
+    const all = c.series.flatMap((x) => x.values).concat(c.reference ? [c.reference.value] : []);
+    const max = Math.max(...all, 0) * 1.1 || 1;
+    const n = c.labels.length;
+    const x = (i) => L + (n === 1 ? 0 : (i * (W - L - 8)) / (n - 1));
+    const y = (v) => T + (H - T - B) * (1 - v / max);
+    const lines = c.series
+      .map((sr, k) => `<polyline class="s${k}" points="${sr.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}"></polyline>`)
+      .join("");
+    const ref = c.reference ? `<line class="ref" x1="${L}" x2="${W - 8}" y1="${y(c.reference.value).toFixed(1)}" y2="${y(c.reference.value).toFixed(1)}"></line><text x="${W - 10}" y="${(y(c.reference.value) - 4).toFixed(1)}" text-anchor="end">${esc(c.reference.name)}</text>` : "";
+    const step = Math.ceil(n / 8);
+    const ticks = c.labels.map((lb, i) => (i % step ? "" : `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(lb)}</text>`)).join("");
+    const yt = [0, max / 2, max].map((v) => `<text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmtAxis(v, c.unit)}</text>`).join("");
+    const legend = c.series.length > 1 || c.reference ? `<p class="legend tiny">${c.series.map((sr, k) => `<span class="k${k}">${esc(sr.name)}</span>`).join(" ")}${c.reference ? ` <span class="kref">${esc(c.reference.name)}</span>` : ""}</p>` : "";
+    const label = `${c.title}. Axis starts at zero. ` + c.series.map((sr) => `${sr.name}: ` + sr.values.map((v, i) => `${c.labels[i]} ${fmtAxis(v, c.unit)}`).join(", ")).join(". ") + (c.reference ? `. ${c.reference.name}: ${fmtAxis(c.reference.value, c.unit)}` : "");
+    return `<figure class="chart line"><figcaption class="tiny muted">${esc(c.title)} · axis starts at 0</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="${L}" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}"></line>${yt}${ticks}${ref}${lines}</svg>${legend}</figure>`;
+  }
+
+  function table(t) {
+    return `<div class="tablewrap"><table class="datatable"><caption class="tiny muted">${esc(t.caption)}</caption><thead><tr>${t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((v, i) => (i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  // ---------- Interactive demo (Learn tab) ----------
+  // Moves assumptions and shows their consequences. Nothing is recorded:
+  // exploring a demo is not evidence of competence.
+  const DEMO_FIELDS = [
+    { key: "aov", label: "Order value", min: 20, max: 150, step: 5, value: 60, show: (v) => "€" + v },
+    { key: "rate", label: "Contribution margin rate", min: 10, max: 60, step: 1, value: 30, show: (v) => v + "%" },
+    { key: "ret", label: "Customers ordering in month 1", min: 0, max: 40, step: 1, value: 15, show: (v) => v + "%" },
+    { key: "decay", label: "How fast returns fade", min: 0.1, max: 1.5, step: 0.1, value: 0.5, show: (v) => (v <= 0.3 ? "slowly" : v <= 0.8 ? "moderately" : "fast") + ` (${v})` },
+    { key: "cac", label: "CAC", min: 5, max: 120, step: 1, value: 35, show: (v) => "€" + v },
+  ];
+  const demoValues = {};
+  function demoResult(v) {
+    const rows = cohortCurve({ params: { firstAov: v.aov, repeatAov: v.aov, contributionRate: v.rate / 100, firstReturn: v.ret / 100, decay: v.decay } }, 24);
+    const cum = rows.map((r) => Math.round(r.cumContributionPerCustomer * 100) / 100);
+    const pay = cum.findIndex((c) => c >= v.cac);
+    const ltv12 = cum[11];
+    return { cum, pay, ltv12, ltv24: cum[23], ratio: ltv12 / v.cac, first: cum[0] - v.cac };
+  }
+  function demoOutput(v) {
+    const r = demoResult(v);
+    const eur2 = (n) => (n < 0 ? "−€" : "€") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `<dl class="demoout">
+ <div><dt>First order, after CAC</dt><dd>${eur2(r.first)}</dd></div>
+ <div><dt>12-month contribution LTV</dt><dd>${eur2(r.ltv12)}</dd></div>
+ <div><dt>24-month contribution LTV</dt><dd>${eur2(r.ltv24)}</dd></div>
+ <div><dt>LTV/CAC (12 months)</dt><dd>${(Math.round(r.ratio * 100) / 100).toLocaleString("en-GB")}×</dd></div>
+ <div><dt>Payback</dt><dd>${r.pay === -1 ? "not within 24 months" : r.pay === 0 ? "on the first order" : "month " + r.pay}</dd></div>
+ </dl>${lineChart({ title: "Cumulative contribution per customer vs CAC (€)", unit: "€", labels: r.cum.map((_, i) => "M" + i), series: [{ name: "Cumulative contribution", values: r.cum }], reference: { name: "CAC", value: v.cac } })}`;
+  }
+  function demo(l) {
+    if (l.demo?.type !== "ltv") return "";
+    const v = (demoValues[l.id] ??= Object.fromEntries(DEMO_FIELDS.map((f) => [f.key, f.value])));
+    return `<h2>Try it: what moves LTV and payback</h2>
+ <p class="muted tiny">A teaching model: every customer orders in month 0; returns then fade month after month. Move the assumptions and watch the curve. Nothing here is recorded in your passport.</p>
+ <form id="demo" class="demo" data-lesson="${esc(l.id)}">${DEMO_FIELDS.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
+ <div id="demoOut" aria-live="polite">${demoOutput(v)}</div>`;
   }
 
   function field(slot, f, i) {
@@ -213,7 +284,9 @@ export function createLessonsUI(ctx) {
     return `<div class="item" id="item-${esc(itemId)}">
  ${isCheck ? "" : `<p class="tag">Counts as: ${pendingLabel(st(), p, p.skills)}${support.length ? " · " + esc(support.join(", ")) : ""}</p>`}
  ${shown.context ? `<p>${esc(shown.context)}</p>` : ""}
+ ${shown.simulated ? '<p class="tag">Simulated data</p>' : ""}
  ${shown.chart ? chart(shown.chart) : ""}
+ ${shown.table ? table(shown.table) : ""}
  ${shown.data.length ? `<div class="data">${shown.data.map((d) => `<div class="datum"><small>${esc(d.label)}</small><strong>${esc(d.value)}</strong></div>`).join("")}</div>` : ""}
  <p><strong>${esc(shown.question)}</strong></p>
  ${isCheck || shown.sheet ? "" : '<p class="muted tiny">Round to two decimals unless asked otherwise. A unit is optional but must match (€, %, ×, points). No thousands separators.</p>'}
@@ -397,6 +470,15 @@ export function createLessonsUI(ctx) {
 
   function input(el) {
     const form = el.form;
+    if (form?.id === "demo") {
+      const v = demoValues[form.dataset.lesson];
+      const f = DEMO_FIELDS.find((x) => x.key === el.name);
+      if (!v || !f) return;
+      v[f.key] = Math.min(f.max, Math.max(f.min, Number(el.value)));
+      form.querySelector(`[data-for="${f.key}"]`).textContent = f.show(v[f.key]);
+      document.getElementById("demoOut").innerHTML = demoOutput(v);
+      return;
+    }
     if (form?.id !== "item") return;
     const slot = form.dataset.slot;
     drafts[slot] ??= {};

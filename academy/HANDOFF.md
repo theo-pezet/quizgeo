@@ -359,3 +359,15 @@ Split in two slices, as allowed: **slice 1** = review fixes, spreadsheet hardeni
 No penalty and hints in reviews are unchanged. No JavaScript from the learner is ever executed (test unchanged).
 
 Tests: unit 102/102, browser 35/35.
+
+## Lots A + B — Customer Economics and cohort model (slice 1)
+
+- `sim/cohort.mjs` (COHORT_VERSION 1): e-commerce cohort curve (share ordering in month m = `firstReturn × m^−decay`, month 0 = first order), cumulative revenue/contribution per customer, repeat rate, payback month; subscription archetype (constant churn). Parameters come from the existing archetypes (first order value, contribution rate, attributed CAC) plus repeat assumptions; overrides are validated. `sim/world.mjs` (SIM_VERSION 1) and every published generator are unchanged (fingerprints: 53 additions, no change).
+- `exercises/customer.mjs`: 17 generators `cust.*@1`; `content/customer.mjs`: 6 lessons, 24 questions; `skills.mjs` registry v6 (+20 `customer.*` skills).
+- Item snapshots can carry `table` and `simulated`; `chart.type = "line"` (series + reference line). Answers to table items are computed from the rounded figures shown.
+- LTV lesson: interactive demo (sliders → LTV, LTV/CAC, payback, curve). Not recorded (browser test checks attempts and helpEvents are unchanged).
+- Tests (unit 106/106, browser 37/37): independent formulas, typical mistakes (13 new diagnoses) and worked examples for every new generator and lesson; contrasts asserted on 300 seeds (late payback, discount vs search cohorts, optimistic retention below 1×, churn delays payback); `sim/cohort.test.mjs`; browser tests for the demo and for tables/line charts (contrast, 320 px).
+- Sources and opinions (LTV definition, cohort architecture, retention hypotheses, subscription, phase split, multi-period simulator): `content/PROGRAM.md` §6.
+
+### Next (slice 2)
+Lot C Budgeting & Forecasting (marketing budget, P&L, revenue and cost forecasts, allocation, actual vs budget, scenarios and sensitivity, marginal returns, a full case with self-assessment grid and model answer); Lot D spreadsheet (absolute references, fill-down, CSV export protected against formula injection, cohort/forecast/scenario templates, simple charts).
