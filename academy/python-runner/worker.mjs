@@ -1,0 +1,110 @@
+// Python worker: loads Pyodide from the runner origin and runs one program
+// at a time in a fresh namespace, then the exercise's tests. The runner page
+// around it enforces the limits.
+import { loadPyodide } from "./pyodide/pyodide.mjs";
+
+// Packages beyond the standard library: none in workspace v1 (the
+// scientific stack will be measured before it is offered).
+const PACKAGES = [];
+let py = null;
+let harness = null;
+let flushAll = () => {};
+const OUTPUT_CAP = 110_000; // the runner page caps at 100,000 and says so
+const post = (m) => self.postMessage(m);
+
+self.onmessage = async (e) => {
+  const m = e.data;
+  if (m.type === "init") {
+    const t0 = performance.now();
+    py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner" } });
+    if (m.interrupt) py.setInterruptBuffer(new Int32Array(m.interrupt));
+    harness = py.globals.get("dict")();
+    py.runPython(await (await fetch(new URL("./harness.py", import.meta.url))).text(), { globals: harness });
+    // Defence in depth (the separate origin and its CSP are the boundary):
+    // remove network and storage APIs learner code has no use for.
+    for (const k of ["XMLHttpRequest", "WebSocket", "EventSource", "indexedDB", "caches", "BroadcastChannel", "WebTransport", "importScripts"])
+      for (let o = self; o; o = Object.getPrototypeOf(o))
+        try {
+          delete o[k];
+        } catch {}
+    post({ type: "loaded", version: py.version, ms: performance.now() - t0 });
+    return;
+  }
+  if (m.type !== "run") return;
+  const id = m.id;
+  const t0 = performance.now();
+  const output = [];
+  let outputChars = 0;
+  let ns = null;
+  try {
+    py.runPython("import shutil, os\nos.chdir('/')\nshutil.rmtree('/data', ignore_errors=True)\nos.makedirs('/data', exist_ok=True)\nos.chdir('/data')");
+    for (const f of m.files) py.FS.writeFile("/data/" + f.name, new Uint8Array(f.bytes));
+    // Output is sent in blocks (one message per line would flood the page)
+    // and stops being sent past the cap; tests still see up to 1 MB of it.
+    let buf = { stdout: "", stderr: "" };
+    let sent = 0;
+    const flush = (kind) => {
+      if (buf[kind] && sent < OUTPUT_CAP) post({ type: kind, id, text: buf[kind] });
+      sent += buf[kind].length;
+      buf[kind] = "";
+    };
+    flushAll = () => (flush("stdout"), flush("stderr"));
+    const write = (kind) => (t) => {
+      if (kind === "stdout" && outputChars < 1_000_000) (output.push(t + "\n"), (outputChars += t.length + 1));
+      if (sent >= OUTPUT_CAP) return;
+      if (buf[kind === "stdout" ? "stderr" : "stdout"]) flush(kind === "stdout" ? "stderr" : "stdout"); // keep the order
+      buf[kind] += t + "\n";
+      if (buf[kind].length >= 8192) flush(kind);
+    };
+    py.setStdout({ batched: write("stdout") });
+    py.setStderr({ batched: write("stderr") });
+    const imports = py.pyimport("pyodide.code").find_imports(m.code).toJs();
+    const known = py.lockfile?.packages ?? {};
+    const outside = imports.filter((n) => known[n.toLowerCase()] && !PACKAGES.includes(n));
+    if (outside.length) {
+      post({ type: "stderr", id, text: `ModuleNotFoundError: ${outside.join(", ")} is not available in this workspace yet (standard library only).\n` });
+      return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });
+    }
+    ns = py.globals.get("dict")();
+    ns.set("__name__", "__main__");
+    try {
+      await py.runPythonAsync(m.code, { globals: ns, filename: "main.py" });
+    } catch (err) {
+      flushAll();
+      post({ type: "stderr", id, text: cleanTraceback(String(err.message ?? err)) });
+      return post({ type: "error", id, error: String(err.type ?? "Error"), ms: performance.now() - t0 });
+    }
+    flushAll();
+    if (m.tests) {
+      const results = harness.get("run_tests")(ns, m.tests.code, m.tests.seed, output.join(""));
+      post({ type: "tests", id, results: results.toJs({ dict_converter: Object.fromEntries }) });
+      results.destroy();
+    }
+    post({ type: "done", id, ms: performance.now() - t0 });
+  } catch (err) {
+    flushAll();
+    post({ type: "stderr", id, text: cleanTraceback(String(err.message ?? err)) });
+    post({ type: "error", id, error: String(err.type ?? err.name ?? "Error"), ms: performance.now() - t0 });
+  } finally {
+    flushAll = () => {};
+    ns?.destroy();
+  }
+};
+
+// Keeps the learner's frames: drops Pyodide's own internals from the top
+// of the traceback ("File "/lib/python…/_pyodide/…"").
+function cleanTraceback(text) {
+  const lines = text.split("\n");
+  const out = [];
+  let skip = false;
+  for (const line of lines) {
+    if (/^\s+File "\/lib\/python/.test(line)) {
+      skip = true;
+      continue;
+    }
+    if (skip && /^\s{4}/.test(line) && !/^\s+File /.test(line)) continue;
+    skip = false;
+    out.push(line);
+  }
+  return out.join("\n").trimEnd() + "\n";
+}

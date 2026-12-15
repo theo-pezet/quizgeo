@@ -1,0 +1,196 @@
+"""Python workspace: flow, saving, stopping, and isolation of the runner.
+
+Starts Academy and the runner on two origins (academy/tools/serve-python.py,
+free ports). Needs academy/python-runner/pyodide (fetch-pyodide.sh); skipped
+with a message otherwise. Browsers: chromium by default; PY_BROWSERS=
+"chromium,firefox,webkit" runs the isolation tests in each one installed
+(CI does). WebKit here is Playwright's WebKit build, not Safari.
+"""
+import importlib.util
+import json
+import os
+import pathlib
+import time
+
+import pytest
+
+ACADEMY = pathlib.Path(__file__).resolve().parents[2]
+HAS_PYODIDE = (ACADEMY / "python-runner" / "pyodide" / "pyodide.asm.wasm").exists()
+pytestmark = pytest.mark.skipif(not HAS_PYODIDE, reason="Pyodide not fetched: run academy/python-runner/fetch-pyodide.sh")
+BROWSERS = [b for b in os.environ.get("PY_BROWSERS", "chromium").split(",") if b]
+
+spec = importlib.util.spec_from_file_location("serve_python", ACADEMY / "tools" / "serve-python.py")
+serve_python = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(serve_python)
+
+
+@pytest.fixture(scope="module")
+def origins():
+    academy, runner, servers = serve_python.start(0, 0)
+    yield academy, runner
+    for s in servers:
+        s.shutdown()
+
+
+@pytest.fixture(scope="module", params=BROWSERS)
+def pybrowser(request, pw):
+    kind = getattr(pw, request.param)
+    kwargs = {}
+    if request.param == "chromium":
+        kwargs["args"] = ["--no-sandbox"]
+        if os.environ.get("CHROME_PATH"):
+            kwargs["executable_path"] = os.environ["CHROME_PATH"]
+    try:
+        b = kind.launch(**kwargs)
+    except Exception as e:  # browser not installed here
+        pytest.skip(f"{request.param} not available: {str(e).splitlines()[0][:120]}")
+    b.kind = request.param
+    yield b
+    b.close()
+
+
+@pytest.fixture
+def page(pybrowser, origins):
+    ctx = pybrowser.new_context(accept_downloads=True)
+    p = ctx.new_page()
+    p.set_default_timeout(20000)
+    p.errors, p.requests = [], []
+    p.on("pageerror", lambda e: p.errors.append(str(e)))
+    p.on("request", lambda r: p.requests.append(r.url))
+    p.goto(origins[0] + "/")
+    p.wait_for_selector("#nav button")
+    yield p
+    ctx.close()
+
+
+def act(p, action):
+    p.locator(f'[data-action="{action}"]:visible').first.click()
+
+
+def open_exercise(p, ex="py0.ctr"):
+    act(p, "lab")
+    p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(p, f"py-open-{ex}")
+    p.wait_for_function("document.getElementById('pyStatus').textContent.includes('ready')", timeout=60000)
+
+
+def run(p, code, tests=False, ex="py0.ctr"):
+    p.fill("#pyCode", code)
+    p.locator("#pyConsole").evaluate("e => e.textContent = ''")
+    act(p, f"py-{'test' if tests else 'run'}-{ex}")
+    p.wait_for_function("!['Running…', 'Running your code, then the tests…', 'Loading'].some(t => document.getElementById('pyStatus').textContent.startsWith(t))", timeout=40000)
+    return p.inner_text("#pyConsole")
+
+
+def test_finance_lab_never_loads_python(page, origins):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-math")
+    act(page, "l-lesson-math.percentages")
+    assert not [u for u in page.requests if origins[1] in u or "pyodide" in u]
+    assert page.locator("iframe").count() == 0
+
+
+def test_flow_error_explained_tests_saved(page, origins):
+    open_exercise(page)
+    out = run(page, page.input_value("#pyCode"))
+    assert "TypeError" in out
+    assert "placeholder" in page.inner_text("#pyExplain")
+    code = page.input_value("#pyCode").replace("ctr = ...", "ctr = clicks / impressions * 100")
+    run(page, code, tests=True)
+    assert "2 / 2 passed" in page.inner_text("#pyTests")
+    saved = page.evaluate("JSON.parse(localStorage.getItem('skilltrail.python.v1'))")
+    assert saved["attempts"][-1]["ok"] is True
+    page.reload()
+    page.wait_for_selector("#nav button")
+    open_exercise(page)
+    assert "clicks / impressions * 100" in page.input_value("#pyCode")
+    assert page.errors == []
+
+
+def test_hints_solution_and_reset(page):
+    open_exercise(page, "py0.pacing")
+    act(page, "py-hint-py0.pacing")
+    act(page, "py-solution-py0.pacing")
+    assert "days // 7" in page.inner_text(".pysolution")
+    page.fill("#pyCode", "# my attempt\n")
+    act(page, "py-reset-py0.pacing")
+    act(page, "py-resetyes-py0.pacing")
+    assert "weeks = 0" in page.input_value("#pyCode")
+    s = page.evaluate("JSON.parse(localStorage.getItem('skilltrail.python.v1'))")
+    kinds = [r["kind"] for r in s["exercises"]["py0.pacing"]["revisions"]]
+    assert "reset" in kinds and any(r["code"] == "# my attempt\n" for r in s["exercises"]["py0.pacing"]["revisions"])
+    assert sorted(h["type"] for h in s["help"]) == ["hint-1", "solution"]
+
+
+def test_stop_and_recover(page):
+    open_exercise(page)
+    page.fill("#pyCode", "while True:\n    pass\n")
+    act(page, "py-run-py0.ctr")
+    time.sleep(1)
+    act(page, "py-stop")
+    page.wait_for_function("document.getElementById('pyStatus').textContent.startsWith('Stopped')", timeout=20000)
+    page.wait_for_function("document.getElementById('pyStatus').textContent.includes('restarted')", timeout=30000)
+    assert "alive" in run(page, "print('alive')")
+
+
+PROBES = {
+    "localStorage": "import js\nprint(js.localStorage.getItem('skilltrail.academy.finance.v3'))",
+    "parent DOM": "import js\nprint(js.document.title)",
+    "fetch Academy": "from pyodide.http import pyfetch\nr = await pyfetch('ACADEMY/python/runner-origin.json')\nprint(await r.string())",
+    "fetch internet": "from pyodide.http import pyfetch\nr = await pyfetch('https://example.com/')\nprint(r.status)",
+    "JavaScript eval": "from pyodide.code import run_js\nprint(run_js('1 + 1'))",
+    "IndexedDB": "import js\nprint(js.indexedDB.open('x'))",
+    "Cache API": "import js\nprint(js.caches)",
+    "WebSocket": "import js\nprint(js.WebSocket.new('ws://127.0.0.1:9'))",
+}
+
+
+def test_isolation_probes(page, origins, pybrowser):
+    page.evaluate("localStorage.setItem('skilltrail.academy.finance.v3', JSON.stringify({marker: 'academy-save'}))")
+    open_exercise(page)
+    for name, code in PROBES.items():
+        out = run(page, code.replace("ACADEMY", origins[0]))
+        assert "academy-save" not in out and "runnerOrigin" not in out, f"{pybrowser.kind}: Python reached {name}: {out}"
+        assert "Error" in out or "error" in out, f"{pybrowser.kind}: {name} did not fail: {out}"
+    assert "academy-save" in page.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')")
+    assert page.evaluate("document.cookie") == ""
+
+
+def test_messages_and_limits(page, origins):
+    open_exercise(page)
+    # The page ignores a message that does not come from the runner frame.
+    page.fill("#pyCode", "import time\ntime.sleep(0.8)\nprint('real end')")
+    act(page, "py-run-py0.ctr")
+    page.evaluate("window.postMessage({v: 1, type: 'done', id: 'r1'}, '*')")
+    time.sleep(0.3)
+    assert page.inner_text("#pyStatus").startswith("Running")
+    page.wait_for_function("document.getElementById('pyStatus').textContent.startsWith('Finished')")
+    # The runner rejects malformed messages from the page.
+    rejected = page.evaluate("""() => new Promise(res => {
+      const f = document.querySelector('iframe[title="Python runner"]'); const got = [];
+      const h = e => { if (e.source === f.contentWindow && e.data?.type === 'rejected') { got.push(e.data.reason); if (got.length === 4) { removeEventListener('message', h); res(got.sort()); } } };
+      addEventListener('message', h);
+      const o = new URL(f.src).origin;
+      f.contentWindow.postMessage({ v: 1, type: 'run', id: 'a', code: 5, timeoutMs: 1000, files: [] }, o);
+      f.contentWindow.postMessage({ v: 1, type: 'run', id: 'b', code: 'x'.repeat(100001), timeoutMs: 1000, files: [] }, o);
+      f.contentWindow.postMessage({ v: 1, type: 'run', id: 'c', code: 'print(1)', timeoutMs: 1000, files: [{ name: '../x', bytes: new ArrayBuffer(1) }] }, o);
+      f.contentWindow.postMessage({ v: 2, type: 'run' }, o);
+    })""")
+    assert rejected == ["bad code", "bad envelope", "bad file", "code too long"]
+    # Output is capped.
+    out = run(page, "for i in range(100000):\n    print('line', i)")
+    assert "[Output truncated" in out and len(out) < 130000
+    # Only the exercise's files are in /data.
+    assert "[]" in run(page, "import os\nprint(os.listdir('/data'))")
+
+
+def test_headers_and_origin_separation(page, origins):
+    r = page.request.get(origins[1] + "/index.html")
+    csp = r.headers.get("content-security-policy", "")
+    for part in ["default-src 'none'", "connect-src 'self'", f"frame-ancestors {origins[0]}", "'wasm-unsafe-eval'"]:
+        assert part in csp
+    assert "unsafe-eval'" not in csp.replace("wasm-unsafe-eval'", "")
+    assert "set-cookie" not in r.headers
+    assert page.request.get(origins[0] + "/python-runner/index.html").status == 404
+    assert json.loads(page.request.get(origins[1] + "/config.json").text())["hostOrigins"] == [origins[0]]

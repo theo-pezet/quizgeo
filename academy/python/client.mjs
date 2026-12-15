@@ -1,0 +1,119 @@
+// Academy side of the Python runner protocol (v1, academy/python/PROTOCOL.md).
+// Creates the runner iframe on first use only (Pyodide is never loaded by
+// the Finance Lab), checks the origin and the source of every message, and
+// matches replies to the current request id: anything stale is dropped.
+
+export const HOST_LIMITS = Object.freeze({ outputChars: 120_000, pngBase64Chars: 1_500_000, figures: 3, testResults: 50 });
+
+let configPromise = null;
+export function runnerOrigin() {
+  configPromise ??= fetch(new URL("./runner-origin.json", import.meta.url), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((c) => {
+      const o = typeof c.runnerOrigin === "string" ? new URL(c.runnerOrigin).origin : null;
+      // The runner must never run on Academy's own origin.
+      return o && o !== location.origin ? o : null;
+    })
+    .catch(() => null);
+  return configPromise;
+}
+
+export function createClient() {
+  let origin = null;
+  let frame = null;
+  let readyInfo = null;
+  let readyWaiters = [];
+  let current = null; // { id, resolve, out, tests, figures, onOutput }
+  const listeners = new Set();
+  let seq = 0;
+
+  function onMessage(e) {
+    if (!frame || e.source !== frame.contentWindow || e.origin !== origin) return;
+    const m = e.data;
+    if (!m || typeof m !== "object" || m.v !== 1 || typeof m.type !== "string") return;
+    if (m.type === "ready") {
+      readyInfo = { pyodide: String(m.pyodide).slice(0, 20), loadMs: Number(m.loadMs) || 0, isolated: m.isolated === true, interrupt: m.interrupt === true };
+      readyWaiters.splice(0).forEach((r) => r(readyInfo));
+      return emit({ type: "ready", info: readyInfo });
+    }
+    if (m.type === "restarted") return emit({ type: "restarted" });
+    if (!current || m.id !== current.id) return; // stale reply from an earlier request
+    const run = current;
+    if (m.type === "stdout" || m.type === "stderr") {
+      if (run.chars >= HOST_LIMITS.outputChars || typeof m.text !== "string") return;
+      const text = m.text.slice(0, HOST_LIMITS.outputChars - run.chars);
+      run.chars += text.length;
+      run.out.push([m.type, text]);
+      run.onOutput?.(m.type, text);
+    } else if (m.type === "figure") {
+      if (run.figures.length < HOST_LIMITS.figures && typeof m.png === "string" && m.png.length <= HOST_LIMITS.pngBase64Chars && /^[A-Za-z0-9+/]+=*$/.test(m.png)) run.figures.push(m.png);
+    } else if (m.type === "tests") {
+      run.tests = Array.isArray(m.results)
+        ? m.results.slice(0, HOST_LIMITS.testResults).map((r) => ({ name: String(r?.name ?? "").slice(0, 80), doc: String(r?.doc ?? "").slice(0, 300), ok: r?.ok === true, message: String(r?.message ?? "").slice(0, 600) }))
+        : [];
+    } else if (["done", "error", "stopped", "rejected"].includes(m.type)) {
+      current = null;
+      clearTimeout(run.watchdog);
+      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
+    }
+  }
+  const emit = (ev) => listeners.forEach((f) => f(ev));
+
+  return {
+    on: (f) => (listeners.add(f), () => listeners.delete(f)),
+    info: () => readyInfo,
+    origin: () => origin,
+    busy: () => !!current,
+    // Starts the runner if needed. Resolves with ready info, or null if no
+    // runner is configured for this Academy (e.g. the single-file preview).
+    async start() {
+      if (readyInfo) return readyInfo;
+      origin ??= await runnerOrigin();
+      if (!origin) return null;
+      if (!frame) {
+        addEventListener("message", onMessage);
+        frame = document.createElement("iframe");
+        frame.title = "Python runner";
+        frame.hidden = true;
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin"); // its own origin: not Academy's
+        frame.setAttribute("allow", "cross-origin-isolated");
+        // The runner may still be starting when its page fires "load": say
+        // hello until it answers (it replies once Python is ready).
+        frame.addEventListener("load", () => {
+          const hello = () => !readyInfo && frame && (frame.contentWindow.postMessage({ v: 1, type: "hello" }, origin), setTimeout(hello, 300));
+          hello();
+        });
+        frame.src = origin + "/index.html";
+        document.body.append(frame);
+      }
+      return new Promise((r) => readyWaiters.push(r));
+    },
+    run(code, { files = [], tests = null, timeoutMs = 10000, onOutput } = {}) {
+      if (!readyInfo) return Promise.resolve({ type: "rejected", message: "not ready", out: [], tests: null, figures: [] });
+      if (current) return Promise.resolve({ type: "rejected", message: "busy", out: [], tests: null, figures: [] });
+      const id = "r" + ++seq + "-" + Math.random().toString(36).slice(2, 10);
+      return new Promise((resolve) => {
+        current = { id, resolve, out: [], tests: null, figures: [], chars: 0, onOutput, t0: performance.now() };
+        // If the runner itself stops answering (its process crashed), give
+        // up on this run and rebuild the runner on the next start().
+        current.watchdog = setTimeout(() => {
+          if (current?.id !== id) return;
+          const run = current;
+          current = null;
+          frame.remove();
+          frame = null;
+          readyInfo = null;
+          removeEventListener("message", onMessage);
+          emit({ type: "lost" });
+          resolve({ type: "stopped", error: null, message: "The Python runner stopped answering. It will be restarted; your code is safe.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
+        }, timeoutMs + 15000);
+        frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs }, origin);
+      });
+    },
+    stop() {
+      if (current && frame) frame.contentWindow.postMessage({ v: 1, type: "stop" }, origin);
+    },
+    // For tests only: the frame's window, to post raw messages.
+    _frame: () => frame,
+  };
+}

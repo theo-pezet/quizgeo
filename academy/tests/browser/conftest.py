@@ -33,14 +33,20 @@ def base_url():
 
 
 @pytest.fixture(scope="session")
-def browser():
-    with sync_playwright() as pw:
-        kwargs = {"args": ["--no-sandbox"]}
-        if os.environ.get("CHROME_PATH"):
-            kwargs["executable_path"] = os.environ["CHROME_PATH"]
-        b = pw.chromium.launch(**kwargs)
-        yield b
-        b.close()
+def pw():
+    # One Playwright instance for the whole session (the sync API allows one).
+    with sync_playwright() as p:
+        yield p
+
+
+@pytest.fixture(scope="session")
+def browser(pw):
+    kwargs = {"args": ["--no-sandbox"]}
+    if os.environ.get("CHROME_PATH"):
+        kwargs["executable_path"] = os.environ["CHROME_PATH"]
+    b = pw.chromium.launch(**kwargs)
+    yield b
+    b.close()
 
 
 @pytest.fixture

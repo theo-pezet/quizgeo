@@ -1,0 +1,119 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { openPythonStore, status, exportBackup, mergeBackup, KEY, LIMITS } from "./store.mjs";
+import { explain } from "./errors.mjs";
+import { zip, crc32 } from "./zip.mjs";
+
+function memory(initial = {}) {
+  const m = new Map(Object.entries(initial));
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), map: m };
+}
+let clock = Date.parse("2026-12-15T10:00:00Z");
+const now = () => new Date((clock += 1000)).toISOString();
+
+test("autosave merges recent edits; runs and resets are kept; history is capped; head kept", () => {
+  const mem = memory();
+  const s = openPythonStore(mem, { now });
+  s.save("py0.ctr", "a");
+  s.save("py0.ctr", "ab");
+  assert.equal(s.revisions("py0.ctr").length, 1, "recent autosaves merge");
+  s.save("py0.ctr", "ab", "run");
+  s.save("py0.ctr", "starter", "reset");
+  assert.equal(s.revisions("py0.ctr").length, 3);
+  assert.equal(s.code("py0.ctr"), "starter");
+  for (let i = 0; i < 60; i++) s.save("py0.ctr", "v" + i, "run");
+  assert.equal(s.revisions("py0.ctr").length, LIMITS.revisionsPerExercise);
+  assert.equal(s.code("py0.ctr"), "v59");
+  // Persisted under its own key only.
+  assert.deepEqual([...mem.map.keys()], [KEY]);
+  assert.equal(openPythonStore(mem).code("py0.ctr"), "v59");
+});
+
+test("never overwrites an unreadable save; read-only tab; another tab's change pauses saving; quota errors reported", () => {
+  const bad = memory({ [KEY]: "{not json" });
+  const s = openPythonStore(bad);
+  assert.equal(s.readOnly(), true);
+  assert.equal(s.save("py0.ctr", "x"), false);
+  assert.equal(bad.map.get(KEY), "{not json");
+  const ro = openPythonStore(memory(), { writable: false });
+  assert.equal(ro.save("py0.ctr", "x"), false);
+  assert.match(ro.problem(), /Another tab/);
+  const mem = memory();
+  const a = openPythonStore(mem);
+  a.save("py0.ctr", "mine", "run");
+  mem.setItem(KEY, mem.getItem(KEY).replace("mine", "theirs")); // another tab
+  assert.equal(a.save("py0.ctr", "mine2", "run"), false);
+  assert.match(a.problem(), /another tab/);
+  const full = { getItem: () => null, setItem: () => { throw new Error("QuotaExceededError"); } };
+  const f = openPythonStore(full);
+  assert.equal(f.save("py0.ctr", "x"), false);
+  assert.match(f.problem(), /refused to save/);
+  assert.equal(f.code("py0.ctr"), "x", "the code stays in memory");
+  assert.equal(openPythonStore(memory()).save("py0.ctr", "x".repeat(LIMITS.codeChars + 1)), false);
+});
+
+test("status: only test runs count; hints and the solution are shown", () => {
+  const s = openPythonStore(memory(), { now });
+  assert.equal(status(s, "e").level, "new");
+  s.attempt("e", 1, 5, [{ name: "a", ok: false }]);
+  assert.equal(status(s, "e").label, "Not passed yet");
+  s.attempt("e", 1, 6, [{ name: "a", ok: true }]);
+  assert.equal(status(s, "e").level, "independent");
+  const h = openPythonStore(memory(), { now });
+  h.help("e", "hint-1");
+  h.help("e", "hint-1"); // the same hint twice is one exposure
+  h.attempt("e", 1, 1, [{ name: "a", ok: true }]);
+  assert.equal(status(h, "e").label, "Passed with 1 hint");
+  const sol = openPythonStore(memory(), { now });
+  sol.help("e", "solution");
+  sol.attempt("e", 1, 1, [{ name: "a", ok: true }]);
+  assert.equal(status(sol, "e").level, "after-solution");
+  sol.attempt("e", 1, 2, [{ name: "a", ok: true }]);
+  assert.match(status(sol, "e").label, /then again on new data/);
+});
+
+test("backup: export, validated import, duplicates, conflicts kept in history", () => {
+  const a = openPythonStore(memory(), { now });
+  a.save("py0.ctr", "v1", "run");
+  a.attempt("py0.ctr", 1, 3, [{ name: "t", ok: true }]);
+  const text = JSON.stringify(exportBackup(a));
+  const b = openPythonStore(memory(), { now });
+  let r = mergeBackup(b, text);
+  assert.equal(r.revisions, 1);
+  assert.equal(b.code("py0.ctr"), "v1");
+  r = mergeBackup(b, text);
+  assert.equal(r.duplicates, 2);
+  b.save("py0.ctr", "mine", "run");
+  a.save("py0.ctr", "theirs", "run");
+  r = mergeBackup(b, JSON.stringify(exportBackup(a)));
+  assert.equal(b.code("py0.ctr"), "mine", "ours stays the head");
+  assert.ok(b.revisions("py0.ctr").some((x) => x.code === "theirs"), "theirs is in the history");
+  assert.equal(r.conflicts[0].kind, "head");
+  for (const bad of ["nope", JSON.stringify({ format: "x" }), JSON.stringify({ format: "skilltrail.python.backup", version: 1, data: { schema: "skilltrail.python", version: 1, exercises: { "py0.ctr": { revisions: [], head: "x" } }, attempts: [], help: [] } })])
+    assert.throws(() => mergeBackup(b, bad));
+  assert.equal(b.code("py0.ctr"), "mine", "a rejected import changes nothing");
+});
+
+test("error explanations point at the learner's line", () => {
+  const x = explain('Traceback (most recent call last):\n  File "main.py", line 4, in <module>\n    1/0\nZeroDivisionError: division by zero\n');
+  assert.equal(x.type, "ZeroDivisionError");
+  assert.equal(x.line, 4);
+  assert.match(x.fix, /Guard/);
+  assert.match(explain("TypeError: can only concatenate str (not \"int\") to str").fix, /Text and numbers/);
+  assert.match(explain("ValueError: invalid literal for int() with base 10: '12.5'").fix, /float/);
+  assert.equal(explain("all good"), null);
+});
+
+test("zip export opens with a standard unzip tool", () => {
+  const z = zip([["utm_cleaner.py", "print('é')\n"], ["data/urls.csv", "url\nhttps://a.example/?utm_source=x\n"]]);
+  assert.equal(crc32(new TextEncoder().encode("abc")), 0x352441c2);
+  const dir = mkdtempSync(join(tmpdir(), "zip-"));
+  writeFileSync(join(dir, "p.zip"), z);
+  const listing = execFileSync("python3", ["-c", "import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print(z.read('utm_cleaner.py').decode())", join(dir, "p.zip")]).toString();
+  assert.match(listing, /^None\nprint\('é'\)/);
+  assert.throws(() => zip([["../evil", "x"]]));
+});

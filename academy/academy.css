@@ -1135,3 +1135,118 @@ td.answer .live {
 .quarter .tablewrap {
   overflow-x: auto;
 }
+
+/* Python workspace */
+.pyws {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(380px, 1.5fr) minmax(280px, 1.1fr);
+  gap: 16px;
+  align-items: start;
+}
+.pyws > section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 0;
+}
+.pyws h1 {
+  font-size: 22px;
+  margin: 4px 0 8px;
+}
+.pyws h2 {
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+.pyfile {
+  font: 13px ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+#pyCode {
+  width: 100%;
+  min-height: 420px;
+  box-sizing: border-box;
+  font: 14px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  padding: 10px;
+  border: 1px solid #aeb8b9;
+  border-radius: 6px;
+  resize: vertical;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+  margin-top: 6px;
+}
+.pyconsole {
+  background: #1c2125;
+  color: #eef1f0;
+  padding: 10px;
+  border-radius: 6px;
+  min-height: 120px;
+  max-height: 320px;
+  overflow: auto;
+  font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pyconsole .err {
+  color: #ffb4a8;
+}
+.pycode {
+  background: var(--soft);
+  padding: 8px;
+  border-radius: 6px;
+  font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre;
+  overflow: auto;
+  max-height: 320px;
+}
+.pyexplain {
+  border-left: 3px solid #a3342c;
+  background: var(--paper);
+  padding: 4px 10px;
+  margin: 10px 0;
+}
+.pytests {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pytests li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pytests .pass::before {
+  content: "✓ ";
+  color: var(--accent);
+  font-weight: 700;
+}
+.pytests .fail::before {
+  content: "✗ ";
+  color: #a3342c;
+  font-weight: 700;
+}
+.pyhints {
+  padding-left: 20px;
+}
+.pydocs {
+  margin: 8px 0;
+}
+.pyconfirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+#pyFigures img {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .pyws {
+    grid-template-columns: 1fr;
+  }
+}
