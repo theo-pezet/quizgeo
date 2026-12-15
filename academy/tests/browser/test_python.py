@@ -89,9 +89,10 @@ def open_exercise(p, ex="py0.ctr"):
 
 def run(p, code, tests=False, ex="py0.ctr"):
     p.fill("#pyCode", code)
-    p.locator("#pyConsole").evaluate("e => e.textContent = ''")
+    before = p.evaluate("document.getElementById('pyStatus').dataset.runs")
     act(p, f"py-{'test' if tests else 'run'}-{ex}")
-    wait_until(p, "!['Running…', 'Running your code, then the tests…', 'Loading'].some(t => document.getElementById('pyStatus').textContent.startsWith(t))", 40000)
+    # The page counts finished runs: wait for this one, whatever the status text.
+    wait_until(p, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
     return p.inner_text("#pyConsole")
 
 

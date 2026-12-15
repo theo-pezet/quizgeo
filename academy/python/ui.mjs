@@ -24,6 +24,7 @@ export function createPythonUI(ctx) {
   let runnerState = "idle"; // idle | loading | ready | unavailable | lost
   let running = false;
   let lastSeed = null;
+  let runsFinished = 0; // exposed as data-runs on #pyStatus (for tests and assistive checks)
   const st = () => (store ??= openPythonStore(ctx.storage(), { writable: ctx.writable() }));
 
   client.on((ev) => {
@@ -86,7 +87,7 @@ export function createPythonUI(ctx) {
   </div>
  </section>
  <section class="pyresults" aria-label="Results">
-  <p class="tag" id="pyStatus" role="status">${esc(runnerLine())}</p>
+  <p class="tag" id="pyStatus" role="status" data-runs="${runsFinished}">${esc(runnerLine())}</p>
   <h2>Console</h2>
   <pre id="pyConsole" class="pyconsole" tabindex="0" aria-label="Program output"></pre>
   <div id="pyExplain" aria-live="polite"></div>
@@ -169,7 +170,7 @@ export function createPythonUI(ctx) {
     if (running) return;
     const code = document.getElementById("pyCode")?.value ?? "";
     saveNow(ex.id, code, withTests ? "test" : "run");
-    if (!(await ensureRunner())) return;
+    if (!(await ensureRunner())) return void (document.getElementById("pyStatus").dataset.runs = String(++runsFinished));
     running = true;
     const c = document.getElementById("pyConsole");
     if (c) c.textContent = "";
@@ -182,7 +183,7 @@ export function createPythonUI(ctx) {
     const r = await client.run(code, { files, tests: withTests ? { code: ex.tests, seed: lastSeed } : null, timeoutMs: ex.timeoutMs ?? 8000, argv: ex.argv ?? [], onOutput: out });
     running = false;
     flushOut();
-    if (r.type === "rejected") return setStatus(r.message === "busy" ? "Python is still busy: wait or press Stop." : "The runner refused this run (" + r.message + ").");
+    if (r.type === "rejected") return (document.getElementById("pyStatus").dataset.runs = String(++runsFinished)), setStatus(r.message === "busy" ? "Python is still busy: wait or press Stop." : "The runner refused this run (" + r.message + ").");
     const secs = (r.wallMs / 1000).toFixed(2);
     if (r.type === "stopped") {
       out("stderr", `\n[${r.message || "Stopped."}]\n`);
@@ -199,6 +200,8 @@ export function createPythonUI(ctx) {
       document.getElementById("pyFigures").append(img);
     }
     if (withTests) showTests(ex, r);
+    const status = document.getElementById("pyStatus");
+    if (status) status.dataset.runs = String(++runsFinished);
   }
 
   function showExplain(x) {
