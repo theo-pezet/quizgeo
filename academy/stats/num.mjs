@@ -23,6 +23,10 @@ const finiteList = (xs, min = 1) => {
   return xs;
 };
 export const MAX_N = 1e7; // largest count accepted (keeps every loop bounded)
+// Cumulative binomial sums one term per value: limited to n ≤ 10⁶ (about
+// 60 ms); at 10⁷ it took 0.6 s (Summit phase 5 review). Single
+// probabilities stay O(1) up to MAX_N.
+export const MAX_N_CDF = 1e6;
 const count = (n, name = "n", min = 0) => (Number.isInteger(n) && n >= min && n <= MAX_N ? n : fail(`${name} must be a whole number from ${min} to ${MAX_N}`));
 const prob = (p, name = "p") => (Number.isFinite(p) && p >= 0 && p <= 1 ? p : fail(`${name} must be between 0 and 1`));
 const level = (l) => (Number.isFinite(l) && l > 0 && l < 1 ? l : fail("the confidence level must be between 0 and 1 (e.g. 0.95)"));
@@ -188,6 +192,7 @@ export function binomPmf(k, n, p) {
 // O(1); at most n ≤ MAX_N terms (about 30 ms for n = 100,000).
 export function binomCdf(k, n, p) {
   count(n);
+  if (n > MAX_N_CDF) fail(`binomCdf is limited to n ≤ ${MAX_N_CDF}`);
   prob(p);
   if (!Number.isInteger(k)) fail("k must be a whole number");
   if (k < 0) return 0;
@@ -315,14 +320,18 @@ export function fisherExact(k1, n1, k2, n2, alternative = "two-sided") {
   return { pValue: Math.min(1, p), observed };
 }
 
-// Power of the two-sided pooled z-test for rates p1 → p2 with n per group
-// (normal approximation, no continuity correction).
+// Probability that the two-sided pooled z-test rejects H0 for true rates
+// p1 → p2 with n per group (normal approximation, no continuity
+// correction). With p1 = p2 it is the test's actual false-positive rate:
+// about α in general, but exactly 0 when both rates are 0 or 1 — every
+// sample is then 0% (or 100%) in both groups, the variance is zero and the
+// test never rejects (Summit phase 5 review). Nominal α ≠ effective rate.
 export function powerTwoProp(p1, p2, n, alpha = 0.05) {
   prob(p1, "p1");
   prob(p2, "p2");
   count(n, "n", 2);
   level(1 - alpha);
-  if (p1 === p2) return alpha;
+  if (p1 === p2) return p1 === 0 || p1 === 1 ? 0 : alpha;
   const za = normalInv(1 - alpha / 2),
     pbar = (p1 + p2) / 2;
   const s0 = Math.sqrt((2 * pbar * (1 - pbar)) / n),
@@ -360,10 +369,13 @@ export function minimumDetectableEffect(p1, n, power = 0.8, alpha = 0.05) {
 }
 
 // Sample ratio mismatch: χ² goodness-of-fit (1 degree of freedom) of the
-// observed split against the planned share of the control group.
+// observed split against the planned share of the control group. An empty
+// group is accepted: it is the most extreme mismatch and must be flagged,
+// not refused (Summit phase 5 review). At least one unit in total.
 export function srmTest(n1, n2, planned = 0.5) {
-  count(n1, "n1", 1);
-  count(n2, "n2", 1);
+  count(n1, "n1");
+  count(n2, "n2");
+  if (n1 + n2 < 1) fail("SRM needs at least one unit");
   if (!(planned > 0 && planned < 1)) fail("the planned share must be between 0 and 1");
   const N = n1 + n2,
     e1 = N * planned,

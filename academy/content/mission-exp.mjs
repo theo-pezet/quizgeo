@@ -100,6 +100,48 @@ export const STEPS = {
   }),
 };
 
+
+// ---------- Version 2 of two steps (Summit phase 5 review) ----------
+// @1 expected the E4 low-end value from the interval at full precision,
+// while the interval is displayed with three decimals (in points): a
+// learner using the displayed figures was off by about €23 and marked
+// wrong. @2 computes every expected value from the figures shown. The
+// quality step's sample size now uses the constants the lesson gives
+// (1.96 and 0.8416). @1 stays published unchanged.
+const shownPts = (x) => Math.round(x * 100 * 1000) / 1000; // a share → points, 3 decimals, as displayed
+export const SHOWN = Object.freeze({
+  e1: { low: shownPts(F.E1.ci.low), high: shownPts(F.E1.ci.high) },
+  e4: { low: shownPts(F.E4.ci.low), high: shownPts(F.E4.ci.high) },
+});
+const net4 = (liftPts) => D.E4.usersPerYear * (liftPts / 100) * D.E4.value - D.E4.usersPerYear * (D.E4.k1 / D.E4.n1 + liftPts / 100) * D.E4.shipping;
+export const FIG2 = Object.freeze({
+  e1gain: D.E1.usersPerYear * (F.E1.abs / 100) * D.E1.value,
+  e1low: D.E1.usersPerYear * (SHOWN.e1.low / 100) * D.E1.value,
+  e1high: D.E1.usersPerYear * (SHOWN.e1.high / 100) * D.E1.value,
+  e4net: net4(F.E4.abs),
+  e4low: net4(SHOWN.e4.low),
+  n: (() => {
+    const p1 = 0.032, p2 = 0.037, pb = (p1 + p2) / 2;
+    return Math.ceil((1.96 * Math.sqrt(2 * pb * (1 - pb)) + 0.8416 * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p2 - p1) ** 2 - 1e-9);
+  })(),
+});
+STEPS["mission.exp.quality@2"] = () => {
+  const e = STEPS["mission.exp.quality@1"]();
+  return { ...e, id: "mission.exp.quality@2", fields: e.fields.map((f) => (f.key === "n" ? { ...f, expected: FIG2.n } : f)), hints: [e.hints[0], "χ² = Σ (observed − expected)² ÷ expected; n = (1.96 × √(2p̄q̄) + 0.8416 × √(p₁q₁ + p₂q₂))² ÷ (p₂ − p₁)², rounded up.", e.hints[2]] };
+};
+STEPS["mission.exp.value@2"] = () => {
+  const e = STEPS["mission.exp.value@1"]();
+  return {
+    ...e,
+    id: "mission.exp.value@2",
+    context: `Projections, not promises: they assume the measured effect stays the same after deployment, that traffic and contribution per order stay as planned, and that costs are as quoted. E1's engine costs ${eur(D.E1.cost)} a year (licence); ${fmt(D.E1.usersPerYear, 0)} users a year would see it; each extra order brings ${eur(D.E1.value)} of contribution. E4: ${fmt(D.E4.usersPerYear, 0)} users a year; each extra order brings ${eur(D.E4.value)}; the lower threshold costs €1.20 of extra shipping on every order under the new rule (all orders at the treatment rate). 95% Newcombe intervals for the lift: E1 ${fmt(SHOWN.e1.low, 3)} to ${fmt(SHOWN.e1.high, 3)} points; E4 ${fmt(SHOWN.e4.low, 3)} to ${fmt(SHOWN.e4.high, 3)} points. Use the figures as displayed.`,
+    fields: [money("e1gain", "E1 yearly contribution (estimate)", FIG2.e1gain), money("e4net", "E4 net gain (estimate)", FIG2.e4net), money("e4low", "E4 net gain (low end of the interval)", FIG2.e4low)],
+    hints: [e.hints[0], e.hints[1], `E1 ${eur(FIG2.e1gain)} vs ${eur(D.E1.cost)}; E4 ${eur(FIG2.e4net)}, low end ${eur(FIG2.e4low)}`],
+    steps: [`E1: ${fmt(D.E1.usersPerYear, 0)} × ${fmt(F.E1.abs / 100, 5)} × €25 = ${eur(FIG2.e1gain)} (with the interval: ${eur(FIG2.e1low)} to ${eur(FIG2.e1high)}) vs ${eur(D.E1.cost)}`, `E4: ${fmt(D.E4.usersPerYear, 0)} × ${fmt(F.E4.abs / 100, 4)} × €22 − ${fmt(D.E4.usersPerYear, 0)} × ${fmt(D.E4.k1 / D.E4.n1 + F.E4.abs / 100, 4)} × €1.20 = ${eur(FIG2.e4net)}`, `E4 at the low end (${fmt(SHOWN.e4.low, 3)} points): ${eur(FIG2.e4low)}`, "These are projections under the stated assumptions: an effect can fade (novelty), traffic and costs can change."],
+    takeaway: "Under these assumptions E1 does not pay for its licence even at the top of its interval, and E4 pays across its interval once shipping is counted. Check the assumptions again after deployment.",
+  };
+};
+
 export const MISSIONS = [
   {
     id: "mission.exp",
@@ -127,8 +169,8 @@ export const MISSIONS = [
     exercises: [
       { id: "effects", level: 1, title: "Effects", generator: { id: "mission.exp.effects", version: 1 }, skillOf: Object.fromEntries(["E1", "E2", "E4"].flatMap((k) => [[k + "abs", "experiment.metrics.apply"], [k + "rel", "experiment.metrics.apply"]])) },
       { id: "tests", level: 2, title: "Significance", generator: { id: "mission.exp.tests", version: 1 }, skillOf: { E1z: "experiment.ztest.apply", E2z: "experiment.ztest.apply", E4z: "experiment.ztest.apply", choice: "experiment.ztest.interpret" } },
-      { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 1 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
-      { id: "value", level: 4, title: "Economic value", generator: { id: "mission.exp.value", version: 1 }, skillOf: { e1gain: "experiment.business.apply", e4net: "experiment.business.apply", e4low: "experiment.business.apply" } },
+      { id: "quality", level: 3, title: "Quality checks", generator: { id: "mission.exp.quality", version: 2 }, skillOf: { chi2: "experiment.pitfalls.apply", choice: "experiment.pitfalls.interpret", n: "experiment.power.apply" } },
+      { id: "value", level: 4, title: "Economic value", generator: { id: "mission.exp.value", version: 2 }, skillOf: { e1gain: "experiment.business.apply", e4net: "experiment.business.apply", e4low: "experiment.business.apply" } },
     ],
     recommendation: {
       prompt: [
@@ -142,6 +184,7 @@ export const MISSIONS = [
         "Gives a decision for each of the four experiments.",
         "Separates statistical significance from economic value (E1).",
         "Does not treat E2's non-significant result as proof of no effect; uses its interval or its sample size.",
+        "Does not extend E2 opportunistically: an extension must be planned in the protocol, use a sequential method, or be a new independent test.",
         "Refuses to read E3's result because of the sample ratio mismatch, and asks for the cause.",
         "Values E4 including its guardrail cost, at the estimate and at the low end of the interval.",
         "Uses intervals, not only point estimates or p-values.",
@@ -150,15 +193,15 @@ export const MISSIONS = [
         "Readable by a product manager in about 300 words.",
       ],
       modelAnswer: [
-        `E1 — Recommendation engine: do not deploy at this price. The lift is real (z = ${fmt(F.E1.test.z)}) but small: +${fmt(F.E1.abs, 2)} points (+${fmt(F.E1.rel, 1)}%), worth about ${eur(F.E1.gain)} a year (interval ${eur(F.E1.gainLow)} to ${eur(F.E1.gainHigh)}) against a ${eur(D.E1.cost)} licence. Significant is not the same as worth it; renegotiating the licence below about ${eur(F.E1.gainLow)} would change the answer.`,
-        `E2 — Landing page: continue and extend, do not abandon. A lift of ${fmt(F.E2.abs, 1)} point (+${fmt(F.E2.rel, 0)}%), not significant (z = ${fmt(F.E2.test.z)}), interval ${fmt(100 * F.E2.ci.low, 2)} to ${fmt(100 * F.E2.ci.high, 2)} points: compatible with nothing and with a large gain. The test had 1,500 users per group where about ${fmt(F.E2.n, 0)} were needed to detect the +0.5 points worth having. At about 10,000 users per group a month, that is two more months; the page is cheap, so keep the test running to the planned size.`,
-        `E3 — Email subject: new test. The split (${fmt(D.E3.n1, 0)} vs ${fmt(D.E3.n2, 0)}) has χ² = ${fmt(F.E3.chi2)}, p < 0.001: a sample ratio mismatch. Something removed treatment recipients unevenly (filters, bounces, tracking). The 22.3% vs 21% cannot be trusted. Find the cause, then rerun.`,
-        `E4 — Free shipping from €39: deploy, with monitoring. +${fmt(F.E4.abs, 1)} points (+${fmt(F.E4.rel, 1)}%), z = ${fmt(F.E4.test.z)}. Net of the extra shipping it is worth about ${eur(F.E4.net)} a year, and still ${eur(F.E4.netLow)} at the low end of the interval. Monitor margin per order and return rates for a quarter.`,
-        "First next test: rerun E3 once the split is fixed (cheap and fast), while E2 keeps running to its planned size. For the team: “significant” answers “is it zero?”, not “is it worth it?”; “not significant” is not “no effect”; check the split before the results.",
+        `E1 — Recommendation engine: do not deploy at this price. Under the test's assumptions (random assignment, independent users, no sample ratio mismatch), a lift of zero would be very surprising (z = ${fmt(F.E1.test.z)}, p ≈ ${fmt(F.E1.test.pValue, 4)}), but the estimated lift is small: +${fmt(F.E1.abs, 2)} points (+${fmt(F.E1.rel, 1)}%). If it held after deployment, it would be worth about ${eur(FIG2.e1gain)} a year (${eur(FIG2.e1low)} to ${eur(FIG2.e1high)} across the interval) against a ${eur(D.E1.cost)} licence. Statistically significant is not the same as worth it; a licence below about ${eur(FIG2.e1low)} would change the answer.`,
+        `E2 — Landing page: neither deploy nor abandon on this test. A lift of ${fmt(F.E2.abs, 1)} point (+${fmt(F.E2.rel, 0)}%), not significant (z = ${fmt(F.E2.test.z)}), interval ${fmt(100 * F.E2.ci.low, 2)} to ${fmt(100 * F.E2.ci.high, 2)} points: compatible with no effect and with a large gain. The test had 1,500 users per group where about ${fmt(FIG2.n, 0)} were needed to detect the +0.5 points worth having. Do not simply keep it running because the result looked promising: an extension decided after seeing the results inflates false positives. Valid options: an extension only if the protocol planned it (or with a sequential method designed for interim looks); otherwise a new, independent test planned for about ${fmt(FIG2.n, 0)} users per group (about two months at current traffic), analysed on its own. The page is cheap, so that test is worth running.`,
+        `E3 — Email subject: new test. The split (${fmt(D.E3.n1, 0)} vs ${fmt(D.E3.n2, 0)}) gives χ² = ${fmt(F.E3.chi2)}, p < 0.001: a sample ratio mismatch. Something removed treatment recipients unevenly (filters, bounces, tracking). The 22.3% vs 21% cannot be read. Find the cause, then rerun.`,
+        `E4 — Free shipping from €39: deploy, with monitoring. +${fmt(F.E4.abs, 1)} points (+${fmt(F.E4.rel, 1)}%), z = ${fmt(F.E4.test.z)}. If the effect, traffic and shipping costs hold, it would be worth about ${eur(FIG2.e4net)} a year net of the extra shipping, and still ${eur(FIG2.e4low)} at the low end of the interval. Monitor margin per order, return rates and the effect itself for a quarter: a novelty effect or a cost change would alter the case.`,
+        "First next steps: rerun E3 once the split is fixed (cheap and fast), and plan E2's new test with its sample size and stopping rule written down. For the team: “significant” answers “is a zero effect surprising?”, not “is it worth it?”; “not significant” is not “no effect”; check the split before the results; projected gains are conditional on the effect lasting.",
       ],
       alternatives: [
         "E1: a staged rollout to a small share of traffic can be defended if the licence is priced per user — then cost scales with value.",
-        "E2: deploying now can be defended because the page is cheap and plausibly better — if the team accepts the risk of a small loss and keeps measuring.",
+        "E2: deploying now can be defended because the page is cheap and plausibly better — if the team accepts the risk of a small loss and measures it with a planned follow-up test (not by extending this one).",
         "E4: deploying only to new customers first is defensible if margin pressure is the main concern.",
       ],
     },

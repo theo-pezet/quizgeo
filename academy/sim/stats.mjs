@@ -10,6 +10,15 @@ import { twoPropZTest } from "../stats/num.mjs";
 export const STATS_SIM_ID = "stats";
 export const STATS_SIM_VERSION = 1;
 
+// Parameter checks shared by every simulation (Summit phase 5 review):
+// probabilities in [0, 1], whole positive counts, bounded total draws.
+const probOk = (p, name) => {
+  if (!(Number.isFinite(p) && p >= 0 && p <= 1)) throw RangeError(`${name} must be between 0 and 1`);
+};
+const intOk = (x, name, min = 1, max = MAX_DRAWS) => {
+  if (!(Number.isInteger(x) && x >= min && x <= max)) throw RangeError(`${name} must be a whole number from ${min} to ${max}`);
+};
+
 // Number of conversions among n visitors who each convert with probability p.
 export function conversions(rand, n, p) {
   let k = 0;
@@ -28,14 +37,18 @@ export function normalDraw(rand) {
 // records the observed conversion rate. Capped so a demo stays instant.
 export const MAX_DRAWS = 2_000_000;
 export function samplingDistribution(seed, p, n, reps) {
-  if (!(p >= 0 && p <= 1) || !(n >= 1) || !(reps >= 1) || n * reps > MAX_DRAWS) throw RangeError("samplingDistribution: 0 ≤ p ≤ 1, n ≥ 1, n × reps ≤ " + MAX_DRAWS);
+  probOk(p, "p");
+  intOk(n, "n");
+  intOk(reps, "reps");
+  if (n * reps > MAX_DRAWS) throw RangeError("samplingDistribution: n × reps ≤ " + MAX_DRAWS);
   const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.sampling`);
   return Array.from({ length: reps }, () => conversions(rand, n, p) / n);
 }
 
 // Running average of conversions visitor after visitor (law of large numbers).
 export function runningRate(seed, p, n) {
-  if (!(p >= 0 && p <= 1) || !Number.isInteger(n) || n < 1 || n > MAX_DRAWS) throw RangeError("runningRate: 0 ≤ p ≤ 1, 1 ≤ n ≤ " + MAX_DRAWS);
+  probOk(p, "p");
+  intOk(n, "n");
   const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.running`);
   const out = [];
   let k = 0;
@@ -49,7 +62,9 @@ export function runningRate(seed, p, n) {
 // Counts per bin on [lo, hi) with `bins` equal bins; values outside go to
 // the first or last bin.
 export function histogram(values, lo, hi, bins) {
-  if (!(hi > lo) || !Number.isInteger(bins) || bins < 1 || bins > 500) throw RangeError("histogram: lo < hi, 1 to 500 bins");
+  if (!(Number.isFinite(lo) && Number.isFinite(hi) && hi > lo)) throw RangeError("histogram: finite lo < hi");
+  intOk(bins, "bins", 1, 500);
+  if (!Array.isArray(values) || values.length > MAX_DRAWS || !values.every(Number.isFinite)) throw RangeError("histogram: finite values only");
   const counts = Array(bins).fill(0);
   for (const v of values) counts[Math.min(bins - 1, Math.max(0, Math.floor(((v - lo) / (hi - lo)) * bins)))]++;
   return counts.map((count, i) => ({ from: lo + ((hi - lo) * i) / bins, to: lo + ((hi - lo) * (i + 1)) / bins, count }));
@@ -58,14 +73,18 @@ export function histogram(values, lo, hi, bins) {
 // ---------- A/B tests (chapter 7) ----------
 // Every function below draws at most MAX_DRAWS Bernoulli trials in total,
 // so a demo stays responsive (a few tens of milliseconds).
-const checkAb = (n, reps, extra = 1) => {
-  if (!Number.isInteger(n) || n < 1 || !Number.isInteger(reps) || reps < 1 || 2 * n * reps * extra > MAX_DRAWS) throw RangeError(`A/B simulation: at most ${MAX_DRAWS} simulated visitors in total`);
+const checkAb = (n, reps) => {
+  intOk(n, "n");
+  intOk(reps, "reps");
+  if (2 * n * reps > MAX_DRAWS) throw RangeError(`A/B simulation: at most ${MAX_DRAWS} simulated visitors in total`);
 };
 
 // `reps` independent A/B tests with n visitors per group: control converts
 // at pA, treatment at pB. Returns each test's counts and two-sided p-value
 // (pooled z-test).
 export function abTests(seed, pA, pB, n, reps) {
+  probOk(pA, "pA");
+  probOk(pB, "pB");
   checkAb(n, reps);
   const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.ab`);
   return Array.from({ length: reps }, () => {
@@ -79,6 +98,8 @@ export function abTests(seed, pA, pB, n, reps) {
 // visitors per group; "stop at the first p < alpha" versus "look once at
 // the end". Returns both false-positive rates.
 export function peeking(seed, p, n, looks, reps, alpha = 0.05) {
+  probOk(p, "p");
+  if (!(alpha > 0 && alpha < 1)) throw RangeError("alpha must be between 0 and 1");
   checkAb(n, reps);
   if (!Number.isInteger(looks) || looks < 1 || looks > 100 || n % looks) throw RangeError("peeking: 1 to 100 looks dividing n");
   const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.peeking`);

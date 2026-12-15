@@ -30,3 +30,8 @@ test("peeking at 10 looks inflates false positives well above 5%", () => {
   assert.ok(r.anyLook > 0.12, `stopping at the first significant look: ${r.anyLook}`);
   assert.ok(r.atEnd < 0.09, `one look at the end: ${r.atEnd}`);
 });
+
+test("parameters are validated (phase 5 review)", () => {
+  for (const f of [() => abTests(1, 1.5, 0.1, 100, 10), () => abTests(1, NaN, 0.1, 100, 10), () => samplingDistribution(1, 0.1, 100, 1.5), () => peeking(1, 0.1, 100, 2, 10, 2), () => runningRate(1, 0.1, 0), () => histogram([1, NaN], 0, 2, 4), () => abTests(1, 0.1, 0.1, 2.5, 10)])
+    assert.throws(f, RangeError, f.toString());
+});

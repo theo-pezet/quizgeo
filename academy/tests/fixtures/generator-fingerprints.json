@@ -515,5 +515,7 @@
  "mission.exp.effects@1": "47b9e6f12a45ebbe",
  "mission.exp.tests@1": "67a4387d65276a3f",
  "mission.exp.quality@1": "35f189e515133b9c",
- "mission.exp.value@1": "552b7cbd9b3a93b3"
+ "mission.exp.value@1": "552b7cbd9b3a93b3",
+ "mission.exp.quality@2": "adf55ce92b61cfc8",
+ "mission.exp.value@2": "0b88451d4411e4ce"
 }

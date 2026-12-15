@@ -939,8 +939,25 @@ test("mission Experimentation Review: figures recomputed independently, four dis
   assert.ok(FIG.E2.n > 10 * D.E2.n1);
   const text = m.recommendation.modelAnswer.join(" ");
   for (const k of ["E1", "E2", "E3", "E4"]) assert.ok(text.includes(k + " —"), "a verdict for " + k);
-  for (const word of ["do not deploy", "continue", "new test", "deploy, with monitoring"]) assert.ok(text.toLowerCase().includes(word), word);
+  for (const word of ["do not deploy", "new, independent test", "new test", "deploy, with monitoring", "if it held", "inflates false positives"]) assert.ok(text.toLowerCase().includes(word.toLowerCase()), word);
+  assert.ok(!/the lift is real/i.test(text), "conditional wording only");
   assert.ok(m.recommendation.alternatives.length >= 2 && m.recommendation.criteria.length >= 6);
   for (const k of lessonSkills(m)) assert.ok(skills[k], k);
   for (const k of lessonSkills(m)) assert.ok(itemsFor(k).every((i) => i.lessonId !== m.id));
+});
+
+test("mission Experimentation Review v2 steps: expected values follow the displayed figures and the lesson's constants", async () => {
+  const { STEPS, SHOWN, DOSSIER: D, FIG2 } = await import("./content/mission-exp.mjs");
+  const v = STEPS["mission.exp.value@2"]();
+  // A learner using only the displayed interval gets exactly the expected answer.
+  const shownLow = Number(v.context.match(/E4 ([\d.]+) to/)[1]);
+  assert.equal(shownLow, SHOWN.e4.low);
+  const fromDisplay = D.E4.usersPerYear * (shownLow / 100) * 22 - D.E4.usersPerYear * (2100 / 60000 + shownLow / 100) * 1.2;
+  assert.equal(v.fields.find((f) => f.key === "e4low").expected, Math.round(fromDisplay * 100) / 100);
+  assert.ok(/projections, not promises/i.test(v.context));
+  // @1 kept its full-precision expectation (published, unchanged): the difference is what @2 fixes.
+  const v1 = STEPS["mission.exp.value@1"]();
+  assert.notEqual(v1.fields.find((f) => f.key === "e4low").expected, v.fields.find((f) => f.key === "e4low").expected);
+  // Sample size with the lesson's rounded constants equals the exact one here.
+  assert.equal(STEPS["mission.exp.quality@2"]().fields.find((f) => f.key === "n").expected, FIG2.n);
 });

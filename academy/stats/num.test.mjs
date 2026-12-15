@@ -79,7 +79,7 @@ test("inputs are validated: empty, non-finite, impossible counts and levels are 
     () => S.waldInterval(0, 0), () => S.wilsonInterval(12, 10), () => S.wilsonInterval(5, 10, 1.5), () => S.wilsonInterval(5, 10, 0),
     () => S.seProportion(2, 10), () => S.seProportion(0.5, 0), () => S.binomPmf(1, 1.5, 0.5), () => S.binomPmf(1, 10, 1.2),
     () => S.meanInterval(10, -5, 50), () => S.pearson([1, 2, NaN], [1, 2, 3]), () => S.twoPropZTest(5, 4, 1, 10),
-    () => S.fisherExact(1, 10, 2, 10, "sideways"), () => S.srmTest(0, 10), () => S.sampleSizeTwoProp(0.1, 0.1),
+    () => S.fisherExact(1, 10, 2, 10, "sideways"), () => S.srmTest(0, 0), () => S.sampleSizeTwoProp(0.1, 0.1),
     () => S.binomCdf(5, S.MAX_N + 1, 0.5), () => S.fisherExact(10, 60000, 12, 60000),
   ];
   for (const f of bad) assert.throws(f, RangeError, f.toString());
@@ -146,4 +146,18 @@ test("power and sample size: SciPy-based formula, and an independent NumPy simul
   assert.ok(Math.abs(simPower - S.powerTwoProp(0.1, 0.12, nSim)) < 3 * Math.sqrt((0.8 * 0.2) / 20000));
   const mde = S.minimumDetectableEffect(0.1, 3841);
   assert.ok(Math.abs(mde - 0.02) < 1e-4, "the MDE of that design is the 2-point lift it was sized for");
+});
+
+test("phase 5 review: effective rejection rate, empty SRM groups, bounded CDF", () => {
+  assert.equal(S.powerTwoProp(0, 0, 100), 0, "a degenerate test never rejects: nominal α ≠ effective rate");
+  assert.equal(S.powerTwoProp(1, 1, 100), 0);
+  assert.equal(S.powerTwoProp(0.1, 0.1, 100), 0.05);
+  const empty = S.srmTest(100, 0);
+  assert.ok(empty.chi2 === 100 && empty.pValue < 1e-20, "an empty group is the most extreme mismatch");
+  assert.throws(() => S.srmTest(0, 0));
+  assert.throws(() => S.binomCdf(10, S.MAX_N_CDF + 1, 0.5));
+  const t0 = performance.now();
+  S.binomCdf(S.MAX_N_CDF / 2, S.MAX_N_CDF, 0.5);
+  assert.ok(performance.now() - t0 < 1000, "the largest allowed CDF stays fast");
+  assert.ok(Math.abs(S.binomCdf(500000, 1000000, 0.5) - 0.5004) < 1e-3);
 });
