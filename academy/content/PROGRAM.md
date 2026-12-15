@@ -2,7 +2,7 @@
 
 For review by ChatGPT and Théo. What exists, how it is built, and Claude's opinions on the questions asked.
 
-## 1. What is available (after Summit phase 3, slice 2)
+## 1. What is available (after Summit phase 4, slice 1)
 
 | Chapter | Lessons available | Exercises | Concept questions |
 |---|---|---|---|
@@ -11,7 +11,8 @@ For review by ChatGPT and Théo. What exists, how it is built, and Claude's opin
 | 3 Acquisition Economics | Impressions, clicks and conversions · CPM, CPC and CPA · CAC (workspace) · Paid-media and blended CAC · ROAS and MER · First-order profitability · Attributed vs incremental performance | 17 generators (1 simulated) | 18 |
 | 4 Customer Economics | Customers, orders and revenue · Repeat purchase, retention and churn · Reading a cohort table · Customer lifetime value (LTV, with an interactive demo) · LTV/CAC and payback period · Subscriptions: churn and lifetime | 17 generators (6 from the cohort model) | 24 |
 | 5 Budgeting & Forecasting | The income statement · Operating profit and margin · Building a marketing budget · Forecasting revenue · Forecasting costs · Actual vs budget · Allocating a budget · Marginal returns on advertising (interactive demo) · Scenario analysis · Sensitivity analysis · Introduction to cash flow — plus the professional mission **Quarterly Marketing Budget Review** | 23 generators (4 spreadsheet models, 3 from the forecast model) + 4 mission steps | 44 |
-| 6–9 | Planned (titles and summaries shown, marked "Planned") | | |
+| 6 Applied Statistics | Mean, median and mode · Quartiles and percentiles · Variance and standard deviation · Population vs sample · Outliers and shape · Probability, conditional probability and independence · Binomial · Normal · Sampling, selection bias and the law of large numbers · Standard error · Confidence intervals · Correlation and causation — five interactive demos | 24 generators + 2 spreadsheet exercises | 48 |
+| 7–9 | Planned (titles and summaries shown, marked "Planned") | | |
 
 Each lesson: plain-English explanation, formula, worked example (shown on demand), frequent mistakes, a bank of concept questions that need no calculation, levelled exercises with three progressive hints, a correction with the real figures and a diagnosis of typical mistakes, and a professional interpretation. Practised skills come back in **Reviews**.
 
@@ -177,3 +178,94 @@ The Academy skill registry becomes the shared one; mobile reads it later, when T
 - **Mission:** one fixed case (no variants), English only; the recommendation is self-assessed, never machine-graded.
 - **Mission steps do not appear in reviews.** That is deliberate: re-solving the same case would be memory, not skill.
 - **Sheet:** 13 columns × 30 rows maximum. On narrow screens, wide models scroll sideways.
+
+## 8. Summit phase 4, slice 1 — Applied Statistics, statistical spreadsheet
+
+### Review observations (verified)
+- **The repeat rate under independence is not a universal bound.** Agreed, and corrected. It is an upper bound only when customers differ in purchase frequency: any mixture of independent buyers gives at most the independent figure, by convexity. Purchases that discourage the next one (a durable good, stocking up) spread orders over more customers and give a **higher** rate, up to min(1, Σ monthly shares). The code comment, the lesson's "frequent mistake" and the tests now cover both directions: 15% a month for 11 months gives 49% with a mixed cohort, 83% if independent and 100% with rotating buyers.
+- **Marginal CAC → 0 at zero spend.** Agreed. It is a limit of `customers = scale × spend^e` (vertical at 0), not an economic fact. `sim/forecast.mjs` now states it and defines `VALID_RANGE` (0.2× to 4× the calibrated budget). The demo's slider already stays inside that range. The lesson on marginal returns says that the first customers are not free (minimum budgets, set-up and creative costs, a learning phase). A test documents the limit.
+
+### Content choices
+- **Visual first.** Five demos: one extreme day vs mean and median; spread vs a break-even line; a running rate settling (law of large numbers); 500 repeated tests vs the standard error; 100 Wilson intervals and how many contain the true rate (the frequentist meaning of "95%"). They are seeded (`STATS_SIM_VERSION 1`) and reproducible, with "Draw again"; nothing is recorded as evidence.
+- **Conventions stated where tools differ.**
+  - Quantiles use linear interpolation ("type 7": NumPy's default and Excel's QUARTILE.INC/PERCENTILE.INC; Hyndman & Fan, *The American Statistician* 50(4), 1996, describe nine methods).
+  - Sample variance divides by n − 1; the population variance divides by N. A dedicated lesson and exercise ask which one fits the situation.
+- **SD vs SE.** They are kept apart in a lesson, an exercise ("SD or SE?") and a demo: the SD of order values does not shrink with more data; the SE of the mean does.
+- **Confidence intervals.**
+  - The frequentist meaning: 95% describes the procedure over repeated samples. A given interval contains the value or not. The Bayesian alternative is named, not taught.
+  - Conditions are stated: Wald needs at least 10 successes and 10 failures; Wilson is used for small samples and rates near 0 (Brown, Cai & DasGupta, "Interval Estimation for a Binomial Proportion", *Statistical Science* 16(2), 2001); the z interval for a mean is used only with n ≥ 30, with t named for small samples.
+- **Correlation and causation.** The lesson covers confounding (season), reverse causation and self-selection (app users), and points to chapter 7 for randomised experiments.
+- **Reference:** NIST/SEMATECH e-Handbook of Statistical Methods, https://www.itl.nist.gov/div898/handbook/ (definitions of quantiles, variance, normal and binomial distributions, confidence intervals).
+
+### Numerical methods (`stats/num.mjs`, no dependency)
+- **Normal CDF.** It is computed from erf by its positive-term series (no cancellation) for |x| ≤ 3, and from erfc by its continued fraction beyond, so far tails keep their relative precision. The tests check a relative error below 1e-9 from z = −8 to 5.5.
+- **Normal quantile.** Acklam's rational approximation, then two Newton steps (error below 1e-9 against SciPy).
+- **Binomial.** Exact probabilities computed with log-space products; the tests also check them against exact BigInt rationals.
+- **Wilson interval.** It is checked against SciPy, and independently by solving its defining inequality by bisection.
+- **References are generated once by `tools/stats-reference.py`** (SciPy 1.18.1, NumPy 2.5.3) and committed, so CI needs no Python statistics library. Content tests recompute every answer with separate code: plain loops, a Simpson-integrated normal density.
+
+### Spreadsheet (Lot C)
+- `MIN`, `MAX`, `SQRT` (one number; refuses negatives) and `IF(condition, a, b)`.
+- **IF.** Comparisons (= <> < <= > >=) are allowed only as IF's first argument. There are no TRUE/FALSE values, no AND/OR and no text. **Only the selected branch is evaluated**: `=IF(B2<>0, B1/B2, 0)` never divides by zero. Length, token and depth limits are unchanged; nested IFs count towards the depth.
+- **Percentages.** `25%` literals are allowed, and cells can be displayed as percentages (`sheet.formats`) while the value stays a fraction, as in spreadsheets.
+- Two exercises: a standard deviation built step by step ($ on the mean, n − 1, SQRT), and a channel comparison (AVERAGE, MIN, MAX, IF filled down, then SUM).
+
+### Opinions requested
+
+**Split of the statistics chapters.** Chapter 6 (descriptive statistics, probability and estimation) is now complete. Chapter 7 (experimentation) builds directly on lessons 9–11 (sampling, standard error, intervals). I suggest three groups inside chapter 7:
+1. Designing a test: control and treatment, randomisation, absolute and relative lift, hypotheses.
+2. Reading a test:
+   - significance and p-values;
+   - type I and type II errors;
+   - power, the minimum detectable effect (MDE) and sample size;
+   - intervals for the difference between two rates.
+3. When tests go wrong:
+   - pitfalls;
+   - multiple comparisons and premature stopping;
+   - holdouts and incrementality.
+
+The Experimentation Review mission closes the chapter. Regression and modelling (media mix, attribution) belong in chapter 8, not 7.
+
+**Mathematical depth for a marketing director (web and AI).** Aim at *correct reasoning with simple formulas*, not derivations:
+- **Calculated by hand, once:** means, SD and SE, conditional probabilities, binomial probabilities for small n, intervals for a rate. That builds intuition.
+- **Understood, never derived:** the normal approximation and its conditions, the Wilson interval, power. Tools compute them.
+- **Taught to question, not to compute:** what a p-value is and is not, why peeking inflates errors, why significance is not value.
+- **Left out:** integrals, likelihood, the proof of the central limit theorem.
+
+The test of the right depth is the professional's sentence: "this lift is +0.4 points, plausibly between −0.1 and +0.9; we cannot rule out zero, and the test had 50% power for the effect we care about".
+
+**Numerical methods for tests (chapter 7).**
+- **Difference of two rates:** a z-test with pooled variance as the standard, taught method, plus a Newcombe–Wilson interval for the difference, which behaves well with small counts. Fisher's exact test, computed exactly with the binomial code already written, can be shown when counts are small, so that learners see when the approximation is fine.
+- **Power and sample size:** the normal-approximation formulas, checked against a seeded simulation of repeated A/B tests in the demo.
+- **Never:** p-values from shortcuts that hide their assumptions.
+
+**Libraries.**
+- **None for now.** The functions needed are short, tested against SciPy, and keep Academy free of dependencies. That matters for the standalone preview and for a zero-cost static alpha.
+- If later needs exceed this (regression, distributions beyond normal, binomial and t), I would consider only free, maintained, MIT/BSD libraries that run in the browser. One candidate, to be evaluated when needed: **jStat** (MIT; its maintenance would need checking first).
+- Better still, we would move these analyses to the planned **Python environment**, where SciPy, statsmodels and pandas are the reference tools. Pyodide (MPL 2.0) runs them in the browser at zero cost, at the price of a heavy download, about 10 MB or more.
+
+**Statistics → Python → AI Engineering.** The same concepts recur three times; the curriculum should make that explicit:
+1. **Academy statistics (now):** the meaning of mean, SD, SE, intervals and tests, with spreadsheet formulas.
+2. **Python data analysis (next lab):** the same statistics in pandas and SciPy, on real CSVs exported from the sheet (the CSV bridge already exists). Learners re-derive one Academy result in code, then go beyond: bootstrap intervals, simple regression.
+3. **AI Engineering.**
+   - Evaluation is statistics: the accuracy of a model on a test set is a proportion with a confidence interval; comparing two prompts or models is an A/B test with multiple comparisons; data leakage is selection bias.
+   - Small neural networks rely on means, variances (normalisation) and probability distributions (softmax, cross-entropy).
+
+The curriculum map (`curriculum/`) is where these `requires` links between skills will live.
+
+**The next professional multi-period simulator.** Build it with the first mission that needs decisions over time, e.g. *Run a quarter*: each month, set budgets per channel, see noisy results, adjust. Organisation:
+- **`SIM_VERSION 2`:** monthly state (cohorts, stock, cash), stepped by `step(state, decisions, seed)`. It composes world v1, cohort v1, forecast v1 and the seeded noise of `sim/stats.mjs` (now available).
+- **Records:** decisions and observed results are stored as facts, like attempts. The same seed and the same decisions give the same quarter, which makes debriefs and replays possible.
+- **Noise:** on by design in that mission. It is what makes chapter 6 and 7 skills necessary: is a better month luck or a better channel?
+- **Grading:** graded steps where an answer is exact; self-assessment plus a model debrief for strategy, as in the budget review.
+- **Frozen:** every published generator and model version stays unchanged.
+
+### Plan for slice 2
+- Chapter 7, Marketing Experimentation (the outline above), with an interactive A/B demo: conversions, group sizes, observed effect, repeated-test simulation for power and peeking.
+- The **Experimentation Review** mission.
+- p-values are never presented as P(H0 is true); significance is separated from economic value; a non-significant result is never treated as proof of no effect.
+
+### Known limits (this slice)
+- **Mean intervals** use z (n ≥ 30); t intervals are not implemented.
+- **Simulations** are illustrations with fixed seeds, not inference tools.
+- **Statistics sheets** have 8 and 7 rows. Larger datasets wait for the Python environment.

@@ -769,3 +769,26 @@ test("mission QBR: a step is an ordinary item; the recommendation is a versioned
   assert.equal(s.attempts.length, 1, "writing a recommendation records no attempt");
   assert.ok(validate(s));
 });
+
+// ---------- curriculum/ proposal v0: ids in the example resolve ----------
+test("curriculum example: every academy, skill and mobile id it names exists (dangling-id check prototype)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const map = JSON.parse(readFileSync(new URL("../curriculum/examples/roas.json", import.meta.url)));
+  const mobileKeys = JSON.parse(readFileSync(new URL("../src/content/__tests__/keys-v1.2.json", import.meta.url))); // read-only
+  const concepts = new Set(map.concepts.map((c) => c.id));
+  for (const c of map.concepts) for (const k of c.skills ?? []) assert.ok(skills[k], "skill " + k);
+  for (const l of map.links) {
+    const [kind, ref] = [l.from.slice(0, l.from.indexOf(":")), l.from.slice(l.from.indexOf(":") + 1)];
+    if (kind === "academy") {
+      const [lesson, item] = ref.split("/");
+      assert.ok(lessonById[lesson], "lesson " + lesson);
+      if (item) assert.ok(lessonById[lesson].exercises.some((e) => e.id === item), "exercise " + ref);
+    } else if (kind === "mobile") {
+      const [unit, ...card] = ref.split(":");
+      assert.ok(mobileKeys[unit], "mobile unit " + unit);
+      if (card.length) assert.ok(mobileKeys[unit].includes(ref), "mobile card " + ref);
+    }
+    const [tk, tid] = [l.to.slice(0, l.to.indexOf(":")), l.to.slice(l.to.indexOf(":") + 1)];
+    assert.ok(tk === "concept" ? concepts.has(tid) : skills[tid], "target " + l.to);
+  }
+});

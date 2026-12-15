@@ -400,3 +400,18 @@ Lot C Budgeting & Forecasting (marketing budget, P&L, revenue and cost forecasts
 - `academy/ROADMAP.md`: mobile teaches / Academy applies; proposed `curriculum/` map (ids only, typed links, computed coverage). Nothing built, mobile untouched.
 
 Tests: unit 114/114, browser 40/40 (see PR #41 for the CI run).
+
+# Summit phase 4, slice 1 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R3 + C (engine) | 66d09cb | MIN, MAX, SQRT, IF (comparisons only as IF's first argument, lazy branches), `25%` literals, `sheet.formats` percent display; repeat-rate nuance (lower with heterogeneous customers, higher with negatively correlated purchases); marginal CAC → 0 documented as a model limit (`VALID_RANGE`); new `sim/forecast.test.mjs` |
+| A | 78526bf | Chapter 6 Applied Statistics: 12 lessons, 24 generators `stat.*@1` + `sheet.stats-spread@1`, `sheet.stats-compare@1`; 48 questions; 36 `stats.*` skills (registry v8); `stats/num.mjs` (no dependency) checked against SciPy/NumPy references (`tools/stats-reference.py` → `tests/fixtures/stats-reference.json`) and exact arithmetic; `sim/stats.mjs` (STATS_SIM_VERSION 1); five seeded demos (not evidence); chart types `hist`, `strip`, `intervals` with text alternatives and non-colour encodings |
+| Docs | (this commit) | PROGRAM.md §8 (sources, numerical methods, opinions), ROADMAP.md (statuses), `curriculum/` schema v0 + example + dangling-id test prototype |
+
+Notes for the next developer:
+- Fields can have more than 2 decimals (`decimals: 3` or `4`); content tests round to the field's decimals.
+- `stat.lln@1` picks the first simulated run (seed, seed + 1e6, …) where the early gap is clear; the demo shows every run.
+- Mission steps and demos never produce review items or evidence.
+
+Slice 2: chapter 7 Marketing Experimentation + Experimentation Review mission.

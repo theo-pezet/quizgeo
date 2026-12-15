@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skilltrail/curriculum/v0",
+  "title": "Skilltrail common curriculum map (proposal v0, not in use)",
+  "description": "Ids and typed links between mobile lessons, concepts, skills, Academy activities and projects. Never content. Availability statuses are computed from activities; pedagogical decisions are explicit, dated and revisable.",
+  "type": "object",
+  "required": ["version", "concepts", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 0 },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "labels"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Permanent, English, kebab-case." },
+          "aliases": { "type": "array", "items": { "type": "string" }, "description": "Former ids; never reused for another concept." },
+          "labels": {
+            "type": "object",
+            "required": ["en"],
+            "properties": { "en": { "type": "string" }, "fr": { "type": "string" } },
+            "additionalProperties": false
+          },
+          "skills": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+\\.(recall|apply|interpret|decide)$" } },
+          "decision": {
+            "description": "An explicit, reviewable pedagogical decision. Absent = no decision yet.",
+            "type": "object",
+            "required": ["status", "reason", "by", "date"],
+            "additionalProperties": false,
+            "properties": {
+              "status": { "enum": ["theory-only", "practice-planned", "academy-extension"] },
+              "reason": { "type": "string", "minLength": 10 },
+              "by": { "type": "string" },
+              "date": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "type", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string", "description": "mobile:<unit>[:<card key>] | academy:<lesson>[/<exercise>] | project:<id> | skill:<id>" },
+          "type": { "enum": ["teaches", "practises", "applies", "requires"] },
+          "to": { "type": "string", "description": "concept:<id> | skill:<id>" },
+          "reviewedBy": { "type": "string", "description": "Who confirmed the link. Links are never inferred from similar names." },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

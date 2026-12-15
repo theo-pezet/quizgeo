@@ -1,0 +1,21 @@
+{
+  "version": 0,
+  "concepts": [
+    {
+      "id": "roas",
+      "labels": { "en": "Return on ad spend (ROAS)", "fr": "ROAS (retour sur dépenses publicitaires)" },
+      "skills": ["finance.roas.apply", "acquisition.roas-mer.interpret"]
+    },
+    {
+      "id": "confidence-interval",
+      "labels": { "en": "Confidence interval", "fr": "Intervalle de confiance" },
+      "skills": ["stats.confidence.apply", "stats.confidence.recall", "stats.confidence.interpret"],
+      "decision": { "status": "academy-extension", "reason": "Taught in Academy (Applied Statistics); no mobile lesson yet. To review when mobile content is mapped.", "by": "Claude (proposal, to be confirmed by Théo)", "date": "2026-12-15" }
+    }
+  ],
+  "links": [
+    { "from": "mobile:mkt-paid-1:def:marketing-roas", "type": "teaches", "to": "concept:roas", "reviewedBy": "example — not reviewed" },
+    { "from": "academy:acq.roas-mer/roas", "type": "practises", "to": "skill:finance.roas.apply" },
+    { "from": "academy:stat.confidence/ci", "type": "practises", "to": "skill:stats.confidence.apply" }
+  ]
+}

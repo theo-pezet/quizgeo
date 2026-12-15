@@ -1,6 +1,6 @@
 # Skilltrail — Mobile and Academy: roadmap of the common map
 
-*Recorded in Summit phase 3, slice 2 (15 Dec 2026). A requirement and an architecture proposal. Nothing here is built yet, and the mobile app is not modified.*
+*Recorded in Summit phase 3, slice 2; updated in Summit phase 4, slice 1 (15 Dec 2026). A requirement and an architecture proposal. Only the schema is prepared (`curriculum/`, not in use); the mobile app is not modified.*
 
 ## 1. The requirement (Théo, Product Owner)
 
@@ -67,14 +67,22 @@ A folder `curriculum/` at the root, independent of both apps. It holds JSON with
   - mapping each of the ~1,900 mobile cards to exercises would be unmaintainable;
   - a card key already names its concept (`def:marketing-roas`), so the mobile mapping is mostly derived.
 
-### Coverage is a computed status, never typed by hand
+### Statuses: computed availability, explicit decisions (updated, phase 4)
 
-For each concept, the coverage status is one of:
-- **taught only**;
-- **taught and practised**;
-- **also applied in a project**;
-- **practised without being taught on mobile** (a gap to fill);
-- **not needed on PC**: an explicit flag with a reason (for example, the history of AI).
+ChatGPT's statuses are adopted, with one rule that separates facts from choices:
+
+| Status | Kind | Meaning |
+|---|---|---|
+| **Practice available** | computed | At least one Academy exercise `practises` a skill of the concept |
+| **Project available** | computed | At least one project `applies` a skill of the concept |
+| **Theory only** | decision | Mobile teaches it; practice on a computer is not useful (reason required) |
+| **Practice planned** | decision | Practice is needed, not built yet |
+| **Academy extension** | decision | Taught in Academy with no mobile lesson (e.g. confidence intervals today) |
+| **Unmapped** | default | No link and no decision yet |
+
+- **Computed statuses** come from the existing activities, so they cannot go stale.
+- **Decisions** carry a reason, an author and a date, and stay reviewable.
+- A computed status takes precedence over a decision: once an exercise exists, "practice planned" shows as "practice available". The decision record is kept for history.
 
 A script in each app's CI checks that every id in the map exists, and fails on dangling references. That lets the map evolve without silent breakage.
 
@@ -95,12 +103,16 @@ A script in each app's CI checks that every id in the map exists, and fails on d
 ## 4. Order of work (proposal)
 
 1. **Done (this slice).** Record the requirement and the architecture (this file).
-2. **Next.** Create `curriculum/` with the schema, move the Academy skill registry into it, and generate `academy.json` from content. Academy only; no mobile change.
-3. **Then.** Map the mobile **marketing** concepts that Academy finance uses (ROAS, CPA, CTR, AOV, retention, subscription). Produce the first coverage report.
-4. **Later, with Théo's go for mobile changes.**
+2. **Prepared (phase 4, slice 1).**
+   - `curriculum/schema.json` (proposal v0) and a two-concept example.
+   - A test that checks that every id in the example exists: Academy lessons and exercises, skills, and mobile card keys, read-only from `keys-v1.2.json`. That test is the prototype of the dangling-id check.
+   - Links carry `reviewedBy` and are never inferred from similar names or card keys.
+3. **Next, after the mobile content is mapped and reviewed.** Move the Academy skill registry into `curriculum/` and generate `academy.json` from content. Academy only; no mobile change.
+4. **Then.** Map the mobile **marketing** concepts that Academy finance uses (ROAS, CPA, CTR, AOV, retention, subscription). Produce the first coverage report.
+5. **Later, with Théo's go for mobile changes.**
    - The mobile app reads `skills.json` to show "practise this on a computer".
    - Academy shows which mobile lessons prepare a project.
-5. **Each new Academy lab** (SEO audit, Python data analysis, web building, AI builds) starts by listing the mobile concepts it applies. Projects come first; drill exercises fill the gaps.
+6. **Each new Academy lab** (SEO audit, Python data analysis, web building, AI builds) starts by listing the mobile concepts it applies. Projects come first; drill exercises fill the gaps.
 
 ## 5. Illustration (not the full map)
 
