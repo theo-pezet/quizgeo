@@ -451,7 +451,11 @@ const lessonsUI = createLessonsUI({
   state: () => state,
   save: () => store.save(),
   go: (target, focus) => go(target, focus),
-  openWorkspace: () => setMode("learn"),
+  openWorkspace: (m = "learn") => {
+    // A review opens a fresh case: never show the previous correction.
+    if (m !== "learn") delete results[m];
+    setMode(m);
+  },
 });
 function go(target, focus = "h1") {
   page = target;

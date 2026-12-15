@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { schedule, dueReviews, itemsFor, chooseSeed, startReview, reviewSlot, spacedSuccesses, REVIEW } from "./review.mjs";
-import { load, beginItem, submitItem, slotOf, help } from "./progress.mjs";
+import { load, beginItem, submitItem, slotOf, help, begin } from "./progress.mjs";
 import { skillEvidence } from "./evidence.mjs";
 
 const DAY = 86400000;
@@ -119,12 +119,27 @@ test("several successes in one sitting count once; spaced ones move the schedule
   assert.equal(r.due - Date.parse(s.attempts.at(-1).at), REVIEW.intervalsDays[1] * DAY);
 });
 
-test("skills only practised in the CAC workspace are not scheduled; shared ones are, through lessons", () => {
+test("skills only practised in the CAC workspace are reviewed there, on a case not answered before", () => {
   const s = load({}).state;
   const only = "finance.gross-profit-less-ads.apply";
   const shared = "finance.paid-media-cac.apply";
-  s.attempts.push({ id: "x", caseId: "c", mode: "pro", at: at(0), skills: [only, shared], results: { [only]: "correct", [shared]: "correct" }, answers: {}, generator: null, snapshot: null });
+  const answered = begin(s, "pro").caseId;
+  delete s.pending.pro;
+  s.attempts.push({ id: "x", caseId: answered, mode: "pro", at: at(0), skills: [only, shared], results: { [only]: "correct", [shared]: "correct" }, answers: {}, generator: null, snapshot: null });
   const due = schedule(s, T0 + 100 * DAY);
-  assert.deepEqual(due.filter((r) => r.skill === only), []);
-  assert.equal(due.find((r) => r.skill === shared).lessonId, "acq.blended");
+  const r = due.find((x) => x.skill === only);
+  assert.deepEqual([r.kind, r.lessonId, r.itemId, reviewSlot(r)], ["workspace", "acq.cac", "pro", "pro"]);
+  // Shared skills keep their lesson items.
+  assert.equal(due.find((x) => x.skill === shared).lessonId, "acq.blended");
+  const p = startReview(s, r);
+  assert.notEqual(p.caseId, answered, "never the case already answered");
+  assert.ok(!s.helpEvents.some((e) => e.type === "retry"), "so it is not a retry");
+  assert.equal(startReview(s, r), p, "an open workspace case is kept");
+});
+
+test("spaced successes count distinct cases only", () => {
+  const same = [{ t: T0, caseId: "a" }, { t: T0 + 7 * DAY, caseId: "a" }, { t: T0 + 30 * DAY, caseId: "a" }];
+  assert.equal(spacedSuccesses(same), 1);
+  const varied = [{ t: T0, caseId: "a" }, { t: T0 + 7 * DAY, caseId: "a" }, { t: T0 + 8 * DAY, caseId: "b" }];
+  assert.equal(spacedSuccesses(varied), 2);
 });

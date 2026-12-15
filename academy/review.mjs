@@ -9,7 +9,8 @@
 
 import { LESSONS, GENERATORS, itemOf } from "./content/index.mjs";
 import { attemptLevel, POLICY } from "./evidence.mjs";
-import { beginItem } from "./progress.mjs";
+import { beginItem, begin, nextCase, caseFor, GENERATOR, MODE_METRICS } from "./progress.mjs";
+import { metricSkill } from "./skills.mjs";
 
 export const REVIEW = Object.freeze({
   version: 1,
@@ -23,6 +24,8 @@ export const REVIEW = Object.freeze({
 const DAY = 86400000;
 
 // Lesson items that can test a skill, easiest first.
+// Skills evaluated only in the CAC workspace (e.g. gross profit after ads,
+// Professional mode) are reviewed there: a fresh workspace case.
 export function itemsFor(skill) {
   const out = [];
   for (const l of LESSONS) {
@@ -30,21 +33,31 @@ export function itemsFor(skill) {
       if (Object.values(e.skillOf).includes(skill)) out.push({ lessonId: l.id, itemId: e.id, level: e.level, kind: "exercise" });
     if ((l.checks ?? []).some((c) => c.skill === skill)) out.push({ lessonId: l.id, itemId: "check", level: 0, kind: "check" });
   }
+  if (!out.length)
+    for (const [mode, metrics] of Object.entries(MODE_METRICS))
+      if (metrics.some((k) => metricSkill[k] === skill)) out.push({ lessonId: "acq.cac", itemId: mode, level: mode === "train" ? 1 : 3, kind: "workspace" });
   return out.sort((a, b) => a.level - b.level);
 }
 
 // Successes on your own that count for the schedule: each must come at or
 // after the review it was due for (a 12-hour tolerance), so several correct
-// answers in one sitting count once. Spacing, not volume, moves a skill on.
-export function spacedSuccesses(times, rule = REVIEW) {
+// answers in one sitting count once, and each on a case not already counted
+// (the same case solved again shows memory of that case, not of the skill).
+// Spacing and variety, not volume, move a skill on.
+// Accepts { t, caseId } entries (or bare times, each then a distinct case).
+export function spacedSuccesses(entries, rule = REVIEW) {
+  const list = entries.map((e, i) => (typeof e === "number" ? { t: e, caseId: "#" + i } : e)).sort((a, b) => a.t - b.t);
+  const counted = new Set();
   let count = 0,
     last = -Infinity;
-  for (const t of [...times].sort((a, b) => a - b)) {
+  for (const { t, caseId } of list) {
+    if (counted.has(caseId)) continue;
     // After n counted successes the next review is due intervalsDays[n] later.
     const wait = count === 0 ? 0 : rule.intervalsDays[Math.min(count, rule.intervalsDays.length - 1)] * DAY - DAY / 2;
     if (t - last >= wait) {
       count++;
       last = t;
+      counted.add(caseId);
     }
   }
   return count;
@@ -61,14 +74,14 @@ export function schedule(state, now = Date.now(), policy = POLICY, rule = REVIEW
     const last = attempts.at(-1);
     const ownTimes = attempts
       .filter((a) => !a.legacy && attemptLevel(a, state.helpEvents, skill, policy) === 4)
-      .map((a) => Date.parse(a.at));
+      .map((a) => ({ t: Date.parse(a.at), caseId: a.caseId }));
     const independent = spacedSuccesses(ownTimes, rule);
     const lastOk = last.results[skill] === "correct";
     const stage = lastOk ? Math.min(independent, rule.intervalsDays.length - 1) : 0;
     const due = Date.parse(last.at) + rule.intervalsDays[stage] * DAY;
     // Exercises for "apply", questions for recall and interpret; harder
     // exercises once the skill has been shown on its own.
-    const pool = items.filter((i) => (skill.endsWith(".apply") ? i.kind === "exercise" : true));
+    const pool = items.filter((i) => (skill.endsWith(".apply") ? i.kind !== "check" : true));
     const item = pool[Math.min(independent, pool.length - 1)] ?? items[0];
     out.push({ skill, due, isDue: due <= now, stage, independent, lastAt: last.at, lastOk, ...item });
   }
@@ -78,7 +91,8 @@ export function schedule(state, now = Date.now(), policy = POLICY, rule = REVIEW
 export const dueReviews = (state, now = Date.now(), rule = REVIEW) =>
   schedule(state, now, POLICY, rule).filter((r) => r.isDue).slice(0, rule.maxShown);
 
-export const reviewSlot = (r) => `rv:${r.lessonId}/${r.itemId}@${r.skill}`;
+// Workspace reviews use the workspace's own slot (its mode).
+export const reviewSlot = (r) => (r.kind === "workspace" ? r.itemId : `rv:${r.lessonId}/${r.itemId}@${r.skill}`);
 
 // The seed of a case for this review: one never answered before (any
 // slot), and for a question bank a question on this very skill. If every
@@ -103,6 +117,14 @@ export function chooseSeed(state, review, from = 1) {
 // Opens the review item in its own slot (never an item opened in a lesson,
 // never an item opened for another skill).
 export function startReview(state, review) {
+  if (review.kind === "workspace") {
+    const mode = review.itemId;
+    if (state.pending[mode]) return state.pending[mode];
+    // A case already answered would be a retry: move to the next one.
+    const current = caseFor({ ...GENERATOR, seed: state.seeds[mode] }).id;
+    if (state.attempts.some((a) => a.caseId === current)) nextCase(state, mode);
+    return begin(state, mode);
+  }
   const slot = reviewSlot(review);
   if (state.pending[slot]) return state.pending[slot];
   const from = state.exerciseSeeds?.[slot] ?? 1;

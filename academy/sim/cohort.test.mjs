@@ -25,7 +25,7 @@ test("cohort curve: month 0 is the first order, returns fade, cumulative sums ad
       cum += rows[m].revenuePerCustomer;
       assert.ok(Math.abs(rows[m].cumRevenuePerCustomer - cum) < 1e-9);
       assert.ok(Math.abs(rows[m].cumContributionPerCustomer - cum * cw.params.contributionRate) < 1e-9);
-      assert.ok(rows[m].repeatRate >= 0 && rows[m].repeatRate <= 1);
+      assert.ok(rows[m].repeatRateIfIndependent >= 0 && rows[m].repeatRateIfIndependent <= 1);
     }
   }
 });
@@ -53,4 +53,15 @@ test("subscription curve follows the geometric sum", () => {
     assert.ok(Math.abs(r.cumContributionPerCustomer - expected) < 1e-9);
   }
   assert.ok(Math.abs(expectedLifetime(0.05) - 20) < 1e-12);
+});
+
+test("repeat rate under independence is an upper bound: a mixed cohort repeats less", () => {
+  // Same 15% ordering each month on average; half loyal (30%), half never.
+  const months = 11;
+  const independent = 1 - 0.85 ** months;
+  const mixed = 0.5 * (1 - 0.7 ** months);
+  assert.ok(independent > 0.8 && mixed < 0.5);
+  // The model's figure is the independent one: same formula.
+  const cw = cohortWorld("apparel", 1, { firstReturn: 0.15, decay: 0 });
+  assert.ok(Math.abs(cohortCurve(cw, 12)[11].repeatRateIfIndependent - independent) < 1e-12);
 });

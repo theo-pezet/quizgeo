@@ -361,7 +361,7 @@ export function createLessonsUI(ctx) {
     const due = dueReviews(st());
     const later = all.filter((r) => !r.isDue).slice(0, 6);
     const row = (r, open) =>
-      `<div class="listrow"><span class="grow"><strong>${esc(REGISTRY[r.skill].label)}</strong><small>${esc(lessonById[r.lessonId].title)} · ${r.kind === "check" ? "concept question" : "new case"} · last practised ${day(Date.parse(r.lastAt))}${r.independent ? ` · solved on your own ${r.independent}×` : ""}</small></span>${open ? btn("Review", `l-review-${r.lessonId}|${r.itemId}|${r.skill}`, true) : `<span class="status">From ${day(r.due)}</span>`}</div>`;
+      `<div class="listrow"><span class="grow"><strong>${esc(REGISTRY[r.skill].label)}</strong><small>${esc(lessonById[r.lessonId].title)} · ${r.kind === "check" ? "concept question" : r.kind === "workspace" ? "new case in the CAC workspace" : "new case"} · last practised ${day(Date.parse(r.lastAt))}${r.independent ? ` · solved on your own ${r.independent}×` : ""}</small></span>${open ? btn("Review", `l-review-${r.lessonId}|${r.itemId}|${r.skill}`, true) : `<span class="status">From ${day(r.due)}</span>`}</div>`;
     return (
       heading("FINANCE & ANALYTICS", "Reviews", "Skills you practised come back after a few days, as new cases with no lesson shown first. Missing a review costs nothing: it simply waits.") +
       `<div class="section"><h2>Ready now</h2>${due.length ? `<div class="rows">${due.map((r) => row(r, true)).join("")}</div>` : `<p class="muted">Nothing to review right now.${all.length ? "" : " Practise a lesson first: its skills will come back here."}</p>`}</div>` +
@@ -402,6 +402,7 @@ export function createLessonsUI(ctx) {
         delete drafts[rs];
         startReview(st(), r);
         ctx.save();
+        if (r.kind === "workspace") return ctx.openWorkspace(r.itemId);
         return ctx.go(`review-item:${lid}|${iid}|${skill}`, "#item-" + iid);
       }
       case "chapter":
