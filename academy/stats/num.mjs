@@ -11,15 +11,33 @@
 //  - sample variance divides by n − 1 (unbiased), population by N;
 //  - normal-approximation methods state their conditions of use.
 
-export const sum = (xs) => xs.reduce((s, x) => s + x, 0);
-export const mean = (xs) => {
-  if (!xs.length) throw RangeError("mean of no values");
-  return sum(xs) / xs.length;
+// ---------- Validation (Summit phase 4, slice 2 review) ----------
+// Every public function rejects inputs it cannot answer honestly: an
+// empty or non-finite sample, a count that is not a whole number, more
+// successes than trials, a probability or a confidence level out of range.
+const fail = (m) => {
+  throw new RangeError(m);
 };
-const sorted = (xs) => [...xs].sort((a, b) => a - b);
+const finiteList = (xs, min = 1) => {
+  if (!Array.isArray(xs) || xs.length < min || !xs.every(Number.isFinite)) fail(`needs at least ${min} finite number${min > 1 ? "s" : ""}`);
+  return xs;
+};
+export const MAX_N = 1e7; // largest count accepted (keeps every loop bounded)
+const count = (n, name = "n", min = 0) => (Number.isInteger(n) && n >= min && n <= MAX_N ? n : fail(`${name} must be a whole number from ${min} to ${MAX_N}`));
+const prob = (p, name = "p") => (Number.isFinite(p) && p >= 0 && p <= 1 ? p : fail(`${name} must be between 0 and 1`));
+const level = (l) => (Number.isFinite(l) && l > 0 && l < 1 ? l : fail("the confidence level must be between 0 and 1 (e.g. 0.95)"));
+const successes = (k, n) => {
+  count(n, "n", 1);
+  count(k, "successes");
+  return k <= n ? k : fail("successes cannot exceed trials");
+};
+
+export const sum = (xs) => finiteList(xs, 0).reduce((s, x) => s + x, 0);
+export const mean = (xs) => sum(finiteList(xs)) / xs.length;
+const sorted = (xs) => [...finiteList(xs)].sort((a, b) => a - b);
 
 export function quantile(xs, q) {
-  if (!xs.length || !(q >= 0 && q <= 1)) throw RangeError("quantile needs values and 0 ≤ q ≤ 1");
+  prob(q, "q");
   const s = sorted(xs);
   const h = (s.length - 1) * q;
   const lo = Math.floor(h);
@@ -30,15 +48,14 @@ export const median = (xs) => quantile(xs, 0.5);
 // All most frequent values (a distribution can have several modes); empty
 // when every value appears once (no mode).
 export function modes(xs) {
-  const count = new Map();
-  for (const x of xs) count.set(x, (count.get(x) ?? 0) + 1);
-  const top = Math.max(...count.values());
-  return top === 1 ? [] : [...count].filter(([, c]) => c === top).map(([x]) => x).sort((a, b) => a - b);
+  const counts = new Map();
+  for (const x of finiteList(xs)) counts.set(x, (counts.get(x) ?? 0) + 1);
+  const top = Math.max(...counts.values());
+  return top === 1 ? [] : [...counts].filter(([, c]) => c === top).map(([x]) => x).sort((a, b) => a - b);
 }
 
 export function variance(xs, { sample = true } = {}) {
-  const n = xs.length;
-  if (n < (sample ? 2 : 1)) throw RangeError(sample ? "sample variance needs at least 2 values" : "variance of no values");
+  const n = finiteList(xs, sample ? 2 : 1).length;
   const m = mean(xs);
   return sum(xs.map((x) => (x - m) ** 2)) / (sample ? n - 1 : n);
 }
@@ -52,7 +69,9 @@ export function fences(xs, k = 1.5) {
 }
 
 export function pearson(xs, ys) {
-  if (xs.length !== ys.length || xs.length < 3) throw RangeError("pearson needs two series of the same length (≥ 3)");
+  finiteList(xs, 3);
+  finiteList(ys, 3);
+  if (xs.length !== ys.length) fail("pearson needs two series of the same length");
   const mx = mean(xs),
     my = mean(ys);
   let sxy = 0,
@@ -101,6 +120,8 @@ function erfcContinuedFraction(x) {
   return Math.exp(-x * x) / Math.sqrt(Math.PI) / f;
 }
 export function erfc(x) {
+  if (Number.isNaN(x)) fail("erfc of NaN");
+  if (x === Infinity) return 0;
   if (x < 0) return 2 - erfc(-x);
   return x > 3 ? erfcContinuedFraction(x) : 1 - erfSeries(x);
 }
@@ -111,7 +132,7 @@ export const normalPdf = (z) => Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI);
 // Inverse of normalCdf: Acklam's rational approximation (relative error
 // about 1e-9), refined by two Newton steps on normalCdf.
 export function normalInv(p) {
-  if (!(p > 0 && p < 1)) throw RangeError("normalInv needs 0 < p < 1");
+  if (!(p > 0 && p < 1)) fail("normalInv needs 0 < p < 1");
   const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
   const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
   const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
@@ -133,47 +154,87 @@ export function normalInv(p) {
   return x;
 }
 
-// ---------- Binomial distribution ----------
-// Exact probabilities by products in log space (stable for n up to a few
-// thousand; the lessons use n ≤ 200).
-function logChoose(n, k) {
-  let s = 0;
-  for (let i = 1; i <= k; i++) s += Math.log(n - k + i) - Math.log(i);
-  return s;
+// ---------- Binomial and hypergeometric distributions ----------
+// log Γ by the Lanczos approximation (g = 7, 9 terms; relative error about
+// 1e-15), so log C(n, k) costs O(1) whatever n. The first version summed k
+// logarithms per probability: binomCdf(50,000; 100,000) took 21 s.
+const LANCZOS = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+export function logGamma(x) {
+  if (!(x > 0)) fail("logGamma needs x > 0");
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - logGamma(1 - x);
+  x -= 1;
+  let a = LANCZOS[0];
+  const t = x + 7.5;
+  for (let i = 1; i < 9; i++) a += LANCZOS[i] / (x + i);
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
 }
+// Exact factorials for small arguments: sharper than Lanczos where it matters.
+const LOGFACT = [0];
+for (let i = 1; i <= 256; i++) LOGFACT[i] = LOGFACT[i - 1] + Math.log(i);
+const logFactorial = (n) => (n <= 256 ? LOGFACT[n] : logGamma(n + 1));
+export const logChoose = (n, k) => logFactorial(n) - logFactorial(k) - logFactorial(n - k);
+
 export function binomPmf(k, n, p) {
-  if (!Number.isInteger(n) || n < 0 || !Number.isInteger(k) || !(p >= 0 && p <= 1)) throw RangeError("binomPmf(k, n, p)");
+  count(n);
+  prob(p);
+  if (!Number.isInteger(k)) fail("k must be a whole number");
   if (k < 0 || k > n) return 0;
   if (p === 0) return k === 0 ? 1 : 0;
   if (p === 1) return k === n ? 1 : 0;
-  const kk = Math.min(k, n - k);
-  return Math.exp(logChoose(n, kk) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  return Math.exp(logChoose(n, k) + k * Math.log(p) + (n - k) * Math.log1p(-p));
 }
+// P(X ≤ k). Sums the lower tail directly when k is below the mean, else
+// 1 − the upper tail, so the small side keeps its precision. Each term is
+// O(1); at most n ≤ MAX_N terms (about 30 ms for n = 100,000).
 export function binomCdf(k, n, p) {
+  count(n);
+  prob(p);
+  if (!Number.isInteger(k)) fail("k must be a whole number");
+  if (k < 0) return 0;
+  if (k >= n) return 1;
   let s = 0;
-  for (let i = 0; i <= Math.min(k, n); i++) s += binomPmf(i, n, p);
-  return Math.min(1, s);
+  if (k < n * p) {
+    for (let i = 0; i <= k; i++) s += binomPmf(i, n, p);
+    return Math.min(1, s);
+  }
+  for (let i = k + 1; i <= n; i++) s += binomPmf(i, n, p);
+  return Math.max(0, 1 - s);
+}
+
+// Hypergeometric: with r "treated" units among N and c successes in all,
+// the probability that the treated group holds exactly x of the successes,
+// given the margins. The basis of Fisher's exact test.
+export function hyperPmf(x, N, r, c) {
+  count(N, "N");
+  count(r, "r");
+  count(c, "c");
+  if (r > N || c > N) fail("margins cannot exceed the total");
+  if (!Number.isInteger(x)) fail("x must be a whole number");
+  if (x < Math.max(0, r + c - N) || x > Math.min(r, c)) return 0;
+  return Math.exp(logChoose(r, x) + logChoose(N - r, c - x) - logChoose(N, c));
 }
 
 // ---------- Proportions and means ----------
 // Standard error of a proportion and of a mean (from a sample sd).
-export const seProportion = (p, n) => Math.sqrt((p * (1 - p)) / n);
-export const seMean = (s, n) => s / Math.sqrt(n);
+export const seProportion = (p, n) => (prob(p), count(n, "n", 1), Math.sqrt((p * (1 - p)) / n));
+export const seMean = (s, n) => (Number.isFinite(s) && s >= 0 ? s : fail("the standard deviation must be ≥ 0"), count(n, "n", 1), s / Math.sqrt(n));
 
 // Wald interval p̂ ± z·√(p̂(1−p̂)/n). Usable only when n·p̂ and n·(1−p̂)
 // are both at least 10 (a common rule); reported in `ok`.
-export function waldInterval(successes, n, level = 0.95) {
-  const p = successes / n,
-    z = normalInv(1 - (1 - level) / 2),
+export function waldInterval(k, n, conf = 0.95) {
+  successes(k, n);
+  const p = k / n,
+    z = normalInv(1 - (1 - level(conf)) / 2),
     m = z * seProportion(p, n);
-  return { p, low: p - m, high: p + m, margin: m, z, ok: successes >= 10 && n - successes >= 10 };
+  return { p, low: p - m, high: p + m, margin: m, z, ok: k >= 10 && n - k >= 10 };
 }
 // Wilson score interval: the set of p for which (p̂ − p)² ≤ z²·p(1−p)/n.
 // Better coverage than Wald for small samples and rates near 0 or 1;
 // recommended by Brown, Cai & DasGupta (2001). Always within [0, 1].
-export function wilsonInterval(successes, n, level = 0.95) {
-  const p = successes / n,
-    z = normalInv(1 - (1 - level) / 2),
+export function wilsonInterval(k, n, conf = 0.95) {
+  successes(k, n);
+  const p = k / n,
+    z = normalInv(1 - (1 - level(conf)) / 2),
     z2 = z * z;
   const centre = (p + z2 / (2 * n)) / (1 + z2 / n);
   const half = ((z / (1 + z2 / n)) * Math.sqrt((p * (1 - p)) / n + z2 / (4 * n * n)));
@@ -182,8 +243,131 @@ export function wilsonInterval(successes, n, level = 0.95) {
 // Large-sample interval for a mean: x̄ ± z·s/√n. For small samples a t
 // critical value (wider) is the right choice; the lessons only use this
 // with n ≥ 30 and say so.
-export function meanInterval(m, s, n, level = 0.95) {
-  if (n < 30) throw RangeError("z interval for a mean: n ≥ 30 in these lessons (use t for small samples)");
-  const z = normalInv(1 - (1 - level) / 2);
+// n ≥ 30 is a minimum for these lessons, not a guarantee: strongly skewed
+// data (revenue, order values with a few huge orders) need many more
+// observations before the mean behaves normally.
+export function meanInterval(m, s, n, conf = 0.95) {
+  if (!Number.isFinite(m)) fail("the mean must be a finite number");
+  seMean(s, count(n, "n", 1));
+  if (n < 30) fail("z interval for a mean: n ≥ 30 in these lessons (use t for small samples)");
+  const z = normalInv(1 - (1 - level(conf)) / 2);
   return { low: m - z * seMean(s, n), high: m + z * seMean(s, n), margin: z * seMean(s, n), z };
+}
+
+// ---------- Comparing two proportions (chapter 7) ----------
+// Group 1 = control, group 2 = treatment; differences are treatment −
+// control. All tests are two-sided unless stated.
+
+// Pooled two-proportion z-test. Conditions reported in `ok`: at least 10
+// successes and 10 failures in each group (a common rule; with fewer, use
+// Fisher's exact test). When both groups have 0% or both 100%, the pooled
+// variance is 0 and there is no evidence either way: z = 0, p = 1,
+// `degenerate: true`.
+export function twoPropZTest(k1, n1, k2, n2) {
+  successes(k1, n1);
+  successes(k2, n2);
+  const p1 = k1 / n1,
+    p2 = k2 / n2,
+    pooled = (k1 + k2) / (n1 + n2);
+  const se = Math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2));
+  const ok = [k1, n1 - k1, k2, n2 - k2].every((x) => x >= 10);
+  if (se === 0) return { p1, p2, diff: 0, pooled, se: 0, z: 0, pValue: 1, ok, degenerate: true };
+  const z = (p2 - p1) / se;
+  return { p1, p2, diff: p2 - p1, pooled, se, z, pValue: Math.min(1, erfc(Math.abs(z) / Math.SQRT2)), ok, degenerate: false };
+}
+
+// Newcombe's hybrid score interval for p2 − p1 (method 10 in Newcombe,
+// Statistics in Medicine 1998), built from the two Wilson intervals.
+// Behaves well with small counts and rates near 0 or 1.
+export function newcombeInterval(k1, n1, k2, n2, conf = 0.95) {
+  const a = wilsonInterval(k1, n1, conf),
+    b = wilsonInterval(k2, n2, conf);
+  const d = b.p - a.p;
+  return { diff: d, low: d - Math.sqrt((b.p - b.low) ** 2 + (a.high - a.p) ** 2), high: d + Math.sqrt((b.high - b.p) ** 2 + (a.p - a.low) ** 2) };
+}
+
+// Fisher's exact test on the 2×2 table, conditional on its margins (the
+// hypergeometric distribution). Two-sided convention, as in R and SciPy:
+// sum the probabilities of every table no more likely than the one
+// observed (with a relative tolerance of 1e-7 for ties). `greater` tests
+// whether the treatment rate is higher.
+export const FISHER_MAX_N = 100000;
+export function fisherExact(k1, n1, k2, n2, alternative = "two-sided") {
+  successes(k1, n1);
+  successes(k2, n2);
+  const N = n1 + n2;
+  if (N > FISHER_MAX_N) fail(`Fisher's exact test is limited to ${FISHER_MAX_N} units here; use the z-test for large samples`);
+  const c = k1 + k2,
+    lo = Math.max(0, n2 + c - N),
+    hi = Math.min(n2, c);
+  // x = successes in the treatment group (row 2).
+  const pmf = (x) => hyperPmf(x, N, n2, c);
+  const observed = pmf(k2);
+  let p = 0;
+  if (alternative === "greater") for (let x = k2; x <= hi; x++) p += pmf(x);
+  else if (alternative === "less") for (let x = lo; x <= k2; x++) p += pmf(x);
+  else if (alternative === "two-sided") {
+    for (let x = lo; x <= hi; x++) {
+      const q = pmf(x);
+      if (q <= observed * (1 + 1e-7)) p += q;
+    }
+  } else fail("alternative is two-sided, greater or less");
+  return { pValue: Math.min(1, p), observed };
+}
+
+// Power of the two-sided pooled z-test for rates p1 → p2 with n per group
+// (normal approximation, no continuity correction).
+export function powerTwoProp(p1, p2, n, alpha = 0.05) {
+  prob(p1, "p1");
+  prob(p2, "p2");
+  count(n, "n", 2);
+  level(1 - alpha);
+  if (p1 === p2) return alpha;
+  const za = normalInv(1 - alpha / 2),
+    pbar = (p1 + p2) / 2;
+  const s0 = Math.sqrt((2 * pbar * (1 - pbar)) / n),
+    s1 = Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / n);
+  if (s1 === 0) return 1;
+  const d = Math.abs(p2 - p1);
+  return normalCdf((d - za * s0) / s1) + normalCdf((-d - za * s0) / s1);
+}
+// Units per group so that the test reaches the target power for p1 → p2.
+export function sampleSizeTwoProp(p1, p2, power = 0.8, alpha = 0.05) {
+  prob(p1, "p1");
+  prob(p2, "p2");
+  level(power);
+  level(1 - alpha);
+  if (p1 === p2) fail("no sample size detects a zero difference");
+  const za = normalInv(1 - alpha / 2),
+    zb = normalInv(power),
+    pbar = (p1 + p2) / 2;
+  const n = (za * Math.sqrt(2 * pbar * (1 - pbar)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p2 - p1) ** 2;
+  return Math.ceil(n - 1e-9);
+}
+// Smallest absolute lift (p2 − p1 > 0) detectable with the target power, by
+// bisection on powerTwoProp.
+export function minimumDetectableEffect(p1, n, power = 0.8, alpha = 0.05) {
+  prob(p1, "p1");
+  if (p1 >= 1) fail("p1 must be below 1");
+  let lo = 0,
+    hi = 1 - p1;
+  if (powerTwoProp(p1, 1, n, alpha) < power) return null; // not reachable
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    powerTwoProp(p1, p1 + mid, n, alpha) < power ? (lo = mid) : (hi = mid);
+  }
+  return hi;
+}
+
+// Sample ratio mismatch: χ² goodness-of-fit (1 degree of freedom) of the
+// observed split against the planned share of the control group.
+export function srmTest(n1, n2, planned = 0.5) {
+  count(n1, "n1", 1);
+  count(n2, "n2", 1);
+  if (!(planned > 0 && planned < 1)) fail("the planned share must be between 0 and 1");
+  const N = n1 + n2,
+    e1 = N * planned,
+    e2 = N * (1 - planned);
+  const chi2 = (n1 - e1) ** 2 / e1 + (n2 - e2) ** 2 / e2;
+  return { chi2, pValue: erfc(Math.sqrt(chi2 / 2)) };
 }

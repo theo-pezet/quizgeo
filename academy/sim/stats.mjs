@@ -5,6 +5,7 @@
 // lets us see.
 
 import { stream } from "./prng.mjs";
+import { twoPropZTest } from "../stats/num.mjs";
 
 export const STATS_SIM_ID = "stats";
 export const STATS_SIM_VERSION = 1;
@@ -34,6 +35,7 @@ export function samplingDistribution(seed, p, n, reps) {
 
 // Running average of conversions visitor after visitor (law of large numbers).
 export function runningRate(seed, p, n) {
+  if (!(p >= 0 && p <= 1) || !Number.isInteger(n) || n < 1 || n > MAX_DRAWS) throw RangeError("runningRate: 0 ≤ p ≤ 1, 1 ≤ n ≤ " + MAX_DRAWS);
   const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.running`);
   const out = [];
   let k = 0;
@@ -47,7 +49,54 @@ export function runningRate(seed, p, n) {
 // Counts per bin on [lo, hi) with `bins` equal bins; values outside go to
 // the first or last bin.
 export function histogram(values, lo, hi, bins) {
+  if (!(hi > lo) || !Number.isInteger(bins) || bins < 1 || bins > 500) throw RangeError("histogram: lo < hi, 1 to 500 bins");
   const counts = Array(bins).fill(0);
   for (const v of values) counts[Math.min(bins - 1, Math.max(0, Math.floor(((v - lo) / (hi - lo)) * bins)))]++;
   return counts.map((count, i) => ({ from: lo + ((hi - lo) * i) / bins, to: lo + ((hi - lo) * (i + 1)) / bins, count }));
+}
+
+// ---------- A/B tests (chapter 7) ----------
+// Every function below draws at most MAX_DRAWS Bernoulli trials in total,
+// so a demo stays responsive (a few tens of milliseconds).
+const checkAb = (n, reps, extra = 1) => {
+  if (!Number.isInteger(n) || n < 1 || !Number.isInteger(reps) || reps < 1 || 2 * n * reps * extra > MAX_DRAWS) throw RangeError(`A/B simulation: at most ${MAX_DRAWS} simulated visitors in total`);
+};
+
+// `reps` independent A/B tests with n visitors per group: control converts
+// at pA, treatment at pB. Returns each test's counts and two-sided p-value
+// (pooled z-test).
+export function abTests(seed, pA, pB, n, reps) {
+  checkAb(n, reps);
+  const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.ab`);
+  return Array.from({ length: reps }, () => {
+    const kA = conversions(rand, n, pA),
+      kB = conversions(rand, n, pB);
+    return { kA, kB, pValue: twoPropZTest(kA, n, kB, n).pValue };
+  });
+}
+
+// Peeking: A/A tests (no true difference) checked after every `n / looks`
+// visitors per group; "stop at the first p < alpha" versus "look once at
+// the end". Returns both false-positive rates.
+export function peeking(seed, p, n, looks, reps, alpha = 0.05) {
+  checkAb(n, reps);
+  if (!Number.isInteger(looks) || looks < 1 || looks > 100 || n % looks) throw RangeError("peeking: 1 to 100 looks dividing n");
+  const rand = stream(seed, `stats.v${STATS_SIM_VERSION}.peeking`);
+  const step = n / looks;
+  let anyLook = 0,
+    atEnd = 0;
+  for (let r = 0; r < reps; r++) {
+    let kA = 0,
+      kB = 0,
+      stopped = false;
+    for (let l = 1; l <= looks; l++) {
+      kA += conversions(rand, step, p);
+      kB += conversions(rand, step, p);
+      const pv = twoPropZTest(kA, l * step, kB, l * step).pValue;
+      if (pv < alpha) stopped = true;
+      if (l === looks && pv < alpha) atEnd++;
+    }
+    if (stopped) anyLook++;
+  }
+  return { anyLook: anyLook / reps, atEnd: atEnd / reps };
 }

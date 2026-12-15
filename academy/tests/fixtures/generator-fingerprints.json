@@ -421,5 +421,7 @@
  "bank.stat.confidence@1": "d2785313060b82da",
  "bank.stat.confidence@2": "d2785313060b82da",
  "bank.stat.correlation@1": "7e384132a6f82fa6",
- "bank.stat.correlation@2": "7e384132a6f82fa6"
+ "bank.stat.correlation@2": "7e384132a6f82fa6",
+ "stat.skew@2": "8c80972b61cdd920",
+ "stat.ci-mean@2": "0b41ba61913ae3e5"
 }

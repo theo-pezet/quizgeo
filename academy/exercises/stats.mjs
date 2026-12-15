@@ -610,3 +610,25 @@ export function selfSelection(seed) {
     takeaway: "When people choose their group, differences between groups mix the effect with who chose it.",
   };
 }
+
+// ---------- Version 2 (Summit phase 4, slice 2 review) ----------
+// Same cases as @1 (same seeds, same figures); wording nuanced: mean vs
+// median is a tendency of skewed data, not a theorem, and n ≥ 30 is a
+// minimum, not a guarantee of normality. @1 stays published unchanged.
+export function skewShape2(seed) {
+  const e = skewShape(seed);
+  return {
+    ...e,
+    id: `stat.skew@2-${seed}`,
+    hints: [e.hints[0], "Gap = mean − median. A mean well above the median usually signals a long right tail (check with a histogram).", e.hints[2]],
+    steps: [e.steps[0], "Mean far above median: most likely right-skewed — usual for revenue. Half of customers spend less than the median; a few big spenders lift the mean. A histogram would confirm the shape."],
+  };
+}
+export function ciMean2(seed) {
+  const e = ciMean(seed);
+  return {
+    ...e,
+    id: `stat.ci-mean@2-${seed}`,
+    context: e.context.replace("With n ≥ 30, use z = 1.96 for 95% (small samples need the t distribution, which gives wider intervals).", "Use z = 1.96 for 95%. Here n is large and the order values are not extremely skewed; n ≥ 30 alone would not guarantee that the normal approximation holds (small samples need the t distribution, very skewed data many more observations)."),
+  };
+}

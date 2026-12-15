@@ -70,3 +70,80 @@ test("correlation and intervals: SciPy references, Wilson checked by solving its
   const mi = S.meanInterval(50, 10, 100);
   assert.ok(Math.abs(mi.margin - 1.959963984540054) < 1e-9);
 });
+
+// ---------- Summit phase 4, slice 2: validation, large n, chapter 7 methods ----------
+
+test("inputs are validated: empty, non-finite, impossible counts and levels are refused", () => {
+  const bad = [
+    () => S.mean([]), () => S.mean([1, NaN]), () => S.variance([1]), () => S.quantile([1, 2], 1.5),
+    () => S.waldInterval(0, 0), () => S.wilsonInterval(12, 10), () => S.wilsonInterval(5, 10, 1.5), () => S.wilsonInterval(5, 10, 0),
+    () => S.seProportion(2, 10), () => S.seProportion(0.5, 0), () => S.binomPmf(1, 1.5, 0.5), () => S.binomPmf(1, 10, 1.2),
+    () => S.meanInterval(10, -5, 50), () => S.pearson([1, 2, NaN], [1, 2, 3]), () => S.twoPropZTest(5, 4, 1, 10),
+    () => S.fisherExact(1, 10, 2, 10, "sideways"), () => S.srmTest(0, 10), () => S.sampleSizeTwoProp(0.1, 0.1),
+    () => S.binomCdf(5, S.MAX_N + 1, 0.5), () => S.fisherExact(10, 60000, 12, 60000),
+  ];
+  for (const f of bad) assert.throws(f, RangeError, f.toString());
+});
+
+test("edge cases: rates of 0 and 1, zero variance", () => {
+  assert.deepEqual([S.wilsonInterval(0, 25).low, S.wilsonInterval(25, 25).high], [0, 1]);
+  const flat = S.twoPropZTest(0, 100, 0, 120);
+  assert.ok(flat.degenerate && flat.pValue === 1 && flat.z === 0, "both 0%: no evidence either way");
+  assert.ok(S.twoPropZTest(100, 100, 120, 120).degenerate);
+  assert.equal(S.fisherExact(0, 10, 0, 10).pValue, 1);
+  assert.equal(S.binomCdf(-1, 10, 0.3), 0);
+  assert.equal(S.binomCdf(10, 10, 0.3), 1);
+  assert.equal(S.binomPmf(0, 10, 0), 1);
+  assert.equal(S.powerTwoProp(0.1, 0.1, 1000), 0.05, "no effect: the test fires at the α rate");
+  assert.equal(S.minimumDetectableEffect(0.5, 2), null, "two units per group can detect nothing at 80% power");
+});
+
+test("logGamma and large-n binomial: SciPy references, and fast", () => {
+  for (const [x, ref] of REF.logGamma) assert.ok(Math.abs(S.logGamma(x) - ref) <= 1e-12 * Math.max(1, Math.abs(ref)), `lnΓ(${x})`);
+  for (const [k, n, p, pmf, cdf] of REF.binomBig) {
+    assert.ok(rel(S.binomPmf(k, n, p), pmf) < 1e-8, `pmf ${k},${n},${p}`);
+    assert.ok(Math.abs(S.binomCdf(k, n, p) - cdf) < 1e-10 && rel(S.binomCdf(k, n, p), cdf) < 1e-6, `cdf ${k},${n},${p}`);
+  }
+  const t0 = performance.now();
+  S.binomCdf(50000, 100000, 0.5);
+  assert.ok(performance.now() - t0 < 500, "was 21 s before slice 2");
+});
+
+test("Fisher's exact test: hypergeometric, matches SciPy (two-sided and one-sided)", () => {
+  for (const [k1, n1, k2, n2, two, less] of REF.fisher) {
+    assert.ok(Math.abs(S.fisherExact(k1, n1, k2, n2).pValue - two) < 1e-10, `two-sided ${k1}/${n1} vs ${k2}/${n2}`);
+    // SciPy's "less" (odds ratio of row 1 vs row 2 below 1) = treatment rate higher.
+    assert.ok(Math.abs(S.fisherExact(k1, n1, k2, n2, "greater").pValue - less) < 1e-10, `one-sided ${k1}/${n1} vs ${k2}/${n2}`);
+  }
+  // Hypergeometric probabilities over the support sum to 1.
+  let total = 0;
+  for (let x = 0; x <= 12; x++) total += S.hyperPmf(x, 40, 12, 15);
+  assert.ok(Math.abs(total - 1) < 1e-12);
+});
+
+test("two-proportion z-test, Newcombe interval (incl. Newcombe 1998's published example), SRM", () => {
+  for (const [k1, n1, k2, n2, z, p] of REF.ztest) {
+    const t = S.twoPropZTest(k1, n1, k2, n2);
+    assert.ok(Math.abs(t.z - z) < 1e-10 && Math.abs(t.pValue - p) < 1e-10, `z ${k1}/${n1} vs ${k2}/${n2}`);
+  }
+  for (const [k1, n1, k2, n2, low, high] of REF.newcombe) {
+    const ci = S.newcombeInterval(k1, n1, k2, n2);
+    assert.ok(Math.abs(ci.low - low) < 1e-10 && Math.abs(ci.high - high) < 1e-10, `Newcombe ${k1}/${n1} vs ${k2}/${n2}`);
+  }
+  // Published: 56/70 vs 48/80 → difference 0.2, 95% CI 0.0524 to 0.3339 (Newcombe 1998, method 10).
+  const pub = S.newcombeInterval(48, 80, 56, 70);
+  assert.deepEqual([pub.low.toFixed(4), pub.high.toFixed(4)], ["0.0524", "0.3339"]);
+  for (const [a, b, p] of REF.srm) assert.ok(Math.abs(S.srmTest(a, b).pValue - p) < 1e-10, `SRM ${a}/${b}`);
+});
+
+test("power and sample size: SciPy-based formula, and an independent NumPy simulation", () => {
+  for (const [p1, p2, n, ref] of REF.power) assert.ok(Math.abs(S.powerTwoProp(p1, p2, n) - ref) < 1e-10);
+  const n = S.sampleSizeTwoProp(0.1, 0.12);
+  assert.equal(n, 3841);
+  assert.ok(S.powerTwoProp(0.1, 0.12, n) >= 0.8 && S.powerTwoProp(0.1, 0.12, n - 1) < 0.8);
+  // 20,000 simulated tests (NumPy): observed power within 3 standard errors of the formula.
+  const [, , nSim, simPower] = REF.powerSim;
+  assert.ok(Math.abs(simPower - S.powerTwoProp(0.1, 0.12, nSim)) < 3 * Math.sqrt((0.8 * 0.2) / 20000));
+  const mde = S.minimumDetectableEffect(0.1, 3841);
+  assert.ok(Math.abs(mde - 0.02) < 1e-4, "the MDE of that design is the 2-point lift it was sized for");
+});

@@ -161,9 +161,10 @@ export const STATS_LESSONS = [
     explain: [
       "An outlier is a value far from the rest. A common rule (Tukey's fences) flags values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. The 1.5 is a convention, not a law.",
       "A flagged value is a question: a bot, a data error, a test order — or a real, important customer. Check before removing, and always say what you removed.",
-      "Shape: in a symmetric distribution, mean ≈ median. In a right-skewed one (a long tail of big values — revenue per customer, order values, session lengths), the mean is above the median. Left-skewed is the reverse.",
+      "Shape: in a symmetric distribution, mean ≈ median. In a right-skewed one (a long tail of big values — revenue per customer, order values, session lengths), the mean is usually above the median. Left-skewed is the reverse.",
+      "These are tendencies, not theorems: a distribution can be skewed with mean and median close, or have mean ≠ median for other reasons (several groups mixed, a few repeated values). Look at a histogram or the quartiles before naming a shape.",
     ],
-    formula: { name: "Tukey's fences", text: "Lower fence = Q1 − 1.5 × IQR     Upper fence = Q3 + 1.5 × IQR", note: "Right skew: mean > median." },
+    formula: { name: "Tukey's fences", text: "Lower fence = Q1 − 1.5 × IQR     Upper fence = Q3 + 1.5 × IQR", note: "Right skew usually puts the mean above the median — a tendency, not a rule." },
     example: {
       context: "Session lengths (s), sorted: 32, 40, 45, 51, 58, 62, 70, 85, 400.",
       steps: ["Q1 = 45, Q3 = 70, IQR = 25", "Fences: 45 − 37.5 = 7.5 and 70 + 37.5 = 107.5", "400 is above 107.5: flagged"],
@@ -181,7 +182,7 @@ export const STATS_LESSONS = [
     ],
     exercises: [
       ex("fences", 1, "Flag outliers", "stat.fences", all(["iqr", "high", "count"], "stats.outlier.apply")),
-      ex("skew", 2, "Read the shape", "stat.skew", { gap: "stats.outlier.apply", choice: "stats.outlier.interpret" }),
+      { ...ex("skew", 2, "Read the shape", "stat.skew", { gap: "stats.outlier.apply", choice: "stats.outlier.interpret" }), generator: { id: "stat.skew", version: 2 } },
     ],
     professional: "Keep a written rule for excluding data (bots, test orders, staff) and apply it before looking at results — not after seeing them.",
   },
@@ -370,7 +371,7 @@ export const STATS_LESSONS = [
     explain: [
       "A 95% confidence interval is built as estimate ± 1.96 × SE (for large samples). The procedure is designed so that, over many repeated samples, about 95% of the intervals it produces contain the true value.",
       "That “95%” describes the method, not one interval. Once computed, a given interval either contains the true value or not; we do not know which. Saying “there is a 95% probability that the true rate is in this interval” is not the frequentist meaning (Bayesian credible intervals answer that question, with other assumptions).",
-      "Conditions: for a proportion, the simple (Wald) interval needs enough successes and failures (a common rule: at least 10 of each). With few conversions or rates near 0%, it is too narrow and can even go below 0: the Wilson interval behaves much better and is used in chapter 7. For a mean, z = 1.96 suits n ≥ 30; small samples use the t distribution (wider).",
+      "Conditions: for a proportion, the simple (Wald) interval needs enough successes and failures (a common rule: at least 10 of each). With few conversions or rates near 0%, it is too narrow and can even go below 0: the Wilson interval behaves much better and is used in chapter 7. For a mean, these lessons use z = 1.96 only from n ≥ 30, and small samples need the t distribution (wider). n ≥ 30 is a minimum, not a guarantee: with strongly skewed data (a few huge orders) the average needs far more observations before its distribution is close to normal.",
       "The width shrinks with √n. To get a margin m on a rate near p: n ≈ 1.96² × p(1 − p) ÷ m².",
     ],
     formula: { name: "95% intervals (large samples)", text: "Proportion: p ± 1.96 × √(p(1 − p) ÷ n)     Mean: x̄ ± 1.96 × s ÷ √n\nSample size for margin m: n = 1.96² × p(1 − p) ÷ m²" },
@@ -393,7 +394,7 @@ export const STATS_LESSONS = [
     ],
     exercises: [
       ex("ci", 1, "Interval for a conversion rate", "stat.ci", { margin: "stats.confidence.apply", low: "stats.confidence.apply", high: "stats.confidence.apply", choice: "stats.confidence.interpret" }),
-      ex("ci-mean", 2, "Interval for a mean", "stat.ci-mean", all(["low", "high"], "stats.confidence.apply")),
+      { ...ex("ci-mean", 2, "Interval for a mean", "stat.ci-mean", all(["low", "high"], "stats.confidence.apply")), generator: { id: "stat.ci-mean", version: 2 } },
       ex("n", 3, "How many observations?", "stat.n", all(["n", "n2"], "stats.confidence.apply")),
     ],
     professional: "Show intervals, not just point estimates, in reports. “4.2% (2.1%–6.3%)” prevents most over-confident decisions.",
