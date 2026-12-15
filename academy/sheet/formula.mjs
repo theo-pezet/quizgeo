@@ -21,6 +21,21 @@
 
 export const MAX_COLS = 8; // A–H
 export const MAX_ROWS = 30;
+// Limits that keep every formula cheap to read and evaluate (Summit
+// phase 3 review): nobody needs more in this teaching sheet.
+export const MAX_LENGTH = 200;
+export const MAX_TOKENS = 120;
+export const MAX_DEPTH = 20;
+
+// The area a sheet shows: a reference outside it is #REF!, an empty cell
+// inside it counts as 0 (and is skipped by SUM and AVERAGE).
+export function sheetBounds(cells, extra = []) {
+  const names = [...Object.keys(cells), ...extra];
+  return {
+    cols: Math.min(MAX_COLS, Math.max(1, ...names.map((n) => n.charCodeAt(0) - 64))),
+    rows: Math.min(MAX_ROWS, Math.max(1, ...names.map((n) => Number(n.slice(1))))),
+  };
+}
 const FUNCTIONS = ["SUM", "AVERAGE", "ROUND"];
 
 export class FormulaError {
@@ -36,6 +51,7 @@ const colIndex = (letter) => letter.charCodeAt(0) - 65;
 export const cellName = (col, row) => String.fromCharCode(65 + col) + row;
 
 function tokenize(text) {
+  if (text.length > MAX_LENGTH) throw err("#SYNTAX!", `Formulas are limited to ${MAX_LENGTH} characters in this sheet.`);
   const src = text.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   const tokens = [];
   let i = 0;
@@ -67,6 +83,7 @@ function tokenize(text) {
     }
     throw err("#SYNTAX!", `Unexpected character “${c}”.`);
   }
+  if (tokens.length > MAX_TOKENS) throw err("#SYNTAX!", "This formula is too long for this sheet: split it across cells.");
   return tokens;
 }
 
@@ -74,7 +91,11 @@ export function parse(text) {
   if (typeof text !== "string" || !text.trim().startsWith("=")) throw err("#SYNTAX!", "A formula starts with =.");
   const tokens = tokenize(text.trim().slice(1));
   if (!tokens.length) throw err("#SYNTAX!", "The formula is empty.");
-  let pos = 0;
+  let pos = 0,
+    depth = 0;
+  const deeper = () => {
+    if (++depth > MAX_DEPTH) throw err("#SYNTAX!", "Too many nested parentheses or functions for this sheet.");
+  };
   const peek = () => tokens[pos];
   const take = (t) => {
     if (peek()?.t !== t) throw err("#SYNTAX!", peek() ? `Unexpected “${peek().text ?? peek().v ?? peek().t}”.` : "The formula ends too early.");
@@ -91,13 +112,12 @@ export function parse(text) {
     return node;
   }
   function factor() {
-    if (peek()?.t === "-") {
-      pos++;
-      return { type: "neg", a: factor() };
-    }
-    if (peek()?.t === "+") {
-      pos++;
-      return factor();
+    if (peek()?.t === "-" || peek()?.t === "+") {
+      const sign = tokens[pos++].t;
+      deeper();
+      const inner = factor();
+      depth--;
+      return sign === "-" ? { type: "neg", a: inner } : inner;
     }
     return primary();
   }
@@ -108,14 +128,17 @@ export function parse(text) {
     if (tok.t === "cell") return pos++, { type: "ref", col: tok.col, row: tok.row, text: tok.text };
     if (tok.t === "(") {
       pos++;
+      deeper();
       const inner = expr();
       take(")");
+      depth--;
       return inner;
     }
     if (tok.t === "name") {
       pos++;
       if (!FUNCTIONS.includes(tok.v)) throw err("#NAME?", `Unknown function “${tok.v}”. Available: ${FUNCTIONS.join(", ")}.`);
       take("(");
+      deeper();
       const args = [];
       if (peek()?.t !== ")")
         do {
@@ -127,6 +150,7 @@ export function parse(text) {
           } else args.push(expr());
         } while ((peek()?.t === "," || peek()?.t === ";") && pos++ >= 0);
       take(")");
+      depth--;
       return { type: "call", name: tok.v, args };
     }
     throw err("#SYNTAX!", `Unexpected “${tok.t}”.`);
@@ -137,13 +161,16 @@ export function parse(text) {
   return tree;
 }
 
-// Cells a formula reads (ranges expanded).
-export function references(tree) {
+// Cells a formula reads, within the sheet's bounds. A reference or range
+// reaching outside them is not expanded (evaluation reports #REF!), so a
+// range like A1:Z99999 costs nothing.
+export function references(tree, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
   const out = new Set();
+  const inside = (col, row) => col >= 0 && col < bounds.cols && row >= 1 && row <= bounds.rows;
   (function walk(n) {
     if (!n) return;
-    if (n.type === "ref") out.add(cellName(n.col, n.row));
-    if (n.type === "range")
+    if (n.type === "ref" && inside(n.col, n.row)) out.add(cellName(n.col, n.row));
+    if (n.type === "range" && inside(n.from.col, n.from.row) && inside(n.to.col, n.to.row))
       for (let c = Math.min(n.from.col, n.to.col); c <= Math.max(n.from.col, n.to.col); c++)
         for (let r = Math.min(n.from.row, n.to.row); r <= Math.max(n.from.row, n.to.row); r++) out.add(cellName(c, r));
     if (n.a) walk(n.a);
@@ -153,12 +180,12 @@ export function references(tree) {
   return [...out];
 }
 
-const inGrid = (col, row) => col >= 0 && col < MAX_COLS && row >= 1 && row <= MAX_ROWS;
-
 // Evaluates every cell of a sheet. `cells` maps "B2" to a number, a text
-// label, or a string starting with "=" (a formula). Returns name -> value
-// (number, string or FormulaError).
-export function evaluateSheet(cells) {
+// label, or a string starting with "=" (a formula). `bounds` is the area
+// shown (see sheetBounds). Returns name -> value (number, string or
+// FormulaError).
+export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
+  const inGrid = (col, row) => col >= 0 && col < bounds.cols && row >= 1 && row <= bounds.rows;
   const values = {},
     visiting = new Set();
   function valueOf(name) {
@@ -186,7 +213,7 @@ export function evaluateSheet(cells) {
     return v;
   }
   function cellValue(col, row, text) {
-    if (!inGrid(col, row)) return err("#REF!", `${text} is outside the sheet.`);
+    if (!inGrid(col, row)) return err("#REF!", `${text} is outside the sheet shown (columns A–${String.fromCharCode(64 + bounds.cols)}, rows 1–${bounds.rows}).`);
     return valueOf(cellName(col, row));
   }
   function list(args) {

@@ -41,7 +41,11 @@ export const NOTES_PER_CASE = 20;
 const generators = { "finance@1": generateCase, "finance@2": generateCase2 };
 const knownGenerator = (g) =>
   isRecord(g) && Boolean(generators[`${g.id}@${g.version}`] || CONTENT_GENERATORS[`${g.id}@${g.version}`]);
-const isSlot = (m) => m === "train" || m === "pro" || /^ex:[\w.-]+\/[\w.-]+$/.test(m);
+// Slots: the CAC workspace ("train", "pro"), lesson items ("ex:<lesson>/<item>")
+// and review items ("rv:<lesson>/<item>@<skill>", one per reviewed skill, so a
+// review never reuses an item opened in a lesson or for another skill).
+const isItemSlot = (m) => /^ex:[\w.-]+\/[\w.-]+$/.test(m) || /^rv:[\w.-]+\/[\w.-]+@[\w.-]+$/.test(m);
+const isSlot = (m) => m === "train" || m === "pro" || isItemSlot(m);
 const METRICS = Object.keys(metricSkill);
 export const MODE_METRICS = { train: ["paidMediaCAC"], pro: METRICS };
 const FIELDS = ["revenue", "cogs", "adSpend", "attributedRevenue", "newCustomers"];
@@ -170,7 +174,7 @@ export function validate(s) {
   for (const [m, p] of Object.entries(s.pending)) {
     if (
       !isSlot(m) ||
-      (m.startsWith("ex:") && (p?.mode !== "exercise" || !strings(p.skills) || !isRecord(p.skillOf) || !isRecord(p.snapshot))) ||
+      (isItemSlot(m) && (p?.mode !== "exercise" || !strings(p.skills) || !isRecord(p.skillOf) || !isRecord(p.snapshot))) ||
       !isRecord(p) ||
       typeof p.id !== "string" ||
       typeof p.caseId !== "string" ||
@@ -183,7 +187,7 @@ export function validate(s) {
     )
       fail("pending attempt");
     checkGenerator(p.generator);
-    if (!m.startsWith("ex:") && p.snapshot !== undefined) checkSnapshot(p.snapshot, m);
+    if (!isItemSlot(m) && p.snapshot !== undefined) checkSnapshot(p.snapshot, m);
   }
   return s;
 }
@@ -716,12 +720,13 @@ function shownOf(ex) {
   };
 }
 
-export function beginItem(s, lessonId, itemId) {
-  const slot = slotOf(lessonId, itemId);
+// opts.slot / opts.seed: used by reviews (their own slot, a chosen case).
+export function beginItem(s, lessonId, itemId, opts = {}) {
+  const slot = opts.slot ?? slotOf(lessonId, itemId);
   if (s.pending[slot]) return s.pending[slot];
   const item = itemOf(lessonId, itemId);
   if (!item) throw Error("Unknown item " + slot);
-  const seed = s.exerciseSeeds?.[slot] ?? 1;
+  const seed = opts.seed ?? s.exerciseSeeds?.[slot] ?? 1;
   const generator = { ...item.ref, seed };
   const ex = exerciseFor(generator);
   const p = (s.pending[slot] = {

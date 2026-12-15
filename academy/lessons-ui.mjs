@@ -11,8 +11,8 @@ import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./conte
 import { beginItem, submitItem, nextItem, slotOf, help, helpOf } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { skills as REGISTRY } from "./skills.mjs";
-import { schedule, dueReviews, startReview, REVIEW } from "./review.mjs";
-import { evaluateSheet, isError, MAX_COLS } from "./sheet/formula.mjs";
+import { schedule, dueReviews, startReview, reviewSlot, REVIEW } from "./review.mjs";
+import { evaluateSheet, isError, sheetBounds } from "./sheet/formula.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -171,9 +171,7 @@ export function createLessonsUI(ctx) {
     v === undefined || v === null || v === "" ? "" : isError(v) ? v.code : typeof v === "number" ? (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) : String(v);
   function grid(slot, sheet, fields) {
     const answer = new Set(fields.map((f) => f.key));
-    const names = [...Object.keys(sheet.cells), ...answer];
-    const cols = Math.min(MAX_COLS, Math.max(...names.map((n) => n.charCodeAt(0) - 64)));
-    const rows = Math.max(...names.map((n) => Number(n.slice(1))));
+    const { cols, rows } = sheetBounds(sheet.cells, [...answer]);
     const values = livePreview(slot, sheet, fields);
     let html = `<div class="sheetwrap"><table class="sheet" role="grid" aria-label="Spreadsheet"><thead><tr><th scope="col"></th>${Array.from({ length: cols }, (_, c) => `<th scope="col">${String.fromCharCode(65 + c)}</th>`).join("")}</tr></thead><tbody>`;
     for (let r = 1; r <= rows; r++) {
@@ -197,16 +195,17 @@ export function createLessonsUI(ctx) {
   }
   function livePreview(slot, sheet, fields) {
     const formulas = Object.fromEntries(fields.map((f) => [f.key, drafts[slot]?.[f.key] ?? ""]).filter(([, v]) => v));
-    return evaluateSheet({ ...sheet.cells, ...formulas });
+    return evaluateSheet({ ...sheet.cells, ...formulas }, sheetBounds(sheet.cells, fields.map((f) => f.key)));
   }
 
-  function item(l, itemId) {
-    const slot = slotOf(l.id, itemId);
+  function item(l, itemId, slot = slotOf(l.id, itemId)) {
+    // Actions name the slot only when it is not the lesson's own one (reviews).
+    const ref = slot === slotOf(l.id, itemId) ? `${l.id}|${itemId}` : `${l.id}|${itemId}|${slot}`;
     const meta = itemOf(l.id, itemId);
     const isCheck = meta.kind === "check";
     const r = results[slot];
-    if (r) return correction(l, itemId, r, isCheck);
-    const p = beginItem(st(), l.id, itemId);
+    if (r) return correction(l, itemId, r, isCheck, slot);
+    const p = st().pending[slot] ?? beginItem(st(), l.id, itemId);
     ctx.save();
     const shown = p.snapshot;
     const support = helpOf(st(), p.id).map((e) => e.label);
@@ -223,12 +222,14 @@ export function createLessonsUI(ctx) {
  ${
    isCheck
      ? ""
-     : `<div class="actions">${p.hint < 3 ? btn(HINT_BUTTONS[p.hint], "l-hint-" + l.id + "|" + itemId) : ""}${btn("Skip to a new case", "l-next-" + l.id + "|" + itemId)}</div>
+     : `<div class="actions">${p.hint < 3 ? btn(HINT_BUTTONS[p.hint], "l-hint-" + ref) : ""}${slot.startsWith("rv:") ? "" : btn("Skip to a new case", "l-next-" + ref)}</div>
  ${p.hint ? `<div class="explain" tabindex="-1" id="hint">${hints.slice(0, p.hint).map((h, i) => `<p><strong>Hint ${i + 1}</strong> · ${esc(h)}</p>`).join("")}${btn("Back to answer", "l-focus")}</div>` : ""}`
  }</div>`;
   }
 
-  function correction(l, itemId, r, isCheck) {
+  function correction(l, itemId, r, isCheck, slot) {
+    // Actions name the slot only when it is not the lesson's own one (reviews).
+    const ref = slot === slotOf(l.id, itemId) ? `${l.id}|${itemId}` : `${l.id}|${itemId}|${slot}`;
     const ex = exercise(r.attempt);
     const score = r.items.filter((i) => i.status === "correct").length;
     const show = (it) =>
@@ -253,7 +254,7 @@ export function createLessonsUI(ctx) {
  <div class="actions">${
    inReview
      ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)
-     : (isCheck ? btn("Try another question", "l-next-" + l.id + "|" + itemId, true) : btn("Retry this case", "l-retry-" + l.id + "|" + itemId) + btn("New case →", "l-next-" + l.id + "|" + itemId, !next)) +
+     : (isCheck ? btn("Try another question", "l-next-" + ref, true) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !next)) +
        (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : "")
  }</div>`;
   }
@@ -295,12 +296,12 @@ export function createLessonsUI(ctx) {
       `<p class="muted tiny">Intervals after each success on your own: ${REVIEW.intervalsDays.join(", ")} days (review schedule v${REVIEW.version}). Two successes on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart, show a skill as “Retained over time”.</p>`
     );
   }
-  function reviewItem(lessonId, itemId) {
+  function reviewItem(lessonId, itemId, skill) {
     const l = lessonById[lessonId];
     return (
       `<div class="actions back">${btn("← Reviews", "l-reviews")}</div>` +
       heading("REVIEW", esc(itemOf(lessonId, itemId).title), esc(l.title) + " · no lesson shown first. Hints are available; they are recorded as usual.") +
-      `<div class="workspace"><div class="lesson">${item(l, itemId)}</div><aside><div class="panel"><h3>Tools</h3><p class="muted tiny">The calculator is never counted as help.</p>${calculator()}</div></aside></div>`
+      `<div class="workspace"><div class="lesson">${item(l, itemId, reviewSlot({ lessonId, itemId, skill }))}</div><aside><div class="panel"><h3>Tools</h3><p class="muted tiny">The calculator is never counted as help.</p>${calculator()}</div></aside></div>`
     );
   }
 
@@ -309,8 +310,8 @@ export function createLessonsUI(ctx) {
     const dash = rest.indexOf("-");
     const verb = dash < 0 ? rest : rest.slice(0, dash);
     const arg = dash < 0 ? "" : rest.slice(dash + 1);
-    const [lessonId, itemId] = arg.split("|");
-    const slot = itemId ? slotOf(lessonId, itemId) : null;
+    const [lessonId, itemId, given] = arg.split("|");
+    const slot = given || (itemId ? slotOf(lessonId, itemId) : null);
     switch (verb) {
       case "overview":
         return ctx.go("finance");
@@ -323,12 +324,12 @@ export function createLessonsUI(ctx) {
         const [lid, iid, skill] = arg.split("|");
         const r = schedule(st()).find((x) => x.skill === skill && x.lessonId === lid && x.itemId === iid);
         if (!r) return ctx.go("review");
-        const slot2 = slotOf(lid, iid);
-        delete results[slot2];
-        delete drafts[slot2];
+        const rs = reviewSlot(r);
+        delete results[rs];
+        delete drafts[rs];
         startReview(st(), r);
         ctx.save();
-        return ctx.go(`review-item:${lid}|${iid}`, "#item-" + iid);
+        return ctx.go(`review-item:${lid}|${iid}|${skill}`, "#item-" + iid);
       }
       case "chapter":
         return ctx.go("chapter:" + arg);
@@ -464,9 +465,9 @@ export function createLessonsUI(ctx) {
       if (page === "finance") return overview();
       if (page === "review") return reviews();
       if (page.startsWith("review-item:")) {
-        const [lid, iid] = page.slice(12).split("|");
+        const [lid, iid, skill] = page.slice(12).split("|");
         currentLesson = lid;
-        return reviewItem(lid, iid);
+        return reviewItem(lid, iid, skill);
       }
       if (page.startsWith("chapter:")) return chapter(page.slice(8));
       if (page.startsWith("lesson:")) {

@@ -3,7 +3,7 @@
 // The variants check that the formula follows the cells (generalises); they
 // do not, on their own, prove understanding — the correction says so.
 
-import { parse, evaluateSheet, references, isError } from "./formula.mjs";
+import { parse, evaluateSheet, references, isError, sheetBounds } from "./formula.mjs";
 
 const close = (x, expected, decimals) => typeof x === "number" && Math.abs(x - expected) <= 0.5 * 10 ** -decimals + 1e-9;
 const show = (v) => (isError(v) ? v.code : typeof v === "number" ? String(Math.round(v * 10000) / 10000) : String(v));
@@ -30,8 +30,9 @@ export function gradeSheet(sheet, fields, answers) {
   }
   if (Object.keys(errors).length) return { errors };
   const inputs = new Set(Object.keys(sheet.cells).filter((k) => typeof sheet.cells[k] === "number"));
-  const shown = evaluateSheet({ ...sheet.cells, ...formulas });
-  const variantValues = sheet.variants.map((v) => evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas }));
+  const bounds = sheetBounds(sheet.cells, fields.map((f) => f.key));
+  const shown = evaluateSheet({ ...sheet.cells, ...formulas }, bounds);
+  const variantValues = sheet.variants.map((v) => evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas }, bounds));
   const items = fields.map((f) => {
     const raw = formulas[f.key];
     const base = { key: f.key, label: f.label, unit: "", type: "formula", answer: raw, expected: f.expected, value: show(shown[f.key]) };
@@ -44,7 +45,7 @@ export function gradeSheet(sheet, fields, answers) {
           ? "The number is right, but it is typed in: type a formula (=…) so the cell follows the figures."
           : "This is a typed number, not a formula. Start with = and use cell references.",
       };
-    const refs = references(parse(raw));
+    const refs = references(parse(raw), bounds);
     if (!refs.some((r) => inputs.has(r) || r in formulas))
       return { ...base, status: "incorrect", method: "constant", message: "This formula only contains numbers. Use cell references (like B2) so it follows the figures." };
     const v = shown[f.key];

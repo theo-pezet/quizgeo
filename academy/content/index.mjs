@@ -38,10 +38,16 @@ for (const l of LESSONS)
       takeaway: "",
     });
 
+// bank.<lesson>@2 (Summit phase 3) draws from every question; @1 keeps
+// the questions it was published with.
+export const BANK_VERSION = 2;
 for (const l of LESSONS) {
   if (!l.checks?.length) continue;
-  CHECKS[`bank.${l.id}@1`] = (seed) => {
-    const c = l.checks[(seed - 1 + l.checks.length * 1000) % l.checks.length];
+  for (const version of [1, 2]) {
+  const pool = l.checks.filter((c) => (c.since ?? 1) <= version);
+  if (!pool.length) continue;
+  CHECKS[`bank.${l.id}@${version}`] = (seed) => {
+    const c = pool[(seed - 1 + pool.length * 1000) % pool.length];
     const order = rng(`bank.${l.id}.${c.id}`, seed).shuffle(c.options, c.answer);
     return {
       id: `bank.${l.id}.${c.id}`,
@@ -55,6 +61,7 @@ for (const l of LESSONS) {
       takeaway: "",
     };
   };
+  }
 }
 
 export const GENERATORS = { ...EXERCISES, ...CHECKS };
@@ -70,7 +77,7 @@ export function itemOf(lessonId, itemId) {
   const lesson = lessonById[lessonId];
   if (!lesson) return null;
   if (itemId === "check" && lesson.checks?.length)
-    return { kind: "check", ref: { id: `bank.${lessonId}`, version: 1 }, skillOf: null, title: "Quick check" };
+    return { kind: "check", ref: { id: `bank.${lessonId}`, version: BANK_VERSION }, skillOf: null, title: "Quick check" };
   const check = lesson.checks?.find((c) => "check-" + c.id === itemId);
   if (check)
     return { kind: "check", ref: { id: `check.${lessonId}.${check.id}`, version: 1 }, skillOf: { choice: check.skill }, title: "Quick check" };

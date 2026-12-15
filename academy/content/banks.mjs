@@ -4,9 +4,16 @@
 // the bank generator shuffles them for each learner and case.
 
 const q = (id, skill, question, options, explanation) => ({ id, skill, question, options, answer: 0, explanation });
+// Questions added after a bank was published carry `since`: older bank
+// versions keep drawing from the questions they were published with.
+const q2 = (...args) => ({ ...q(...args), since: 2 });
 
+// Summit phase 3: every skill evaluated by questions has at least two
+// distinct questions (tested), so a review can ask something new.
 export const BANKS = {
   "math.ratios": [
+    q2("cheaper-total", "math.fraction-ratio.interpret", "Supplier A sells 10 kg for €25, supplier B 4 kg for €12. Which is cheaper per kilo?", ["A, €2.50 per kg against €3", "B, because the total is lower", "They cost the same"], "€25 ÷ 10 = €2.50; €12 ÷ 4 = €3."),
+
     q("share-range", "math.fraction-ratio.recall", "A share (part ÷ whole) is always…", ["Between 0 and 1", "Greater than 1", "A number of euros"], "The part cannot be bigger than the whole it belongs to."),
     q("compare-unit", "math.fraction-ratio.interpret", "Campaign A spent more than campaign B. What can you conclude about cost per customer?", ["Nothing yet: divide each spend by its customers first", "A is more expensive per customer", "B is more expensive per customer"], "Totals do not compare efficiency; ratios do."),
   ],
@@ -51,6 +58,8 @@ export const BANKS = {
     q("base", "finance.margin-vs-markup.interpret", "Markup and margin describe the same euros. What differs?", ["The base: cost for markup, price for margin", "The currency", "Nothing"], "Same numerator, different denominator."),
   ],
   "fin.cost-behaviour": [
+    q2("volume-cut", "finance.cost-behaviour.interpret", "Orders fall by half. What happens to the average cost per order?", ["It rises, because fixed costs are shared by fewer orders", "It halves", "It stays the same"], "The variable part per order is unchanged; the fixed part per order doubles."),
+
     q("rent", "finance.cost-behaviour.recall", "Monthly warehouse rent is…", ["A fixed cost", "A variable cost", "Part of COGS"], "It does not change with one more order."),
     q("shipping", "finance.cost-behaviour.recall", "Shipping paid by the shop for each order is…", ["A variable cost", "A fixed cost", "Revenue"], "It grows with every order shipped."),
     q("unit-cost", "finance.cost-behaviour.interpret", "When volume doubles, the average cost per unit usually…", ["Falls, because fixed costs are shared by more units", "Doubles", "Stays the same"], "Variable cost per unit stays; fixed cost per unit halves."),
@@ -62,6 +71,27 @@ export const BANKS = {
   "fin.break-even": [
     q("negative", "finance.break-even.interpret", "Each order loses €2 after variable costs. How many orders break even?", ["None: more orders only deepen the loss", "A very large number", "Fixed costs ÷ 2"], "Break-even needs a positive contribution per order."),
     q("price-cut", "finance.break-even.interpret", "A 10% price cut keeps the same costs. Break-even orders…", ["Rise", "Fall", "Stay the same"], "Contribution per order falls, so more orders are needed."),
+  ],
+  "fin.sheet": [
+    q2("typed-total", "analytics.spreadsheet.interpret", "A colleague typed 117500 in the total cell instead of =SUM(B2:B5). What happens next month?", ["The total stays 117500 even when the figures change", "The sheet updates it automatically", "The cell shows an error"], "A typed number never follows the data."),
+  ],
+  "acq.funnel": [
+    q2("cvr-base", "acquisition.funnel.recall", "The conversion rate of ad clicks divides orders by…", ["Clicks", "Impressions", "Ad spend"], "It measures what happens after the click."),
+  ],
+  "acq.costs": [
+    q2("cpm-up", "acquisition.cost-metrics.interpret", "CPM rises by 20%, CTR and conversion rate do not change. CPA…", ["Rises by 20%", "Falls by 20%", "Does not change"], "CPA = CPM ÷ (1,000 × CTR) ÷ conversion rate."),
+  ],
+  "acq.blended": [
+    q2("returning", "acquisition.cac.recall", "Ads brought 200 purchases, 80 of them by first-time customers. CAC divides the spend by…", ["80", "200", "120"], "Only first-time customers are acquired."),
+  ],
+  "acq.roas-mer": [
+    q2("roas-def", "acquisition.roas-mer.recall", "ROAS divides attributed revenue by…", ["Ad spend", "Total revenue", "Contribution"], "Return on ad spend: revenue credited to ads per euro of ads."),
+  ],
+  "acq.first-order": [
+    q2("max-cac", "acquisition.first-order.recall", "The highest CAC that the first order alone can pay back is…", ["The contribution of that first order", "The full value of the order", "The gross profit of the month"], "Product, shipping and fees must be paid before anything is left for acquisition."),
+  ],
+  "acq.incrementality": [
+    q2("random", "acquisition.incrementality.recall", "Why must the holdout group be chosen at random?", ["So that it differs from the exposed group only by the ads", "To make it smaller", "Because platforms require it"], "Without random assignment, other differences could explain the gap."),
   ],
   "fin.month": [
     q("order", "finance.unit-economics.interpret", "In what order do these figures build up?", ["Revenue → gross profit → contribution → result after fixed costs", "Result → contribution → revenue → gross profit", "Contribution → revenue → result → gross profit"], "Each step removes one more layer of costs."),

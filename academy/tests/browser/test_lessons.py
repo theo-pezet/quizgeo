@@ -190,11 +190,11 @@ def test_review_queue_opens_new_cases_without_the_lesson(page):
     act(page, "review")
     assert "Compute and convert markup" in page.locator("main").inner_text()
     button = page.locator('[data-action^="l-review-fin.markup|"]').first
-    item = button.get_attribute("data-action").split("|")[1]
+    _, item, skill = button.get_attribute("data-action").split("|")
     button.click()
     assert "REVIEW" in page.locator("main").inner_text().upper()
     assert "Markup (%) = (price − cost)" not in page.locator("main").inner_text(), "no formula shown first"
-    slot = f"ex:fin.markup/{item}"
+    slot = f"rv:fin.markup/{item}@{skill}"  # reviews have their own slot (phase 3)
     assert saved(page)["pending"][slot]["caseId"] != first_case
     assert "Counts as: Solved on your own" in page.locator(".item .tag").inner_text()
     fill_expected(page, slot)

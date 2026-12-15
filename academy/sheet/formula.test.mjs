@@ -94,3 +94,26 @@ test("a formula built on a wrong answer cell says which one to fix", () => {
   assert.equal(items[1].status, "incorrect");
   assert.match(items[2].message, /uses C6, which is not right yet/);
 });
+
+test("phase 3: limits keep every formula cheap; empty cell vs outside the sheet", async () => {
+  const { MAX_LENGTH, sheetBounds } = await import("./formula.mjs");
+  let t = performance.now();
+  assert.deepEqual(references(parse("=SUM(A1:Z99999)")), []);
+  assert.ok(performance.now() - t < 50, "huge range is not expanded");
+  assert.throws(() => parse("=" + "(".repeat(30) + "1" + ")".repeat(30)), (e) => isError(e) && /nested/.test(e.message));
+  assert.throws(() => parse("=" + "-".repeat(30) + "1"), (e) => isError(e) && /nested/.test(e.message));
+  assert.throws(() => parse("=" + "1+".repeat(MAX_LENGTH) + "1"), (e) => isError(e) && /limited/.test(e.message));
+  assert.throws(() => parse("=" + Array(70).fill("1").join("+")), (e) => isError(e) && /too long/.test(e.message));
+  t = performance.now();
+  try {
+    parse("=" + "(".repeat(20000) + "1" + ")".repeat(20000));
+  } catch {}
+  assert.ok(performance.now() - t < 100, "deep input refused fast, no stack overflow");
+  // Bounds: the sheet shows A1:C3. C3 empty is 0; D1 is outside.
+  const cells = { A1: 1, C3: "", B2: "=C3+1", B3: "=D1+1", A3: "=SUM(A1:C3)", A2: "=SUM(A1:Z99999)" };
+  const v = evaluateSheet(cells, sheetBounds({ A1: 1, C3: "" }));
+  assert.equal(v.B2, 1, "an empty cell inside the sheet counts as 0");
+  assert.equal(v.B3.code, "#REF!");
+  assert.match(v.B3.message, /outside the sheet shown \(columns A–C, rows 1–3\)/);
+  assert.equal(v.A2.code, "#REF!", "a range beyond the sheet is refused, not looped over");
+});

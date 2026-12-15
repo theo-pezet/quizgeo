@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { schedule, dueReviews, itemsFor, seedForSkill, startReview, REVIEW } from "./review.mjs";
+import { schedule, dueReviews, itemsFor, chooseSeed, startReview, reviewSlot, spacedSuccesses, REVIEW } from "./review.mjs";
 import { load, beginItem, submitItem, slotOf, help } from "./progress.mjs";
 import { skillEvidence } from "./evidence.mjs";
 
@@ -37,7 +37,7 @@ test("schedule grows with independent successes; a wrong answer comes back soon"
   assert.equal(r.itemId, "margin-markup", "a harder exercise once shown on its own");
   assert.equal(dueReviews(s, T0 + 3 * DAY).length, 1);
   startReview(s, r);
-  answer(s, slotOf("fin.markup", "margin-markup"), false, 3);
+  answer(s, reviewSlot(r), false, 3);
   r = schedule(s, T0 + 3 * DAY).find((x) => x.skill === "finance.markup.apply");
   assert.equal(r.stage, 0);
   assert.equal(r.due, T0 + 4 * DAY);
@@ -65,19 +65,58 @@ test("reviews open a new case without the lesson and can prove retention", () =>
   let r = dueReviews(s, T0 + 2 * DAY)[0];
   let q = startReview(s, r);
   assert.notEqual(q.caseId, s.attempts[0].caseId, "a new case");
-  answer(s, slotOf(r.lessonId, r.itemId), true, 2);
+  answer(s, reviewSlot(r), true, 2);
   r = dueReviews(s, T0 + 6 * DAY)[0];
   q = startReview(s, r);
-  answer(s, slotOf(r.lessonId, r.itemId), true, 6);
+  answer(s, reviewSlot(r), true, 6);
   assert.equal(skillEvidence(s, "finance.cost-behaviour.apply").level, 5, "retained over time");
 });
 
-test("a review of a recall skill draws a question on that skill", () => {
-  const seed = seedForSkill("fin.cost-behaviour", "finance.cost-behaviour.interpret", 1);
+test("a review of a recall skill draws a question on that skill, in its own slot", () => {
   const s = load({}).state;
-  const p = startReview(s, { lessonId: "fin.cost-behaviour", itemId: "check", kind: "check", skill: "finance.cost-behaviour.interpret" });
-  assert.equal(p.skills[0], "finance.cost-behaviour.interpret");
-  assert.equal(p.generator.seed, seed);
+  const lessonItem = beginItem(s, "fin.cost-behaviour", "check");
+  const review = { lessonId: "fin.cost-behaviour", itemId: "check", kind: "check", skill: "finance.cost-behaviour.interpret" };
+  const p = startReview(s, review);
+  assert.notEqual(p.id, lessonItem.id, "never the item opened in the lesson");
+  assert.deepEqual(p.skills, ["finance.cost-behaviour.interpret"]);
+  assert.ok(s.pending[reviewSlot(review)]);
+  const other = startReview(s, { ...review, skill: "finance.cost-behaviour.recall" });
+  assert.notEqual(other.id, p.id, "never the item opened for another skill");
+});
+
+test("reviews pick a question not answered yet, then the one answered longest ago", async () => {
+  const s = load({}).state;
+  const review = { lessonId: "fin.cost-behaviour", itemId: "check", kind: "check", skill: "finance.cost-behaviour.recall" };
+  const seen = [];
+  for (let d = 0; d < 5; d++) {
+    const p = startReview(s, review);
+    seen.push(p.caseId);
+    answer(s, reviewSlot(review), true, d);
+  }
+  const { LESSONS } = await import("./content/index.mjs");
+  const recallQuestions = LESSONS.find((l) => l.id === "fin.cost-behaviour").checks.filter((c) => c.skill === review.skill).length;
+  assert.ok(recallQuestions >= 2);
+  assert.equal(new Set(seen.slice(0, recallQuestions)).size, recallQuestions, "all different first");
+  assert.equal(seen[recallQuestions], seen[0], "then the oldest comes back");
+  assert.equal(seen[recallQuestions + 1], seen[1]);
+  // The same question with options in another order is the same case.
+  assert.ok(seen.every((id) => /^bank\.fin\.cost-behaviour\.[\w-]+$/.test(id)));
+});
+
+test("several successes in one sitting count once; spaced ones move the schedule", () => {
+  const min = 60000;
+  assert.equal(spacedSuccesses([T0, T0 + min, T0 + 2 * min]), 1);
+  assert.equal(spacedSuccesses([T0, T0 + 3 * DAY, T0 + 10 * DAY]), 3);
+  assert.equal(spacedSuccesses([T0, T0 + 1 * DAY, T0 + 3 * DAY]), 2, "the 1-day one is too early for the 3-day review");
+  const s = load({}).state;
+  for (let i = 0; i < 4; i++) {
+    beginItem(s, "fin.markup", "markup");
+    answer(s, slotOf("fin.markup", "markup"), true, i * 0.001);
+    s.exerciseSeeds = { [slotOf("fin.markup", "markup")]: i + 2 };
+  }
+  const r = schedule(s, T0).find((x) => x.skill === "finance.markup.apply");
+  assert.equal(r.independent, 1);
+  assert.equal(r.due - Date.parse(s.attempts.at(-1).at), REVIEW.intervalsDays[1] * DAY);
 });
 
 test("skills only practised in the CAC workspace are not scheduled; shared ones are, through lessons", () => {

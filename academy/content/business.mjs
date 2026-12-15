@@ -342,6 +342,7 @@ export const BUSINESS_LESSONS = [
       "A spreadsheet formula starts with = and uses cell references such as B2 (column B, row 2). When a figure changes, every formula that uses its cell follows.",
       "This sheet understands + − × ÷ (type * and /), parentheses, SUM(B2:B5), AVERAGE(B2:B5) and ROUND(value, decimals). It is a teaching tool, not a full spreadsheet.",
       "Your answers are checked twice: on the figures shown, and on hidden variants of those figures. A number typed instead of a formula, or a figure typed inside a formula, works once and fails when the data change.",
+      "Inside the sheet shown, an empty cell counts as 0, and SUM or AVERAGE simply skip it. A reference outside the area shown (Z9, or a range like A1:Z99) gives #REF!. Formulas are limited to 200 characters and 20 levels of parentheses: split longer calculations across cells.",
       "The live result next to the grid is a calculation tool: using it is never counted as help.",
     ],
     formula: { name: "Formulas", text: "=(B2-C2)/B2*100     =SUM(B2:B5)     =B6/C6", note: "Multiplication and division come before addition and subtraction: use parentheses." },

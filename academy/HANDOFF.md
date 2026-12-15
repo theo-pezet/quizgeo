@@ -338,3 +338,24 @@ Tests: unit 98/98 (`sheet/formula.test.mjs`: precedence, functions, every error,
 - Tested in Chromium (Chrome / Edge) from `file://` and over HTTP. Firefox and Safari were not tested here; Safari may restrict storage for local files.
 - Progress is stored in the browser only (localStorage), separately for each way of opening the app: the file and a served copy do not share progress. Private windows and "clear site data" erase it. Use **Skill passport → Export backup** before switching browser or computer, and import it on the other side.
 - Two tabs of the app: only the first can save (the second is read-only, by design).
+
+# Summit phase 3 (Claude, 15 Dec 2026)
+
+Split in two slices, as allowed: **slice 1** = review fixes, spreadsheet hardening, Customer Economics with cohorts (priority); **slice 2** = Budgeting & Forecasting and spreadsheet enrichment.
+
+## Lot R — Review and spreadsheet observations (all reproduced first)
+
+| Observation | Reproduction | Fix |
+|---|---|---|
+| `startReview()` could reuse an item already open on another skill | A quick check opened in a lesson (recall question) was returned for an *interpret* review | Reviews have their own slot per skill: `rv:<lesson>/<item>@<skill>`. Never an item opened in a lesson, never one opened for another skill |
+| Bank repetitions | Rotation could serve a question already answered | `chooseSeed()`: a case never answered before; for banks, a question on that skill; when all were answered, the one answered longest ago (then honestly a retry) |
+| Several questions per skill | 9 of 31 skills had a single question | 9 questions added; every question-tested skill now has ≥ 2 distinct questions (tested). New bank version `bank.<lesson>@2`; `@1` keeps its original questions (fingerprints unchanged) |
+| Shuffled options ≠ new case | Already true (case id = the question); now tested in reviews | — |
+| Same-session successes advanced the schedule | 3 successes in 3 minutes → stage 3, next review in 21 days | `spacedSuccesses()`: a success counts only if it comes at or after the review it was due for (12 h tolerance). Same case: stage 1, review in 3 days |
+| `references()` expanded unbounded ranges | `=SUM(A1:Z99999)`: 2.2 s blocking | Only ranges inside the sheet are expanded (1 ms) |
+| No limits on formulas | 20,000 nested parentheses: stack overflow; 40,000-character formula accepted | Max 200 characters, 120 tokens, 20 levels of nesting; refused with an explanation |
+| Empty cell vs outside the grid | Grid = A–H × 1–30 regardless of what is shown | Bounds = the area shown (`sheetBounds`): empty cell inside = 0 (skipped by SUM/AVERAGE), outside = `#REF!` naming the area. Explained in the lesson |
+
+No penalty and hints in reviews are unchanged. No JavaScript from the learner is ever executed (test unchanged).
+
+Tests: unit 102/102, browser 35/35.

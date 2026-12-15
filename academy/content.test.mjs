@@ -354,7 +354,7 @@ test("question banks: at least three questions per lesson, options shuffled, ans
     for (const c of lesson.checks) assert.ok(skills[c.skill], lesson.id + " " + c.skill);
     const seen = new Set();
     for (let seed = 1; seed <= 3 * lesson.checks.length; seed++) {
-      const ex = GENERATORS[`bank.${lesson.id}@1`](seed);
+      const ex = GENERATORS[`bank.${lesson.id}@2`](seed);
       const c = lesson.checks.find((x) => ex.id === `bank.${lesson.id}.${x.id}`);
       const f = ex.fields[0];
       assert.equal(f.options[f.expected], c.options[c.answer], "the right answer survives the shuffle");
@@ -368,11 +368,19 @@ test("question banks: at least three questions per lesson, options shuffled, ans
   assert.ok(positions.size === 3, "the right answer is not always in the same place");
 });
 
+test("every skill tested by questions has at least two distinct questions", () => {
+  const per = {};
+  for (const l of LESSONS) for (const c of l.checks ?? []) (per[c.skill] ??= new Set()).add(c.question);
+  for (const [skill, qs] of Object.entries(per)) assert.ok(qs.size >= 2, skill + " has " + qs.size);
+});
+
 test("phase-1 quick checks stay available, unchanged, for attempts that used them", () => {
   const ex = GENERATORS["check.math.ratios.per@1"](1);
   assert.equal(ex.fields[0].expected, 0);
   assert.equal(itemOf("math.ratios", "check-per").ref.id, "check.math.ratios.per");
   assert.equal(itemOf("math.ratios", "check").ref.id, "bank.math.ratios");
+  assert.equal(itemOf("math.ratios", "check").ref.version, 2);
+  assert.ok(GENERATORS["bank.math.ratios@1"], "bank@1 kept for items opened before phase 3");
 });
 
 test("published generators never change silently", async () => {
