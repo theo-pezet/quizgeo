@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 9;
+export const registryVersion = 10;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -200,6 +200,40 @@ export const skills = {
   "experiment.holdout.apply": { label: "Compute incremental results from a holdout", facet: "apply" },
   "experiment.holdout.recall": { label: "Know holdouts and incrementality", facet: "recall" },
   "experiment.holdout.interpret": { label: "Budget on incremental, not attributed, results", facet: "interpret" },
+  // Summit phase 5 — Advanced Marketing Analytics, Executive Decision-Making
+  "analytics.attribution.apply": { label: "Compute attribution credits and incremental shares", facet: "apply" },
+  "analytics.attribution.recall": { label: "Know attribution rules and their limits", facet: "recall" },
+  "analytics.attribution.interpret": { label: "Tell attribution from incrementality", facet: "interpret" },
+  "analytics.regression.apply": { label: "Fit a simple regression and read residuals", facet: "apply" },
+  "analytics.regression.recall": { label: "Know slope, intercept and R²", facet: "recall" },
+  "analytics.regression.interpret": { label: "Spot extrapolation and confounders", facet: "interpret" },
+  "analytics.mmm.apply": { label: "Compute adstock and saturation", facet: "apply" },
+  "analytics.mmm.recall": { label: "Know the building blocks of a mix model", facet: "recall" },
+  "analytics.mmm.interpret": { label: "Judge mix-model results", facet: "interpret" },
+  "analytics.geo.apply": { label: "Measure a geo lift", facet: "apply" },
+  "analytics.geo.recall": { label: "Know how geo experiments work", facet: "recall" },
+  "analytics.geo.interpret": { label: "Spot contamination and before/after bias", facet: "interpret" },
+  "analytics.rfm.apply": { label: "Score and value RFM segments", facet: "apply" },
+  "analytics.rfm.recall": { label: "Know RFM segmentation", facet: "recall" },
+  "analytics.rfm.interpret": { label: "Choose actions by segment", facet: "interpret" },
+  "analytics.forecast.apply": { label: "Compare forecasts with baselines", facet: "apply" },
+  "analytics.forecast.recall": { label: "Know baselines and time-ordered testing", facet: "recall" },
+  "analytics.forecast.interpret": { label: "Spot leakage and misleading errors", facet: "interpret" },
+  "executive.dashboard.apply": { label: "Compute runway and payback", facet: "apply" },
+  "executive.dashboard.recall": { label: "Know how to build an executive dashboard", facet: "recall" },
+  "executive.dashboard.interpret": { label: "Pick indicators and spot missing information", facet: "interpret" },
+  "executive.allocation.apply": { label: "Compare plans on growth, profit and cash", facet: "apply" },
+  "executive.allocation.recall": { label: "Know strategic trade-offs and constraints", facet: "recall" },
+  "executive.allocation.interpret": { label: "Decide under constraints", facet: "interpret" },
+  "executive.risk.apply": { label: "Compute expected values and the value of information", facet: "apply" },
+  "executive.risk.recall": { label: "Know expected value and downside", facet: "recall" },
+  "executive.risk.interpret": { label: "Decide under risk", facet: "interpret" },
+  "executive.reporting.apply": { label: "Compute variances and chart distortions", facet: "apply" },
+  "executive.reporting.recall": { label: "Know how to structure an executive report", facet: "recall" },
+  "executive.reporting.interpret": { label: "Write honest, actionable reports", facet: "interpret" },
+  "executive.decision.apply": { label: "Compute expected values of past decisions", facet: "apply" },
+  "executive.decision.recall": { label: "Know decision quality vs outcome", facet: "recall" },
+  "executive.decision.interpret": { label: "Judge decisions without hindsight", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

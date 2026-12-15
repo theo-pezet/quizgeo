@@ -383,3 +383,40 @@ export function srmTest(n1, n2, planned = 0.5) {
   const chi2 = (n1 - e1) ** 2 / e1 + (n2 - e2) ** 2 / e2;
   return { chi2, pValue: erfc(Math.sqrt(chi2 / 2)) };
 }
+
+// ---------- Simple linear regression and forecast errors (chapter 8) ----------
+// Ordinary least squares with one predictor: ŷ = a + b·x.
+export function linearRegression(xs, ys) {
+  finiteList(xs, 3);
+  finiteList(ys, 3);
+  if (xs.length !== ys.length) fail("x and y must have the same length");
+  const mx = mean(xs),
+    my = mean(ys);
+  let sxy = 0,
+    sxx = 0,
+    syy = 0;
+  for (let i = 0; i < xs.length; i++) {
+    sxy += (xs[i] - mx) * (ys[i] - my);
+    sxx += (xs[i] - mx) ** 2;
+    syy += (ys[i] - my) ** 2;
+  }
+  if (sxx === 0) fail("x is constant: no slope can be estimated");
+  const slope = sxy / sxx,
+    intercept = my - slope * mx;
+  const fitted = xs.map((x) => intercept + slope * x);
+  const residuals = ys.map((y, i) => y - fitted[i]);
+  const ssRes = residuals.reduce((s, e) => s + e * e, 0);
+  return { slope, intercept, fitted, residuals, ssRes, ssTot: syy, r2: syy === 0 ? 1 : 1 - ssRes / syy, xRange: [Math.min(...xs), Math.max(...xs)] };
+}
+// Mean absolute error and mean absolute percentage error (MAPE is
+// undefined when an actual value is 0).
+export function mae(actual, forecast) {
+  finiteList(actual);
+  finiteList(forecast);
+  if (actual.length !== forecast.length) fail("actual and forecast must have the same length");
+  return mean(actual.map((a, i) => Math.abs(a - forecast[i])));
+}
+export function mape(actual, forecast) {
+  if (finiteList(actual).some((a) => a === 0)) fail("MAPE is undefined when an actual value is 0");
+  return 100 * mean(actual.map((a, i) => Math.abs((a - forecast[i]) / a)));
+}

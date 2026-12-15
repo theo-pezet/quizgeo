@@ -66,7 +66,7 @@ def test_programme_lists_nine_chapters_with_status(page):
     text = page.locator("main").inner_text()
     for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
         assert title in text
-    assert text.count("Planned") == 2
+    assert text.count("Planned") == 0
     assert text.count("Partly available") == 1, "Business Finance still has planned lessons"
     act(page, "l-chapter-acquisition")
     text = page.locator("main").inner_text()
@@ -434,5 +434,28 @@ def test_experimentation_review_mission(page):
     act(page, "l-model-mission.exp")
     text = page.locator("main").inner_text()
     assert "E3 — Email subject" in text and "Other defensible answers" in text
+    assert page.evaluate(CONTRAST) == []
+    assert page.errors == []
+
+
+def test_analytics_and_executive_demos(page):
+    open_lesson(page, "advanced", "ana.regression")
+    before = json.dumps(saved(page).get("attempts"))
+    x = page.locator('#demo input[name="x"]')
+    x.fill("90")
+    x.dispatch_event("input")
+    assert "Extrapolation" in page.locator("#demoOut").inner_text()
+    act(page, "l-chapter-advanced")
+    act(page, "l-lesson-ana.mmm")
+    lam = page.locator('#demo input[name="lambda"]')
+    lam.fill("0.9")
+    lam.dispatch_event("input")
+    assert "after the campaign" in page.locator("#demoOut").inner_text()
+    open_lesson(page, "executive", "exec.risk")
+    lose = page.locator('#demo input[name="lose"]')
+    lose.fill("1000")
+    lose.dispatch_event("input")
+    assert "risks the company" in page.locator("#demoOut").inner_text()
+    assert json.dumps(saved(page).get("attempts")) == before
     assert page.evaluate(CONTRAST) == []
     assert page.errors == []

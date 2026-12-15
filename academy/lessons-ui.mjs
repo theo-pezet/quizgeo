@@ -312,6 +312,60 @@ export function createLessonsUI(ctx) {
   // exploring a demo is not evidence of competence.
   const eur2 = (n) => (n < 0 ? "−€" : "€") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const DEMOS = {
+    regression: {
+      title: "Try it: one unusual week, and predicting far away",
+      note: "Eight weeks of spend (€k) and orders. Move week 8's orders (an unusual week) and the spend you want to predict for. Nothing here is recorded.",
+      fields: [
+        { key: "y8", label: "Orders in week 8 (spend €26k)", min: 40, max: 260, step: 5, value: 120, show: (v) => String(v) },
+        { key: "x", label: "Predict orders at spend (€k)", min: 5, max: 100, step: 1, value: 15, show: (v) => "€" + v + "k" },
+      ],
+      output(v) {
+        const xs = [6, 9, 11, 14, 17, 19, 23, 26], ys = [38, 49, 55, 66, 74, 80, 92, v.y8];
+        const lr = SN.linearRegression(xs, ys);
+        const pred = lr.intercept + lr.slope * v.x;
+        const out = v.x > 26 || v.x < 6;
+        const W = 420, H = 200, L = 30, B = 22;
+        const X = (x) => L + (x / 100) * (W - L - 10), Y = (y) => H - B - (Math.max(0, y) / 300) * (H - B - 10);
+        const svg = `<figure class="chart scatter"><figcaption class="tiny muted">Orders vs spend (€k) · axes start at 0 · shaded: range observed</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Eight weeks, fitted line orders = ${fmtNum(lr.intercept)} + ${fmtNum(lr.slope)} × spend, R² ${fmtNum(lr.r2)}. Prediction at €${v.x}k: ${fmtNum(pred)}${out ? ", outside the observed range" : ""}.`)}"><rect class="range" x="${X(6)}" y="10" width="${X(26) - X(6)}" height="${H - B - 10}"></rect><line class="axis" x1="${L}" x2="${W - 10}" y1="${H - B}" y2="${H - B}"></line><line class="fit" x1="${X(0)}" y1="${Y(lr.intercept)}" x2="${X(100)}" y2="${Y(lr.intercept + lr.slope * 100)}"></line>${xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(ys[i]).toFixed(1)}" r="4"></circle>`).join("")}<circle class="pred" cx="${X(v.x).toFixed(1)}" cy="${Y(pred).toFixed(1)}" r="6"></circle><text x="${L}" y="${H - 6}">0</text><text x="${W - 10}" y="${H - 6}" text-anchor="end">€100k</text></svg></figure>`;
+        return `<dl class="demoout"><div><dt>Slope (orders per €k)</dt><dd>${fmtNum(lr.slope)}</dd></div><div><dt>R²</dt><dd>${fmtNum(lr.r2)}</dd></div><div><dt>Prediction at €${v.x}k</dt><dd>${fmtNum(pred)}</dd></div></dl>${svg}<p class="tiny muted">${out ? "Extrapolation: no week had that spend. The line cannot know about saturation or anything else that changes out there." : "Inside the observed range."} ${Math.abs(v.y8 - 100) > 60 ? "One unusual week moves the slope and R² a lot with only eight points." : ""}</p>`;
+      },
+    },
+    mmm: {
+      title: "Try it: carry-over and saturation",
+      note: "A four-week campaign in a 12-week period. Change the carry-over (adstock) and how fast the response saturates. A teaching model, not a fitted mix model. Nothing here is recorded.",
+      fields: [
+        { key: "spend", label: "Weekly spend during the campaign (€k)", min: 5, max: 100, step: 5, value: 30, show: (v) => "€" + v + "k" },
+        { key: "lambda", label: "Carry-over λ", min: 0, max: 0.9, step: 0.1, value: 0.5, show: (v) => v.toFixed(1) },
+        { key: "half", label: "Spend for half the maximum response (€k)", min: 5, max: 100, step: 5, value: 30, show: (v) => "€" + v + "k" },
+      ],
+      output(v) {
+        const spend = Array.from({ length: 12 }, (_, t) => (t >= 2 && t < 6 ? v.spend : 0));
+        const ad = [];
+        spend.forEach((x, t) => ad.push(x + (t ? v.lambda * ad[t - 1] : 0)));
+        const resp = ad.map((a) => (1000 * a) / (a + v.half));
+        const during = resp.slice(2, 6).reduce((a, b) => a + b, 0), after = resp.slice(6).reduce((a, b) => a + b, 0);
+        return `<dl class="demoout"><div><dt>Extra orders during the campaign</dt><dd>${Math.round(during).toLocaleString("en-GB")}</dd></div><div><dt>Extra orders after it stopped</dt><dd>${Math.round(after).toLocaleString("en-GB")}</dd></div><div><dt>Share after</dt><dd>${fmtNum((100 * after) / (during + after || 1), "%")}</dd></div></dl>${lineChart({ title: "Extra orders per week (model)", unit: "", labels: spend.map((_, t) => "W" + (t + 1)), series: [{ name: "Extra orders", values: resp.map((x) => Math.round(x)) }] })}<p class="tiny muted">${v.lambda >= 0.5 ? "Much of the effect arrives after the campaign: a model without carry-over would credit it to whatever ran next." : "Little carry-over: the effect stops with the spend."} ${v.spend > 2 * v.half ? "Saturated: doubling the spend would add little." : ""}</p>`;
+      },
+    },
+    risk: {
+      title: "Try it: expected value vs downside",
+      note: "One bet: a chance of a gain, otherwise a loss. The histogram shows 400 simulated companies each taking the bet once. Nothing here is recorded.",
+      seeded: true,
+      fields: [
+        { key: "p", label: "Chance of the gain", min: 5, max: 95, step: 5, value: 50, show: (v) => v + "%" },
+        { key: "win", label: "Gain (€k)", min: 50, max: 1000, step: 50, value: 300, show: (v) => "+€" + v + "k" },
+        { key: "lose", label: "Loss (€k)", min: 50, max: 1000, step: 50, value: 200, show: (v) => "−€" + v + "k" },
+        { key: "limit", label: "Largest loss the company can absorb (€k)", min: 50, max: 1000, step: 50, value: 250, show: (v) => "€" + v + "k" },
+      ],
+      output(v, seed) {
+        const ev = (v.p / 100) * v.win - (1 - v.p / 100) * v.lose;
+        const rand = stream(seed, "demo.risk");
+        const outcomes = Array.from({ length: 400 }, () => (rand() < v.p / 100 ? v.win : -v.lose));
+        const ruined = outcomes.filter((o) => -o > v.limit).length;
+        const verdict = v.lose > v.limit ? "The downside exceeds what the company can absorb: whatever the expected value, this bet risks the company." : ev > 0 ? "Positive expected value and a survivable downside: a reasonable bet — which will still lose sometimes." : "Negative expected value: not worth taking.";
+        return `<dl class="demoout"><div><dt>Expected value</dt><dd>${ev >= 0 ? "+" : "−"}€${fmtNum(Math.abs(ev))}k</dd></div><div><dt>Chance of losing</dt><dd>${100 - v.p}%</dd></div><div><dt>Simulated companies that could not absorb the loss</dt><dd>${ruined} of 400</dd></div></dl>${histChart({ title: "Outcome for 400 simulated companies (€k)", unit: "", bins: histo(outcomes, -1000, 1000, 40), markers: [{ name: "Expected value", value: ev }] })}<p class="tiny muted">${verdict}</p>`;
+      },
+    },
     ab: {
       title: "Try it: the uncertainty around a difference",
       note: "Set the results of an A/B test. The interval shows the plausible differences; the p-value, how surprising the data would be with no difference. Nothing here is recorded.",

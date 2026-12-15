@@ -10,12 +10,13 @@ import { MISSIONS, STEPS as MISSION_STEPS } from "./mission-qbr.mjs";
 import { STATS_LESSONS } from "./stats.mjs";
 import { EXPERIMENT_LESSONS } from "./experiments.mjs";
 import { MISSIONS as EXP_MISSIONS, STEPS as EXP_STEPS } from "./mission-exp.mjs";
+import { ANALYTICS_LESSONS, EXECUTIVE_LESSONS } from "./analytics.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { BANKS } from "./banks.mjs";
 import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));

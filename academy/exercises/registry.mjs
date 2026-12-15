@@ -11,6 +11,8 @@ import * as budSheet from "./budget-sheet.mjs";
 import * as stat from "./stats.mjs";
 import * as statSheet from "./stats-sheet.mjs";
 import * as exp from "./experiments.mjs";
+import * as ana from "./analytics.mjs";
+import * as exe from "./executive.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -163,6 +165,27 @@ export const EXERCISES = {
   "exp.novelty@1": exp.novelty,
   "exp.holdout@1": exp.holdout,
   "exp.incrementality@1": exp.incrementality,
+  "ana.attribution@1": ana.attribution,
+  "ana.overcredit@1": ana.overCredit,
+  "ana.regression@1": ana.regression,
+  "ana.r2@1": ana.rSquared,
+  "ana.adstock@1": ana.adstock,
+  "ana.saturation@1": ana.saturation,
+  "ana.geo@1": ana.geoTest,
+  "ana.geo-design@1": ana.geoDesign,
+  "ana.rfm@1": ana.rfm,
+  "ana.rfm-value@1": ana.rfmValue,
+  "ana.forecast@1": ana.forecastNaive,
+  "ana.leakage@1": ana.leakage,
+  "exec.kpi@1": exe.kpi,
+  "exec.missing@1": exe.missingInfo,
+  "exec.strategies@1": exe.strategies,
+  "exec.ev@1": exe.expectedValue,
+  "exec.tree@1": exe.scenarioTree,
+  "exec.headline@1": exe.headline,
+  "exec.chart@1": exe.honestChart,
+  "exec.quality@1": exe.decisionQuality,
+  "exec.voi@1": exe.valueOfInformation,
 };
 
 export function exerciseFor(ref) {

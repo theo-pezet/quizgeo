@@ -1060,3 +1060,21 @@ td.answer .live {
   stroke: currentColor;
   stroke-dasharray: 4 3;
 }
+
+.chart.scatter circle {
+  fill: var(--accent);
+  fill-opacity: 0.75;
+}
+.chart.scatter circle.pred {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.chart.scatter line.fit {
+  stroke: currentColor;
+  stroke-dasharray: 5 3;
+}
+.chart.scatter rect.range {
+  fill: var(--accent);
+  opacity: 0.08;
+}

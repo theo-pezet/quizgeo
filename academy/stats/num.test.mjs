@@ -161,3 +161,15 @@ test("phase 5 review: effective rejection rate, empty SRM groups, bounded CDF", 
   assert.ok(performance.now() - t0 < 1000, "the largest allowed CDF stays fast");
   assert.ok(Math.abs(S.binomCdf(500000, 1000000, 0.5) - 0.5004) < 1e-3);
 });
+
+test("linear regression and forecast errors: SciPy linregress references", () => {
+  for (const [x, y, slope, intercept, r2] of REF.regression) {
+    const lr = S.linearRegression(x, y);
+    assert.ok(Math.abs(lr.slope - slope) < 1e-10 && Math.abs(lr.intercept - intercept) < 1e-9 && Math.abs(lr.r2 - r2) < 1e-10);
+    assert.ok(Math.abs(lr.residuals.reduce((a, b) => a + b, 0)) < 1e-9, "OLS residuals sum to 0");
+  }
+  assert.throws(() => S.linearRegression([1, 1, 1], [1, 2, 3]));
+  assert.equal(S.mae([10, 20], [12, 17]), 2.5);
+  assert.equal(S.mape([10, 20], [12, 17]), 17.5);
+  assert.throws(() => S.mape([0, 20], [1, 17]));
+});

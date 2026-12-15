@@ -52,6 +52,18 @@ export const CHAPTERS = [
     missions: ["mission.exp"],
     planned: [],
   },
-  { id: "advanced", title: "Advanced Marketing Analytics", summary: "Attribution, cohorts and media mix.", lessons: [], planned: [] },
-  { id: "executive", title: "Executive Decision-Making", summary: "Turn analysis into budget decisions.", lessons: [], planned: [] },
+  {
+    id: "advanced",
+    title: "Advanced Marketing Analytics",
+    summary: "Attribution, simple regression, the ideas of marketing mix modelling, geo experiments, RFM segmentation and forecasting — read and questioned on small data; deeper modelling continues in Python.",
+    lessons: ["ana.attribution", "ana.regression", "ana.mmm", "ana.geo", "ana.rfm", "ana.forecast"],
+    planned: [],
+  },
+  {
+    id: "executive",
+    title: "Executive Decision-Making",
+    summary: "Dashboards, strategic allocation, risk and uncertainty, reporting and decision quality — then run a quarter.",
+    lessons: ["exec.dashboard", "exec.allocation", "exec.risk", "exec.reporting", "exec.decision"],
+    planned: [],
+  },
 ];

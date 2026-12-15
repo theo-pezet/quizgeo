@@ -69,4 +69,10 @@ rng = np.random.default_rng(20261215)
 a = rng.binomial(3841, 0.10, 20000); b = rng.binomial(3841, 0.12, 20000)
 pp = (a + b) / 7682; se = np.sqrt(pp * (1 - pp) * 2 / 3841); z = (b - a) / 3841 / se
 out["powerSim"] = [0.1, 0.12, 3841, float(np.mean(np.abs(z) > stats.norm.ppf(0.975)))]
+# ---- Summit phase 5: regression ----
+regs = [([1, 2, 3, 4, 5, 6], [12.1, 13.9, 16.2, 17.8, 20.1, 22.2]), ([5, 8, 12, 15, 20, 26, 30], [40, 52, 61, 75, 88, 101, 104]), ([10, 20, 30, 40], [7, 3, 9, 1])]
+out["regression"] = []
+for x, y in regs:
+    lr = stats.linregress(x, y)
+    out["regression"].append([x, y, float(lr.slope), float(lr.intercept), float(lr.rvalue ** 2)])
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "academy/tests/fixtures/stats-reference.json", "w"), indent=1)

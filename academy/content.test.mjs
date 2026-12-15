@@ -463,6 +463,97 @@ const FORMULAS = {
     return { inc, rev: inc * aov, iroas: (inc * aov) / spend };
   },
   "exp.incrementality": ({ attributed, incremental, spend, aov }) => ({ share: (100 * incremental) / attributed, roas: (attributed * aov) / spend, iroas: (incremental * aov) / spend }),
+  // Summit phase 5 — Advanced Marketing Analytics, Executive Decision-Making
+  "ana.attribution": ({ paths, focus }) => {
+    let last = 0, linear = 0;
+    for (const p of paths) {
+      if (p.path[p.path.length - 1] === focus) last += p.n;
+      for (const c of p.path) if (c === focus) linear += p.n / p.path.length;
+    }
+    return { last, linear };
+  },
+  "ana.overcredit": ({ rows }) => {
+    const ratios = rows.map((x) => x.attributed / x.incremental);
+    assert.ok(ratios[0] > ratios[1] && ratios[1] > ratios[2], "brand search most over-credited, prospecting least");
+    return { r0: ratios[0], r1: ratios[1], r2: ratios[2] };
+  },
+  "ana.regression": ({ xs, ys, x0 }) => {
+    const mx = iMean(xs), my = iMean(ys);
+    let sxy = 0, sxx = 0;
+    xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
+    const b = sxy / sxx, a = my - b * mx;
+    assert.ok(x0 >= Math.min(...xs) && x0 <= Math.max(...xs), "the prediction stays inside the data");
+    return { b, a, pred: a + b * x0 };
+  },
+  "ana.r2": ({ xs, ys, i }) => {
+    const mx = iMean(xs), my = iMean(ys);
+    let sxy = 0, sxx = 0, sst = 0;
+    xs.forEach((x, k) => { sxy += (x - mx) * (ys[k] - my); sxx += (x - mx) ** 2; sst += (ys[k] - my) ** 2; });
+    const b = sxy / sxx, a = my - b * mx;
+    const res = ys.map((y, k) => y - (a + b * xs[k]));
+    return { r2: 1 - res.reduce((t, e) => t + e * e, 0) / sst, res: res[i] };
+  },
+  "ana.adstock": ({ spend, lambda }) => {
+    const a1 = spend[0], a2 = spend[1] + lambda * a1, a3 = lambda * a2, a4 = lambda * a3;
+    return { w2: a2, w3: a3, w4: a4 };
+  },
+  "ana.saturation": ({ max, half, x1, x2 }) => {
+    const f = (x) => (max * x) / (x + half);
+    assert.ok((f(x2) - f(x1)) / (x2 - x1) < f(x1) / x1, "the marginal response is below the average");
+    return { y1: f(x1), y2: f(x2), marg: (f(x2) - f(x1)) / (x2 - x1) };
+  },
+  "ana.geo": ({ tPre, cPre, tPost, cPost }) => {
+    const expected = (tPre * cPost) / cPre;
+    return { naive: 100 * (tPost / tPre - 1), expected, lift: 100 * (tPost / expected - 1) };
+  },
+  "ana.geo-design": ({ regions, share, weekly }) => ({ test: regions * share, orders: weekly * share }),
+  "ana.rfm": ({ c }) => {
+    const R = c.recency <= 30 ? 3 : c.recency <= 90 ? 2 : 1, F = c.frequency >= 5 ? 3 : c.frequency >= 2 ? 2 : 1, M = c.monetary >= 400 ? 3 : c.monetary >= 100 ? 2 : 1;
+    const seg = F >= 2 && R === 3 ? 0 : F >= 2 ? 1 : R >= 2 ? 2 : 3;
+    return { r: R, f: F, m: M, choice: seg };
+  },
+  "ana.rfm-value": ({ segs, winback, cost }) => {
+    const total = segs.reduce((t, x) => t + x.n * x.rev, 0), cust = segs.reduce((t, x) => t + x.n, 0);
+    return { custShare: (100 * segs[0].n) / cust, revShare: (100 * segs[0].n * segs[0].rev) / total, net: segs[1].n * (winback * segs[1].rev * 0.35 - cost) };
+  },
+  "ana.forecast": ({ ys }) => {
+    const test = ys.slice(21);
+    const naive = test.reduce((t, y) => t + Math.abs(y - ys[20]), 0) / 3;
+    const seasonal = test.reduce((t, y, i) => t + Math.abs(y - ys[9 + i]), 0) / 3;
+    return { naive, seasonal, choice: seasonal <= naive ? 0 : 1 };
+  },
+  "ana.leakage": ({ actual, fc }) => ({ mae: actual.reduce((t, a, i) => t + Math.abs(a - fc[i]), 0) / actual.length, mape: (100 * actual.reduce((t, a, i) => t + Math.abs(a - fc[i]) / a, 0)) / actual.length }),
+  "exec.kpi": ({ cash, burn, cac, monthlyContrib }) => ({ runway: cash / burn, payback: cac / monthlyContrib }),
+  "exec.missing": ({ rev0, rev1, ads0, ads1 }) => ({ rev: 100 * (rev1 / rev0 - 1), ads: 100 * (ads1 / ads0 - 1), ratio: (rev1 - rev0) / (ads1 - ads0) }),
+  "exec.strategies": ({ cash0, fixed, base, firstContrib, floor, plans }) => {
+    const out = {};
+    let best = 3, bestN = -1;
+    plans.forEach((p, i) => {
+      const n = Math.round(p.spend / p.cac), cash = cash0 + base + n * firstContrib - p.spend - fixed;
+      out["c" + i] = n;
+      out["e" + i] = cash;
+      if (cash >= floor && n > bestN) (best = i), (bestN = n);
+    });
+    return { ...out, choice: best };
+  },
+  "exec.ev": ({ a, b, maxLoss }) => {
+    const ev = a.p * a.win + (1 - a.p) * a.lose;
+    return { ev, worst: a.lose, choice: -a.lose <= maxLoss && ev > b.sure ? 0 : 1 };
+  },
+  "exec.tree": ({ outcomes }) => {
+    assert.ok(Math.abs(outcomes.reduce((t, o) => t + o.p, 0) - 1) < 1e-9, "probabilities sum to 1");
+    return { ev: outcomes.reduce((t, o) => t + o.p * o.op, 0), pLoss: 100 * outcomes.filter((o) => o.op < 0).reduce((t, o) => t + o.p, 0) };
+  },
+  "exec.headline": ({ plan, actual }) => ({ v: actual - plan, vp: (100 * (actual - plan)) / plan }),
+  "exec.chart": ({ a, b, axisMin }) => {
+    assert.ok((b - axisMin) / (a - axisMin) > b / a, "the truncated axis exaggerates");
+    return { real: 100 * (b / a - 1), looks: (b - axisMin) / (a - axisMin) };
+  },
+  "exec.quality": ({ p, win, lose }) => ({ ev: p * win + (1 - p) * lose }),
+  "exec.voi": ({ p, gain, loss, testCost }) => {
+    const now = Math.max(p * gain + (1 - p) * loss, 0), info = p * gain;
+    return { now, info, choice: info - now > testCost ? 0 : 1 };
+  },
 };
 
 // Typical mistakes each generator must recognise: raw -> [field, wrong value].
@@ -532,6 +623,8 @@ const MISTAKES = {
   "stat.ci-mean": ({ s, m }) => ["low", m - 1.96 * s],
   "exp.lift": ({ k1, n1, k2, n2 }) => ["rel", 100 * (k2 / n2 - k1 / n1)],
   "exp.false-positives": ({ k, a }) => ["atLeast", 100 * k * a],
+  "ana.adstock": () => ["w3", 0],
+  "ana.geo": ({ tPre, tPost }) => ["lift", 100 * (tPost / tPre - 1)],
 };
 
 const numbersIn = (text) =>
@@ -679,6 +772,17 @@ test("worked examples are arithmetically right", () => {
     "exp.srm": [[(600 ** 2 / 50000) * 2, 14.4]],
     "exp.fisher": [[3 + 9, 12], [10 + 11, 21], [0.02997, 0.03]],
     "exp.holdout": [[(600 / 20000) * 100, 3], [100000 * 0.03, 3000], [3300 - 3000, 300], [300 * 60, 18000], [18000 / 20000, 0.9]],
+    "ana.attribution": [[200 + 300 + 100, 600], [200 / 2 + 100 / 3, 133.33], [200 / 2 + 300 + 100 / 3, 433.33]],
+    "ana.regression": [[300 / 100, 3], [80 - 3 * 10, 50], [50 + 3 * 12, 86]],
+    "ana.mmm": [[20 + 0.5 * 20, 30], [0.5 * 30, 15], [0.5 * 15, 7.5]],
+    "ana.geo": [[(1200 / 1000 - 1) * 100, 20], [2200 / 2000, 1.1], [1000 * 1.1, 1100], [(1200 / 1100 - 1) * 100, 9.09]],
+    "ana.rfm": [[6 >= 5 ? 3 : 2, 3], [60 <= 90 ? 2 : 1, 2]],
+    "ana.forecast": [[(10 + 10 + 15) / 3, 11.67], [((10 / 100 + 10 / 120 + 15 / 150) / 3) * 100, 9.44]],
+    "exec.dashboard": [[480000 / 60000, 8], [45 / 9, 5]],
+    "exec.allocation": [[3000 - 1000, 2000], [80 < 100 ? 100 : 0, 100]],
+    "exec.risk": [[0.5 * 300 + 0.5 * -200, 50], [0.5 * 300, 150], [150 - 50, 100]],
+    "exec.reporting": [[186000 - 200000, -14000], [(-14000 / 200000) * 100, -7]],
+    "exec.decision": [[0.7 * 200 + 0.3 * -50, 125]],
     "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {
