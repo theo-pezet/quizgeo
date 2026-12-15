@@ -1,32 +1,26 @@
-// curriculum/python.json (Forge lot A): every id it names must exist in the
-// mobile content as it is now. The mobile files are read, never written.
-// Card slices are re-derived here independently of the Python inventory
-// tool, the same way the app does (src/content/generate.ts).
+// curriculum/python.json: Academy's map of the mobile Python content.
+//
+// Policy (Forge tranche 3, lot C — curriculum/README.md): Academy's tests read
+// the COMMITTED snapshot of the mobile content, never the live mobile files,
+// so a mobile commit can never break Academy's build. What changed in mobile
+// since the snapshot is reported by academy/tools/curriculum-drift.mjs
+// (CI step "Curriculum drift", non-blocking). Refreshing the snapshot is an
+// Academy change: from then on, broken references fail these tests.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { classify } from "./tools/curriculum-drift.mjs";
 
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const json = (p) => JSON.parse(read(p));
 const map = json("curriculum/python.json");
 const inventory = json("curriculum/inventory/mobile-python.json");
+const aliases = json("curriculum/mobile-aliases.json");
 
+// Units and their cards, as recorded in the snapshot (aliases followed).
 function mobilePython() {
-  const deck = json("src/data/deck.json").cards;
-  const manual = json("src/data/cards.manual.json");
-  const extra = json("src/data/units.extra.json").units;
-  const ordered = [...deck, ...(manual.cards ?? manual), ...extra.flatMap((u) => u.cards)];
-  const units = {};
-  for (const line of read("src/content/units.ts").split("\n")) {
-    const m = line.match(/\{ id: '([^']+)', subjectId: 'python',.*cards: (.*) \},?$/);
-    if (!m) continue;
-    const ids = [];
-    for (const [, topic, a, b] of m[2].matchAll(/slice\('([^']+)', (\d+), (\d+)\)/g))
-      ids.push(...ordered.filter((c) => c.subject === "python" && c.topic === topic).slice(+a, +b).map((c) => c.id));
-    if (m[2].startsWith("[")) ids.push(...[...m[2].matchAll(/'(python-[^']+)'/g)].map((x) => x[1]));
-    units[m[1]] = new Set(ids);
-  }
-  for (const u of extra) if (u.unit.subjectId === "python") units[u.unit.id] = new Set(u.unit.cardIds);
+  const units = Object.fromEntries(inventory.units.map((u) => [u.id, new Set(u.cards.map((c) => c.id))]));
+  for (const [old, now] of Object.entries(aliases.units ?? {})) if (units[now]) units[old] = units[now];
   return units;
 }
 
@@ -58,20 +52,49 @@ test("python map: ids are well formed and unique; links resolve", () => {
   }
 });
 
-test("python map: every mobile Python unit is mapped; the inventory snapshot is current", () => {
+test("python map: every unit of the snapshot is mapped, and split units name all their cards", () => {
   const units = mobilePython();
   const linked = new Set(map.links.filter((l) => l.from.startsWith("mobile:")).map((l) => l.from.slice(7)));
-  assert.deepEqual([...Object.keys(units)].filter((u) => !linked.has(u)), []);
-  assert.deepEqual(inventory.units.map((u) => u.id).sort(), Object.keys(units).sort(), "regenerate curriculum/inventory/mobile-python.json");
-  for (const u of inventory.units) assert.deepEqual(u.cards.map((c) => c.id).sort(), [...units[u.id]].sort(), "cards of " + u.id);
-  // A unit split across several concepts must name its cards, and together
-  // the links of such a unit cover every card it has.
+  assert.deepEqual(inventory.units.map((u) => u.id).filter((u) => !linked.has(u)), [], "map the new units (or record a decision)");
   const whole = new Set(map.links.filter((l) => l.from.startsWith("mobile:") && !l.cards).map((l) => l.from.slice(7)));
-  for (const [u, cards] of Object.entries(units)) {
-    if (whole.has(u)) continue;
-    const used = new Set(map.links.filter((l) => l.from === "mobile:" + u).flatMap((l) => l.cards));
-    assert.deepEqual([...cards].filter((c) => !used.has(c)), [], "unmapped cards in " + u);
+  for (const u of inventory.units) {
+    if (whole.has(u.id)) continue;
+    const used = new Set(map.links.filter((l) => l.from === "mobile:" + u.id).flatMap((l) => l.cards));
+    assert.deepEqual(u.cards.map((c) => c.id).filter((c) => !used.has(c)), [], "unmapped cards in " + u.id);
   }
+});
+
+test("drift: sorted into broken / aliased / new / reworded, from simulated mobile changes", () => {
+  const live = structuredClone(inventory);
+  const acts = json("curriculum/python-activities.json");
+  // 1. A question reworded: nothing to do.
+  live.units.find((u) => u.id === "py-5").cards[0].hash = "changed";
+  // 2. A new unit.
+  live.units.push({ id: "py-new-1", title: "Something new", hash: "x", cards: [{ id: "python-new-card", term: "New", hash: "y" }], exercises: [{ key: "py-new-1:x:1" }] });
+  // 3. A unit renamed, with an alias: followed.
+  live.units.find((u) => u.id === "py-13").id = "py-files";
+  // 4. A card removed that a link names: broken.
+  const regex = live.units.find((u) => u.id === "py-regex-1");
+  regex.cards = regex.cards.filter((c) => c.term !== "pathlib.Path");
+  const r = classify(inventory, live, map, acts, { units: { "py-13": "py-files" }, cards: {} });
+  assert.deepEqual(r.reworded.map((x) => x.kind + ":" + x.id).filter((x) => x.startsWith("card")), ["card:" + inventory.units.find((u) => u.id === "py-5").cards[0].id]);
+  assert.ok(r.new.some((n) => n.id === "py-new-1") && r.new.some((n) => n.id === "python-new-card"));
+  assert.ok(r.aliased.some((a) => a.id === "py-13" && a.to === "py-files"));
+  assert.deepEqual(r.broken.map((b) => b.id), [inventory.units.find((u) => u.id === "py-regex-1").cards.find((c) => c.term === "pathlib.Path").id]);
+  assert.deepEqual(r.exercises.added, ["py-new-1:x:1"]);
+  // Without the alias, the renamed unit is broken — and names who uses it.
+  const r2 = classify(inventory, live, map, acts);
+  assert.ok(r2.broken.find((b) => b.id === "py-13").users.some((u) => u.startsWith("python:py")));
+});
+
+test("drift today: the live mobile content has no broken reference (report only — see curriculum-drift.mjs)", async () => {
+  const { liveInventory } = await import("./tools/mobile-inventory.mjs");
+  const r = classify(inventory, liveInventory(), map, json("curriculum/python-activities.json"), aliases);
+  // Mobile may move ahead of Academy: new and reworded content never fails
+  // here. Broken references fail only when CURRICULUM_STRICT=1 (used when
+  // refreshing the snapshot).
+  if (process.env.CURRICULUM_STRICT === "1") assert.deepEqual(r.broken, []);
+  else if (r.broken.length) console.log(`curriculum drift: ${r.broken.length} broken mobile reference(s) — run node academy/tools/curriculum-drift.mjs`);
 });
 
 test("python map: every concept is either taught on mobile or an explicit Academy extension; every project applies ≥ 5 concepts", () => {

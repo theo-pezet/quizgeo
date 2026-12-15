@@ -456,7 +456,7 @@ Notes for the next developer:
 
 Notes for the next developer:
 - **The mobile app is read, never written.**
-  - Regenerate the snapshot with `python3 academy/tools/mobile_python_inventory.py curriculum/inventory/mobile-python.json`.
+  - Regenerate the snapshot with `node academy/tools/mobile-inventory.mjs` (since Forge tranche 3; it replaced the Python tool).
   - Rebuild the map with `python3 curriculum/build_python_map.py curriculum/python.json`.
   - `curriculum.test.mjs` fails if either is stale or if a mobile id disappears.
 - **The prototype is outside every build and CI job.** Its Pyodide files are git-ignored, so run `./fetch-pyodide.sh` first.

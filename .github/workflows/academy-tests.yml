@@ -32,6 +32,11 @@ jobs:
         run: academy/python-runner/fetch-pyodide.sh
       - name: Unit tests
         run: node --test "academy/**/*.test.mjs"
+      # Mobile and Academy evolve independently: drift is reported (warnings
+      # and notices on the run page), never a failure of a mobile commit.
+      - name: Curriculum drift (report only)
+        continue-on-error: true
+        run: node academy/tools/curriculum-drift.mjs --github
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

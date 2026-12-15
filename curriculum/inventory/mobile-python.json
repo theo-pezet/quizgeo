@@ -1,5 +1,5 @@
 {
- "generatedBy": "academy/tools/mobile_python_inventory.py",
+ "generatedBy": "academy/tools/mobile-inventory.mjs",
  "readOnlyFrom": [
   "src/content/units.ts",
   "src/content/worlds.ts",
@@ -9,7 +9,6 @@
   "src/data/exercises.manual.json",
   "src/data/code.extra.json"
  ],
- "sourceHash": "400fbb66d465cc49",
  "worlds": [
   {
    "world": 1,
@@ -91,42 +90,49 @@
    "title": "Python: first lines",
    "description": "What Python does, printing with print(), text in quotes, numbers, comments, running a script",
    "source": "src/data/units.extra.json",
+   "hash": "25304a90246b",
    "cards": [
     {
      "id": "python-x-python-lang",
      "term": "Python",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "9f872038ffc7"
     },
     {
      "id": "python-x-script",
      "term": "Script (.py file)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "4212d04d6647"
     },
     {
      "id": "python-x-string-py",
      "term": "String (str)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "499c4409643a"
     },
     {
      "id": "python-x-number-py",
      "term": "Integer and float",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "f11647c7e373"
     },
     {
      "id": "python-x-hash-comment",
      "term": "Comment (#)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "3ee41a4524ef"
     },
     {
      "id": "python-x-traceback",
      "term": "Error message (traceback)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "550cafb5f744"
     }
    ],
    "missingCards": [],
@@ -136,95 +142,98 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2d2ebe3d91dd"
     },
     {
      "key": "py-start-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "678d218942a9"
     },
     {
      "key": "py-start-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "cee522757733"
     },
     {
      "key": "py-start-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "979810460869"
     },
     {
      "key": "py-start-1:x:5",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "20abe657b21e"
     },
     {
      "key": "py-start-1:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "cbff5208a3c9"
     },
     {
      "key": "py-start-1:x:7",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b938db211f6b"
     },
     {
      "key": "py-start-1:x:8",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "52860855becf"
     },
     {
      "key": "py-start-1:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d477e58980dd"
     },
     {
      "key": "py-start-1:x:10",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "67eb13145829"
     },
     {
      "key": "py-start-1:x:11",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7b969ef168ad"
     },
     {
      "key": "py-start-1:x:12",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a48e258c1f59"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 8,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 2
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-start-2",
@@ -232,42 +241,49 @@
    "title": "Python: variables and types",
    "description": "Giving a name to a value, changing it, naming rules, text and numbers, joining text",
    "source": "src/data/units.extra.json",
+   "hash": "e6069a157fc4",
    "cards": [
     {
      "id": "python-x-assign-py",
      "term": "Assignment (=)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "5a21ae35fba6"
     },
     {
      "id": "python-x-snake-case",
      "term": "snake_case",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "cb9493951fdb"
     },
     {
      "id": "python-x-reassign",
      "term": "Reassignment",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "3be706f928e4"
     },
     {
      "id": "python-x-concat-py",
      "term": "Joining text (+)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "2c2c090a15ed"
     },
     {
      "id": "python-x-repeat-str",
      "term": "Repeating text (*)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0cf37ca141df"
     },
     {
      "id": "python-x-type-mix",
      "term": "Mixing text and numbers",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "d92c69e4692e"
     }
    ],
    "missingCards": [],
@@ -277,88 +293,90 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "fc4dc295f6de"
     },
     {
      "key": "py-start-2:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "09a410742d99"
     },
     {
      "key": "py-start-2:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "67bde7bee44f"
     },
     {
      "key": "py-start-2:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "3928a9530476"
     },
     {
      "key": "py-start-2:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6ecefcb88893"
     },
     {
      "key": "py-start-2:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b2115b2a2119"
     },
     {
      "key": "py-start-2:x:7",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0f69151674e5"
     },
     {
      "key": "py-start-2:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5c2bd6293623"
     },
     {
      "key": "py-start-2:x:9",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "bf286da911b9"
     },
     {
      "key": "py-start-2:x:10",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "925cca60b4c0"
     },
     {
      "key": "py-start-2:x:11",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ada85bf39729"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "compose": 2,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-start-3",
@@ -366,42 +384,49 @@
    "title": "Python: making decisions",
    "description": "True and False, comparing values, if, elif and else, the colon and indentation, and / or",
    "source": "src/data/units.extra.json",
+   "hash": "7364732d5ba2",
    "cards": [
     {
      "id": "python-x-comparison-py",
      "term": "Comparison operators",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "bb1828402b5e"
     },
     {
      "id": "python-x-equality-py",
      "term": "Equality (==)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "b0acc74fcf9a"
     },
     {
      "id": "python-x-elif",
      "term": "elif",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "89737e01293d"
     },
     {
      "id": "python-x-colon-block",
      "term": "Colon and indented block",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "cdd5d41b4621"
     },
     {
      "id": "python-x-and-or",
      "term": "and / or / not",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e5730a1d7d13"
     },
     {
      "id": "python-x-true-false",
      "term": "True and False",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "71a7e677f23c"
     }
    ],
    "missingCards": [],
@@ -411,88 +436,90 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8d0f14fc2017"
     },
     {
      "key": "py-start-3:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "cd90d4a67a53"
     },
     {
      "key": "py-start-3:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "80aa49665ed5"
     },
     {
      "key": "py-start-3:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "215996e54c0b"
     },
     {
      "key": "py-start-3:x:5",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6cc5cbe9a9d6"
     },
     {
      "key": "py-start-3:x:6",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "dcd0abb2adaa"
     },
     {
      "key": "py-start-3:x:7",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c458dbde6ac5"
     },
     {
      "key": "py-start-3:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f9dc96b40b7d"
     },
     {
      "key": "py-start-3:x:9",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "da21ce593703"
     },
     {
      "key": "py-start-3:x:10",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7e7c76c035e9"
     },
     {
      "key": "py-start-3:x:11",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f6b75a9a6869"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 2
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-start-4",
@@ -500,42 +527,49 @@
    "title": "Python: lists and loops",
    "description": "Lists, positions counted from 0, len, append, repeating code with for and range",
    "source": "src/data/units.extra.json",
+   "hash": "dbf1c23ef902",
    "cards": [
     {
      "id": "python-x-list-index",
      "term": "List index",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0891c77a64fb"
     },
     {
      "id": "python-x-neg-index",
      "term": "Negative index",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "a4e32b0db1a1"
     },
     {
      "id": "python-x-loop-var",
      "term": "Loop variable",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "5884bf189e0e"
     },
     {
      "id": "python-x-in-op",
      "term": "in (membership test)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e231d922eabd"
     },
     {
      "id": "python-x-counter-py",
      "term": "Counter (+= 1)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e91dc031c695"
     },
     {
      "id": "python-x-range-stop",
      "term": "range(n)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0fa94d2ad311"
     }
    ],
    "missingCards": [],
@@ -545,95 +579,98 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "69b007553ae2"
     },
     {
      "key": "py-start-4:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2e8a907652ba"
     },
     {
      "key": "py-start-4:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "92ee25e561e8"
     },
     {
      "key": "py-start-4:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9f393205386f"
     },
     {
      "key": "py-start-4:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "6ac28e50f415"
     },
     {
      "key": "py-start-4:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ab6709b4d971"
     },
     {
      "key": "py-start-4:x:7",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fe10d9dc2078"
     },
     {
      "key": "py-start-4:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "d95ebe58ffa5"
     },
     {
      "key": "py-start-4:x:9",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "93fe1a49f693"
     },
     {
      "key": "py-start-4:x:10",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b3df2ecf731a"
     },
     {
      "key": "py-start-4:x:11",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "017aeebda889"
     },
     {
      "key": "py-start-4:x:12",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "76d713553e46"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 8,
-    "vf": 1,
-    "compose": 2,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 11
-   }
+   ]
   },
   {
    "id": "py-start-5",
@@ -641,42 +678,49 @@
    "title": "Python: functions",
    "description": "Writing a function with def, calling it, parameters and arguments, return versus print",
    "source": "src/data/units.extra.json",
+   "hash": "e88d769dc310",
    "cards": [
     {
      "id": "python-x-call-py",
      "term": "Function call",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "994924074726"
     },
     {
      "id": "python-x-param-py",
      "term": "Parameter",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "91fb65edc0cb"
     },
     {
      "id": "python-x-arg-py",
      "term": "Argument",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "7d50d7dd1de1"
     },
     {
      "id": "python-x-print-vs-return",
      "term": "print vs return",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "019767bbb196"
     },
     {
      "id": "python-x-func-body",
      "term": "Function body",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0a28d7e8f115"
     },
     {
      "id": "python-x-none-return",
      "term": "None (no result)",
      "topic": "py-start",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e6855ce1d61a"
     }
    ],
    "missingCards": [],
@@ -686,88 +730,90 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ba54a13d9c24"
     },
     {
      "key": "py-start-5:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c1d2aee67411"
     },
     {
      "key": "py-start-5:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7c96508e5ff5"
     },
     {
      "key": "py-start-5:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "abb66a76ec21"
     },
     {
      "key": "py-start-5:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "813d45bdf884"
     },
     {
      "key": "py-start-5:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f552b1436531"
     },
     {
      "key": "py-start-5:x:7",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "763128520b81"
     },
     {
      "key": "py-start-5:x:8",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9aaffb0d2d2b"
     },
     {
      "key": "py-start-5:x:9",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "bf3a18fa7673"
     },
     {
      "key": "py-start-5:x:10",
      "kind": "compose",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "250884079484"
     },
     {
      "key": "py-start-5:x:11",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "eff2adca2137"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "compose": 2,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 8
-   }
+   ]
   },
   {
    "id": "py-1",
@@ -775,54 +821,63 @@
    "title": "The terminal",
    "description": "pwd, ls, cd, mkdir: moving around and creating files.",
    "source": "src/content/units.ts",
+   "hash": "383a4c86fc32",
    "cards": [
     {
      "id": "python-pwd",
      "term": "pwd",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "1e6377e7205e"
     },
     {
      "id": "python-ls",
      "term": "ls",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "a16b7c0338f1"
     },
     {
      "id": "python-cd",
      "term": "cd",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "8f74334e824f"
     },
     {
      "id": "python-mkdir",
      "term": "mkdir",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "d73d4df8e000"
     },
     {
      "id": "python-touch",
      "term": "touch",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "4eafe8010c0e"
     },
     {
      "id": "python-cp",
      "term": "cp",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "4896a3010f45"
     },
     {
      "id": "python-mv",
      "term": "mv",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "90edec154224"
     },
     {
      "id": "python-rm",
      "term": "rm",
      "topic": "terminal",
-     "level": null
+     "level": null,
+     "hash": "64337c4597ee"
     }
    ],
    "missingCards": [],
@@ -832,81 +887,82 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "cc2818dc6283"
     },
     {
      "key": "py-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7fc07a42e23f"
     },
     {
      "key": "py-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2afe8aadaff2"
     },
     {
      "key": "py-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e7a83292e239"
     },
     {
      "key": "py-1:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "189b9123a7b9"
     },
     {
      "key": "py-1:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f8c343fe0d1e"
     },
     {
      "key": "py-1:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5ad8acf16c4e"
     },
     {
      "key": "py-1:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "14b83bd17ffa"
     },
     {
      "key": "py-1:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "76ca12d8ac9c"
     },
     {
      "key": "py-1:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "504235095284"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "text": 9
-   }
+   ]
   },
   {
    "id": "py-2",
@@ -914,54 +970,63 @@
    "title": "First steps",
    "description": "print, type, int / str / float, input, f-strings.",
    "source": "src/content/units.ts",
+   "hash": "4fd17acd2ad0",
    "cards": [
     {
      "id": "python-print",
      "term": "print()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "7569be32d485"
     },
     {
      "id": "python-type",
      "term": "type()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "ba12cfa58dfc"
     },
     {
      "id": "python-int",
      "term": "int()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "53c32cae8f0a"
     },
     {
      "id": "python-str",
      "term": "str()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "7823749882af"
     },
     {
      "id": "python-float",
      "term": "float()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "9db23a9e7031"
     },
     {
      "id": "python-input",
      "term": "input()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "8c0affbe002f"
     },
     {
      "id": "python-f-strings-f",
      "term": "f-strings (f\"\")",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "f64c35d0b208"
     },
     {
      "id": "python-len",
      "term": "len()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "39db25a2a0cd"
     }
    ],
    "missingCards": [],
@@ -971,95 +1036,98 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a2ddbda746f5"
     },
     {
      "key": "py-2:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c3ea491bef7b"
     },
     {
      "key": "py-2:w:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f6baf68357bf"
     },
     {
      "key": "py-2:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "d3483588f043"
     },
     {
      "key": "py-2:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "36937b38488b"
     },
     {
      "key": "py-2:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "235e5627207b"
     },
     {
      "key": "py-2:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "56d6d5cc3eab"
     },
     {
      "key": "py-2:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a22ca395db26"
     },
     {
      "key": "py-2:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a5c7750cbe52"
     },
     {
      "key": "py-2:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "086d47649583"
     },
     {
      "key": "py-2:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "37f2109c8458"
     },
     {
      "key": "py-2:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8610876d9129"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 9,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 11
-   }
+   ]
   },
   {
    "id": "py-concepts-1",
@@ -1067,60 +1135,70 @@
    "title": "Variables, booleans and None",
    "description": "Assignment, True / False, None, comments, indentation, mutable or not.",
    "source": "src/content/units.ts",
+   "hash": "199ced682f4c",
    "cards": [
     {
      "id": "python-x-variable",
      "term": "Variable",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "6ac3de4cfbdd"
     },
     {
      "id": "python-x-affectation-multiple",
      "term": "Multiple assignment",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "c34effb8cd3f"
     },
     {
      "id": "python-x-booleen",
      "term": "Boolean",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "a23e02003ca2"
     },
     {
      "id": "python-x-none",
      "term": "None",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "eac0bc79ef75"
     },
     {
      "id": "python-x-commentaire",
      "term": "Comment",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "49df521268b4"
     },
     {
      "id": "python-x-indentation",
      "term": "Indentation",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "4c6521674600"
     },
     {
      "id": "python-x-mutable-immuable",
      "term": "Mutable / immutable",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "197074ac7ccf"
     },
     {
      "id": "python-x-tuple",
      "term": "Tuple",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "93555b072e06"
     },
     {
      "id": "python-x-set-ensemble",
      "term": "Set",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "96764cba6f56"
     }
    ],
    "missingCards": [],
@@ -1130,122 +1208,130 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "42fe32009fca"
     },
     {
      "key": "py-concepts-1:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b79d87bf298e"
     },
     {
      "key": "py-concepts-1:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "24cec330b245"
     },
     {
      "key": "py-concepts-1:x:104",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c264af75a496"
     },
     {
      "key": "py-concepts-1:x:105",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "152b1b095e71"
     },
     {
      "key": "py-concepts-1:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "401a445b5866"
     },
     {
      "key": "py-concepts-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ddcbe606d374"
     },
     {
      "key": "py-concepts-1:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "67d62bd038be"
     },
     {
      "key": "py-concepts-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8e30127af3ad"
     },
     {
      "key": "py-concepts-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b4fb0233f4f6"
     },
     {
      "key": "py-concepts-1:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e0ba01e780b5"
     },
     {
      "key": "py-concepts-1:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e81462c3a7bf"
     },
     {
      "key": "py-concepts-1:c:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "47cdd63ce065"
     },
     {
      "key": "py-concepts-1:c:9",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5451bf0757db"
     },
     {
      "key": "py-concepts-1:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c992f04f2b7c"
     },
     {
      "key": "py-concepts-1:c:11",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "eea97eb91c00"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 14,
-    "vf": 1,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 14
-   }
+   ]
   },
   {
    "id": "py-3",
@@ -1253,54 +1339,63 @@
    "title": "Conditions, loops, functions",
    "description": "if / else, for, while, range, def, return, import.",
    "source": "src/content/units.ts",
+   "hash": "061411737412",
    "cards": [
     {
      "id": "python-if-else",
      "term": "if / else",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "14803417de05"
     },
     {
      "id": "python-for-loop",
      "term": "for loop",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "ae63b80e415e"
     },
     {
      "id": "python-while-loop",
      "term": "while loop",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "bb6dfe01e3f9"
     },
     {
      "id": "python-range",
      "term": "range()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "241b3fadbd7b"
     },
     {
      "id": "python-try-except",
      "term": "try / except",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "7a550e7648bc"
     },
     {
      "id": "python-def",
      "term": "def",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "4237fa18ebda"
     },
     {
      "id": "python-return",
      "term": "return",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "5e92ef5656df"
     },
     {
      "id": "python-import",
      "term": "import",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "a665b79d0dd2"
     }
    ],
    "missingCards": [],
@@ -1310,172 +1405,186 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "20f032042aa0"
     },
     {
      "key": "py-3:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6d031b734486"
     },
     {
      "key": "py-3:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7049c89f7cf6"
     },
     {
      "key": "py-3:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "27118ffb879b"
     },
     {
      "key": "py-3:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "1392b1c2b632"
     },
     {
      "key": "py-3:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a0df3e25a69e"
     },
     {
      "key": "py-3:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "744d3e084a28"
     },
     {
      "key": "py-3:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "80a7ea8713de"
     },
     {
      "key": "py-3:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "22bffd32f7a2"
     },
     {
      "key": "py-3:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "bb498e1891c1"
     },
     {
      "key": "py-3:c:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2e3047a8042e"
     },
     {
      "key": "py-3:c:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6f078a61f5a0"
     },
     {
      "key": "py-3:c:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2d07bfe94fe2"
     },
     {
      "key": "py-3:c:11",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "30f6409db6f2"
     },
     {
      "key": "py-3:c:12",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7a5d0a7bd1b7"
     },
     {
      "key": "py-3:c:13",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "deb61736ad82"
     },
     {
      "key": "py-3:c:14",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "dcbd222f3d5f"
     },
     {
      "key": "py-3:c:15",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "0262f7ebcb96"
     },
     {
      "key": "py-3:c:16",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "66b243a21e3f"
     },
     {
      "key": "py-3:c:17",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e91e7a110e56"
     },
     {
      "key": "py-3:c:18",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ebd2939c9021"
     },
     {
      "key": "py-3:c:19",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "25de56352570"
     },
     {
      "key": "py-3:c:20",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c1cdc74abe40"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 17,
-    "vf": 2,
-    "bugline": 2,
-    "compose": 2
-   },
-   "codeLanguages": {
-    "python": 21
-   }
+   ]
   },
   {
    "id": "py-4",
@@ -1483,54 +1592,63 @@
    "title": "Lists and dictionaries",
    "description": "list, dict, append, split, join, sum, max, sorted.",
    "source": "src/content/units.ts",
+   "hash": "190d280e4437",
    "cards": [
     {
      "id": "python-list",
      "term": "list []",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "532764c02564"
     },
     {
      "id": "python-dict",
      "term": "dict {}",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "41e85205b738"
     },
     {
      "id": "python-append",
      "term": "append()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "9838eda1092f"
     },
     {
      "id": "python-split",
      "term": "split()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "5341c1bf23a2"
     },
     {
      "id": "python-join",
      "term": "join()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "ae767b87ea1c"
     },
     {
      "id": "python-sum",
      "term": "sum()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "1adcfe52560e"
     },
     {
      "id": "python-max",
      "term": "max()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "6b6e3aa25707"
     },
     {
      "id": "python-sorted",
      "term": "sorted()",
      "topic": "bases",
-     "level": null
+     "level": null,
+     "hash": "17440c831b0c"
     }
    ],
    "missingCards": [],
@@ -1540,186 +1658,202 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9fd953b2b631"
     },
     {
      "key": "py-4:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "272c9af0a524"
     },
     {
      "key": "py-4:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "482afdc58c49"
     },
     {
      "key": "py-4:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f330595822b6"
     },
     {
      "key": "py-4:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c1f81fbce324"
     },
     {
      "key": "py-4:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "43cbedb85b98"
     },
     {
      "key": "py-4:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "0e7a42a1f9ad"
     },
     {
      "key": "py-4:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "98e10776a457"
     },
     {
      "key": "py-4:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "6a273330059f"
     },
     {
      "key": "py-4:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7bbea5f966e1"
     },
     {
      "key": "py-4:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7c92867e434d"
     },
     {
      "key": "py-4:c:9",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4d699f2dcc21"
     },
     {
      "key": "py-4:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "68de1695791b"
     },
     {
      "key": "py-4:c:11",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f31bf31cca60"
     },
     {
      "key": "py-4:c:12",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5453594d08b9"
     },
     {
      "key": "py-4:c:13",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "78fecc5d3420"
     },
     {
      "key": "py-4:c:14",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "775d411b0a0b"
     },
     {
      "key": "py-4:c:15",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a2f86c3351b0"
     },
     {
      "key": "py-4:c:16",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2f0a49ece577"
     },
     {
      "key": "py-4:c:17",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "9add1510ada7"
     },
     {
      "key": "py-4:c:18",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a797f987c6da"
     },
     {
      "key": "py-4:c:19",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a42fb3b8ba48"
     },
     {
      "key": "py-4:c:20",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5fcd4ed02261"
     },
     {
      "key": "py-4:c:21",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7a25e3b5fdc6"
     },
     {
      "key": "py-4:c:22",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1f4880bd1f6e"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 21,
-    "bugline": 2,
-    "compose": 1,
-    "vf": 1
-   },
-   "codeLanguages": {
-    "python": 24
-   }
+   ]
   },
   {
    "id": "py-concepts-2",
@@ -1727,60 +1861,70 @@
    "title": "Collections and comprehensions",
    "description": "Tuples, sets, slicing, comprehensions, lambda, scope, modules, PEP 8.",
    "source": "src/content/units.ts",
+   "hash": "29e43627769d",
    "cards": [
     {
      "id": "python-x-slicing",
      "term": "Slicing",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "607a901060f5"
     },
     {
      "id": "python-x-comprehension-de-liste",
      "term": "List comprehension",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "fb2eec0fcfc8"
     },
     {
      "id": "python-x-fonction-lambda",
      "term": "Lambda function",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "3be39744e20f"
     },
     {
      "id": "python-x-argument-par-defaut",
      "term": "Default argument",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "8a6a8a9b5fb8"
     },
     {
      "id": "python-x-portee-scope",
      "term": "Scope",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "e2d321506c0f"
     },
     {
      "id": "python-x-module",
      "term": "Module",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e8fdbd980978"
     },
     {
      "id": "python-x-package",
      "term": "Package",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "2ff8e51e117b"
     },
     {
      "id": "python-x-pip-et-pypi",
      "term": "pip and PyPI",
      "topic": "concepts",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "c1481291a05e"
     },
     {
      "id": "python-x-pep-8",
      "term": "PEP 8",
      "topic": "concepts",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "c0cc7b9b6434"
     }
    ],
    "missingCards": [],
@@ -1790,171 +1934,186 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "572fb5c72c53"
     },
     {
      "key": "py-concepts-2:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "049b2da3a186"
     },
     {
      "key": "py-concepts-2:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5f1ad864ce65"
     },
     {
      "key": "py-concepts-2:x:104",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c7691a0ae48e"
     },
     {
      "key": "py-concepts-2:x:105",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "df4f79ceb191"
     },
     {
      "key": "py-concepts-2:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5778cc6abe64"
     },
     {
      "key": "py-concepts-2:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "dce9f5bf6208"
     },
     {
      "key": "py-concepts-2:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5143b1269c4b"
     },
     {
      "key": "py-concepts-2:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2f7b7646b5fd"
     },
     {
      "key": "py-concepts-2:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ad000e1b1107"
     },
     {
      "key": "py-concepts-2:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2a86575acfb3"
     },
     {
      "key": "py-concepts-2:c:7",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b06f7824dff8"
     },
     {
      "key": "py-concepts-2:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "99d1a6988712"
     },
     {
      "key": "py-concepts-2:c:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0606a72fd3c6"
     },
     {
      "key": "py-concepts-2:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f0d0a2ad4d3c"
     },
     {
      "key": "py-concepts-2:c:11",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8344c1073dee"
     },
     {
      "key": "py-concepts-2:c:12",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "323469ee9e0d"
     },
     {
      "key": "py-concepts-2:c:13",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "02199f00f2c6"
     },
     {
      "key": "py-concepts-2:c:14",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3a56690ab393"
     },
     {
      "key": "py-concepts-2:c:15",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "766bdb2c671b"
     },
     {
      "key": "py-concepts-2:c:16",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "aded07bca72c"
     },
     {
      "key": "py-concepts-2:c:17",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e2dc4f0de5de"
     },
     {
      "key": "py-concepts-2:c:18",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5dce942bb8ab"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 19,
-    "vf": 2,
-    "bugline": 2
-   },
-   "codeLanguages": {
-    "python": 21
-   }
+   ]
   },
   {
    "id": "py-5",
@@ -1962,54 +2121,63 @@
    "title": "Working with text",
    "description": "upper, lower, strip, replace, split, join, capitalize, title.",
    "source": "src/content/units.ts",
+   "hash": "043d6c42f9e1",
    "cards": [
     {
      "id": "python-upper",
      "term": ".upper()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "8e10ce7ad6da"
     },
     {
      "id": "python-lower",
      "term": ".lower()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "287a5dd3da25"
     },
     {
      "id": "python-strip",
      "term": ".strip()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "315cf7506ed2"
     },
     {
      "id": "python-replace",
      "term": ".replace()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "05052daf7744"
     },
     {
      "id": "python-split-2",
      "term": ".split()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "95be5a4a0239"
     },
     {
      "id": "python-join-2",
      "term": ".join()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "6fc5b6e1ac9c"
     },
     {
      "id": "python-capitalize",
      "term": ".capitalize()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "3f70491e1e36"
     },
     {
      "id": "python-title",
      "term": ".title()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "7f96b64fa495"
     }
    ],
    "missingCards": [],
@@ -2019,94 +2187,98 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "32d48f1079ad"
     },
     {
      "key": "py-5:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "529b0964e690"
     },
     {
      "key": "py-5:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "20c45e4dc866"
     },
     {
      "key": "py-5:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b9c6860073ef"
     },
     {
      "key": "py-5:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "db11b6568ec9"
     },
     {
      "key": "py-5:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7a7bf9f8bb9b"
     },
     {
      "key": "py-5:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "464edab23fcf"
     },
     {
      "key": "py-5:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "246805e64a5f"
     },
     {
      "key": "py-5:c:9",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "439762b00657"
     },
     {
      "key": "py-5:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c6c0247d4324"
     },
     {
      "key": "py-5:c:11",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8ab653e64ca5"
     },
     {
      "key": "py-5:c:12",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b42b5be7ee81"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 10,
-    "vf": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 11
-   }
+   ]
   },
   {
    "id": "py-6",
@@ -2114,66 +2286,77 @@
    "title": "Checking and formatting text",
    "description": "startswith, find, count, isdigit, format, lstrip.",
    "source": "src/content/units.ts",
+   "hash": "8005eee66002",
    "cards": [
     {
      "id": "python-startswith",
      "term": ".startswith()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "8b3541db2a77"
     },
     {
      "id": "python-endswith",
      "term": ".endswith()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "64b18129400c"
     },
     {
      "id": "python-find",
      "term": ".find()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "63a7aa768913"
     },
     {
      "id": "python-count",
      "term": ".count()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "648a251db17b"
     },
     {
      "id": "python-isdigit",
      "term": ".isdigit()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "146522414318"
     },
     {
      "id": "python-isalpha",
      "term": ".isalpha()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "10fd2455a71b"
     },
     {
      "id": "python-isspace",
      "term": ".isspace()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "6afc7347a94f"
     },
     {
      "id": "python-format",
      "term": ".format()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "de590c27d95e"
     },
     {
      "id": "python-lstrip",
      "term": ".lstrip()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "e0d2b8092947"
     },
     {
      "id": "python-rstrip",
      "term": ".rstrip()",
      "topic": "chaines",
-     "level": null
+     "level": null,
+     "hash": "37208e76283e"
     }
    ],
    "missingCards": [],
@@ -2183,81 +2366,82 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e629a0f87b4e"
     },
     {
      "key": "py-6:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "13f2ce9b6a2a"
     },
     {
      "key": "py-6:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7eecaab34203"
     },
     {
      "key": "py-6:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "892300d74f03"
     },
     {
      "key": "py-6:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "fad008c67fd4"
     },
     {
      "key": "py-6:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8d2496e9d8eb"
     },
     {
      "key": "py-6:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "dfb247275a96"
     },
     {
      "key": "py-6:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "148d8423ae05"
     },
     {
      "key": "py-6:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1b24eb2cd089"
     },
     {
      "key": "py-6:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e97b23ee368f"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-oop-1",
@@ -2265,66 +2449,77 @@
    "title": "Classes and objects",
    "description": "class, __init__, self, attributes and methods, __str__, inheritance, super(), @dataclass, @property, class methods, composition",
    "source": "src/data/units.extra.json",
+   "hash": "896db4e2a840",
    "cards": [
     {
      "id": "python-x-classe-et-instance",
      "term": "Class and instance",
      "topic": "classes",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "960cfc86f2c0"
     },
     {
      "id": "python-x-init-et-self",
      "term": "__init__ and self",
      "topic": "classes",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "42f5120512a3"
     },
     {
      "id": "python-x-attributs-et-methodes",
      "term": "Attributes and methods",
      "topic": "classes",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "8c55289a3529"
     },
     {
      "id": "python-x-str-et-repr",
      "term": "__str__ and __repr__",
      "topic": "classes",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "bcf0e1227ae1"
     },
     {
      "id": "python-x-heritage-et-super",
      "term": "Inheritance and super()",
      "topic": "classes",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "d7c2500e7677"
     },
     {
      "id": "python-x-dataclass",
      "term": "@dataclass",
      "topic": "classes",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "052b4338fddf"
     },
     {
      "id": "python-x-property",
      "term": "@property",
      "topic": "classes",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "c7f0a5e3d273"
     },
     {
      "id": "python-x-classmethod-staticmethod",
      "term": "@classmethod and @staticmethod",
      "topic": "classes",
-     "level": "avance"
+     "level": "avance",
+     "hash": "014f4bb1442f"
     },
     {
      "id": "python-x-composition-vs-heritage",
      "term": "Composition vs inheritance",
      "topic": "classes",
-     "level": "avance"
+     "level": "avance",
+     "hash": "7a1997c8704a"
     },
     {
      "id": "python-x-quand-creer-une-classe",
      "term": "When to write a class",
      "topic": "classes",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "a8c302d391d7"
     }
    ],
    "missingCards": [],
@@ -2334,167 +2529,178 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "9e093b56bfab"
     },
     {
      "key": "py-oop-1:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "6fd9bf198075"
     },
     {
      "key": "py-oop-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c55ba583dfe2"
     },
     {
      "key": "py-oop-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "19738e5f9d29"
     },
     {
      "key": "py-oop-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a0a2e7f80657"
     },
     {
      "key": "py-oop-1:c:3",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "363671567029"
     },
     {
      "key": "py-oop-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "aeaf1b4f4f39"
     },
     {
      "key": "py-oop-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "3c361e5474dd"
     },
     {
      "key": "py-oop-1:w:5",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "24b13a24ca34"
     },
     {
      "key": "py-oop-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "62d3b1773b07"
     },
     {
      "key": "py-oop-1:w:6",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "524d925dad96"
     },
     {
      "key": "py-oop-1:c:6",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "140e81588870"
     },
     {
      "key": "py-oop-1:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7d47d18abb6c"
     },
     {
      "key": "py-oop-1:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b2e9852d31e3"
     },
     {
      "key": "py-oop-1:x:1",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4ac430ef14dd"
     },
     {
      "key": "py-oop-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8a8b48f153fa"
     },
     {
      "key": "py-oop-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "de4723ce0b01"
     },
     {
      "key": "py-oop-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "65aeb8bf83cb"
     },
     {
      "key": "py-oop-1:x:5",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "bd9303b5d8bf"
     },
     {
      "key": "py-oop-1:x:6",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "80966374a4be"
     },
     {
      "key": "py-oop-1:x:7",
      "kind": "order",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "11d39a24a09d"
     },
     {
      "key": "py-oop-1:x:8",
      "kind": "case",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "006a87bbc110"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 14,
-    "vf": 3,
-    "bugline": 2,
-    "compose": 1,
-    "order": 1,
-    "case": 1
-   },
-   "codeLanguages": {
-    "python": 16
-   }
+   ]
   },
   {
    "id": "py-regex-1",
@@ -2502,66 +2708,77 @@
    "title": "Regex, dates and files",
    "description": "re.search / findall / sub, classes and quantifiers, groups, email and UTM, strftime / strptime, timedelta, zoneinfo, ISO 8601, json, csv, pathlib",
    "source": "src/data/units.extra.json",
+   "hash": "690086e4da5e",
    "cards": [
     {
      "id": "python-x-re-search-findall-sub",
      "term": "re module: search, findall, sub",
      "topic": "regex-dates",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e50ee128f4e2"
     },
     {
      "id": "python-x-classes-quantificateurs",
      "term": "Character classes and quantifiers",
      "topic": "regex-dates",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "06a19d852c08"
     },
     {
      "id": "python-x-groupes-capture",
      "term": "Capture groups",
      "topic": "regex-dates",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "b3801eb40b95"
     },
     {
      "id": "python-x-regex-email-utm",
      "term": "Business regexes: email and UTM",
      "topic": "regex-dates",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "494692ff2912"
     },
     {
      "id": "python-x-datetime-now-strftime",
      "term": "datetime.now() and strftime()",
      "topic": "regex-dates",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "c7f24f7a1e63"
     },
     {
      "id": "python-x-strptime-timedelta",
      "term": "strptime() and timedelta",
      "topic": "regex-dates",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "fbf3d284acfa"
     },
     {
      "id": "python-x-zoneinfo-iso-8601",
      "term": "zoneinfo and ISO 8601",
      "topic": "regex-dates",
-     "level": "avance"
+     "level": "avance",
+     "hash": "7158de1ab315"
     },
     {
      "id": "python-x-json-loads-dumps",
      "term": "json.loads() / json.dumps()",
      "topic": "regex-dates",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "21f69295d09e"
     },
     {
      "id": "python-x-csv-dictreader-dictwriter",
      "term": "csv.DictReader / DictWriter",
      "topic": "regex-dates",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "41ae05193aa0"
     },
     {
      "id": "python-x-pathlib-path",
      "term": "pathlib.Path",
      "topic": "regex-dates",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "830fe8050405"
     }
    ],
    "missingCards": [],
@@ -2571,139 +2788,146 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c904db999c9b"
     },
     {
      "key": "py-regex-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "83f37bec3025"
     },
     {
      "key": "py-regex-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "62b453922ebf"
     },
     {
      "key": "py-regex-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "334f2d8259b0"
     },
     {
      "key": "py-regex-1:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "366392d15b2b"
     },
     {
      "key": "py-regex-1:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2d42d0475eb9"
     },
     {
      "key": "py-regex-1:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6563bac16dc5"
     },
     {
      "key": "py-regex-1:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5792406bf69b"
     },
     {
      "key": "py-regex-1:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fa18b7c5f5fb"
     },
     {
      "key": "py-regex-1:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fba0941b38c6"
     },
     {
      "key": "py-regex-1:x:1",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b0f55da996e9"
     },
     {
      "key": "py-regex-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "10bf33511014"
     },
     {
      "key": "py-regex-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "712ce501048f"
     },
     {
      "key": "py-regex-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "059fcf5c4a00"
     },
     {
      "key": "py-regex-1:x:5",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5ba1c85ce635"
     },
     {
      "key": "py-regex-1:x:6",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "969322f6f72f"
     },
     {
      "key": "py-regex-1:x:7",
      "kind": "order",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5e23607dbf5d"
     },
     {
      "key": "py-regex-1:x:8",
      "kind": "case",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4d806142a4bb"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 11,
-    "vf": 3,
-    "bugline": 1,
-    "compose": 1,
-    "order": 1,
-    "case": 1
-   },
-   "codeLanguages": {
-    "python": 12
-   }
+   ]
   },
   {
    "id": "py-err-1",
@@ -2711,54 +2935,63 @@
    "title": "Read an error",
    "description": "Tracebacks, error type and message, the ^ marker, SyntaxError, IndentationError, NameError, run-time errors",
    "source": "src/data/units.extra.json",
+   "hash": "bae57e204be8",
    "cards": [
     {
      "id": "python-x-exception",
      "term": "Exception",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "4a1269798e06"
     },
     {
      "id": "python-x-error-message",
      "term": "Error type and message",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "4f618c6f3f34"
     },
     {
      "id": "python-x-caret",
      "term": "Caret marker (^)",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "812ce6724d1e"
     },
     {
      "id": "python-x-runtime-error",
      "term": "Run-time error",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "9caca1b38d77"
     },
     {
      "id": "python-x-indentationerror",
      "term": "IndentationError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0d43b40156ed"
     },
     {
      "id": "python-x-call-stack",
      "term": "Call stack",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "94e7296fd6c7"
     },
     {
      "id": "python-syntaxerror",
      "term": "SyntaxError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "6cbad90e640a"
     },
     {
      "id": "python-nameerror",
      "term": "NameError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "4090d7c5ad08"
     }
    ],
    "missingCards": [],
@@ -2768,87 +3001,90 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3d6723c9ed77"
     },
     {
      "key": "py-err-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "cf57c248c272"
     },
     {
      "key": "py-err-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "002e24e86a06"
     },
     {
      "key": "py-err-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "03332ff543ef"
     },
     {
      "key": "py-err-1:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e3a664df7306"
     },
     {
      "key": "py-err-1:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d5e480c3b967"
     },
     {
      "key": "py-err-1:x:7",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "bddca7b20485"
     },
     {
      "key": "py-err-1:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a7ddb7b198f8"
     },
     {
      "key": "py-err-1:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "39e4fa2f210b"
     },
     {
      "key": "py-err-1:x:10",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3f6c97a50cd6"
     },
     {
      "key": "py-err-1:x:11",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "de9d9cdd881e"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 10,
-    "vf": 1
-   },
-   "codeLanguages": {
-    "text": 3,
-    "python": 6
-   }
+   ]
   },
   {
    "id": "py-err-2",
@@ -2856,54 +3092,63 @@
    "title": "Everyday errors",
    "description": "TypeError, ValueError, IndexError, KeyError, AttributeError, ZeroDivisionError, UnboundLocalError, RecursionError",
    "source": "src/data/units.extra.json",
+   "hash": "13bc96a39920",
    "cards": [
     {
      "id": "python-x-attributeerror",
      "term": "AttributeError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "f689b674e711"
     },
     {
      "id": "python-x-unboundlocalerror",
      "term": "UnboundLocalError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "03d1dc08dfc8"
     },
     {
      "id": "python-x-recursionerror",
      "term": "RecursionError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0864e11bd09f"
     },
     {
      "id": "python-typeerror",
      "term": "TypeError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "24aaf4ba93da"
     },
     {
      "id": "python-valueerror",
      "term": "ValueError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "458b0e6b7da1"
     },
     {
      "id": "python-indexerror",
      "term": "IndexError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "2d9d2c84f7c7"
     },
     {
      "id": "python-keyerror",
      "term": "KeyError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "758b358f9ecf"
     },
     {
      "id": "python-zerodivisionerror",
      "term": "ZeroDivisionError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "90a40a8ab747"
     }
    ],
    "missingCards": [],
@@ -2913,86 +3158,90 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3c7cedea8c51"
     },
     {
      "key": "py-err-2:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "65dbe7554b37"
     },
     {
      "key": "py-err-2:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7d16fdfaec3d"
     },
     {
      "key": "py-err-2:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "307733088bb7"
     },
     {
      "key": "py-err-2:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9b0b94a25761"
     },
     {
      "key": "py-err-2:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ff9a24b190e8"
     },
     {
      "key": "py-err-2:x:7",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "893c87856802"
     },
     {
      "key": "py-err-2:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "843d7761966f"
     },
     {
      "key": "py-err-2:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b51644d76fe6"
     },
     {
      "key": "py-err-2:x:10",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "988ba73962d4"
     },
     {
      "key": "py-err-2:x:11",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "27f20e17ea52"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 10,
-    "vf": 1
-   },
-   "codeLanguages": {
-    "python": 10
-   }
+   ]
   },
   {
    "id": "py-err-3",
@@ -3000,54 +3249,63 @@
    "title": "Files, modules and network errors",
    "description": "FileNotFoundError, PermissionError, FileExistsError, IsADirectoryError, ModuleNotFoundError, ImportError, JSONDecodeError, requests errors",
    "source": "src/data/units.extra.json",
+   "hash": "563d67bbc463",
    "cards": [
     {
      "id": "python-x-permissionerror",
      "term": "PermissionError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e65a56b5dff1"
     },
     {
      "id": "python-x-fileexistserror",
      "term": "FileExistsError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "9512e27a9282"
     },
     {
      "id": "python-x-isadirectoryerror",
      "term": "IsADirectoryError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0d6fe1ffed76"
     },
     {
      "id": "python-x-modulenotfounderror",
      "term": "ModuleNotFoundError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "89d25f37ec5d"
     },
     {
      "id": "python-x-importerror",
      "term": "ImportError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "18d773d6a73f"
     },
     {
      "id": "python-x-connectionerror",
      "term": "requests ConnectionError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "fa72d9674a5e"
     },
     {
      "id": "python-x-jsondecodeerror",
      "term": "JSONDecodeError",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "dc08fac5c10e"
     },
     {
      "id": "python-filenotfounderror",
      "term": "FileNotFoundError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "7e5b2772996c"
     }
    ],
    "missingCards": [],
@@ -3057,79 +3315,82 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e68ea7644036"
     },
     {
      "key": "py-err-3:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "297e0d98e9d2"
     },
     {
      "key": "py-err-3:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "06e9b698e287"
     },
     {
      "key": "py-err-3:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9400be0bc213"
     },
     {
      "key": "py-err-3:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a69ba1d26502"
     },
     {
      "key": "py-err-3:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "15e4931749a5"
     },
     {
      "key": "py-err-3:x:7",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0d0e0218e955"
     },
     {
      "key": "py-err-3:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "17c3b972a996"
     },
     {
      "key": "py-err-3:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a3b952a86f1d"
     },
     {
      "key": "py-err-3:x:10",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0da8255b7a3e"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 9,
-    "vf": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-err-4",
@@ -3137,48 +3398,56 @@
    "title": "Handle errors",
    "description": "try, except, as, else, finally, raise, custom exceptions, the exception hierarchy, bare except, re-raise",
    "source": "src/data/units.extra.json",
+   "hash": "919b496d8219",
    "cards": [
     {
      "id": "python-x-except-as",
      "term": "except E as e",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "c678c1bde4d9"
     },
     {
      "id": "python-x-try-else",
      "term": "else after try",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "c5aa3aea42a8"
     },
     {
      "id": "python-x-finally",
      "term": "finally",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "6b196ce307dd"
     },
     {
      "id": "python-x-raise",
      "term": "raise",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "5e8ce32f1475"
     },
     {
      "id": "python-x-exception-hierarchy",
      "term": "Exception hierarchy",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "8e51004b9d6d"
     },
     {
      "id": "python-x-bare-except",
      "term": "Bare except",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "be48aa9e830f"
     },
     {
      "id": "python-x-reraise",
      "term": "raise alone (re-raise)",
      "topic": "errors",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "68c140abfad6"
     }
    ],
    "missingCards": [],
@@ -3188,79 +3457,82 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5985a11d541e"
     },
     {
      "key": "py-err-4:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fb9532d4210d"
     },
     {
      "key": "py-err-4:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fcd6308ba2dc"
     },
     {
      "key": "py-err-4:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f1f3172a7ce2"
     },
     {
      "key": "py-err-4:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "349bfb16e390"
     },
     {
      "key": "py-err-4:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7af1af04f599"
     },
     {
      "key": "py-err-4:x:7",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b4951dee7dd1"
     },
     {
      "key": "py-err-4:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8aa28c3a1cc0"
     },
     {
      "key": "py-err-4:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0f7381e91358"
     },
     {
      "key": "py-err-4:x:10",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f078a3e79b29"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 9,
-    "vf": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-7",
@@ -3268,54 +3540,63 @@
    "title": "Reading errors",
    "description": "SyntaxError, NameError, TypeError, KeyError…",
    "source": "src/content/units.ts",
+   "hash": "d35cdacd419c",
    "cards": [
     {
      "id": "python-syntaxerror",
      "term": "SyntaxError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "6cbad90e640a"
     },
     {
      "id": "python-nameerror",
      "term": "NameError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "4090d7c5ad08"
     },
     {
      "id": "python-typeerror",
      "term": "TypeError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "24aaf4ba93da"
     },
     {
      "id": "python-valueerror",
      "term": "ValueError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "458b0e6b7da1"
     },
     {
      "id": "python-indexerror",
      "term": "IndexError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "2d9d2c84f7c7"
     },
     {
      "id": "python-keyerror",
      "term": "KeyError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "758b358f9ecf"
     },
     {
      "id": "python-filenotfounderror",
      "term": "FileNotFoundError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "7e5b2772996c"
     },
     {
      "id": "python-zerodivisionerror",
      "term": "ZeroDivisionError",
      "topic": "erreurs",
-     "level": null
+     "level": null,
+     "hash": "90a40a8ab747"
     }
    ],
    "missingCards": [],
@@ -3325,87 +3606,90 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "756817e75283"
     },
     {
      "key": "py-7:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e90ea62bbf66"
     },
     {
      "key": "py-7:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "9ca7911508b2"
     },
     {
      "key": "py-7:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "aab426cc35ad"
     },
     {
      "key": "py-7:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "1e212396373e"
     },
     {
      "key": "py-7:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "452dccea680e"
     },
     {
      "key": "py-7:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "d6280e974cd6"
     },
     {
      "key": "py-7:c:7",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "982c565eebf7"
     },
     {
      "key": "py-7:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "842698fb01cf"
     },
     {
      "key": "py-7:c:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a154d53ee0c0"
     },
     {
      "key": "py-7:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "d78e69eabfd3"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 9,
-    "vf": 1,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 10
-   }
+   ]
   },
   {
    "id": "py-8",
@@ -3413,54 +3697,63 @@
    "title": "Operators",
    "description": "+ − × ÷, integer division, modulo, booleans.",
    "source": "src/content/units.ts",
+   "hash": "c3e1faa96596",
    "cards": [
     {
      "id": "python-vars",
      "term": "vars()",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "e5dc846dad56"
     },
     {
      "id": "python-x-y",
      "term": "x + y",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "9b2af8964222"
     },
     {
      "id": "python-x-y-2",
      "term": "x - y",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "d0d66acaed78"
     },
     {
      "id": "python-x-y-3",
      "term": "x * y",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "9539ff9d2b24"
     },
     {
      "id": "python-x-y-4",
      "term": "x / y",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "2394325c2d9b"
     },
     {
      "id": "python-x-y-5",
      "term": "x // y",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "398484426a0b"
     },
     {
      "id": "python-x-y-6",
      "term": "x % y",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "a335d46fb161"
     },
     {
      "id": "python-bool",
      "term": "bool",
      "topic": "operateurs",
-     "level": null
+     "level": null,
+     "hash": "8ccc0febc05a"
     }
    ],
    "missingCards": [],
@@ -3470,95 +3763,98 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "27a868fb5bc4"
     },
     {
      "key": "py-8:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8dea5c628d22"
     },
     {
      "key": "py-8:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "170eddc8ab19"
     },
     {
      "key": "py-8:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5c4480f03288"
     },
     {
      "key": "py-8:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "39ce0f2a6ec1"
     },
     {
      "key": "py-8:c:5",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a2cb26633ace"
     },
     {
      "key": "py-8:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "80df648da20d"
     },
     {
      "key": "py-8:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "db0b12988260"
     },
     {
      "key": "py-8:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b7be130a88f5"
     },
     {
      "key": "py-8:c:9",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "76e6579f5ba9"
     },
     {
      "key": "py-8:c:10",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b78ffb630fac"
     },
     {
      "key": "py-8:c:11",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3ed03b0b4ab2"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 9,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 11
-   }
+   ]
   },
   {
    "id": "py-pratiques-1",
@@ -3566,54 +3862,63 @@
    "title": "Writing clean code",
    "description": "try / except, assert, pytest, docstrings, type hints, DRY, naming.",
    "source": "src/content/units.ts",
+   "hash": "5e4c3bc570e4",
    "cards": [
     {
      "id": "python-x-gestion-d-erreurs",
      "term": "Error handling",
      "topic": "pratiques",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "a5baca82c690"
     },
     {
      "id": "python-x-assert",
      "term": "assert",
      "topic": "pratiques",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "4a512bf0f326"
     },
     {
      "id": "python-x-pytest",
      "term": "pytest",
      "topic": "pratiques",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "662739d431f6"
     },
     {
      "id": "python-x-docstring",
      "term": "Docstring",
      "topic": "pratiques",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "a43cc1a5102b"
     },
     {
      "id": "python-x-type-hints",
      "term": "Type hints",
      "topic": "pratiques",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "84869b12b442"
     },
     {
      "id": "python-x-dry",
      "term": "DRY",
      "topic": "pratiques",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "630fc6fe888f"
     },
     {
      "id": "python-x-commit-git",
      "term": "Git commit",
      "topic": "pratiques",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "600ae63f4a65"
     },
     {
      "id": "python-x-nommage",
      "term": "Naming conventions",
      "topic": "pratiques",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "2ad2f8c9f912"
     }
    ],
    "missingCards": [],
@@ -3623,109 +3928,114 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "cdb93674d755"
     },
     {
      "key": "py-pratiques-1:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f5c0fc4f5819"
     },
     {
      "key": "py-pratiques-1:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ae696517b4f7"
     },
     {
      "key": "py-pratiques-1:x:104",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "112a8365d7b3"
     },
     {
      "key": "py-pratiques-1:w:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f2a21643bcaa"
     },
     {
      "key": "py-pratiques-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "1c427b47ef26"
     },
     {
      "key": "py-pratiques-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "0e203370ab61"
     },
     {
      "key": "py-pratiques-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "eb839222cd9a"
     },
     {
      "key": "py-pratiques-1:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "91e3e4c26303"
     },
     {
      "key": "py-pratiques-1:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f072fd172829"
     },
     {
      "key": "py-pratiques-1:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "87262bd7cc03"
     },
     {
      "key": "py-pratiques-1:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9056a5ab2f5a"
     },
     {
      "key": "py-pratiques-1:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0e4403ab6568"
     },
     {
      "key": "py-pratiques-1:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "10b9689b01ab"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 11,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 11
-   }
+   ]
   },
   {
    "id": "py-outils-1",
@@ -3733,54 +4043,63 @@
    "title": "The developer’s workshop",
    "description": "venv, requirements.txt, notebooks, __main__, breakpoint, logging, .env.",
    "source": "src/content/units.ts",
+   "hash": "d52ff2fc03f4",
    "cards": [
     {
      "id": "python-x-environnement-virtuel",
      "term": "Virtual environment",
      "topic": "outils",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "94509ec995d6"
     },
     {
      "id": "python-x-requirements-txt",
      "term": "requirements.txt",
      "topic": "outils",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "7821d86e78ca"
     },
     {
      "id": "python-x-notebook-jupyter",
      "term": "Jupyter notebook",
      "topic": "outils",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "ce0f5afe76a7"
     },
     {
      "id": "python-x-script-vs-notebook",
      "term": "Script vs notebook",
      "topic": "outils",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "d86c31745aca"
     },
     {
      "id": "python-x-if-name-main",
      "term": "if __name__ == \"__main__\"",
      "topic": "outils",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "1ecb7ea14b71"
     },
     {
      "id": "python-x-breakpoint",
      "term": "breakpoint()",
      "topic": "outils",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "311aa7c93f8c"
     },
     {
      "id": "python-x-logging",
      "term": "logging",
      "topic": "outils",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "4451afd00ba5"
     },
     {
      "id": "python-x-variables-d-environnement-et-env",
      "term": "Environment variables and .env",
      "topic": "outils",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "6d1a61c1d5d7"
     }
    ],
    "missingCards": [],
@@ -3790,110 +4109,114 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9820fbe33a99"
     },
     {
      "key": "py-outils-1:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3728d2a6765e"
     },
     {
      "key": "py-outils-1:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "15149ada7340"
     },
     {
      "key": "py-outils-1:x:104",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8ede39499635"
     },
     {
      "key": "py-outils-1:w:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8f83464a77b1"
     },
     {
      "key": "py-outils-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "53b6f685726b"
     },
     {
      "key": "py-outils-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8a40e2cb6fec"
     },
     {
      "key": "py-outils-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b194de5bf325"
     },
     {
      "key": "py-outils-1:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a8c9be023e0f"
     },
     {
      "key": "py-outils-1:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "3bbfc96fc980"
     },
     {
      "key": "py-outils-1:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3f1225062107"
     },
     {
      "key": "py-outils-1:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "581c72460253"
     },
     {
      "key": "py-outils-1:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "984be0e69ea3"
     },
     {
      "key": "py-outils-1:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d6a2c336258a"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 11,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 8,
-    "text": 2
-   }
+   ]
   },
   {
    "id": "py-advanced-1",
@@ -3901,66 +4224,77 @@
    "title": "Advanced functions, idiomatic Python",
    "description": "*args and **kwargs, mutable default trap, generators, itertools, decorators, closures, enumerate and zip, context managers, advanced typing, custom exceptions",
    "source": "src/data/units.extra.json",
+   "hash": "ea1e21db83b9",
    "cards": [
     {
      "id": "python-x-args-kwargs",
      "term": "*args and **kwargs",
      "topic": "avance",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "d14a1f8deea7"
     },
     {
      "id": "python-x-mutable-default-trap",
      "term": "Mutable default argument",
      "topic": "avance",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "c455224685e1"
     },
     {
      "id": "python-x-generator-yield",
      "term": "Generator and yield",
      "topic": "avance",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "f06cd8663142"
     },
     {
      "id": "python-x-iterator-itertools",
      "term": "Iterator and itertools",
      "topic": "avance",
-     "level": "avance"
+     "level": "avance",
+     "hash": "c42379a84a2e"
     },
     {
      "id": "python-x-decorator",
      "term": "Decorator (@)",
      "topic": "avance",
-     "level": "avance"
+     "level": "avance",
+     "hash": "6b491d91e24b"
     },
     {
      "id": "python-x-closure-first-class",
      "term": "Closure",
      "topic": "avance",
-     "level": "avance"
+     "level": "avance",
+     "hash": "ee51dbf47da0"
     },
     {
      "id": "python-x-enumerate-zip",
      "term": "enumerate() and zip()",
      "topic": "avance",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "88b1ed09f393"
     },
     {
      "id": "python-x-context-manager",
      "term": "Context manager",
      "topic": "avance",
-     "level": "avance"
+     "level": "avance",
+     "hash": "a91480be5250"
     },
     {
      "id": "python-x-advanced-typing",
      "term": "Advanced typing (Optional, TypedDict)",
      "topic": "avance",
-     "level": "avance"
+     "level": "avance",
+     "hash": "69c910945cf9"
     },
     {
      "id": "python-x-custom-exception",
      "term": "Custom exception",
      "topic": "avance",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "8204095295e9"
     }
    ],
    "missingCards": [],
@@ -3970,146 +4304,154 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "1e1e4c54dd30"
     },
     {
      "key": "py-advanced-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "aad32b300f68"
     },
     {
      "key": "py-advanced-1:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "0a8b06cf76b8"
     },
     {
      "key": "py-advanced-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "89dfc099ce3b"
     },
     {
      "key": "py-advanced-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2942303f66bd"
     },
     {
      "key": "py-advanced-1:c:6",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9b9062cf85d6"
     },
     {
      "key": "py-advanced-1:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "648ebb418b88"
     },
     {
      "key": "py-advanced-1:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "21a417a2a346"
     },
     {
      "key": "py-advanced-1:c:9",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "5a982eff97e4"
     },
     {
      "key": "py-advanced-1:c:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "16a93f30bbfa"
     },
     {
      "key": "py-advanced-1:c:11",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2955ec8b4246"
     },
     {
      "key": "py-advanced-1:x:1",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fd17d919f859"
     },
     {
      "key": "py-advanced-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "06444fdea3a6"
     },
     {
      "key": "py-advanced-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fa0ff8ec7f3e"
     },
     {
      "key": "py-advanced-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1104c7fc9f0b"
     },
     {
      "key": "py-advanced-1:x:5",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5d28597ca174"
     },
     {
      "key": "py-advanced-1:x:6",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "03e3836f6298"
     },
     {
      "key": "py-advanced-1:x:7",
      "kind": "order",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "96a2b571c6db"
     },
     {
      "key": "py-advanced-1:x:8",
      "kind": "case",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9289c750564b"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 12,
-    "vf": 3,
-    "compose": 1,
-    "bugline": 1,
-    "order": 1,
-    "case": 1
-   },
-   "codeLanguages": {
-    "python": 13
-   }
+   ]
   },
   {
    "id": "py-audit-1",
@@ -4117,6 +4459,7 @@
    "title": "The AI wrote this for you",
    "description": "Twelve AI-generated scripts, each with a flaw. Read, find, fix.",
    "source": "src/data/units.extra.json",
+   "hash": "6cecd41cf253",
    "cards": [],
    "missingCards": [],
    "exercises": [
@@ -4125,92 +4468,98 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1804122b663c"
     },
     {
      "key": "py-audit-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "221f5dbbacaf"
     },
     {
      "key": "py-audit-1:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0764c4ef4994"
     },
     {
      "key": "py-audit-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ff085e35845d"
     },
     {
      "key": "py-audit-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ec46874a1a5d"
     },
     {
      "key": "py-audit-1:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5aeb32a3fb15"
     },
     {
      "key": "py-audit-1:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8a8e8fd2d488"
     },
     {
      "key": "py-audit-1:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "43c8ad4a95c9"
     },
     {
      "key": "py-audit-1:c:9",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0df6762a062a"
     },
     {
      "key": "py-audit-1:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d3e8d0260f10"
     },
     {
      "key": "py-audit-1:c:11",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2e6fc89daa11"
     },
     {
      "key": "py-audit-1:c:12",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "676899ec00ec"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 12
-   },
-   "codeLanguages": {
-    "python": 12
-   }
+   ]
   },
   {
    "id": "py-test-1",
@@ -4218,48 +4567,56 @@
    "title": "Testing Python code",
    "description": "pytest, assert, test functions and files, fixtures, parametrize, testing exceptions, mocks, test-driven development, coverage, virtual environments",
    "source": "src/data/units.extra.json",
+   "hash": "5d3b5bd9580e",
    "cards": [
     {
      "id": "python-x-unit-vs-integration",
      "term": "Unit and integration tests",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "88925f09dd57"
     },
     {
      "id": "python-x-fixture",
      "term": "Fixture",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "64b7d2e6c6b4"
     },
     {
      "id": "python-x-parametrize",
      "term": "parametrize",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "357fd87c58c3"
     },
     {
      "id": "python-x-pytest-raises",
      "term": "pytest.raises",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "5f1b9e73e600"
     },
     {
      "id": "python-x-mock",
      "term": "Mock",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "3361c5b392b1"
     },
     {
      "id": "python-x-tdd",
      "term": "TDD (test-driven development)",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "1ce8481b2520"
     },
     {
      "id": "python-x-coverage",
      "term": "Test coverage",
      "topic": "tests",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "66354c2a3c8f"
     }
    ],
    "missingCards": [],
@@ -4269,80 +4626,82 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "cdfe692d9f0e"
     },
     {
      "key": "py-test-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "585d96f3053d"
     },
     {
      "key": "py-test-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c3e1cc64c9ba"
     },
     {
      "key": "py-test-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3f1dec2e3296"
     },
     {
      "key": "py-test-1:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f8213edf9c7a"
     },
     {
      "key": "py-test-1:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9f610f34243f"
     },
     {
      "key": "py-test-1:x:7",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4341e076fceb"
     },
     {
      "key": "py-test-1:x:8",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "504d7aa9d86b"
     },
     {
      "key": "py-test-1:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4c3798be7282"
     },
     {
      "key": "py-test-1:x:10",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a820539c9d4c"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 8,
-    "vf": 1,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 3
-   }
+   ]
   },
   {
    "id": "py-9",
@@ -4350,54 +4709,63 @@
    "title": "Pandas: reading data",
    "description": "read_csv, read_excel, head, info, describe.",
    "source": "src/content/units.ts",
+   "hash": "8c6c3a1233f0",
    "cards": [
     {
      "id": "python-import-pandas-as-pd",
      "term": "import pandas as pd",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "a32a51307147"
     },
     {
      "id": "python-pd-read-csv",
      "term": "pd.read_csv()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "a39c74958742"
     },
     {
      "id": "python-pd-read-excel",
      "term": "pd.read_excel()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "3b3ceadd3138"
     },
     {
      "id": "python-df-to-csv",
      "term": "df.to_csv()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "fde23259096f"
     },
     {
      "id": "python-df-head",
      "term": "df.head()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "2e249042c1e8"
     },
     {
      "id": "python-df-info",
      "term": "df.info()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "8de357ae9fb0"
     },
     {
      "id": "python-df-describe",
      "term": "df.describe()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "3fc03cba714a"
     },
     {
      "id": "python-df-column-name",
      "term": "df['column_name']",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "ee681d70838e"
     }
    ],
    "missingCards": [],
@@ -4407,81 +4775,82 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ef828d4f0abb"
     },
     {
      "key": "py-9:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7b52db928680"
     },
     {
      "key": "py-9:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b9c0a79018e9"
     },
     {
      "key": "py-9:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "99ee0bff4c8c"
     },
     {
      "key": "py-9:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "1dae51789ddd"
     },
     {
      "key": "py-9:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "055899e40a90"
     },
     {
      "key": "py-9:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "34cbd98898a5"
     },
     {
      "key": "py-9:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a58a5724f099"
     },
     {
      "key": "py-9:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a8cfa4534edf"
     },
     {
      "key": "py-9:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "333df1a89856"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-10",
@@ -4489,54 +4858,63 @@
    "title": "Pandas: cleaning and aggregating",
    "description": "rename, drop, dropna, fillna, groupby, sum, mean.",
    "source": "src/content/units.ts",
+   "hash": "29e8bb9c4bd7",
    "cards": [
     {
      "id": "python-df-rename",
      "term": "df.rename()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "ff6e0d04b2eb"
     },
     {
      "id": "python-df-drop",
      "term": "df.drop()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "c219966dde40"
     },
     {
      "id": "python-df-dropna",
      "term": "df.dropna()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "a53e978f51f3"
     },
     {
      "id": "python-df-fillna",
      "term": "df.fillna()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "2d640722e3d6"
     },
     {
      "id": "python-df-groupby",
      "term": "df.groupby()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "21de857ce657"
     },
     {
      "id": "python-df-sum",
      "term": "df.sum()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "96bc4a5d715b"
     },
     {
      "id": "python-df-mean",
      "term": "df.mean()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "5d4141a06ff5"
     },
     {
      "id": "python-df-sort-values",
      "term": "df.sort_values()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "caba91139289"
     }
    ],
    "missingCards": [],
@@ -4546,81 +4924,82 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ae1d4fe24701"
     },
     {
      "key": "py-10:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "6b8e60d9b9fa"
     },
     {
      "key": "py-10:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "55dc3c85feda"
     },
     {
      "key": "py-10:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "838e0bbbb218"
     },
     {
      "key": "py-10:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "035d3d2b7e11"
     },
     {
      "key": "py-10:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "3f335dd89833"
     },
     {
      "key": "py-10:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "62083172c2aa"
     },
     {
      "key": "py-10:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e3d3e02d84bf"
     },
     {
      "key": "py-10:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "402917a22504"
     },
     {
      "key": "py-10:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b8f55f866fb1"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-11",
@@ -4628,54 +5007,63 @@
    "title": "Pandas: analyzing",
    "description": "loc, iloc, apply, merge, value_counts, pivot_table.",
    "source": "src/content/units.ts",
+   "hash": "6cb191a63a01",
    "cards": [
     {
      "id": "python-df-loc",
      "term": "df.loc[]",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "097fff0347da"
     },
     {
      "id": "python-df-iloc",
      "term": "df.iloc[]",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "3c390476fb63"
     },
     {
      "id": "python-df-apply",
      "term": "df.apply()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "e78d60666d1d"
     },
     {
      "id": "python-pd-merge",
      "term": "pd.merge()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "5d661148b1ab"
     },
     {
      "id": "python-df-unique",
      "term": "df['col'].unique()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "1347dd3423ae"
     },
     {
      "id": "python-df-value-counts",
      "term": "df.value_counts()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "579f864872d2"
     },
     {
      "id": "python-df-astype",
      "term": "df.astype()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "8b3536f99ab1"
     },
     {
      "id": "python-df-pivot-table",
      "term": "df.pivot_table()",
      "topic": "pandas",
-     "level": null
+     "level": null,
+     "hash": "04e8d4118a69"
     }
    ],
    "missingCards": [],
@@ -4685,81 +5073,82 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "0be50b09b9bd"
     },
     {
      "key": "py-11:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "cc3773204225"
     },
     {
      "key": "py-11:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e2892cd4dc83"
     },
     {
      "key": "py-11:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e3b394a3e9c3"
     },
     {
      "key": "py-11:w:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "31295a65f510"
     },
     {
      "key": "py-11:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c579eeeeafa8"
     },
     {
      "key": "py-11:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "57e05f08d7b3"
     },
     {
      "key": "py-11:w:8",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7baf8a4878a4"
     },
     {
      "key": "py-11:w:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c69681317afc"
     },
     {
      "key": "py-11:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6ea5c57af7e1"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 7,
-    "vf": 1,
-    "bugline": 1,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 9
-   }
+   ]
   },
   {
    "id": "py-data-1",
@@ -4767,66 +5156,77 @@
    "title": "Pandas: the concepts",
    "description": "DataFrame, Series, dtype, NaN, index, joins, dates, charts, export.",
    "source": "src/content/units.ts",
+   "hash": "31883c20a202",
    "cards": [
     {
      "id": "python-x-dataframe",
      "term": "DataFrame",
      "topic": "donnees-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "eaea64fa79e8"
     },
     {
      "id": "python-x-series",
      "term": "Series",
      "topic": "donnees-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "4107a8b0b224"
     },
     {
      "id": "python-x-dtype",
      "term": "dtype",
      "topic": "donnees-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "e3989526cf82"
     },
     {
      "id": "python-x-nan",
      "term": "NaN",
      "topic": "donnees-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "63044fe88aa3"
     },
     {
      "id": "python-x-index",
      "term": "Index",
      "topic": "donnees-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "87db0aaa6450"
     },
     {
      "id": "python-x-jointure-merge",
      "term": "Join (merge)",
      "topic": "donnees-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "e07245ac2964"
     },
     {
      "id": "python-x-agregation",
      "term": "Aggregation",
      "topic": "donnees-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "72ef2f17f626"
     },
     {
      "id": "python-x-datetime",
      "term": "datetime",
      "topic": "donnees-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "b720d8d5de97"
     },
     {
      "id": "python-x-matplotlib",
      "term": "matplotlib",
      "topic": "donnees-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "0ac6f615a5f7"
     },
     {
      "id": "python-x-export",
      "term": "Export",
      "topic": "donnees-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "a2204c8cdc73"
     }
    ],
    "missingCards": [],
@@ -4836,115 +5236,122 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6ad10486c47b"
     },
     {
      "key": "py-data-1:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b85561fbfc12"
     },
     {
      "key": "py-data-1:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9c265b9f13f4"
     },
     {
      "key": "py-data-1:x:104",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d0c82e45a16c"
     },
     {
      "key": "py-data-1:x:105",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "127efa3919f7"
     },
     {
      "key": "py-data-1:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "4eb70ba57da8"
     },
     {
      "key": "py-data-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "56ab6eec72f3"
     },
     {
      "key": "py-data-1:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "43ba60c62682"
     },
     {
      "key": "py-data-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "64ba42eec841"
     },
     {
      "key": "py-data-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "84931476c007"
     },
     {
      "key": "py-data-1:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "643240010947"
     },
     {
      "key": "py-data-1:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a08591f71507"
     },
     {
      "key": "py-data-1:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8a0625bd0abc"
     },
     {
      "key": "py-data-1:c:9",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "25478310f19f"
     },
     {
      "key": "py-data-1:c:10",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "fb132298ff95"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 13,
-    "vf": 1,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 12
-   }
+   ]
   },
   {
    "id": "py-sql-1",
@@ -4952,66 +5359,77 @@
    "title": "SQL from Python",
    "description": "SELECT, JOIN, GROUP BY, INSERT / UPDATE / DELETE, keys, indexes, sqlite3, parameterized queries, pd.read_sql, ORM",
    "source": "src/data/units.extra.json",
+   "hash": "1842174b1d57",
    "cards": [
     {
      "id": "python-x-select-where-order-limit",
      "term": "SELECT / WHERE / ORDER BY / LIMIT",
      "topic": "sql",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "a16209f0a620"
     },
     {
      "id": "python-x-join-inner-left",
      "term": "JOIN (INNER and LEFT)",
      "topic": "sql",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "5078f870287a"
     },
     {
      "id": "python-x-group-by-agregats",
      "term": "GROUP BY and aggregates",
      "topic": "sql",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "705370ac4b75"
     },
     {
      "id": "python-x-insert-update-delete",
      "term": "INSERT / UPDATE / DELETE",
      "topic": "sql",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "d05518bd6ae4"
     },
     {
      "id": "python-x-cle-primaire-etrangere",
      "term": "Primary key and foreign key",
      "topic": "sql",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "d6c1df8c8d2c"
     },
     {
      "id": "python-x-index-sql",
      "term": "Index",
      "topic": "sql",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "b0c4dcf2ac08"
     },
     {
      "id": "python-x-sqlite3-connect-cursor",
      "term": "sqlite3: connect, cursor, execute, commit",
      "topic": "sql",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "2ec80f840b69"
     },
     {
      "id": "python-x-requete-parametree-injection",
      "term": "Parameterized query and SQL injection",
      "topic": "sql",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "ece0792e888a"
     },
     {
      "id": "python-x-pandas-read-sql",
      "term": "pd.read_sql()",
      "topic": "sql",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "747acc1b7e57"
     },
     {
      "id": "python-x-orm-sqlalchemy",
      "term": "ORM (SQLAlchemy)",
      "topic": "sql",
-     "level": "avance"
+     "level": "avance",
+     "hash": "cd0a0600264a"
     }
    ],
    "missingCards": [],
@@ -5021,140 +5439,146 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "43e245517ea8"
     },
     {
      "key": "py-sql-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "84e3f4eaf681"
     },
     {
      "key": "py-sql-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f2d738ece601"
     },
     {
      "key": "py-sql-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "93e3810ad457"
     },
     {
      "key": "py-sql-1:w:5",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0722e7535094"
     },
     {
      "key": "py-sql-1:w:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ee1604a27779"
     },
     {
      "key": "py-sql-1:w:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2203dd7fa99c"
     },
     {
      "key": "py-sql-1:w:8",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "cbfebe04fc44"
     },
     {
      "key": "py-sql-1:w:9",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "34e58d4bcd02"
     },
     {
      "key": "py-sql-1:w:10",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a77109361cb1"
     },
     {
      "key": "py-sql-1:x:1",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4bda78837e33"
     },
     {
      "key": "py-sql-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "dcbf158e43cc"
     },
     {
      "key": "py-sql-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a0731bd19eec"
     },
     {
      "key": "py-sql-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ef3cbd7df9a1"
     },
     {
      "key": "py-sql-1:x:5",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d60d682e0e47"
     },
     {
      "key": "py-sql-1:x:6",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0112f76f2da1"
     },
     {
      "key": "py-sql-1:x:7",
      "kind": "order",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2e5221521849"
     },
     {
      "key": "py-sql-1:x:8",
      "kind": "case",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0a7d89abf7de"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 11,
-    "vf": 3,
-    "bugline": 1,
-    "compose": 1,
-    "order": 1,
-    "case": 1
-   },
-   "codeLanguages": {
-    "python": 8,
-    "text": 5
-   }
+   ]
   },
   {
    "id": "py-ia-1",
@@ -5162,6 +5586,7 @@
    "title": "Python for AI",
    "description": "numpy, vectors and matrices, loss and gradient, the PyTorch training loop, tokens and transformers, line by line.",
    "source": "src/data/units.extra.json",
+   "hash": "c890b950283d",
    "cards": [],
    "missingCards": [],
    "exercises": [
@@ -5170,263 +5595,290 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "379c16873c43"
     },
     {
      "key": "py-ia-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "21e0016eae83"
     },
     {
      "key": "py-ia-1:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "f414049639d2"
     },
     {
      "key": "py-ia-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "15646dcc9a6c"
     },
     {
      "key": "py-ia-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "d34ad359d736"
     },
     {
      "key": "py-ia-1:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "cf4eee13380d"
     },
     {
      "key": "py-ia-1:c:7",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6009dde72310"
     },
     {
      "key": "py-ia-1:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "181c117cba87"
     },
     {
      "key": "py-ia-1:c:9",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e915d2516a06"
     },
     {
      "key": "py-ia-1:c:10",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "51959334ed3f"
     },
     {
      "key": "py-ia-1:c:11",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "94ec23b450d1"
     },
     {
      "key": "py-ia-1:c:12",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "176d2a97dd52"
     },
     {
      "key": "py-ia-1:c:13",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "412f98300f18"
     },
     {
      "key": "py-ia-1:c:14",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6a89b6976bda"
     },
     {
      "key": "py-ia-1:c:15",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "29bbfbbccddf"
     },
     {
      "key": "py-ia-1:c:16",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3c322ba09418"
     },
     {
      "key": "py-ia-1:c:17",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "afa1e5896050"
     },
     {
      "key": "py-ia-1:c:18",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "215b6b2869af"
     },
     {
      "key": "py-ia-1:c:19",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "1e6add420f33"
     },
     {
      "key": "py-ia-1:c:20",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "39945b6685e4"
     },
     {
      "key": "py-ia-1:c:21",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e9158e912426"
     },
     {
      "key": "py-ia-1:c:22",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6ea983486cbd"
     },
     {
      "key": "py-ia-1:c:23",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "7dabf96e2224"
     },
     {
      "key": "py-ia-1:c:24",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "25ee80e73595"
     },
     {
      "key": "py-ia-1:c:25",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f4d0edc0f1c7"
     },
     {
      "key": "py-ia-1:c:26",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "9e9071ba9acb"
     },
     {
      "key": "py-ia-1:c:27",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "42962fe7fe88"
     },
     {
      "key": "py-ia-1:c:28",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8a32b076f77f"
     },
     {
      "key": "py-ia-1:c:29",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "30831123635d"
     },
     {
      "key": "py-ia-1:c:30",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a99367849c0e"
     },
     {
      "key": "py-ia-1:c:31",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "044f2db642dc"
     },
     {
      "key": "py-ia-1:c:32",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "55253eba6c67"
     },
     {
      "key": "py-ia-1:c:33",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c09c260d358e"
     },
     {
      "key": "py-ia-1:c:34",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c7cad2d70d1a"
     },
     {
      "key": "py-ia-1:c:35",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "b52e396d473d"
     },
     {
      "key": "py-ia-1:c:36",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5d8e5981f7a4"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 29,
-    "vf": 4,
-    "bugline": 2,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 32
-   }
+   ]
   },
   {
    "id": "py-12",
@@ -5434,48 +5886,56 @@
    "title": "HTTP requests",
    "description": "requests.get / post, status_code, json, headers, params.",
    "source": "src/content/units.ts",
+   "hash": "978ada5090c2",
    "cards": [
     {
      "id": "python-requests-get",
      "term": "requests.get()",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "606ff227f5c4"
     },
     {
      "id": "python-requests-post",
      "term": "requests.post()",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "7688a1ef3856"
     },
     {
      "id": "python-response-status-code",
      "term": "response.status_code",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "51fe220efeb3"
     },
     {
      "id": "python-response-json",
      "term": "response.json()",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "72d4ddf3e06c"
     },
     {
      "id": "python-headers",
      "term": "headers={}",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "ad1699d03e4b"
     },
     {
      "id": "python-params",
      "term": "params={}",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "705d06b9fe43"
     },
     {
      "id": "python-time-sleep",
      "term": "time.sleep()",
      "topic": "requests",
-     "level": null
+     "level": null,
+     "hash": "daba03fc435a"
     }
    ],
    "missingCards": [],
@@ -5485,109 +5945,114 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "38a31be85750"
     },
     {
      "key": "py-12:w:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "a70903feb93a"
     },
     {
      "key": "py-12:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c325c90c587b"
     },
     {
      "key": "py-12:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2e767b156004"
     },
     {
      "key": "py-12:c:3",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "e4f7ba1de694"
     },
     {
      "key": "py-12:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ece66f79d35a"
     },
     {
      "key": "py-12:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "69dbafe6b360"
     },
     {
      "key": "py-12:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ca48b5c70954"
     },
     {
      "key": "py-12:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4c229c06b21c"
     },
     {
      "key": "py-12:w:5",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1c1475cace0d"
     },
     {
      "key": "py-12:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0ee81a3f5a94"
     },
     {
      "key": "py-12:w:6",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "5d5d90f7399a"
     },
     {
      "key": "py-12:c:7",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1f80d2ee5054"
     },
     {
      "key": "py-12:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "21347d5e53a1"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 10,
-    "vf": 1,
-    "bugline": 2,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 13
-   }
+   ]
   },
   {
    "id": "py-13",
@@ -5595,30 +6060,35 @@
    "title": "Files",
    "description": "open, with, write, os.listdir.",
    "source": "src/content/units.ts",
+   "hash": "b58da8fcd351",
    "cards": [
     {
      "id": "python-open",
      "term": "open()",
      "topic": "fichiers",
-     "level": null
+     "level": null,
+     "hash": "671f85a5cd41"
     },
     {
      "id": "python-with-open-as-f",
      "term": "with open(...) as f:",
      "topic": "fichiers",
-     "level": null
+     "level": null,
+     "hash": "53a25b9cf00f"
     },
     {
      "id": "python-write",
      "term": ".write()",
      "topic": "fichiers",
-     "level": null
+     "level": null,
+     "hash": "414322be45f9"
     },
     {
      "id": "python-os-listdir",
      "term": "os.listdir()",
      "topic": "fichiers",
-     "level": null
+     "level": null,
+     "hash": "521d41900359"
     }
    ],
    "missingCards": [],
@@ -5628,109 +6098,114 @@
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "7ddaddf4f009"
     },
     {
      "key": "py-13:w:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "86fe1f53cf0b"
     },
     {
      "key": "py-13:c:2",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "62510529b342"
     },
     {
      "key": "py-13:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "6d45661d155a"
     },
     {
      "key": "py-13:c:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "3663357a34d1"
     },
     {
      "key": "py-13:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "d4e3c1bd5fdb"
     },
     {
      "key": "py-13:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "648ab86faca2"
     },
     {
      "key": "py-13:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2b786bf701b6"
     },
     {
      "key": "py-13:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d81ae48c87ff"
     },
     {
      "key": "py-13:w:5",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2d464220b48f"
     },
     {
      "key": "py-13:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e63ccb0c5695"
     },
     {
      "key": "py-13:w:6",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c7129d755007"
     },
     {
      "key": "py-13:c:7",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e35e6ae64b94"
     },
     {
      "key": "py-13:c:8",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "55c0ceb48db9"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 10,
-    "vf": 1,
-    "bugline": 2,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 13
-   }
+   ]
   },
   {
    "id": "py-web-1",
@@ -5738,66 +6213,77 @@
    "title": "APIs, JSON and scraping",
    "description": "REST, endpoints, API keys, timeouts, BeautifulSoup, gspread, cron.",
    "source": "src/content/units.ts",
+   "hash": "8fa100b3677b",
    "cards": [
     {
      "id": "python-x-api-rest",
      "term": "REST API",
      "topic": "web-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "dff89ec66dd4"
     },
     {
      "id": "python-x-endpoint",
      "term": "Endpoint",
      "topic": "web-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "07acbcef6f99"
     },
     {
      "id": "python-x-json",
      "term": "JSON",
      "topic": "web-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "e5e190cafe5f"
     },
     {
      "id": "python-x-cle-d-api",
      "term": "API key",
      "topic": "web-py",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "38581f479275"
     },
     {
      "id": "python-x-timeout-et-erreurs-http",
      "term": "Timeout and HTTP errors",
      "topic": "web-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "759b86752ea6"
     },
     {
      "id": "python-x-beautifulsoup",
      "term": "BeautifulSoup",
      "topic": "web-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "99fcb487ac2c"
     },
     {
      "id": "python-x-scraping-responsable",
      "term": "Responsible scraping",
      "topic": "web-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "34b17b91529c"
     },
     {
      "id": "python-x-gspread",
      "term": "gspread",
      "topic": "web-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "513805be7d0a"
     },
     {
      "id": "python-x-planification-cron",
      "term": "Scheduling (cron)",
      "topic": "web-py",
-     "level": "intermediaire"
+     "level": "intermediaire",
+     "hash": "d3fd91c54bcf"
     },
     {
      "id": "python-x-rate-limiting",
      "term": "Rate limiting",
      "topic": "web-py",
-     "level": "avance"
+     "level": "avance",
+     "hash": "2b014fc28eb9"
     }
    ],
    "missingCards": [],
@@ -5807,146 +6293,154 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1f2f0dca1f03"
     },
     {
      "key": "py-web-1:x:102",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "f766ae719c16"
     },
     {
      "key": "py-web-1:x:103",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d3240f13c3ee"
     },
     {
      "key": "py-web-1:x:104",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "2c015ede6f8e"
     },
     {
      "key": "py-web-1:x:105",
      "kind": "order",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "4e63e175589d"
     },
     {
      "key": "py-web-1:c:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "2c33c68fe9ec"
     },
     {
      "key": "py-web-1:w:1",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "ca8e5baa1cc4"
     },
     {
      "key": "py-web-1:c:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "c3090add47cf"
     },
     {
      "key": "py-web-1:w:2",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "53ef296d229f"
     },
     {
      "key": "py-web-1:c:3",
      "kind": "vf",
      "priority": true,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "12c6fd6739ea"
     },
     {
      "key": "py-web-1:w:3",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "849645988adc"
     },
     {
      "key": "py-web-1:c:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "30154381f3dd"
     },
     {
      "key": "py-web-1:w:4",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "52f7f2babdc9"
     },
     {
      "key": "py-web-1:c:5",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "e481181c7dbc"
     },
     {
      "key": "py-web-1:w:5",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "bc03dfc86833"
     },
     {
      "key": "py-web-1:c:6",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": true
+     "hasOutput": true,
+     "hash": "8084d796d326"
     },
     {
      "key": "py-web-1:w:6",
      "kind": "compose",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b7cb08cdf2e8"
     },
     {
      "key": "py-web-1:c:7",
      "kind": "bugline",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "73ca23beb6d1"
     },
     {
      "key": "py-web-1:c:8",
      "kind": "qcm",
      "priority": true,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "0ea3f948c280"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 14,
-    "order": 1,
-    "vf": 1,
-    "bugline": 2,
-    "compose": 1
-   },
-   "codeLanguages": {
-    "python": 15,
-    "text": 1
-   }
+   ]
   },
   {
    "id": "py-http-1",
@@ -5954,42 +6448,49 @@
    "title": "Python and HTTP APIs",
    "description": "requests, GET and POST with JSON, status codes and raise_for_status, timeouts, headers and tokens, pagination loops, retries and backoff, a FastAPI endpoint",
    "source": "src/data/units.extra.json",
+   "hash": "a576ffea7713",
    "cards": [
     {
      "id": "python-x-requests-lib",
      "term": "requests",
      "topic": "api",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "a904863cf09b"
     },
     {
      "id": "python-x-raise-for-status",
      "term": "raise_for_status()",
      "topic": "api",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "8fa6a21ec5ef"
     },
     {
      "id": "python-x-timeout",
      "term": "Timeout",
      "topic": "api",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "ada96b9a738c"
     },
     {
      "id": "python-x-py-api-token",
      "term": "Tokens in headers",
      "topic": "api",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "2c7412e3a622"
     },
     {
      "id": "python-x-backoff",
      "term": "Retries with exponential backoff",
      "topic": "api",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "51361af409c5"
     },
     {
      "id": "python-x-fastapi",
      "term": "FastAPI",
      "topic": "api",
-     "level": "debutant"
+     "level": "debutant",
+     "hash": "dd2f385d1ea6"
     }
    ],
    "missingCards": [],
@@ -5999,80 +6500,82 @@
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1f512ac5b549"
     },
     {
      "key": "py-http-1:x:2",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "8cc24262d998"
     },
     {
      "key": "py-http-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "aae45611ca30"
     },
     {
      "key": "py-http-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1c4efa41daba"
     },
     {
      "key": "py-http-1:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "d1f43281dc92"
     },
     {
      "key": "py-http-1:x:6",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "ed6e6248281b"
     },
     {
      "key": "py-http-1:x:7",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "a053d4a8a34d"
     },
     {
      "key": "py-http-1:x:8",
      "kind": "vf",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "b70f602a17f1"
     },
     {
      "key": "py-http-1:x:9",
      "kind": "qcm",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "abc9787a47ec"
     },
     {
      "key": "py-http-1:x:10",
      "kind": "bugline",
      "priority": false,
      "readsCode": true,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "6de08869d74b"
     }
-   ],
-   "exerciseKinds": {
-    "qcm": 8,
-    "vf": 1,
-    "bugline": 1
-   },
-   "codeLanguages": {
-    "python": 4
-   }
+   ]
   },
   {
    "id": "py-case-1",
@@ -6080,6 +6583,7 @@
    "title": "Case studies",
    "description": "Automate a report, clean an export, monitor prices.",
    "source": "src/content/units.ts",
+   "hash": "ec69fc1e5081",
    "cards": [],
    "missingCards": [],
    "exercises": [
@@ -6088,42 +6592,42 @@
      "kind": "case",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "516663d75674"
     },
     {
      "key": "py-case-1:x:2",
      "kind": "case",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "1c01a989b552"
     },
     {
      "key": "py-case-1:x:3",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "de487405db33"
     },
     {
      "key": "py-case-1:x:4",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "33f45d36352e"
     },
     {
      "key": "py-case-1:x:5",
      "kind": "qcm",
      "priority": false,
      "readsCode": false,
-     "hasOutput": false
+     "hasOutput": false,
+     "hash": "c45bf3ec9548"
     }
-   ],
-   "exerciseKinds": {
-    "case": 2,
-    "qcm": 3
-   },
-   "codeLanguages": {}
+   ]
   }
  ],
  "totals": {

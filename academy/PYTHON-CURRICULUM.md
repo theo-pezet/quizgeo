@@ -6,7 +6,7 @@
 - Nothing in the mobile app was changed.
 
 **Files:**
-- `curriculum/inventory/mobile-python.json` is the snapshot of the mobile content, generated read-only by `academy/tools/mobile_python_inventory.py`.
+- `curriculum/inventory/mobile-python.json` is the snapshot of the mobile content, generated read-only by `academy/tools/mobile-inventory.mjs` (Node, since Forge tranche 3).
 - `curriculum/python.json` is the map: concepts, decisions, links and proposed projects. It is built from the explicit mapping in `curriculum/build_python_map.py`.
 - `academy/curriculum.test.mjs` checks the map against the live mobile files on every Academy CI run, including runs triggered by changes to those mobile files.
 
