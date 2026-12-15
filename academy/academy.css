@@ -835,11 +835,26 @@ table.sheet td.num {
 }
 table.sheet td.answer {
   padding: 2px;
-  min-width: 108px;
+  min-width: 84px;
 }
-table.sheet td.label,
+table.sheet {
+  width: auto;
+}
+table.sheet td:not(.answer) {
+  padding: 5px 6px;
+}
 table.sheet td.num {
   white-space: nowrap;
+}
+/* Long labels wrap so wide models (12 months, cohort totals) stay visible. */
+table.sheet td.label {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+/* Column A holds row labels: give it room; other labels stay compact. */
+table.sheet td.label:nth-child(2) {
+  min-width: 6.5em;
+  max-width: 11em;
 }
 .sheetcell {
   width: 100%;
@@ -958,4 +973,27 @@ td.answer .live {
 .demoout dd {
   margin: 0;
   font-weight: 600;
+}
+/* Professional mission: recommendation */
+#missionNote label {
+  display: block;
+  margin-bottom: 6px;
+}
+#missionText {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: 1.5;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#missionGrid label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
 }

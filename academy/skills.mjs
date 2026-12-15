@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 6;
+export const registryVersion = 7;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -98,6 +98,40 @@ export const skills = {
   "customer.subscription.apply": { label: "Compute subscription lifetime and LTV", facet: "apply" },
   "customer.subscription.recall": { label: "Know the constant-churn lifetime rule", facet: "recall" },
   "customer.subscription.interpret": { label: "Tell when the churn formula fits", facet: "interpret" },
+  // Summit phase 3, slice 2 — Budgeting & Forecasting
+  "budget.pnl.apply": { label: "Build an income statement", facet: "apply" },
+  "budget.pnl.recall": { label: "Know the lines of the income statement", facet: "recall" },
+  "budget.pnl.interpret": { label: "Pick the right profit line for a question", facet: "interpret" },
+  "budget.operating-margin.apply": { label: "Compute operating margin and leverage", facet: "apply" },
+  "budget.operating.recall": { label: "Know operating margin and leverage", facet: "recall" },
+  "budget.operating.interpret": { label: "Read operating margin and leverage", facet: "interpret" },
+  "budget.marketing-budget.apply": { label: "Build a marketing budget top-down and bottom-up", facet: "apply" },
+  "budget.marketing-budget.recall": { label: "Know top-down and bottom-up budgeting", facet: "recall" },
+  "budget.marketing-budget.interpret": { label: "Reconcile budget and plan", facet: "interpret" },
+  "budget.revenue-forecast.apply": { label: "Forecast revenue from trend or drivers", facet: "apply" },
+  "budget.forecast.recall": { label: "Tell history, assumptions and results apart", facet: "recall" },
+  "budget.forecast.interpret": { label: "Read a forecast as conditional", facet: "interpret" },
+  "budget.cost-forecast.apply": { label: "Forecast variable, step and fixed costs", facet: "apply" },
+  "budget.cost-forecast.recall": { label: "Know how costs behave with volume", facet: "recall" },
+  "budget.cost-forecast.interpret": { label: "Anticipate cost jumps", facet: "interpret" },
+  "budget.variance.apply": { label: "Compute and split budget variances", facet: "apply" },
+  "budget.variance.recall": { label: "Know how variances are signed", facet: "recall" },
+  "budget.variance.interpret": { label: "Explain a budget variance", facet: "interpret" },
+  "budget.allocation.apply": { label: "Allocate a budget across channels", facet: "apply" },
+  "budget.allocation.recall": { label: "Know allocation criteria", facet: "recall" },
+  "budget.allocation.interpret": { label: "Judge an allocation on value and cash", facet: "interpret" },
+  "budget.marginal.apply": { label: "Compute marginal CAC and the best spend", facet: "apply" },
+  "budget.marginal.recall": { label: "Tell average from marginal CAC", facet: "recall" },
+  "budget.marginal.interpret": { label: "Decide budget at the margin", facet: "interpret" },
+  "budget.scenario.apply": { label: "Run scenarios through a model", facet: "apply" },
+  "budget.scenario.recall": { label: "Know what a scenario is", facet: "recall" },
+  "budget.scenario.interpret": { label: "Use scenarios to prepare decisions", facet: "interpret" },
+  "budget.sensitivity.apply": { label: "Compute sensitivities and break-even values", facet: "apply" },
+  "budget.sensitivity.recall": { label: "Know what sensitivity analysis does", facet: "recall" },
+  "budget.sensitivity.interpret": { label: "Rank assumptions by impact", facet: "interpret" },
+  "budget.cash.apply": { label: "Forecast a month of cash", facet: "apply" },
+  "budget.cash.recall": { label: "Know how cash differs from profit", facet: "recall" },
+  "budget.cash.interpret": { label: "Judge whether growth is cash-safe", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

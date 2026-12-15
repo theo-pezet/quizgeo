@@ -29,6 +29,7 @@ const DAY = 86400000;
 export function itemsFor(skill) {
   const out = [];
   for (const l of LESSONS) {
+    if (l.kind === "mission") continue; // one fixed case: never a review
     for (const e of l.exercises ?? [])
       if (Object.values(e.skillOf).includes(skill)) out.push({ lessonId: l.id, itemId: e.id, level: e.level, kind: "exercise" });
     if ((l.checks ?? []).some((c) => c.skill === skill)) out.push({ lessonId: l.id, itemId: "check", level: 0, kind: "check" });

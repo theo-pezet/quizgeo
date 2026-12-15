@@ -6,6 +6,8 @@ import * as business from "./business.mjs";
 import * as acq from "./acquisition.mjs";
 import * as sheet from "./sheet.mjs";
 import * as cust from "./customer.mjs";
+import * as bud from "./budget.mjs";
+import * as budSheet from "./budget-sheet.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -85,6 +87,29 @@ export const EXERCISES = {
   "cust.sub-ltv@1": cust.subscriptionLtv,
   "cust.churn-change@1": cust.churnSensitivity,
   "cust.sub-payback@1": cust.subscriptionPayback,
+  "bud.pnl@1": bud.pnlBuild,
+  "bud.pnl-net@1": bud.pnlNet,
+  "bud.op-margin@1": bud.operatingMargin,
+  "bud.op-leverage@1": bud.operatingLeverage,
+  "bud.budget-topdown@1": bud.budgetTopDown,
+  "bud.budget-bottomup@1": bud.budgetBottomUp,
+  "bud.forecast-growth@1": bud.forecastGrowth,
+  "bud.forecast-cohorts@1": bud.forecastCohorts,
+  "bud.cost-forecast@1": bud.costForecast,
+  "bud.variance@1": bud.varianceBasic,
+  "bud.variance-split@1": bud.varianceSplit,
+  "bud.allocation@1": bud.allocation,
+  "bud.allocation-value@1": bud.allocationValue,
+  "bud.marginal@1": bud.marginalCac,
+  "bud.marginal-stop@1": bud.marginalStop,
+  "bud.scenarios@1": bud.scenarios,
+  "bud.sensitivity@1": bud.sensitivity,
+  "bud.cash@1": bud.cashMonth,
+  "bud.cash-profit@1": bud.cashVsProfit,
+  "sheet.forecast@1": budSheet.sheetForecast,
+  "sheet.cohorts@1": budSheet.sheetCohorts,
+  "sheet.scenarios@1": budSheet.sheetScenarios,
+  "sheet.variance@1": budSheet.sheetVariance,
 };
 
 export function exerciseFor(ref) {

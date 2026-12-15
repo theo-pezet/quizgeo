@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { parse, evaluateSheet, references, isError , shiftFormula, toCSV } from "./formula.mjs";
 import { gradeSheet } from "./grade.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
+import { SHEET_SOLUTIONS } from "../exercises/budget-sheet.mjs";
 
 const val = (cells, name) => evaluateSheet(cells)[name];
 
@@ -77,6 +78,7 @@ test("every sheet exercise: reference formulas pass on 200 seeds, including hidd
     "sheet.margins@1": { D2: "=(B2-C2)/B2*100", D3: "=(B3-C3)/B3*100", D4: "=(B4-C4)/B4*100" },
     "sheet.totals@1": { B6: "=SUM(B2:B5)", C6: "=C2+C3+C4+C5", E6: "=B6/C6" },
     "sheet.break-even@1": { B7: "=B1-B2-B3-B1*B4/100", B8: "=B5/B7" },
+    ...Object.fromEntries(Object.entries(SHEET_SOLUTIONS).map(([k, v]) => [k + "@1", v])),
   };
   for (const [key, answers] of Object.entries(reference))
     for (let seed = 1; seed <= 200; seed++) {
@@ -178,4 +180,17 @@ test("CSV export: values vs formulas, quoting, and formula injection neutralised
         if (/^[=+\-@\t\r]/.test(f)) assert.ok(/^=(SUM|AVERAGE|ROUND|\$?[A-M])/.test(f) || /^-\d/.test(f), "unexpected trigger: " + f);
       }
   assert.throws(() => toCSV(cells, b, "html"));
+});
+
+test("phase 3 slice 2: forgetting the $ breaks a filled-down forecast", () => {
+  const ex = EXERCISES["sheet.forecast@1"](4);
+  const relative = { B4: "=B3*(1+B1/100)" };
+  for (let row = 5; row <= 8; row++) relative["B" + row] = shiftFormula(relative["B" + (row - 1)], 1);
+  assert.equal(relative.B5, "=B4*(1+B2/100)");
+  const items = gradeSheet(ex.sheet, ex.fields, relative).items;
+  assert.equal(items[0].status, "correct");
+  assert.ok(items.slice(1).every((i) => i.status === "incorrect"), "B2 is a label: #VALUE!, not the growth rate");
+  const fixed = { B4: "=B3*(1+$B$1/100)" };
+  for (let row = 5; row <= 8; row++) fixed["B" + row] = shiftFormula(fixed["B" + (row - 1)], 1);
+  assert.ok(gradeSheet(ex.sheet, ex.fields, fixed).items.every((i) => i.status === "correct"));
 });

@@ -8,12 +8,13 @@
 // for the form "item".
 
 import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
-import { beginItem, submitItem, nextItem, slotOf, help, helpOf } from "./progress.mjs";
+import { beginItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { skills as REGISTRY } from "./skills.mjs";
 import { schedule, dueReviews, startReview, reviewSlot, REVIEW } from "./review.mjs";
 import { evaluateSheet, isError, sheetBounds, shiftFormula, toCSV } from "./sheet/formula.mjs";
 import { cohortCurve } from "./sim/cohort.mjs";
+import { customersFor, marginalCac } from "./sim/forecast.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -82,6 +83,14 @@ export function createLessonsUI(ctx) {
             })
             .join("")}</div></div>`
         : "") +
+      ((c.missions ?? []).length
+        ? `<div class="section"><h2>Professional mission</h2><div class="rows">${c.missions
+            .map((mid) => {
+              const m = lessonById[mid];
+              return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} · about ${m.minutes} min · Builds on: ${esc(m.prerequisites.map((p) => lessonById[p]?.title).filter(Boolean).join(", "))}</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
+            })
+            .join("")}</div></div>`
+        : "") +
       (c.planned.length
         ? `<div class="section"><h2>Planned in this chapter</h2><ul class="muted">${c.planned.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
         : "")
@@ -91,6 +100,7 @@ export function createLessonsUI(ctx) {
   function lessonPage(id) {
     const l = lessonById[id];
     if (!l) return overview();
+    if (l.kind === "mission") return mission(l);
     const c = CHAPTERS.find((x) => x.id === l.chapter);
     return (
       `<div class="actions back">${btn("← " + esc(c.title), "l-chapter-" + c.id)}</div>` +
@@ -122,6 +132,60 @@ export function createLessonsUI(ctx) {
  <div class="actions">${btn("Practise this →", "l-tab-practice", true)}</div>
  </div><aside><div class="panel"><h3>Quick check</h3><p class="muted tiny">No calculation. Checks that the idea is clear.</p>
  ${l.checks.length ? item(l, "check") : ""}<p class="muted tiny">${l.checks.length} questions in this lesson's bank: “Try another question” draws the next one.</p></div></aside></div>`;
+  }
+
+  // ---------- Professional mission ----------
+  // Graded analysis steps (ordinary items), then an open recommendation:
+  // saved as a note (versions kept, included in backups), assessed by the
+  // learner with a grid, compared with a model answer. Never auto-graded.
+  const selfKey = (m) => `${m.id}@1#self-assessment`;
+  const noteKey = (m) => `${m.id}@1`;
+  const shownModel = new Set();
+  function missionStatus(m) {
+    const done = new Set(attemptsOf(m.id).filter((a) => Object.values(a.results).every((x) => x === "correct")).map((a) => a.itemId)).size;
+    const wrote = (recommendation(st(), noteKey(m)) ?? "").trim().length > 0;
+    return done || wrote ? `${done}/${m.exercises.length} steps solved${wrote ? " · recommendation written" : ""}` : "Not started";
+  }
+  function mission(m) {
+    const c = CHAPTERS.find((x) => x.id === m.chapter);
+    const current = currentItem[m.id] ?? "brief";
+    const tabs = [["brief", "Brief"], ...m.exercises.map((e) => [e.id, `${e.level} · ${e.title}`]), ["recommend", "Recommendation"]];
+    const body =
+      current === "brief"
+        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="tag">Fictional company · invented figures</p><div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
+        : current === "recommend"
+          ? recommend(m)
+          : `<div class="lesson">${item(m, current)}</div>`;
+    return (
+      `<div class="actions back">${btn("← " + esc(c.title), "l-chapter-" + c.id)}</div>` +
+      heading("PROFESSIONAL MISSION", esc(m.title.replace(/^Mission: /, "")), esc(m.summary)) +
+      `<div class="tabs" role="group" aria-label="Mission part">${tabs.map(([k, label]) => `<button class="${current === k ? "active" : ""}" aria-pressed="${current === k}" data-action="l-item-${m.id}|${k}">${esc(label)}</button>`).join("")}</div>` +
+      `<div class="workspace">${body}<aside><div class="panel"><h3>Mission</h3><p class="muted tiny">${esc(missionStatus(m))}</p><p class="muted tiny">${esc(m.professional)}</p>${calculator()}</div></aside></div>`
+    );
+  }
+  function recommend(m) {
+    const rec = m.recommendation;
+    const text = recommendation(st(), noteKey(m)) ?? "";
+    const checked = new Set((recommendation(st(), selfKey(m)) ?? "").split(",").filter(Boolean));
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const open = shownModel.has(m.id);
+    return `<div class="lesson">
+ <h2>Your recommendation</h2>
+ <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. It is saved on this device (and in backups), with its previous versions.</p>
+ <ul>${rec.prompt.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+ <form id="missionNote" data-mission="${esc(m.id)}"><label for="missionText"><strong>Recommendation</strong> <span class="muted tiny" id="wordCount">${words} words · aim for about ${rec.limit}</span></label>
+ <textarea id="missionText" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
+ <button class="btn primary">Save my recommendation</button> <span class="tiny muted" role="status" id="missionSaved"></span></form>
+ <h2>Self-assessment</h2>
+ <p class="muted tiny">Tick what your recommendation does. This is for you: it is not evidence in the passport.</p>
+ <form id="missionGrid" data-mission="${esc(m.id)}"><fieldset class="choice"><legend><strong>My recommendation…</strong></legend>${rec.criteria.map((cr, i) => `<label><input type="checkbox" name="c${i}" value="${i}"${checked.has(String(i)) ? " checked" : ""}> ${esc(cr)}</label>`).join("")}</fieldset><p class="tiny muted" role="status" id="gridScore">${checked.size}/${rec.criteria.length} criteria met</p></form>
+ <h2>Model answer</h2>
+ ${
+   open
+     ? `<div class="explain">${rec.modelAnswer.map((p) => `<p>${esc(p)}</p>`).join("")}<h3>Other defensible answers</h3><ul>${rec.alternatives.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`
+     : `<p class="muted tiny">${words ? "Compare once you are done." : "Write yours first: reading the model answer before writing turns the mission into a reading exercise."}</p>${btn("Show the model answer", "l-model-" + m.id)}`
+ }
+ </div>`;
   }
 
   function practice(l) {
@@ -191,39 +255,66 @@ export function createLessonsUI(ctx) {
   // ---------- Interactive demo (Learn tab) ----------
   // Moves assumptions and shows their consequences. Nothing is recorded:
   // exploring a demo is not evidence of competence.
-  const DEMO_FIELDS = [
-    { key: "aov", label: "Order value", min: 20, max: 150, step: 5, value: 60, show: (v) => "€" + v },
-    { key: "rate", label: "Contribution margin rate", min: 10, max: 60, step: 1, value: 30, show: (v) => v + "%" },
-    { key: "ret", label: "Customers ordering in month 1", min: 0, max: 40, step: 1, value: 15, show: (v) => v + "%" },
-    { key: "decay", label: "How fast returns fade", min: 0.1, max: 1.5, step: 0.1, value: 0.5, show: (v) => (v <= 0.3 ? "slowly" : v <= 0.8 ? "moderately" : "fast") + ` (${v})` },
-    { key: "cac", label: "CAC", min: 5, max: 120, step: 1, value: 35, show: (v) => "€" + v },
-  ];
+  const eur2 = (n) => (n < 0 ? "−€" : "€") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const DEMOS = {
+    ltv: {
+      title: "Try it: what moves LTV and payback",
+      note: "A teaching model: every customer orders in month 0; returns then fade month after month. Move the assumptions and watch the curve. Nothing here is recorded in your passport.",
+      fields: [
+        { key: "aov", label: "Order value", min: 20, max: 150, step: 5, value: 60, show: (v) => "€" + v },
+        { key: "rate", label: "Contribution margin rate", min: 10, max: 60, step: 1, value: 30, show: (v) => v + "%" },
+        { key: "ret", label: "Customers ordering in month 1", min: 0, max: 40, step: 1, value: 15, show: (v) => v + "%" },
+        { key: "decay", label: "How fast returns fade", min: 0.1, max: 1.5, step: 0.1, value: 0.5, show: (v) => (v <= 0.3 ? "slowly" : v <= 0.8 ? "moderately" : "fast") + ` (${v})` },
+        { key: "cac", label: "CAC", min: 5, max: 120, step: 1, value: 35, show: (v) => "€" + v },
+      ],
+      output(v) {
+        const rows = cohortCurve({ params: { firstAov: v.aov, repeatAov: v.aov, contributionRate: v.rate / 100, firstReturn: v.ret / 100, decay: v.decay } }, 24);
+        const cum = rows.map((r) => Math.round(r.cumContributionPerCustomer * 100) / 100);
+        const pay = cum.findIndex((c) => c >= v.cac);
+        return `<dl class="demoout">
+ <div><dt>First order, after CAC</dt><dd>${eur2(cum[0] - v.cac)}</dd></div>
+ <div><dt>12-month contribution LTV</dt><dd>${eur2(cum[11])}</dd></div>
+ <div><dt>24-month contribution LTV</dt><dd>${eur2(cum[23])}</dd></div>
+ <div><dt>LTV/CAC (12 months)</dt><dd>${(Math.round((cum[11] / v.cac) * 100) / 100).toLocaleString("en-GB")}×</dd></div>
+ <div><dt>Payback</dt><dd>${pay === -1 ? "not within 24 months" : pay === 0 ? "on the first order" : "month " + pay}</dd></div>
+ </dl>${lineChart({ title: "Cumulative contribution per customer vs CAC (€)", unit: "€", labels: cum.map((_, i) => "M" + i), series: [{ name: "Cumulative contribution", values: cum }], reference: { name: "CAC", value: v.cac } })}`;
+      },
+    },
+    marginal: {
+      title: "Try it: where does the next euro stop paying?",
+      note: "A teaching model of diminishing returns: new customers = scale × spend^elasticity, calibrated so that €10,000 buys customers at the CAC you set. Nothing here is recorded in your passport.",
+      fields: [
+        { key: "spend", label: "Monthly ad spend", min: 2000, max: 40000, step: 1000, value: 10000, show: (v) => "€" + v.toLocaleString("en-GB") },
+        { key: "cac", label: "CAC at €10,000 a month", min: 15, max: 60, step: 1, value: 30, show: (v) => "€" + v },
+        { key: "e", label: "How fast returns diminish", min: 0.5, max: 0.9, step: 0.05, value: 0.7, show: (v) => (v >= 0.8 ? "slowly" : v >= 0.65 ? "moderately" : "fast") + ` (elasticity ${v})` },
+        { key: "value", label: "Contribution per new customer (12 months)", min: 10, max: 120, step: 1, value: 45, show: (v) => "€" + v },
+      ],
+      output(v) {
+        const resp = { elasticity: v.e, scale: 10000 / v.cac / 10 ** v.e };
+        const n = customersFor(v.spend, resp);
+        const levels = Array.from({ length: 20 }, (_, i) => (i + 1) * 2000);
+        const net = levels.map((s) => customersFor(s, resp) * v.value - s);
+        const best = levels[net.indexOf(Math.max(...net))];
+        const marg = marginalCac(v.spend, resp);
+        return `<dl class="demoout">
+ <div><dt>New customers</dt><dd>${Math.round(n).toLocaleString("en-GB")}</dd></div>
+ <div><dt>Average CAC</dt><dd>${eur2(v.spend / n)}</dd></div>
+ <div><dt>Marginal CAC (next customer)</dt><dd>${eur2(marg)}</dd></div>
+ <div><dt>Contribution after ads</dt><dd>${eur2(n * v.value - v.spend)}</dd></div>
+ <div><dt>Best spend in this model</dt><dd>about €${best.toLocaleString("en-GB")}</dd></div>
+ </dl><p class="tiny muted">${marg <= v.value ? "The next customer still costs less than they bring: more budget would add contribution." : "The next customer costs more than they bring: this budget is past the point where extra spend pays."}</p>${lineChart({ title: "Value of new customers vs spend (€)", unit: "€", labels: levels.map((s) => "€" + s / 1000 + "k"), series: [{ name: "Value of new customers", values: levels.map((s) => Math.round(customersFor(s, resp) * v.value)) }, { name: "Ad spend", values: levels }] })}`;
+      },
+    },
+  };
   const demoValues = {};
-  function demoResult(v) {
-    const rows = cohortCurve({ params: { firstAov: v.aov, repeatAov: v.aov, contributionRate: v.rate / 100, firstReturn: v.ret / 100, decay: v.decay } }, 24);
-    const cum = rows.map((r) => Math.round(r.cumContributionPerCustomer * 100) / 100);
-    const pay = cum.findIndex((c) => c >= v.cac);
-    const ltv12 = cum[11];
-    return { cum, pay, ltv12, ltv24: cum[23], ratio: ltv12 / v.cac, first: cum[0] - v.cac };
-  }
-  function demoOutput(v) {
-    const r = demoResult(v);
-    const eur2 = (n) => (n < 0 ? "−€" : "€") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return `<dl class="demoout">
- <div><dt>First order, after CAC</dt><dd>${eur2(r.first)}</dd></div>
- <div><dt>12-month contribution LTV</dt><dd>${eur2(r.ltv12)}</dd></div>
- <div><dt>24-month contribution LTV</dt><dd>${eur2(r.ltv24)}</dd></div>
- <div><dt>LTV/CAC (12 months)</dt><dd>${(Math.round(r.ratio * 100) / 100).toLocaleString("en-GB")}×</dd></div>
- <div><dt>Payback</dt><dd>${r.pay === -1 ? "not within 24 months" : r.pay === 0 ? "on the first order" : "month " + r.pay}</dd></div>
- </dl>${lineChart({ title: "Cumulative contribution per customer vs CAC (€)", unit: "€", labels: r.cum.map((_, i) => "M" + i), series: [{ name: "Cumulative contribution", values: r.cum }], reference: { name: "CAC", value: v.cac } })}`;
-  }
   function demo(l) {
-    if (l.demo?.type !== "ltv") return "";
-    const v = (demoValues[l.id] ??= Object.fromEntries(DEMO_FIELDS.map((f) => [f.key, f.value])));
-    return `<h2>Try it: what moves LTV and payback</h2>
- <p class="muted tiny">A teaching model: every customer orders in month 0; returns then fade month after month. Move the assumptions and watch the curve. Nothing here is recorded in your passport.</p>
- <form id="demo" class="demo" data-lesson="${esc(l.id)}">${DEMO_FIELDS.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
- <div id="demoOut" aria-live="polite">${demoOutput(v)}</div>`;
+    const d = DEMOS[l.demo?.type];
+    if (!d) return "";
+    const v = (demoValues[l.id] ??= Object.fromEntries(d.fields.map((f) => [f.key, f.value])));
+    return `<h2>${esc(d.title)}</h2>
+ <p class="muted tiny">${esc(d.note)}</p>
+ <form id="demo" class="demo" data-lesson="${esc(l.id)}">${d.fields.map((f) => `<label><span>${esc(f.label)} <output data-for="${f.key}">${esc(f.show(v[f.key]))}</output></span><input type="range" name="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v[f.key]}"></label>`).join("")}</form>
+ <div id="demoOut" aria-live="polite">${d.output(v)}</div>`;
   }
 
   function field(slot, f, i) {
@@ -252,7 +343,7 @@ export function createLessonsUI(ctx) {
         if (answer.has(name)) {
           const f = fields.find((x) => x.key === name);
           const err = errors[slot]?.[name];
-          html += `<td class="answer"><input class="sheetcell" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name])}</span></td>`;
+          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name])}</span></td>`;
         } else {
           const v = sheet.cells[name];
           html += `<td class="${typeof v === "number" ? "num" : "label"}">${esc(cellText(v))}</td>`;
@@ -264,25 +355,26 @@ export function createLessonsUI(ctx) {
     html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>`;
     // Inside the answer form: type="button" so they never submit it.
     const tool = (label, action) => btn(label, action).replace("<button", '<button type="button"');
-    html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
-    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (or Ctrl+D) copies the formula of the selected cell into the answer cells below it, moving references that have no $. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
+    html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Fill right", "l-fillright")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
+    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
   }
   // Fill down: from `from` into the answer cells directly below it, in the
   // same column, while they are answer cells. Returns the cells filled.
-  function fillDown(form, from) {
+  function fillDown(form, from, across = false) {
     const p = st().pending[form.dataset.slot];
     if (!p || !from?.dataset?.cell) return [];
-    const col = from.dataset.cell[0],
+    const col = from.dataset.cell.charCodeAt(0),
       row = Number(from.dataset.cell.slice(1));
     const formula = from.value.trim();
     if (!formula.startsWith("=")) return null;
     const filled = [];
-    for (let r = row + 1; ; r++) {
-      const cell = form.querySelector(`.sheetcell[data-cell="${col}${r}"]`);
+    for (let k = 1; ; k++) {
+      const name = across ? String.fromCharCode(col + k) + row : String.fromCharCode(col) + (row + k);
+      const cell = form.querySelector(`.sheetcell[data-cell="${name}"]`);
       if (!cell) break;
-      cell.value = shiftFormula(formula, r - row);
+      cell.value = across ? shiftFormula(formula, 0, k) : shiftFormula(formula, k);
       input(cell);
-      filled.push(cell.dataset.cell);
+      filled.push(name);
     }
     return filled;
   }
@@ -292,16 +384,17 @@ export function createLessonsUI(ctx) {
     const note = document.getElementById("sheetToolNote");
     const p = form && st().pending[form.dataset.slot];
     if (!p?.snapshot.sheet) return;
-    if (kind === "filldown") {
+    if (kind === "filldown" || kind === "fillright") {
       const from = form.querySelector(`.sheetcell[data-cell="${lastCell}"]`) ?? form.querySelector(".sheetcell");
+      const where = kind === "fillright" ? "to the right of" : "below";
       let filled;
       try {
-        filled = fillDown(form, from);
+        filled = fillDown(form, from, kind === "fillright");
       } catch (e) {
         note.textContent = isError(e) ? `${e.code} ${e.message}` : "This formula cannot be filled down.";
         return;
       }
-      note.textContent = filled === null ? `Type a formula (=…) in ${from.dataset.cell} first, then fill it down.` : filled.length ? `Filled ${filled.join(", ")} from ${from.dataset.cell}.` : `No answer cell below ${from.dataset.cell}.`;
+      note.textContent = filled === null ? `Type a formula (=…) in ${from.dataset.cell} first, then fill it.` : filled.length ? `Filled ${filled.join(", ")} from ${from.dataset.cell}.` : `No answer cell ${where} ${from.dataset.cell}.`;
       return;
     }
     const fields = p.snapshot.fields.map((f) => f.key);
@@ -348,7 +441,7 @@ export function createLessonsUI(ctx) {
  ${
    isCheck
      ? ""
-     : `<div class="actions">${p.hint < 3 ? btn(HINT_BUTTONS[p.hint], "l-hint-" + ref) : ""}${slot.startsWith("rv:") ? "" : btn("Skip to a new case", "l-next-" + ref)}</div>
+     : `<div class="actions">${p.hint < 3 ? btn(HINT_BUTTONS[p.hint], "l-hint-" + ref) : ""}${slot.startsWith("rv:") || l.kind === "mission" ? "" : btn("Skip to a new case", "l-next-" + ref)}</div>
  ${p.hint ? `<div class="explain" tabindex="-1" id="hint">${hints.slice(0, p.hint).map((h, i) => `<p><strong>Hint ${i + 1}</strong> · ${esc(h)}</p>`).join("")}${btn("Back to answer", "l-focus")}</div>` : ""}`
  }</div>`;
   }
@@ -380,7 +473,9 @@ export function createLessonsUI(ctx) {
  <div class="actions">${
    inReview
      ? btn(dueReviews(st()).length ? "Next review →" : "Back to reviews", "l-reviews", true) + btn("Open the lesson", "l-lesson-" + l.id)
-     : (isCheck ? btn("Try another question", "l-next-" + ref, true) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !next)) +
+     : l.kind === "mission"
+       ? btn("Retry this step", "l-retry-" + ref) + btn(next ? `Step ${next.level} →` : "Write the recommendation →", "l-item-" + l.id + "|" + (next ? next.id : "recommend"), true)
+       : (isCheck ? btn("Try another question", "l-next-" + ref, true) : btn("Retry this case", "l-retry-" + ref) + btn("New case →", "l-next-" + ref, !next)) +
        (!isCheck && next ? btn(`Level ${next.level} →`, "l-item-" + l.id + "|" + next.id, true) : "")
  }</div>`;
   }
@@ -394,7 +489,9 @@ export function createLessonsUI(ctx) {
     const l = lessonById[id];
     st().prefs ??= {};
     st().prefs.last = { lessonId: id };
-    help(st(), "definition", lessonSkills(l), l.title + " lesson");
+    // Entering a lesson shows its explanation (an exposure); a mission's
+    // brief shows no formula, so it records none.
+    if (l.kind !== "mission") help(st(), "definition", lessonSkills(l), l.title + " lesson");
     ctx.save();
   }
 
@@ -489,8 +586,13 @@ export function createLessonsUI(ctx) {
         ctx.save();
         return ctx.go(here(lessonId), "#hint");
       }
+      case "model":
+        shownModel.add(arg);
+        return ctx.go("lesson:" + arg, ".explain");
       case "filldown":
         return sheetTool("filldown");
+      case "fillright":
+        return sheetTool("fillright");
       case "csv":
         return sheetTool(arg === "formulas" ? "formulas" : "values");
       case "focus":
@@ -509,6 +611,13 @@ export function createLessonsUI(ctx) {
   }
 
   function submit(form) {
+    if (form.id === "missionNote") {
+      const m = lessonById[form.dataset.mission];
+      const changed = note(st(), noteKey(m), form.elements.text.value);
+      ctx.save();
+      document.getElementById("missionSaved").textContent = changed ? "Saved." : "No change to save.";
+      return;
+    }
     const slot = form.dataset.slot;
     const values = Object.fromEntries(new FormData(form));
     drafts[slot] = values;
@@ -528,14 +637,28 @@ export function createLessonsUI(ctx) {
 
   function input(el) {
     const form = el.form;
+    if (form?.id === "missionNote") {
+      const t = el.value.trim();
+      document.getElementById("wordCount").textContent = `${t ? t.split(/\s+/).length : 0} words · aim for about ${lessonById[form.dataset.mission].recommendation.limit}`;
+      return;
+    }
+    if (form?.id === "missionGrid") {
+      const m = lessonById[form.dataset.mission];
+      const ticked = [...form.querySelectorAll("input:checked")].map((x) => x.value);
+      note(st(), selfKey(m), ticked.join(","));
+      ctx.save();
+      document.getElementById("gridScore").textContent = `${ticked.length}/${m.recommendation.criteria.length} criteria met`;
+      return;
+    }
     if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
     if (form?.id === "demo") {
       const v = demoValues[form.dataset.lesson];
-      const f = DEMO_FIELDS.find((x) => x.key === el.name);
+      const d = DEMOS[lessonById[form.dataset.lesson]?.demo?.type];
+      const f = d?.fields.find((x) => x.key === el.name);
       if (!v || !f) return;
       v[f.key] = Math.min(f.max, Math.max(f.min, Number(el.value)));
       form.querySelector(`[data-for="${f.key}"]`).textContent = f.show(v[f.key]);
-      document.getElementById("demoOut").innerHTML = demoOutput(v);
+      document.getElementById("demoOut").innerHTML = d.output(v);
       return;
     }
     if (form?.id !== "item") return;
@@ -556,16 +679,21 @@ export function createLessonsUI(ctx) {
     const el = e.target;
     if (!el.classList?.contains("sheetcell")) return;
     lastCell = el.dataset.cell;
-    // Ctrl+D (Cmd+D): fill this cell from the answer cell above, as in spreadsheets.
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+    // Ctrl+D / Ctrl+R (Cmd on Mac): fill this cell from the answer cell above
+    // or on the left, as in spreadsheets.
+    if ((e.ctrlKey || e.metaKey) && ["d", "r"].includes(e.key.toLowerCase())) {
       e.preventDefault();
-      const above = el.form.querySelector(`.sheetcell[data-cell="${el.dataset.cell[0]}${Number(el.dataset.cell.slice(1)) - 1}"]`);
+      const right = e.key.toLowerCase() === "r";
+      const c = el.dataset.cell.charCodeAt(0),
+        row = Number(el.dataset.cell.slice(1));
+      const name = right ? String.fromCharCode(c - 1) + row : String.fromCharCode(c) + (row - 1);
+      const source = el.form.querySelector(`.sheetcell[data-cell="${name}"]`);
       const note = document.getElementById("sheetToolNote");
-      if (!above?.value.trim().startsWith("=")) return void (note.textContent = "Ctrl+D copies the formula of the answer cell just above.");
+      if (!source?.value.trim().startsWith("=")) return void (note.textContent = right ? "Ctrl+R copies the formula of the answer cell just on the left." : "Ctrl+D copies the formula of the answer cell just above.");
       try {
-        el.value = shiftFormula(above.value.trim(), 1);
+        el.value = right ? shiftFormula(source.value.trim(), 0, 1) : shiftFormula(source.value.trim(), 1);
         input(el);
-        note.textContent = `Filled ${el.dataset.cell} from ${above.dataset.cell}.`;
+        note.textContent = `Filled ${el.dataset.cell} from ${source.dataset.cell}.`;
       } catch (err) {
         note.textContent = isError(err) ? `${err.code} ${err.message}` : "This formula cannot be filled down.";
       }

@@ -32,13 +32,22 @@ SHEET_ANSWERS = {
     "B6": "=SUM(B2:B5)", "C6": "=SUM(C2:C5)", "E6": "=B6/C6",
     "B7": "=B1-B2-B3-B1*B4/100", "B8": "=B5/B7",
 }
+# Budgeting sheets (exercises/budget-sheet.mjs SHEET_SOLUTIONS), by generator.
+BUDGET_SHEETS = {
+    "sheet-forecast": {f"B{r}": f"=B{r-1}*(1+$B$1/100)" for r in range(4, 9)},
+    "sheet-cohorts": {**{f"F{r}": f"=SUM(B{r}:E{r})" for r in range(2, 6)}, "E6": "=SUM(E2:E5)", "E7": "=(E6-E5)/E6*100"},
+    "sheet-scenarios": {**{f"{c}4": f"={c}2*$B$7*$B$8/100" for c in "BCD"}, **{f"{c}5": f"={c}4-$B$9" for c in "BCD"}},
+    "sheet-variance": {**{f"D{r}": f"=C{r}-B{r}" for r in range(2, 5)}, **{f"E{r}": f"=D{r}/B{r}*100" for r in range(2, 5)}},
+}
 
 
 def fill_expected(page, slot, wrong=False):
     fields = saved(page)["pending"][slot]["snapshot"]["fields"]
     for f in fields:
         if f["type"] == "formula":
-            page.fill(f'#item input[name="{f["key"]}"]', SHEET_ANSWERS[f["key"]])
+            item = slot.split("/")[-1]
+            answer = BUDGET_SHEETS[item][f["key"]] if item in BUDGET_SHEETS else SHEET_ANSWERS[f["key"]]
+            page.fill(f'#item input[name="{f["key"]}"]', answer)
         elif f["type"] == "choice":
             choice = f["expected"] if not wrong else (f["expected"] + 1) % len(f["options"])
             page.locator(f'#item input[name="{f["key"]}"][value="{choice}"]').check()
@@ -54,7 +63,7 @@ def test_programme_lists_nine_chapters_with_status(page):
     text = page.locator("main").inner_text()
     for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
         assert title in text
-    assert text.count("Planned") == 5
+    assert text.count("Planned") == 4
     assert text.count("Partly available") == 1, "Business Finance still has planned lessons"
     act(page, "l-chapter-acquisition")
     text = page.locator("main").inner_text()
@@ -286,4 +295,55 @@ def test_spreadsheet_fill_down_and_safe_csv_downloads(page):
     assert "=(" not in text and "Margin %" in text
     page.click("#item button.primary")
     assert "3/3 correct" in page.locator("#review").inner_text()
+    assert page.errors == []
+
+
+def test_marginal_demo_explains_the_next_euro(page):
+    open_lesson(page, "budgeting", "bud.marginal")
+    before = json.dumps(saved(page).get("attempts"))
+    out = page.locator("#demoOut").inner_text()
+    assert "Marginal CAC" in out and "Best spend" in out
+    spend = page.locator('#demo input[name="spend"]')
+    spend.fill("40000")
+    spend.dispatch_event("input")
+    assert "past the point" in page.locator("#demoOut").inner_text()
+    label = page.get_attribute("#demoOut .chart svg", "aria-label")
+    assert "Value of new customers" in label and "Ad spend" in label
+    assert json.dumps(saved(page).get("attempts")) == before
+    assert page.evaluate(CONTRAST) == []
+
+
+def test_mission_steps_recommendation_grid_and_model_answer(page):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-budgeting")
+    assert "Professional mission" in page.locator("main").inner_text()
+    act(page, "l-lesson-mission.qbr")
+    assert "Fictional company" in page.locator("main").inner_text()
+    act(page, "l-item-mission.qbr|pnl")
+    assert page.locator("[data-action^='l-next-']").count() == 0, "one fixed case: no new case to skip to"
+    fill_expected(page, "ex:mission.qbr/pnl")
+    page.click("#item button.primary")
+    assert "3/3 correct" in page.locator("#review").inner_text()
+    act(page, "l-item-mission.qbr|channels")
+    act(page, "l-item-mission.qbr|recommend")
+    assert "Write yours first" in page.locator("main").inner_text()
+    page.fill("#missionText", "Plan B: cut Social to 14000 because its marginal CAC is 50 against a 38 LTV.")
+    page.locator("#missionText").dispatch_event("input")
+    assert "16 words" in page.locator("#wordCount").inner_text()
+    page.click("#missionNote button.primary")
+    assert "Saved" in page.locator("#missionSaved").inner_text()
+    page.locator('#missionGrid input[value="2"]').check()
+    assert "1/9" in page.locator("#gridScore").inner_text()
+    notes = {n["caseId"]: n["text"] for n in saved(page)["notes"]}
+    assert notes["mission.qbr@1"].startswith("Plan B") and notes["mission.qbr@1#self-assessment"] == "2"
+    act(page, "l-model-mission.qbr")
+    text = page.locator("main").inner_text()
+    assert "Other defensible answers" in text and "Plan A (no change)" in text
+    assert page.evaluate(CONTRAST) == []
+    page.reload()
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-budgeting")
+    assert "recommendation written" in page.locator("main").inner_text()
     assert page.errors == []

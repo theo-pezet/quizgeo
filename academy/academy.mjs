@@ -541,7 +541,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.target;
-  if (form.id === "item") return lessonsUI.submit(form);
+  if (form.id === "item" || form.id === "missionNote") return lessonsUI.submit(form);
   const values = Object.fromEntries(new FormData(form));
   if (form.id === "calc") {
     const r = compute(values.left, values.op, values.right);
