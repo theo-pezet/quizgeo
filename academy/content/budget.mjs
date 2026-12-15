@@ -265,7 +265,7 @@ export const BUDGET_LESSONS = [
       "Most channels show diminishing returns: the first euros reach the most interested people, later euros reach less interested ones at a higher price.",
       "Average CAC = total spend ÷ total customers. Marginal CAC = extra spend ÷ extra customers, for the last block of budget. The marginal CAC is above the average as soon as returns diminish.",
       "Keep adding budget while the marginal CAC is below what a new customer brings (contribution LTV over your horizon). The average CAC can still look fine long after the last euros stopped paying.",
-      "The response curves in this lesson are a teaching model with stated assumptions; real curves are estimated from tests (holdouts, budget splits) and are uncertain.",
+      "The response curves in this lesson are a teaching model with stated assumptions; real curves are estimated from tests (holdouts, budget splits) and are uncertain. The model is only meant for budgets of the same order as the ones tested: near zero it would say the first customers are almost free, which no real channel offers (minimum budgets, creative and set-up costs, a learning phase).",
     ],
     formula: { name: "At the margin", text: "Marginal CAC = Δspend ÷ Δcustomers\nAdd budget while marginal CAC < contribution per new customer" },
     example: {

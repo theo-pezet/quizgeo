@@ -36,7 +36,7 @@ test("errors are values, with explanations", () => {
   assert.equal(v.A5.code, "#VALUE!");
   assert.equal(v.A6.code, "#DIV/0!", "empty cells are skipped by AVERAGE, as in spreadsheets");
   assert.equal(v.A7.code, "#SYNTAX!");
-  assert.match(v.A7.message, /only works inside SUM or AVERAGE/);
+  assert.match(v.A7.message, /only works inside SUM, AVERAGE, MIN or MAX/);
 });
 
 test("syntax errors and unknown names are refused by the parser", () => {
@@ -198,4 +198,43 @@ test("phase 3 slice 2: forgetting the $ breaks a filled-down forecast", () => {
   const fixed = { B4: "=B3*(1+$B$1/100)" };
   for (let row = 5; row <= 8; row++) fixed["B" + row] = shiftFormula(fixed["B" + (row - 1)], 1);
   assert.ok(gradeSheet(ex.sheet, ex.fields, fixed).items.every((i) => i.status === "correct"));
+});
+
+// ---------- Summit phase 4: MIN, MAX, IF (lazy), SQRT, percentages ----------
+
+test("MIN, MAX, SQRT and percentages", () => {
+  const cells = { B1: 4, B2: 9, B3: "label", B4: -2, C1: "=MIN(B1:B4)", C2: "=MAX(B1:B4, 20%)", C3: "=SQRT(B2)", C4: "=SQRT(B4)", C5: "=50%*B2", C6: "=MIN(D1:D3)", C7: "=MAX(B1;B2;100)" };
+  const v = evaluateSheet(cells, { cols: 4, rows: 7 });
+  assert.equal(v.C1, -2);
+  assert.equal(v.C2, 9);
+  assert.equal(v.C3, 3);
+  assert.equal(v.C4.code, "#VALUE!");
+  assert.equal(v.C5, 4.5);
+  assert.equal(v.C6.code, "#VALUE!", "MIN of no numbers is an error, not 0");
+  assert.equal(v.C7, 100);
+  assert.equal(evaluateSheet({ A1: "=SQRT(B1:B2)", B1: 4, B2: 9 }, { cols: 2, rows: 2 }).A1.code, "#VALUE!");
+});
+
+test("IF: a limited comparison grammar, and only the selected branch is evaluated", () => {
+  const cells = { B1: 120, B2: 0, C1: "=IF(B1>=100, 1, 0)", C2: "=IF(B2<>0, B1/B2, 0)", C3: "=IF(B2=0;-1;B1/B2)", C4: "=IF(B1<B2, B1, B2*2)", C5: "=IF(B1>100, B9, 7)", C6: "=SUM(C1:C4)+IF(B1<=120,1,0)" };
+  const v = evaluateSheet(cells, { cols: 3, rows: 6 });
+  assert.equal(v.C1, 1);
+  assert.equal(v.C2, 0, "the division by zero in the other branch is never evaluated");
+  assert.equal(v.C3, -1);
+  assert.equal(v.C4, 0);
+  assert.equal(v.C5.code, "#REF!", "the selected branch still reports its own error");
+  assert.equal(v.C6, 1 + 0 - 1 + 0 + 1);
+  for (const bad of ["=B1>2", "=IF(B1, 1, 0)", "=IF(B1>1, 2)", "=IF(B1>1>2, 1, 0)", "=IF(B1>1, 1, 0, 2)", "=1=1", "=IF(B1 > = 1, 1, 0)", "=IF(B1=>1,1,0)", "=SUM(B1:B2>3)"]) assert.throws(() => parse(bad), bad);
+  // Filling an IF moves its references like any formula.
+  assert.equal(shiftFormula("=IF(B2>=$E$1, 1, 0)", 1), "=IF(B3>=$E$1, 1, 0)");
+  // Limits still apply: nesting depth and length.
+  let deep = "=1";
+  for (let i = 0; i < 25; i++) deep = `=IF(1<2,${deep.slice(1)},0)`;
+  assert.throws(() => parse(deep), /nested|limited/);
+  let deep2 = "=1";
+  for (let i = 0; i < 21; i++) deep2 = `=IF(1<2,${deep2.slice(1)})`.replace(/\)$/, ",0)");
+  assert.throws(() => parse(deep2.slice(0, 200).length === deep2.length ? deep2 : "=" + "(".repeat(21) + "1" + ")".repeat(21)), /nested/);
+  assert.throws(() => parse("=IF(B1>0," + "1+".repeat(80) + "1,0)"));
+  // A safe IF is exported as a formula; CSV stays protected.
+  assert.ok(toCSV({ A1: "=IF(B1>0,1,0)" }, { cols: 1, rows: 1 }, "formulas").startsWith('"=IF(B1>0,1,0)"'));
 });

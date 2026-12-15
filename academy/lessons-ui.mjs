@@ -329,8 +329,18 @@ export function createLessonsUI(ctx) {
 
   // ---------- Spreadsheet grid ----------
 
-  const cellText = (v) =>
-    v === undefined || v === null || v === "" ? "" : isError(v) ? v.code : typeof v === "number" ? (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) : String(v);
+  // `fmt` "percent" shows 0.256 as 25.6% (the value itself stays 0.256, as
+  // in spreadsheets); a sheet lists such cells in `sheet.formats`.
+  const cellText = (v, fmt) =>
+    v === undefined || v === null || v === ""
+      ? ""
+      : isError(v)
+        ? v.code
+        : typeof v === "number"
+          ? fmt === "percent"
+            ? (Math.round(v * 10000) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + "%"
+            : (Math.round(v * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })
+          : String(v);
   function grid(slot, sheet, fields) {
     const answer = new Set(fields.map((f) => f.key));
     const { cols, rows } = sheetBounds(sheet.cells, [...answer]);
@@ -343,10 +353,10 @@ export function createLessonsUI(ctx) {
         if (answer.has(name)) {
           const f = fields.find((x) => x.key === name);
           const err = errors[slot]?.[name];
-          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name])}</span></td>`;
+          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
         } else {
           const v = sheet.cells[name];
-          html += `<td class="${typeof v === "number" ? "num" : "label"}">${esc(cellText(v))}</td>`;
+          html += `<td class="${typeof v === "number" ? "num" : "label"}">${esc(cellText(v, sheet.formats?.[name]))}</td>`;
         }
       }
       html += "</tr>";
@@ -669,7 +679,7 @@ export function createLessonsUI(ctx) {
       const p = st().pending[slot];
       if (!p) return;
       const values = livePreview(slot, p.snapshot.sheet, p.snapshot.fields);
-      for (const span of form.querySelectorAll("[data-live]")) span.textContent = cellText(values[span.dataset.live]);
+      for (const span of form.querySelectorAll("[data-live]")) span.textContent = cellText(values[span.dataset.live], p.snapshot.sheet.formats?.[span.dataset.live]);
     }
   }
 

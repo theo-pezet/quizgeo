@@ -55,7 +55,7 @@ test("subscription curve follows the geometric sum", () => {
   assert.ok(Math.abs(expectedLifetime(0.05) - 20) < 1e-12);
 });
 
-test("repeat rate under independence is an upper bound: a mixed cohort repeats less", () => {
+test("repeat rate under independence: lower with mixed customers, higher with negatively correlated purchases", () => {
   // Same 15% ordering each month on average; half loyal (30%), half never.
   const months = 11;
   const independent = 1 - 0.85 ** months;
@@ -64,4 +64,10 @@ test("repeat rate under independence is an upper bound: a mixed cohort repeats l
   // The model's figure is the independent one: same formula.
   const cw = cohortWorld("apparel", 1, { firstReturn: 0.15, decay: 0 });
   assert.ok(Math.abs(cohortCurve(cw, 12)[11].repeatRateIfIndependent - independent) < 1e-12);
+  // Negative correlation: each month's 15% are customers who did not buy
+  // in earlier repeat months (rotation). Exact count on 1,000 customers.
+  const bought = new Set();
+  for (let m = 0; m < months; m++) for (let k = 0; k < 150; k++) bought.add((m * 150 + k) % 1000);
+  assert.equal(bought.size / 1000, Math.min(1, 0.15 * months));
+  assert.ok(bought.size / 1000 > independent, "higher than the independent figure");
 });

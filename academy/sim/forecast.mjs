@@ -25,6 +25,13 @@ export const ELASTICITY = { min: 0.55, mode: 0.7, max: 0.85 };
 
 export const customersFor = (spend, r) => (spend <= 0 ? 0 : r.scale * (spend / 1000) ** r.elasticity);
 // Cost of one more customer at this spend level (derivative inverse).
+// Limit of the model, not an economic fact: as spend → 0 the curve is
+// vertical (elasticity < 1), so the marginal CAC tends to 0 — as if the
+// first customer were free. Real channels have minimum budgets, set-up and
+// creative costs, and a learning phase. The curve is calibrated around the
+// shop's usual budget and only meant for budgets of the same order
+// (VALID_RANGE × usual spend); the demo and exercises stay inside it.
+export const VALID_RANGE = Object.freeze({ min: 0.2, max: 4 });
 export const marginalCac = (spend, r) => (spend <= 0 ? 0 : 1000 / (r.scale * r.elasticity * (spend / 1000) ** (r.elasticity - 1)));
 
 // A plan for one shop: unit economics from the cohort model, plus a

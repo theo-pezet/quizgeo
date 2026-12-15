@@ -99,7 +99,7 @@ export const CUSTOMER_LESSONS = [
     mistakes: [
       { title: "Judging a cohort on month 1", text: "A discount can bring many early returns that fade fast. Look at the whole curve." },
       { title: "Mixing calendar months and cohort months", text: "December sales include many cohorts; month 6 of the January cohort is one group." },
-      { title: "Building a repeat rate from monthly shares", text: "15% ordering each month does not mean most customers came back: often the same loyal customers order again and again. The repeat rate needs customer-level data (who ordered at least twice), not monthly shares." },
+      { title: "Building a repeat rate from monthly shares", text: "15% ordering each month does not tell you how many different customers came back: often the same loyal customers order again and again (fewer repeat buyers), sometimes buying once removes the need for a while and orders spread over more people (more repeat buyers). The repeat rate needs customer-level data (who ordered at least twice), not monthly shares." },
     ],
     checks: [
       q("what", "customer.cohort.recall", "A cohort is…", ["Customers who started in the same period, followed over time", "All customers of a month", "Customers of one channel"], "Same start, followed together."),

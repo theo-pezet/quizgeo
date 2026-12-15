@@ -11,9 +11,16 @@
 //   term       := factor (("*" | "/") factor)*
 //   factor     := ("-" | "+") factor | primary
 //   primary    := number | cell | function | "(" expr ")"
-//   function   := ("SUM" | "AVERAGE" | "ROUND") "(" args ")"
+//   function   := ("SUM" | "AVERAGE" | "MIN" | "MAX" | "ROUND" | "SQRT") "(" args ")"
+//               | "IF" "(" condition sep expr sep expr ")"
+//   condition  := expr ("=" | "<>" | "<" | "<=" | ">" | ">=") expr
 //   args       := arg (("," | ";") arg)*      arg := expr | cell ":" cell
-//   number     := digits ["." digits]          cell := ["$"] A–M ["$"] 1–30
+//   number     := digits ["." digits] ["%"]   cell := ["$"] A–M ["$"] 1–30
+// A comparison exists only as the first argument of IF (no TRUE/FALSE
+// values, no nesting of conditions with AND/OR): IF evaluates its
+// condition, then ONLY the selected branch, so an error in the other
+// branch (a division by zero guarded by the IF) does not matter.
+// "25%" is the number 0.25, as in spreadsheets (Summit phase 4).
 // ×, ÷ and − are accepted as *, / and -. "$" fixes the column or the row of
 // a reference when a formula is filled down or across (B$2, $B2, $B$2); it
 // changes nothing when the formula is evaluated in place (Summit phase 3).
@@ -38,7 +45,9 @@ export function sheetBounds(cells, extra = []) {
     rows: Math.min(MAX_ROWS, Math.max(1, ...names.map((n) => Number(n.slice(1))))),
   };
 }
-const FUNCTIONS = ["SUM", "AVERAGE", "ROUND"];
+const FUNCTIONS = ["SUM", "AVERAGE", "MIN", "MAX", "ROUND", "SQRT", "IF"];
+const LIST_FUNCTIONS = ["SUM", "AVERAGE", "MIN", "MAX"];
+const COMPARISONS = ["=", "<>", "<", "<=", ">", ">="];
 
 export class FormulaError extends Error {
   constructor(code, message) {
@@ -63,14 +72,21 @@ function tokenize(text) {
       i++;
       continue;
     }
+    const cmp = /^(<>|<=|>=|<|>|=)/.exec(src.slice(i));
+    if (cmp) {
+      tokens.push({ t: "cmp", op: cmp[0], text: cmp[0] });
+      i += cmp[0].length;
+      continue;
+    }
     if ("+-*/(),;:".includes(c)) {
       tokens.push({ t: c });
       i++;
       continue;
     }
-    const num = /^\d+(\.\d+)?/.exec(src.slice(i));
+    const num = /^\d+(\.\d+)?%?/.exec(src.slice(i));
     if (num) {
-      tokens.push({ t: "num", v: Number(num[0]) });
+      const pct = num[0].endsWith("%");
+      tokens.push({ t: "num", v: pct ? Number(num[0].slice(0, -1)) / 100 : Number(num[0]) });
       i += num[0].length;
       continue;
     }
@@ -165,6 +181,23 @@ export function parse(text) {
       take("(");
       deeper();
       const args = [];
+      if (tok.v === "IF") {
+        const a = expr();
+        const op = peek()?.t === "cmp" ? tokens[pos++].op : null;
+        if (!op) throw err("#SYNTAX!", "IF starts with a comparison, as in IF(B2>=100, …, …): =, <>, <, <=, > or >=.");
+        const condition = { type: "cmp", op, a, b: expr() };
+        const sep = () => {
+          if (peek()?.t !== "," && peek()?.t !== ";") throw err("#SYNTAX!", "IF needs three parts: IF(condition, value if true, value if false).");
+          pos++;
+        };
+        sep();
+        const yes = expr();
+        sep();
+        const no = expr();
+        take(")");
+        depth--;
+        return { type: "if", condition, yes, no };
+      }
       if (peek()?.t !== ")")
         do {
           if (peek()?.t === "cell" && tokens[pos + 1]?.t === ":") {
@@ -178,10 +211,11 @@ export function parse(text) {
       depth--;
       return { type: "call", name: tok.v, args };
     }
-    throw err("#SYNTAX!", `Unexpected “${tok.t}”.`);
+    throw err("#SYNTAX!", `Unexpected “${tok.text ?? tok.t}”.`);
   }
   const tree = expr();
-  if (tokens[pos]?.t === ":") throw err("#SYNTAX!", "A range like B2:B5 only works inside SUM or AVERAGE.");
+  if (tokens[pos]?.t === ":") throw err("#SYNTAX!", "A range like B2:B5 only works inside SUM, AVERAGE, MIN or MAX.");
+  if (tokens[pos]?.t === "cmp") throw err("#SYNTAX!", `A comparison (${tokens[pos].op}) only works as the first part of IF.`);
   if (pos < tokens.length) throw err("#SYNTAX!", `Unexpected “${tokens[pos].text ?? tokens[pos].v ?? tokens[pos].t}” after the end of the formula.`);
   return tree;
 }
@@ -200,6 +234,7 @@ export function references(tree, bounds = { cols: MAX_COLS, rows: MAX_ROWS }) {
         for (let r = Math.min(n.from.row, n.to.row); r <= Math.max(n.from.row, n.to.row); r++) out.add(cellName(c, r));
     if (n.a) walk(n.a);
     if (n.b) walk(n.b);
+    for (const k of ["condition", "yes", "no"]) if (n[k]) walk(n[k]);
     (n.args ?? []).forEach(walk);
   })(tree);
   return [...out];
@@ -291,14 +326,33 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
           const f = 10 ** d;
           return (Math.sign(x) * Math.round(Math.abs(x) * f + Number.EPSILON)) / f;
         }
+        if (n.name === "SQRT") {
+          if (n.args.length !== 1 || n.args[0].type === "range") return err("#VALUE!", "SQRT takes one number.");
+          const x = num(evalNode(n.args[0]));
+          if (isError(x)) return x;
+          if (x < 0) return err("#VALUE!", "SQRT of a negative number.");
+          return Math.sqrt(x);
+        }
+        if (!LIST_FUNCTIONS.includes(n.name)) return err("#NAME?", `Unknown function “${n.name}”.`);
         const xs = list(n.args);
         if (isError(xs)) return xs;
         if (n.name === "SUM") return xs.reduce((s, x) => s + x, 0);
-        if (!xs.length) return err("#DIV/0!", "AVERAGE of no numbers.");
+        if (!xs.length) return err(n.name === "AVERAGE" ? "#DIV/0!" : "#VALUE!", `${n.name} of no numbers.`);
+        if (n.name === "MIN") return Math.min(...xs);
+        if (n.name === "MAX") return Math.max(...xs);
         return xs.reduce((s, x) => s + x, 0) / xs.length;
       }
+      case "if": {
+        // Condition first; then only the branch it selects is evaluated.
+        const a = num(evalNode(n.condition.a));
+        if (isError(a)) return a;
+        const b = num(evalNode(n.condition.b));
+        if (isError(b)) return b;
+        const holds = { "=": a === b, "<>": a !== b, "<": a < b, "<=": a <= b, ">": a > b, ">=": a >= b }[n.condition.op];
+        return num(evalNode(holds ? n.yes : n.no));
+      }
       case "range":
-        return err("#VALUE!", `A range like ${n.text} only works inside SUM or AVERAGE.`);
+        return err("#VALUE!", `A range like ${n.text} only works inside SUM, AVERAGE, MIN or MAX.`);
     }
     return err("#SYNTAX!", "This formula cannot be read.");
   }
@@ -311,7 +365,8 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
 //  - "values": what each cell shows (numbers, labels, error codes);
 //  - "formulas": the formulas themselves, for learners who continue in a
 //    real spreadsheet. Only formulas this parser accepts are written as
-//    formulas (cell references, numbers, SUM, AVERAGE, ROUND): nothing that
+//    formulas (cell references, numbers, SUM, AVERAGE, MIN, MAX, ROUND,
+//    SQRT, IF with a comparison): nothing that
 //    could call out (HYPERLINK, WEBSERVICE, DDE…) can pass. Anything else
 //    is written as text.
 // Every text field is neutralised against CSV/formula injection (OWASP,

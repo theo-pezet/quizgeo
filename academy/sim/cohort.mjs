@@ -86,14 +86,22 @@ export function cohortCurve(cw, horizon = 12) {
       cumOrdersPerCustomer: cumOrders,
       cumRevenuePerCustomer: cumRevenue,
       cumContributionPerCustomer: cumRevenue * p.contributionRate,
-      // Share who ordered at least twice so far IF each month's purchases were
-      // independent draws for every customer. Real cohorts are mixed (a few
-      // loyal customers buy again and again, many never return), so the true
-      // repeat rate is LOWER: e.g. 15% ordering every month gives 83% under
-      // independence but 49% if half the cohort buys at 30% and half never.
-      // An upper bound for teaching, never shown as a measured repeat rate;
-      // no exercise uses it. Orders per customer (cumOrdersPerCustomer) does
-      // not depend on this assumption. Summit phase 3, slice 2.
+      // Share who returned at least once so far IF each month's purchases
+      // were independent draws, the same for every customer. Not a measured
+      // repeat rate; no exercise uses it. Orders per customer
+      // (cumOrdersPerCustomer) does not depend on this assumption.
+      // It is NOT a universal bound (Summit phase 4 review):
+      //  - customers who differ in how often they buy (the usual case: a
+      //    few loyal buyers, many who never return) make the true rate
+      //    LOWER — 15% a month gives 83% if independent, 49% if half the
+      //    cohort buys at 30% and half never (by convexity, any such mix
+      //    gives at most the independent figure);
+      //  - purchases that discourage the next one (a durable good, a
+      //    stocked-up product: buying this month makes next month less
+      //    likely) spread orders over more customers and make it HIGHER,
+      //    up to min(1, sum of monthly shares) — 100% if each month's 15%
+      //    were different customers.
+      // Only customer-level data tells which case applies.
       repeatRateIfIndependent: 1 - noRepeat,
     });
   }
