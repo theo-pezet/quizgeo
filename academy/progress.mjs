@@ -15,6 +15,7 @@
 import { generateCase, grade, parseAnswer } from "./finance-engine.mjs";
 import { generateCase2 } from "./sim/finance2.mjs";
 import { uuid, hash, canonical } from "./ids.mjs";
+import { checkGames, mergeGames } from "./games.mjs";
 import { metricSkill, registryVersion } from "./skills.mjs";
 import { GENERATORS as CONTENT_GENERATORS, exerciseFor, itemOf } from "./content/index.mjs";
 import { gradeSheet } from "./sheet/grade.mjs";
@@ -171,6 +172,7 @@ export function validate(s) {
       fail("note");
   for (const kind of ["attempts", "helpEvents", "notes"])
     if (!unique(s[kind].map((r) => r.id))) fail("duplicate " + kind + " id");
+  checkGames(s.games);
   for (const [m, p] of Object.entries(s.pending)) {
     if (
       !isSlot(m) ||
@@ -368,6 +370,7 @@ export function merge(s, incoming) {
       else report.conflicts.push({ kind, id: r.id });
     }
   }
+  if (incoming.games?.length) mergeGames(s, incoming.games, report);
   return report;
 }
 

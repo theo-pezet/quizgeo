@@ -18,6 +18,9 @@ import { customersFor, marginalCac } from "./sim/forecast.mjs";
 import * as SN from "./stats/num.mjs";
 import { samplingDistribution, runningRate, histogram as histo, normalDraw, abTests, peeking } from "./sim/stats.mjs";
 import { stream } from "./sim/prng.mjs";
+import { uuid } from "./ids.mjs";
+import * as Q from "./sim/quarter.mjs";
+import { openGame, gamesOf, startGame, playMonth, closeGame, replayGame, simOf, RATINGS, JUSTIFICATION_LIMIT } from "./games.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
 const HINT_BUTTONS = ["I need a hint", "Show the formula", "Show the calculation"];
@@ -147,18 +150,22 @@ export function createLessonsUI(ctx) {
   function missionStatus(m) {
     const done = new Set(attemptsOf(m.id).filter((a) => Object.values(a.results).every((x) => x === "correct")).map((a) => a.itemId)).size;
     const wrote = (recommendation(st(), noteKey(m)) ?? "").trim().length > 0;
-    return done || wrote ? `${done}/${m.exercises.length} steps solved${wrote ? " · recommendation written" : ""}` : "Not started";
+    const g = m.game ? gamesOf(st(), m.game).at(-1) : null;
+    const played = g ? ` · quarter: ${g.closedAt ? "debriefed" : g.months.length === Q.MONTHS ? "played, debrief to do" : `month ${g.months.length}/${Q.MONTHS}`}` : "";
+    return done || wrote || g ? `${done}/${m.exercises.length} steps solved${played}${wrote ? ` · ${m.game ? "review" : "recommendation"} written` : ""}` : "Not started";
   }
   function mission(m) {
     const c = CHAPTERS.find((x) => x.id === m.chapter);
     const current = currentItem[m.id] ?? "brief";
-    const tabs = [["brief", "Brief"], ...m.exercises.map((e) => [e.id, `${e.level} · ${e.title}`]), ["recommend", "Recommendation"]];
+    const tabs = [["brief", "Brief"], ...m.exercises.map((e) => [e.id, `${e.level} · ${e.title}`]), ...(m.game ? [["quarter", "The quarter"]] : []), ["recommend", m.game ? "Quarter review" : "Recommendation"]];
     const body =
       current === "brief"
         ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}${m.dossier ? table(m.dossier) : ""}<p class="tag">Fictional company · invented figures</p><div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
         : current === "recommend"
           ? recommend(m)
-          : `<div class="lesson">${item(m, current)}</div>`;
+          : current === "quarter" && m.game
+            ? quarter(m)
+            : `<div class="lesson">${item(m, current)}</div>`;
     return (
       `<div class="actions back">${btn("← " + esc(c.title), "l-chapter-" + c.id)}</div>` +
       heading("PROFESSIONAL MISSION", esc(m.title.replace(/^Mission: /, "")), esc(m.summary)) +
@@ -189,6 +196,149 @@ export function createLessonsUI(ctx) {
      : `<p class="muted tiny">${words ? "Compare once you are done." : "Write yours first: reading the model answer before writing turns the mission into a reading exercise."}</p>${btn("Show the model answer", "l-model-" + m.id)}`
  }
  </div>`;
+  }
+
+  // ---------- Run a quarter (dynamic simulation) ----------
+  // Only decisions are saved; figures are replayed from the game's seed.
+  // A month is recorded once (playMonth is idempotent) and only if the
+  // save succeeds, so a double click or a refresh never plays two months.
+  const quarterMsg = {}; // mission id -> message shown once
+  const eur0 = (n) => (n < 0 ? "−€" : "€") + Math.abs(Math.round(n)).toLocaleString("en-GB");
+  const int0 = (n) => Math.round(n).toLocaleString("en-GB");
+  const pct1 = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString("en-GB", { maximumFractionDigits: 1 }) + "%";
+  const newSeed = () => {
+    const a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return 1 + (a[0] % 2147483646);
+  };
+  function monthsTable(view, results) {
+    const cols = ["", ...view.history.map((h) => "Last Q · month " + (h.month + 3)), ...results.map((r) => "Month " + r.month)];
+    const all = [...view.history, ...results];
+    const row = (label, f) => [label, ...all.map(f)];
+    const rows = [
+      ...Q.CHANNELS.flatMap((ch) => [row(ch + " spend", (x) => eur0(x.channels[ch].spend)), row(ch + " new customers", (x) => int0(x.channels[ch].customers)), row(ch + " CAC", (x) => (x.channels[ch].customers ? eur0(x.channels[ch].spend / x.channels[ch].customers) : "—"))]),
+      row("New customers", (x) => int0(x.newCustomers)),
+      row("Revenue", (x) => eur0(x.revenue)),
+      row("Contribution", (x) => eur0(x.contribution)),
+      row("Ads + fixed costs", (x) => eur0(x.adSpend + x.fixed)),
+      row("Operating profit", (x) => eur0(x.operatingProfit)),
+      row("Cash at month end", (x) => (x.cash === undefined ? "—" : eur0(x.cash))),
+    ];
+    return table({ caption: "Observed figures (last quarter at last quarter's budgets, then your months)", columns: cols, rows });
+  }
+  function quarter(m) {
+    const games = gamesOf(st(), m.game);
+    const game = openGame(st(), m.game) ?? games.at(-1);
+    const msg = quarterMsg[m.id] ? `<p class="notice" role="status">${esc(quarterMsg[m.id])}</p>` : "";
+    delete quarterMsg[m.id];
+    const past = games.filter((g) => g !== game && g.closedAt).length;
+    if (!game)
+      return `<div class="lesson">${msg}<h2>Run the quarter</h2><p>Three months, one budget decision each. Your decisions are saved when you validate them and cannot be changed afterwards. Each game has its own market luck; the preparation steps are graded separately, so your calculations count whatever happens in the game.</p><div class="actions">${btn("Start the quarter", "l-gstart-" + m.id, true)}</div></div>`;
+    if (!simOf(game))
+      return `<div class="lesson">${msg}<h2>A quarter from another version</h2><p class="muted">This game was played with simulator version ${esc(String(game.model.version))}, which this version of the Academy does not have. It is kept unchanged (and in backups) but cannot be replayed here.</p><pre class="tiny">${esc(JSON.stringify(game.months.map((x) => x.budgets)))}</pre><div class="actions">${btn("Start a new quarter", "l-gnew-" + m.id)}</div></div>`;
+    const state = replayGame(game);
+    const view = Q.observe(state);
+    const decided = game.months
+      .map((x) => `<li><strong>Month ${x.month}:</strong> ${Q.CHANNELS.map((ch) => `${ch} ${eur0(x.budgets[ch])}`).join(" · ")}${x.justification ? `<br><span class="tiny muted">${esc(x.justification)}</span>` : ""}</li>`)
+      .join("");
+    const head = `${msg}<p class="tag">${esc(m.title.replace(/^Mission: /, ""))} · game started ${esc(game.startedAt.slice(0, 10))}${past ? ` · ${past} earlier game${past === 1 ? "" : "s"} kept` : ""}</p>`;
+    if (state.month < Q.MONTHS) {
+      const mo = state.month + 1;
+      const last = game.months.at(-1)?.budgets ?? Q.world(game.seed).reference;
+      const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
+      return `<div class="lesson quarter">${head}<h2>Month ${mo} of ${Q.MONTHS}</h2>
+ <div class="kpis"><div><small>Cash now</small><strong>${eur0(view.cash)}</strong></div><div><small>Suppliers due this month</small><strong>${eur0(view.payable)}</strong></div><div><small>New customers so far</small><strong>${int0(state.results.reduce((t, r) => t + r.newCustomers, 0))} <span class="tiny muted">/ last Q ${int0(lastQ)}</span></strong></div></div>
+ <p class="muted tiny">Facts you know: first order €${view.firstAov} on average · contribution rate ${Math.round(view.contributionRate * 100)}% · fixed costs ${eur0(view.fixed)} a month · objectives +${view.objectives.newCustomersGrowth}% new customers, cash ≥ ${eur0(view.objectives.cashFloor)}. You do not know the channels' response curves: estimate them from the figures.</p>
+ ${monthsTable(view, state.results)}
+ ${decided ? `<h3>Your decisions so far</h3><ul>${decided}</ul>` : ""}
+ ${ctx.blocked?.() ? `<p class="notice">Saving is disabled in this tab (another tab is active, or storage is unavailable): the quarter can be read here, not played.</p>` : `<form id="quarterMonth" data-mission="${esc(m.id)}" data-game="${esc(game.id)}" data-month="${mo}">
+ <fieldset><legend><strong>Budgets for month ${mo}</strong> <span class="tiny muted">(whole euros; total at most ${eur0(Math.min(view.budgetCap, Math.max(0, view.cash)))})</span></legend>
+ <div class="fields">${Q.CHANNELS.map((ch) => `<label>${ch} <span class="tiny muted">max ${eur0(view.caps[ch])}</span><input name="${ch}" inputmode="numeric" value="${last[ch]}" data-budget></label>`).join("")}</div>
+ <p class="tiny" role="status" id="quarterTotal"></p></fieldset>
+ <label for="quarterWhy"><strong>Why this allocation?</strong> <span class="tiny muted">What you expect, and what would make you change course.</span></label>
+ <textarea id="quarterWhy" name="why" rows="4" maxlength="${JUSTIFICATION_LIMIT}" required></textarea>
+ <p class="tiny muted">Validating is final for this month: the decision is saved, then the month's results appear.</p>
+ <button class="btn primary">Validate month ${mo}</button></form>`}</div>`;
+    }
+    return `<div class="lesson quarter">${head}${debrief(m, game, state, view)}</div>`;
+  }
+  function debrief(m, game, state, view) {
+    const sum = Q.summary(state);
+    const expected = Q.replay(game.seed, game.months.map((x) => ({ budgets: x.budgets })), { noise: false });
+    const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
+    const growth = 100 * (sum.newCustomers / lastQ - 1);
+    const refs = Q.referenceStrategies(game.seed).map((r) => {
+      const s = Q.replay(game.seed, r.decisions);
+      return { ...r, sum: Q.summary(s), ahead: Q.contributionAhead(s) };
+    });
+    const mine = { name: "Your quarter", sum, ahead: Q.contributionAhead(state) };
+    const row = (x) => [x.name, int0(x.sum.newCustomers), eur0(x.sum.adSpend), eur0(x.sum.operatingProfit), eur0(x.sum.minCash), eur0(x.ahead)];
+    const d = game.debrief ?? { ratings: {}, analysis: "" };
+    const scale = {
+      calculations: ["Calculations", "Did I compute CAC, marginal cost and cash correctly before deciding? (see the four preparation steps)"],
+      risk: ["Understanding of risk", "Did I plan for a bad month: cash floor, the uncertainty of my estimates, a stop rule?"],
+      justification: ["Justification of decisions", "Were my reasons explicit, based on the figures available at the time, and consistent from month to month?"],
+      analysis: ["Analysis after the decisions", "Did I separate luck from decisions and learn something I would apply next time?"],
+    };
+    const levels = ["Not yet", "Partly", "Mostly", "Fully"];
+    return `<h2>Debrief</h2>
+ <p>The result of a quarter mixes your decisions and luck. The debrief separates them: <em>expected</em> figures replay your decisions without the random demand swings; the reference strategies faced exactly the same swings as you.</p>
+ <div class="kpis"><div><small>New customers vs last quarter</small><strong>${pct1(growth)}</strong> <span class="tiny muted">objective +${view.objectives.newCustomersGrowth}%</span></div><div><small>Lowest cash</small><strong>${eur0(sum.minCash)}</strong> <span class="tiny muted">floor ${eur0(view.objectives.cashFloor)}${sum.minCash < view.objectives.cashFloor ? " · breached" : ""}</span></div><div><small>Operating profit (quarter)</small><strong>${eur0(sum.operatingProfit)}</strong></div></div>
+ ${table({ caption: "Decisions vs luck, month by month", columns: ["Month", "Customers", "Expected", "Luck", "Profit", "Expected profit"], rows: state.results.map((r, i) => { const e = expected.results[i]; return ["Month " + r.month, int0(r.newCustomers), int0(e.newCustomers), (r.newCustomers - e.newCustomers >= 0 ? "+" : "−") + int0(Math.abs(r.newCustomers - e.newCustomers)), eur0(r.operatingProfit), eur0(e.operatingProfit)]; }) })}
+ ${table({ caption: "Reference strategies, same luck as you", columns: ["Strategy", "Customers", "Ads", "Profit", "Lowest cash", "Value ahead*"], rows: [row(mine), ...refs.map(row)] })}
+ <p class="tiny muted">The hindsight strategy knows the true response curves, which you could not see: it is a benchmark, not what you should have done. *Value ahead: the model's estimate of the contribution that the customers acquired this quarter will bring over the next 12 months if their loyalty holds — acquisition is partly an investment. Your result is shown, not rated: a good quarter can come from luck, and a careful one can have a bad draw.</p>
+ <form id="quarterDebrief" data-mission="${esc(m.id)}" data-game="${esc(game.id)}">
+ <h3>Self-assessment</h3>
+ <p class="muted tiny">Rate the quality of your process, not the result. For you only: it is not evidence in the passport.</p>
+ ${RATINGS.map((k) => `<fieldset class="choice"><legend><strong>${scale[k][0]}</strong> <span class="tiny muted">${scale[k][1]}</span></legend>${levels.map((lv, i) => `<label class="inline"><input type="radio" name="${k}" value="${i + 1}"${d.ratings[k] === i + 1 ? " checked" : ""}> ${lv}</label>`).join(" ")}</fieldset>`).join("")}
+ <label for="quarterAnalysis"><strong>What I learnt</strong> <span class="tiny muted">One decision you would keep, one you would change with what you knew then.</span></label>
+ <textarea id="quarterAnalysis" name="learnt" rows="4" maxlength="${JUSTIFICATION_LIMIT}">${esc(d.analysis)}</textarea>
+ <button class="btn primary">Save my debrief</button> <span class="tiny muted" role="status" id="quarterSaved"></span></form>
+ <div class="actions">${btn("Write the quarter review →", `l-item-${m.id}|recommend`, true)}${game.closedAt ? btn("Start a new quarter", "l-gnew-" + m.id) : ""}</div>`;
+  }
+  function quarterSubmit(form) {
+    const m = lessonById[form.dataset.mission];
+    const back = () => ctx.go("lesson:" + m.id, form.id === "quarterMonth" ? "#quarterMonth button, .kpis" : "#quarterSaved");
+    if (ctx.blocked?.()) {
+      quarterMsg[m.id] = "Saving is disabled in this tab, so the quarter cannot continue here (nothing was simulated).";
+      return back();
+    }
+    const at = new Date().toISOString();
+    const game = st().games?.find((g) => g.id === form.dataset.game);
+    if (!game) return back();
+    if (form.id === "quarterDebrief") {
+      const v = Object.fromEntries(new FormData(form));
+      const before = structuredClone(game);
+      closeGame(st(), game.id, Object.fromEntries(RATINGS.filter((k) => v[k]).map((k) => [k, Number(v[k])])), String(v.learnt ?? ""), at);
+      if (!ctx.save()) Object.assign(game, before);
+      ctx.go("lesson:" + m.id, "#quarterSaved");
+      const el = document.getElementById("quarterSaved");
+      if (el) el.textContent = ctx.blocked?.() ? "Not saved." : "Saved.";
+      return;
+    }
+    const v = Object.fromEntries(new FormData(form));
+    const budgets = {};
+    for (const ch of Q.CHANNELS) {
+      const t = String(v[ch] ?? "").replace(/[€\s,]/g, "");
+      budgets[ch] = /^\d+$/.test(t) ? Number(t) : NaN;
+    }
+    try {
+      const r = playMonth(st(), game.id, Number(form.dataset.month), budgets, String(v.why ?? "").trim(), at);
+      if (r.played && !ctx.save()) {
+        game.months.pop(); // not saved: not played
+        quarterMsg[m.id] = "Could not save, so the month was not played.";
+      } else if (r.played) quarterMsg[m.id] = `Month ${form.dataset.month} played. Read the results before deciding the next one.`;
+    } catch (e) {
+      quarterMsg[m.id] = e.message.replace(/^\w/, (c) => c.toUpperCase()) + ". Nothing was simulated.";
+    }
+    return back();
+  }
+  function quarterTotal(form) {
+    const caps = Q.world(st().games.find((g) => g.id === form.dataset.game).seed);
+    let total = 0;
+    for (const ch of Q.CHANNELS) total += Number(String(form.elements[ch].value).replace(/[€\s,]/g, "")) || 0;
+    const el = document.getElementById("quarterTotal");
+    if (el) el.textContent = `Total ${eur0(total)} of ${eur0(caps.budgetCap)} · after ads and fixed costs alone, cash would be ${eur0(replayGame(st().games.find((g) => g.id === form.dataset.game)).cash - total - caps.fixed)} before receipts and suppliers.`;
   }
 
   function practice(l) {
@@ -839,6 +989,22 @@ export function createLessonsUI(ctx) {
       case "redraw":
         demoSeed[arg] = (demoSeed[arg] ?? 1) + 1;
         return ctx.go("lesson:" + arg, `[data-action="l-redraw-${arg}"]`);
+      case "gstart":
+      case "gnew": {
+        const m = lessonById[arg];
+        if (!m?.game) return;
+        if (ctx.blocked?.()) {
+          quarterMsg[arg] = "Saving is disabled in this tab: the quarter cannot start here.";
+          return ctx.go("lesson:" + arg);
+        }
+        const open = openGame(st(), m.game);
+        if (!open) {
+          startGame(st(), m.game, { id: uuid(), seed: newSeed(), at: new Date().toISOString() });
+          if (!ctx.save()) st().games.pop();
+        }
+        currentItem[arg] = "quarter";
+        return ctx.go("lesson:" + arg, "#quarterMonth input");
+      }
       case "model":
         shownModel.add(arg);
         return ctx.go("lesson:" + arg, ".explain");
@@ -864,6 +1030,7 @@ export function createLessonsUI(ctx) {
   }
 
   function submit(form) {
+    if (form.id === "quarterMonth" || form.id === "quarterDebrief") return quarterSubmit(form);
     if (form.id === "missionNote") {
       const m = lessonById[form.dataset.mission];
       const changed = note(st(), noteKey(m), form.elements.text.value);
@@ -903,6 +1070,7 @@ export function createLessonsUI(ctx) {
       document.getElementById("gridScore").textContent = `${ticked.length}/${m.recommendation.criteria.length} criteria met`;
       return;
     }
+    if (form?.id === "quarterMonth" && el.dataset.budget !== undefined) return quarterTotal(form);
     if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
     if (form?.id === "demo") {
       const v = demoValues[form.dataset.lesson];
@@ -1017,7 +1185,7 @@ export function createLessonsUI(ctx) {
     click,
     keydown,
     focusin: (el) => {
-      if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
+    if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
     },
     resume: () => st().prefs?.last?.lessonId && lessonById[st().prefs.last.lessonId],
     submit,

@@ -1078,3 +1078,54 @@ td.answer .live {
   fill: var(--accent);
   opacity: 0.08;
 }
+
+/* Run a quarter */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.kpis > div {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 10px 12px;
+}
+.kpis small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.kpis strong {
+  font-size: 18px;
+}
+#quarterMonth .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+#quarterMonth .fields label {
+  display: grid;
+  gap: 4px;
+}
+#quarterMonth input,
+#quarterMonth textarea,
+#quarterDebrief textarea {
+  border: 1px solid #aeb8b9;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+}
+.quarter .datatable td {
+  white-space: nowrap;
+}
+.quarter .choice label.inline {
+  display: inline-flex;
+  gap: 6px;
+  margin-right: 14px;
+}

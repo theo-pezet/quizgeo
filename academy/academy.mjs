@@ -450,6 +450,7 @@ const lessonsUI = createLessonsUI({
   calculator: () => calculator(),
   state: () => state,
   save: () => store.save(),
+  blocked: () => store.blocked(),
   go: (target, focus) => go(target, focus),
   openWorkspace: (m = "learn") => {
     // A review opens a fresh case: never show the previous correction.
@@ -495,9 +496,9 @@ function importView() {
   if (importing.error) return `<p class="notice">${esc(importing.error)}</p>`;
   const { preview, parsed } = importing;
   const conflicts = preview.conflicts.length + parsed.internalConflicts.length;
-  return `<div class="notice"><p><strong>${preview.added} new record${preview.added === 1 ? "" : "s"}</strong> to add · ${preview.duplicates} already here${conflicts ? ` · ${conflicts} conflict${conflicts === 1 ? "" : "s"}: your current version will be kept` : ""}${parsed.unreadable.length ? ` · ${parsed.unreadable.length} unreadable part${parsed.unreadable.length === 1 ? "" : "s"} left in the file` : ""}.</p>
+  return `<div class="notice"><p><strong>${preview.added} new record${preview.added === 1 ? "" : "s"}</strong> to add${preview.extended ? ` · ${preview.extended} game${preview.extended === 1 ? "" : "s"} continued further in the file` : ""} · ${preview.duplicates} already here${conflicts ? ` · ${conflicts} conflict${conflicts === 1 ? "" : "s"}: your current version will be kept` : ""}${parsed.unreadable.length ? ` · ${parsed.unreadable.length} unreadable part${parsed.unreadable.length === 1 ? "" : "s"} left in the file` : ""}.</p>
  ${parsed.session || Object.keys(parsed.prefs).length ? `<label class="tiny"><input type="checkbox" id="restoreSession"> Also restore where I was: case numbers, open exercises (if none is open here) and theme</label>` : ""}
- <div class="actions">${store.blocked() ? "<span class=\"tiny\">Import is unavailable while saving is disabled.</span>" : btn("Import " + preview.added, "import-confirm", true)}${btn("Cancel", "import-cancel")}</div></div>`;
+ <div class="actions">${store.blocked() ? "<span class=\"tiny\">Import is unavailable while saving is disabled.</span>" : btn("Import " + (preview.added + (preview.extended ?? 0)), "import-confirm", true)}${btn("Cancel", "import-cancel")}</div></div>`;
 }
 function recovery() {
   const keys = store.unreadable();
@@ -541,7 +542,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.target;
-  if (form.id === "item" || form.id === "missionNote") return lessonsUI.submit(form);
+  if (["item", "missionNote", "quarterMonth", "quarterDebrief"].includes(form.id)) return lessonsUI.submit(form);
   const values = Object.fromEntries(new FormData(form));
   if (form.id === "calc") {
     const r = compute(values.left, values.op, values.right);
@@ -705,7 +706,7 @@ document.addEventListener("click", (e) => {
       }
       const ok = store.save();
       importing = null;
-      importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}.${restored}` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
+      importResult = `<p class="notice">${ok ? `Imported ${report.added} record${report.added === 1 ? "" : "s"}${report.extended ? ` and continued ${report.extended} game${report.extended === 1 ? "" : "s"}` : ""}.${restored}` : "Imported in memory only. Saving is disabled."}${report.conflicts.length ? ` ${report.conflicts.length} conflict${report.conflicts.length === 1 ? "" : "s"} kept your current version.` : ""}</p>`;
       go("skill", "#importPreview");
       break;
     }

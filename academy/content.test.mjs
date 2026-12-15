@@ -1065,3 +1065,26 @@ test("mission Experimentation Review v2 steps: expected values follow the displa
   // Sample size with the lesson's rounded constants equals the exact one here.
   assert.equal(STEPS["mission.exp.quality@2"]().fields.find((f) => f.key === "n").expected, FIG2.n);
 });
+
+test("mission Run a quarter: preparation figures recomputed independently; corrections show them", async () => {
+  const { MISSIONS, STEPS } = await import("./content/mission-quarter.mjs");
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const ex = (id) => STEPS[id]().fields.filter((f) => f.type !== "choice").map((f) => f.expected);
+  assert.deepEqual(ex("mission.quarter.unit@1"), [r2(18000 / 520), r2(20000 / 470), r2(6000 / 180), 28]);
+  assert.deepEqual(ex("mission.quarter.marginal@1"), [r2(6000 / 90), r2(26000 / 560), r2(6000 / 90 - 28)]);
+  // 240k revenue, 144k variable (43.2k now), 98k old suppliers, 52k fixed, 60k ads.
+  assert.deepEqual(ex("mission.quarter.cash@1"), [170000 + 240000 - 43200 - 98000 - 52000 - 60000, 240000 - 144000 - 60000 - 52000]);
+  assert.deepEqual(ex("mission.quarter.luck@1"), [90, r2(100 * (1180 / 1090 - 1)), 60]);
+  for (const id of Object.keys(STEPS)) {
+    const c = STEPS[id]();
+    const text = c.steps.join(" ") + " " + c.hints[2];
+    for (const f of c.fields.filter((x) => x.type !== "choice"))
+      assert.ok(text.replace(/,/g, "").includes(String(f.expected).replace("-", "−")) || text.replace(/,/g, "").includes(String(Math.abs(f.expected))), `${id} ${f.key} ${f.expected}`);
+    for (const f of c.fields.filter((x) => x.type === "choice")) assert.equal(new Set(f.options).size, f.options.length);
+  }
+  const m = MISSIONS[0];
+  assert.equal(m.game, "mission.quarter");
+  for (const e of m.exercises) assert.ok(STEPS[`${e.generator.id}@${e.generator.version}`]);
+  assert.ok(m.recommendation.modelAnswer[0].includes("your figures will differ"));
+  assert.ok(m.brief.some((p) => /simplifies/.test(p) && /no stock/.test(p)));
+});

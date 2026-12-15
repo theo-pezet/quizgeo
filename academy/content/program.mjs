@@ -64,6 +64,7 @@ export const CHAPTERS = [
     title: "Executive Decision-Making",
     summary: "Dashboards, strategic allocation, risk and uncertainty, reporting and decision quality — then run a quarter.",
     lessons: ["exec.dashboard", "exec.allocation", "exec.risk", "exec.reporting", "exec.decision"],
+    missions: ["mission.quarter"],
     planned: [],
   },
 ];

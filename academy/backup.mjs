@@ -26,17 +26,17 @@ export function exportBundle(raw, state, at = new Date().toISOString()) {
   };
 }
 
-const empty = () => ({ attempts: [], helpEvents: [], notes: [] });
+const empty = () => ({ attempts: [], helpEvents: [], notes: [], games: [] });
 
 function addAll(into, from) {
-  for (const k of ["attempts", "helpEvents", "notes"]) into[k].push(...from[k]);
+  for (const k of ["attempts", "helpEvents", "notes", "games"]) into[k].push(...(from[k] ?? []));
 }
 
 // Turns any supported object into records. Throws if unsupported.
 function extract(obj) {
   if (obj?.schema === "skilltrail.academy.finance" && obj.version === 3) {
     const s = validate(obj);
-    return { attempts: s.attempts, helpEvents: s.helpEvents, notes: s.notes };
+    return { attempts: s.attempts, helpEvents: s.helpEvents, notes: s.notes, games: s.games ?? [] };
   }
   if (obj?.version === 2) return fromLegacy(obj, 2);
   if (obj?.version === 1) return fromLegacy(obj, 1);

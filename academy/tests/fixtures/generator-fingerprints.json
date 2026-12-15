@@ -604,5 +604,9 @@
  "bank.exec.reporting@1": "3e992d69a957f4a5",
  "bank.exec.reporting@2": "3e992d69a957f4a5",
  "bank.exec.decision@1": "a171cbc7caa0f921",
- "bank.exec.decision@2": "a171cbc7caa0f921"
+ "bank.exec.decision@2": "a171cbc7caa0f921",
+ "mission.quarter.unit@1": "aaaa3fb13ca8822e",
+ "mission.quarter.marginal@1": "feff75d5034ef2b6",
+ "mission.quarter.cash@1": "19f9636d2a5e0c5f",
+ "mission.quarter.luck@1": "40602e75b6745ca6"
 }
