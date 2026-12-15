@@ -26,17 +26,17 @@ export function exportBundle(raw, state, at = new Date().toISOString()) {
   };
 }
 
-const empty = () => ({ attempts: [], helpEvents: [], notes: [] });
+const empty = () => ({ attempts: [], helpEvents: [], notes: [], games: [] });
 
 function addAll(into, from) {
-  for (const k of ["attempts", "helpEvents", "notes"]) into[k].push(...from[k]);
+  for (const k of ["attempts", "helpEvents", "notes", "games"]) into[k].push(...(from[k] ?? []));
 }
 
 // Turns any supported object into records. Throws if unsupported.
 function extract(obj) {
   if (obj?.schema === "skilltrail.academy.finance" && obj.version === 3) {
     const s = validate(obj);
-    return { attempts: s.attempts, helpEvents: s.helpEvents, notes: s.notes };
+    return { attempts: s.attempts, helpEvents: s.helpEvents, notes: s.notes, games: s.games ?? [] };
   }
   if (obj?.version === 2) return fromLegacy(obj, 2);
   if (obj?.version === 1) return fromLegacy(obj, 1);
@@ -101,18 +101,16 @@ export function parseBackup(text) {
 // Where the learner was: case numbers and open exercises (v3 only; the
 // state was validated by extract()).
 function sessionOf(state) {
-  return { seeds: { ...state.seeds }, pending: structuredClone(state.pending) };
+  return { seeds: { ...state.seeds }, exerciseSeeds: { ...(state.exerciseSeeds ?? {}) }, pending: structuredClone(state.pending) };
 }
 
-// Full restore, on top of the merge: an explicit learner choice. Case
-// numbers come from the backup; an open exercise is restored only where
-// none is open now (the current one is never replaced). Returns what was
+// Full restore, on top of the merge: an explicit learner choice. An open
+// exercise is restored only where none is open now (the current one is
+// never replaced); case numbers move forward only. Returns what was
 // restored and what was kept.
 export function restoreSession(state, session) {
   const report = { seeds: false, restored: [], kept: [] };
   if (!session) return report;
-  state.seeds = { ...session.seeds };
-  report.seeds = true;
   for (const [m, p] of Object.entries(session.pending)) {
     if (state.pending[m]) report.kept.push(m);
     else {
@@ -120,6 +118,20 @@ export function restoreSession(state, session) {
       report.restored.push(m);
     }
   }
+  // Case numbers never go back: take the furthest of here, the backup and
+  // any open exercise, so a case already seen is not served again as new.
+  for (const [m, seed] of Object.entries(session.seeds)) {
+    const open = state.pending[m]?.generator?.seed ?? -1;
+    state.seeds[m] = Math.max(state.seeds[m] ?? 0, seed, open);
+  }
+  // Same rule for lesson items (Summit): per item, never back.
+  const slots = new Set([...Object.keys(session.exerciseSeeds ?? {}), ...Object.keys(state.exerciseSeeds ?? {})]);
+  for (const slot of slots) {
+    const open = state.pending[slot]?.generator?.seed ?? 0;
+    const seed = Math.max(state.exerciseSeeds?.[slot] ?? 1, session.exerciseSeeds?.[slot] ?? 1, open);
+    if (seed > 1 || state.exerciseSeeds?.[slot]) (state.exerciseSeeds ??= {})[slot] = seed;
+  }
+  report.seeds = true;
   return report;
 }
 

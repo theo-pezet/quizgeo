@@ -1,0 +1,64 @@
+// Grades spreadsheet answers: a formula, not a typed number, that gives the
+// right value on the figures shown AND on hidden variants of those figures.
+// The variants check that the formula follows the cells (generalises); they
+// do not, on their own, prove understanding — the correction says so.
+
+import { parse, evaluateSheet, references, isError, sheetBounds } from "./formula.mjs";
+
+const close = (x, expected, decimals) => typeof x === "number" && Math.abs(x - expected) <= 0.5 * 10 ** -decimals + 1e-9;
+const show = (v) => (isError(v) ? v.code : typeof v === "number" ? String(Math.round(v * 10000) / 10000) : String(v));
+
+// Returns { errors } (formulas that cannot be read) or { items }.
+export function gradeSheet(sheet, fields, answers) {
+  const errors = {},
+    formulas = {};
+  for (const f of fields) {
+    const raw = String(answers?.[f.key] ?? "").trim();
+    if (!raw) {
+      errors[f.key] = `Type a formula in ${f.key}, starting with =.`;
+      continue;
+    }
+    if (raw.startsWith("=")) {
+      try {
+        parse(raw);
+      } catch (e) {
+        errors[f.key] = isError(e) ? `${e.code} ${e.message}` : "This formula cannot be read.";
+        continue;
+      }
+    }
+    formulas[f.key] = raw;
+  }
+  if (Object.keys(errors).length) return { errors };
+  const inputs = new Set(Object.keys(sheet.cells).filter((k) => typeof sheet.cells[k] === "number"));
+  const bounds = sheetBounds(sheet.cells, fields.map((f) => f.key));
+  const shown = evaluateSheet({ ...sheet.cells, ...formulas }, bounds);
+  const variantValues = sheet.variants.map((v) => evaluateSheet({ ...sheet.cells, ...v.cells, ...formulas }, bounds));
+  const items = fields.map((f) => {
+    const raw = formulas[f.key];
+    const base = { key: f.key, label: f.label, unit: "", type: "formula", answer: raw, expected: f.expected, value: show(shown[f.key]) };
+    if (!raw.startsWith("="))
+      return {
+        ...base,
+        status: "incorrect",
+        method: "value",
+        message: close(Number(raw.replace(",", ".")), f.expected, f.decimals)
+          ? "The number is right, but it is typed in: type a formula (=…) so the cell follows the figures."
+          : "This is a typed number, not a formula. Start with = and use cell references.",
+      };
+    const refs = references(parse(raw), bounds);
+    if (!refs.some((r) => inputs.has(r) || r in formulas))
+      return { ...base, status: "incorrect", method: "constant", message: "This formula only contains numbers. Use cell references (like B2) so it follows the figures." };
+    const v = shown[f.key];
+    if (isError(v)) return { ...base, status: "incorrect", method: "error", message: `${v.code} ${v.message}` };
+    if (!close(v, f.expected, f.decimals)) {
+      // Built on another answer that is not right yet? Say so.
+      const wrongInputs = refs.filter((ref) => ref in formulas && ref !== f.key && !close(shown[ref], fields.find((x) => x.key === ref)?.expected, fields.find((x) => x.key === ref)?.decimals ?? 2));
+      return { ...base, status: "incorrect", method: "formula", message: wrongInputs.length ? `This formula uses ${wrongInputs.join(", ")}, which ${wrongInputs.length === 1 ? "is" : "are"} not right yet. Fix ${wrongInputs.length === 1 ? "it" : "them"} first.` : null };
+    }
+    const fails = sheet.variants.filter((variant, i) => !close(variantValues[i][f.key], variant.expected[f.key], f.decimals));
+    if (fails.length)
+      return { ...base, status: "incorrect", method: "not-general", message: "Right with these figures, but not when they change: a figure may be typed inside the formula instead of its cell, or a reference may point to the wrong cell." };
+    return { ...base, status: "correct", method: "formula", message: null };
+  });
+  return { items };
+}

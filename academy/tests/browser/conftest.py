@@ -68,9 +68,35 @@ def act(p, action):
 
 
 def open_mode(p, mode):
+    """Open the CAC workspace (Acquisition Economics) in a mode."""
     act(p, "lab")
     act(p, "lab-0")
+    act(p, "l-chapter-acquisition")
+    act(p, "l-lesson-acq.cac")
     act(p, f"mode-{mode}")
+
+
+def r2(x):
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(repr(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def cac_answer(p):
+    """Correct CAC for the Training case open now, from the figures shown."""
+    d = saved(p)["pending"]["train"]["snapshot"]
+    return f'{r2(d["adSpend"] / d["newCustomers"]):.2f}'
+
+
+def pro_answers(p):
+    d = saved(p)["pending"]["pro"]["snapshot"]
+    gp = d["revenue"] - d["cogs"]
+    return {
+        "grossProfit": f"{r2(gp):.2f}",
+        "grossMarginRate": f"{r2(gp / d['revenue'] * 100):.2f}",
+        "paidMediaCAC": f"{r2(d['adSpend'] / d['newCustomers']):.2f}",
+        "roas": f"{r2(d['attributedRevenue'] / d['adSpend']):.2f}",
+        "grossProfitLessAds": f"{r2(gp - d['adSpend']):.2f}",
+    }
 
 
 def saved(p):

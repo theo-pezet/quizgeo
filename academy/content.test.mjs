@@ -1,0 +1,1099 @@
+// Content quality and mathematical checks for every lesson and generator.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { CHAPTERS, LESSONS, lessonById, GENERATORS, exerciseFor, itemOf, lessonSkills } from "./content/index.mjs";
+import { EXERCISES } from "./exercises/registry.mjs";
+import { skills } from "./skills.mjs";
+import { load, beginItem, submitItem, nextItem, slotOf, help, helpOf, validate } from "./progress.mjs";
+import { attemptLevel } from "./evidence.mjs";
+import { round2 } from "./finance-engine.mjs";
+
+const SEEDS = 300;
+const r2 = (n) => round2(n); // the rounding rule used by the generators
+
+// Independent formulas: each recomputes the expected answers from `raw`.
+
+// ---------- Independent helpers for the statistics formulas (no import
+// from stats/num.mjs): plain loops, Simpson integration for the normal. ----------
+const iMean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const iSorted = (xs) => [...xs].sort((a, b) => a - b);
+const iQuant = (xs, q) => {
+  const s = iSorted(xs), pos = (s.length - 1) * q, lo = Math.floor(pos);
+  return s[lo] + (pos - lo) * ((s[lo + 1] ?? s[lo]) - s[lo]);
+};
+const iVar = (xs, sample) => xs.reduce((a, x) => a + (x - iMean(xs)) ** 2, 0) / (xs.length - (sample ? 1 : 0));
+const iPhi = (z) => {
+  // Simpson's rule on the density from 0 to |z|, 20,000 intervals.
+  const f = (t) => Math.exp((-t * t) / 2) / Math.sqrt(2 * Math.PI), a = Math.abs(z), n = 20000, h = a / n;
+  let s = f(0) + f(a);
+  for (let i = 1; i < n; i++) s += f(i * h) * (i % 2 ? 4 : 2);
+  const half = (s * h) / 3;
+  return z >= 0 ? 0.5 + half : 0.5 - half;
+};
+const iBinom = (k, n, p) => {
+  let c = 1;
+  for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+  return c * p ** k * (1 - p) ** (n - k);
+};
+
+// Chapter 7 independent helpers: z-test and Wilson/Newcombe written out
+// again here, hypergeometric by direct products.
+const iZ = (k1, n1, k2, n2) => {
+  const p = (k1 + k2) / (n1 + n2);
+  return (k2 / n2 - k1 / n1) / Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
+};
+const iWilson = (k, n) => {
+  const z = 1.959963984540054, ph = k / n, c = (ph + (z * z) / (2 * n)) / (1 + (z * z) / n);
+  const h = (z / (1 + (z * z) / n)) * Math.sqrt((ph * (1 - ph)) / n + (z * z) / (4 * n * n));
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+};
+const iChoose = (n, k) => {
+  let c = 1;
+  for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+  return c;
+};
+const FORMULAS = {
+  "math.share": ({ part, total }) => ({ share: part / total }),
+  "math.per-unit": ({ spend, clicks }) => ({ perUnit: spend / clicks }),
+  "math.compare": ({ a, b }) => ({ a: a.spend / a.customers, b: b.spend / b.customers, choice: a.spend / a.customers < b.spend / b.customers ? 0 : 1 }),
+  "math.percent-of": ({ base, rate }) => ({ value: (base * rate) / 100 }),
+  "math.rate": ({ buyers, visitors }) => ({ rate: (100 * buyers) / visitors }),
+  "math.reverse": ({ sale, discount }) => ({ original: sale / (1 - discount / 100) }),
+  "math.change": ({ before, after }) => ({ change: (100 * (after - before)) / before }),
+  "math.successive": ({ up, down }) => ({ net: 100 * ((1 + up / 100) * (1 - down / 100) - 1) }),
+  "math.points": ({ before, after }) => ({ pp: after - before, rel: (100 * (after - before)) / before }),
+  "math.headline": () => ({}),
+  "math.mean": ({ values }) => ({ mean: values.reduce((a, b) => a + b) / values.length }),
+  "math.weighted": ({ a, b }) => ({ aov: (a.orders * a.aov + b.orders * b.aov) / (a.orders + b.orders) }),
+  "math.chart": ({ values }) => ({ choice: values.indexOf(Math.max(...values)), gap: Math.max(...values) - Math.min(...values) }),
+  "math.table": ({ revenue }) => {
+    const total = revenue.reduce((a, b) => a + b);
+    const top = revenue.indexOf(Math.max(...revenue));
+    return { choice: top, share: (100 * revenue[top]) / total };
+  },
+  "fin.units-price": ({ units, price }) => ({ revenue: units * price }),
+  "fin.net-revenue": ({ gross, returns, discounts }) => ({ net: gross - returns - discounts }),
+  "fin.vat": ({ incl }) => ({ net: incl / 1.2 }),
+  "fin.unit-cogs": ({ units, cost }) => ({ cogs: units * cost }),
+  "fin.landed": ({ purchase, freight, packaging, units }) => ({ unit: purchase + freight + packaging, cogs: r2(purchase + freight + packaging) * units }),
+  "fin.inventory": ({ opening, purchases, closing }) => ({ cogs: opening + purchases - closing }),
+  "fin.gp": ({ revenue, cogs }) => ({ gp: revenue - cogs }),
+  "fin.gp-units": ({ units, price, cost }) => ({ revenue: units * price, cogs: units * cost, gp: units * (price - cost) }),
+  "fin.gp-loss": ({ units, price, cost }) => ({ gp: units * (price - cost) }),
+  "fin.gmr": ({ revenue, cogs }) => ({ gmr: (100 * (revenue - cogs)) / revenue }),
+  "fin.gmr-unit": ({ price, cost }) => ({ gmr: (100 * (price - cost)) / price }),
+  "fin.price-margin": ({ cost, target }) => ({ price: cost / (1 - target / 100) }),
+  "fin.markup": ({ price, cost }) => ({ markup: (100 * (price - cost)) / cost }),
+  "fin.margin-markup": ({ margin }) => ({ markup: (100 * margin) / (100 - margin) }),
+  "fin.price-markup": ({ cost, markup }) => {
+    const price = cost * (1 + markup / 100);
+    return { price, gmr: (100 * (price - cost)) / price };
+  },
+  "fin.contribution": ({ price, cost, shipping, feeRate }) => ({ gp: price - cost, contribution: price - cost - shipping - r2((price * feeRate) / 100) }),
+  "fin.contribution-rate": ({ price, cost, shipping, feeRate }) => ({
+    gmr: (100 * (price - cost)) / price,
+    rate: (100 * r2(price - cost - shipping - r2((price * feeRate) / 100))) / price,
+  }),
+  "fin.operating": ({ orders, unit, fixed }) => ({ total: orders * unit, result: orders * unit - fixed }),
+  "fin.break-even": ({ fixed, unit }) => ({ units: Math.ceil(fixed / unit) }),
+  "fin.break-even-revenue": ({ fixed, rate }) => ({ revenue: fixed / (rate / 100) }),
+  "fin.cost-classify": ({ product, shipping, fee, rent, software }) => ({ variable: product + shipping + fee, fixed: rent + software }),
+  "fin.total-cost": ({ fixed, variable, orders }) => ({ total: fixed + orders * variable, average: (fixed + orders * variable) / orders }),
+  "fin.average-cost": ({ fixed, variable, low, high }) => ({ quiet: fixed / low + variable, busy: fixed / high + variable }),
+  "fin.month": ({ orders, price, cost, shipping, feeRate, fixed }) => {
+    const unit = r2(price - cost - shipping - r2((price * feeRate) / 100));
+    return { revenue: orders * price, gp: orders * (price - cost), contribution: orders * unit, result: orders * unit - fixed, breakEven: Math.ceil(fixed / unit) };
+  },
+  "fin.price-cut": ({ price, cost, shipping, feeRate, fixed, cut }) => {
+    const unit = (p) => r2(p - cost - shipping - r2((p * feeRate) / 100));
+    const after = unit(r2(price * (1 - cut / 100)));
+    assert.ok(after > 0, "contribution stays positive after the cut");
+    return { before: Math.ceil(fixed / unit(price)), after: Math.ceil(fixed / after) };
+  },
+  "acq.ctr": ({ impressions, clicks }) => ({ ctr: (100 * clicks) / impressions }),
+  "acq.cvr": ({ clicks, orders }) => ({ cvr: (100 * orders) / clicks }),
+  "acq.funnel": ({ impressions, ctrRate, cvr }) => ({ clicks: (impressions * ctrRate) / 100, orders: (impressions * ctrRate * cvr) / 10000 }),
+  "acq.cpm": ({ spend, impressions }) => ({ cpm: (1000 * spend) / impressions }),
+  "acq.cpc-cpa": ({ spend, clicks, conversions }) => ({ cpc: spend / clicks, cpa: spend / conversions }),
+  "acq.chain": ({ cpmValue, ctrRate, cvr }) => ({ cpc: cpmValue / (10 * ctrRate), cpa: cpmValue / (10 * ctrRate) / (cvr / 100) }),
+  "acq.blended": ({ ads, other, customers }) => ({ cac: (ads + other) / customers }),
+  "acq.paid-blended": ({ ads, other, paidCustomers, organic }) => ({ paid: ads / paidCustomers, blended: (ads + other) / (paidCustomers + organic), choice: ads / paidCustomers < (ads + other) / (paidCustomers + organic) ? 0 : 1 }),
+  "acq.cpa-cac": ({ spend, conversions, newCustomers }) => ({ cpa: spend / conversions, cac: spend / newCustomers }),
+  "acq.roas": ({ spend, attributed }) => ({ roas: attributed / spend }),
+  "acq.mer": ({ revenue, marketing }) => ({ mer: revenue / marketing }),
+  "acq.double": ({ revenue, a, b, spend }) => {
+    assert.ok(a + b > revenue, "the case must show overlapping attribution");
+    return { sum: a + b, mer: revenue / spend };
+  },
+  "acq.first-order": ({ aov, rate, cac }) => ({ contribution: (aov * rate) / 100, profit: (aov * rate) / 100 - cac }),
+  "acq.be-roas": ({ rate, actual }) => ({ be: 100 / rate, choice: actual >= 100 / rate ? 0 : 1 }),
+  "acq.max-cac": ({ aov, cost, shipping, feeRate, current }) => {
+    const max = r2(aov - cost - shipping - r2((aov * feeRate) / 100));
+    return { max, choice: current <= max ? 0 : 1 };
+  },
+  "acq.holdout": ({ exposed, held, exposedConv, heldConv, attributed }) => {
+    const incremental = Math.round((exposedConv / exposed - heldConv / held) * exposed);
+    assert.ok(incremental > 0 && incremental <= attributed * 2);
+    return { incremental, share: (100 * incremental) / attributed };
+  },
+  "acq.incremental": ({ spend, attributed, incremental }) => {
+    assert.ok(incremental >= 1 && incremental <= attributed, "incremental never exceeds attributed");
+    return { attributedCpa: spend / attributed, incrementalCpa: spend / incremental };
+  },
+  "sheet.margins": ({ rows }) => Object.fromEntries(rows.map((p, i) => [`D${i + 2}`, (100 * (p.price - p.cost)) / p.price])),
+  "sheet.totals": ({ rows }) => {
+    const rev = rows.reduce((s, x) => s + x.revenue, 0),
+      sp = rows.reduce((s, x) => s + x.spend, 0);
+    return { B6: rev, C6: sp, E6: rev / sp };
+  },
+  "sheet.break-even": ({ price, cost, shipping, fee, fixed }) => {
+    const unit = price - cost - shipping - (price * fee) / 100;
+    return { B7: unit, B8: fixed / unit };
+  },
+  "fin.break-even-ads": ({ fixed, ads, unit, current }) => {
+    const needed = Math.ceil((fixed + ads) / unit);
+    return { units: needed, choice: current >= needed ? 0 : 1 };
+  },
+  // Summit phase 3 — Customer Economics
+  "cust.aov-freq": ({ customers, orders, revenue }) => ({ aov: revenue / orders, freq: orders / customers, perCustomer: revenue / customers }),
+  "cust.driver": ({ c0, o0, rev0, c1, o1, rev1, driver }) => {
+    const growth = [c1 / c0, o1 / c1 / (o0 / c0), rev1 / o1 / (rev0 / o0)];
+    const top = growth.indexOf(Math.max(...growth));
+    assert.equal(top, driver, "the stated driver is the largest change");
+    assert.ok(growth[top] >= 1.15, "the driver clearly moved");
+    return { aov: rev1 / o1, freq: o1 / c1, choice: top };
+  },
+  "cust.contrib-customer": ({ aov, freq, rate }) => ({ value: (aov * freq * rate) / 100 }),
+  "cust.repeat": ({ customers, repeaters, orders }) => ({ rate: (100 * repeaters) / customers, perCustomer: orders / customers }),
+  "cust.retention": ({ start, added, end }) => ({ retention: (100 * (end - added)) / start, churn: 100 - (100 * (end - added)) / start }),
+  "cust.churn-compound": ({ start, churn, months }) => {
+    let share = 1;
+    for (let m = 0; m < months; m++) share -= share * (churn / 100);
+    return { active: Math.round(start * share), share: 100 * share };
+  },
+  "cust.cohort-read": ({ shown, m }) => {
+    assert.equal(shown[0].active, 100, "everyone orders in month 0");
+    for (let i = 2; i < shown.length; i++) assert.ok(shown[i].active <= shown[i - 1].active, "returns fade");
+    return { active: shown[m].active, total: shown.slice(0, 7).reduce((t, x) => t + x.revenue, 0) };
+  },
+  "cust.cohort-compare": ({ a, b }) => {
+    assert.ok(a[1].active > b[1].active, "the discount cohort looks better in month 1");
+    assert.ok(b[6].active > a[6].active, "the search cohort is better by month 6");
+    return { pp: b[6].active - a[6].active };
+  },
+  "cust.ltv-revenue": ({ first, repeatOrders, repeatAov }) => ({ ltv: first + repeatOrders * repeatAov }),
+  "cust.ltv-contribution": ({ revenueLtv, rate }) => ({ ltv: (revenueLtv * rate) / 100 }),
+  "cust.ltv-cohort": ({ cum, rate }) => ({ ltv: (cum * rate) / 100 }),
+  "cust.ltv-cac": ({ ltv, cac }) => ({ ratio: ltv / cac }),
+  "cust.payback": ({ cum, cac }) => {
+    let month = 0;
+    while (cum[month] < cac) month++;
+    assert.ok(month >= 1 && month < cum.length, "loses on the first order, pays back within 12 months");
+    return { first: cum[0] - cac, month };
+  },
+  "cust.optimistic": ({ ltvA, ltvO, cac }) => {
+    assert.ok(ltvO / cac < 1 && ltvA / cac > ltvO / cac, "real retention does not pay back");
+    return { planned: ltvA / cac, real: ltvO / cac };
+  },
+  "cust.sub-ltv": ({ price, rate, churn }) => ({ lifetime: 100 / churn, ltv: (price * rate) / churn }),
+  "cust.churn-change": ({ monthly, before, after }) => ({ before: (100 * monthly) / before, after: (100 * monthly) / after, change: 100 * (before / after - 1) }),
+  "cust.sub-payback": ({ cac, monthly, cum }) => {
+    let paid = 0,
+      naive = -1;
+    while (paid < cac - 1e-6) (paid += monthly), naive++;
+    let real = 0;
+    while (cum[real] < cac) real++;
+    assert.ok(real > naive && real < cum.length, "churn delays payback, still within 12 months");
+    return { naive, real };
+  },
+  // Summit phase 3, slice 2 — Budgeting & Forecasting
+  "bud.pnl": ({ revenue, cogs, variable, marketing, fixed }) => ({ gp: revenue - cogs, contribution: revenue - cogs - variable, op: revenue - cogs - variable - marketing - fixed }),
+  "bud.pnl-net": ({ op, interest, tax }) => ({ pbt: op - interest, net: ((op - interest) * (100 - tax)) / 100 }),
+  "bud.op-margin": ({ revenue, contribution, marketing, fixed }) => ({ op: contribution - marketing - fixed, margin: (100 * (contribution - marketing - fixed)) / revenue }),
+  "bud.op-leverage": ({ revenue, rate, fixed, growth }) => {
+    const before = (revenue * rate) / 100 - fixed,
+      after = (revenue * (100 + growth) * rate) / 10000 - fixed;
+    assert.ok(before > 0 && (after / before - 1) * 100 > growth, "profit grows faster than revenue");
+    return { op1: after, change: 100 * (after / before - 1) };
+  },
+  "bud.budget-topdown": ({ revenue, share, brand }) => ({ budget: (revenue * share) / 100, paid: (revenue * share * (100 - brand)) / 10000, monthly: (revenue * share * (100 - brand)) / 120000 }),
+  "bud.budget-bottomup": ({ target, cac, retention, topDown }) => ({ need: target * cac + retention, choice: topDown >= target * cac + retention ? 0 : 1 }),
+  "bud.forecast-growth": ({ last, g, m }) => {
+    let v = last;
+    for (let i = 0; i < m; i++) v += (v * g) / 100;
+    return { value: v };
+  },
+  "bud.forecast-cohorts": ({ cohorts, shares, aov, repeatAov, budget, cac }) => {
+    const fresh = Math.round(budget / cac);
+    const repeat = cohorts.reduce((t, n, i) => t + (n * shares[i]) / 100, 0);
+    assert.ok(repeat > 0 && fresh > 0);
+    return { fresh, repeat, revenue: fresh * aov + repeat * repeatAov };
+  },
+  "bud.cost-forecast": ({ revenue, cogsRate, varRate, orders, perStaff, staffCost, fixed }) => {
+    let staff = 0;
+    while (staff * perStaff < orders) staff++;
+    return { staff, total: (revenue * cogsRate) / 100 + (revenue * varRate) / 100 + staff * staffCost + fixed };
+  },
+  "bud.variance": ({ budRev, actRev, budAds, actAds }) => ({ rev: actRev - budRev, revPct: (100 * (actRev - budRev)) / budRev, ads: actAds - budAds, choice: actAds > budAds ? 1 : 0 }),
+  "bud.variance-split": ({ budOrders, budAov, actOrders, actAov }) => {
+    const volume = (actOrders - budOrders) * budAov,
+      aov = (actAov - budAov) * actOrders;
+    assert.ok(Math.abs(volume + aov - (actOrders * actAov - budOrders * budAov)) < 1e-6, "effects add up to the variance");
+    return { volume, aov, total: actOrders * actAov - budOrders * budAov };
+  },
+  "bud.allocation": ({ cacs, caps, budget }) => {
+    // Brute force over a €100 grid: no allocation buys more customers.
+    let best = 0;
+    for (let a = 0; a <= Math.min(caps[0], budget); a += 100)
+      for (let b = 0; b <= Math.min(caps[1], budget - a); b += 100) {
+        const c = Math.min(caps[2], budget - a - b);
+        best = Math.max(best, a / cacs[0] + b / cacs[1] + c / cacs[2]);
+      }
+    const cheapest = cacs.indexOf(Math.min(...cacs));
+    return { first: Math.min(caps[cheapest], budget), customers: best };
+  },
+  "bud.allocation-value": ({ cacA, cacB, ltvA, ltvB }) => {
+    assert.ok(ltvB / cacB > ltvA / cacA && cacB > cacA, "the dearer channel is worth more per euro");
+    return { a: ltvA / cacA, b: ltvB / cacB };
+  },
+  "bud.marginal": ({ levels, customers, k }) => {
+    for (let i = 2; i < levels.length; i++) assert.ok(customers[i] - customers[i - 1] < customers[i - 1] - customers[i - 2], "diminishing returns");
+    const avg = levels[k] / customers[k],
+      marginal = (levels[k] - levels[k - 1]) / (customers[k] - customers[k - 1]);
+    assert.ok(marginal > avg, "marginal above average");
+    return { avg, marginal };
+  },
+  "bud.marginal-stop": ({ levels, customers, value }) => {
+    // The best spend is the level with the most contribution after ads.
+    const net = levels.map((s, i) => customers[i] * value - s);
+    const j = net.indexOf(Math.max(...net));
+    return { best: levels[j], profit: net[j] };
+  },
+  "bud.scenarios": ({ orders, low, high, aov, rate, ads, fixed }) => {
+    const op = (o) => (o * aov * rate) / 100 - ads - fixed;
+    assert.ok(low < orders && orders < high);
+    return { low: op(low), base: op(orders), high: op(high) };
+  },
+  "bud.sensitivity": ({ orders, aov, rate, ads, fixed }) => {
+    const contribution = (orders * aov * rate) / 100;
+    return { base: contribution - ads - fixed, orders: -contribution / 10, maxAds: contribution - fixed };
+  },
+  "bud.cash": ({ opening, sales, late, lastMonthLate, stock, ops }) => {
+    const receipts = sales - (sales * late) / 100 + lastMonthLate;
+    return { receipts, closing: opening + receipts - stock - ops };
+  },
+  "bud.cash-profit": ({ customers, cac, monthly, months }) => ({ out: customers * cac, in: customers * monthly * months }),
+  "sheet.forecast": ({ g, start }) => {
+    const out = {};
+    let v = start;
+    for (let row = 4; row <= 8; row++) out["B" + row] = v = v + (v * g) / 100;
+    return out;
+  },
+  "sheet.cohorts": ({ values }) => {
+    const row = (r) => ["B", "C", "D", "E"].reduce((t, c) => t + (values[c + r] ?? 0), 0);
+    const april = values.E2 + values.E3 + values.E4 + values.E5;
+    for (const c of ["B2", "C3", "D4", "E5"]) assert.ok(values[c] > 0, "each cohort starts with first orders");
+    assert.equal(values.B3, undefined, "no revenue before a cohort exists");
+    return { F2: row(2), F3: row(3), F4: row(4), F5: row(5), E6: april, E7: (100 * (april - values.E5)) / april };
+  },
+  "sheet.scenarios": ({ base, low, high, aov, rate, costs }) => {
+    const out = {};
+    [Math.round(base * low), base, Math.round(base * high)].forEach((o, i) => {
+      const c = "BCD"[i];
+      out[c + "4"] = (o * aov * rate) / 100;
+      out[c + "5"] = (o * aov * rate) / 100 - costs;
+    });
+    return out;
+  },
+  "sheet.variance": ({ bud, act }) => Object.fromEntries(bud.flatMap((b, i) => [["D" + (i + 2), act[i] - b], ["E" + (i + 2), (100 * (act[i] - b)) / b]])),
+  // Summit phase 4 — Applied Statistics
+  "stat.centre": ({ xs }) => {
+    assert.ok(iMean(xs) > iQuant(xs, 0.5) * 1.3, "the viral day pulls the mean well above the median");
+    return { mean: iMean(xs), median: iSorted(xs)[4] };
+  },
+  "stat.mode": ({ xs }) => {
+    const c = {};
+    for (const x of xs) c[x] = (c[x] ?? 0) + 1;
+    const top = Math.max(...Object.values(c));
+    const winners = Object.keys(c).filter((k) => c[k] === top);
+    assert.equal(winners.length, 1, "a single mode");
+    return { mode: Number(winners[0]), mean: iMean(xs) };
+  },
+  "stat.quartiles": ({ xs }) => {
+    const s = iSorted(xs);
+    return { q1: s[2], median: s[4], q3: s[6], iqr: s[6] - s[2] };
+  },
+  "stat.percentile": ({ xs }) => ({ p90: iSorted(xs)[18] }),
+  "stat.spread": ({ a, b }) => {
+    assert.equal(iMean(a), iMean(b));
+    assert.ok(iVar(b) > iVar(a));
+    return { mean: iMean(a), sdA: Math.sqrt(iVar(a, false)), sdB: Math.sqrt(iVar(b, false)) };
+  },
+  "stat.sample": ({ xs }) => ({ var: iVar(xs, true), sd: Math.sqrt(iVar(xs, true)) }),
+  "stat.which": ({ xs, population }) => ({ choice: population ? 0 : 1, sd: Math.sqrt(iVar(xs, !population)) }),
+  "stat.fences": ({ xs }) => {
+    const s = iSorted(xs), iqr = s[6] - s[2];
+    const count = xs.filter((x) => x > s[6] + 1.5 * iqr || x < s[2] - 1.5 * iqr).length;
+    assert.ok(count >= 1, "the big session is flagged");
+    return { iqr, high: s[6] + 1.5 * iqr, count };
+  },
+  "stat.skew": ({ mean, median }) => ({ gap: mean - median }),
+  "stat.conditional": ({ mobile, desktop, cm, cd }) => ({ p: (100 * (cm + cd)) / (mobile + desktop), pm: (100 * cm) / mobile, mc: (100 * cm) / (cm + cd) }),
+  "stat.independence": ({ total, a, b, both }) => {
+    const independent = Math.abs(both / a - b / total) < 0.005;
+    assert.ok(independent || both / a > 1.5 * (b / total), "clearly one case or the other");
+    return { pb: (100 * b) / total, pba: (100 * both) / a, choice: independent ? 0 : 1 };
+  },
+  "stat.binomial": ({ n, p, k }) => ({ exact: 100 * iBinom(k, n, p), atLeast: 100 * (1 - iBinom(0, n, p)) }),
+  "stat.binomial-spread": ({ n, p, k }) => {
+    let cdf = 0;
+    for (let i = 0; i <= k; i++) cdf += iBinom(i, n, p);
+    return { mean: n * p, sd: Math.sqrt(n * p * (1 - p)), cdf: 100 * cdf };
+  },
+  "stat.normal": ({ mu, sigma, x }) => ({ z: (x - mu) / sigma, below: 100 * iPhi((x - mu) / sigma) }),
+  "stat.normal-range": ({ mu, sigma, k }) => ({ low: mu - k * sigma, high: mu + k * sigma, share: 100 * (iPhi(k) - iPhi(-k)) }),
+  "stat.bias": ({ shareSubs, satSubs, satOthers }) => ({ survey: satSubs, all: (shareSubs * satSubs + (100 - shareSubs) * satOthers) / 100 }),
+  "stat.lln": ({ p, at }) => {
+    assert.ok(Math.abs(at[0] - 100 * p) >= 2 * Math.abs(at[2] - 100 * p) && Math.abs(at[2] - 100 * p) < 1.5, "after 5,000 visitors the rate is close");
+    return { gap20: Math.abs(at[0] - 100 * p), gap5000: Math.abs(at[2] - 100 * p) };
+  },
+  "stat.se": ({ n, k }) => {
+    const p = k / n;
+    return { p: (100 * k) / n, se: 100 * Math.sqrt((p * (1 - p)) / n), se4: 100 * Math.sqrt((p * (1 - p)) / (4 * n)) };
+  },
+  "stat.se-mean": ({ n, s }) => ({ se: s / Math.sqrt(n) }),
+  "stat.ci": ({ n, k }) => {
+    const p = k / n, m = 1.96 * Math.sqrt((p * (1 - p)) / n);
+    assert.ok(k >= 10 && n - k >= 10, "conditions of the normal approximation hold");
+    return { margin: 100 * m, low: 100 * (p - m), high: 100 * (p + m) };
+  },
+  "stat.ci-mean": ({ n, s, m }) => {
+    assert.ok(n >= 30);
+    return { low: m - (1.96 * s) / Math.sqrt(n), high: m + (1.96 * s) / Math.sqrt(n) };
+  },
+  "stat.n": ({ p, mPts }) => {
+    // Smallest n whose margin is at most the target.
+    let n = 1;
+    while (1.96 * Math.sqrt((p * (1 - p)) / n) > mPts / 100 + 1e-12) n++;
+    let n2 = n;
+    while (1.96 * Math.sqrt((p * (1 - p)) / n2) > mPts / 200 + 1e-12) n2++;
+    return { n, n2 };
+  },
+  "stat.correlation": ({ sx, sy, cov }) => ({ r: cov / (sx * sy) }),
+  "stat.selection": ({ spendApp, spendOthers }) => ({ diff: spendApp - spendOthers, ratio: spendApp / spendOthers }),
+  "sheet.stats-spread": ({ xs }) => {
+    const m = iMean(xs);
+    return { B11: m, ...Object.fromEntries(xs.map((x, i) => ["C" + (i + 2), (x - m) ** 2])), B12: iVar(xs, true), B13: Math.sqrt(iVar(xs, true)), B14: Math.max(...xs) - Math.min(...xs) };
+  },
+  "sheet.stats-compare": ({ target, a, b }) => ({
+    B11: iMean(a), C11: iMean(b), B12: Math.min(...a), C12: Math.min(...b), B13: Math.max(...a), C13: Math.max(...b),
+    ...Object.fromEntries(a.map((v, i) => ["D" + (i + 3), v < target ? 1 : 0])),
+    D11: a.filter((v) => v < target).length,
+  }),
+  // Summit phase 4, slice 2 — Marketing Experimentation
+  "exp.unit": ({ users, sessions, right, options }) => ({ spu: sessions / users, choice: options.indexOf(right) }),
+  "exp.allocation": ({ daily, share, days }) => ({ treat: Math.round((daily * days * share) / 100), control: daily * days - Math.round((daily * days * share) / 100) }),
+  "exp.lift": ({ k1, n1, k2, n2 }) => ({ a: (100 * k1) / n1, b: (100 * k2) / n2, abs: 100 * (k2 / n2 - k1 / n1), rel: 100 * ((k2 * n1) / (n2 * k1) - 1) }),
+  "exp.guardrail": ({ conv1, conv2, ret1, ret2, limit }) => ({ conv: conv2 - conv1, ret: ret2 - ret1, choice: ret2 - ret1 > limit ? 1 : 0 }),
+  "exp.mde": ({ p, n }) => {
+    const mde = 2.8016 * Math.sqrt((2 * p * (1 - p)) / n);
+    return { mde: 100 * mde, rel: (100 * mde) / p, choice: 0.05 * p >= mde ? 0 : 1 };
+  },
+  "exp.duration": ({ need, daily }) => {
+    let days = 0;
+    while (days * daily < 2 * need) days++;
+    return { days, weeks: 7 * Math.ceil(days / 7) };
+  },
+  "exp.pvalues": ({ ps }) => ({ sig: ps.filter((p) => p < 0.05).length }),
+  "exp.false-positives": ({ k, a }) => {
+    let none = 1;
+    for (let i = 0; i < k; i++) none *= 1 - a;
+    return { expected: k * a, atLeast: 100 * (1 - none) };
+  },
+  "exp.ztest": ({ k1, k2, n }) => {
+    const p = (k1 + k2) / (2 * n), se = Math.sqrt((p * (1 - p) * 2) / n), z = (k2 - k1) / n / se;
+    return { pooled: 100 * p, se: 100 * se, z, choice: Math.abs(z) > 1.96 ? 0 : 1 };
+  },
+  "exp.newcombe": ({ k1, n1, k2, n2 }) => {
+    const [l1, u1] = iWilson(k1, n1), [l2, u2] = iWilson(k2, n2), p1 = k1 / n1, p2 = k2 / n2, d = p2 - p1;
+    const low = d - Math.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), high = d + Math.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2);
+    return { low: 100 * low, high: 100 * high, choice: low <= 0 && high >= 0 ? 0 : 1 };
+  },
+  "exp.n": ({ p1, relLift }) => {
+    // The lesson's closed-form formula, rewritten; and a sanity check that
+    // its n reaches 80% power (one-tail approximation) while n − 2 does not.
+    const p2 = p1 * (1 + relLift / 100), pb = (p1 + p2) / 2;
+    const n = Math.ceil((1.96 * Math.sqrt(2 * pb * (1 - pb)) + 0.8416 * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p2 - p1) ** 2 - 1e-9);
+    const power = (m) => iPhi((Math.abs(p2 - p1) - 1.96 * Math.sqrt((2 * pb * (1 - pb)) / m)) / Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / m));
+    assert.ok(power(n) >= 0.7999 && power(n - 2) < 0.8);
+    return { n };
+  },
+  "exp.power-read": ({ tests, power }) => ({ hits: tests * power, misses: tests * (1 - power) }),
+  "exp.fisher": ({ k1, n1, k2, n2, shown }) => {
+    const N = n1 + n2, c = k1 + k2;
+    // Exact hypergeometric probabilities by direct products, compared with the shown table.
+    for (const [x, q] of shown) assert.ok(Math.abs((iChoose(n2, x) * iChoose(n1, c - x)) / iChoose(N, c) - q) < 1e-6);
+    const obs = shown.find(([x]) => x === k2)[1];
+    return { obs, p: shown.filter(([, q]) => q <= obs).reduce((t, [, q]) => t + q, 0) };
+  },
+  "exp.which-test": ({ cells }) => ({ min: Math.min(...cells), choice: cells.every((x) => x >= 10) ? 0 : 1 }),
+  "exp.value": ({ visitors, low, mid, high, value, cost }) => {
+    const g = (l) => visitors * 12 * (l / 100) * value;
+    return { gLow: g(low), gMid: g(mid), gHigh: g(high), net: g(mid) - cost };
+  },
+  "exp.small-win": ({ k1, k2, n, value, cost, monthly }) => {
+    const gain = monthly * 12 * ((k2 - k1) / n) * value;
+    return { rel: 100 * (k2 / k1 - 1), sig: Math.abs(iZ(k1, n, k2, n)) > 1.96 ? 0 : 1, gain, worth: gain > cost ? 0 : 1 };
+  },
+  "exp.multiple": ({ k, a }) => ({ fwer: 100 * (1 - (1 - a) ** k), bonf: (100 * a) / k }),
+  "exp.peek": ({ rates }) => {
+    assert.ok(rates[3] > rates[0], "more looks, more false positives");
+    return { ratio: rates[3] / 5 };
+  },
+  "exp.srm": ({ n1, n2 }) => {
+    const e = (n1 + n2) / 2, chi2 = ((n1 - e) ** 2 + (n2 - e) ** 2) / e;
+    return { chi2, choice: chi2 > 10.83 ? 0 : 1 };
+  },
+  "exp.novelty": ({ weeks }) => {
+    assert.ok(weeks[0] > weeks[3], "the lift fades");
+    return { w1: weeks[0], late: (weeks[2] + weeks[3]) / 2 };
+  },
+  "exp.holdout": ({ exposed, held, ke, kh, aov, spend }) => {
+    const inc = ke - (exposed * kh) / held;
+    return { inc, rev: inc * aov, iroas: (inc * aov) / spend };
+  },
+  "exp.incrementality": ({ attributed, incremental, spend, aov }) => ({ share: (100 * incremental) / attributed, roas: (attributed * aov) / spend, iroas: (incremental * aov) / spend }),
+  // Summit phase 5 — Advanced Marketing Analytics, Executive Decision-Making
+  "ana.attribution": ({ paths, focus }) => {
+    let last = 0, linear = 0;
+    for (const p of paths) {
+      if (p.path[p.path.length - 1] === focus) last += p.n;
+      for (const c of p.path) if (c === focus) linear += p.n / p.path.length;
+    }
+    return { last, linear };
+  },
+  "ana.overcredit": ({ rows }) => {
+    const ratios = rows.map((x) => x.attributed / x.incremental);
+    assert.ok(ratios[0] > ratios[1] && ratios[1] > ratios[2], "brand search most over-credited, prospecting least");
+    return { r0: ratios[0], r1: ratios[1], r2: ratios[2] };
+  },
+  "ana.regression": ({ xs, ys, x0 }) => {
+    const mx = iMean(xs), my = iMean(ys);
+    let sxy = 0, sxx = 0;
+    xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
+    const b = sxy / sxx, a = my - b * mx;
+    assert.ok(x0 >= Math.min(...xs) && x0 <= Math.max(...xs), "the prediction stays inside the data");
+    return { b, a, pred: a + b * x0 };
+  },
+  "ana.r2": ({ xs, ys, i }) => {
+    const mx = iMean(xs), my = iMean(ys);
+    let sxy = 0, sxx = 0, sst = 0;
+    xs.forEach((x, k) => { sxy += (x - mx) * (ys[k] - my); sxx += (x - mx) ** 2; sst += (ys[k] - my) ** 2; });
+    const b = sxy / sxx, a = my - b * mx;
+    const res = ys.map((y, k) => y - (a + b * xs[k]));
+    return { r2: 1 - res.reduce((t, e) => t + e * e, 0) / sst, res: res[i] };
+  },
+  "ana.adstock": ({ spend, lambda }) => {
+    const a1 = spend[0], a2 = spend[1] + lambda * a1, a3 = lambda * a2, a4 = lambda * a3;
+    return { w2: a2, w3: a3, w4: a4 };
+  },
+  "ana.saturation": ({ max, half, x1, x2 }) => {
+    const f = (x) => (max * x) / (x + half);
+    assert.ok((f(x2) - f(x1)) / (x2 - x1) < f(x1) / x1, "the marginal response is below the average");
+    return { y1: f(x1), y2: f(x2), marg: (f(x2) - f(x1)) / (x2 - x1) };
+  },
+  "ana.geo": ({ tPre, cPre, tPost, cPost }) => {
+    const expected = (tPre * cPost) / cPre;
+    return { naive: 100 * (tPost / tPre - 1), expected, lift: 100 * (tPost / expected - 1) };
+  },
+  "ana.geo-design": ({ regions, share, weekly }) => ({ test: regions * share, orders: weekly * share }),
+  "ana.rfm": ({ c }) => {
+    const R = c.recency <= 30 ? 3 : c.recency <= 90 ? 2 : 1, F = c.frequency >= 5 ? 3 : c.frequency >= 2 ? 2 : 1, M = c.monetary >= 400 ? 3 : c.monetary >= 100 ? 2 : 1;
+    const seg = F >= 2 && R === 3 ? 0 : F >= 2 ? 1 : R >= 2 ? 2 : 3;
+    return { r: R, f: F, m: M, choice: seg };
+  },
+  "ana.rfm-value": ({ segs, winback, cost }) => {
+    const total = segs.reduce((t, x) => t + x.n * x.rev, 0), cust = segs.reduce((t, x) => t + x.n, 0);
+    return { custShare: (100 * segs[0].n) / cust, revShare: (100 * segs[0].n * segs[0].rev) / total, net: segs[1].n * (winback * segs[1].rev * 0.35 - cost) };
+  },
+  "ana.forecast": ({ ys }) => {
+    const test = ys.slice(21);
+    const naive = test.reduce((t, y) => t + Math.abs(y - ys[20]), 0) / 3;
+    const seasonal = test.reduce((t, y, i) => t + Math.abs(y - ys[9 + i]), 0) / 3;
+    return { naive, seasonal, choice: seasonal <= naive ? 0 : 1 };
+  },
+  "ana.leakage": ({ actual, fc }) => ({ mae: actual.reduce((t, a, i) => t + Math.abs(a - fc[i]), 0) / actual.length, mape: (100 * actual.reduce((t, a, i) => t + Math.abs(a - fc[i]) / a, 0)) / actual.length }),
+  "exec.kpi": ({ cash, burn, cac, monthlyContrib }) => ({ runway: cash / burn, payback: cac / monthlyContrib }),
+  "exec.missing": ({ rev0, rev1, ads0, ads1 }) => ({ rev: 100 * (rev1 / rev0 - 1), ads: 100 * (ads1 / ads0 - 1), ratio: (rev1 - rev0) / (ads1 - ads0) }),
+  "exec.strategies": ({ cash0, fixed, base, firstContrib, floor, plans }) => {
+    const out = {};
+    let best = 3, bestN = -1;
+    plans.forEach((p, i) => {
+      const n = Math.round(p.spend / p.cac), cash = cash0 + base + n * firstContrib - p.spend - fixed;
+      out["c" + i] = n;
+      out["e" + i] = cash;
+      if (cash >= floor && n > bestN) (best = i), (bestN = n);
+    });
+    return { ...out, choice: best };
+  },
+  "exec.ev": ({ a, b, maxLoss }) => {
+    const ev = a.p * a.win + (1 - a.p) * a.lose;
+    return { ev, worst: a.lose, choice: -a.lose <= maxLoss && ev > b.sure ? 0 : 1 };
+  },
+  "exec.tree": ({ outcomes }) => {
+    assert.ok(Math.abs(outcomes.reduce((t, o) => t + o.p, 0) - 1) < 1e-9, "probabilities sum to 1");
+    return { ev: outcomes.reduce((t, o) => t + o.p * o.op, 0), pLoss: 100 * outcomes.filter((o) => o.op < 0).reduce((t, o) => t + o.p, 0) };
+  },
+  "exec.headline": ({ plan, actual }) => ({ v: actual - plan, vp: (100 * (actual - plan)) / plan }),
+  "exec.chart": ({ a, b, axisMin }) => {
+    assert.ok((b - axisMin) / (a - axisMin) > b / a, "the truncated axis exaggerates");
+    return { real: 100 * (b / a - 1), looks: (b - axisMin) / (a - axisMin) };
+  },
+  "exec.quality": ({ p, win, lose }) => ({ ev: p * win + (1 - p) * lose }),
+  "exec.voi": ({ p, gain, loss, testCost }) => {
+    const now = Math.max(p * gain + (1 - p) * loss, 0), info = p * gain;
+    return { now, info, choice: info - now > testCost ? 0 : 1 };
+  },
+};
+
+// Typical mistakes each generator must recognise: raw -> [field, wrong value].
+const MISTAKES = {
+  "math.share": ({ part, total }) => ["share", total / part],
+  "math.percent-of": ({ base, rate }) => ["value", base * rate],
+  "math.rate": ({ buyers, visitors }) => ["rate", buyers / visitors],
+  "math.reverse": ({ sale, discount }) => ["original", sale * (1 + discount / 100)],
+  "math.change": ({ before, after }) => ["change", (100 * (after - before)) / after],
+  "math.successive": ({ up, down }) => ["net", up - down],
+  "math.weighted": ({ a, b }) => ["aov", (a.aov + b.aov) / 2],
+  "fin.net-revenue": ({ gross, returns }) => ["net", gross - returns],
+  "fin.vat": ({ incl }) => ["net", incl * 0.8],
+  "fin.inventory": ({ purchases }) => ["cogs", purchases],
+  "fin.gp-loss": ({ units, price, cost }) => ["gp", units * (cost - price)],
+  "fin.gmr": ({ revenue, cogs }) => ["gmr", (100 * (revenue - cogs)) / cogs],
+  "fin.gmr-unit": ({ price, cost }) => ["gmr", (100 * (price - cost)) / cost],
+  "fin.price-margin": ({ cost, target }) => ["price", cost * (1 + target / 100)],
+  "fin.markup": ({ price, cost }) => ["markup", (100 * (price - cost)) / price],
+  "fin.margin-markup": ({ margin }) => ["markup", margin],
+  "fin.break-even": ({ fixed, unit }) => ["units", Math.floor(fixed / unit)],
+  "fin.break-even-revenue": ({ fixed, rate }) => ["revenue", fixed * (1 + rate / 100)],
+  "acq.ctr": ({ impressions, clicks }) => ["ctr", (100 * impressions) / clicks],
+  "acq.cpm": ({ spend, impressions }) => ["cpm", spend / impressions],
+  "acq.chain": ({ cpmValue, ctrRate, cvr }) => ["cpa", (cpmValue / (10 * ctrRate)) * (cvr / 100)],
+  "acq.blended": ({ ads, customers }) => ["cac", ads / customers],
+  "acq.cpa-cac": ({ spend, conversions }) => ["cac", spend / conversions],
+  "acq.roas": ({ spend, attributed }) => ["roas", spend / attributed],
+  "acq.mer": ({ revenue, marketing }) => ["mer", marketing / revenue],
+  "acq.first-order": ({ aov, cac }) => ["profit", aov - cac],
+  "acq.be-roas": ({ rate }) => ["be", rate / 100],
+  "acq.max-cac": ({ aov, cost }) => ["max", aov - cost],
+  "acq.holdout": ({ exposedConv, heldConv }) => ["incremental", exposedConv - heldConv],
+  "fin.cost-classify": ({ product }) => ["variable", product],
+  "fin.total-cost": ({ variable }) => ["average", variable],
+  "fin.month": ({ orders, price, cost }) => ["contribution", orders * (price - cost)],
+  "cust.aov-freq": ({ orders, revenue }) => ["perCustomer", revenue / orders],
+  "cust.contrib-customer": ({ aov, freq }) => ["value", aov * freq],
+  "cust.repeat": ({ customers, orders }) => ["rate", (100 * (orders - customers)) / customers],
+  "cust.retention": ({ start, end }) => ["retention", (100 * end) / start],
+  "cust.churn-compound": ({ churn, months }) => ["share", 100 - churn * months],
+  "cust.cohort-read": ({ shown }) => ["total", shown[0].revenue],
+  "cust.ltv-revenue": ({ repeatOrders, repeatAov }) => ["ltv", repeatOrders * repeatAov],
+  "cust.ltv-contribution": ({ revenueLtv }) => ["ltv", revenueLtv],
+  "cust.ltv-cohort": ({ cum }) => ["ltv", cum],
+  "cust.ltv-cac": ({ ltv, cac }) => ["ratio", cac / ltv],
+  "cust.payback": ({ cum, cac }) => ["month", cum.findIndex((c) => c >= cac) + 1],
+  "cust.sub-ltv": ({ price, churn }) => ["ltv", price / (churn / 100)],
+  "cust.churn-change": ({ before, after }) => ["change", (100 * (before - after)) / before],
+  "bud.pnl": ({ revenue, cogs, variable, fixed }) => ["op", revenue - cogs - variable - fixed],
+  "bud.pnl-net": ({ op, tax }) => ["net", (op * (100 - tax)) / 100],
+  "bud.op-margin": ({ contribution, marketing, fixed }) => ["margin", (100 * (contribution - marketing - fixed)) / contribution],
+  "bud.op-leverage": ({ growth }) => ["change", growth],
+  "bud.budget-topdown": ({ revenue, share, brand }) => ["paid", (revenue * share * brand) / 10000],
+  "bud.forecast-growth": ({ last, g, m }) => ["value", last * (1 + (g * m) / 100)],
+  "bud.forecast-cohorts": ({ aov, budget, cac }) => ["revenue", Math.round(budget / cac) * aov],
+  "bud.variance": ({ budRev, actRev }) => ["revPct", (100 * (actRev - budRev)) / actRev],
+  "bud.marginal": ({ levels, customers, k }) => ["marginal", levels[k] / customers[k]],
+  "bud.cash": ({ sales }) => ["receipts", sales],
+  "stat.spread": ({ a }) => ["sdA", iVar(a, false)],
+  "stat.sample": ({ xs }) => ["sd", Math.sqrt(iVar(xs, false))],
+  "stat.conditional": ({ cm, cd }) => ["pm", (100 * cm) / (cm + cd)],
+  "stat.binomial": ({ n, p }) => ["atLeast", 100 * n * p],
+  "stat.normal": ({ mu, sigma, x }) => ["below", 100 - 100 * iPhi((x - mu) / sigma)],
+  "stat.se": ({ n, k }) => ["se4", (100 * Math.sqrt(((k / n) * (1 - k / n)) / n)) / 4],
+  "stat.se-mean": ({ n, s }) => ["se", s / n],
+  "stat.ci-mean": ({ s, m }) => ["low", m - 1.96 * s],
+  "exp.lift": ({ k1, n1, k2, n2 }) => ["rel", 100 * (k2 / n2 - k1 / n1)],
+  "exp.false-positives": ({ k, a }) => ["atLeast", 100 * k * a],
+  "ana.adstock": () => ["w3", 0],
+  "ana.geo": ({ tPre, tPost }) => ["lift", 100 * (tPost / tPre - 1)],
+};
+
+const numbersIn = (text) =>
+  [...text.replaceAll(",", "").replaceAll("−€", "-").replaceAll("€", "").replaceAll("−", "-").matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+
+test("every generator: answers match an independent formula on 300 seeds", () => {
+  for (const [key, make] of Object.entries(EXERCISES)) {
+    const id = key.split("@")[0];
+    assert.ok(FORMULAS[id], "missing formula for " + id);
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const ex = make(seed);
+      const expected = FORMULAS[id](ex.raw);
+      for (const f of ex.fields) {
+        if (!(f.key in expected)) continue;
+        // Same rounding rule as the answers: half away from zero (round2).
+        const want = f.type === "choice" ? expected[f.key] : f.decimals === 0 ? expected[f.key] : f.decimals > 2 ? Math.round(expected[f.key] * 10 ** f.decimals) / 10 ** f.decimals : round2(expected[f.key]);
+        assert.ok(Math.abs(f.expected - want) < 1e-9, `${id} seed ${seed} ${f.key}: ${f.expected} vs ${want}`);
+      }
+    }
+  }
+});
+
+test("every generator: complete, deterministic, varied, correction shows the answer", () => {
+  for (const [key, make] of Object.entries(EXERCISES)) {
+    const ids = new Set();
+    for (let seed = 1; seed <= 60; seed++) {
+      const ex = make(seed);
+      assert.deepEqual(make(seed).fields, ex.fields, key + " deterministic");
+      ids.add(JSON.stringify(ex.fields.map((f) => f.expected)) + JSON.stringify(ex.data));
+      assert.ok(ex.context && ex.question && ex.takeaway, key + " texts");
+      assert.equal(ex.hints.length, 3, key + " three hints");
+      assert.ok(ex.steps.length >= 1, key + " correction");
+      const shown = numbersIn(ex.steps.join(" ") + " " + ex.hints[2]);
+      for (const f of ex.fields)
+        // Spreadsheet corrections show formulas; their values are checked in sheet/formula.test.mjs.
+        if (f.type !== "choice" && f.type !== "formula")
+          assert.ok(shown.some((n) => Math.abs(n - f.expected) < 0.006), `${key} seed ${seed}: correction never shows ${f.expected}`);
+      for (const f of ex.fields) if (f.type === "choice") assert.ok(f.expected >= 0 && f.expected < f.options.length);
+    }
+    assert.ok(ids.size >= 10, key + " too few distinct cases: " + ids.size);
+  }
+});
+
+test("typical mistakes get a specific explanation", () => {
+  for (const [id, mistake] of Object.entries(MISTAKES)) {
+    let checked = 0;
+    for (let seed = 1; seed <= 100; seed++) {
+      const ex = EXERCISES[id + "@1"](seed);
+      const [key, wrong] = mistake(ex.raw);
+      const f = ex.fields.find((x) => x.key === key);
+      if (Math.abs(wrong - f.expected) <= 0.006) continue; // the mistake happens to give the right answer
+      assert.ok(ex.diagnose?.(key, Number(wrong.toFixed(2))), `${id} seed ${seed}: no diagnosis for ${wrong}`);
+      checked++;
+    }
+    assert.ok(checked > 50, id);
+  }
+});
+
+test("lessons are complete and consistent", () => {
+  const order = CHAPTERS.flatMap((c) => [...c.lessons, ...(c.missions ?? [])]);
+  for (const lesson of LESSONS) {
+    assert.ok(order.includes(lesson.id), lesson.id + " listed in a chapter");
+    for (const p of lesson.prerequisites) {
+      assert.ok(lessonById[p], lesson.id + " prerequisite " + p);
+      assert.ok(order.indexOf(p) < order.indexOf(lesson.id), lesson.id + " prerequisite comes first");
+    }
+    for (const k of lessonSkills(lesson)) assert.ok(skills[k], lesson.id + " unknown skill " + k);
+    if (lesson.kind) continue; // workspace and missions: tested on their own
+    assert.ok(lesson.explain.length && lesson.formula.text && lesson.example.steps.length && lesson.example.answer, lesson.id);
+    assert.ok(lesson.mistakes.length >= 1 && lesson.checks.length >= 1 && lesson.professional, lesson.id);
+    assert.ok(lesson.exercises.length >= 2, lesson.id + " needs at least two exercises");
+    const levels = lesson.exercises.map((e) => e.level);
+    assert.deepEqual(levels, [...levels].sort(), lesson.id + " levels increase");
+    for (const e of lesson.exercises) {
+      const ex = exerciseFor({ ...e.generator, seed: 1 });
+      assert.deepEqual(Object.keys(e.skillOf).sort(), ex.fields.map((f) => f.key).sort(), `${lesson.id}/${e.id} skills per field`);
+    }
+    for (const c of lesson.checks) assert.ok(c.answer >= 0 && c.answer < c.options.length && c.explanation);
+  }
+  // Each facet the brief asks for exists: recall, apply, interpret.
+  const facets = new Set(LESSONS.flatMap(lessonSkills).map((k) => skills[k].facet));
+  for (const f of ["recall", "apply", "interpret"]) assert.ok(facets.has(f), f);
+});
+
+test("worked examples are arithmetically right", () => {
+  const checks = {
+    "math.ratios": [[6000 / 150, 40], [4000 / 80, 50]],
+    "math.percentages": [[60 / 0.75, 80], [80 * 0.25, 20], [120 / 1.2, 100]],
+    "math.change": [[(40000 - 50000) / 500, -20], [40000 * 1.2, 48000], [(0.8 * 1.2 - 1) * 100, -4], [40000 * 1.25, 50000]],
+    "math.points": [[36 - 40, -4], [(-4 / 40) * 100, -10]],
+    "math.averages": [[(300 * 40 + 100 * 80) / 400, 50], [(40 + 80) / 2, 60]],
+    "math.data": [[(30000 / 50000) * 100, 60]],
+    "fin.revenue": [[50000 - 3000 - 2000, 45000], [12000 / 1.2, 10000], [12000 * 0.8, 9600]],
+    "fin.cogs": [[20000 + 30000 - 15000, 35000]],
+    "fin.gross-profit": [[400 * 45, 18000], [400 * 18, 7200], [400 * (45 - 18), 10800]],
+    "fin.gross-margin": [[12 / 0.4, 30], [((30 - 12) / 30) * 100, 60], [12 * 1.6, 19.2], [((19.2 - 12) / 19.2) * 100, 37.5]],
+    "fin.markup": [[25 - 10, 15], [(15 / 10) * 100, 150], [(15 / 25) * 100, 60], [(40 / 60) * 100, 66.67]],
+    "fin.contribution": [[60 * 0.02, 1.2], [60 - 24 - 6 - 1.2, 28.8], [(28.8 / 60) * 100, 48], [((60 - 24) / 60) * 100, 60]],
+    "fin.break-even": [[9000 / 24, 375], [12000 / 24, 500], [500 - 375, 125]],
+    "fin.cost-behaviour": [[6000 + 300 * 20, 12000], [12000 / 300, 40], [6000 + 600 * 20, 18000], [18000 / 600, 30]],
+    "acq.funnel": [[400000 * 0.015, 6000], [6000 * 0.02, 120]],
+    "acq.costs": [[(3000 / 500000) * 1000, 6], [3000 / 5000, 0.6], [3000 / 100, 30], [6 / (1000 * 0.01), 0.6], [0.6 / 0.02, 30]],
+    "acq.blended": [[12000 / 300, 40], [15000 / 500, 30]],
+    "acq.roas-mer": [[60000 / 10000, 6], [50000 / 10000, 5], [60000 + 50000, 110000], [80000 / 20000, 4], [1 / 0.25, 4]],
+    "acq.first-order": [[80 * 0.3, 24], [24 - 30, -6], [1 / 0.3, 3.33], [1 / 0.4, 2.5], [1 / 0.5, 2]],
+    "acq.incrementality": [[(1250 / 50000) * 100, 2.5], [(200 / 10000) * 100, 2], [0.005 * 50000, 250], [9000 / 900, 10], [9000 / 250, 36]],
+    "fin.sheet": [[((40 - 16) / 40) * 100, 60], [10 - 4 / 2, 8]],
+    "cust.basics": [[150000 / 3000, 50], [3000 / 2000, 1.5], [150000 / 2000, 75], [50 * 1.5, 75]],
+    "cust.retention": [[5100 - 600, 4500], [(4500 / 5000) * 100, 90], [100 - 90, 10], [(5100 / 5000) * 100, 102], [Math.round(0.95 ** 12 * 100), 54], [5 * 12, 60]],
+    "cust.cohorts": [[0.15 * 60, 9], [0.1 * 60, 6], [0.08 * 60, 4.8], [60 + 9 + 6 + 4.8, 79.8]],
+    "cust.ltv": [[0.8 * 55, 44], [60 + 44, 104], [104 * 0.3, 31.2]],
+    "cust.ltv-cac": [[31.2 / 26, 1.2], [18 - 26, -8]],
+    "cust.subscription": [[30 * 0.6, 18], [1 / 0.06, 16.67], [18 / 0.06, 300], [18 / 0.05, 360], [(360 / 300 - 1) * 100, 20], [1 / 0.1, 10], [(1 / 0.08 / (1 / 0.1) - 1) * 100, 25]],
+    "bud.pnl": [[200000 - 80000, 120000], [120000 - 20000, 100000], [100000 - 40000 - 30000, 30000], [30000 - 5000, 25000], [25000 * 0.75, 18750]],
+    "bud.operating": [[200000 * 0.4 - 60000, 20000], [(20000 / 200000) * 100, 10], [220000 * 0.4 - 60000, 28000], [(28000 / 20000 - 1) * 100, 40]],
+    "bud.marketing-budget": [[800000 * 0.1, 80000], [2000 * 35 + 8000, 78000], [80000 - 78000, 2000]],
+    "bud.revenue-forecast": [[9000 / 30, 300], [300 * 60, 18000], [400 * 0.1 + 300 * 0.15, 85], [85 * 50, 4250], [18000 + 4250, 22250], [(1.03 ** 6 - 1) * 100, 19.41], [3 * 6, 18], [(1.03 * 1.03 - 1) * 100, 6.09]],
+    "bud.cost-forecast": [[100000 * 0.5, 50000], [2000 / 800, 2.5], [3 * 3000, 9000], [50000 + 9000 + 15000, 74000], [Math.ceil(4200 / 2000), 3]],
+    "bud.variance": [[2000 * 50, 100000], [1900 * 52, 98800], [98800 - 100000, -1200], [(-1200 / 100000) * 100, -1.2], [(1900 - 2000) * 50, -5000], [(52 - 50) * 1900, 3800]],
+    "bud.allocation": [[36 / 30, 1.2], [81 / 45, 1.8]],
+    "bud.marginal": [[15000 / 520, 28.85], [5000 / 120, 41.67]],
+    "bud.scenarios": [[3000 * 50 * 0.4 - 45000, 15000], [3000 * 0.85, 2550], [2550 * 50 * 0.4 - 45000, 6000], [3000 * 1.15, 3450], [3450 * 50 * 0.4 - 45000, 24000]],
+    "bud.sensitivity": [[3000 * 50 * 0.4, 60000], [60000 - 20000 - 25000, 15000], [60000 * 0.9, 54000], [54000 - 20000 - 25000, 9000], [22000, 20000 * 1.1], [60000 - 22000 - 25000, 13000], [60000 - 25000, 35000]],
+    "bud.cash": [[80000 * 0.8 + 6000, 70000], [40000 + 25000, 65000], [30000 + 70000 - 65000, 35000]],
+    "stat.centre": [[50 + 52 + 55 + 58 + 60 + 61 + 64 + 66 + 400, 866], [866 / 9, 96.22], [466 / 8, 58.25]],
+    "stat.quantiles": [[1 + 8 * 0.25, 3], [63 - 35, 28]],
+    "stat.spread": [[4 + 1 + 0 + 1 + 4, 10], [10 / 5, 2], [Math.sqrt(2), 1.41], [400 + 100 + 0 + 100 + 400, 1000], [1000 / 5, 200], [Math.sqrt(200), 14.14]],
+    "stat.sample": [[30 + 42 + 50 + 58 + 66 + 78, 324], [324 / 6, 54], [576 + 144 + 16 + 16 + 144 + 576, 1472], [1472 / 5, 294.4], [Math.sqrt(294.4), 17.16], [Math.sqrt(1472 / 6), 15.66]],
+    "stat.outliers": [[70 - 45, 25], [45 - 1.5 * 25, 7.5], [70 + 1.5 * 25, 107.5]],
+    "stat.probability": [[(195 / 9000) * 100, 2.17], [(90 / 6000) * 100, 1.5], [(105 / 3000) * 100, 3.5], [(90 / 195) * 100, 46.15]],
+    "stat.binomial": [[120 * 0.008 * 0.2097152 * 100, 20.13], [0.8 ** 10 * 100, 10.74], [100 - 10.74, 89.26], [Math.sqrt(1.6), 1.26], [10 * 0.2, 2]],
+    "stat.normal": [[(3000 - 4000) / 500, -2], [100 * iPhi(-2), 2.28]],
+    "stat.sampling": [[0.3 * 85 + 0.7 * 55, 64], [85 - 64, 21]],
+    "stat.standard-error": [[(27 / 900) * 100, 3], [100 * Math.sqrt((0.03 * 0.97) / 900), 0.57], [100 * Math.sqrt((0.03 * 0.97) / 3600), 0.28]],
+    "stat.confidence": [[100 * Math.sqrt((0.05 * 0.95) / 1000), 0.69], [1.96 * 0.69, 1.35], [5 - 1.35, 3.65], [5 + 1.35, 6.35]],
+    "stat.correlation": [[3200000 / (1000 * 4000), 0.8]],
+    "exp.design": [[92000 / 40000, 2.3]],
+    "exp.metrics": [[(400 / 10000) * 100, 4], [(450 / 10000) * 100, 4.5], [4.5 - 4, 0.5], [(0.5 / 4) * 100, 12.5]],
+    "exp.hypotheses": [[Math.sqrt((2 * 0.05 * 0.95) / 10000), 0.003082], [2.8 * 0.003082 * 100, 0.863], [(0.863 / 5) * 100, 17.26]],
+    "exp.significance": [[20 * 0.05, 1], [(1 - 0.95 ** 20) * 100, 64.15]],
+    "exp.ztest": [[(445 / 10000) * 100, 4.45], [100 * Math.sqrt((0.0445 * 0.9555 * 2) / 5000), 0.41], [iZ(200, 5000, 245, 5000), 2.18], [2 * (1 - iPhi(iZ(200, 5000, 245, 5000))), 0.029]],
+    "exp.power": [[(0.1 + 0.12) / 2, 0.11], [1.96 * Math.sqrt(2 * 0.11 * 0.89), 0.8673], [0.8416 * Math.sqrt(0.09 + 0.1056), 0.3722], [Math.ceil((0.8673 + 0.3722) ** 2 / 0.02 ** 2), 3841]],
+    "exp.business": [[200000 * 12 * 0.01 * 30, 720000], [720000 * 0.05, 36000], [720000 * 0.3, 216000], [720000 * 0.55, 396000], [216000 - 80000, 136000], [36000 - 80000, -44000]],
+    "exp.peeking": [[(1 - 0.95 ** 10) * 100, 40.13], [5 / 10, 0.5]],
+    "exp.srm": [[(600 ** 2 / 50000) * 2, 14.4]],
+    "exp.fisher": [[3 + 9, 12], [10 + 11, 21], [0.02997, 0.03]],
+    "exp.holdout": [[(600 / 20000) * 100, 3], [100000 * 0.03, 3000], [3300 - 3000, 300], [300 * 60, 18000], [18000 / 20000, 0.9]],
+    "ana.attribution": [[200 + 300 + 100, 600], [200 / 2 + 100 / 3, 133.33], [200 / 2 + 300 + 100 / 3, 433.33]],
+    "ana.regression": [[300 / 100, 3], [80 - 3 * 10, 50], [50 + 3 * 12, 86]],
+    "ana.mmm": [[20 + 0.5 * 20, 30], [0.5 * 30, 15], [0.5 * 15, 7.5]],
+    "ana.geo": [[(1200 / 1000 - 1) * 100, 20], [2200 / 2000, 1.1], [1000 * 1.1, 1100], [(1200 / 1100 - 1) * 100, 9.09]],
+    "ana.rfm": [[6 >= 5 ? 3 : 2, 3], [60 <= 90 ? 2 : 1, 2]],
+    "ana.forecast": [[(10 + 10 + 15) / 3, 11.67], [((10 / 100 + 10 / 120 + 15 / 150) / 3) * 100, 9.44]],
+    "exec.dashboard": [[480000 / 60000, 8], [45 / 9, 5]],
+    "exec.allocation": [[3000 - 1000, 2000], [80 < 100 ? 100 : 0, 100]],
+    "exec.risk": [[0.5 * 300 + 0.5 * -200, 50], [0.5 * 300, 150], [150 - 50, 100]],
+    "exec.reporting": [[186000 - 200000, -14000], [(-14000 / 200000) * 100, -7]],
+    "exec.decision": [[0.7 * 200 + 0.3 * -50, 125]],
+    "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
+  };
+  for (const [id, pairs] of Object.entries(checks)) {
+    const lesson = lessonById[id];
+    const text = [lesson.example.context, ...lesson.example.steps, lesson.example.answer, ...lesson.checks.map((c) => c.explanation), ...lesson.mistakes.map((m) => m.text)].join(" ");
+    const shown = numbersIn(text);
+    for (const [computed, stated] of pairs) {
+      assert.ok(Math.abs(computed - stated) < 0.01, `${id}: ${computed} ≠ ${stated}`);
+      assert.ok(shown.some((n) => Math.abs(n - stated) < 0.01), `${id}: ${stated} not in the lesson text`);
+    }
+  }
+  assert.equal(Object.keys(checks).length, LESSONS.filter((l) => !l.kind).length);
+});
+
+// ---------- Attempts on lesson items ----------
+
+test("an item is graded on the figures shown, per skill, and opens a new case after", () => {
+  const s = load({}).state;
+  const p = beginItem(s, "fin.gross-profit", "gp-units");
+  assert.deepEqual(p.skills.sort(), ["finance.cogs.apply", "finance.gross-profit.apply", "finance.revenue.apply"]);
+  const [rev, cogs, gp] = p.snapshot.fields;
+  const res = submitItem(s, p ? slotOf("fin.gross-profit", "gp-units") : "", { revenue: String(rev.expected), cogs: String(cogs.expected), gp: "1" });
+  assert.equal(res.attempt.results["finance.revenue.apply"], "correct");
+  assert.equal(res.attempt.results["finance.gross-profit.apply"], "incorrect");
+  assert.equal(res.items.find((i) => i.key === "gp").status, "incorrect");
+  assert.doesNotThrow(() => validate(structuredClone(s)));
+  const slot = slotOf("fin.gross-profit", "gp-units");
+  assert.ok(nextItem(s, slot));
+  const q = beginItem(s, "fin.gross-profit", "gp-units");
+  assert.notEqual(q.caseId, p.caseId);
+  assert.equal(helpOf(s, q.id).length, 0, "a new case is not a retry");
+});
+
+test("grading uses the frozen snapshot, not a regenerated case", () => {
+  const s = load({}).state;
+  const p = beginItem(s, "math.percentages", "percent-of");
+  p.snapshot.fields[0].expected = 123.45; // as if the generator had changed since
+  const res = submitItem(s, slotOf("math.percentages", "percent-of"), { value: "123.45" });
+  assert.equal(res.items[0].status, "correct");
+});
+
+test("units, choices and unreadable answers", () => {
+  const s = load({}).state;
+  beginItem(s, "math.points", "points");
+  const slot = slotOf("math.points", "points");
+  const f = s.pending[slot].snapshot.fields;
+  assert.match(submitItem(s, slot, { pp: f[0].expected + " %", rel: String(f[1].expected) }).errors.pp, /percentage points/);
+  assert.ok(submitItem(s, slot, { pp: "abc", rel: "1" }).errors.pp);
+  const ok = submitItem(s, slot, { pp: f[0].expected + " pp", rel: f[1].expected + "%" });
+  assert.ok(ok.items.every((i) => i.status === "correct"));
+  beginItem(s, "math.points", "check-pp");
+  assert.ok(submitItem(s, slotOf("math.points", "check-pp"), { choice: "7" }).errors.choice);
+  const check = submitItem(s, slotOf("math.points", "check-pp"), { choice: "0" });
+  assert.equal(check.attempt.results["math.percentage-points.interpret"], "correct");
+});
+
+test("hints on an item cap only its skills and follow the evidence policy", () => {
+  const s = load({}).state;
+  const p = beginItem(s, "fin.markup", "markup");
+  beginItem(s, "math.ratios", "share");
+  assert.deepEqual(help(s, "hint", p.skills, "hint 1"), [slotOf("fin.markup", "markup")]);
+  const f = p.snapshot.fields[0];
+  const { attempt } = submitItem(s, slotOf("fin.markup", "markup"), { markup: String(f.expected) });
+  assert.equal(attemptLevel(attempt, s.helpEvents, "finance.markup.apply"), 2);
+});
+
+test("the passport can only credit skills that some item really evaluates", () => {
+  const evaluated = new Set();
+  for (const l of LESSONS) {
+    for (const e of l.exercises ?? []) Object.values(e.skillOf).forEach((k) => evaluated.add(k));
+    for (const c of l.checks ?? []) evaluated.add(c.skill);
+    for (const k of l.skills ?? []) evaluated.add(k);
+  }
+  for (const l of LESSONS) for (const k of lessonSkills(l)) assert.ok(evaluated.has(k));
+  assert.ok(itemOf("math.ratios", "nope") === null);
+  assert.ok(Object.keys(GENERATORS).length > Object.keys(EXERCISES).length);
+});
+
+test("browser test list of lessons is in sync with the content", async () => {
+  const { readFileSync } = await import("node:fs");
+  const py = readFileSync(new URL("./tests/browser/content_ids.py", import.meta.url), "utf8");
+  const rows = [];
+  for (const c of CHAPTERS) for (const id of c.lessons) if (!lessonById[id].kind) rows.push([c.id, id, lessonById[id].exercises.map((e) => e.id)]);
+  assert.equal(py.split("LESSONS = ")[1].trim(), JSON.stringify(rows), "regenerate tests/browser/content_ids.py");
+});
+
+// ---------- Summit phase 2 ----------
+
+test("question banks: at least three questions per lesson, options shuffled, answer kept", () => {
+  const positions = new Set();
+  for (const lesson of LESSONS) {
+    if (lesson.kind) continue;
+    assert.ok(lesson.checks.length >= 3, lesson.id + " bank has " + lesson.checks.length);
+    assert.equal(new Set(lesson.checks.map((c) => c.id)).size, lesson.checks.length, lesson.id + " unique ids");
+    for (const c of lesson.checks) assert.ok(skills[c.skill], lesson.id + " " + c.skill);
+    const seen = new Set();
+    for (let seed = 1; seed <= 3 * lesson.checks.length; seed++) {
+      const ex = GENERATORS[`bank.${lesson.id}@2`](seed);
+      const c = lesson.checks.find((x) => ex.id === `bank.${lesson.id}.${x.id}`);
+      const f = ex.fields[0];
+      assert.equal(f.options[f.expected], c.options[c.answer], "the right answer survives the shuffle");
+      assert.deepEqual([...f.options].sort(), [...c.options].sort());
+      assert.equal(ex.skillOf.choice, c.skill);
+      positions.add(f.expected);
+      seen.add(c.id);
+    }
+    assert.equal(seen.size, lesson.checks.length, lesson.id + " every question is reachable");
+  }
+  assert.ok(positions.size === 3, "the right answer is not always in the same place");
+});
+
+test("every skill tested by questions has at least two distinct questions", () => {
+  const per = {};
+  for (const l of LESSONS) for (const c of l.checks ?? []) (per[c.skill] ??= new Set()).add(c.question);
+  for (const [skill, qs] of Object.entries(per)) assert.ok(qs.size >= 2, skill + " has " + qs.size);
+});
+
+test("phase-1 quick checks stay available, unchanged, for attempts that used them", () => {
+  const ex = GENERATORS["check.math.ratios.per@1"](1);
+  assert.equal(ex.fields[0].expected, 0);
+  assert.equal(itemOf("math.ratios", "check-per").ref.id, "check.math.ratios.per");
+  assert.equal(itemOf("math.ratios", "check").ref.id, "bank.math.ratios");
+  assert.equal(itemOf("math.ratios", "check").ref.version, 2);
+  assert.ok(GENERATORS["bank.math.ratios@1"], "bank@1 kept for items opened before phase 3");
+});
+
+test("published generators never change silently", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { canonical, hash } = await import("./ids.mjs");
+  const file = new URL("./tests/fixtures/generator-fingerprints.json", import.meta.url);
+  const published = JSON.parse(readFileSync(file, "utf8"));
+  const now = {};
+  for (const [key, make] of Object.entries(GENERATORS)) {
+    const out = [];
+    for (let seed = 1; seed <= 20; seed++) {
+      const { diagnose, ...rest } = make(seed);
+      out.push(rest);
+    }
+    now[key] = hash(canonical(out));
+  }
+  for (const [key, h] of Object.entries(published))
+    assert.equal(now[key], h, `${key} changed: publish a new version instead of editing it`);
+  const unpublished = Object.keys(now).filter((k) => !(k in published));
+  assert.deepEqual(unpublished, [], "new generators: add their fingerprint (node academy/tools/fingerprints.mjs)");
+});
+
+// ---------- Professional mission (Summit phase 3, slice 2) ----------
+
+test("mission QBR: figures recomputed independently, consistent story, never reviewed", async () => {
+  const { MISSIONS, STEPS, QBR, PLANS } = await import("./content/mission-qbr.mjs");
+  const { itemsFor } = await import("./review.mjs");
+  const m = MISSIONS[0];
+  assert.equal(lessonById[m.id], m);
+  assert.ok(CHAPTERS.find((c) => c.id === m.chapter).missions.includes(m.id));
+  for (const p of m.prerequisites) assert.ok(lessonById[p]);
+  // Step 1: Q1 income statement.
+  const s1 = STEPS["mission.qbr.pnl@1"]().fields;
+  assert.deepEqual(s1.map((f) => f.expected), [79800, -8200, -4.32]);
+  // Step 2: LTV/CAC per channel; Social below 1.
+  const s2 = STEPS["mission.qbr.channels@1"]().fields;
+  assert.deepEqual(s2.slice(0, 3).map((f) => f.expected), [round2(46 / 30), round2(38 / 44), round2(52 / 40)]);
+  assert.equal(s2[3].options[s2[3].expected], "Social");
+  // Step 3: both marginal CACs €50, above each channel's LTV.
+  const s3 = STEPS["mission.qbr.margin@1"]().fields;
+  assert.deepEqual(s3.slice(0, 2).map((f) => f.expected), [6000 / 120, 8000 / 160]);
+  // Step 4: plans, from first principles.
+  const op = (lost, mkt) => ((190000 - lost * 70) * 42) / 100 - mkt - 38000;
+  assert.deepEqual(STEPS["mission.qbr.plans@1"]().fields.map((f) => f.expected), [1090, op(160, 42000), 600 * 46 + 340 * 38 + 150 * 52 - 38000, 1210, op(40, 48000), 720 * 46 + 340 * 38 + 150 * 52 - 44000]);
+  assert.equal(PLANS.A.op, op(0, 50000));
+  // The case is built so that no plan meets every objective.
+  for (const p of Object.values(PLANS)) assert.ok(p.customers < 1250 * 1.1 || p.op < 0);
+  assert.ok(Object.values(PLANS).every((p) => p.marketing <= QBR.target.budgetCap));
+  // The model answer quotes the figures the steps compute.
+  const text = m.recommendation.modelAnswer.join(" ");
+  for (const n of ["−€8,200", "€10,320", "€8,400", "1,090", "€42,000"]) assert.ok(text.includes(n), n);
+  assert.ok(m.recommendation.alternatives.length >= 2, "other defensible answers are shown");
+  assert.ok(m.recommendation.criteria.length >= 6);
+  // Skills exist; mission items never come back as reviews.
+  for (const k of lessonSkills(m)) assert.ok(skills[k], k);
+  for (const k of lessonSkills(m)) assert.ok(itemsFor(k).every((i) => i.lessonId !== m.id));
+});
+
+test("mission QBR: a step is an ordinary item; the recommendation is a versioned note, not evidence", async () => {
+  const { note, recommendation } = await import("./progress.mjs");
+  const s = load({}).state;
+  const p = beginItem(s, "mission.qbr", "pnl");
+  const r = submitItem(s, slotOf("mission.qbr", "pnl"), Object.fromEntries(p.snapshot.fields.map((f) => [f.key, String(f.expected)])));
+  assert.ok(r.items.every((i) => i.status === "correct"));
+  assert.ok(note(s, "mission.qbr@1", "Plan B: cut Social to €14,000."));
+  assert.equal(recommendation(s, "mission.qbr@1"), "Plan B: cut Social to €14,000.");
+  assert.equal(s.attempts.length, 1, "writing a recommendation records no attempt");
+  assert.ok(validate(s));
+});
+
+// ---------- curriculum/ proposal v0: ids in the example resolve ----------
+test("curriculum example: every academy, skill and mobile id it names exists (dangling-id check prototype)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const map = JSON.parse(readFileSync(new URL("../curriculum/examples/roas.json", import.meta.url)));
+  const mobileKeys = JSON.parse(readFileSync(new URL("../src/content/__tests__/keys-v1.2.json", import.meta.url))); // read-only
+  const concepts = new Set(map.concepts.map((c) => c.id));
+  for (const c of map.concepts) for (const k of c.skills ?? []) assert.ok(skills[k], "skill " + k);
+  for (const l of map.links) {
+    const [kind, ref] = [l.from.slice(0, l.from.indexOf(":")), l.from.slice(l.from.indexOf(":") + 1)];
+    if (kind === "academy") {
+      const [lesson, item] = ref.split("/");
+      assert.ok(lessonById[lesson], "lesson " + lesson);
+      if (item) assert.ok(lessonById[lesson].exercises.some((e) => e.id === item), "exercise " + ref);
+    } else if (kind === "mobile") {
+      const [unit, ...card] = ref.split(":");
+      assert.ok(mobileKeys[unit], "mobile unit " + unit);
+      if (card.length) assert.ok(mobileKeys[unit].includes(ref), "mobile card " + ref);
+    }
+    const [tk, tid] = [l.to.slice(0, l.to.indexOf(":")), l.to.slice(l.to.indexOf(":") + 1)];
+    assert.ok(tk === "concept" ? concepts.has(tid) : skills[tid], "target " + l.to);
+  }
+});
+
+// ---------- Chapter 7 language rules and the Experimentation Review ----------
+
+test("chapter 7 never presents a p-value as P(H0 true), nor non-significance as proof of no effect", async () => {
+  const { EXPERIMENT_LESSONS } = await import("./content/experiments.mjs");
+  const bad = /probability (that )?(the )?(H0|null hypothesis|there is no difference) is true|proves? (there is )?no effect|proof of no effect/i;
+  const negated = /\bnot\b|\bNOT\b|≠|nothing new|isn't|is never/;
+  for (const l of EXPERIMENT_LESSONS) {
+    const texts = [...l.explain, l.example.answer, ...l.example.steps, ...l.mistakes.map((m) => m.text), l.professional, ...l.checks.flatMap((c) => [c.options[c.answer], c.explanation])];
+    for (const t of texts) if (bad.test(t)) assert.ok(negated.test(t), `${l.id}: “${t}”`);
+    for (const e of l.exercises)
+      for (let seed = 1; seed <= 20; seed++) {
+        const g = GENERATORS[`${e.generator.id}@${e.generator.version}`](seed);
+        const right = g.fields.filter((f) => f.type === "choice").map((f) => f.options[f.expected]);
+        for (const t of [...g.steps, g.takeaway, ...right]) if (bad.test(t)) assert.ok(negated.test(t), `${e.generator.id}: “${t}”`);
+      }
+  }
+});
+
+test("mission Experimentation Review: figures recomputed independently, four distinct verdicts, never reviewed", async () => {
+  const { MISSIONS, STEPS, DOSSIER: D, FIG } = await import("./content/mission-exp.mjs");
+  const { itemsFor } = await import("./review.mjs");
+  const m = MISSIONS[0];
+  assert.equal(lessonById[m.id], m);
+  assert.ok(CHAPTERS.find((c) => c.id === "experimentation").missions.includes(m.id));
+  const lifts = (e) => [100 * (e.k2 / e.n2 - e.k1 / e.n1), 100 * ((e.k2 * e.n1) / (e.n2 * e.k1) - 1)];
+  const r2 = (x) => Math.round(x * 100) / 100;
+  assert.deepEqual(STEPS["mission.exp.effects@1"]().fields.map((f) => f.expected), [...lifts(D.E1), ...lifts(D.E2), ...lifts(D.E4)].map(r2));
+  const z = ["E1", "E2", "E4"].map((k) => iZ(D[k].k1, D[k].n1, D[k].k2, D[k].n2));
+  const s2 = STEPS["mission.exp.tests@1"]().fields;
+  assert.deepEqual(s2.slice(0, 3).map((f) => f.expected), z.map(r2));
+  assert.equal(s2[3].options[s2[3].expected], "E1 and E4");
+  assert.ok(Math.abs(z[0]) > 1.96 && Math.abs(z[1]) < 1.96 && Math.abs(z[2]) > 1.96);
+  const chi2 = ((D.E3.n1 - 50000) ** 2 + (D.E3.n2 - 50000) ** 2) / 50000;
+  assert.equal(STEPS["mission.exp.quality@1"]().fields[0].expected, chi2);
+  assert.ok(chi2 > 10.83, "E3 has a sample ratio mismatch");
+  // E1: significant but its whole interval is worth less than the licence.
+  assert.ok(FIG.E1.gainHigh < D.E1.cost && FIG.E1.gain < D.E1.cost);
+  // E4 pays across its interval once shipping is counted; E2's interval includes 0 and a large gain.
+  assert.ok(FIG.E4.netLow > 0 && FIG.E2.ci.low < 0 && FIG.E2.ci.high > 0.02);
+  // E2 was far too small for the effect worth detecting.
+  assert.ok(FIG.E2.n > 10 * D.E2.n1);
+  const text = m.recommendation.modelAnswer.join(" ");
+  for (const k of ["E1", "E2", "E3", "E4"]) assert.ok(text.includes(k + " —"), "a verdict for " + k);
+  for (const word of ["do not deploy", "new, independent test", "new test", "deploy, with monitoring", "if it held", "inflates false positives"]) assert.ok(text.toLowerCase().includes(word.toLowerCase()), word);
+  assert.ok(!/the lift is real/i.test(text), "conditional wording only");
+  assert.ok(m.recommendation.alternatives.length >= 2 && m.recommendation.criteria.length >= 6);
+  for (const k of lessonSkills(m)) assert.ok(skills[k], k);
+  for (const k of lessonSkills(m)) assert.ok(itemsFor(k).every((i) => i.lessonId !== m.id));
+});
+
+test("mission Experimentation Review v2 steps: expected values follow the displayed figures and the lesson's constants", async () => {
+  const { STEPS, SHOWN, DOSSIER: D, FIG2 } = await import("./content/mission-exp.mjs");
+  const v = STEPS["mission.exp.value@2"]();
+  // A learner using only the displayed interval gets exactly the expected answer.
+  const shownLow = Number(v.context.match(/E4 ([\d.]+) to/)[1]);
+  assert.equal(shownLow, SHOWN.e4.low);
+  const fromDisplay = D.E4.usersPerYear * (shownLow / 100) * 22 - D.E4.usersPerYear * (2100 / 60000 + shownLow / 100) * 1.2;
+  assert.equal(v.fields.find((f) => f.key === "e4low").expected, Math.round(fromDisplay * 100) / 100);
+  assert.ok(/projections, not promises/i.test(v.context));
+  // @1 kept its full-precision expectation (published, unchanged): the difference is what @2 fixes.
+  const v1 = STEPS["mission.exp.value@1"]();
+  assert.notEqual(v1.fields.find((f) => f.key === "e4low").expected, v.fields.find((f) => f.key === "e4low").expected);
+  // Sample size with the lesson's rounded constants equals the exact one here.
+  assert.equal(STEPS["mission.exp.quality@2"]().fields.find((f) => f.key === "n").expected, FIG2.n);
+});
+
+test("mission Run a quarter: preparation figures recomputed independently; corrections show them", async () => {
+  const { MISSIONS, STEPS } = await import("./content/mission-quarter.mjs");
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const ex = (id) => STEPS[id]().fields.filter((f) => f.type !== "choice").map((f) => f.expected);
+  assert.deepEqual(ex("mission.quarter.unit@1"), [r2(18000 / 520), r2(20000 / 470), r2(6000 / 180), 28]);
+  assert.deepEqual(ex("mission.quarter.marginal@1"), [r2(6000 / 90), r2(26000 / 560), r2(6000 / 90 - 28)]);
+  // 240k revenue, 144k variable (43.2k now), 98k old suppliers, 52k fixed, 60k ads.
+  assert.deepEqual(ex("mission.quarter.cash@1"), [170000 + 240000 - 43200 - 98000 - 52000 - 60000, 240000 - 144000 - 60000 - 52000]);
+  assert.deepEqual(ex("mission.quarter.luck@1"), [90, r2(100 * (1180 / 1090 - 1)), 60]);
+  for (const id of Object.keys(STEPS)) {
+    const c = STEPS[id]();
+    const text = c.steps.join(" ") + " " + c.hints[2];
+    for (const f of c.fields.filter((x) => x.type !== "choice"))
+      assert.ok(text.replace(/,/g, "").includes(String(f.expected).replace("-", "−")) || text.replace(/,/g, "").includes(String(Math.abs(f.expected))), `${id} ${f.key} ${f.expected}`);
+    for (const f of c.fields.filter((x) => x.type === "choice")) assert.equal(new Set(f.options).size, f.options.length);
+  }
+  const m = MISSIONS[0];
+  assert.equal(m.game, "mission.quarter");
+  for (const e of m.exercises) assert.ok(STEPS[`${e.generator.id}@${e.generator.version}`]);
+  assert.ok(m.recommendation.modelAnswer[0].includes("your figures will differ"));
+  assert.ok(m.brief.some((p) => /simplifies/.test(p) && /no stock/.test(p)));
+});
+
+test("Finance Lab v1 closure audit: no blocking finding", async () => {
+  const { audit } = await import("./tools/audit.mjs");
+  const r = audit();
+  assert.deepEqual(r.blocking, []);
+  assert.equal(r.stats.chapters, 9);
+  // Known and documented: two legacy registry skills with no item (HANDOFF.md).
+  assert.deepEqual(r.stats.unevaluated.sort(), ["finance.ad-budget.decide", "finance.paid-media-cac.interpret"]);
+});

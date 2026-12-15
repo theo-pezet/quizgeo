@@ -217,3 +217,230 @@ Evidence policy is now **v2** (labels, exposures, legacy rule). Facts are unchan
 4. *Simulator*: with variable costs, 63–72 % of shops have ads that do not pay back on the first order. Without repeat purchases this overstates reality; to revisit with the LTV chapter.
 
 Tests after the review: unit 64/64, browser 24/24.
+
+# Mission SUMMIT — Finance & Marketing Analytics Lab (Claude, from 14 Dec 2026)
+
+Branch `academy/summit`, created from `e54457e` (Bedrock as validated). PR #40 stays as the Bedrock review reference. No merge into `main`, no deployment, no paid service, no mobile change.
+
+## Lot S1 — Two review observations (both reproduced, fixed)
+
+- `observe()` forced at least one attributed new customer, even with a zero budget (reproduced: 1 customer for €0). Now 0 is possible, and `kpis(observation)` returns ratios with `{ value: null, reason }` when a denominator is 0 (CAC with no ads or no customers, ROAS with no spend, margin with no revenue) — never 0 or Infinity.
+- Restore while an exercise stays open: case numbers could go back (reproduced: open case 100005 kept, counter reset to 100003, so the learner met 100005 again two cases later). Now case numbers only move forward: max of here, the backup and any open exercise.
+
+## Lot S2 — Content architecture, generic exercises, two chapters of content (engine side)
+
+- `content/` holds the programme as data: `program.mjs` (nine chapters, available lessons and planned topics), `math.mjs` (6 lessons), `business.mjs` (7 lessons), `acquisition.mjs` (the CAC lesson, which keeps its Light / Training / Deep work workspace), `index.mjs` (lookups, quick checks as generators). No lesson is written in the interface module.
+- A lesson: explanation, formula, fully worked example, frequent mistakes, quick checks (no calculation), levelled exercises (1 → 3, from one operation to combined indicators), professional interpretation, prerequisites, and for each exercise field the skill it evaluates (`skillOf`).
+- `exercises/`: 35 seeded generators (`math.*`, `fin.*`) with three progressive hints (method, formula, calculation), a correction that shows the real figures, targeted diagnoses of typical mistakes, and a professional takeaway. Registered by `id@version`; a generator is never changed in place.
+- `progress.mjs`: `beginItem` / `submitItem` / `nextItem`. An open item freezes what is shown (`snapshot`) and is graded on it. Tolerance: half a unit of the requested precision. Units are optional but must match (€, %, ×, pp, none). A field maps to a skill; a skill is correct only if all its fields are. Help, hints, retries and exposures reuse the Bedrock evidence machinery unchanged.
+- Skills: registry v2 adds 26 skills (recall / apply / interpret facets) for the two chapters. Existing ids unchanged.
+
+Verification (`content.test.mjs`): every generator recomputed by an **independent formula** on 300 seeds; corrections always show the expected value; ≥10 distinct cases per generator; 18 typical mistakes each get a specific diagnosis; every worked example's arithmetic recomputed and found in the lesson text; lessons complete and prerequisites ordered; grading per skill, on the frozen snapshot, with units and choices. Unit total 76/76.
+
+## Lot S3 — finance@2 connected (new CAC cases only)
+
+- `sim/finance2.mjs`: generator `finance@2` = one simulated month (`observe`, cents) of an apparel, beauty or home-goods shop chosen from the hashed seed. Cases always have spend, revenue and customers (deterministic guard loop).
+- New Training and Deep work cases use finance@2 (`GENERATOR`). Old attempts (snapshots), exercises opened before Summit (their stored generator, finance@1) and migrated history are untouched (`LEGACY_GENERATOR`).
+- Training and Deep work now freeze the figures shown when the case opens (`pending.snapshot`) and are graded on them; pre-Summit open cases without snapshot regenerate from their frozen finance@1 generator.
+- The workspace says "Simulated … shop. The figures are consistent with each other but come from teaching assumptions, not sector statistics."
+- Tests (`sim/finance2.test.mjs`): 3,000 cases coherent (no zero denominator, positive margin, attributed ≤ total, cents), three archetypes; a Bedrock save with a finance@1 case open is still graded on finance@1 figures, the next case is finance@2; grading uses the frozen figures.
+
+## Lot S6 — Finance Lab interface
+
+- `lessons-ui.mjs` renders the programme (9 chapters, available / partly available / planned), chapters (lessons, duration, "builds on"), lessons with two tabs: **Learn · no calculation** (explanation, formula, worked example on demand, frequent mistakes, in practice, quick check) and **Practice** (levels 1–3, progressive hints, per-field correction with diagnosis, worked correction with the real figures, takeaway, retry / new case / next level; calculator and library always at hand).
+- Laboratories → Finance & Analytics now opens the programme. The CAC workspace is reached from Acquisition Economics → Customer acquisition cost.
+- Home: "Continue: <last lesson>" or "Start with the foundations". The last lesson is kept in `prefs.last`.
+- Formula library: lesson formulas added (search "markup", "break-even"…); opening one records a reference for that lesson.
+- Skill passport: one row per skill, grouped by chapter, with its facet (recall / apply / interpret), best evidence, correct/attempted, successes on your own.
+- Help recorded by lessons (same policy v2): opening a lesson = reference (definition) for its skills; showing the worked example = guidance; hints 1/2/3 = hint / definition / solution. The practice tag shows how the attempt will count.
+
+Browser tests (`tests/browser/test_lessons.py`): programme and statuses; learning without calculation then quick check; hints, diagnosis of a typical mistake, new case; unit mismatch on the field; **every level of every lesson solved in the browser**; chart from zero with a text description; resume and passport; contrast (light and dark), accessible names, 320 px. Browser total 32/32, unit 80/80.
+
+## Lot S7 — Preview file, programme notes, end of the first Summit slice
+
+- `tools/build-standalone.mjs` builds **one HTML file** (`dist/skilltrail-academy.html`, about 230 KB, not committed) that opens by double click: every module is embedded and loaded through Blob URLs, so modules keep their exact code (no concatenation). Tested from `file://` in Chromium: Web Locks and localStorage work, progress survives a reload, no network request. CI builds it after the tests and attaches it to the run as the artifact `skilltrail-academy-preview` (30 days; an artifact, not a deployment).
+- `content/PROGRAM.md`: what is available, review status of the content, sources, and Claude's opinions on chapter split, prerequisites, lesson data structure, exercise generation and a future teaching spreadsheet.
+
+### State at the end of this slice
+- Available: Mathematical Foundations (6 lessons), Business Finance (7 lessons), Acquisition Economics → CAC (existing workspace, new cases from the simulator). Chapters 4–9 shown as planned.
+- Tests: unit 80/80 (`node --test "academy/**/*.test.mjs"`), browser 33/33 (`python -m pytest academy/tests/browser`).
+- Saves: v3 unchanged in shape (new optional fields: `exerciseSeeds`, `prefs.last`, attempts with `mode: "exercise"`); Bedrock saves load as before; a CAC case opened before Summit keeps finance@1.
+- Not done in this slice (next): CPM / CTR / CPC / CPA / ROAS lessons; question banks for quick checks; review queue; teaching spreadsheet; human review of the content wording.
+
+# Summit phase 2 (Claude, 14 Dec 2026)
+
+Order chosen: **A → C → B → D** rather than A → B → C → D. Reason: the review queue (C) is small and builds directly on A's question banks; doing it before B lets the acquisition lessons be written with review in mind, and leaves the self-contained spreadsheet (D) last, where a shortage of time would cost least. ChatGPT's four lots are all kept.
+
+## Lot A — Consolidation
+
+Confirmed observations (reproduced first):
+- **All 13 quick checks had `answer: 0` and options were never shuffled** (reproduced: "0000000000000"). New generator `bank.<lesson>@1`: each lesson has a bank of 3 or more concept questions (`content/banks.mjs`, 32 new questions); the seed rotates through the bank and shuffles the options; the case id is the question, so the same question again is a retry and another question is another case. The skill comes from the question (recall or interpret). `check.<lesson>.<id>@1` (phase 1) is **kept unchanged** for attempts and open items that use it, but no longer offered.
+- **Restore ignored `exerciseSeeds`** (reproduced: lost after restore). Now exported in the session and restored forward-only per item, like case numbers; open items here are never replaced; a restored open item is graded on its frozen figures (tested).
+
+Wording and hypotheses:
+- COGS: scope stated (online shops that buy and resell), with the manufacturer case explained (production wages and factory overheads can be part of the cost of goods made). New quick-check question on it.
+- Contribution: variable costs now listed consistently with every formula and generator — product cost (COGS, which already includes product packaging), shipping, payment fee. Simulator comment aligned.
+- Break-even: needs a positive contribution per order; assumes constant price and unit costs and fixed costs that stay fixed — stated in the lesson, its formula note and a new bank question. Generators only produce positive contributions (tested, including after a price cut).
+
+New content:
+- **Fixed and variable costs** (before Contribution): classify costs, total and average cost, quiet vs busy month.
+- **Case: one month of a shop** (end of chapter 2): revenue → gross profit → contribution → result → break-even in one case (5 fields), then a price-cut decision (break-even before/after).
+
+Safeguard: **published generators cannot change silently.** `tests/fixtures/generator-fingerprints.json` holds a fingerprint of every generator's output (seeds 1–20); a test fails if one changes, or if a new one is not registered with `node academy/tools/fingerprints.mjs` (which only adds). Checked: all 48 phase-1 generators produce exactly what they produced at 0c3dfa5.
+
+Tests: unit 84/84, browser 33/33.
+
+## Lot C — Reviews by skill
+
+`review.mjs` (computed from stored facts, nothing saved; `REVIEW.version` 1):
+- Every practised skill gets a due date: latest answer + `intervalsDays[stage]` = 1, 3, 7, 21 days, where the stage is the number of distinct cases solved on your own (not counting old v1/v2 results). A wrong last answer brings it back after 1 day. Thresholds are data, tested.
+- **No penalty:** a missed review stays due; evidence never changes because of a review not done (tested).
+- The item: for "apply" skills, an exercise — the easiest first, harder ones once the skill has been solved on your own; for recall and interpret, the lesson's question bank, drawing a question on that exact skill (`seedForSkill`). A review always opens a case not answered before.
+- **No lesson shown first**: the review page shows the item, hints and calculator only. So a correct review answer can count as "Solved on your own", and two of them on different cases ≥ 3 days apart reach "Retained over time" (tested end to end: lesson day 0 = with reference; reviews day 2 and 6 = retained). Hints remain available and are recorded as usual — learning with support is never blocked.
+- CAC workspace skills are not scheduled here: the workspace keeps its own Training loop.
+- Interface: "Reviews" in the navigation; a banner on Home and on the programme when reviews are ready; "Ready now" and "Coming up" lists; after an answer, "Next review →".
+
+Tests: unit 90/90 (`review.test.mjs`: intervals, wrong answer, no penalty, retention via reviews, bank question on the right skill, CAC excluded), browser 34/34 (review three days later: new case, no formula, counts as on your own).
+
+## Lot B — Acquisition Economics
+
+Chapter 3 now has 7 lessons, in this order: **Impressions, clicks and conversions** (CTR, conversion rate, funnel) · **CPM, CPC and CPA** (and how they chain; a campaign with no conversion has no CPA) · **Customer acquisition cost** (existing workspace) · **Paid-media and blended CAC** (and CPA ≠ CAC) · **ROAS and MER** (double counting across platforms) · **First-order profitability** (first-order profit, break-even ROAS = 1 ÷ contribution rate, maximum CAC) · **Attributed vs incremental performance** (reading a holdout test; attributed vs incremental CPA).
+
+- 17 new generators (`exercises/acquisition.mjs`), each with independent-formula tests, typical-mistake diagnoses (11 tested) and corrections with the real figures; 18 concept questions (3 per lesson); 21 new skills (`acquisition.*`, registry v4). Existing ids kept: the ROAS exercise and the CAC questions credit `finance.roas.apply` and `finance.paid-media-cac.apply`, the same skills as the CAC workspace, so the passport and reviews see one competence.
+- Scopes and units made explicit in the lessons: CPA counts all conversions, CAC first-time customers only; blended CAC = advertising + other marketing costs ÷ all new customers (definitions vary, ours is stated); MER = total revenue ÷ total marketing spend (some tools publish the inverse — stated); zero denominators shown as "not defined".
+- The simulator is used where it helps (level 2 of the incrementality lesson): the case and the lesson say the gap comes from teaching assumptions and must be measured in a real business.
+- First-order profitability ends on the LTV question, which is left to Customer Economics as decided.
+- Reviews now cover CAC through these lessons (a CAC skill practised in the workspace is reviewed with a "Paid-media vs blended CAC" case). Skills only practised in the workspace (e.g. gross profit less ads) stay with the workspace.
+
+Tests: unit 90/90; browser 34/34, including every level of every acquisition lesson solved in the browser.
+
+## Lot D — Teaching spreadsheet (first version)
+
+New lesson **Working in a spreadsheet** (end of Business Finance): margin rates by product (D2:D4), totals and MER (SUM, a ratio on totals), a break-even model (contribution and break-even from five inputs). Three concept questions; skills `analytics.spreadsheet.*` (registry v5).
+
+- `sheet/formula.mjs`: a tokeniser and a recursive-descent parser for a fixed grammar — numbers, cell references A1–H30, `+ − × ÷` (`*` `/`), parentheses, unary minus, `SUM`, `AVERAGE` (ranges or lists, empty and text cells skipped), `ROUND(x, d)` (half away from zero). **No `eval`, no `Function`, no dynamic import** (a test scans the sources; `=constructor`, `=toString(1)`… are refused). Errors are values with an explanation: `#SYNTAX!`, `#NAME?`, `#REF!`, `#VALUE!`, `#DIV/0!`, `#CIRC!` (circular references detected), and they propagate.
+- `sheet/grade.mjs`: an answer counts only if it is a **formula with references**. A typed number ("the number is right, but it is typed in"), a formula of constants, a formula error, or a formula that is right on the figures shown but wrong on **three hidden variants** ("a figure may be typed inside the formula") are each told apart. A formula built on another answer cell that is wrong names that cell. As agreed, variants check that formulas follow the cells; the lesson does not claim they prove understanding.
+- Interface: a real grid (column letters, row numbers, labelled figures, answer cells as inputs with accessible names), **live results** while typing (a calculation tool, never counted as help), arrow keys and Enter between answer cells (Enter on the last one submits), formula errors shown on the cell before grading. Corrections show the learner's formula and its value, then the reference formulas.
+- Spreadsheet items reuse the generic item engine: frozen snapshot (grid and hidden variants), hints, reviews, passport.
+- Not done (next): CSV export (with protection against formula injection in text fields), copying a formula down a column, ROUNDUP, more functions.
+
+Tests: unit 98/98 (`sheet/formula.test.mjs`: precedence, functions, every error, refused syntax, no eval, grading kinds, reference formulas pass on 200 seeds × 3 variants); browser 35/35 (live result, keyboard moves, syntax error on the cell, typed number refused).
+
+## End of Summit phase 2 — state for the next session
+
+- Branch `academy/summit`, PR #41 (base `academy/bedrock`, draft). No merge into `main`, no deployment.
+- Content: 3 chapters, **23 lessons** (6 + 10 + 7, the CAC workspace included), 60 exercise generators, 66 concept questions, reviews, a teaching spreadsheet. Chapters 4–9 planned.
+- Tests: unit 98/98, browser 35/35; CI green; single-file preview built by CI (artifact `skilltrail-academy-preview`).
+- Saves: still format v3; new optional data only (attempts on new items, `exerciseSeeds`). Bedrock and Summit phase 1 saves load unchanged; phase-1 quick-check attempts keep their generator `check.*@1`.
+- Opinions and next steps: `content/PROGRAM.md` §3 and §5.
+
+### Preview file: compatibility and data
+- Tested in Chromium (Chrome / Edge) from `file://` and over HTTP. Firefox and Safari were not tested here; Safari may restrict storage for local files.
+- Progress is stored in the browser only (localStorage), separately for each way of opening the app: the file and a served copy do not share progress. Private windows and "clear site data" erase it. Use **Skill passport → Export backup** before switching browser or computer, and import it on the other side.
+- Two tabs of the app: only the first can save (the second is read-only, by design).
+
+# Summit phase 3 (Claude, 15 Dec 2026)
+
+Split in two slices, as allowed: **slice 1** = review fixes, spreadsheet hardening, Customer Economics with cohorts (priority); **slice 2** = Budgeting & Forecasting and spreadsheet enrichment.
+
+## Lot R — Review and spreadsheet observations (all reproduced first)
+
+| Observation | Reproduction | Fix |
+|---|---|---|
+| `startReview()` could reuse an item already open on another skill | A quick check opened in a lesson (recall question) was returned for an *interpret* review | Reviews have their own slot per skill: `rv:<lesson>/<item>@<skill>`. Never an item opened in a lesson, never one opened for another skill |
+| Bank repetitions | Rotation could serve a question already answered | `chooseSeed()`: a case never answered before; for banks, a question on that skill; when all were answered, the one answered longest ago (then honestly a retry) |
+| Several questions per skill | 9 of 31 skills had a single question | 9 questions added; every question-tested skill now has ≥ 2 distinct questions (tested). New bank version `bank.<lesson>@2`; `@1` keeps its original questions (fingerprints unchanged) |
+| Shuffled options ≠ new case | Already true (case id = the question); now tested in reviews | — |
+| Same-session successes advanced the schedule | 3 successes in 3 minutes → stage 3, next review in 21 days | `spacedSuccesses()`: a success counts only if it comes at or after the review it was due for (12 h tolerance). Same case: stage 1, review in 3 days |
+| `references()` expanded unbounded ranges | `=SUM(A1:Z99999)`: 2.2 s blocking | Only ranges inside the sheet are expanded (1 ms) |
+| No limits on formulas | 20,000 nested parentheses: stack overflow; 40,000-character formula accepted | Max 200 characters, 120 tokens, 20 levels of nesting; refused with an explanation |
+| Empty cell vs outside the grid | Grid = A–H × 1–30 regardless of what is shown | Bounds = the area shown (`sheetBounds`): empty cell inside = 0 (skipped by SUM/AVERAGE), outside = `#REF!` naming the area. Explained in the lesson |
+
+No penalty and hints in reviews are unchanged. No JavaScript from the learner is ever executed (test unchanged).
+
+Tests: unit 102/102, browser 35/35.
+
+## Lots A + B — Customer Economics and cohort model (slice 1)
+
+- `sim/cohort.mjs` (COHORT_VERSION 1): e-commerce cohort curve (share ordering in month m = `firstReturn × m^−decay`, month 0 = first order), cumulative revenue/contribution per customer, repeat rate, payback month; subscription archetype (constant churn). Parameters come from the existing archetypes (first order value, contribution rate, attributed CAC) plus repeat assumptions; overrides are validated. `sim/world.mjs` (SIM_VERSION 1) and every published generator are unchanged (fingerprints: 53 additions, no change).
+- `exercises/customer.mjs`: 17 generators `cust.*@1`; `content/customer.mjs`: 6 lessons, 24 questions; `skills.mjs` registry v6 (+20 `customer.*` skills).
+- Item snapshots can carry `table` and `simulated`; `chart.type = "line"` (series + reference line). Answers to table items are computed from the rounded figures shown.
+- LTV lesson: interactive demo (sliders → LTV, LTV/CAC, payback, curve). Not recorded (browser test checks attempts and helpEvents are unchanged).
+- Tests (unit 106/106, browser 37/37): independent formulas, typical mistakes (13 new diagnoses) and worked examples for every new generator and lesson; contrasts asserted on 300 seeds (late payback, discount vs search cohorts, optimistic retention below 1×, churn delays payback); `sim/cohort.test.mjs`; browser tests for the demo and for tables/line charts (contrast, 320 px).
+- Sources and opinions (LTV definition, cohort architecture, retention hypotheses, subscription, phase split, multi-period simulator): `content/PROGRAM.md` §6.
+
+### Next (slice 2)
+Lot C Budgeting & Forecasting (marketing budget, P&L, revenue and cost forecasts, allocation, actual vs budget, scenarios and sensitivity, marginal returns, a full case with self-assessment grid and model answer); Lot D spreadsheet (absolute references, fill-down, CSV export protected against formula injection, cohort/forecast/scenario templates, simple charts).
+
+# Summit phase 3, slice 2 (Claude, 15 Dec 2026)
+
+## Lot R2 — ChatGPT's two observations (reproduced first)
+| Observation | Reproduction | Fix |
+|---|---|---|
+| `repeatRate` assumes independent monthly purchases | 15%/month: 83% under independence vs 49% for a mixed cohort with the same average | Renamed `repeatRateIfIndependent`, documented as an upper bound, tested; unused by generators; lesson mistake added |
+| Skills only evaluated in the CAC workspace excluded from reviews | `finance.gross-profit-less-ads.apply` had no review item | Workspace reviews: the review opens Professional mode on a case never answered (`nextCase` first, so not a retry); the workspace never shows the previous correction |
+| `spacedSuccesses()` and distinct cases | The same case solved twice a week apart counted 2 | Each counted success must be on a case not already counted |
+
+## Lot D — Spreadsheet
+- Parser: `$B$2`, `B$2`, `$B2` (evaluated like plain refs). Columns A–M (a label + 12 months). Limits unchanged (200 characters, 120 tokens, depth 20).
+- `shiftFormula(text, dRow, dCol)`: rebuilt from tokens; refuses moves outside the sheet. UI: Fill down / Fill right buttons, Ctrl+D / Ctrl+R; `type="button"` so they never submit.
+- `toCSV(cells, bounds, "values" | "formulas")` + `csvField`: OWASP neutralisation (= + - @ TAB CR LF and full-width forms), RFC 4180 quoting incl. `;`, only parser-accepted formulas exported as formulas. UTF-8 BOM for spreadsheet compatibility. Tests: injection payloads, cell breakout, negative numbers stay numbers.
+- Models: `sheet.forecast@1` (growth in `$B$1`), `sheet.cohorts@1` (layered cohorts), `sheet.scenarios@1` (shared assumptions with `$`), `sheet.variance@1`. A test shows that forgetting `$` breaks a filled-down forecast.
+
+## Lot C — Budgeting & Forecasting (chapter 5)
+- `sim/forecast.mjs` (FORECAST_VERSION 1): cohort-based monthly forecast + constant-elasticity response (`customersFor`, `marginalCac`, `planFor`, `forecast`). Composes cohort v1; world v1 untouched.
+- 11 lessons, 19 generators `bud.*@1` + 4 sheet models, 44 questions (≥ 2 per question-tested skill), 33 `budget.*` skills (registry v7). Marginal-returns demo (sliders → average vs marginal CAC, best spend, chart; not recorded).
+- Tests: independent formulas incl. brute-force allocation optimum and diminishing-returns assertions; worked examples; typical-mistake diagnoses (10 new).
+
+## Professional mission — Quarterly Marketing Budget Review (`mission.qbr`)
+- `content/mission-qbr.mjs`: fixed fictional case (Fernhill Outdoor), 4 graded steps (`mission.qbr.*@1`, registered in GENERATORS but not EXERCISES since they do not vary), then the recommendation: saved with `note()` (versions kept, in backups), self-assessment grid stored as a note `mission.qbr@1#self-assessment` (hidden from the passport list), model answer with "other defensible answers". Not auto-graded, not evidence; mission items never become reviews.
+- Chapter page lists missions (`chapter.missions`); lesson page dispatches `kind: "mission"`; entering a mission records no "definition" exposure.
+
+## Roadmap
+- `academy/ROADMAP.md`: mobile teaches / Academy applies; proposed `curriculum/` map (ids only, typed links, computed coverage). Nothing built, mobile untouched.
+
+Tests: unit 114/114, browser 40/40 (see PR #41 for the CI run).
+
+# Summit phase 4, slice 1 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R3 + C (engine) | 66d09cb | MIN, MAX, SQRT, IF (comparisons only as IF's first argument, lazy branches), `25%` literals, `sheet.formats` percent display; repeat-rate nuance (lower with heterogeneous customers, higher with negatively correlated purchases); marginal CAC → 0 documented as a model limit (`VALID_RANGE`); new `sim/forecast.test.mjs` |
+| A | 78526bf | Chapter 6 Applied Statistics: 12 lessons, 24 generators `stat.*@1` + `sheet.stats-spread@1`, `sheet.stats-compare@1`; 48 questions; 36 `stats.*` skills (registry v8); `stats/num.mjs` (no dependency) checked against SciPy/NumPy references (`tools/stats-reference.py` → `tests/fixtures/stats-reference.json`) and exact arithmetic; `sim/stats.mjs` (STATS_SIM_VERSION 1); five seeded demos (not evidence); chart types `hist`, `strip`, `intervals` with text alternatives and non-colour encodings |
+| Docs | (this commit) | PROGRAM.md §8 (sources, numerical methods, opinions), ROADMAP.md (statuses), `curriculum/` schema v0 + example + dangling-id test prototype |
+
+Notes for the next developer:
+- Fields can have more than 2 decimals (`decimals: 3` or `4`); content tests round to the field's decimals.
+- `stat.lln@1` picks the first simulated run (seed, seed + 1e6, …) where the early gap is clear; the demo shows every run.
+- Mission steps and demos never produce review items or evidence.
+
+Slice 2: chapter 7 Marketing Experimentation + Experimentation Review mission.
+
+# Summit phase 4, slice 2 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R4 | 6cefa1f | `stats/num.mjs` validation (RangeError on impossible inputs), degenerate z-test, log Γ (Lanczos) + exact small factorials (binomCdf 21 s → 30 ms), hypergeometric + Fisher (R/SciPy two-sided convention), z-test, Newcombe, power, sample size, MDE, SRM; SciPy references extended; `sim/stats.mjs` A/B and peeking simulations with bounded draws; `stat.skew@2`, `stat.ci-mean@2` (wording) |
+| B + D | efb3606 | Chapter 7 Marketing Experimentation: 11 lessons, 22 generators `exp.*@1`, 44 questions, 30 `experiment.*` skills (registry v9); demos `ab`, `power`, `peeking`, `value`; chart `diff`; mission `mission.exp` (`content/mission-exp.mjs`, dossier table in the brief); tests for the language rules |
+| Docs | (this commit) | PROGRAM.md §9, ROADMAP.md §6–7 (depth tracks, AI comparisons, next steps), this file |
+
+Notes for the next developer:
+- Missions are generic: `kind: "mission"`, `brief`, optional `dossier` table, `exercises` (generators registered in GENERATORS, not EXERCISES), `recommendation` {prompt, limit, criteria, modelAnswer, alternatives}. Notes `<id>@1` and `<id>@1#self-assessment`.
+- Choice fields need distinct keys when a generator has several (see `exp.small-win`: `sig`, `worth`).
+- Fields with 2 decimals should use `round2` (consistent with the content tests).
+
+# Summit phase 5 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R5 | 6065e48 | `powerTwoProp` degenerate cases (effective rate 0), `srmTest` empty group flagged, `binomCdf` n ≤ 10⁶, `sim/stats.mjs` validation; mission `mission.exp` steps `quality@2`/`value@2` (displayed figures), conditional model answer, no opportunistic extension |
+| A + B | 5425e78 | Chapter 8 Advanced Marketing Analytics (6 lessons, `ana.*@1` ×12) and chapter 9 Executive Decision-Making (5 lessons, `exec.*@1` ×9); `linearRegression`, `mae`, `mape` in `stats/num.mjs` (SciPy references); demos `regression`, `mmm`, `risk`; registry v10 |
+| C | df3fc9e | Mission Run a quarter: `sim/quarter.mjs` (QUARTER_SIM v1), `games.mjs` (saved games), mission content `content/mission-quarter.mjs` (`mission.quarter.*@1`), debrief UI |
+| D + docs | (this commit) | `tools/audit.mjs` (+ test), FINANCE-LAB-V1.md (closure, alpha checklist), PYTHON-WORKSPACE.md (proposal only), PROGRAM.md §10, ROADMAP.md §7 |
+
+Notes for the next developer:
+- **Games.** A save may contain `games` (absent in older saves, which need no migration). Only decisions are stored, and figures are always replayed.
+  - To change the economy, publish `QUARTER_SIM_VERSION 2` alongside v1 and register it in `GAME_MISSIONS`. Never edit v1: old games must replay identically.
+  - `playMonth` is idempotent; the UI rolls a month back if the save fails.
+- **Missions** can declare `game: "<mission id>"`: they then get a "The quarter" tab, and the recommendation tab is renamed "Quarter review".
+- **Closure audit.** `node academy/tools/audit.mjs` prints the report; `content.test.mjs` fails on any blocking finding.

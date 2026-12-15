@@ -1,7 +1,7 @@
 """Core learner flows of the Finance lab (Claude's audit scenarios, 14 Dec 2026)."""
 import json
 
-from conftest import act, open_mode, saved
+from conftest import act, open_mode, saved, cac_answer
 
 
 def test_loads_without_errors(page):
@@ -11,13 +11,15 @@ def test_loads_without_errors(page):
 
 def test_training_case_and_pending_attempt_saved(page):
     open_mode(page, "train")
-    assert "finance-v1-100001" in page.locator(".lesson").inner_text()
+    import re
+    assert re.search(r"finance-v2-\w+-100001", page.locator(".lesson").inner_text())
+    assert "Simulated" in page.locator(".lesson").inner_text()
     assert "train" in saved(page)["pending"]
 
 
 def test_correct_answer_is_independent_and_focus_moves(page):
     open_mode(page, "train")
-    page.fill('input[name="paidMediaCAC"]', "30.15")
+    page.fill('input[name="paidMediaCAC"]', cac_answer(page))
     page.click("#answers button.primary")
     assert "1/1 correct · Solved on your own" in page.locator("#review").inner_text()
     assert page.evaluate("document.activeElement.id") == "review"
@@ -25,7 +27,7 @@ def test_correct_answer_is_independent_and_focus_moves(page):
 
 def test_double_submit_records_one_attempt(page):
     open_mode(page, "train")
-    page.fill('input[name="paidMediaCAC"]', "30.15")
+    page.fill('input[name="paidMediaCAC"]', cac_answer(page))
     page.click("#answers button.primary")
     if page.locator("#answers button.primary").count():
         page.click("#answers button.primary")
@@ -34,7 +36,7 @@ def test_double_submit_records_one_attempt(page):
 
 def test_retry_next_case_and_hint_are_labelled(page):
     open_mode(page, "train")
-    page.fill('input[name="paidMediaCAC"]', "30.15")
+    page.fill('input[name="paidMediaCAC"]', cac_answer(page))
     page.click("#answers button.primary")
     act(page, "retry")
     assert "Solved with the worked solution" in page.locator(".tag").first.inner_text()
@@ -200,7 +202,7 @@ def test_calculator_rounds_and_chains(page):
     page.fill('#calc input[name="right"]', "597")
     page.click("#calc button.btn:not([data-action])")
     assert page.locator("#calc output").inner_text() == "18000"
-    page.fill('input[name="paidMediaCAC"]', "30.15 €")
+    page.fill('input[name="paidMediaCAC"]', cac_answer(page) + " €")
     page.click("#answers button.primary")
     assert "1/1 correct · Solved on your own" in page.locator("#review").inner_text()
 
@@ -231,7 +233,9 @@ def test_unit_mismatch_explained(page):
 
 def test_lesson_records_help_only_when_shown(page):
     act(page, "lab")
-    act(page, "lab-0")  # Light lesson, step 0: context only
+    act(page, "lab-0")
+    act(page, "l-chapter-acquisition")
+    act(page, "l-lesson-acq.cac")  # Light lesson, step 0: context only
     act(page, "mode-train")
     assert page.locator(".tag").first.inner_text() == "Counts as: Solved on your own"
     act(page, "mode-learn")
@@ -244,9 +248,9 @@ def test_library_example_is_separate_from_definition(page):
     open_mode(page, "train")
     act(page, "book")
     page.fill("#search", "cac")
-    page.locator("#formulaList > details > summary").first.click()
+    page.locator('#formulaList details[data-index="0"] > summary').click()
     assert "reference recorded" in page.locator("#aid").inner_text()
-    page.locator("#formulaList details[data-example] summary").first.click()
+    page.locator('#formulaList details[data-example="0"] > summary').click()
     assert "worked example recorded" in page.locator("#aid").inner_text()
     act(page, "mode-train")
     assert "Solved with guidance" in page.locator(".tag").first.inner_text()
@@ -271,6 +275,6 @@ def test_full_restore_resumes_open_exercise(page, context, base_url, tmp_path):
     assert "Open exercise restored: Training" in other.locator("#importPreview").inner_text()
     open_mode(other, "train")
     assert "CAC hint 1" in other.locator(".tag").first.inner_text()
-    other.fill('input[name="paidMediaCAC"]', "30.15")
+    other.fill('input[name="paidMediaCAC"]', cac_answer(other))
     other.click("#answers button.primary")
     assert "Solved with guidance" in other.locator("#review").inner_text()

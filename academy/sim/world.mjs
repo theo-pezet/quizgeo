@@ -144,10 +144,25 @@ export function observe(month, view = "finance-kpis", { precision = "cent" } = {
       cogs: money(r.cogs, 10),
       adSpend: money(r.adSpend, 100),
       attributedRevenue: money(r.attributedRevenue, 10),
-      newCustomers: Math.max(1, round(r.attributedNewCustomers)),
+      // Can be 0 (no budget, or too few orders): see kpis() for ratios.
+      newCustomers: round(r.attributedNewCustomers),
     };
   if (view === "holdout-test")
     // What a well-run holdout test would reveal: the orders ads really caused.
     return { adSpend: money(r.adSpend, 100), incrementalOrders: round(month.truth.incrementalOrders) };
   throw RangeError("Unknown view " + view);
+}
+
+// Ratios from observed figures. A ratio whose denominator is 0 is not a
+// number but an explicit "undefined" with its reason, never 0 or Infinity.
+export function kpis(o) {
+  const ratio = (num, den, reason) => (den === 0 ? { value: null, reason } : { value: num / den });
+  const grossProfit = o.revenue - o.cogs;
+  return {
+    grossProfit: { value: grossProfit },
+    grossMarginRate: ratio(grossProfit * 100, o.revenue, "No revenue this month."),
+    paidMediaCAC: ratio(o.adSpend, o.newCustomers, o.adSpend === 0 ? "No advertising this month." : "No new customers credited to ads."),
+    roas: ratio(o.attributedRevenue, o.adSpend, "No advertising spend this month."),
+    grossProfitLessAds: { value: grossProfit - o.adSpend },
+  };
 }

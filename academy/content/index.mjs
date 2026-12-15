@@ -1,0 +1,104 @@
+// Content entry point: chapters, lessons, and every generator an attempt
+// may reference (finance cases are registered in progress.mjs).
+import { CHAPTERS } from "./program.mjs";
+import { MATH_LESSONS } from "./math.mjs";
+import { BUSINESS_LESSONS } from "./business.mjs";
+import { ACQUISITION_LESSONS } from "./acquisition.mjs";
+import { CUSTOMER_LESSONS } from "./customer.mjs";
+import { BUDGET_LESSONS } from "./budget.mjs";
+import { MISSIONS, STEPS as MISSION_STEPS } from "./mission-qbr.mjs";
+import { STATS_LESSONS } from "./stats.mjs";
+import { EXPERIMENT_LESSONS } from "./experiments.mjs";
+import { MISSIONS as EXP_MISSIONS, STEPS as EXP_STEPS } from "./mission-exp.mjs";
+import { MISSIONS as QUARTER_MISSIONS, STEPS as QUARTER_STEPS } from "./mission-quarter.mjs";
+import { ANALYTICS_LESSONS, EXECUTIVE_LESSONS } from "./analytics.mjs";
+import { EXERCISES } from "../exercises/registry.mjs";
+import { BANKS } from "./banks.mjs";
+import { rng } from "../exercises/kit.mjs";
+
+export { CHAPTERS };
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS, ...ANALYTICS_LESSONS, ...EXECUTIVE_LESSONS, ...QUARTER_MISSIONS].map((l) =>
+  l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
+);
+export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
+
+// Quick checks (no calculation) become one-question choice exercises, so
+// they share the attempt, help and evidence machinery.
+//
+// check.<lesson>.<id>@1 — one fixed question, options in written order.
+//   Published in Summit phase 1; kept unchanged for attempts and open
+//   items that use it. No longer offered for new items.
+// bank.<lesson>@1 — the lesson's question bank: the seed picks a question
+//   (rotating through the bank) and shuffles its options. The case id is the
+//   question, so meeting the same question again counts as a retry, and a
+//   different question counts as a different case.
+const CHECKS = {};
+for (const l of LESSONS)
+  for (const c of l.checks ?? [])
+    CHECKS[`check.${l.id}.${c.id}@1`] = () => ({
+      id: `check.${l.id}.${c.id}@1`,
+      context: "",
+      data: [],
+      question: c.question,
+      fields: [{ key: "choice", type: "choice", label: "Your answer", options: c.options, expected: c.answer }],
+      hints: [],
+      steps: [c.explanation],
+      takeaway: "",
+    });
+
+// bank.<lesson>@2 (Summit phase 3) draws from every question; @1 keeps
+// the questions it was published with.
+export const BANK_VERSION = 2;
+for (const l of LESSONS) {
+  if (!l.checks?.length) continue;
+  for (const version of [1, 2]) {
+  const pool = l.checks.filter((c) => (c.since ?? 1) <= version);
+  if (!pool.length) continue;
+  CHECKS[`bank.${l.id}@${version}`] = (seed) => {
+    const c = pool[(seed - 1 + pool.length * 1000) % pool.length];
+    const order = rng(`bank.${l.id}.${c.id}`, seed).shuffle(c.options, c.answer);
+    return {
+      id: `bank.${l.id}.${c.id}`,
+      context: "",
+      data: [],
+      question: c.question,
+      fields: [{ key: "choice", type: "choice", label: "Your answer", options: order.options, expected: order.expected }],
+      skillOf: { choice: c.skill },
+      hints: [],
+      steps: [c.explanation],
+      takeaway: "",
+    };
+  };
+  }
+}
+
+// Mission steps: one fixed professional case each (not in EXERCISES, whose
+// generators must vary with the seed).
+export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS, ...QUARTER_STEPS };
+
+export function exerciseFor(ref) {
+  const make = GENERATORS[`${ref.id}@${ref.version}`];
+  if (!make) throw Error(`Unknown exercise ${ref.id}@${ref.version}`);
+  return make(ref.seed);
+}
+
+// What a lesson item evaluates: field key -> skill id.
+export function itemOf(lessonId, itemId) {
+  const lesson = lessonById[lessonId];
+  if (!lesson) return null;
+  if (itemId === "check" && lesson.checks?.length)
+    return { kind: "check", ref: { id: `bank.${lessonId}`, version: BANK_VERSION }, skillOf: null, title: "Quick check" };
+  const check = lesson.checks?.find((c) => "check-" + c.id === itemId);
+  if (check)
+    return { kind: "check", ref: { id: `check.${lessonId}.${check.id}`, version: 1 }, skillOf: { choice: check.skill }, title: "Quick check" };
+  const e = lesson.exercises?.find((x) => x.id === itemId);
+  return e ? { kind: "exercise", ref: e.generator, skillOf: e.skillOf, title: e.title, level: e.level } : null;
+}
+
+export const lessonSkills = (lesson) =>
+  lesson.skills ?? [
+    ...new Set([
+      ...(lesson.checks ?? []).map((c) => c.skill),
+      ...(lesson.exercises ?? []).flatMap((e) => Object.values(e.skillOf)),
+    ]),
+  ];
