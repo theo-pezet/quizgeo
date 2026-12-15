@@ -371,3 +371,32 @@ Tests: unit 102/102, browser 35/35.
 
 ### Next (slice 2)
 Lot C Budgeting & Forecasting (marketing budget, P&L, revenue and cost forecasts, allocation, actual vs budget, scenarios and sensitivity, marginal returns, a full case with self-assessment grid and model answer); Lot D spreadsheet (absolute references, fill-down, CSV export protected against formula injection, cohort/forecast/scenario templates, simple charts).
+
+# Summit phase 3, slice 2 (Claude, 15 Dec 2026)
+
+## Lot R2 — ChatGPT's two observations (reproduced first)
+| Observation | Reproduction | Fix |
+|---|---|---|
+| `repeatRate` assumes independent monthly purchases | 15%/month: 83% under independence vs 49% for a mixed cohort with the same average | Renamed `repeatRateIfIndependent`, documented as an upper bound, tested; unused by generators; lesson mistake added |
+| Skills only evaluated in the CAC workspace excluded from reviews | `finance.gross-profit-less-ads.apply` had no review item | Workspace reviews: the review opens Professional mode on a case never answered (`nextCase` first, so not a retry); the workspace never shows the previous correction |
+| `spacedSuccesses()` and distinct cases | The same case solved twice a week apart counted 2 | Each counted success must be on a case not already counted |
+
+## Lot D — Spreadsheet
+- Parser: `$B$2`, `B$2`, `$B2` (evaluated like plain refs). Columns A–M (a label + 12 months). Limits unchanged (200 characters, 120 tokens, depth 20).
+- `shiftFormula(text, dRow, dCol)`: rebuilt from tokens; refuses moves outside the sheet. UI: Fill down / Fill right buttons, Ctrl+D / Ctrl+R; `type="button"` so they never submit.
+- `toCSV(cells, bounds, "values" | "formulas")` + `csvField`: OWASP neutralisation (= + - @ TAB CR LF and full-width forms), RFC 4180 quoting incl. `;`, only parser-accepted formulas exported as formulas. UTF-8 BOM for spreadsheet compatibility. Tests: injection payloads, cell breakout, negative numbers stay numbers.
+- Models: `sheet.forecast@1` (growth in `$B$1`), `sheet.cohorts@1` (layered cohorts), `sheet.scenarios@1` (shared assumptions with `$`), `sheet.variance@1`. A test shows that forgetting `$` breaks a filled-down forecast.
+
+## Lot C — Budgeting & Forecasting (chapter 5)
+- `sim/forecast.mjs` (FORECAST_VERSION 1): cohort-based monthly forecast + constant-elasticity response (`customersFor`, `marginalCac`, `planFor`, `forecast`). Composes cohort v1; world v1 untouched.
+- 11 lessons, 19 generators `bud.*@1` + 4 sheet models, 44 questions (≥ 2 per question-tested skill), 33 `budget.*` skills (registry v7). Marginal-returns demo (sliders → average vs marginal CAC, best spend, chart; not recorded).
+- Tests: independent formulas incl. brute-force allocation optimum and diminishing-returns assertions; worked examples; typical-mistake diagnoses (10 new).
+
+## Professional mission — Quarterly Marketing Budget Review (`mission.qbr`)
+- `content/mission-qbr.mjs`: fixed fictional case (Fernhill Outdoor), 4 graded steps (`mission.qbr.*@1`, registered in GENERATORS but not EXERCISES since they do not vary), then the recommendation: saved with `note()` (versions kept, in backups), self-assessment grid stored as a note `mission.qbr@1#self-assessment` (hidden from the passport list), model answer with "other defensible answers". Not auto-graded, not evidence; mission items never become reviews.
+- Chapter page lists missions (`chapter.missions`); lesson page dispatches `kind: "mission"`; entering a mission records no "definition" exposure.
+
+## Roadmap
+- `academy/ROADMAP.md`: mobile teaches / Academy applies; proposed `curriculum/` map (ids only, typed links, computed coverage). Nothing built, mobile untouched.
+
+Tests: unit 114/114, browser 40/40 (see PR #41 for the CI run).

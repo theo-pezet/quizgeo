@@ -2,7 +2,7 @@
 
 For review by ChatGPT and Théo. What exists, how it is built, and Claude's opinions on the questions asked.
 
-## 1. What is available (after Summit phase 3, slice 1)
+## 1. What is available (after Summit phase 3, slice 2)
 
 | Chapter | Lessons available | Exercises | Concept questions |
 |---|---|---|---|
@@ -10,7 +10,8 @@ For review by ChatGPT and Théo. What exists, how it is built, and Claude's opin
 | 2 Business Finance | Revenue · COGS · Gross profit · Gross margin rate · Markup · Fixed and variable costs · Contribution margin · Break-even point · Case: one month of a shop · Working in a spreadsheet | 29 generators (3 spreadsheet) | 30 |
 | 3 Acquisition Economics | Impressions, clicks and conversions · CPM, CPC and CPA · CAC (workspace) · Paid-media and blended CAC · ROAS and MER · First-order profitability · Attributed vs incremental performance | 17 generators (1 simulated) | 18 |
 | 4 Customer Economics | Customers, orders and revenue · Repeat purchase, retention and churn · Reading a cohort table · Customer lifetime value (LTV, with an interactive demo) · LTV/CAC and payback period · Subscriptions: churn and lifetime | 17 generators (6 from the cohort model) | 24 |
-| 5–9 | Planned (titles and summaries shown, marked "Planned") | | |
+| 5 Budgeting & Forecasting | The income statement · Operating profit and margin · Building a marketing budget · Forecasting revenue · Forecasting costs · Actual vs budget · Allocating a budget · Marginal returns on advertising (interactive demo) · Scenario analysis · Sensitivity analysis · Introduction to cash flow — plus the professional mission **Quarterly Marketing Budget Review** | 23 generators (4 spreadsheet models, 3 from the forecast model) + 4 mission steps | 44 |
+| 6–9 | Planned (titles and summaries shown, marked "Planned") | | |
 
 Each lesson: plain-English explanation, formula, worked example (shown on demand), frequent mistakes, a bank of concept questions that need no calculation, levelled exercises with three progressive hints, a correction with the real figures and a diagnosis of typical mistakes, and a professional interpretation. Practised skills come back in **Reviews**.
 
@@ -103,3 +104,76 @@ Risks: scope creep (a spreadsheet engine is a product in itself) and accessibili
 - Payback is shown in whole months (cumulative contribution at the end of each month).
 - The demo is a model to explore assumptions, not evidence of competence; it is not recorded.
 - Not reviewed by a human teacher; the wording review by ChatGPT is requested, in particular for the LTV and LTV/CAC lessons.
+
+## 7. Summit phase 3, slice 2 — Budgeting & Forecasting, spreadsheet, first mission
+
+### Review observations (reproduced first)
+- **`repeatRate` in the cohort model** assumed independent monthly purchases. Agreed. With 15% of a cohort ordering every month, independence gives 83% repeat buyers over 11 months. A mixed cohort with the same average (half buying at 30%, half never) gives 49%. The field is renamed `repeatRateIfIndependent` and documented as an upper bound. No exercise used it, so no published generator changed. The cohort lesson gains a "frequent mistake" on building a repeat rate from monthly shares.
+- **Reviews and the CAC workspace.** One skill had no review at all: `finance.gross-profit-less-ads.apply`, evaluated only in Professional mode. That skill is now reviewed in the workspace, on a case not answered before, so it never counts as a retry. Two other skills of the registry are never evaluated (`finance.paid-media-cac.interpret`, `finance.ad-budget.decide`), so they correctly have no review.
+- **`spacedSuccesses()`** counted the same case solved twice, a week apart, as two successes. Now only a case not already counted can count again.
+
+### Content choices and sources
+- **Profit lines.** Revenue, gross profit, contribution, operating profit, net profit and cash are separate lines, with a lesson on each boundary. The order of the income statement follows standard management-accounting usage. The lesson says that marketing sits on different lines in different companies, and asks the learner to say where.
+- **Forecasts** label history, assumptions and results, and are called conditional, never predictions. There are two methods: a trend (compound growth) and drivers (budget ÷ CAC × first order value + repeat orders of earlier cohorts). The driver method shows that past acquisition keeps paying.
+- **Marginal returns** use a constant-elasticity response, `customers = scale × spend^e`, as a stated teaching assumption. The lesson says that real curves come from budget-split and holdout tests and are uncertain.
+- **CSV export** follows OWASP's CSV-injection guidance, checked December 2026: https://owasp.org/www-community/attacks/CSV_Injection and the WSTG test WSTG-INJT-21, https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/21-Testing_for_CSV_Injection.
+  - A leading `'` is added before = + - @, tab, CR, LF and their full-width forms.
+  - Fields are quoted (RFC 4180), so a quote or separator cannot break out of a cell.
+  - Only formulas our own parser accepts are written as formulas. HYPERLINK, WEBSERVICE or DDE can never appear.
+  - The interface warns that some spreadsheets drop the protection if the file is saved again as CSV, as OWASP notes.
+- **The mission's figures are fictional** and are recomputed from first principles in the tests. The case is built so that no plan meets every objective; this is tested.
+
+### Opinions requested
+
+**Forecast architecture.** I did not build the multi-period simulator for this chapter. Instead, `sim/forecast.mjs` (FORECAST_VERSION 1) composes the existing cohort model and a response curve, with no noise. Reasons:
+1. Budgeting exercises need figures a learner can recompute from a table, and assumptions they can name.
+2. A simulator with hidden state and randomness would make the forecast feel like a black box: the opposite of what the chapter teaches.
+3. Every published generator stays byte-identical (SIM_VERSION 1 and COHORT_VERSION 1 untouched; fingerprints only grew).
+
+The limits are stated in the code: no seasonality, no stock, no cash timing in the model itself (the cash lesson uses explicit figures).
+
+**Future multi-period simulator.** Build it when a mission needs **decisions over time**: "run a quarter, month by month, adjusting the budget after each month's results". That is the next valuable mission type. Shape:
+- `SIM_VERSION 2`: a monthly state (customers by cohort, stock, cash), stepped by `step(state, decisions, seed)` and composing world v1, cohort v1 and forecast v1;
+- optional noise behind an explicit flag, for the statistics chapter;
+- learner decisions stored as facts, like attempts;
+- v1 and every generator frozen.
+
+Not before: a simulator without decisions to make adds complexity and no learning.
+
+**Spreadsheet depth.** We are close to the right depth. The sheet now has:
+- references, `$` references, fill down and right;
+- `SUM`, `AVERAGE` and `ROUND`;
+- a live result;
+- CSV in and out of real tools.
+
+Worth adding, cheap and safe: `MIN`, `MAX` and `IF`, which allocation caps and break-even checks need, and percentage formatting of results. Not worth it: lookups (VLOOKUP/XLOOKUP), named ranges, pivot tables, charts built from the grid, multi-sheet models. That would be recreating Excel, and the learner should move to a real spreadsheet there; the CSV bridge exists for that. The teaching value of our sheet is that formulas are checked on hidden variants. No real spreadsheet does that.
+
+**Mobile/Academy map.** See `academy/ROADMAP.md`. In short:
+- a small versioned `curriculum/` folder of JSON (skills, concepts, typed links, projects), with ids only and never content;
+- links at the concept or skill level, never card by card;
+- coverage computed by a script, not typed by hand;
+- CI checks for dangling ids in both apps.
+
+The Academy skill registry becomes the shared one; mobile reads it later, when Théo decides.
+
+**A first personal alpha hosting.** Possible at zero cost, because Academy is static files with no backend. Before doing it, with Théo's explicit go:
+1. **Host.** Use a free static host already in use or allowed: GitHub Pages on this repo, or Cloudflare Pages on the free plan, which must be explicitly authorised since Cloudflare deployment was excluded so far. No custom domain needed.
+2. **Access.** Keep it private if wanted: an unlisted URL is not access control. Cloudflare Access is free up to 50 users. Otherwise accept a public alpha with `noindex`.
+3. **Data.**
+   - Everything stays in the browser (localStorage), with export and import of backups. Say so on the page.
+   - Clearing site data erases progress.
+   - No analytics and no Sentry on Academy without an explicit decision and consent text.
+4. **Security headers.**
+   - A strict Content-Security-Policy (no inline script is needed except the standalone build, which is not what we would host; three inline `style="…"` attributes in `academy.mjs` should move to CSS first), `X-Content-Type-Options` and `Referrer-Policy`.
+   - Our module loader uses Blob URLs only in the standalone file.
+5. **Release discipline.** Deploy from a tag after CI passes (unit, browser, standalone build); keep the previous build for rollback; never deploy from a branch tip.
+6. **Compatibility.**
+   - Test Safari and Firefox at least once by hand; only Chromium is tested automatically.
+   - Run a screen-reader pass on one lesson and the mission.
+7. **Content.** A short "About" page: fictional data, teaching models, no financial advice.
+
+### Known limits (this slice)
+- **Forecast model:** no seasonality, no stock; the response curve is a teaching assumption.
+- **Mission:** one fixed case (no variants), English only; the recommendation is self-assessed, never machine-graded.
+- **Mission steps do not appear in reviews.** That is deliberate: re-solving the same case would be memory, not skill.
+- **Sheet:** 13 columns × 30 rows maximum. On narrow screens, wide models scroll sideways.

@@ -407,7 +407,7 @@ export function createLessonsUI(ctx) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    note.textContent = kind === "values" ? "Downloaded the values shown (no formulas)." : "Downloaded the formulas. Text cells are protected so a spreadsheet never runs them.";
+    note.textContent = kind === "values" ? "Downloaded the values shown (no formulas)." : "Downloaded the formulas. Text cells are protected so a spreadsheet does not run them (some spreadsheets drop that protection if you save the file again as CSV).";
   }
 
   function livePreview(slot, sheet, fields) {

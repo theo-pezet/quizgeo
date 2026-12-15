@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parse, evaluateSheet, references, isError , shiftFormula, toCSV } from "./formula.mjs";
+import { parse, evaluateSheet, references, isError, shiftFormula, toCSV, csvField } from "./formula.mjs";
 import { gradeSheet } from "./grade.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { SHEET_SOLUTIONS } from "../exercises/budget-sheet.mjs";
@@ -180,6 +180,11 @@ test("CSV export: values vs formulas, quoting, and formula injection neutralised
         if (/^[=+\-@\t\r]/.test(f)) assert.ok(/^=(SUM|AVERAGE|ROUND|\$?[A-M])/.test(f) || /^-\d/.test(f), "unexpected trigger: " + f);
       }
   assert.throws(() => toCSV(cells, b, "html"));
+  // Line feed and full-width forms (OWASP), and cell breakout attempts.
+  assert.equal(csvField("\n=1+1"), `"'\n=1+1"`);
+  assert.equal(csvField("\uFF1D1+1"), "'\uFF1D1+1");
+  assert.equal(csvField('a",=1+1'), `"a"",=1+1"`, "a quote cannot close the field and start a formula cell");
+  assert.equal(csvField("a;=1+1"), `"a;=1+1"`, "semicolon separators (European locales) are quoted too");
 });
 
 test("phase 3 slice 2: forgetting the $ breaks a filled-down forecast", () => {

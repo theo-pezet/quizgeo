@@ -314,10 +314,14 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
 //    formulas (cell references, numbers, SUM, AVERAGE, ROUND): nothing that
 //    could call out (HYPERLINK, WEBSERVICE, DDE…) can pass. Anything else
 //    is written as text.
-// Every text field is neutralised against CSV/formula injection (OWASP):
-// a field starting with = + - @ tab or carriage return gets a leading
-// apostrophe, so a spreadsheet opens it as text, not as a formula.
-const INJECTION = /^[=+\-@\t\r]/;
+// Every text field is neutralised against CSV/formula injection (OWASP,
+// checked Dec 2026): a field starting with = + - @ tab, carriage return or
+// line feed, or their full-width forms (＝ ＋ － ＠), gets a leading
+// apostrophe, so a spreadsheet opens it as text, not as a formula. Fields
+// are quoted per RFC 4180 so a separator or quote cannot move a dangerous
+// character to the start of a new cell. OWASP notes that Excel may drop
+// the apostrophe after a save and re-open: the export says so.
+const INJECTION = /^[=+\-@\t\r\n\uFF1D\uFF0B\uFF0D\uFF20]/;
 export function csvField(v) {
   let text = typeof v === "number" ? (Number.isFinite(v) ? String(Math.round(v * 1e6) / 1e6) : "") : isError(v) ? v.code : String(v ?? "");
   if (typeof v !== "number" && INJECTION.test(text)) text = "'" + text;
