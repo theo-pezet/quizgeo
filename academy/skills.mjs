@@ -7,7 +7,7 @@
 // Ids never change once published, even if a label, a lab or a lesson
 // changes. A renamed or merged skill keeps its old id in `aliases`.
 
-export const registryVersion = 8;
+export const registryVersion = 9;
 
 export const skills = {
   "finance.gross-profit.apply": { label: "Calculate gross profit", facet: "apply" },
@@ -169,6 +169,37 @@ export const skills = {
   "stats.correlation.apply": { label: "Compute and read a correlation", facet: "apply" },
   "stats.correlation.recall": { label: "Know what correlation measures", facet: "recall" },
   "stats.correlation.interpret": { label: "Tell correlation from causation", facet: "interpret" },
+  // Summit phase 4, slice 2 — Marketing Experimentation
+  "experiment.design.apply": { label: "Plan units and allocation", facet: "apply" },
+  "experiment.design.recall": { label: "Know why and what to randomise", facet: "recall" },
+  "experiment.design.interpret": { label: "Spot contamination and unit errors", facet: "interpret" },
+  "experiment.metrics.apply": { label: "Compute lifts and guardrail changes", facet: "apply" },
+  "experiment.metrics.recall": { label: "Know primary and guardrail metrics", facet: "recall" },
+  "experiment.metrics.interpret": { label: "Weigh guardrails against the primary metric", facet: "interpret" },
+  "experiment.hypotheses.apply": { label: "Compute the MDE and test duration", facet: "apply" },
+  "experiment.hypotheses.recall": { label: "Know hypotheses, MDE and stopping rules", facet: "recall" },
+  "experiment.hypotheses.interpret": { label: "Judge whether a design can answer its question", facet: "interpret" },
+  "experiment.significance.apply": { label: "Read p-values and false-positive rates", facet: "apply" },
+  "experiment.significance.recall": { label: "Know what a p-value is and is not", facet: "recall" },
+  "experiment.significance.interpret": { label: "Interpret significant and non-significant results", facet: "interpret" },
+  "experiment.ztest.apply": { label: "Run a two-proportion z-test and a Newcombe interval", facet: "apply" },
+  "experiment.ztest.recall": { label: "Know the z-test and its conditions", facet: "recall" },
+  "experiment.ztest.interpret": { label: "Read an interval for a difference", facet: "interpret" },
+  "experiment.power.apply": { label: "Compute sample size and expected detections", facet: "apply" },
+  "experiment.power.recall": { label: "Know power and its link to sample size", facet: "recall" },
+  "experiment.power.interpret": { label: "Avoid post-hoc power and the winner's curse", facet: "interpret" },
+  "experiment.fisher.apply": { label: "Compute an exact p-value from a 2×2 table", facet: "apply" },
+  "experiment.fisher.recall": { label: "Know when and how Fisher's test applies", facet: "recall" },
+  "experiment.fisher.interpret": { label: "Judge small-sample results", facet: "interpret" },
+  "experiment.business.apply": { label: "Value an effect and its interval", facet: "apply" },
+  "experiment.business.recall": { label: "Tell statistical from business significance", facet: "recall" },
+  "experiment.business.interpret": { label: "Decide under uncertain value", facet: "interpret" },
+  "experiment.pitfalls.apply": { label: "Quantify peeking, multiple comparisons and SRM", facet: "apply" },
+  "experiment.pitfalls.recall": { label: "Know the main ways tests go wrong", facet: "recall" },
+  "experiment.pitfalls.interpret": { label: "Diagnose a flawed test", facet: "interpret" },
+  "experiment.holdout.apply": { label: "Compute incremental results from a holdout", facet: "apply" },
+  "experiment.holdout.recall": { label: "Know holdouts and incrementality", facet: "recall" },
+  "experiment.holdout.interpret": { label: "Budget on incremental, not attributed, results", facet: "interpret" },
 };
 
 // Old id -> current id. Empty for now; never delete entries.

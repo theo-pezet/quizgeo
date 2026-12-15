@@ -16,7 +16,7 @@ import { evaluateSheet, isError, sheetBounds, shiftFormula, toCSV } from "./shee
 import { cohortCurve } from "./sim/cohort.mjs";
 import { customersFor, marginalCac } from "./sim/forecast.mjs";
 import * as SN from "./stats/num.mjs";
-import { samplingDistribution, runningRate, histogram as histo, normalDraw } from "./sim/stats.mjs";
+import { samplingDistribution, runningRate, histogram as histo, normalDraw, abTests, peeking } from "./sim/stats.mjs";
 import { stream } from "./sim/prng.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
@@ -155,7 +155,7 @@ export function createLessonsUI(ctx) {
     const tabs = [["brief", "Brief"], ...m.exercises.map((e) => [e.id, `${e.level} · ${e.title}`]), ["recommend", "Recommendation"]];
     const body =
       current === "brief"
-        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="tag">Fictional company · invented figures</p><div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
+        ? `<div class="lesson">${m.brief.map((p) => `<p>${esc(p)}</p>`).join("")}${m.dossier ? table(m.dossier) : ""}<p class="tag">Fictional company · invented figures</p><div class="actions">${btn("Start step 1 →", `l-item-${m.id}|${m.exercises[0].id}`, true)}</div></div>`
         : current === "recommend"
           ? recommend(m)
           : `<div class="lesson">${item(m, current)}</div>`;
@@ -256,6 +256,15 @@ export function createLessonsUI(ctx) {
     const label = `${c.title}. Values: ${c.values.map((v) => fmtNum(v, c.unit)).join(", ")}` + (c.markers ?? []).map((m) => `. ${m.name}: ${fmtNum(m.value, c.unit)}`).join("");
     return `<figure class="chart strip"><figcaption class="tiny muted">${esc(c.title)}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="${L}" x2="${W - L}" y1="40" y2="40"></line>${marks}${dots}${ticks}</svg>${legend}</figure>`;
   }
+  // One difference with its interval, on an axis that always shows 0.
+  function diffChart(low, est, high) {
+    const W = 420, H = 70, lo0 = Math.min(low, 0), hi0 = Math.max(high, 0), pad = (hi0 - lo0) * 0.15 || 1;
+    const x = (v) => 12 + ((v - (lo0 - pad)) / (hi0 - lo0 + 2 * pad)) * (W - 24);
+    const f = (v) => (v >= 0 ? "+" : "−") + Math.abs(Math.round(v * 100) / 100).toLocaleString("en-GB");
+    const label = `Difference ${f(est)} points, 95% interval ${f(low)} to ${f(high)} points; ${low > 0 || high < 0 ? "excludes" : "includes"} 0.`;
+    return `<figure class="chart diff"><figcaption class="tiny muted">Difference (treatment − control), points, with its 95% interval</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="12" x2="${W - 12}" y1="34" y2="34"></line><line class="ref" x1="${x(0).toFixed(1)}" x2="${x(0).toFixed(1)}" y1="12" y2="50"></line><text x="${x(0).toFixed(1)}" y="64" text-anchor="middle">0</text><line class="ci" x1="${x(low).toFixed(1)}" x2="${x(high).toFixed(1)}" y1="34" y2="34"></line><line class="ci" x1="${x(low).toFixed(1)}" x2="${x(low).toFixed(1)}" y1="27" y2="41"></line><line class="ci" x1="${x(high).toFixed(1)}" x2="${x(high).toFixed(1)}" y1="27" y2="41"></line><circle cx="${x(est).toFixed(1)}" cy="34" r="5"></circle><text x="${x(low).toFixed(1)}" y="20" text-anchor="middle">${f(low)}</text><text x="${x(high).toFixed(1)}" y="20" text-anchor="middle">${f(high)}</text></svg></figure>`;
+  }
+
   // Confidence intervals as horizontal segments around a vertical true value;
   // the ones that miss it are drawn dashed (not by colour alone).
   function intervalChart(c) {
@@ -303,6 +312,70 @@ export function createLessonsUI(ctx) {
   // exploring a demo is not evidence of competence.
   const eur2 = (n) => (n < 0 ? "−€" : "€") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const DEMOS = {
+    ab: {
+      title: "Try it: the uncertainty around a difference",
+      note: "Set the results of an A/B test. The interval shows the plausible differences; the p-value, how surprising the data would be with no difference. Nothing here is recorded.",
+      fields: [
+        { key: "n", label: "Users per group", min: 200, max: 50000, step: 200, value: 5000, show: (v) => v.toLocaleString("en-GB") },
+        { key: "a", label: "Control conversion rate", min: 1, max: 20, step: 0.1, value: 4, show: (v) => v + "%" },
+        { key: "b", label: "Treatment conversion rate", min: 1, max: 20, step: 0.1, value: 4.5, show: (v) => v + "%" },
+      ],
+      output(v) {
+        const k1 = Math.round((v.n * v.a) / 100), k2 = Math.round((v.n * v.b) / 100);
+        const t = SN.twoPropZTest(k1, v.n, k2, v.n), ci = SN.newcombeInterval(k1, v.n, k2, v.n);
+        const sig = t.pValue < 0.05;
+        const verdict = sig ? (ci.low > 0 ? "Significant: plausible lifts are all positive." : "Significant: plausible effects are all negative.") : "Not significant: the interval includes 0 — and possibly effects that matter. Not significant ≠ no effect.";
+        return `<dl class="demoout"><div><dt>Absolute lift</dt><dd>${fmtNum(100 * t.diff)} points</dd></div><div><dt>95% interval (Newcombe)</dt><dd>${fmtNum(100 * ci.low)} to ${fmtNum(100 * ci.high)} points</dd></div><div><dt>z · p-value</dt><dd>${fmtNum(t.z)} · ${t.pValue < 0.0001 ? "< 0.0001" : fmtNum(t.pValue, "")}</dd></div></dl>${diffChart(100 * ci.low, 100 * t.diff, 100 * ci.high)}<p class="tiny muted">${verdict}${t.ok ? "" : " Fewer than 10 conversions in a group: use Fisher's exact test."}</p>`;
+      },
+    },
+    power: {
+      title: "Try it: power and false positives",
+      note: "200 simulated A/B tests with the true rates you set (simulation, not evidence). With equal rates, every “significant” result is a false positive; with a real lift, the share detected is the power.",
+      seeded: true,
+      fields: [
+        { key: "n", label: "Users per group", min: 500, max: 5000, step: 500, value: 2000, show: (v) => v.toLocaleString("en-GB") },
+        { key: "base", label: "Control rate", min: 2, max: 20, step: 1, value: 10, show: (v) => v + "%" },
+        { key: "lift", label: "True relative lift", min: 0, max: 40, step: 5, value: 20, show: (v) => "+" + v + "%" },
+      ],
+      output(v, seed) {
+        const pA = v.base / 100, pB = Math.min(0.99, pA * (1 + v.lift / 100));
+        const tests = abTests(seed, pA, pB, v.n, 200);
+        const share = tests.filter((t) => t.pValue < 0.05).length / 2;
+        const theory = v.lift ? 100 * SN.powerTwoProp(pA, pB, v.n) : 5;
+        const need = v.lift ? SN.sampleSizeTwoProp(pA, pB) : null;
+        return `<dl class="demoout"><div><dt>${v.lift ? "Detected (power, simulated)" : "False positives (simulated)"}</dt><dd>${fmtNum(share, "%")}</dd></div><div><dt>${v.lift ? "Power (formula)" : "Expected (α)"}</dt><dd>${fmtNum(theory, "%")}</dd></div><div><dt>Users per group for 80% power</dt><dd>${need ? need.toLocaleString("en-GB") : "—"}</dd></div></dl>${histChart({ title: "p-values of the 200 simulated tests", unit: "", bins: histo(tests.map((t) => t.pValue), 0, 1, 20), markers: [{ name: "α = 0.05", value: 0.05 }] })}<p class="tiny muted">${v.lift ? (share < 80 ? "Underpowered: most real effects of this size would be missed, and the ones found would overstate it." : "Well powered for this effect.") : "With no true difference, p-values are spread evenly: about 5% fall below 0.05 by chance."}</p>`;
+      },
+    },
+    peeking: {
+      title: "Try it: looking before the end",
+      note: "300 simulated A/A tests (no true difference; 1,000 users per group, 10% conversion). Stop at the first look with p < 0.05. Simulation, not evidence.",
+      seeded: true,
+      fields: [{ key: "looks", label: "Looks during the test", min: 1, max: 20, step: 1, value: 1, show: (v) => String(v) }],
+      output(v, seed) {
+        const looks = [1, 2, 4, 5, 10, 20].reduce((best, l) => (Math.abs(l - v.looks) < Math.abs(best - v.looks) ? l : best), 1);
+        const r = peeking(seed, 0.1, 1000, looks, 300);
+        const curve = [1, 2, 5, 10, 20].map((l) => Math.round(1000 * peeking(seed, 0.1, 1000, l, 100).anyLook) / 10);
+        return `<dl class="demoout"><div><dt>Looks used (divides the test evenly)</dt><dd>${looks}</dd></div><div><dt>False positives, stopping at first p &lt; 0.05</dt><dd>${fmtNum(100 * r.anyLook, "%")}</dd></div><div><dt>Nominal rate</dt><dd>5%</dd></div></dl>${lineChart({ title: "False positives by number of looks (%)", unit: "%", labels: ["1", "2", "5", "10", "20"], series: [{ name: "Stop at first p < 0.05", values: curve }], reference: { name: "5% intended", value: 5 } })}`;
+      },
+    },
+    value: {
+      title: "Try it: is it worth deploying?",
+      note: "Turn an estimated lift and its interval into money, against the cost of deploying. Nothing here is recorded.",
+      fields: [
+        { key: "lift", label: "Estimated lift", min: -0.5, max: 2, step: 0.05, value: 0.3, show: (v) => (v >= 0 ? "+" : "") + v.toFixed(2) + " points" },
+        { key: "half", label: "Half-width of the 95% interval", min: 0.05, max: 1.5, step: 0.05, value: 0.25, show: (v) => "± " + v.toFixed(2) + " points" },
+        { key: "users", label: "Users per month", min: 10000, max: 1000000, step: 10000, value: 200000, show: (v) => v.toLocaleString("en-GB") },
+        { key: "value", label: "Contribution per extra conversion", min: 5, max: 100, step: 5, value: 30, show: (v) => "€" + v },
+        { key: "cost", label: "First-year cost of deploying", min: 0, max: 500000, step: 10000, value: 80000, show: (v) => "€" + v.toLocaleString("en-GB") },
+      ],
+      output(v) {
+        const g = (l) => v.users * 12 * (l / 100) * v.value - v.cost;
+        const lo = g(v.lift - v.half), mid = g(v.lift), hi = g(v.lift + v.half);
+        const e = (x) => (x < 0 ? "−€" : "€") + Math.abs(Math.round(x)).toLocaleString("en-GB");
+        const verdict = lo > 0 ? "Positive across the interval: a robust decision to deploy." : hi < 0 ? "Negative across the interval: not worth deploying, whatever the significance." : mid > 0 ? "Positive at the estimate, negative at the low end: a bet — consider a longer test or a staged rollout." : "Negative at the estimate: only the optimistic end pays.";
+        return `<dl class="demoout"><div><dt>Net gain, low end</dt><dd>${e(lo)}</dd></div><div><dt>Net gain, estimate</dt><dd>${e(mid)}</dd></div><div><dt>Net gain, high end</dt><dd>${e(hi)}</dd></div><div><dt>Interval includes 0?</dt><dd>${v.lift - v.half <= 0 && v.lift + v.half >= 0 ? "Yes (not significant)" : "No (significant)"}</dd></div></dl><p class="tiny muted">${verdict}</p>`;
+      },
+    },
     outlier: {
       title: "Try it: one extreme day",
       note: "Nine days of orders. Move the biggest day and watch the mean and the median. Nothing here is recorded in your passport.",

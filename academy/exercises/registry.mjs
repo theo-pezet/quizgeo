@@ -10,6 +10,7 @@ import * as bud from "./budget.mjs";
 import * as budSheet from "./budget-sheet.mjs";
 import * as stat from "./stats.mjs";
 import * as statSheet from "./stats-sheet.mjs";
+import * as exp from "./experiments.mjs";
 
 export const EXERCISES = {
   "math.share@1": math.shareOfTotal,
@@ -140,6 +141,28 @@ export const EXERCISES = {
   "stat.selection@1": stat.selfSelection,
   "sheet.stats-spread@1": statSheet.sheetSpread,
   "sheet.stats-compare@1": statSheet.sheetCompare,
+  "exp.unit@1": exp.experimentalUnit,
+  "exp.allocation@1": exp.allocation,
+  "exp.lift@1": exp.lift,
+  "exp.guardrail@1": exp.guardrail,
+  "exp.mde@1": exp.mdeApprox,
+  "exp.duration@1": exp.duration,
+  "exp.pvalues@1": exp.pValues,
+  "exp.false-positives@1": exp.falsePositives,
+  "exp.ztest@1": exp.zTest,
+  "exp.newcombe@1": exp.newcombe,
+  "exp.n@1": exp.sampleSize,
+  "exp.power-read@1": exp.powerRead,
+  "exp.fisher@1": exp.fisher,
+  "exp.which-test@1": exp.whichTest,
+  "exp.value@1": exp.businessValue,
+  "exp.small-win@1": exp.significantSmall,
+  "exp.multiple@1": exp.multiple,
+  "exp.peek@1": exp.peekingRead,
+  "exp.srm@1": exp.srm,
+  "exp.novelty@1": exp.novelty,
+  "exp.holdout@1": exp.holdout,
+  "exp.incrementality@1": exp.incrementality,
 };
 
 export function exerciseFor(ref) {

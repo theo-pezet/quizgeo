@@ -44,7 +44,14 @@ export const CHAPTERS = [
     lessons: ["stat.centre", "stat.quantiles", "stat.spread", "stat.sample", "stat.outliers", "stat.probability", "stat.binomial", "stat.normal", "stat.sampling", "stat.standard-error", "stat.confidence", "stat.correlation"],
     planned: [],
   },
-  { id: "experimentation", title: "Marketing Experimentation", summary: "A/B tests, holdouts and incrementality.", lessons: [], planned: [] },
+  {
+    id: "experimentation",
+    title: "Marketing Experimentation",
+    summary: "Design a test, read it honestly, and recognise when it went wrong: A/B tests, power, exact tests, business value, holdouts and incrementality.",
+    lessons: ["exp.design", "exp.metrics", "exp.hypotheses", "exp.significance", "exp.ztest", "exp.power", "exp.fisher", "exp.business", "exp.peeking", "exp.srm", "exp.holdout"],
+    missions: ["mission.exp"],
+    planned: [],
+  },
   { id: "advanced", title: "Advanced Marketing Analytics", summary: "Attribution, cohorts and media mix.", lessons: [], planned: [] },
   { id: "executive", title: "Executive Decision-Making", summary: "Turn analysis into budget decisions.", lessons: [], planned: [] },
 ];

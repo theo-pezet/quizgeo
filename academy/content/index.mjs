@@ -8,12 +8,14 @@ import { CUSTOMER_LESSONS } from "./customer.mjs";
 import { BUDGET_LESSONS } from "./budget.mjs";
 import { MISSIONS, STEPS as MISSION_STEPS } from "./mission-qbr.mjs";
 import { STATS_LESSONS } from "./stats.mjs";
+import { EXPERIMENT_LESSONS } from "./experiments.mjs";
+import { MISSIONS as EXP_MISSIONS, STEPS as EXP_STEPS } from "./mission-exp.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 import { BANKS } from "./banks.mjs";
 import { rng } from "../exercises/kit.mjs";
 
 export { CHAPTERS };
-export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS].map((l) =>
+export const LESSONS = [...MATH_LESSONS, ...BUSINESS_LESSONS, ...ACQUISITION_LESSONS, ...CUSTOMER_LESSONS, ...BUDGET_LESSONS, ...MISSIONS, ...STATS_LESSONS, ...EXPERIMENT_LESSONS, ...EXP_MISSIONS].map((l) =>
   l.kind ? l : { ...l, checks: [...(l.checks ?? []), ...(BANKS[l.id] ?? [])] },
 );
 export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
@@ -70,7 +72,7 @@ for (const l of LESSONS) {
 
 // Mission steps: one fixed professional case each (not in EXERCISES, whose
 // generators must vary with the seed).
-export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS };
+export const GENERATORS = { ...EXERCISES, ...CHECKS, ...MISSION_STEPS, ...EXP_STEPS };
 
 export function exerciseFor(ref) {
   const make = GENERATORS[`${ref.id}@${ref.version}`];

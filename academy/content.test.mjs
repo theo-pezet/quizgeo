@@ -35,6 +35,23 @@ const iBinom = (k, n, p) => {
   for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
   return c * p ** k * (1 - p) ** (n - k);
 };
+
+// Chapter 7 independent helpers: z-test and Wilson/Newcombe written out
+// again here, hypergeometric by direct products.
+const iZ = (k1, n1, k2, n2) => {
+  const p = (k1 + k2) / (n1 + n2);
+  return (k2 / n2 - k1 / n1) / Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
+};
+const iWilson = (k, n) => {
+  const z = 1.959963984540054, ph = k / n, c = (ph + (z * z) / (2 * n)) / (1 + (z * z) / n);
+  const h = (z / (1 + (z * z) / n)) * Math.sqrt((ph * (1 - ph)) / n + (z * z) / (4 * n * n));
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+};
+const iChoose = (n, k) => {
+  let c = 1;
+  for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+  return c;
+};
 const FORMULAS = {
   "math.share": ({ part, total }) => ({ share: part / total }),
   "math.per-unit": ({ spend, clicks }) => ({ perUnit: spend / clicks }),
@@ -373,6 +390,79 @@ const FORMULAS = {
     ...Object.fromEntries(a.map((v, i) => ["D" + (i + 3), v < target ? 1 : 0])),
     D11: a.filter((v) => v < target).length,
   }),
+  // Summit phase 4, slice 2 — Marketing Experimentation
+  "exp.unit": ({ users, sessions, right, options }) => ({ spu: sessions / users, choice: options.indexOf(right) }),
+  "exp.allocation": ({ daily, share, days }) => ({ treat: Math.round((daily * days * share) / 100), control: daily * days - Math.round((daily * days * share) / 100) }),
+  "exp.lift": ({ k1, n1, k2, n2 }) => ({ a: (100 * k1) / n1, b: (100 * k2) / n2, abs: 100 * (k2 / n2 - k1 / n1), rel: 100 * ((k2 * n1) / (n2 * k1) - 1) }),
+  "exp.guardrail": ({ conv1, conv2, ret1, ret2, limit }) => ({ conv: conv2 - conv1, ret: ret2 - ret1, choice: ret2 - ret1 > limit ? 1 : 0 }),
+  "exp.mde": ({ p, n }) => {
+    const mde = 2.8016 * Math.sqrt((2 * p * (1 - p)) / n);
+    return { mde: 100 * mde, rel: (100 * mde) / p, choice: 0.05 * p >= mde ? 0 : 1 };
+  },
+  "exp.duration": ({ need, daily }) => {
+    let days = 0;
+    while (days * daily < 2 * need) days++;
+    return { days, weeks: 7 * Math.ceil(days / 7) };
+  },
+  "exp.pvalues": ({ ps }) => ({ sig: ps.filter((p) => p < 0.05).length }),
+  "exp.false-positives": ({ k, a }) => {
+    let none = 1;
+    for (let i = 0; i < k; i++) none *= 1 - a;
+    return { expected: k * a, atLeast: 100 * (1 - none) };
+  },
+  "exp.ztest": ({ k1, k2, n }) => {
+    const p = (k1 + k2) / (2 * n), se = Math.sqrt((p * (1 - p) * 2) / n), z = (k2 - k1) / n / se;
+    return { pooled: 100 * p, se: 100 * se, z, choice: Math.abs(z) > 1.96 ? 0 : 1 };
+  },
+  "exp.newcombe": ({ k1, n1, k2, n2 }) => {
+    const [l1, u1] = iWilson(k1, n1), [l2, u2] = iWilson(k2, n2), p1 = k1 / n1, p2 = k2 / n2, d = p2 - p1;
+    const low = d - Math.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), high = d + Math.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2);
+    return { low: 100 * low, high: 100 * high, choice: low <= 0 && high >= 0 ? 0 : 1 };
+  },
+  "exp.n": ({ p1, relLift }) => {
+    // The lesson's closed-form formula, rewritten; and a sanity check that
+    // its n reaches 80% power (one-tail approximation) while n − 2 does not.
+    const p2 = p1 * (1 + relLift / 100), pb = (p1 + p2) / 2;
+    const n = Math.ceil((1.96 * Math.sqrt(2 * pb * (1 - pb)) + 0.8416 * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p2 - p1) ** 2 - 1e-9);
+    const power = (m) => iPhi((Math.abs(p2 - p1) - 1.96 * Math.sqrt((2 * pb * (1 - pb)) / m)) / Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / m));
+    assert.ok(power(n) >= 0.7999 && power(n - 2) < 0.8);
+    return { n };
+  },
+  "exp.power-read": ({ tests, power }) => ({ hits: tests * power, misses: tests * (1 - power) }),
+  "exp.fisher": ({ k1, n1, k2, n2, shown }) => {
+    const N = n1 + n2, c = k1 + k2;
+    // Exact hypergeometric probabilities by direct products, compared with the shown table.
+    for (const [x, q] of shown) assert.ok(Math.abs((iChoose(n2, x) * iChoose(n1, c - x)) / iChoose(N, c) - q) < 1e-6);
+    const obs = shown.find(([x]) => x === k2)[1];
+    return { obs, p: shown.filter(([, q]) => q <= obs).reduce((t, [, q]) => t + q, 0) };
+  },
+  "exp.which-test": ({ cells }) => ({ min: Math.min(...cells), choice: cells.every((x) => x >= 10) ? 0 : 1 }),
+  "exp.value": ({ visitors, low, mid, high, value, cost }) => {
+    const g = (l) => visitors * 12 * (l / 100) * value;
+    return { gLow: g(low), gMid: g(mid), gHigh: g(high), net: g(mid) - cost };
+  },
+  "exp.small-win": ({ k1, k2, n, value, cost, monthly }) => {
+    const gain = monthly * 12 * ((k2 - k1) / n) * value;
+    return { rel: 100 * (k2 / k1 - 1), sig: Math.abs(iZ(k1, n, k2, n)) > 1.96 ? 0 : 1, gain, worth: gain > cost ? 0 : 1 };
+  },
+  "exp.multiple": ({ k, a }) => ({ fwer: 100 * (1 - (1 - a) ** k), bonf: (100 * a) / k }),
+  "exp.peek": ({ rates }) => {
+    assert.ok(rates[3] > rates[0], "more looks, more false positives");
+    return { ratio: rates[3] / 5 };
+  },
+  "exp.srm": ({ n1, n2 }) => {
+    const e = (n1 + n2) / 2, chi2 = ((n1 - e) ** 2 + (n2 - e) ** 2) / e;
+    return { chi2, choice: chi2 > 10.83 ? 0 : 1 };
+  },
+  "exp.novelty": ({ weeks }) => {
+    assert.ok(weeks[0] > weeks[3], "the lift fades");
+    return { w1: weeks[0], late: (weeks[2] + weeks[3]) / 2 };
+  },
+  "exp.holdout": ({ exposed, held, ke, kh, aov, spend }) => {
+    const inc = ke - (exposed * kh) / held;
+    return { inc, rev: inc * aov, iroas: (inc * aov) / spend };
+  },
+  "exp.incrementality": ({ attributed, incremental, spend, aov }) => ({ share: (100 * incremental) / attributed, roas: (attributed * aov) / spend, iroas: (incremental * aov) / spend }),
 };
 
 // Typical mistakes each generator must recognise: raw -> [field, wrong value].
@@ -440,6 +530,8 @@ const MISTAKES = {
   "stat.se": ({ n, k }) => ["se4", (100 * Math.sqrt(((k / n) * (1 - k / n)) / n)) / 4],
   "stat.se-mean": ({ n, s }) => ["se", s / n],
   "stat.ci-mean": ({ s, m }) => ["low", m - 1.96 * s],
+  "exp.lift": ({ k1, n1, k2, n2 }) => ["rel", 100 * (k2 / n2 - k1 / n1)],
+  "exp.false-positives": ({ k, a }) => ["atLeast", 100 * k * a],
 };
 
 const numbersIn = (text) =>
@@ -576,6 +668,17 @@ test("worked examples are arithmetically right", () => {
     "stat.standard-error": [[(27 / 900) * 100, 3], [100 * Math.sqrt((0.03 * 0.97) / 900), 0.57], [100 * Math.sqrt((0.03 * 0.97) / 3600), 0.28]],
     "stat.confidence": [[100 * Math.sqrt((0.05 * 0.95) / 1000), 0.69], [1.96 * 0.69, 1.35], [5 - 1.35, 3.65], [5 + 1.35, 6.35]],
     "stat.correlation": [[3200000 / (1000 * 4000), 0.8]],
+    "exp.design": [[92000 / 40000, 2.3]],
+    "exp.metrics": [[(400 / 10000) * 100, 4], [(450 / 10000) * 100, 4.5], [4.5 - 4, 0.5], [(0.5 / 4) * 100, 12.5]],
+    "exp.hypotheses": [[Math.sqrt((2 * 0.05 * 0.95) / 10000), 0.003082], [2.8 * 0.003082 * 100, 0.863], [(0.863 / 5) * 100, 17.26]],
+    "exp.significance": [[20 * 0.05, 1], [(1 - 0.95 ** 20) * 100, 64.15]],
+    "exp.ztest": [[(445 / 10000) * 100, 4.45], [100 * Math.sqrt((0.0445 * 0.9555 * 2) / 5000), 0.41], [iZ(200, 5000, 245, 5000), 2.18], [2 * (1 - iPhi(iZ(200, 5000, 245, 5000))), 0.029]],
+    "exp.power": [[(0.1 + 0.12) / 2, 0.11], [1.96 * Math.sqrt(2 * 0.11 * 0.89), 0.8673], [0.8416 * Math.sqrt(0.09 + 0.1056), 0.3722], [Math.ceil((0.8673 + 0.3722) ** 2 / 0.02 ** 2), 3841]],
+    "exp.business": [[200000 * 12 * 0.01 * 30, 720000], [720000 * 0.05, 36000], [720000 * 0.3, 216000], [720000 * 0.55, 396000], [216000 - 80000, 136000], [36000 - 80000, -44000]],
+    "exp.peeking": [[(1 - 0.95 ** 10) * 100, 40.13], [5 / 10, 0.5]],
+    "exp.srm": [[(600 ** 2 / 50000) * 2, 14.4]],
+    "exp.fisher": [[3 + 9, 12], [10 + 11, 21], [0.02997, 0.03]],
+    "exp.holdout": [[(600 / 20000) * 100, 3], [100000 * 0.03, 3000], [3300 - 3000, 300], [300 * 60, 18000], [18000 / 20000, 0.9]],
     "fin.month": [[1000 * 50, 50000], [1000 * (50 - 20), 30000], [1000 * (50 - 20 - 6 - 1), 23000], [23000 - 15000, 8000], [Math.ceil(15000 / 23), 653], [15000 / 30, 500], [(5 / 23) * 100 > 20 ? 1 : 0, 1]],
   };
   for (const [id, pairs] of Object.entries(checks)) {
@@ -791,4 +894,53 @@ test("curriculum example: every academy, skill and mobile id it names exists (da
     const [tk, tid] = [l.to.slice(0, l.to.indexOf(":")), l.to.slice(l.to.indexOf(":") + 1)];
     assert.ok(tk === "concept" ? concepts.has(tid) : skills[tid], "target " + l.to);
   }
+});
+
+// ---------- Chapter 7 language rules and the Experimentation Review ----------
+
+test("chapter 7 never presents a p-value as P(H0 true), nor non-significance as proof of no effect", async () => {
+  const { EXPERIMENT_LESSONS } = await import("./content/experiments.mjs");
+  const bad = /probability (that )?(the )?(H0|null hypothesis|there is no difference) is true|proves? (there is )?no effect|proof of no effect/i;
+  const negated = /\bnot\b|\bNOT\b|≠|nothing new|isn't|is never/;
+  for (const l of EXPERIMENT_LESSONS) {
+    const texts = [...l.explain, l.example.answer, ...l.example.steps, ...l.mistakes.map((m) => m.text), l.professional, ...l.checks.flatMap((c) => [c.options[c.answer], c.explanation])];
+    for (const t of texts) if (bad.test(t)) assert.ok(negated.test(t), `${l.id}: “${t}”`);
+    for (const e of l.exercises)
+      for (let seed = 1; seed <= 20; seed++) {
+        const g = GENERATORS[`${e.generator.id}@${e.generator.version}`](seed);
+        const right = g.fields.filter((f) => f.type === "choice").map((f) => f.options[f.expected]);
+        for (const t of [...g.steps, g.takeaway, ...right]) if (bad.test(t)) assert.ok(negated.test(t), `${e.generator.id}: “${t}”`);
+      }
+  }
+});
+
+test("mission Experimentation Review: figures recomputed independently, four distinct verdicts, never reviewed", async () => {
+  const { MISSIONS, STEPS, DOSSIER: D, FIG } = await import("./content/mission-exp.mjs");
+  const { itemsFor } = await import("./review.mjs");
+  const m = MISSIONS[0];
+  assert.equal(lessonById[m.id], m);
+  assert.ok(CHAPTERS.find((c) => c.id === "experimentation").missions.includes(m.id));
+  const lifts = (e) => [100 * (e.k2 / e.n2 - e.k1 / e.n1), 100 * ((e.k2 * e.n1) / (e.n2 * e.k1) - 1)];
+  const r2 = (x) => Math.round(x * 100) / 100;
+  assert.deepEqual(STEPS["mission.exp.effects@1"]().fields.map((f) => f.expected), [...lifts(D.E1), ...lifts(D.E2), ...lifts(D.E4)].map(r2));
+  const z = ["E1", "E2", "E4"].map((k) => iZ(D[k].k1, D[k].n1, D[k].k2, D[k].n2));
+  const s2 = STEPS["mission.exp.tests@1"]().fields;
+  assert.deepEqual(s2.slice(0, 3).map((f) => f.expected), z.map(r2));
+  assert.equal(s2[3].options[s2[3].expected], "E1 and E4");
+  assert.ok(Math.abs(z[0]) > 1.96 && Math.abs(z[1]) < 1.96 && Math.abs(z[2]) > 1.96);
+  const chi2 = ((D.E3.n1 - 50000) ** 2 + (D.E3.n2 - 50000) ** 2) / 50000;
+  assert.equal(STEPS["mission.exp.quality@1"]().fields[0].expected, chi2);
+  assert.ok(chi2 > 10.83, "E3 has a sample ratio mismatch");
+  // E1: significant but its whole interval is worth less than the licence.
+  assert.ok(FIG.E1.gainHigh < D.E1.cost && FIG.E1.gain < D.E1.cost);
+  // E4 pays across its interval once shipping is counted; E2's interval includes 0 and a large gain.
+  assert.ok(FIG.E4.netLow > 0 && FIG.E2.ci.low < 0 && FIG.E2.ci.high > 0.02);
+  // E2 was far too small for the effect worth detecting.
+  assert.ok(FIG.E2.n > 10 * D.E2.n1);
+  const text = m.recommendation.modelAnswer.join(" ");
+  for (const k of ["E1", "E2", "E3", "E4"]) assert.ok(text.includes(k + " —"), "a verdict for " + k);
+  for (const word of ["do not deploy", "continue", "new test", "deploy, with monitoring"]) assert.ok(text.toLowerCase().includes(word), word);
+  assert.ok(m.recommendation.alternatives.length >= 2 && m.recommendation.criteria.length >= 6);
+  for (const k of lessonSkills(m)) assert.ok(skills[k], k);
+  for (const k of lessonSkills(m)) assert.ok(itemsFor(k).every((i) => i.lessonId !== m.id));
 });

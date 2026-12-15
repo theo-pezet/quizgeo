@@ -66,7 +66,7 @@ def test_programme_lists_nine_chapters_with_status(page):
     text = page.locator("main").inner_text()
     for title in ["Mathematical Foundations", "Business Finance", "Acquisition Economics", "Customer Economics", "Executive Decision-Making"]:
         assert title in text
-    assert text.count("Planned") == 3
+    assert text.count("Planned") == 2
     assert text.count("Partly available") == 1, "Business Finance still has planned lessons"
     act(page, "l-chapter-acquisition")
     text = page.locator("main").inner_text()
@@ -380,5 +380,59 @@ def test_statistics_demos_are_reproducible_and_not_recorded(page):
     n.dispatch_event("input")
     assert "Standard error (formula)" in page.locator("#demoOut").inner_text()
     assert json.dumps(saved(page).get("attempts")) == before
+    assert page.evaluate(CONTRAST) == []
+    assert page.errors == []
+
+
+def test_experimentation_demos(page):
+    open_lesson(page, "experimentation", "exp.ztest")
+    before = json.dumps(saved(page).get("attempts"))
+    n = page.locator('#demo input[name="n"]')
+    n.fill("400")
+    n.dispatch_event("input")
+    assert "Not significant ≠ no effect" in page.locator("#demoOut").inner_text()
+    n.fill("50000")
+    n.dispatch_event("input")
+    assert "plausible lifts are all positive" in page.locator("#demoOut").inner_text()
+    act(page, "l-chapter-experimentation")
+    act(page, "l-lesson-exp.power")
+    lift = page.locator('#demo input[name="lift"]')
+    lift.fill("0")
+    lift.dispatch_event("input")
+    out = page.locator("#demoOut").inner_text()
+    assert "False positives (simulated)" in out and "spread evenly" in out
+    act(page, "l-chapter-experimentation")
+    act(page, "l-lesson-exp.peeking")
+    looks = page.locator('#demo input[name="looks"]')
+    looks.fill("20")
+    looks.dispatch_event("input")
+    assert "Looks used (divides the test evenly)\n20" in page.locator("#demoOut").inner_text()
+    act(page, "l-chapter-experimentation")
+    act(page, "l-lesson-exp.business")
+    cost = page.locator('#demo input[name="cost"]')
+    cost.fill("500000")
+    cost.dispatch_event("input")
+    assert "not worth deploying" in page.locator("#demoOut").inner_text()
+    assert json.dumps(saved(page).get("attempts")) == before
+    assert page.evaluate(CONTRAST) == []
+    assert page.errors == []
+
+
+def test_experimentation_review_mission(page):
+    act(page, "lab")
+    act(page, "lab-0")
+    act(page, "l-chapter-experimentation")
+    act(page, "l-lesson-mission.exp")
+    assert "Experiment dossier" in page.locator("main").inner_text()
+    act(page, "l-item-mission.exp|quality")
+    fill_expected(page, "ex:mission.exp/quality")
+    page.click("#item button.primary")
+    assert "3/3 correct" in page.locator("#review").inner_text()
+    act(page, "l-item-mission.exp|recommend")
+    page.fill("#missionText", "E1 do not deploy. E2 continue. E3 rerun after fixing the split. E4 deploy and monitor margin.")
+    page.click("#missionNote button.primary")
+    act(page, "l-model-mission.exp")
+    text = page.locator("main").inner_text()
+    assert "E3 — Email subject" in text and "Other defensible answers" in text
     assert page.evaluate(CONTRAST) == []
     assert page.errors == []

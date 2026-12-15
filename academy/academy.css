@@ -1048,3 +1048,15 @@ td.answer .live {
   stroke: currentColor;
   stroke-width: 1.5;
 }
+
+.chart.diff line.ci {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.chart.diff circle {
+  fill: var(--accent);
+}
+.chart.diff line.ref {
+  stroke: currentColor;
+  stroke-dasharray: 4 3;
+}
