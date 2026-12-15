@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parse, evaluateSheet, references, isError } from "./formula.mjs";
+import { parse, evaluateSheet, references, isError , shiftFormula, toCSV } from "./formula.mjs";
 import { gradeSheet } from "./grade.mjs";
 import { EXERCISES } from "../exercises/registry.mjs";
 
@@ -116,4 +116,66 @@ test("phase 3: limits keep every formula cheap; empty cell vs outside the sheet"
   assert.equal(v.B3.code, "#REF!");
   assert.match(v.B3.message, /outside the sheet shown \(columns A–C, rows 1–3\)/);
   assert.equal(v.A2.code, "#REF!", "a range beyond the sheet is refused, not looped over");
+});
+
+// ---------- Summit phase 3, slice 2: $ references, fill down, CSV ----------
+
+test("absolute and mixed references evaluate like plain ones in place", () => {
+  const cells = { A1: 10, B1: 4, C1: "=$A$1*B1", C2: "=A$1+$B1", C3: "=$a1" };
+  const v = evaluateSheet(cells, { cols: 3, rows: 3 });
+  assert.equal(v.C1, 40);
+  assert.equal(v.C2, 14);
+  assert.equal(v.C3, 10);
+  for (const bad of ["=B$$2", "=$$B2", "=SU$M(B1)", "=$SUM(B1)", "=B2$"]) assert.throws(() => parse(bad), bad);
+});
+
+test("fill down moves relative parts only, and never outside the sheet", () => {
+  assert.equal(shiftFormula("=(B2-C2)/B2*100", 1), "=(B3-C3)/B3*100");
+  assert.equal(shiftFormula("=B2*$E$1", 2), "=B4*$E$1");
+  assert.equal(shiftFormula("=B$2+$C3", 3), "=B$2+$C6");
+  assert.equal(shiftFormula("=SUM(B2:B5)", 0, 1), "=SUM(C2:C5)");
+  assert.equal(shiftFormula("=b2 × 2", 1), "=B3 * 2");
+  assert.equal(shiftFormula("=ROUND(B2,2)", 1), "=ROUND(B3,2)");
+  assert.throws(() => shiftFormula("=B30", 1), /outside/);
+  assert.throws(() => shiftFormula("=B2", -2), /outside/);
+  assert.throws(() => shiftFormula("=HYPERLINK(B2)", 1));
+  // Filled formulas give the same result as typed ones.
+  const cells = { A1: "Price", B2: 10, C2: 4, B3: 20, C3: 5, D2: "=(B2-C2)/B2*100" };
+  cells.D3 = shiftFormula(cells.D2, 1);
+  assert.equal(evaluateSheet(cells, { cols: 4, rows: 3 }).D3, 75);
+});
+
+test("CSV export: values vs formulas, quoting, and formula injection neutralised", () => {
+  const cells = {
+    A1: "Channel", B1: "Spend",
+    A2: '=HYPERLINK("http://evil.example","click")', B2: 100,
+    A3: "+cmd|' /C calc'!A0", B3: 50,
+    A4: "@SUM(1+1)", B4: -20,
+    A5: "-2+3", B5: "=SUM(B2:B4)",
+    A6: 'Say "hi", then\nleave', B6: "=B5/0",
+    A7: "\tTabbed", B7: "=WEBSERVICE(A1)",
+  };
+  const b = { cols: 2, rows: 7 };
+  const values = toCSV(cells, b, "values").split("\r\n");
+  assert.equal(values[0], "Channel,Spend");
+  // A cell starting with = is a formula for this sheet: refused by the parser,
+  // its shown value is the error code, never the text.
+  assert.equal(values[1], "#SYNTAX!,100");
+  assert.ok(values[2].startsWith("'+cmd"));
+  assert.ok(values[3].startsWith("'@SUM") && values[3].endsWith(",-20"), "numbers stay numbers, even negative");
+  assert.equal(values[4], "'-2+3,130");
+  assert.ok(values.join("\n").includes("#DIV/0!"));
+  const formulas = toCSV(cells, b, "formulas");
+  assert.ok(formulas.includes(",=SUM(B2:B4)\r\n"), "a safe formula is kept as a formula");
+  assert.ok(formulas.includes(`"'=HYPERLINK(`), "an unsafe text never becomes a formula");
+  assert.ok(formulas.includes(",'=WEBSERVICE(A1)"), "a formula the parser refuses is written as text");
+  assert.ok(formulas.includes(`"'\tTabbed"`) || formulas.includes("'\tTabbed"));
+  // No field of either export starts with a formula trigger except safe formulas.
+  for (const csv of [toCSV(cells, b, "values"), formulas])
+    for (const line of csv.trim().split("\r\n"))
+      for (const field of line.match(/("([^"]|"")*"|[^,]*)/g).filter((f, i, a) => f !== "" || a[i - 1] === undefined)) {
+        const f = field.replace(/^"|"$/g, "");
+        if (/^[=+\-@\t\r]/.test(f)) assert.ok(/^=(SUM|AVERAGE|ROUND|\$?[A-M])/.test(f) || /^-\d/.test(f), "unexpected trigger: " + f);
+      }
+  assert.throws(() => toCSV(cells, b, "html"));
 });

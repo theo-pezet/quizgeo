@@ -530,6 +530,7 @@ document.addEventListener("change", async (e) => {
   $("importPreview").querySelector("button")?.focus();
 });
 document.addEventListener("keydown", (e) => lessonsUI.keydown(e));
+document.addEventListener("focusin", (e) => lessonsUI.focusin(e.target));
 document.addEventListener("input", (e) => {
   lessonsUI.input(e.target);
   const t = e.target;

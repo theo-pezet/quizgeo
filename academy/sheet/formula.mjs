@@ -13,13 +13,15 @@
 //   primary    := number | cell | function | "(" expr ")"
 //   function   := ("SUM" | "AVERAGE" | "ROUND") "(" args ")"
 //   args       := arg (("," | ";") arg)*      arg := expr | cell ":" cell
-//   number     := digits ["." digits]          cell := A–H then 1–30
-// ×, ÷ and − are accepted as *, / and -.
+//   number     := digits ["." digits]          cell := ["$"] A–M ["$"] 1–30
+// ×, ÷ and − are accepted as *, / and -. "$" fixes the column or the row of
+// a reference when a formula is filled down or across (B$2, $B2, $B$2); it
+// changes nothing when the formula is evaluated in place (Summit phase 3).
 //
 // Errors are values, as in spreadsheets: #SYNTAX!, #NAME?, #REF!, #VALUE!,
 // #DIV/0!, #CIRC!. They propagate through calculations.
 
-export const MAX_COLS = 8; // A–H
+export const MAX_COLS = 13; // A–M: a label column and 12 months
 export const MAX_ROWS = 30;
 // Limits that keep every formula cheap to read and evaluate (Summit
 // phase 3 review): nobody needs more in this teaching sheet.
@@ -38,10 +40,10 @@ export function sheetBounds(cells, extra = []) {
 }
 const FUNCTIONS = ["SUM", "AVERAGE", "ROUND"];
 
-export class FormulaError {
+export class FormulaError extends Error {
   constructor(code, message) {
+    super(message);
     this.code = code;
-    this.message = message;
   }
 }
 const err = (code, message) => new FormulaError(code, message);
@@ -72,11 +74,12 @@ function tokenize(text) {
       i += num[0].length;
       continue;
     }
-    const word = /^[A-Za-z]+\d*/.exec(src.slice(i));
+    const word = /^\$?[A-Za-z]+\$?\d*/.exec(src.slice(i));
     if (word) {
       const w = word[0].toUpperCase();
-      const cell = /^([A-Z])(\d+)$/.exec(w);
-      if (cell) tokens.push({ t: "cell", col: colIndex(cell[1]), row: Number(cell[2]), text: w });
+      const cell = /^(\$?)([A-Z])(\$?)(\d+)$/.exec(w);
+      if (cell) tokens.push({ t: "cell", col: colIndex(cell[2]), row: Number(cell[4]), absCol: !!cell[1], absRow: !!cell[3], text: w, at: i, length: w.length });
+      else if (w.includes("$")) throw err("#SYNTAX!", `“${word[0]}” is not a cell reference: $ goes before the column letter or the row number, as in $B$2.`);
       else tokens.push({ t: "name", v: w });
       i += word[0].length;
       continue;
@@ -85,6 +88,28 @@ function tokenize(text) {
   }
   if (tokens.length > MAX_TOKENS) throw err("#SYNTAX!", "This formula is too long for this sheet: split it across cells.");
   return tokens;
+}
+
+// Fill down / across: the same formula moved by (dRow, dCol). Relative
+// parts of each reference move, parts fixed with $ stay. Only formulas
+// the parser accepts are moved; a reference pushed outside the sheet makes
+// the moved formula an error, as in spreadsheets. The result is rebuilt
+// from tokens, so it can contain nothing the grammar does not allow.
+export function shiftFormula(text, dRow, dCol = 0) {
+  parse(text); // throws on anything the grammar does not allow
+  const body = text.trim().slice(1);
+  const src = body.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  let out = "",
+    last = 0;
+  for (const tok of tokenize(body)) {
+    if (tok.t !== "cell") continue;
+    const col = tok.absCol ? tok.col : tok.col + dCol;
+    const row = tok.absRow ? tok.row : tok.row + dRow;
+    if (col < 0 || col >= MAX_COLS || row < 1 || row > MAX_ROWS) throw err("#REF!", `Filling this formula would point ${tok.text} outside the sheet.`);
+    out += src.slice(last, tok.at) + (tok.absCol ? "$" : "") + String.fromCharCode(65 + col) + (tok.absRow ? "$" : "") + row;
+    last = tok.at + tok.length;
+  }
+  return "=" + out + src.slice(last);
 }
 
 export function parse(text) {
@@ -279,4 +304,46 @@ export function evaluateSheet(cells, bounds = { cols: MAX_COLS, rows: MAX_ROWS }
   }
   for (const name of Object.keys(cells)) valueOf(name);
   return values;
+}
+
+// ---------- CSV export ----------
+// Two exports, never mixed up:
+//  - "values": what each cell shows (numbers, labels, error codes);
+//  - "formulas": the formulas themselves, for learners who continue in a
+//    real spreadsheet. Only formulas this parser accepts are written as
+//    formulas (cell references, numbers, SUM, AVERAGE, ROUND): nothing that
+//    could call out (HYPERLINK, WEBSERVICE, DDE…) can pass. Anything else
+//    is written as text.
+// Every text field is neutralised against CSV/formula injection (OWASP):
+// a field starting with = + - @ tab or carriage return gets a leading
+// apostrophe, so a spreadsheet opens it as text, not as a formula.
+const INJECTION = /^[=+\-@\t\r]/;
+export function csvField(v) {
+  let text = typeof v === "number" ? (Number.isFinite(v) ? String(Math.round(v * 1e6) / 1e6) : "") : isError(v) ? v.code : String(v ?? "");
+  if (typeof v !== "number" && INJECTION.test(text)) text = "'" + text;
+  return /[",\r\n;]/.test(text) || text !== text.trim() ? `"${text.replace(/"/g, '""')}"` : text;
+}
+export function toCSV(cells, bounds, mode = "values") {
+  if (mode !== "values" && mode !== "formulas") throw RangeError("mode is values or formulas");
+  const values = evaluateSheet(cells, bounds);
+  const rows = [];
+  for (let r = 1; r <= bounds.rows; r++) {
+    const row = [];
+    for (let c = 0; c < bounds.cols; c++) {
+      const name = cellName(c, r);
+      const raw = cells[name];
+      if (mode === "formulas" && typeof raw === "string" && raw.trim().startsWith("=")) {
+        let ok = true;
+        try {
+          parse(raw);
+        } catch {
+          ok = false;
+        }
+        // A safe formula is written as is (quoted if it contains a comma).
+        row.push(ok ? (/[",;]/.test(raw) ? `"${raw.trim().replace(/"/g, '""')}"` : raw.trim()) : csvField(raw));
+      } else row.push(csvField(raw === undefined ? "" : mode === "values" ? (values[name] ?? raw) : raw));
+    }
+    rows.push(row.join(","));
+  }
+  return rows.join("\r\n") + "\r\n";
 }

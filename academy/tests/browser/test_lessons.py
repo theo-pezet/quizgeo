@@ -261,3 +261,29 @@ def test_cohort_items_show_simulated_table_and_line_chart(page):
     assert page.evaluate(CONTRAST) == []
     page.set_viewport_size({"width": 320, "height": 700})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_spreadsheet_fill_down_and_safe_csv_downloads(page):
+    open_lesson(page, "business", "fin.sheet")
+    act(page, "l-tab-practice")
+    page.fill('#item input[name="D2"]', "=(B2-C2)/B2*100")
+    page.focus('#item input[name="D2"]')
+    act(page, "l-filldown")
+    assert page.input_value('#item input[name="D3"]') == "=(B3-C3)/B3*100"
+    assert page.input_value('#item input[name="D4"]') == "=(B4-C4)/B4*100"
+    assert "Filled D3, D4" in page.locator("#sheetToolNote").inner_text()
+    page.fill('#item input[name="D3"]', "")
+    page.focus('#item input[name="D3"]')
+    page.keyboard.press("Control+d")
+    assert page.input_value('#item input[name="D3"]') == "=(B3-C3)/B3*100"
+    with page.expect_download() as d:
+        act(page, "l-csv-formulas")
+    text = open(d.value.path(), encoding="utf-8-sig").read()
+    assert "=(B2-C2)/B2*100" in text and "Product" in text
+    with page.expect_download() as d:
+        act(page, "l-csv-values")
+    text = open(d.value.path(), encoding="utf-8-sig").read()
+    assert "=(" not in text and "Margin %" in text
+    page.click("#item button.primary")
+    assert "3/3 correct" in page.locator("#review").inner_text()
+    assert page.errors == []

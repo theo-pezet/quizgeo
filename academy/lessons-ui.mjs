@@ -12,7 +12,7 @@ import { beginItem, submitItem, nextItem, slotOf, help, helpOf } from "./progres
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { skills as REGISTRY } from "./skills.mjs";
 import { schedule, dueReviews, startReview, reviewSlot, REVIEW } from "./review.mjs";
-import { evaluateSheet, isError, sheetBounds } from "./sheet/formula.mjs";
+import { evaluateSheet, isError, sheetBounds, shiftFormula, toCSV } from "./sheet/formula.mjs";
 import { cohortCurve } from "./sim/cohort.mjs";
 
 const HINT_TYPES = ["hint", "definition", "solution"];
@@ -262,8 +262,61 @@ export function createLessonsUI(ctx) {
     }
     html += `</tbody></table></div>`;
     html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>`;
-    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells.</p>`;
+    // Inside the answer form: type="button" so they never submit it.
+    const tool = (label, action) => btn(label, action).replace("<button", '<button type="button"');
+    html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
+    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (or Ctrl+D) copies the formula of the selected cell into the answer cells below it, moving references that have no $. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
   }
+  // Fill down: from `from` into the answer cells directly below it, in the
+  // same column, while they are answer cells. Returns the cells filled.
+  function fillDown(form, from) {
+    const p = st().pending[form.dataset.slot];
+    if (!p || !from?.dataset?.cell) return [];
+    const col = from.dataset.cell[0],
+      row = Number(from.dataset.cell.slice(1));
+    const formula = from.value.trim();
+    if (!formula.startsWith("=")) return null;
+    const filled = [];
+    for (let r = row + 1; ; r++) {
+      const cell = form.querySelector(`.sheetcell[data-cell="${col}${r}"]`);
+      if (!cell) break;
+      cell.value = shiftFormula(formula, r - row);
+      input(cell);
+      filled.push(cell.dataset.cell);
+    }
+    return filled;
+  }
+  let lastCell = null;
+  function sheetTool(kind) {
+    const form = document.getElementById("item");
+    const note = document.getElementById("sheetToolNote");
+    const p = form && st().pending[form.dataset.slot];
+    if (!p?.snapshot.sheet) return;
+    if (kind === "filldown") {
+      const from = form.querySelector(`.sheetcell[data-cell="${lastCell}"]`) ?? form.querySelector(".sheetcell");
+      let filled;
+      try {
+        filled = fillDown(form, from);
+      } catch (e) {
+        note.textContent = isError(e) ? `${e.code} ${e.message}` : "This formula cannot be filled down.";
+        return;
+      }
+      note.textContent = filled === null ? `Type a formula (=…) in ${from.dataset.cell} first, then fill it down.` : filled.length ? `Filled ${filled.join(", ")} from ${from.dataset.cell}.` : `No answer cell below ${from.dataset.cell}.`;
+      return;
+    }
+    const fields = p.snapshot.fields.map((f) => f.key);
+    const formulas = Object.fromEntries(fields.map((k) => [k, drafts[form.dataset.slot]?.[k] ?? ""]).filter(([, v]) => v));
+    const csv = toCSV({ ...p.snapshot.sheet.cells, ...formulas }, sheetBounds(p.snapshot.sheet.cells, fields), kind);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `skilltrail-sheet-${kind}.csv`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    note.textContent = kind === "values" ? "Downloaded the values shown (no formulas)." : "Downloaded the formulas. Text cells are protected so a spreadsheet never runs them.";
+  }
+
   function livePreview(slot, sheet, fields) {
     const formulas = Object.fromEntries(fields.map((f) => [f.key, drafts[slot]?.[f.key] ?? ""]).filter(([, v]) => v));
     return evaluateSheet({ ...sheet.cells, ...formulas }, sheetBounds(sheet.cells, fields.map((f) => f.key)));
@@ -436,6 +489,10 @@ export function createLessonsUI(ctx) {
         ctx.save();
         return ctx.go(here(lessonId), "#hint");
       }
+      case "filldown":
+        return sheetTool("filldown");
+      case "csv":
+        return sheetTool(arg === "formulas" ? "formulas" : "values");
       case "focus":
         return document.querySelector("#item [data-first], #item input")?.focus();
       case "retry":
@@ -471,6 +528,7 @@ export function createLessonsUI(ctx) {
 
   function input(el) {
     const form = el.form;
+    if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
     if (form?.id === "demo") {
       const v = demoValues[form.dataset.lesson];
       const f = DEMO_FIELDS.find((x) => x.key === el.name);
@@ -497,6 +555,22 @@ export function createLessonsUI(ctx) {
   function keydown(e) {
     const el = e.target;
     if (!el.classList?.contains("sheetcell")) return;
+    lastCell = el.dataset.cell;
+    // Ctrl+D (Cmd+D): fill this cell from the answer cell above, as in spreadsheets.
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      const above = el.form.querySelector(`.sheetcell[data-cell="${el.dataset.cell[0]}${Number(el.dataset.cell.slice(1)) - 1}"]`);
+      const note = document.getElementById("sheetToolNote");
+      if (!above?.value.trim().startsWith("=")) return void (note.textContent = "Ctrl+D copies the formula of the answer cell just above.");
+      try {
+        el.value = shiftFormula(above.value.trim(), 1);
+        input(el);
+        note.textContent = `Filled ${el.dataset.cell} from ${above.dataset.cell}.`;
+      } catch (err) {
+        note.textContent = isError(err) ? `${err.code} ${err.message}` : "This formula cannot be filled down.";
+      }
+      return;
+    }
     const cells = [...el.form.querySelectorAll(".sheetcell")];
     const i = cells.indexOf(el);
     const pos = (c) => [c.dataset.cell.charCodeAt(0), Number(c.dataset.cell.slice(1))];
@@ -561,6 +635,9 @@ export function createLessonsUI(ctx) {
     },
     click,
     keydown,
+    focusin: (el) => {
+      if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
+    },
     resume: () => st().prefs?.last?.lessonId && lessonById[st().prefs.last.lessonId],
     submit,
     input,

@@ -343,6 +343,8 @@ export const BUSINESS_LESSONS = [
       "This sheet understands + − × ÷ (type * and /), parentheses, SUM(B2:B5), AVERAGE(B2:B5) and ROUND(value, decimals). It is a teaching tool, not a full spreadsheet.",
       "Your answers are checked twice: on the figures shown, and on hidden variants of those figures. A number typed instead of a formula, or a figure typed inside a formula, works once and fails when the data change.",
       "Inside the sheet shown, an empty cell counts as 0, and SUM or AVERAGE simply skip it. A reference outside the area shown (Z9, or a range like A1:Z99) gives #REF!. Formulas are limited to 200 characters and 20 levels of parentheses: split longer calculations across cells.",
+      "Fill down copies a formula into the cells below and moves its references one row at a time: =B2*C2 becomes =B3*C3. A $ fixes what must not move: =B2*$E$1 keeps pointing at E1 (a tax rate, a growth rate); B$2 fixes only the row, $B2 only the column.",
+      "You can download the sheet as CSV, either the values shown or the formulas, to continue in a real spreadsheet. Text cells are protected so that no spreadsheet ever runs them as formulas. Work done outside is not recorded.",
       "The live result next to the grid is a calculation tool: using it is never counted as help.",
     ],
     formula: { name: "Formulas", text: "=(B2-C2)/B2*100     =SUM(B2:B5)     =B6/C6", note: "Multiplication and division come before addition and subtraction: use parentheses." },
