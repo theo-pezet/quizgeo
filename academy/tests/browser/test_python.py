@@ -275,3 +275,20 @@ def test_learner_tests_are_ignored_and_test_runs_are_fresh(page):
     assert "[1]" in out, "a test run starts in a fresh interpreter"
     tests = page.inner_text("#pyTests")
     assert "test_fake" not in tests and "2 / 2 passed" in tests
+
+
+def test_questions_module2_and_passport(page):
+    open_exercise_q = lambda: None
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-open-py2.traceback")
+    assert page.locator("iframe").count() == 0, "questions do not load Python"
+    for q, choice in [("q_line", 1), ("q_type", 1), ("q_cause", 0)]:
+        page.locator(f'#pyQuestions input[name="{q}"][value="{choice}"]').check()
+    act(page, "py-answer-py2.traceback")
+    assert "2 / 3 right" in page.inner_text("#pyStatus")
+    assert "Keys are case-sensitive" in page.inner_text("#pyQuestions")
+    act(page, "skill")
+    text = page.inner_text("#pyPassport")
+    assert "Read a traceback: line and error type" in text and "Shown on your own" in text
+    assert page.errors == []

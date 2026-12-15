@@ -7,9 +7,6 @@
    "labels": {
     "en": "Running a Python program and printing output"
    },
-   "skills": [
-    "python.python-programs.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -22,9 +19,6 @@
    "labels": {
     "en": "Variables and basic types (int, float, str, bool, None)"
    },
-   "skills": [
-    "python.variables-and-types.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -49,9 +43,6 @@
    "labels": {
     "en": "Arithmetic operators (/, //, %, **)"
    },
-   "skills": [
-    "python.arithmetic-operators.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -64,9 +55,6 @@
    "labels": {
     "en": "Comparisons and boolean logic"
    },
-   "skills": [
-    "python.comparisons-and-logic.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -79,9 +67,6 @@
    "labels": {
     "en": "Conditions: if, elif, else"
    },
-   "skills": [
-    "python.conditionals.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -94,9 +79,6 @@
    "labels": {
     "en": "Loops: for, while, range"
    },
-   "skills": [
-    "python.loops.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -109,9 +91,6 @@
    "labels": {
     "en": "Functions: def, parameters, return"
    },
-   "skills": [
-    "python.functions.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -124,9 +103,6 @@
    "labels": {
     "en": "Lists: indexing, append, sorting"
    },
-   "skills": [
-    "python.lists.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -139,9 +115,6 @@
    "labels": {
     "en": "Dictionaries"
    },
-   "skills": [
-    "python.dictionaries.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -154,9 +127,6 @@
    "labels": {
     "en": "Tuples, sets, mutability"
    },
-   "skills": [
-    "python.tuples-and-sets.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -169,9 +139,6 @@
    "labels": {
     "en": "Slicing and comprehensions"
    },
-   "skills": [
-    "python.slicing-and-comprehensions.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -184,9 +151,6 @@
    "labels": {
     "en": "Working with text: string methods"
    },
-   "skills": [
-    "python.string-methods.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -199,9 +163,6 @@
    "labels": {
     "en": "Formatting text: f-strings and format()"
    },
-   "skills": [
-    "python.string-formatting.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -226,9 +187,6 @@
    "labels": {
     "en": "Classes, objects, dataclasses"
    },
-   "skills": [
-    "python.classes-and-objects.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -241,9 +199,6 @@
    "labels": {
     "en": "Idiomatic Python: *args, generators, decorators, context managers, enumerate and zip"
    },
-   "skills": [
-    "python.advanced-functions.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -256,9 +211,6 @@
    "labels": {
     "en": "Files and paths: open, with, pathlib, listing folders"
    },
-   "skills": [
-    "python.files-and-paths.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -271,9 +223,6 @@
    "labels": {
     "en": "CSV and JSON with the standard library"
    },
-   "skills": [
-    "python.csv-and-json-stdlib.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -286,9 +235,6 @@
    "labels": {
     "en": "URLs and tracking parameters (urllib.parse, UTM)"
    },
-   "skills": [
-    "python.urls-and-tracking-parameters.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Added in Forge tranche 2 for Module 1 and the UTM cleaner; the cards are also linked to their main concepts.",
@@ -301,9 +247,6 @@
    "labels": {
     "en": "Regular expressions (search, findall, sub, groups)"
    },
-   "skills": [
-    "python.regular-expressions.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -316,9 +259,6 @@
    "labels": {
     "en": "Dates and times: datetime, strptime, timedelta, time zones"
    },
-   "skills": [
-    "python.dates-and-times.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -331,9 +271,6 @@
    "labels": {
     "en": "Reading tracebacks and error types"
    },
-   "skills": [
-    "python.reading-tracebacks.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -346,9 +283,6 @@
    "labels": {
     "en": "Handling errors: try, except, else, finally, raise"
    },
-   "skills": [
-    "python.exception-handling.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -361,9 +295,6 @@
    "labels": {
     "en": "Debugging and logging"
    },
-   "skills": [
-    "python.debugging-and-logging.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -376,9 +307,6 @@
    "labels": {
     "en": "Clean code: names, docstrings, type hints, DRY"
    },
-   "skills": [
-    "python.code-quality.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -391,9 +319,6 @@
    "labels": {
     "en": "Testing: assert, pytest, fixtures, parametrize"
    },
-   "skills": [
-    "python.testing-with-pytest.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -406,9 +331,6 @@
    "labels": {
     "en": "Reviewing code written by an AI assistant"
    },
-   "skills": [
-    "python.reviewing-generated-code.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -447,9 +369,6 @@
    "labels": {
     "en": "pandas: reading and inspecting data"
    },
-   "skills": [
-    "python.pandas-reading-data.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -462,9 +381,6 @@
    "labels": {
     "en": "pandas: selecting rows and columns (loc, iloc, filters)"
    },
-   "skills": [
-    "python.pandas-selecting.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -477,9 +393,6 @@
    "labels": {
     "en": "pandas: cleaning (missing values, types, renaming)"
    },
-   "skills": [
-    "python.pandas-cleaning.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -492,9 +405,6 @@
    "labels": {
     "en": "pandas: grouping, aggregating, pivot tables"
    },
-   "skills": [
-    "python.pandas-aggregating.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -507,9 +417,6 @@
    "labels": {
     "en": "pandas: joining tables"
    },
-   "skills": [
-    "python.pandas-joining.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -522,9 +429,6 @@
    "labels": {
     "en": "Charts with matplotlib"
    },
-   "skills": [
-    "python.charts-with-matplotlib.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Mobile has one card: practice and chart choices are mostly an Academy extension.",
@@ -537,9 +441,6 @@
    "labels": {
     "en": "SQL from Python (sqlite3, parameterised queries, read_sql)"
    },
-   "skills": [
-    "python.sql-from-python.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer.",
@@ -552,9 +453,6 @@
    "labels": {
     "en": "HTTP requests and status codes"
    },
-   "skills": [
-    "python.http-requests.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer. In the browser workspace, practised on recorded responses (no live network).",
@@ -567,9 +465,6 @@
    "labels": {
     "en": "Web APIs, authentication and secrets"
    },
-   "skills": [
-    "python.web-apis-and-secrets.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Secrets are never typed into the workspace; practised with fake tokens and recorded responses.",
@@ -582,9 +477,6 @@
    "labels": {
     "en": "Web scraping, responsibly"
    },
-   "skills": [
-    "python.web-scraping.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer. Practised on saved HTML files, never on live sites.",
@@ -623,9 +515,6 @@
    "labels": {
     "en": "NumPy arrays, vectors and matrices"
    },
-   "skills": [
-    "python.numpy-arrays.apply"
-   ],
    "decision": {
     "status": "practice-planned",
     "reason": "Taught on mobile by reading code; needs writing and running code on a computer. py-ia-1 also covers the next two concepts; its exercises are not split by card.",
@@ -664,9 +553,6 @@
    "labels": {
     "en": "Writing code from a blank file"
    },
-   "skills": [
-    "python.writing-code-from-scratch.apply"
-   ],
    "decision": {
     "status": "academy-extension",
     "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile exercises read, predict, order and fix code (431 of 523 read code) but never ask the learner to write and run a program. This is the main gap the workspace fills.",
@@ -679,9 +565,6 @@
    "labels": {
     "en": "Descriptive statistics with pandas and NumPy"
    },
-   "skills": [
-    "python.descriptive-statistics-in-python.apply"
-   ],
    "decision": {
     "status": "academy-extension",
     "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Bridges the Finance Lab (Applied Statistics) and Python.",
@@ -694,9 +577,6 @@
    "labels": {
     "en": "Statistical tests and intervals with SciPy"
    },
-   "skills": [
-    "python.statistical-tests-in-python.apply"
-   ],
    "decision": {
     "status": "academy-extension",
     "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Bridges the Finance Lab (Marketing Experimentation): re-analyse an A/B test in code.",
@@ -709,9 +589,6 @@
    "labels": {
     "en": "Time series in pandas (resample, rolling, seasonality)"
    },
-   "skills": [
-    "python.time-series-in-pandas.apply"
-   ],
    "decision": {
     "status": "academy-extension",
     "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Needed for marketing reporting and forecasting (Finance Lab chapter 8).",
@@ -724,9 +601,6 @@
    "labels": {
     "en": "Checking data before trusting it (schemas, ranges, duplicates)"
    },
-   "skills": [
-    "python.data-validation.apply"
-   ],
    "decision": {
     "status": "academy-extension",
     "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile teaches cleaning functions, not systematic checks; reports built on unchecked exports are the usual failure.",
@@ -739,9 +613,6 @@
    "labels": {
     "en": "Reproducible analysis (seeds, pinned versions, scripts over notebooks)"
    },
-   "skills": [
-    "python.reproducible-analysis.apply"
-   ],
    "decision": {
     "status": "academy-extension",
     "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Partly touched by py-outils-1 (notebooks) and py-ia-1 (seeds); not taught as a practice.",

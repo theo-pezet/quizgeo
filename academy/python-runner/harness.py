@@ -21,8 +21,12 @@ def run_tests(learner_ns, tests_src, seed, output):
     learner is never run nor reported; a missing expected test fails."""
     expected = expected_tests(tests_src)
     ns = dict(learner_ns)
-    for name in [k for k in ns if k.startswith("test_")]:
+    # The learner's own test_ functions are given to the checker of
+    # test-writing exercises as LEARNER_TESTS, never run as results.
+    learner_tests = {k: v for k, v in ns.items() if k.startswith("test_") and callable(v)}
+    for name in learner_tests:
         del ns[name]
+    ns["LEARNER_TESTS"] = learner_tests
     ns["SEED"] = seed
     ns["OUTPUT"] = output
     ns["__name__"] = "skilltrail_tests"

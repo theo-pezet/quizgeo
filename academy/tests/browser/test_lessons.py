@@ -163,7 +163,7 @@ def test_resume_and_passport(page):
     act(page, "skill")
     row = page.locator("tr", has_text="Compute and convert markup").inner_text()
     assert "Solved with a reference" in row and "1/1" in row
-    assert "BUSINESS FINANCE" in page.locator("table").inner_text().upper()
+    assert "BUSINESS FINANCE" in page.locator("table").first.inner_text().upper()
 
 
 def test_lesson_pages_are_accessible(page):

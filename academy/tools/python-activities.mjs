@@ -6,11 +6,12 @@
 //   node academy/tools/python-activities.mjs
 import { writeFileSync } from "node:fs";
 import { EXERCISES } from "../python/content/index.mjs";
+import { objectivesOf } from "../python/skills.mjs";
 
 export function activities() {
   return {
     generatedBy: "academy/tools/python-activities.mjs",
-    activities: EXERCISES.map((e) => ({ id: `python:${e.id}`, version: e.version, module: e.module, kind: e.kind, project: e.project ?? null, mobile: e.mobile })),
+    activities: EXERCISES.map((e) => ({ id: `python:${e.id}`, version: e.version, module: e.module, kind: e.kind, project: e.project ?? null, mobile: e.mobile, skills: [...new Set(Object.values(objectivesOf(e)))] })),
     links: EXERCISES.flatMap((e) => e.concepts.map((c) => ({ from: `python:${e.id}`, type: "practises", to: `concept:${c}` }))),
   };
 }

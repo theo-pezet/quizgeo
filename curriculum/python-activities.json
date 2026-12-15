@@ -11,6 +11,10 @@
     "py-start-2",
     "py-2",
     "py-8"
+   ],
+   "skills": [
+    "python.arithmetic-operators.write",
+    "python.python-programs.write"
    ]
   },
   {
@@ -23,6 +27,9 @@
     "py-start-2",
     "py-2",
     "py-err-2"
+   ],
+   "skills": [
+    "python.variables-and-types.write"
    ]
   },
   {
@@ -35,6 +42,9 @@
     "py-8",
     "py-start-5",
     "py-3"
+   ],
+   "skills": [
+    "python.arithmetic-operators.write"
    ]
   },
   {
@@ -46,6 +56,9 @@
    "mobile": [
     "py-start-3",
     "py-3"
+   ],
+   "skills": [
+    "python.conditionals.write"
    ]
   },
   {
@@ -58,6 +71,10 @@
     "py-start-5",
     "py-3",
     "py-err-2"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.conditionals.write"
    ]
   },
   {
@@ -70,6 +87,9 @@
     "py-start-4",
     "py-3",
     "py-4"
+   ],
+   "skills": [
+    "python.loops.write"
    ]
   },
   {
@@ -82,6 +102,9 @@
     "py-start-4",
     "py-4",
     "py-concepts-1"
+   ],
+   "skills": [
+    "python.lists.write"
    ]
   },
   {
@@ -93,6 +116,10 @@
    "mobile": [
     "py-3",
     "py-start-4"
+   ],
+   "skills": [
+    "python.loops.write",
+    "python.conditionals.write"
    ]
   },
   {
@@ -103,6 +130,9 @@
    "project": null,
    "mobile": [
     "py-4"
+   ],
+   "skills": [
+    "python.dictionaries.write"
    ]
   },
   {
@@ -115,6 +145,10 @@
     "py-4",
     "py-8",
     "py-start-5"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.arithmetic-operators.write"
    ]
   },
   {
@@ -127,6 +161,10 @@
     "py-2",
     "py-4",
     "py-6"
+   ],
+   "skills": [
+    "python.string-formatting.write",
+    "python.conditionals.write"
    ]
   },
   {
@@ -139,6 +177,10 @@
     "py-4",
     "py-concepts-2",
     "py-start-5"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.conditionals.write"
    ]
   },
   {
@@ -150,6 +192,9 @@
    "mobile": [
     "py-5",
     "py-6"
+   ],
+   "skills": [
+    "python.string-methods.write"
    ]
   },
   {
@@ -161,6 +206,9 @@
    "mobile": [
     "py-2",
     "py-6"
+   ],
+   "skills": [
+    "python.string-formatting.write"
    ]
   },
   {
@@ -173,6 +221,9 @@
     "py-4",
     "py-5",
     "py-12"
+   ],
+   "skills": [
+    "python.string-methods.write"
    ]
   },
   {
@@ -184,6 +235,9 @@
    "mobile": [
     "py-12",
     "py-regex-1"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write"
    ]
   },
   {
@@ -194,6 +248,9 @@
    "project": null,
    "mobile": [
     "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write"
    ]
   },
   {
@@ -206,6 +263,9 @@
     "py-13",
     "py-regex-1",
     "py-err-3"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write"
    ]
   },
   {
@@ -217,6 +277,10 @@
    "mobile": [
     "py-5",
     "py-regex-1"
+   ],
+   "skills": [
+    "python.string-methods.write",
+    "python.regular-expressions.write"
    ]
   },
   {
@@ -228,6 +292,10 @@
    "mobile": [
     "py-regex-1",
     "py-err-4"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write",
+    "python.exception-handling.write"
    ]
   },
   {
@@ -240,6 +308,9 @@
     "py-4",
     "py-regex-1",
     "py-5"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write"
    ]
   },
   {
@@ -251,6 +322,9 @@
    "mobile": [
     "py-regex-1",
     "py-12"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write"
    ]
   },
   {
@@ -263,6 +337,10 @@
     "py-13",
     "py-regex-1",
     "py-err-3"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.data-validation.write"
    ]
   },
   {
@@ -275,6 +353,193 @@
     "py-outils-1",
     "py-case-1",
     "py-err-4"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py2.traceback",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-err-1",
+    "py-err-2",
+    "py-7"
+   ],
+   "skills": [
+    "python.reading-tracebacks.read",
+    "python.reading-tracebacks.debug"
+   ]
+  },
+  {
+   "id": "python:py2.repair-syntax",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-err-1",
+    "py-7",
+    "py-start-3"
+   ],
+   "skills": [
+    "python.reading-tracebacks.debug"
+   ]
+  },
+  {
+   "id": "python:py2.parse-amount",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-2",
+    "py-err-4",
+    "py-2"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py2.missing-keys",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-err-2",
+    "py-4"
+   ],
+   "skills": [
+    "python.dictionaries.debug",
+    "python.lists.debug",
+    "python.testing-with-pytest.debug"
+   ]
+  },
+  {
+   "id": "python:py2.validate-row",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-4",
+    "py-pratiques-1",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py2.handle-errors",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-4",
+    "py-3"
+   ],
+   "skills": [
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py2.ai-explain",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-audit-1",
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.reviewing-generated-code.read",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py2.ai-fix",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-audit-1",
+    "py-5",
+    "py-concepts-1"
+   ],
+   "skills": [
+    "python.string-methods.debug",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py2.tests-cpa",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-pratiques-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py2.tests-utm",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py2.regression",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "regression",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-start-3"
+   ],
+   "skills": [
+    "python.testing-with-pytest.debug",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py2.utm-aliases",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "regression",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-4",
+    "py-case-1"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.urls-and-tracking-parameters.write",
+    "python.testing-with-pytest.debug"
    ]
   }
  ],
@@ -628,6 +893,141 @@
    "from": "python:py1.utm-6",
    "type": "practises",
    "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py2.traceback",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.repair-syntax",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.repair-syntax",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py2.parse-amount",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py2.parse-amount",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py2.parse-amount",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py2.missing-keys",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.missing-keys",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py2.missing-keys",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.validate-row",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py2.validate-row",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.validate-row",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py2.handle-errors",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py2.handle-errors",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py2.ai-explain",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py2.ai-explain",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py2.ai-fix",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py2.ai-fix",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py2.ai-fix",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py2.tests-cpa",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.tests-utm",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.tests-utm",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py2.regression",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py2.regression",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.utm-aliases",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.utm-aliases",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.utm-aliases",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
   }
  ]
 }

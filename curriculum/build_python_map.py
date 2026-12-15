@@ -85,8 +85,8 @@ for cid, v in C.items():
     label, cat, refs = v[0], v[1], v[2]
     note = v[3] if len(v) > 3 else None
     concept = {"id": cid, "labels": {"en": label}}
-    if cat in ("practice", "extension"):
-        concept["skills"] = [f"python.{cid}.apply"]
+    # Skills (python.<concept>.<facet>) live in academy/python/skills.mjs and
+    # are listed per activity in curriculum/python-activities.json.
     status = {"practice": "practice-planned", "theory": "theory-only", "later": "practice-planned", "extension": "academy-extension"}[cat]
     reason = {
         "practice": "Taught on mobile by reading code; needs writing and running code on a computer.",

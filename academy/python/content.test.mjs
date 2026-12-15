@@ -6,6 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { MODULES, EXERCISES, MOBILE_TITLES } from "./content/index.mjs";
+import { PYTHON_SKILLS, FACETS, objectivesOf } from "./skills.mjs";
 
 const root = new URL("../../", import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -23,14 +24,27 @@ test("exercises are well formed and linked to real mobile units and mapped conce
     assert.ok(!ids.has(e.id), "duplicate " + e.id);
     ids.add(e.id);
     assert.ok(Number.isInteger(e.version) && e.version >= 1);
-    assert.ok(["guided", "function", "program", "project"].includes(e.kind), e.id);
+    assert.ok(["guided", "function", "program", "project", "questions", "debug", "tests", "regression"].includes(e.kind), e.id);
     for (const u of e.mobile) assert.ok(units.has(u), `${e.id}: mobile unit ${u}`);
     for (const c of e.concepts) assert.ok(concepts.has(c), `${e.id}: concept ${c}`);
     assert.equal(e.hints.length, 3, e.id + ": three progressive hints");
+    // Every expected test (or question) names the skill it evidences.
+    const obj = objectivesOf(e);
+    assert.ok(Object.keys(obj).length >= 2, e.id + ": at least two tests or questions");
+    for (const [t, skill] of Object.entries(obj)) assert.ok(PYTHON_SKILLS[skill], `${e.id}: ${t} → unknown skill ${skill}`);
+    if (e.kind === "questions") {
+      for (const q of e.questions) assert.ok(q.options[q.answer] && q.explain && new Set(q.options).size === q.options.length, `${e.id}/${q.id}`);
+      continue;
+    }
     assert.ok(e.solution && e.starter && e.tests.includes("def test_"), e.id);
     assert.ok(e.wrong?.length >= 1, e.id + ": at least one wrong answer the tests must catch");
     for (const t of e.tests.matchAll(/def (test_\w+)\(\):\n\s+"""(.+?)"""/g)) assert.ok(t[2].length > 8, `${e.id}: ${t[1]} explains itself`);
     if (e.kind === "function") assert.ok(e.tests.includes("SEED"), e.id + ": functions are also tested on new data");
+  }
+  for (const [id, sk] of Object.entries(PYTHON_SKILLS)) {
+    assert.match(id, /^python\.[a-z0-9-]+\.(read|write|debug|test|apply|interpret)$/);
+    assert.ok(FACETS[sk.facet] && concepts.has(sk.concept), id);
+    assert.ok(EXERCISES.some((e) => Object.values(objectivesOf(e)).includes(id)), id + " is evidenced by at least one exercise");
   }
   for (const m of MODULES) assert.ok(m.exercises.length && m.title && m.recap);
   assert.deepEqual(MOBILE_TITLES, Object.fromEntries(inventory.units.map((u) => [u.id, u.title])), "mobile titles follow the inventory");
@@ -97,7 +111,7 @@ async function runWithTests(env, ex, code, seed) {
 test("in real Python: solutions pass on several seeds; starters and wrong answers fail", { timeout: 300_000 }, async (t) => {
   const env = await python();
   if (!env) return t.skip("Pyodide not found: run academy/python-runner/fetch-pyodide.sh (CI does).");
-  for (const ex of EXERCISES) {
+  for (const ex of EXERCISES.filter((e) => e.kind !== "questions")) {
     for (const seed of [1, 2, 3, 12345]) {
       const r = await runWithTests(env, ex, ex.solution, seed);
       assert.equal(r.error, null, `${ex.id} solution raised ${r.error}`);

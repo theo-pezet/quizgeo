@@ -13,6 +13,8 @@ import { openPythonStore, status, exportBackup, mergeBackup } from "./store.mjs"
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
+import { pythonEvidence, nextActivity, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
+import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 
 
 
@@ -51,7 +53,7 @@ export function createPythonUI(ctx) {
   }
 
   const expectedTests = (ex) => [...ex.tests.matchAll(/^def (test_\w+)\(/gm)].map((m) => m[1]);
-  const kindLabel = (k) => ({ guided: "Guided", function: "Write a function", program: "Write a program", project: "Project step" })[k] ?? k;
+  const kindLabel = (k) => ({ guided: "Guided", function: "Write a function", program: "Write a program", project: "Project step", questions: "Read and explain", debug: "Repair", tests: "Write tests", regression: "Change safely" })[k] ?? k;
 
   function exercisePage(ex) {
     const s = st();
@@ -77,7 +79,7 @@ export function createPythonUI(ctx) {
   <details class="pydocs"><summary>See the tests</summary><p class="tiny muted">Tests marked “new data” draw different values at every test run.</p><pre class="pycode">${esc(ex.tests)}</pre></details>
   <div class="pysolution">${v.solution ? `<h2>Solution</h2><pre class="pycode">${esc(ex.solution)}</pre><p class="tiny muted">${esc(ex.takeaway)}</p>` : btn("Show the solution", "py-solution-" + ex.id)}</div>
  </section>
- <section class="pyeditor" aria-label="Code">
+${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" aria-label="Code">
   <div class="between"><span class="pyfile">main.py</span><span class="tiny muted" id="pySaved" role="status">${s.readOnly() ? "Not saved in this tab" : s.code(ex.id) !== undefined ? "Saved on this device" : ""}</span></div>
   <textarea id="pyCode" data-exercise="${esc(ex.id)}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Python code for ${esc(ex.title)}" aria-describedby="pyKeys">${esc(code)}</textarea>
   <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Ctrl/⌘+Enter runs · Esc then Tab leaves the editor</p>
@@ -87,8 +89,8 @@ export function createPythonUI(ctx) {
    ${v.confirmReset ? `<span class="pyconfirm">Replace your code with the starting code? Your current code stays in the history. ${btn("Yes, reset", "py-resetyes-" + ex.id)} ${btn("Cancel", "py-resetno-" + ex.id)}</span>` : btn("Reset…", "py-reset-" + ex.id)}
   </div>
  </section>
- <section class="pyresults" aria-label="Results">
-  <p class="tag" id="pyStatus" role="status" data-runs="${runsFinished}">${esc(runnerLine())}</p>
+`} <section class="pyresults" aria-label="Results">
+  <p class="tag" id="pyStatus" role="status" data-runs="${runsFinished}">${esc(ex.kind === "questions" ? "Read, then answer: nothing runs here" : runnerLine())}</p>
   <h2>Console</h2>
   <pre id="pyConsole" class="pyconsole" tabindex="0" aria-label="Program output"></pre>
   <div id="pyExplain" aria-live="polite"></div>
@@ -99,6 +101,34 @@ export function createPythonUI(ctx) {
   <div class="actions">${i > 0 ? btn("← Previous", "py-open-" + list[i - 1].id) : ""}${i < list.length - 1 ? btn("Next →", "py-open-" + list[i + 1].id) : ""}</div>
  </section>
 </div>`;
+  }
+
+  // Questions (read a traceback, explain a bug): checked here, no Python run.
+  function questionsSection(ex) {
+    const res = view[ex.id]?.answers;
+    return `<section class="pyeditor" aria-label="Questions">
+  ${ex.code ? `<pre class="pycode" tabindex="0" aria-label="Code and output to read">${esc(ex.code)}</pre>` : ""}
+  <form id="pyQuestions" data-exercise="${esc(ex.id)}">
+  ${ex.questions.map((q, qi) => `<fieldset class="choice"><legend><strong>${qi + 1}. ${esc(q.prompt)}</strong></legend>${q.options.map((o, oi) => `<label><input type="radio" name="${esc(q.id)}" value="${oi}"${res?.chosen[q.id] === oi ? " checked" : ""}> ${esc(o)}</label>`).join("")}${res ? `<p class="tiny ${res.chosen[q.id] === q.answer ? "" : "pyfail"}">${res.chosen[q.id] === q.answer ? "✓ Right." : "✗ Not quite."} ${esc(q.explain)}</p>` : ""}</fieldset>`).join("")}
+  <div class="actions">${btn("Check my answers", "py-answer-" + ex.id, true)}</div>
+  </form>
+ </section>
+`;
+  }
+  function answer(ex) {
+    const form = document.getElementById("pyQuestions");
+    const chosen = Object.fromEntries(ex.questions.map((q) => [q.id, form.querySelector(`input[name="${q.id}"]:checked`) ? Number(form.querySelector(`input[name="${q.id}"]:checked`).value) : null]));
+    if (Object.values(chosen).some((v) => v === null)) {
+      setStatus("Answer every question first.");
+      return;
+    }
+    const results = ex.questions.map((q) => ({ name: q.id, ok: chosen[q.id] === q.answer }));
+    const a = st().attempt(ex.id, ex.version, 0, results, "questions");
+    view[ex.id].answers = { chosen };
+    rerender(ex, "#pyQuestions .tiny");
+    setStatus(`${a.passed} / ${a.total} right`);
+    const el = document.getElementById("pyTests");
+    if (el) el.innerHTML = `<li class="muted tiny">${a.passed} / ${a.total} right. ${esc(status(st(), ex.id).label)}.</li>`;
   }
 
   // Open project: self-assessed with a grid and reviewed, never auto-graded.
@@ -276,6 +306,8 @@ export function createPythonUI(ctx) {
         return ex && execute(ex, true);
       case "stop":
         return client.stop();
+      case "answer":
+        return ex && answer(ex);
       case "retry":
         document.getElementById("pyExplain").textContent = "";
         return ensureRunner();
@@ -396,16 +428,36 @@ export function createPythonUI(ctx) {
     }
   }
 
+  // Skill passport section: Python evidence, kept apart from the Finance
+  // Lab's (different skills, different evidence). Reads only Python's own
+  // storage; never loads Python.
+  function passport() {
+    const s = st();
+    const ev = pythonEvidence(s.data, exerciseById);
+    const rows = Object.entries(PYTHON_SKILLS)
+      .map(([id, sk]) => {
+        const e = ev[id];
+        const next = nextActivity(id, ev, exerciseById);
+        const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${next.availableFrom.slice(0, 10)}: ${next.exercise.title}`) : "";
+        return `<tr><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
+      })
+      .join("");
+    const review = s.review("utm-url-cleaner");
+    return `<div class="section panel" id="pyPassport"><h2>Python</h2><p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="tiny">Project · UTM and URL cleaner: ${review ? `review grid ${review.checked.length}/7 (self-assessed, not scored)` : "not reviewed yet"}.</p>
+<p class="muted tiny">Python evidence policy v${PY_POLICY.version}. ${btn("Open the Python workspace", "py-home")}</p></div>`;
+  }
+
   function render(page) {
     if (page === "python") return overview();
     if (page.startsWith("python:")) {
       const ex = exerciseById[page.slice(7)];
       if (!ex) return overview();
-      queueMicrotask(() => ensureRunner());
+      if (ex.kind !== "questions") queueMicrotask(() => ensureRunner());
       return exercisePage(ex);
     }
     return null;
   }
   const crumb = (page) => (page === "python" ? "Python workspace" : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? ""));
-  return { render, crumb, click, input, change, keydown, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
