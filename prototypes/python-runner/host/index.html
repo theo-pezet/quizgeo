@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python workspace — prototype</title>
+<link rel="stylesheet" href="host.css">
+<body>
+<header><strong>Skilltrail Academy</strong> <span class="muted">/ Python workspace (throwaway prototype)</span> <span id="status" class="tag" role="status">Loading Python…</span></header>
+<main class="ws">
+  <section class="brief" aria-labelledby="brief-title">
+    <p class="eyebrow">GUIDED EXERCISE · PROTOTYPE</p>
+    <h1 id="brief-title">Cost per acquisition by channel</h1>
+    <p>The file <code>campaigns.csv</code> lists spend and conversions per campaign. Write <code>cpa_by_channel(rows)</code>: total spend ÷ total conversions for each channel, rounded to 2 decimals.</p>
+    <details><summary>Hint 1</summary><p>Group the rows by channel in a dictionary before dividing.</p></details>
+    <details><summary>Documentation</summary><p><code>csv.DictReader(open(path))</code> yields one dictionary per row; values are text: convert with <code>float()</code>.</p></details>
+    <h2>Files</h2>
+    <ul id="files"></ul>
+    <label class="btn">Import a CSV <input type="file" id="upload" accept=".csv,text/csv" hidden></label>
+  </section>
+  <section class="editor" aria-label="Code">
+    <div class="bar"><span>main.py</span> <span id="saved" class="muted tiny" role="status"></span></div>
+    <textarea id="code" spellcheck="false" autocapitalize="off" aria-label="Python code"></textarea>
+    <div class="actions">
+      <button id="run" class="btn primary" disabled>Run</button>
+      <button id="test" class="btn" disabled>Run the tests</button>
+      <button id="stop" class="btn" disabled>Stop</button>
+      <button id="export" class="btn">Export .py</button>
+      <button id="bench" class="btn" title="Measures package loading on this device">Benchmark</button>
+    </div>
+  </section>
+  <section class="output" aria-label="Output">
+    <h2>Console</h2>
+    <pre id="console" aria-live="polite"></pre>
+    <h2>Tests</h2>
+    <ul id="tests" class="tests"><li class="muted">Not run yet.</li></ul>
+    <div id="figures"></div>
+  </section>
+</main>
+<iframe id="runner" title="Python runner" sandbox="allow-scripts allow-same-origin" allow="cross-origin-isolated" hidden></iframe>
+<script type="module" src="host.js"></script>
+</body>
+</html>
