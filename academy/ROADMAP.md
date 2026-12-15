@@ -162,3 +162,15 @@ Next, in this order:
 2. Alpha hosting, only with his explicit go.
 3. The mobile curriculum map, starting with the Python content.
 4. The Python Workspace prototype (PYTHON-WORKSPACE.md).
+
+## 8. Forge (Python), tranche 1 — what changed in the plan
+
+- **The mobile Python content is mapped.** The map is in `curriculum/python.json` and the report in PYTHON-CURRICULUM.md. It is the first real use of the `curriculum/` schema, and its ids are checked in CI.
+- **The Python Workspace comes before the AI Engineering Lab.** The isolation design is a runner on a separate origin with a strict CSP (PYTHON-WORKSPACE.md §2). It was measured in a throwaway prototype.
+- **Next (tranche 2), in this order:**
+  1. Théo's package and phone measurements.
+  2. Théo's decision on the runner's origin for hosting.
+  3. The runner ported into Academy.
+  4. Module 0 and the first project (UTM cleaner).
+  5. Firefox and Safari isolation tests.
+- **The Finance Lab is in use and maintenance:** observations are fixed when they come up, with no new chapters.

@@ -444,3 +444,20 @@ Notes for the next developer:
   - `playMonth` is idempotent; the UI rolls a month back if the save fails.
 - **Missions** can declare `game: "<mission id>"`: they then get a "The quarter" tab, and the recommendation tab is renamed "Quarter review".
 - **Closure audit.** `node academy/tools/audit.mjs` prints the report; `content.test.mjs` fails on any blocking finding.
+
+# Mission FORGE, tranche 1 (Claude, 15 Dec 2026) — branch `academy/forge` (from Summit 2d0bf06)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R | aecebc8 | Run a quarter: counterfactual replays flag `overdraft` instead of refusing (played games unchanged); importing a closed game with the same decisions but another debrief is a conflict (`debrief differs`), no longer a silent duplicate |
+| A | d5acfee | Map of the mobile Python content: inventory tool and snapshot, `curriculum/python.json` (50 concepts, 79 teaches links with card ids, 7 proposed projects), schema extended, `academy/curriculum.test.mjs`; Academy CI also runs on mobile content changes |
+| C | f2612a3 | `prototypes/python-runner/`: throwaway Pyodide 314.0.8 runner on a separate origin with a strict CSP; 33/33 automated checks (`measure.py`, `results.json`) |
+| B + D + docs | (this commit) | PYTHON-CURRICULUM.md (coverage report and programme), PYTHON-WORKSPACE.md (isolation, measurements, storage, offline, UX, tranche 2), ROADMAP.md |
+
+Notes for the next developer:
+- **The mobile app is read, never written.**
+  - Regenerate the snapshot with `python3 academy/tools/mobile_python_inventory.py curriculum/inventory/mobile-python.json`.
+  - Rebuild the map with `python3 curriculum/build_python_map.py curriculum/python.json`.
+  - `curriculum.test.mjs` fails if either is stale or if a mobile id disappears.
+- **The prototype is outside every build and CI job.** Its Pyodide files are git-ignored, so run `./fetch-pyodide.sh` first.
+- **The prototype's measurements come from a 2-vCPU cloud VM with headless Chrome.** Package figures (NumPy, pandas, matplotlib) and phone figures are still missing: see `prototypes/python-runner/README.md`.
