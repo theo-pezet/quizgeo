@@ -391,6 +391,50 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     return ctx.go("python:" + exId, "#pyTitle");
   }
 
+  // ---------- Optional CodeMirror editor (projects; tranche 5, lot D) ----------
+  // Off by default. The textarea stays in the page as the source of truth
+  // (saving, running) and as the fallback if the bundle cannot load.
+  const EDITOR_PREF = "skilltrail.academy.prefs.pyeditor";
+  const editorPref = () => {
+    try {
+      return localStorage.getItem(EDITOR_PREF) === "codemirror";
+    } catch {
+      return false;
+    }
+  };
+  let editor = null;
+  let editorModule = null;
+  async function mountEditor() {
+    const ta = document.getElementById("pyCode");
+    if (!ta?.dataset.project || !editorPref()) return;
+    editor?.destroy();
+    editor = null;
+    try {
+      editorModule ??= await import("../vendor/codemirror/codemirror.bundle.mjs");
+    } catch {
+      const note = document.getElementById("pyEditorNote");
+      if (note) note.textContent = "CodeMirror could not be loaded here; the simple editor is used.";
+      return;
+    }
+    if (document.getElementById("pyCode") !== ta) return; // the page changed meanwhile
+    const host = document.createElement("div");
+    host.className = "cm-host";
+    ta.before(host);
+    ta.hidden = true;
+    editor = editorModule.createEditor({
+      parent: host,
+      doc: ta.value,
+      label: ta.getAttribute("aria-label") + " (code editor)",
+      readOnly: st().readOnly(),
+      onChange: (v) => {
+        ta.value = v;
+        input(ta);
+      },
+      onRun: () => runProject(false),
+    });
+    document.getElementById("pyKeys").textContent = "Tab indents · Shift+Tab unindents · Ctrl/⌘+F searches · Ctrl/⌘+Enter runs · Esc then Tab leaves the editor";
+  }
+
   // ---------- Multi-file projects ----------
   // A project is a few files with one entry point, run together under
   // /project. Only the open project's files go to the runner.
@@ -419,6 +463,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       heading("PYTHON PROJECTS", "Your projects", "Several files, one entry point, your own tests. Saved on this device with their history.") +
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
+      `<div class="section"><h2>Editor</h2><label class="check"><input type="checkbox" id="pyEditorPref"${editorPref() ? " checked" : ""}> Use CodeMirror in projects (beta): syntax colours, line numbers, search. About 135 kB more, loaded only when this is on.</label><p class="tiny muted" id="pyEditorNote">The simple editor stays available: untick to go back.</p></div>` +
       `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div>` +
       `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
       `<p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>`;
@@ -708,6 +753,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
 
   async function change(el) {
+    if (el.id === "pyEditorPref") {
+      try {
+        el.checked ? localStorage.setItem(EDITOR_PREF, "codemirror") : localStorage.removeItem(EDITOR_PREF);
+      } catch {}
+      return;
+    }
     if (el.id === "pyProjectImport" && el.files?.[0]) {
       // Read the file before clearing the input: some browsers (WebKit)
       // cannot read a File any more once its input was reset.
@@ -803,6 +854,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (page === "python:reviews") return reviewsPage();
     if (page.startsWith("python:project:")) {
       queueMicrotask(() => ensureRunner());
+      queueMicrotask(() => mountEditor());
       return projectPage(page.slice(15));
     }
     if (page.startsWith("python:")) {

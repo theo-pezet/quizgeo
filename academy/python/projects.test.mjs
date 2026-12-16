@@ -108,3 +108,19 @@ test("zip import refuses: traversal, absolute paths, links, collisions, bombs, l
   await no(Array.from({ length: UNZIP_LIMITS.files + 1 }, (_, i) => ({ name: `f${i}.py`, data: "" })), /At most/);
   await assert.rejects(unzipProject(new Uint8Array(100)), /not a \.zip/);
 });
+
+test("CodeMirror bundle: pinned, reproducible, MIT notices kept, no eval", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { createHash } = await import("node:crypto");
+  const dir = new URL("../vendor/codemirror/", import.meta.url);
+  const bundle = readFileSync(new URL("codemirror.bundle.mjs", dir));
+  assert.equal(createHash("sha256").update(bundle).digest("hex"), "fd51bb3f8a4daa235229b5019035fe4b6d71815e7520098a5d20b1c0f6f2e040", "rebuild with the pinned inputs (README.md), then update this hash");
+  const text = bundle.toString("utf8");
+  assert.ok(!/\beval\(|new Function\(/.test(text), "no eval: the bundle runs under Academy's CSP");
+  const lock = JSON.parse(readFileSync(new URL("package-lock.json", dir), "utf8"));
+  const licences = readFileSync(new URL("LICENSES.txt", dir), "utf8");
+  for (const name of ["@codemirror/view", "@codemirror/state", "@codemirror/lang-python", "@lezer/python", "style-mod", "w3c-keyname", "crelt"]) {
+    assert.equal(lock.packages[`node_modules/${name}`].license, "MIT", name);
+    assert.ok(licences.includes(`==== ${name} `), name + " notice kept");
+  }
+});

@@ -1253,3 +1253,36 @@ td.answer .live {
 .pyfail {
   color: #a3342c;
 }
+/* CodeMirror (optional editor for projects, Forge tranche 5). */
+.cm-host .cm-editor {
+  min-height: 420px;
+  max-height: 70vh;
+  border: 1px solid #aeb8b9;
+  border-radius: 6px;
+  margin-top: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.cm-host .cm-scroller {
+  font: inherit;
+}
+.cm-host .cm-editor.cm-focused {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.cm-host .cm-gutters {
+  background: var(--side);
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+.cm-host .cm-activeLine,
+.cm-host .cm-activeLineGutter {
+  background: var(--soft);
+}
+.dark .cm-host .cm-content {
+  caret-color: var(--ink);
+}
+.dark .cm-host .cm-cursor {
+  border-left-color: var(--ink);
+}

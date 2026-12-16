@@ -554,3 +554,38 @@ def test_ab_reanalysis_template_and_module4(page):
     act(page, "py-open-py4.ab-test")
     assert "In the Finance Lab:" in page.inner_text(".pybrief")
     assert page.errors == []
+
+
+def test_codemirror_option(page):
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-projects")
+    page.check("#pyEditorPref")
+    page.fill("#pyNewName", "cm")
+    act(page, "py-pjnew")
+    page.wait_for_selector(".cm-editor .cm-content")
+    assert page.locator("#pyCode").is_hidden()
+    content = page.locator(".cm-content")
+    assert "code editor" in content.get_attribute("aria-label")
+    content.click()
+    page.keyboard.press("Control+End")
+    page.keyboard.type("\nprint('typed in CodeMirror')")
+    doc = saved(page, lambda s: "typed in CodeMirror" in s["projects"]["cm"]["files"]["main.py"]["revisions"][-1]["content"])
+    assert "typed in CodeMirror" in doc["projects"]["cm"]["files"]["main.py"]["revisions"][-1]["content"]
+    # Keyboard users can leave the editor: Escape, then Tab.
+    content.click()
+    page.keyboard.press("Escape")
+    page.keyboard.press("Tab")
+    assert not page.evaluate("document.activeElement.closest('.cm-editor') !== null")
+    # Running uses what was typed.
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-pjrun")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    assert "typed in CodeMirror" in page.inner_text("#pyConsole")
+    # Switching back: the simple editor returns.
+    act(page, "py-projects")
+    page.uncheck("#pyEditorPref")
+    act(page, "py-pjopen-cm")
+    assert page.locator("#pyCode").is_visible() and page.locator(".cm-editor").count() == 0
+    assert page.csp == [] and page.errors == []
