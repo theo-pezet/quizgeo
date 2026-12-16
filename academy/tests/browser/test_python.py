@@ -314,6 +314,16 @@ def test_questions_module2_and_passport(page):
     assert page.errors == []
 
 
+def reopen(page, origins):
+    """Leave the page completely, then open it again: a plain reload can
+    start the new page before the old one has released the write lock
+    (seen in Firefox), which makes the new tab read-only."""
+    page.goto("about:blank")
+    page.goto(origins[0] + "/")
+    page.wait_for_selector("#nav button")
+    wait_until(page, "document.getElementById('warning').textContent.trim() === ''", 10000)
+
+
 FORMAT1 = {
     "schema": "skilltrail.python",
     "version": 1,
@@ -329,8 +339,7 @@ def test_migration_to_indexeddb(page, origins):
     later write of format 1 by an older tab is merged without overwriting."""
     old = json.dumps(FORMAT1)
     page.evaluate("t => localStorage.setItem('skilltrail.python.v1', t)", old)
-    page.reload()
-    page.wait_for_selector("#nav button")
+    reopen(page, origins)
     open_exercise(page)
     assert "saved by format 1" in page.input_value("#pyCode")
     assert page.evaluate("localStorage.getItem('skilltrail.python.v1')") == old, "the old save is never deleted nor changed"
@@ -341,15 +350,13 @@ def test_migration_to_indexeddb(page, origins):
     run(page, "ctr = 4  # after the migration\n")
     assert "after the migration" in saved(page, lambda s: "after" in s["exercises"]["py0.ctr"]["revisions"][-1]["code"])["exercises"]["py0.ctr"]["revisions"][-1]["code"]
     # Reload: nothing migrated twice (the new code stays).
-    page.reload()
-    page.wait_for_selector("#nav button")
+    reopen(page, origins)
     open_exercise(page)
     assert "after the migration" in page.input_value("#pyCode")
     # An older Academy tab writes format 1 again: merged, nothing lost.
     newer = dict(FORMAT1, exercises={**FORMAT1["exercises"], "py0.pacing": {"head": "r-9", "revisions": [{"id": "r-9", "at": "2026-12-01T10:00:00.000Z", "kind": "run", "code": "# from an older tab\n"}]}})
     page.evaluate("t => localStorage.setItem('skilltrail.python.v1', t)", json.dumps(newer))
-    page.reload()
-    page.wait_for_selector("#nav button")
+    reopen(page, origins)
     act(page, "lab")
     page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
     page.wait_for_selector("text=older version of this page")
