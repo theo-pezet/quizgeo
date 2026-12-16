@@ -1,1 +1,96 @@
-# Academy QA — deployment procedure (draft, completed below)
+# Academy QA — deployment procedure
+
+Two Cloudflare Workers, **static assets only** (no Worker code, no KV, R2,
+D1, Durable Objects or AI; Workers Free; static-asset requests are not billed):
+
+| Worker | Address | Exposure |
+|---|---|---|
+| `skilltrail-qa` (Academy) | https://skilltrail-qa.theo-pezet.fr (custom domain) | Protected by the existing Access app "Skilltrail Academy - QA Sandbox". `workers_dev` and preview/version URLs **off** (set on every deploy) |
+| `skilltrail-qa-runner` (Python runner) | https://skilltrail-qa-runner.fico0012.workers.dev | Public static files (Pyodide, verified wheels, runner code; no personal data). Framing limited to Academy QA by CSP `frame-ancestors`; messages accepted only from that origin. **Not authentication.** Preview URLs off |
+
+Personal Alpha (`skilltrail.theo-pezet.fr`) is in no configuration here.
+
+## How a release works
+
+1. Someone with write access pushes a tag `academy-qa/deploy-<label>` on a
+   commit of `academy/checkpoint-qa` (variants: `deploy-runner-<label>`,
+   `deploy-academy-<label>`).
+2. Workflow **Academy QA deploy** starts and **waits for Théo's approval**
+   (GitHub environment `academy-qa`). Branch pushes and pull requests never
+   start it, and they never see the token.
+3. After approval it: checks the commit is on `academy/checkpoint-qa`;
+   installs wrangler 4.174.0 from `academy/deploy/package-lock.json`; fetches
+   Pyodide 314.0.8 and the 15 wheels, each checked against the lock-file
+   sha256; builds both bundles (`tools/build-qa.py`); refuses to continue
+   unless `tools/verify-qa.py` passes (manifests, separation, origins, CSPs,
+   and **no product difference from the audited Forge commit 8841fca**);
+   deploys the runner, checks it from outside, deploys Academy, checks both
+   from outside (`tools/check-qa-live.py`).
+4. The job summary records `release.json` (source commit, product commit,
+   origins, packages) and each Worker's **version id**; each Cloudflare
+   version carries the tag and commit as its message.
+
+The workflow **Academy QA package** (on pushes to the build tools) builds
+and verifies the same bundles without any credential: use it as a dry run.
+
+## One-time setup (Théo, about 10 minutes)
+
+**A. Cloudflare API token** — dash.cloudflare.com → My Profile → API Tokens →
+Create Token → *Create Custom Token*:
+- Name: `skilltrail-qa-deploy`
+- Permissions: **Account → Workers Scripts → Edit** (nothing else)
+- Account Resources: Include → *your account only*
+- TTL: an end date a few weeks away (renew it for later releases)
+- Create, then copy it **straight into GitHub (step B)**. Never paste it in a
+  chat, a file or a commit.
+
+Note: this permission covers every Worker of the account (Cloudflare has no
+per-Worker scope for asset uploads). That is why only the protected GitHub
+environment holds it, and why it should expire.
+
+**B. GitHub environment** — github.com/theo-pezet/quizgeo → Settings →
+Environments → New environment `academy-qa`:
+- Required reviewers: `theo-pezet`
+- Deployment branches and tags: *Selected branches and tags* → Add rule →
+  **Tag**: `academy-qa/*`
+- Environment secret `CLOUDFLARE_API_TOKEN`: the token from step A
+- Environment variable `CLOUDFLARE_ACCOUNT_ID`: `7721dd316f7a677f8ad48d8a98f5c3ec`
+- Optional, recommended: Settings → Rules → Rulesets → New tag ruleset,
+  target `academy-qa/*`, restrict creations/deletions, bypass: you only.
+
+## First release
+
+1. Create the tag (from a terminal, or GitHub → Releases → *Draft a new
+   release* → new tag `academy-qa/deploy-2026-12-qa1` on target
+   `academy/checkpoint-qa` → *Publish*; a release with that tag is enough):
+   `git tag academy-qa/deploy-2026-12-qa1 origin/academy/checkpoint-qa && git push origin academy-qa/deploy-2026-12-qa1`
+2. Actions → *Academy QA deploy* → **Review deployments → Approve**.
+3. **Once only — attach the custom domain** (the token has no zone
+   permission on purpose): Workers & Pages → `skilltrail-qa` → Settings →
+   Domains & Routes → Add → Custom domain → `skilltrail-qa.theo-pezet.fr`.
+   The Access app already covers that hostname, so it is protected from the
+   first second. (On this first run, the workflow's last check fails until
+   this is done; rerun it, or run `python3 academy/tools/check-qa-live.py`.)
+4. Verify in a browser: open https://skilltrail-qa.theo-pezet.fr → Access
+   one-time PIN → Academy → Python Workspace → run an exercise.
+
+Later releases: steps 1, 2 and 4 only.
+
+## Rollback
+
+- Fastest, from GitHub: push a tag `academy-qa/rollback-academy-<version-id>`
+  or `academy-qa/rollback-runner-<version-id>` (version ids are in earlier
+  job summaries, or Workers & Pages → Worker → Deployments), approve.
+- From the dashboard: Workers & Pages → Worker → Deployments → the earlier
+  version → *Rollback* (free, instant).
+- By rebuilding: tag an earlier commit of `academy/checkpoint-qa` with
+  `academy-qa/deploy-<label>` (the build is reproducible).
+- Roll back the runner and Academy together when a release changed both
+  (their origins and protocol must match).
+
+## Removing access
+
+Delete the token (My Profile → API Tokens) and the environment secret when
+QA is paused. Deleting the two Workers removes the sites; the Access apps
+and DNS are not touched by this procedure (the custom domain's DNS record
+goes with the Worker's domain).
