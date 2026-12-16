@@ -273,6 +273,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const secs = (r.wallMs / 1000).toFixed(2);
     if (r.type === "stopped") {
       out("stderr", `\n[${r.message || "Stopped."}]\n`);
+      flushOut(); // shown now, before the run is reported finished
       setStatus("Stopped — that is not a failure. Your code is kept.");
       showExplain(explain("KeyboardInterrupt"));
     } else if (r.type === "error") {
@@ -491,7 +492,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     flushOut();
     const secs = ((r.wallMs ?? 0) / 1000).toFixed(2);
     if (r.type === "rejected") setStatus("The runner refused this run (" + r.message + ").");
-    else if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), setStatus("Stopped — your files are kept."));
+    else if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), flushOut(), setStatus("Stopped — your files are kept."));
     else if (r.type === "error") (setStatus(`Stopped on an error (${secs} s)`), showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join(""))));
     else setStatus(`Finished in ${secs} s`);
     for (const png of r.figures ?? []) {
@@ -582,14 +583,14 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     }
   }
 
-  async function importProject(file) {
+  async function importProject(fileName, bytes) {
     const s = st();
     try {
-      const { files, root, skipped } = await unzipProject(await file.arrayBuffer());
+      const { files, root, skipped } = await unzipProject(bytes);
       delete files["skilltrail-project.json"];
       let entry = files["main.py"] !== undefined ? "main.py" : Object.keys(files).find((p) => p.endsWith(".py") && !/(^|\/)test_/.test(p) && !p.startsWith("tests/"));
       if (!entry) throw Error("No .py file to run in this archive.");
-      let name = slug(root || file.name.replace(/\.zip$/i, "")) || "imported";
+      let name = slug(root || fileName.replace(/\.zip$/i, "")) || "imported";
       for (let i = 2; s.project(name); i++) name = slug(root || "imported").slice(0, 36) + "-" + i;
       s.startProject(name, entry, files);
       pj.message = `Imported as ${name}: ${Object.keys(files).length} files${skipped.length ? `, ${skipped.length} system files skipped` : ""}. Entry point: ${entry}.`;
@@ -692,9 +693,19 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
 
   async function change(el) {
     if (el.id === "pyProjectImport" && el.files?.[0]) {
+      // Read the file before clearing the input: some browsers (WebKit)
+      // cannot read a File any more once its input was reset.
       const f = el.files[0];
-      el.value = "";
-      return importProject(f);
+      let bytes;
+      try {
+        bytes = await f.arrayBuffer();
+      } catch (e) {
+        pj.message = "Nothing imported: the file could not be read (" + (e?.message ?? e) + ").";
+        return ctx.go("python:projects", "#pyProjectResult");
+      } finally {
+        el.value = "";
+      }
+      return importProject(f.name, bytes);
     }
     if (el.id !== "pyImport" || !el.files?.[0]) return;
     const out = document.getElementById("pyImportResult");
