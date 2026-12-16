@@ -3,9 +3,11 @@
 // around it enforces the limits.
 import { loadPyodide } from "./pyodide/pyodide.mjs";
 
-// Packages beyond the standard library: none in workspace v1 (the
-// scientific stack will be measured before it is offered).
-const PACKAGES = [];
+// Packages beyond the standard library: the allow-list comes from the
+// runner's own config.json ("packages"); a package is offered only if its
+// wheel is also present next to the runtime (checked by Pyodide's sha256 on
+// load). Academy cannot widen this list.
+let PACKAGES = [];
 let py = null;
 let harness = null;
 let flushAll = () => {};
@@ -16,7 +18,8 @@ self.onmessage = async (e) => {
   const m = e.data;
   if (m.type === "init") {
     const t0 = performance.now();
-    py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner" } });
+    PACKAGES = Array.isArray(m.packages) ? m.packages.filter((x) => typeof x === "string") : [];
+    py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner", MPLBACKEND: "Agg" } });
     if (m.interrupt) py.setInterruptBuffer(new Int32Array(m.interrupt));
     harness = py.globals.get("dict")();
     py.runPython(await (await fetch(new URL("./harness.py", import.meta.url))).text(), { globals: harness });
@@ -62,10 +65,21 @@ self.onmessage = async (e) => {
     py.setStderr({ batched: write("stderr") });
     const imports = py.pyimport("pyodide.code").find_imports(m.code).toJs();
     const known = py.lockfile?.packages ?? {};
-    const outside = imports.filter((n) => known[n.toLowerCase()] && !PACKAGES.includes(n));
+    const outside = imports.filter((n) => known[n.toLowerCase()] && !PACKAGES.includes(n.toLowerCase()));
     if (outside.length) {
-      post({ type: "stderr", id, text: `ModuleNotFoundError: ${outside.join(", ")} is not available in this workspace yet (standard library only).\n` });
+      post({ type: "stderr", id, text: `ModuleNotFoundError: ${outside.join(", ")} is not available in this workspace${PACKAGES.length ? "" : " yet (standard library only)"}.\n` });
       return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });
+    }
+    const needed = imports.filter((n) => PACKAGES.includes(n.toLowerCase()));
+    if (needed.length) {
+      const p0 = performance.now();
+      try {
+        await py.loadPackage(needed.map((n) => n.toLowerCase()), { messageCallback: () => {}, errorCallback: () => {} });
+      } catch (err) {
+        post({ type: "stderr", id, text: `ModuleNotFoundError: ${needed.join(", ")} could not be loaded here (${String(err.message ?? err).split("\n")[0].slice(0, 160)}).\n` });
+        return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });
+      }
+      post({ type: "packages", id, names: needed, ms: Math.round(performance.now() - p0) });
     }
     ns = py.globals.get("dict")();
     ns.set("__name__", "__main__");
@@ -85,6 +99,17 @@ self.onmessage = async (e) => {
       return post({ type: "error", id, error: "SystemExit", ms: performance.now() - t0 });
     }
     flushAll();
+    // Charts: figures left open by matplotlib are sent as PNG (never SVG/HTML).
+    if (py.runPython("import sys\n'matplotlib.pyplot' in sys.modules")) {
+      const figs = py.runPython(`
+import io, base64, sys
+_out = []
+_plt = sys.modules["matplotlib.pyplot"]
+for _n in _plt.get_fignums()[:3]:
+    _b = io.BytesIO(); _plt.figure(_n).savefig(_b, format="png", dpi=96); _out.append(base64.b64encode(_b.getvalue()).decode())
+_out`).toJs();
+      for (const png of figs) post({ type: "figure", id, png });
+    }
     if (m.tests) {
       const results = harness.get("run_tests")(ns, m.tests.code, m.tests.seed, output.join(""));
       post({ type: "tests", id, results: results.toJs({ dict_converter: Object.fromEntries }) });

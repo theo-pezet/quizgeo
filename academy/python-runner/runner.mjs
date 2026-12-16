@@ -16,7 +16,7 @@ export const LIMITS = Object.freeze({
   graceMs: 1500, // after an interrupt request, before terminate()
 });
 
-const { hostOrigins } = await (await fetch("config.json", { cache: "no-store" })).json();
+const { hostOrigins, packages = [] } = await (await fetch("config.json", { cache: "no-store" })).json();
 let host = null; // the origin that said hello first; fixed afterwards
 let worker = null;
 let workerReady = null;
@@ -64,7 +64,7 @@ function spawn() {
     if (current) finish("stopped", { message: "Python stopped unexpectedly (often: not enough memory). It was restarted; your code is safe." });
     startWorker().then(() => send({ type: "restarted" }));
   };
-  w.postMessage({ type: "init", interrupt: sab });
+  w.postMessage({ type: "init", interrupt: sab, packages });
   return { worker: w, ready };
 }
 
@@ -106,6 +106,8 @@ function onWorker(m) {
     if (current.figures >= LIMITS.figures || typeof m.png !== "string" || m.png.length > LIMITS.figureBase64Chars || !/^[A-Za-z0-9+/]+=*$/.test(m.png)) return;
     current.figures++;
     send({ type: "figure", id: m.id, png: m.png });
+  } else if (m.type === "packages") {
+    send({ type: "packages", id: m.id, names: (Array.isArray(m.names) ? m.names : []).slice(0, 10).map((x) => String(x).slice(0, 40)), ms: Number(m.ms) || 0 });
   } else if (m.type === "tests") {
     const results = Array.isArray(m.results) ? m.results.slice(0, 50).map((r) => ({ name: String(r.name).slice(0, 80), doc: String(r.doc).slice(0, 300), ok: r.ok === true, message: String(r.message).slice(0, 600) })) : [];
     send({ type: "tests", id: m.id, results });

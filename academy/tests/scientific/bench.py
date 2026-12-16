@@ -1,0 +1,115 @@
+"""Scientific stack check and benchmark (CI workflow "Python scientific stack").
+
+Runs the real Academy + runner (two origins, serve-python.py) in headless
+Chromium, with the wheels fetched by tools/fetch-pyodide-packages.py, and
+measures in the browser:
+  - Python ready (core only);
+  - first import of NumPy, pandas, matplotlib, SciPy (download from the local
+    server + load), then the same import again in the same interpreter;
+  - a test run (fresh interpreter: packages reloaded from the browser cache);
+  - a chart (PNG figure returned), the dataset read with pandas, and the
+    channel KPIs compared with the standard-library reference.
+Also checks that no wheel is requested before code imports it.
+
+Numbers describe the CI machine (GitHub-hosted runner, loopback network),
+NOT Théo's computer or phone.
+
+    python3 academy/tests/scientific/bench.py --out /tmp/bench.json
+"""
+import argparse, importlib.util, json, os, pathlib, platform, sys, time
+from playwright.sync_api import sync_playwright
+
+ACADEMY = pathlib.Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("serve_python", ACADEMY / "tools" / "serve-python.py")
+sp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sp)
+EXPECTED = json.loads((ACADEMY / "python" / "datasets" / "campaigns-2026-q3.expected.json").read_text())
+CSV = (ACADEMY / "python" / "datasets" / "campaigns-2026-q3.csv").read_text()
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--out", required=True)
+args = ap.parse_args()
+academy, runner, servers = sp.start(0, 0)
+res = {"machine": {"os": platform.platform(), "cpus": os.cpu_count(), "where": os.environ.get("RUNNER_NAME", "local") + " (" + os.environ.get("RUNNER_OS", platform.system()) + ")", "note": "CI machine, loopback network: not Théo's computer or phone"}, "packages_offered": sp.packages_present(), "runs": [], "checks": []}
+
+def check(name, ok, detail=""):
+    res["checks"].append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+    print(("PASS " if ok else "FAIL ") + name, ("— " + str(detail)[:200]) if detail else "", flush=True)
+
+RUN = """async ([code, tests, files]) => {
+  const m = await import('/python/client.mjs');
+  window.__c ??= m.createClient();
+  const t0 = performance.now();
+  const info = await window.__c.start();
+  const startMs = performance.now() - t0;
+  const r = await window.__c.run(code, { timeoutMs: 60000, tests: tests ? { code: tests, seed: 1 } : null, files: (files || []).map(([n, t]) => ({ name: n, bytes: new TextEncoder().encode(t).buffer })) });
+  return { startMs, info, type: r.type, wallMs: r.wallMs, packages: r.packages, out: r.out.map(x => x[1]).join(''), figures: r.figures.length, tests: r.tests };
+}"""
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(args=["--no-sandbox"])
+    res["machine"]["browser"] = "Chromium " + b.version + " (headless, Playwright)"
+    page = b.new_page()
+    wheels = []
+    page.on("request", lambda r: wheels.append((time.time(), r.url)) if r.url.endswith(".whl") else None)
+    page.goto(academy + "/")
+    page.wait_for_selector("#nav button")
+    def run(label, code, tests=None, files=None):
+        r = page.evaluate(RUN, [code, tests, files])
+        res["runs"].append({"label": label, "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": (r["packages"] or {}).get("ms"), "start_ms": round(r["startMs"])})
+        print(f"{label}: {r['type']} {r['wallMs']:.0f} ms (packages {(r['packages'] or {}).get('ms')})", flush=True)
+        return r
+    r = run("core: Python ready + print", "print(sum(range(10)))")
+    res["ready_ms"] = r["info"].get("loadMs") if isinstance(r["info"], dict) else None
+    check("no wheel requested before any import", not wheels, [u for _, u in wheels][:3])
+    r = run("numpy: first import", "import numpy as np\nprint(np.arange(5).mean())")
+    check("NumPy works", r["type"] == "done" and "2.0" in r["out"], r["out"][-200:])
+    run("numpy: again, same interpreter", "import numpy as np\nprint(np.ones(3).sum())")
+    r = run("pandas: first import + dataset", "import pandas as pd\ndf = pd.read_csv('/data/campaigns.csv')\nprint(df.shape)", files=[["campaigns.csv", CSV]])
+    check("pandas reads the dataset (93 rows, 8 columns)", r["type"] == "done" and "(93, 8)" in r["out"], r["out"][-200:])
+    kpis = """
+import pandas as pd, json
+df = pd.read_csv('/data/campaigns.csv', dtype=str)
+df = df[df['campaign'].str.strip().str.upper() != 'TOTAL'].drop_duplicates()
+def amount(t):
+    t = (t or '').replace('\\u00a0', '').replace(' ', '').removeprefix('€')
+    if t.count(',') == 1 and '.' not in t: t = t.replace(',', '.')
+    return float(t)
+def num(f):
+    def g(x):
+        try: return f(x)
+        except (ValueError, TypeError): return None
+    return g
+df['channel'] = df['channel'].str.strip().str.capitalize()
+df['spend_n'] = df['spend'].map(num(amount)); df['revenue_n'] = df['revenue'].map(num(amount))
+df['conv_n'] = df['conversions'].map(num(int)); df['clicks_n'] = df['clicks'].astype(int); df['impr_n'] = df['impressions'].astype(int)
+ok = df['spend_n'].notna() & df['revenue_n'].notna() & df['conv_n'].notna() & (df['spend_n'] >= 0) & (df['conv_n'] <= df['clicks_n'])
+g = df[ok].groupby('channel').agg(spend=('spend_n', 'sum'), revenue=('revenue_n', 'sum'), conversions=('conv_n', 'sum'), clicks=('clicks_n', 'sum'), impressions=('impr_n', 'sum'))
+out = {ch: {'spend': round(r.spend, 2), 'cpa': round(r.spend / r.conversions, 2), 'roas': round(r.revenue / r.spend, 2), 'ctr': round(r.clicks / r.impressions * 100, 2)} for ch, r in g.iterrows()}
+print(json.dumps(out))
+"""
+    r = run("pandas: KPIs by channel", kpis, files=[["campaigns.csv", CSV]])
+    try:
+        got = json.loads(r["out"].strip().splitlines()[-1])
+        same = all(got[ch][k] == EXPECTED["channels"][ch][k] for ch in EXPECTED["channels"] for k in ("spend", "cpa", "roas", "ctr"))
+    except Exception as e:
+        got, same = str(e), False
+    check("pandas KPIs equal the standard-library reference", same, got if not same else "")
+    r = run("matplotlib: first import + chart", "import matplotlib.pyplot as plt\nplt.bar(['A', 'B'], [3, 5])\nplt.title('Test')")
+    check("matplotlib returns a PNG figure", r["type"] == "done" and r["figures"] == 1, r["out"][-200:])
+    r = run("scipy: first import + t-test", "from scipy import stats\nprint(round(stats.ttest_ind([1, 2, 3, 4], [3, 4, 5, 6]).pvalue, 4))")
+    check("SciPy works", r["type"] == "done" and "0.0" in r["out"], r["out"][-200:])
+    r = run("test run (fresh interpreter): pandas again", "import pandas as pd\nprint(pd.Series([1, 2]).sum())", tests="def test_x():\n    \"\"\"ok\"\"\"\n    assert True\n")
+    check("a fresh interpreter reloads pandas from the browser cache", r["type"] == "done", r.get("packages"))
+    b.close()
+for s in servers:
+    s.shutdown()
+pathlib.Path(args.out).write_text(json.dumps(res, indent=1))
+summary = ["### Python scientific stack (CI machine — not Théo's computer)", "", f"Machine: {res['machine']}", "", "| Step | Result | Wall time | Of which packages |", "|---|---|---|---|"]
+summary += [f"| {r['label']} | {r['type']} | {r['wall_ms']} ms | {r['packages_ms'] if r['packages_ms'] is not None else '—'} ms |" for r in res["runs"]]
+summary += ["", *[f"- {'✅' if c['ok'] else '❌'} {c['name']}" + (f" — {c['detail']}" if c["detail"] else "") for c in res["checks"]]]
+if os.environ.get("GITHUB_STEP_SUMMARY"):
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+        f.write("\n".join(summary) + "\n")
+print("\n".join(summary))
+sys.exit(0 if all(c["ok"] for c in res["checks"]) else 1)

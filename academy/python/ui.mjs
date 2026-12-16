@@ -178,6 +178,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
   let pending = [];
   let frameQueued = false;
   function out(kind, text) {
+    if (kind === "status") return setStatus(text);
     pending.push([kind, text]);
     if (frameQueued) return;
     frameQueued = true;

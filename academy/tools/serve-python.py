@@ -51,6 +51,21 @@ def academy_csp(runner_origin):
     ])
 
 
+SCIENTIFIC = ["numpy", "pandas", "matplotlib", "scipy"]
+
+
+def packages_present():
+    """Scientific packages whose wheel (and its dependencies') is next to the runtime."""
+    lock_file = RUNNER_DIR / "pyodide" / "pyodide-lock.json"
+    if not lock_file.exists():
+        return []
+    lock = json.loads(lock_file.read_text())["packages"]
+    def complete(name, seen=()):
+        p = lock.get(name)
+        return bool(p) and (RUNNER_DIR / "pyodide" / p["file_name"]).exists() and all(d in seen or complete(d, seen + (name,)) for d in p["depends"])
+    return [n for n in SCIENTIFIC if complete(n)]
+
+
 def make_handler(role, cfg, isolated):
     class H(http.server.SimpleHTTPRequestHandler):
         extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, **TYPES}
@@ -84,7 +99,7 @@ def make_handler(role, cfg, isolated):
         def do_GET(self):
             path = self.path.split("?")[0]
             if role == "runner" and path == "/config.json":
-                return self._json({"hostOrigins": [cfg["academy"]]})
+                return self._json({"hostOrigins": [cfg["academy"]], "packages": packages_present()})
             if role == "academy":
                 if path.startswith("/python-runner/"):
                     return self.send_error(404, "The runner is served on its own origin only")

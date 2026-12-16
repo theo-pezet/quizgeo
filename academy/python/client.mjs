@@ -53,6 +53,9 @@ export function createClient() {
       run.onOutput?.(m.type, text);
     } else if (m.type === "figure") {
       if (run.figures.length < HOST_LIMITS.figures && typeof m.png === "string" && m.png.length <= HOST_LIMITS.pngBase64Chars && /^[A-Za-z0-9+/]+=*$/.test(m.png)) run.figures.push(m.png);
+    } else if (m.type === "packages") {
+      run.packages = { names: Array.isArray(m.names) ? m.names.slice(0, 10).map(String) : [], ms: Number(m.ms) || 0 };
+      run.onOutput?.("status", `Loaded ${run.packages.names.join(", ")} in ${(run.packages.ms / 1000).toFixed(1)} s`);
     } else if (m.type === "tests") {
       run.tests = Array.isArray(m.results)
         ? m.results.slice(0, HOST_LIMITS.testResults).map((r) => ({ name: String(r?.name ?? "").slice(0, 80), doc: String(r?.doc ?? "").slice(0, 300), ok: r?.ok === true, message: String(r?.message ?? "").slice(0, 600) }))
@@ -60,7 +63,7 @@ export function createClient() {
     } else if (["done", "error", "stopped", "rejected"].includes(m.type)) {
       current = null;
       clearTimeout(run.watchdog);
-      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
+      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, packages: run.packages ?? null, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
     }
   }
   const emit = (ev) => listeners.forEach((f) => f(ev));
