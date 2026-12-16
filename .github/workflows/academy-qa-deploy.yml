@@ -92,7 +92,7 @@ jobs:
           { echo "## Runner"; grep -iE "version id|https://" /tmp/runner-deploy.txt || true; } >> "$GITHUB_STEP_SUMMARY"
       - name: Check the runner from outside
         if: steps.plan.outputs.action == 'deploy' && (steps.plan.outputs.target == 'both' || steps.plan.outputs.target == 'runner')
-        run: python3 academy/tools/check-qa-live.py --runner-only
+        run: python3 academy/tools/check-qa-live.py --runner-only --wait 240
       - name: Deploy Academy
         if: steps.plan.outputs.action == 'deploy' && (steps.plan.outputs.target == 'both' || steps.plan.outputs.target == 'academy')
         working-directory: academy/deploy
@@ -113,4 +113,4 @@ jobs:
           case "$TARGET" in runner) name=skilltrail-qa-runner ;; academy) name=skilltrail-qa ;; esac
           npx wrangler rollback "$VERSION" --name "$name" --message "rollback ${GITHUB_REF_NAME} by ${GITHUB_ACTOR}" -y
       - name: Check both sites from outside
-        run: python3 academy/tools/check-qa-live.py
+        run: python3 academy/tools/check-qa-live.py --wait 240
