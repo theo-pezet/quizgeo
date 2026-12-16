@@ -1,0 +1,102 @@
+# Deploy Academy QA to Cloudflare Workers (static assets only, Workers Free).
+#
+# - Manual only (workflow_dispatch) and only from academy/checkpoint-qa.
+# - The job runs in the GitHub environment "academy-qa": it waits for Théo's
+#   approval, and only that environment holds the Cloudflare token
+#   (secret CLOUDFLARE_API_TOKEN, permission "Workers Scripts: Edit" on his
+#   account only). Pull requests cannot trigger it and never see the secret.
+# - It rebuilds both bundles from this commit, verifies the pinned runtime,
+#   the 15 scientific wheels (sha256), the manifests and the CSPs, then
+#   uploads the runner first and Academy second, each to its own Worker.
+# - Never deploys Personal Alpha (skilltrail.theo-pezet.fr): that name is not
+#   in this repository's deployment configuration.
+# - Rollback: run it with action=rollback and a version id (DEPLOY-QA.md).
+name: Academy QA deploy
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "deploy (build, verify, upload) or rollback (switch to an earlier version)"
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+      target:
+        description: "Which Worker(s)"
+        type: choice
+        options: [both, runner, academy]
+        default: both
+      rollback_version:
+        description: "rollback only: the Worker version id to go back to (from the deploy summary or 'wrangler versions list')"
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: academy-qa-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/academy/checkpoint-qa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: academy-qa
+      url: https://skilltrail-qa.theo-pezet.fr
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned deployment tool (wrangler, from package-lock.json)
+        working-directory: academy/deploy
+        run: npm ci --no-audit --no-fund
+      - name: Build and verify the bundles
+        if: inputs.action == 'deploy'
+        run: |
+          bash academy/python-runner/fetch-pyodide.sh
+          python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata --report /tmp/qa-packages.json
+          python3 academy/tools/build-qa.py
+          python3 academy/tools/verify-qa.py qa-dist
+          { echo "## Release"; echo '```json'; cat qa-dist/release.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy the runner
+        if: inputs.action == 'deploy' && (inputs.target == 'both' || inputs.target == 'runner')
+        working-directory: academy/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx wrangler deploy --config runner-qa.wrangler.jsonc --message "qa ${GITHUB_SHA::12}" | tee /tmp/runner-deploy.txt
+          { echo "## Runner"; grep -iE "version id|https://" /tmp/runner-deploy.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the runner from outside
+        if: inputs.action == 'deploy' && (inputs.target == 'both' || inputs.target == 'runner')
+        run: python3 academy/tools/check-qa-live.py --runner-only
+      - name: Deploy Academy
+        if: inputs.action == 'deploy' && (inputs.target == 'both' || inputs.target == 'academy')
+        working-directory: academy/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx wrangler deploy --config academy-qa.wrangler.jsonc --message "qa ${GITHUB_SHA::12}" | tee /tmp/academy-deploy.txt
+          { echo "## Academy"; grep -iE "version id|https://|No deploy targets" /tmp/academy-deploy.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Roll back
+        if: inputs.action == 'rollback'
+        working-directory: academy/deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VERSION: ${{ inputs.rollback_version }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || { echo "rollback_version must be a version id"; exit 1; }
+          case "$TARGET" in runner) name=skilltrail-qa-runner ;; academy) name=skilltrail-qa ;; *) echo "choose runner or academy for a rollback"; exit 1 ;; esac
+          npx wrangler rollback "$VERSION" --name "$name" --message "rollback by ${GITHUB_ACTOR}" -y
+      - name: Check both sites from outside
+        if: inputs.target == 'both' || inputs.target == 'academy'
+        run: python3 academy/tools/check-qa-live.py

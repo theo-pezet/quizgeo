@@ -1,6 +1,7 @@
 """Build two static QA bundles. No network, credentials or deployment here."""
 import hashlib
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -13,6 +14,10 @@ HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
+# The audited product (Forge). The bundle must equal it, apart from the
+# deployment tooling listed below; verify-qa.py refuses any other difference.
+PRODUCT = os.environ.get("QA_PRODUCT_COMMIT", "8841fcae09de8e4b94e6624d9a01b66589eb21e9")
+TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 def copy(src, dest):
     if not src.is_file() or src.is_symlink():
@@ -31,7 +36,7 @@ def main():
     tracked = subprocess.check_output(["git", "ls-files", "-z", "academy"], cwd=ROOT).decode().split("\0")
     for name in filter(None, tracked):
         rel = pathlib.PurePosixPath(name).relative_to("academy")
-        if rel.parts[0] in {"tests", "tools", "python-runner"} or any(p.startswith(".") for p in rel.parts):
+        if rel.parts[0] in {"tests", "tools", "python-runner", "deploy"} or any(p.startswith(".") for p in rel.parts):
             continue
         if rel.name.endswith(".test.mjs"):
             continue
@@ -75,7 +80,8 @@ def main():
         print(root.name, len(files), sum(p.stat().st_size for p in files), "bytes")
     assert not (app / "python-runner").exists()
     assert not (runner / "academy.mjs").exists()
-    write(OUT / "release.json", {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(), "academyOrigin": HOST, "runnerOrigin": RUNNER, "deployment": False})
+    diff = subprocess.check_output(["git", "diff", "--name-only", PRODUCT, "HEAD", "--", "academy", *TOOLING], cwd=ROOT).decode().split()
+    write(OUT / "release.json", {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(), "product": PRODUCT, "productDiff": diff, "academyOrigin": HOST, "runnerOrigin": RUNNER, "pyodide": "314.0.8", "packages": PACKAGES})
 
 if __name__ == "__main__":
     main()

@@ -44,3 +44,6 @@ example
 
 # tests
 coverage/
+
+# Academy QA build output
+qa-dist/

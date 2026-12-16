@@ -1,0 +1,16 @@
+// Python runner QA — static assets only (no Worker code, no bindings).
+// Public on workers.dev by design: it holds only Pyodide, verified wheels and
+// the runner's own files, no personal data. Its _headers restrict who may
+// frame it (frame-ancestors = Academy QA only) and its code accepts messages
+// only from that origin. That is not authentication. Version/preview URLs
+// are disabled: one address only.
+{
+  "name": "skilltrail-qa-runner",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../qa-dist/runner",
+    "not_found_handling": "none"
+  }
+}

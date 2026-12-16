@@ -1,0 +1,8 @@
+{
+  "name": "skilltrail-academy-qa-deploy",
+  "private": true,
+  "description": "Pinned deployment tool for Academy QA (used only by .github/workflows/academy-qa-deploy.yml or a local deploy).",
+  "devDependencies": {
+    "wrangler": "4.174.0"
+  }
+}
