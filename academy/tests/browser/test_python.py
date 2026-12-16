@@ -217,7 +217,7 @@ def test_messages_and_limits(page, origins):
       addEventListener('message', h);
       const o = new URL(f.src).origin;
       f.contentWindow.postMessage({ v: 1, type: 'run', id: 'a', code: 5, timeoutMs: 1000, files: [] }, o);
-      f.contentWindow.postMessage({ v: 1, type: 'run', id: 'b', code: 'x'.repeat(100001), timeoutMs: 1000, files: [] }, o);
+      f.contentWindow.postMessage({ v: 1, type: 'run', id: 'b', code: 'x'.repeat(200001), timeoutMs: 1000, files: [] }, o);
       f.contentWindow.postMessage({ v: 1, type: 'run', id: 'c', code: 'print(1)', timeoutMs: 1000, files: [{ name: '../x', bytes: new ArrayBuffer(1) }] }, o);
       f.contentWindow.postMessage({ v: 2, type: 'run' }, o);
     })""")
@@ -369,3 +369,109 @@ def test_unreadable_old_save_is_kept_and_not_overwritten(page):
     assert page.locator("text=nothing will be saved over it").count() == 1
     assert page.evaluate("localStorage.getItem('skilltrail.python.v1')") == "{broken"
     assert page.evaluate(IDB_READ, "state") is None
+
+
+PROJECT_RUN = """async ([project, extra]) => {
+  const m = await import('/python/client.mjs');
+  window.__pc ??= m.createClient();
+  await window.__pc.start();
+  const entry = project.files.find(f => f.path === project.entry);
+  const r = await window.__pc.run(entry.text, { timeoutMs: 20000, project, ...extra });
+  return { type: r.type, out: r.out.map(x => x[1]).join(''), tests: r.tests, own: r.ownTests, message: r.message };
+}"""
+
+
+def test_project_runs_and_path_rules(page, origins):
+    files = [
+        {"path": "main.py", "text": "import os\nfrom report import total\nprint(total('data/spend.csv'), sorted(os.listdir('.')))\n"},
+        {"path": "report.py", "text": "import csv\ndef total(path):\n    return sum(float(r['spend']) for r in csv.DictReader(open(path)))\n"},
+        {"path": "data/spend.csv", "text": "spend\n10.5\n4.5\n"},
+        {"path": "tests/test_report.py", "text": "from report import total\ndef test_total():\n    \"\"\"adds the column\"\"\"\n    assert total('data/spend.csv') == 15\n"},
+        {"path": "README.md", "text": "# Demo\n"},
+    ]
+    r = page.evaluate(PROJECT_RUN, [{"entry": "main.py", "files": files}, {}])
+    assert r["type"] == "done" and "15.0 ['README.md', 'data', 'main.py', 'report.py', 'tests']" in r["out"], r
+    r = page.evaluate(PROJECT_RUN, [{"entry": "main.py", "files": files, "runTests": True}, {}])
+    assert r["own"] is True and [(t["name"], t["ok"]) for t in r["tests"]] == [("test_total", True)], r
+    # Only the open project's files: nothing left from another project.
+    r = page.evaluate(PROJECT_RUN, [{"entry": "app.py", "files": [{"path": "app.py", "text": "import os\nprint(sorted(os.listdir('.')), os.path.exists('/project/report.py'))\n"}]}, {}])
+    assert "['app.py'] False" in r["out"], r
+    # The runner checks paths again, whatever the page sent.
+    bad = {
+        "../evil.py": "bad project file",
+        "/abs.py": "bad project file",
+        "a/b/c/d.py": "bad project file",
+        ".hidden.py": "bad project file",
+        "run.sh": "bad project file",
+    }
+    for path, reason in bad.items():
+        r = page.evaluate(PROJECT_RUN, [{"entry": "main.py", "files": [{"path": "main.py", "text": "print(1)"}, {"path": path, "text": "x"}]}, {}])
+        assert r["type"] == "rejected" and r["message"] == reason, (path, r)
+    r = page.evaluate(PROJECT_RUN, [{"entry": "main.py", "files": [{"path": "main.py", "text": "print(1)"}, {"path": "Main.py", "text": "print(2)"}]}, {}])
+    assert r["message"] == "duplicate project path"
+    r = page.evaluate(PROJECT_RUN, [{"entry": "notes.md", "files": [{"path": "notes.md", "text": "print(1)"}]}, {}])
+    assert r["message"] == "bad entry"
+    assert page.errors == []
+
+
+def test_project_workspace(page, tmp_path):
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-projects")
+    page.fill("#pyNewName", "My Demo")
+    act(page, "py-pjnew")
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    assert page.locator(".pyfile").inner_text() == "main.py"
+    run_count = lambda: page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    before = run_count()
+    act(page, "py-pjrun")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    assert "Hello, Skilltrail!" in page.inner_text("#pyConsole")
+    before = run_count()
+    act(page, "py-pjtest")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    assert "1 / 1 passed" in page.inner_text("#pyTests")
+    # A bad name is explained; a good one is added and edited.
+    page.fill("#pyNewFile", "../evil.py")
+    act(page, "py-pjadd")
+    assert "not allowed" in page.inner_text("#pySaved")
+    page.fill("#pyNewFile", "kpis.py")
+    act(page, "py-pjadd")
+    page.fill("#pyCode", "def ctr(c, i):\n    return c / i * 100\n")
+    act(page, "py-pjfile-main.py")
+    page.fill("#pyCode", "from kpis import ctr\nprint(ctr(5, 200))\n")
+    before = run_count()
+    act(page, "py-pjrun")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    assert "2.5" in page.inner_text("#pyConsole")
+    # Delete with confirmation: kept in "Deleted files", restorable.
+    act(page, "py-pjfile-kpis.py")
+    act(page, "py-pjdel-kpis.py")
+    act(page, "py-pjdelyes-kpis.py")
+    assert "Deleted files (1)" in page.inner_text(".pybrief")
+    page.locator("summary", has_text="Deleted files").click()
+    act(page, "py-pjrestore-0")
+    assert page.locator('[data-action="py-pjfile-kpis.py"]').count() == 1
+    doc = saved(page, lambda s: "my-demo" in s["projects"] and "kpis.py" in s["projects"]["my-demo"]["files"])
+    assert doc["projects"]["my-demo"]["entry"] == "main.py"
+    # Export, then import it back (a second project, nothing overwritten).
+    with page.expect_download() as d:
+        act(page, "py-pjzip")
+    z = tmp_path / "my_demo.zip"
+    d.value.save_as(z)
+    import zipfile
+    names = sorted(zipfile.ZipFile(z).namelist())
+    assert "my_demo/kpis.py" in names and "my_demo/tests/test_helpers.py" in names
+    act(page, "py-projects")
+    page.set_input_files("#pyProjectImport", str(z))
+    page.wait_for_selector("text=Imported as")
+    assert page.locator("h1#pyTitle").inner_text() == "my-demo-2"
+    # A hostile archive is refused with a reason.
+    bad = tmp_path / "bad.zip"
+    with zipfile.ZipFile(bad, "w") as zf:
+        zf.writestr("../evil.py", "x")
+    act(page, "py-projects")
+    page.set_input_files("#pyProjectImport", str(bad))
+    page.wait_for_selector("text=Nothing imported")
+    assert "outside the project" in page.inner_text("#pyProjectResult")
+    assert page.errors == []

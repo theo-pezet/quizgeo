@@ -44,18 +44,19 @@ def run_tests(learner_ns, tests_src, seed, output):
         except AssertionError as e:
             results.append({"name": name, "doc": doc, "ok": False, "message": str(e) or "The check failed."})
         except Exception as e:
-            frames = [f for f in _tb.extract_tb(e.__traceback__) if f.filename == "main.py"]
-            where = f" (line {frames[-1].lineno} of your code)" if frames else ""
+            frames = [f for f in _tb.extract_tb(e.__traceback__) if f.filename == "main.py" or f.filename.startswith("/project/")]
+            where = (f" (line {frames[-1].lineno} of your code)" if frames[-1].filename == "main.py" else f" ({frames[-1].filename[9:]}, line {frames[-1].lineno})") if frames else ""
             results.append({"name": name, "doc": doc, "ok": False, "message": f"{type(e).__name__}: {e}{where}"})
     return results
 
 
-async def run_main(code, ns):
+async def run_main(code, ns, filename="main.py"):
     """Run the learner's program (top-level await allowed). Returns the exit
     code: sys.exit(0) or no exit is 0; other exceptions propagate."""
     import ast
 
-    compiled = compile(code, "main.py", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    ns["__file__"] = filename
+    compiled = compile(code, filename, "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
     try:
         result = eval(compiled, ns)
         if result is not None and hasattr(result, "__await__"):
@@ -65,6 +66,44 @@ async def run_main(code, ns):
             return 0
         return e.code if isinstance(e.code, int) else 1
     return 0
+
+
+def run_test_files(paths):
+    """The learner's own test files in a project (always in a fresh
+    interpreter): each file is imported as a module from /project, then each
+    of its test_* functions is called. This is a small test runner, not
+    pytest (no fixtures, no parametrize). One result per test, or one per
+    file that cannot be imported."""
+    import importlib, sys
+
+    results = []
+    for path in paths:
+        mod_name = path[:-3].replace("/", ".")
+        try:
+            if path.startswith("tests/") and "/project/tests" not in sys.path:
+                sys.path.insert(1, "/project/tests")
+            mod = importlib.import_module(mod_name)
+        except Exception as e:
+            frames = [f for f in _tb.extract_tb(e.__traceback__) if f.filename.startswith("/project/")]
+            where = f" ({frames[-1].filename[9:]}, line {frames[-1].lineno})" if frames else ""
+            results.append({"name": path, "doc": f"{path} could not be imported", "ok": False, "message": f"{type(e).__name__}: {e}{where}", "file": path})
+            continue
+        names = [n for n, v in vars(mod).items() if n.startswith("test_") and callable(v) and getattr(v, "__module__", None) == mod.__name__]
+        if not names:
+            results.append({"name": path, "doc": f"{path} has no test_ function", "ok": False, "message": "Write functions named test_… in this file.", "file": path})
+        for n in names:
+            fn = getattr(mod, n)
+            doc = (fn.__doc__ or n).strip()
+            try:
+                fn()
+                results.append({"name": n, "doc": doc, "ok": True, "message": "", "file": path})
+            except AssertionError as e:
+                results.append({"name": n, "doc": doc, "ok": False, "message": str(e) or "The check failed.", "file": path})
+            except Exception as e:
+                frames = [f for f in _tb.extract_tb(e.__traceback__) if f.filename.startswith("/project/")]
+                where = f" ({frames[-1].filename[9:]}, line {frames[-1].lineno})" if frames else ""
+                results.append({"name": n, "doc": doc, "ok": False, "message": f"{type(e).__name__}: {e}{where}", "file": path})
+    return results
 
 
 # ---------- Partial reset between plain runs ----------

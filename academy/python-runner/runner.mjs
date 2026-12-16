@@ -4,7 +4,7 @@
 // stop or a crash. Stores nothing. Protocol: academy/python/PROTOCOL.md.
 
 export const LIMITS = Object.freeze({
-  messageCodeChars: 100_000,
+  messageCodeChars: 200_000, // = a project file
   testsChars: 60_000,
   files: 5,
   fileBytes: 2_000_000,
@@ -12,6 +12,7 @@ export const LIMITS = Object.freeze({
   outputChars: 100_000, // per run, stdout + stderr together
   chunkChars: 16_000, // per message to the host
   figures: 3,
+  project: { files: 30, fileChars: 200_000, dataChars: 2_000_000, totalChars: 5_000_000 },
   figureBase64Chars: 1_500_000,
   graceMs: 1500, // after an interrupt request, before terminate()
 });
@@ -109,8 +110,8 @@ function onWorker(m) {
   } else if (m.type === "packages") {
     send({ type: "packages", id: m.id, names: (Array.isArray(m.names) ? m.names : []).slice(0, 10).map((x) => String(x).slice(0, 40)), ms: Number(m.ms) || 0 });
   } else if (m.type === "tests") {
-    const results = Array.isArray(m.results) ? m.results.slice(0, 50).map((r) => ({ name: String(r.name).slice(0, 80), doc: String(r.doc).slice(0, 300), ok: r.ok === true, message: String(r.message).slice(0, 600) })) : [];
-    send({ type: "tests", id: m.id, results });
+    const results = Array.isArray(m.results) ? m.results.slice(0, 50).map((r) => ({ name: String(r.name).slice(0, 80), doc: String(r.doc).slice(0, 300), ok: r.ok === true, message: String(r.message).slice(0, 600), ...(typeof r.file === "string" ? { file: r.file.slice(0, 120) } : {}) })) : [];
+    send({ type: "tests", id: m.id, results, own: m.own === true });
   } else if (m.type === "done" || m.type === "error") {
     finish(m.type, { error: m.error ? String(m.error).slice(0, 80) : undefined, ms: Number(m.ms) || 0 });
   }
@@ -139,6 +140,27 @@ function stop(reason) {
 }
 
 // ---------- Validation ----------
+// Project paths (same rules as academy/python/projects.mjs, checked again
+// here: the runner trusts nothing it receives).
+const SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,59}$/;
+const isPath = (p) => typeof p === "string" && p.length <= 120 && /\.(py|csv|json|txt|md)$/.test(p) && p.split("/").length <= 3 && p.split("/").every((x) => x !== "." && x !== ".." && SEGMENT.test(x));
+function checkProject(p) {
+  if (typeof p !== "object" || p === null || Array.isArray(p)) return "bad project";
+  if (!Array.isArray(p.files) || p.files.length < 1 || p.files.length > LIMITS.project.files) return "bad project files";
+  const seen = new Set();
+  let total = 0;
+  for (const f of p.files) {
+    if (!f || typeof f !== "object" || !isPath(f.path) || typeof f.text !== "string") return "bad project file";
+    if (f.text.length > (/\.(csv|json|txt)$/.test(f.path) ? LIMITS.project.dataChars : LIMITS.project.fileChars)) return "project file too large";
+    if (seen.has(f.path.toLowerCase())) return "duplicate project path";
+    seen.add(f.path.toLowerCase());
+    total += f.text.length;
+  }
+  if (total > LIMITS.project.totalChars) return "project too large";
+  if (typeof p.entry !== "string" || !p.entry.endsWith(".py") || !p.files.some((f) => f.path === p.entry)) return "bad entry";
+  if (p.runTests !== undefined && typeof p.runTests !== "boolean") return "bad project mode";
+  return null;
+}
 const isName = (s) => typeof s === "string" && /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/.test(s) && !s.includes("..");
 export function validate(m) {
   if (!m || typeof m !== "object" || Array.isArray(m) || m.v !== 1 || typeof m.type !== "string") return "bad envelope";
@@ -151,6 +173,11 @@ export function validate(m) {
   if (!Array.isArray(m.files) || m.files.length > LIMITS.files) return "too many files";
   for (const f of m.files) if (!f || typeof f !== "object" || !isName(f.name) || !(f.bytes instanceof ArrayBuffer) || f.bytes.byteLength > LIMITS.fileBytes) return "bad file";
   if (m.argv !== undefined && (!Array.isArray(m.argv) || m.argv.length > 10 || !m.argv.every((a) => typeof a === "string" && a.length <= 200))) return "bad argv";
+  if (m.project !== undefined && m.project !== null) {
+    const bad = checkProject(m.project);
+    if (bad) return bad;
+    if (m.code !== m.project.files.find((f) => f.path === m.project.entry).text) return "code is not the entry file";
+  }
   if (m.tests !== undefined && m.tests !== null) {
     if (typeof m.tests !== "object" || typeof m.tests.code !== "string" || m.tests.code.length > LIMITS.testsChars || !Number.isInteger(m.tests.seed)) return "bad tests";
   }
@@ -175,7 +202,7 @@ addEventListener("message", async (e) => {
   if (m.type === "stop") return stop("Stopped.");
   if (current) return send({ type: "rejected", reason: "busy", id: m.id });
   current = { id: m.id, chars: 0, figures: 0 };
-  if (m.tests) await useFreshWorker();
+  if (m.tests || m.project?.runTests) await useFreshWorker();
   else await workerReady;
   workerUsed = true;
   if (interrupt) Atomics.store(interrupt, 0, 0);
@@ -187,6 +214,7 @@ addEventListener("message", async (e) => {
     files: m.files.map((f) => ({ name: f.name, bytes: f.bytes.slice(0) })), // copies: the worker never shares the host's buffers
     tests: m.tests ? { code: m.tests.code, seed: m.tests.seed } : null,
     argv: m.argv ?? [],
+    project: m.project ? { entry: m.project.entry, runTests: !!m.project.runTests, files: m.project.files.map((f) => ({ path: f.path, text: f.text })) } : null,
   });
 });
 

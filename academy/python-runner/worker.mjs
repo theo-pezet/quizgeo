@@ -44,6 +44,18 @@ self.onmessage = async (e) => {
     harness.get("restore_baseline")();
     py.runPython("import shutil, os\nos.chdir('/')\nshutil.rmtree('/data', ignore_errors=True)\nos.makedirs('/data', exist_ok=True)\nos.chdir('/data')");
     for (const f of m.files) py.FS.writeFile("/data/" + f.name, new Uint8Array(f.bytes));
+    // A multi-file project: its files under /project, which becomes the
+    // working folder and the first place imports look (like "python main.py"
+    // run from the project folder). Removed and rewritten at every run.
+    py.runPython("import shutil\nshutil.rmtree('/project', ignore_errors=True)");
+    if (m.project) {
+      for (const f of m.project.files) {
+        const dir = "/project/" + f.path.split("/").slice(0, -1).join("/");
+        py.FS.mkdirTree(dir);
+        py.FS.writeFile("/project/" + f.path, f.text);
+      }
+      py.runPython("import os, sys\nos.chdir('/project')\nsys.path.insert(0, '/project')");
+    }
     // Output is sent in blocks (one message per line would flood the page)
     // and stops being sent past the cap; tests still see up to 1 MB of it.
     let buf = { stdout: "", stderr: "" };
@@ -63,7 +75,8 @@ self.onmessage = async (e) => {
     };
     py.setStdout({ batched: write("stdout") });
     py.setStderr({ batched: write("stderr") });
-    const imports = py.pyimport("pyodide.code").find_imports(m.code).toJs();
+    const sources = m.project ? m.project.files.filter((f) => f.path.endsWith(".py")).map((f) => f.text) : [m.code];
+    const imports = [...new Set(sources.flatMap((src) => { try { return py.pyimport("pyodide.code").find_imports(src).toJs(); } catch { return []; } }))];
     const known = py.lockfile?.packages ?? {};
     const outside = imports.filter((n) => known[n.toLowerCase()] && !PACKAGES.includes(n.toLowerCase()));
     if (outside.length) {
@@ -84,10 +97,21 @@ self.onmessage = async (e) => {
     ns = py.globals.get("dict")();
     ns.set("__name__", "__main__");
     // Command-line arguments for scripts (e.g. python utm_cleaner.py in.csv out.csv).
-    py.pyimport("sys").argv = py.toPy(["main.py", ...(m.argv ?? [])]);
+    const entry = m.project?.entry ?? "main.py";
+    py.pyimport("sys").argv = py.toPy([entry, ...(m.argv ?? [])]);
+    if (m.project?.runTests) {
+      // The learner's own test files (test_*.py, tests/…): imported and their
+      // test_ functions called, one result each. A small runner, not pytest.
+      const paths = m.project.files.filter((f) => /(^|\/)test_[^/]*\.py$/.test(f.path) || f.path.startsWith("tests/")).map((f) => f.path);
+      const results = harness.get("run_test_files")(py.toPy(paths));
+      flushAll();
+      post({ type: "tests", id, results: results.toJs({ dict_converter: Object.fromEntries }), own: true });
+      results.destroy();
+      return post({ type: "done", id, ms: performance.now() - t0 });
+    }
     let exitCode = 0;
     try {
-      exitCode = await harness.get("run_main")(m.code, ns);
+      exitCode = await harness.get("run_main")(m.code, ns, m.project ? "/project/" + entry : "main.py");
     } catch (err) {
       flushAll();
       post({ type: "stderr", id, text: cleanTraceback(String(err.message ?? err)) });

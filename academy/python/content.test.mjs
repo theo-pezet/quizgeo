@@ -215,3 +215,35 @@ test("Module 3 dataset: the reference figures are recomputed independently (Java
   const concepts = new Set(map.concepts.map((c) => c.id));
   for (const st of PANDAS_DRAFT.steps) assert.ok(concepts.has(st.skill.split(".")[1]), st.skill);
 });
+
+test("projects: files under /project, imports between them, the learner's own test files", { timeout: 120_000 }, async (t) => {
+  const env = await python();
+  if (!env) return t.skip("Pyodide not fetched (python-runner/fetch-pyodide.sh)");
+  const { py, harness } = env;
+  // As the worker does it.
+  const files = {
+    "main.py": "from cleaner import clean\nimport csv\nrows = list(csv.DictReader(open('data/in.csv')))\nprint([clean(r['x']) for r in rows])\n",
+    "cleaner.py": "def clean(s):\n    return s.strip().lower()\n",
+    "data/in.csv": "x\n A \nB\n",
+    "test_cleaner.py": "from cleaner import clean\ndef test_strip():\n    \"\"\"spaces go\"\"\"\n    assert clean(' a ') == 'a'\ndef test_wrong():\n    assert clean('A') == 'A', 'expected A'\n",
+    "tests/test_broken.py": "import nowhere\n",
+  };
+  py.runPython("import shutil\nshutil.rmtree('/project', ignore_errors=True)");
+  for (const [p, text] of Object.entries(files)) {
+    py.FS.mkdirTree("/project/" + p.split("/").slice(0, -1).join("/"));
+    py.FS.writeFile("/project/" + p, text);
+  }
+  py.runPython("import os, sys\nos.chdir('/project')\nsys.path.insert(0, '/project')");
+  const out = [];
+  py.setStdout({ batched: (x) => out.push(x) });
+  await harness.get("run_main")(files["main.py"], py.globals.get("dict")(), "/project/main.py");
+  assert.equal(out.join(""), "['a', 'b']");
+  const r = harness.get("run_test_files")(py.toPy(["test_cleaner.py", "tests/test_broken.py"])).toJs({ dict_converter: Object.fromEntries });
+  assert.deepEqual(r.map((x) => [x.name, x.ok]), [["test_strip", true], ["test_wrong", false], ["tests/test_broken.py", false]]);
+  assert.equal(r[0].doc, "spaces go");
+  assert.equal(r[1].message, "expected A");
+  assert.match(r[2].message, /ModuleNotFoundError.*tests\/test_broken.py, line 1/);
+  // An error inside a project file names that file.
+  await assert.rejects(harness.get("run_main")("from cleaner import clean\nclean(3)\n", py.globals.get("dict")(), "/project/main.py"), /cleaner\.py", line 2/);
+  py.runPython("import os\nos.chdir('/')");
+});

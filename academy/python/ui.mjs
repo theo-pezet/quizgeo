@@ -11,6 +11,8 @@ import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./con
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
 import { openIdbStorage } from "./idb.mjs";
+import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
+import { unzipProject } from "./unzip.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
@@ -87,6 +89,7 @@ export function createPythonUI(ctx) {
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
       MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p><div class="rows">${rows(m)}</div></div>`).join("") +
+      `<div class="section"><h2>Projects</h2><p class="muted">Several files, an entry point and your own tests, like on a computer.</p><div class="actions">${btn("Your projects", "py-projects")}</div></div>` +
       `<div class="section"><h2>Your Python work</h2><p class="muted tiny">Saved on this device, separately from your Finance Lab progress. A test run is evidence of correct behaviour on the tested cases, not a certificate; local tests can be bypassed.</p><div class="actions">${btn("Export my Python work", "py-backup")}<label class="btn">Import Python work <input type="file" id="pyImport" accept=".json,application/json" hidden></label></div><p class="tiny" id="pyImportResult" role="status"></p></div>`
     );
   }
@@ -329,11 +332,221 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+
+  // ---------- Multi-file projects ----------
+  // A project is a few files with one entry point, run together under
+  // /project. Only the open project's files go to the runner.
+  const pj = { id: null, path: null, confirmDelete: null, message: "" };
+  const TEMPLATES = {
+    empty: {
+      label: "Empty project",
+      entry: "main.py",
+      files: {
+        "main.py": 'from helpers import greet\n\nif __name__ == "__main__":\n    print(greet("Skilltrail"))\n',
+        "helpers.py": 'def greet(name):\n    return f"Hello, {name}!"\n',
+        "tests/test_helpers.py": 'from helpers import greet\n\n\ndef test_greet():\n    """greet() puts the name in the sentence"""\n    assert greet("Ana") == "Hello, Ana!"\n',
+        "README.md": "# My project\n\nRun: `python main.py`. Tests: `python -m pytest`.\n",
+      },
+    },
+  };
+  const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+
+  function projectsPage() {
+    const s = st();
+    const list = s.projects();
+    return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
+      heading("PYTHON PROJECTS", "Your projects", "Several files, one entry point, your own tests. Saved on this device with their history.") +
+      (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
+      `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
+      `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div>` +
+      `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
+      `<p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>`;
+  }
+
+  function projectPage(id) {
+    const s = st();
+    const p = s.project(id);
+    if (!p) return projectsPage();
+    if (pj.id !== id) Object.assign(pj, { id, path: p.entry, confirmDelete: null });
+    if (!p.files[pj.path]) pj.path = p.entry;
+    const f = p.files[pj.path];
+    const paths = Object.keys(p.files).sort((a, b) => (a === p.entry ? -1 : b === p.entry ? 1 : a.localeCompare(b)));
+    const history = [...f.revisions].reverse().slice(0, 12);
+    return `<div class="actions back">${btn("← Your projects", "py-projects")}</div>
+<div class="pyws">
+ <section class="pybrief" aria-labelledby="pyTitle">
+  <p class="eyebrow">PROJECT</p>
+  <h1 id="pyTitle">${esc(p.id)}</h1>
+  <h2>Files</h2>
+  <div class="rows" role="list">${paths.map((x) => `<div role="listitem" class="between"><button class="linkish${x === pj.path ? " current" : ""}" data-action="py-pjfile-${esc(x)}" aria-current="${x === pj.path}">${esc(x)}</button><span class="tiny muted">${x === p.entry ? "entry point" : esc(p.files[x].type)}</span></div>`).join("")}</div>
+  <div class="actions"><label class="tiny">New file <input id="pyNewFile" maxlength="120" autocomplete="off" placeholder="cleaner.py, data/x.csv, tests/test_x.py"></label>${btn("Add", "py-pjadd")}</div>
+  ${p.deleted?.length ? `<details class="pydocs"><summary>Deleted files (${p.deleted.length})</summary>${p.deleted.map((d, i) => `<p class="between"><span>${esc(d.path)} <span class="tiny muted">${esc(d.at.slice(0, 16).replace("T", " "))}</span></span>${btn("Restore", "py-pjrestore-" + i)}</p>`).join("")}</details>` : ""}
+  <details class="pydocs"><summary>History of ${esc(pj.path)}</summary>${history.map((r) => `<p class="between"><span class="tiny">${esc(r.at.slice(0, 16).replace("T", " "))} · ${esc(r.kind)}${r.id === f.head ? " · current" : ""}</span>${r.id === f.head ? "" : btn("Put back", "py-pjrev-" + r.id)}</p>`).join("")}<p class="tiny muted">Putting a version back adds it on top: nothing is erased.</p></details>
+  <p class="tiny muted">Your test files (test_*.py, tests/…) run with Skilltrail's small test runner: test_ functions and assert, no pytest fixtures. The export runs with pytest on your computer.</p>
+ </section>
+ <section class="pyeditor" aria-label="Code">
+  <div class="between"><span class="pyfile">${esc(pj.path)}</span><span class="tiny muted" id="pySaved" role="status">${esc(pj.message || (s.readOnly() ? "Not saved in this tab" : "Saved on this device"))}</span></div>
+  <textarea id="pyCode" data-project="${esc(p.id)}" data-path="${esc(pj.path)}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(pj.path)}" aria-describedby="pyKeys">${esc(headOf(f))}</textarea>
+  <p class="tiny muted" id="pyKeys">Tab indents · Shift+Tab unindents · Ctrl/⌘+Enter runs ${esc(p.entry)} · Esc then Tab leaves the editor</p>
+  <div class="actions">
+   ${btn("Run " + p.entry, "py-pjrun", true)}${btn("Run my tests", "py-pjtest")}${btn("Stop", "py-stop")}${btn("Export (.zip)", "py-pjzip")}
+   ${f.type === "python" && pj.path !== p.entry ? btn("Make this the entry point", "py-pjentry-" + pj.path) : ""}
+   ${pj.path === p.entry ? "" : pj.confirmDelete === pj.path ? `<span class="pyconfirm">Delete ${esc(pj.path)}? It stays in “Deleted files”. ${btn("Yes, delete", "py-pjdelyes-" + pj.path)} ${btn("Cancel", "py-pjdelno")}</span>` : btn("Delete…", "py-pjdel-" + pj.path)}
+  </div>
+ </section>
+ <section class="pyresults" aria-label="Results">
+  <p class="tag" id="pyStatus" role="status" data-runs="${runsFinished}">${esc(runnerLine())}</p>
+  <h2>Console</h2>
+  <pre id="pyConsole" class="pyconsole" tabindex="0" aria-label="Program output"></pre>
+  <div id="pyExplain" aria-live="polite"></div>
+  <h2>Your tests</h2>
+  <ul id="pyTests" class="pytests"><li class="muted">Not run yet.</li></ul>
+  <div id="pyFigures"></div>
+ </section>
+</div>`;
+  }
+
+  function saveProjectNow(kind = "autosave") {
+    const el = document.getElementById("pyCode");
+    if (!el?.dataset.project) return true;
+    const r = st().saveProjectFile(el.dataset.project, el.dataset.path, el.value, kind);
+    const saved = document.getElementById("pySaved");
+    if (saved) saved.textContent = r.ok ? "Saved on this device" : "Not saved: " + r.why;
+    return r.ok;
+  }
+
+  async function runProject(withTests) {
+    if (running || !pj.id) return;
+    saveProjectNow(withTests ? "test" : "run");
+    const p = st().project(pj.id);
+    const done = () => (document.getElementById("pyStatus").dataset.runs = String(++runsFinished));
+    if (!(await ensureRunner())) return void done();
+    running = true;
+    document.getElementById("pyConsole").textContent = "";
+    document.getElementById("pyExplain").textContent = "";
+    document.getElementById("pyFigures").textContent = "";
+    setStatus(withTests ? "Running your tests…" : `Running ${p.entry}…`);
+    pending = [];
+    const files = runFiles(p);
+    const r = await client.run(files.find((x) => x.path === p.entry).text, { timeoutMs: 20000, project: { entry: p.entry, files, ...(withTests ? { runTests: true } : {}) }, onOutput: out });
+    running = false;
+    flushOut();
+    const secs = ((r.wallMs ?? 0) / 1000).toFixed(2);
+    if (r.type === "rejected") setStatus("The runner refused this run (" + r.message + ").");
+    else if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), setStatus("Stopped — your files are kept."));
+    else if (r.type === "error") (setStatus(`Stopped on an error (${secs} s)`), showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join(""))));
+    else setStatus(`Finished in ${secs} s`);
+    for (const png of r.figures ?? []) {
+      const img = document.createElement("img");
+      img.alt = "Chart produced by your code";
+      img.src = "data:image/png;base64," + png;
+      document.getElementById("pyFigures").append(img);
+    }
+    if (withTests) {
+      const el = document.getElementById("pyTests");
+      const t = r.tests ?? [];
+      el.innerHTML = t.length
+        ? t.map((x) => `<li class="${x.ok ? "pass" : "fail"}"><span>${esc(x.doc)}</span> <span class="tiny muted">${esc(x.file ?? "")}</span>${x.ok ? "" : `<br><span class="tiny">${esc(x.message)}</span>`}</li>`).join("") + `<li class="muted tiny">${t.filter((x) => x.ok).length} / ${t.length} passed. These are your own tests: they show what you chose to check, not a grade.</li>`
+        : `<li class="muted">No test file found: add a file named test_something.py (or put it in tests/).</li>`;
+    }
+    done();
+  }
+
+  function projectRerender(focus = "#pyCode") {
+    ctx.go("python:project:" + pj.id, focus);
+  }
+
+  function projectClick(verb, arg) {
+    const s = st();
+    const show = (r, okMessage) => ((pj.message = r.ok ? okMessage : "Not done: " + r.why), projectRerender());
+    switch (verb) {
+      case "projects":
+        pj.message = "";
+        return ctx.go("python:projects", "#pyTitle");
+      case "pjopen":
+        pj.message = "";
+        return ctx.go("python:project:" + arg, "#pyTitle");
+      case "pjnew": {
+        const name = slug(document.getElementById("pyNewName")?.value ?? "");
+        const t = TEMPLATES[document.getElementById("pyNewTemplate")?.value] ?? TEMPLATES.empty;
+        if (!name) return (pj.message = "Give the project a name (letters and digits)."), ctx.go("python:projects", "#pyNewName");
+        if (s.project(name)) return (pj.message = `A project named ${name} already exists.`), ctx.go("python:projects", "#pyNewName");
+        try {
+          s.startProject(name, t.entry, t.files);
+        } catch (e) {
+          return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
+        }
+        pj.message = "";
+        return ctx.go("python:project:" + name, "#pyCode");
+      }
+      case "pjfile":
+        saveProjectNow();
+        Object.assign(pj, { path: arg, confirmDelete: null, message: "" });
+        return projectRerender();
+      case "pjadd": {
+        saveProjectNow();
+        const path = (document.getElementById("pyNewFile")?.value ?? "").trim();
+        const bad = checkPath(path);
+        if (bad) return (pj.message = `“${path}”: ${bad}.`), projectRerender("#pyNewFile");
+        const r = s.saveProjectFile(pj.id, path, "", "start");
+        if (r.ok) pj.path = path;
+        return show(r, `${path} added.`);
+      }
+      case "pjdel":
+        pj.confirmDelete = arg;
+        return projectRerender('[data-action^="py-pjdelyes"]');
+      case "pjdelno":
+        pj.confirmDelete = null;
+        return projectRerender();
+      case "pjdelyes":
+        pj.confirmDelete = null;
+        saveProjectNow();
+        return show(s.deleteProjectFile(pj.id, arg), `${arg} moved to “Deleted files”.`);
+      case "pjrestore":
+        return show(s.restoreProjectFile(pj.id, Number(arg)), "File restored.");
+      case "pjentry":
+        return show(s.setProjectEntry(pj.id, arg), `${arg} is now the entry point.`);
+      case "pjrev":
+        return show(s.restoreProjectRevision(pj.id, pj.path, arg), "That version is back on top.");
+      case "pjrun":
+        return runProject(false);
+      case "pjtest":
+        return runProject(true);
+      case "pjzip": {
+        saveProjectNow();
+        const p = s.project(pj.id);
+        const root = pj.id.replace(/-/g, "_");
+        const files = runFiles(p).map((f) => [root + "/" + f.path, f.text]);
+        files.push([root + "/skilltrail-project.json", JSON.stringify({ format: "skilltrail.python.project", version: 2, project: p.id, entry: p.entry, exportedAt: new Date().toISOString(), python: ">=3.10" }, null, 1)]);
+        return download(root + ".zip", new Blob([zip(files)], { type: "application/zip" }));
+      }
+    }
+  }
+
+  async function importProject(file) {
+    const s = st();
+    try {
+      const { files, root, skipped } = await unzipProject(await file.arrayBuffer());
+      delete files["skilltrail-project.json"];
+      let entry = files["main.py"] !== undefined ? "main.py" : Object.keys(files).find((p) => p.endsWith(".py") && !/(^|\/)test_/.test(p) && !p.startsWith("tests/"));
+      if (!entry) throw Error("No .py file to run in this archive.");
+      let name = slug(root || file.name.replace(/\.zip$/i, "")) || "imported";
+      for (let i = 2; s.project(name); i++) name = slug(root || "imported").slice(0, 36) + "-" + i;
+      s.startProject(name, entry, files);
+      pj.message = `Imported as ${name}: ${Object.keys(files).length} files${skipped.length ? `, ${skipped.length} system files skipped` : ""}. Entry point: ${entry}.`;
+      return ctx.go("python:project:" + name, "#pyTitle");
+    } catch (e) {
+      pj.message = "Nothing imported: " + e.message;
+      return ctx.go("python:projects", "#pyProjectResult");
+    }
+  }
+
   // ---------- Events from the shell ----------
   function click(action) {
     const [verb, ...rest] = action.slice(3).split("-");
     const arg = rest.join("-");
     const ex = exerciseById[arg];
+    if (verb === "projects" || verb.startsWith("pj")) return projectClick(verb, arg);
     switch (verb) {
       case "home":
         return ctx.go("python");
@@ -412,10 +625,16 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     }
     if (el.id !== "pyCode") return;
     clearTimeout(timer);
+    if (el.dataset.project) return void (timer = setTimeout(() => saveProjectNow(), 500));
     timer = setTimeout(() => saveNow(el.dataset.exercise, el.value), 500);
   }
 
   async function change(el) {
+    if (el.id === "pyProjectImport" && el.files?.[0]) {
+      const f = el.files[0];
+      el.value = "";
+      return importProject(f);
+    }
     if (el.id !== "pyImport" || !el.files?.[0]) return;
     const out = document.getElementById("pyImportResult");
     try {
@@ -437,7 +656,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     if (e.key === "Escape") return (escaped = true);
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
-      return execute(exerciseById[t.dataset.exercise], false);
+      return t.dataset.project ? runProject(false) : execute(exerciseById[t.dataset.exercise], false);
     }
     if (e.key === "Tab" && !escaped) {
       e.preventDefault();
@@ -492,6 +711,11 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     if (!page.startsWith("python")) return null;
     if (!backing) return heading("PYTHON WORKSPACE", "Opening your Python work…", "Reading what this device has saved.");
     if (page === "python") return overview();
+    if (page === "python:projects") return projectsPage();
+    if (page.startsWith("python:project:")) {
+      queueMicrotask(() => ensureRunner());
+      return projectPage(page.slice(15));
+    }
     if (page.startsWith("python:")) {
       const ex = exerciseById[page.slice(7)];
       if (!ex) return overview();
@@ -500,6 +724,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     }
     return null;
   }
-  const crumb = (page) => (page === "python" ? "Python workspace" : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? ""));
+  const crumb = (page) =>
+    page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
   return { prepare, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

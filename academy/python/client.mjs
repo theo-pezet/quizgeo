@@ -58,12 +58,13 @@ export function createClient() {
       run.onOutput?.("status", `Loaded ${run.packages.names.join(", ")} in ${(run.packages.ms / 1000).toFixed(1)} s`);
     } else if (m.type === "tests") {
       run.tests = Array.isArray(m.results)
-        ? m.results.slice(0, HOST_LIMITS.testResults).map((r) => ({ name: String(r?.name ?? "").slice(0, 80), doc: String(r?.doc ?? "").slice(0, 300), ok: r?.ok === true, message: String(r?.message ?? "").slice(0, 600) }))
+        ? m.results.slice(0, HOST_LIMITS.testResults).map((r) => ({ name: String(r?.name ?? "").slice(0, 80), doc: String(r?.doc ?? "").slice(0, 300), ok: r?.ok === true, message: String(r?.message ?? "").slice(0, 600), ...(typeof r?.file === "string" ? { file: r.file.slice(0, 120) } : {}) }))
         : [];
+      run.ownTests = m.own === true;
     } else if (["done", "error", "stopped", "rejected"].includes(m.type)) {
       current = null;
       clearTimeout(run.watchdog);
-      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, packages: run.packages ?? null, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
+      run.resolve({ type: m.type, error: typeof m.error === "string" ? m.error.slice(0, 80) : null, message: typeof m.message === "string" ? m.message.slice(0, 200) : typeof m.reason === "string" ? m.reason.slice(0, 80) : null, out: run.out, tests: run.tests, figures: run.figures, packages: run.packages ?? null, ownTests: run.ownTests === true, ms: Number(m.ms) || 0, wallMs: performance.now() - run.t0 });
     }
   }
   const emit = (ev) => listeners.forEach((f) => f(ev));
@@ -120,7 +121,10 @@ export function createClient() {
       }
       return new Promise((r) => readyWaiters.push(r));
     },
-    run(code, { files = [], tests = null, timeoutMs = 10000, argv = [], onOutput } = {}) {
+    // project: { entry, files: [{ path, text }], runTests? } — a multi-file
+    // project (only the open project's files: never the whole save).
+    // code is then the entry file's text.
+    run(code, { files = [], tests = null, timeoutMs = 10000, argv = [], onOutput, project = null } = {}) {
       if (!readyInfo) return Promise.resolve({ type: "rejected", message: "not ready", out: [], tests: null, figures: [] });
       if (current) return Promise.resolve({ type: "rejected", message: "busy", out: [], tests: null, figures: [] });
       const id = "r" + ++seq + "-" + Math.random().toString(36).slice(2, 10);
@@ -136,7 +140,7 @@ export function createClient() {
           emit({ type: "lost" });
           resolve({ type: "stopped", error: null, message: "The Python runner stopped answering. It will be restarted; your code is safe.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
         }, timeoutMs + 15000);
-        frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs, argv }, origin);
+        frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs, argv, ...(project ? { project } : {}) }, origin);
       });
     },
     stop() {

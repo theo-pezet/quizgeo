@@ -13,7 +13,8 @@ import { uuid } from "../ids.mjs";
 
 export const PROJECT_LIMITS = Object.freeze({ files: 30, fileChars: 200_000, dataChars: 2_000_000, totalChars: 5_000_000, revisionsPerFile: 30, pathChars: 120 });
 const SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,59}$/;
-const KINDS = ["autosave", "run", "test", "reset", "import", "start"];
+const KINDS = ["autosave", "run", "test", "reset", "import", "start", "restore"];
+const DELETED_KEPT = 20;
 
 export function checkPath(path) {
   if (typeof path !== "string" || !path || path.length > PROJECT_LIMITS.pathChars) return "the name is empty or too long";
@@ -25,8 +26,13 @@ export function checkPath(path) {
     if (!SEGMENT.test(p)) return "letters, digits, _ - and . only (no space, no leading dot)";
   }
   if (!typeOf(path)) return "allowed types: .py, .csv, .json, .txt, .md";
+  if (path.endsWith(".py") && SHADOWING.has(parts[0].replace(/\.py$/, "").toLowerCase())) return `“${parts[0]}” would hide Python's own ${parts[0].replace(/\.py$/, "")} module: choose another name`;
   return null;
 }
+
+// A file named like a library module (pandas.py, csv.py…) would be imported
+// instead of the library: a classic, confusing bug. Refused with a reason.
+const SHADOWING = new Set("pandas numpy matplotlib scipy csv json math random statistics os sys re datetime time collections string typing pathlib io functools itertools decimal fractions unittest pytest test types copy abc enum logging urllib http email html xml zipfile shutil glob calendar locale operator dataclasses textwrap pprint warnings traceback inspect ast code site builtins js pyodide micropip".split(" "));
 
 export function typeOf(path) {
   const name = path.split("/").at(-1);
@@ -64,6 +70,14 @@ export function validateProject(id, p) {
     total += f.revisions.find((r) => r.id === f.head).content.length;
   }
   if (total > PROJECT_LIMITS.totalChars) fail("total size");
+  if (p.deleted !== undefined) {
+    if (!Array.isArray(p.deleted) || p.deleted.length > DELETED_KEPT) fail("deleted files");
+    for (const d of p.deleted) {
+      if (!d || checkPath(d.path) || typeof d.at !== "string" || !Number.isFinite(Date.parse(d.at)) || !d.file || d.file.type !== typeOf(d.path) || !Array.isArray(d.file.revisions) || !d.file.revisions.length || d.file.revisions.length > PROJECT_LIMITS.revisionsPerFile) fail("deleted file");
+      for (const r of d.file.revisions) if (!r || typeof r.id !== "string" || typeof r.content !== "string" || r.content.length > maxChars(d.path) || !KINDS.includes(r.kind)) fail("deleted file revision");
+      if (!d.file.revisions.some((r) => r.id === d.file.head)) fail("deleted file head");
+    }
+  }
   if (typeof p.entry !== "string" || !p.files[p.entry] || p.files[p.entry].type !== "python") fail("entry point must be a .py file of the project");
 }
 
@@ -113,12 +127,40 @@ export function saveFile(p, path, content, kind, at, mergeMs = 120_000) {
   return null;
 }
 
-// Removing a file keeps nothing of it: asked with a confirmation in the UI.
-export function deleteFile(p, path) {
+// Removing a file (after a confirmation in the UI) moves it, with its
+// history, to the project's "deleted files": the last 20 can be restored.
+export function deleteFile(p, path, at = new Date().toISOString()) {
   if (path === p.entry) return "the entry point cannot be deleted";
   if (!p.files[path]) return "no such file";
+  (p.deleted ??= []).push({ path, at, file: p.files[path] });
+  while (p.deleted.length > DELETED_KEPT) p.deleted.shift();
   delete p.files[path];
+  p.updatedAt = at;
   return null;
+}
+
+export function restoreDeleted(p, index, at) {
+  const d = p.deleted?.[index];
+  if (!d) return "no such deleted file";
+  if (Object.keys(p.files).some((x) => x.toLowerCase() === d.path.toLowerCase())) return `a file named ${d.path} already exists: rename or delete it first`;
+  if (Object.keys(p.files).length >= PROJECT_LIMITS.files) return `at most ${PROJECT_LIMITS.files} files per project`;
+  p.files[d.path] = d.file;
+  p.deleted.splice(index, 1);
+  p.updatedAt = at;
+  return null;
+}
+
+export function setEntry(p, path) {
+  if (!p.files[path] || p.files[path].type !== "python") return "the entry point must be a .py file that is not a test";
+  p.entry = path;
+  return null;
+}
+
+// Puts an older revision back on top (a new "restore" revision: nothing is lost).
+export function restoreRevision(p, path, revisionId, at) {
+  const r = p.files[path]?.revisions.find((x) => x.id === revisionId);
+  if (!r) return "no such version";
+  return saveFile(p, path, r.content, "restore", at);
 }
 
 // The files the runner receives for a run: the project's current heads only.

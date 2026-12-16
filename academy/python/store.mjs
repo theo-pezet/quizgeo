@@ -11,7 +11,7 @@
 //   and never overwrites a save it could not read.
 
 import { uuid, canonical } from "../ids.mjs";
-import { validateProject, newProject, saveFile, deleteFile } from "./projects.mjs";
+import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision } from "./projects.mjs";
 
 export const KEY = "skilltrail.python.v1";
 export const SCHEMA = "skilltrail.python";
@@ -125,6 +125,24 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       return false;
     }
   }
+  // Returns { ok, why }: why says what was refused (shown next to the file).
+  function changeProject(id, f) {
+    if (!data.projects[id]) return { ok: false, why: "unknown project" };
+    if (readOnly) return { ok: false, why: problem ?? "saving is paused in this tab" };
+    const copy = structuredClone(data.projects[id]);
+    const why = f(copy);
+    if (why) return { ok: false, why };
+    try {
+      validateProject(id, copy);
+    } catch (e) {
+      return { ok: false, why: e.message };
+    }
+    const before = data.projects[id];
+    data.projects[id] = copy;
+    if (persist()) return { ok: true };
+    data.projects[id] = before;
+    return { ok: false, why: problem ?? "not saved" };
+  }
   const api = {
     // A write that failed after the fact (IndexedDB is asynchronous).
     fail(e) {
@@ -194,27 +212,23 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
     attemptsOf: (exerciseId) => data.attempts.filter((a) => a.exerciseId === exerciseId),
     // ---------- Multi-file projects (format 2) ----------
     project: (id) => data.projects[id] ?? null,
+    // Creates a project once (an existing one is never replaced). Throws
+    // on invalid names or contents.
     startProject(id, entry, files) {
+      if (!isId(id)) throw Error("invalid project id");
       if (data.projects[id]) return data.projects[id];
       data.projects[id] = newProject(id, entry, files, now());
       persist();
       return data.projects[id];
     },
-    saveProjectFile(id, path, content, kind = "autosave") {
-      const p = data.projects[id];
-      if (!p) throw Error("Unknown project");
-      const why = saveFile(p, path, content, kind, now());
-      if (why) {
-        problem = why;
-        return false;
-      }
-      return persist();
-    },
-    deleteProjectFile(id, path) {
-      const why = deleteFile(data.projects[id], path);
-      if (why) return (problem = why), false;
-      return persist();
-    },
+    // Every project change works on a copy, checked before it replaces the
+    // project: a refused change leaves nothing half-done.
+    saveProjectFile: (id, path, content, kind = "autosave") => changeProject(id, (p) => saveFile(p, path, content, kind, now())),
+    deleteProjectFile: (id, path) => changeProject(id, (p) => deleteFile(p, path, now())),
+    restoreProjectFile: (id, index) => changeProject(id, (p) => restoreDeleted(p, index, now())),
+    setProjectEntry: (id, path) => changeProject(id, (p) => setEntry(p, path)),
+    restoreProjectRevision: (id, path, revisionId) => changeProject(id, (p) => restoreRevision(p, path, revisionId, now())),
+    projects: () => Object.values(data.projects).sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)),
     // Self-assessment of an open project (not evidence).
     review: (projectId) => data.reviews?.[projectId] ?? null,
     saveReview(projectId, checked) {
