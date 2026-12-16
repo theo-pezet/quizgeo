@@ -9,7 +9,8 @@
 
 import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
-import { openPythonStore, status, exportBackup, mergeBackup } from "./store.mjs";
+import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
+import { openIdbStorage } from "./idb.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
@@ -27,7 +28,44 @@ export function createPythonUI(ctx) {
   let running = false;
   let lastSeed = null;
   let runsFinished = 0; // exposed as data-runs on #pyStatus (for tests and assistive checks)
-  const st = () => (store ??= openPythonStore(ctx.storage(), { writable: ctx.writable() }));
+  // Storage: IndexedDB (format 2, python/idb.mjs), opened once per page
+  // load; localStorage when IndexedDB cannot be opened. Until it is open
+  // the Python pages show a short "opening" line.
+  let backing = null; // { storage, report, notice }
+  let storageNotice = null;
+  async function prepare() {
+    const writable = ctx.writable();
+    try {
+      const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
+      backing = b;
+      b.onError((e) => {
+        store?.fail(e);
+        setStatus(e.message);
+      });
+      if (b.report.legacyChanged && writable) {
+        // An older Academy tab saved format 1 after the migration: merge it
+        // in with the import rules (nothing already here is overwritten).
+        try {
+          const r = mergeBackup(st(), JSON.stringify({ format: BACKUP_FORMAT, version: 2, data: JSON.parse(b.report.legacyText) }));
+          await b.flush();
+          if (!b.error()) await b.acceptLegacy(b.report.legacyText);
+          storageNotice = "Work saved by an older version of this page was added to your Python work." + (r.conflicts.length ? ` ${r.conflicts.length} item(s) differed: the version already here was kept.` : "");
+        } catch (e) {
+          storageNotice = "Work saved by an older version of this page could not be added (" + (e?.message ?? e) + "). It is kept as it was.";
+        }
+      }
+    } catch (e) {
+      backing = { storage: ctx.storage(), report: { mode: "localstorage", reason: String(e?.message ?? e) } };
+      storageNotice =
+        e?.name === "LegacyUnreadable"
+          ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
+          : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
+    }
+    ctx.rerender?.();
+    return backing.report;
+  }
+  // Before the database is open: a read-only look (never cached).
+  const st = () => (backing ? (store ??= openPythonStore(backing.storage, { writable: ctx.writable() })) : openPythonStore(ctx.storage(), { writable: false }));
 
   client.on((ev) => {
     if (ev.type === "restarted") setStatus("Python restarted (your code is safe).");
@@ -47,6 +85,7 @@ export function createPythonUI(ctx) {
     return (
       heading("PYTHON WORKSPACE", "Write and run real Python", "Python runs in your browser, on this device. It loads only when you open an exercise (a few seconds the first time).") +
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
+      (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
       MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p><div class="rows">${rows(m)}</div></div>`).join("") +
       `<div class="section"><h2>Your Python work</h2><p class="muted tiny">Saved on this device, separately from your Finance Lab progress. A test run is evidence of correct behaviour on the tested cases, not a certificate; local tests can be bypassed.</p><div class="actions">${btn("Export my Python work", "py-backup")}<label class="btn">Import Python work <input type="file" id="pyImport" accept=".json,application/json" hidden></label></div><p class="tiny" id="pyImportResult" role="status"></p></div>`
     );
@@ -450,6 +489,8 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
   }
 
   function render(page) {
+    if (!page.startsWith("python")) return null;
+    if (!backing) return heading("PYTHON WORKSPACE", "Opening your Python work…", "Reading what this device has saved.");
     if (page === "python") return overview();
     if (page.startsWith("python:")) {
       const ex = exerciseById[page.slice(7)];
@@ -460,5 +501,5 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     return null;
   }
   const crumb = (page) => (page === "python" ? "Python workspace" : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? ""));
-  return { render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

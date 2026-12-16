@@ -44,7 +44,9 @@ function openDb(idb) {
 }
 
 // validate(text) must throw on an invalid format-1/2 document.
-export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, legacy = globalThis.localStorage, validate, now = () => new Date().toISOString() } = {}) {
+// migrate: false (a tab without the write lock) never writes anything: with
+// nothing in IndexedDB yet it reads the format-1 save as it is.
+export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, legacy = globalThis.localStorage, validate, migrate = true, now = () => new Date().toISOString() } = {}) {
   if (!idb) throw Error("IndexedDB is not available");
   const db = await openDb(idb);
   const get = async (key) => {
@@ -58,8 +60,17 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
   try {
     legacyText = legacy?.getItem(LEGACY_KEY) ?? null;
   } catch {}
+  if (!state && legacyText != null && !migrate) {
+    db.close();
+    return { storage: { getItem: (k) => (k === LEGACY_KEY ? legacyText : null), setItem() { throw Error("read-only tab"); } }, report: { ...report, mode: "localstorage-readonly" }, flush: async () => {}, onError() {}, error: () => null, acceptLegacy: async () => {}, close() {}, meta: () => null };
+  }
   if (!state && legacyText != null) {
-    validate(legacyText); // an unreadable legacy save is not migrated (and stays untouched)
+    try {
+      validate(legacyText); // an unreadable legacy save is not migrated (and stays untouched)
+    } catch (e) {
+      db.close();
+      throw Object.assign(Error("The saved format-1 work could not be read: " + (e?.message ?? e)), { name: "LegacyUnreadable" });
+    }
     const hash = await sha256(legacyText);
     const tx = db.transaction("kv", "readwrite");
     tx.objectStore("kv").put({ text: legacyText, rev: 1 }, "state");
@@ -69,7 +80,7 @@ export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, le
     state = await get("state");
     meta = await get("meta");
   }
-  if (meta?.migratedFrom && !meta.verified && state) {
+  if (meta?.migratedFrom && !meta.verified && state && migrate) {
     // Verify: the stored document is exactly the old text, or (if the
     // workspace has written since) a valid document — never empty.
     const ok = state.text === legacyText ? true : (validate(state.text), true);

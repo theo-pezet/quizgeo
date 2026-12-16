@@ -58,6 +58,8 @@ with sync_playwright() as pw:
         r = page.evaluate(RUN, [code, tests, files])
         res["runs"].append({"label": label, "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": (r["packages"] or {}).get("ms"), "start_ms": round(r["startMs"])})
         print(f"{label}: {r['type']} {r['wallMs']:.0f} ms (packages {(r['packages'] or {}).get('ms')})", flush=True)
+        if r["type"] != "done":
+            print("  output: " + r["out"][-600:].replace("\n", "\n  "), flush=True)
         return r
     r = run("core: Python ready + print", "print(sum(range(10)))")
     res["ready_ms"] = r["info"].get("loadMs") if isinstance(r["info"], dict) else None
@@ -69,7 +71,7 @@ with sync_playwright() as pw:
     check("pandas reads the dataset (93 rows, 8 columns)", r["type"] == "done" and "(93, 8)" in r["out"], r["out"][-200:])
     kpis = """
 import pandas as pd, json
-df = pd.read_csv('/data/campaigns.csv', dtype=str)
+df = pd.read_csv('/data/campaigns.csv', dtype=str, keep_default_na=False)
 df = df[df['campaign'].str.strip().str.upper() != 'TOTAL'].drop_duplicates()
 def amount(t):
     t = (t or '').replace('\\u00a0', '').replace(' ', '').removeprefix('€')

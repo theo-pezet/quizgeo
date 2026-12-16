@@ -76,6 +76,26 @@ def wait_until(p, expr, timeout=20000):
     raise AssertionError("timed out waiting for: " + expr)
 
 
+IDB_READ = """async (key) => {
+  const db = await new Promise((ok, ko) => { const r = indexedDB.open('skilltrail-python'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+  if (!db.objectStoreNames.contains('kv')) { db.close(); return null; }
+  const v = await new Promise((ok, ko) => { const r = db.transaction('kv').objectStore('kv').get(key); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+  db.close();
+  return v ?? null;
+}"""
+
+
+def saved(p, check=lambda s: True, timeout=5):
+    """The Python work as saved in IndexedDB (writes are asynchronous: poll)."""
+    end = time.time() + timeout
+    while True:
+        v = p.evaluate(IDB_READ, "state")
+        s = json.loads(v["text"]) if v else None
+        if (s is not None and check(s)) or time.time() > end:
+            return s
+        time.sleep(0.1)
+
+
 def act(p, action):
     p.locator(f'[data-action="{action}"]:visible').first.click()
 
@@ -120,8 +140,8 @@ def test_flow_error_explained_tests_saved(page, origins):
     code = page.input_value("#pyCode").replace("ctr = ...", "ctr = clicks / impressions * 100")
     run(page, code, tests=True)
     assert "2 / 2 passed" in page.inner_text("#pyTests")
-    saved = page.evaluate("JSON.parse(localStorage.getItem('skilltrail.python.v1'))")
-    assert saved["attempts"][-1]["ok"] is True
+    doc = saved(page, lambda s: s["attempts"])
+    assert doc["attempts"][-1]["ok"] is True
     page.reload()
     page.wait_for_selector("#nav button")
     open_exercise(page)
@@ -138,7 +158,7 @@ def test_hints_solution_and_reset(page):
     act(page, "py-reset-py0.pacing")
     act(page, "py-resetyes-py0.pacing")
     assert "weeks = 0" in page.input_value("#pyCode")
-    s = page.evaluate("JSON.parse(localStorage.getItem('skilltrail.python.v1'))")
+    s = saved(page, lambda s: len(s["help"]) == 2 and "reset" in [r["kind"] for r in s["exercises"].get("py0.pacing", {}).get("revisions", [])])
     kinds = [r["kind"] for r in s["exercises"]["py0.pacing"]["revisions"]]
     assert "reset" in kinds and any(r["code"] == "# my attempt\n" for r in s["exercises"]["py0.pacing"]["revisions"])
     assert sorted(h["type"] for h in s["help"]) == ["hint-1", "solution"]
@@ -230,7 +250,7 @@ def test_utm_project_runs_exports_and_works_locally(page, origins, tmp_path, pyb
     run(page, script, tests=True, ex="py1.utm-6")
     assert "passed" in page.inner_text("#pyTests") and "✗" not in page.inner_text("#pyTests")
     page.locator('#pyGrid input[value="0"]').check()
-    assert page.evaluate("JSON.parse(localStorage.getItem('skilltrail.python.v1')).reviews['utm-url-cleaner'].checked") == [0]
+    assert saved(page, lambda s: "utm-url-cleaner" in s["reviews"])["reviews"]["utm-url-cleaner"]["checked"] == [0]
     with page.expect_download() as d:
         act(page, "py-zip-py1.utm-6")
     z = tmp_path / "p.zip"
@@ -292,3 +312,60 @@ def test_questions_module2_and_passport(page):
     text = page.inner_text("#pyPassport")
     assert "Read a traceback: line and error type" in text and "Shown on your own" in text
     assert page.errors == []
+
+
+FORMAT1 = {
+    "schema": "skilltrail.python",
+    "version": 1,
+    "exercises": {"py0.ctr": {"head": "r-1", "revisions": [{"id": "r-1", "at": "2026-11-02T10:00:00.000Z", "kind": "run", "code": "# saved by format 1\nctr = 3\n"}]}},
+    "attempts": [],
+    "help": [],
+    "reviews": {},
+}
+
+
+def test_migration_to_indexeddb(page, origins):
+    """Format 1 (localStorage) → IndexedDB: verified, kept, done once, and a
+    later write of format 1 by an older tab is merged without overwriting."""
+    old = json.dumps(FORMAT1)
+    page.evaluate("t => localStorage.setItem('skilltrail.python.v1', t)", old)
+    page.reload()
+    page.wait_for_selector("#nav button")
+    open_exercise(page)
+    assert "saved by format 1" in page.input_value("#pyCode")
+    assert page.evaluate("localStorage.getItem('skilltrail.python.v1')") == old, "the old save is never deleted nor changed"
+    marker = json.loads(page.evaluate("localStorage.getItem('skilltrail.python.migration')"))
+    assert marker["to"] == "indexeddb" and len(marker["sha256"]) == 64
+    meta = page.evaluate(IDB_READ, "meta")
+    assert meta["verified"] is True and meta["migratedFrom"]["chars"] == len(old)
+    run(page, "ctr = 4  # after the migration\n")
+    assert "after the migration" in saved(page, lambda s: "after" in s["exercises"]["py0.ctr"]["revisions"][-1]["code"])["exercises"]["py0.ctr"]["revisions"][-1]["code"]
+    # Reload: nothing migrated twice (the new code stays).
+    page.reload()
+    page.wait_for_selector("#nav button")
+    open_exercise(page)
+    assert "after the migration" in page.input_value("#pyCode")
+    # An older Academy tab writes format 1 again: merged, nothing lost.
+    newer = dict(FORMAT1, exercises={**FORMAT1["exercises"], "py0.pacing": {"head": "r-9", "revisions": [{"id": "r-9", "at": "2026-12-01T10:00:00.000Z", "kind": "run", "code": "# from an older tab\n"}]}})
+    page.evaluate("t => localStorage.setItem('skilltrail.python.v1', t)", json.dumps(newer))
+    page.reload()
+    page.wait_for_selector("#nav button")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector("text=older version of this page")
+    doc = saved(page, lambda s: "py0.pacing" in s["exercises"])
+    assert doc["exercises"]["py0.pacing"]["revisions"][0]["code"] == "# from an older tab\n"
+    assert "after the migration" in doc["exercises"]["py0.ctr"]["revisions"][-1]["code"]
+    assert page.errors == []
+
+
+def test_unreadable_old_save_is_kept_and_not_overwritten(page):
+    page.evaluate("localStorage.setItem('skilltrail.python.v1', '{broken')")
+    page.reload()
+    page.wait_for_selector("#nav button")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector("text=was not moved to the new storage")
+    assert page.locator("text=nothing will be saved over it").count() == 1
+    assert page.evaluate("localStorage.getItem('skilltrail.python.v1')") == "{broken"
+    assert page.evaluate(IDB_READ, "state") is None

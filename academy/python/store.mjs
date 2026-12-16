@@ -126,6 +126,10 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
     }
   }
   const api = {
+    // A write that failed after the fact (IndexedDB is asynchronous).
+    fail(e) {
+      problem = e?.message || "Saving failed.";
+    },
     get data() {
       return data;
     },

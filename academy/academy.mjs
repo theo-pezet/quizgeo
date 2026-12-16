@@ -761,6 +761,7 @@ const pythonUI = createPythonUI({
     }
   },
   writable: () => tabWritable,
+  rerender: () => render(),
 });
 function start(writable) {
   tabWritable = writable;
@@ -783,6 +784,7 @@ function start(writable) {
     );
   returnMode = Object.keys(state.pending).at(-1);
   render();
+  pythonUI.prepare();
 }
 if (navigator.locks) {
   navigator.locks
