@@ -103,6 +103,10 @@ async function runWithTests(env, ex, code, seed) {
   if (ex.requires?.length) {
     py.runPython("import os\nos.environ['MPLBACKEND'] = 'Agg'");
     await py.loadPackage(ex.requires, { messageCallback: () => {} });
+    // Import the packages once, outside the time guard: the guard traces
+    // every Python line (much slower than the real runner), and a first
+    // import of SciPy under tracing takes far longer than in the workspace.
+    py.runPython(`import importlib\nfor m in ${JSON.stringify(ex.requires.map((r) => ({ scipy: "scipy.stats", matplotlib: "matplotlib.pyplot", tzdata: "zoneinfo" })[r] ?? r))}: importlib.import_module(m)`);
     py.runPython("import sys\nif 'matplotlib.pyplot' in sys.modules: sys.modules['matplotlib.pyplot'].close('all')");
   }
   const out = [];
@@ -114,7 +118,7 @@ async function runWithTests(env, ex, code, seed) {
   const ns = py.globals.get("dict")();
   ns.set("__name__", "__main__");
   py.pyimport("sys").argv = py.toPy(["main.py", ...(ex.argv ?? [])]);
-  harness.get("arm")();
+  harness.get("arm")(ex.requires?.length ? Math.max(5, (ex.timeoutMs ?? 8000) / 1000) : 5);
   try {
     const exit = await harness.get("run_main")(code, ns);
     if (exit !== 0) return { error: "exit code " + exit, results: [] };
@@ -123,7 +127,7 @@ async function runWithTests(env, ex, code, seed) {
   } finally {
     harness.get("disarm")();
   }
-  harness.get("arm")();
+  harness.get("arm")(ex.requires?.length ? Math.max(5, (ex.timeoutMs ?? 8000) / 1000) : 5);
   let r;
   try {
     r = harness.get("run_tests")(ns, ex.tests, seed, out.join(""));
