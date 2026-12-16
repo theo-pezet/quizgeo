@@ -541,6 +541,13 @@ def test_ab_reanalysis_template_and_module4(page):
     assert "NotImplementedError" in files["abtest/stats.py"]["revisions"][0]["content"]
     page.locator("#pyModel summary").click()
     assert "Model abtest/stats.py" in page.inner_text("#pyModel")
+    # Project 4: its two exports arrive with it.
+    act(page, "py-projects")
+    page.fill("#pyNewName", "weekly")
+    page.select_option("#pyNewTemplate", "weekly-report")
+    act(page, "py-pjnew")
+    page.wait_for_selector('[data-action="py-pjfile-data/daily-de.csv"]')
+    assert "Run main.py" in page.inner_text(".pyeditor")
     # A Module 4 page names its Finance Lab lessons.
     act(page, "py-projects")
     act(page, "py-home")

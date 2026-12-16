@@ -570,8 +570,11 @@ MEANS = ${PY(Object.fromEntries(Object.entries(X.orders.by_channel).map(([k, v])
 def test_reproducible():
     """The same seed gives the same interval; another seed gives a close one."""
     xs = _values("/data/orders.csv", "Social")
-    a, b = bootstrap_ci(xs, seed=SEED), bootstrap_ci(xs, seed=SEED)
-    assert a == b, "the same seed must give exactly the same result"
+    # The mean (a continuous statistic) shows whether the draws really repeat.
+    m1, m2 = bootstrap_ci(xs, stat=_np.mean, seed=SEED), bootstrap_ci(xs, stat=_np.mean, seed=SEED)
+    assert m1 == m2, "the same seed must give exactly the same result"
+    assert bootstrap_ci(xs, stat=_np.mean, seed=SEED + 1) != m1, "another seed should give other draws"
+    a = bootstrap_ci(xs, seed=SEED)
     c = bootstrap_ci(xs, seed=SEED + 1)
     assert abs(c[1] - a[1]) < 0.06 * a[0] and abs(c[2] - a[2]) < 0.06 * a[0], (a, c)
 

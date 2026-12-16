@@ -17,6 +17,7 @@ import { loadDataFiles } from "./datafiles.mjs";
 import { CAMPAIGN_REPORT_TEMPLATE } from "./content/module3-pandas.mjs";
 import { lessonById } from "../content/index.mjs";
 import { AB_REANALYSIS_TEMPLATE } from "./content/project3.mjs";
+import { WEEKLY_REPORT_TEMPLATE } from "./content/project4.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
@@ -407,6 +408,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     },
     [CAMPAIGN_REPORT_TEMPLATE.id]: CAMPAIGN_REPORT_TEMPLATE,
     [AB_REANALYSIS_TEMPLATE.id]: AB_REANALYSIS_TEMPLATE,
+    [WEEKLY_REPORT_TEMPLATE.id]: WEEKLY_REPORT_TEMPLATE,
   };
   const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 

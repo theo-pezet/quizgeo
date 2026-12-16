@@ -276,35 +276,41 @@ if __name__ == "__main__":
 
 const TESTS = String.raw`"""Tests on small examples with known answers (not the project's data):
 a program that prints the expected figures without computing them fails.
-Run: python -m pytest"""
+Plain functions and assert: they run with pytest on your computer
+(python -m pytest) and with the workspace's small test runner."""
 import math
+import os
+import tempfile
 
 import pandas as pd
-import pytest
 
 from abtest.load import load_users
 from abtest.stats import ab_test, bootstrap_diff_means, mcnemar, srm_p, welch
 from abtest.value import value_range, yearly_value
 
 
+def close(a, b, rel=1e-9):
+    return math.isclose(a, b, rel_tol=rel, abs_tol=1e-12)
+
+
 def test_newcombe_published_example():
     # Newcombe (1998), method 10: 56/70 vs 48/80 → 0.0524 to 0.3339.
     r = ab_test(48, 80, 56, 70)
     assert round(r["ci"][0], 4) == 0.0524 and round(r["ci"][1], 4) == 0.3339
-    assert r["abs"] == pytest.approx(0.2) and r["rel"] == pytest.approx(1 / 3)
+    assert close(r["abs"], 0.2) and close(r["rel"], 1 / 3)
 
 
 def test_pooled_z():
     # 50/1000 vs 70/1000: pooled rate 6%, z = 0.02 / sqrt(0.06 × 0.94 × 0.002).
     r = ab_test(50, 1000, 70, 1000)
-    assert r["z"] == pytest.approx(0.02 / math.sqrt(0.06 * 0.94 * 0.002))
-    assert r["p"] == pytest.approx(math.erfc(abs(r["z"]) / math.sqrt(2)))
+    assert close(r["z"], 0.02 / math.sqrt(0.06 * 0.94 * 0.002))
+    assert close(r["p"], math.erfc(abs(r["z"]) / math.sqrt(2)), rel=1e-7)
 
 
 def test_srm():
-    assert srm_p(5000, 5000) == pytest.approx(1.0)
+    assert close(srm_p(5000, 5000), 1.0)
     assert srm_p(5300, 4700) < 0.001
-    assert srm_p(3000, 7000, planned=0.3) == pytest.approx(1.0)
+    assert close(srm_p(3000, 7000, planned=0.3), 1.0)
 
 
 def test_mcnemar_exact():
@@ -312,39 +318,40 @@ def test_mcnemar_exact():
     b = [1] * 10 + [0] * 2 + [1] * 30
     m = mcnemar(a, b)
     assert (m["a_wrong_b_right"], m["a_right_b_wrong"]) == (10, 2)
-    assert m["p"] == pytest.approx(2 * (1 + 12 + 66) / 4096)  # exact binomial, n = 12
+    assert close(m["p"], 2 * (1 + 12 + 66) / 4096)  # exact binomial, n = 12
 
 
-def test_welch_symmetry():
+def test_welch_direction():
     x, y = [1.0, 2.0, 3.0, 4.0], [2.0, 4.0, 6.0, 8.0, 10.0]
     w = welch(x, y)
-    assert w["diff"] == pytest.approx(3.5)
+    assert close(w["diff"], 3.5)
     assert w["ci"][0] < 3.5 < w["ci"][1]
-    assert welch(y, x)["t"] == pytest.approx(-w["t"])
+    assert close(welch(y, x)["t"], -w["t"])
 
 
 def test_bootstrap_is_reproducible():
     x, y = [0, 0, 0, 10, 0, 0, 25, 0], [0, 12, 0, 0, 30, 0, 0, 0, 8]
     a, b = bootstrap_diff_means(x, y, 2000, seed=7), bootstrap_diff_means(x, y, 2000, seed=7)
     assert a == b
-    assert a[0] == pytest.approx(sum(y) / len(y) - sum(x) / len(x))
+    assert close(a[0], sum(y) / len(y) - sum(x) / len(x))
     assert a[1] < a[0] < a[2]
 
 
 def test_value():
-    assert yearly_value(0.002, 500_000, 40, 10_000) == pytest.approx(30_000)
-    assert value_range((-0.001, 0.003), 100_000, 50) == pytest.approx((-5_000, 15_000))
+    assert close(yearly_value(0.002, 500_000, 40, 10_000), 30_000)
+    low, high = value_range((-0.001, 0.003), 100_000, 50)
+    assert close(low, -5_000) and close(high, 15_000)
 
 
-def test_cleaning_rules(tmp_path):
+def test_cleaning_rules():
     rows = [
         ("u1", "A", 0, 0), ("u2", "B", 1, 50), ("u2", "B", 1, 50),  # duplicate row
         ("qa-1", "A", 1, 1), ("u3", "A", 0, 0), ("u3", "B", 1, 20),  # QA, contaminated
         ("u4", "B", 0, 0),
     ]
-    p = tmp_path / "t.csv"
-    pd.DataFrame(rows, columns=["user_id", "variant", "converted", "revenue"]).to_csv(p, index=False)
-    df, report = load_users(p)
+    path = os.path.join(tempfile.mkdtemp(), "t.csv")
+    pd.DataFrame(rows, columns=["user_id", "variant", "converted", "revenue"]).to_csv(path, index=False)
+    df, report = load_users(path)
     assert report == {"rows_in": 7, "qa_rows": 1, "duplicate_rows": 1, "contaminated_users": 1, "contaminated_rows": 2, "rows_used": 3}
     assert sorted(df["user_id"]) == ["u1", "u2", "u4"]
 `;

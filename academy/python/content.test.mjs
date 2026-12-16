@@ -347,13 +347,15 @@ test("Module 4 references: recomputed in JavaScript with the Finance Lab's libra
   close(S.linearRegression(R.spend, R.conversions).slope, R.slope, 1e-9);
 });
 
-test("Project 3 template: valid paths, data present, tests on their own data, grid and model", async () => {
-  const { AB_REANALYSIS_TEMPLATE: T } = await import("./content/project3.mjs");
+for (const [file, name] of [["project3.mjs", "AB_REANALYSIS_TEMPLATE"], ["project4.mjs", "WEEKLY_REPORT_TEMPLATE"]])
+test(`${name}: valid paths, data present, tests on their own data, grid and model`, async () => {
+  const T = (await import("./content/" + file))[name];
   const { checkPath } = await import("./projects.mjs");
   for (const p of [...Object.keys(T.files), ...Object.keys(T.dataFiles), ...Object.keys(T.modelFiles)]) assert.equal(checkPath(p), null, p);
   for (const p of Object.values(T.dataFiles)) assert.ok(existsSync(new URL(p, new URL("./", import.meta.url))), p);
   for (const p of Object.keys(T.modelFiles)) assert.match(T.files[p], /NotImplementedError/, p + " is to write in the template");
-  assert.ok(!/data\//.test(T.files["tests/test_stats.py"]), "the project's tests use their own small data");
-  assert.match(T.files["config.py"], /SEED = \d+/);
+  const testFiles = Object.keys(T.files).filter((p) => p.startsWith("tests/"));
+  assert.ok(testFiles.length && testFiles.every((p) => !/data\//.test(T.files[p])), "the project's tests use their own small data");
+  if (T.files["config.py"]) assert.match(T.files["config.py"], /SEED = \d+/);
   assert.ok(T.grid.length >= 6 && T.model.length >= 4);
 });

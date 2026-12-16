@@ -84,6 +84,9 @@ self.onmessage = async (e) => {
       return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });
     }
     const needed = imports.filter((n) => PACKAGES.includes(n.toLowerCase()));
+    // Time-zone data: zoneinfo (and pandas, which uses it) need the tzdata
+    // package in Pyodide (no system time-zone database). Loaded with them.
+    if (PACKAGES.includes("tzdata") && imports.some((n) => n === "zoneinfo" || n === "pandas") && !needed.includes("tzdata")) needed.push("tzdata");
     if (needed.length) {
       const p0 = performance.now();
       try {

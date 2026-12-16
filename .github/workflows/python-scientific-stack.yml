@@ -29,9 +29,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: academy/python-runner/pyodide/*.whl
-          key: pyodide-packages-314.0.8-${{ hashFiles('academy/python-runner/pyodide/pyodide-lock.json') }}
+          key: pyodide-packages-v2-314.0.8-${{ hashFiles('academy/python-runner/pyodide/pyodide-lock.json') }}
       - name: Fetch and verify packages (official sources)
-        run: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy --report /tmp/packages.json
+        run: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata --report /tmp/packages.json
       - name: Packages report
         if: always()
         run: |

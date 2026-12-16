@@ -47,7 +47,14 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("descriptive-statistics-in-python", "interpret", "Choose between sample and population, SD and SE, formula and bootstrap"),
   S("statistical-tests-in-python", "write", "Compute intervals and tests with SciPy, with the method the design calls for"),
   S("statistical-tests-in-python", "interpret", "Read a test: chance vs value, design vs method, association vs cause"),
-  S("reproducible-analysis", "write", "Make a random analysis reproducible (seeded generators)"),
+  S("reproducible-analysis", "write", "Make an analysis reproducible (seeds, chronological splits)"),
+  S("dates-and-times", "write", "Parse, validate and compute with dates, periods and time zones"),
+  S("dates-and-times", "interpret", "Reason about local days, time zones and daylight saving"),
+  S("time-series-in-pandas", "write", "Resample, roll and compare periods in pandas"),
+  S("time-series-in-pandas", "debug", "Repair time-series code that turns gaps into zeros"),
+  S("time-series-in-pandas", "interpret", "Read periods, gaps, seasonality and forecasts honestly"),
+  S("debugging-and-logging", "write", "Log what a script does and skips"),
+  S("automation-and-scheduling", "interpret", "Plan a script that runs by itself on a computer"),
 ]));
 
 // Objectives of the Module 0 and 1 exercises (Module 2 declares its own):

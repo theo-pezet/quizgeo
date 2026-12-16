@@ -51,7 +51,7 @@ def academy_csp(runner_origin):
     ])
 
 
-SCIENTIFIC = ["numpy", "pandas", "matplotlib", "scipy"]
+SCIENTIFIC = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 
 
 def packages_present():

@@ -784,6 +784,130 @@
     "python.descriptive-statistics-in-python.interpret",
     "python.statistical-tests-in-python.interpret"
    ]
+  },
+  {
+   "id": "python:py5.parse-dates",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1",
+    "py-err-4"
+   ],
+   "skills": [
+    "python.dates-and-times.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py5.periods",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py5.paris-days",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.write",
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py5.weekly",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.write"
+   ]
+  },
+  {
+   "id": "python:py5.rolling-wow",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py5.missing-zero",
+   "version": 1,
+   "module": "time-series",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-11",
+    "py-err-2"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.debug",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py5.forecast",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.time-series-in-pandas.write",
+    "python.reproducible-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py5.logging",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-3",
+    "py-outils-1"
+   ],
+   "skills": [
+    "python.debugging-and-logging.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py5.read-time",
+   "version": 1,
+   "module": "time-series",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.time-series-in-pandas.interpret",
+    "python.dates-and-times.interpret",
+    "python.automation-and-scheduling.interpret"
+   ]
   }
  ],
  "links": [
@@ -1446,6 +1570,91 @@
    "from": "python:py4.read-stats",
    "type": "practises",
    "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py5.parse-dates",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py5.parse-dates",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py5.periods",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py5.paris-days",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py5.paris-days",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.weekly",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.weekly",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py5.rolling-wow",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.missing-zero",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.missing-zero",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py5.forecast",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.forecast",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py5.logging",
+   "type": "practises",
+   "to": "concept:debugging-and-logging"
+  },
+  {
+   "from": "python:py5.logging",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py5.logging",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py5.read-time",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.read-time",
+   "type": "practises",
+   "to": "concept:automation-and-scheduling"
   }
  ]
 }
