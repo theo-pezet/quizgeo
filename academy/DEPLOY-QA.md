@@ -101,5 +101,19 @@ goes with the Worker's domain).
 |---|---|---|---|---|---|
 | 2026-12-16 15:36 | `academy-qa/deploy-2026-12-16-qa1` | 9ba1c29 | ec9c7660-ca4c-431f-b850-c0f374da02a7 | — (not deployed) | Runner uploaded; its check ran before workers.dev had propagated (error 1042) and stopped the job before Academy, by design. Checks now wait up to 4 minutes. |
 | 2026-12-16 15:4x | `academy-qa/deploy-2026-12-16-qa2` | 42da58f (product 8841fca) | fbdfffe2-a73d-46d9-b8ee-d3299ab9d2f9 | 72518303-fcbc-4a35-981a-bd679da1d3fc | Success, 19/19 external checks (runner headers, CSP, MIME, config, wheel, separation; Academy anonymous → Access on `/`, a data file and a script; Academy absent from workers.dev). Custom domain attached once after the Academy Worker was created (workers.dev and previews confirmed off first). |
+| 2026-12-16 17:5x | `academy-qa/deploy-2026-12-16-qa3` | 1ec7768 (product 8841fca + QA-001…004, `deploy/qa-fixes.json`) | 5596937b-5a81-4626-a63a-b5d2e29bbb21 | a898c8ee-b877-4445-8e90-1422b37b0aca | Success, 19/19 external checks; the custom domain stayed attached through a redeploy. Real-browser check (Chrome, desktop): see below. |
 
 The first run was also stuck in "queued" with no runner assigned for 50 minutes; cancelling and re-running it fixed that (no change needed in the workflow).
+
+## QA3 check in a real browser (2026-12-16, Chrome desktop only)
+
+- QA-001 migration: the browser still had the faulty v1 runner cache; without any manual clearing, Python was ready in 2.2 s, the runner cache became v2 and v1 was deleted; `/index.html` on the runner loads again.
+- Starts: 5/5 successful (4 in a row with page reloads, ready in 2.1–2.3 s); 0 failed. CTR printed `CTR: 2.72 %` every time; CTR tests 2/2; NumPy + pandas run in 3.9 s (packages included).
+- QA-002: with tabs A (writing) and B (read-only, code typed), no resume offer while A was open; after closing A, B offered "Resume saving here"; after it, the typed code was the head revision (`import`), all earlier revisions kept.
+- Saving: the editor's code matched the database after an autosave.
+- Multi-file project (Campaign template, own copy): run and own tests executed across files (the template's `NotImplementedError` stub and 2/4 own tests are expected).
+- Not checked: Firefox, Safari, mobile; a cold start on a machine that never opened the runner (covered by the first-ever QA check and by CI).
+
+## Known anomalies
+
+- **CP-014** (open): the browser test `test_project_workspace` failed once in three full local runs of `academy/tests/browser/test_python.py` (Chromium, 2026-12-16), then passed alone and in two further full runs; CI passed. Cause not established (no assertion text kept). If it happens again, keep the full pytest output.
