@@ -430,7 +430,7 @@ def test_project_workspace(page, tmp_path):
     before = run_count()
     act(page, "py-pjtest")
     wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
-    assert "1 / 1 passed" in page.inner_text("#pyTests")
+    assert "1 / 1 passed" in page.inner_text("#pyTests"), (page.inner_text("#pyStatus"), page.inner_text("#pyTests"), page.inner_text("#pyConsole"))
     # A bad name is explained; a good one is added and edited.
     page.fill("#pyNewFile", "../evil.py")
     act(page, "py-pjadd")
