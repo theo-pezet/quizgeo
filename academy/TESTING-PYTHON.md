@@ -50,3 +50,15 @@ Open the address it prints, http://127.0.0.1:8765, in Chrome or Firefox. Stop th
    ```
 
    Restart the server, then do *Data analysis with pandas* and create the project *Project 2 — Campaign Performance Report*. The first `import pandas` takes a few seconds; note how long it takes on your computer (the CI figures in PYTHON-WORKSPACE.md §5 are not your computer). Exported, the project runs on your computer with `pip install -r requirements.txt`, `python main.py`, `python -m pytest`.
+
+**Tranche 5 additions (optional, with the scientific packages; add tzdata):**
+
+```bash
+python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata
+```
+
+1. **Statistics with Python:** do *Re-analyse the Finance Lab's A/B tests* — your figures should equal the Experimentation Review's — and *A paired comparison*.
+2. **Project 3 — A/B Test Re-analysis:** create it from *Your projects*, write `abtest/stats.py` and `abtest/value.py`, run the tests, then `main.py`. Write `RECOMMENDATION.md`, then compare with the model answer.
+3. **Dates, time series and automation:** *UTC timestamps, Paris days* and *Naive forecasts without peeking*.
+4. **Project 4 — Weekly Report Automation:** export it, run it on your computer (`python main.py`, then with `--data data/daily-de.csv`), open the HTML report, and if you like schedule it with the README's instructions (your computer must be on at that time).
+5. **CodeMirror (optional):** tick "Use CodeMirror in projects" on the Projects page and edit a project file; untick to return to the simple editor. Note anything awkward with the keyboard.

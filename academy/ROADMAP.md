@@ -220,3 +220,20 @@ Next (tranche 3, to agree):
 4. Statistics with Python on the same dataset (SciPy already verified in CI), then NumPy.
 5. An explicit "remove the old copy" action for the format-1 `localStorage` key, after a backup.
 6. Hosting decision (unchanged: needs Théo's go).
+
+## 12. Forge tranche 5
+
+**Done:**
+- Module 4 — Statistics with Python, and Project 3 — A/B Test Re-analysis.
+- Module 5 — Dates, time series and automation, and Project 4 — Weekly Report Automation.
+- A second activity for every skill that had one.
+- CodeMirror 6 as an optional project editor.
+- Maintenance: STORAGE.md aligned with python@2; NumPy re-initialisation clarified; the intermittent project test keeps its diagnostic (not seen again).
+
+**Next, to agree (closing Forge):**
+1. Module 6 — Web data, HTTP, APIs, HTML and SQL (recorded responses in the workspace, live calls only after export) and the SEO Crawl Audit and API Data Pipeline projects.
+2. Module 7 — NumPy towards AI engineering, and the Churn Model from Scratch project.
+3. A third activity for the core write skills.
+4. A screen-reader check of CodeMirror before making it the default.
+5. The closing audit of Python Workspace v1 (conditions in PYTHON-WORKSPACE.md §6b).
+6. Hosting decision (unchanged: needs Théo's go).

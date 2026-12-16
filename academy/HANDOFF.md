@@ -525,3 +525,22 @@ Notes for the next developer:
 - **Projects:** `python/projects.mjs` (rules, pure functions), `store.mjs` (transactional changes), `ui.mjs` (pages), `unzip.mjs` (import). Templates live with their module (`CAMPAIGN_REPORT_TEMPLATE`).
 - **Storage:** never delete `skilltrail.python.v1` automatically. Tests read the saved document from IndexedDB with the `saved(page)` helper in `tests/browser/test_python.py`.
 - **Policy changes** keep the old version exported (`PY_POLICY_V1`) and a test that reads the same records with it.
+
+# Mission FORGE, tranche 5 (Claude, 16 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| A + maintenance | ebe1e85 | Module 4 (11 activities), Project 3 template, seeded datasets (`make-stats-datasets.py`) and standard-library references (`stats_reference.py`) recomputed in JavaScript; data files loaded lazily (`python/datafiles.mjs`); STORAGE.md aligned with python@2; NumPy re-initialisation clarified |
+| B | 1573ad0 | Module 5 (9 activities), Project 4 template, time-series datasets and references; tzdata loaded with pandas/zoneinfo; project tests written without pytest-only features (CI found that `import pytest` is refused in the workspace) |
+| fix | 1904e4f | Single-file preview: the data-file base URL is resolved lazily (blob: URLs cannot be a base) — found by CI |
+| C | 5307688 | Second activities for every single-activity skill (10, plus one AI-review activity); content tests import packages outside the time guard (tracing slowed SciPy's import past it in CI) |
+| D | 0793e50 | CodeMirror 6 optional editor for projects (vendored, reproducible, MIT, no eval) |
+| docs | (this commit) | PYTHON-WORKSPACE.md (§1, §2 NumPy, §6b opinions, §7), PYTHON-CURRICULUM.md §6, TESTING-PYTHON.md, ROADMAP.md §12, STORAGE.md |
+
+Notes for the next developer:
+- **Datasets:** regenerate with `python3 academy/tools/make-stats-datasets.py academy/python/datasets` and `python3 academy/tools/make-timeseries-datasets.py academy/python/datasets/timeseries`, then the references (`stats_reference.py`, `timeseries_reference.py` → `*.expected.json`), then `node academy/tools/make-dataset-module.mjs`. Never edit the expected JSON by hand.
+- **`dataFiles`** (activities and templates) name files under `academy/python/`; the UI fetches them, the Node content tests and `check_content_cpython.py` read them from disk.
+- **Templates' tests** must run both with pytest (export) and with the workspace's small runner: plain `test_` functions, `assert`, `math.isclose`, `tempfile` — no fixtures, no `pytest.approx`, no `import pytest`.
+- **`modelFiles`** of a template are the reference implementation: CI runs the template with them (bench.py) and the model answer shows them.
+- **CodeMirror:** rebuild per `vendor/codemirror/README.md`; the test pins the bundle's sha256.
+- **Intermittent project test (tranche 4):** not seen again in about 30 runs; its assertion prints status, tests and console if it recurs.

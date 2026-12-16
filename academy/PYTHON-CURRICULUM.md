@@ -165,3 +165,35 @@ Tests are plain functions with `assert`, in the pytest style. **pytest is not of
 **Mobile links.** All activities point at the mobile pandas units (`py-9`, `py-10`, `py-11`, `py-data-1`). These Academy activities go further than the mobile units (written cleaning rules with counts, tests on generated data, honest-chart checks, a multi-file project); the mobile content is unchanged and remains the place where the notions are first taught.
 
 **Skills added:** `pandas-reading-data.write`, `pandas-cleaning.write`, `pandas-aggregating.write` and `.interpret`, `charts-with-matplotlib.write` and `.interpret`, `data-validation.interpret`.
+
+## 6. Built in Forge tranche 5
+
+**Module 4 · Statistics with Python** (`python/content/module4.mjs`, 11 activities). Every activity names its Finance Lab lessons (chapters 6 and 7) instead of repeating them.
+
+| Activity | Reproduces / extends |
+|---|---|
+| Describe order values with NumPy | Centre, quartiles (type 7), sample vs population variance — on 1,149 orders |
+| SD, SE and a t interval | The Finance Lab's z interval, now with t for small samples |
+| Re-analyse the Finance Lab's A/B tests | Pooled z-test and Newcombe interval: the Brightleaf dossier (E1, E2, E4) and Newcombe's published example, to 1e-6 |
+| Check the split before reading a test | SRM with `chisquare`: the banner test's "significant" p-value is unreadable |
+| Sample size, and power by simulation | 3,841 per group (10% → 12%), then 2,000 seeded simulated tests |
+| A bootstrap interval for the median basket | Percentile bootstrap, seeded; compared with the t interval for the mean |
+| A paired comparison: two prompts | McNemar exact vs a wrong independent test (p 0.009 vs 0.26) — the shape of AI evaluations |
+| Compare two means | Welch's t on observational channels — a description, not an effect |
+| Correlation and a simple regression | `linregress` on Search weeks, with dependence and causality stated |
+| Chart the effects with their intervals | Error bars with zero visible |
+| Read statistics like a professional | 8 questions: variance choice, SE, value vs significance, SRM, observational data, dependent weeks, paired design, bootstrap limits |
+
+**Data** (`tools/make-stats-datasets.py`, seeds 4101–4204): orders (observational), three randomised user-level tests (clean, SRM, dirty with a revenue metric) and one paired evaluation. **References:** `datasets/stats_reference.py` (standard library only: t distribution, quantiles, normal, exact binomial written out) and a third computation in JavaScript with the Finance Lab's `stats/num.mjs` in the content tests.
+
+**Project 3 · A/B Test Re-analysis** — four experiments, four problems (inconclusive, SRM, dirty data with a skewed revenue metric, paired evaluation); the learner writes the statistics and the money; the seed is in `config.py`; tests use published examples and exact sums, not the project's data; eight-point grid and a model answer (with model code).
+
+**Module 5 · Dates, time series and automation** (`python/content/module5.mjs`, 11 activities with lot C): date validation (three formats, refusals), calendar vs rolling vs incomplete periods, UTC timestamps to Paris days across both daylight-saving changes (`tzdata`), weekly resampling with coverage, rolling means that stay undefined across gaps and week-over-week from complete weeks, a missing-vs-zero repair, naive and seasonal-naive forecasts with a chronological split and a test that rewrites the future to catch leakage, a logging loader for two export formats, a monthly-summary repair, interpretation (including local scheduling), and a dashboard review.
+
+**Data** (`tools/make-timeseries-datasets.py`, seeds 5101–5103): a French shop's daily export with a three-day outage (missing rows) and a closed day (true zero), a German shop's export (semicolons, decimal commas, DD.MM.YYYY, a duplicated day, a missing day), and UTC payment timestamps around both DST changes. **References:** `datasets/timeseries_reference.py` (standard library, `zoneinfo`).
+
+**Project 4 · Weekly Report Automation** — a command-line program (`main.py`, `weekly/` package, `config.json`) that loads either export, compares the last complete week with the previous one, flags anomalies, draws a chart and writes Markdown and escaped static HTML plus a log, with exit code 1 on failure. The learner writes the periods and the KPIs. The README explains scheduling on the learner's own computer (cron, launchd, Task Scheduler) and its limits. Academy never displays the generated HTML.
+
+**Lot C · consolidation.** Every skill now has at least two different activities: ranking with eligibility and ties; form fields to types; a weekly digest's three crashes; an email normalisation that merged people; a three-function traceback; an AI helper's side effect; another shop's export by month in pandas; a logging validation step; a monthly-summary repair; a dashboard review covering the interpretation skills.
+
+**Mobile.** Module 5 links to the existing units (Regex, dates and files; Files, modules and network errors; The developer's workshop; Handle errors). Statistics with SciPy and time series in pandas are Academy extensions (no mobile unit), shown as such on their pages; the mobile content is unchanged.
