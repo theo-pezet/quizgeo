@@ -37,12 +37,15 @@ jobs:
         run: |
           cat /tmp/packages.json
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
+          import json, sys
+          sys.path.insert(0, "academy/tools")
+          from importlib import import_module
+          label = import_module("fetch-pyodide-packages").licence_label
           r = json.load(open("/tmp/packages.json"))
           print(f"### Pyodide {r['pyodide']} packages: {r['total_bytes']/1e6:.1f} MB in total\n")
           print("| Package | Version | Size | sha256 | Licence | Licence files | Source |\n|---|---|---|---|---|---|---|")
           for e in r["packages"]:
-              lic = e.get("license_expression") or e.get("license") or "; ".join(c.split(" :: ")[-1] for c in e.get("classifiers", [])) or "?"
+              lic = label(e)
               print(f"| {e['name']} | {e['version']} | {e.get('bytes',0)/1e6:.2f} MB | {'ok' if e.get('sha256_ok') else 'FAILED'} | {lic} | {len(e.get('license_files', []))} | {e.get('source')} |")
           PY
       - name: Install Playwright (Chromium)

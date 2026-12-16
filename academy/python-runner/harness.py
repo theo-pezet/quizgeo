@@ -71,7 +71,8 @@ async def run_main(code, ns):
 # A new namespace is not a new interpreter: modules, builtins, sys settings
 # and files outside /data would survive from one run to the next. This puts
 # back what we know how to put back. It is not a complete reset: test runs
-# use a fresh interpreter instead (see runner.mjs).
+# use a fresh interpreter instead (see runner.mjs). Changes made to library
+# modules (standard library or packages) survive a plain run.
 _baseline = None
 
 
@@ -90,8 +91,16 @@ def take_baseline():
 def restore_baseline():
     import builtins, os, shutil, sys
     b = _baseline
+    # Only the learner's OWN modules (files under /project, /data, /tmp or
+    # /home/learner) are dropped, so that edits are picked up. Library
+    # modules stay: compiled extensions (NumPy, pandas…) cannot be loaded
+    # twice in one process, and a library changed by learner code is
+    # handled by the fresh interpreter of every test run.
+    learner_dirs = ("/project/", "/data/", "/tmp/", "/home/learner/")
     for name in [m for m in sys.modules if m not in b["modules"]]:
-        del sys.modules[name]  # modules first imported by learner code are imported fresh next time
+        f = getattr(sys.modules[name], "__file__", None) or ""
+        if f.startswith(learner_dirs):
+            del sys.modules[name]
     d = vars(builtins)
     for k in [k for k in d if k not in b["builtins"]]:
         del d[k]

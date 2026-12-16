@@ -11,17 +11,21 @@
 //   and never overwrites a save it could not read.
 
 import { uuid, canonical } from "../ids.mjs";
+import { validateProject, newProject, saveFile, deleteFile } from "./projects.mjs";
 
 export const KEY = "skilltrail.python.v1";
 export const SCHEMA = "skilltrail.python";
-export const VERSION = 1;
+// Format 2 (Forge tranche 4) adds multi-file projects. Format 1 data are
+// read and upgraded in memory (version 1 → 2, projects {}); nothing else
+// changes, so backups of both formats import.
+export const VERSION = 2;
 export const BACKUP_FORMAT = "skilltrail.python.backup";
 export const LIMITS = Object.freeze({ codeChars: 100_000, revisionsPerExercise: 40, attempts: 5000, help: 5000, importBytes: 5_000_000, version: 1000, seed: 2 ** 31, testsPerAttempt: 50 });
 const AUTOSAVE_MERGE_MS = 120_000;
 const KINDS = ["autosave", "run", "test", "reset", "import", "start"];
 const HELP = ["hint-1", "hint-2", "hint-3", "solution"];
 
-export const empty = () => ({ schema: SCHEMA, version: VERSION, exercises: {}, attempts: [], help: [] });
+export const empty = () => ({ schema: SCHEMA, version: VERSION, exercises: {}, attempts: [], help: [], projects: {} });
 const isRecord = (x) => x && typeof x === "object" && !Array.isArray(x);
 const isDate = (t) => typeof t === "string" && Number.isFinite(Date.parse(t));
 const isId = (s) => typeof s === "string" && /^[A-Za-z0-9._:-]{1,80}$/.test(s);
@@ -30,7 +34,16 @@ const fail = (what) => {
 };
 
 export function validate(s) {
-  if (!isRecord(s) || s.schema !== SCHEMA || s.version !== VERSION) fail("format");
+  if (!isRecord(s) || s.schema !== SCHEMA || ![1, 2].includes(s.version)) fail("format");
+  if (s.version === 1) {
+    s.version = 2;
+    s.projects ??= {};
+  }
+  if (!isRecord(s.projects)) fail("projects");
+  for (const [id, p] of Object.entries(s.projects)) {
+    if (!isId(id) || p.id !== id) fail("project id");
+    validateProject(id, p);
+  }
   if (!isRecord(s.exercises) || !Array.isArray(s.attempts) || !Array.isArray(s.help)) fail("collections");
   for (const [ex, e] of Object.entries(s.exercises)) {
     if (!isId(ex) || !isRecord(e) || !Array.isArray(e.revisions) || !e.revisions.length) fail("exercise " + ex);
@@ -107,8 +120,8 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       storage.setItem(KEY, next);
       raw = next;
       return true;
-    } catch {
-      problem = "This browser refused to save (storage full or blocked). Your code is still on screen: export it.";
+    } catch (e) {
+      problem = e?.name === "ConflictError" || e?.name === "QuotaExceededError" ? e.message : "This browser refused to save (storage full or blocked). Your code is still on screen: export it.";
       return false;
     }
   }
@@ -175,6 +188,29 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
       return a;
     },
     attemptsOf: (exerciseId) => data.attempts.filter((a) => a.exerciseId === exerciseId),
+    // ---------- Multi-file projects (format 2) ----------
+    project: (id) => data.projects[id] ?? null,
+    startProject(id, entry, files) {
+      if (data.projects[id]) return data.projects[id];
+      data.projects[id] = newProject(id, entry, files, now());
+      persist();
+      return data.projects[id];
+    },
+    saveProjectFile(id, path, content, kind = "autosave") {
+      const p = data.projects[id];
+      if (!p) throw Error("Unknown project");
+      const why = saveFile(p, path, content, kind, now());
+      if (why) {
+        problem = why;
+        return false;
+      }
+      return persist();
+    },
+    deleteProjectFile(id, path) {
+      const why = deleteFile(data.projects[id], path);
+      if (why) return (problem = why), false;
+      return persist();
+    },
     // Self-assessment of an open project (not evidence).
     review: (projectId) => data.reviews?.[projectId] ?? null,
     saveReview(projectId, checked) {
@@ -210,7 +246,7 @@ export function status(store, exerciseId) {
 
 // ---------- Backup (export / import) ----------
 export function exportBackup(store, at = new Date().toISOString()) {
-  return { format: BACKUP_FORMAT, version: 1, notice: "Python practice data from this browser. Not a certificate and not tamper-proof.", exportedAt: at, data: store.data };
+  return { format: BACKUP_FORMAT, version: 2, notice: "Python practice data from this browser. Not a certificate and not tamper-proof.", exportedAt: at, data: store.data };
 }
 
 // Merge: never overwrites. Revisions, attempts and help are added by id.
@@ -224,7 +260,7 @@ export function mergeBackup(store, text) {
   } catch {
     throw Error("This file is not valid JSON.");
   }
-  if (obj?.format !== BACKUP_FORMAT || obj.version !== 1) throw Error("This file is not a Skilltrail Python backup.");
+  if (obj?.format !== BACKUP_FORMAT || ![1, 2].includes(obj.version)) throw Error("This file is not a Skilltrail Python backup.");
   const incoming = validate(structuredClone(obj.data));
   // Work on a copy: if anything is wrong, the current data stay as they are.
   const d = structuredClone(store.data);
@@ -289,6 +325,44 @@ export function mergeBackup(store, text) {
     if (d[k].length > cap) {
       report.dropped += d[k].length - cap;
       d[k].splice(0, d[k].length - cap); // the oldest records go first
+    }
+  }
+  for (const [pid, p] of Object.entries(incoming.projects ?? {})) {
+    const mine = d.projects[pid];
+    if (!mine) {
+      d.projects[pid] = p;
+      report.revisions += Object.values(p.files).reduce((t, f) => t + f.revisions.length, 0);
+      continue;
+    }
+    for (const [path, f] of Object.entries(p.files)) {
+      const m = mine.files[path];
+      if (!m) {
+        if (Object.keys(mine.files).some((x) => x.toLowerCase() === path.toLowerCase())) {
+          report.conflicts.push({ kind: "file name", id: `${pid}/${path}` });
+          continue;
+        }
+        mine.files[path] = f;
+        report.revisions += f.revisions.length;
+        continue;
+      }
+      const byId = new Map(m.revisions.map((r) => [r.id, r]));
+      for (const r of f.revisions) {
+        const have = byId.get(r.id);
+        if (!have) m.revisions.push(r), report.revisions++;
+        else if (canonical(have) === canonical(r)) report.duplicates++;
+        else if (have.kind === "autosave" && r.kind === "autosave") {
+          if (r.at > have.at) Object.assign(have, r);
+          report.updated++;
+        } else report.conflicts.push({ kind: "file revision", id: `${pid}/${path}` });
+      }
+      m.revisions.sort((a, b) => (a.at < b.at ? -1 : 1));
+      if (m.head !== f.head && m.revisions.find((r) => r.id === f.head)?.content !== m.revisions.find((r) => r.id === m.head)?.content) report.conflicts.push({ kind: "head", id: `${pid}/${path}`, kept: "current" });
+      while (m.revisions.length > 30) {
+        const i = m.revisions.findIndex((x) => x.id !== m.head && x.kind !== "start");
+        if (i < 0) break;
+        m.revisions.splice(i, 1);
+        report.dropped++;
+      }
     }
   }
   for (const [k, r] of Object.entries(incoming.reviews ?? {})) {

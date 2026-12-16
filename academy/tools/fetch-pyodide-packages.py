@@ -48,11 +48,19 @@ def licence_info(data):
             if k == "License-Expression":
                 fields["license_expression"] = v
             elif k == "License" and v:
-                fields["license"] = v[:200]
+                fields["license"] = v.splitlines()[0][:120]
             elif k == "Classifier" and v.startswith("License ::"):
                 fields["classifiers"].append(v)
     fields["license_files"] = sorted(n for n in z.namelist() if ".dist-info/" in n and ("LICEN" in n.upper() or "COPYING" in n.upper() or "/licenses/" in n))[:20]
     return fields
+
+
+def licence_label(e):
+    """License-Expression first (SPDX), then classifiers, then the License field."""
+    if e.get("license_expression"):
+        return e["license_expression"]
+    cls = [c.split(" :: ")[-1] for c in e.get("classifiers", [])]
+    return "; ".join(cls) or e.get("license") or "?"
 
 
 def main():
@@ -112,7 +120,7 @@ def main():
     ok = all(e.get("ok") for e in report["packages"])
     print(f"{len(names)} packages, {report['total_bytes'] / 1e6:.1f} MB, all verified: {ok}")
     for e in report["packages"]:
-        lic = e.get("license_expression") or e.get("license") or "; ".join(c.split(" :: ")[-1] for c in e.get("classifiers", [])) or "?"
+        lic = licence_label(e)
         print(f"  {e['name']:16} {e['version']:12} {e.get('bytes', 0) / 1e6:6.2f} MB  sha256 {'ok' if e.get('sha256_ok') else 'FAILED'}  licence: {lic}  ({e.get('source')})")
     for err in report["errors"]:
         print("  note:", err)

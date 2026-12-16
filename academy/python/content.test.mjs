@@ -142,15 +142,15 @@ test("harness: only the exercise's tests are reported; the interpreter is partly
   // Partial reset: modules, builtins, files outside /data, sys settings.
   harness.get("take_baseline")();
   const run = (code) => harness.get("run_main")(code, py.globals.get("dict")());
-  await run("import statistics, json, builtins, sys, os\nstatistics.mean = None\njson.dumps = None\nbuiltins.len = lambda x: 42\nsys.setrecursionlimit(50)\nos.makedirs('/home/learner', exist_ok=True)\nopen('/home/learner/secret.txt', 'w').write('x')\nos.environ['X'] = '1'\n");
+  await run("import json, builtins, sys, os\nos.makedirs('/home/learner', exist_ok=True)\nopen('/home/learner/mymod.py', 'w').write('X = 1')\nsys.path.insert(0, '/home/learner')\nimport mymod\njson.dumps = None\nbuiltins.len = lambda x: 42\nsys.setrecursionlimit(50)\nos.makedirs('/home/learner', exist_ok=True)\nopen('/home/learner/secret.txt', 'w').write('x')\nos.environ['X'] = '1'\n");
   harness.get("restore_baseline")();
   const out = [];
   py.setStdout({ batched: (x) => out.push(x) });
-  await run("import statistics, json, sys, os\nprint(statistics.mean([1, 3]), len([1, 2]), sys.getrecursionlimit() > 50, os.path.exists('/home/learner/secret.txt'), 'X' in os.environ, json.dumps is None)\n");
-  // json was already loaded by Pyodide itself, so a change to it survives a
-  // plain run: the known limit of a partial reset, and the reason why test
-  // runs always use a fresh interpreter (runner.mjs).
-  assert.equal(out.join(""), "2 2 True False False True");
+  await run("import json, sys, os\nprint('mymod' in sys.modules, '/home/learner' in sys.path, len([1, 2]), sys.getrecursionlimit() > 50, os.path.exists('/home/learner/secret.txt'), 'X' in os.environ, json.dumps is None)\n");
+  // The learner's own module is dropped and sys.path restored; a change to a
+  // library module (json) survives a plain run: the known limit of a partial
+  // reset, and the reason why test runs always use a fresh interpreter.
+  assert.equal(out.join(""), "False False 2 True False False True");
 });
 
 test("Module 3 dataset: the reference figures are recomputed independently (JavaScript) and the pandas draft is not offered", async () => {
