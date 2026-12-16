@@ -94,3 +94,12 @@ Delete the token (My Profile → API Tokens) and the environment secret when
 QA is paused. Deleting the two Workers removes the sites; the Access apps
 and DNS are not touched by this procedure (the custom domain's DNS record
 goes with the Worker's domain).
+
+## Release log
+
+| Date (UTC) | Tag | Source | Runner version | Academy version | Result |
+|---|---|---|---|---|---|
+| 2026-12-16 15:36 | `academy-qa/deploy-2026-12-16-qa1` | 9ba1c29 | ec9c7660-ca4c-431f-b850-c0f374da02a7 | — (not deployed) | Runner uploaded; its check ran before workers.dev had propagated (error 1042) and stopped the job before Academy, by design. Checks now wait up to 4 minutes. |
+| 2026-12-16 15:4x | `academy-qa/deploy-2026-12-16-qa2` | 42da58f (product 8841fca) | fbdfffe2-a73d-46d9-b8ee-d3299ab9d2f9 | 72518303-fcbc-4a35-981a-bd679da1d3fc | Success, 19/19 external checks (runner headers, CSP, MIME, config, wheel, separation; Academy anonymous → Access on `/`, a data file and a script; Academy absent from workers.dev). Custom domain attached once after the Academy Worker was created (workers.dev and previews confirmed off first). |
+
+The first run was also stuck in "queued" with no runner assigned for 50 minutes; cancelling and re-running it fixed that (no change needed in the workflow).
