@@ -63,7 +63,7 @@ function spawn() {
       }
       return startWorker();
     }
-    if (current) finish("stopped", { message: "Python stopped unexpectedly (often: not enough memory). It was restarted; your code is safe." });
+    if (current) finish("stopped", { message: "Python stopped unexpectedly (often: not enough memory). It was restarted; your code is still in the editor." });
     startWorker().then(() => send({ type: "restarted" }));
   };
   w.postMessage({ type: "init", interrupt: sab, packages });

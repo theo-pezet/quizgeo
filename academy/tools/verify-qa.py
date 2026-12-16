@@ -6,7 +6,8 @@ Fails (exit 1) unless:
 - every file of academy/ and runner/ matches its manifest (sha256, size),
   with no extra and no missing file;
 - the product is the audited one: nothing under academy/ differs from the
-  product commit except the deployment tooling (release.json records both);
+  product commit except the deployment tooling and the reviewed QA fixes
+  listed in academy/deploy/qa-fixes.json (release.json records all three);
 - the two bundles are strictly separate (no runner file or wheel in Academy,
   no Academy page, script or data in the runner);
 - the origins are the QA ones, in runner config.json, Academy's
@@ -42,8 +43,12 @@ for key in ("source", "product", "academyOrigin", "runnerOrigin"):
         fail(f"release.json: {key} missing")
 if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER:
     fail("release.json: unexpected origins")
-if release.get("productDiff"):
-    fail(f"product differs from {release.get('product')}: {release['productDiff'][:10]}")
+# Differences from the audited product are allowed only for the reviewed QA
+# fixes listed in academy/deploy/qa-fixes.json (recorded in release.json).
+allowed = {f for fix in release.get("qaFixes", []) for f in fix.get("files", [])}
+unexpected = [f for f in release.get("productDiff", []) if f not in allowed]
+if unexpected:
+    fail(f"product differs from {release.get('product')} outside the listed QA fixes: {unexpected[:10]}")
 
 for name in ("academy", "runner"):
     root = DIST / name
@@ -98,4 +103,4 @@ if problems:
     print("QA bundle verification FAILED:")
     print("\n".join("- " + p for p in problems))
     sys.exit(1)
-print(f"QA bundles verified: product {release['product']}, source {release['source']}")
+print(f"QA bundles verified: product {release['product']} + fixes {[f['id'] for f in release.get('qaFixes', [])]}, source {release['source']}")

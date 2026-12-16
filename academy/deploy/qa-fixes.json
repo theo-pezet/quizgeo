@@ -1,0 +1,25 @@
+{
+  "comment": "Reviewed QA corrections applied on top of the audited product (build-qa.py PRODUCT). verify-qa.py refuses any other difference, so no other version can be deployed silently. release.json lists these ids.",
+  "fixes": [
+    {
+      "id": "QA-001",
+      "title": "Python never started after the first visit (runner service worker served a cached redirect)",
+      "files": ["academy/python-runner/sw.js", "academy/python-runner/runner.mjs", "academy/python-runner/worker.mjs", "academy/python/client.mjs", "academy/python/PROTOCOL.md", "academy/tools/serve-python.py", "academy/tests/browser/test_python.py"]
+    },
+    {
+      "id": "QA-002",
+      "title": "A read-only tab can resume saving once the writing tab closes, keeping the code typed in it",
+      "files": ["academy/academy.mjs", "academy/python/ui.mjs", "academy/tests/browser/test_python.py"]
+    },
+    {
+      "id": "QA-003",
+      "title": "Existing missions listed on the Missions page",
+      "files": ["academy/academy.mjs", "academy/lessons-ui.mjs", "academy/tests/browser/test_python.py"]
+    },
+    {
+      "id": "QA-004",
+      "title": "Start, run and save errors told apart; no serve-python.py advice when hosted; 'Saved' only once the write is confirmed",
+      "files": ["academy/python/ui.mjs", "academy/python/client.mjs", "academy/python-runner/runner.mjs"]
+    }
+  ]
+}

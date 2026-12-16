@@ -251,6 +251,7 @@ function missions() {
       "Missions",
       "Practice in realistic business contexts, with support before independent assessment.",
     ) +
+    (lessonsUI.missionRows() ? `<div class="section"><h2>Finance &amp; Analytics missions</h2><div class="rows">${lessonsUI.missionRows()}</div></div>` : "") +
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
   );
 }
@@ -696,6 +697,13 @@ document.addEventListener("click", (e) => {
     case "export":
       download();
       break;
+    case "resume-writing":
+      // QA-002: this tab now holds the lock (the other tab closed). Code
+      // typed here while read-only is kept for the reloaded page, which
+      // saves it as a new revision (history keeps every earlier one).
+      pythonUI.keepDraft();
+      location.reload();
+      break;
     case "import-cancel":
       importing = null;
       importResult = "";
@@ -786,14 +794,27 @@ function start(writable) {
   render();
   pythonUI.prepare();
 }
+// QA-002: a read-only tab waits for the lock. When the other tab closes,
+// this tab gets the lock (so no third tab can take it) and offers to resume
+// saving. It does not start writing by itself: its screen may be older than
+// what the other tab saved, so resuming reloads from storage first.
+const LOCK = "skilltrail.finance.v2";
+const holdUntilLeaving = () => new Promise((resolve) => window.addEventListener("pagehide", resolve, { once: true }));
+function waitForLock() {
+  navigator.locks
+    .request(LOCK, () => {
+      $("warning").innerHTML =
+        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code on screen is kept. Finance Lab answers given in this tab since it became read-only are not.</span>`;
+      return holdUntilLeaving();
+    })
+    .catch(() => {});
+}
 if (navigator.locks) {
   navigator.locks
-    .request("skilltrail.finance.v2", { ifAvailable: true }, (lock) => {
+    .request(LOCK, { ifAvailable: true }, (lock) => {
       start(Boolean(lock));
-      if (lock)
-        return new Promise((resolve) =>
-          window.addEventListener("pagehide", resolve, { once: true }),
-        );
+      if (lock) return holdUntilLeaving();
+      waitForLock();
     })
     .catch(() => start(false));
   window.addEventListener("pageshow", (e) => {

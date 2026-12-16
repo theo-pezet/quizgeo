@@ -621,3 +621,41 @@ def test_codemirror_option(page):
     act(page, "py-pjopen-cm")
     assert page.locator("#pyCode").is_visible() and page.locator(".cm-editor").count() == 0
     assert page.csp == [] and page.errors == []
+
+
+def test_lock_recovery_keeps_typed_code(page, origins):
+    """QA-002: when the writing tab closes, the read-only tab can resume
+    saving without a manual reload, and the code typed in it is kept."""
+    open_exercise(page)
+    page.fill("#pyCode", "print('from the first tab')")
+    page.wait_for_timeout(800)
+    other = page.context.new_page()
+    other.goto(origins[0] + "/")
+    other.wait_for_selector("#nav button")
+    assert "Another tab" in other.locator("#warning").inner_text()
+    open_exercise(other)
+    assert "first tab" in other.input_value("#pyCode")
+    other.fill("#pyCode", "print('typed in the read-only tab')")
+    assert "Not saved" in other.inner_text("#pySaved") or "cannot" in other.inner_text("#pySaved") or "Another tab" in other.inner_text("#pySaved")
+    # Never two writers: the resume button appears only once the first tab is gone.
+    assert other.locator('[data-action="resume-writing"]').count() == 0
+    page.close()
+    other.locator('[data-action="resume-writing"]').wait_for(timeout=10000)
+    other.locator('[data-action="resume-writing"]').click()
+    other.wait_for_selector("#nav button")
+    assert "Another tab" not in other.locator("#warning").inner_text()
+    s = saved(other, lambda s: s["exercises"].get("py0.ctr") and any("read-only tab" in r["code"] for r in s["exercises"]["py0.ctr"]["revisions"]))
+    revs = [r["code"] for r in s["exercises"]["py0.ctr"]["revisions"]]
+    assert any("read-only tab" in c for c in revs) and any("first tab" in c for c in revs), revs
+    open_exercise(other)
+    assert "read-only tab" in other.input_value("#pyCode")
+    wait_until(other, "document.getElementById('pySaved').textContent !== 'Saving…'", 5000)
+
+
+def test_missions_page_lists_existing_missions(page):
+    """QA-003: the missions that exist are reachable from the Missions menu."""
+    act(page, "mission")
+    rows = page.locator('[data-action^="l-lesson-mission."]')
+    assert rows.count() >= 3, page.inner_text("main")
+    rows.first.click()
+    assert "Mission" in page.inner_text("main")

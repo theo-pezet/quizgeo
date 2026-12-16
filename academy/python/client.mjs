@@ -157,7 +157,7 @@ export function createClient() {
           current = null;
           teardown();
           emit({ type: "lost" });
-          resolve({ type: "stopped", error: null, message: "The Python runner stopped answering. It will be restarted; your code is safe.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
+          resolve({ type: "stopped", error: null, message: "The Python runner stopped answering while running your code. It will be restarted at the next run; your code is still in the editor.", out: run.out, tests: null, figures: [], ms: 0, wallMs: performance.now() - run.t0 });
         }, timeoutMs + 15000);
         frame.contentWindow.postMessage({ v: 1, type: "run", id, code, files, tests, timeoutMs, argv, ...(project ? { project } : {}) }, origin);
       });

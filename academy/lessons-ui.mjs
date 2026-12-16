@@ -1166,7 +1166,19 @@ export function createLessonsUI(ctx) {
       .join("");
   }
 
+  // QA-003: every professional mission, for the Missions page.
+  function missionRows() {
+    const ids = CHAPTERS.flatMap((c) => c.missions ?? []).filter((id) => lessonById[id]);
+    return ids
+      .map((mid) => {
+        const m = lessonById[mid];
+        return `<button class="listrow" data-action="l-lesson-${m.id}"><span class="grow"><strong>${esc(m.title)}</strong><small>${esc(m.summary)} · about ${m.minutes} min</small></span><span class="status">${missionStatus(m)}</span><span aria-hidden="true">›</span></button>`;
+      })
+      .join("");
+  }
+
   return {
+    missionRows,
     render(page) {
       currentPage = page;
       if (page === "finance") return overview();

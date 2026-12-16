@@ -81,7 +81,8 @@ def main():
     assert not (app / "python-runner").exists()
     assert not (runner / "academy.mjs").exists()
     diff = subprocess.check_output(["git", "diff", "--name-only", PRODUCT, "HEAD", "--", "academy", *TOOLING], cwd=ROOT).decode().split()
-    write(OUT / "release.json", {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(), "product": PRODUCT, "productDiff": diff, "academyOrigin": HOST, "runnerOrigin": RUNNER, "pyodide": "314.0.8", "packages": PACKAGES})
+    fixes = json.loads((ROOT / "academy" / "deploy" / "qa-fixes.json").read_text())["fixes"]
+    write(OUT / "release.json", {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(), "product": PRODUCT, "productDiff": diff, "qaFixes": [{"id": f["id"], "files": f["files"]} for f in fixes], "academyOrigin": HOST, "runnerOrigin": RUNNER, "pyodide": "314.0.8", "packages": PACKAGES})
 
 if __name__ == "__main__":
     main()

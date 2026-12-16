@@ -68,14 +68,54 @@ export function createPythonUI(ctx) {
           ? "Your earlier Python work was not moved to the new storage because it could not be read. It is kept untouched."
           : "This browser could not open its database (IndexedDB), so your Python work is saved in the older, smaller storage. Export it regularly.";
     }
+    if (writable) await restoreDraft();
     ctx.rerender?.();
     return backing.report;
+  }
+
+  // QA-002: code typed in a read-only tab survives "Resume saving here".
+  // Kept in sessionStorage (this tab only, gone when it closes), then saved
+  // once the reloaded tab may write. Never overwrites: a new revision.
+  const DRAFT_KEY = "skilltrail.python.draft";
+  function keepDraft() {
+    const el = document.getElementById("pyCode");
+    if (!el) return;
+    const d = el.dataset.project ? { project: el.dataset.project, path: el.dataset.path, text: el.value } : { exercise: el.dataset.exercise, text: el.value };
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch {}
+  }
+  async function restoreDraft() {
+    let d = null;
+    try {
+      d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+    } catch {}
+    if (!d || typeof d.text !== "string") return;
+    const s = st();
+    let ok = false;
+    try {
+      // "import": its own revision, never merged into the other tab's last autosave.
+      if (d.project && typeof d.path === "string") ok = s.saveProjectFile(d.project, d.path, d.text, "import").ok;
+      else if (typeof d.exercise === "string") ok = s.code(d.exercise) === d.text || s.save(d.exercise, d.text, "import");
+      if (ok && backing.flush) {
+        await backing.flush();
+        ok = !backing.error?.();
+      }
+    } catch {
+      ok = false;
+    }
+    if (ok) {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {}
+      storageNotice = "The code you typed while this tab was read-only was saved.";
+    } else storageNotice = "The code you typed while this tab was read-only could not be saved yet. It is still kept in this tab: reload once more to try again.";
   }
   // Before the database is open: a read-only look (never cached).
   const st = () => (backing ? (store ??= openPythonStore(backing.storage, { writable: ctx.writable() })) : openPythonStore(ctx.storage(), { writable: false }));
 
   client.on((ev) => {
-    if (ev.type === "restarted") setStatus("Python restarted (your code is safe).");
+    if (ev.type === "restarted") setStatus("Python restarted (your code is still in the editor).");
     if (ev.type === "lost") runnerState = "lost";
   });
 
@@ -209,14 +249,17 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
       runnerState = "failed";
       setStatus("Python did not start");
       const ex = document.getElementById("pyExplain");
-      if (ex) ex.innerHTML = `<div class="notice" role="alert"><p>${esc(info.error)}</p><p class="tiny">Your code is saved on this device. The Finance Lab is not affected.</p>${btn("Try again", "py-retry")}</div>`;
+      if (ex) ex.innerHTML = `<div class="notice" role="alert"><p>${esc(info.error)}</p><p class="tiny">Python could not start, so nothing was run. Your code is still in the editor; saving works as before. The Finance Lab is not affected.</p>${btn("Try again", "py-retry")}</div>`;
       return false;
     }
     if (!info) {
       runnerState = "unavailable";
       setStatus("Python is not available here.");
       const ex = document.getElementById("pyExplain");
-      if (ex) ex.innerHTML = `<div class="notice">The Python workspace needs Academy to be opened through its local server, with the Python runner on a separate address (for your safety). Run <code>python3 academy/tools/serve-python.py</code> and open the address it prints. The Finance Lab works everywhere.</div>`;
+      const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+      if (ex) ex.innerHTML = local
+        ? `<div class="notice">The Python workspace needs Academy to be opened through its local server, with the Python runner on a separate address (for your safety). Run <code>python3 academy/tools/serve-python.py</code> and open the address it prints. The Finance Lab works everywhere.</div>`
+        : `<div class="notice">Python is not configured for this copy of Academy, so code cannot run here. The Finance Lab works everywhere.</div>`;
       return false;
     }
     runnerState = "ready";
@@ -333,11 +376,26 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
 
   // ---------- Saving ----------
   let timer = null;
+  // QA-004: "Saved" only once the database confirmed the write (IndexedDB
+  // writes finish later); until then "Saving…", and the error if it failed.
+  let saveSeq = 0;
+  async function showSaved(el) {
+    const n = ++saveSeq;
+    el.textContent = "Saving…";
+    try {
+      await backing?.flush?.();
+    } catch {}
+    if (n !== saveSeq || !el.isConnected) return;
+    const e = backing?.error?.();
+    el.textContent = e ? "Not saved: " + (e.message ?? e) : "Saved on this device";
+  }
   function saveNow(id, code, kind = "autosave") {
     const s = st();
     const ok = s.save(id, code, kind);
     const el = document.getElementById("pySaved");
-    if (el) el.textContent = s.readOnly() || (!ok && s.problem()) ? s.problem() ?? "Not saved" : "Saved on this device";
+    if (!el) return;
+    if (s.readOnly() || (!ok && s.problem())) el.textContent = s.problem() ?? "Not saved";
+    else showSaved(el);
   }
 
   function download(name, blob) {
@@ -530,7 +588,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (!el?.dataset.project) return true;
     const r = st().saveProjectFile(el.dataset.project, el.dataset.path, el.value, kind);
     const saved = document.getElementById("pySaved");
-    if (saved) saved.textContent = r.ok ? "Saved on this device" : "Not saved: " + r.why;
+    if (saved) r.ok ? showSaved(saved) : (saved.textContent = "Not saved: " + r.why);
     return r.ok;
   }
 
@@ -867,5 +925,5 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
   const crumb = (page) =>
     page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page === "python:reviews" ? "Python workspace · Reviews" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
-  return { prepare, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
