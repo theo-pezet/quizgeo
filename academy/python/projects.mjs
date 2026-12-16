@@ -78,14 +78,15 @@ export function validateProject(id, p) {
       if (!d.file.revisions.some((r) => r.id === d.file.head)) fail("deleted file head");
     }
   }
+  if (p.template !== undefined && (typeof p.template !== "string" || !/^[a-z0-9-]{1,40}$/.test(p.template))) fail("template");
   if (typeof p.entry !== "string" || !p.files[p.entry] || p.files[p.entry].type !== "python") fail("entry point must be a .py file of the project");
 }
 
 export const headOf = (f) => f.revisions.find((r) => r.id === f.head)?.content ?? "";
 
 // Creates a project from { path: content } (content as given by the course).
-export function newProject(id, entry, files, at) {
-  const p = { id, entry, files: {}, updatedAt: at };
+export function newProject(id, entry, files, at, template = null) {
+  const p = { id, entry, files: {}, updatedAt: at, ...(template ? { template } : {}) };
   for (const [path, content] of Object.entries(files)) {
     const r = { id: uuid(), at, kind: "start", content };
     p.files[path] = { type: typeOf(path), head: r.id, revisions: [r] };

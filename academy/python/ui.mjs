@@ -13,6 +13,7 @@ import { openPythonStore, status, exportBackup, mergeBackup, validate as validat
 import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
+import { CAMPAIGN_REPORT_TEMPLATE } from "./content/module3-pandas.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
@@ -111,6 +112,7 @@ export function createPythonUI(ctx) {
   <p class="eyebrow">${esc(kindLabel(ex.kind).toUpperCase())} · ${i + 1} / ${list.length}</p>
   <h1 id="pyTitle">${esc(ex.title)}</h1>
   <p><strong>${esc(ex.goal)}</strong></p>
+  ${ex.requires?.length ? `<p class="tiny muted">Uses ${esc(ex.requires.join(" and "))}. The first run downloads ${ex.requires.length > 1 ? "them" : "it"} once into this browser (a few seconds, about 15–25 MB); later runs reuse the copy.</p>` : ""}
   ${ex.instructions.map((p) => `<p>${esc(p)}</p>`).join("")}
   ${ex.files ? `<h2>Files</h2><ul>${Object.keys(ex.files).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}
   <p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>
@@ -348,6 +350,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
         "README.md": "# My project\n\nRun: `python main.py`. Tests: `python -m pytest`.\n",
       },
     },
+    [CAMPAIGN_REPORT_TEMPLATE.id]: CAMPAIGN_REPORT_TEMPLATE,
   };
   const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
@@ -402,8 +405,21 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
   <h2>Your tests</h2>
   <ul id="pyTests" class="pytests"><li class="muted">Not run yet.</li></ul>
   <div id="pyFigures"></div>
+  ${templateReview(p)}
  </section>
 </div>`;
+  }
+
+  // Template projects with a review grid (Project 2): self-assessment, then a
+  // model answer on request. Neither is a score; the model is one good answer.
+  function templateReview(p) {
+    const t = p.template && TEMPLATES[p.template];
+    if (!t?.grid) return "";
+    const checked = new Set(st().review(p.id)?.checked ?? []);
+    return `<h2>Self-assessment</h2><p class="tiny muted">Tick what your project really does. Recommendations are not scored automatically: this grid and the model answer help you judge them.</p>
+<form id="pyGrid" data-project="${esc(p.id)}">${t.grid.map((g, i) => `<label class="check"><input type="checkbox" value="${i}"${checked.has(i) ? " checked" : ""}> ${esc(g)}</label>`).join("")}</form>
+<p class="tiny"><span id="pyGridScore">${checked.size}/${t.grid.length}</span> ticked</p>
+<details class="pydocs" id="pyModel"><summary>Show a professional model answer</summary>${t.model.map((m) => `<p>${esc(m)}</p>`).join("")}<p class="tiny muted">One good answer among others: yours can differ and be right if it rests on the figures and states its limits.</p></details>`;
   }
 
   function saveProjectNow(kind = "autosave") {
@@ -468,11 +484,12 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
         return ctx.go("python:project:" + arg, "#pyTitle");
       case "pjnew": {
         const name = slug(document.getElementById("pyNewName")?.value ?? "");
-        const t = TEMPLATES[document.getElementById("pyNewTemplate")?.value] ?? TEMPLATES.empty;
+        const key = document.getElementById("pyNewTemplate")?.value;
+        const t = { ...(TEMPLATES[key] ?? TEMPLATES.empty), id: TEMPLATES[key]?.grid ? key : null };
         if (!name) return (pj.message = "Give the project a name (letters and digits)."), ctx.go("python:projects", "#pyNewName");
         if (s.project(name)) return (pj.message = `A project named ${name} already exists.`), ctx.go("python:projects", "#pyNewName");
         try {
-          s.startProject(name, t.entry, t.files);
+          s.startProject(name, t.entry, t.files, t.id ?? null);
         } catch (e) {
           return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
         }
@@ -620,7 +637,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     if (el.form?.id === "pyGrid") {
       const ticked = [...el.form.querySelectorAll("input:checked")].map((x) => Number(x.value));
       st().saveReview(el.form.dataset.project, ticked);
-      document.getElementById("pyGridScore").textContent = `${ticked.length}/${PROJECT_GRID.length}`;
+      document.getElementById("pyGridScore").textContent = `${ticked.length}/${el.form.querySelectorAll("input").length}`;
       return;
     }
     if (el.id !== "pyCode") return;

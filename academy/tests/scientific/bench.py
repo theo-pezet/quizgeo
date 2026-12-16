@@ -103,6 +103,26 @@ print(json.dumps(out))
     check("SciPy works", r["type"] == "done" and "0.0" in r["out"], r["out"][-200:])
     r = run("test run (fresh interpreter): pandas again", "import pandas as pd\nprint(pd.Series([1, 2]).sum())", tests="def test_x():\n    \"\"\"ok\"\"\"\n    assert True\n")
     check("a fresh interpreter reloads pandas from the browser cache", r["type"] == "done", r.get("packages"))
+    # Project 2 as a multi-file project (template completed with the model
+    # code): the learner's own tests and the entry point, with pandas.
+    import subprocess
+    tpl = json.loads(subprocess.run(["node", "--input-type=module", "-e", """
+const m = await import(process.argv[1]);
+const t = m.CAMPAIGN_REPORT_TEMPLATE, s = m.PANDAS_SCRATCH;
+const files = { ...t.files, "report/kpis.py": s.KPIS, "report/charts.py": "import os\\nimport matplotlib.pyplot as plt\\n\\ndef cpa_chart(kpis, path='outputs/cpa_by_channel.png'):\\n    cpa = kpis['cpa'].sort_values()\\n    fig, ax = plt.subplots()\\n    ax.bar(cpa.index, cpa.values)\\n    ax.set_ylim(bottom=0)\\n    os.makedirs(os.path.dirname(path), exist_ok=True)\\n    fig.savefig(path)\\n    return fig\\n" };
+console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([path, text]) => ({ path, text })) }));
+""", str(ACADEMY / "python" / "content" / "module3-pandas.mjs")], capture_output=True, text=True, check=True).stdout)
+    PROJECT = """async ([project]) => {
+  const entry = project.files.find(f => f.path === project.entry).text;
+  const r = await window.__c.run(entry, { timeoutMs: 60000, project });
+  return { type: r.type, out: r.out.map(x => x[1]).join(''), tests: r.tests, figures: r.figures.length, wallMs: r.wallMs };
+}"""
+    r = page.evaluate(PROJECT, [{**tpl, "runTests": True}])
+    res["runs"].append({"label": "Project 2: own tests (fresh interpreter)", "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": None, "start_ms": 0})
+    check("Project 2: its own tests pass in the workspace", r["type"] == "done" and r["tests"] and all(t["ok"] for t in r["tests"]), [(t["name"], t["ok"], t["message"][:80]) for t in (r["tests"] or [])] or r["out"][-300:])
+    r = page.evaluate(PROJECT, [tpl])
+    res["runs"].append({"label": "Project 2: python main.py", "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": None, "start_ms": 0})
+    check("Project 2: main.py prints the reference KPIs", r["type"] == "done" and "81.19" in r["out"] and "17.17" in r["out"], r["out"][-300:])
     b.close()
 for s in servers:
     s.shutdown()

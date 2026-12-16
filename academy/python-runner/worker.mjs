@@ -80,7 +80,7 @@ self.onmessage = async (e) => {
     const known = py.lockfile?.packages ?? {};
     const outside = imports.filter((n) => known[n.toLowerCase()] && !PACKAGES.includes(n.toLowerCase()));
     if (outside.length) {
-      post({ type: "stderr", id, text: `ModuleNotFoundError: ${outside.join(", ")} is not available in this workspace${PACKAGES.length ? "" : " yet (standard library only)"}.\n` });
+      post({ type: "stderr", id, text: `ModuleNotFoundError: ${outside.join(", ")} is not installed in this copy of the workspace${PACKAGES.length ? "" : " (standard library only)"}. Whoever runs it can add the scientific packages: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy.\n` });
       return post({ type: "error", id, error: "ModuleNotFoundError", ms: performance.now() - t0 });
     }
     const needed = imports.filter((n) => PACKAGES.includes(n.toLowerCase()));

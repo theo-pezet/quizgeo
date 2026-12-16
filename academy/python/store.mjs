@@ -214,10 +214,10 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
     project: (id) => data.projects[id] ?? null,
     // Creates a project once (an existing one is never replaced). Throws
     // on invalid names or contents.
-    startProject(id, entry, files) {
+    startProject(id, entry, files, template = null) {
       if (!isId(id)) throw Error("invalid project id");
       if (data.projects[id]) return data.projects[id];
-      data.projects[id] = newProject(id, entry, files, now());
+      data.projects[id] = newProject(id, entry, files, now(), template);
       persist();
       return data.projects[id];
     },

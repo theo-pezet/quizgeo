@@ -1,13 +1,7 @@
-// Module 3 — Data analysis. Two parts:
-//
-// 1. MODULE3_FIRST_LOOK (available now): a first look at a real-looking
-//    campaign export with the STANDARD LIBRARY (csv). It is a transition
-//    towards pandas and says so: it is not a pandas activity.
-// 2. PANDAS_DRAFT (not shown): the Campaign Performance Report with pandas
-//    and matplotlib, written and specified but not offered — the scientific
-//    stack is not yet available, measured and validated in the workspace
-//    (PYTHON-WORKSPACE.md §5). Its expected figures come from
-//    datasets/reference.py (standard library), so they are checked today.
+// Module 3 — Data analysis, part 1: a first look at a real-looking campaign
+// export with the STANDARD LIBRARY (csv). It is a transition towards pandas
+// and says so. Part 2 (pandas, matplotlib, Project 2) is module3-pandas.mjs;
+// both reach the same figures as datasets/reference.py.
 
 import { CAMPAIGNS_CSV, CAMPAIGNS_EXPECTED } from "../datasets/campaigns-2026-q3.mjs";
 
@@ -18,7 +12,7 @@ export const MODULE3_FIRST_LOOK = {
   id: "data-first-look",
   title: "Data analysis: a first look (standard library)",
   summary: "Profile a messy campaign export and compute channel KPIs with the csv module — the same questions pandas will answer in the next module.",
-  recap: "On mobile: Pandas: reading data, cleaning and aggregating, the concepts. This part uses only Python's standard library (pandas is not available in the workspace yet); the next part will redo it with pandas and compare.",
+  recap: "On mobile: Pandas: reading data, cleaning and aggregating, the concepts. This part uses only Python's standard library; the next part redoes it with pandas and must find the same figures.",
   exercises: [
     {
       id: "py3.profile",
@@ -205,29 +199,5 @@ def test_order_does_not_matter():
       skill: "python.data-validation.write",
       objectives: { test_all_channels: "python.dictionaries.write", test_order_does_not_matter: "python.dictionaries.write" },
     },
-  ],
-};
-
-// ---------- Campaign Performance Report with pandas: prepared, not offered ----------
-export const PANDAS_DRAFT = {
-  status: "draft — not offered until pandas and matplotlib are available, measured and validated in the workspace",
-  requires: ["pandas", "matplotlib"],
-  project: "campaign-performance-report",
-  dataset: "campaigns.csv (datasets/campaigns-2026-q3.csv)",
-  expected: "datasets/campaigns-2026-q3.expected.json (standard-library reference)",
-  steps: [
-    { id: "py3.pd-read", title: "Read and inspect", skill: "python.pandas-reading-data.write", does: "pd.read_csv, df.shape, df.dtypes, df.isna().sum(), df['channel'].value_counts(dropna=False)", check: "93 rows, 8 columns; spend and revenue read as text because of '€1 204,50' and 'n/a'." },
-    { id: "py3.pd-clean", title: "Clean with written rules", skill: "python.pandas-cleaning.write", does: "drop the TOTAL line and duplicates (drop_duplicates), normalise channel (str.strip().str.capitalize()), parse dates (two formats), parse amounts (apply parse_amount), flag excluded rows in a problems table", check: `${E.rows_used} rows used, ${E.problems.length} rows excluded with their reason.` },
-    { id: "py3.pd-aggregate", title: "KPIs by channel", skill: "python.pandas-aggregating.write", does: "groupby('channel').agg(...), then CTR, conversion rate, CPA and ROAS from the totals", check: "Equal to the reference for every channel (the same figures as py3.channel-kpis)." },
-    { id: "py3.pd-chart", title: "Charts that tell the truth", skill: "python.charts-with-matplotlib.write", does: "a bar chart of CPA by channel (axis from zero, labelled), a weekly spend line; saved as PNG", check: "Image produced; axis starts at zero; title and units present (checked on the figure object, not by looking)." },
-    { id: "py3.pd-report", title: "Conclusion and export", skill: "python.data-validation.write", does: "a short written conclusion (which channels to scale, keep or cut, what was excluded and why); export of the script, the cleaned CSV and the charts", check: "Assessed with a review grid (never scored automatically)." },
-  ],
-  grid: [
-    "states the cleaning rules and how many rows each rule removed;",
-    "computes ratios from totals, not averages of ratios;",
-    "charts start at zero, have titles and units;",
-    "the conclusion separates what the data shows from what it cannot show (no attribution, one quarter);",
-    "recommends an action per channel with its main figure;",
-    "the exported script reproduces the figures on another computer.",
   ],
 };

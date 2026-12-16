@@ -571,6 +571,79 @@
     "python.data-validation.write",
     "python.dictionaries.write"
    ]
+  },
+  {
+   "id": "python:py3.pd-load",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-reading-data.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-clean",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-cleaning.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-kpis",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-chart",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-read-results",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-aggregating.interpret",
+    "python.data-validation.interpret",
+    "python.charts-with-matplotlib.interpret"
+   ]
   }
  ],
  "links": [
@@ -1093,6 +1166,51 @@
    "from": "python:py3.channel-kpis",
    "type": "practises",
    "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py3.pd-load",
+   "type": "practises",
+   "to": "concept:pandas-reading-data"
+  },
+  {
+   "from": "python:py3.pd-load",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-clean",
+   "type": "practises",
+   "to": "concept:pandas-cleaning"
+  },
+  {
+   "from": "python:py3.pd-clean",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-kpis",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-chart",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py3.pd-read-results",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-read-results",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py3.pd-read-results",
+   "type": "practises",
+   "to": "concept:data-validation"
   }
  ]
 }

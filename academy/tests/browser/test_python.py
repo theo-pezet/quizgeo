@@ -475,3 +475,29 @@ def test_project_workspace(page, tmp_path):
     page.wait_for_selector("text=Nothing imported")
     assert "outside the project" in page.inner_text("#pyProjectResult")
     assert page.errors == []
+
+
+def test_campaign_report_template(page):
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-projects")
+    page.fill("#pyNewName", "q3 report")
+    page.select_option("#pyNewTemplate", "campaign-report")
+    act(page, "py-pjnew")
+    for f in ["main.py", "report/cleaning.py", "report/kpis.py", "report/charts.py", "tests/test_report.py", "data/campaigns.csv", "requirements.txt", "SYNTHESIS.md", "README.md"]:
+        assert page.locator(f'[data-action="py-pjfile-{f}"]').count() == 1, f
+    assert page.locator("#pyGrid input").count() == 7
+    page.locator("#pyGrid input").first.check()
+    assert page.inner_text("#pyGridScore") == "1/7"
+    assert saved(page, lambda s: "q3-report" in s.get("reviews", {}))["reviews"]["q3-report"]["checked"] == [0]
+    page.locator("#pyModel summary").click()
+    assert "Limits." in page.inner_text("#pyModel")
+    doc = saved(page, lambda s: "q3-report" in s["projects"])
+    assert doc["projects"]["q3-report"]["template"] == "campaign-report"
+    if not any((ACADEMY / "python-runner" / "pyodide").glob("pandas-*.whl")):
+        wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+        before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+        act(page, "py-pjrun")
+        wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+        assert "not installed in this copy" in page.inner_text("#pyConsole")
+    assert page.errors == []

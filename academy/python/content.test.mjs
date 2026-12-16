@@ -76,8 +76,32 @@ def disarm():
 
 // Same steps as python-runner/worker.mjs: run the code in a fresh namespace
 // with its files in /data, then the tests on the printed output.
+// Scientific packages: only when their wheels were fetched next to Pyodide
+// (tools/fetch-pyodide-packages.py — the "Python scientific stack" CI job
+// does it); otherwise the exercises that need them are skipped, and said so.
+function hasPackages(names) {
+  try {
+    const lock = JSON.parse(readFileSync(new URL("pyodide-lock.json", PYODIDE), "utf8"));
+    const need = new Set();
+    const add = (n) => {
+      if (need.has(n) || !lock.packages[n]) return;
+      need.add(n);
+      lock.packages[n].depends.forEach(add);
+    };
+    names.forEach(add);
+    return [...need].every((n) => existsSync(new URL(lock.packages[n].file_name, PYODIDE)));
+  } catch {
+    return false;
+  }
+}
+
 async function runWithTests(env, ex, code, seed) {
   const { py, harness } = env;
+  if (ex.requires?.length) {
+    py.runPython("import os\nos.environ['MPLBACKEND'] = 'Agg'");
+    await py.loadPackage(ex.requires, { messageCallback: () => {} });
+    py.runPython("import sys\nif 'matplotlib.pyplot' in sys.modules: sys.modules['matplotlib.pyplot'].close('all')");
+  }
   const out = [];
   py.setStdout({ batched: (t) => out.push(t + "\n") });
   py.setStderr({ batched: () => {} });
@@ -112,7 +136,11 @@ test("in real Python: solutions pass on several seeds; starters and wrong answer
   const env = await python();
   if (!env) return t.skip("Pyodide not found: run academy/python-runner/fetch-pyodide.sh (CI does).");
   for (const ex of EXERCISES.filter((e) => e.kind !== "questions")) {
-    for (const seed of [1, 2, 3, 12345]) {
+    if (ex.requires?.length && !hasPackages(ex.requires)) {
+      t.diagnostic(`${ex.id}: skipped here (needs ${ex.requires.join(", ")}: run tools/fetch-pyodide-packages.py)`);
+      continue;
+    }
+    for (const seed of ex.requires?.length ? [1, 12345] : [1, 2, 3, 12345]) {
       const r = await runWithTests(env, ex, ex.solution, seed);
       assert.equal(r.error, null, `${ex.id} solution raised ${r.error}`);
       const failed = r.results.filter((x) => !x.ok);
@@ -153,7 +181,7 @@ test("harness: only the exercise's tests are reported; the interpreter is partly
   assert.equal(out.join(""), "False False 2 True False False True");
 });
 
-test("Module 3 dataset: the reference figures are recomputed independently (JavaScript) and the pandas draft is not offered", async () => {
+test("Module 3 dataset: the reference figures are recomputed independently (JavaScript) and pandas is declared where it is used", async () => {
   const { CAMPAIGNS_CSV, CAMPAIGNS_EXPECTED } = await import("./datasets/campaigns-2026-q3.mjs");
   const { readFileSync } = await import("node:fs");
   assert.equal(CAMPAIGNS_CSV, readFileSync(new URL("./datasets/campaigns-2026-q3.csv", import.meta.url), "utf8"), "regenerate the dataset module");
@@ -208,12 +236,18 @@ test("Module 3 dataset: the reference figures are recomputed independently (Java
     assert.equal(r2(t.revenue / t.spend), e.roas, ch);
     assert.equal(r2((t.clicks / t.impressions) * 100), e.ctr, ch);
   }
-  // The pandas draft exists, is specified, and is not in any offered module.
-  const { PANDAS_DRAFT } = await import("./content/module3.mjs");
-  assert.ok(PANDAS_DRAFT.requires.includes("pandas") && PANDAS_DRAFT.steps.length >= 5);
-  for (const st of PANDAS_DRAFT.steps) assert.ok(!EXERCISES.some((e) => e.id === st.id), st.id + " must not be offered yet");
-  const concepts = new Set(map.concepts.map((c) => c.id));
-  for (const st of PANDAS_DRAFT.steps) assert.ok(concepts.has(st.skill.split(".")[1]), st.skill);
+  // pandas comes only where it is declared, and Project 2 is consistent.
+  const { MODULE3_PANDAS, CAMPAIGN_REPORT_TEMPLATE: T } = await import("./content/module3-pandas.mjs");
+  const { checkPath } = await import("./projects.mjs");
+  for (const e of EXERCISES) {
+    const usesPackages = /^\s*(import|from)\s+(pandas|numpy|matplotlib|scipy)\b/m.test(e.solution ?? "");
+    assert.equal(usesPackages, !!e.requires?.length, `${e.id}: requires must list the packages its solution imports`);
+    if (e.requires?.length) assert.equal(e.module, MODULE3_PANDAS.id, `${e.id}: only Module 3 part 2 uses the scientific stack`);
+  }
+  for (const p of Object.keys(T.files)) assert.equal(checkPath(p), null, p);
+  assert.ok(T.files[T.entry] && T.files["tests/test_report.py"].includes("def test_") && T.files["requirements.txt"].includes("pandas"));
+  assert.ok(T.grid.length >= 5 && T.model.length >= 3);
+  assert.ok(!/campaigns\.csv/.test(T.files["tests/test_report.py"].replace(/not the campaign\s+file/g, "")), "Project 2 tests use their own data, not the campaign file");
 });
 
 test("projects: files under /project, imports between them, the learner's own test files", { timeout: 120_000 }, async (t) => {
