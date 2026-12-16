@@ -1,0 +1,42 @@
+name: Academy QA package
+on:
+  push:
+    branches: ['academy/checkpoint-qa']
+    paths:
+      - 'academy/tools/build-qa.py'
+      - '.github/workflows/academy-qa-build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: academy-qa-package
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned runtime
+        run: bash academy/python-runner/fetch-pyodide.sh
+      - name: Verify scientific packages
+        run: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata --report /tmp/qa-packages.json
+      - name: Build separate static bundles
+        run: python3 academy/tools/build-qa.py
+      - name: Record package manifests
+        run: |
+          cp /tmp/qa-packages.json qa-dist/packages-report.json
+          cat qa-dist/release.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-qa-package
+          path: qa-dist/
+          retention-days: 1
+          if-no-files-found: error
