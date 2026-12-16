@@ -27,15 +27,17 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 | Message | Meaning |
 |---|---|
 | `{v:1, type:"hello"}` | Repeated every 300 ms until `ready` |
-| `{v:1, type:"run", id, code, files, tests, timeoutMs}` | Run code, then the tests if given |
+| `{v:1, type:"run", id, code, files, tests, timeoutMs, argv?, project?}` | Run code, then the tests if given |
 | `{v:1, type:"stop"}` | Stop the current run |
 
 **Fields of `run`:**
 - `id`: `[A-Za-z0-9_-]{1,64}`.
-- `code`: a string of at most 100,000 characters.
+- `code`: a string of at most 200,000 characters. For a project, it must be exactly the entry file's text.
 - `files`: at most 5 files, each `{name, bytes: ArrayBuffer ≤ 2 MB}`. A name is `[A-Za-z0-9_.-]`, at most 64 characters, with no `..`.
 - `tests`: `null`, or `{code: string ≤ 60,000, seed: integer}`.
 - `timeoutMs`: from 100 to 60,000.
+- `project` (tranche 4, optional): `{entry, files: [{path, text}], runTests?}`. At most 30 files, 200,000 characters per code file, 2 MB per data file (`.csv`, `.json`, `.txt`), 5 MB in total; paths checked again by the runner (relative, ≤ 3 segments of `[A-Za-z0-9_.-]` not starting with a dot, no `.`/`..`, allowed extensions, no case-insensitive duplicates); `entry` must be one of the `.py` files. The worker writes the files under `/project` (emptied before every run), makes it the working folder and the first entry of `sys.path`, and runs the entry with `__file__` and `sys.argv[0]` set to it; packages imported by **any** project file are loaded. With `runTests: true` (always in a fresh interpreter), the entry is not run: each `test_*.py` or `tests/…` file is imported and its `test_` functions are called — a small runner, not pytest.
+- Rejection reasons added: `bad project`, `bad project files`, `bad project file`, `project file too large`, `duplicate project path`, `project too large`, `bad entry`, `bad project mode`, `code is not the entry file`.
 
 **Runner → Academy:**
 
@@ -43,7 +45,8 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 |---|---|
 | `ready {pyodide, loadMs, isolated, interrupt}` | Python is loaded |
 | `stdout` / `stderr {id, text}` | Output, in blocks of at most 16,000 characters, 100,000 per run in total, then a truncation note |
-| `tests {id, results:[{name, doc, ok, message}]}` | At most 50 results, each text field capped |
+| `tests {id, results:[{name, doc, ok, message, file?}], own}` | At most 50 results, each text field capped; `own: true` for a project's own test files (`file` names the test file) |
+| `packages {id, names, ms}` | Scientific packages loaded for this run (tranche 4), and how long it took |
 | `figure {id, png}` | Base64 PNG of at most 1.5 MB, 3 per run. Displayed as `<img src="data:image/png;base64,…">`, never as HTML or SVG |
 | `done` / `error` / `stopped {id, …}` | The run is over |
 | `rejected {reason}` | The message was invalid: bad envelope, bad id, bad code, code too long, bad timeout, too many files, bad file, bad tests, busy |
@@ -51,7 +54,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 
 ## What crosses, and what never does
 
-- **Crosses:** the code of the open exercise, its tests, and its own data files. That is all.
+- **Crosses:** the code of the open exercise, its tests, and its own data files; or the current files of the open project. That is all.
 - **Never crosses:** Academy saves (Finance Lab progress, Python history), other exercises, and anything else in Academy's storage.
 
 **Display rules in Academy:**

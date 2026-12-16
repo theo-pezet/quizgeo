@@ -506,3 +506,22 @@ Notes for the next developer:
   The content test refuses an expected test without a known skill, and a registry skill that no activity evidences.
 - **Datasets:** after changing the generator or the rules, run `python3 academy/tools/make-campaign-dataset.py …`, `python3 academy/python/datasets/reference.py … > ….expected.json`, then `node academy/tools/make-dataset-module.mjs`.
 - **Mobile drift:** `node academy/tools/curriculum-drift.mjs`. To refresh the snapshot, run `node academy/tools/mobile-inventory.mjs`, then fix any broken references (with an alias or a remap), then the tests.
+
+# Mission FORGE, tranche 4 (Claude, 16 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| A | bb1c2e1 | `tools/fetch-pyodide-packages.py` (lock-file dependencies, official CDN then release archive, sha256 check, licence report); workflow `python-scientific-stack.yml` (cache, report, benchmark, content tests); runner loads allowed packages on import and returns matplotlib figures as PNG |
+| A fix | 935eda9 | CI found that NumPy cannot be imported twice: the partial reset now drops only the learner's own modules. (This commit also carried the first lot B files — `projects.mjs`, `idb.mjs` and their tests — staged with it.) |
+| B 1/2 | a6d5877 | IndexedDB format 2 wired into the workspace: migration verified and idempotent, old key kept, older-tab merge, conflicts and full disk; benchmark fix (pandas 3 NaN with `dtype=str`) |
+| B 2/2 | 9ff3c5d | Multi-file projects: protocol field `project`, `/project`, own test files; projects page; deleted files kept; `.zip` export and bounded import (`unzip.mjs`) |
+| C | 1b1776a | Module 3 part 2 with pandas (5 activities), Project 2 template with grid and model answer; content tests run in Pyodide with the packages in CI; `tests/scientific/check_content_cpython.py` |
+| D | 236cf0d | Python Reviews v1; evidence policy `python@2` |
+| docs | (this commit) | PYTHON-WORKSPACE.md §1–7, STORAGE.md (format 2, migration), PROTOCOL.md (`project`, `packages`), PYTHON-CURRICULUM.md §5, TESTING-PYTHON.md, ROADMAP.md §11 |
+
+Notes for the next developer:
+- **Scientific checks run in CI only** (this environment cannot download the wheels). Read them with `gh api repos/theo-pezet/quizgeo/actions/runs?head_sha=<sha>` → job logs, or the job summary. Locally, `check_content_cpython.py` gives a fast first verdict with a CPython that has pandas.
+- **An exercise that imports pandas, NumPy, matplotlib or SciPy must declare `requires`** (a content test checks it), and only Module 3 part 2 may do so for now.
+- **Projects:** `python/projects.mjs` (rules, pure functions), `store.mjs` (transactional changes), `ui.mjs` (pages), `unzip.mjs` (import). Templates live with their module (`CAMPAIGN_REPORT_TEMPLATE`).
+- **Storage:** never delete `skilltrail.python.v1` automatically. Tests read the saved document from IndexedDB with the `saved(page)` helper in `tests/browser/test_python.py`.
+- **Policy changes** keep the old version exported (`PY_POLICY_V1`) and a test that reads the same records with it.

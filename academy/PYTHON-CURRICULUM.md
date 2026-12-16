@@ -138,6 +138,30 @@ Tests are plain functions with `assert`, in the pytest style. **pytest is not of
   - Compute channel KPIs under written cleaning rules: drop the TOTAL line and duplicates, normalise channels, read `€1 204,50`, leave out (and report) rows with missing or impossible values, and compute ratios from totals.
 - **The dataset:** `python/datasets/campaigns-2026-q3.csv`, a fictional shop over 13 weeks: 7 campaigns, 5 channels, 93 rows. It has 11 deliberate defects, listed by `academy/tools/make-campaign-dataset.py`.
 - **Expected results** (`campaigns-2026-q3.expected.json`) come from `datasets/reference.py` (standard library). A second, independent JavaScript implementation recomputes them in the content tests.
-- **Prepared, not offered: the Campaign Performance Report with pandas and matplotlib.** Five steps (read, clean, aggregate, chart, conclude and export) and a six-point review grid, in `PANDAS_DRAFT`. It is offered once the scientific stack is available and measured (PYTHON-WORKSPACE.md §5). The pandas steps must reach the same figures as the standard-library reference.
+- **The pandas part was prepared here and is offered since tranche 4 (§5).**
 
 **Skills.** `curriculum/python-activities.json` now also lists, for each activity, the skills its tests evidence.
+
+## 5. Built in Forge tranche 4
+
+**Module 3, part 2 · Data analysis with pandas** (`python/content/module3-pandas.mjs`), offered because pandas and matplotlib now load in the workspace and are checked in CI (PYTHON-WORKSPACE.md §5). Same dataset, same rules, same expected figures as part 1.
+
+| Activity | What the learner does | Checked against |
+|---|---|---|
+| Load and inspect | `read_csv(dtype=str, keep_default_na=False)` — and why: pandas turns `''` and `n/a` into NaN even with `dtype=str`; shape, empty cells, channel spellings | the file read with `csv` |
+| Clean with written rules | Remove (TOTAL line, duplicates), correct (channel spellings, `DD/MM/YYYY` dates, `€1 204,50` amounts), exclude and list (missing or unreadable values, negative spend, conversions above clicks); a report counts what each rule did | the standard-library reference, re-implemented in the tests |
+| KPIs by channel | `groupby().sum()` then CTR, conversion rate, CPA, ROAS **from the totals**; a wrong answer averaging row ratios is rejected | `campaigns-2026-q3.expected.json` (reference.py, recomputed in JavaScript) |
+| A chart that tells the truth | Bar chart of CPA by channel: sorted, axis from zero, title, unit — checked on the figure object | expected CPAs |
+| Read the results like an analyst | Questions: mean of ratios, what a ROAS below 1 does and does not show, why report exclusions, cut axes | — |
+
+**New data in every test run.** The tests generate another export from the dataset (other rows and amounts, the same kinds of defects, a duplicate, a TOTAL line) with the run's `SEED`, and compare with the standard-library rules applied to that export. One cent of tolerance is allowed there, because sums in another order can differ in the last digit once rounded; the main dataset is compared exactly.
+
+**Project 2 · Campaign Performance Report** — a multi-file project template (Projects page):
+- `main.py` (the whole run), `report/cleaning.py` (given: the cleaning step), `report/kpis.py` and `report/charts.py` (to write), `tests/test_report.py`, `data/campaigns.csv`, `requirements.txt`, `SYNTHESIS.md` (to write), `README.md`;
+- deliverables: the script, the cleaned dataset, the anomaly report, the channel performance table, the chart, the synthesis and recommendations (`outputs/…` when run locally);
+- **its tests use small hand-made data, not the campaign file**, so a script that prints the expected figures without computing them fails;
+- **recommendations are not scored automatically:** a seven-point self-assessment grid, then a professional model answer on request, presented as one good answer among others.
+
+**Mobile links.** All activities point at the mobile pandas units (`py-9`, `py-10`, `py-11`, `py-data-1`). These Academy activities go further than the mobile units (written cleaning rules with counts, tests on generated data, honest-chart checks, a multi-file project); the mobile content is unchanged and remains the place where the notions are first taught.
+
+**Skills added:** `pandas-reading-data.write`, `pandas-cleaning.write`, `pandas-aggregating.write` and `.interpret`, `charts-with-matplotlib.write` and `.interpret`, `data-validation.interpret`.

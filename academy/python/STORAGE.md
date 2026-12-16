@@ -1,16 +1,44 @@
-# Python workspace storage, format 1 (`skilltrail.python.v1`)
+# Python workspace storage, format 2 (IndexedDB) — migrated from format 1 (`skilltrail.python.v1`)
 
-The Python workspace keeps its data in its own `localStorage` key, on Academy's origin, never on the runner's. It is independent of the Finance Lab save (`skilltrail.academy.finance.v3`) and shares only the tab lock, so one tab writes at a time.
+**Where (tranche 4).** The Python workspace keeps one validated document in IndexedDB, database `skilltrail-python`, object store `kv`, on Academy's origin (never the runner's):
+- `state`: `{ text, rev }` — the document below as JSON, and a revision number checked on every write;
+- `meta`: where the data came from (`migratedFrom: { key, sha256, at, chars }`), `verified`, `verifiedAt`.
+
+It is independent of the Finance Lab save (`skilltrail.academy.finance.v3`) and shares only the tab lock, so one tab writes at a time. Finance data are never read or written by this code, and Python data never enter the Finance save.
 
 ```json
 {
-  "schema": "skilltrail.python", "version": 1,
+  "schema": "skilltrail.python", "version": 2,
   "exercises": { "py0.ctr": { "head": "<revision id>", "revisions": [ { "id": "…", "at": "ISO date", "kind": "autosave|run|test|reset|import|start", "code": "…" } ] } },
-  "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "at": "…", "seed": 123, "passed": 2, "total": 2, "ok": true, "failed": [] } ],
+  "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "at": "…", "seed": 123, "mode": "tests|questions", "passed": 2, "total": 2, "ok": true, "passedTests": ["…"], "failed": [], "context": { "review": "python.dictionaries.write" } } ],
   "help": [ { "id": "…", "exerciseId": "py0.ctr", "type": "hint-1|hint-2|hint-3|solution", "at": "…" } ],
-  "reviews": { "utm-url-cleaner": { "checked": [0, 2], "at": "…" } }
+  "reviews": { "utm-url-cleaner": { "checked": [0, 2], "at": "…" } },
+  "projects": {
+    "campaign-report": {
+      "id": "campaign-report", "entry": "main.py", "template": "campaign-report", "updatedAt": "…",
+      "files": { "report/kpis.py": { "type": "python|test|data|readme", "head": "<id>", "revisions": [ { "id": "…", "at": "…", "kind": "autosave|run|test|reset|import|start|restore", "content": "…" } ] } },
+      "deleted": [ { "path": "old.py", "at": "…", "file": { "type": "…", "head": "…", "revisions": ["…"] } } ]
+    }
+  }
 }
 ```
+
+`context` (optional) records that an attempt was made in a Python Review. `template` names the course template a project started from. `deleted` keeps the last 20 deleted files with their history (restorable).
+
+## Migration from format 1 (`localStorage`)
+
+Run once per browser, by the tab holding the write lock (`python/idb.mjs`):
+1. **Nothing in IndexedDB and a format-1 save exists:** the old text is validated first (an unreadable save is not migrated and stays untouched; the page says so). Then the document **and** the record of its origin (sha256 of the old text) are written in **one transaction**: an interruption leaves either nothing or both.
+2. **Verify:** the stored text is read back and compared (or validated, if the workspace has already written); only then is `meta.verified` set and a marker written in `localStorage` (`skilltrail.python.migration`: date, sha256, where the old copy is kept).
+3. **The format-1 key is never deleted** by this code. It stays as an archive until a later, explicit action.
+4. **Idempotent:** with a document in IndexedDB, nothing is migrated again.
+5. **An older Academy tab that still writes format 1** after the migration: its change is detected (the hash differs), merged with the import rules (nothing already in IndexedDB is overwritten; differences are reported), and the recorded hash is updated.
+6. **A tab without the lock** never migrates: with nothing in IndexedDB yet, it reads the format-1 save read-only.
+7. **IndexedDB unavailable** (old browser, blocked storage): the workspace keeps working in `localStorage` (format 2 there), with a notice to export regularly.
+
+Format-1 documents (in `localStorage`, in backups) are read and upgraded in memory (version 1 → 2, `projects: {}`); nothing else changes.
+
+Tested: Node unit tests on an in-memory IndexedDB stand-in (migration, idempotence, interruption, unreadable save, older tab, another tab, full disk) and browser tests on real IndexedDB (migration with the old key unchanged and the marker written, reload without re-migration, older-tab merge, unreadable save kept).
 
 ## Revisions
 
@@ -33,14 +61,21 @@ The Python workspace keeps its data in its own `localStorage` key, on Academy's 
 
 `reviews` is optional: the self-assessment grid of an open project. It is not evidence. On import, ours is kept when both sides differ, and the difference is reported as a conflict.
 
+## Projects
+
+- A project is a few text files with one entry point (a `.py` file that is not a test). Path rules, sizes and types: PYTHON-WORKSPACE.md §2 "Projects and imports".
+- **History per file**, same autosave rule as exercises; "Put back" an older version adds a `restore` revision on top (nothing erased); 30 revisions per file.
+- **Deleting a file** asks for confirmation and moves it, with its history, to `deleted` (last 20 kept, restorable). The entry point cannot be deleted.
+- **Every change works on a copy**, validated before it replaces the project.
+
 ## Failures
 
 - **Unreadable save:** it is never overwritten. The workspace works in memory and asks the learner to export.
-- **Changed by another tab, or no tab lock:** saving is paused, with a message.
-- **Storage full or refused:** the code stays on screen, with a message to export it.
+- **Changed by another tab, or no tab lock:** saving is paused, with a message. In IndexedDB, every write checks the revision number in the same transaction: a write from another tab in between stops this one ("changed in another tab… reload").
+- **Storage full (`QuotaExceededError`) or refused:** the code stays on screen, saving stops with "no room left… export it", and nothing half-written is kept (the transaction is aborted).
 - **Runtime crash:** it cannot lose code, because code is saved by Academy before each run.
 
-## Backup (`skilltrail.python.backup`, version 1)
+## Backup (`skilltrail.python.backup`, version 2; version 1 still accepted)
 
 The backup file is `{format, version, notice, exportedAt, data}`, where `data` has the format above.
 
@@ -48,7 +83,8 @@ The backup file is `{format, version, notice, exportedAt, data}`, where `data` h
 1. The file is validated completely first. An invalid file changes nothing.
 2. Revisions, attempts and help records are merged by id.
 3. When both sides moved the same exercise to different code, our head stays the head and theirs goes into the history. This is reported as a conflict.
+4. Projects are merged per file: revisions by id; for a file present on one side only, it is added unless a file with the same name in another case exists (conflict). A project absent here is added whole.
 
 **Not tamper-proof:** anyone can edit this JSON. It records practice, not certification.
 
-**Next formats.** Datasets (Module 3) will go to IndexedDB with a manifest; this format will be migrated, never replaced silently. Project export already produces a `.zip` (`python/zip.mjs`).
+**Project export and import** use `.zip` (`python/zip.mjs`, `python/unzip.mjs`); an import always creates a new project.

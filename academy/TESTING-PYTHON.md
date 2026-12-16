@@ -39,7 +39,14 @@ Open the address it prints, http://127.0.0.1:8765, in Chrome or Firefox. Stop th
 - The single-file preview cannot run Python: it needs the two local addresses.
 - If something looks wrong, note the exercise, what you did and the message. Do not paste any password or token anywhere.
 
-**Later, optional: speed of the full data stack.** This needs more downloads, so it is not needed now. It uses `prototypes/python-runner/`:
-1. Run `FULL=1 ./fetch-pyodide.sh`.
-2. Run `python3 serve.py`.
-3. Open http://127.0.0.1:8765, press **Benchmark**, and copy the report it prints.
+**Tranche 4 additions (about 20 minutes more):**
+1. **Your earlier work moved.** If you used the workspace before, open it: your code is there. The page moved it to the browser's database (IndexedDB) and kept the old copy untouched.
+2. **A project.** *Python Workspace → Your projects*: create an *Empty project*, run it, run its tests, add a file (`kpis.py`), import it from `main.py`, delete a file and restore it from *Deleted files*, export the `.zip`, then import that `.zip` back (it becomes a second project).
+3. **Reviews.** After passing a few exercises, open *Python reviews*: pick a skill and do the other activity it offers.
+4. **pandas (optional; needs about 18 MB more, once).** Fetch the scientific packages (they are checked against their published fingerprints):
+
+   ```bash
+   python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib
+   ```
+
+   Restart the server, then do *Data analysis with pandas* and create the project *Project 2 — Campaign Performance Report*. The first `import pandas` takes a few seconds; note how long it takes on your computer (the CI figures in PYTHON-WORKSPACE.md §5 are not your computer). Exported, the project runs on your computer with `pip install -r requirements.txt`, `python main.py`, `python -m pytest`.

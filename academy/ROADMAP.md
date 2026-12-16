@@ -203,3 +203,20 @@ Next (tranche 3, to agree):
 2. IndexedDB storage and multi-file projects (PYTHON-WORKSPACE.md §6), before the pandas project.
 3. A "Python reviews" page built on the passport's next-activity suggestions. It first needs a second activity for every skill.
 4. Hosting decision (unchanged: needs Théo's go).
+
+## 11. Forge tranche 4
+
+**Done:**
+- Scientific stack unblocked in GitHub Actions: packages fetched from official sources, sha256 verified, licences read, sizes and timings measured on the CI machine, cached without artifacts; two real bugs found and fixed (NumPy reload, pandas 3 NaN).
+- Storage format 2 in IndexedDB with a verified, idempotent migration that keeps the `localStorage` copy.
+- Multi-file projects (runner protocol, projects page, history, deleted files, `.zip` export and bounded import).
+- Module 3 part 2 with pandas, and Project 2 — Campaign Performance Report.
+- Python Reviews v1 and evidence policy `python@2`.
+
+**Next, to agree:**
+1. Théo tries tranche 4 (TESTING-PYTHON.md), including the pandas timing on his own computer.
+2. A second activity for the skills that have only one (Reviews depend on it).
+3. CodeMirror 6 behind a setting, for projects first.
+4. Statistics with Python on the same dataset (SciPy already verified in CI), then NumPy.
+5. An explicit "remove the old copy" action for the format-1 `localStorage` key, after a backup.
+6. Hosting decision (unchanged: needs Théo's go).
