@@ -14,24 +14,33 @@ let flushAll = () => {};
 const OUTPUT_CAP = 110_000; // the runner page caps at 100,000 and says so
 const post = (m) => self.postMessage(m);
 
+async function init(m) {
+  const t0 = performance.now();
+  PACKAGES = Array.isArray(m.packages) ? m.packages.filter((x) => typeof x === "string") : [];
+  py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner", MPLBACKEND: "Agg" } });
+  if (m.interrupt) py.setInterruptBuffer(new Int32Array(m.interrupt));
+  harness = py.globals.get("dict")();
+  py.runPython(await (await fetch(new URL("./harness.py", import.meta.url))).text(), { globals: harness });
+  harness.get("take_baseline")();
+  // Defence in depth (the separate origin and its CSP are the boundary):
+  // remove network and storage APIs learner code has no use for.
+  for (const k of ["XMLHttpRequest", "WebSocket", "EventSource", "indexedDB", "caches", "BroadcastChannel", "WebTransport", "importScripts"])
+    for (let o = self; o; o = Object.getPrototypeOf(o))
+      try {
+        delete o[k];
+      } catch {}
+  post({ type: "loaded", version: py.version, ms: performance.now() - t0 });
+}
+
 self.onmessage = async (e) => {
   const m = e.data;
   if (m.type === "init") {
-    const t0 = performance.now();
-    PACKAGES = Array.isArray(m.packages) ? m.packages.filter((x) => typeof x === "string") : [];
-    py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { HOME: "/home/learner", MPLBACKEND: "Agg" } });
-    if (m.interrupt) py.setInterruptBuffer(new Int32Array(m.interrupt));
-    harness = py.globals.get("dict")();
-    py.runPython(await (await fetch(new URL("./harness.py", import.meta.url))).text(), { globals: harness });
-    harness.get("take_baseline")();
-    // Defence in depth (the separate origin and its CSP are the boundary):
-    // remove network and storage APIs learner code has no use for.
-    for (const k of ["XMLHttpRequest", "WebSocket", "EventSource", "indexedDB", "caches", "BroadcastChannel", "WebTransport", "importScripts"])
-      for (let o = self; o; o = Object.getPrototypeOf(o))
-        try {
-          delete o[k];
-        } catch {}
-    post({ type: "loaded", version: py.version, ms: performance.now() - t0 });
+    try {
+      await init(m);
+    } catch (err) {
+      // A rejected promise here would not reach the page's onerror: say it.
+      post({ type: "initFailed", message: String(err?.message ?? err).slice(0, 120) });
+    }
     return;
   }
   if (m.type !== "run") return;

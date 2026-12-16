@@ -100,6 +100,14 @@ def make_handler(role, cfg, isolated):
             path = self.path.split("?")[0]
             if role == "runner" and path == "/config.json":
                 return self._json({"hostOrigins": [cfg["academy"]], "packages": packages_present()})
+            if role == "runner" and path == "/index.html":
+                # Same as the hosted runner (Cloudflare static assets redirect
+                # /index.html to /): keeps local runs as strict as production.
+                self.send_response(307)
+                self.send_header("Location", "/")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             if role == "academy":
                 if path.startswith("/python-runner/"):
                     return self.send_error(404, "The runner is served on its own origin only")

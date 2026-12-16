@@ -1,8 +1,25 @@
 // Offline support for the runner: the runtime is precached on install, then
 // served cache-first. Versioned cache name; older caches are deleted.
-const CACHE = "skilltrail-python-runner-314.0.8-v1";
-const CORE = ["index.html", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
-self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())));
+//
+// v2 (QA-001): the page is cached as "./" (what Academy opens), never as
+// "index.html". The hosted runner redirects /index.html to /, and v1 cached
+// that redirected response: the browser refuses a redirected response for a
+// page load, so every start after the first one failed. A redirected
+// response is now never stored nor served.
+const CACHE = "skilltrail-python-runner-314.0.8-v2";
+const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
+const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
+
+async function precache() {
+  const cache = await caches.open(CACHE);
+  for (const p of CORE) {
+    const res = await fetch(p, { cache: "no-store" });
+    if (!res.ok || res.redirected) throw new Error(`runner precache: ${p} answered ${res.status}${res.redirected ? " after a redirect" : ""}`);
+    await cache.put(p, res);
+  }
+}
+
+self.addEventListener("install", (e) => e.waitUntil(precache().then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
@@ -16,9 +33,10 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(e.request, { ignoreSearch: true });
-    if (hit) return hit;
+    if (hit && !hit.redirected) return hit;
+    if (hit) await cache.delete(e.request, { ignoreSearch: true });
     const res = await fetch(e.request);
-    if (res.ok && CORE.some((p) => url.pathname.endsWith("/" + p))) cache.put(e.request, res.clone());
+    if (res.ok && !res.redirected && CORE_PATHS.includes(url.pathname)) cache.put(e.request, res.clone());
     return res;
   })());
 });

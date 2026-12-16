@@ -43,7 +43,7 @@ function spawn() {
   const ready = new Promise((r) => (resolveReady = r));
   let loaded = false;
   ready.then(() => (loaded = true));
-  w.onmessage = (e) => (e.data?.type === "loaded" ? resolveReady(e.data) : w === worker && onWorker(e.data));
+  w.onmessage = (e) => (e.data?.type === "loaded" ? resolveReady(e.data) : e.data?.type === "initFailed" ? w.onerror({ message: String(e.data.message ?? "").slice(0, 120) }) : w === worker && onWorker(e.data));
   w.onerror = (e) => {
     e?.preventDefault?.();
     if (w !== worker) {
@@ -58,6 +58,7 @@ function spawn() {
       if (initFailures >= 2) {
         initFailure = "Python could not be loaded in this browser" + (e?.message ? ` (${String(e.message).slice(0, 120)})` : "") + ".";
         w.terminate();
+        resolveReady({ failed: true }); // releases a hello waiting for this worker
         return send({ type: "failed", reason: initFailure });
       }
       return startWorker();
@@ -195,7 +196,12 @@ addEventListener("message", async (e) => {
     if (host && sentReady) return; // repeated hellos while starting
     host = e.origin;
     sentReady = true;
-    const loaded = await workerReady;
+    send({ type: "starting" }); // the page is up; Python may still be loading
+    // A worker that failed to load is replaced (startWorker): wait for the
+    // current one, not the promise of a worker that no longer exists.
+    let loaded;
+    for (let p = null; p !== workerReady; ) loaded = await (p = workerReady);
+    if (initFailure) return send({ type: "failed", reason: initFailure });
     return send({ type: "ready", pyodide: loaded.version, loadMs: Math.round(loaded.ms), isolated: self.crossOriginIsolated === true, interrupt: !!interrupt });
   }
   if (!host) return;

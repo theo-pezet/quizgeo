@@ -22,10 +22,20 @@ export function runnerOrigin() {
   return configPromise;
 }
 
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/;
+// The message shown when Python did not start in time (exported for tests).
+export function startFailure(heard, limit, hostname = globalThis.location?.hostname ?? "") {
+  const s = Math.round(limit / 1000);
+  if (heard) return `Python did not finish loading within ${s} s. A slow connection can cause this the first time. Reload the page and try again; your code is kept.`;
+  if (LOCAL.test(hostname)) return `The Python runner did not answer within ${s} s. Check that it is running (python3 academy/tools/serve-python.py), then try again.`;
+  return `The Python runner did not answer within ${s} s. Reload the page and try again; your code is kept. If it happens again, note the time and your browser.`;
+}
+
 export function createClient() {
   let origin = null;
   let frame = null;
   let readyInfo = null;
+  let heard = false; // the runner page answered at least once (QA-001 diagnostics)
   let readyWaiters = [];
   let current = null; // { id, resolve, out, tests, figures, onOutput }
   const listeners = new Set();
@@ -35,6 +45,8 @@ export function createClient() {
     if (!frame || e.source !== frame.contentWindow || e.origin !== origin) return;
     const m = e.data;
     if (!m || typeof m !== "object" || m.v !== 1 || typeof m.type !== "string") return;
+    heard = true;
+    if (m.type === "starting") return emit({ type: "starting" });
     if (m.type === "ready") {
       clearTimeout(startTimer);
       readyInfo = { pyodide: String(m.pyodide).slice(0, 20), loadMs: Number(m.loadMs) || 0, isolated: m.isolated === true, interrupt: m.interrupt === true };
@@ -81,6 +93,7 @@ export function createClient() {
     frame?.remove();
     frame = null;
     readyInfo = null;
+    heard = false;
     removeEventListener("message", onMessage);
   }
 
@@ -102,7 +115,10 @@ export function createClient() {
         clearTimeout(startTimer);
         // (globalThis.__skilltrailPythonStartMs shortens the wait in browser tests.)
         const limit = Number(globalThis.__skilltrailPythonStartMs) || HOST_LIMITS.startMs;
-        startTimer = setTimeout(() => fail(`Python did not start within ${Math.round(limit / 1000)} s. Check that the Python runner is running (serve-python.py), then try again.`), limit);
+        // Two different failures, two different messages: the runner page
+        // never answered (it could not be opened or loaded), or it answered
+        // but Python itself did not finish loading.
+        startTimer = setTimeout(() => fail(startFailure(heard, limit)), limit);
         addEventListener("message", onMessage);
         frame = document.createElement("iframe");
         frame.title = "Python runner";
@@ -116,7 +132,10 @@ export function createClient() {
           hello();
         });
         frame.addEventListener("error", () => fail("The Python runner page could not be opened."));
-        frame.src = origin + "/index.html";
+        // "/" and not "/index.html": the hosted runner redirects
+        // /index.html to /, and a redirect must never sit between Academy
+        // and the runner page (QA-001).
+        frame.src = origin + "/";
         document.body.append(frame);
       }
       return new Promise((r) => readyWaiters.push(r));

@@ -116,6 +116,31 @@ def run(p, code, tests=False, ex="py0.ctr"):
     return p.inner_text("#pyConsole")
 
 
+def test_warm_start_with_service_worker(page, origins):
+    """QA-001: the runner's service worker must not break later starts.
+
+    The hosted runner redirects /index.html to / (serve-python.py does the
+    same). A redirected response cached by the service worker made every
+    start after the first one fail: the iframe got a network error page and
+    Python never said ready. Several starts in a row, page reloads included.
+    """
+    times = []
+    for attempt in range(3):
+        t0 = time.time()
+        print('start attempt', attempt + 1, flush=True)
+        open_exercise(page)
+        times.append(round(time.time() - t0, 1))
+        assert "CTR: 2.72 %" in run(page, "clicks = 68\nimpressions = 2500\nprint(f'CTR: {clicks / impressions * 100:.2f} %')")
+        if attempt == 0:
+            # The service worker is now installed and controls the runner.
+            wait_until(page, "true")
+            time.sleep(2)
+        page.reload()
+        page.wait_for_selector("#nav button")
+    assert not page.csp, page.csp
+    print("start times (s):", times)
+
+
 def test_finance_lab_never_loads_python(page, origins):
     act(page, "lab")
     act(page, "lab-0")
@@ -230,7 +255,7 @@ def test_messages_and_limits(page, origins):
 
 
 def test_headers_and_origin_separation(page, origins):
-    r = page.request.get(origins[1] + "/index.html")
+    r = page.request.get(origins[1] + "/")
     csp = r.headers.get("content-security-policy", "")
     for part in ["default-src 'none'", "connect-src 'self'", f"frame-ancestors {origins[0]}", "'wasm-unsafe-eval'"]:
         assert part in csp
@@ -277,7 +302,7 @@ def test_start_failure_is_explained_and_retry_works(pybrowser, origins):
     p.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
     act(p, "py-open-py0.ctr")
     wait_until(p, "document.getElementById('pyStatus').textContent === 'Python did not start'", 15000)
-    assert "did not start within" in p.inner_text("#pyExplain")
+    assert "did not answer within" in p.inner_text("#pyExplain")
     assert p.locator('iframe[title="Python runner"]').count() == 0, "the failed iframe is removed"
     ctx.unroute(origins[1] + "/**")
     p.evaluate("window.__skilltrailPythonStartMs = 60000")

@@ -43,7 +43,9 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 
 | Message | Meaning |
 |---|---|
+| `starting` | Sent once, at the first `hello`: the runner page is up, Python may still be loading. Lets Academy tell "the runner page never answered" from "Python is slow to load" |
 | `ready {pyodide, loadMs, isolated, interrupt}` | Python is loaded |
+| `failed {reason}` | Python could not be loaded (the worker failed twice) |
 | `stdout` / `stderr {id, text}` | Output, in blocks of at most 16,000 characters, 100,000 per run in total, then a truncation note |
 | `tests {id, results:[{name, doc, ok, message, file?}], own}` | At most 50 results, each text field capped; `own: true` for a project's own test files (`file` names the test file) |
 | `packages {id, names, ms}` | Scientific packages loaded for this run (tranche 4), and how long it took |
@@ -61,6 +63,11 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 - Text output is written with `textContent` only.
 - Test results are escaped.
 - Images must pass a base64 check.
+
+## Loading the runner page
+
+- Academy opens the runner at `/` (never `/index.html`: the hosted runner redirects it to `/`).
+- The runner's service worker never stores or serves a redirected response. A redirected page response is refused by the browser for a page load, which made every start after the first one fail (QA-001, fixed in cache `…-v2`).
 
 ## Stopping
 
