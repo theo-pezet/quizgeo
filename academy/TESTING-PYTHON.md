@@ -1,0 +1,64 @@
+# Try the Python Workspace (for Théo)
+
+You need: the repository on the `academy/forge` branch, Python 3, and Node.js (for `npm`). There is nothing to buy and nothing to deploy.
+
+**1. Once: fetch Python for the browser.** This downloads 13.5 MB from npm into a folder that is ignored by Git:
+
+```bash
+./academy/python-runner/fetch-pyodide.sh
+```
+
+**2. Each time: start Academy with its Python runner.**
+
+```bash
+python3 academy/tools/serve-python.py
+```
+
+Open the address it prints, http://127.0.0.1:8765, in Chrome or Firefox. Stop the server with Ctrl+C.
+
+**3. In Academy**, go to *Laboratories → Python Workspace*.
+
+**What to try (about 20 minutes):**
+1. **Run, then the tests.** Open *Click-through rate*. Run the code as it is: you get a `TypeError` with its explanation. Replace `...`, run it, then run the tests.
+2. **Stop and the time limit.** Write a loop that never ends (`while True: pass`) and press **Stop**. Python restarts, and your code is still there.
+3. **Hints and the solution.** Use a hint, then the solution, on another exercise. The status changes (*Passed with 1 hint*, *after the solution*).
+4. **Saving.** Reload the page: your code is kept.
+5. **The project.** In *Text and files*, follow the *UTM cleaner* steps 1 to 6, then **Export the project (.zip)**. On your computer:
+
+   ```bash
+   cd utm_cleaner
+   python utm_cleaner.py urls.csv report.csv
+   ```
+
+   Then open `report.csv`.
+6. **Your own data (optional).** Run the cleaner on a CSV of your own that has a `url` column. Read the *problems* column, then fill in the project review grid.
+7. **Backup.** Export your Python work from the Python Workspace page.
+
+**Notes:**
+- The Finance Lab works as before, even without step 1.
+- The single-file preview cannot run Python: it needs the two local addresses.
+- If something looks wrong, note the exercise, what you did and the message. Do not paste any password or token anywhere.
+
+**Tranche 4 additions (about 20 minutes more):**
+1. **Your earlier work moved.** If you used the workspace before, open it: your code is there. The page moved it to the browser's database (IndexedDB) and kept the old copy untouched.
+2. **A project.** *Python Workspace → Your projects*: create an *Empty project*, run it, run its tests, add a file (`kpis.py`), import it from `main.py`, delete a file and restore it from *Deleted files*, export the `.zip`, then import that `.zip` back (it becomes a second project).
+3. **Reviews.** After passing a few exercises, open *Python reviews*: pick a skill and do the other activity it offers.
+4. **pandas (optional; needs about 18 MB more, once).** Fetch the scientific packages (they are checked against their published fingerprints):
+
+   ```bash
+   python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib
+   ```
+
+   Restart the server, then do *Data analysis with pandas* and create the project *Project 2 — Campaign Performance Report*. The first `import pandas` takes a few seconds; note how long it takes on your computer (the CI figures in PYTHON-WORKSPACE.md §5 are not your computer). Exported, the project runs on your computer with `pip install -r requirements.txt`, `python main.py`, `python -m pytest`.
+
+**Tranche 5 additions (optional, with the scientific packages; add tzdata):**
+
+```bash
+python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata
+```
+
+1. **Statistics with Python:** do *Re-analyse the Finance Lab's A/B tests* — your figures should equal the Experimentation Review's — and *A paired comparison*.
+2. **Project 3 — A/B Test Re-analysis:** create it from *Your projects*, write `abtest/stats.py` and `abtest/value.py`, run the tests, then `main.py`. Write `RECOMMENDATION.md`, then compare with the model answer.
+3. **Dates, time series and automation:** *UTC timestamps, Paris days* and *Naive forecasts without peeking*.
+4. **Project 4 — Weekly Report Automation:** export it, run it on your computer (`python main.py`, then with `--data data/daily-de.csv`), open the HTML report, and if you like schedule it with the README's instructions (your computer must be on at that time).
+5. **CodeMirror (optional):** tick "Use CodeMirror in projects" on the Projects page and edit a project file; untick to return to the simple editor. Note anything awkward with the keyboard.

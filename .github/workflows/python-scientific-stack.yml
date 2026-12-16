@@ -1,0 +1,58 @@
+name: Python scientific stack
+# Fetches NumPy, pandas, matplotlib and SciPy (and dependencies) for Pyodide
+# from official sources, verifies sha256 against Pyodide's lock file, reports
+# sizes and licences, and benchmarks them in the real runner. Results are in
+# the run's summary and log. No binary is committed; wheels are cached
+# (actions/cache, free) between runs. Measures the CI machine only.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['academy/forge']
+    paths: ['academy/python-runner/**', 'academy/python/**', 'academy/tools/fetch-pyodide-packages.py', 'academy/tools/serve-python.py', 'academy/tests/scientific/**', '.github/workflows/python-scientific-stack.yml']
+permissions:
+  contents: read
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pyodide core (npm)
+        run: academy/python-runner/fetch-pyodide.sh
+      - name: Cache Pyodide packages
+        uses: actions/cache@v4
+        with:
+          path: academy/python-runner/pyodide/*.whl
+          key: pyodide-packages-v2-314.0.8-${{ hashFiles('academy/python-runner/pyodide/pyodide-lock.json') }}
+      - name: Fetch and verify packages (official sources)
+        run: python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata --report /tmp/packages.json
+      - name: Packages report
+        if: always()
+        run: |
+          cat /tmp/packages.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          sys.path.insert(0, "academy/tools")
+          from importlib import import_module
+          label = import_module("fetch-pyodide-packages").licence_label
+          r = json.load(open("/tmp/packages.json"))
+          print(f"### Pyodide {r['pyodide']} packages: {r['total_bytes']/1e6:.1f} MB in total\n")
+          print("| Package | Version | Size | sha256 | Licence | Licence files | Source |\n|---|---|---|---|---|---|---|")
+          for e in r["packages"]:
+              lic = label(e)
+              print(f"| {e['name']} | {e['version']} | {e.get('bytes',0)/1e6:.2f} MB | {'ok' if e.get('sha256_ok') else 'FAILED'} | {lic} | {len(e.get('license_files', []))} | {e.get('source')} |")
+          PY
+      - name: Install Playwright (Chromium)
+        run: |
+          python -m pip install --quiet -r academy/tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Benchmark and checks in the runner
+        run: python3 academy/tests/scientific/bench.py --out /tmp/bench.json
+      - name: Python content tests with the scientific stack
+        run: node --test academy/python/content.test.mjs

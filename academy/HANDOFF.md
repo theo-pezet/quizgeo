@@ -444,3 +444,104 @@ Notes for the next developer:
   - `playMonth` is idempotent; the UI rolls a month back if the save fails.
 - **Missions** can declare `game: "<mission id>"`: they then get a "The quarter" tab, and the recommendation tab is renamed "Quarter review".
 - **Closure audit.** `node academy/tools/audit.mjs` prints the report; `content.test.mjs` fails on any blocking finding.
+
+# Mission FORGE, tranche 1 (Claude, 15 Dec 2026) — branch `academy/forge` (from Summit 2d0bf06)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R | aecebc8 | Run a quarter: counterfactual replays flag `overdraft` instead of refusing (played games unchanged); importing a closed game with the same decisions but another debrief is a conflict (`debrief differs`), no longer a silent duplicate |
+| A | d5acfee | Map of the mobile Python content: inventory tool and snapshot, `curriculum/python.json` (50 concepts, 79 teaches links with card ids, 7 proposed projects), schema extended, `academy/curriculum.test.mjs`; Academy CI also runs on mobile content changes |
+| C | f2612a3 | `prototypes/python-runner/`: throwaway Pyodide 314.0.8 runner on a separate origin with a strict CSP; 33/33 automated checks (`measure.py`, `results.json`) |
+| B + D + docs | (this commit) | PYTHON-CURRICULUM.md (coverage report and programme), PYTHON-WORKSPACE.md (isolation, measurements, storage, offline, UX, tranche 2), ROADMAP.md |
+
+Notes for the next developer:
+- **The mobile app is read, never written.**
+  - Regenerate the snapshot with `node academy/tools/mobile-inventory.mjs` (since Forge tranche 3; it replaced the Python tool).
+  - Rebuild the map with `python3 curriculum/build_python_map.py curriculum/python.json`.
+  - `curriculum.test.mjs` fails if either is stale or if a mobile id disappears.
+- **The prototype is outside every build and CI job.** Its Pyodide files are git-ignored, so run `./fetch-pyodide.sh` first.
+- **The prototype's measurements come from a 2-vCPU cloud VM with headless Chrome.** Package figures (NumPy, pandas, matplotlib) and phone figures are still missing: see `prototypes/python-runner/README.md`.
+
+# Mission FORGE, tranche 2 (Claude, 15 Dec 2026)
+
+| Delivery | Commit | Content |
+|---|---|---|
+| 1 | bc204aa | Python Workspace v1: runner on its own origin (`python-runner/`), protocol v1, storage `skilltrail.python.v1`, workspace page, Module 0 (12 exercises), content tests in Pyodide (Node), browser tests including isolation probes; CI fetches Pyodide and runs the isolation tests in Firefox and WebKit |
+| 2 | (this commit) | Module 1 (6 exercises) and Project 1, the UTM cleaner (6 steps, `.zip` export with pytest tests); `argv` and `sys.exit(0)` support; output sent in blocks; Academy's proposed CSP applied by the local server and tested; hosting proposal; `curriculum/python-activities.json`; docs (PYTHON-WORKSPACE.md rewritten, PYTHON-CURRICULUM.md §3, TESTING-PYTHON.md, `python/PROTOCOL.md`, `python/STORAGE.md`) |
+
+Notes for the next developer:
+- **Running locally.**
+  - `./academy/python-runner/fetch-pyodide.sh`, then `python3 academy/tools/serve-python.py`.
+  - Unit tests: `node --test "academy/**/*.test.mjs"`. The Python checks are skipped, with a message, if Pyodide is missing.
+  - Browser tests: `CHROME_PATH=… python3 -m pytest academy/tests/browser`; `PY_BROWSERS=chromium,firefox,webkit` where those are installed.
+- **Python content is data** (`python/content/*.mjs`). An exercise needs:
+  - mobile unit ids and concepts from the map;
+  - three hints and a solution;
+  - Python tests (`test_*` functions with a docstring; `SEED` for new data);
+  - at least one wrong answer that the tests must reject.
+  
+  After adding exercises, run `node academy/tools/python-activities.mjs`.
+- **Changing an exercise.** A published exercise changes with a new `version` (attempts record it). Code saves are kept as they are.
+- **Do not serve `python-runner/` from Academy's origin.** The local server refuses it, and the client refuses a runner on its own origin.
+
+# Mission FORGE, tranche 3 (Claude, 15 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| R | 4d42b14 | Store: consistent and bounded attempts, unique ids across collections, import on a copy with caps, autosave drafts; client start timeout, failure report and Try again; fresh interpreter for every test run plus a partial reset for plain runs; only the exercise's own tests are reported |
+| A + B | 59f8ca9 | Module 2 (12 activities: questions, repair, write, test-writing with mutation checks, regression); Python skills by facet, policy `python@1`, a Python section in the Skill passport |
+| C | 0eea495 | Mobile ↔ Academy independence: tests on the committed snapshot, drift report (broken / aliased / new / reworded), `mobile-aliases.json`, non-blocking CI step, policy in curriculum/README.md |
+| D + docs | (this commit) | Module 3 first look (standard library), dataset with 11 defects, reference results computed twice, pandas project prepared but not offered; PYTHON-WORKSPACE.md §2–6, PYTHON-CURRICULUM.md §4 |
+
+Notes for the next developer:
+- **Python exercise kinds:**
+  - `guided`, `function`, `program`, `project`, `debug`, `regression`: code plus tests;
+  - `questions`: answered in Academy, no runner;
+  - `tests`: the learner writes `test_` functions; checkers use `LEARNER_TESTS` and `_run_learner_tests(impl_src)`.
+- **Each exercise declares the skill of its tests:**
+  - `skill` (the default), with optional per-test `objectives`;
+  - questions carry their own `skill`;
+  - Modules 0–1 have theirs in `OBJECTIVES` in `python/skills.mjs`.
+  
+  The content test refuses an expected test without a known skill, and a registry skill that no activity evidences.
+- **Datasets:** after changing the generator or the rules, run `python3 academy/tools/make-campaign-dataset.py …`, `python3 academy/python/datasets/reference.py … > ….expected.json`, then `node academy/tools/make-dataset-module.mjs`.
+- **Mobile drift:** `node academy/tools/curriculum-drift.mjs`. To refresh the snapshot, run `node academy/tools/mobile-inventory.mjs`, then fix any broken references (with an alias or a remap), then the tests.
+
+# Mission FORGE, tranche 4 (Claude, 16 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| A | bb1c2e1 | `tools/fetch-pyodide-packages.py` (lock-file dependencies, official CDN then release archive, sha256 check, licence report); workflow `python-scientific-stack.yml` (cache, report, benchmark, content tests); runner loads allowed packages on import and returns matplotlib figures as PNG |
+| A fix | 935eda9 | CI found that NumPy cannot be re-initialised once removed from `sys.modules` (NumPy's own guard, same in desktop CPython; PYTHON-WORKSPACE.md §2): the partial reset now drops only the learner's own modules. (This commit also carried the first lot B files — `projects.mjs`, `idb.mjs` and their tests — staged with it.) |
+| B 1/2 | a6d5877 | IndexedDB format 2 wired into the workspace: migration verified and idempotent, old key kept, older-tab merge, conflicts and full disk; benchmark fix (pandas 3 NaN with `dtype=str`) |
+| B 2/2 | 9ff3c5d | Multi-file projects: protocol field `project`, `/project`, own test files; projects page; deleted files kept; `.zip` export and bounded import (`unzip.mjs`) |
+| C | 1b1776a | Module 3 part 2 with pandas (5 activities), Project 2 template with grid and model answer; content tests run in Pyodide with the packages in CI; `tests/scientific/check_content_cpython.py` |
+| D | 236cf0d | Python Reviews v1; evidence policy `python@2` |
+| docs | (this commit) | PYTHON-WORKSPACE.md §1–7, STORAGE.md (format 2, migration), PROTOCOL.md (`project`, `packages`), PYTHON-CURRICULUM.md §5, TESTING-PYTHON.md, ROADMAP.md §11 |
+
+Notes for the next developer:
+- **Scientific checks run in CI only** (this environment cannot download the wheels). Read them with `gh api repos/theo-pezet/quizgeo/actions/runs?head_sha=<sha>` → job logs, or the job summary. Locally, `check_content_cpython.py` gives a fast first verdict with a CPython that has pandas.
+- **An exercise that imports pandas, NumPy, matplotlib or SciPy must declare `requires`** (a content test checks it), and only Module 3 part 2 may do so for now.
+- **Projects:** `python/projects.mjs` (rules, pure functions), `store.mjs` (transactional changes), `ui.mjs` (pages), `unzip.mjs` (import). Templates live with their module (`CAMPAIGN_REPORT_TEMPLATE`).
+- **Storage:** never delete `skilltrail.python.v1` automatically. Tests read the saved document from IndexedDB with the `saved(page)` helper in `tests/browser/test_python.py`.
+- **Policy changes** keep the old version exported (`PY_POLICY_V1`) and a test that reads the same records with it.
+
+# Mission FORGE, tranche 5 (Claude, 16 Dec 2026)
+
+| Lot | Commit | Content |
+|---|---|---|
+| A + maintenance | ebe1e85 | Module 4 (11 activities), Project 3 template, seeded datasets (`make-stats-datasets.py`) and standard-library references (`stats_reference.py`) recomputed in JavaScript; data files loaded lazily (`python/datafiles.mjs`); STORAGE.md aligned with python@2; NumPy re-initialisation clarified |
+| B | 1573ad0 | Module 5 (9 activities), Project 4 template, time-series datasets and references; tzdata loaded with pandas/zoneinfo; project tests written without pytest-only features (CI found that `import pytest` is refused in the workspace) |
+| fix | 1904e4f | Single-file preview: the data-file base URL is resolved lazily (blob: URLs cannot be a base) — found by CI |
+| C | 5307688 | Second activities for every single-activity skill (10, plus one AI-review activity); content tests import packages outside the time guard (tracing slowed SciPy's import past it in CI) |
+| D | 0793e50 | CodeMirror 6 optional editor for projects (vendored, reproducible, MIT, no eval) |
+| docs | (this commit) | PYTHON-WORKSPACE.md (§1, §2 NumPy, §6b opinions, §7), PYTHON-CURRICULUM.md §6, TESTING-PYTHON.md, ROADMAP.md §12, STORAGE.md |
+
+Notes for the next developer:
+- **Datasets:** regenerate with `python3 academy/tools/make-stats-datasets.py academy/python/datasets` and `python3 academy/tools/make-timeseries-datasets.py academy/python/datasets/timeseries`, then the references (`stats_reference.py`, `timeseries_reference.py` → `*.expected.json`), then `node academy/tools/make-dataset-module.mjs`. Never edit the expected JSON by hand.
+- **`dataFiles`** (activities and templates) name files under `academy/python/`; the UI fetches them, the Node content tests and `check_content_cpython.py` read them from disk.
+- **Templates' tests** must run both with pytest (export) and with the workspace's small runner: plain `test_` functions, `assert`, `math.isclose`, `tempfile` — no fixtures, no `pytest.approx`, no `import pytest`.
+- **`modelFiles`** of a template are the reference implementation: CI runs the template with them (bench.py) and the model answer shows them.
+- **CodeMirror:** rebuild per `vendor/codemirror/README.md`; the test pins the bundle's sha256.
+- **Intermittent project test (tranche 4):** not seen again in about 30 runs; its assertion prints status, tests and console if it recurs.
+- **Firefox, reload and the write lock (seen in CI at 8388201):** after `page.reload()`, the new page can start before the old one has released the Web Lock, so it opens read-only and does not merge an older tab's format-1 save. The migration test now leaves the page (about:blank) before reopening it. The same can happen to a learner who reloads in Firefox: the tab says another tab is active; a second reload fixes it. Worth a product decision (retry the lock for a few seconds instead of `ifAvailable`) — not changed here, as it touches the Finance Lab's locking too.

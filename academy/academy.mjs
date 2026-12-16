@@ -17,6 +17,7 @@ import {
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
+import { createPythonUI } from "./python/ui.mjs";
 import { lessonById, LESSONS, lessonSkills } from "./content/index.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
@@ -56,6 +57,7 @@ const labs = [
     "Profitability, acquisition economics, statistics",
     "Available",
   ],
+  ["code", "Python Workspace", "Write and run real Python, from reading to writing", "Available"],
   ["search", "SEO & GEO", "Organic acquisition and visibility", "Planned"],
   [
     "mission",
@@ -253,7 +255,8 @@ function missions() {
   );
 }
 function render() {
-  const lessonHtml = lessonsUI.render(page);
+  const pythonHtml = page.startsWith("python") ? pythonUI.render(page) : null;
+  const lessonHtml = pythonHtml ?? lessonsUI.render(page);
   const active = page.startsWith("review") ? "review" : page === "workspace" || lessonHtml !== null ? "lab" : page;
   $("nav").innerHTML = nav
     .map(
@@ -264,7 +267,9 @@ function render() {
   $("crumb").textContent =
     page === "workspace"
       ? "Finance & Analytics · CAC"
-      : lessonHtml !== null
+      : pythonHtml !== null
+        ? pythonUI.crumb(page)
+        : lessonHtml !== null
         ? lessonsUI.crumb(page)
         : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
   $("main").innerHTML =
@@ -420,6 +425,7 @@ function passport() {
     ) +
     `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row is one skill: recall (knows it), apply (computes it), interpret (explains it). It shows the best evidence so far. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are a record of your exercises, not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
  ${lessonsUI.passportRows()}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
+ ${pythonUI.passport()}
  <div class="section panel"><div class="sectionhead"><h2>Backup</h2>${btn("Export backup", "export")}</div>
  <p class="muted tiny">Your progress lives only in this browser. A backup file keeps everything, including saves that could not be read. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Import a backup file <input type="file" id="importFile" accept=".json,application/json"></label>
@@ -530,9 +536,11 @@ document.addEventListener("change", async (e) => {
   $("importPreview").innerHTML = importView();
   $("importPreview").querySelector("button")?.focus();
 });
-document.addEventListener("keydown", (e) => lessonsUI.keydown(e));
+document.addEventListener("keydown", (e) => (e.target?.id === "pyCode" ? pythonUI.keydown(e) : lessonsUI.keydown(e)));
+document.addEventListener("change", (e) => pythonUI.change(e.target));
 document.addEventListener("focusin", (e) => lessonsUI.focusin(e.target));
 document.addEventListener("input", (e) => {
+  pythonUI.input(e.target);
   lessonsUI.input(e.target);
   const t = e.target;
   if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
@@ -608,6 +616,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
   if (a.startsWith("l-")) return lessonsUI.click(a);
+  if (a.startsWith("py-")) return pythonUI.click(a);
   if (nav.some(([k]) => k === a)) return go(a);
   if (a.startsWith("session-")) {
     session = Number(a.slice(8));
@@ -617,6 +626,7 @@ document.addEventListener("click", (e) => {
   if (a.startsWith("lab-")) {
     const i = Number(a.slice(4));
     if (!i) return go("finance");
+    if (labs[i]?.[1] === "Python Workspace") return go("python");
     go("lab", "#labNote");
     $("labNote").textContent = labs[i][1] + " is planned.";
     return;
@@ -735,7 +745,26 @@ try {
   const saved = localStorage.getItem(THEME_KEY);
   setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, false);
 } catch {}
+let tabWritable = false;
+// The Python workspace keeps its own storage (python/store.mjs); it shares
+// only this tab's lock, so two tabs never write at the same time.
+const pythonUI = createPythonUI({
+  esc: (x) => esc(x),
+  btn: (...a) => btn(...a),
+  heading: (...a) => heading(...a),
+  go: (t, f) => go(t, f),
+  storage: () => {
+    try {
+      return window.localStorage;
+    } catch {
+      return { getItem: () => null, setItem: () => { throw Error("no storage"); } };
+    }
+  },
+  writable: () => tabWritable,
+  rerender: () => render(),
+});
 function start(writable) {
+  tabWritable = writable;
   let storage;
   try {
     storage = window.localStorage;
@@ -755,6 +784,7 @@ function start(writable) {
     );
   returnMode = Object.keys(state.pending).at(-1);
   render();
+  pythonUI.prepare();
 }
 if (navigator.locks) {
   navigator.locks

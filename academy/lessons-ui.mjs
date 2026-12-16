@@ -264,15 +264,15 @@ export function createLessonsUI(ctx) {
   }
   function debrief(m, game, state, view) {
     const sum = Q.summary(state);
-    const expected = Q.replay(game.seed, game.months.map((x) => ({ budgets: x.budgets })), { noise: false });
+    const expected = Q.replay(game.seed, game.months.map((x) => ({ budgets: x.budgets })), { noise: false, counterfactual: true });
     const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
     const growth = 100 * (sum.newCustomers / lastQ - 1);
     const refs = Q.referenceStrategies(game.seed).map((r) => {
-      const s = Q.replay(game.seed, r.decisions);
-      return { ...r, sum: Q.summary(s), ahead: Q.contributionAhead(s) };
+      const s = Q.replay(game.seed, r.decisions, { counterfactual: true });
+      return { ...r, sum: Q.summary(s), ahead: Q.contributionAhead(s), overdraft: s.results.some((x) => x.overdraft) };
     });
     const mine = { name: "Your quarter", sum, ahead: Q.contributionAhead(state) };
-    const row = (x) => [x.name, int0(x.sum.newCustomers), eur0(x.sum.adSpend), eur0(x.sum.operatingProfit), eur0(x.sum.minCash), eur0(x.ahead)];
+    const row = (x) => [x.name + (x.overdraft ? " †" : ""), int0(x.sum.newCustomers), eur0(x.sum.adSpend), eur0(x.sum.operatingProfit), eur0(x.sum.minCash), eur0(x.ahead)];
     const d = game.debrief ?? { ratings: {}, analysis: "" };
     const scale = {
       calculations: ["Calculations", "Did I compute CAC, marginal cost and cash correctly before deciding? (see the four preparation steps)"],
@@ -286,6 +286,7 @@ export function createLessonsUI(ctx) {
  <div class="kpis"><div><small>New customers vs last quarter</small><strong>${pct1(growth)}</strong> <span class="tiny muted">objective +${view.objectives.newCustomersGrowth}%</span></div><div><small>Lowest cash</small><strong>${eur0(sum.minCash)}</strong> <span class="tiny muted">floor ${eur0(view.objectives.cashFloor)}${sum.minCash < view.objectives.cashFloor ? " · breached" : ""}</span></div><div><small>Operating profit (quarter)</small><strong>${eur0(sum.operatingProfit)}</strong></div></div>
  ${table({ caption: "Decisions vs luck, month by month", columns: ["Month", "Customers", "Expected", "Luck", "Profit", "Expected profit"], rows: state.results.map((r, i) => { const e = expected.results[i]; return ["Month " + r.month, int0(r.newCustomers), int0(e.newCustomers), (r.newCustomers - e.newCustomers >= 0 ? "+" : "−") + int0(Math.abs(r.newCustomers - e.newCustomers)), eur0(r.operatingProfit), eur0(e.operatingProfit)]; }) })}
  ${table({ caption: "Reference strategies, same luck as you", columns: ["Strategy", "Customers", "Ads", "Profit", "Lowest cash", "Value ahead*"], rows: [row(mine), ...refs.map(row)] })}
+ ${refs.some((x) => x.overdraft) || expected.results.some((x) => x.overdraft) ? `<p class="tiny muted">† In this replay the budget exceeded the cash available in at least one month: a real company could not have spent it.</p>` : ""}
  <p class="tiny muted">The hindsight strategy knows the true response curves, which you could not see: it is a benchmark, not what you should have done. *Value ahead: the model's estimate of the contribution that the customers acquired this quarter will bring over the next 12 months if their loyalty holds — acquisition is partly an investment. Your result is shown, not rated: a good quarter can come from luck, and a careful one can have a bad draw.</p>
  <form id="quarterDebrief" data-mission="${esc(m.id)}" data-game="${esc(game.id)}">
  <h3>Self-assessment</h3>

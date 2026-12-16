@@ -1,0 +1,143 @@
+// IndexedDB storage for the Python workspace (format 2), with a careful
+// migration from localStorage (format 1, key "skilltrail.python.v1").
+//
+// The workspace keeps one validated document in memory (python/store.mjs)
+// and persists it through a small Web-Storage-like shim. Here that shim is
+// backed by IndexedDB: reads come from the copy loaded at start, writes go
+// to IndexedDB in order, each in one transaction that also checks a
+// revision number (another tab that wrote in between stops this one).
+//
+// Migration (STORAGE.md §Migration):
+//   1. Nothing in IndexedDB yet and a valid format-1 save exists → write the
+//      document AND a record of where it came from (sha256 of the old text)
+//      in ONE transaction. An interruption leaves either nothing or both.
+//   2. Read it back and compare: only then is the migration "verified"; a
+//      marker is written in localStorage (skilltrail.python.migration).
+//   3. The format-1 key is NEVER deleted by this code (no confirmation flow
+//      exists yet): it stays as an archive. Running the migration again
+//      changes nothing (idempotent).
+//   4. If an older Academy tab later changed the format-1 save (its hash
+//      differs from the recorded one), the caller merges it in (import
+//      rules: never overwrite) and the recorded hash is updated.
+// The Finance Lab's data are never read or written here.
+
+export const DB_NAME = "skilltrail-python";
+export const LEGACY_KEY = "skilltrail.python.v1";
+export const MARKER_KEY = "skilltrail.python.migration";
+
+const req = (r) => new Promise((ok, ko) => ((r.onsuccess = () => ok(r.result)), (r.onerror = () => ko(r.error))));
+const done = (tx) => new Promise((ok, ko) => ((tx.oncomplete = () => ok()), (tx.onabort = tx.onerror = () => ko(tx.error ?? Error("transaction aborted")))));
+
+export async function sha256(text) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+function openDb(idb) {
+  return new Promise((ok, ko) => {
+    const r = idb.open(DB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => ko(r.error);
+    r.onblocked = () => ko(Error("blocked by another tab"));
+  });
+}
+
+// validate(text) must throw on an invalid format-1/2 document.
+// migrate: false (a tab without the write lock) never writes anything: with
+// nothing in IndexedDB yet it reads the format-1 save as it is.
+export async function openIdbStorage({ indexedDB: idb = globalThis.indexedDB, legacy = globalThis.localStorage, validate, migrate = true, now = () => new Date().toISOString() } = {}) {
+  if (!idb) throw Error("IndexedDB is not available");
+  const db = await openDb(idb);
+  const get = async (key) => {
+    const tx = db.transaction("kv", "readonly");
+    return req(tx.objectStore("kv").get(key));
+  };
+  let state = await get("state"); // { text, rev }
+  let meta = (await get("meta")) ?? null;
+  const report = { mode: "indexeddb", migrated: false, verified: !!meta?.verified, legacyChanged: false, legacyText: null };
+  let legacyText = null;
+  try {
+    legacyText = legacy?.getItem(LEGACY_KEY) ?? null;
+  } catch {}
+  if (!state && legacyText != null && !migrate) {
+    db.close();
+    return { storage: { getItem: (k) => (k === LEGACY_KEY ? legacyText : null), setItem() { throw Error("read-only tab"); } }, report: { ...report, mode: "localstorage-readonly" }, flush: async () => {}, onError() {}, error: () => null, acceptLegacy: async () => {}, close() {}, meta: () => null };
+  }
+  if (!state && legacyText != null) {
+    try {
+      validate(legacyText); // an unreadable legacy save is not migrated (and stays untouched)
+    } catch (e) {
+      db.close();
+      throw Object.assign(Error("The saved format-1 work could not be read: " + (e?.message ?? e)), { name: "LegacyUnreadable" });
+    }
+    const hash = await sha256(legacyText);
+    const tx = db.transaction("kv", "readwrite");
+    tx.objectStore("kv").put({ text: legacyText, rev: 1 }, "state");
+    tx.objectStore("kv").put({ migratedFrom: { key: LEGACY_KEY, sha256: hash, at: now(), chars: legacyText.length }, verified: false }, "meta");
+    await done(tx);
+    report.migrated = true;
+    state = await get("state");
+    meta = await get("meta");
+  }
+  if (meta?.migratedFrom && !meta.verified && state && migrate) {
+    // Verify: the stored document is exactly the old text, or (if the
+    // workspace has written since) a valid document — never empty.
+    const ok = state.text === legacyText ? true : (validate(state.text), true);
+    if (ok) {
+      meta = { ...meta, verified: true, verifiedAt: now() };
+      const tx = db.transaction("kv", "readwrite");
+      tx.objectStore("kv").put(meta, "meta");
+      await done(tx);
+      try {
+        legacy?.setItem(MARKER_KEY, JSON.stringify({ to: "indexeddb", db: DB_NAME, at: meta.verifiedAt, sha256: meta.migratedFrom.sha256, legacyKeptAt: LEGACY_KEY }));
+      } catch {}
+    }
+  }
+  report.verified = !!meta?.verified;
+  if (meta?.migratedFrom && legacyText != null && (await sha256(legacyText)) !== meta.migratedFrom.sha256) {
+    report.legacyChanged = true; // an older tab wrote format 1 after the migration
+    report.legacyText = legacyText;
+  }
+  let cache = state?.text ?? null;
+  let rev = state?.rev ?? 0;
+  let queue = Promise.resolve();
+  let error = null;
+  const listeners = new Set();
+  const storage = {
+    getItem: (key) => (key === LEGACY_KEY ? cache : null),
+    setItem(key, text) {
+      if (key !== LEGACY_KEY) throw Error("unexpected key");
+      if (error) throw error;
+      cache = text;
+      const expected = rev;
+      queue = queue.then(async () => {
+        if (error) return;
+        try {
+          const tx = db.transaction("kv", "readwrite");
+          const store = tx.objectStore("kv");
+          const current = await req(store.get("state"));
+          if ((current?.rev ?? 0) !== expected) {
+            tx.abort();
+            throw Object.assign(Error("Your Python work changed in another tab. Saving is paused here; reload the page."), { name: "ConflictError" });
+          }
+          store.put({ text, rev: expected + 1 }, "state");
+          await done(tx);
+          rev = expected + 1;
+        } catch (e) {
+          error = e.name === "QuotaExceededError" ? Object.assign(Error("This browser has no room left to save your Python work. Export it, then free some space."), { name: e.name }) : e.name === "ConflictError" ? e : Object.assign(Error("Saving failed: " + (e.message || e.name)), { name: e.name });
+          listeners.forEach((f) => f(error));
+        }
+      });
+      rev = expected + 1; // the next write expects the one queued just now
+    },
+  };
+  // After a successful merge of the legacy text: record its hash.
+  async function acceptLegacy(text) {
+    meta = { ...(meta ?? {}), migratedFrom: { ...(meta?.migratedFrom ?? { key: LEGACY_KEY }), sha256: await sha256(text), mergedAt: now() } };
+    const tx = db.transaction("kv", "readwrite");
+    tx.objectStore("kv").put(meta, "meta");
+    await done(tx);
+  }
+  return { storage, report, flush: () => queue, onError: (f) => listeners.add(f), error: () => error, acceptLegacy, close: () => db.close(), meta: () => meta };
+}

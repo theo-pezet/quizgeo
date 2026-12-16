@@ -145,7 +145,18 @@ export function mergeGames(s, incoming, report) {
     else if (sameGame(existing, r) && !existing.closedAt && prefix(existing, r)) {
       list[i] = structuredClone(r);
       report.extended = (report.extended ?? 0) + 1;
-    } else if (sameGame(existing, r) && prefix(r, existing) && !(r.closedAt && !existing.closedAt)) report.duplicates++;
-    else report.conflicts.push({ kind: "games", id: r.id });
+    } else if (sameGame(existing, r) && prefix(r, existing) && (r.months.length < existing.months.length || !r.closedAt))
+      // The incoming copy is an earlier state of our game (fewer months, or
+      // the same months not yet debriefed): nothing to add. A closed copy
+      // with the same months but another debrief is NOT a duplicate (below).
+      report.duplicates++;
+    else
+      report.conflicts.push({
+        kind: "games",
+        id: r.id,
+        // Same decisions, different self-assessment or analysis: ours is kept
+        // (the other stays in the backup file).
+        reason: sameGame(existing, r) && canonical(existing.months) === canonical(r.months) ? "debrief differs" : "decisions differ",
+      });
   }
 }

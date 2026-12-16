@@ -121,3 +121,19 @@ test("backups carry games both ways", () => {
   const p2 = parseBackup(JSON.stringify(exportBundle({}, bad, at)));
   assert.deepEqual(p2.unreadable, ["state"]);
 });
+
+test("import: same decisions, different debriefs — a conflict with its reason; ours kept", () => {
+  const { s: a, g } = game(6);
+  for (const m of [1, 2, 3]) G.playMonth(a, g.id, m, b(18000, 20000, 6000), "", at);
+  const other = structuredClone(a);
+  G.closeGame(a, "g1", { risk: 3 }, "Ours.", at);
+  G.closeGame(other, "g1", { risk: 1 }, "Theirs.", "2026-12-16T10:00:00.000Z");
+  const r = merge(a, { games: structuredClone(other.games) });
+  assert.deepEqual(r.conflicts, [{ kind: "games", id: "g1", reason: "debrief differs" }]);
+  assert.equal(a.games[0].debrief.analysis, "Ours.");
+  // Our game still open with the same three months: the closed copy is taken.
+  const { s: c, g: g2 } = game(6);
+  for (const m of [1, 2, 3]) G.playMonth(c, g2.id, m, b(18000, 20000, 6000), "", at);
+  assert.equal(merge(c, { games: structuredClone(other.games) }).extended, 1);
+  assert.equal(c.games[0].debrief.analysis, "Theirs.");
+});

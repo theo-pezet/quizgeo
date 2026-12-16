@@ -1,0 +1,1955 @@
+{
+ "generatedBy": "academy/tools/python-activities.mjs",
+ "activities": [
+  {
+   "id": "python:py0.ctr",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-2",
+    "py-2",
+    "py-8"
+   ],
+   "skills": [
+    "python.arithmetic-operators.write",
+    "python.python-programs.write"
+   ]
+  },
+  {
+   "id": "python:py0.text-to-numbers",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "guided",
+   "project": null,
+   "mobile": [
+    "py-start-2",
+    "py-2",
+    "py-err-2"
+   ],
+   "skills": [
+    "python.variables-and-types.write"
+   ]
+  },
+  {
+   "id": "python:py0.pacing",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-8",
+    "py-start-5",
+    "py-3"
+   ],
+   "skills": [
+    "python.arithmetic-operators.write"
+   ]
+  },
+  {
+   "id": "python:py0.roas-action",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-3",
+    "py-3"
+   ],
+   "skills": [
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py0.conversion-rate",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-5",
+    "py-3",
+    "py-err-2"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py0.daily-spend",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-4",
+    "py-3",
+    "py-4"
+   ],
+   "skills": [
+    "python.loops.write"
+   ]
+  },
+  {
+   "id": "python:py0.losing",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-4",
+    "py-4",
+    "py-concepts-1"
+   ],
+   "skills": [
+    "python.lists.write"
+   ]
+  },
+  {
+   "id": "python:py0.runway",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-3",
+    "py-start-4"
+   ],
+   "skills": [
+    "python.loops.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py0.by-channel",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4"
+   ],
+   "skills": [
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py0.split-budget",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4",
+    "py-8",
+    "py-start-5"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.arithmetic-operators.write"
+   ]
+  },
+  {
+   "id": "python:py0.report",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-2",
+    "py-4",
+    "py-6"
+   ],
+   "skills": [
+    "python.string-formatting.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py0.channel-summary",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4",
+    "py-concepts-2",
+    "py-start-5"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py0.top-campaigns",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-start-4",
+    "py-4",
+    "py-concepts-2"
+   ],
+   "skills": [
+    "python.lists.write",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py0.budget-printout",
+   "version": 1,
+   "module": "reading-to-writing",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-start-2",
+    "py-2",
+    "py-concepts-1"
+   ],
+   "skills": [
+    "python.python-programs.write",
+    "python.variables-and-types.write"
+   ]
+  },
+  {
+   "id": "python:py1.campaign-name",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-5",
+    "py-6"
+   ],
+   "skills": [
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py1.kpi-line",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-2",
+    "py-6"
+   ],
+   "skills": [
+    "python.string-formatting.write"
+   ]
+  },
+  {
+   "id": "python:py1.query-pairs",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-4",
+    "py-5",
+    "py-12"
+   ],
+   "skills": [
+    "python.string-methods.write"
+   ]
+  },
+  {
+   "id": "python:py1.urls",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-12",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write"
+   ]
+  },
+  {
+   "id": "python:py1.regex",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.regular-expressions.write"
+   ]
+  },
+  {
+   "id": "python:py1.csv-totals",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-13",
+    "py-regex-1",
+    "py-err-3"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write"
+   ]
+  },
+  {
+   "id": "python:py1.utm-1",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-5",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.string-methods.write",
+    "python.regular-expressions.write"
+   ]
+  },
+  {
+   "id": "python:py1.utm-2",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-regex-1",
+    "py-err-4"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py1.utm-3",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-4",
+    "py-regex-1",
+    "py-5"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write"
+   ]
+  },
+  {
+   "id": "python:py1.utm-4",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-regex-1",
+    "py-12"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write"
+   ]
+  },
+  {
+   "id": "python:py1.utm-5",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-13",
+    "py-regex-1",
+    "py-err-3"
+   ],
+   "skills": [
+    "python.csv-and-json-stdlib.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py1.utm-6",
+   "version": 1,
+   "module": "text-and-files",
+   "kind": "project",
+   "project": "utm-url-cleaner",
+   "mobile": [
+    "py-outils-1",
+    "py-case-1",
+    "py-err-4"
+   ],
+   "skills": [
+    "python.functions.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py2.traceback",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-err-1",
+    "py-err-2",
+    "py-7"
+   ],
+   "skills": [
+    "python.reading-tracebacks.read",
+    "python.reading-tracebacks.debug"
+   ]
+  },
+  {
+   "id": "python:py2.repair-syntax",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-err-1",
+    "py-7",
+    "py-start-3"
+   ],
+   "skills": [
+    "python.reading-tracebacks.debug"
+   ]
+  },
+  {
+   "id": "python:py2.parse-amount",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-2",
+    "py-err-4",
+    "py-2"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py2.missing-keys",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-err-2",
+    "py-4"
+   ],
+   "skills": [
+    "python.dictionaries.debug",
+    "python.lists.debug",
+    "python.testing-with-pytest.debug"
+   ]
+  },
+  {
+   "id": "python:py2.validate-row",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-4",
+    "py-pratiques-1",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py2.handle-errors",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-4",
+    "py-3"
+   ],
+   "skills": [
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py2.ai-explain",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-audit-1",
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.reviewing-generated-code.read",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py2.ai-fix",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-audit-1",
+    "py-5",
+    "py-concepts-1"
+   ],
+   "skills": [
+    "python.string-methods.debug",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py2.tests-cpa",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-pratiques-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py2.tests-utm",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "tests",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.testing-with-pytest.test"
+   ]
+  },
+  {
+   "id": "python:py2.regression",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "regression",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-start-3"
+   ],
+   "skills": [
+    "python.testing-with-pytest.debug",
+    "python.conditionals.write"
+   ]
+  },
+  {
+   "id": "python:py2.utm-aliases",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "regression",
+   "project": null,
+   "mobile": [
+    "py-test-1",
+    "py-4",
+    "py-case-1"
+   ],
+   "skills": [
+    "python.dictionaries.write",
+    "python.urls-and-tracking-parameters.write",
+    "python.testing-with-pytest.debug"
+   ]
+  },
+  {
+   "id": "python:py2.weekly-crash",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-err-2",
+    "py-4",
+    "py-concepts-2"
+   ],
+   "skills": [
+    "python.dictionaries.debug",
+    "python.lists.debug"
+   ]
+  },
+  {
+   "id": "python:py2.email-dedup",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-5",
+    "py-6",
+    "py-err-2"
+   ],
+   "skills": [
+    "python.string-methods.debug"
+   ]
+  },
+  {
+   "id": "python:py2.traceback-chain",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-err-1",
+    "py-7"
+   ],
+   "skills": [
+    "python.reading-tracebacks.read"
+   ]
+  },
+  {
+   "id": "python:py2.ai-sort",
+   "version": 1,
+   "module": "errors-debugging-tests",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-audit-1",
+    "py-concepts-2"
+   ],
+   "skills": [
+    "python.reviewing-generated-code.read",
+    "python.reviewing-generated-code.debug"
+   ]
+  },
+  {
+   "id": "python:py3.profile",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.channel-kpis",
+   "version": 1,
+   "module": "data-first-look",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.dictionaries.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-load",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-reading-data.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-clean",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-cleaning.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-kpis",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-10",
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-chart",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py3.pd-read-results",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-11",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.pandas-aggregating.interpret",
+    "python.data-validation.interpret",
+    "python.charts-with-matplotlib.interpret"
+   ]
+  },
+  {
+   "id": "python:py3.pd-monthly",
+   "version": 1,
+   "module": "data-pandas",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-9",
+    "py-10"
+   ],
+   "skills": [
+    "python.pandas-reading-data.write",
+    "python.pandas-aggregating.write",
+    "python.pandas-cleaning.write"
+   ]
+  },
+  {
+   "id": "python:py4.describe",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.descriptive-statistics-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.mean-interval",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.write",
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.ab-test",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.srm",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.power",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.reproducible-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py4.bootstrap",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.reproducible-analysis.write",
+    "python.descriptive-statistics-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.paired",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.welch",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.regression",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.descriptive-statistics-in-python.write",
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.interval-chart",
+   "version": 1,
+   "module": "statistics",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py4.read-stats",
+   "version": 1,
+   "module": "statistics",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.interpret",
+    "python.statistical-tests-in-python.interpret"
+   ]
+  },
+  {
+   "id": "python:py5.parse-dates",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1",
+    "py-err-4"
+   ],
+   "skills": [
+    "python.dates-and-times.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py5.periods",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py5.paris-days",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.write",
+    "python.dates-and-times.write"
+   ]
+  },
+  {
+   "id": "python:py5.weekly",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.write"
+   ]
+  },
+  {
+   "id": "python:py5.rolling-wow",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py5.missing-zero",
+   "version": 1,
+   "module": "time-series",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-11",
+    "py-err-2"
+   ],
+   "skills": [
+    "python.time-series-in-pandas.debug",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py5.forecast",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.time-series-in-pandas.write",
+    "python.reproducible-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py5.logging",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-3",
+    "py-outils-1"
+   ],
+   "skills": [
+    "python.debugging-and-logging.write",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py5.read-time",
+   "version": 1,
+   "module": "time-series",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.time-series-in-pandas.interpret",
+    "python.dates-and-times.interpret",
+    "python.automation-and-scheduling.interpret"
+   ]
+  },
+  {
+   "id": "python:py5.log-validation",
+   "version": 1,
+   "module": "time-series",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-err-4",
+    "py-outils-1"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.debugging-and-logging.write"
+   ]
+  },
+  {
+   "id": "python:py5.fix-monthly",
+   "version": 1,
+   "module": "time-series",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.pandas-aggregating.write",
+    "python.time-series-in-pandas.debug"
+   ]
+  },
+  {
+   "id": "python:py5.review-dashboard",
+   "version": 1,
+   "module": "time-series",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.charts-with-matplotlib.interpret",
+    "python.data-validation.interpret",
+    "python.pandas-aggregating.interpret",
+    "python.statistical-tests-in-python.interpret",
+    "python.descriptive-statistics-in-python.interpret",
+    "python.time-series-in-pandas.interpret",
+    "python.dates-and-times.interpret",
+    "python.automation-and-scheduling.interpret"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "python:py0.ctr",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.ctr",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.ctr",
+   "type": "practises",
+   "to": "concept:python-programs"
+  },
+  {
+   "from": "python:py0.text-to-numbers",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.text-to-numbers",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.pacing",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.pacing",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.roas-action",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.roas-action",
+   "type": "practises",
+   "to": "concept:comparisons-and-logic"
+  },
+  {
+   "from": "python:py0.roas-action",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.conversion-rate",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.conversion-rate",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.conversion-rate",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.daily-spend",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.daily-spend",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.daily-spend",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.losing",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py0.runway",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.runway",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.runway",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.by-channel",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.by-channel",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.split-budget",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.report",
+   "type": "practises",
+   "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.channel-summary",
+   "type": "practises",
+   "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py0.top-campaigns",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py0.top-campaigns",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py0.top-campaigns",
+   "type": "practises",
+   "to": "concept:slicing-and-comprehensions"
+  },
+  {
+   "from": "python:py0.budget-printout",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py0.budget-printout",
+   "type": "practises",
+   "to": "concept:python-programs"
+  },
+  {
+   "from": "python:py0.budget-printout",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py1.campaign-name",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py1.campaign-name",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py1.kpi-line",
+   "type": "practises",
+   "to": "concept:string-formatting"
+  },
+  {
+   "from": "python:py1.kpi-line",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py1.query-pairs",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py1.query-pairs",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py1.query-pairs",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.urls",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.urls",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py1.regex",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py1.regex",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py1.csv-totals",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py1.csv-totals",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py1.csv-totals",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py1.utm-1",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py1.utm-1",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py1.utm-1",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py1.utm-2",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.utm-2",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py1.utm-3",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.utm-3",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py1.utm-3",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py1.utm-4",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py1.utm-4",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py1.utm-4",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py1.utm-5",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py1.utm-5",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py1.utm-5",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py1.utm-6",
+   "type": "practises",
+   "to": "concept:local-dev-environment"
+  },
+  {
+   "from": "python:py1.utm-6",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py1.utm-6",
+   "type": "practises",
+   "to": "concept:writing-code-from-scratch"
+  },
+  {
+   "from": "python:py2.traceback",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.repair-syntax",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.repair-syntax",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py2.parse-amount",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py2.parse-amount",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py2.parse-amount",
+   "type": "practises",
+   "to": "concept:variables-and-types"
+  },
+  {
+   "from": "python:py2.missing-keys",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.missing-keys",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py2.missing-keys",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.validate-row",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py2.validate-row",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.validate-row",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py2.handle-errors",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py2.handle-errors",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py2.ai-explain",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py2.ai-explain",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py2.ai-fix",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py2.ai-fix",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py2.ai-fix",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py2.tests-cpa",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.tests-utm",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.tests-utm",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py2.regression",
+   "type": "practises",
+   "to": "concept:conditionals"
+  },
+  {
+   "from": "python:py2.regression",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.utm-aliases",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.utm-aliases",
+   "type": "practises",
+   "to": "concept:testing-with-pytest"
+  },
+  {
+   "from": "python:py2.utm-aliases",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py2.weekly-crash",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py2.weekly-crash",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py2.weekly-crash",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.email-dedup",
+   "type": "practises",
+   "to": "concept:string-methods"
+  },
+  {
+   "from": "python:py2.email-dedup",
+   "type": "practises",
+   "to": "concept:tuples-and-sets"
+  },
+  {
+   "from": "python:py2.traceback-chain",
+   "type": "practises",
+   "to": "concept:reading-tracebacks"
+  },
+  {
+   "from": "python:py2.traceback-chain",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py2.ai-sort",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py2.ai-sort",
+   "type": "practises",
+   "to": "concept:lists"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.profile",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:dictionaries"
+  },
+  {
+   "from": "python:py3.channel-kpis",
+   "type": "practises",
+   "to": "concept:arithmetic-operators"
+  },
+  {
+   "from": "python:py3.pd-load",
+   "type": "practises",
+   "to": "concept:pandas-reading-data"
+  },
+  {
+   "from": "python:py3.pd-load",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-clean",
+   "type": "practises",
+   "to": "concept:pandas-cleaning"
+  },
+  {
+   "from": "python:py3.pd-clean",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-kpis",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-chart",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py3.pd-read-results",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py3.pd-read-results",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py3.pd-read-results",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py3.pd-monthly",
+   "type": "practises",
+   "to": "concept:pandas-reading-data"
+  },
+  {
+   "from": "python:py3.pd-monthly",
+   "type": "practises",
+   "to": "concept:pandas-cleaning"
+  },
+  {
+   "from": "python:py3.pd-monthly",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py4.describe",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.describe",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py4.mean-interval",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.mean-interval",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.ab-test",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.srm",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.srm",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py4.power",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.power",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py4.bootstrap",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.bootstrap",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py4.paired",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.welch",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.regression",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.regression",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.interval-chart",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py4.interval-chart",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.read-stats",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.read-stats",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py5.parse-dates",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py5.parse-dates",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py5.periods",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py5.paris-days",
+   "type": "practises",
+   "to": "concept:dates-and-times"
+  },
+  {
+   "from": "python:py5.paris-days",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.weekly",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.weekly",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py5.rolling-wow",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.missing-zero",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.missing-zero",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py5.forecast",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.forecast",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py5.logging",
+   "type": "practises",
+   "to": "concept:debugging-and-logging"
+  },
+  {
+   "from": "python:py5.logging",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py5.logging",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py5.read-time",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.read-time",
+   "type": "practises",
+   "to": "concept:automation-and-scheduling"
+  },
+  {
+   "from": "python:py5.log-validation",
+   "type": "practises",
+   "to": "concept:debugging-and-logging"
+  },
+  {
+   "from": "python:py5.log-validation",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py5.log-validation",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py5.fix-monthly",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.fix-monthly",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py5.review-dashboard",
+   "type": "practises",
+   "to": "concept:time-series-in-pandas"
+  },
+  {
+   "from": "python:py5.review-dashboard",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py5.review-dashboard",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py5.review-dashboard",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py5.review-dashboard",
+   "type": "practises",
+   "to": "concept:automation-and-scheduling"
+  }
+ ]
+}

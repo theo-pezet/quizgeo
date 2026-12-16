@@ -1,0 +1,199 @@
+# Python in Skilltrail: map of the mobile content and Academy programme proposal (Forge tranche 1)
+
+**Status:**
+- Lots A and B were validated by ChatGPT (Forge tranche 1).
+- **Forge tranche 2 built Module 0, Module 1 and Project 1** (the UTM cleaner). They are listed in `curriculum/python-activities.json`, which is generated from the content and checked in CI. The other modules and projects are still proposals (`status: proposed` in the map).
+- Nothing in the mobile app was changed.
+
+**Files:**
+- `curriculum/inventory/mobile-python.json` is the snapshot of the mobile content, generated read-only by `academy/tools/mobile-inventory.mjs` (Node, since Forge tranche 3).
+- `curriculum/python.json` is the map: concepts, decisions, links and proposed projects. It is built from the explicit mapping in `curriculum/build_python_map.py`.
+- `academy/curriculum.test.mjs` checks the map against the live mobile files on every Academy CI run, including runs triggered by changes to those mobile files.
+
+## 1. What the mobile app really teaches (lot A)
+
+| World | Units | Cards | Exercises | Of which read code |
+|---|---|---|---|---|
+| 1 · Getting started | 9 (`py-start-1`…`5`, `py-1`, `py-2`, `py-concepts-1`, `py-3`) | 63 | 118 | 101 |
+| 2 · Structures | 6 (`py-4`, `py-concepts-2`, `py-5`, `py-6`, `py-oop-1`, `py-regex-1`) | 55 | 110 | 93 |
+| 3 · Errors and good code | 11 (`py-err-1`…`4`, `py-7`, `py-8`, `py-pratiques-1`, `py-outils-1`, `py-advanced-1`, `py-audit-1`, `py-test-1`) | 80 | 134 | 107 |
+| 4 · Data | 6 (`py-9`, `py-10`, `py-11`, `py-data-1`, `py-sql-1`, `py-ia-1`) | 44 | 99 | 84 |
+| 5 · Python and the web | 5 (`py-12`, `py-13`, `py-web-1`, `py-http-1`, `py-case-1`) | 27 | 62 | 46 |
+| **Total** | **37** | **269** | **523** | **431** |
+
+The exercise forms break down as follows:
+
+| Form | Exercises |
+|---|---|
+| Multiple choice, mostly "what does this code print?" | 395 |
+| True/false | 48 |
+| "Which line is wrong?" | 38 |
+| Rebuild a line from shuffled pieces | 31 |
+| Ordering | 5 |
+| Multi-step cases | 6 |
+
+### Observations, from reading the units, not from a generic Python syllabus
+1. **The mobile course is broad and serious, and it is a reading course.** It goes well beyond basics:
+   - classes and dataclasses, regular expressions, dates and time zones;
+   - the exception hierarchy, pytest with fixtures and mocks;
+   - generators, decorators and context managers;
+   - SQL with parameterised queries, HTTP with retries and backoff;
+   - NumPy and a PyTorch training loop;
+   - a unit that audits AI-written code.
+
+   Even so, **no exercise asks the learner to write a program and run it.** Of the 523 exercises, 431 make the learner read, predict, order or fix code. The mobile sandbox (`src/lib/sandbox.ts`) runs HTML, CSS and JavaScript only, not Python. *Writing code from a blank file* is therefore the single biggest gap, and it is exactly what a computer adds.
+2. **Data analysis is taught as vocabulary.**
+   - pandas has four units of commands and concepts (`py-9`…`py-11`, `py-data-1`).
+   - Charts are one card (`matplotlib`), with no practice.
+   - There is nothing on descriptive statistics in code, statistical tests, time series (resample, rolling) or systematic data checks. Those are Academy extensions in the map.
+3. **Strong professional angles already exist.**
+   - `py-case-1` covers automating the Monday report, cleaning a CRM export, and a CPA of €0.
+   - `py-audit-1` has 12 AI-generated scripts, each with a flaw.
+   - `py-web-1` covers responsible scraping, rate limits and API keys.
+
+   The Academy projects build on these cases rather than invent new ones.
+4. **Some content needs a real machine, not a browser:** terminal, venv, `.env`, cron, Git, FastAPI, PyTorch. These are marked `where: local` or `later-lab`, and practised through the export path or in later labs.
+5. **Ids are preserved.** The map uses the mobile unit ids and card ids as they are. A card-level link is checked to belong to its unit. All 269 cards are covered, because every unit is either mapped whole or split card by card.
+
+### The map in numbers (`curriculum/python.json`)
+There are 50 concepts, each with a dated, reviewable decision:
+
+| Decision | Concepts | Detail |
+|---|---|---|
+| Practice planned | 42 | 36 in the browser workspace; 2 on the learner's computer (local environment, scheduling); 4 in later labs (Git, FastAPI, the training loop, transformers) |
+| Theory only | 2 | `user-input`, `modules-and-packages` |
+| Academy extension | 6 | writing from scratch, descriptive statistics, statistical tests, time series, data validation, reproducible analysis |
+
+The map also has 79 `teaches` links from mobile, and 56 `applies` links from 7 proposed projects. **Every link was written after reading the unit**, never inferred from a name. Each one is marked as reviewed by Claude, pending confirmation by Théo and ChatGPT.
+
+## 2. Proposed Academy programme (lot B)
+
+**Principle:** Academy does not re-explain what mobile teaches. Each module opens with a "you have seen this on mobile" recap: two lines and the mobile unit ids. The module then turns reading into writing, through four kinds of activity:
+
+1. **Guided:** code is given with gaps, and tests explain each failure.
+2. **Autonomous exercises:** a blank function with visible tests plus hidden, seeded tests.
+3. **Debugging:** broken code to fix, building on `py-audit-1` and the `py-err-*` units.
+4. **Projects:** open, several files, a written conclusion assessed with a grid (never auto-graded, as in the Finance Lab missions).
+
+| # | Module | Builds on (mobile) | Practice | Ends with |
+|---|---|---|---|---|
+| 0 | **From reading to writing** — variables, conditions, loops, functions, lists and dicts, on marketing micro-tasks (a CTR, a budget split, a list of campaigns) | `py-start-1`…`5`, `py-2`, `py-3`, `py-4` | ~12 short exercises with tests | — |
+| 1 | **Text and files** — string methods, f-strings, regular expressions, CSV and JSON with the standard library, paths | `py-5`, `py-6`, `py-regex-1`, `py-13` | exercises and debugging | **Project 1 — UTM and URL cleaner** |
+| 2 | **Errors, debugging and tests** — reading tracebacks, try/except, logging, writing tests | `py-err-1`…`4`, `py-7`, `py-pratiques-1`, `py-test-1`, `py-audit-1` | debugging katas; the learner writes tests for Project 1 | — |
+| 3 | **Data analysis with pandas** — read, check, clean, group, join, chart | `py-9`, `py-10`, `py-11`, `py-data-1` | guided notebooks-as-scripts on one campaign dataset | **Project 2 — Campaign performance report** |
+| 4 | **Statistics with Python** — descriptive statistics, intervals, tests, power, all re-done in code | Finance Lab ch. 6–7 (Academy extension) | each result is checked against the Finance Lab figures | **Project 3 — A/B test re-analysis** |
+| 5 | **Dates, time series and automation** — datetime, resample, rolling, week-over-week; scripts that run unattended | `py-regex-1` (dates), `py-outils-1`, `py-web-1` (cron), `py-case-1` | in the browser, then exported | **Project 4 — Weekly report automation** (scheduled on the learner's computer) |
+| 6 | **Web data** — HTTP and APIs on recorded responses, parsing saved HTML, SQLite | `py-12`, `py-http-1`, `py-web-1`, `py-sql-1` | no live network in the browser | **Project 5 — SEO crawl audit** (prepares the SEO track); **Project 6 — API data pipeline** (run live locally) |
+| 7 | **Towards AI Engineering** — NumPy arrays, a model from scratch, honest evaluation | `py-ia-1`, `py-advanced-1`, `py-oop-1` | NumPy only (no PyTorch in the browser) | **Project 7 — Churn model from scratch** |
+
+### Opinions (argued)
+- **First project: the UTM and URL cleaner**, not the campaign report. My reasons:
+  - it needs only the standard library, so it starts in the measured ~2.6 s, without waiting for pandas and its dependencies (their size is still to be measured with `FULL=1`);
+  - it is small and testable, with a clear right answer per URL;
+  - it builds directly on `py-regex-1` and `py-5`/`py-6`;
+  - it is useful to Théo straight away (messy UTM tags are a daily marketing problem).
+
+  The campaign report is the second project and the "showcase" one. It is the right *flagship*, but a poor *first* contact, because loading the data stack and doing pandas at the same time doubles the friction.
+- **Learning order.** Writing first (module 0), then files, then tests, *before* pandas. Learners who skip tests in their first data projects build reports nobody can trust. Statistics comes after pandas, because it reuses the Finance Lab and closes the loop between the two labs.
+- **What not to do:** no Academy lesson on terminal, venv or Git in the browser. These are taught on mobile and practised for real on the learner's computer through the export path. A fake terminal would teach the wrong reflexes.
+- **Towards AI Engineering:** module 7 is a bridge, not the lab. PyTorch is not in the Pyodide distribution, and training belongs on a real machine or a free notebook service. The AI Engineering Lab will start where module 7 ends: NumPy fluency, evaluation without leakage, reading AI-written code critically. That last skill is `py-audit-1`'s, and it becomes a recurring exercise type.
+
+## 3. Built in Forge tranche 2
+
+The map of available activities, `curriculum/python-activities.json` (generated by `academy/tools/python-activities.mjs` and checked by `academy/curriculum.test.mjs`), lists every exercise. For each one it gives the mobile unit ids it builds on and the concepts it practises (`practises` links).
+
+In `curriculum/python.json`, a project is `available` exactly when Academy has its steps. Today that is `utm-url-cleaner` only; the six others are `proposed`. One concept was added, `urls-and-tracking-parameters`, taught on mobile by the cards `py-regex-1` (business regexes: email and UTM) and `py-12` (`params={}`).
+
+| Module | Exercises | Builds on (mobile) |
+|---|---|---|
+| 0 · From reading to writing | **Guided:** click-through rate; numbers that arrive as text. **Functions:** budget pacing (`//`, `%`); scale/keep/cut (conditions and their limits); conversion rate with a zero guard; total and best day (`for`, `enumerate`); losing campaigns (lists, tuples); months of cash (`while`, with a guard against a loop that never ends); conversions by channel (dictionaries); splitting a budget to the cent. **Program:** a campaign report with exact formats. **Combination:** a channel summary (nested dictionaries) | `py-start-1`…`5`, `py-2`, `py-3`, `py-4`, `py-6`, `py-8`, `py-concepts-1`, `py-concepts-2`, `py-err-2` |
+| 1 · Text and files | Tidy a campaign name (`split`/`join`), KPI lines (formats), a query string by hand (`partition`), a URL taken apart (`urllib.parse`), campaigns found in text and slug validation (`re`), CSV to CSV (`csv`) | `py-5`, `py-6`, `py-12`, `py-13`, `py-regex-1`, `py-err-3`, `py-2`, `py-4` |
+| Project 1 · UTM and URL cleaner, 6 steps | Rules as functions → refuse what is not a URL → extract and check → clean without breaking → a whole file → a command-line tool. Each step gives less help than the one before. The final script runs with a local Python 3.10+ and is exported with pytest tests, the example data and a README | `py-5`, `py-regex-1`, `py-err-4`, `py-4`, `py-12`, `py-13`, `py-err-3`, `py-outils-1`, `py-case-1` |
+
+**Rules of the UTM cleaner**, written at the top of the script and checked by the tests:
+- Only the six `utm_` parameters are touched. Names are matched case-insensitively, and values are cleaned by an explicit rule.
+- **Everything else is kept byte for byte** (order, encoding, `#fragment`). The step 4 tests include a "wrong answer" that uses `urlencode`, which re-encodes parameters the cleaner does not own, and the tests catch it.
+- A repeated UTM parameter keeps its first value and is reported. Missing required parameters are reported.
+- A URL that is not http(s), or has no host or contains spaces, is reported as invalid with a reason, never silently skipped.
+
+**How the content is checked.** Each solution runs in real Python (Pyodide in Node, the same runtime and harness as in the browser) on four seeds and must pass. Each starter and each listed wrong answer must fail. The exported project runs with the system Python and passes its pytest tests (browser test).
+
+## 4. Built in Forge tranche 3
+
+**Module 2 · Errors, debugging and tests (12 activities).** It builds on `py-err-1`…`4`, `py-7`, `py-pratiques-1`, `py-test-1` and `py-audit-1`.
+
+| Kind | Activities |
+|---|---|
+| Read and explain (questions, no Python run) | A traceback: the line, the type, the cause (case-sensitive key). AI audit: a mutable default argument (predict, cause, fix) |
+| Repair | A report that will not start (syntax, indentation); KeyError and IndexError on incomplete data (fixed without changing how ties are resolved); AI-written deduplication with two bugs |
+| Write | Amounts typed by people (`€1 204,50`; raise `ValueError` quoting the text; never return 0.0); row validation that lists every problem; raise where detected, handle where decided (the report keeps going) |
+| Build tests | The learner writes `test_` functions. They must pass on the correct code and catch hidden faulty versions (mutation checks): `cpa()` (zero case, rounding, inverted division) and the UTM cleaner's `normalise_value` (case, repeated `_`, trimming, edges) |
+| Change safely | `roas_action` gains a "learning" rule with a default parameter, and the old tests stay green. The UTM cleaner gains source aliases (fb → facebook); the earlier tests catch the tempting shortcut of aliasing every UTM value |
+
+Tests are plain functions with `assert`, in the pytest style. **pytest is not offered in the browser**; the exported project keeps its pytest file for a local run.
+
+**Module 3 · Data analysis.**
+- **Offered now: a first look with the standard library.** It is presented as a transition, not as pandas.
+  - Profile the export: rows, empty cells per column, channel spellings.
+  - Compute channel KPIs under written cleaning rules: drop the TOTAL line and duplicates, normalise channels, read `€1 204,50`, leave out (and report) rows with missing or impossible values, and compute ratios from totals.
+- **The dataset:** `python/datasets/campaigns-2026-q3.csv`, a fictional shop over 13 weeks: 7 campaigns, 5 channels, 93 rows. It has 11 deliberate defects, listed by `academy/tools/make-campaign-dataset.py`.
+- **Expected results** (`campaigns-2026-q3.expected.json`) come from `datasets/reference.py` (standard library). A second, independent JavaScript implementation recomputes them in the content tests.
+- **The pandas part was prepared here and is offered since tranche 4 (§5).**
+
+**Skills.** `curriculum/python-activities.json` now also lists, for each activity, the skills its tests evidence.
+
+## 5. Built in Forge tranche 4
+
+**Module 3, part 2 · Data analysis with pandas** (`python/content/module3-pandas.mjs`), offered because pandas and matplotlib now load in the workspace and are checked in CI (PYTHON-WORKSPACE.md §5). Same dataset, same rules, same expected figures as part 1.
+
+| Activity | What the learner does | Checked against |
+|---|---|---|
+| Load and inspect | `read_csv(dtype=str, keep_default_na=False)` — and why: pandas turns `''` and `n/a` into NaN even with `dtype=str`; shape, empty cells, channel spellings | the file read with `csv` |
+| Clean with written rules | Remove (TOTAL line, duplicates), correct (channel spellings, `DD/MM/YYYY` dates, `€1 204,50` amounts), exclude and list (missing or unreadable values, negative spend, conversions above clicks); a report counts what each rule did | the standard-library reference, re-implemented in the tests |
+| KPIs by channel | `groupby().sum()` then CTR, conversion rate, CPA, ROAS **from the totals**; a wrong answer averaging row ratios is rejected | `campaigns-2026-q3.expected.json` (reference.py, recomputed in JavaScript) |
+| A chart that tells the truth | Bar chart of CPA by channel: sorted, axis from zero, title, unit — checked on the figure object | expected CPAs |
+| Read the results like an analyst | Questions: mean of ratios, what a ROAS below 1 does and does not show, why report exclusions, cut axes | — |
+
+**New data in every test run.** The tests generate another export from the dataset (other rows and amounts, the same kinds of defects, a duplicate, a TOTAL line) with the run's `SEED`, and compare with the standard-library rules applied to that export. One cent of tolerance is allowed there, because sums in another order can differ in the last digit once rounded; the main dataset is compared exactly.
+
+**Project 2 · Campaign Performance Report** — a multi-file project template (Projects page):
+- `main.py` (the whole run), `report/cleaning.py` (given: the cleaning step), `report/kpis.py` and `report/charts.py` (to write), `tests/test_report.py`, `data/campaigns.csv`, `requirements.txt`, `SYNTHESIS.md` (to write), `README.md`;
+- deliverables: the script, the cleaned dataset, the anomaly report, the channel performance table, the chart, the synthesis and recommendations (`outputs/…` when run locally);
+- **its tests use small hand-made data, not the campaign file**, so a script that prints the expected figures without computing them fails;
+- **recommendations are not scored automatically:** a seven-point self-assessment grid, then a professional model answer on request, presented as one good answer among others.
+
+**Mobile links.** All activities point at the mobile pandas units (`py-9`, `py-10`, `py-11`, `py-data-1`). These Academy activities go further than the mobile units (written cleaning rules with counts, tests on generated data, honest-chart checks, a multi-file project); the mobile content is unchanged and remains the place where the notions are first taught.
+
+**Skills added:** `pandas-reading-data.write`, `pandas-cleaning.write`, `pandas-aggregating.write` and `.interpret`, `charts-with-matplotlib.write` and `.interpret`, `data-validation.interpret`.
+
+## 6. Built in Forge tranche 5
+
+**Module 4 · Statistics with Python** (`python/content/module4.mjs`, 11 activities). Every activity names its Finance Lab lessons (chapters 6 and 7) instead of repeating them.
+
+| Activity | Reproduces / extends |
+|---|---|
+| Describe order values with NumPy | Centre, quartiles (type 7), sample vs population variance — on 1,149 orders |
+| SD, SE and a t interval | The Finance Lab's z interval, now with t for small samples |
+| Re-analyse the Finance Lab's A/B tests | Pooled z-test and Newcombe interval: the Brightleaf dossier (E1, E2, E4) and Newcombe's published example, to 1e-6 |
+| Check the split before reading a test | SRM with `chisquare`: the banner test's "significant" p-value is unreadable |
+| Sample size, and power by simulation | 3,841 per group (10% → 12%), then 2,000 seeded simulated tests |
+| A bootstrap interval for the median basket | Percentile bootstrap, seeded; compared with the t interval for the mean |
+| A paired comparison: two prompts | McNemar exact vs a wrong independent test (p 0.009 vs 0.26) — the shape of AI evaluations |
+| Compare two means | Welch's t on observational channels — a description, not an effect |
+| Correlation and a simple regression | `linregress` on Search weeks, with dependence and causality stated |
+| Chart the effects with their intervals | Error bars with zero visible |
+| Read statistics like a professional | 8 questions: variance choice, SE, value vs significance, SRM, observational data, dependent weeks, paired design, bootstrap limits |
+
+**Data** (`tools/make-stats-datasets.py`, seeds 4101–4204): orders (observational), three randomised user-level tests (clean, SRM, dirty with a revenue metric) and one paired evaluation. **References:** `datasets/stats_reference.py` (standard library only: t distribution, quantiles, normal, exact binomial written out) and a third computation in JavaScript with the Finance Lab's `stats/num.mjs` in the content tests.
+
+**Project 3 · A/B Test Re-analysis** — four experiments, four problems (inconclusive, SRM, dirty data with a skewed revenue metric, paired evaluation); the learner writes the statistics and the money; the seed is in `config.py`; tests use published examples and exact sums, not the project's data; eight-point grid and a model answer (with model code).
+
+**Module 5 · Dates, time series and automation** (`python/content/module5.mjs`, 11 activities with lot C): date validation (three formats, refusals), calendar vs rolling vs incomplete periods, UTC timestamps to Paris days across both daylight-saving changes (`tzdata`), weekly resampling with coverage, rolling means that stay undefined across gaps and week-over-week from complete weeks, a missing-vs-zero repair, naive and seasonal-naive forecasts with a chronological split and a test that rewrites the future to catch leakage, a logging loader for two export formats, a monthly-summary repair, interpretation (including local scheduling), and a dashboard review.
+
+**Data** (`tools/make-timeseries-datasets.py`, seeds 5101–5103): a French shop's daily export with a three-day outage (missing rows) and a closed day (true zero), a German shop's export (semicolons, decimal commas, DD.MM.YYYY, a duplicated day, a missing day), and UTC payment timestamps around both DST changes. **References:** `datasets/timeseries_reference.py` (standard library, `zoneinfo`).
+
+**Project 4 · Weekly Report Automation** — a command-line program (`main.py`, `weekly/` package, `config.json`) that loads either export, compares the last complete week with the previous one, flags anomalies, draws a chart and writes Markdown and escaped static HTML plus a log, with exit code 1 on failure. The learner writes the periods and the KPIs. The README explains scheduling on the learner's own computer (cron, launchd, Task Scheduler) and its limits. Academy never displays the generated HTML.
+
+**Lot C · consolidation.** Every skill now has at least two different activities: ranking with eligibility and ties; form fields to types; a weekly digest's three crashes; an email normalisation that merged people; a three-function traceback; an AI helper's side effect; another shop's export by month in pandas; a logging validation step; a monthly-summary repair; a dashboard review covering the interpretation skills.
+
+**Mobile.** Module 5 links to the existing units (Regex, dates and files; Files, modules and network errors; The developer's workshop; Handle errors). Statistics with SciPy and time series in pandas are Academy extensions (no mobile unit), shown as such on their pages; the mobile content is unchanged.

@@ -162,3 +162,78 @@ Next, in this order:
 2. Alpha hosting, only with his explicit go.
 3. The mobile curriculum map, starting with the Python content.
 4. The Python Workspace prototype (PYTHON-WORKSPACE.md).
+
+## 8. Forge (Python), tranche 1 — what changed in the plan
+
+- **The mobile Python content is mapped.** The map is in `curriculum/python.json` and the report in PYTHON-CURRICULUM.md. It is the first real use of the `curriculum/` schema, and its ids are checked in CI.
+- **The Python Workspace comes before the AI Engineering Lab.** The isolation design is a runner on a separate origin with a strict CSP (PYTHON-WORKSPACE.md §2). It was measured in a throwaway prototype.
+- **Next (tranche 2), in this order:**
+  1. Théo's package and phone measurements.
+  2. Théo's decision on the runner's origin for hosting.
+  3. The runner ported into Academy.
+  4. Module 0 and the first project (UTM cleaner).
+  5. Firefox and Safari isolation tests.
+- **The Finance Lab is in use and maintenance:** observations are fixed when they come up, with no new chapters.
+
+## 9. Forge tranche 2 — Python Workspace v1
+
+Built:
+- **The workspace:** runner on a separate origin, strict CSPs, validated messages, independent storage.
+- **Content:** Module 0, Module 1 and the first project (UTM cleaner), all tested in real Python.
+- **Isolation tests:** run in Chromium, Firefox and WebKit (CI).
+
+Next (tranche 3, to agree):
+1. Théo's daily use of Modules 0–1 and of the project on his own data.
+2. Module 2 (errors, debugging, tests). Its debugging exercises can reuse `py-audit-1`'s style.
+3. Show Python statuses in the Skill passport, with the same evidence rules.
+4. Measure the scientific stack (Benchmark page) before Module 3 (pandas).
+5. Hosting decision (PYTHON-WORKSPACE.md §4): needs Théo's go.
+
+## 10. Forge tranche 3
+
+**Done:**
+- Review fixes.
+- Module 2.
+- The Python section of the Skill passport (policy `python@1`).
+- Independent evolution of mobile and Academy (snapshot plus drift report).
+- Module 3: standard-library first look, dataset and expected results. The pandas project is prepared but not offered.
+
+**Next, to agree:**
+1. Théo's measurement of the scientific stack (Benchmark page) and the decision to offer pandas.
+2. IndexedDB storage and multi-file projects (PYTHON-WORKSPACE.md §6), before the pandas project.
+3. A "Python reviews" page built on the passport's next-activity suggestions. It first needs a second activity for every skill.
+4. Hosting decision (unchanged: needs Théo's go).
+
+## 11. Forge tranche 4
+
+**Done:**
+- Scientific stack unblocked in GitHub Actions: packages fetched from official sources, sha256 verified, licences read, sizes and timings measured on the CI machine, cached without artifacts; two real bugs found and fixed (NumPy reload, pandas 3 NaN).
+- Storage format 2 in IndexedDB with a verified, idempotent migration that keeps the `localStorage` copy.
+- Multi-file projects (runner protocol, projects page, history, deleted files, `.zip` export and bounded import).
+- Module 3 part 2 with pandas, and Project 2 — Campaign Performance Report.
+- Python Reviews v1 and evidence policy `python@2`.
+
+**Next, to agree:**
+1. Théo tries tranche 4 (TESTING-PYTHON.md), including the pandas timing on his own computer.
+2. A second activity for the skills that have only one (Reviews depend on it).
+3. CodeMirror 6 behind a setting, for projects first.
+4. Statistics with Python on the same dataset (SciPy already verified in CI), then NumPy.
+5. An explicit "remove the old copy" action for the format-1 `localStorage` key, after a backup.
+6. Hosting decision (unchanged: needs Théo's go).
+
+## 12. Forge tranche 5
+
+**Done:**
+- Module 4 — Statistics with Python, and Project 3 — A/B Test Re-analysis.
+- Module 5 — Dates, time series and automation, and Project 4 — Weekly Report Automation.
+- A second activity for every skill that had one.
+- CodeMirror 6 as an optional project editor.
+- Maintenance: STORAGE.md aligned with python@2; NumPy re-initialisation clarified; the intermittent project test keeps its diagnostic (not seen again).
+
+**Next, to agree (closing Forge):**
+1. Module 6 — Web data, HTTP, APIs, HTML and SQL (recorded responses in the workspace, live calls only after export) and the SEO Crawl Audit and API Data Pipeline projects.
+2. Module 7 — NumPy towards AI engineering, and the Churn Model from Scratch project.
+3. A third activity for the core write skills.
+4. A screen-reader check of CodeMirror before making it the default.
+5. The closing audit of Python Workspace v1 (conditions in PYTHON-WORKSPACE.md §6b).
+6. Hosting decision (unchanged: needs Théo's go).

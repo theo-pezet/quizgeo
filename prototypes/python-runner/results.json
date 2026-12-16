@@ -1,0 +1,223 @@
+{
+ "checks": [
+  {
+   "name": "standard library runs (statistics, json, re)",
+   "ok": true,
+   "detail": "3.5 2.7484 | {\"ok\": true} | src:newsletter"
+  },
+  {
+   "name": "stdout and stderr captured separately; traceback on stderr",
+   "ok": true,
+   "detail": "ZeroDivisionError: division by zero"
+  },
+  {
+   "name": "an imported CSV is readable at /data, and only the files sent with the run are there",
+   "ok": true,
+   "detail": "2 Search | ['mine.csv']"
+  },
+  {
+   "name": "files from a previous run do not persist in the runtime",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "exercise tests run and report (starter solution passes)",
+   "ok": true,
+   "detail": "[['One campaign', True, ''], ['Several campaigns of one channel', True, ''], ['Hidden data set', True, '']]"
+  },
+  {
+   "name": "a wrong solution fails the tests with an explanation",
+   "ok": true,
+   "detail": "['hidden data set: some channel is wrong']"
+  },
+  {
+   "name": "Python cannot use localStorage (Academy saves)",
+   "ok": true,
+   "detail": "AttributeError: localStorage. Did you mean: 'CacheStorage'?"
+  },
+  {
+   "name": "Python cannot use parent page DOM",
+   "ok": true,
+   "detail": "AttributeError: document"
+  },
+  {
+   "name": "Python cannot use fetch to the host origin",
+   "ok": true,
+   "detail": "pyodide.http._exceptions.AbortError: Failed to fetch"
+  },
+  {
+   "name": "Python cannot use fetch to the internet",
+   "ok": true,
+   "detail": "pyodide.http._exceptions.AbortError: Failed to fetch"
+  },
+  {
+   "name": "Python cannot use eval of JavaScript (run_js)",
+   "ok": true,
+   "detail": "pyodide.ffi.JsException: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an a"
+  },
+  {
+   "name": "Python cannot use indexedDB",
+   "ok": true,
+   "detail": "AttributeError: indexedDB"
+  },
+  {
+   "name": "Python cannot use Cache API",
+   "ok": true,
+   "detail": "AttributeError: caches. Did you mean: 'Cache'?"
+  },
+  {
+   "name": "Python cannot use WebSocket",
+   "ok": true,
+   "detail": "AttributeError: WebSocket"
+  },
+  {
+   "name": "Python cannot use XMLHttpRequest",
+   "ok": true,
+   "detail": "AttributeError: XMLHttpRequest. Did you mean: 'XMLHttpRequestUpload'?"
+  },
+  {
+   "name": "fetch to the runner's own origin works (static runtime files only; nothing private there)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "forged worker messages are ignored by the runner page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the host ignores messages that do not come from the runner frame",
+   "ok": true,
+   "detail": "{'early': False, 'type': 'done'}"
+  },
+  {
+   "name": "the runner rejects malformed messages (type, size, file name, unknown version)",
+   "ok": true,
+   "detail": "['bad code', 'code too long', 'bad file', 'bad envelope']"
+  },
+  {
+   "name": "output is capped (200,000 characters) with a visible note",
+   "ok": true,
+   "detail": "200051 chars"
+  },
+  {
+   "name": "an infinite loop is stopped by the time limit (worker terminated)",
+   "ok": true,
+   "detail": "Time limit reached (2 s). The worker was terminated and restarted. after 2026 ms"
+  },
+  {
+   "name": "the runtime works again after a forced stop",
+   "ok": true,
+   "detail": "restart took 2195 ms after the stop"
+  },
+  {
+   "name": "deep recursion ends with RecursionError, not a crash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a huge allocation fails without breaking the host; Python is usable afterwards",
+   "ok": true,
+   "detail": "MemoryError"
+  },
+  {
+   "name": "NumPy loads on demand (wheels not available in this environment; see README)",
+   "ok": true,
+   "detail": "not measured here: See https://pyodide.org/en/stable/usage/loading-packages.html for more details."
+  },
+  {
+   "name": "the learner's code survives a page reload and a worker crash (own storage key)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the Academy save is unchanged and the workspace uses its own key",
+   "ok": true,
+   "detail": "['skilltrail.academy.finance.v3', 'skilltrail.python.v1']"
+  },
+  {
+   "name": "offline: the runner reloads from its service-worker cache and runs code",
+   "ok": true,
+   "detail": "ready in 1702 ms"
+  },
+  {
+   "name": "no page errors on the host",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolated mode: cross-origin isolation and interrupt buffer available",
+   "ok": true,
+   "detail": "{'v': 1, 'type': 'ready', 'loadMs': 3009, 'pyodide': '314.0.8', 'isolated': True, 'interrupt': True}"
+  },
+  {
+   "name": "isolated mode: a loop is interrupted gently (KeyboardInterrupt, no restart)",
+   "ok": true,
+   "detail": "error after 2027 ms"
+  },
+  {
+   "name": "isolated mode: Python state survives a gentle interrupt (no reload needed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated mode: code that swallows KeyboardInterrupt is still terminated after the grace period",
+   "ok": true,
+   "detail": "Time limit reached (1.5 s). The worker was terminated and restarted."
+  }
+ ],
+ "timings": {
+  "runtime_ready_cold_ms": [
+   2255,
+   2576,
+   2935,
+   2703,
+   2336
+  ],
+  "runtime_ready_warm_ms": [
+   2928,
+   2266,
+   2556,
+   2903,
+   2850
+  ],
+  "runtime_ready_third_visit_ms": [
+   3025,
+   2241,
+   2635,
+   2712,
+   2042
+  ],
+  "first_small_run_ms": [
+   23.199999999720603,
+   32.200000000186265,
+   22.799999999813735,
+   17.800000000279397,
+   17.100000000093132
+  ],
+  "restart_after_terminate_ms": 2194.585282999924,
+  "numpy_first_load_ms": null
+ },
+ "environment": {
+  "browser": "Chrome (headless) 158.0.8127.88",
+  "os": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "machine": "cloud VM used by Claude (no GPU); not a phone, not Th\u00e9o's computer",
+  "network": "loopback (both origins on 127.0.0.1); real downloads will be slower",
+  "date": "2026-12-15"
+ },
+ "sizes_bytes": {
+  "pyodide-lock.json": 119077,
+  "pyodide.asm.mjs": 1250259,
+  "pyodide.asm.wasm": 9597892,
+  "pyodide.mjs": 17758,
+  "python_stdlib.zip": 2545550
+ },
+ "sizes_gzip_bytes": {
+  "pyodide-lock.json": 25716,
+  "pyodide.asm.mjs": 261264,
+  "pyodide.asm.wasm": 3592516,
+  "pyodide.mjs": 7121,
+  "python_stdlib.zip": 2503794
+ }
+}

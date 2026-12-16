@@ -1,0 +1,66 @@
+// Python workspace content: modules and their exercises, in order.
+import { MODULE0 } from "./module0.mjs";
+import { MODULE1 } from "./module1.mjs";
+import { MODULE2 } from "./module2.mjs";
+import { MODULE3_FIRST_LOOK } from "./module3.mjs";
+import { MODULE3_PANDAS } from "./module3-pandas.mjs";
+import { MODULE4 } from "./module4.mjs";
+import { MODULE5 } from "./module5.mjs";
+
+import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
+
+// Second activities for single-activity skills (tranche 5, lot C), placed
+// at the end of their modules so earlier numbering stays as it was.
+MODULE0.exercises.push(...M0_EXTRA);
+MODULE2.exercises.push(...M2_EXTRA);
+MODULE3_PANDAS.exercises.push(...M3_EXTRA);
+MODULE5.exercises.push(...M5_EXTRA);
+
+export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5];
+// Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
+export const SCIENTIFIC_MODULES = new Set([MODULE3_PANDAS.id, MODULE4.id, MODULE5.id]);
+export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
+export const exerciseById = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
+export const moduleOf = (id) => MODULES.find((m) => m.exercises.some((e) => e.id === id));
+
+// Titles of the mobile Python units (as in the app; checked against
+// curriculum/inventory/mobile-python.json by content.test.mjs).
+export const MOBILE_TITLES = {
+ "py-start-1": "Python: first lines",
+ "py-start-2": "Python: variables and types",
+ "py-start-3": "Python: making decisions",
+ "py-start-4": "Python: lists and loops",
+ "py-start-5": "Python: functions",
+ "py-1": "The terminal",
+ "py-2": "First steps",
+ "py-concepts-1": "Variables, booleans and None",
+ "py-3": "Conditions, loops, functions",
+ "py-4": "Lists and dictionaries",
+ "py-concepts-2": "Collections and comprehensions",
+ "py-5": "Working with text",
+ "py-6": "Checking and formatting text",
+ "py-oop-1": "Classes and objects",
+ "py-regex-1": "Regex, dates and files",
+ "py-err-1": "Read an error",
+ "py-err-2": "Everyday errors",
+ "py-err-3": "Files, modules and network errors",
+ "py-err-4": "Handle errors",
+ "py-7": "Reading errors",
+ "py-8": "Operators",
+ "py-pratiques-1": "Writing clean code",
+ "py-outils-1": "The developer’s workshop",
+ "py-advanced-1": "Advanced functions, idiomatic Python",
+ "py-audit-1": "The AI wrote this for you",
+ "py-test-1": "Testing Python code",
+ "py-9": "Pandas: reading data",
+ "py-10": "Pandas: cleaning and aggregating",
+ "py-11": "Pandas: analyzing",
+ "py-data-1": "Pandas: the concepts",
+ "py-sql-1": "SQL from Python",
+ "py-ia-1": "Python for AI",
+ "py-12": "HTTP requests",
+ "py-13": "Files",
+ "py-web-1": "APIs, JSON and scraping",
+ "py-http-1": "Python and HTTP APIs",
+ "py-case-1": "Case studies"
+};

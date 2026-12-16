@@ -1,0 +1,10 @@
+# Response headers for the runner when it is hosted as a static site
+# (format understood by Cloudflare Pages and Netlify). Replace the
+# Academy origin before any deployment. Not used locally: the local
+# server (academy/tools/serve-python.py) sends the same headers.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; frame-ancestors https://academy.example.org; base-uri 'none'; form-action 'none'
+  Cross-Origin-Resource-Policy: same-origin
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

@@ -1,13 +1,15 @@
 name: Academy tests
 
 # Academy only: unit tests (Node) and browser tests (Playwright, Chromium).
+# Also runs when the mobile content files that curriculum/ maps change, so a
+# renamed or removed mobile unit or card shows up as a failing map check.
 # No build, no deployment, no secrets. Does not touch the mobile app CI.
 on:
   push:
     branches: ['academy/**']
-    paths: ['academy/**', '.github/workflows/academy-tests.yml']
+    paths: ['academy/**', 'curriculum/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   pull_request:
-    paths: ['academy/**', '.github/workflows/academy-tests.yml']
+    paths: ['academy/**', 'curriculum/**', 'src/content/units.ts', 'src/content/worlds.ts', 'src/data/**', '.github/workflows/academy-tests.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,8 +28,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Fetch the Python runtime (Pyodide, npm)
+        run: academy/python-runner/fetch-pyodide.sh
       - name: Unit tests
         run: node --test "academy/**/*.test.mjs"
+      # Mobile and Academy evolve independently: drift is reported (warnings
+      # and notices on the run page), never a failure of a mobile commit.
+      - name: Curriculum drift (report only)
+        continue-on-error: true
+        run: node academy/tools/curriculum-drift.mjs --github
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,9 +45,15 @@ jobs:
       - name: Install Playwright
         run: |
           pip install -r academy/tests/requirements.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
       - name: Browser tests
         run: python -m pytest academy/tests/browser -v -p no:cacheprovider
+      # The runner's isolation, again in Firefox and WebKit (Playwright's
+      # WebKit build: close to Safari's engine, but not Safari itself).
+      - name: Python runner isolation in Firefox and WebKit
+        env:
+          PY_BROWSERS: firefox,webkit
+        run: python -m pytest academy/tests/browser/test_python.py -v -p no:cacheprovider
       - name: Build the single-file preview
         run: node academy/tools/build-standalone.mjs academy/dist/skilltrail-academy.html
       # Downloadable from the run page for 30 days. Not a deployment.

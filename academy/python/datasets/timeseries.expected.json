@@ -1,0 +1,853 @@
+{
+ "fr": {
+  "first": "2025-09-01",
+  "last": "2026-11-29",
+  "days_expected": 455,
+  "days_present": 452,
+  "missing": [
+   "2026-03-10",
+   "2026-03-11",
+   "2026-03-12"
+  ],
+  "zero_orders": [
+   "2025-12-25"
+  ],
+  "weeks": {
+   "2025-09-01": {
+    "days": 7,
+    "sessions": 16444,
+    "orders": 358,
+    "revenue": 23850.49,
+    "spend": 5389.7,
+    "complete": true
+   },
+   "2025-09-08": {
+    "days": 7,
+    "sessions": 16059,
+    "orders": 346,
+    "revenue": 22984.7,
+    "spend": 5258.66,
+    "complete": true
+   },
+   "2025-09-15": {
+    "days": 7,
+    "sessions": 17308,
+    "orders": 377,
+    "revenue": 25103.26,
+    "spend": 5560.12,
+    "complete": true
+   },
+   "2025-09-22": {
+    "days": 7,
+    "sessions": 17442,
+    "orders": 365,
+    "revenue": 23741.95,
+    "spend": 5733.81,
+    "complete": true
+   },
+   "2025-09-29": {
+    "days": 7,
+    "sessions": 17125,
+    "orders": 360,
+    "revenue": 23146.17,
+    "spend": 5398.39,
+    "complete": true
+   },
+   "2025-10-06": {
+    "days": 7,
+    "sessions": 17062,
+    "orders": 363,
+    "revenue": 23380.97,
+    "spend": 5426.1,
+    "complete": true
+   },
+   "2025-10-13": {
+    "days": 7,
+    "sessions": 16808,
+    "orders": 348,
+    "revenue": 21134.44,
+    "spend": 5386.34,
+    "complete": true
+   },
+   "2025-10-20": {
+    "days": 7,
+    "sessions": 18268,
+    "orders": 385,
+    "revenue": 23981.63,
+    "spend": 5841.85,
+    "complete": true
+   },
+   "2025-10-27": {
+    "days": 7,
+    "sessions": 18420,
+    "orders": 375,
+    "revenue": 24330.88,
+    "spend": 5905.54,
+    "complete": true
+   },
+   "2025-11-03": {
+    "days": 7,
+    "sessions": 18796,
+    "orders": 382,
+    "revenue": 23648.7,
+    "spend": 6061.26,
+    "complete": true
+   },
+   "2025-11-10": {
+    "days": 7,
+    "sessions": 18470,
+    "orders": 389,
+    "revenue": 25572.52,
+    "spend": 6205.72,
+    "complete": true
+   },
+   "2025-11-17": {
+    "days": 7,
+    "sessions": 18889,
+    "orders": 401,
+    "revenue": 25071.31,
+    "spend": 6179.13,
+    "complete": true
+   },
+   "2025-11-24": {
+    "days": 7,
+    "sessions": 23780,
+    "orders": 596,
+    "revenue": 39031.06,
+    "spend": 7833.14,
+    "complete": true
+   },
+   "2025-12-01": {
+    "days": 7,
+    "sessions": 19351,
+    "orders": 360,
+    "revenue": 22963.88,
+    "spend": 6107.95,
+    "complete": true
+   },
+   "2025-12-08": {
+    "days": 7,
+    "sessions": 20075,
+    "orders": 403,
+    "revenue": 26340.98,
+    "spend": 6409.18,
+    "complete": true
+   },
+   "2025-12-15": {
+    "days": 7,
+    "sessions": 19500,
+    "orders": 420,
+    "revenue": 27838.38,
+    "spend": 6259.84,
+    "complete": true
+   },
+   "2025-12-22": {
+    "days": 7,
+    "sessions": 17178,
+    "orders": 362,
+    "revenue": 23178.07,
+    "spend": 6094.47,
+    "complete": true
+   },
+   "2025-12-29": {
+    "days": 7,
+    "sessions": 20947,
+    "orders": 416,
+    "revenue": 26649.7,
+    "spend": 6598.05,
+    "complete": true
+   },
+   "2026-01-05": {
+    "days": 7,
+    "sessions": 20250,
+    "orders": 423,
+    "revenue": 28061.91,
+    "spend": 6368.89,
+    "complete": true
+   },
+   "2026-01-12": {
+    "days": 7,
+    "sessions": 20734,
+    "orders": 434,
+    "revenue": 28047.98,
+    "spend": 6712.56,
+    "complete": true
+   },
+   "2026-01-19": {
+    "days": 7,
+    "sessions": 20425,
+    "orders": 437,
+    "revenue": 28448.04,
+    "spend": 6518.61,
+    "complete": true
+   },
+   "2026-01-26": {
+    "days": 7,
+    "sessions": 20968,
+    "orders": 452,
+    "revenue": 28922.72,
+    "spend": 6700.49,
+    "complete": true
+   },
+   "2026-02-02": {
+    "days": 7,
+    "sessions": 21812,
+    "orders": 455,
+    "revenue": 29201.28,
+    "spend": 7274.77,
+    "complete": true
+   },
+   "2026-02-09": {
+    "days": 7,
+    "sessions": 20300,
+    "orders": 417,
+    "revenue": 26861.3,
+    "spend": 6751.88,
+    "complete": true
+   },
+   "2026-02-16": {
+    "days": 7,
+    "sessions": 20571,
+    "orders": 456,
+    "revenue": 30085.03,
+    "spend": 6761.85,
+    "complete": true
+   },
+   "2026-02-23": {
+    "days": 7,
+    "sessions": 20615,
+    "orders": 440,
+    "revenue": 28801.36,
+    "spend": 6546.68,
+    "complete": true
+   },
+   "2026-03-02": {
+    "days": 7,
+    "sessions": 21251,
+    "orders": 443,
+    "revenue": 28377.66,
+    "spend": 6597.43,
+    "complete": true
+   },
+   "2026-03-09": {
+    "days": 4,
+    "sessions": 12600,
+    "orders": 273,
+    "revenue": 17379.52,
+    "spend": 4018.85,
+    "complete": false
+   },
+   "2026-03-16": {
+    "days": 7,
+    "sessions": 20515,
+    "orders": 443,
+    "revenue": 28848.45,
+    "spend": 6712.17,
+    "complete": true
+   },
+   "2026-03-23": {
+    "days": 7,
+    "sessions": 20304,
+    "orders": 405,
+    "revenue": 25384.71,
+    "spend": 6685.26,
+    "complete": true
+   },
+   "2026-03-30": {
+    "days": 7,
+    "sessions": 20536,
+    "orders": 441,
+    "revenue": 28498.34,
+    "spend": 6797.78,
+    "complete": true
+   },
+   "2026-04-06": {
+    "days": 7,
+    "sessions": 20286,
+    "orders": 424,
+    "revenue": 26676.59,
+    "spend": 6406.45,
+    "complete": true
+   },
+   "2026-04-13": {
+    "days": 7,
+    "sessions": 20036,
+    "orders": 404,
+    "revenue": 25944.38,
+    "spend": 6473.98,
+    "complete": true
+   },
+   "2026-04-20": {
+    "days": 7,
+    "sessions": 19998,
+    "orders": 420,
+    "revenue": 26665.8,
+    "spend": 6425.45,
+    "complete": true
+   },
+   "2026-04-27": {
+    "days": 7,
+    "sessions": 20895,
+    "orders": 437,
+    "revenue": 28251.19,
+    "spend": 6527.04,
+    "complete": true
+   },
+   "2026-05-04": {
+    "days": 7,
+    "sessions": 19953,
+    "orders": 414,
+    "revenue": 26437.94,
+    "spend": 6252.81,
+    "complete": true
+   },
+   "2026-05-11": {
+    "days": 7,
+    "sessions": 20189,
+    "orders": 412,
+    "revenue": 25954.22,
+    "spend": 6295.13,
+    "complete": true
+   },
+   "2026-05-18": {
+    "days": 7,
+    "sessions": 19871,
+    "orders": 402,
+    "revenue": 25732.86,
+    "spend": 6459.28,
+    "complete": true
+   },
+   "2026-05-25": {
+    "days": 7,
+    "sessions": 20454,
+    "orders": 420,
+    "revenue": 26374.47,
+    "spend": 6455.87,
+    "complete": true
+   },
+   "2026-06-01": {
+    "days": 7,
+    "sessions": 19771,
+    "orders": 383,
+    "revenue": 24697.68,
+    "spend": 6264.23,
+    "complete": true
+   },
+   "2026-06-08": {
+    "days": 7,
+    "sessions": 19600,
+    "orders": 395,
+    "revenue": 25781.53,
+    "spend": 6308.8,
+    "complete": true
+   },
+   "2026-06-15": {
+    "days": 7,
+    "sessions": 18958,
+    "orders": 403,
+    "revenue": 25391.96,
+    "spend": 6134.59,
+    "complete": true
+   },
+   "2026-06-22": {
+    "days": 7,
+    "sessions": 19812,
+    "orders": 409,
+    "revenue": 26598.01,
+    "spend": 6276.68,
+    "complete": true
+   },
+   "2026-06-29": {
+    "days": 7,
+    "sessions": 19541,
+    "orders": 400,
+    "revenue": 25619.46,
+    "spend": 6301.41,
+    "complete": true
+   },
+   "2026-07-06": {
+    "days": 7,
+    "sessions": 19204,
+    "orders": 420,
+    "revenue": 26792.14,
+    "spend": 6087.88,
+    "complete": true
+   },
+   "2026-07-13": {
+    "days": 7,
+    "sessions": 19600,
+    "orders": 427,
+    "revenue": 27437.58,
+    "spend": 6517.35,
+    "complete": true
+   },
+   "2026-07-20": {
+    "days": 7,
+    "sessions": 18903,
+    "orders": 387,
+    "revenue": 24245.06,
+    "spend": 5867.37,
+    "complete": true
+   },
+   "2026-07-27": {
+    "days": 7,
+    "sessions": 18535,
+    "orders": 398,
+    "revenue": 25295.72,
+    "spend": 5919.45,
+    "complete": true
+   },
+   "2026-08-03": {
+    "days": 7,
+    "sessions": 20108,
+    "orders": 417,
+    "revenue": 26749.9,
+    "spend": 6411.17,
+    "complete": true
+   },
+   "2026-08-10": {
+    "days": 7,
+    "sessions": 20565,
+    "orders": 456,
+    "revenue": 29257.48,
+    "spend": 6421.24,
+    "complete": true
+   },
+   "2026-08-17": {
+    "days": 7,
+    "sessions": 19649,
+    "orders": 391,
+    "revenue": 24887.83,
+    "spend": 6371.54,
+    "complete": true
+   },
+   "2026-08-24": {
+    "days": 7,
+    "sessions": 20007,
+    "orders": 410,
+    "revenue": 25962.47,
+    "spend": 6527.84,
+    "complete": true
+   },
+   "2026-08-31": {
+    "days": 7,
+    "sessions": 20581,
+    "orders": 431,
+    "revenue": 27552.7,
+    "spend": 6797.13,
+    "complete": true
+   },
+   "2026-09-07": {
+    "days": 7,
+    "sessions": 20596,
+    "orders": 426,
+    "revenue": 26742.82,
+    "spend": 6474.15,
+    "complete": true
+   },
+   "2026-09-14": {
+    "days": 7,
+    "sessions": 20198,
+    "orders": 428,
+    "revenue": 26843.65,
+    "spend": 6346.42,
+    "complete": true
+   },
+   "2026-09-21": {
+    "days": 7,
+    "sessions": 20386,
+    "orders": 390,
+    "revenue": 25284.48,
+    "spend": 6468.15,
+    "complete": true
+   },
+   "2026-09-28": {
+    "days": 7,
+    "sessions": 20753,
+    "orders": 455,
+    "revenue": 30271.51,
+    "spend": 6745.92,
+    "complete": true
+   },
+   "2026-10-05": {
+    "days": 7,
+    "sessions": 21515,
+    "orders": 454,
+    "revenue": 29653.0,
+    "spend": 6787.21,
+    "complete": true
+   },
+   "2026-10-12": {
+    "days": 7,
+    "sessions": 20773,
+    "orders": 446,
+    "revenue": 28938.16,
+    "spend": 6744.27,
+    "complete": true
+   },
+   "2026-10-19": {
+    "days": 7,
+    "sessions": 21578,
+    "orders": 462,
+    "revenue": 29374.34,
+    "spend": 6827.94,
+    "complete": true
+   },
+   "2026-10-26": {
+    "days": 7,
+    "sessions": 21862,
+    "orders": 468,
+    "revenue": 28530.89,
+    "spend": 6998.9,
+    "complete": true
+   },
+   "2026-11-02": {
+    "days": 7,
+    "sessions": 22402,
+    "orders": 469,
+    "revenue": 29615.82,
+    "spend": 7055.22,
+    "complete": true
+   },
+   "2026-11-09": {
+    "days": 7,
+    "sessions": 22678,
+    "orders": 483,
+    "revenue": 31404.43,
+    "spend": 7265.12,
+    "complete": true
+   },
+   "2026-11-16": {
+    "days": 7,
+    "sessions": 23101,
+    "orders": 479,
+    "revenue": 30970.77,
+    "spend": 7486.0,
+    "complete": true
+   },
+   "2026-11-23": {
+    "days": 7,
+    "sessions": 23970,
+    "orders": 488,
+    "revenue": 30661.08,
+    "spend": 7650.33,
+    "complete": true
+   }
+  },
+  "incomplete_weeks": [
+   "2026-03-09"
+  ],
+  "wow": {
+   "week": "2026-11-23",
+   "previous": "2026-11-16",
+   "orders": 0.018789144050104456,
+   "revenue": -0.009999428493382534,
+   "sessions": 0.03761741915934369,
+   "conversion_rate": -0.0003762513048529703,
+   "this": {
+    "days": 7,
+    "sessions": 23970,
+    "orders": 488,
+    "revenue": 30661.08,
+    "spend": 7650.33,
+    "complete": true
+   },
+   "before": {
+    "days": 7,
+    "sessions": 23101,
+    "orders": 479,
+    "revenue": 30970.77,
+    "spend": 7486.0,
+    "complete": true
+   }
+  },
+  "rolling7_last": 3424.285714285714,
+  "rolling7_undefined_days": 15,
+  "rolling7_sample": {
+   "2026-03-09": 3016.285714285714,
+   "2026-03-13": null,
+   "2026-03-18": null,
+   "2026-03-19": 2964.0,
+   "2026-11-29": 3424.285714285714
+  },
+  "months": {
+   "2025-09": {
+    "days": 30,
+    "revenue": 101536.21,
+    "orders": 1538,
+    "sessions": 71584,
+    "calendar_days": 30,
+    "complete": true
+   },
+   "2025-10": {
+    "days": 31,
+    "revenue": 102053.58,
+    "orders": 1618,
+    "sessions": 77726,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2025-11": {
+    "days": 30,
+    "revenue": 121388.29,
+    "orders": 1889,
+    "sessions": 85561,
+    "calendar_days": 30,
+    "complete": true
+   },
+   "2025-12": {
+    "days": 31,
+    "revenue": 110903.55,
+    "orders": 1702,
+    "sessions": 84300,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2026-01": {
+    "days": 31,
+    "revenue": 125022.51,
+    "orders": 1933,
+    "sessions": 91972,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2026-02": {
+    "days": 28,
+    "revenue": 114876.92,
+    "orders": 1774,
+    "sessions": 83413,
+    "calendar_days": 28,
+    "complete": true
+   },
+   "2026-03": {
+    "days": 28,
+    "revenue": 112152.17,
+    "orders": 1749,
+    "sessions": 83112,
+    "calendar_days": 31,
+    "complete": false
+   },
+   "2026-04": {
+    "days": 30,
+    "revenue": 114945.99,
+    "orders": 1805,
+    "sessions": 86248,
+    "calendar_days": 30,
+    "complete": true
+   },
+   "2026-05": {
+    "days": 31,
+    "revenue": 118025.62,
+    "orders": 1850,
+    "sessions": 90569,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2026-06": {
+    "days": 30,
+    "revenue": 109545.55,
+    "orders": 1694,
+    "sessions": 83390,
+    "calendar_days": 30,
+    "complete": true
+   },
+   "2026-07": {
+    "days": 31,
+    "revenue": 113500.42,
+    "orders": 1784,
+    "sessions": 84346,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2026-08": {
+    "days": 31,
+    "revenue": 119952.75,
+    "orders": 1880,
+    "sessions": 89509,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2026-09": {
+    "days": 30,
+    "revenue": 113144.82,
+    "orders": 1787,
+    "sessions": 86861,
+    "calendar_days": 30,
+    "complete": true
+   },
+   "2026-10": {
+    "days": 31,
+    "revenue": 130850.42,
+    "orders": 2033,
+    "sessions": 94966,
+    "calendar_days": 31,
+    "complete": true
+   },
+   "2026-11": {
+    "days": 29,
+    "revenue": 127566.51,
+    "orders": 1997,
+    "sessions": 95574,
+    "calendar_days": 30,
+    "complete": false
+   }
+  },
+  "mom_revenue_2026_10": 0.1564861740908685,
+  "forecast": {
+   "split": "2026-10-31",
+   "test_days": 29,
+   "naive_mae": 376.86206896551727,
+   "snaive_mae": 241.75862068965517,
+   "leaky_mae": 147.93103448275863,
+   "naive_mape": 12.197172954776532,
+   "snaive_mape": 7.316430115060515,
+   "snaive_first7": [
+    3333,
+    2754,
+    3096,
+    2930,
+    2816,
+    3250,
+    3593
+   ]
+  }
+ },
+ "de": {
+  "first": "2026-01-05",
+  "last": "2026-11-22",
+  "days_expected": 322,
+  "days_present": 321,
+  "missing": [
+   "2026-06-17"
+  ],
+  "zero_orders": [],
+  "duplicate_rows": 1,
+  "incomplete_weeks": [
+   "2026-06-15"
+  ],
+  "wow": {
+   "week": "2026-11-16",
+   "previous": "2026-11-09",
+   "orders": -0.020547945205479423,
+   "revenue": -0.07341346426746898,
+   "sessions": 0.03627591136526087,
+   "conversion_rate": -0.0014306402930381254,
+   "this": {
+    "days": 7,
+    "sessions": 11598,
+    "orders": 286,
+    "revenue": 19588.41,
+    "spend": 3270.2,
+    "complete": true
+   },
+   "before": {
+    "days": 7,
+    "sessions": 11192,
+    "orders": 292,
+    "revenue": 21140.4,
+    "spend": 3272.1,
+    "complete": true
+   }
+  }
+ },
+ "payments": {
+  "n": 710,
+  "paris_days": {
+   "2026-03-27": {
+    "count": 72,
+    "amount": 5243.99
+   },
+   "2026-03-28": {
+    "count": 79,
+    "amount": 4920.91
+   },
+   "2026-03-29": {
+    "count": 79,
+    "amount": 4819.6
+   },
+   "2026-03-30": {
+    "count": 65,
+    "amount": 4614.89
+   },
+   "2026-03-31": {
+    "count": 82,
+    "amount": 4986.93
+   },
+   "2026-04-01": {
+    "count": 5,
+    "amount": 417.04
+   },
+   "2026-10-23": {
+    "count": 55,
+    "amount": 3960.01
+   },
+   "2026-10-24": {
+    "count": 66,
+    "amount": 4848.59
+   },
+   "2026-10-25": {
+    "count": 76,
+    "amount": 5241.5
+   },
+   "2026-10-26": {
+    "count": 63,
+    "amount": 3963.04
+   },
+   "2026-10-27": {
+    "count": 67,
+    "amount": 4224.48
+   },
+   "2026-10-28": {
+    "count": 1,
+    "amount": 65.21
+   }
+  },
+  "utc_days": {
+   "2026-03-27": {
+    "count": 75,
+    "amount": 5392.6
+   },
+   "2026-03-28": {
+    "count": 79,
+    "amount": 5011.13
+   },
+   "2026-03-29": {
+    "count": 80,
+    "amount": 4835.89
+   },
+   "2026-03-30": {
+    "count": 70,
+    "amount": 4830.41
+   },
+   "2026-03-31": {
+    "count": 78,
+    "amount": 4933.33
+   },
+   "2026-10-23": {
+    "count": 60,
+    "amount": 4417.7
+   },
+   "2026-10-24": {
+    "count": 68,
+    "amount": 5233.89
+   },
+   "2026-10-25": {
+    "count": 74,
+    "amount": 4672.09
+   },
+   "2026-10-26": {
+    "count": 63,
+    "amount": 3948.96
+   },
+   "2026-10-27": {
+    "count": 63,
+    "amount": 4030.19
+   }
+  },
+  "hours_in_day": {
+   "2026-03-28": 24,
+   "2026-03-29": 23,
+   "2026-10-25": 25
+  }
+ }
+}
