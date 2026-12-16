@@ -69,7 +69,8 @@ export function validate(s) {
       a.ok !== (a.total > 0 && a.passed === a.total) ||
       (a.failed !== undefined && !names(a.failed)) ||
       (a.passedTests !== undefined && (!names(a.passedTests) || a.passedTests.length !== a.passed)) ||
-      (a.mode !== undefined && !["tests", "questions"].includes(a.mode))
+      (a.mode !== undefined && !["tests", "questions"].includes(a.mode)) ||
+      (a.context !== undefined && (!isRecord(a.context) || Object.keys(a.context).join() !== "review" || typeof a.context.review !== "string" || !/^python\.[a-z0-9-]+\.[a-z]+$/.test(a.context.review)))
     )
       fail("attempt");
     seen.add(a.id);
@@ -200,10 +201,12 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
     helpOf: (exerciseId) => data.help.filter((h) => h.exerciseId === exerciseId),
     // results: one { name, ok } per EXPECTED test (the caller drops extra
     // results and counts missing ones as failed). mode: tests | questions.
-    attempt(exerciseId, version, seed, results, mode = "tests") {
+    // context: { review: skill } when the attempt was made in a Python
+    // Review (the real context of the success is kept with it).
+    attempt(exerciseId, version, seed, results, mode = "tests", context = null) {
       const list = results.slice(0, LIMITS.testsPerAttempt);
       const passedTests = list.filter((r) => r.ok).map((r) => r.name);
-      const a = { id: uuid(), exerciseId, version, at: now(), seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name) };
+      const a = { id: uuid(), exerciseId, version, at: now(), seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name), ...(context?.review ? { context: { review: String(context.review) } } : {}) };
       data.attempts.push(a);
       if (data.attempts.length > LIMITS.attempts) data.attempts.splice(0, data.attempts.length - LIMITS.attempts);
       persist();

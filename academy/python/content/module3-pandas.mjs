@@ -184,7 +184,7 @@ export const MODULE3_PANDAS = {
   id: "data-pandas",
   title: "Data analysis with pandas",
   summary: "Load, inspect, clean, aggregate and chart the same campaign export with pandas — and check that the figures match the standard-library analysis.",
-  recap: "On mobile: Pandas: reading data, cleaning and aggregating, analyzing, and the concepts. The first run downloads pandas and matplotlib once (about 15 MB for pandas and NumPy, 9 MB more for matplotlib); the Finance Lab and the earlier modules never do.",
+  recap: "On mobile: Pandas: reading data, cleaning and aggregating, analyzing, and the concepts. The first run downloads pandas and matplotlib once (about 8 MB for pandas and NumPy, 10 MB more for matplotlib, measured on the packages); the Finance Lab and the earlier modules never do.",
   requires: ["pandas", "matplotlib"],
   exercises: [
     {

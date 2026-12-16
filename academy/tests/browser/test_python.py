@@ -501,3 +501,26 @@ def test_campaign_report_template(page):
         wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
         assert "not installed in this copy" in page.inner_text("#pyConsole")
     assert page.errors == []
+
+
+def test_reviews(page):
+    open_exercise(page)
+    code = page.input_value("#pyCode").replace("ctr = ...", "ctr = clicks / impressions * 100")
+    run(page, code, tests=True)
+    act(page, "py-home")
+    act(page, "py-reviews")
+    text = page.inner_text("main")
+    assert "no schedule" in text and "never counts as retention" in text
+    button = page.locator('[data-action^="py-revstart-"]', has_text="Review with").first
+    target = button.get_attribute("data-action")[len("py-revstart-"):].split("|")
+    assert target[0] != "py0.ctr", "a review offers another activity"
+    button.click()
+    assert "Review ·" in page.inner_text(".pybrief")
+    ex = page.evaluate("id => import('/python/content/index.mjs').then(m => ({starter: m.exerciseById[id].starter, solution: m.exerciseById[id].solution, kind: m.exerciseById[id].kind}))", target[0])
+    if ex["kind"] != "questions":
+        assert page.input_value("#pyCode") == ex["starter"], "a review starts from the starting code"
+        wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+        run(page, ex["solution"], tests=True, ex=target[0])
+        doc = saved(page, lambda s: any(a.get("context") for a in s["attempts"]))
+        assert [a["context"] for a in doc["attempts"] if a.get("context")] == [{"review": target[1]}]
+    assert page.errors == []

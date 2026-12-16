@@ -17,7 +17,7 @@ import { CAMPAIGN_REPORT_TEMPLATE } from "./content/module3-pandas.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
-import { pythonEvidence, nextActivity, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
+import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 
 
@@ -90,6 +90,7 @@ export function createPythonUI(ctx) {
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
       MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p><div class="rows">${rows(m)}</div></div>`).join("") +
+      `<div class="section"><h2>Reviews</h2><p class="muted">Consolidate a skill with another activity, when you like.</p><div class="actions">${btn("Python reviews", "py-reviews")}</div></div>` +
       `<div class="section"><h2>Projects</h2><p class="muted">Several files, an entry point and your own tests, like on a computer.</p><div class="actions">${btn("Your projects", "py-projects")}</div></div>` +
       `<div class="section"><h2>Your Python work</h2><p class="muted tiny">Saved on this device, separately from your Finance Lab progress. A test run is evidence of correct behaviour on the tested cases, not a certificate; local tests can be bypassed.</p><div class="actions">${btn("Export my Python work", "py-backup")}<label class="btn">Import Python work <input type="file" id="pyImport" accept=".json,application/json" hidden></label></div><p class="tiny" id="pyImportResult" role="status"></p></div>`
     );
@@ -110,9 +111,10 @@ export function createPythonUI(ctx) {
 <div class="pyws">
  <section class="pybrief" aria-labelledby="pyTitle">
   <p class="eyebrow">${esc(kindLabel(ex.kind).toUpperCase())} · ${i + 1} / ${list.length}</p>
+  ${reviewing[ex.id] ? `<p class="notice" role="status">Review · ${esc(PYTHON_SKILLS[reviewing[ex.id]]?.label ?? "")}. A fresh start: your earlier code for this exercise stays in its history. Hints and documentation are allowed — they are recorded, as always.</p>` : ""}
   <h1 id="pyTitle">${esc(ex.title)}</h1>
   <p><strong>${esc(ex.goal)}</strong></p>
-  ${ex.requires?.length ? `<p class="tiny muted">Uses ${esc(ex.requires.join(" and "))}. The first run downloads ${ex.requires.length > 1 ? "them" : "it"} once into this browser (a few seconds, about 15–25 MB); later runs reuse the copy.</p>` : ""}
+  ${ex.requires?.length ? `<p class="tiny muted">Uses ${esc(ex.requires.join(" and "))}. The first run downloads ${ex.requires.length > 1 ? "them" : "it"} once into this browser (a few seconds; about 8 MB for pandas, 18 MB with matplotlib); later runs reuse the copy.</p>` : ""}
   ${ex.instructions.map((p) => `<p>${esc(p)}</p>`).join("")}
   ${ex.files ? `<h2>Files</h2><ul>${Object.keys(ex.files).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}
   <p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>
@@ -167,7 +169,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
       return;
     }
     const results = ex.questions.map((q) => ({ name: q.id, ok: chosen[q.id] === q.answer }));
-    const a = st().attempt(ex.id, ex.version, 0, results, "questions");
+    const a = st().attempt(ex.id, ex.version, 0, results, "questions", reviewing[ex.id] ? { review: reviewing[ex.id] } : null);
     view[ex.id].answers = { chosen };
     rerender(ex, "#pyQuestions .tiny");
     setStatus(`${a.passed} / ${a.total} right`);
@@ -308,7 +310,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const byName = new Map(r.tests.map((t) => [t.name, t]));
     const results = expected.map((name) => byName.get(name) ?? { name, doc: name, ok: false, message: "This test did not report a result." });
     r = { ...r, tests: results };
-    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })));
+    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })), "tests", reviewing[ex.id] ? { review: reviewing[ex.id] } : null);
     el.innerHTML =
       r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br><span class="tiny">${esc(t.message)}</span>`}</li>`).join("") +
       `<li class="muted tiny">${a.passed} / ${a.total} passed. ${a.ok ? esc(status(s, ex.id).label) + "." : "Fix one test at a time, starting with the first."}</li>`;
@@ -334,6 +336,46 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+
+
+  // ---------- Python Reviews v1 ----------
+  // Pick a skill, get a DIFFERENT activity than the ones already passed on
+  // your own, start from its starting code (never your saved program).
+  // Optional, no schedule, no penalty.
+  const reviewing = {}; // exercise id → skill, for this page visit
+  function reviewsPage() {
+    const s = st();
+    const ev = pythonEvidence(s.data, exerciseById);
+    const seen = new Set((s.data.help ?? []).filter((h) => h.type === "solution").map((h) => h.exerciseId));
+    const rows = Object.entries(PYTHON_SKILLS)
+      .filter(([id]) => ev[id].status !== "none")
+      .map(([id, sk]) => {
+        const e = ev[id];
+        const plan = reviewPlan(id, ev, exerciseById, Date.now(), PY_POLICY, seen);
+        const pick = plan.candidates[0];
+        return `<div class="section"><h2>${esc(sk.label)}</h2>
+<p class="tiny"><span class="tag">${esc(STATUS_LABELS[e.status])}</span> First success: ${esc(e.firstSuccess ? `${exerciseById[e.firstSuccess.exerciseId]?.title ?? e.firstSuccess.exerciseId} (${e.firstSuccess.at.slice(0, 10)}, ${e.firstSuccess.level === "independent" ? "on your own" : "with help"})` : "—")} · On new data: ${e.generalisations} · Reviews passed: ${e.reviews} · Activities for this skill: ${plan.activities}</p>
+<p class="muted">${esc(plan.message)}</p>
+${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-" + pick.id + "|" + id)}</div>` : ""}</div>`;
+      })
+      .join("");
+    return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
+      heading("PYTHON REVIEWS", "Consolidate a skill", "Optional, whenever you like: no schedule, no streak, nothing lost if you skip. A review uses another activity than the ones you already passed, starting from its starting code.") +
+      (rows || `<p class="muted">Pass a few tests first: skills appear here once you have shown them.</p>`) +
+      `<p class="tiny muted">Retention needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart. Redoing the same exercise — even after a reset and a week — tests memory of that exercise, so it never counts as retention. Policy v${PY_POLICY.version}.</p>`;
+  }
+  function startReview(arg) {
+    const [exId, skill] = arg.split("|");
+    const ex = exerciseById[exId];
+    if (!ex || !PYTHON_SKILLS[skill]) return;
+    reviewing[exId] = skill;
+    // Never reuse the saved program: start from the starting code (the old
+    // code stays in the history, as for any reset).
+    const s = st();
+    if (ex.kind !== "questions" && s.code(exId) !== undefined && s.code(exId) !== ex.starter) s.save(exId, ex.starter, "reset");
+    if (view[exId]) view[exId].confirmReset = false;
+    return ctx.go("python:" + exId, "#pyTitle");
+  }
 
   // ---------- Multi-file projects ----------
   // A project is a few files with one entry point, run together under
@@ -564,6 +606,8 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const arg = rest.join("-");
     const ex = exerciseById[arg];
     if (verb === "projects" || verb.startsWith("pj")) return projectClick(verb, arg);
+    if (verb === "reviews") return ctx.go("python:reviews", "#pyTitle");
+    if (verb === "revstart") return startReview(arg);
     switch (verb) {
       case "home":
         return ctx.go("python");
@@ -729,6 +773,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     if (!backing) return heading("PYTHON WORKSPACE", "Opening your Python work…", "Reading what this device has saved.");
     if (page === "python") return overview();
     if (page === "python:projects") return projectsPage();
+    if (page === "python:reviews") return reviewsPage();
     if (page.startsWith("python:project:")) {
       queueMicrotask(() => ensureRunner());
       return projectPage(page.slice(15));
@@ -742,6 +787,6 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     return null;
   }
   const crumb = (page) =>
-    page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
+    page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page === "python:reviews" ? "Python workspace · Reviews" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
   return { prepare, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
