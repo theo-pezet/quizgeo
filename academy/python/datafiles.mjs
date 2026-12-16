@@ -3,7 +3,15 @@
 // under academy/python/, fetched from Academy's own origin only when an
 // activity runs or a project is created, then kept for the page's life.
 const cache = new Map();
-export const DATA_ROOT = new URL("./", import.meta.url);
+// Resolved when needed: in the single-file preview modules are blob: URLs,
+// which cannot be a base (Python does not run there anyway).
+const dataRoot = () => {
+  try {
+    return new URL("./", import.meta.url);
+  } catch {
+    throw Error("data files are available only when Academy is served (python3 academy/tools/serve-python.py)");
+  }
+};
 
 export async function loadDataFiles(map = {}) {
   const out = {};
@@ -12,7 +20,7 @@ export async function loadDataFiles(map = {}) {
     if (!cache.has(path))
       cache.set(
         path,
-        fetch(new URL(path, DATA_ROOT)).then((r) => {
+        fetch(new URL(path, dataRoot())).then((r) => {
           if (!r.ok) throw Error(`could not load ${path} (${r.status})`);
           return r.text();
         }),
