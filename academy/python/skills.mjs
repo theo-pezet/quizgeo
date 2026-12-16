@@ -43,6 +43,11 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("charts-with-matplotlib", "write", "Draw an honest chart (sorted, from zero, titled, with units)"),
   S("charts-with-matplotlib", "interpret", "Spot a misleading chart"),
   S("data-validation", "interpret", "Explain what was excluded from an analysis and why it matters"),
+  S("descriptive-statistics-in-python", "write", "Describe data in code: centre, spread, quantiles, with stated conventions"),
+  S("descriptive-statistics-in-python", "interpret", "Choose between sample and population, SD and SE, formula and bootstrap"),
+  S("statistical-tests-in-python", "write", "Compute intervals and tests with SciPy, with the method the design calls for"),
+  S("statistical-tests-in-python", "interpret", "Read a test: chance vs value, design vs method, association vs cause"),
+  S("reproducible-analysis", "write", "Make a random analysis reproducible (seeded generators)"),
 ]));
 
 // Objectives of the Module 0 and 1 exercises (Module 2 declares its own):

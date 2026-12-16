@@ -71,10 +71,12 @@ A new Python namespace is **not** a new interpreter. Learner code can change mod
 
 - **Every test run uses a fresh interpreter.** A spare worker is prepared after each run, so the switch is usually instant.
 - **Plain runs reuse the interpreter after a partial reset:**
-  - modules first imported by learner code **from its own files** (`/project`, `/data`, `/tmp`, `/home/learner`) are dropped, so edits are picked up. Library modules stay: compiled packages (NumPy, pandas…) cannot be loaded twice in one process — found by the CI benchmark in tranche 4;
+  - modules first imported by learner code **from its own files** (`/project`, `/data`, `/tmp`, `/home/learner`) are dropped, so edits are picked up. Library modules stay (see "NumPy and re-imports" below);
   - builtins, `sys.path`, the recursion limit, trace and profile functions, the environment and the current folder are restored;
   - `/tmp` and `/home/learner` are emptied.
 - **Not reset:** a change made to a library module (standard library or package, for example `json.dumps = None`) survives a plain run. A test proves this limit; it is the reason why test runs start fresh.
+
+**NumPy and re-imports (clarified in tranche 5).** `import numpy` a second time is fine and instant (3–4 ms in CI): Python reuses the loaded module. What fails is *re-initialising* it: if `numpy` is removed from `sys.modules` and imported again **in the same process**, NumPy refuses with `ImportError: cannot load module more than once per process`. This is NumPy's own guard for its compiled extension, not a Pyodide bug — the same command fails in desktop CPython (checked: CPython 3.13, NumPy 2.5). Desktop users never see it because each `python script.py` is a new process. We met it because of our interpreter life cycle: a Pyodide worker keeps one interpreter, and tranche 3's partial reset dropped every module imported by learner code, NumPy included. Since tranche 4 the reset drops only the learner's own modules, and test runs still get a fresh interpreter (a new worker).
 
 **Test reports.** Only the exercise's own tests are run and reported. Their names are parsed from the exercise's test source, on both sides. A `test_` function written by the learner is never reported, and a missing expected test fails. Learner code still runs before the tests in the same interpreter and could interfere with them: the tests remain feedback, not tamper-proof certification.
 
@@ -177,7 +179,7 @@ Downloads per first use: **pandas ≈ 7.9 MB** (with NumPy and its three depende
 | Project 2: its own tests (fresh interpreter) | 3.0 s | — |
 | Project 2: `python main.py` | 1.6 s | — |
 
-Checked in each run: no wheel is requested before code imports a package; pandas KPIs equal the standard-library reference; matplotlib returns a PNG figure; SciPy works; Project 2's own tests pass and `main.py` prints the reference KPIs. Ranges cover the successful runs of this tranche; the first runs (bb1c2e1, 935eda9) failed and found two real problems: NumPy cannot be imported twice in one process, and pandas 3 reads empty cells as NaN even with `dtype=str`. On a phone, expect several times slower; Théo's own measurement remains optional (TESTING-PYTHON.md).
+Checked in each run: no wheel is requested before code imports a package; pandas KPIs equal the standard-library reference; matplotlib returns a PNG figure; SciPy works; Project 2's own tests pass and `main.py` prints the reference KPIs. Ranges cover the successful runs of this tranche; the first runs (bb1c2e1, 935eda9) failed and found two real problems: NumPy cannot be re-initialised in a process once removed from `sys.modules` (§2), and pandas 3 reads empty cells as NaN even with `dtype=str`. On a phone, expect several times slower; Théo's own measurement remains optional (TESTING-PYTHON.md).
 
 **In the workspace.** The runner offers only the packages whose wheels (and dependencies) are present (`serve-python.py` → `config.json`). They load at the first `import` (`loadPackage`), with a status line "Loaded pandas in 0.4 s". The Finance Lab never creates the runner; Modules 0–3 part 1 import nothing from these packages (a content test checks that `requires` matches the imports). Without the wheels, an import says plainly that this copy of the workspace does not have them and how to add them.
 

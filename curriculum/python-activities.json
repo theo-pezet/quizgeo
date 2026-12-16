@@ -644,6 +644,146 @@
     "python.data-validation.interpret",
     "python.charts-with-matplotlib.interpret"
    ]
+  },
+  {
+   "id": "python:py4.describe",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.descriptive-statistics-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.mean-interval",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.write",
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.ab-test",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.srm",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.power",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.reproducible-analysis.write"
+   ]
+  },
+  {
+   "id": "python:py4.bootstrap",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.reproducible-analysis.write",
+    "python.descriptive-statistics-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.paired",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.welch",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.regression",
+   "version": 1,
+   "module": "statistics",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.descriptive-statistics-in-python.write",
+    "python.statistical-tests-in-python.write"
+   ]
+  },
+  {
+   "id": "python:py4.interval-chart",
+   "version": 1,
+   "module": "statistics",
+   "kind": "program",
+   "project": null,
+   "mobile": [
+    "py-11"
+   ],
+   "skills": [
+    "python.statistical-tests-in-python.write",
+    "python.charts-with-matplotlib.write"
+   ]
+  },
+  {
+   "id": "python:py4.read-stats",
+   "version": 1,
+   "module": "statistics",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.descriptive-statistics-in-python.interpret",
+    "python.statistical-tests-in-python.interpret"
+   ]
   }
  ],
  "links": [
@@ -1211,6 +1351,101 @@
    "from": "python:py3.pd-read-results",
    "type": "practises",
    "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py4.describe",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.describe",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py4.mean-interval",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.mean-interval",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.ab-test",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.srm",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.srm",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py4.power",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.power",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py4.bootstrap",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.bootstrap",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py4.paired",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.welch",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.regression",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.regression",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
+  },
+  {
+   "from": "python:py4.interval-chart",
+   "type": "practises",
+   "to": "concept:charts-with-matplotlib"
+  },
+  {
+   "from": "python:py4.interval-chart",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.read-stats",
+   "type": "practises",
+   "to": "concept:statistical-tests-in-python"
+  },
+  {
+   "from": "python:py4.read-stats",
+   "type": "practises",
+   "to": "concept:descriptive-statistics-in-python"
   }
  ]
 }

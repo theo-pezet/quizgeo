@@ -32,6 +32,8 @@ def run(ex, code, seed):
     fix = lambda s: s.replace("/data/", data + "/")
     for name, text in ex.get("files", {}).items():
         pathlib.Path(data, name).write_text(text, encoding="utf-8")
+    for name, rel in ex.get("dataFiles", {}).items():
+        pathlib.Path(data, name).write_text((ROOT / "python" / rel).read_text(encoding="utf-8"), encoding="utf-8")
     ns = {"__name__": "__main__"}
     cwd = os.getcwd()
     os.chdir(data)

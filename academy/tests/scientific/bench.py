@@ -123,6 +123,21 @@ console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([
     r = page.evaluate(PROJECT, [tpl])
     res["runs"].append({"label": "Project 2: python main.py", "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": None, "start_ms": 0})
     check("Project 2: main.py prints the reference KPIs", r["type"] == "done" and "81.19" in r["out"] and "17.17" in r["out"], r["out"][-300:])
+    # Project 3 (A/B re-analysis) with its model files: own tests and main.py.
+    tpl3 = json.loads(subprocess.run(["node", "--input-type=module", "-e", """
+import { readFileSync } from "node:fs";
+const m = await import(process.argv[1]);
+const t = m.AB_REANALYSIS_TEMPLATE;
+const data = Object.fromEntries(Object.entries(t.dataFiles).map(([p, d]) => [p, readFileSync(new URL("../" + d, process.argv[1]), "utf8")]));
+const files = { ...t.files, ...data, ...t.modelFiles };
+console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([path, text]) => ({ path, text })) }));
+""", (ACADEMY / "python" / "content" / "project3.mjs").as_uri()], capture_output=True, text=True, check=True).stdout)
+    r = page.evaluate(PROJECT, [{**tpl3, "runTests": True}])
+    res["runs"].append({"label": "Project 3: own tests (fresh interpreter)", "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": None, "start_ms": 0})
+    check("Project 3: its own tests pass in the workspace", r["type"] == "done" and r["tests"] and all(t["ok"] for t in r["tests"]), [(t["name"], t["ok"], t["message"][:80]) for t in (r["tests"] or [])] or r["out"][-300:])
+    r = page.evaluate(PROJECT, [tpl3])
+    res["runs"].append({"label": "Project 3: python main.py", "type": r["type"], "wall_ms": round(r["wallMs"]), "packages_ms": None, "start_ms": 0})
+    check("Project 3: main.py reproduces the reference figures", r["type"] == "done" and "McNemar exact p = 0.00936" in r["out"] and "Sample ratio mismatch: no reading" in r["out"] and "rows_used': 5970" in r["out"], r["out"][-400:])
     b.close()
 for s in servers:
     s.shutdown()

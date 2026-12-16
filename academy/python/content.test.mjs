@@ -5,7 +5,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { MODULES, EXERCISES, MOBILE_TITLES } from "./content/index.mjs";
+import { MODULES, EXERCISES, MOBILE_TITLES, SCIENTIFIC_MODULES } from "./content/index.mjs";
+import { lessonById } from "../content/index.mjs";
 import { PYTHON_SKILLS, FACETS, objectivesOf } from "./skills.mjs";
 
 const root = new URL("../../", import.meta.url);
@@ -27,6 +28,8 @@ test("exercises are well formed and linked to real mobile units and mapped conce
     assert.ok(["guided", "function", "program", "project", "questions", "debug", "tests", "regression"].includes(e.kind), e.id);
     for (const u of e.mobile) assert.ok(units.has(u), `${e.id}: mobile unit ${u}`);
     for (const c of e.concepts) assert.ok(concepts.has(c), `${e.id}: concept ${c}`);
+    for (const l of e.summit ?? []) assert.ok(lessonById[l], `${e.id}: Finance Lab lesson ${l}`);
+    for (const [n, p] of Object.entries(e.dataFiles ?? {})) assert.ok(existsSync(new URL(p, new URL("./", import.meta.url))), `${e.id}: data file ${n} → ${p}`);
     assert.equal(e.hints.length, 3, e.id + ": three progressive hints");
     // Every expected test (or question) names the skill it evidences.
     const obj = objectivesOf(e);
@@ -107,6 +110,7 @@ async function runWithTests(env, ex, code, seed) {
   py.setStderr({ batched: () => {} });
   py.runPython("import shutil, os\nos.chdir('/')\nshutil.rmtree('/data', ignore_errors=True)\nos.makedirs('/data', exist_ok=True)\nos.chdir('/data')");
   for (const [name, text] of Object.entries(ex.files ?? {})) py.FS.writeFile("/data/" + name, text);
+  for (const [name, path] of Object.entries(ex.dataFiles ?? {})) py.FS.writeFile("/data/" + name, readFileSync(new URL(path, new URL("./", import.meta.url)), "utf8"));
   const ns = py.globals.get("dict")();
   ns.set("__name__", "__main__");
   py.pyimport("sys").argv = py.toPy(["main.py", ...(ex.argv ?? [])]);
@@ -242,7 +246,7 @@ test("Module 3 dataset: the reference figures are recomputed independently (Java
   for (const e of EXERCISES) {
     const usesPackages = /^\s*(import|from)\s+(pandas|numpy|matplotlib|scipy)\b/m.test(e.solution ?? "");
     assert.equal(usesPackages, !!e.requires?.length, `${e.id}: requires must list the packages its solution imports`);
-    if (e.requires?.length) assert.equal(e.module, MODULE3_PANDAS.id, `${e.id}: only Module 3 part 2 uses the scientific stack`);
+    if (e.requires?.length) assert.ok(SCIENTIFIC_MODULES.has(e.module), `${e.id}: only the data modules use the scientific stack`);
   }
   for (const p of Object.keys(T.files)) assert.equal(checkPath(p), null, p);
   assert.ok(T.files[T.entry] && T.files["tests/test_report.py"].includes("def test_") && T.files["requirements.txt"].includes("pandas"));
@@ -280,4 +284,76 @@ test("projects: files under /project, imports between them, the learner's own te
   // An error inside a project file names that file.
   await assert.rejects(harness.get("run_main")("from cleaner import clean\nclean(3)\n", py.globals.get("dict")(), "/project/main.py"), /cleaner\.py", line 2/);
   py.runPython("import os\nos.chdir('/')");
+});
+
+test("Module 4 references: recomputed in JavaScript with the Finance Lab's library (stats/num.mjs) from the raw files", async () => {
+  const S = await import("../stats/num.mjs");
+  const { STATS_EXPECTED: X } = await import("./datasets/stats-expected.mjs");
+  assert.deepEqual(X, JSON.parse(readFileSync(new URL("./datasets/stats.expected.json", import.meta.url), "utf8")), "regenerate stats-expected.mjs");
+  const close = (a, b, rel = 1e-7) => assert.ok(Math.abs(a - b) <= Math.max(1e-12, rel * Math.abs(b)), `${a} vs ${b}`);
+  const csv = (p) => {
+    const [head, ...lines] = readFileSync(new URL("./datasets/" + p, import.meta.url), "utf8").trim().split("\n");
+    const cols = head.split(",");
+    return lines.map((l) => Object.fromEntries(l.split(",").map((v, i) => [cols[i], v])));
+  };
+  const same = (e, k1, n1, k2, n2) => {
+    const t = S.twoPropZTest(k1, n1, k2, n2);
+    const ci = S.newcombeInterval(k1, n1, k2, n2);
+    close(t.z, e.z, 1e-9);
+    close(t.pValue, e.p, 1e-6);
+    close(ci.low, e.ci[0], 1e-6);
+    close(ci.high, e.ci[1], 1e-6);
+  };
+  for (const k of ["E1", "E2", "E4", "newcombe_paper"]) same(X.summit[k], X.summit[k].k1, X.summit[k].n1, X.summit[k].k2, X.summit[k].n2);
+  assert.equal(S.sampleSizeTwoProp(0.1, 0.12), X.summit.sample_size_10_12);
+  close(S.srmTest(50600, 49400).pValue, X.summit.E3_srm.p, 1e-6);
+  for (const name of ["checkout", "banner"]) {
+    const rows = csv(`experiments/${name}.csv`);
+    const g = { A: [0, 0], B: [0, 0] };
+    for (const r of rows) (g[r.variant][0]++, (g[r.variant][1] += Number(r.converted)));
+    same(X[name].test, g.A[1], g.A[0], g.B[1], g.B[0]);
+    close(S.srmTest(g.A[0], g.B[0]).pValue, X[name].srm.p, 1e-6);
+  }
+  // Pricing cleaning rules, re-implemented.
+  const raw = csv("experiments/pricing.csv");
+  const noQa = raw.filter((r) => !r.user_id.startsWith("qa-"));
+  const seen = new Set();
+  const dedup = noQa.filter((r) => {
+    const k = JSON.stringify(r);
+    return !seen.has(k) && seen.add(k);
+  });
+  const vs = new Map();
+  for (const r of dedup) vs.set(r.user_id, (vs.get(r.user_id) ?? new Set()).add(r.variant));
+  const clean = dedup.filter((r) => vs.get(r.user_id).size === 1);
+  const P = X.pricing;
+  assert.deepEqual([raw.length, raw.length - noQa.length, noQa.length - dedup.length, clean.length], [P.rows_in, P.qa_rows, P.duplicate_rows, P.rows_used]);
+  const mean = (v) => S.mean(clean.filter((r) => r.variant === v).map((r) => Number(r.revenue)));
+  close(mean("A"), P.revenue_per_user.mean1, 1e-10);
+  close(mean("B"), P.revenue_per_user.mean2, 1e-10);
+  // McNemar, exact binomial.
+  const E = X.prompt_eval;
+  const nd = E.a_wrong_b_right + E.a_right_b_wrong;
+  close(Math.min(1, 2 * S.binomCdf(Math.min(E.a_wrong_b_right, E.a_right_b_wrong), nd, 0.5)), E.mcnemar_p, 1e-9);
+  // Descriptives and regression.
+  for (const [ch, d] of Object.entries(X.orders.by_channel)) {
+    const xs = csv("orders-2026-q3.csv").filter((r) => r.channel === ch).map((r) => Number(r.order_value));
+    close(S.mean(xs), d.mean, 1e-12);
+    close(S.quantile(xs, 0.25), d.q1, 1e-12);
+    close(S.variance(xs), d.var_sample, 1e-10);
+    close(S.variance(xs, { sample: false }), d.var_population, 1e-10);
+  }
+  const R = X.search_regression;
+  close(S.pearson(R.spend, R.conversions), R.r, 1e-10);
+  close(S.linearRegression(R.spend, R.conversions).slope, R.slope, 1e-9);
+});
+
+test("Project 3 template: valid paths, data present, tests on their own data, grid and model", async () => {
+  const { AB_REANALYSIS_TEMPLATE: T } = await import("./content/project3.mjs");
+  const { checkPath } = await import("./projects.mjs");
+  for (const p of [...Object.keys(T.files), ...Object.keys(T.dataFiles), ...Object.keys(T.modelFiles)]) assert.equal(checkPath(p), null, p);
+  for (const p of Object.values(T.dataFiles)) assert.ok(existsSync(new URL(p, new URL("./", import.meta.url))), p);
+  for (const p of Object.keys(T.modelFiles)) assert.match(T.files[p], /NotImplementedError/, p + " is to write in the template");
+  assert.ok(!/data\//.test(T.files["tests/test_stats.py"]), "the project's tests use their own small data");
+  assert.match(T.files["config.py"], /SEED = \d+/);
+  assert.ok(T.grid.length >= 6 && T.model.length >= 4);
 });

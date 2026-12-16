@@ -4,8 +4,11 @@ import { MODULE1 } from "./module1.mjs";
 import { MODULE2 } from "./module2.mjs";
 import { MODULE3_FIRST_LOOK } from "./module3.mjs";
 import { MODULE3_PANDAS } from "./module3-pandas.mjs";
+import { MODULE4 } from "./module4.mjs";
 
-export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS];
+export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4];
+// Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
+export const SCIENTIFIC_MODULES = new Set([MODULE3_PANDAS.id, MODULE4.id]);
 export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
 export const exerciseById = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 export const moduleOf = (id) => MODULES.find((m) => m.exercises.some((e) => e.id === id));

@@ -48,9 +48,14 @@ Tested: Node unit tests on an in-memory IndexedDB stand-in (migration, idempoten
 
 ## Evidence
 
-- Only test runs are attempts. A plain run is not evidence.
-- Hints and the solution are recorded once per exercise.
+- Only test runs and answered questions are attempts. A plain run is not evidence.
+- Hints and the solution are recorded once per exercise, with their date.
 - Documentation, Stop and crashes of the runtime are never recorded against the learner.
+- `context.review` marks an attempt made in a Python Review.
+
+Two readings of the same records, both computed, never stored:
+
+**1. The exercise status** (the label next to each exercise, `status()` in `store.mjs`) describes the exercise's history: it is based on the **first passing test run** and the help seen before it.
 
 | Status | When |
 |---|---|
@@ -59,8 +64,9 @@ Tested: Node unit tests on an in-memory IndexedDB stand-in (migration, idempoten
 | *Passed after seeing the solution* | The solution was seen before the first passing test run |
 | *…then again on new data* | After the solution, another passing test run used a different seed |
 
-`reviews` is optional: the self-assessment grid of an open project. It is not evidence. On import, ours is kept when both sides differ, and the difference is reported as a conflict.
+It is a history, not a claim of skill: "then again on new data" shows that the code generalises, not that the learner can write it alone.
 
+**2. The skill evidence** (Skill passport, Reviews) follows the evidence policy, currently **`python@2`** (`python/evidence.mjs`; PYTHON-WORKSPACE.md §3): per skill and per test objective; hints stop counting after a reset and 7 days; **a seen solution never stops counting on its exercise**; the same code passing again is a generalisation; retention needs success on your own on two different activities at least 7 days apart. Policy `python@1` (where a seen solution expired like hints) can still be computed on the same records. Records are never rewritten when the policy changes.
 ## Projects
 
 - A project is a few text files with one entry point (a `.py` file that is not a test). Path rules, sizes and types: PYTHON-WORKSPACE.md §2 "Projects and imports".

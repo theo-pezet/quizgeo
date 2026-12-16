@@ -524,3 +524,26 @@ def test_reviews(page):
         doc = saved(page, lambda s: any(a.get("context") for a in s["attempts"]))
         assert [a["context"] for a in doc["attempts"] if a.get("context")] == [{"review": target[1]}]
     assert page.errors == []
+
+
+def test_ab_reanalysis_template_and_module4(page):
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    assert "Statistics with Python" in page.inner_text("main")
+    act(page, "py-projects")
+    page.fill("#pyNewName", "ab")
+    page.select_option("#pyNewTemplate", "ab-reanalysis")
+    act(page, "py-pjnew")
+    page.wait_for_selector('[data-action="py-pjfile-data/pricing.csv"]')
+    doc = saved(page, lambda s: "ab" in s["projects"])
+    files = doc["projects"]["ab"]["files"]
+    assert files["data/pricing.csv"]["revisions"][0]["content"].startswith("user_id,variant,converted,revenue")
+    assert "NotImplementedError" in files["abtest/stats.py"]["revisions"][0]["content"]
+    page.locator("#pyModel summary").click()
+    assert "Model abtest/stats.py" in page.inner_text("#pyModel")
+    # A Module 4 page names its Finance Lab lessons.
+    act(page, "py-projects")
+    act(page, "py-home")
+    act(page, "py-open-py4.ab-test")
+    assert "In the Finance Lab:" in page.inner_text(".pybrief")
+    assert page.errors == []

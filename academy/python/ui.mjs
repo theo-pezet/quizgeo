@@ -13,7 +13,10 @@ import { openPythonStore, status, exportBackup, mergeBackup, validate as validat
 import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
+import { loadDataFiles } from "./datafiles.mjs";
 import { CAMPAIGN_REPORT_TEMPLATE } from "./content/module3-pandas.mjs";
+import { lessonById } from "../content/index.mjs";
+import { AB_REANALYSIS_TEMPLATE } from "./content/project3.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
@@ -116,8 +119,9 @@ export function createPythonUI(ctx) {
   <p><strong>${esc(ex.goal)}</strong></p>
   ${ex.requires?.length ? `<p class="tiny muted">Uses ${esc(ex.requires.join(" and "))}. The first run downloads ${ex.requires.length > 1 ? "them" : "it"} once into this browser (a few seconds; about 8 MB for pandas, 18 MB with matplotlib); later runs reuse the copy.</p>` : ""}
   ${ex.instructions.map((p) => `<p>${esc(p)}</p>`).join("")}
-  ${ex.files ? `<h2>Files</h2><ul>${Object.keys(ex.files).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}
-  <p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>
+  ${ex.files || ex.dataFiles ? `<h2>Files</h2><ul>${Object.keys({ ...(ex.files ?? {}), ...(ex.dataFiles ?? {}) }).map((f) => `<li><code>/data/${esc(f)}</code></li>`).join("")}</ul>` : ""}
+  ${ex.mobile.length ? `<p class="tiny muted">Seen on mobile: ${ex.mobile.map((u) => `<span class="tag">${esc(MOBILE_TITLES[u] ?? u)}</span>`).join(" ")}</p>` : `<p class="tiny muted">Not on mobile: an Academy extension.</p>`}
+  ${ex.summit?.length ? `<p class="tiny muted">In the Finance Lab: ${ex.summit.map((l) => `<span class="tag">${esc(lessonById[l]?.title ?? l)}</span>`).join(" ")}</p>` : ""}
   <h2>Help</h2>
   <ol class="pyhints">${ex.hints.slice(0, v.hints).map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
   ${v.hints < 3 ? btn(["I need a hint", "Another hint", "Last hint"][v.hints], "py-hint-" + ex.id) : ""}
@@ -264,7 +268,15 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     document.getElementById("pyFigures").textContent = "";
     setStatus(withTests ? "Running your code, then the tests…" : "Running…");
     lastSeed = 1 + Math.floor(Math.random() * 2_000_000_000);
-    const files = Object.entries(ex.files ?? {}).map(([name, text]) => ({ name, bytes: new TextEncoder().encode(text).buffer }));
+    let extra = {};
+    try {
+      extra = await loadDataFiles(ex.dataFiles);
+    } catch (e) {
+      running = false;
+      setStatus("The data files of this activity could not be loaded: " + e.message);
+      return void (document.getElementById("pyStatus").dataset.runs = String(++runsFinished));
+    }
+    const files = Object.entries({ ...(ex.files ?? {}), ...extra }).map(([name, text]) => ({ name, bytes: new TextEncoder().encode(text).buffer }));
     pending = [];
     const r = await client.run(code, { files, tests: withTests ? { code: ex.tests, seed: lastSeed } : null, timeoutMs: ex.timeoutMs ?? 8000, argv: ex.argv ?? [], onOutput: out });
     running = false;
@@ -394,6 +406,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       },
     },
     [CAMPAIGN_REPORT_TEMPLATE.id]: CAMPAIGN_REPORT_TEMPLATE,
+    [AB_REANALYSIS_TEMPLATE.id]: AB_REANALYSIS_TEMPLATE,
   };
   const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
@@ -462,7 +475,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     return `<h2>Self-assessment</h2><p class="tiny muted">Tick what your project really does. Recommendations are not scored automatically: this grid and the model answer help you judge them.</p>
 <form id="pyGrid" data-project="${esc(p.id)}">${t.grid.map((g, i) => `<label class="check"><input type="checkbox" value="${i}"${checked.has(i) ? " checked" : ""}> ${esc(g)}</label>`).join("")}</form>
 <p class="tiny"><span id="pyGridScore">${checked.size}/${t.grid.length}</span> ticked</p>
-<details class="pydocs" id="pyModel"><summary>Show a professional model answer</summary>${t.model.map((m) => `<p>${esc(m)}</p>`).join("")}<p class="tiny muted">One good answer among others: yours can differ and be right if it rests on the figures and states its limits.</p></details>`;
+<details class="pydocs" id="pyModel"><summary>Show a professional model answer</summary>${t.model.map((m) => `<p>${esc(m)}</p>`).join("")}${Object.entries(t.modelFiles ?? {}).map(([f, code]) => `<p class="tiny"><strong>Model ${esc(f)}</strong></p><pre class="pycode">${esc(code)}</pre>`).join("")}<p class="tiny muted">One good answer among others: yours can differ and be right if it rests on the figures and states its limits.</p></details>`;
   }
 
   function saveProjectNow(kind = "autosave") {
@@ -515,7 +528,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     ctx.go("python:project:" + pj.id, focus);
   }
 
-  function projectClick(verb, arg) {
+  async function projectClick(verb, arg) {
     const s = st();
     const show = (r, okMessage) => ((pj.message = r.ok ? okMessage : "Not done: " + r.why), projectRerender());
     switch (verb) {
@@ -532,7 +545,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         if (!name) return (pj.message = "Give the project a name (letters and digits)."), ctx.go("python:projects", "#pyNewName");
         if (s.project(name)) return (pj.message = `A project named ${name} already exists.`), ctx.go("python:projects", "#pyNewName");
         try {
-          s.startProject(name, t.entry, t.files, t.id ?? null);
+          const data = await loadDataFiles(t.dataFiles);
+          s.startProject(name, t.entry, { ...t.files, ...data }, t.id ?? null);
         } catch (e) {
           return (pj.message = "Not created: " + e.message), ctx.go("python:projects");
         }

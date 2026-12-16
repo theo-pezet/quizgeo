@@ -512,7 +512,7 @@ Notes for the next developer:
 | Lot | Commit | Content |
 |---|---|---|
 | A | bb1c2e1 | `tools/fetch-pyodide-packages.py` (lock-file dependencies, official CDN then release archive, sha256 check, licence report); workflow `python-scientific-stack.yml` (cache, report, benchmark, content tests); runner loads allowed packages on import and returns matplotlib figures as PNG |
-| A fix | 935eda9 | CI found that NumPy cannot be imported twice: the partial reset now drops only the learner's own modules. (This commit also carried the first lot B files — `projects.mjs`, `idb.mjs` and their tests — staged with it.) |
+| A fix | 935eda9 | CI found that NumPy cannot be re-initialised once removed from `sys.modules` (NumPy's own guard, same in desktop CPython; PYTHON-WORKSPACE.md §2): the partial reset now drops only the learner's own modules. (This commit also carried the first lot B files — `projects.mjs`, `idb.mjs` and their tests — staged with it.) |
 | B 1/2 | a6d5877 | IndexedDB format 2 wired into the workspace: migration verified and idempotent, old key kept, older-tab merge, conflicts and full disk; benchmark fix (pandas 3 NaN with `dtype=str`) |
 | B 2/2 | 9ff3c5d | Multi-file projects: protocol field `project`, `/project`, own test files; projects page; deleted files kept; `.zip` export and bounded import (`unzip.mjs`) |
 | C | 1b1776a | Module 3 part 2 with pandas (5 activities), Project 2 template with grid and model answer; content tests run in Pyodide with the packages in CI; `tests/scientific/check_content_cpython.py` |
