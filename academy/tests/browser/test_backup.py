@@ -733,3 +733,50 @@ def test_global_import_read_only_tab_does_not_offer_or_run_confirm(pybrowser, or
         assert not b.errors
     finally:
         ctx_b.close()
+
+
+def test_restored_session_labels_distinguish_learning_activities(pybrowser, origins, tmp_path):
+    """UX-001: distinct pending activities must not all be labelled Deep work."""
+    ctx_a, a = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(a)
+        # The fixture already has the CAC Deep work pending slot; opening these
+        # two lessons adds their Quick check pending slots.
+        act(a, "lab")
+        act(a, "lab-0")
+        act(a, "l-chapter-statistics")
+        act(a, "l-lesson-stat.centre")
+        a.wait_for_selector('#demo input[name="big"]')
+        act(a, "l-chapter-statistics")
+        act(a, "l-lesson-stat.confidence")
+        a.wait_for_selector("#demoOut .chart.intervals svg")
+        expected_finance = json.loads(a.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))
+        pending = expected_finance["pending"]
+        assert {"pro", "ex:stat.centre/check", "ex:stat.confidence/check"} <= set(pending)
+        act(a, "backup")
+        dl = download_click(a, '[data-action="global-export"]')
+        global_path = tmp_path / "global-ux001.json"
+        dl.save_as(global_path)
+        wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+    finally:
+        ctx_a.close()
+
+    ctx_b, b = new_page(pybrowser, origins)
+    try:
+        act(b, "backup")
+        b.set_input_files("#globalImportFile", str(global_path))
+        wait_until(b, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        act(b, "global-import-confirm")
+        wait_until(b, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        outcome = b.inner_text("#globalOutcome")
+        assert "Open exercise restored:" in outcome
+        restored = outcome.split("Open exercise restored:", 1)[1].split(".", 1)[0]
+        expected_labels = "Deep work, Mean, median and mode \u00b7 Quick check, Confidence intervals \u00b7 Quick check"
+        assert restored.strip() == expected_labels, restored
+        assert restored.count("Deep work") == 1
+        assert "Deep work, Deep work" not in outcome
+        assert business_finance(json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(expected_finance)
+        assert saved(b) == PYTHON_FIXTURE["data"]
+        assert not b.errors
+    finally:
+        ctx_b.close()

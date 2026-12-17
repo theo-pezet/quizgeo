@@ -731,7 +731,7 @@ async function confirmGlobalImport() {
   if (r.finance)
     lines.push(
       r.finance.ok
-        ? `Finance & Analytics: imported ${r.finance.added} new record${r.finance.added === 1 ? "" : "s"}${r.finance.extended ? ` (${r.finance.extended} game${r.finance.extended === 1 ? "" : "s"} continued)` : ""}; ${r.finance.duplicates} already present; ${r.finance.conflicts} conflict${r.finance.conflicts === 1 ? "" : "s"} kept current.${r.finance.restored?.length ? " Open exercise restored: " + r.finance.restored.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ") + "." : ""}${r.finance.kept?.length ? " Current open exercise kept: " + r.finance.kept.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ") + "." : ""}`
+        ? `Finance & Analytics: imported ${r.finance.added} new record${r.finance.added === 1 ? "" : "s"}${r.finance.extended ? ` (${r.finance.extended} game${r.finance.extended === 1 ? "" : "s"} continued)` : ""}; ${r.finance.duplicates} already present; ${r.finance.conflicts} conflict${r.finance.conflicts === 1 ? "" : "s"} kept current.${r.finance.restored?.length ? " Open exercise restored: " + registry.describeSessionSlots(r.finance.restored).join(", ") + "." : ""}${r.finance.kept?.length ? " Current open exercise kept: " + registry.describeSessionSlots(r.finance.kept).join(", ") + "." : ""}`
         : `Finance & Analytics: failed — ${r.finance.error || "not saved"}. Existing saved Finance data is unchanged.`,
     );
   if (r.python)
@@ -1004,8 +1004,8 @@ document.addEventListener("click", (e) => {
           if (k === THEME_KEY) setTheme(v === "dark", true);
         restored =
           " Case numbers restored." +
-          (r.restored.length ? ` Open exercise restored: ${r.restored.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ")}.` : "") +
-          (r.kept.length ? ` Your current open exercise was kept: ${r.kept.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ")}.` : "");
+          (r.restored.length ? ` Open exercise restored: ${registry.describeSessionSlots(r.restored).join(", ")}.` : "") +
+          (r.kept.length ? ` Your current open exercise was kept: ${registry.describeSessionSlots(r.kept).join(", ")}.` : "");
         for (const m of r.restored) delete results[m];
       }
       const ok = store.save();
