@@ -596,6 +596,8 @@ def test_reviews(page):
 def test_ab_reanalysis_template_and_module4(page):
     act(page, "lab")
     page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    # Wait for the workspace opening state to resolve (slow IndexedDB start in Firefox CI).
+    page.wait_for_selector('[data-action="py-projects"]')
     assert "Statistics with Python" in page.inner_text("main")
     act(page, "py-projects")
     page.fill("#pyNewName", "ab")
