@@ -102,4 +102,6 @@ The backup file is `{format, version, notice, exportedAt, data}`, where `data` h
 
 **Not tamper-proof:** anyone can edit this JSON. It records practice, not certification.
 
+The global Academy backup (`skilltrail.academy.global-backup`, page **Backup**) embeds this native Python backup as its Python section; its limits, preview, merge rules and recovery journal are documented in `academy/BACKUP.md`. Failed Python writes during global import restore the in-memory copy and leave the persisted IndexedDB document unchanged.
+
 **Project export and import** use `.zip` (`python/zip.mjs`, `python/unzip.mjs`); an import always creates a new project.

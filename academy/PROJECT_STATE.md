@@ -1,6 +1,6 @@
 # Skilltrail Academy — état courant
 
-**Dernière mise à jour :** 2026-12-17 (fondation OpenCode 02)
+**Dernière mise à jour :** 2026-12-17 (fondation OpenCode 02 + consolidation data recovery 01)
 
 **Base documentée :** `academy/checkpoint-qa` @ `ff1983778734e5f15f47d6b1136bc64016e2fa6d`
 
@@ -22,22 +22,22 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 - **FORGE — Python Workspace** : modules 0 à 5 présents (module 3 scindé standard library / pandas) ; modules 6 et 7 et projets 5 à 7 restent à construire (`ROADMAP.md`, `PYTHON-CURRICULUM.md`). Projets 1 à 4 implémentés : UTM Cleaner, Campaign Performance Report, A/B Test Re-analysis, Weekly Report Automation.
 - **Passeport Python** : politique `python@2`, `python@1` conservée pour relecture ; référentiels d'évaluation figés par exercice et version (`python/referentials.mjs`, `evaluationRef` sur les nouvelles tentatives, références inconnues signalées sans être comptées) ; preuves Finance et Python jamais fusionnées.
 - **Autres laboratoires** (ATLAS, NEURAL, SEO/GEO, Paid Acquisition, Marketing Strategy, CMO Leadership) : planifiés, non implémentés.
-- **Sauvegardes** : Finance `skilltrail.academy.backup` v1 ; Python `skilltrail.python.backup` v2. Pas encore de sauvegarde globale ni d'adaptateurs communs (DR-001, DR-002).
+- **Sauvegardes** : Finance `skilltrail.academy.backup` v1 (préférence de thème incluse) ; Python `skilltrail.python.backup` v2 (v1 acceptée) ; sauvegarde globale `skilltrail.academy.global-backup` v1 via la page **Backup** (enveloppe Finance + Python + préférences, aperçu, fusion idempotente, journal de reprise). Contrat complet et limites dans `BACKUP.md`.
 
 ## Anomalies et limites de validation
 
 - **Résolues sur QA :** QA-001 (cache Service Worker / redirection du Runner), QA-002 (reprise d'écriture entre onglets), QA-003 (catalogue des missions), QA-004 (messages d'état et confirmation d'écriture). Détail dans `DEPLOY-QA.md`.
-- **Corrigées sur `academy/consolidation` (fondation 02, en attente de revue indépendante) :** CP-003 (référentiels d'évaluation figés + manifeste SHA-256 append-only), CP-005 (`py5.periods` v2 : `month_to_date` vaut `None` le 1er du mois), CP-002 (relative lift `None`/`null` à taux de contrôle nul, z-test non applicable à variance groupée nulle, entrées invalides refusées ; Python et JavaScript).
-- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-004 (généralisation), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-008 (stockage saturé/échec), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-011 à CP-013 (découplage, contrat des laboratoires, persistance), CP-014 (test multifichier intermittent), DR-001/DR-002 (sauvegardes). Voir `QA.md`.
+- **Corrigées sur `academy/consolidation` (en attente de revue indépendante) :** CP-003 (référentiels d'évaluation figés + manifeste SHA-256 append-only), CP-005 (`py5.periods` v2 : `month_to_date` vaut `None` le 1er du mois), CP-002 (relative lift `None`/`null` à taux de contrôle nul, z-test non applicable à variance groupée nulle, entrées invalides refusées ; Python et JavaScript), CP-015 (benchmark scientifique réellement vert : lecture UTF-8, import file URI, sortie UTF-8), DR-001 (sauvegarde globale et page Backup), DR-002 (restauration native Finance/Python démontrée en profils isolés, y compris préférence de thème), CP-008 (échecs quota/IndexedDB/journal, import partiel et reprise testés).
+- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-004 (généralisation), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-011 à CP-013 (découplage, contrat des laboratoires, persistance), CP-014 (test multifichier intermittent). Voir `QA.md`.
 - **Limites :** validation QA3 documentée sur Chrome ordinateur ; Firefox/Safari/mobiles non validés par cette recette. Restauration complète dans un profil vierge et double import non démontrés au niveau produit. Les contrôles hébergés ne sont pas rejoués localement.
 
 ## Prochaines priorités
 
-1. Revue indépendante des corrections CP-003, CP-005 et CP-002 sur `academy/consolidation` (aucun push ni fusion en l'état).
-2. Sauvegarde globale et restauration vérifiable (DR-001, DR-002), préalable à Personal Alpha.
+1. Revue indépendante des corrections CP-002, CP-003, CP-005, DR-001, DR-002, CP-008 et CP-015 sur `academy/consolidation` (aucun push ni fusion en l'état).
+2. Validation complète sur Linux (CI) et sur l'environnement hébergé ; les tests locaux de cette mission sont Windows/Chromium.
 3. Consolidation progressive des contrats de laboratoires et de persistance (CP-011 à CP-013), sans réécriture prématurée.
 4. Poursuite de FORGE (modules 6–7, projets 5–7) selon la feuille de route.
-5. Vérifications complémentaires restantes : CP-001, CP-004, CP-006 à CP-010, CP-014, puis validation hébergée navigateurs/mobiles.
+5. Vérifications complémentaires restantes : CP-001, CP-004, CP-006, CP-007, CP-009, CP-010, CP-014.
 
 ## Références
 
@@ -47,5 +47,6 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 - `HANDOFF.md` : historique détaillé jusqu'à Forge tranche 5 (et notes QA dans `DEPLOY-QA.md`).
 - `ROADMAP.md`, `content/PROGRAM.md`, `FINANCE-LAB-V1.md` : produit et contenus Finance.
 - `PYTHON-WORKSPACE.md`, `PYTHON-CURRICULUM.md`, `TESTING-PYTHON.md`, `python/PROTOCOL.md`, `python/STORAGE.md` : FORGE et Runner.
+- `BACKUP.md` : formats Finance/Python/global, limites, aperçu, fusion, journal et contrat de récupération.
 - `DEPLOY-QA.md` : procédure de déploiement QA, rollback, journal de release.
 - `curriculum/README.md` : carte commune mobile ↔ Academy et politique de dérive.

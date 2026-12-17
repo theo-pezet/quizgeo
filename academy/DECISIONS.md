@@ -58,3 +58,25 @@ Format : `ID — date — statut — décision — justification / conséquences
 - En JavaScript, les appelants de `twoPropZTest` vérifient explicitement `pValue !== null` avant toute comparaison numérique ; les générateurs Finance existants, à taux de contrôle strictement positif, restent inchangés.
 
 **Conséquences :** `py4.ab-test` passe en version 2 avec un nouveau référentiel ; le modèle et les tests du projet 3 suivent le même contrat ; les résultats ordinaires restent inchangés aux tolérances prévues.
+
+## D-006 — 2026-12-17 — Acceptée
+
+**Sauvegarde globale Academy par enveloppe et adaptateurs (DR-001).**
+
+- Le format global est `skilltrail.academy.global-backup` version 1, distinct de `skilltrail.academy.backup` (Finance) et `skilltrail.python.backup` (Python). Il contient une section Finance native, une section Python native et une section de préférences prises en charge (`theme`, `pythonEditor`), avec inventaire de métadonnées et limites de taille explicites.
+- Les moteurs localStorage Finance et IndexedDB Python ne sont pas fusionnés : des adaptateurs les exposent (export, aperçu, fusion) et l'interface centrale **Backup** orchestre le tout. Les sauvegardes natives restent disponibles comme fonctions avancées.
+- L'export global attend la confirmation des écritures Python en cours et n'annonce un succès complet que si toutes les sections ont été produites ; l'import valide et montre un aperçu avant toute écriture, fusionne sans écrasement silencieux (conflits conservés côté courant) et ajoute uniquement les préférences absentes.
+- Les formats natifs et les anciens exports Finance/Python restent utilisables ; le libellé historique trompeur de la sauvegarde Finance est corrigé et la préférence de thème est réellement incluse dans son export.
+
+**Conséquences :** l'utilisateur dispose d'une opération unique d'export/import global ; les formats et limites sont documentés dans `BACKUP.md`.
+
+## D-007 — 2026-12-17 — Acceptée
+
+**Contrat de récupération non atomique mais contrôlé (DR-001, CP-008).**
+
+- Finance (localStorage) et Python (IndexedDB) ne peuvent pas partager une transaction atomique. Aucune atomicité commune n'est promise : l'import applique les sections séquentiellement et chaque section reste idempotente.
+- Un petit journal localStorage (`skilltrail.academy.global-import.journal`), sans copie de données, est écrit et vérifié avant toute modification, puis mis à jour par section (`pending`/`running`/`done`/`failed`). S'il ne peut pas être écrit, l'import est refusé sans changement.
+- En cas d'échec partiel ou de fermeture de page, les sections déjà réussies restent acquises, l'échec est signalé sans fausse confirmation, et l'utilisateur peut réimporter le même fichier pour terminer ; les doublons sont ignorés et les données existantes conservées. Un onglet en lecture seule ne propose pas de confirmation.
+- En cas d'échec d'écriture d'une section, la sauvegarde persistée existante est préservée et l'état en mémoire de la section est restauré (Finance et Python).
+
+**Conséquences :** reprise contrôlée sans transaction distribuée ni copies volumineuses ; limites documentées dans `BACKUP.md` et couvertes par les tests unitaires/navigateur.

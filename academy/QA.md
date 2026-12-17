@@ -46,6 +46,7 @@ python3 academy/tools/verify-qa.py qa-dist
 ### Points de vigilance environnement
 
 - Les tests de contenu Python nécessitent Pyodide ; les exercices pandas/SciPy/matplotlib/tzdata sont **ignorés** si leurs wheels ne sont pas présentes. Vérifier explicitement qu'ils ont été exécutés.
+- `academy/tests/scientific/bench.py` lit explicitement le CSV/JSON en UTF-8, importe les modules via `file://`, écrit en UTF-8 et n'utilise plus de marqueurs non ASCII dans le résumé : les 13 contrôles passent localement avec les wheels (CP-015).
 - Sous Windows, le checkout doit préserver les fins de ligne LF (`core.autocrlf=false`) : les tests lisent les CSV et le bundle CodeMirror avec des empreintes/parseurs sensibles aux CRLF. Un alias `python3` est attendu par certains tests.
 - Le harnais Node Pyodide utilise `fileURLToPath` pour l'URL du runtime ; le test ZIP échange du JSON avec le sous-processus Python et décode strictement l'UTF-8, sans dépendre de la page de code ni des fins de ligne de la console. Les outils `academy/tools/*.mjs` détectent leur exécution directe via `pathToFileURL`.
 - `python-scientific-stack.yml` ne s'exécute sur push que pour `academy/forge` ; `academy-tests.yml` installe Pyodide sans les wheels scientifiques et ignore donc ces exercices sur `academy/checkpoint-qa`. Toute validation scientifique doit être lancée explicitement ou couverte par le job scientifique.
@@ -85,14 +86,15 @@ python3 academy/tools/verify-qa.py qa-dist
 | CP-005 | — | `month_to_date` le premier du mois | Corrigé sur `academy/consolidation` (fondation 02) : `py5.periods` v2, `month_to_date=None` le 1er, intervalles inclusifs les autres jours, référentiel v1 conservé ; à valider en revue indépendante |
 | CP-006 | — | Accessibilité lecteur d'écran CodeMirror | Non démontrée ; option non par défaut |
 | CP-007 | — | Confirmation prématurée des sauvegardes | Corrigé QA3 en usage normal ; scénarios de défaillance à examiner |
-| CP-008 | P1 | Défaillance et saturation du stockage | À vérifier (quota, écriture, interruption, concurrence) |
+| CP-008 | P1 | Défaillance et saturation du stockage | Corrigé/couvert sur `academy/consolidation` : quota Finance, échec `put` IndexedDB, journal non inscriptible/corrompu/non effaçable, import partiel, reprise idempotente, onglet lecture seule, préférences en échec ; données existantes préservées |
 | CP-009 | — | Isolation du Runner | Frontières d'origine, messages, workers, limites à vérifier sans affaiblir les CSP |
 | CP-010 | — | Précision numérique | Règles d'arrondi et tolérances à vérifier |
 | CP-011 | — | Découplage progressif du frontend | Direction, pas de réécriture complète |
 | CP-012 | — | Contrat commun des laboratoires | Direction à préparer |
 | CP-013 | — | Harmonisation de la persistance | Direction, sans fusion prématurée |
 | CP-014 | — | `test_project_workspace` intermittent | Ouvert, non reproduit sur trois passages QA3 ; conserver la sortie pytest si récidive |
-| DR-001 | P1 | Ambiguïté des exports Finance/Python | Confirmé par lecture : libellé générique, sauvegarde Finance seule ; aucune sauvegarde globale |
-| DR-002 | P1 | Restauration et double import non démontrés | À tester en environnement isolé |
+| CP-015 | — | Benchmark scientifique non vert sous Windows | Corrigé sur `academy/consolidation` : lecture UTF-8, import file URI, résumé UTF-8/ASCII ; 13/13 contrôles PASS, écart KPI expliqué par le signe € mal décodé |
+| DR-001 | P1 | Ambiguïté des exports Finance/Python | Corrigé sur `academy/consolidation` : page Backup centrale, format global versionné, libellé Finance corrigé ; anciens exports conservés |
+| DR-002 | P1 | Restauration et double import non démontrés | Démontré en profils navigateur isolés (Chromium) : exports natifs Finance/Python, restauration, rechargement, double import, conflits ; préférence de thème Finance désormais réellement exportée |
 
 Ce registre reprend le briefing de direction ; les statuts « à vérifier » ne sont pas des défauts confirmés par la fondation 01.
