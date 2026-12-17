@@ -36,27 +36,11 @@ import {
   abandonImportJournal,
 } from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
+import { btn, esc, heading, labRows, navHtml } from "./ui-kit.mjs";
+import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
+import { createFinanceLabDefinition } from "./labs-finance.mjs";
+import { createPythonLabDefinition } from "./labs-python.mjs";
 
-const icons = {
-  home: '<path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/>',
-  route:
-    '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9"/>',
-  lab: '<path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M7 15h10"/>',
-  review: '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><path d="M12 8v4l3 2"/>',
-  mission:
-    '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/>',
-  book: '<path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/>',
-  skill: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>',
-  chart: '<path d="M4 20h16M6 17V9m6 8V4m6 13v-5"/>',
-  code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/>',
-  search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
-  ai: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
-  backup: '<path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v3h14v-3"/>',
-};
-const icon = (k) =>
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  icons[k] +
-  "</svg>";
 const nav = [
   ["home", "Overview"],
   ["route", "Career path"],
@@ -66,36 +50,6 @@ const nav = [
   ["book", "Formula library"],
   ["skill", "Skill passport"],
   ["backup", "Backup"],
-];
-const labs = [
-  [
-    "chart",
-    "Finance & Analytics",
-    "Profitability, acquisition economics, statistics",
-    "Available",
-  ],
-  ["code", "Python Workspace", "Write and run real Python, from reading to writing", "Available"],
-  ["search", "SEO & GEO", "Organic acquisition and visibility", "Planned"],
-  [
-    "mission",
-    "Paid Acquisition",
-    "Campaign economics and experiments",
-    "Planned",
-  ],
-  [
-    "route",
-    "Marketing Strategy",
-    "Positioning, segmentation and growth",
-    "Planned",
-  ],
-  ["code", "Web Development", "Build and ship real projects", "Planned"],
-  ["ai", "AI Engineering", "AI workflows and evaluation", "Planned"],
-  [
-    "skill",
-    "CMO Leadership",
-    "Budget, teams and executive decisions",
-    "Planned",
-  ],
 ];
 const formulas = [
   [
@@ -134,20 +88,9 @@ let page = "home",
   mode = "learn",
   step = 0;
 const $ = (id) => document.getElementById(id);
-const esc = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-const btn = (label, action, primary = false) =>
-  `<button class="btn ${primary ? "primary" : ""}" data-action="${action}">${label}</button>`;
-const heading = (label, title, desc) =>
-  `<div class="eyebrow">${label}</div><h1>${title}</h1><p class="intro">${desc}</p>`;
-const labrows = (all = false) =>
-  `<div class="rows">${(all ? labs : labs.slice(0, 4)).map((l, i) => `<button class="listrow" data-action="lab-${i}"><span class="labicon">${icon(l[0])}</span><span class="grow"><strong>${l[1]}</strong><small>${l[2]}</small></span><span class="status">${l[3]}</span><span aria-hidden="true">›</span></button>`).join("")}</div>`;
+function labrows(all = false) {
+  return labRows(registry.all(), all);
+}
 const sessions = [
   ["Light", "5–10 min", "Explore a worked example. No test."],
   ["Training", "15–25 min", "Practice with help when you need it."],
@@ -165,7 +108,7 @@ function home() {
       "Your path toward becoming a marketing director with expertise in web development and AI.",
     ) +
     programmeCard() +
-    lessonsUI.reviewBanner() +
+    registry.reviewBanners().map((entry) => entry.html).join("") +
     `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
   );
 }
@@ -272,49 +215,40 @@ function missions() {
     `<div class="section panel"><span class="tag">Deep work</span><h2 style="margin-top:14px">Should we scale paid acquisition?</h2><p class="muted">Analyze campaign economics and identify evidence required before committing more budget.</p>${btn("Open mission", "professional", true)}</div><div class="notice">Future missions: profitability audit, A/B test interpretation, SEO growth plan and website project. Planned.</div>`
   );
 }
+function labCatalogPage() {
+  const names = registry.available().map((lab) => lab.name);
+  const note = names.length === 1
+    ? `${names[0]} is the only available laboratory. Other laboratories are planned.`
+    : names.length
+      ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} are available laboratories. Other laboratories are planned.`
+      : "No laboratory is available yet.";
+  return (
+    heading("EXPLORE", "Laboratories", "Choose a domain to develop through practice.") +
+    '<div class="section">' +
+    labrows(true) +
+    '</div><div class="notice" id="labNote">' + esc(note) + "</div>"
+  );
+}
 function render() {
-  const pythonHtml = page.startsWith("python") ? pythonUI.render(page) : null;
-  const lessonHtml = pythonHtml ?? lessonsUI.render(page);
-  const active = page.startsWith("review") ? "review" : page === "workspace" || lessonHtml !== null ? "lab" : page;
-  $("nav").innerHTML = nav
-    .map(
-      ([k, l], i) =>
-        `${i === 0 ? '<div class="navlabel">Workspace</div>' : i === 5 ? '<div class="navlabel">Knowledge</div>' : ""}<button class="nav ${active === k ? "active" : ""}" ${active === k ? 'aria-current="page"' : ""} data-action="${k}">${icon(k)}${l}</button>`,
-    )
-    .join("");
-  $("crumb").textContent =
-    page === "workspace"
-      ? "Finance & Analytics · CAC"
-      : pythonHtml !== null
-        ? pythonUI.crumb(page)
-        : lessonHtml !== null
-        ? lessonsUI.crumb(page)
-        : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
-  $("main").innerHTML =
-    lessonHtml !== null
-      ? lessonHtml
-      : page === "home"
+  const owned = registry.page(page);
+  const active = owned ? owned.activeNav : page;
+  $("nav").innerHTML = navHtml(nav, active);
+  $("crumb").textContent = owned ? owned.crumb : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
+  $("main").innerHTML = owned
+    ? owned.html
+    : page === "home"
       ? home()
-      : page === "workspace"
-        ? workspace()
-        : page === "book"
-          ? library()
-          : page === "skill"
-            ? passport()
-            : page === "backup"
-              ? backupPage()
-              : page === "route"
-                ? career()
-                : page === "mission"
-                  ? missions()
-                  : heading(
-                      "EXPLORE",
-                      "Laboratories",
-                      "Choose a domain to develop through practice.",
-                    ) +
-                    '<div class="section">' +
-                    labrows(true) +
-                    '</div><div class="notice" id="labNote">Finance & Analytics is the only available laboratory. Other laboratories are planned.</div>';
+      : page === "book"
+        ? library()
+        : page === "skill"
+          ? passport()
+          : page === "backup"
+            ? backupPage()
+            : page === "route"
+              ? career()
+              : page === "mission"
+                ? missions()
+                : labCatalogPage();
 }
 const definitions = [
   "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
@@ -443,10 +377,8 @@ function passport() {
       "Skill passport",
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
-    `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row is one skill: recall (knows it), apply (computes it), interpret (explains it). It shows the best evidence so far. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are a record of your exercises, not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
- ${lessonsUI.passportRows()}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
- ${pythonUI.passport()}
- <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
+    registry.passportSections().map((entry) => entry.html).join("") +
+    ` <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
  <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
  <div id="importPreview" role="status">${importView()}</div></div>
@@ -842,12 +774,11 @@ document.addEventListener("change", async (e) => {
   $("importPreview").innerHTML = importView();
   $("importPreview").querySelector("button")?.focus();
 });
-document.addEventListener("keydown", (e) => (e.target?.id === "pyCode" ? pythonUI.keydown(e) : lessonsUI.keydown(e)));
-document.addEventListener("change", (e) => pythonUI.change(e.target));
-document.addEventListener("focusin", (e) => lessonsUI.focusin(e.target));
+document.addEventListener("keydown", (e) => registry.dispatchKeydown(e));
+document.addEventListener("change", (e) => registry.dispatchChange(e.target));
+document.addEventListener("focusin", (e) => registry.dispatchFocusin(e.target));
 document.addEventListener("input", (e) => {
-  pythonUI.input(e.target);
-  lessonsUI.input(e.target);
+  registry.dispatchInput(e.target);
   const t = e.target;
   if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
@@ -856,7 +787,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.target;
-  if (["item", "missionNote", "quarterMonth", "quarterDebrief"].includes(form.id)) return lessonsUI.submit(form);
+  if (registry.submit(form)) return;
   const values = Object.fromEntries(new FormData(form));
   if (form.id === "calc") {
     const r = compute(values.left, values.op, values.right);
@@ -921,8 +852,7 @@ document.addEventListener("click", (e) => {
   }
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
-  if (a.startsWith("l-")) return lessonsUI.click(a);
-  if (a.startsWith("py-")) return pythonUI.click(a);
+  if (registry.click(a)) return;
   if (nav.some(([k]) => k === a)) return go(a);
   if (a.startsWith("session-")) {
     session = Number(a.slice(8));
@@ -930,11 +860,11 @@ document.addEventListener("click", (e) => {
   }
   if (a.startsWith("mode-")) return setMode(a.slice(5));
   if (a.startsWith("lab-")) {
-    const i = Number(a.slice(4));
-    if (!i) return go("finance");
-    if (labs[i]?.[1] === "Python Workspace") return go("python");
+    const lab = registry.at(Number(a.slice(4)));
+    if (!lab) return;
+    if (lab.status === "available") return go(lab.navigation.homePage);
     go("lab", "#labNote");
-    $("labNote").textContent = labs[i][1] + " is planned.";
+    $("labNote").textContent = lab.name + " is planned.";
     return;
   }
   switch (a) {
@@ -1127,6 +1057,11 @@ const pythonUI = createPythonUI({
   writable: () => tabWritable,
   rerender: () => render(),
 });
+const registry = createLabRegistry([
+  createFinanceLabDefinition({ lessonsUI, renderWorkspace: () => workspace() }),
+  createPythonLabDefinition({ pythonUI }),
+  ...PLANNED_LABS,
+]);
 function start(writable) {
   tabWritable = writable;
   let storage;
