@@ -5,6 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { MODULES, EXERCISES, MOBILE_TITLES, SCIENTIFIC_MODULES } from "./content/index.mjs";
 import { lessonById } from "../content/index.mjs";
 import { PYTHON_SKILLS, FACETS, objectivesOf } from "./skills.mjs";
@@ -56,7 +57,7 @@ test("exercises are well formed and linked to real mobile units and mapped conce
 async function python() {
   if (!existsSync(new URL("pyodide.asm.wasm", PYODIDE))) return null;
   const { loadPyodide } = await import(new URL("pyodide.mjs", PYODIDE));
-  const py = await loadPyodide({ indexURL: PYODIDE.pathname });
+  const py = await loadPyodide({ indexURL: fileURLToPath(PYODIDE) });
   const harness = py.globals.get("dict")();
   py.runPython(readFileSync(new URL("../python-runner/harness.py", import.meta.url), "utf8"), { globals: harness });
   // Node has no runner to stop an endless loop: a trace function stands in

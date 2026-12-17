@@ -10,7 +10,7 @@ It is independent of the Finance Lab save (`skilltrail.academy.finance.v3`) and 
 {
   "schema": "skilltrail.python", "version": 2,
   "exercises": { "py0.ctr": { "head": "<revision id>", "revisions": [ { "id": "…", "at": "ISO date", "kind": "autosave|run|test|reset|import|start", "code": "…" } ] } },
-  "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "at": "…", "seed": 123, "mode": "tests|questions", "passed": 2, "total": 2, "ok": true, "passedTests": ["…"], "failed": [], "context": { "review": "python.dictionaries.write" } } ],
+  "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "evaluationRef": "py0.ctr@1", "at": "…", "seed": 123, "mode": "tests|questions", "passed": 2, "total": 2, "ok": true, "passedTests": ["…"], "failed": [], "context": { "review": "python.dictionaries.write" } } ],
   "help": [ { "id": "…", "exerciseId": "py0.ctr", "type": "hint-1|hint-2|hint-3|solution", "at": "…" } ],
   "reviews": { "utm-url-cleaner": { "checked": [0, 2], "at": "…" } },
   "projects": {
@@ -24,6 +24,15 @@ It is independent of the Finance Lab save (`skilltrail.academy.finance.v3`) and 
 ```
 
 `context` (optional) records that an attempt was made in a Python Review. `template` names the course template a project started from. `deleted` keeps the last 20 deleted files with their history (restorable).
+
+## Évaluation : référentiels figés (CP-003)
+
+- Un référentiel d'évaluation est la correspondance immuable `test/question attendu → compétence` d'un exercice, pour une version donnée. Il vit dans `academy/python/referentials.mjs`, indexé par `<exerciseId>@<version>`.
+- Les nouvelles tentatives enregistrent `evaluationRef` (ex. `py0.ctr@1`) ; le champ doit correspondre à `exerciseId@version`. Il est ajouté par l'interface lors de chaque tentative (question ou tests).
+- Une tentative historique sans `evaluationRef` est résolue par son couple `exerciseId` + `version` dans les référentiels figés, sans utiliser les objectifs actuels de l'exercice. Si aucune entrée n'existe, ou si un référentiel connu pointe vers une compétence inconnue, la tentative reste conservée mais n'est pas créditée : elle est listée dans `unresolved` (signalé dans le passeport et les revues).
+- Ne jamais modifier une entrée existante. Pour faire évoluer les tests ou objectifs d'un exercice : incrémenter `version`, ajouter une nouvelle entrée, puis enregistrer la nouvelle empreinte avec `node academy/tools/python-referentials-manifest.mjs --write` (le script refuse toute modification ou suppression d'une entrée historique). `referentials.test.mjs` échoue si la définition courante diffère de l'entrée figée ou si le manifeste `referentials.manifest.json` ne correspond plus.
+- `evaluationRef` est optionnel pour la compatibilité : le format de sauvegarde reste 2, les anciennes sauvegardes s'importent sans migration et les tentatives historiques ne sont jamais réécrites.
+- **Correspondance historique vérifiée au 2026-12-17 :** les exercices Python actuels sont tous en version 1 et leur historique Git n'a connu que des ajouts d'exercices, de modules et de compétences ; aucun nom de test ni mapping objectif→compétence d'un exercice existant n'a été retiré ou modifié. Le corps du test `py4.bootstrap/test_reproducible` a été précisé dans `1573ad0` sans changer son nom ni sa compétence ; les templates de projets ne sont pas auto-évalués. Limite : le référentiel fige les noms de tests/questions et leur compétence, pas le code source des tests.
 
 ## Migration from format 1 (`localStorage`)
 
@@ -92,5 +101,7 @@ The backup file is `{format, version, notice, exportedAt, data}`, where `data` h
 4. Projects are merged per file: revisions by id; for a file present on one side only, it is added unless a file with the same name in another case exists (conflict). A project absent here is added whole.
 
 **Not tamper-proof:** anyone can edit this JSON. It records practice, not certification.
+
+The global Academy backup (`skilltrail.academy.global-backup`, page **Backup**) embeds this native Python backup as its Python section; its limits, preview, merge rules and recovery journal are documented in `academy/BACKUP.md`. Failed Python writes during global import restore the in-memory copy and leave the persisted IndexedDB document unchanged.
 
 **Project export and import** use `.zip` (`python/zip.mjs`, `python/unzip.mjs`); an import always creates a new project.

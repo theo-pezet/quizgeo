@@ -20,6 +20,21 @@ import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { lessonById, LESSONS, lessonSkills } from "./content/index.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
+import {
+  MAX_GLOBAL_BACKUP_BYTES,
+  buildGlobalBackup,
+  parseGlobalBackup,
+  previewGlobalImport,
+  readPreferences,
+  readPreferenceRaw,
+  applyPreferences,
+  readImportJournal,
+  applyGlobalImport,
+  mergeFinanceIntoState,
+  sha256Text,
+  journalMatchesBackup,
+  abandonImportJournal,
+} from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
 const icons = {
@@ -36,6 +51,7 @@ const icons = {
   code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/>',
   search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
   ai: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+  backup: '<path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v3h14v-3"/>',
 };
 const icon = (k) =>
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -49,6 +65,7 @@ const nav = [
   ["mission", "Missions"],
   ["book", "Formula library"],
   ["skill", "Skill passport"],
+  ["backup", "Backup"],
 ];
 const labs = [
   [
@@ -284,18 +301,20 @@ function render() {
           ? library()
           : page === "skill"
             ? passport()
-            : page === "route"
-              ? career()
-              : page === "mission"
-                ? missions()
-                : heading(
-                    "EXPLORE",
-                    "Laboratories",
-                    "Choose a domain to develop through practice.",
-                  ) +
-                  '<div class="section">' +
-                  labrows(true) +
-                  '</div><div class="notice" id="labNote">Finance & Analytics is the only available laboratory. Other laboratories are planned.</div>';
+            : page === "backup"
+              ? backupPage()
+              : page === "route"
+                ? career()
+                : page === "mission"
+                  ? missions()
+                  : heading(
+                      "EXPLORE",
+                      "Laboratories",
+                      "Choose a domain to develop through practice.",
+                    ) +
+                    '<div class="section">' +
+                    labrows(true) +
+                    '</div><div class="notice" id="labNote">Finance & Analytics is the only available laboratory. Other laboratories are planned.</div>';
 }
 const definitions = [
   "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
@@ -427,9 +446,9 @@ function passport() {
     `<div class="section panel"><h2>Finance & Analytics</h2><p class="muted tiny">Each row is one skill: recall (knows it), apply (computes it), interpret (explains it). It shows the best evidence so far. “Retained over time” needs two correct answers on your own, on different cases, at least ${POLICY.durable.minDaysApart} days apart. Practice results are a record of your exercises, not a professional certification.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Best evidence</th><th>Correct / attempted</th><th>On your own</th></tr></thead><tbody>
  ${lessonsUI.passportRows()}</tbody></table></div><p class="muted tiny">Evidence policy v${POLICY.version}</p></div>
  ${pythonUI.passport()}
- <div class="section panel"><div class="sectionhead"><h2>Backup</h2>${btn("Export backup", "export")}</div>
- <p class="muted tiny">Your progress lives only in this browser. A backup file keeps everything, including saves that could not be read. Importing adds what is missing and never replaces what you already have.</p>
- <label class="tiny">Import a backup file <input type="file" id="importFile" accept=".json,application/json"></label>
+ <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
+ <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
+ <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
  <div id="importPreview" role="status">${importView()}</div></div>
  <div class="section panel"><div class="sectionhead"><h2>Practice history</h2></div>
  ${
@@ -498,6 +517,13 @@ function note() {
 }
 let importing = null,
   importResult = "";
+let globalImport = null,
+  globalPreviewError = "",
+  globalBusy = false,
+  backupStatusText = "",
+  backupStatusKind = "status",
+  globalOutcome = null,
+  journalConflict = null;
 function importView() {
   if (!importing) return importResult;
   if (importing.error) return `<p class="notice">${esc(importing.error)}</p>`;
@@ -512,18 +538,297 @@ function recovery() {
   if (!keys.length) return "";
   return `<div class="actions">${btn("Download a backup", "export")}${btn("Set the unreadable save aside…", "aside-ask")}</div><p class="tiny" id="asideText" hidden>The unreadable data is copied to a separate place in this browser, kept in your backups, and you continue with everything that can still be read. Nothing is deleted. ${btn("Set aside and continue", "aside-confirm", true)}</p>`;
 }
-function download() {
-  const bundle = exportBundle(store.raw(), store.unreadable().length ? null : state);
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }),
-  );
+function prefStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    throw Error("Browser storage is unavailable.");
+  }
+}
+function downloadText(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `skilltrail-academy-backup-${bundle.exportedAt.slice(0, 10)}.json`;
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+function download(at = new Date().toISOString()) {
+  const bundle = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
+  downloadText(`skilltrail-academy-backup-${bundle.exportedAt.slice(0, 10)}.json`, JSON.stringify(bundle, null, 2));
+  return bundle;
+}
+
+// ---------- Central Backup page (DR-001) ----------
+function globalJournalHtml() {
+  let journal = null;
+  try {
+    journal = readImportJournal(window.localStorage);
+  } catch {}
+  if (!journal) return "";
+  const sections = ["finance", "python", "preferences"].map((s) => `${s}: ${journal.sections[s]}`).join(", ");
+  const fingerprint = journal.backupSha256
+    ? `Linked backup fingerprint (SHA-256, identity check only — not proof of authenticity): <code>${esc(journal.backupSha256.slice(0, 12))}…</code>. Only the same backup file can resume this recovery; another file is refused until you abandon this notice.`
+    : "This older recovery notice has no backup fingerprint, so another selected file cannot be verified as the same one. You can explicitly abandon this notice to continue; already imported data are kept.";
+  const actions = globalBusy
+    ? ""
+    : tabWritable
+      ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`
+      : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p>';
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
+}
+function globalOutcomeHtml() {
+  if (!globalOutcome) return "";
+  const lines = (globalOutcome.lines ?? []).map((l) => `<p class="tiny">${esc(l)}</p>`).join("");
+  return `<div class="notice" id="globalOutcome" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(globalOutcome.title)}</strong></p>${lines}</div>`;
+}
+function journalConflictHtml() {
+  if (!journalConflict) return "";
+  const oldHash = journalConflict.existing?.backupSha256;
+  const oldLabel = oldHash ? `fingerprint ${esc(oldHash.slice(0, 12))}…` : "no fingerprint (older recovery notice)";
+  return `<div class="notice" id="globalJournalConflict" role="alert">
+  <p><strong>A different backup is already being recovered.</strong></p>
+  <p class="tiny">The interrupted import is linked to ${oldLabel}; the file you selected (${esc(journalConflict.fileName)}) has fingerprint ${esc(journalConflict.hash.slice(0, 12))}… . Nothing was imported and the existing recovery notice was not replaced.</p>
+  <p class="tiny">These fingerprints only check that the same file is selected; they do not prove authenticity. Select the same backup file to resume, or explicitly abandon the previous recovery notice. Abandoning only clears the notice; data already imported are kept.</p>
+  ${tabWritable ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}${btn("Cancel", "global-import-cancel")}</div>` : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p><div class="actions">' + btn("Cancel", "global-import-cancel") + "</div>"}</div>`;
+}
+function globalPreviewHtml() {
+  if (journalConflict) return journalConflictHtml();
+  if (globalPreviewError) return `<p class="notice" role="alert" id="globalPreviewError"><strong>Nothing imported:</strong> ${esc(globalPreviewError)}</p>`;
+  if (!globalImport) return "";
+  const { parsed, preview, fileName, size, resuming } = globalImport;
+  const f = preview.finance,
+    py = preview.python,
+    pr = preview.preferences;
+  const conflictText = preview.conflicts
+    .slice(0, 8)
+    .map((c) => `${c.section}: ${c.kind}${c.key ? " " + c.key : ""}${c.id ? " " + c.id : ""}`)
+    .join("; ");
+  const sessionNote = f.session ? " Case numbers move forward; an unfinished Finance exercise is restored only where none is open here (the current open exercise is kept)." : "";
+  const unreadableNote = f.unreadable ? ` ${f.unreadable} unreadable Finance part${f.unreadable === 1 ? "" : "s"} in the file will not be imported.` : "";
+  return `<div id="globalPreviewBox" role="status">
+  <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
+  <p><strong>Finance &amp; Analytics:</strong> ${f.added} new record${f.added === 1 ? "" : "s"}${f.extended ? ` (${f.extended} game${f.extended === 1 ? "" : "s"} continued further)` : ""}; ${f.duplicates} already present; ${f.conflicts} conflict${f.conflicts === 1 ? "" : "s"} (current kept).${sessionNote}${unreadableNote}</p>
+  <p><strong>Python workspace:</strong> ${py.revisions} code/file revision${py.revisions === 1 ? "" : "s"}, ${py.attempts} attempt${py.attempts === 1 ? "" : "s"} and ${py.help} help record${py.help === 1 ? "" : "s"} to add; ${py.duplicates} already present; ${py.conflicts} conflict${py.conflicts === 1 ? "" : "s"} (current kept). Historical evaluation references and multi-file project histories are kept.${py.dropped ? ` ${py.dropped} old record${py.dropped === 1 ? "" : "s"} would be dropped by native caps.` : ""}</p>
+  <p><strong>Preferences:</strong> ${pr.added.length ? "will add " + esc(pr.added.join(", ")) : "nothing to add"}; ${pr.duplicates.length} already present; ${pr.conflicts} conflict${pr.conflicts === 1 ? "" : "s"} (current kept).</p>
+  ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}
+  <div class="actions">${
+    !tabWritable
+      ? '<span class="tiny">This tab is read-only (another tab is active). Reload it before importing.</span>'
+      : globalBusy
+        ? '<span class="tag">Importing…</span>'
+        : btn("Import " + preview.totals.added + " item" + (preview.totals.added === 1 ? "" : "s"), "global-import-confirm", true) + btn("Cancel", "global-import-cancel")
+  }</div></div>`;
+}
+function backupPage() {
+  let status = `<p class="tiny muted" id="backupStatus" role="status"></p>`;
+  if (backupStatusText) status = `<p class="notice" id="backupStatus" role="${backupStatusKind === "error" ? "alert" : "status"}">${esc(backupStatusText)}</p>`;
+  return (
+    heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
+    globalOutcomeHtml() +
+    globalJournalHtml() +
+    status +
+    `<div class="section panel" id="exportPanel"><h2>Export</h2>
+  <p class="muted tiny"><strong>Export all my Skilltrail data</strong> includes Finance &amp; Analytics (progress, attempts, help, notes and simulator games), the Python workspace (code history, attempts, hints, evaluation references and multi-file projects) and supported preferences (theme, Python editor). It does not include another browser or data outside Academy.</p>
+  <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : btn("Export all my Skilltrail data", "global-export", true)}</div>
+  <p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private.</p>
+  <h2 style="margin-top:18px">Advanced exports</h2>
+  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python")}</div>
+  <p class="tiny muted">Finance-only and Python-only backups remain available. Their dedicated restore controls are in the Skill passport (Finance) and the Python workspace.</p></div>` +
+    `<div class="section panel" id="importPanel"><h2>Restore or merge a backup</h2>
+  <p class="muted tiny">Select a Skilltrail global backup (version 1). All sections are validated and previewed before anything changes. Existing records and preferences are kept when they conflict; nothing is overwritten silently. Imports are idempotent, and old Finance-only or Python-only exports still use their dedicated restore controls.</p>
+  <label class="tiny">Restore or merge a backup <input type="file" id="globalImportFile" accept=".json,application/json"${globalBusy ? " disabled" : ""}></label>
+  <div id="globalImportPreview" role="status" aria-live="polite">${globalPreviewHtml()}</div></div>` +
+    `<div class="section panel"><h2>Limits and recovery</h2>
+  <p class="tiny muted">Global backup limit: ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} bytes; Finance section 5,000,000 characters; Python section 5,000,000 characters. Finance (localStorage) and Python (IndexedDB) are separate browser stores: an import is applied section by section with a small recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped.</p></div>`
+  );
+}
+async function exportGlobal() {
+  if (globalBusy) return;
+  globalBusy = true;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = "Preparing global backup: waiting for Python saves to finish…";
+  if (page === "backup") render();
+  try {
+    const at = new Date().toISOString();
+    const python = await pythonUI.exportNativeBackup(at);
+    const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
+    const envelope = buildGlobalBackup({ finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
+    const text = JSON.stringify(envelope, null, 1);
+    if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported limit.");
+    downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
+    backupStatusKind = "success";
+    backupStatusText = `Global backup complete and download started: Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}).`;
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
+  } finally {
+    globalBusy = false;
+    if (page === "backup") render();
+  }
+}
+async function exportPythonOnly() {
+  if (globalBusy) return;
+  globalBusy = true;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = "Preparing Python backup: waiting for saves to finish…";
+  if (page === "backup") render();
+  try {
+    const b = await pythonUI.exportNativeBackup();
+    downloadText(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, JSON.stringify(b, null, 1));
+    backupStatusKind = "success";
+    backupStatusText = `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.`;
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = "Python export failed: " + (e?.message ?? e) + " No Python backup was produced.";
+  } finally {
+    globalBusy = false;
+    if (page === "backup") render();
+  }
+}
+async function handleGlobalFile(input) {
+  const file = input.files?.[0];
+  if (!file || globalBusy) return;
+  globalImport = null;
+  globalPreviewError = "";
+  globalOutcome = null;
+  journalConflict = null;
+  backupStatusKind = "status";
+  backupStatusText = "Checking backup…";
+  if (file.size > MAX_GLOBAL_BACKUP_BYTES) {
+    globalPreviewError = `File too large (${file.size.toLocaleString("en-GB")} bytes; limit ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} bytes).`;
+    backupStatusText = "";
+    try {
+      input.value = "";
+    } catch {}
+    if (page === "backup") render();
+    return;
+  }
+  globalBusy = true;
+  if (page === "backup") render();
+  try {
+    const text = await file.text();
+    await pythonUI.flushPending();
+    const sha = await sha256Text(text);
+    let existing = null;
+    try {
+      existing = readImportJournal(prefStorage());
+    } catch {}
+    if (existing && !journalMatchesBackup(existing, sha)) {
+      // Never replace an interrupted import's journal with a different file.
+      journalConflict = { fileName: file.name, hash: sha, existing };
+      backupStatusText = "";
+      try {
+        input.value = "";
+      } catch {}
+      return;
+    }
+    const parsed = parseGlobalBackup(text);
+    const current = { financeState: state, pythonData: await pythonUI.dataSnapshot(), preferenceRaw: readPreferenceRaw(prefStorage()) };
+    const preview = previewGlobalImport(parsed, current);
+    globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing) };
+    backupStatusText = "";
+  } catch (e) {
+    globalPreviewError = e?.message ?? String(e);
+    globalImport = null;
+    journalConflict = null;
+    backupStatusText = "";
+    try {
+      input.value = "";
+    } catch {}
+  } finally {
+    globalBusy = false;
+    if (page === "backup") {
+      render();
+      $("globalImportPreview")?.querySelector("button")?.focus();
+    }
+  }
+}
+async function confirmGlobalImport() {
+  if (!globalImport || globalBusy) return;
+  if (!tabWritable) {
+    globalPreviewError = "This tab is read-only (another tab is active). Reload it before importing.";
+    render();
+    return;
+  }
+  const { parsed, sha256 } = globalImport;
+  globalBusy = true;
+  journalConflict = null;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = "Importing all sections…";
+  render();
+  const applyFinanceSection = async (p) => {
+    if (!tabWritable || store.blocked()) throw Error("Finance saving is disabled in this tab (other tab active or storage failure).");
+    const before = structuredClone(state);
+    try {
+      const merged = mergeFinanceIntoState(state, p.finance.records, p.finance.session);
+      for (const m of merged.session.restored) delete results[m];
+      if (!store.save()) throw Error("Finance data could not be saved; existing saved Finance data is unchanged.");
+      return { ok: true, added: merged.report.added, extended: merged.report.extended ?? 0, duplicates: merged.report.duplicates, conflicts: merged.report.conflicts.length, restored: merged.session.restored, kept: merged.session.kept };
+    } catch (e) {
+      for (const k of Object.keys(state)) delete state[k];
+      Object.assign(state, before);
+      throw Error(e?.message ?? "Finance data could not be saved; existing saved Finance data is unchanged.");
+    }
+  };
+  const applyPythonSection = async (p) => {
+    const report = await pythonUI.applyBackupText(p.python.text);
+    return { ok: true, revisions: report.revisions, attempts: report.attempts, help: report.help, duplicates: report.duplicates, conflicts: report.conflicts.length, updated: report.updated ?? 0, dropped: report.dropped ?? 0 };
+  };
+  const applyPreferencesSection = (p) => {
+    const r = applyPreferences(prefStorage(), p.preferences);
+    if (r.applied.includes("theme")) setTheme(p.preferences.theme === "dark", true);
+    return { ok: true, added: r.added, applied: r.applied, duplicates: r.duplicates, conflicts: r.conflicts.length };
+  };
+  let result;
+  try {
+    result = await applyGlobalImport({ parsed, backupSha256: sha256, journalStorage: prefStorage(), applyFinance: applyFinanceSection, applyPython: applyPythonSection, applyPreferences: applyPreferencesSection });
+  } catch (e) {
+    result = { ok: false, partial: false, results: {}, error: e?.message ?? String(e), journal: null, journalError: null };
+  }
+  globalImport = null;
+  globalBusy = false;
+  backupStatusText = "";
+  const lines = [];
+  const r = result.results ?? {};
+  if (result.error) lines.push(result.error);
+  if (r.finance)
+    lines.push(
+      r.finance.ok
+        ? `Finance & Analytics: imported ${r.finance.added} new record${r.finance.added === 1 ? "" : "s"}${r.finance.extended ? ` (${r.finance.extended} game${r.finance.extended === 1 ? "" : "s"} continued)` : ""}; ${r.finance.duplicates} already present; ${r.finance.conflicts} conflict${r.finance.conflicts === 1 ? "" : "s"} kept current.${r.finance.restored?.length ? " Open exercise restored: " + r.finance.restored.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ") + "." : ""}${r.finance.kept?.length ? " Current open exercise kept: " + r.finance.kept.map((m) => (m === "train" ? "Training" : "Deep work")).join(", ") + "." : ""}`
+        : `Finance & Analytics: failed — ${r.finance.error || "not saved"}. Existing saved Finance data is unchanged.`,
+    );
+  if (r.python)
+    lines.push(
+      r.python.ok
+        ? `Python workspace: imported ${r.python.revisions} code/file revision${r.python.revisions === 1 ? "" : "s"}, ${r.python.attempts} attempt${r.python.attempts === 1 ? "" : "s"}, ${r.python.help} help record${r.python.help === 1 ? "" : "s"}; ${r.python.duplicates} already present; ${r.python.conflicts} conflict${r.python.conflicts === 1 ? "" : "s"} kept current.`
+        : `Python workspace: failed — ${r.python.error || "not saved"}. Existing saved Python work is unchanged.`,
+    );
+  if (r.preferences)
+    lines.push(
+      r.preferences.ok
+        ? `Preferences: added ${r.preferences.applied?.length ?? 0} (${(r.preferences.applied ?? []).join(", ") || "none"}); ${r.preferences.duplicates} already present; ${r.preferences.conflicts} conflict${r.preferences.conflicts === 1 ? "" : "s"} kept current.`
+        : `Preferences: failed — ${r.preferences.error || "not saved"}.`,
+    );
+  if (result.journal) lines.push("Recovery notice kept: select the same backup file again to finish; already imported records are skipped and existing data is never overwritten.");
+  if (result.journalError) lines.push("Recovery journal warning: " + result.journalError);
+  if (result.ok) {
+    globalOutcome = { kind: "success", title: "Global import complete.", lines };
+  } else {
+    globalOutcome = { kind: "error", title: result.partial ? "Global import incomplete — review the section results." : "Global import failed — no success was saved.", lines };
+  }
+  render();
+  $("globalOutcome")?.querySelector("p")?.focus?.();
+}
 document.addEventListener("change", async (e) => {
+  if (e.target.id === "globalImportFile") {
+    await handleGlobalFile(e.target);
+    return;
+  }
   if (e.target.id !== "importFile" || !e.target.files[0]) return;
   const file = e.target.files[0];
   try {
@@ -697,6 +1002,57 @@ document.addEventListener("click", (e) => {
     case "export":
       download();
       break;
+    case "global-export":
+      return void exportGlobal();
+    case "global-export-finance": {
+      if (globalBusy) break;
+      try {
+        const b = download();
+        globalOutcome = null;
+        backupStatusKind = "success";
+        backupStatusText = `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.`;
+      } catch (e) {
+        backupStatusKind = "error";
+        backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
+      }
+      if (page === "backup") render();
+      break;
+    }
+    case "global-export-python":
+      return void exportPythonOnly();
+    case "global-import-cancel":
+      globalImport = null;
+      globalPreviewError = "";
+      globalOutcome = null;
+      journalConflict = null;
+      backupStatusText = "";
+      if (page === "backup") render();
+      break;
+    case "global-journal-abandon": {
+      if (globalBusy) break;
+      if (!tabWritable) {
+        backupStatusKind = "error";
+        backupStatusText = "This tab is read-only (another tab is active); it cannot abandon the recovery notice.";
+        if (page === "backup") render();
+        break;
+      }
+      try {
+        if (!abandonImportJournal(prefStorage())) throw Error("The recovery notice could not be cleared by browser storage.");
+        journalConflict = null;
+        globalImport = null;
+        globalPreviewError = "";
+        backupStatusKind = "status";
+        backupStatusText = "";
+        globalOutcome = { kind: "success", title: "Recovery notice abandoned.", lines: ["Only the recovery notice was cleared. Data already imported were kept; nothing was deleted. You can now select a backup file."] };
+      } catch (e) {
+        backupStatusKind = "error";
+        backupStatusText = "Could not abandon the recovery notice: " + (e?.message ?? e);
+      }
+      if (page === "backup") render();
+      break;
+    }
+    case "global-import-confirm":
+      return void confirmGlobalImport();
     case "resume-writing":
       // QA-002: this tab now holds the lock (the other tab closed). Code
       // typed here while read-only is kept for the reloaded page, which

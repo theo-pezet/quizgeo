@@ -12,6 +12,7 @@
 
 import { uuid, canonical } from "../ids.mjs";
 import { validateProject, newProject, saveFile, deleteFile, restoreDeleted, setEntry, restoreRevision } from "./projects.mjs";
+import { isReferenceKey, referenceKey } from "./referentials.mjs";
 
 export const KEY = "skilltrail.python.v1";
 export const SCHEMA = "skilltrail.python";
@@ -70,6 +71,7 @@ export function validate(s) {
       (a.failed !== undefined && !names(a.failed)) ||
       (a.passedTests !== undefined && (!names(a.passedTests) || a.passedTests.length !== a.passed)) ||
       (a.mode !== undefined && !["tests", "questions"].includes(a.mode)) ||
+      (a.evaluationRef !== undefined && (!isReferenceKey(a.evaluationRef) || a.evaluationRef !== referenceKey(a.exerciseId, a.version))) ||
       (a.context !== undefined && (!isRecord(a.context) || Object.keys(a.context).join() !== "review" || typeof a.context.review !== "string" || !/^python\.[a-z0-9-]+\.[a-z]+$/.test(a.context.review)))
     )
       fail("attempt");
@@ -203,10 +205,11 @@ export function openPythonStore(storage, { writable = true, now = () => new Date
     // results and counts missing ones as failed). mode: tests | questions.
     // context: { review: skill } when the attempt was made in a Python
     // Review (the real context of the success is kept with it).
-    attempt(exerciseId, version, seed, results, mode = "tests", context = null) {
+    attempt(exerciseId, version, seed, results, mode = "tests", context = null, evaluationRef = null) {
+      if (evaluationRef !== null && (!isReferenceKey(evaluationRef) || evaluationRef !== referenceKey(exerciseId, version))) throw Error("bad evaluation reference");
       const list = results.slice(0, LIMITS.testsPerAttempt);
       const passedTests = list.filter((r) => r.ok).map((r) => r.name);
-      const a = { id: uuid(), exerciseId, version, at: now(), seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name), ...(context?.review ? { context: { review: String(context.review) } } : {}) };
+      const a = { id: uuid(), exerciseId, version, at: now(), seed, mode, passed: passedTests.length, total: list.length, ok: list.length > 0 && passedTests.length === list.length, passedTests, failed: list.filter((r) => !r.ok).map((r) => r.name), ...(context?.review ? { context: { review: String(context.review) } } : {}), ...(evaluationRef ? { evaluationRef } : {}) };
       data.attempts.push(a);
       if (data.attempts.length > LIMITS.attempts) data.attempts.splice(0, data.attempts.length - LIMITS.attempts);
       persist();

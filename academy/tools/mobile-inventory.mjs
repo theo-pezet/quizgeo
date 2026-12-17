@@ -8,6 +8,7 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const ROOT = new URL("../../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), "utf8");
@@ -73,7 +74,7 @@ export function liveInventory() {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(new URL(SNAPSHOT, ROOT), JSON.stringify(liveInventory(), null, 1) + "\n");
   console.log(SNAPSHOT + " written");
 }

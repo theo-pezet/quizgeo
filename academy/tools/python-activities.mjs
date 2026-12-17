@@ -5,6 +5,7 @@
 // available. academy/curriculum.test.mjs checks it is current.
 //   node academy/tools/python-activities.mjs
 import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { EXERCISES } from "../python/content/index.mjs";
 import { objectivesOf } from "../python/skills.mjs";
 
@@ -15,7 +16,7 @@ export function activities() {
     links: EXERCISES.flatMap((e) => e.concepts.map((c) => ({ from: `python:${e.id}`, type: "practises", to: `concept:${c}` }))),
   };
 }
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(new URL("../../curriculum/python-activities.json", import.meta.url), JSON.stringify(activities(), null, 1) + "\n");
   console.log("curriculum/python-activities.json written");
 }

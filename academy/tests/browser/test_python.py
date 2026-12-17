@@ -339,6 +339,41 @@ def test_questions_module2_and_passport(page):
     assert page.errors == []
 
 
+def test_evaluation_reference_recorded_and_unknown_attempt_reported(page, tmp_path):
+    """CP-003: new attempts name their frozen referential; an imported attempt
+    with an unknown reference is kept, not counted, and explicitly reported."""
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    act(page, "py-open-py2.traceback")
+    for q, choice in [("q_line", 1), ("q_type", 1), ("q_cause", 0)]:
+        page.locator(f'#pyQuestions input[name="{q}"][value="{choice}"]').check()
+    act(page, "py-answer-py2.traceback")
+    doc = saved(page, lambda s: s["attempts"])
+    assert doc["attempts"][-1]["evaluationRef"] == "py2.traceback@1"
+    old = {
+        "format": "skilltrail.python.backup",
+        "version": 2,
+        "data": {
+            "schema": "skilltrail.python",
+            "version": 2,
+            "exercises": {},
+            "attempts": [{"id": "ghost-attempt", "exerciseId": "ghost", "version": 9, "evaluationRef": "ghost@9", "at": "2026-12-16T10:00:00.000Z", "seed": 1, "mode": "tests", "passed": 1, "total": 1, "ok": True, "passedTests": ["test_x"], "failed": []}],
+            "help": [],
+            "projects": {},
+        },
+    }
+    path = tmp_path / "unknown-reference.json"
+    path.write_text(json.dumps(old), encoding="utf-8")
+    act(page, "py-home")
+    page.set_input_files("#pyImport", str(path))
+    wait_until(page, "document.getElementById('pyImportResult').textContent.startsWith('Imported:')")
+    assert "ghost-attempt" in [a["id"] for a in saved(page, lambda s: any(a["id"] == "ghost-attempt" for a in s["attempts"]))["attempts"]]
+    act(page, "skill")
+    notice = page.inner_text("#pyUnresolved")
+    assert "1 historical attempt not counted" in notice and "unknown evaluation reference" in notice and "ghost@9" in notice
+    assert page.errors == []
+
+
 def reopen(page, origins):
     """Leave the page completely, then open it again: a plain reload can
     start the new page before the old one has released the write lock
@@ -561,6 +596,8 @@ def test_reviews(page):
 def test_ab_reanalysis_template_and_module4(page):
     act(page, "lab")
     page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    # Wait for the workspace opening state to resolve (slow IndexedDB start in Firefox CI).
+    page.wait_for_selector('[data-action="py-projects"]')
     assert "Statistics with Python" in page.inner_text("main")
     act(page, "py-projects")
     page.fill("#pyNewName", "ab")

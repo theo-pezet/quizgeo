@@ -1,0 +1,219 @@
+{
+ "format": "skilltrail.recovery.fixture.python",
+ "version": 1,
+ "note": "Synthetic test data only; no personal data. Python workspace format 2 with historical/current evaluationRefs and a multi-file project.",
+ "data": {
+  "schema": "skilltrail.python",
+  "version": 2,
+  "exercises": {
+   "py0.ctr": {
+    "revisions": [
+     {
+      "id": "bff37274-402e-41e2-86ae-dedcf19bc33f",
+      "at": "2026-12-01T10:00:01.000Z",
+      "kind": "start",
+      "code": "clicks = 0\nimpressions = 1\nctr = ...\n"
+     },
+     {
+      "id": "cba041e8-155f-4a96-896c-1ec8d2d1d1d2",
+      "at": "2026-12-01T10:00:02.000Z",
+      "kind": "run",
+      "code": "clicks = 68\nimpressions = 2500\nctr = clicks / impressions * 100\nprint(f'CTR: {ctr:.2f} %')\n"
+     },
+     {
+      "id": "e48c5fa4-9801-4fbd-aea3-8360235747cc",
+      "at": "2026-12-01T10:00:06.000Z",
+      "kind": "autosave",
+      "code": "ctr = 0  # synthetic failed revision\n"
+     }
+    ],
+    "head": "e48c5fa4-9801-4fbd-aea3-8360235747cc"
+   },
+   "py5.periods": {
+    "revisions": [
+     {
+      "id": "56b60d71-da63-40a6-aa42-3f652c18b43b",
+      "at": "2026-12-01T10:00:08.000Z",
+      "kind": "start",
+      "code": "def report_periods(today):\n    return {}\n"
+     }
+    ],
+    "head": "56b60d71-da63-40a6-aa42-3f652c18b43b"
+   }
+  },
+  "attempts": [
+   {
+    "id": "b4cd95cd-9f00-46fa-b4eb-ad8cf1f4e158",
+    "exerciseId": "py0.ctr",
+    "version": 1,
+    "at": "2026-12-01T10:00:05.000Z",
+    "seed": 1,
+    "mode": "tests",
+    "passed": 2,
+    "total": 2,
+    "ok": true,
+    "passedTests": [
+     "test_ctr_value",
+     "test_printed"
+    ],
+    "failed": [],
+    "context": {
+     "review": "python.arithmetic-operators.write"
+    },
+    "evaluationRef": "py0.ctr@1"
+   },
+   {
+    "id": "6d6b5e56-e604-46ce-8d90-3250fb436c44",
+    "exerciseId": "py0.ctr",
+    "version": 1,
+    "at": "2026-12-01T10:00:07.000Z",
+    "seed": 2,
+    "mode": "tests",
+    "passed": 1,
+    "total": 2,
+    "ok": false,
+    "passedTests": [
+     "test_printed"
+    ],
+    "failed": [
+     "test_ctr_value"
+    ],
+    "evaluationRef": "py0.ctr@1"
+   },
+   {
+    "id": "ab183704-66e4-4899-89ca-3017684703f1",
+    "exerciseId": "py5.periods",
+    "version": 1,
+    "at": "2026-12-01T10:00:09.000Z",
+    "seed": 3,
+    "mode": "tests",
+    "passed": 3,
+    "total": 3,
+    "ok": true,
+    "passedTests": [
+     "test_monday_report",
+     "test_midweek_uses_last_complete_week",
+     "test_any_day"
+    ],
+    "failed": [],
+    "evaluationRef": "py5.periods@1"
+   },
+   {
+    "id": "efb5cf6f-3dd9-44fa-869f-4f2c1acd60a9",
+    "exerciseId": "py5.periods",
+    "version": 2,
+    "at": "2026-12-01T10:00:10.000Z",
+    "seed": 4,
+    "mode": "tests",
+    "passed": 6,
+    "total": 6,
+    "ok": true,
+    "passedTests": [
+     "test_monday_report",
+     "test_midweek_uses_last_complete_week",
+     "test_first_day_has_no_month_to_date",
+     "test_leap_year_first_march",
+     "test_month_boundaries_and_year_change",
+     "test_any_day"
+    ],
+    "failed": [],
+    "evaluationRef": "py5.periods@2"
+   }
+  ],
+  "help": [
+   {
+    "id": "92368bc7-8ecf-4bd2-8db1-477d06a5500e",
+    "exerciseId": "py0.ctr",
+    "type": "hint-1",
+    "at": "2026-12-01T10:00:03.000Z"
+   },
+   {
+    "id": "a226b96b-6678-4149-8414-4d4f6bd29885",
+    "exerciseId": "py0.ctr",
+    "type": "hint-2",
+    "at": "2026-12-01T10:00:04.000Z"
+   },
+   {
+    "id": "a8e3b30e-6b7c-47bb-bcaa-032907996e85",
+    "exerciseId": "py5.periods",
+    "type": "hint-1",
+    "at": "2026-12-01T10:00:11.000Z"
+   }
+  ],
+  "projects": {
+   "recovery-project": {
+    "id": "recovery-project",
+    "entry": "main.py",
+    "files": {
+     "main.py": {
+      "type": "python",
+      "head": "4c9786db-aae1-4ad7-b3e8-3f1e2518b4db",
+      "revisions": [
+       {
+        "id": "4c9786db-aae1-4ad7-b3e8-3f1e2518b4db",
+        "at": "2026-12-01T10:00:12.000Z",
+        "kind": "start",
+        "content": "from helpers import greet\n\nif __name__ == '__main__':\n    print(greet('Skilltrail'))\n"
+       }
+      ]
+     },
+     "helpers.py": {
+      "type": "python",
+      "head": "5a53d481-4e0d-436d-9f4b-c82081b1f66d",
+      "revisions": [
+       {
+        "id": "96299802-363e-48c4-b299-22df0bed1564",
+        "at": "2026-12-01T10:00:12.000Z",
+        "kind": "start",
+        "content": "def greet(name):\n    return f'Hello, {name}!'\n"
+       },
+       {
+        "id": "5a53d481-4e0d-436d-9f4b-c82081b1f66d",
+        "at": "2026-12-01T10:00:13.000Z",
+        "kind": "run",
+        "content": "def greet(name):\n    return f'Hi, {name}!'\n"
+       }
+      ]
+     },
+     "tests/test_helpers.py": {
+      "type": "test",
+      "head": "d66af0b3-5640-46c1-b76d-f5c1275d7a1b",
+      "revisions": [
+       {
+        "id": "d66af0b3-5640-46c1-b76d-f5c1275d7a1b",
+        "at": "2026-12-01T10:00:12.000Z",
+        "kind": "start",
+        "content": "from helpers import greet\n\ndef test_greet():\n    assert greet('Ana') == 'Hello, Ana!'\n"
+       }
+      ]
+     },
+     "README.md": {
+      "type": "readme",
+      "head": "32a832ae-9e60-45e9-a291-c0ea6d3f215c",
+      "revisions": [
+       {
+        "id": "32a832ae-9e60-45e9-a291-c0ea6d3f215c",
+        "at": "2026-12-01T10:00:12.000Z",
+        "kind": "start",
+        "content": "# Recovery project\n\nSynthetic project used to test backups.\n"
+       }
+      ]
+     },
+     "notes.txt": {
+      "type": "data",
+      "head": "64a67c42-afd8-44d5-88a8-ed1fc9d06f1c",
+      "revisions": [
+       {
+        "id": "64a67c42-afd8-44d5-88a8-ed1fc9d06f1c",
+        "at": "2026-12-01T10:00:14.000Z",
+        "kind": "autosave",
+        "content": "Synthetic project notes.\n"
+       }
+      ]
+     }
+    },
+    "updatedAt": "2026-12-01T10:00:14.000Z"
+   }
+  }
+ }
+}

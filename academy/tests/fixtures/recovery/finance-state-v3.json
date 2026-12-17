@@ -1,0 +1,175 @@
+{
+ "format": "skilltrail.recovery.fixture.finance",
+ "version": 1,
+ "note": "Synthetic test data only; no personal data. Finance v3 state plus one preference.",
+ "state": {
+  "schema": "skilltrail.academy.finance",
+  "version": 3,
+  "registryVersion": 10,
+  "seeds": {
+   "train": 100002,
+   "pro": 1
+  },
+  "attempts": [
+   {
+    "id": "b772b61d-d1b4-40b1-a26f-509e2ef355b8",
+    "caseId": "finance-v2-homeGoods-100001",
+    "mode": "train",
+    "generator": {
+     "id": "finance",
+     "version": 2,
+     "seed": 100001
+    },
+    "snapshot": {
+     "revenue": 73081.08,
+     "cogs": 31267.86,
+     "adSpend": 19553.36,
+     "attributedRevenue": 49040.03,
+     "newCustomers": 263
+    },
+    "snapshotSource": "shown",
+    "contentVersion": 3,
+    "skills": [
+     "finance.paid-media-cac.apply"
+    ],
+    "results": {
+     "finance.paid-media-cac.apply": "incorrect"
+    },
+    "answers": {
+     "paidMediaCAC": "0"
+    },
+    "startedAt": "2026-12-17T12:25:13.118Z",
+    "at": "2026-12-17T12:25:13.120Z"
+   },
+   {
+    "id": "1cc67815-6f43-4c40-b46e-65b996404081",
+    "caseId": "finance-v2-homeGoods-100002",
+    "mode": "train",
+    "generator": {
+     "id": "finance",
+     "version": 2,
+     "seed": 100002
+    },
+    "snapshot": {
+     "revenue": 126151.65,
+     "cogs": 57384.15,
+     "adSpend": 14995.16,
+     "attributedRevenue": 71820.7,
+     "newCustomers": 476
+    },
+    "snapshotSource": "shown",
+    "contentVersion": 3,
+    "skills": [
+     "finance.paid-media-cac.apply"
+    ],
+    "results": {
+     "finance.paid-media-cac.apply": "correct"
+    },
+    "answers": {
+     "paidMediaCAC": "31.5"
+    },
+    "startedAt": "2026-12-17T12:25:13.121Z",
+    "at": "2026-12-17T12:25:13.121Z"
+   }
+  ],
+  "helpEvents": [
+   {
+    "id": "9e7d0e73-a406-4998-bcbc-72bcc30f74d3",
+    "attemptId": "b772b61d-d1b4-40b1-a26f-509e2ef355b8",
+    "caseId": "finance-v2-homeGoods-100001",
+    "type": "hint",
+    "skills": [
+     "finance.paid-media-cac.apply"
+    ],
+    "label": "CAC hint 1",
+    "at": "2026-12-17T12:25:13.120Z"
+   },
+   {
+    "id": "25b952d2-fd11-49d9-8381-db863db50bc5",
+    "attemptId": "57d9f0e2-c410-4b43-ae0a-db3a413f5c37",
+    "caseId": "finance-v2-beauty-1",
+    "type": "definition",
+    "skills": [
+     "finance.paid-media-cac.apply"
+    ],
+    "label": "CAC formula (synthetic open exposure)",
+    "at": "2026-12-17T12:25:13.124Z"
+   }
+  ],
+  "pending": {
+   "pro": {
+    "id": "57d9f0e2-c410-4b43-ae0a-db3a413f5c37",
+    "mode": "pro",
+    "caseId": "finance-v2-beauty-1",
+    "generator": {
+     "id": "finance",
+     "version": 2,
+     "seed": 1
+    },
+    "snapshot": {
+     "revenue": 164295.39,
+     "cogs": 60163,
+     "adSpend": 10609.1,
+     "attributedRevenue": 42563.21,
+     "newCustomers": 331
+    },
+    "startedAt": "2026-12-17T12:25:13.124Z",
+    "hint": 0
+   }
+  },
+  "notes": [
+   {
+    "id": "7b26b60a-64c7-46dd-bc36-0f4a03696c28",
+    "caseId": "finance-v2-homeGoods-100002",
+    "at": "2026-12-17T12:25:13.121Z",
+    "text": "Synthetic Finance note: check contribution before scaling."
+   },
+   {
+    "id": "42b60fa5-69e1-41ae-8c12-34ee3b90ce2b",
+    "caseId": "finance-v2-homeGoods-100002",
+    "at": "2026-12-17T12:25:13.121Z",
+    "text": "Synthetic Finance note v2: request retention evidence."
+   }
+  ],
+  "prefs": {},
+  "games": [
+   {
+    "id": "recovery-game",
+    "mission": "mission.quarter",
+    "model": {
+     "id": "quarter",
+     "version": 1
+    },
+    "seed": 7,
+    "startedAt": "2026-12-16T10:00:00.000Z",
+    "months": [
+     {
+      "month": 1,
+      "budgets": {
+       "Search": 18000,
+       "Social": 20000,
+       "Affiliates": 6000
+      },
+      "justification": "Synthetic month 1: keep learning.",
+      "at": "2026-12-16T10:05:00.000Z"
+     },
+     {
+      "month": 2,
+      "budgets": {
+       "Search": 25000,
+       "Social": 15000,
+       "Affiliates": 8000
+      },
+      "justification": "Synthetic month 2: shift to search.",
+      "at": "2026-12-16T10:10:00.000Z"
+     }
+    ],
+    "closedAt": null,
+    "debrief": null
+   }
+  ]
+ },
+ "preferences": {
+  "theme": "dark"
+ }
+}

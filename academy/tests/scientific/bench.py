@@ -19,12 +19,15 @@ NOT Théo's computer or phone.
 import argparse, importlib.util, json, os, pathlib, platform, sys, time
 from playwright.sync_api import sync_playwright
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 ACADEMY = pathlib.Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("serve_python", ACADEMY / "tools" / "serve-python.py")
 sp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sp)
-EXPECTED = json.loads((ACADEMY / "python" / "datasets" / "campaigns-2026-q3.expected.json").read_text())
-CSV = (ACADEMY / "python" / "datasets" / "campaigns-2026-q3.csv").read_text()
+EXPECTED = json.loads((ACADEMY / "python" / "datasets" / "campaigns-2026-q3.expected.json").read_text(encoding="utf-8"))
+CSV = (ACADEMY / "python" / "datasets" / "campaigns-2026-q3.csv").read_text(encoding="utf-8")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
@@ -111,7 +114,7 @@ const m = await import(process.argv[1]);
 const t = m.CAMPAIGN_REPORT_TEMPLATE, s = m.PANDAS_SCRATCH;
 const files = { ...t.files, "report/kpis.py": s.KPIS, "report/charts.py": "import os\\nimport matplotlib.pyplot as plt\\n\\ndef cpa_chart(kpis, path='outputs/cpa_by_channel.png'):\\n    cpa = kpis['cpa'].sort_values()\\n    fig, ax = plt.subplots()\\n    ax.bar(cpa.index, cpa.values)\\n    ax.set_ylim(bottom=0)\\n    os.makedirs(os.path.dirname(path), exist_ok=True)\\n    fig.savefig(path)\\n    return fig\\n" };
 console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([path, text]) => ({ path, text })) }));
-""", str(ACADEMY / "python" / "content" / "module3-pandas.mjs")], capture_output=True, text=True, check=True).stdout)
+""", (ACADEMY / "python" / "content" / "module3-pandas.mjs").as_uri()], capture_output=True, text=True, check=True).stdout)
     PROJECT = """async ([project]) => {
   const entry = project.files.find(f => f.path === project.entry).text;
   const r = await window.__c.run(entry, { timeoutMs: 60000, project });
@@ -146,12 +149,12 @@ console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([
     b.close()
 for s in servers:
     s.shutdown()
-pathlib.Path(args.out).write_text(json.dumps(res, indent=1))
+pathlib.Path(args.out).write_text(json.dumps(res, indent=1), encoding="utf-8")
 summary = ["### Python scientific stack (CI machine — not Théo's computer)", "", f"Machine: {res['machine']}", "", "| Step | Result | Wall time | Of which packages |", "|---|---|---|---|"]
 summary += [f"| {r['label']} | {r['type']} | {r['wall_ms']} ms | {r['packages_ms'] if r['packages_ms'] is not None else '—'} ms |" for r in res["runs"]]
-summary += ["", *[f"- {'✅' if c['ok'] else '❌'} {c['name']}" + (f" — {c['detail']}" if c["detail"] else "") for c in res["checks"]]]
+summary += ["", *[f"- {'OK' if c['ok'] else 'FAIL'} {c['name']}" + (f" — {c['detail']}" if c["detail"] else "") for c in res["checks"]]]
 if os.environ.get("GITHUB_STEP_SUMMARY"):
-    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
         f.write("\n".join(summary) + "\n")
 print("\n".join(summary))
 sys.exit(0 if all(c["ok"] for c in res["checks"]) else 1)

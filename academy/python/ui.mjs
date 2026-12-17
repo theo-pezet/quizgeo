@@ -22,6 +22,7 @@ import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
+import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 
 
@@ -40,7 +41,12 @@ export function createPythonUI(ctx) {
   // the Python pages show a short "opening" line.
   let backing = null; // { storage, report, notice }
   let storageNotice = null;
-  async function prepare() {
+  let preparing = null;
+  function prepare() {
+    preparing ??= initStorage();
+    return preparing;
+  }
+  async function initStorage() {
     const writable = ctx.writable();
     try {
       const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
@@ -141,6 +147,13 @@ export function createPythonUI(ctx) {
   }
 
   const expectedTests = (ex) => [...ex.tests.matchAll(/^def (test_\w+)\(/gm)].map((m) => m[1]);
+  const unresolvedLabels = { "unknown-reference": "unknown evaluation reference", "invalid-reference": "invalid evaluation reference", "mismatched-reference": "mismatched evaluation reference", "unknown-skill": "unknown skill in referential" };
+  function unresolvedNotice(ev) {
+    const list = ev.unresolved ?? [];
+    if (!list.length) return "";
+    const details = list.slice(0, 5).map((x) => `${esc(String(x.exerciseId ?? "?"))}@${esc(String(x.version ?? "?"))} (${esc(String(x.reference ?? "?"))}, ${esc(unresolvedLabels[x.reason] ?? String(x.reason ?? "unresolved"))}, ${esc(String(x.at ?? "").slice(0, 10))})`).join("; ");
+    return `<p class="notice" role="status" id="pyUnresolved"><strong>${list.length} historical attempt${list.length === 1 ? "" : "s"} not counted.</strong> ${details}${list.length > 5 ? "; …" : ""}. The stored record is kept; nothing is deleted.</p>`;
+  }
   const kindLabel = (k) => ({ guided: "Guided", function: "Write a function", program: "Write a program", project: "Project step", questions: "Read and explain", debug: "Repair", tests: "Write tests", regression: "Change safely" })[k] ?? k;
 
   function exercisePage(ex) {
@@ -214,7 +227,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
       return;
     }
     const results = ex.questions.map((q) => ({ name: q.id, ok: chosen[q.id] === q.answer }));
-    const a = st().attempt(ex.id, ex.version, 0, results, "questions", reviewing[ex.id] ? { review: reviewing[ex.id] } : null);
+    const a = st().attempt(ex.id, ex.version, 0, results, "questions", reviewing[ex.id] ? { review: reviewing[ex.id] } : null, referenceKey(ex.id, ex.version));
     view[ex.id].answers = { chosen };
     rerender(ex, "#pyQuestions .tiny");
     setStatus(`${a.passed} / ${a.total} right`);
@@ -367,7 +380,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const byName = new Map(r.tests.map((t) => [t.name, t]));
     const results = expected.map((name) => byName.get(name) ?? { name, doc: name, ok: false, message: "This test did not report a result." });
     r = { ...r, tests: results };
-    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })), "tests", reviewing[ex.id] ? { review: reviewing[ex.id] } : null);
+    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })), "tests", reviewing[ex.id] ? { review: reviewing[ex.id] } : null, referenceKey(ex.id, ex.version));
     el.innerHTML =
       r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br><span class="tiny">${esc(t.message)}</span>`}</li>`).join("") +
       `<li class="muted tiny">${a.passed} / ${a.total} passed. ${a.ok ? esc(status(s, ex.id).label) + "." : "Fix one test at a time, starting with the first."}</li>`;
@@ -376,6 +389,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
 
   // ---------- Saving ----------
   let timer = null;
+  let pendingEdit = null;
   // QA-004: "Saved" only once the database confirmed the write (IndexedDB
   // writes finish later); until then "Saving…", and the error if it failed.
   let saveSeq = 0;
@@ -393,9 +407,89 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const s = st();
     const ok = s.save(id, code, kind);
     const el = document.getElementById("pySaved");
-    if (!el) return;
+    if (!el) return ok;
     if (s.readOnly() || (!ok && s.problem())) el.textContent = s.problem() ?? "Not saved";
     else showSaved(el);
+    return ok;
+  }
+
+  // Save a pending 500 ms autosave and wait for IndexedDB writes. Used before
+  // exports/previews so a global backup never silently misses typed code.
+  function flushAutosavePending() {
+    if (!timer && !pendingEdit) return;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    const edit = pendingEdit;
+    pendingEdit = null;
+    if (!edit || st().readOnly()) return;
+    const s = st();
+    const ta = document.getElementById("pyCode");
+    const saved = document.getElementById("pySaved");
+    if (edit.project !== undefined) {
+      const r = s.saveProjectFile(edit.project, edit.path, edit.value, "autosave");
+      if (ta && saved && ta.dataset.project === edit.project && ta.dataset.path === edit.path) {
+        if (r.ok) showSaved(saved);
+        else saved.textContent = "Not saved: " + r.why;
+      }
+      if (!r.ok) throw Error(r.why ?? s.problem() ?? "Project file could not be saved before this operation.");
+      return;
+    }
+    const ok = s.save(edit.exerciseId, edit.value, "autosave");
+    if (ta && saved && ta.dataset.exercise === edit.exerciseId) {
+      if (!ok && s.problem()) saved.textContent = s.problem();
+      else showSaved(saved);
+    }
+    if (!ok && s.problem()) throw Error(s.problem());
+  }
+  async function flushPending() {
+    await prepare();
+    flushAutosavePending();
+    await backing?.flush?.();
+    if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+    const s = st();
+    if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
+    if (s.problem() && !s.readOnly()) throw Error(s.problem());
+    return true;
+  }
+  async function exportNativeBackup(at = new Date().toISOString()) {
+    await flushPending();
+    return structuredClone(exportBackup(st(), at));
+  }
+  async function dataSnapshot() {
+    await prepare();
+    const s = st();
+    if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
+    return structuredClone(s.data);
+  }
+  async function applyBackupText(text) {
+    await prepare();
+    const s = st();
+    if (!ctx.writable() || s.readOnly()) throw Error("Python saving is disabled in this tab (read-only or another tab active).");
+    flushAutosavePending();
+    await backing?.flush?.();
+    if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+    if (s.problem() && !s.readOnly()) throw Error(s.problem());
+    const before = structuredClone(s.data);
+    let mutated = false;
+    try {
+      const report = mergeBackup(s, text);
+      mutated = true;
+      await backing?.flush?.();
+      if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+      if (s.problem()) throw Error(s.problem());
+      return report;
+    } catch (e) {
+      // The failed IndexedDB transaction leaves the persisted save untouched;
+      // restore the in-memory copy so the screen does not show unsaved data.
+      if (mutated) {
+        try {
+          s.replace(before);
+        } catch {}
+      }
+      throw Error(e?.message ?? String(e));
+    }
   }
 
   function download(name, blob) {
@@ -433,6 +527,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       .join("");
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
       heading("PYTHON REVIEWS", "Consolidate a skill", "Optional, whenever you like: no schedule, no streak, nothing lost if you skip. A review uses another activity than the ones you already passed, starting from its starting code.") +
+      unresolvedNotice(ev) +
       (rows || `<p class="muted">Pass a few tests first: skills appear here once you have shown them.</p>`) +
       `<p class="tiny muted">Retention needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart. Redoing the same exercise — even after a reset and a week — tests memory of that exercise, so it never counts as retention. Policy v${PY_POLICY.version}.</p>`;
   }
@@ -784,7 +879,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         return download("utm_cleaner.zip", new Blob([zip(files)], { type: "application/zip" }));
       }
       case "backup":
-        return download(`skilltrail-python-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(exportBackup(st()), null, 1)], { type: "application/json" }));
+        return exportNativeBackup()
+          .then((b) => download(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, new Blob([JSON.stringify(b, null, 1)], { type: "application/json" })))
+          .catch((e) => {
+            storageNotice = "Python backup was not exported: " + (e?.message ?? e);
+            ctx.rerender?.();
+          });
     }
   }
   function rerender(ex, focus, codeFromStore = false) {
@@ -806,8 +906,17 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     }
     if (el.id !== "pyCode") return;
     clearTimeout(timer);
-    if (el.dataset.project) return void (timer = setTimeout(() => saveProjectNow(), 500));
-    timer = setTimeout(() => saveNow(el.dataset.exercise, el.value), 500);
+    if (el.dataset.project) {
+      pendingEdit = { project: el.dataset.project, path: el.dataset.path, value: el.value };
+    } else {
+      pendingEdit = { exerciseId: el.dataset.exercise, value: el.value };
+    }
+    timer = setTimeout(() => {
+      timer = null;
+      try {
+        flushAutosavePending();
+      } catch {}
+    }, 500);
   }
 
   async function change(el) {
@@ -899,7 +1008,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       })
       .join("");
     const review = s.review("utm-url-cleaner");
-    return `<div class="section panel" id="pyPassport"><h2>Python</h2><p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<div class="section panel" id="pyPassport"><h2>Python</h2>${unresolvedNotice(ev)}<p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="tiny">Project · UTM and URL cleaner: ${review ? `review grid ${review.checked.length}/7 (self-assessed, not scored)` : "not reviewed yet"}.</p>
 <p class="muted tiny">Python evidence policy v${PY_POLICY.version}. ${btn("Open the Python workspace", "py-home")}</p></div>`;
   }
@@ -925,5 +1034,5 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
   const crumb = (page) =>
     page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page === "python:reviews" ? "Python workspace · Reviews" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
-  return { prepare, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, dataSnapshot, applyBackupText, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

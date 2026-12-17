@@ -4,6 +4,7 @@
 // missions. `--check` exits 1 if a blocking rule fails (used by the unit
 // test). Run: node academy/tools/audit.mjs [--check]
 
+import { pathToFileURL } from "node:url";
 import { CHAPTERS, LESSONS, lessonById, lessonSkills } from "../content/index.mjs";
 import { skills as REGISTRY } from "../skills.mjs";
 import { itemsFor } from "../review.mjs";
@@ -84,7 +85,7 @@ export function audit() {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const r = audit();
   const s = r.stats;
   console.log(`# Finance Lab v1 — audit (generated)\n`);

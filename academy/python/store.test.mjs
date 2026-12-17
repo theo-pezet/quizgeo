@@ -113,8 +113,12 @@ test("zip export opens with a standard unzip tool", () => {
   assert.equal(crc32(new TextEncoder().encode("abc")), 0x352441c2);
   const dir = mkdtempSync(join(tmpdir(), "zip-"));
   writeFileSync(join(dir, "p.zip"), z);
-  const listing = execFileSync("python3", ["-c", "import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print(z.read('utm_cleaner.py').decode())", join(dir, "p.zip")]).toString();
-  assert.match(listing, /^None\nprint\('é'\)/);
+  // JSON keeps stdout ASCII regardless of the console code page and line endings:
+  // the archive's bytes are still decoded strictly as UTF-8 and checked by testzip().
+  const script = "import json,sys,zipfile\nz=zipfile.ZipFile(sys.argv[1])\nprint(json.dumps({'bad': z.testzip(), 'text': z.read('utm_cleaner.py').decode('utf-8')}))";
+  const report = JSON.parse(execFileSync("python3", ["-c", script, join(dir, "p.zip")], { encoding: "utf8" }));
+  assert.equal(report.bad, null);
+  assert.equal(report.text, "print('é')\n");
   assert.throws(() => zip([["../evil", "x"]]));
 });
 
@@ -123,10 +127,16 @@ test("tranche 3 review: attempts are consistent, bounded, and ok is never truste
   const base = { schema: "skilltrail.python", version: 1, exercises: {}, attempts: [], help: [] };
   const att = (o) => ({ id: "a1", exerciseId: "py0.ctr", version: 1, at: "2026-12-15T10:00:00Z", seed: 1, passed: 1, total: 1, ok: true, ...o });
   assert.doesNotThrow(() => validate({ ...base, attempts: [att({})] }));
-  for (const bad of [{ passed: 0, total: 0, ok: true }, { passed: 1, total: 3, ok: true }, { passed: 3, total: 3, ok: false }, { version: 0 }, { version: 1001 }, { seed: -5 }, { seed: 2 ** 31 + 1 }, { total: 51, passed: 51 }, { passedTests: ["test_a", "test_a"] }, { passedTests: ["test_a", "test_b"] }, { mode: "magic" }])
+  assert.doesNotThrow(() => validate({ ...base, attempts: [att({ evaluationRef: "py0.ctr@1" })] }));
+  for (const bad of [{ passed: 0, total: 0, ok: true }, { passed: 1, total: 3, ok: true }, { passed: 3, total: 3, ok: false }, { version: 0 }, { version: 1001 }, { seed: -5 }, { seed: 2 ** 31 + 1 }, { total: 51, passed: 51 }, { passedTests: ["test_a", "test_a"] }, { passedTests: ["test_a", "test_b"] }, { mode: "magic" }, { evaluationRef: "py0.ctr@2" }, { evaluationRef: "bad ref" }, { evaluationRef: null }, { version: 2, evaluationRef: "py0.ctr@1" }])
     assert.throws(() => validate({ ...base, attempts: [att(bad)] }), JSON.stringify(bad));
   // A record id is unique across collections.
   assert.throws(() => validate({ ...base, attempts: [att({ id: "X" })], help: [{ id: "X", exerciseId: "py0.ctr", type: "hint-1", at: "2026-12-15T09:00:00Z" }] }));
+  // The attempt helper records a reference only when explicitly given a matching one.
+  const s = openPythonStore(memory(), { now });
+  assert.equal("evaluationRef" in s.attempt("py0.ctr", 1, 1, [{ name: "test_ctr_value", ok: true }]), false);
+  assert.equal(s.attempt("py0.ctr", 1, 2, [{ name: "test_ctr_value", ok: true }], "tests", null, "py0.ctr@1").evaluationRef, "py0.ctr@1");
+  assert.throws(() => s.attempt("py0.ctr", 1, 3, [{ name: "test_ctr_value", ok: true }], "tests", null, "py0.ctr@2"), /bad evaluation reference/);
 });
 
 test("tranche 3 review: merging works on a copy, enforces caps, skips cross-collection ids, updates autosaves", () => {

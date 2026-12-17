@@ -780,7 +780,7 @@
   },
   {
    "id": "python:py4.ab-test",
-   "version": 1,
+   "version": 2,
    "module": "statistics",
    "kind": "function",
    "project": null,
@@ -910,7 +910,7 @@
   },
   {
    "id": "python:py5.periods",
-   "version": 1,
+   "version": 2,
    "module": "time-series",
    "kind": "function",
    "project": null,

@@ -266,8 +266,10 @@ export function meanInterval(m, s, n, conf = 0.95) {
 // Pooled two-proportion z-test. Conditions reported in `ok`: at least 10
 // successes and 10 failures in each group (a common rule; with fewer, use
 // Fisher's exact test). When both groups have 0% or both 100%, the pooled
-// variance is 0 and there is no evidence either way: z = 0, p = 1,
-// `degenerate: true`.
+// variance is 0: the z-test is not applicable, so z and pValue are null
+// (never 0 or 1, which would read as a result) and `degenerate: true`.
+// Callers must check for null before comparing pValue numerically; Fisher's
+// exact test remains a separate method.
 export function twoPropZTest(k1, n1, k2, n2) {
   successes(k1, n1);
   successes(k2, n2);
@@ -276,7 +278,7 @@ export function twoPropZTest(k1, n1, k2, n2) {
     pooled = (k1 + k2) / (n1 + n2);
   const se = Math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2));
   const ok = [k1, n1 - k1, k2, n2 - k2].every((x) => x >= 10);
-  if (se === 0) return { p1, p2, diff: 0, pooled, se: 0, z: 0, pValue: 1, ok, degenerate: true };
+  if (se === 0) return { p1, p2, diff: 0, pooled, se: 0, z: null, pValue: null, ok, degenerate: true, reason: "zero pooled variance: z-test not applicable" };
   const z = (p2 - p1) / se;
   return { p1, p2, diff: p2 - p1, pooled, se, z, pValue: Math.min(1, erfc(Math.abs(z) / Math.SQRT2)), ok, degenerate: false };
 }

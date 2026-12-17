@@ -88,7 +88,7 @@ test("inputs are validated: empty, non-finite, impossible counts and levels are 
 test("edge cases: rates of 0 and 1, zero variance", () => {
   assert.deepEqual([S.wilsonInterval(0, 25).low, S.wilsonInterval(25, 25).high], [0, 1]);
   const flat = S.twoPropZTest(0, 100, 0, 120);
-  assert.ok(flat.degenerate && flat.pValue === 1 && flat.z === 0, "both 0%: no evidence either way");
+  assert.ok(flat.degenerate && flat.pValue === null && flat.z === null && flat.diff === 0, "both 0%: z-test not applicable");
   assert.ok(S.twoPropZTest(100, 100, 120, 120).degenerate);
   assert.equal(S.fisherExact(0, 10, 0, 10).pValue, 1);
   assert.equal(S.binomCdf(-1, 10, 0.3), 0);
@@ -96,6 +96,46 @@ test("edge cases: rates of 0 and 1, zero variance", () => {
   assert.equal(S.binomPmf(0, 10, 0), 1);
   assert.equal(S.powerTwoProp(0.1, 0.1, 1000), 0.05, "no effect: the test fires at the α rate");
   assert.equal(S.minimumDetectableEffect(0.5, 2), null, "two units per group can detect nothing at 80% power");
+});
+
+test("CP-002: zero pooled variance is not applicable (null), mixed extremes stay finite, bad samples refused", () => {
+  for (const [k1, n1, k2, n2] of [[0, 100, 0, 120], [100, 100, 120, 120]]) {
+    const t = S.twoPropZTest(k1, n1, k2, n2);
+    assert.equal(t.degenerate, true);
+    assert.equal(t.se, 0);
+    assert.equal(t.diff, 0);
+    assert.equal(t.z, null);
+    assert.equal(t.pValue, null);
+    assert.equal(t.ok, false);
+    assert.match(t.reason, /not applicable/);
+  }
+  const allConverted = S.twoPropZTest(100, 100, 120, 120);
+  assert.equal(allConverted.pooled, 1);
+  const mixedTop = S.twoPropZTest(0, 100, 100, 100);
+  assert.equal(mixedTop.degenerate, false);
+  assert.ok(Number.isFinite(mixedTop.z) && Number.isFinite(mixedTop.pValue) && mixedTop.pValue < 1e-10);
+  assert.ok(Math.abs(mixedTop.diff - 1) < 1e-12);
+  const zeroControl = S.twoPropZTest(0, 100, 10, 100);
+  assert.ok(Number.isFinite(zeroControl.z) && Number.isFinite(zeroControl.pValue) && zeroControl.pValue < 0.05);
+  assert.ok(Math.abs(zeroControl.diff - 0.1) < 1e-12);
+  const mixedBottom = S.twoPropZTest(100, 100, 0, 100);
+  assert.ok(Number.isFinite(mixedBottom.z) && mixedBottom.z < 0 && mixedBottom.pValue < 0.05);
+  assert.ok(Math.abs(mixedBottom.diff + 1) < 1e-12);
+  const ciTop = S.newcombeInterval(0, 100, 100, 100);
+  assert.ok(Number.isFinite(ciTop.low) && Number.isFinite(ciTop.high) && ciTop.low <= 1 && ciTop.high >= 1 && ciTop.low >= -1 && ciTop.high <= 1);
+  const ciZero = S.newcombeInterval(0, 100, 0, 120);
+  assert.ok(Number.isFinite(ciZero.low) && Number.isFinite(ciZero.high) && ciZero.low < 0 && ciZero.high > 0);
+  assert.equal(S.fisherExact(0, 100, 0, 120).pValue, 1);
+  assert.equal(S.fisherExact(100, 100, 120, 120).pValue, 1);
+  assert.equal(S.powerTwoProp(0, 0, 100), 0);
+  assert.equal(S.powerTwoProp(1, 1, 100), 0);
+  assert.equal(S.powerTwoProp(0, 1, 100), 1);
+  const bad = [
+    [0, 0, 0, 10], [0, -10, 0, 10], [-1, 10, 0, 10], [11, 10, 0, 10], [0, 10, 12, 10],
+    [1.5, 10, 0, 10], [0, 10, 2, 10.5], [NaN, 10, 0, 10], [Infinity, 10, 0, 10], [0, 10, 0, NaN],
+    [0, S.MAX_N + 1, 0, 10],
+  ];
+  for (const args of bad) assert.throws(() => S.twoPropZTest(...args), RangeError, args.join(","));
 });
 
 test("logGamma and large-n binomial: SciPy references, and fast", () => {

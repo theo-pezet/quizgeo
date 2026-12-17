@@ -81,7 +81,8 @@ const checkAb = (n, reps) => {
 
 // `reps` independent A/B tests with n visitors per group: control converts
 // at pA, treatment at pB. Returns each test's counts and two-sided p-value
-// (pooled z-test).
+// (pooled z-test; pValue is null when the pooled variance is zero, so callers
+// must check for null before comparing it numerically).
 export function abTests(seed, pA, pB, n, reps) {
   probOk(pA, "pA");
   probOk(pB, "pB");
@@ -114,8 +115,9 @@ export function peeking(seed, p, n, looks, reps, alpha = 0.05) {
       kA += conversions(rand, step, p);
       kB += conversions(rand, step, p);
       const pv = twoPropZTest(kA, l * step, kB, l * step).pValue;
-      if (pv < alpha) stopped = true;
-      if (l === looks && pv < alpha) atEnd++;
+      const rejected = pv !== null && pv < alpha; // null = z-test not applicable, not a rejection
+      if (rejected) stopped = true;
+      if (l === looks && rejected) atEnd++;
     }
     if (stopped) anyLook++;
   }

@@ -528,9 +528,11 @@ export function createLessonsUI(ctx) {
       output(v) {
         const k1 = Math.round((v.n * v.a) / 100), k2 = Math.round((v.n * v.b) / 100);
         const t = SN.twoPropZTest(k1, v.n, k2, v.n), ci = SN.newcombeInterval(k1, v.n, k2, v.n);
-        const sig = t.pValue < 0.05;
-        const verdict = sig ? (ci.low > 0 ? "Significant: plausible lifts are all positive." : "Significant: plausible effects are all negative.") : "Not significant: the interval includes 0 — and possibly effects that matter. Not significant ≠ no effect.";
-        return `<dl class="demoout"><div><dt>Absolute lift</dt><dd>${fmtNum(100 * t.diff)} points</dd></div><div><dt>95% interval (Newcombe)</dt><dd>${fmtNum(100 * ci.low)} to ${fmtNum(100 * ci.high)} points</dd></div><div><dt>z · p-value</dt><dd>${fmtNum(t.z)} · ${t.pValue < 0.0001 ? "< 0.0001" : fmtNum(t.pValue, "")}</dd></div></dl>${diffChart(100 * ci.low, 100 * t.diff, 100 * ci.high)}<p class="tiny muted">${verdict}${t.ok ? "" : " Fewer than 10 conversions in a group: use Fisher's exact test."}</p>`;
+        const sig = t.pValue !== null && t.pValue < 0.05;
+        const verdict = t.pValue === null ? "z-test not applicable: pooled variance is zero (both groups at 0% or both at 100%). The interval is still valid; use Fisher's exact test." : sig ? (ci.low > 0 ? "Significant: plausible lifts are all positive." : "Significant: plausible effects are all negative.") : "Not significant: the interval includes 0 — and possibly effects that matter. Not significant ≠ no effect.";
+        const zText = t.z === null ? "not defined" : fmtNum(t.z);
+        const pText = t.pValue === null ? "not applicable" : t.pValue < 0.0001 ? "< 0.0001" : fmtNum(t.pValue, "");
+        return `<dl class="demoout"><div><dt>Absolute lift</dt><dd>${fmtNum(100 * t.diff)} points</dd></div><div><dt>95% interval (Newcombe)</dt><dd>${fmtNum(100 * ci.low)} to ${fmtNum(100 * ci.high)} points</dd></div><div><dt>z · p-value</dt><dd>${zText} · ${pText}</dd></div></dl>${diffChart(100 * ci.low, 100 * t.diff, 100 * ci.high)}<p class="tiny muted">${verdict}${t.ok || t.pValue === null ? "" : " Fewer than 10 conversions in a group: use Fisher's exact test."}</p>`;
       },
     },
     power: {
@@ -545,10 +547,11 @@ export function createLessonsUI(ctx) {
       output(v, seed) {
         const pA = v.base / 100, pB = Math.min(0.99, pA * (1 + v.lift / 100));
         const tests = abTests(seed, pA, pB, v.n, 200);
-        const share = tests.filter((t) => t.pValue < 0.05).length / 2;
+        const share = tests.filter((t) => t.pValue !== null && t.pValue < 0.05).length / 2;
         const theory = v.lift ? 100 * SN.powerTwoProp(pA, pB, v.n) : 5;
         const need = v.lift ? SN.sampleSizeTwoProp(pA, pB) : null;
-        return `<dl class="demoout"><div><dt>${v.lift ? "Detected (power, simulated)" : "False positives (simulated)"}</dt><dd>${fmtNum(share, "%")}</dd></div><div><dt>${v.lift ? "Power (formula)" : "Expected (α)"}</dt><dd>${fmtNum(theory, "%")}</dd></div><div><dt>Users per group for 80% power</dt><dd>${need ? need.toLocaleString("en-GB") : "—"}</dd></div></dl>${histChart({ title: "p-values of the 200 simulated tests", unit: "", bins: histo(tests.map((t) => t.pValue), 0, 1, 20), markers: [{ name: "α = 0.05", value: 0.05 }] })}<p class="tiny muted">${v.lift ? (share < 80 ? "Underpowered: most real effects of this size would be missed, and the ones found would overstate it." : "Well powered for this effect.") : "With no true difference, p-values are spread evenly: about 5% fall below 0.05 by chance."}</p>`;
+        const pValues = tests.map((t) => t.pValue).filter((p) => p !== null);
+        return `<dl class="demoout"><div><dt>${v.lift ? "Detected (power, simulated)" : "False positives (simulated)"}</dt><dd>${fmtNum(share, "%")}</dd></div><div><dt>${v.lift ? "Power (formula)" : "Expected (α)"}</dt><dd>${fmtNum(theory, "%")}</dd></div><div><dt>Users per group for 80% power</dt><dd>${need ? need.toLocaleString("en-GB") : "—"}</dd></div></dl>${histChart({ title: "p-values of the 200 simulated tests", unit: "", bins: histo(pValues, 0, 1, 20), markers: [{ name: "α = 0.05", value: 0.05 }] })}<p class="tiny muted">${v.lift ? (share < 80 ? "Underpowered: most real effects of this size would be missed, and the ones found would overstate it." : "Well powered for this effect.") : "With no true difference, p-values are spread evenly: about 5% fall below 0.05 by chance."}</p>`;
       },
     },
     peeking: {
