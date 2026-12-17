@@ -53,10 +53,15 @@ def _wilson(k, n):
     return c - h, c + h
 
 def _ab(k1, n1, k2, n2):
-    p1, p2 = k1 / n1, k2 / n2; pool = (k1 + k2) / (n1 + n2)
-    z = (p2 - p1) / _m.sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2))
-    l1, u1 = _wilson(k1, n1); l2, u2 = _wilson(k2, n2); d = p2 - p1
-    return {"abs": d, "rel": p2 / p1 - 1, "z": z, "p": 2 * (1 - _N.cdf(abs(z))), "ci": (d - _m.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), d + _m.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2))}
+    p1, p2 = k1 / n1, k2 / n2; pool = (k1 + k2) / (n1 + n2); d = p2 - p1
+    se = _m.sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2))
+    rel = None if p1 == 0 else p2 / p1 - 1
+    if se == 0:
+        z, p = None, None
+    else:
+        z = d / se; p = 2 * (1 - _N.cdf(abs(z)))
+    l1, u1 = _wilson(k1, n1); l2, u2 = _wilson(k2, n2)
+    return {"abs": d, "rel": rel, "z": z, "p": p, "ci": (d - _m.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), d + _m.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2))}
 
 def _close(a, b, rel=1e-6, abs_=1e-9):
     return abs(a - b) <= max(abs_, rel * abs(b))
@@ -244,7 +249,7 @@ def test_other_level():
     },
     {
       id: "py4.ab-test",
-      version: 1,
+      version: 2,
       kind: "function",
       requires: ["scipy"],
       timeoutMs: 40000,
@@ -254,7 +259,8 @@ def test_other_level():
       concepts: ["statistical-tests-in-python"],
       goal: "Absolute and relative lift, pooled z-test and the Newcombe interval — and the same numbers as the Experimentation Review.",
       instructions: [
-        "Write ab_test(k1, n1, k2, n2) for a control (k1 conversions out of n1 users) and a treatment (k2 out of n2). Return a dictionary: abs (difference of rates, as a fraction), rel (relative lift, as a fraction), z and p (two-sided pooled two-proportion z-test), ci (95% Newcombe interval for the difference, a pair).",
+        "Write ab_test(k1, n1, k2, n2) for a control (k1 conversions out of n1 users) and a treatment (k2 out of n2). Return a dictionary: abs (difference of rates, as a fraction), rel (relative lift, as a fraction), z and p (two-sided pooled two-proportion z-test), ci (95% Newcombe interval for the difference, a pair). Counts must be whole numbers with n >= 1 and 0 <= k <= n; otherwise raise ValueError.",
+        "Undefined results are explicit, never zero: when the control rate p1 is 0, rel is None; when the pooled variance is zero (both groups 0% or both 100%), the z-test is not applicable, so z and p are None. abs and the 95% Newcombe interval are still returned. A non-applicable test is not evidence of no effect.",
         "Newcombe's interval combines the Wilson interval of each rate: low = d − √((p2 − l2)² + (u1 − p1)²), high = d + √((u2 − p2)² + (p1 − l1)²). scipy.stats.binomtest(k, n).proportion_ci(method=\"wilson\") gives (l, u).",
         "Check yourself on the Finance Lab's Brightleaf dossier: E1 9,600/400,000 vs 10,080/400,000; E2 48/1,500 vs 63/1,500; E4 2,100/60,000 vs 2,400/60,000 — and Newcombe's published example, 48/80 vs 56/70 → 0.0524 to 0.3339.",
       ],
@@ -278,17 +284,29 @@ def wilson(k, n):
 
 
 def ab_test(k1, n1, k2, n2):
+    for x in (k1, n1, k2, n2):
+        if not isinstance(x, int) or isinstance(x, bool):
+            raise ValueError("counts must be whole numbers")
+    if n1 < 1 or n2 < 1:
+        raise ValueError("sample sizes must be at least 1")
+    if not (0 <= k1 <= n1 and 0 <= k2 <= n2):
+        raise ValueError("successes must be between 0 and the sample size")
     p1, p2 = k1 / n1, k2 / n2
+    d = p2 - p1
     pooled = (k1 + k2) / (n1 + n2)
     se = math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
-    z = (p2 - p1) / se
-    p = 2 * stats.norm.sf(abs(z))
+    if se == 0:
+        z = None
+        p = None
+    else:
+        z = d / se
+        p = 2 * stats.norm.sf(abs(z))
+    rel = None if p1 == 0 else p2 / p1 - 1
     l1, u1 = wilson(k1, n1)
     l2, u2 = wilson(k2, n2)
-    d = p2 - p1
     low = d - math.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2)
     high = d + math.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2)
-    return {"abs": d, "rel": p2 / p1 - 1, "z": z, "p": p, "ci": (low, high)}
+    return {"abs": d, "rel": rel, "z": z, "p": p, "ci": (low, high)}
 
 
 print(ab_test(9600, 400000, 10080, 400000))
@@ -318,14 +336,56 @@ def test_new_counts():
     n1, n2 = rnd.randint(500, 20000), rnd.randint(500, 20000)
     k1, k2 = rnd.randint(20, n1 // 5), rnd.randint(20, n2 // 5)
     _same(ab_test(k1, n1, k2, n2), _ab(k1, n1, k2, n2))
+
+def _rejects(*args):
+    try:
+        ab_test(*args)
+    except ValueError:
+        return True
+    except Exception:
+        return False
+    return False
+
+def test_zero_conversions():
+    """Both groups at 0%: relative lift and z-test are undefined; abs and interval are defined."""
+    r = ab_test(0, 100, 0, 120)
+    assert r["abs"] == 0 and r["rel"] is None and r["z"] is None and r["p"] is None
+    low, high = r["ci"]
+    assert _m.isfinite(low) and _m.isfinite(high) and low < 0 < high
+
+def test_all_converted():
+    """Both groups at 100%: relative lift is 0, z-test is not applicable, abs is 0."""
+    r = ab_test(100, 100, 120, 120)
+    assert r["abs"] == 0 and r["rel"] == 0 and r["z"] is None and r["p"] is None
+    low, high = r["ci"]
+    assert _m.isfinite(low) and _m.isfinite(high) and low < 0 < high
+
+def test_zero_control_and_mixed_extremes():
+    """A zero control rate makes rel None; mixed 0%/100% samples keep a defined z-test and interval."""
+    e = _ab(0, 100, 10, 100)
+    r = ab_test(0, 100, 10, 100)
+    assert r["rel"] is None
+    assert _close(r["abs"], e["abs"]) and _close(r["z"], e["z"]) and _close(r["p"], e["p"])
+    assert _close(r["ci"][0], e["ci"][0], rel=1e-5) and _close(r["ci"][1], e["ci"][1], rel=1e-5)
+    top = ab_test(0, 100, 100, 100)
+    assert top["rel"] is None and _close(top["abs"], 1.0) and _m.isfinite(top["z"]) and top["p"] < 0.05
+    assert _m.isfinite(top["ci"][0]) and _m.isfinite(top["ci"][1]) and top["ci"][0] <= top["abs"] <= top["ci"][1]
+    reverse = ab_test(100, 100, 0, 100)
+    assert _close(reverse["rel"], -1.0) and _close(reverse["abs"], -1.0) and _m.isfinite(reverse["z"]) and reverse["p"] < 0.05
+    assert _m.isfinite(reverse["ci"][0]) and _m.isfinite(reverse["ci"][1]) and reverse["ci"][0] <= reverse["abs"] <= reverse["ci"][1]
+
+def test_invalid_samples():
+    """Non-integer, out-of-range, negative, zero-denominator and non-finite inputs raise ValueError."""
+    bad = [(0, 0, 0, 10), (1, -10, 1, 10), (-1, 10, 1, 10), (11, 10, 1, 10), (1, 10, 12, 10), (1.5, 10, 1, 10), (1, 10, 2, 10.0), (True, 10, 1, 10), (float("nan"), 10, 1, 10), (1, 10, float("inf"), 10)]
+    assert all(_rejects(*args) for args in bad), [args for args in bad if not _rejects(*args)]
 `,
       wrong: [
         `import math\nfrom scipy import stats\n\ndef ab_test(k1, n1, k2, n2):\n    p1, p2 = k1 / n1, k2 / n2\n    se = math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)\n    z = (p2 - p1) / se\n    d = p2 - p1\n    return {"abs": d, "rel": p2 / p1 - 1, "z": z, "p": 2 * stats.norm.sf(abs(z)), "ci": (d - 1.96 * se, d + 1.96 * se)}\n`,
         `import math\nfrom scipy import stats\n\ndef ab_test(k1, n1, k2, n2):\n    p1, p2 = k1 / n1, k2 / n2\n    pooled = (k1 + k2) / (n1 + n2)\n    se = math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))\n    z = (p2 - p1) / se\n    d = p2 - p1\n    return {"abs": d, "rel": p2 / p1 - 1, "z": z, "p": stats.norm.sf(abs(z)), "ci": (d - 1.96 * se, d + 1.96 * se)}\n`,
       ],
-      hints: ["Pooled rate: (k1 + k2) / (n1 + n2); se = √(pooled (1 − pooled) (1/n1 + 1/n2)).", "Two-sided p-value: 2 × stats.norm.sf(|z|).", "Wilson bounds: ci = stats.binomtest(k, n).proportion_ci(method=\"wilson\"); then ci.low, ci.high."],
-      docs: [["Pooled z-test", "Under H0 both groups share one rate, estimated by pooling. The Finance Lab's standard method."], ["Newcombe hybrid score interval", "Interval for p2 − p1 built from two Wilson intervals; behaves well with small counts (Newcombe, Statistics in Medicine 17, 1998)."], ["A p-value is not P(H0 is true)", "It is the probability, if H0 were true, of a difference at least as large as observed."]],
-      takeaway: "Python, the spreadsheet and the Finance Lab agree to the sixth decimal: the method is the same, only the tool changed.",
+      hints: ["Pooled rate: (k1 + k2) / (n1 + n2); se = √(pooled (1 − pooled) (1/n1 + 1/n2)). Validate whole counts first (n >= 1, 0 <= k <= n), else raise ValueError.", "Two-sided p-value: 2 × stats.norm.sf(|z|). If the pooled variance is zero, z and p are None — the test is not applicable.", "Wilson bounds: ci = stats.binomtest(k, n).proportion_ci(method=\"wilson\"); then ci.low, ci.high. Relative lift is None when the control rate is 0."],
+      docs: [["Pooled z-test", "Under H0 both groups share one rate, estimated by pooling. The Finance Lab's standard method."], ["Newcombe hybrid score interval", "Interval for p2 − p1 built from two Wilson intervals; behaves well with small counts (Newcombe, Statistics in Medicine 17, 1998)."], ["A p-value is not P(H0 is true)", "It is the probability, if H0 were true, of a difference at least as large as observed."], ["Undefined is not 'not significant'", "A zero control rate leaves relative lift undefined; a zero pooled variance makes the z-test not applicable (z and p are None). Neither means there is no effect; use Fisher's exact test for extremes and small counts."]],
+      takeaway: "Python, the spreadsheet and the Finance Lab agree to the sixth decimal: the method is the same, only the tool changed. When a lift or the z-test is mathematically undefined, return None explicitly — never 0 or 'not significant'.",
       skill: "python.statistical-tests-in-python.write",
     },
     {

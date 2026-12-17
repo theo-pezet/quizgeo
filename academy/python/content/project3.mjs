@@ -79,7 +79,9 @@ from scipy import stats
 
 def ab_test(k1, n1, k2, n2):
     """Pooled two-proportion z-test and Newcombe interval for p2 − p1.
-    Returns {"p1", "p2", "abs", "rel", "z", "p", "ci": (low, high)}."""
+    Counts must be whole numbers (n >= 1, 0 <= k <= n), else raise ValueError.
+    Returns {"p1", "p2", "abs", "rel", "z", "p", "ci": (low, high)}.
+    rel is None when p1 is 0; z and p are None when the pooled variance is zero."""
     raise NotImplementedError
 
 
@@ -119,14 +121,27 @@ def _wilson(k, n):
 
 
 def ab_test(k1, n1, k2, n2):
+    for x in (k1, n1, k2, n2):
+        if not isinstance(x, int) or isinstance(x, bool):
+            raise ValueError("counts must be whole numbers")
+    if n1 < 1 or n2 < 1:
+        raise ValueError("sample sizes must be at least 1")
+    if not (0 <= k1 <= n1 and 0 <= k2 <= n2):
+        raise ValueError("successes must be between 0 and the sample size")
     p1, p2 = k1 / n1, k2 / n2
     pooled = (k1 + k2) / (n1 + n2)
-    z = (p2 - p1) / math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
+    d = p2 - p1
+    se = math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
+    if se == 0:
+        z, p = None, None
+    else:
+        z = d / se
+        p = float(2 * stats.norm.sf(abs(z)))
+    rel = None if p1 == 0 else p2 / p1 - 1
     l1, u1 = _wilson(k1, n1)
     l2, u2 = _wilson(k2, n2)
-    d = p2 - p1
     ci = (d - math.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), d + math.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2))
-    return {"p1": p1, "p2": p2, "abs": d, "rel": p2 / p1 - 1, "z": z, "p": float(2 * stats.norm.sf(abs(z))), "ci": ci}
+    return {"p1": p1, "p2": p2, "abs": d, "rel": rel, "z": z, "p": p, "ci": ci}
 
 
 def srm_p(n1, n2, planned=0.5):
@@ -235,7 +250,9 @@ def conversion(name, cfg, lines, chart):
         return
     r = ab_test(k1, n1, k2, n2)
     lo, hi = value_range(r["ci"], cfg["users_per_year"], cfg["value_per_conversion"], cfg["yearly_cost"])
-    lines.append(f"A {r['p1']:.2%} → B {r['p2']:.2%}: {100 * r['abs']:+.2f} points ({r['rel']:+.1%}), 95% CI [{100 * r['ci'][0]:+.2f}, {100 * r['ci'][1]:+.2f}] points, p = {r['p']:.3g}. Yearly value at the interval's bounds: {lo:,.0f} € to {hi:,.0f} €.\n")
+    rel_text = "relative lift undefined (control rate 0)" if r["rel"] is None else f"{r['rel']:+.1%}"
+    p_text = "not applicable (zero pooled variance)" if r["p"] is None else f"{r['p']:.3g}"
+    lines.append(f"A {r['p1']:.2%} → B {r['p2']:.2%}: {100 * r['abs']:+.2f} points ({rel_text}), 95% CI [{100 * r['ci'][0]:+.2f}, {100 * r['ci'][1]:+.2f}] points, p = {p_text}. Yearly value at the interval's bounds: {lo:,.0f} € to {hi:,.0f} €.\n")
     chart.append((name, 100 * r["abs"], 100 * r["ci"][0], 100 * r["ci"][1], "points"))
 
 
@@ -341,6 +358,41 @@ def test_value():
     assert close(yearly_value(0.002, 500_000, 40, 10_000), 30_000)
     low, high = value_range((-0.001, 0.003), 100_000, 50)
     assert close(low, -5_000) and close(high, 15_000)
+
+
+def _rejects(*args):
+    try:
+        ab_test(*args)
+    except ValueError:
+        return True
+    except Exception:
+        return False
+    return False
+
+
+def test_ab_test_undefined_cases():
+    """Zero baseline, all-zero and all-converted samples return None for undefined results, not 0."""
+    a = ab_test(0, 100, 0, 120)
+    assert a["abs"] == 0 and a["rel"] is None and a["z"] is None and a["p"] is None
+    assert math.isfinite(a["ci"][0]) and math.isfinite(a["ci"][1]) and a["ci"][0] < 0 < a["ci"][1]
+    b = ab_test(100, 100, 120, 120)
+    assert b["abs"] == 0 and b["rel"] == 0 and b["z"] is None and b["p"] is None
+    assert math.isfinite(b["ci"][0]) and math.isfinite(b["ci"][1]) and b["ci"][0] < 0 < b["ci"][1]
+    c = ab_test(0, 100, 10, 100)
+    assert c["rel"] is None and close(c["abs"], 0.1) and math.isfinite(c["z"]) and c["p"] < 0.05
+    assert math.isfinite(c["ci"][0]) and math.isfinite(c["ci"][1]) and c["ci"][0] <= c["abs"] <= c["ci"][1]
+    d = ab_test(0, 100, 100, 100)
+    assert d["rel"] is None and close(d["abs"], 1.0) and math.isfinite(d["z"]) and d["p"] < 0.05
+    assert math.isfinite(d["ci"][0]) and math.isfinite(d["ci"][1]) and d["ci"][0] <= d["abs"] <= d["ci"][1]
+    e = ab_test(100, 100, 0, 100)
+    assert close(e["rel"], -1.0) and close(e["abs"], -1.0) and math.isfinite(e["z"]) and e["p"] < 0.05
+    assert math.isfinite(e["ci"][0]) and math.isfinite(e["ci"][1]) and e["ci"][0] <= e["abs"] <= e["ci"][1]
+
+
+def test_ab_test_invalid_samples():
+    """Non-integer, out-of-range, negative, zero-denominator and non-finite inputs raise ValueError."""
+    bad = [(0, 0, 0, 10), (1, -10, 1, 10), (-1, 10, 1, 10), (11, 10, 1, 10), (1, 10, 12, 10), (1.5, 10, 1, 10), (1, 10, 2, 10.0), (True, 10, 1, 10), (float("nan"), 10, 1, 10), (1, 10, float("inf"), 10)]
+    assert all(_rejects(*args) for args in bad), [args for args in bad if not _rejects(*args)]
 
 
 def test_cleaning_rules():
