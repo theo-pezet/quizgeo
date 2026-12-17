@@ -41,7 +41,12 @@ export function createPythonUI(ctx) {
   // the Python pages show a short "opening" line.
   let backing = null; // { storage, report, notice }
   let storageNotice = null;
-  async function prepare() {
+  let preparing = null;
+  function prepare() {
+    preparing ??= initStorage();
+    return preparing;
+  }
+  async function initStorage() {
     const writable = ctx.writable();
     try {
       const b = await openIdbStorage({ legacy: ctx.storage(), validate: (t) => validateDoc(JSON.parse(t)), migrate: writable });
@@ -384,6 +389,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
 
   // ---------- Saving ----------
   let timer = null;
+  let pendingEdit = null;
   // QA-004: "Saved" only once the database confirmed the write (IndexedDB
   // writes finish later); until then "Saving…", and the error if it failed.
   let saveSeq = 0;
@@ -401,9 +407,89 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const s = st();
     const ok = s.save(id, code, kind);
     const el = document.getElementById("pySaved");
-    if (!el) return;
+    if (!el) return ok;
     if (s.readOnly() || (!ok && s.problem())) el.textContent = s.problem() ?? "Not saved";
     else showSaved(el);
+    return ok;
+  }
+
+  // Save a pending 500 ms autosave and wait for IndexedDB writes. Used before
+  // exports/previews so a global backup never silently misses typed code.
+  function flushAutosavePending() {
+    if (!timer && !pendingEdit) return;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    const edit = pendingEdit;
+    pendingEdit = null;
+    if (!edit || st().readOnly()) return;
+    const s = st();
+    const ta = document.getElementById("pyCode");
+    const saved = document.getElementById("pySaved");
+    if (edit.project !== undefined) {
+      const r = s.saveProjectFile(edit.project, edit.path, edit.value, "autosave");
+      if (ta && saved && ta.dataset.project === edit.project && ta.dataset.path === edit.path) {
+        if (r.ok) showSaved(saved);
+        else saved.textContent = "Not saved: " + r.why;
+      }
+      if (!r.ok) throw Error(r.why ?? s.problem() ?? "Project file could not be saved before this operation.");
+      return;
+    }
+    const ok = s.save(edit.exerciseId, edit.value, "autosave");
+    if (ta && saved && ta.dataset.exercise === edit.exerciseId) {
+      if (!ok && s.problem()) saved.textContent = s.problem();
+      else showSaved(saved);
+    }
+    if (!ok && s.problem()) throw Error(s.problem());
+  }
+  async function flushPending() {
+    await prepare();
+    flushAutosavePending();
+    await backing?.flush?.();
+    if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+    const s = st();
+    if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
+    if (s.problem() && !s.readOnly()) throw Error(s.problem());
+    return true;
+  }
+  async function exportNativeBackup(at = new Date().toISOString()) {
+    await flushPending();
+    return structuredClone(exportBackup(st(), at));
+  }
+  async function dataSnapshot() {
+    await prepare();
+    const s = st();
+    if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
+    return structuredClone(s.data);
+  }
+  async function applyBackupText(text) {
+    await prepare();
+    const s = st();
+    if (!ctx.writable() || s.readOnly()) throw Error("Python saving is disabled in this tab (read-only or another tab active).");
+    flushAutosavePending();
+    await backing?.flush?.();
+    if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+    if (s.problem() && !s.readOnly()) throw Error(s.problem());
+    const before = structuredClone(s.data);
+    let mutated = false;
+    try {
+      const report = mergeBackup(s, text);
+      mutated = true;
+      await backing?.flush?.();
+      if (backing?.error?.()) throw Error(backing.error().message ?? String(backing.error()));
+      if (s.problem()) throw Error(s.problem());
+      return report;
+    } catch (e) {
+      // The failed IndexedDB transaction leaves the persisted save untouched;
+      // restore the in-memory copy so the screen does not show unsaved data.
+      if (mutated) {
+        try {
+          s.replace(before);
+        } catch {}
+      }
+      throw Error(e?.message ?? String(e));
+    }
   }
 
   function download(name, blob) {
@@ -793,7 +879,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         return download("utm_cleaner.zip", new Blob([zip(files)], { type: "application/zip" }));
       }
       case "backup":
-        return download(`skilltrail-python-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(exportBackup(st()), null, 1)], { type: "application/json" }));
+        return exportNativeBackup()
+          .then((b) => download(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, new Blob([JSON.stringify(b, null, 1)], { type: "application/json" })))
+          .catch((e) => {
+            storageNotice = "Python backup was not exported: " + (e?.message ?? e);
+            ctx.rerender?.();
+          });
     }
   }
   function rerender(ex, focus, codeFromStore = false) {
@@ -815,8 +906,17 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     }
     if (el.id !== "pyCode") return;
     clearTimeout(timer);
-    if (el.dataset.project) return void (timer = setTimeout(() => saveProjectNow(), 500));
-    timer = setTimeout(() => saveNow(el.dataset.exercise, el.value), 500);
+    if (el.dataset.project) {
+      pendingEdit = { project: el.dataset.project, path: el.dataset.path, value: el.value };
+    } else {
+      pendingEdit = { exerciseId: el.dataset.exercise, value: el.value };
+    }
+    timer = setTimeout(() => {
+      timer = null;
+      try {
+        flushAutosavePending();
+      } catch {}
+    }, 500);
   }
 
   async function change(el) {
@@ -934,5 +1034,5 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
   const crumb = (page) =>
     page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page === "python:reviews" ? "Python workspace · Reviews" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
-  return { prepare, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, dataSnapshot, applyBackupText, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

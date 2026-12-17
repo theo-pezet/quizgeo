@@ -237,3 +237,184 @@ def test_native_finance_and_python_restore_in_isolated_profiles(pybrowser, origi
             ctx_b.close()
     finally:
         ctx_a.close()
+
+
+def seed_synthetic_profile(p):
+    p.evaluate("s => localStorage.setItem('skilltrail.academy.finance.v3', JSON.stringify(s))", FINANCE_FIXTURE["state"])
+    p.evaluate("v => localStorage.setItem('skilltrail.academy.prefs.theme', v)", FINANCE_FIXTURE["preferences"]["theme"])
+    p.evaluate("v => localStorage.setItem('skilltrail.academy.prefs.pyeditor', v)", "codemirror")
+    p.evaluate(IDB_WRITE, [json.dumps(PYTHON_FIXTURE["data"])])
+    reload(p)
+    reload(p)
+
+
+def test_global_export_import_blank_profile_double_import_and_invalid_files(pybrowser, origins, tmp_path):
+    ctx_a, a = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(a)
+        act(a, "backup")
+        a.wait_for_selector("#exportPanel")
+        assert "Export all my Skilltrail data" in a.inner_text("#exportPanel")
+        assert "Export Finance data only" in a.inner_text("#exportPanel")
+        assert "Export Python work only" in a.inner_text("#exportPanel")
+        assert "Restore or merge a backup" in a.inner_text("#importPanel")
+        global_dl = download_click(a, '[data-action="global-export"]')
+        global_path = tmp_path / "global-backup.json"
+        global_dl.save_as(global_path)
+        wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+        env = json.loads(global_path.read_text(encoding="utf-8"))
+        assert env["format"] == "skilltrail.academy.global-backup" and env["version"] == 1
+        assert env["product"]["name"] == "Skilltrail Academy"
+        assert env["sections"]["finance"]["format"] == "skilltrail.academy.backup"
+        assert env["sections"]["python"]["format"] == "skilltrail.python.backup"
+        assert env["sections"]["preferences"]["data"] == {"theme": "dark", "pythonEditor": "codemirror"}
+        assert business_finance(env["sections"]["finance"]["data"]["state"]) == business_finance(FINANCE_FIXTURE["state"])
+        assert env["sections"]["python"]["data"] == PYTHON_FIXTURE["data"]
+        inv = {x["section"]: x for x in env["inventory"]}
+        assert inv["finance"]["counts"]["attempts"] == 2 and inv["finance"]["counts"]["games"] == 1
+        assert inv["python"]["counts"]["projects"] == 1 and inv["python"]["counts"]["attempts"] == 4
+
+        ctx_b, b = new_page(pybrowser, origins)
+        try:
+            act(b, "backup")
+            b.set_input_files("#globalImportFile", str(global_path))
+            wait_until(b, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            preview = b.inner_text("#globalImportPreview")
+            assert "Finance & Analytics:" in preview and "Python workspace:" in preview and "Preferences:" in preview
+            assert "will add theme, pythonEditor" in preview or "will add theme" in preview
+            # Preview never changes storage.
+            assert b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") is None
+            assert saved(b) in (None, {"schema": "skilltrail.python", "version": 1, "exercises": {}, "attempts": [], "help": []})
+            act(b, "global-import-confirm")
+            wait_until(b, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+            reload(b)
+            assert business_finance(json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+            assert saved(b) == PYTHON_FIXTURE["data"]
+            assert b.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "dark"
+            assert b.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
+            assert b.evaluate("document.body.classList.contains('dark')") is True
+            before_finance = b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')")
+            before_python = saved(b)
+
+            # Second import of the same global file: no duplicates, nothing lost.
+            act(b, "backup")
+            b.set_input_files("#globalImportFile", str(global_path))
+            wait_until(b, "document.getElementById('globalImportPreview').textContent.includes('0 new records')")
+            preview2 = b.inner_text("#globalImportPreview")
+            assert "0 code/file revisions, 0 attempts and 0 help records to add" in preview2
+            assert "nothing to add" in preview2
+            assert "Import 0 items" in preview2
+            act(b, "global-import-confirm")
+            wait_until(b, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+            reload(b)
+            assert b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") == before_finance
+            assert saved(b) == before_python
+
+            # Invalid or wrong-format files are refused without changing anything.
+            wrong = tmp_path / "finance-only.json"
+            wrong.write_text(json.dumps({"format": "skilltrail.academy.backup", "version": 1, "raw": {}, "state": None}), encoding="utf-8")
+            act(b, "backup")
+            b.set_input_files("#globalImportFile", str(wrong))
+            wait_until(b, "document.getElementById('globalPreviewError') && document.getElementById('globalPreviewError').textContent.includes('Finance-only backup')")
+            assert "Nothing imported" in b.inner_text("#globalPreviewError")
+            bad = tmp_path / "corrupt.json"
+            bad.write_text("{not json", encoding="utf-8")
+            b.set_input_files("#globalImportFile", str(bad))
+            wait_until(b, "document.getElementById('globalPreviewError') && document.getElementById('globalPreviewError').textContent.includes('not valid JSON')")
+            assert b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") == before_finance
+            assert saved(b) == before_python
+            assert not b.errors and not a.errors
+        finally:
+            ctx_b.close()
+    finally:
+        ctx_a.close()
+
+
+def test_global_import_partial_failure_keeps_journal_and_recovers(pybrowser, origins, tmp_path):
+    ctx_a, a = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(a)
+        act(a, "backup")
+        global_dl = download_click(a, '[data-action="global-export"]')
+        global_path = tmp_path / "global-for-partial.json"
+        global_dl.save_as(global_path)
+        wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+
+        ctx_c, c = new_page(pybrowser, origins)
+        try:
+            # Existing preference differs: it must be kept on conflict.
+            c.evaluate("localStorage.setItem('skilltrail.academy.prefs.theme', 'light')")
+            reload(c)
+            c.evaluate("""() => {
+              window.__origSetItem = Storage.prototype.setItem;
+              Storage.prototype.setItem = function(k, v) {
+                if (k === 'skilltrail.academy.finance.v3') throw new DOMException('Synthetic quota failure', 'QuotaExceededError');
+                return window.__origSetItem.call(this, k, v);
+              };
+            }""")
+            act(c, "backup")
+            c.set_input_files("#globalImportFile", str(global_path))
+            wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            act(c, "global-import-confirm")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import incomplete')")
+            outcome = c.inner_text("#globalOutcome")
+            assert "Finance & Analytics: failed" in outcome and "Python workspace: imported" in outcome
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") is None
+            assert saved(c) == PYTHON_FIXTURE["data"]
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "light"
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
+            journal = json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
+            assert journal["state"] == "incomplete"
+            assert journal["sections"] == {"finance": "failed", "python": "done", "preferences": "done"}
+            assert c.locator("#globalJournalNotice").count() == 1
+
+            # Reload restores the native localStorage API; the journal survives and offers controlled recovery.
+            reload(c)
+            act(c, "backup")
+            assert c.locator("#globalJournalNotice").count() == 1
+            assert "finance: failed" in c.inner_text("#globalJournalNotice")
+            c.set_input_files("#globalImportFile", str(global_path))
+            wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            preview = c.inner_text("#globalImportPreview")
+            assert "Finance & Analytics:" in preview and "Python workspace: 0 code/file revisions, 0 attempts and 0 help records to add" in preview
+            act(c, "global-import-confirm")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+            assert business_finance(json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+            assert saved(c) == PYTHON_FIXTURE["data"]
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "light"
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
+            reload(c)
+            act(c, "backup")
+            assert c.locator("#globalJournalNotice").count() == 0
+            assert business_finance(json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+            assert saved(c) == PYTHON_FIXTURE["data"]
+            assert not c.errors and not a.errors
+        finally:
+            ctx_c.close()
+    finally:
+        ctx_a.close()
+
+
+def test_global_export_waits_for_pending_python_save(pybrowser, origins, tmp_path):
+    ctx, p = new_page(pybrowser, origins)
+    try:
+        open_python_home(p)
+        act(p, "py-open-py0.ctr")
+        p.wait_for_selector("#pyCode")
+        p.fill("#pyCode", "# pending typed code before export\n")
+        # Navigate immediately, before the 500 ms autosave timer fires.
+        act(p, "backup")
+        p.wait_for_selector("#exportPanel")
+        dl = download_click(p, '[data-action="global-export"]')
+        path = tmp_path / "pending-global.json"
+        dl.save_as(path)
+        wait_until(p, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+        env = json.loads(path.read_text(encoding="utf-8"))
+        ex = env["sections"]["python"]["data"]["exercises"]["py0.ctr"]
+        head = next(r for r in ex["revisions"] if r["id"] == ex["head"])
+        assert head["code"] == "# pending typed code before export\n"
+        assert saved(p)["exercises"]["py0.ctr"]["revisions"][-1]["code"] == "# pending typed code before export\n"
+        assert not p.errors
+    finally:
+        ctx.close()
