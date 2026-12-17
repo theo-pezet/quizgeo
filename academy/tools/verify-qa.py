@@ -5,9 +5,10 @@
 Fails (exit 1) unless:
 - every file of academy/ and runner/ matches its manifest (sha256, size),
   with no extra and no missing file;
-- the product is the audited one: nothing under academy/ differs from the
-  product commit except the deployment tooling and the reviewed QA fixes
-  listed in academy/deploy/qa-fixes.json (release.json records all three);
+- the product is the approved QA4 one: release.json names the pinned product
+  commit and nothing under academy/ differs from it except the deployment
+  tooling and the reviewed QA fixes listed in academy/deploy/qa-fixes.json
+  (empty for QA4; release.json records all three);
 - the two bundles are strictly separate (no runner file or wheel in Academy,
   no Academy page, script or data in the runner);
 - the origins are the QA ones, in runner config.json, Academy's
@@ -26,6 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "qa-dist"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
+EXPECTED_PRODUCT = "011d770ee7ea62d0e789ff08e8c7466b6960a7c4"
 problems = []
 
 
@@ -37,18 +39,28 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-release = json.loads((DIST / "release.json").read_text())
+release = json.loads((DIST / "release.json").read_text(encoding="utf-8"))
 for key in ("source", "product", "academyOrigin", "runnerOrigin"):
     if not release.get(key):
         fail(f"release.json: {key} missing")
+if release.get("product") != EXPECTED_PRODUCT:
+    fail(f"release.json: product {release.get('product')} is not the approved QA4 product {EXPECTED_PRODUCT}")
 if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER:
     fail("release.json: unexpected origins")
-# Differences from the audited product are allowed only for the reviewed QA
-# fixes listed in academy/deploy/qa-fixes.json (recorded in release.json).
-allowed = {f for fix in release.get("qaFixes", []) for f in fix.get("files", [])}
+try:
+    qa_fixes = json.loads((ROOT / "academy" / "deploy" / "qa-fixes.json").read_text(encoding="utf-8"))["fixes"]
+    expected_fixes = [{"id": fix["id"], "files": fix["files"]} for fix in qa_fixes]
+except Exception as e:
+    fail(f"qa-fixes.json unreadable: {e}")
+    expected_fixes = []
+if release.get("qaFixes") != expected_fixes:
+    fail("release.json: qaFixes does not match academy/deploy/qa-fixes.json")
+# Differences from the pinned product are allowed only for the reviewed QA
+# fixes listed in academy/deploy/qa-fixes.json (empty for QA4).
+allowed = {f for fix in expected_fixes for f in fix.get("files", [])}
 unexpected = [f for f in release.get("productDiff", []) if f not in allowed]
 if unexpected:
-    fail(f"product differs from {release.get('product')} outside the listed QA fixes: {unexpected[:10]}")
+    fail(f"product differs from {EXPECTED_PRODUCT} outside the listed QA fixes: {unexpected[:10]}")
 
 for name in ("academy", "runner"):
     root = DIST / name

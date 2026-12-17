@@ -14,9 +14,14 @@ HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
-# The audited product (Forge). The bundle must equal it, apart from the
-# deployment tooling listed below; verify-qa.py refuses any other difference.
-PRODUCT = os.environ.get("QA_PRODUCT_COMMIT", "8841fcae09de8e4b94e6624d9a01b66589eb21e9")
+# QA4 approved product (CONSOLIDATION). The bundle must equal this commit,
+# apart from the deployment tooling listed below; verify-qa.py independently
+# pins the same product and refuses any difference outside the reviewed QA
+# fixes list (empty for QA4: QA-001..QA-004 are part of the product).
+PRODUCT = "011d770ee7ea62d0e789ff08e8c7466b6960a7c4"
+requested = os.environ.get("QA_PRODUCT_COMMIT")
+if requested and requested != PRODUCT:
+    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA4 product is pinned to " + PRODUCT)
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 def copy(src, dest):
@@ -80,6 +85,13 @@ def main():
         print(root.name, len(files), sum(p.stat().st_size for p in files), "bytes")
     assert not (app / "python-runner").exists()
     assert not (runner / "academy.mjs").exists()
+    try:
+        resolved = subprocess.check_output(["git", "rev-parse", "--verify", PRODUCT + "^{commit}"], cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
+        if resolved != PRODUCT:
+            raise SystemExit("Pinned QA product does not resolve to its exact commit: " + PRODUCT)
+        subprocess.check_call(["git", "merge-base", "--is-ancestor", PRODUCT, "HEAD"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        raise SystemExit("Pinned QA product commit is missing or is not an ancestor of HEAD: " + PRODUCT)
     diff = subprocess.check_output(["git", "diff", "--name-only", PRODUCT, "HEAD", "--", "academy", *TOOLING], cwd=ROOT).decode().split()
     fixes = json.loads((ROOT / "academy" / "deploy" / "qa-fixes.json").read_text())["fixes"]
     write(OUT / "release.json", {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(), "product": PRODUCT, "productDiff": diff, "qaFixes": [{"id": f["id"], "files": f["files"]} for f in fixes], "academyOrigin": HOST, "runnerOrigin": RUNNER, "pyodide": "314.0.8", "packages": PACKAGES})
