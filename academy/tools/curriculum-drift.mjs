@@ -17,6 +17,7 @@
 //   --github  also prints GitHub annotations (::warning / ::notice)
 
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { liveInventory, SNAPSHOT } from "./mobile-inventory.mjs";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -76,7 +77,7 @@ export function format(r) {
   return lines.join("\n");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const r = classify(json(SNAPSHOT), liveInventory(), json("curriculum/python.json"), json("curriculum/python-activities.json"), loadAliases());
   console.log(format(r));
   if (process.argv.includes("--github")) {
