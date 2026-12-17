@@ -315,6 +315,45 @@ test("import refuses to start when the recovery journal cannot be written or is 
   assert.equal(clearImportJournal(corrupt), true);
 });
 
+test("storage failure edges: unreadable Finance parts, unreadable preferences, silent journal corruption and journal clear failure", async () => {
+  // A structurally valid Finance backup may carry unreadable saved bytes; they are reported, not imported.
+  const brokenFinance = exportBundle({ [FIN_KEY]: "{broken" }, null, AT);
+  const brokenEnv = buildGlobalBackup({ finance: brokenFinance, python: nativePython(), preferences: {}, exportedAt: AT });
+  const brokenParsed = parseGlobalBackup(JSON.stringify(brokenEnv));
+  assert.deepEqual(brokenParsed.finance.unreadable, [FIN_KEY]);
+  const brokenPreview = previewGlobalImport(brokenParsed, { financeState: emptyFinanceState(), pythonData: emptyPythonData(), preferenceRaw: {} });
+  assert.equal(brokenPreview.finance.unreadable, 1);
+  assert.equal(brokenPreview.finance.added, 0);
+
+  assert.throws(() => applyPreferences({ getItem() { throw Error("denied"); } }, { theme: "dark" }), /could not be read/);
+  const deniedRead = { getItem() { throw Error("denied"); } };
+  assert.throws(() => readPreferenceRaw(deniedRead), /unavailable/);
+  assert.throws(() => readPreferences(deniedRead), /unavailable/);
+
+  // setItem that silently stores truncated text: journal verification refuses it before any adapter runs.
+  const corrupting = memory();
+  const realSet = corrupting.setItem;
+  corrupting.setItem = (k, v) => realSet(k, String(v).slice(0, -1));
+  let called = 0;
+  const adapter = () => {
+    called++;
+    return { ok: true };
+  };
+  assert.throws(() => writeImportJournal(corrupting, { format: "x" }), /Could not write the import recovery journal/);
+  const aborted = await applyGlobalImport({ parsed: fakeParsed(), journalStorage: corrupting, applyFinance: adapter, applyPython: adapter, applyPreferences: adapter });
+  assert.equal(aborted.ok, false);
+  assert.equal(called, 0);
+  assert.match(aborted.error, /nothing was changed/);
+
+  // All sections imported, but the recovery notice cannot be removed: success is reported with an explicit warning.
+  const noRemove = memory({}, { failRemove: true });
+  const ok = await applyGlobalImport({ parsed: fakeParsed(), journalStorage: noRemove, applyFinance: adapter, applyPython: adapter, applyPreferences: adapter });
+  assert.equal(ok.ok, true);
+  assert.ok(ok.journal);
+  assert.match(ok.journalError, /could not be cleared/);
+  assert.equal(readImportJournal(noRemove).state, "in_progress");
+});
+
 test("Python counts helper reports exercises, revisions, attempts, help and projects", () => {
   const counts = pythonCounts(PYTHON_FIXTURE.data);
   assert.equal(counts.attempts, PYTHON_FIXTURE.data.attempts.length);

@@ -418,3 +418,91 @@ def test_global_export_waits_for_pending_python_save(pybrowser, origins, tmp_pat
         assert not p.errors
     finally:
         ctx.close()
+
+
+def test_global_import_python_indexeddb_failure_keeps_existing_data_and_recovers(pybrowser, origins, tmp_path):
+    ctx_a, a = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(a)
+        act(a, "backup")
+        dl = download_click(a, '[data-action="global-export"]')
+        global_path = tmp_path / "global-python-failure.json"
+        dl.save_as(global_path)
+        wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+
+        ctx_c, c = new_page(pybrowser, origins)
+        try:
+            existing = {
+                "schema": "skilltrail.python", "version": 2,
+                "exercises": {"py0.ctr": {"head": "r-existing", "revisions": [{"id": "r-existing", "at": "2026-12-01T10:00:00.000Z", "kind": "start", "code": "# existing local code\n"}]}},
+                "attempts": [], "help": [], "projects": {},
+            }
+            c.evaluate(IDB_WRITE, [json.dumps(existing)])
+            reload(c)
+            assert saved(c) == existing
+            c.evaluate("""() => {
+              const orig = IDBObjectStore.prototype.put;
+              window.__origPut = orig;
+              IDBObjectStore.prototype.put = function(value, key) {
+                if (key === 'state' && value && Number(value.rev) > 1) throw new DOMException('Synthetic IndexedDB quota failure', 'QuotaExceededError');
+                return orig.call(this, value, key);
+              };
+            }""")
+            act(c, "backup")
+            c.set_input_files("#globalImportFile", str(global_path))
+            wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            act(c, "global-import-confirm")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import incomplete')")
+            outcome = c.inner_text("#globalOutcome")
+            assert "Finance & Analytics: imported" in outcome
+            assert "Python workspace: failed" in outcome and "Existing saved Python work is unchanged" in outcome
+            assert business_finance(json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+            assert saved(c) == existing, "failed IndexedDB write must leave the persisted Python document untouched"
+            journal = json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
+            assert journal["sections"] == {"finance": "done", "python": "failed", "preferences": "done"}
+
+            reload(c)
+            act(c, "backup")
+            assert c.locator("#globalJournalNotice").count() == 1
+            c.set_input_files("#globalImportFile", str(global_path))
+            wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            act(c, "global-import-confirm")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+            merged = saved(c)
+            assert merged["exercises"]["py0.ctr"]["head"] == "r-existing", "existing head is kept on conflict"
+            assert any(r["id"] == "r-existing" and r["code"] == "# existing local code\n" for r in merged["exercises"]["py0.ctr"]["revisions"])
+            assert len(merged["attempts"]) == len(PYTHON_FIXTURE["data"]["attempts"])
+            assert "recovery-project" in merged["projects"]
+            assert not c.errors and not a.errors
+        finally:
+            ctx_c.close()
+    finally:
+        ctx_a.close()
+
+
+def test_global_import_read_only_tab_does_not_offer_or_run_confirm(pybrowser, origins, tmp_path):
+    ctx_b, b = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(b)
+        act(b, "backup")
+        dl = download_click(b, '[data-action="global-export"]')
+        global_path = tmp_path / "global-readonly.json"
+        dl.save_as(global_path)
+        wait_until(b, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+        # A second tab in the same context cannot take the write lock (read-only).
+        second = ctx_b.new_page()
+        second.goto(origins[0] + "/")
+        second.wait_for_selector("#nav button")
+        act(second, "backup")
+        second.set_input_files("#globalImportFile", str(global_path))
+        wait_until(second, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        preview = second.inner_text("#globalImportPreview")
+        assert "This tab is read-only" in preview
+        assert second.locator('[data-action="global-import-confirm"]').count() == 0
+        assert json.loads(second.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))["attempts"] == FINANCE_FIXTURE["state"]["attempts"]
+        assert saved(second) == PYTHON_FIXTURE["data"]
+        second.close()
+        assert not b.errors
+    finally:
+        ctx_b.close()
