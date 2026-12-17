@@ -23,7 +23,8 @@ Personal Alpha (`skilltrail.theo-pezet.fr`) is in no configuration here.
    Pyodide 314.0.8 and the 15 wheels, each checked against the lock-file
    sha256; builds both bundles (`tools/build-qa.py`); refuses to continue
    unless `tools/verify-qa.py` passes (manifests, separation, origins, CSPs,
-   and **no product difference from the audited Forge commit 8841fca**);
+   and **no product difference from the pinned approved product commit**:
+   audited Forge 8841fca for QA3, CONSOLIDATION P4 011d770 for QA4);
    deploys the runner, checks it from outside, deploys Academy, checks both
    from outside (`tools/check-qa-live.py`).
 4. The job summary records `release.json` (source commit, product commit,
@@ -102,6 +103,7 @@ goes with the Worker's domain).
 | 2026-12-16 15:36 | `academy-qa/deploy-2026-12-16-qa1` | 9ba1c29 | ec9c7660-ca4c-431f-b850-c0f374da02a7 | — (not deployed) | Runner uploaded; its check ran before workers.dev had propagated (error 1042) and stopped the job before Academy, by design. Checks now wait up to 4 minutes. |
 | 2026-12-16 15:4x | `academy-qa/deploy-2026-12-16-qa2` | 42da58f (product 8841fca) | fbdfffe2-a73d-46d9-b8ee-d3299ab9d2f9 | 72518303-fcbc-4a35-981a-bd679da1d3fc | Success, 19/19 external checks (runner headers, CSP, MIME, config, wheel, separation; Academy anonymous → Access on `/`, a data file and a script; Academy absent from workers.dev). Custom domain attached once after the Academy Worker was created (workers.dev and previews confirmed off first). |
 | 2026-12-16 17:5x | `academy-qa/deploy-2026-12-16-qa3` | 1ec7768 (product 8841fca + QA-001…004, `deploy/qa-fixes.json`) | 5596937b-5a81-4626-a63a-b5d2e29bbb21 | a898c8ee-b877-4445-8e90-1422b37b0aca | Success, 19/19 external checks; the custom domain stayed attached through a redeploy. Real-browser check (Chrome, desktop): see below. |
+| 2026-12-17 14:43 | `academy-qa/deploy-2026-12-17-qa4` | 8c3be69 (product 011d770; packaging 0f930d0) | 0207e6c2-7c63-46e3-9f3e-1443a487e45c | 6da81e36-075b-48dd-9009-dba8e3f7ae9e | Success, approved by the founder in environment `academy-qa`; build/verify passed (product 011d770 + fixes [], source 8c3be69); Runner then Academy; 19/19 external checks (Academy → Access, absent from workers.dev). See QA4 section below. |
 
 The first run was also stuck in "queued" with no runner assigned for 50 minutes; cancelling and re-running it fixed that (no change needed in the workflow).
 
@@ -113,6 +115,14 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - Saving: the editor's code matched the database after an autosave.
 - Multi-file project (Campaign template, own copy): run and own tests executed across files (the template's `NotImplementedError` stub and 2/4 own tests are expected).
 - Not checked: Firefox, Safari, mobile; a cold start on a machine that never opened the runner (covered by the first-ever QA check and by CI).
+
+## QA4 deployment (2026-12-17, GitHub Actions, approved in `academy-qa`)
+
+- Workflow **Academy QA deploy** run 50078658780 on tag `academy-qa/deploy-2026-12-17-qa4`, source `8c3be697dfac7302d194e922322eafa7b5129949` (product P4 `011d770ee7ea62d0e789ff08e8c7466b6960a7c4`; packaging `0f930d0f8c1e411bb4a7e4c996a462fc41c38135`), completed success at 2026-12-17 14:43:42 UTC after founder approval of environment `academy-qa`.
+- Build and verify before upload: `academy 96 2497804 bytes`, `runner 28 45387616 bytes`; `QA bundles verified: product 011d770ee7ea62d0e789ff08e8c7466b6960a7c4 + fixes [], source 8c3be697dfac7302d194e922322eafa7b5129949`.
+- Runner deployed first: version `0207e6c2-7c63-46e3-9f3e-1443a487e45c`; 15/15 runner external checks passed before Academy deployment.
+- Academy deployed second: version `6da81e36-075b-48dd-9009-dba8e3f7ae9e`; final external checks 19/19 passed (runner headers, CSP, MIME, config, wheel and separation; Academy `/`, `/python/runner-origin.json` and `/academy.mjs` anonymously redirected to Cloudflare Access; Academy not served on workers.dev). Independently re-run locally with `tools/check-qa-live.py --wait 60`: 19/19 passed, exit 0.
+- No Access, DNS, payment, workflow, mobile or Personal Alpha change; no new feature. Authenticated QA4 browser check through Access (Backup page, global export/import, native restores) remains for the owner; not performed by this automated deployment.
 
 ## Known anomalies
 
