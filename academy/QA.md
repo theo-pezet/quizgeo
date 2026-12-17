@@ -47,7 +47,7 @@ python3 academy/tools/verify-qa.py qa-dist
 
 - Les tests de contenu Python nécessitent Pyodide ; les exercices pandas/SciPy/matplotlib/tzdata sont **ignorés** si leurs wheels ne sont pas présentes. Vérifier explicitement qu'ils ont été exécutés.
 - Sous Windows, le checkout doit préserver les fins de ligne LF (`core.autocrlf=false`) : les tests lisent les CSV et le bundle CodeMirror avec des empreintes/parseurs sensibles aux CRLF. Un alias `python3` est attendu par certains tests.
-- Les tests de contenu Pyodide en Node supposent un chemin POSIX ; sous Windows, certains échouent avant d'exécuter Python (limite du harnais de test, pas du produit). La CI Linux reste la référence pour ces tests.
+- Le harnais Node Pyodide utilise `fileURLToPath` pour l'URL du runtime ; le test ZIP échange du JSON avec le sous-processus Python et décode strictement l'UTF-8, sans dépendre de la page de code ni des fins de ligne de la console. Les outils `academy/tools/*.mjs` détectent leur exécution directe via `pathToFileURL`.
 - `python-scientific-stack.yml` ne s'exécute sur push que pour `academy/forge` ; `academy-tests.yml` installe Pyodide sans les wheels scientifiques et ignore donc ces exercices sur `academy/checkpoint-qa`. Toute validation scientifique doit être lancée explicitement ou couverte par le job scientifique.
 
 ## CI et garde-fous
@@ -79,10 +79,10 @@ python3 academy/tools/verify-qa.py qa-dist
 | ID | Priorité | Sujet | État / note |
 |---|---|---|---|
 | CP-001 | — | Concurrence entre onglets sous Firefox | À vérifier dans les conditions QA3 |
-| CP-002 | P1 | Cas limites statistiques de proportions | Ouvert ; contrat à trancher (zéro conversion, variance groupée nulle, entrées invalides) |
+| CP-002 | P1 | Cas limites statistiques de proportions | Corrigé sur `academy/consolidation` (fondation 02, Python puis JavaScript) : `rel=None`, `z`/`p=None` si variance groupée nulle, z-test non applicable, entrées invalides refusées, appelants JS protégés contre `null` ; à valider en revue indépendante |
 | CP-003 | P1 | Versionnement historique des preuves | Corrigé sur `academy/consolidation` (fondation 01) et durci (fondation 02) : référentiels figés + `evaluationRef` + manifeste SHA-256 append-only, conflits d'import et références inconnues couverts ; à valider en revue indépendante |
 | CP-004 | — | Généralisation des évaluations | À vérifier (variantes/graines) |
-| CP-005 | — | `month_to_date` le premier du mois | Ouvert ; contrat à corriger (`None` proposé) |
+| CP-005 | — | `month_to_date` le premier du mois | Corrigé sur `academy/consolidation` (fondation 02) : `py5.periods` v2, `month_to_date=None` le 1er, intervalles inclusifs les autres jours, référentiel v1 conservé ; à valider en revue indépendante |
 | CP-006 | — | Accessibilité lecteur d'écran CodeMirror | Non démontrée ; option non par défaut |
 | CP-007 | — | Confirmation prématurée des sauvegardes | Corrigé QA3 en usage normal ; scénarios de défaillance à examiner |
 | CP-008 | P1 | Défaillance et saturation du stockage | À vérifier (quota, écriture, interruption, concurrence) |

@@ -37,3 +37,24 @@ Format : `ID — date — statut — décision — justification / conséquences
 - Le format de sauvegarde Python reste compatible : `evaluationRef` est un champ optionnel additif ; aucune migration de masse n'est nécessaire.
 
 **Conséquences :** les tests qui modifient les objectifs ou ajoutent des tests à un exercice ne peuvent plus changer silencieusement le sens des preuves passées. Voir `QA.md` et `python/STORAGE.md`.
+
+## D-004 — 2026-12-17 — Acceptée
+
+**`month_to_date` le premier jour du mois (CP-005).**
+
+- Pour `report_periods(today)`, `month_to_date` vaut `None` lorsque `today.day == 1` : aucun jour du mois courant n'est encore terminé.
+- Les autres jours, la période va du 1er du mois à la veille, bornes incluses ; les autres périodes (`week`, `previous_week`, `rolling_28`) gardent leur contrat.
+- L'exercice `py5.periods` passe en version 2 ; le référentiel `py5.periods@1` reste figé et les preuves v1 restent interprétées avec lui.
+
+**Conséquences :** plus d'intervalle inversé le 1er du mois ; une nouvelle tentative v2 est évaluée avec ses nouveaux tests (premier jour, 1er janvier, année bissextile, bornes, changement d'année).
+
+## D-005 — 2026-12-17 — Acceptée
+
+**Résultats statistiques indéfinis explicites (CP-002).**
+
+- Un relative lift calculé avec un taux de contrôle nul est indéfini : `None` en Python, seul contrat de relative lift exposé aujourd'hui. Il n'est jamais présenté comme 0 ; les générateurs JavaScript existants gardent un taux de contrôle strictement positif.
+- Une variance groupée nulle rend le z-test non applicable : `z` et `p` valent `None`/`null` avec une raison explicite ; le test n'est jamais présenté comme non significatif. L'écart absolu et l'intervalle de Newcombe, mathématiquement définis, restent calculés ; le test exact de Fisher reste une méthode distincte.
+- En Python, les échantillons invalides (non entiers, effectifs négatifs ou nuls, conversions hors bornes, valeurs non finies) lèvent `ValueError`.
+- En JavaScript, les appelants de `twoPropZTest` vérifient explicitement `pValue !== null` avant toute comparaison numérique ; les générateurs Finance existants, à taux de contrôle strictement positif, restent inchangés.
+
+**Conséquences :** `py4.ab-test` passe en version 2 avec un nouveau référentiel ; le modèle et les tests du projet 3 suivent le même contrat ; les résultats ordinaires restent inchangés aux tolérances prévues.

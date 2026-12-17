@@ -1,6 +1,6 @@
 # Skilltrail Academy — état courant
 
-**Dernière mise à jour :** 2026-12-17 (fondation OpenCode 01)
+**Dernière mise à jour :** 2026-12-17 (fondation OpenCode 02)
 
 **Base documentée :** `academy/checkpoint-qa` @ `ff1983778734e5f15f47d6b1136bc64016e2fa6d`
 
@@ -27,16 +27,17 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 ## Anomalies et limites de validation
 
 - **Résolues sur QA :** QA-001 (cache Service Worker / redirection du Runner), QA-002 (reprise d'écriture entre onglets), QA-003 (catalogue des missions), QA-004 (messages d'état et confirmation d'écriture). Détail dans `DEPLOY-QA.md`.
-- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-002 (cas limites de proportions), CP-004 (généralisation), CP-005 (`month_to_date` au 1er du mois), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-008 (stockage saturé/échec), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-011 à CP-013 (découplage, contrat des laboratoires, persistance), CP-014 (test multifichier intermittent), DR-001/DR-002 (sauvegardes). CP-003 (versionnement des preuves) est corrigé sur `academy/consolidation` dans la fondation 01, en attente de revue. Voir `QA.md`.
+- **Corrigées sur `academy/consolidation` (fondation 02, en attente de revue indépendante) :** CP-003 (référentiels d'évaluation figés + manifeste SHA-256 append-only), CP-005 (`py5.periods` v2 : `month_to_date` vaut `None` le 1er du mois), CP-002 (relative lift `None`/`null` à taux de contrôle nul, z-test non applicable à variance groupée nulle, entrées invalides refusées ; Python et JavaScript).
+- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-004 (généralisation), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-008 (stockage saturé/échec), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-011 à CP-013 (découplage, contrat des laboratoires, persistance), CP-014 (test multifichier intermittent), DR-001/DR-002 (sauvegardes). Voir `QA.md`.
 - **Limites :** validation QA3 documentée sur Chrome ordinateur ; Firefox/Safari/mobiles non validés par cette recette. Restauration complète dans un profil vierge et double import non démontrés au niveau produit. Les contrôles hébergés ne sont pas rejoués localement.
 
 ## Prochaines priorités
 
-1. CP-003 : versionnement historique des preuves, déjà en cours sur `academy/consolidation`.
-2. CP-002 et CP-005 après validation du contrat de preuve et des référentiels.
-3. Sauvegarde globale et restauration vérifiable (DR-001, DR-002), préalable à Personal Alpha.
-4. Consolidation progressive des contrats de laboratoires et de persistance (CP-011 à CP-013), sans réécriture prématurée.
-5. Poursuite de FORGE (modules 6–7, projets 5–7) selon la feuille de route.
+1. Revue indépendante des corrections CP-003, CP-005 et CP-002 sur `academy/consolidation` (aucun push ni fusion en l'état).
+2. Sauvegarde globale et restauration vérifiable (DR-001, DR-002), préalable à Personal Alpha.
+3. Consolidation progressive des contrats de laboratoires et de persistance (CP-011 à CP-013), sans réécriture prématurée.
+4. Poursuite de FORGE (modules 6–7, projets 5–7) selon la feuille de route.
+5. Vérifications complémentaires restantes : CP-001, CP-004, CP-006 à CP-010, CP-014, puis validation hébergée navigateurs/mobiles.
 
 ## Références
 
