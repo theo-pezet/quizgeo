@@ -1,0 +1,256 @@
+# Skilltrail Academy — contrat commun des laboratoires (CP-012) et stockage (CP-013)
+
+- **Branche de référence :** `academy/core` (depuis `academy/checkpoint-qa` @ `9a35e2e3c68795b665dd15882f01736428efb6b5`, QA4 déployé)
+- **Statut :** première version implémentée et testée ; aucune nouvelle interface graphique, aucun faux laboratoire publié.
+
+Ce document décrit :
+
+- le contrat léger permettant d'intégrer un laboratoire sans ajouter de conditions spécifiques dans `academy.mjs` ;
+- l'intégration progressive de Finance & Analytics et Python Workspace ;
+- la stratégie de stockage et de sauvegarde pour les futurs laboratoires (ATLAS, NEURAL, SEO/GEO, Paid Acquisition, Marketing Strategy, CMO Leadership) ;
+- les limites volontaires de cette première version.
+
+---
+
+## 1. Principes
+
+1. **Composition, pas de cadre de plugins.** Un laboratoire est un objet descripteur JavaScript validé par `defineLab` puis enregistré dans `createLabRegistry`. Pas de chargement distant de code, pas de classe de base obligatoire, pas de modèle de données interne imposé.
+2. **Le noyau ignore l'identité des laboratoires.** Le shell résout les pages, les actions, les événements, les formulaires, le passeport et les bannières de révision par les méthodes du registre. Il ne contient plus de branche `if (page.startsWith("python"))` ni de table `labs` locale.
+3. **Chaque laboratoire garde son moteur.** Finance reste en `localStorage` (`skilltrail.academy.finance.v3` + lecture v1/v2), Python reste en IndexedDB (`skilltrail-python`) avec son Runner isolé et ses référentiels figés. Le contrat ne fusionne ni les stockages ni les politiques de preuve.
+4. **Intégration progressive.** Le workspace CAC historique de Finance reste rendu par le shell à travers un port explicite (`renderWorkspace`) ; il n'est pas réécrit. Les pages chapitres/leçons/révisions, les actions `l-*`, le passeport Finance, les bannières de révision et les soumissions de formulaires passent déjà par le contrat.
+5. **Aucun faux laboratoire dans l'interface.** Les entrées planifiées existantes restent des métadonnées (`status: "planned"`). La fixture `atlas-fixture` n'existe que dans `labs.test.mjs` et n'est jamais enregistrée par l'application.
+
+---
+
+## 2. Contrat d'un laboratoire disponible
+
+`defineLab(definition)` dans `academy/labs.mjs` valide la forme et retourne un descripteur gelé. Erreurs explicites si un champ requis ou un type de capacité est incorrect.
+
+### 2.1 Métadonnées communes (obligatoires)
+
+| Champ | Type | Rôle |
+|---|---|---|
+| `id` | slug minuscule `^[a-z][a-z0-9-]{1,39}$` | Identifiant stable, unique dans le registre |
+| `name` | chaîne non vide | Nom affiché dans la liste des laboratoires |
+| `description` | chaîne non vide | Description courte affichée |
+| `icon` | clé de `ui-kit.mjs` (`chart`, `code`, `search`, `mission`, `route`, `ai`, `skill`, `lab`) | Icône du laboratoire |
+| `status` | `"available"` ou `"planned"` | Un laboratoire `planned` est uniquement une métadonnée ; il n'a ni contenu, ni route, ni activité |
+
+### 2.2 Contenu et compétences (obligatoires pour `available`)
+
+```js
+content: {
+  version: 1,                       // entier >= 1, version du contenu du laboratoire
+  modules: () => [{ id, title, ... }],
+  activities: () => [{ id, moduleId, title, ... }],
+  skills: () => ["domaine.concept.facette", ...],
+}
+```
+
+- `modules()` et `activities()` décrivent le catalogue pour l'introspection et les tests ; les activités peuvent porter des champs propres au laboratoire.
+- `skills()` retourne les identifiants de compétences évaluées par ce laboratoire. Finance expose les compétences de `skills.mjs` ; Python expose celles de `python/skills.mjs`. Les deux registres restent distincts.
+- Les fonctions sont évaluées à l'appel : elles ne créent pas de copie parallèle du contenu.
+
+### 2.3 Navigation (obligatoire pour `available`)
+
+```js
+navigation: {
+  homePage: "python",                  // page d'accueil du laboratoire (unique dans le registre)
+  matchesPage: (page) => ...,          // true si ce laboratoire rend cette page
+  ownsAction: (action) => ...,         // true si cette action data-action lui appartient
+}
+```
+
+Le shell utilise exclusivement ces prédicats : cliquer un laboratoire disponible navigue vers `navigation.homePage` ; une page est déléguée au premier laboratoire disponible qui la revendique ; une action est déléguée à son propriétaire.
+
+### 2.4 Interface (obligatoire : `ui.render`)
+
+```js
+ui: {
+  render: (page) => htmlOuNull,        // rendu de la page revendiquée
+  activeNav: (page) => "lab",          // optionnel : entrée de navigation active (défaut "lab")
+  crumb: (page) => "Titre",            // optionnel : fil d'Ariane (défaut nom du laboratoire)
+  click: (action) => {},               // requis si ownsAction peut être vrai
+  input: (el) => {},                   // optionnel : événement input
+  change: (el) => {},                  // optionnel : événement change (peut être async)
+  keydown: (event) => {},              // optionnel : clavier
+  focusin: (el) => {},                 // optionnel : focus
+  handlesSubmit: (form) => bool,       // optionnel : revendique un formulaire
+  submit: (form) => {},                // requis si handlesSubmit peut être vrai
+  passport: () => html,                // optionnel : contribution au Skill Passport
+  reviewBanner: () => html,            // optionnel : contribution aux révisions (accueil)
+  describeSessionSlot: (slot) => texte | null, // optionnel : libellé lisible d'une activité reprise
+}
+```
+
+Toutes les méthodes sont optionnelles sauf `render` (et `click`/`submit` si les prédicats correspondants peuvent renvoyer vrai). Un laboratoire sans révisions n'implémente pas `reviewBanner` ; un laboratoire sans reprise de session n'implémente pas `describeSessionSlot`.
+
+### 2.5 Capacités optionnelles
+
+```js
+progress: (donnéesNatives) => ({
+  attempts, completedActivities, // clés communes conseillées
+  ...                            // compteurs propres au laboratoire autorisés
+}),
+
+backup: {
+  section: "python",               // clé de section stable
+  nativeFormat: "skilltrail.python.backup",
+  versions: [1, 2],                // versions natives acceptées
+  engine: "IndexedDB",             // moteur de stockage natif
+  capabilities: ["export", "preview", "merge", "restore"], // optionnel
+}
+```
+
+- `progress` est une fonction pure sur les données natives du laboratoire ; elle lit des faits stockés et ne recalcule pas les verdicts de preuve.
+- `backup` est un descripteur validé par `validateBackupAdapter` (section slug, format natif, versions entières positives, moteur, capacités optionnelles). Il ne fusionne pas les moteurs et ne recopie pas les données.
+
+---
+
+## 3. Registre (`createLabRegistry`)
+
+`createLabRegistry(definitions)` dans `academy/labs.mjs` :
+
+- valide chaque descripteur via `defineLab` ;
+- refuse les `id` dupliqués et les `homePage` dupliqués parmi les laboratoires disponibles ;
+- expose un objet gelé :
+
+| Méthode | Rôle |
+|---|---|
+| `contractVersion` | `1` |
+| `all()`, `available()`, `planned()` | Copies des listes (ordre d'enregistrement = ordre d'affichage) |
+| `get(id)`, `at(index)`, `indexOf(id)` | Accès par identifiant ou position |
+| `page(page)` | `{ lab, html, activeNav, crumb }` du premier laboratoire disponible qui revendique la page, ou `null` |
+| `actionOwner(action)`, `click(action)` | Routage d'une action `data-action` vers son laboratoire |
+| `dispatchInput`, `dispatchChange`, `dispatchKeydown`, `dispatchFocusin` | Délégation des événements aux laboratoires disponibles |
+| `submit(form)` | Délègue au laboratoire dont `handlesSubmit(form)` est vrai ; `false` si aucun |
+| `passportSections()` | Sections de passeport fournies par les laboratoires (`{ lab, html }`) |
+| `reviewBanners()` | Bannières de révision fournies par les laboratoires |
+| `describeSessionSlot(slot)`, `describeSessionSlots(slots)` | Libellé lisible d'une activité reprise (premier laboratoire qui la reconnaît, sinon slot brut) |
+| `progressFor(id, data)` | Résumé de progression natif du laboratoire |
+| `backupAdapters()` | Descripteurs de sauvegarde natifs des laboratoires disponibles |
+
+Le registre est construit dans `academy.mjs` avec Finance, Python et les six entrées planifiées existantes (SEO & GEO, Paid Acquisition, Marketing Strategy, Web Development, AI Engineering, CMO Leadership), sans modifier l'ordre affiché.
+
+---
+
+## 4. Intégration de Finance et Python
+
+### Finance & Analytics — `academy/labs-finance.mjs`
+
+- `id: "finance"`, `name: "Finance & Analytics"`, `icon: "chart"`, `status: "available"`.
+- `content.version = CONTENT_VERSION` (3) ; modules = `CHAPTERS` ; activités = `LESSONS` ; compétences = `skills.mjs`.
+- Pages revendiquées : `finance`, `workspace` (port historique `renderWorkspace`), `review`, `review-item:*`, `chapter:*`, `lesson:*`. Actions : préfixe `l-`.
+- `ui.passport()` produit le panneau Finance existant (lignes `lessonsUI.passportRows()`, politique `POLICY`).
+- `ui.reviewBanner()` reprend `lessonsUI.reviewBanner()`.
+- `ui.handlesSubmit(form)` reconnaît `item`, `missionNote`, `quarterMonth`, `quarterDebrief` et délègue à `lessonsUI.submit`.
+- `ui.describeSessionSlot(slot)` : `train` → `Training`, `pro` → `Deep work`, `ex:<lesson>/<item>` → titre de la leçon + titre de l'élément, `rv:<lesson>/<item>@<skill>` → `Review · titre...`. C'est le correctif UX-001 : deux activités différentes ne sont plus toutes deux étiquetées « Deep work ».
+- `progress(state)` : compte tentatives, activités distinctes pratiquées, aides, notes et parties de simulateur.
+- `backup` : `{ section: "finance", nativeFormat: "skilltrail.academy.backup", versions: [1], engine: "localStorage", capabilities: ["export","preview","merge","restore"] }`.
+
+### Python Workspace — `academy/labs-python.mjs`
+
+- `id: "python"`, `name: "Python Workspace"`, `icon: "code"`, `status: "available"`.
+- `content.version = PYTHON_CONTENT_VERSION` (1 pour le catalogue actuel ; chaque exercice conserve sa propre version et son référentiel figé) ; modules = `MODULES` ; activités = `EXERCISES` ; compétences = `PYTHON_SKILLS`.
+- Pages revendiquées : `python` et `python:*`. Actions : préfixe `py-`.
+- `ui` délègue rendu, fil d'Ariane, clics, input, change, keydown et passeport à `pythonUI` ; `activeNav` vaut `lab`.
+- Pas de `reviewBanner` ni de `describeSessionSlot` : le laboratoire n'a pas ces besoins dans le shell actuel.
+- `progress(data)` : compte tentatives, exercices pratiqués, aides, projets et révisions (exercices + fichiers de projets).
+- `backup` : `{ section: "python", nativeFormat: "skilltrail.python.backup", versions: [1, 2], engine: "IndexedDB", capabilities: ["export","preview","merge","restore"] }`.
+
+### Ce qui a été extrait du shell (CP-011)
+
+- `academy/ui-kit.mjs` : `icons`, `icon`, `esc`, `btn`, `heading`, `labRows`, `navHtml` (présentation sans état métier).
+- `academy/labs.mjs` : contrat, validation et registre ; aucune dépendance au DOM ni aux données Finance/Python.
+- `academy/labs-finance.mjs`, `academy/labs-python.mjs` : descripteurs et contributions propres aux laboratoires ; le panneau de passeport Finance et les libellés de session quittent `academy.mjs`.
+- `academy.mjs` : `render()` consulte `registry.page(page)` ; clics via `registry.click(action)` ; événements via `registry.dispatch*` ; formulaires via `registry.submit(form)` ; passeport via `registry.passportSections()` ; bannière de révision via `registry.reviewBanners()` ; liste des laboratoires via `labrows()` alimentée par le registre ; clic laboratoire via `lab.navigation.homePage` ou message « planned ».
+- Sont conservés dans le shell, volontairement et temporairement : l'accueil, la bibliothèque de formules, la carrière, les missions (ligne Finance), le workspace CAC historique (port fourni à Finance), les panneaux de sauvegarde natifs Finance et l'historique de pratique. Aucun de ces éléments n'est requis pour qu'un troisième laboratoire soit enregistré, navigué, rendu ou contribue au passeport.
+
+---
+
+## 5. Ajouter un troisième laboratoire sans modifier le noyau
+
+Exemple de squelette (non publié) :
+
+```js
+// academy/labs-atlas.mjs (futur)
+import { defineLab } from "./labs.mjs";
+
+export function createAtlasLab({ ui }) {
+  return defineLab({
+    id: "atlas",
+    name: "ATLAS",
+    description: "Développement web",
+    icon: "code",
+    status: "available",
+    content: {
+      version: 1,
+      modules: () => [{ id: "html", title: "HTML" }],
+      activities: () => [{ id: "first-page", moduleId: "html", title: "Première page" }],
+      skills: () => ["web.html.write"],
+    },
+    navigation: {
+      homePage: "atlas",
+      matchesPage: (page) => page === "atlas" || page.startsWith("atlas:"),
+      ownsAction: (action) => action.startsWith("atlas-"),
+    },
+    ui: {
+      render: (page) => ui.render(page),
+      click: (action) => ui.click(action),
+      passport: () => ui.passport(),
+      describeSessionSlot: (slot) => ui.describeSessionSlot?.(slot) ?? null,
+    },
+    progress: (data) => ({ attempts: data?.attempts?.length ?? 0, completedActivities: data?.completed ?? 0 }),
+    backup: { section: "atlas", nativeFormat: "skilltrail.atlas.backup", versions: [1], engine: "localStorage" },
+  });
+}
+```
+
+Puis, dans l'assemblage du registre uniquement :
+
+```js
+const registry = createLabRegistry([
+  createFinanceLabDefinition({ lessonsUI, renderWorkspace: () => workspace() }),
+  createPythonLabDefinition({ pythonUI }),
+  createAtlasLab({ ui: atlasUI }),
+  ...PLANNED_LABS,
+]);
+```
+
+Aucune modification de `render()`, du gestionnaire de clics, des événements, du passeport ou de la liste des laboratoires n'est nécessaire. Le test unitaire `academy/labs.test.mjs` démontre ce mécanisme avec la fixture synthétique `atlas-fixture` (pages, actions, événements, formulaire, passeport, bannière de révision, libellé de session, progression et adaptateur de sauvegarde), sans l'enregistrer dans l'application publiée. Les entrées planifiées existantes restent sans contenu ni activités.
+
+Pour ATLAS et NEURAL, les entrées planifiées existantes (`web-development` et `ai-engineering`) sont les emplacements actuels dans la liste ; leur transformation en laboratoires disponibles se fera par un descripteur dédié et leur propre module de contenu/UI, sans modifier le noyau.
+
+---
+
+## 6. Stratégie de stockage et de sauvegarde (CP-013)
+
+### 6.1 État actuel préservé
+
+- **Finance (`localStorage`)** : `skilltrail.academy.finance.v3` (format v3), lecture des anciennes clés v1/v2 sans les modifier, préférences séparées (`skilltrail.academy.prefs.theme`), quarantaine des sauvegardes illisibles, verrou d'onglet via `navigator.locks`, sauvegarde native `skilltrail.academy.backup` v1.
+- **Python (`IndexedDB`)** : base `skilltrail-python`, magasin `kv` (`state`/`meta`), clé localStorage legacy `skilltrail.python.v1` conservée, format documentaire v2 (v1 lu et migré en mémoire), sauvegarde native `skilltrail.python.backup` v1/v2, référentiels d'évaluation figés, Runner isolé sur une autre origine.
+- **Sauvegarde globale v1** : format `skilltrail.academy.global-backup` v1 avec sections `finance`, `python`, `preferences` ; limites 20 000 000 octets / 5 000 000 caractères ; aperçu avant écriture ; fusion additive idempotente ; conflits conservés côté courant ; journal `skilltrail.academy.global-import.journal` lié au SHA-256 du fichier, sans copie de données ; application séquentielle par section sans atomicité inter-moteurs.
+- **Aucun stockage distant, cloud ou synchronisation réseau** n'est ajouté.
+
+### 6.2 Extension non destructive implémentée dans ACADEMY CORE 01
+
+- Chaque laboratoire disponible déclare un descripteur `backup` validé par `validateBackupAdapter` : section stable, format natif, versions, moteur, capacités. Finance et Python déclarent ainsi leurs formats/versions/moteurs existants, sans déplacer leurs données.
+- `registry.backupAdapters()` expose ces descripteurs pour l'outillage, les tests et les futurs adaptateurs globaux. Le format global v1 reste strictement inchangé (`skilltrail.academy.global-backup` v1, sections et validation inchangées) : aucun laboratoire supplémentaire ne peut être ajouté au v1 sans décision de format explicite.
+- Les tests `labs.test.mjs` vérifient les descripteurs, l'unicité des sections, la validation des formats/versions et l'immutabilité des constantes globales v1.
+
+### 6.3 Recommandation pour un futur laboratoire
+
+1. **Choisir un moteur natif par laboratoire** selon le volume : petit état → `localStorage` avec clé namespacée (`skilltrail.<lab>.*`) ; documents plus volumineux → IndexedDB avec base/magasin dédiés. Ne jamais partager une clé ou une base entre laboratoires, ne jamais fusionner les moteurs.
+2. **Versionner le format natif** (`schema`/`version`) et prévoir la lecture des anciennes versions sans réécriture destructive ni suppression silencieuse. Maintenir un export natif validé avant toute migration.
+3. **Définir ses propres règles de preuve et de fusion** : identifiants stables pour les enregistrements, conflits conservés côté courant, import idempotent, limites explicites de taille/nombre, aucune réécriture des faits historiques. Les références d'évaluation et preuves Python restent régies par `python/referentials.mjs` et `python/evidence.mjs`.
+4. **Déclarer `backup` dans son descripteur** avec le format natif et ses versions ; documenter la clé/base et la procédure de récupération. Les préférences réellement globales restent dans la section `preferences` ; les préférences spécifiques à un laboratoire restent dans son stockage natif.
+5. **Participation à la sauvegarde globale** : tant qu'un laboratoire n'a pas de données réelles, sa sauvegarde native suffit. Lorsque le premier laboratoire supplémentaire avec données est approuvé, proposer un **format global v2 additif** : conserver les sections v1 (`finance`, `python`, `preferences`) à l'identique, ajouter des sections fournies par les adaptateurs enregistrés, et conserver la lecture/export v1. Le journal séquentiel pourra alors être généralisé aux sections du registre (mêmes statuts, même SHA-256 de fichier, même reprise idempotente) sans fusionner les moteurs ni promettre une transaction atomique inter-moteurs. Cette évolution de format devra être approuvée et testée séparément ; elle n'est pas implémentée à ce stade.
+
+---
+
+## 7. Limites de la première version
+
+- Finance conserve un workspace CAC historique dans `academy.mjs` (port `renderWorkspace`) et des panneaux de sauvegarde natifs/historique de pratique dans le shell ; ils ne gênent pas l'ajout d'un laboratoire mais pourront être déplacés lors d'une mission ultérieure dédiée.
+- Le format global v1 reste limité aux sections `finance`, `python`, `preferences` ; un troisième laboratoire avec données nécessitera le format v2 additif proposé au §6.3.
+- Aucune modification de packaging, de workflow, de Cloudflare ou mobile n'est incluse. UX-003 (identification de la version chargée) fait l'objet d'une proposition distincte (`UX-003-VERSION-PROPOSAL.md`) qui nécessiterait une autorisation de packaging.
+- Les laboratoires planifiés restent des métadonnées sans contenu ni activité ; ATLAS/NEURAL ne sont pas développés ici.

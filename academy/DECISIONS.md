@@ -92,3 +92,35 @@ Format : `ID — date — statut — décision — justification / conséquences
 - La fermeture réelle d'une page en cours d'import (testée par pause contrôlée puis fermeture au milieu de la section Python) laisse le journal et les données de la section déjà terminée ; la reprise avec le même fichier termine les sections manquantes sans doublon.
 
 **Conséquences :** aucun journal de récupération n'est écrasé silencieusement par un autre fichier ; la compatibilité avec les journaux antérieurs est préservée.
+
+## D-009 — 2026-12-17 — Acceptée
+
+**Contrat commun des laboratoires par registre et composition (CP-011, CP-012).**
+
+- Un laboratoire est un descripteur JavaScript léger validé par `defineLab` puis enregistré dans `createLabRegistry` (`academy/labs.mjs`) : identifiant stable, métadonnées, statut, contenu/version/modules/activités/compétences, navigation, rendu et contributions optionnelles (passeport, révisions, libellés de session, progression, adaptateur de sauvegarde). Pas de framework de plugins, pas de chargement distant, pas de modèle interne imposé.
+- Le registre résout les pages, actions, événements, formulaires, sections de passeport et bannières de révision ; le shell ne contient plus de conditions spécifiques à Python ni de table locale des laboratoires. Finance et Python sont intégrés par `labs-finance.mjs` et `labs-python.mjs`, avec leurs moteurs et politiques séparés.
+- Les primitives d'interface partagées sont extraites dans `academy/ui-kit.mjs` ; le workspace CAC historique de Finance reste un port shell temporaire (`renderWorkspace`) et les panneaux de sauvegarde natifs Finance restent dans le shell, sans bloquer l'ajout d'un laboratoire par simple enregistrement.
+- Les entrées planifiées restent des métadonnées sans contenu ; la fixture `atlas-fixture` de `labs.test.mjs` démontre l'ajout d'un troisième laboratoire sans modification du noyau et n'est jamais publiée dans l'interface.
+
+**Conséquences :** intégration progressive sans réécriture complète ; voir `LABS.md` et `labs.test.mjs`.
+
+## D-010 — 2026-12-17 — Acceptée
+
+**Stratégie de stockage et de sauvegarde des laboratoires (CP-013).**
+
+- Les moteurs restent séparés : Finance en `localStorage` (v3 + lecture v1/v2), Python en IndexedDB (format 2 + legacy conservé), préférences globales séparées ; aucune fusion, aucun stockage distant, aucune synchronisation réseau.
+- Chaque laboratoire disponible déclare un descripteur `backup` non destructif validé par `validateBackupAdapter` (section stable, format natif, versions, moteur, capacités), exposé par `registry.backupAdapters()`. Finance déclare `skilltrail.academy.backup` v1/localStorage ; Python déclare `skilltrail.python.backup` v1-v2/IndexedDB.
+- Le format global v1 (`skilltrail.academy.global-backup`, sections Finance/Python/Préférences, journal lié au SHA-256, fusion idempotente et reprise) reste strictement inchangé. Un futur laboratoire avec données utilisera sa sauvegarde native puis, après décision explicite, un format global v2 additif conservant les sections v1 à l'identique et généralisant le journal séquentiel aux sections enregistrées, sans transaction atomique inter-moteurs.
+- Les formats historiques, règles de fusion, référentiels d'évaluation et mécanismes de récupération restent préservés.
+
+**Conséquences :** extension non destructive immédiate limitée au contrat/registre ; évolution v2 différée tant qu'aucun nouveau laboratoire avec données n'est approuvé. Voir `LABS.md` §6.
+
+## D-011 — 2026-12-17 — Acceptée
+
+**Libellés des activités restaurées (UX-001) et étude de version applicative (UX-003).**
+
+- UX-001 : les libellés de session repris sont fournis par le laboratoire propriétaire (`describeSessionSlot`). Finance distingue `Training`, `Deep work`, les activités de leçon (`ex:<lesson>/<item>` → titre de la leçon et de l'élément) et les revues (`rv:...`) ; le message de restauration globale n'affiche plus plusieurs fois « Deep work » pour des activités différentes, sans changer les données restaurées.
+- UX-003 : l'identification de la version réellement chargée n'est pas implémentée dans cette mission ; une proposition distincte (`UX-003-VERSION-PROPOSAL.md`) recommande un fichier `version.json` généré au packaging à partir de `release.json` et affiché avec repli local honnête, sans secret. Toute modification de packaging/workflow reste soumise à autorisation.
+- UX-002 et UX-004 sont enregistrées dans `QA.md` sans refonte graphique.
+
+**Conséquences :** UX-001 corrigé et testé (unitaire + navigateur) ; UX-003 en attente d'arbitrage packaging ; UX-002/UX-004 ouvertes.
