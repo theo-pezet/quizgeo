@@ -453,6 +453,7 @@ export function openStore(storage, writable, warn) {
       const out = {};
       try {
         for (const k of storageKeys) out[k] = storage.getItem(k);
+        for (const k of prefKeys) out[k] = storage.getItem(k);
         for (let i = 0; i < storage.length; i++) {
           const k = storage.key(i);
           if (k?.startsWith(quarantinePrefix)) out[k] = storage.getItem(k);
