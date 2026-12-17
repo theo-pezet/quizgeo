@@ -639,6 +639,75 @@ def test_real_page_close_during_import_leaves_journal_and_resumes_same_file(pybr
         ctx_c.close()
 
 
+def test_read_only_tab_cannot_abandon_active_import_journal(pybrowser, origins, tmp_path):
+    if pybrowser.kind != "chromium":
+        pytest.skip("Deterministic pause for the active tab uses Chromium CDP")
+    ctx_a, a = new_page(pybrowser, origins)
+    seed_synthetic_profile(a)
+    act(a, "backup")
+    dl = download_click(a, '[data-action="global-export"]')
+    global_path = tmp_path / "global-tab-race.json"
+    dl.save_as(global_path)
+    wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+    ctx_a.close()
+
+    ctx_c, c = new_page(pybrowser, origins)
+    try:
+        act(c, "backup")
+        c.set_input_files("#globalImportFile", str(global_path))
+        wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        source = (ACADEMY / "academy.mjs").read_text(encoding="utf-8").splitlines()
+        bp_line = next(i for i, line in enumerate(source) if "const report = await pythonUI.applyBackupText(p.python.text);" in line)
+        client = ctx_c.new_cdp_session(c)
+        client.send("Debugger.enable")
+        paused = []
+        client.on("Debugger.paused", lambda ev: paused.append(ev))
+        client.send("Debugger.setBreakpointByUrl", {"url": origins[0] + "/academy.mjs", "lineNumber": bp_line, "columnNumber": 0})
+        c.evaluate("setTimeout(() => document.querySelector('[data-action=\"global-import-confirm\"]')?.click(), 100)")
+        for _ in range(60):
+            c.wait_for_timeout(100)
+            if paused:
+                break
+        assert paused, "breakpoint in applyPythonSection was not reached"
+
+        # A second tab in the same profile is read-only while tab A holds the lock.
+        b = ctx_c.new_page()
+        b.set_default_timeout(10000)
+        b.errors = []
+        b.on("pageerror", lambda e: b.errors.append(str(e)))
+        b.goto(origins[0] + "/")
+        b.wait_for_selector("#nav button")
+        assert "Another tab is active" in b.inner_text("#warning")
+        journal = json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
+        assert journal["sections"] == {"finance": "done", "python": "running", "preferences": "pending"}
+        assert len(journal["backupSha256"]) == 64
+        act(b, "backup")
+        assert b.locator("#globalJournalNotice").count() == 1
+        assert "cannot be abandoned here" in b.inner_text("#globalJournalNotice")
+        assert b.locator('[data-action="global-journal-abandon"]').count() == 0
+        # Defense in depth: even a synthetic click on the action is refused in a read-only tab.
+        b.evaluate("""() => {
+          const x = document.createElement('button');
+          x.dataset.action = 'global-journal-abandon';
+          document.body.append(x);
+          x.click();
+          x.remove();
+        }""")
+        assert "read-only" in b.inner_text("#backupStatus").lower()
+        assert json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')")) == journal
+
+        # Closing the active tab mid-import leaves the journal intact: partial Finance stays recoverable.
+        c.close()
+        b.wait_for_timeout(300)
+        assert json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')")) == journal
+        assert business_finance(json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+        assert saved(b) in (None, {"schema": "skilltrail.python", "version": 1, "exercises": {}, "attempts": [], "help": []})
+        b.close()
+        assert not b.errors
+    finally:
+        ctx_c.close()
+
+
 def test_global_import_read_only_tab_does_not_offer_or_run_confirm(pybrowser, origins, tmp_path):
     ctx_b, b = new_page(pybrowser, origins)
     try:

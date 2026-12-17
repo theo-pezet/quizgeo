@@ -570,7 +570,12 @@ function globalJournalHtml() {
   const fingerprint = journal.backupSha256
     ? `Linked backup fingerprint (SHA-256, identity check only — not proof of authenticity): <code>${esc(journal.backupSha256.slice(0, 12))}…</code>. Only the same backup file can resume this recovery; another file is refused until you abandon this notice.`
     : "This older recovery notice has no backup fingerprint, so another selected file cannot be verified as the same one. You can explicitly abandon this notice to continue; already imported data are kept.";
-  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${globalBusy ? "" : `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`}</div>`;
+  const actions = globalBusy
+    ? ""
+    : tabWritable
+      ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`
+      : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p>';
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
 }
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
@@ -585,7 +590,7 @@ function journalConflictHtml() {
   <p><strong>A different backup is already being recovered.</strong></p>
   <p class="tiny">The interrupted import is linked to ${oldLabel}; the file you selected (${esc(journalConflict.fileName)}) has fingerprint ${esc(journalConflict.hash.slice(0, 12))}… . Nothing was imported and the existing recovery notice was not replaced.</p>
   <p class="tiny">These fingerprints only check that the same file is selected; they do not prove authenticity. Select the same backup file to resume, or explicitly abandon the previous recovery notice. Abandoning only clears the notice; data already imported are kept.</p>
-  <div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}${btn("Cancel", "global-import-cancel")}</div></div>`;
+  ${tabWritable ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}${btn("Cancel", "global-import-cancel")}</div>` : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p><div class="actions">' + btn("Cancel", "global-import-cancel") + "</div>"}</div>`;
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
@@ -1025,6 +1030,12 @@ document.addEventListener("click", (e) => {
       break;
     case "global-journal-abandon": {
       if (globalBusy) break;
+      if (!tabWritable) {
+        backupStatusKind = "error";
+        backupStatusText = "This tab is read-only (another tab is active); it cannot abandon the recovery notice.";
+        if (page === "backup") render();
+        break;
+      }
       try {
         if (!abandonImportJournal(prefStorage())) throw Error("The recovery notice could not be cleared by browser storage.");
         journalConflict = null;
