@@ -10,7 +10,7 @@ It is independent of the Finance Lab save (`skilltrail.academy.finance.v3`) and 
 {
   "schema": "skilltrail.python", "version": 2,
   "exercises": { "py0.ctr": { "head": "<revision id>", "revisions": [ { "id": "…", "at": "ISO date", "kind": "autosave|run|test|reset|import|start", "code": "…" } ] } },
-  "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "at": "…", "seed": 123, "mode": "tests|questions", "passed": 2, "total": 2, "ok": true, "passedTests": ["…"], "failed": [], "context": { "review": "python.dictionaries.write" } } ],
+  "attempts": [ { "id": "…", "exerciseId": "py0.ctr", "version": 1, "evaluationRef": "py0.ctr@1", "at": "…", "seed": 123, "mode": "tests|questions", "passed": 2, "total": 2, "ok": true, "passedTests": ["…"], "failed": [], "context": { "review": "python.dictionaries.write" } } ],
   "help": [ { "id": "…", "exerciseId": "py0.ctr", "type": "hint-1|hint-2|hint-3|solution", "at": "…" } ],
   "reviews": { "utm-url-cleaner": { "checked": [0, 2], "at": "…" } },
   "projects": {
@@ -24,6 +24,14 @@ It is independent of the Finance Lab save (`skilltrail.academy.finance.v3`) and 
 ```
 
 `context` (optional) records that an attempt was made in a Python Review. `template` names the course template a project started from. `deleted` keeps the last 20 deleted files with their history (restorable).
+
+## Évaluation : référentiels figés (CP-003)
+
+- Un référentiel d'évaluation est la correspondance immuable `test/question attendu → compétence` d'un exercice, pour une version donnée. Il vit dans `academy/python/referentials.mjs`, indexé par `<exerciseId>@<version>`.
+- Les nouvelles tentatives enregistrent `evaluationRef` (ex. `py0.ctr@1`) ; le champ doit correspondre à `exerciseId@version`. Il est ajouté par l'interface lors de chaque tentative (question ou tests).
+- Une tentative historique sans `evaluationRef` est résolue par son couple `exerciseId` + `version` dans les référentiels figés, sans utiliser les objectifs actuels de l'exercice. Si aucune entrée n'existe, ou si un référentiel connu pointe vers une compétence inconnue, la tentative reste conservée mais n'est pas créditée : elle est listée dans `unresolved` (signalé dans le passeport et les revues).
+- Ne jamais modifier une entrée existante. Pour faire évoluer les tests ou objectifs d'un exercice : incrémenter `version` et ajouter une nouvelle entrée ; `referentials.test.mjs` échoue si la définition courante diffère de l'entrée figée.
+- `evaluationRef` est optionnel pour la compatibilité : le format de sauvegarde reste 2, les anciennes sauvegardes s'importent sans migration et les tentatives historiques ne sont jamais réécrites.
 
 ## Migration from format 1 (`localStorage`)
 

@@ -80,7 +80,7 @@ python3 academy/tools/verify-qa.py qa-dist
 |---|---|---|---|
 | CP-001 | — | Concurrence entre onglets sous Firefox | À vérifier dans les conditions QA3 |
 | CP-002 | P1 | Cas limites statistiques de proportions | Ouvert ; contrat à trancher (zéro conversion, variance groupée nulle, entrées invalides) |
-| CP-003 | P1 | Versionnement historique des preuves | En cours dans la fondation 01 : référentiels figés + `evaluationRef` ; tests et revue à venir |
+| CP-003 | P1 | Versionnement historique des preuves | Corrigé sur `academy/consolidation` (fondation 01) : référentiels figés + `evaluationRef`, tentative inconnue signalée ; couvert par tests unitaires et navigateur ciblé, à valider en revue |
 | CP-004 | — | Généralisation des évaluations | À vérifier (variantes/graines) |
 | CP-005 | — | `month_to_date` le premier du mois | Ouvert ; contrat à corriger (`None` proposé) |
 | CP-006 | — | Accessibilité lecteur d'écran CodeMirror | Non démontrée ; option non par défaut |

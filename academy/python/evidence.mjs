@@ -19,36 +19,50 @@
 //   at least retentionDays apart. A new seed on old code is not retention.
 
 import { objectivesOf, PYTHON_SKILLS } from "./skills.mjs";
+import { REFERENTIALS, referenceKey, resolveReference } from "./referentials.mjs";
 
 export const PY_POLICY_V1 = Object.freeze({ id: "python", version: 1, helpWindowDays: 7, retentionDays: 7, solutionExpires: true });
 export const PY_POLICY = Object.freeze({ id: "python", version: 2, helpWindowDays: 7, retentionDays: 7, solutionExpires: false });
 const DAY = 86_400_000;
 
-// exercises: { id → exercise } ; data: the store's data.
-export function pythonEvidence(data, exercises, policy = PY_POLICY) {
+// data: the store's data. `_exercises` stays in the signature for existing
+// callers; attribution uses only frozen referentials (or the explicit map
+// supplied by tests), never the current exercise definitions.
+export function pythonEvidence(data, _exercises, policy = PY_POLICY, referentials = REFERENTIALS) {
   const bySkill = Object.fromEntries(Object.keys(PYTHON_SKILLS).map((k) => [k, []]));
+  const unresolved = [];
   const resets = (ex) => Object.values(data.exercises?.[ex]?.revisions ?? []).filter((r) => r.kind === "reset").map((r) => r.at);
   const lineageStart = (ex, at) => resets(ex).filter((t) => t <= at).sort().at(-1) ?? "";
   const passedBefore = new Map(); // `${ex}|${skill}` → [{ at, lineage }]
   for (const a of [...data.attempts].sort((x, y) => (x.at < y.at ? -1 : 1))) {
-    const ex = exercises[a.exerciseId];
-    if (!ex || !Array.isArray(a.passedTests)) continue; // unknown exercise or a record from before policy 1: kept, not read
-    const obj = objectivesOf(ex);
-    const lineage = lineageStart(ex.id, a.at);
+    if (!Array.isArray(a.passedTests)) continue; // record from before policy 1: kept, not read
+    const ref = resolveReference(a, referentials);
+    if (ref.error) {
+      unresolved.push({ attemptId: a.id, exerciseId: a.exerciseId, version: a.version, reference: a.evaluationRef ?? referenceKey(a.exerciseId, a.version), reason: ref.error, at: a.at });
+      continue;
+    }
+    const obj = ref.tests;
+    const unknownSkills = [...new Set(Object.values(obj))].filter((skill) => !PYTHON_SKILLS[skill]);
+    if (unknownSkills.length) {
+      unresolved.push({ attemptId: a.id, exerciseId: a.exerciseId, version: a.version, reference: ref.key, reason: "unknown-skill", skills: unknownSkills, at: a.at });
+      continue;
+    }
+    const exId = a.exerciseId;
+    const lineage = lineageStart(exId, a.at);
     // Help on this exercise that still counts for this attempt.
     const expired = (h) => (h.type !== "solution" || policy.solutionExpires) && lineage > h.at && Date.parse(a.at) - Date.parse(h.at) >= policy.helpWindowDays * DAY;
-    const help = (data.help ?? []).filter((h) => h.exerciseId === ex.id && h.at <= a.at && !expired(h));
+    const help = (data.help ?? []).filter((h) => h.exerciseId === exId && h.at <= a.at && !expired(h));
     const level = help.some((h) => h.type === "solution") ? "solution" : help.length ? "hints" : "independent";
     const skills = [...new Set(Object.values(obj))];
     for (const skill of skills) {
       const tests = Object.entries(obj).filter(([, s]) => s === skill).map(([t]) => t);
       if (!tests.length || !tests.every((t) => a.passedTests.includes(t))) continue;
-      const key = `${ex.id}|${skill}`;
+      const key = `${exId}|${skill}`;
       const earlier = passedBefore.get(key) ?? [];
       const rerun = earlier.some((e) => e.lineage === lineage);
       earlier.push({ at: a.at, lineage });
       passedBefore.set(key, earlier);
-      bySkill[skill]?.push({ exerciseId: ex.id, version: a.version, at: a.at, level, rerun, seed: a.seed, attemptId: a.id, review: a.context?.review === skill });
+      bySkill[skill].push({ exerciseId: exId, version: a.version, reference: ref.key, at: a.at, level, rerun, seed: a.seed, attemptId: a.id, review: a.context?.review === skill });
     }
   }
   const out = {};
@@ -62,6 +76,9 @@ export function pythonEvidence(data, exercises, policy = PY_POLICY) {
     const status = retained ? "retained" : independent.length ? "independent" : proofs.length ? "with-help" : "none";
     out[skill] = { status, proofs, independent: independent.length, generalisations: entries.filter((e) => e.rerun).length, retained, firstSuccess: proofs[0] ?? null, reviews: proofs.filter((e) => e.review).length, last: entries.at(-1)?.at ?? null };
   }
+  // Unresolved attempts are signalled without changing the skill-keyed shape
+  // or hiding the raw records.
+  Object.defineProperty(out, "unresolved", { value: unresolved, enumerable: false });
   return out;
 }
 

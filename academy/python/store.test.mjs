@@ -123,10 +123,16 @@ test("tranche 3 review: attempts are consistent, bounded, and ok is never truste
   const base = { schema: "skilltrail.python", version: 1, exercises: {}, attempts: [], help: [] };
   const att = (o) => ({ id: "a1", exerciseId: "py0.ctr", version: 1, at: "2026-12-15T10:00:00Z", seed: 1, passed: 1, total: 1, ok: true, ...o });
   assert.doesNotThrow(() => validate({ ...base, attempts: [att({})] }));
-  for (const bad of [{ passed: 0, total: 0, ok: true }, { passed: 1, total: 3, ok: true }, { passed: 3, total: 3, ok: false }, { version: 0 }, { version: 1001 }, { seed: -5 }, { seed: 2 ** 31 + 1 }, { total: 51, passed: 51 }, { passedTests: ["test_a", "test_a"] }, { passedTests: ["test_a", "test_b"] }, { mode: "magic" }])
+  assert.doesNotThrow(() => validate({ ...base, attempts: [att({ evaluationRef: "py0.ctr@1" })] }));
+  for (const bad of [{ passed: 0, total: 0, ok: true }, { passed: 1, total: 3, ok: true }, { passed: 3, total: 3, ok: false }, { version: 0 }, { version: 1001 }, { seed: -5 }, { seed: 2 ** 31 + 1 }, { total: 51, passed: 51 }, { passedTests: ["test_a", "test_a"] }, { passedTests: ["test_a", "test_b"] }, { mode: "magic" }, { evaluationRef: "py0.ctr@2" }, { evaluationRef: "bad ref" }, { evaluationRef: null }, { version: 2, evaluationRef: "py0.ctr@1" }])
     assert.throws(() => validate({ ...base, attempts: [att(bad)] }), JSON.stringify(bad));
   // A record id is unique across collections.
   assert.throws(() => validate({ ...base, attempts: [att({ id: "X" })], help: [{ id: "X", exerciseId: "py0.ctr", type: "hint-1", at: "2026-12-15T09:00:00Z" }] }));
+  // The attempt helper records a reference only when explicitly given a matching one.
+  const s = openPythonStore(memory(), { now });
+  assert.equal("evaluationRef" in s.attempt("py0.ctr", 1, 1, [{ name: "test_ctr_value", ok: true }]), false);
+  assert.equal(s.attempt("py0.ctr", 1, 2, [{ name: "test_ctr_value", ok: true }], "tests", null, "py0.ctr@1").evaluationRef, "py0.ctr@1");
+  assert.throws(() => s.attempt("py0.ctr", 1, 3, [{ name: "test_ctr_value", ok: true }], "tests", null, "py0.ctr@2"), /bad evaluation reference/);
 });
 
 test("tranche 3 review: merging works on a copy, enforces caps, skips cross-collection ids, updates autosaves", () => {

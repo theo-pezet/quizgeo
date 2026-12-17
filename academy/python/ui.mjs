@@ -22,6 +22,7 @@ import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
 import { pythonEvidence, nextActivity, reviewPlan, STATUS_LABELS, PY_POLICY } from "./evidence.mjs";
+import { referenceKey } from "./referentials.mjs";
 import { PYTHON_SKILLS, FACETS } from "./skills.mjs";
 
 
@@ -141,6 +142,13 @@ export function createPythonUI(ctx) {
   }
 
   const expectedTests = (ex) => [...ex.tests.matchAll(/^def (test_\w+)\(/gm)].map((m) => m[1]);
+  const unresolvedLabels = { "unknown-reference": "unknown evaluation reference", "invalid-reference": "invalid evaluation reference", "mismatched-reference": "mismatched evaluation reference", "unknown-skill": "unknown skill in referential" };
+  function unresolvedNotice(ev) {
+    const list = ev.unresolved ?? [];
+    if (!list.length) return "";
+    const details = list.slice(0, 5).map((x) => `${esc(String(x.exerciseId ?? "?"))}@${esc(String(x.version ?? "?"))} (${esc(String(x.reference ?? "?"))}, ${esc(unresolvedLabels[x.reason] ?? String(x.reason ?? "unresolved"))}, ${esc(String(x.at ?? "").slice(0, 10))})`).join("; ");
+    return `<p class="notice" role="status" id="pyUnresolved"><strong>${list.length} historical attempt${list.length === 1 ? "" : "s"} not counted.</strong> ${details}${list.length > 5 ? "; …" : ""}. The stored record is kept; nothing is deleted.</p>`;
+  }
   const kindLabel = (k) => ({ guided: "Guided", function: "Write a function", program: "Write a program", project: "Project step", questions: "Read and explain", debug: "Repair", tests: "Write tests", regression: "Change safely" })[k] ?? k;
 
   function exercisePage(ex) {
@@ -214,7 +222,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
       return;
     }
     const results = ex.questions.map((q) => ({ name: q.id, ok: chosen[q.id] === q.answer }));
-    const a = st().attempt(ex.id, ex.version, 0, results, "questions", reviewing[ex.id] ? { review: reviewing[ex.id] } : null);
+    const a = st().attempt(ex.id, ex.version, 0, results, "questions", reviewing[ex.id] ? { review: reviewing[ex.id] } : null, referenceKey(ex.id, ex.version));
     view[ex.id].answers = { chosen };
     rerender(ex, "#pyQuestions .tiny");
     setStatus(`${a.passed} / ${a.total} right`);
@@ -367,7 +375,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     const byName = new Map(r.tests.map((t) => [t.name, t]));
     const results = expected.map((name) => byName.get(name) ?? { name, doc: name, ok: false, message: "This test did not report a result." });
     r = { ...r, tests: results };
-    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })), "tests", reviewing[ex.id] ? { review: reviewing[ex.id] } : null);
+    const a = s.attempt(ex.id, ex.version, lastSeed, results.map(({ name, ok }) => ({ name, ok })), "tests", reviewing[ex.id] ? { review: reviewing[ex.id] } : null, referenceKey(ex.id, ex.version));
     el.innerHTML =
       r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br><span class="tiny">${esc(t.message)}</span>`}</li>`).join("") +
       `<li class="muted tiny">${a.passed} / ${a.total} passed. ${a.ok ? esc(status(s, ex.id).label) + "." : "Fix one test at a time, starting with the first."}</li>`;
@@ -433,6 +441,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       .join("");
     return `<div class="actions back">${btn("← Python workspace", "py-home")}</div>` +
       heading("PYTHON REVIEWS", "Consolidate a skill", "Optional, whenever you like: no schedule, no streak, nothing lost if you skip. A review uses another activity than the ones you already passed, starting from its starting code.") +
+      unresolvedNotice(ev) +
       (rows || `<p class="muted">Pass a few tests first: skills appear here once you have shown them.</p>`) +
       `<p class="tiny muted">Retention needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart. Redoing the same exercise — even after a reset and a week — tests memory of that exercise, so it never counts as retention. Policy v${PY_POLICY.version}.</p>`;
   }
@@ -899,7 +908,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       })
       .join("");
     const review = s.review("utm-url-cleaner");
-    return `<div class="section panel" id="pyPassport"><h2>Python</h2><p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<div class="section panel" id="pyPassport"><h2>Python</h2>${unresolvedNotice(ev)}<p class="muted tiny">Each row is a skill and what was shown: reading, writing, debugging, building tests. A passing test shows only the skill it was written for, on the cases it checks — not every notion the program uses. Running a program is not evidence. “Retained” needs success on your own on two different activities, at least ${PY_POLICY.retentionDays} days apart: passing the same program again on new data checks that it generalises, not that you remember. Local tests can be bypassed: this is a practice record, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Evidence</th><th>Proofs</th><th>To go further</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="tiny">Project · UTM and URL cleaner: ${review ? `review grid ${review.checked.length}/7 (self-assessed, not scored)` : "not reviewed yet"}.</p>
 <p class="muted tiny">Python evidence policy v${PY_POLICY.version}. ${btn("Open the Python workspace", "py-home")}</p></div>`;
   }

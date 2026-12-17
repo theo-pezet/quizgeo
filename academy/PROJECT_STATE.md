@@ -20,14 +20,14 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 
 - **Finance & Marketing Analytics** : v1 clôturée pour usage alpha personnel (`FINANCE-LAB-V1.md`) ; 9 chapitres, 73 leçons, 3 missions. Preuves et politique dans `evidence.mjs` (v2), passeport Finance séparé.
 - **FORGE — Python Workspace** : modules 0 à 5 présents (module 3 scindé standard library / pandas) ; modules 6 et 7 et projets 5 à 7 restent à construire (`ROADMAP.md`, `PYTHON-CURRICULUM.md`). Projets 1 à 4 implémentés : UTM Cleaner, Campaign Performance Report, A/B Test Re-analysis, Weekly Report Automation.
-- **Passeport Python** : politique `python@2`, `python@1` conservée pour relecture ; référentiels d'évaluation versionnés (`python/referentials.mjs`) ; preuves Finance et Python jamais fusionnées.
+- **Passeport Python** : politique `python@2`, `python@1` conservée pour relecture ; référentiels d'évaluation figés par exercice et version (`python/referentials.mjs`, `evaluationRef` sur les nouvelles tentatives, références inconnues signalées sans être comptées) ; preuves Finance et Python jamais fusionnées.
 - **Autres laboratoires** (ATLAS, NEURAL, SEO/GEO, Paid Acquisition, Marketing Strategy, CMO Leadership) : planifiés, non implémentés.
 - **Sauvegardes** : Finance `skilltrail.academy.backup` v1 ; Python `skilltrail.python.backup` v2. Pas encore de sauvegarde globale ni d'adaptateurs communs (DR-001, DR-002).
 
 ## Anomalies et limites de validation
 
 - **Résolues sur QA :** QA-001 (cache Service Worker / redirection du Runner), QA-002 (reprise d'écriture entre onglets), QA-003 (catalogue des missions), QA-004 (messages d'état et confirmation d'écriture). Détail dans `DEPLOY-QA.md`.
-- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-002 (cas limites de proportions), CP-004 (généralisation), CP-005 (`month_to_date` au 1er du mois), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-008 (stockage saturé/échec), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-011 à CP-013 (découplage, contrat des laboratoires, persistance), CP-014 (test multifichier intermittent), DR-001/DR-002 (sauvegardes). CP-003 (versionnement des preuves) est l'objet de la mission de fondation en cours. Voir `QA.md`.
+- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-002 (cas limites de proportions), CP-004 (généralisation), CP-005 (`month_to_date` au 1er du mois), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-008 (stockage saturé/échec), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-011 à CP-013 (découplage, contrat des laboratoires, persistance), CP-014 (test multifichier intermittent), DR-001/DR-002 (sauvegardes). CP-003 (versionnement des preuves) est corrigé sur `academy/consolidation` dans la fondation 01, en attente de revue. Voir `QA.md`.
 - **Limites :** validation QA3 documentée sur Chrome ordinateur ; Firefox/Safari/mobiles non validés par cette recette. Restauration complète dans un profil vierge et double import non démontrés au niveau produit. Les contrôles hébergés ne sont pas rejoués localement.
 
 ## Prochaines priorités
