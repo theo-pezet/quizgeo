@@ -1,0 +1,98 @@
+# Skilltrail Academy — stratégie de tests et registre des anomalies
+
+## Niveaux de vérification
+
+Distinguer systématiquement, et le dire dans chaque rapport :
+
+1. **Analyse statique** : lecture du code, des documents, des différences Git.
+2. **Test unitaire** : fonctions pures, stockage simulé, contenus et référentiels (`node --test`).
+3. **Test de contenu Python** : solutions, starters et réponses fausses exécutés dans Pyodide, avec les bibliothèques scientifiques lorsqu'elles sont requises (`academy/python/content.test.mjs`).
+4. **Test navigateur** : parcours réels dans Chromium/Firefox/WebKit via Playwright (`academy/tests/browser/`).
+5. **Validation sur site hébergé** : contrôles externes et Access sur QA (`DEPLOY-QA.md`).
+6. **Validation utilisateur** : usage réel par le fondateur ; aucune conclusion automatique.
+
+Un code de sortie 0 ne suffit pas si des tests ont été ignorés. Ne jamais modifier un test existant pour obtenir une CI verte. Un test non exécuté est signalé comme non exécuté ; un test impossible comme `BLOCKED`.
+
+## Prérequis et commandes
+
+Outils : Git, Node.js 22, Python 3.12, `npm`, dépendances de `academy/tests/requirements.txt` (`pytest==9.1.1`, `playwright==1.63.0`), Chromium (puis Firefox/WebKit selon les tests), runtime Pyodide `314.0.8` et wheels scientifiques épinglées.
+
+```sh
+# Runtime Python local (une fois, ignoré par Git)
+./academy/python-runner/fetch-pyodide.sh
+python3 academy/tools/fetch-pyodide-packages.py numpy pandas matplotlib scipy tzdata
+
+# Tests unitaires + contenus (Node 22)
+node --test "academy/**/*.test.mjs"
+
+# Serveur local deux origines
+python3 academy/tools/serve-python.py
+
+# Tests navigateur
+python3 -m pip install -r academy/tests/requirements.txt
+python3 -m playwright install chromium
+python3 -m pytest academy/tests/browser -v -p no:cacheprovider
+
+# Isolation Runner en Firefox/WebKit (selon CI)
+PY_BROWSERS=firefox,webkit python3 -m pytest academy/tests/browser/test_python.py -v -p no:cacheprovider
+
+# Audit Finance, preview, packaging QA
+node academy/tools/audit.mjs
+node academy/tools/build-standalone.mjs academy/dist/skilltrail-academy.html
+python3 academy/tools/build-qa.py
+python3 academy/tools/verify-qa.py qa-dist
+```
+
+### Points de vigilance environnement
+
+- Les tests de contenu Python nécessitent Pyodide ; les exercices pandas/SciPy/matplotlib/tzdata sont **ignorés** si leurs wheels ne sont pas présentes. Vérifier explicitement qu'ils ont été exécutés.
+- Sous Windows, le checkout doit préserver les fins de ligne LF (`core.autocrlf=false`) : les tests lisent les CSV et le bundle CodeMirror avec des empreintes/parseurs sensibles aux CRLF. Un alias `python3` est attendu par certains tests.
+- Les tests de contenu Pyodide en Node supposent un chemin POSIX ; sous Windows, certains échouent avant d'exécuter Python (limite du harnais de test, pas du produit). La CI Linux reste la référence pour ces tests.
+- `python-scientific-stack.yml` ne s'exécute sur push que pour `academy/forge` ; `academy-tests.yml` installe Pyodide sans les wheels scientifiques et ignore donc ces exercices sur `academy/checkpoint-qa`. Toute validation scientifique doit être lancée explicitement ou couverte par le job scientifique.
+
+## CI et garde-fous
+
+- `academy-tests.yml` : tests unitaires, dérive curriculum (rapport), tests navigateur, isolation Firefox/WebKit, preview HTML.
+- `python-scientific-stack.yml` : wheels vérifiées sha256, benchmark et contenu Python scientifique ; déclenchement manuel ou push `academy/forge`.
+- `academy-qa-build.yml` : build et vérification des bundles QA sans secret.
+- `academy-qa-deploy.yml` : tags `academy-qa/*` uniquement, environnement `academy-qa` avec approbation, aucun déploiement depuis une branche/PR. Voir `DEPLOY-QA.md`.
+- Les workflows mobiles et `AGENTS.md` racine ne font pas partie du périmètre Academy.
+
+## Recette QA3 — état documenté
+
+- Contrôles externes QA3 : 19/19 réussis selon `DEPLOY-QA.md`.
+- Contrôle navigateur réel documenté : Chrome ordinateur uniquement (démarrages successifs, pandas/NumPy, reprise d'écriture QA-002, sauvegarde, projet multifichier).
+- Recette complémentaire du briefing : 25 contrôles, 22 PASS, 0 FAIL, 3 BLOCKED sur la récupération/restauration des sauvegardes. Non rejouée localement pendant la fondation.
+- **Limites :** Firefox, Safari, mobiles physiques non validés par QA3 ; restauration dans un profil vierge et double import non démontrés au niveau produit ; les tests hébergés ne sont pas exécutés depuis la machine locale.
+
+## Anomalies résolues sur QA
+
+| ID | Sujet | Correction QA |
+|---|---|---|
+| QA-001 | Python ne démarrait plus après la première visite | Runner chargé depuis `/`, cache Service Worker v2, réponses redirigées exclues, diagnostic renforcé |
+| QA-002 | Onglet en lecture seule après fermeture du premier | Reprise explicite « Resume saving here », code conservé comme révision d'import, jamais écrasé |
+| QA-003 | Missions existantes absentes du catalogue | Missions Finance listées dans la page Missions |
+| QA-004 | Messages de démarrage/exécution/sauvegarde ambigus | États distincts, conseil `serve-python.py` masqué en hébergé, « Saved » seulement après écriture confirmée |
+
+## Anomalies ouvertes et suivi
+
+| ID | Priorité | Sujet | État / note |
+|---|---|---|---|
+| CP-001 | — | Concurrence entre onglets sous Firefox | À vérifier dans les conditions QA3 |
+| CP-002 | P1 | Cas limites statistiques de proportions | Ouvert ; contrat à trancher (zéro conversion, variance groupée nulle, entrées invalides) |
+| CP-003 | P1 | Versionnement historique des preuves | En cours dans la fondation 01 : référentiels figés + `evaluationRef` ; tests et revue à venir |
+| CP-004 | — | Généralisation des évaluations | À vérifier (variantes/graines) |
+| CP-005 | — | `month_to_date` le premier du mois | Ouvert ; contrat à corriger (`None` proposé) |
+| CP-006 | — | Accessibilité lecteur d'écran CodeMirror | Non démontrée ; option non par défaut |
+| CP-007 | — | Confirmation prématurée des sauvegardes | Corrigé QA3 en usage normal ; scénarios de défaillance à examiner |
+| CP-008 | P1 | Défaillance et saturation du stockage | À vérifier (quota, écriture, interruption, concurrence) |
+| CP-009 | — | Isolation du Runner | Frontières d'origine, messages, workers, limites à vérifier sans affaiblir les CSP |
+| CP-010 | — | Précision numérique | Règles d'arrondi et tolérances à vérifier |
+| CP-011 | — | Découplage progressif du frontend | Direction, pas de réécriture complète |
+| CP-012 | — | Contrat commun des laboratoires | Direction à préparer |
+| CP-013 | — | Harmonisation de la persistance | Direction, sans fusion prématurée |
+| CP-014 | — | `test_project_workspace` intermittent | Ouvert, non reproduit sur trois passages QA3 ; conserver la sortie pytest si récidive |
+| DR-001 | P1 | Ambiguïté des exports Finance/Python | Confirmé par lecture : libellé générique, sauvegarde Finance seule ; aucune sauvegarde globale |
+| DR-002 | P1 | Restauration et double import non démontrés | À tester en environnement isolé |
+
+Ce registre reprend le briefing de direction ; les statuts « à vérifier » ne sont pas des défauts confirmés par la fondation 01.
