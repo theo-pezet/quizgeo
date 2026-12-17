@@ -113,8 +113,12 @@ test("zip export opens with a standard unzip tool", () => {
   assert.equal(crc32(new TextEncoder().encode("abc")), 0x352441c2);
   const dir = mkdtempSync(join(tmpdir(), "zip-"));
   writeFileSync(join(dir, "p.zip"), z);
-  const listing = execFileSync("python3", ["-c", "import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print(z.read('utm_cleaner.py').decode())", join(dir, "p.zip")]).toString();
-  assert.match(listing, /^None\nprint\('é'\)/);
+  // JSON keeps stdout ASCII regardless of the console code page and line endings:
+  // the archive's bytes are still decoded strictly as UTF-8 and checked by testzip().
+  const script = "import json,sys,zipfile\nz=zipfile.ZipFile(sys.argv[1])\nprint(json.dumps({'bad': z.testzip(), 'text': z.read('utm_cleaner.py').decode('utf-8')}))";
+  const report = JSON.parse(execFileSync("python3", ["-c", script, join(dir, "p.zip")], { encoding: "utf8" }));
+  assert.equal(report.bad, null);
+  assert.equal(report.text, "print('é')\n");
   assert.throws(() => zip([["../evil", "x"]]));
 });
 
