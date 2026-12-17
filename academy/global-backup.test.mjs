@@ -24,6 +24,9 @@ import {
   applyGlobalImport,
   mergeFinanceIntoState,
   pythonCounts,
+  sha256Text,
+  journalMatchesBackup,
+  abandonImportJournal,
 } from "./global-backup.mjs";
 
 const FINANCE_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/finance-state-v3.json", import.meta.url), "utf8"));
@@ -233,6 +236,8 @@ function fakeParsed() {
 
 test("import orchestration records a small journal, continues on partial failure, and clears only on success", async () => {
   const journalStorage = memory();
+  const HASH = await sha256Text("orchestration backup");
+  assert.match(HASH, /^[a-f0-9]{64}$/);
   const calls = [];
   const adapters = (fail = []) => ({
     applyFinance: () => {
@@ -252,7 +257,7 @@ test("import orchestration records a small journal, continues on partial failure
   });
   let n = 0;
   const now = () => `2026-12-17T10:0${n++}:00.000Z`;
-  const partial = await applyGlobalImport({ parsed: fakeParsed(), journalStorage, ...adapters(["python"]), now });
+  const partial = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH, journalStorage, ...adapters(["python"]), now });
   assert.equal(partial.ok, false);
   assert.equal(partial.partial, true);
   assert.deepEqual(calls, ["finance", "python", "preferences"]);
@@ -262,6 +267,9 @@ test("import orchestration records a small journal, continues on partial failure
   const kept = readImportJournal(journalStorage);
   assert.ok(kept);
   assert.equal(kept.format, "skilltrail.academy.global-import-journal");
+  assert.equal(kept.backupSha256, HASH);
+  assert.ok(journalMatchesBackup(kept, HASH));
+  assert.equal(journalMatchesBackup(kept, await sha256Text("another file")), false);
   assert.deepEqual(kept.sections, { finance: "done", python: "failed", preferences: "done" });
   assert.equal(kept.state, "incomplete");
   const rawJournal = journalStorage.getItem(IMPORT_JOURNAL_KEY);
@@ -269,18 +277,90 @@ test("import orchestration records a small journal, continues on partial failure
   assert.ok(!rawJournal.includes("Skilltrail Academy"));
 
   // Re-import with all adapters fixed: succeeds and clears the journal.
-  const ok = await applyGlobalImport({ parsed: fakeParsed(), journalStorage, ...adapters([]), now });
+  const ok = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH, journalStorage, ...adapters([]), now });
   assert.equal(ok.ok, true);
   assert.equal(ok.partial, false);
   assert.equal(readImportJournal(journalStorage), null);
 
   // All sections failing is still explicit.
-  const failed = await applyGlobalImport({ parsed: fakeParsed(), journalStorage, ...adapters(["finance", "python"]), now });
+  const failed = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH, journalStorage, ...adapters(["finance", "python"]), now });
   assert.equal(failed.ok, false);
   assert.equal(failed.partial, true);
   const j = readImportJournal(journalStorage);
   assert.equal(j.sections.finance, "failed");
   assert.equal(j.sections.python, "failed");
+});
+
+test("DR-003: an interrupted journal is bound to the selected backup fingerprint and cannot be replaced silently", async () => {
+  const journalStorage = memory();
+  const HASH_A = await sha256Text('{"backup":"A"}');
+  const HASH_B = await sha256Text('{"backup":"B"}');
+  assert.notEqual(HASH_A, HASH_B);
+  let calls = 0;
+  const makeAdapters = (fail = []) => ({
+    applyFinance: () => (calls++, { ok: !fail.includes("finance") }),
+    applyPython: () => (calls++, { ok: !fail.includes("python"), error: fail.includes("python") ? "failed" : undefined }),
+    applyPreferences: () => (calls++, { ok: true }),
+  });
+  const first = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH_A, journalStorage, ...makeAdapters(["python"]) });
+  assert.equal(first.ok, false);
+  const journalBefore = readImportJournal(journalStorage);
+  assert.equal(journalBefore.backupSha256, HASH_A);
+  const callsAfterFirst = calls;
+
+  // A different file cannot replace the journal, even if its own sections would succeed.
+  const other = await applyGlobalImport({ parsed: { ...fakeParsed(), exportedAt: "2026-12-18T00:00:00.000Z" }, backupSha256: HASH_B, journalStorage, ...makeAdapters([]) });
+  assert.equal(other.ok, false);
+  assert.equal(other.journalConflict, true);
+  assert.match(other.error, /not the one named by the interrupted import/);
+  assert.equal(calls, callsAfterFirst, "no adapter may run when the backup identity differs");
+  assert.deepEqual(readImportJournal(journalStorage), journalBefore, "the previous journal must be kept untouched");
+
+  // Missing fingerprint from an older caller is refused too.
+  const noHash = await applyGlobalImport({ parsed: fakeParsed(), journalStorage, ...makeAdapters([]) });
+  assert.equal(noHash.ok, false);
+  assert.equal(noHash.journalConflict, true);
+  assert.deepEqual(readImportJournal(journalStorage), journalBefore);
+
+  // Older journals without a fingerprint are readable, but never auto-matched.
+  const legacyStorage = memory();
+  const legacy = { format: "skilltrail.academy.global-import-journal", version: 1, startedAt: AT, sections: { finance: "done", python: "failed", preferences: "done" } };
+  writeImportJournal(legacyStorage, legacy);
+  assert.deepEqual(readImportJournal(legacyStorage), legacy);
+  assert.equal(journalMatchesBackup(legacy, HASH_A), false);
+  const legacyAttempt = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH_A, journalStorage: legacyStorage, ...makeAdapters([]) });
+  assert.equal(legacyAttempt.journalConflict, true);
+  assert.deepEqual(readImportJournal(legacyStorage), legacy);
+
+  // Explicit abandon clears only the notice; a new file can then start its own journal.
+  assert.equal(abandonImportJournal(legacyStorage), true);
+  assert.equal(readImportJournal(legacyStorage), null);
+  const fresh = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH_B, journalStorage: legacyStorage, ...makeAdapters([]) });
+  assert.equal(fresh.ok, true);
+  assert.equal(readImportJournal(legacyStorage), null);
+
+  // Resuming with the same fingerprint is allowed and replaces the incomplete notice.
+  const resumed = await applyGlobalImport({ parsed: fakeParsed(), backupSha256: HASH_A, journalStorage, ...makeAdapters([]) });
+  assert.equal(resumed.ok, true);
+  assert.equal(readImportJournal(journalStorage), null);
+});
+
+test("DR-003: journal fingerprint validation rejects malformed hashes and accepts hashes matching the file", async () => {
+  assert.equal((await sha256Text("abc")).length, 64);
+  assert.match(await sha256Text("abc"), /^[a-f0-9]{64}$/);
+  const okStorage = memory();
+  const hash = await sha256Text("selected file");
+  const j = { format: "skilltrail.academy.global-import-journal", version: 1, startedAt: AT, backupSha256: hash, sections: { finance: "pending", python: "pending", preferences: "pending" } };
+  writeImportJournal(okStorage, j);
+  assert.deepEqual(readImportJournal(okStorage), j);
+  assert.equal(journalMatchesBackup(j, hash), true);
+  const bad = memory({ [IMPORT_JOURNAL_KEY]: JSON.stringify({ ...j, backupSha256: "not-a-sha" }) });
+  assert.equal(readImportJournal(bad), null);
+  assert.throws(() => writeImportJournal(memory({}), { ...j, backupSha256: "x" }), /invalid backup fingerprint/);
+  const legacyNull = memory({});
+  writeImportJournal(legacyNull, { ...j, backupSha256: null });
+  assert.equal(readImportJournal(legacyNull).backupSha256, null);
+  assert.equal(journalMatchesBackup(readImportJournal(legacyNull), hash), false);
 });
 
 test("import refuses to start when the recovery journal cannot be written or is corrupt", async () => {

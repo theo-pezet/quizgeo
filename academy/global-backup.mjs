@@ -36,6 +36,16 @@ const isRecord = (x) => Boolean(x) && typeof x === "object" && !Array.isArray(x)
 const isDate = (t) => typeof t === "string" && Number.isFinite(Date.parse(t));
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const utf8Bytes = (text) => new TextEncoder().encode(text).length;
+const SHA256_RE = /^[a-f0-9]{64}$/;
+
+// SHA-256 of the selected backup text: used only to recognise the same file
+// during recovery. It is not a signature and proves nothing about authenticity.
+export async function sha256Text(text) {
+  if (typeof text !== "string") throw Error("Cannot fingerprint a missing backup file.");
+  if (!globalThis.crypto?.subtle) throw Error("This browser cannot compute a SHA-256 file fingerprint; the backup cannot be identified safely.");
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 // ---------- Preferences adapter ----------
 export function readPreferenceRaw(storage) {
@@ -363,6 +373,7 @@ export function readImportJournal(storage) {
     if (!raw) return null;
     const j = JSON.parse(raw);
     if (!isRecord(j) || j.format !== JOURNAL_FORMAT || j.version !== JOURNAL_VERSION || !isRecord(j.sections)) return null;
+    if (j.backupSha256 !== undefined && j.backupSha256 !== null && (typeof j.backupSha256 !== "string" || !SHA256_RE.test(j.backupSha256))) return null;
     for (const name of ["finance", "python", "preferences"]) if (!["pending", "running", "done", "failed"].includes(j.sections[name])) return null;
     return j;
   } catch {
@@ -370,10 +381,17 @@ export function readImportJournal(storage) {
   }
 }
 
+// True only when the journal names the same selected file content. Older
+// journals without a fingerprint never match automatically.
+export function journalMatchesBackup(journal, backupSha256) {
+  return Boolean(journal?.backupSha256 && backupSha256 && journal.backupSha256 === backupSha256);
+}
+
 export function writeImportJournal(storage, journal) {
   let text;
   try {
     if (!storage) throw Error("storage unavailable");
+    if (journal?.backupSha256 !== undefined && journal.backupSha256 !== null && (typeof journal.backupSha256 !== "string" || !SHA256_RE.test(journal.backupSha256))) throw Error("invalid backup fingerprint");
     text = JSON.stringify(journal);
     storage.setItem(IMPORT_JOURNAL_KEY, text);
     if (storage.getItem(IMPORT_JOURNAL_KEY) !== text) throw Error("write was not confirmed");
@@ -391,11 +409,32 @@ export function clearImportJournal(storage) {
   }
 }
 
+// Explicit user action: forget the recovery notice only. Imported data are
+// never touched.
+export function abandonImportJournal(storage) {
+  return clearImportJournal(storage);
+}
+
 // Sequential, journaled per-section import. There is no cross-engine atomicity:
 // each adapter merges idempotently and preserves existing data. A failure in one
 // section does not undo another that already succeeded; the journal keeps the
 // per-section state and re-importing the same file safely finishes the rest.
-export async function applyGlobalImport({ parsed, journalStorage, applyFinance, applyPython, applyPreferences: applyPrefs, now = () => new Date().toISOString() }) {
+// An existing journal is bound to the SHA-256 of the selected file content:
+// a different file (or a legacy journal without fingerprint) cannot replace it
+// silently; the user must explicitly abandon the old notice first.
+export async function applyGlobalImport({ parsed, backupSha256 = null, journalStorage, applyFinance, applyPython, applyPreferences: applyPrefs, now = () => new Date().toISOString() }) {
+  const existing = readImportJournal(journalStorage);
+  if (existing && !journalMatchesBackup(existing, backupSha256)) {
+    return {
+      ok: false,
+      partial: false,
+      results: {},
+      journal: existing,
+      journalConflict: true,
+      journalError: null,
+      error: "This backup file is not the one named by the interrupted import (fingerprint differs, or the older recovery notice has no fingerprint). Nothing was changed and the recovery notice was kept. Select the same backup file to resume, or explicitly abandon the recovery notice to start with a different file; already imported data are kept.",
+    };
+  }
   const startedAt = now();
   const journal = {
     format: JOURNAL_FORMAT,
@@ -403,6 +442,7 @@ export async function applyGlobalImport({ parsed, journalStorage, applyFinance, 
     id: `import-${startedAt}`,
     startedAt,
     exportedAt: parsed.exportedAt,
+    backupSha256: backupSha256 ?? null,
     state: "in_progress",
     sections: { finance: "pending", python: "pending", preferences: "pending" },
   };

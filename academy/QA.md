@@ -96,5 +96,6 @@ python3 academy/tools/verify-qa.py qa-dist
 | CP-015 | — | Benchmark scientifique non vert sous Windows | Corrigé sur `academy/consolidation` : lecture UTF-8, import file URI, résumé UTF-8/ASCII ; 13/13 contrôles PASS, écart KPI expliqué par le signe € mal décodé |
 | DR-001 | P1 | Ambiguïté des exports Finance/Python | Corrigé sur `academy/consolidation` : page Backup centrale, format global versionné, libellé Finance corrigé ; anciens exports conservés |
 | DR-002 | P1 | Restauration et double import non démontrés | Démontré en profils navigateur isolés (Chromium) : exports natifs Finance/Python, restauration, rechargement, double import, conflits ; préférence de thème Finance désormais réellement exportée |
+| DR-003 | P1 | Journal de reprise non lié au fichier sélectionné | Corrigé sur `academy/consolidation` : SHA-256 du fichier dans le journal, autre fichier refusé sans remplacement, abandon explicite conservant les données importées, compatibilité journaux antérieurs, fermeture réelle de page testée |
 
 Ce registre reprend le briefing de direction ; les statuts « à vérifier » ne sont pas des défauts confirmés par la fondation 01.

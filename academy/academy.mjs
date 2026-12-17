@@ -31,6 +31,9 @@ import {
   readImportJournal,
   applyGlobalImport,
   mergeFinanceIntoState,
+  sha256Text,
+  journalMatchesBackup,
+  abandonImportJournal,
 } from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
 
@@ -519,7 +522,8 @@ let globalImport = null,
   globalBusy = false,
   backupStatusText = "",
   backupStatusKind = "status",
-  globalOutcome = null;
+  globalOutcome = null,
+  journalConflict = null;
 function importView() {
   if (!importing) return importResult;
   if (importing.error) return `<p class="notice">${esc(importing.error)}</p>`;
@@ -563,17 +567,31 @@ function globalJournalHtml() {
   } catch {}
   if (!journal) return "";
   const sections = ["finance", "python", "preferences"].map((s) => `${s}: ${journal.sections[s]}`).join(", ");
-  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">This notice is a small recovery journal; it contains no backup data.</span></div>`;
+  const fingerprint = journal.backupSha256
+    ? `Linked backup fingerprint (SHA-256, identity check only — not proof of authenticity): <code>${esc(journal.backupSha256.slice(0, 12))}…</code>. Only the same backup file can resume this recovery; another file is refused until you abandon this notice.`
+    : "This older recovery notice has no backup fingerprint, so another selected file cannot be verified as the same one. You can explicitly abandon this notice to continue; already imported data are kept.";
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${globalBusy ? "" : `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`}</div>`;
 }
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
   const lines = (globalOutcome.lines ?? []).map((l) => `<p class="tiny">${esc(l)}</p>`).join("");
   return `<div class="notice" id="globalOutcome" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(globalOutcome.title)}</strong></p>${lines}</div>`;
 }
+function journalConflictHtml() {
+  if (!journalConflict) return "";
+  const oldHash = journalConflict.existing?.backupSha256;
+  const oldLabel = oldHash ? `fingerprint ${esc(oldHash.slice(0, 12))}…` : "no fingerprint (older recovery notice)";
+  return `<div class="notice" id="globalJournalConflict" role="alert">
+  <p><strong>A different backup is already being recovered.</strong></p>
+  <p class="tiny">The interrupted import is linked to ${oldLabel}; the file you selected (${esc(journalConflict.fileName)}) has fingerprint ${esc(journalConflict.hash.slice(0, 12))}… . Nothing was imported and the existing recovery notice was not replaced.</p>
+  <p class="tiny">These fingerprints only check that the same file is selected; they do not prove authenticity. Select the same backup file to resume, or explicitly abandon the previous recovery notice. Abandoning only clears the notice; data already imported are kept.</p>
+  <div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}${btn("Cancel", "global-import-cancel")}</div></div>`;
+}
 function globalPreviewHtml() {
+  if (journalConflict) return journalConflictHtml();
   if (globalPreviewError) return `<p class="notice" role="alert" id="globalPreviewError"><strong>Nothing imported:</strong> ${esc(globalPreviewError)}</p>`;
   if (!globalImport) return "";
-  const { parsed, preview, fileName, size } = globalImport;
+  const { parsed, preview, fileName, size, resuming } = globalImport;
   const f = preview.finance,
     py = preview.python,
     pr = preview.preferences;
@@ -585,6 +603,7 @@ function globalPreviewHtml() {
   const unreadableNote = f.unreadable ? ` ${f.unreadable} unreadable Finance part${f.unreadable === 1 ? "" : "s"} in the file will not be imported.` : "";
   return `<div id="globalPreviewBox" role="status">
   <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
   <p><strong>Finance &amp; Analytics:</strong> ${f.added} new record${f.added === 1 ? "" : "s"}${f.extended ? ` (${f.extended} game${f.extended === 1 ? "" : "s"} continued further)` : ""}; ${f.duplicates} already present; ${f.conflicts} conflict${f.conflicts === 1 ? "" : "s"} (current kept).${sessionNote}${unreadableNote}</p>
   <p><strong>Python workspace:</strong> ${py.revisions} code/file revision${py.revisions === 1 ? "" : "s"}, ${py.attempts} attempt${py.attempts === 1 ? "" : "s"} and ${py.help} help record${py.help === 1 ? "" : "s"} to add; ${py.duplicates} already present; ${py.conflicts} conflict${py.conflicts === 1 ? "" : "s"} (current kept). Historical evaluation references and multi-file project histories are kept.${py.dropped ? ` ${py.dropped} old record${py.dropped === 1 ? "" : "s"} would be dropped by native caps.` : ""}</p>
   <p><strong>Preferences:</strong> ${pr.added.length ? "will add " + esc(pr.added.join(", ")) : "nothing to add"}; ${pr.duplicates.length} already present; ${pr.conflicts} conflict${pr.conflicts === 1 ? "" : "s"} (current kept).</p>
@@ -671,6 +690,7 @@ async function handleGlobalFile(input) {
   globalImport = null;
   globalPreviewError = "";
   globalOutcome = null;
+  journalConflict = null;
   backupStatusKind = "status";
   backupStatusText = "Checking backup…";
   if (file.size > MAX_GLOBAL_BACKUP_BYTES) {
@@ -687,14 +707,29 @@ async function handleGlobalFile(input) {
   try {
     const text = await file.text();
     await pythonUI.flushPending();
+    const sha = await sha256Text(text);
+    let existing = null;
+    try {
+      existing = readImportJournal(prefStorage());
+    } catch {}
+    if (existing && !journalMatchesBackup(existing, sha)) {
+      // Never replace an interrupted import's journal with a different file.
+      journalConflict = { fileName: file.name, hash: sha, existing };
+      backupStatusText = "";
+      try {
+        input.value = "";
+      } catch {}
+      return;
+    }
     const parsed = parseGlobalBackup(text);
     const current = { financeState: state, pythonData: await pythonUI.dataSnapshot(), preferenceRaw: readPreferenceRaw(prefStorage()) };
     const preview = previewGlobalImport(parsed, current);
-    globalImport = { parsed, preview, fileName: file.name, size: file.size };
+    globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing) };
     backupStatusText = "";
   } catch (e) {
     globalPreviewError = e?.message ?? String(e);
     globalImport = null;
+    journalConflict = null;
     backupStatusText = "";
     try {
       input.value = "";
@@ -714,8 +749,9 @@ async function confirmGlobalImport() {
     render();
     return;
   }
-  const { parsed } = globalImport;
+  const { parsed, sha256 } = globalImport;
   globalBusy = true;
+  journalConflict = null;
   globalOutcome = null;
   backupStatusKind = "status";
   backupStatusText = "Importing all sections…";
@@ -745,7 +781,7 @@ async function confirmGlobalImport() {
   };
   let result;
   try {
-    result = await applyGlobalImport({ parsed, journalStorage: prefStorage(), applyFinance: applyFinanceSection, applyPython: applyPythonSection, applyPreferences: applyPreferencesSection });
+    result = await applyGlobalImport({ parsed, backupSha256: sha256, journalStorage: prefStorage(), applyFinance: applyFinanceSection, applyPython: applyPythonSection, applyPreferences: applyPreferencesSection });
   } catch (e) {
     result = { ok: false, partial: false, results: {}, error: e?.message ?? String(e), journal: null, journalError: null };
   }
@@ -983,9 +1019,27 @@ document.addEventListener("click", (e) => {
       globalImport = null;
       globalPreviewError = "";
       globalOutcome = null;
+      journalConflict = null;
       backupStatusText = "";
       if (page === "backup") render();
       break;
+    case "global-journal-abandon": {
+      if (globalBusy) break;
+      try {
+        if (!abandonImportJournal(prefStorage())) throw Error("The recovery notice could not be cleared by browser storage.");
+        journalConflict = null;
+        globalImport = null;
+        globalPreviewError = "";
+        backupStatusKind = "status";
+        backupStatusText = "";
+        globalOutcome = { kind: "success", title: "Recovery notice abandoned.", lines: ["Only the recovery notice was cleared. Data already imported were kept; nothing was deleted. You can now select a backup file."] };
+      } catch (e) {
+        backupStatusKind = "error";
+        backupStatusText = "Could not abandon the recovery notice: " + (e?.message ?? e);
+      }
+      if (page === "backup") render();
+      break;
+    }
     case "global-import-confirm":
       return void confirmGlobalImport();
     case "resume-writing":

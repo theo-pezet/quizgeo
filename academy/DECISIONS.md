@@ -80,3 +80,15 @@ Format : `ID — date — statut — décision — justification / conséquences
 - En cas d'échec d'écriture d'une section, la sauvegarde persistée existante est préservée et l'état en mémoire de la section est restauré (Finance et Python).
 
 **Conséquences :** reprise contrôlée sans transaction distribuée ni copies volumineuses ; limites documentées dans `BACKUP.md` et couvertes par les tests unitaires/navigateur.
+
+## D-008 — 2026-12-17 — Acceptée
+
+**Journal de reprise lié à l'identité du fichier sélectionné (DR-003).**
+
+- Le journal contient le SHA-256 du contenu texte du fichier de sauvegarde sélectionné (`backupSha256`). Cette empreinte sert uniquement à reconnaître le même fichier pendant une reprise ; ce n'est ni une signature ni une garantie d'authenticité.
+- Un fichier différent (empreinte différente) ne peut pas remplacer le journal existant : aucun adaptateur n'est exécuté, rien n'est importé, le journal est conservé et un message explicite est affiché.
+- Un journal antérieur sans empreinte reste lisible et affiché, mais n'est jamais associé automatiquement à un fichier ; il exige la même action explicite.
+- L'action explicite **Abandon recovery notice (imported data is kept)** efface uniquement le journal ; les données déjà importées restent intactes et aucune donnée n'est supprimée. Un nouveau fichier peut ensuite démarrer sa propre opération.
+- La fermeture réelle d'une page en cours d'import (testée par pause contrôlée puis fermeture au milieu de la section Python) laisse le journal et les données de la section déjà terminée ; la reprise avec le même fichier termine les sections manquantes sans doublon.
+
+**Conséquences :** aucun journal de récupération n'est écrasé silencieusement par un autre fichier ; la compatibilité avec les journaux antérieurs est préservée.

@@ -481,6 +481,164 @@ def test_global_import_python_indexeddb_failure_keeps_existing_data_and_recovers
         ctx_a.close()
 
 
+def test_dr003_journal_rejects_different_file_until_explicit_abandon(pybrowser, origins, tmp_path):
+    ctx_a, a = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(a)
+        act(a, "backup")
+        dl = download_click(a, '[data-action="global-export"]')
+        path_a = tmp_path / "dr003-a.json"
+        dl.save_as(path_a)
+        wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+        env_b = json.loads(path_a.read_text(encoding="utf-8"))
+        env_b["exportedAt"] = "2026-12-18T10:00:00.000Z"
+        env_b["product"]["name"] = "Skilltrail Academy (second test file)"
+        path_b = tmp_path / "dr003-b.json"
+        path_b.write_text(json.dumps(env_b), encoding="utf-8")
+
+        ctx_c, c = new_page(pybrowser, origins)
+        try:
+            c.evaluate("localStorage.setItem('skilltrail.academy.prefs.theme', 'light')")
+            reload(c)
+            c.evaluate("""() => {
+              const orig = Storage.prototype.setItem;
+              window.__origSetItem = orig;
+              Storage.prototype.setItem = function(k, v) {
+                if (k === 'skilltrail.academy.finance.v3') throw new DOMException('Synthetic quota failure', 'QuotaExceededError');
+                return orig.call(this, k, v);
+              };
+            }""")
+            act(c, "backup")
+            c.set_input_files("#globalImportFile", str(path_a))
+            wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            act(c, "global-import-confirm")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import incomplete')")
+            journal_a = json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
+            assert len(journal_a["backupSha256"]) == 64
+            assert saved(c) == PYTHON_FIXTURE["data"]
+
+            # Reload restores localStorage; selecting another backup must not replace the journal.
+            reload(c)
+            act(c, "backup")
+            assert c.locator("#globalJournalNotice").count() == 1
+            c.set_input_files("#globalImportFile", str(path_b))
+            wait_until(c, "document.getElementById('globalJournalConflict') && document.getElementById('globalJournalConflict').textContent.includes('different backup')")
+            conflict = c.inner_text("#globalJournalConflict")
+            assert "Nothing was imported" in conflict and "not replaced" in conflict and "do not prove authenticity" in conflict
+            assert "Abandon recovery notice" in conflict
+            assert c.locator('[data-action="global-import-confirm"]').count() == 0
+            assert json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')")) == journal_a
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") is None
+            assert saved(c) == PYTHON_FIXTURE["data"]
+
+            # Explicit abandon clears only the notice: already imported Python data remain.
+            act(c, "global-journal-abandon")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Recovery notice abandoned.')")
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+            assert "nothing was deleted" in c.inner_text("#globalOutcome").lower()
+            assert saved(c) == PYTHON_FIXTURE["data"]
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')") is None
+
+            # The new file can then be imported normally.
+            c.set_input_files("#globalImportFile", str(path_b))
+            wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+            assert "Resuming the interrupted import" not in c.inner_text("#globalImportPreview")
+            act(c, "global-import-confirm")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+            assert business_finance(json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+            assert saved(c) == PYTHON_FIXTURE["data"]
+
+            # Legacy journals without fingerprint remain readable, are shown, and require explicit abandon.
+            legacy = {"format": "skilltrail.academy.global-import-journal", "version": 1, "startedAt": "2026-12-16T10:00:00.000Z", "sections": {"finance": "failed", "python": "done", "preferences": "done"}}
+            c.evaluate("j => localStorage.setItem('skilltrail.academy.global-import.journal', JSON.stringify(j))", legacy)
+            reload(c)
+            act(c, "backup")
+            assert "older recovery notice has no backup fingerprint" in c.inner_text("#globalJournalNotice")
+            c.set_input_files("#globalImportFile", str(path_a))
+            wait_until(c, "document.getElementById('globalJournalConflict') && document.getElementById('globalJournalConflict').textContent.includes('no fingerprint')")
+            assert json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')")) == legacy
+            act(c, "global-journal-abandon")
+            wait_until(c, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Recovery notice abandoned.')")
+            assert c.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+            assert business_finance(json.loads(c.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+            assert saved(c) == PYTHON_FIXTURE["data"]
+            assert not c.errors and not a.errors
+        finally:
+            ctx_c.close()
+    finally:
+        ctx_a.close()
+
+
+def test_real_page_close_during_import_leaves_journal_and_resumes_same_file(pybrowser, origins, tmp_path):
+    if pybrowser.kind != "chromium":
+        pytest.skip("Deterministic pause for real page close uses Chromium CDP")
+    ctx_a, a = new_page(pybrowser, origins)
+    seed_synthetic_profile(a)
+    act(a, "backup")
+    dl = download_click(a, '[data-action="global-export"]')
+    global_path = tmp_path / "global-real-close.json"
+    dl.save_as(global_path)
+    wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+    ctx_a.close()
+
+    ctx_c, c = new_page(pybrowser, origins)
+    try:
+        act(c, "backup")
+        c.set_input_files("#globalImportFile", str(global_path))
+        wait_until(c, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        # Pause at the first line of the Python section, after Finance was saved
+        # and the journal recorded finance=done/python=running. Then close the real page.
+        source = (ACADEMY / "academy.mjs").read_text(encoding="utf-8").splitlines()
+        bp_line = next(i for i, line in enumerate(source) if "const report = await pythonUI.applyBackupText(p.python.text);" in line)
+        client = ctx_c.new_cdp_session(c)
+        client.send("Debugger.enable")
+        paused = []
+        client.on("Debugger.paused", lambda ev: paused.append(ev))
+        client.send("Debugger.setBreakpointByUrl", {"url": origins[0] + "/academy.mjs", "lineNumber": bp_line, "columnNumber": 0})
+        c.evaluate("setTimeout(() => document.querySelector('[data-action=\"global-import-confirm\"]')?.click(), 100)")
+        for _ in range(60):
+            c.wait_for_timeout(100)
+            if paused:
+                break
+        assert paused, "breakpoint in applyPythonSection was not reached"
+        c.close()  # real page close, not an injected write error
+
+        # New page in the same browser profile: the journal survived with Finance done, Python running.
+        c2 = ctx_c.new_page()
+        c2.set_default_timeout(20000)
+        c2.errors = []
+        c2.on("pageerror", lambda e: c2.errors.append(str(e)))
+        c2.goto(origins[0] + "/")
+        c2.wait_for_selector("#nav button")
+        journal = json.loads(c2.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
+        assert journal["sections"] == {"finance": "done", "python": "running", "preferences": "pending"}
+        assert len(journal["backupSha256"]) == 64
+        assert business_finance(json.loads(c2.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+        assert saved(c2) in (None, {"schema": "skilltrail.python", "version": 1, "exercises": {}, "attempts": [], "help": []})
+        assert c2.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") is None
+
+        act(c2, "backup")
+        assert "finance: done, python: running, preferences: pending" in c2.inner_text("#globalJournalNotice")
+        c2.set_input_files("#globalImportFile", str(global_path))
+        wait_until(c2, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        preview = c2.inner_text("#globalImportPreview")
+        assert "Resuming the interrupted import" in preview and "fingerprint matches" in preview
+        act(c2, "global-import-confirm")
+        wait_until(c2, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        assert c2.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+        assert business_finance(json.loads(c2.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+        assert saved(c2) == PYTHON_FIXTURE["data"]
+        assert c2.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "dark"
+        assert c2.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
+        reload(c2)
+        assert business_finance(json.loads(c2.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(FINANCE_FIXTURE["state"])
+        assert saved(c2) == PYTHON_FIXTURE["data"]
+        assert not c2.errors
+    finally:
+        ctx_c.close()
+
+
 def test_global_import_read_only_tab_does_not_offer_or_run_confirm(pybrowser, origins, tmp_path):
     ctx_b, b = new_page(pybrowser, origins)
     try:
