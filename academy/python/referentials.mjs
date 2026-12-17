@@ -11,7 +11,10 @@
 //   entry generated from `objectivesOf(exercise)`;
 // - old entries stay exactly as they were so historical proofs remain readable;
 // - `academy/python/referentials.test.mjs` fails if a current exercise version
-//   is missing or if its frozen entry differs from the current definition.
+//   is missing or if its frozen entry differs from the current definition;
+// - the append-only SHA-256 manifest `referentials.manifest.json` is checked by
+//   that test and by `node academy/tools/python-referentials-manifest.mjs`.
+//   `--write` only registers new keys; it refuses changed or missing old entries.
 //
 // `evaluationRef` stored on new attempts names one of these keys. Legacy
 // attempts without `evaluationRef` are resolved from their (exerciseId,

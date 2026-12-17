@@ -38,7 +38,7 @@ export function pythonEvidence(data, _exercises, policy = PY_POLICY, referential
     if (!Array.isArray(a.passedTests)) continue; // record from before policy 1: kept, not read
     const ref = resolveReference(a, referentials);
     if (ref.error) {
-      unresolved.push({ attemptId: a.id, exerciseId: a.exerciseId, version: a.version, reference: a.evaluationRef ?? referenceKey(a.exerciseId, a.version), reason: ref.error, at: a.at });
+      unresolved.push({ attemptId: a.id, exerciseId: a.exerciseId, version: a.version, reference: a.evaluationRef !== undefined ? a.evaluationRef : referenceKey(a.exerciseId, a.version), reason: ref.error, at: a.at });
       continue;
     }
     const obj = ref.tests;

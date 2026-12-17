@@ -245,3 +245,20 @@ test("CP-003: export/import keeps evaluationRef, and old backups resolve legacy 
   const exportedC = JSON.parse(JSON.stringify(exportBackup(c)));
   assert.equal(exportedC.data.attempts[0].evaluationRef, undefined);
 });
+
+test("CP-003: the same attempt id with another referential is a conflict, not a silent merge", () => {
+  const mem = () => {
+    const m = new Map();
+    return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), map: m };
+  };
+  const a = openPythonStore(mem(), { now: () => day(0) });
+  const made = a.attempt("py0.ctr", 1, 1, [{ name: "test_ctr_value", ok: true }], "tests", null, "py0.ctr@1");
+  const incoming = JSON.parse(JSON.stringify(exportBackup(a)));
+  incoming.data.attempts = [{ ...incoming.data.attempts[0], version: 2, evaluationRef: "py0.ctr@2" }];
+  const report = mergeBackup(a, JSON.stringify(incoming));
+  assert.equal(report.conflicts.length, 1);
+  assert.deepEqual(report.conflicts[0], { kind: "attempts", id: made.id });
+  assert.equal(a.data.attempts.length, 1);
+  assert.equal(a.data.attempts[0].evaluationRef, "py0.ctr@1");
+  assert.equal(a.data.attempts[0].version, 1);
+});

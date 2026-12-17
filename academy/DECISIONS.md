@@ -32,6 +32,7 @@ Format : `ID — date — statut — décision — justification / conséquences
 - Les référentiels d'évaluation Python (`academy/python/referentials.mjs`) sont figés par clé `exercice@version` : correspondance entre les tests/questions attendus et les compétences qu'ils prouvent.
 - Une nouvelle tentative enregistre `evaluationRef` ; une tentative historique sans ce champ est résolue par son couple `exerciseId` + `version` si un référentiel figé existe. Une référence ou une compétence inconnue n'est ni créditée ni supprimée : elle est signalée séparément dans le passeport et les revues.
 - Les référentiels historiques ne sont jamais modifiés. Toute évolution des tests ou objectifs d'un exercice incrémente sa version et ajoute une nouvelle entrée ; les anciennes preuves restent interprétées avec leur entrée d'origine.
+- Un manifeste versionné (`python/referentials.manifest.json`) enregistre l'empreinte SHA-256 de chaque entrée ; le test et `tools/python-referentials-manifest.mjs` détectent modification, suppression ou entrée non enregistrée. C'est un garde-fou d'intégrité contre les accidents, pas une certification cryptographique des compétences.
 - Les politiques `python@1` et `python@2` restent des lectures calculées des mêmes faits ; elles ne réécrivent ni les référentiels ni les tentatives.
 - Le format de sauvegarde Python reste compatible : `evaluationRef` est un champ optionnel additif ; aucune migration de masse n'est nécessaire.
 
