@@ -262,3 +262,22 @@ test("CP-003: the same attempt id with another referential is a conflict, not a 
   assert.equal(a.data.attempts[0].evaluationRef, "py0.ctr@1");
   assert.equal(a.data.attempts[0].version, 1);
 });
+
+test("CP-005: the py5.periods v1 proof is kept and a new v2 attempt is evaluated with the v2 tests", () => {
+  const d = data();
+  const v1Tests = ["test_monday_report", "test_midweek_uses_last_complete_week", "test_any_day"];
+  attempt(d, "py5.periods", day(0), v1Tests); // legacy v1 attempt without evaluationRef
+  let ev = pythonEvidence(d, exerciseById);
+  assert.equal(ev["python.dates-and-times.write"].status, "independent");
+  assert.equal(ev["python.dates-and-times.write"].proofs[0].reference, "py5.periods@1");
+  reset(d, "py5.periods", day(1));
+  d.attempts.push({ id: "v2-partial", exerciseId: "py5.periods", version: 2, evaluationRef: "py5.periods@2", at: day(1, 11), seed: 2, mode: "tests", passed: 3, total: 6, ok: false, passedTests: v1Tests, failed: ["test_first_day_has_no_month_to_date", "test_leap_year_first_march", "test_month_boundaries_and_year_change"] });
+  ev = pythonEvidence(d, exerciseById);
+  assert.equal(ev["python.dates-and-times.write"].proofs.some((p) => p.version === 2), false, "a v2 attempt missing new tests earns nothing");
+  assert.equal(ev["python.dates-and-times.write"].proofs[0].version, 1, "the v1 proof survives");
+  const v2Tests = ["test_monday_report", "test_midweek_uses_last_complete_week", "test_first_day_has_no_month_to_date", "test_leap_year_first_march", "test_month_boundaries_and_year_change", "test_any_day"];
+  d.attempts.push({ id: "v2-complete", exerciseId: "py5.periods", version: 2, evaluationRef: "py5.periods@2", at: day(1, 12), seed: 3, mode: "tests", passed: 6, total: 6, ok: true, passedTests: v2Tests, failed: [] });
+  ev = pythonEvidence(d, exerciseById);
+  assert.deepEqual(ev["python.dates-and-times.write"].proofs.map((p) => [p.version, p.reference]), [[1, "py5.periods@1"], [2, "py5.periods@2"]]);
+  assert.equal(ev.unresolved.length, 0);
+});

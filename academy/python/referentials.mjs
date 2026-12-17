@@ -97,6 +97,7 @@ export const REFERENTIALS = Object.freeze({
   "py5.log-validation@1": freezeTests({"test_example":"python.data-validation.write","test_empty":"python.debugging-and-logging.write","test_generated_rows":"python.debugging-and-logging.write"}),
   "py5.fix-monthly@1": freezeTests({"test_rate_from_totals":"python.pandas-aggregating.write","test_complete_months":"python.time-series-in-pandas.debug"}),
   "py5.review-dashboard@1": freezeTests({"q_axis":"python.charts-with-matplotlib.interpret","q_excluded":"python.data-validation.interpret","q_ctr":"python.pandas-aggregating.interpret","q_sig":"python.statistical-tests-in-python.interpret","q_se":"python.descriptive-statistics-in-python.interpret","q_week":"python.time-series-in-pandas.interpret","q_day":"python.dates-and-times.interpret","q_auto":"python.automation-and-scheduling.interpret"}),
+  "py5.periods@2": freezeTests({"test_monday_report":"python.dates-and-times.write","test_midweek_uses_last_complete_week":"python.dates-and-times.write","test_first_day_has_no_month_to_date":"python.dates-and-times.write","test_leap_year_first_march":"python.dates-and-times.write","test_month_boundaries_and_year_change":"python.dates-and-times.write","test_any_day":"python.dates-and-times.write"}),
 });
 
 export const referenceKey = (exerciseId, version) => `${exerciseId}@${version}`;

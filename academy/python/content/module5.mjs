@@ -105,16 +105,17 @@ def test_random_dates():
     },
     {
       id: "py5.periods",
-      version: 1,
+      version: 2,
       kind: "function",
       title: "Calendar, rolling and incomplete periods",
       mobile: ["py-regex-1"],
       concepts: ["dates-and-times"],
       goal: "Compute the periods a weekly report compares — and never compare an incomplete week with a complete one.",
       instructions: [
-        "Write report_periods(today) for a report produced on the date today (a datetime.date). Return a dictionary of (start, end) pairs, both included:",
-        "\"week\": the last complete ISO week (Monday–Sunday) ending before today; \"previous_week\": the week before it; \"month_to_date\": from the 1st of today's month to yesterday (incomplete by nature: compare it only with the same days of another month); \"rolling_28\": the 28 days ending yesterday (a rolling window, not a calendar period).",
+        "Write report_periods(today) for a report produced on the date today (a datetime.date). Return a dictionary of (start, end) pairs, both included (see the 1st-of-month rule for month_to_date):",
+        "\"week\": the last complete ISO week (Monday–Sunday) ending before today; \"previous_week\": the week before it; \"month_to_date\": from the 1st of today's month to yesterday, or None when today is the 1st of the month because no day of the current month is complete yet (incomplete by nature: compare it only with the same days of another month); \"rolling_28\": the 28 days ending yesterday (a rolling window, not a calendar period).",
         "A report run on a Wednesday must not use the current week: it has only two days.",
+        "On the 1st of any month, month_to_date is None; never return an interval whose end is before its start.",
       ],
       starter: `from datetime import date, timedelta
 
@@ -135,7 +136,7 @@ def report_periods(today):
     return {
         "week": (week_start, week_start + timedelta(days=6)),
         "previous_week": (week_start - timedelta(days=7), week_start - timedelta(days=1)),
-        "month_to_date": (today.replace(day=1), yesterday),
+        "month_to_date": None if today.day == 1 else (today.replace(day=1), yesterday),
         "rolling_28": (yesterday - timedelta(days=27), yesterday),
     }
 
@@ -157,9 +158,45 @@ def test_midweek_uses_last_complete_week():
     """Run on a Wednesday: the current, incomplete week is not used."""
     p = report_periods(_date(2026, 12, 2))
     assert p["week"] == (_date(2026, 11, 23), _date(2026, 11, 29)), p["week"]
+    assert p["previous_week"] == (_date(2026, 11, 16), _date(2026, 11, 22))
+    assert p["rolling_28"] == (_date(2026, 11, 4), _date(2026, 12, 1))
+    assert p["month_to_date"] == (_date(2026, 12, 1), _date(2026, 12, 1))
+
+def test_first_day_has_no_month_to_date():
+    """On the 1st, no day of the current month is complete yet: month_to_date is None."""
+    for today, week, previous, rolling in [
+        (_date(2026, 12, 1), (_date(2026, 11, 23), _date(2026, 11, 29)), (_date(2026, 11, 16), _date(2026, 11, 22)), (_date(2026, 11, 3), _date(2026, 11, 30))),
+        (_date(2027, 1, 1), (_date(2026, 12, 21), _date(2026, 12, 27)), (_date(2026, 12, 14), _date(2026, 12, 20)), (_date(2026, 12, 4), _date(2026, 12, 31))),
+    ]:
+        p = report_periods(today)
+        assert p["month_to_date"] is None, (today, p["month_to_date"])
+        assert p["week"] == week, (today, p["week"])
+        assert p["previous_week"] == previous, (today, p["previous_week"])
+        assert p["rolling_28"] == rolling, (today, p["rolling_28"])
+
+def test_leap_year_first_march():
+    """On 1 March of a leap year, yesterday is 29 February; month_to_date is None and the other windows use the leap day."""
+    p = report_periods(_date(2028, 3, 1))
+    assert p["month_to_date"] is None
+    assert p["week"] == (_date(2028, 2, 21), _date(2028, 2, 27)), p["week"]
+    assert p["previous_week"] == (_date(2028, 2, 14), _date(2028, 2, 20))
+    assert p["rolling_28"] == (_date(2028, 2, 2), _date(2028, 2, 29))
+
+def test_month_boundaries_and_year_change():
+    """On the 2nd, month_to_date has one day; on the last day it ends yesterday; in January it starts on the new year."""
+    second = report_periods(_date(2026, 12, 2))
+    assert second["month_to_date"] == (_date(2026, 12, 1), _date(2026, 12, 1))
+    last = report_periods(_date(2026, 12, 31))
+    assert last["month_to_date"] == (_date(2026, 12, 1), _date(2026, 12, 30))
+    assert last["rolling_28"] == (_date(2026, 12, 3), _date(2026, 12, 30))
+    new_year = report_periods(_date(2027, 1, 2))
+    assert new_year["month_to_date"] == (_date(2027, 1, 1), _date(2027, 1, 1))
+    assert new_year["week"] == (_date(2026, 12, 21), _date(2026, 12, 27))
+    assert new_year["previous_week"] == (_date(2026, 12, 14), _date(2026, 12, 20))
+    assert new_year["rolling_28"] == (_date(2026, 12, 5), _date(2027, 1, 1))
 
 def test_any_day():
-    """Any report date (different at every test run): weeks are Monday–Sunday, end before today, and follow each other."""
+    """Any report date (different at every test run): periods follow the contract, including the 1st."""
     rnd = _random.Random(SEED)
     for _ in range(40):
         today = _date(2025, 1, 1) + _td(days=rnd.randrange(800))
@@ -167,15 +204,22 @@ def test_any_day():
         (a, b), (c, d) = p["week"], p["previous_week"]
         assert a.weekday() == 0 and b.weekday() == 6 and (b - a).days == 6 and b < today and (today - b).days <= 7, (today, p["week"])
         assert d == a - _td(days=1) and c == a - _td(days=7)
-        assert p["rolling_28"][1] == today - _td(days=1) and (p["rolling_28"][1] - p["rolling_28"][0]).days == 27
-        assert p["month_to_date"][0] == today.replace(day=1)
+        yesterday = today - _td(days=1)
+        assert p["rolling_28"][1] == yesterday and (p["rolling_28"][1] - p["rolling_28"][0]).days == 27
+        mtd = p["month_to_date"]
+        if today.day == 1:
+            assert mtd is None, (today, mtd)
+        else:
+            assert mtd == (today.replace(day=1), yesterday), (today, mtd)
+            assert mtd[0] <= mtd[1]
 `,
       wrong: [
         `from datetime import timedelta\n\ndef report_periods(today):\n    y = today - timedelta(days=1)\n    return {"week": (today - timedelta(days=7), y), "previous_week": (today - timedelta(days=14), today - timedelta(days=8)), "month_to_date": (today.replace(day=1), y), "rolling_28": (y - timedelta(days=27), y)}\n`,
         `from datetime import timedelta\n\ndef report_periods(today):\n    m = today - timedelta(days=today.weekday())\n    y = today - timedelta(days=1)\n    return {"week": (m, m + timedelta(days=6)), "previous_week": (m - timedelta(days=7), m - timedelta(days=1)), "month_to_date": (today.replace(day=1), y), "rolling_28": (y - timedelta(days=27), y)}\n`,
+        `from datetime import timedelta\n\ndef report_periods(today):\n    y = today - timedelta(days=1)\n    m = today - timedelta(days=today.weekday())\n    s = m - timedelta(days=7)\n    return {"week": (s, s + timedelta(days=6)), "previous_week": (s - timedelta(days=7), s - timedelta(days=1)), "month_to_date": (today.replace(day=1), y), "rolling_28": (y - timedelta(days=27), y)}\n`,
       ],
-      hints: ["today.weekday() is 0 on Monday … 6 on Sunday; today − weekday days is this week's Monday.", "The last complete week starts 7 days before this week's Monday.", "A rolling window ends yesterday and starts 27 days earlier (28 days, both included)."],
-      docs: [["Calendar period", "A fixed slice of the calendar (an ISO week, a month). Comparable when complete."], ["Rolling window", "The last N days, whatever the calendar: smooth, but each day it drops one day and adds another."], ["Incomplete period", "The current week or month: fine to monitor, wrong to compare with a complete one."]],
+      hints: ["today.weekday() is 0 on Monday … 6 on Sunday; today − weekday days is this week's Monday.", "The last complete week starts 7 days before this week's Monday.", "A rolling window ends yesterday and starts 27 days earlier (28 days, both included). On the 1st of a month no day of that month is complete yet: month_to_date is None."],
+      docs: [["Calendar period", "A fixed slice of the calendar (an ISO week, a month). Comparable when complete."], ["Rolling window", "The last N days, whatever the calendar: smooth, but each day it drops one day and adds another."], ["Incomplete period", "The current week or month: fine to monitor, wrong to compare with a complete one. On the 1st, no day of the new month has finished: month_to_date is None."]],
       takeaway: "Before any comparison: which periods, are they complete, and are they the same length?",
       skill: "python.dates-and-times.write",
     },
