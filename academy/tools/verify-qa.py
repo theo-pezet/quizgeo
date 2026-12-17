@@ -3,11 +3,16 @@
     python3 academy/tools/verify-qa.py [qa-dist]
 
 Fails (exit 1) unless:
+- the working tree under academy/ has no uncommitted changes to tracked files
+  (untracked files are excluded from bundles; ignored generated dependencies
+  such as python-runner/pyodide are allowed);
 - every file of academy/ and runner/ matches its manifest (sha256, size),
   with no extra and no missing file;
-- the product is the audited one: nothing under academy/ differs from the
-  product commit except the deployment tooling and the reviewed QA fixes
-  listed in academy/deploy/qa-fixes.json (release.json records all three);
+- the product is the approved QA4 one: release.json names the pinned product
+  commit, its source equals the checked-out built commit HEAD, and the Git
+  diff from the pinned product to HEAD (tooling excluded) is recomputed here;
+  nothing under academy/ may differ outside the reviewed QA fixes listed in
+  academy/deploy/qa-fixes.json (empty for QA4);
 - the two bundles are strictly separate (no runner file or wheel in Academy,
   no Academy page, script or data in the runner);
 - the origins are the QA ones, in runner config.json, Academy's
@@ -20,12 +25,18 @@ Fails (exit 1) unless:
 import hashlib
 import json
 import pathlib
+import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "qa-dist"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
+EXPECTED_PRODUCT = "011d770ee7ea62d0e789ff08e8c7466b6960a7c4"
+EXPECTED_PYODIDE = "314.0.8"
+EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
+TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 problems = []
 
 
@@ -37,22 +48,84 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-release = json.loads((DIST / "release.json").read_text())
+def git_command(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+def git_text(result):
+    return result.stdout.decode("utf-8", errors="replace").strip() if result.returncode == 0 else ""
+
+
+release = json.loads((DIST / "release.json").read_text(encoding="utf-8"))
 for key in ("source", "product", "academyOrigin", "runnerOrigin"):
     if not release.get(key):
         fail(f"release.json: {key} missing")
+if release.get("product") != EXPECTED_PRODUCT:
+    fail(f"release.json: product {release.get('product')} is not the approved QA4 product {EXPECTED_PRODUCT}")
 if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER:
     fail("release.json: unexpected origins")
-# Differences from the audited product are allowed only for the reviewed QA
-# fixes listed in academy/deploy/qa-fixes.json (recorded in release.json).
-allowed = {f for fix in release.get("qaFixes", []) for f in fix.get("files", [])}
-unexpected = [f for f in release.get("productDiff", []) if f not in allowed]
-if unexpected:
-    fail(f"product differs from {release.get('product')} outside the listed QA fixes: {unexpected[:10]}")
+if release.get("pyodide") != EXPECTED_PYODIDE:
+    fail(f"release.json: unexpected Pyodide version {release.get('pyodide')}")
+if release.get("packages") != EXPECTED_PACKAGES:
+    fail(f"release.json: unexpected packages {release.get('packages')}")
+
+try:
+    qa_fixes = json.loads((ROOT / "academy" / "deploy" / "qa-fixes.json").read_text(encoding="utf-8"))["fixes"]
+    expected_fixes = [{"id": fix["id"], "files": fix["files"]} for fix in qa_fixes]
+except Exception as e:
+    fail(f"qa-fixes.json unreadable: {e}")
+    expected_fixes = []
+if release.get("qaFixes") != expected_fixes:
+    fail("release.json: qaFixes does not match academy/deploy/qa-fixes.json")
+
+# The working tree and HEAD must be the clean commit that was built. Tracked
+# product changes are refused; untracked files are not part of the bundles and
+# ignored generated dependencies (python-runner/pyodide) remain allowed.
+worktree = git_command("status", "--porcelain=v1", "--untracked-files=no", "--", "academy")
+if worktree.returncode != 0:
+    fail("git: cannot inspect the working tree under academy/")
+else:
+    dirty = [line.strip() for line in worktree.stdout.decode("utf-8", errors="replace").splitlines() if line.strip()]
+    if dirty:
+        fail("tracked files under academy/ have uncommitted changes: " + "; ".join(dirty[:3]))
+
+head_result = git_command("rev-parse", "--verify", "HEAD")
+head = git_text(head_result)
+if not re.fullmatch(r"[0-9a-f]{40}", head):
+    fail("git: cannot resolve the checked-out commit HEAD")
+    head = ""
+if not isinstance(release.get("source"), str) or not re.fullmatch(r"[0-9a-f]{40}", release.get("source") or ""):
+    fail("release.json: source must be a full commit SHA")
+if release.get("source") != head:
+    fail(f"release.json: source {release.get('source')} does not match the checked-out commit {head or '(unknown)'}")
+
+product_result = git_command("rev-parse", "--verify", EXPECTED_PRODUCT + "^{commit}")
+if git_text(product_result) != EXPECTED_PRODUCT:
+    fail("pinned QA4 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
+else:
+    ancestor = git_command("merge-base", "--is-ancestor", EXPECTED_PRODUCT, head) if head else None
+    if ancestor is None or ancestor.returncode != 0:
+        fail("pinned QA4 product commit is not an ancestor of the checked-out commit")
+    elif head:
+        diff_result = git_command("diff", "--name-only", EXPECTED_PRODUCT, head, "--", "academy", *TOOLING)
+        if diff_result.returncode != 0:
+            fail("git: cannot independently recompute the product diff")
+        else:
+            independent_diff = diff_result.stdout.decode("utf-8", errors="replace").split()
+            declared_diff = release.get("productDiff")
+            if not isinstance(declared_diff, list) or not all(isinstance(path, str) for path in declared_diff):
+                fail("release.json: productDiff must be a list of paths")
+                declared_diff = None
+            if declared_diff is not None and sorted(declared_diff) != sorted(independent_diff):
+                fail("release.json: productDiff does not match the independently recomputed Git diff: " + str(independent_diff))
+            allowed = {f for fix in expected_fixes for f in fix.get("files", [])}
+            unexpected = [path for path in independent_diff if path not in allowed]
+            if unexpected:
+                fail(f"product differs from {EXPECTED_PRODUCT} outside the listed QA fixes: {unexpected[:10]}")
 
 for name in ("academy", "runner"):
     root = DIST / name
-    manifest = {f["path"]: f for f in json.loads((DIST / f"{name}-manifest.json").read_text())["files"]}
+    manifest = {f["path"]: f for f in json.loads((DIST / f"{name}-manifest.json").read_text(encoding="utf-8"))["files"]}
     found = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
     for rel in sorted(set(manifest) ^ set(found)):
         fail(f"{name}: {rel} {'not in manifest' if rel in found else 'missing'}")
@@ -82,13 +155,13 @@ for p in run.rglob("*"):
     if p.is_file() and rel.parts[0] != "pyodide" and rel.as_posix() not in allowed_runner:
         fail(f"runner: unexpected file {rel}")
 # Origins.
-cfg = json.loads((run / "config.json").read_text())
+cfg = json.loads((run / "config.json").read_text(encoding="utf-8"))
 if cfg.get("hostOrigins") != [HOST]:
     fail(f"runner config.json hostOrigins = {cfg.get('hostOrigins')}")
-if json.loads((app / "python/runner-origin.json").read_text()).get("runnerOrigin") != RUNNER:
+if json.loads((app / "python/runner-origin.json").read_text(encoding="utf-8")).get("runnerOrigin") != RUNNER:
     fail("academy runner-origin.json")
 # Headers.
-ah, rh = (app / "_headers").read_text(), (run / "_headers").read_text()
+ah, rh = (app / "_headers").read_text(encoding="utf-8"), (run / "_headers").read_text(encoding="utf-8")
 for needle in (f"frame-src {RUNNER};", "frame-ancestors 'none'", "script-src 'self';", "connect-src 'self';", "X-Content-Type-Options: nosniff"):
     if needle not in ah:
         fail(f"academy _headers lacks: {needle}")
