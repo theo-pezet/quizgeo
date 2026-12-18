@@ -55,6 +55,18 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("time-series-in-pandas", "interpret", "Read periods, gaps, seasonality and forecasts honestly"),
   S("debugging-and-logging", "write", "Log what a script does and skips"),
   S("automation-and-scheduling", "interpret", "Plan a script that runs by itself on a computer"),
+  S("web-scraping", "write", "Parse saved HTML safely and extract observable facts"),
+  S("web-scraping", "interpret", "Explain what a saved HTML snapshot can and cannot prove"),
+  S("seo-technical-audit", "write", "Audit metadata, headings, links and duplicates on saved pages"),
+  S("seo-technical-audit", "interpret", "Separate observable SEO issues from full-crawl or ranking claims"),
+  S("http-requests", "write", "Handle statuses, JSON responses, pagination and bounded retries"),
+  S("http-requests", "interpret", "Interpret retryable statuses, pagination loops and response evidence"),
+  S("web-apis-and-secrets", "write", "Use injected transports, safe headers and bounded retry policies"),
+  S("web-apis-and-secrets", "interpret", "Explain safe API-key handling and secret-free logs"),
+  S("sql-from-python", "write", "Create SQLite schemas and query them with parameters"),
+  S("sql-from-python", "interpret", "Explain joins, NULL aggregates and parameterised queries"),
+  S("data-engineering-pipelines", "write", "Extract, validate, deduplicate, load and export data idempotently"),
+  S("data-engineering-pipelines", "interpret", "Explain rejected rows, idempotent reruns and missing-value exports"),
 ]));
 
 // Objectives of the Module 0 and 1 exercises (Module 2 declares its own):

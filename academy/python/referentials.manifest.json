@@ -76,6 +76,21 @@
     "py5.read-time@1": "73615cd7116e46f479b8c7be96860c63a5cd52761059038d524256e2e8651d10",
     "py5.review-dashboard@1": "b6a8faf82ed47b00a9871a92662c22622d49bbe1f09dc0f66169a2a26a94fd84",
     "py5.rolling-wow@1": "c0508e8e47e77ffaf51dd17338ca76715ea49d8d76e9d73060cbaa893f7dfe62",
-    "py5.weekly@1": "5d7768f6dbcd5b2b896550b661f24f2fe584aa353389aeec6dc09596cd4ef3a3"
+    "py5.weekly@1": "5d7768f6dbcd5b2b896550b661f24f2fe584aa353389aeec6dc09596cd4ef3a3",
+    "py6.api-key@1": "9b20b468d670a07ec9d9c528a82f90c3ad1dd2e32997c0be9cafe751cb228f51",
+    "py6.export@1": "31c4cf7b5bcd182b0e3180ac9bb1b75a42c21dcc4484a26ae3c39ba8f5aeca5a",
+    "py6.http-status@1": "8c6bf614daeca64f1c4a933ed42a0a3f724a282466d771482a3b8b659dc81f41",
+    "py6.link-map@1": "3343535c2769288ef2c466284e943262cc0d9d7be19722e057d6e9e7aaa0f443",
+    "py6.load-sqlite@1": "a23c8d5c5c61dae0d6aec6c937a3ff48fca2fc993746480f18596885d39db716",
+    "py6.normalize-url@1": "5ae75befa93eb8709b25e41bc349780710f30f852e7f2656223b71a2db9ba01f",
+    "py6.pagination@1": "97bc1a3d85e0e645d66906d38bdfa2ed7290de73afc4c5a44c7d1c6493fb6076",
+    "py6.read-api@1": "b1ada4b83493fc6cd1a34f3ab44d26894b835e17c21a02e19770ab9cf17c3c9f",
+    "py6.read-data@1": "4367a386eac8045c6cbd45b655d64120a9c5b1f53e765fa07ddc28cef5d13178",
+    "py6.retry@1": "4cc0ce3d6a183b86fea711516d6d150d06c8fda60fe861edf35fd23c4b573d97",
+    "py6.seo-duplicates@1": "5cf1934d1a83d229c5db7166193f824d08db9c29ef2a0052329392ceff102111",
+    "py6.seo-page@1": "462e707f701c09acff5cbd46ebb301c8266ba86929108d828ce94254dc05f5c1",
+    "py6.sql-queries@1": "b43d506d0eb7b7abc00dae486bdcfeb99618bdb05be7a868296f671af98e6cf4",
+    "py6.sql-schema@1": "5ce69171fd406da24125620b308fc5d6b28f82cf87d0b1f324cc8b63cfade1d5",
+    "py6.transform@1": "b617a5a1a013e16ccac2c2cb573d35b0863763ed5189af33437f1222b3403781"
   }
 }
