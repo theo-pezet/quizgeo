@@ -391,6 +391,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
   // QA-004: "Saved" only once the database confirmed the write (IndexedDB
   // writes finish later); until then "Saving…", and the error if it failed.
   let saveSeq = 0;
+  let editRevision = 0;
   async function showSaved(el) {
     const n = ++saveSeq;
     el.textContent = "Saving…";
@@ -726,19 +727,38 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
 
   const STALE_RUNNER_PREFIX = "The Python runner refused this project (bad project file). If this is the first run after an update, an older cached Runner may still be active; if not, the Runner itself refused a file.";
   const STALE_RUNNER_SAVE_TEXT = Object.freeze({
-    saved: " Saved on this device: your latest changes are persisted. Reload the page once to try the updated Runner. If it still fails after reloading, keep this message (bad project file) and check the project file types and paths.",
-    pending: " Saving your latest changes… Do not reload yet. Wait for the editor to confirm the save; if saving fails, use Export (.zip) to keep a copy.",
-    readonly: " This tab is read-only, so your latest changes are not saved on this device. If you need to reload the page, use Export (.zip) first to keep a copy. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
-    failed: " Your latest changes are not saved on this device. If you need to reload the page, use Export (.zip) first to keep a copy. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
+    saved: " The code from this run was saved on this device. Reload the page once to try the updated Runner. If it still fails after reloading, keep this message (bad project file) and check the project file types and paths.",
+    pending: " Saving the code from this run… Do not reload yet. Wait for the editor to confirm the save; if saving fails, Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+    readonly: " This tab is read-only, so the code from this run is not saved on this device. If you need to reload the page, Export (.zip) first: it protects only the current unsaved file in the editor, not earlier unsaved edits in other files. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
+    failed: " The code from this run is not saved on this device. If you need to reload the page, Export (.zip) first: it protects only the current unsaved file in the editor, not earlier unsaved edits in other files. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
   });
   const staleRunnerMessage = (state) => STALE_RUNNER_PREFIX + (STALE_RUNNER_SAVE_TEXT[state] ?? STALE_RUNNER_SAVE_TEXT.failed);
   const STALE_RUNNER_TEST_TEXT = Object.freeze({
-    saved: "The tests did not run: the Runner refused the project. Saved on this device: reload the page once to try the updated Runner.",
-    pending: "The tests did not run: the Runner refused the project. Saving your latest changes… Do not reload yet; wait for the editor to confirm the save.",
-    readonly: "The tests did not run: the Runner refused the project. This tab is read-only, so your latest changes are not saved on this device; use Export (.zip) to keep a copy before reloading.",
-    failed: "The tests did not run: the Runner refused the project. Your latest changes are not saved on this device; use Export (.zip) to keep a copy before reloading.",
+    saved: "The tests did not run: the Runner refused the project. The code from this run was saved on this device: reload the page once to try the updated Runner.",
+    pending: "The tests did not run: the Runner refused the project. Saving the code from this run… Do not reload yet; wait for the editor to confirm the save.",
+    readonly: "The tests did not run: the Runner refused the project. This tab is read-only, so the code from this run is not saved on this device; Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+    failed: "The tests did not run: the Runner refused the project. The code from this run is not saved on this device; Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
   });
+  const STALE_RUNNER_EDITED_STATUS = "You edited the project after this run was refused (bad project file). The code executed by that run is separate from your newer edits; the previous reload advice no longer applies. Run the project again for an up-to-date result.";
+  const STALE_RUNNER_EDITED_TESTS = "You edited the project after these tests were refused. The previous reload advice no longer applies; run the tests again for an up-to-date result.";
   let rejectionSeq = 0;
+
+  // QA-006 review 03: any newer edit invalidates the refusal message's reload
+  // advice and blocks the old save confirmation from applying to the new text.
+  // The editor's own save indicator remains responsible for later edits.
+  function invalidateRejectionAfterEdit() {
+    const el = document.getElementById("pyStatus");
+    if (!el?.dataset.rejectionToken) return;
+    const wasTests = el.dataset.rejectionTests === "1";
+    delete el.dataset.rejectionToken;
+    delete el.dataset.saveState;
+    delete el.dataset.rejectionTests;
+    el.textContent = STALE_RUNNER_EDITED_STATUS;
+    if (wasTests) {
+      const testsEl = document.getElementById("pyTests");
+      if (testsEl) testsEl.innerHTML = `<li class="muted">${esc(STALE_RUNNER_EDITED_TESTS)}</li>`;
+    }
+  }
 
   async function runProject(withTests) {
     if (running || !pj.id) return;
@@ -747,10 +767,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       timer = null;
     }
     pendingEdit = null;
+    const runRevision = editRevision;
     const statusEl = document.getElementById("pyStatus");
     if (statusEl) {
       delete statusEl.dataset.rejectionToken;
       delete statusEl.dataset.saveState;
+      delete statusEl.dataset.rejectionTests;
     }
     const save = saveProjectForRun(withTests ? "test" : "run");
     const p = st().project(pj.id);
@@ -773,7 +795,13 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       // keep the cache explanation provisional (QA-005) and never promise a
       // reload until the actual persistence state is known (QA-006).
       const possibleOldRunner = r.message === "bad project file" && files.some((f) => f.path.toLowerCase().endsWith(".html"));
-      if (possibleOldRunner) {
+      if (possibleOldRunner && editRevision !== runRevision) {
+        setStatus(STALE_RUNNER_EDITED_STATUS);
+        if (withTests) {
+          const testsEl = document.getElementById("pyTests");
+          if (testsEl) testsEl.innerHTML = `<li class="muted">${esc(STALE_RUNNER_EDITED_TESTS)}</li>`;
+        }
+      } else if (possibleOldRunner) {
         const token = String(++rejectionSeq);
         const apply = (state) => {
           const el = document.getElementById("pyStatus");
@@ -791,6 +819,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         if (el) {
           el.dataset.rejectionToken = token;
           el.dataset.saveState = save.state;
+          el.dataset.rejectionTests = withTests ? "1" : "0";
         }
         apply(save.state);
         applyTests(save.state);
@@ -1014,6 +1043,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       return;
     }
     if (el.id !== "pyCode") return;
+    editRevision++;
+    // An old async save confirmation must not claim the edited text as saved.
+    saveSeq++;
+    invalidateRejectionAfterEdit();
     clearTimeout(timer);
     if (el.dataset.project) {
       pendingEdit = { project: el.dataset.project, path: el.dataset.path, value: el.value };
