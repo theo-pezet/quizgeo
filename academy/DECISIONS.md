@@ -196,3 +196,24 @@ Format : `ID — date — statut — décision — justification / conséquences
 - La migration QA4→QA5 est vérifiée dans des profils persistants isolés et synthétiques sur les mêmes origines locales : données Finance/Python, projets, révisions, preuves et référentiels conservés à l'identique ; exports QA4 natifs et globaux importables dans QA5 vierge, double import idempotent, conflits conservés, échecs de stockage injectés et reprise par journal ; le rollback du code vers QA4 ne restaure pas automatiquement les données. Les tests répétés CP-014 et démarrage à chaud, ainsi que les vérifications CP-004/CP-010, sont documentés sans modification arbitraire de tolérance.
 
 **Conséquences :** QA5 est livrée en brouillons de PR sans fusion, tag ni déploiement ; UX-002, UX-004 et CP-006 restent ouverts ; toute modification de workflow ou de packaging hors branche QA5 dédiée reste soumise à une autorisation distincte.
+
+## D-019 — 2026-12-18 — Acceptée (constat de publication)
+
+**QA6 publiée et opérationnelle avec réserves.**
+
+- La source QA6 `e96fda55d79c4b41de68b8067cc2713c630588b5` (`academy/checkpoint-qa`), produit P6 `855d41b5b82263d1eaf2f795fadee6c4d7813ae5`, a été déployée par le tag `academy-qa/deploy-2026-12-18-qa6` et le workflow `50357671098` (Workers Academy `244e5cef-65a7-484d-bd05-8a216ea74180`, Runner `6eb92213-2377-41be-8101-d3fb30f1a52e`), avec 21 contrôles externes réussis.
+- La recette Chrome indépendante de la direction technique confirme le démarrage Python en 2,1 s, le CTR à 2,72 %, la lecture de fichiers HTML dans un projet SEO, la persistance après rechargement, l'isolation des écritures entre onglets et la conservation des preuves historiques examinées.
+- Réserves conservées : le scénario de l'ancien Runner en cache n'a pas été reproduit sur QA6 hébergée ; Firefox, Safari et les appareils mobiles physiques n'ont pas été retestés sur cette version hébergée ; CP-006, CP-014, UX-002 et UX-004 restent à surveiller selon leurs statuts documentés.
+
+**Conséquences :** les conclusions historiques QA4/QA5 et les décisions D-001 à D-018 restent inchangées ; `PROJECT_STATE.md`, `DEPLOY-QA.md`, `QA.md` et `HANDOFF.md` consignent la publication et ses réserves.
+
+## D-020 — 2026-12-18 — Acceptée pour la mission ATLAS FOUNDATION 01 (activation publique bloquée)
+
+**Fondations ATLAS : intégration par le registre, rendu HTML/CSS en iframe sandboxée, état en mémoire uniquement, contrat de sauvegarde proposé non activé.**
+
+- ATLAS est enregistré comme troisième laboratoire disponible via `academy/labs-atlas.mjs` et `academy/atlas/*`, sans branche ATLAS dans le shell et sans modifier les moteurs Finance/Python ; l'entrée planifiée `web-development` est remplacée par ATLAS à ce stade de prototype.
+- Le Module 0 (HTML/CSS) est pratiqué dans un éditeur textarea clavier avec contrôles déterministes de structure/accessibilité/box model, indices progressifs et politique d'aide proposée `atlas@1` distinguant réussite indépendante et réussite avec aide ; aucune note de beauté visuelle.
+- Tout code apprenant est non fiable : parseurs/sanitizers allowlistés HTML/CSS, sérialisation échappée, iframe `sandbox=""` + `srcdoc` avec CSP interne stricte, limites de ressources ; aucun JavaScript apprenant, réseau, stockage, cookie, formulaire actif, navigation externe, popup ni téléchargement ; le Runner Python n'est pas utilisé. Les CSP Academy, origines et protections Cloudflare/Access restent inchangées.
+- L'état du prototype reste en mémoire de l'onglet uniquement ; aucun adaptateur `backup` n'est déclaré, le format global v1 reste inchangé et ATLAS ne participe pas au Backup. Le schéma natif proposé `skilltrail.atlas` v1 / `skilltrail.atlas.backup` v1, les identifiants de preuve, la fusion additive avec conflits conservés côté courant et l'extension globale v2 additive sont documentés et testés en fonctions pures (`academy/atlas/contract.mjs`) mais non branchés. L'activation publique d'ATLAS reste bloquée jusqu'à approbation et test du contrat de récupération.
+
+**Conséquences :** documentation `ATLAS-ARCHITECTURE.md`, `ATLAS-CURRICULUM.md`, `ATLAS-SECURITY.md`, `ATLAS-FOUNDATION-01-REPORT.md` ; carte `curriculum/atlas.json` + instantané `curriculum/inventory/mobile-web.json` ; décisions d'arbitrage listées dans `ATLAS-ARCHITECTURE.md` §8 (moteur natif, global v2, sandbox JavaScript futur, médias/formulaires, éditeur, revue pédagogique). Aucun merge, tag, déploiement, changement mobile/workflow/Cloudflare/packaging, aucune dépense ni donnée personnelle.

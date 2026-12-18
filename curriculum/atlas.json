@@ -1,0 +1,158 @@
+{
+  "version": 0,
+  "domain": "web",
+  "concepts": [
+    {
+      "id": "html-structure",
+      "labels": { "en": "HTML document structure (doctype, head metadata, body)" },
+      "skills": ["web.html-structure.apply"]
+    },
+    {
+      "id": "html-headings",
+      "labels": { "en": "Headings and semantic hierarchy" },
+      "skills": ["web.html-headings.apply"]
+    },
+    {
+      "id": "html-sections-links",
+      "labels": { "en": "Sections, lists and descriptive links" },
+      "skills": ["web.html-sections-links.apply"]
+    },
+    {
+      "id": "html-accessibility",
+      "labels": { "en": "Elementary accessibility (lang, landmarks, skip link, ARIA label, link text)" },
+      "skills": ["web.html-accessibility.apply"]
+    },
+    {
+      "id": "css-selectors",
+      "labels": { "en": "CSS selectors and visual properties" },
+      "skills": ["web.css-selectors.apply"]
+    },
+    {
+      "id": "css-box-model",
+      "labels": { "en": "CSS box model and spacing" },
+      "skills": ["web.css-box-model.apply"]
+    },
+    {
+      "id": "flexbox-grid-responsive",
+      "labels": { "en": "Flexbox, Grid and responsive design" },
+      "skills": ["web.flexbox-grid-responsive.apply"],
+      "decision": {
+        "status": "practice-planned",
+        "reason": "Taught on mobile (CSS layout and responsive units); needs building and inspecting layouts in ATLAS after Module 0.",
+        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "javascript-dom",
+      "labels": { "en": "JavaScript fundamentals and DOM manipulation" },
+      "skills": ["web.javascript-dom.apply"],
+      "decision": {
+        "status": "practice-planned",
+        "reason": "Mobile teaches JavaScript basics and browser DOM/events; writing and debugging JavaScript is deliberately outside the Module 0 prototype and planned for a later ATLAS module.",
+        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "forms-validation",
+      "labels": { "en": "Forms and validation" },
+      "skills": ["web.forms-validation.apply"],
+      "decision": {
+        "status": "practice-planned",
+        "reason": "Mobile covers form controls, labels and native validation; active forms are refused in the Module 0 preview and will be practised only with a safe form sandbox later.",
+        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "interactive-web-apps",
+      "labels": { "en": "Interactive web applications" },
+      "skills": ["web.interactive-web-apps.apply"],
+      "decision": {
+        "status": "practice-planned",
+        "reason": "Mobile covers DOM events, async JavaScript, modules and browser applications; ATLAS practice needs a JavaScript execution sandbox that is not part of this no-script foundation slice.",
+        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "performance-security-quality",
+      "labels": { "en": "Performance, security and quality" },
+      "skills": ["web.performance-security-quality.apply"],
+      "decision": {
+        "status": "practice-planned",
+        "reason": "Mobile covers Core Web Vitals, web security and DevTools; ATLAS will assess concrete audits and secure-practice cases in a later module.",
+        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+        "date": "2026-12-18"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "atlas-company-page",
+      "labels": { "en": "Harbor & Pine company presentation page: semantic HTML, accessible navigation and box-model CSS" },
+      "status": "available"
+    }
+  ],
+  "links": [
+    { "from": "mobile:html-start-3", "type": "teaches", "to": "concept:html-structure", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-doctype", "html-x-head-body"] },
+    { "from": "mobile:web-1", "type": "teaches", "to": "concept:html-structure", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+
+    { "from": "mobile:html-start-1", "type": "teaches", "to": "concept:html-headings", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-headings", "html-x-paragraph", "html-x-nesting"] },
+    { "from": "mobile:web-html-2", "type": "teaches", "to": "concept:html-headings", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-hierarchie-de-titres", "web-x-balise-semantique"] },
+
+    { "from": "mobile:html-start-2", "type": "teaches", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-link-a", "html-x-li", "html-x-attribute"] },
+    { "from": "mobile:web-html-2", "type": "teaches", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-balise-semantique"] },
+    { "from": "mobile:web-html-3", "type": "teaches", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-lists-ul-ol-dl", "html-x-global-attributes-id-class"] },
+    { "from": "mobile:html-start-3", "type": "teaches", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-strong-em"] },
+
+    { "from": "mobile:web-html-4", "type": "teaches", "to": "concept:html-accessibility", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-attributs-lang-dir", "html-x-aria-label-role", "html-x-ordre-de-tabulation", "html-x-contraste-wcag-aa", "html-x-lecteur-ecran-audit-rapide"] },
+    { "from": "mobile:web-html-2", "type": "teaches", "to": "concept:html-accessibility", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-attribut-alt", "web-x-meta-viewport"] },
+
+    { "from": "mobile:css-start-1", "type": "teaches", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-css-rule", "css-x-css-property", "css-x-css-value", "css-x-declaration", "css-x-type-selector", "css-x-stylesheet"] },
+    { "from": "mobile:css-start-2", "type": "teaches", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-text-color", "css-x-background-color", "css-x-font-size", "css-x-font-weight", "css-x-text-align", "css-x-hex-color"] },
+    { "from": "mobile:css-start-3", "type": "teaches", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-class-selector", "css-x-id-selector", "css-x-selector-list", "css-x-source-order"] },
+    { "from": "mobile:web-css-2", "type": "teaches", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-selecteur", "web-x-specificite"] },
+    { "from": "mobile:web-css-3", "type": "teaches", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-couleurs-css", "web-x-pile-de-polices", "web-x-pseudo-classes-hover-et-focus"] },
+
+    { "from": "mobile:css-start-4", "type": "teaches", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-width-height", "css-x-padding", "css-x-margin", "css-x-border", "css-x-block-inline", "css-x-auto-margins"] },
+    { "from": "mobile:web-css-2", "type": "teaches", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-box-model", "web-x-unites-relatives"] },
+    { "from": "mobile:web-css-4", "type": "teaches", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-margin-padding-gap", "css-x-largeur-de-lecture-ch"] },
+
+    { "from": "mobile:web-css-2", "type": "teaches", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-flexbox", "web-x-css-grid", "web-x-media-query", "web-x-cls-et-css"] },
+    { "from": "mobile:web-css-5", "type": "teaches", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-container-queries", "css-x-has-is-where", "css-x-cascade-layers"] },
+    { "from": "mobile:web-css-4", "type": "teaches", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-echelle-typographique", "css-x-transform-translate-scale-rotate", "css-x-object-fit", "css-x-aspect-ratio"] },
+
+    { "from": "mobile:web-js-2", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-dom", "web-x-evenement", "web-x-fonction-flechee", "web-x-methodes-de-tableau", "web-x-script-async-defer"] },
+    { "from": "mobile:js-start-1", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-2", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-3", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-4", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-5", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-6", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+
+    { "from": "mobile:web-html-3", "type": "teaches", "to": "concept:forms-validation", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-form-action-method", "html-x-input-types", "html-x-label-for", "html-x-select-option-textarea", "html-x-native-validation", "html-x-button-submit"] },
+    { "from": "mobile:web-html-2", "type": "teaches", "to": "concept:forms-validation", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-formulaire", "web-x-attributs-data"] },
+
+    { "from": "mobile:web-js-3", "type": "teaches", "to": "concept:interactive-web-apps", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["js-x-modules-es", "js-x-classe-et-heritage", "js-x-const-let-portee-de-bloc"] },
+    { "from": "mobile:web-js-4", "type": "teaches", "to": "concept:interactive-web-apps", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["js-x-map", "js-x-reduce", "js-x-fonction-ordre-superieur", "js-x-closure"] },
+    { "from": "mobile:web-js-5", "type": "teaches", "to": "concept:interactive-web-apps", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["js-x-try-catch-finally-throw", "js-x-promise-then-catch-all", "js-x-async-await-gestion-erreur", "js-x-fetch-avance-post-abort", "js-x-customevent-delegation", "js-x-settimeout-setinterval-raf"] },
+    { "from": "mobile:web-js-6", "type": "teaches", "to": "concept:interactive-web-apps", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["js-x-react-components-jsx", "js-x-hooks-usestate-useeffect", "js-x-nextjs-ssr-ssg", "js-x-typescript-types-interfaces", "js-x-nodejs-runtime", "js-x-tests-vitest-playwright"] },
+    { "from": "mobile:js-http-1", "type": "teaches", "to": "concept:interactive-web-apps", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["js-x-http-request", "js-x-http-methods", "js-x-status-codes", "js-x-rest"] },
+
+    { "from": "mobile:web-6", "type": "teaches", "to": "concept:performance-security-quality", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-minification", "web-cache", "web-ssl-certificate", "web-devtools", "web-cookie-technical", "web-data-layer"] },
+    { "from": "mobile:web-7", "type": "teaches", "to": "concept:performance-security-quality", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-ajax", "web-server-side-rendering-ssr", "web-client-side-rendering-csr", "web-lazy-loading", "web-dns", "web-cdn"] },
+    { "from": "mobile:sec-1", "type": "teaches", "to": "concept:performance-security-quality", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:sec-5", "type": "teaches", "to": "concept:performance-security-quality", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["secu-x-xss", "secu-x-output-escaping", "secu-x-html-sanitizer", "secu-x-csp"] },
+    { "from": "mobile:sec-8", "type": "teaches", "to": "concept:performance-security-quality", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["secu-x-owasp-top10", "secu-x-security-headers", "secu-x-security-misconfiguration"] },
+    { "from": "mobile:sec-case-1", "type": "teaches", "to": "concept:performance-security-quality", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:html-structure", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:html-headings", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:html-accessibility", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS foundation Module 0)" }
+  ]
+}

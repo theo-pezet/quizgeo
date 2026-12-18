@@ -14,6 +14,7 @@ import {
   financeProgress,
 } from "./labs-finance.mjs";
 import { PYTHON_BACKUP_ADAPTER, createPythonLabDefinition, pythonProgress } from "./labs-python.mjs";
+import { createAtlasLabDefinition, atlasProgress, describeAtlasSessionSlot } from "./labs-atlas.mjs";
 import { CHAPTERS, LESSONS, lessonById } from "./content/index.mjs";
 import { MODULES, EXERCISES } from "./python/content/index.mjs";
 import { FORMAT as GLOBAL_BACKUP_FORMAT, VERSION as GLOBAL_BACKUP_VERSION } from "./global-backup.mjs";
@@ -128,13 +129,12 @@ test("registry preserves the built-in metadata order, statuses and uniqueness ru
       ["seo-geo", "planned", "SEO & GEO"],
       ["paid-acquisition", "planned", "Paid Acquisition"],
       ["marketing-strategy", "planned", "Marketing Strategy"],
-      ["web-development", "planned", "Web Development"],
       ["ai-engineering", "planned", "AI Engineering"],
       ["cmo-leadership", "planned", "CMO Leadership"],
     ],
   );
   assert.equal(registry.available().length, 2);
-  assert.equal(registry.planned().length, 6);
+  assert.equal(registry.planned().length, 5);
   assert.equal(registry.get("finance").id, "finance");
   assert.equal(registry.get("atlas-fixture"), null, "test fixture is not registered in the app catalog");
   assert.equal(registry.at(0).id, "finance");
@@ -343,4 +343,78 @@ test("a synthetic third lab is integrated by registration only and never publish
     registry.backupAdapters().map((adapter) => adapter.section),
     ["finance", "python", "atlas-fixture"],
   );
+});
+
+test("ATLAS foundation integrates by registration, exposes six activities and a project, and has no active backup yet", () => {
+  const atlasUIMock = {
+    render: (page) => `<section data-mock="atlas-ui">${page}</section>`,
+    crumb: (page) => `atlas-crumb:${page}`,
+    click: (action) => calls.push(`atlas-click:${action}`),
+    input: (el) => calls.push(`atlas-input:${el?.id ?? ""}`),
+    keydown: (e) => calls.push(`atlas-keydown:${e?.key ?? ""}`),
+    passport: () => '<section data-mock="atlas-passport">ATLAS prototype passport</section>',
+  };
+  const atlasLab = createAtlasLabDefinition({ atlasUI: atlasUIMock });
+  assert.equal(atlasLab.id, "atlas");
+  assert.equal(atlasLab.name, "ATLAS");
+  assert.equal(atlasLab.status, "available");
+  assert.equal(atlasLab.icon, "code");
+  assert.equal(atlasLab.content.version, 1);
+  assert.equal(atlasLab.content.modules().length, 1);
+  assert.equal(atlasLab.content.modules()[0].id, "module0-foundations");
+  assert.equal(atlasLab.content.modules()[0].availableActivities, 6);
+  assert.equal(atlasLab.content.modules()[0].projectId, "atlas.company-page");
+  const activities = atlasLab.content.activities();
+  assert.equal(activities.length, 7);
+  assert.equal(activities.filter((a) => a.kind === "activity").length, 6);
+  assert.equal(activities.filter((a) => a.kind === "project").length, 1);
+  assert.ok(activities.every((a) => a.id && a.title && a.version === 1 && a.skills.length >= 1));
+  const skills = atlasLab.content.skills();
+  assert.equal(skills.length, 6);
+  assert.ok(skills.every((s) => /^web\.[a-z-]+\.apply$/.test(s)));
+  assert.ok(activities.every((a) => a.skills.every((s) => skills.includes(s))));
+  assert.equal(atlasLab.backup, undefined, "ATLAS must not participate in Backup until its recovery contract is approved");
+  assert.deepEqual(Object.keys(atlasLab.ui).sort(), ["activeNav", "click", "crumb", "describeSessionSlot", "input", "keydown", "passport", "render"].sort());
+
+  const registry = createLabRegistry([financeLab, pythonLab, atlasLab, ...PLANNED_LABS]);
+  assert.deepEqual(registry.available().map((lab) => lab.id), ["finance", "python", "atlas"]);
+  assert.deepEqual(registry.backupAdapters().map((adapter) => adapter.labId), ["finance", "python"]);
+  assert.equal(registry.get("web-development"), null, "the web-development placeholder is replaced by ATLAS");
+  assert.equal(atlasLab.navigation.homePage, "atlas");
+  assert.equal(atlasLab.navigation.matchesPage("atlas"), true);
+  assert.equal(atlasLab.navigation.matchesPage("atlas:work:atlas.html-document"), true);
+  assert.equal(atlasLab.navigation.matchesPage("python"), false);
+  assert.equal(atlasLab.navigation.ownsAction("atlas-open-atlas.html-document"), true);
+  assert.equal(atlasLab.navigation.ownsAction("py-run-py0.ctr"), false);
+  assert.equal(atlasLab.navigation.ownsAction("l-overview"), false);
+
+  const page = registry.page("atlas:work:atlas.html-document");
+  assert.equal(page.lab.id, "atlas");
+  assert.match(page.html, /atlas-ui/);
+  assert.equal(page.activeNav, "lab");
+  assert.equal(page.crumb, "atlas-crumb:atlas:work:atlas.html-document");
+
+  calls.length = 0;
+  assert.equal(registry.click("atlas-open-atlas.html-document"), true);
+  assert.equal(registry.click("l-overview"), true);
+  assert.equal(registry.click("py-run-py0.ctr"), true);
+  assert.deepEqual(calls, ["atlas-click:atlas-open-atlas.html-document", "finance-click:l-overview", "python-click:py-run-py0.ctr"]);
+  assert.equal(registry.submit({ id: "atlas-form" }), false, "ATLAS has no form claim in the foundation slice");
+  registry.dispatchInput({ id: "atlasHtml" });
+  registry.dispatchKeydown({ key: "Enter" });
+  assert.ok(calls.includes("atlas-input:atlasHtml"));
+  assert.ok(calls.includes("atlas-keydown:Enter"));
+
+  const passport = registry.passportSections().find((entry) => entry.lab.id === "atlas");
+  assert.match(passport.html, /ATLAS prototype passport/);
+  assert.equal(registry.describeSessionSlot("atlas:work:atlas.html-document"), "ATLAS · Structure of an HTML document");
+  assert.equal(describeAtlasSessionSlot("atlas"), "ATLAS");
+  assert.equal(describeAtlasSessionSlot("unknown"), null);
+  assert.deepEqual(registry.progressFor("atlas", { attempts: [{ activityId: "a", passed: true }, { activityId: "a", passed: false }, { activityId: "b", passed: false }], helpEvents: [1], drafts: { a: {} } }), {
+    attempts: 3,
+    completedActivities: 1,
+    helpEvents: 1,
+    drafts: 1,
+  });
+  assert.deepEqual(atlasProgress({}), { attempts: 0, completedActivities: 0, helpEvents: 0, drafts: 0 });
 });
