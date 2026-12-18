@@ -11,20 +11,21 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ACADEMY = ROOT / "academy"
 OUT = ROOT / "qa-dist"
-RELEASE = "qa5"
+RELEASE = "qa6"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
-# QA5 approved product (P5: consolidation CORE 01 / FORGE 6 / FORGE 7 + UX-003).
+# QA6 approved product (P6: deployed QA5 product P5 plus FORGE final review
+# fixes QA-005, QA-006 including review 03 temporal validity, and UX-005).
 # The bundle must equal this commit, apart from the deployment tooling listed
 # below; verify-qa.py independently pins the same product and refuses any
-# difference outside the reviewed QA fixes list (empty for QA5: the QA fixes
+# difference outside the reviewed QA fixes list (empty for QA6: the QA fixes
 # belong to the pinned product itself).
-PRODUCT = "08452ac9f57e4e140230a4354863c99c8d38eee1"
+PRODUCT = "855d41b5b82263d1eaf2f795fadee6c4d7813ae5"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
-    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA5 product is pinned to " + PRODUCT)
+    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA6 product is pinned to " + PRODUCT)
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 
