@@ -54,7 +54,8 @@ python3 academy/tools/verify-qa.py qa-dist
 ## CI et garde-fous
 
 - `academy-tests.yml` : tests unitaires, dérive curriculum (rapport), tests navigateur, isolation Firefox/WebKit, preview HTML.
-- `python-scientific-stack.yml` : wheels vérifiées sha256, benchmark et contenu Python scientifique ; déclenchement manuel ou push `academy/forge`.
+- `python-scientific-stack.yml` : wheels vérifiées sha256, benchmark et contenu Python scientifique ; déclenchement manuel ou push `academy/forge`. Depuis FORGE 6, `bench.py` exécute aussi les Projets 5 (SEO Crawl Audit) et 6 (API Data Pipeline) dans le Runner réel avec leurs fichiers modèles, tests propres et point d'entrée.
+- **FORGE 6 (`academy/forge-6`)** : les tests navigateur `test_seo_crawl_audit_project_runs_in_runner` et `test_api_data_pipeline_project_runs_in_runner` prouvent qu'un template incomplet échoue à ses propres tests dans le Runner puis passe avec les fichiers modèles (5/5 tests chacun, sortie `main.py` attendue). Aucun test existant n'a été affaibli ; les contrôles de contenu exécutent les 15 activités `py6.*` (solutions sur 4 graines, starters et réponses fausses en échec).
 - `academy-qa-build.yml` : build et vérification des bundles QA sans secret.
 - `academy-qa-deploy.yml` : tags `academy-qa/*` uniquement, environnement `academy-qa` avec approbation, aucun déploiement depuis une branche/PR. Voir `DEPLOY-QA.md`.
 - Les workflows mobiles et `AGENTS.md` racine ne font pas partie du périmètre Academy.
@@ -90,7 +91,7 @@ python3 academy/tools/verify-qa.py qa-dist
 | CP-009 | — | Isolation du Runner | Frontières d'origine, messages, workers, limites à vérifier sans affaiblir les CSP |
 | CP-010 | — | Précision numérique | Règles d'arrondi et tolérances à vérifier |
 | CP-011 | — | Découplage progressif du frontend | Première extraction sur `academy/core` : primitives UI dans `ui-kit.mjs`, contrat/registre dans `labs.mjs`, adaptateurs Finance/Python ; le shell délègue pages, actions, événements, formulaires, passeport et révisions via le registre. Workspace CAC historique conservé comme port Finance ; pas de framework ni réécriture complète |
-| CP-012 | — | Contrat commun des laboratoires | Première version sur `academy/core` : `defineLab`/`createLabRegistry` (`labs.mjs`), intégration Finance et Python (`labs-finance.mjs`, `labs-python.mjs`), fixture `atlas-fixture` non publiée démontrant un troisième laboratoire sans modification du noyau. Voir `LABS.md` |
+| CP-012 | — | Contrat commun des laboratoires | Première version sur `academy/core` : `defineLab`/`createLabRegistry` (`labs.mjs`), intégration Finance et Python (`labs-finance.mjs`, `labs-python.mjs`), fixture `atlas-fixture` non publiée démontrant un troisième laboratoire sans modification du noyau. Voir `LABS.md`. **LOT 2 sur `academy/forge-6`** : collisions de page/action/formulaire refusées explicitement à la résolution et sections de sauvegarde dupliquées refusées à la construction ; conventions `LABS.md` §3.1 et tests de collision dans `labs.test.mjs` |
 | CP-013 | — | Harmonisation de la persistance | Stratégie et extension non destructive sur `academy/core` : descripteurs `backup` validés et exposés par le registre (Finance localStorage v1 ; Python IndexedDB v1/v2), format global v1 inchangé, moteurs non fusionnés, futur format global v2 additif proposé. Voir `LABS.md` §6 |
 | CP-014 | — | `test_project_workspace` intermittent | Ouvert, non reproduit sur trois passages QA3 ; conserver la sortie pytest si récidive |
 | CP-015 | — | Benchmark scientifique non vert sous Windows | Corrigé sur `academy/consolidation` : lecture UTF-8, import file URI, résumé UTF-8/ASCII ; 13/13 contrôles PASS, écart KPI expliqué par le signe € mal décodé |

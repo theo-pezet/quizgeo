@@ -124,3 +124,34 @@ Format : `ID — date — statut — décision — justification / conséquences
 - UX-002 et UX-004 sont enregistrées dans `QA.md` sans refonte graphique.
 
 **Conséquences :** UX-001 corrigé et testé (unitaire + navigateur) ; UX-003 en attente d'arbitrage packaging ; UX-002/UX-004 ouvertes.
+
+## D-012 — 2026-12-18 — Acceptée
+
+**Revendications de registre sans collision silencieuse (LOT 2).**
+
+- `createLabRegistry` refuse à la construction deux laboratoires disponibles qui déclarent la même `backup.section`.
+- La résolution échoue désormais explicitement si plusieurs laboratoires disponibles revendiquent la même page (`matchesPage`), la même action (`ownsAction`) ou le même formulaire (`handlesSubmit`). L'ordre d'enregistrement reste un ordre d'affichage et n'arbitre jamais un conflit ; un seul propriétaire est renvoyé, sinon une erreur nomme les laboratoires en conflit.
+- Conventions documentées dans `LABS.md` §3.1 : pages/actions préfixées par l'`id` pour les nouveaux laboratoires, espaces historiques Finance/Python réservés, `backup.section` unique (par défaut l'`id`), format natif préfixé par le laboratoire, formulaires reconnus uniquement par leur propriétaire. Aucune abstraction de plugins ni changement de format de sauvegarde.
+
+**Conséquences :** un troisième laboratoire ne peut plus masquer silencieusement une route, une action, un formulaire ou une sauvegarde existants ; les tests `labs.test.mjs` couvrent les collisions et le câblage existant reste inchangé.
+
+## D-013 — 2026-12-18 — Acceptée
+
+**Données HTML inertes et pédagogie web/API simulée (FORGE 6).**
+
+- Les fichiers `.html` sont autorisés comme données texte dans les projets, l'import/export ZIP, les fichiers de données chargés à la demande et les contrôles de fichiers du Runner (même plafond que `.csv/.json/.txt`). Ils ne sont jamais servis comme pages, rendus dans l'interface ou exécutés ; le Runner continue de n'exécuter que `.py` et les CSP/origines restent inchangées.
+- Toute la pédagogie HTTP/API de Module 6 et des Projets 5–6 utilise des réponses simulées, des fixtures locales ou des transports injectés : aucun appel réseau réel, aucune clé réelle, aucun crawl de site réel. Les jetons sont lus dans l'environnement ou remplacés par un jeton de démonstration local explicitement factice et jamais journalisé.
+- SQLite est utilisé via la bibliothèque standard (`sqlite3`) sans nouveau wheel : disponibilité vérifiée dans Pyodide 314.0.8 (SQLite 3.39.0, clés étrangères, CHECK et upserts en mémoire).
+
+**Conséquences :** Projet 5 combine HTML local et export crawl explicite (les statuts/redirections/erreurs réseau ne sont jamais déduits du HTML) ; Projet 6 s'exécute sur un fixture scripté déterministe avec chargement idempotent, exports reproductibles et journal sans secret. Aucun déploiement, changement Cloudflare/mobile/workflow ni dépendance payante.
+
+## D-014 — 2026-12-18 — Acceptée
+
+**Module 6, Projets 5–6, compétences et référentiels append-only (FORGE 6).**
+
+- Module 6 « Web & Data Engineering » ajoute 15 activités (`py6.*`, 13 exercices codés et 2 ensembles de questions) couvrant URLs/encodage/déduplication/liens, HTML sauvegardé et audit SEO technique observable, HTTP/API simulé (statuts, JSON, pagination, erreurs, timeouts, limites de débit, retries bornés, Retry-After, validation, clés), SQLite (schéma, contraintes, SELECT/WHERE/ORDER BY/GROUP BY/JOIN/NULL, requêtes paramétrées), et data engineering (extraction, validation, normalisation, déduplication, valeurs manquantes, chargement idempotent, exports CSV/JSON déterministes, journal).
+- Deux concepts Academy-extension (`seo-technical-audit`, `data-engineering-pipelines`) et 12 compétences (`*.write`/`.interpret`) sont ajoutés ; chaque nouvelle compétence est pratiquée par au moins deux activités pour les revues. Les liens de concepts des Projets 5–6 dans la carte sont alignés sur leurs implémentations ; la carte marque les Projets 5–6 `available` via leurs activités contributrices, sans modifier les statuts historiques des Projets 2–4.
+- Seize entrées de référentiels sont ajoutées à `referentials.mjs` et au manifeste SHA-256 append-only (75 → 91 entrées) sans modifier aucune entrée historique : les quinze `py6.*@1` plus `py6.load-sqlite@2`, ajouté par le protocole append-only pour mapper `test_idempotent_rerun_and_update` à `data-engineering-pipelines.interpret` (l'entrée `@1` reste figée). Les modèles et fichiers starters/réponses fausses sont vérifiés en Python réel ; les templates incomplets échouent à leurs propres tests dans le Runner et passent avec les fichiers modèles.
+- Aucune réécriture d'historique, aucun changement de format de stockage/sauvegarde (IndexedDB v2 et sauvegardes Python/globale inchangées), aucune fusion de PR, aucun déploiement.
+
+**Conséquences :** FORGE 6 est livré sur `academy/forge-6` avec PR brouillon vers `academy/core` ; Module 7, Projet 7 et ATLAS restent hors périmètre et ne sont pas commencés.

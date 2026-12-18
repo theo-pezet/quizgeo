@@ -262,6 +262,41 @@ test("UX-001: Finance slot labels distinguish Training, Deep work and lesson/rev
   assert.equal(labels.filter((label) => label === "Deep work").length, 1);
 });
 
+test("registry refuses overlapping claims instead of silently picking the first lab", () => {
+  const clone = (id) =>
+    defineLab({
+      ...atlasFixture,
+      id,
+      name: `ATLAS (${id})`,
+      navigation: { ...atlasFixture.navigation, homePage: id },
+      backup: { ...atlasFixture.backup, section: id },
+    });
+  const clashing = (extra) => createLabRegistry([financeLab, pythonLab, atlasFixture, extra]);
+
+  // Backup sections are unique at registration time.
+  assert.throws(
+    () => clashing(defineLab({ ...atlasFixture, id: "atlas-backup", navigation: { ...atlasFixture.navigation, homePage: "atlas-backup" } })),
+    /duplicate backup section atlas-fixture claimed by atlas-fixture and atlas-backup/,
+  );
+
+  // Pages, actions and forms are checked when resolved. Registration order
+  // never decides between two claimants.
+  const routeClash = clashing(clone("atlas-route"));
+  assert.throws(() => routeClash.page("atlas-fixture:lesson:1"), /page "atlas-fixture:lesson:1" claimed by multiple labs: atlas-fixture, atlas-route/);
+  assert.equal(routeClash.page("unowned"), null, "unrelated pages stay unaffected");
+  assert.equal(routeClash.page("atlas-route:anything"), null, "the clone claims only atlas-fixture pages");
+
+  const actionClash = clashing(clone("atlas-action"));
+  assert.throws(() => actionClash.actionOwner("atlas-open"), /action "atlas-open" claimed by multiple labs: atlas-fixture, atlas-action/);
+  assert.throws(() => actionClash.click("atlas-open"), /claimed by multiple labs/);
+  assert.equal(actionClash.actionOwner("l-overview").id, "finance");
+  assert.equal(actionClash.actionOwner("py-run-py0.ctr").id, "python");
+
+  const formClash = clashing(clone("atlas-form"));
+  assert.throws(() => formClash.submit({ id: "atlas-form" }), /form "atlas-form" claimed by multiple labs: atlas-fixture, atlas-form/);
+  assert.equal(formClash.submit({ id: "item" }), true, "unrelated forms stay unaffected");
+});
+
 test("a synthetic third lab is integrated by registration only and never published by the built-in registry", () => {
   const registry = createLabRegistry([financeLab, pythonLab, atlasFixture, ...PLANNED_LABS]);
   assert.equal(registry.get("atlas-fixture").id, "atlas-fixture");

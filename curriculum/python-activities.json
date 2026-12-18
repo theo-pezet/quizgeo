@@ -1063,6 +1063,231 @@
     "python.dates-and-times.interpret",
     "python.automation-and-scheduling.interpret"
    ]
+  },
+  {
+   "id": "python:py6.normalize-url",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-12",
+    "py-regex-1"
+   ],
+   "skills": [
+    "python.urls-and-tracking-parameters.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py6.link-map",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.web-scraping.write"
+   ]
+  },
+  {
+   "id": "python:py6.seo-page",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": "seo-crawl-audit",
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.seo-technical-audit.write",
+    "python.data-validation.write",
+    "python.web-scraping.write"
+   ]
+  },
+  {
+   "id": "python:py6.seo-duplicates",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": "seo-crawl-audit",
+   "mobile": [
+    "py-web-1"
+   ],
+   "skills": [
+    "python.data-validation.write",
+    "python.seo-technical-audit.interpret",
+    "python.seo-technical-audit.write"
+   ]
+  },
+  {
+   "id": "python:py6.http-status",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-12",
+    "py-http-1"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.data-validation.write",
+    "python.http-requests.interpret"
+   ]
+  },
+  {
+   "id": "python:py6.pagination",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-12",
+    "py-web-1"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.http-requests.interpret",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py6.retry",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-12",
+    "py-http-1"
+   ],
+   "skills": [
+    "python.http-requests.write",
+    "python.http-requests.interpret",
+    "python.web-apis-and-secrets.write"
+   ]
+  },
+  {
+   "id": "python:py6.api-key",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-web-1",
+    "py-http-1"
+   ],
+   "skills": [
+    "python.exception-handling.write",
+    "python.web-apis-and-secrets.interpret",
+    "python.web-apis-and-secrets.write"
+   ]
+  },
+  {
+   "id": "python:py6.sql-schema",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-from-python.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py6.sql-queries",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-sql-1"
+   ],
+   "skills": [
+    "python.sql-from-python.write",
+    "python.data-validation.write",
+    "python.sql-from-python.interpret"
+   ]
+  },
+  {
+   "id": "python:py6.transform",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": "api-data-pipeline",
+   "mobile": [
+    "py-10",
+    "py-web-1"
+   ],
+   "skills": [
+    "python.data-engineering-pipelines.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py6.load-sqlite",
+   "version": 2,
+   "module": "web-data",
+   "kind": "function",
+   "project": "api-data-pipeline",
+   "mobile": [
+    "py-sql-1",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-engineering-pipelines.write",
+    "python.data-engineering-pipelines.interpret",
+    "python.exception-handling.write"
+   ]
+  },
+  {
+   "id": "python:py6.export",
+   "version": 1,
+   "module": "web-data",
+   "kind": "function",
+   "project": "api-data-pipeline",
+   "mobile": [
+    "py-13",
+    "py-data-1"
+   ],
+   "skills": [
+    "python.data-engineering-pipelines.write",
+    "python.reproducible-analysis.write",
+    "python.data-validation.write"
+   ]
+  },
+  {
+   "id": "python:py6.read-api",
+   "version": 1,
+   "module": "web-data",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.http-requests.interpret",
+    "python.web-apis-and-secrets.interpret",
+    "python.web-scraping.interpret",
+    "python.seo-technical-audit.interpret"
+   ]
+  },
+  {
+   "id": "python:py6.read-data",
+   "version": 1,
+   "module": "web-data",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.web-scraping.interpret",
+    "python.sql-from-python.interpret",
+    "python.data-engineering-pipelines.interpret"
+   ]
   }
  ],
  "links": [
@@ -1950,6 +2175,236 @@
    "from": "python:py5.review-dashboard",
    "type": "practises",
    "to": "concept:automation-and-scheduling"
+  },
+  {
+   "from": "python:py6.normalize-url",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py6.normalize-url",
+   "type": "practises",
+   "to": "concept:regular-expressions"
+  },
+  {
+   "from": "python:py6.normalize-url",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.link-map",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py6.link-map",
+   "type": "practises",
+   "to": "concept:urls-and-tracking-parameters"
+  },
+  {
+   "from": "python:py6.link-map",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.seo-page",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py6.seo-page",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py6.seo-page",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.seo-duplicates",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py6.seo-duplicates",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py6.seo-duplicates",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.http-status",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py6.http-status",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py6.http-status",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.pagination",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py6.pagination",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py6.pagination",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.retry",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py6.retry",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py6.retry",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py6.api-key",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py6.api-key",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py6.api-key",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.sql-schema",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py6.sql-schema",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.sql-queries",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py6.sql-queries",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.sql-queries",
+   "type": "practises",
+   "to": "concept:pandas-aggregating"
+  },
+  {
+   "from": "python:py6.transform",
+   "type": "practises",
+   "to": "concept:data-engineering-pipelines"
+  },
+  {
+   "from": "python:py6.transform",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.transform",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py6.load-sqlite",
+   "type": "practises",
+   "to": "concept:data-engineering-pipelines"
+  },
+  {
+   "from": "python:py6.load-sqlite",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py6.load-sqlite",
+   "type": "practises",
+   "to": "concept:exception-handling"
+  },
+  {
+   "from": "python:py6.export",
+   "type": "practises",
+   "to": "concept:data-engineering-pipelines"
+  },
+  {
+   "from": "python:py6.export",
+   "type": "practises",
+   "to": "concept:csv-and-json-stdlib"
+  },
+  {
+   "from": "python:py6.export",
+   "type": "practises",
+   "to": "concept:files-and-paths"
+  },
+  {
+   "from": "python:py6.read-api",
+   "type": "practises",
+   "to": "concept:http-requests"
+  },
+  {
+   "from": "python:py6.read-api",
+   "type": "practises",
+   "to": "concept:web-apis-and-secrets"
+  },
+  {
+   "from": "python:py6.read-api",
+   "type": "practises",
+   "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py6.read-api",
+   "type": "practises",
+   "to": "concept:seo-technical-audit"
+  },
+  {
+   "from": "python:py6.read-data",
+   "type": "practises",
+   "to": "concept:sql-from-python"
+  },
+  {
+   "from": "python:py6.read-data",
+   "type": "practises",
+   "to": "concept:data-engineering-pipelines"
+  },
+  {
+   "from": "python:py6.read-data",
+   "type": "practises",
+   "to": "concept:data-validation"
+  },
+  {
+   "from": "python:py6.read-data",
+   "type": "practises",
+   "to": "concept:web-scraping"
   }
  ]
 }

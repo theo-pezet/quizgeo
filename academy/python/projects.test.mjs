@@ -14,7 +14,7 @@ const memory = () => {
 };
 
 test("paths: relative, simple, typed; no traversal, no hidden files, no library shadowing", () => {
-  for (const ok of ["main.py", "src/cleaner.py", "data/campaigns.csv", "tests/test_kpis.py", "README.md", "out/report.json"]) assert.equal(checkPath(ok), null, ok);
+  for (const ok of ["main.py", "src/cleaner.py", "data/campaigns.csv", "tests/test_kpis.py", "README.md", "out/report.json", "data/site/home.html"]) assert.equal(checkPath(ok), null, ok);
   for (const bad of ["", "/etc/passwd.py", "../x.py", "a/../b.py", "a\\b.py", ".env.py", "a/b/c/d.py", "x.sh", "x.PY", "my file.py", "pandas.py", "csv.py", "src/", "a".repeat(130) + ".py"])
     assert.notEqual(checkPath(bad), null, bad);
 });

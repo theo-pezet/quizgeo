@@ -237,3 +237,19 @@ Next (tranche 3, to agree):
 4. A screen-reader check of CodeMirror before making it the default.
 5. The closing audit of Python Workspace v1 (conditions in PYTHON-WORKSPACE.md §6b).
 6. Hosting decision (unchanged: needs Théo's go).
+
+## 13. Forge 6 (tranche 6) — Web & Data Engineering
+
+**Done on `academy/forge-6` (base `academy/core` @ `10a2a4f`):**
+- Module 6 — Web & Data Engineering, 15 activities: canonical URLs/link inventory, saved HTML + technical SEO audit, simulated HTTP statuses/retries/pagination/API keys, SQLite schema/queries/parameters, validation/dedup/idempotent load/deterministic CSV-JSON export, two interpretation question sets.
+- Projects 5 (SEO Crawl Audit) and 6 (API Data Pipeline): multi-file templates with incomplete model files, hand-made own tests, deterministic local fixtures, 8-point self-assessment grids and model answers; both run and export locally through the isolated Runner without any live network, real key or HTML execution.
+- Content integration: two Academy-extension concepts, 12 new skills (each evidenced by at least two activities), 15 appended frozen referentials and manifest entries (90 total), regenerated curriculum activities and map (Projects 5/6 available), updated UI templates.
+- LOT 2 security/contract hardening: `academy/labs.mjs` now fails loudly when multiple available labs claim the same page, action, form or backup section, with documented naming/responsibility conventions and registry tests.
+- Saved `.html` fixtures are supported as inert text data for projects and data files, never rendered or executed.
+
+**Next, to agree (closing Forge):**
+1. Module 7 — NumPy towards AI engineering, and Project 7 — Churn Model from Scratch.
+2. A third activity for the core write skills; Projects 2–4 map-status convention review (unchanged in Forge 6).
+3. A screen-reader check of CodeMirror before making it the default.
+4. The closing audit of Python Workspace v1 (conditions in PYTHON-WORKSPACE.md §6b).
+5. Hosting decision (unchanged: needs Théo's go).

@@ -144,7 +144,7 @@ function stop(reason) {
 // Project paths (same rules as academy/python/projects.mjs, checked again
 // here: the runner trusts nothing it receives).
 const SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,59}$/;
-const isPath = (p) => typeof p === "string" && p.length <= 120 && /\.(py|csv|json|txt|md)$/.test(p) && p.split("/").length <= 3 && p.split("/").every((x) => x !== "." && x !== ".." && SEGMENT.test(x));
+const isPath = (p) => typeof p === "string" && p.length <= 120 && /\.(py|csv|json|txt|html|md)$/.test(p) && p.split("/").length <= 3 && p.split("/").every((x) => x !== "." && x !== ".." && SEGMENT.test(x));
 function checkProject(p) {
   if (typeof p !== "object" || p === null || Array.isArray(p)) return "bad project";
   if (!Array.isArray(p.files) || p.files.length < 1 || p.files.length > LIMITS.project.files) return "bad project files";
@@ -152,7 +152,7 @@ function checkProject(p) {
   let total = 0;
   for (const f of p.files) {
     if (!f || typeof f !== "object" || !isPath(f.path) || typeof f.text !== "string") return "bad project file";
-    if (f.text.length > (/\.(csv|json|txt)$/.test(f.path) ? LIMITS.project.dataChars : LIMITS.project.fileChars)) return "project file too large";
+    if (f.text.length > (/\.(csv|json|txt|html)$/.test(f.path) ? LIMITS.project.dataChars : LIMITS.project.fileChars)) return "project file too large";
     if (seen.has(f.path.toLowerCase())) return "duplicate project path";
     seen.add(f.path.toLowerCase());
     total += f.text.length;

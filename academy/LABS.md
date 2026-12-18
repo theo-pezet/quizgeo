@@ -1,7 +1,7 @@
 # Skilltrail Academy — contrat commun des laboratoires (CP-012) et stockage (CP-013)
 
-- **Branche de référence :** `academy/core` (depuis `academy/checkpoint-qa` @ `9a35e2e3c68795b665dd15882f01736428efb6b5`, QA4 déployé)
-- **Statut :** première version implémentée et testée ; aucune nouvelle interface graphique, aucun faux laboratoire publié.
+- **Branche de référence :** `academy/core` (depuis `academy/checkpoint-qa` @ `9a35e2e3c68795b665dd15882f01736428efb6b5`, QA4 déployé) ; durcissement collision LOT 2 sur `academy/forge-6`.
+- **Statut :** première version implémentée et testée, collisions de revendications refusées explicitement (§3.1) ; aucune nouvelle interface graphique, aucun faux laboratoire publié.
 
 Ce document décrit :
 
@@ -61,7 +61,7 @@ navigation: {
 }
 ```
 
-Le shell utilise exclusivement ces prédicats : cliquer un laboratoire disponible navigue vers `navigation.homePage` ; une page est déléguée au premier laboratoire disponible qui la revendique ; une action est déléguée à son propriétaire.
+Le shell utilise exclusivement ces prédicats : cliquer un laboratoire disponible navigue vers `navigation.homePage` ; une page, un formulaire ou une action est délégué à son unique propriétaire. L'ordre d'enregistrement sert uniquement à l'affichage : il n'arbitre jamais un conflit. Si deux laboratoires disponibles revendiquent la même page, la même action, le même formulaire ou la même section de sauvegarde, le registre échoue avec une erreur explicite nommant les deux laboratoires (voir §3.1).
 
 ### 2.4 Interface (obligatoire : `ui.render`)
 
@@ -103,7 +103,7 @@ backup: {
 ```
 
 - `progress` est une fonction pure sur les données natives du laboratoire ; elle lit des faits stockés et ne recalcule pas les verdicts de preuve.
-- `backup` est un descripteur validé par `validateBackupAdapter` (section slug, format natif, versions entières positives, moteur, capacités optionnelles). Il ne fusionne pas les moteurs et ne recopie pas les données.
+- `backup` est un descripteur validé par `validateBackupAdapter` (section slug, format natif, versions entières positives, moteur, capacités optionnelles). Il ne fusionne pas les moteurs et ne recopie pas les données. La section est unique dans le registre ; par convention elle vaut l'`id` du laboratoire, et `nativeFormat` suit `skilltrail.<lab>.backup`.
 
 ---
 
@@ -112,7 +112,7 @@ backup: {
 `createLabRegistry(definitions)` dans `academy/labs.mjs` :
 
 - valide chaque descripteur via `defineLab` ;
-- refuse les `id` dupliqués et les `homePage` dupliqués parmi les laboratoires disponibles ;
+- refuse les `id` dupliqués, les `homePage` dupliqués et les sections `backup.section` dupliquées parmi les laboratoires disponibles ;
 - expose un objet gelé :
 
 | Méthode | Rôle |
@@ -120,10 +120,10 @@ backup: {
 | `contractVersion` | `1` |
 | `all()`, `available()`, `planned()` | Copies des listes (ordre d'enregistrement = ordre d'affichage) |
 | `get(id)`, `at(index)`, `indexOf(id)` | Accès par identifiant ou position |
-| `page(page)` | `{ lab, html, activeNav, crumb }` du premier laboratoire disponible qui revendique la page, ou `null` |
-| `actionOwner(action)`, `click(action)` | Routage d'une action `data-action` vers son laboratoire |
+| `page(page)` | `{ lab, html, activeNav, crumb }` de l'unique laboratoire disponible qui revendique la page, ou `null` ; erreur si plusieurs la revendiquent |
+| `actionOwner(action)`, `click(action)` | Routage d'une action `data-action` vers son unique laboratoire ; erreur en cas de revendication multiple |
 | `dispatchInput`, `dispatchChange`, `dispatchKeydown`, `dispatchFocusin` | Délégation des événements aux laboratoires disponibles |
-| `submit(form)` | Délègue au laboratoire dont `handlesSubmit(form)` est vrai ; `false` si aucun |
+| `submit(form)` | Délègue au seul laboratoire dont `handlesSubmit(form)` est vrai ; `false` si aucun, erreur si plusieurs |
 | `passportSections()` | Sections de passeport fournies par les laboratoires (`{ lab, html }`) |
 | `reviewBanners()` | Bannières de révision fournies par les laboratoires |
 | `describeSessionSlot(slot)`, `describeSessionSlots(slots)` | Libellé lisible d'une activité reprise (premier laboratoire qui la reconnaît, sinon slot brut) |
@@ -131,6 +131,14 @@ backup: {
 | `backupAdapters()` | Descripteurs de sauvegarde natifs des laboratoires disponibles |
 
 Le registre est construit dans `academy.mjs` avec Finance, Python et les six entrées planifiées existantes (SEO & GEO, Paid Acquisition, Marketing Strategy, Web Development, AI Engineering, CMO Leadership), sans modifier l'ordre affiché.
+
+### 3.1 Conventions de nommage et de responsabilité
+
+- **Un domaine, un propriétaire.** Un laboratoire réserve son `homePage`, ses pages, ses actions `data-action`, ses formulaires et sa section de sauvegarde. Deux laboratoires ne partagent jamais un même espace de noms, même si l'un est enregistré avant l'autre.
+- **Pages et actions des nouveaux laboratoires.** Préfixe `id` : page d'accueil `id`, pages `id` ou `id:*`, actions `id-*` (par exemple `atlas`, `atlas:*`, `atlas-open`). Les pages et actions historiques de Finance (`workspace`, `review`, `review-item:*`, `chapter:*`, `lesson:*`, `l-*`) et de Python (`python`, `python:*`, `py-*`) sont réservées à ces laboratoires.
+- **Sauvegardes.** `backup.section` est un slug stable unique, égal à l'`id` par défaut ; le format natif est préfixé par le laboratoire (`skilltrail.<lab>.backup`) et aucun laboratoire n'écrit dans la clé, la base ou le format d'un autre.
+- **Formulaires.** `handlesSubmit(form)` ne reconnaît que les identifiants de formulaire possédés par le laboratoire ; un formulaire non reconnu retourne `false` et un conflit est une erreur, jamais un choix silencieux.
+- **Contrôle.** Les sections de sauvegarde sont vérifiées à la construction du registre ; les pages, actions et formulaires le sont à la résolution. Les tests `academy/labs.test.mjs` couvrent les collisions et vérifient que les laboratoires existants n'en créent aucune.
 
 ---
 

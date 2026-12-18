@@ -619,6 +619,30 @@
     "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
     "date": "2026-12-15"
    }
+  },
+  {
+   "id": "seo-technical-audit",
+   "labels": {
+    "en": "Technical SEO audit on saved HTML and explicit crawl fixtures"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Prepared for the SEO track: observable metadata, canonical, robots, link and duplicate checks on local synthetic HTML and explicit crawl fixtures; never a live crawl or a full-site ranking claim.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "data-engineering-pipelines",
+   "labels": {
+    "en": "Data pipelines: extract, validate, deduplicate, load idempotently and export"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile covers APIs, JSON and sqlite3 as vocabulary; Academy adds end-to-end reliability with simulated transports, logged rejects, idempotent loads and deterministic exports.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
   }
  ],
  "projects": [
@@ -655,14 +679,14 @@
    "labels": {
     "en": "SEO crawl audit: status codes, titles, canonicals and duplicates from a crawl export and saved pages (prepares the SEO track)"
    },
-   "status": "proposed"
+   "status": "available"
   },
   {
    "id": "api-data-pipeline",
    "labels": {
-    "en": "API data pipeline: paginate, retry and store recorded API responses in SQLite, tested with fakes; run live on your own computer"
+    "en": "API data pipeline: paginate, retry and store simulated API responses in SQLite with validation, deduplication, deterministic exports and tests; runs locally with no live network or real key"
    },
-   "status": "proposed"
+   "status": "available"
   },
   {
    "id": "churn-model-from-scratch",
@@ -1659,13 +1683,13 @@
   {
    "from": "project:seo-crawl-audit",
    "type": "applies",
-   "to": "concept:pandas-cleaning",
+   "to": "concept:urls-and-tracking-parameters",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {
    "from": "project:seo-crawl-audit",
    "type": "applies",
-   "to": "concept:pandas-aggregating",
+   "to": "concept:seo-technical-audit",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {
@@ -1678,6 +1702,12 @@
    "from": "project:seo-crawl-audit",
    "type": "applies",
    "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:seo-crawl-audit",
+   "type": "applies",
+   "to": "concept:local-dev-environment",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {
@@ -1707,19 +1737,31 @@
   {
    "from": "project:api-data-pipeline",
    "type": "applies",
-   "to": "concept:classes-and-objects",
-   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
-  },
-  {
-   "from": "project:api-data-pipeline",
-   "type": "applies",
-   "to": "concept:advanced-functions",
-   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
-  },
-  {
-   "from": "project:api-data-pipeline",
-   "type": "applies",
    "to": "concept:sql-from-python",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:data-engineering-pipelines",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:data-validation",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:csv-and-json-stdlib",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:api-data-pipeline",
+   "type": "applies",
+   "to": "concept:debugging-and-logging",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {

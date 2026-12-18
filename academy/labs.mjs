@@ -96,16 +96,31 @@ export function createLabRegistry(definitions = []) {
   const all = definitions.map(defineLab);
   const byId = new Map();
   const homePages = new Map();
+  const backupSections = new Map();
   for (const lab of all) {
     if (byId.has(lab.id)) throw Error("Lab registry: duplicate lab id " + lab.id);
     byId.set(lab.id, lab);
     if (lab.status === "available") {
       if (homePages.has(lab.navigation.homePage)) throw Error("Lab registry: duplicate home page " + lab.navigation.homePage);
       homePages.set(lab.navigation.homePage, lab.id);
+      if (lab.backup) {
+        if (backupSections.has(lab.backup.section))
+          throw Error(`Lab registry: duplicate backup section ${lab.backup.section} claimed by ${backupSections.get(lab.backup.section)} and ${lab.id}`);
+        backupSections.set(lab.backup.section, lab.id);
+      }
     }
   }
   const available = all.filter((lab) => lab.status === "available");
   const planned = all.filter((lab) => lab.status === "planned");
+
+  // A page, action or form has exactly one owner. Registration order is only
+  // an ordering rule, never a tie-breaker: overlapping claims fail loudly.
+  const singleOwner = (predicate, label, value) => {
+    const owners = available.filter(predicate);
+    if (owners.length > 1)
+      throw Error(`Lab registry: ${label} ${JSON.stringify(value)} claimed by multiple labs: ${owners.map((lab) => lab.id).join(", ")}`);
+    return owners[0] ?? null;
+  };
 
   const registry = {
     contractVersion: LAB_CONTRACT_VERSION,
@@ -116,26 +131,23 @@ export function createLabRegistry(definitions = []) {
     at: (index) => all[index] ?? null,
     indexOf: (id) => all.findIndex((lab) => lab.id === id),
 
-    // Page resolution: first available lab whose navigation claims the page
-    // and whose UI renders it. The shell does not inspect lab identities.
+    // Page resolution: the unique available lab whose navigation claims the
+    // page and whose UI renders it. The shell does not inspect lab identities.
     page(pageName) {
-      for (const lab of available) {
-        if (!lab.navigation.matchesPage(pageName)) continue;
-        const html = lab.ui.render(pageName);
-        if (html === null || html === undefined) continue;
-        return {
-          lab,
-          html,
-          activeNav: typeof lab.ui.activeNav === "function" ? lab.ui.activeNav(pageName) : "lab",
-          crumb: typeof lab.ui.crumb === "function" ? lab.ui.crumb(pageName) : lab.name,
-        };
-      }
-      return null;
+      const lab = singleOwner((item) => item.navigation.matchesPage(pageName), "page", pageName);
+      if (!lab) return null;
+      const html = lab.ui.render(pageName);
+      if (html === null || html === undefined) return null;
+      return {
+        lab,
+        html,
+        activeNav: typeof lab.ui.activeNav === "function" ? lab.ui.activeNav(pageName) : "lab",
+        crumb: typeof lab.ui.crumb === "function" ? lab.ui.crumb(pageName) : lab.name,
+      };
     },
 
     actionOwner(action) {
-      for (const lab of available) if (lab.navigation.ownsAction(action)) return lab;
-      return null;
+      return singleOwner((lab) => lab.navigation.ownsAction(action), "action", action);
     },
 
     click(action) {
@@ -163,7 +175,11 @@ export function createLabRegistry(definitions = []) {
     },
 
     submit(form) {
-      const lab = available.find((item) => typeof item.ui.handlesSubmit === "function" && item.ui.handlesSubmit(form));
+      const lab = singleOwner(
+        (item) => typeof item.ui.handlesSubmit === "function" && item.ui.handlesSubmit(form),
+        "form",
+        form?.id ?? "",
+      );
       if (!lab) return false;
       if (typeof lab.ui.submit !== "function") throw Error(`Lab ${lab.id} claims a form but has no ui.submit.`);
       lab.ui.submit(form);

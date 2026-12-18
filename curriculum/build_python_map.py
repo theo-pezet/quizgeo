@@ -4,7 +4,7 @@ the card terms it relies on (resolved to card ids from the inventory). No
 link is inferred from names: each line below was written after reading the
 unit's cards and exercises. Run from the repository root: python3 curriculum/build_python_map.py curriculum/python.json"""
 import json, sys
-inv = json.load(open("curriculum/inventory/mobile-python.json"))
+inv = json.load(open("curriculum/inventory/mobile-python.json", encoding="utf-8"))
 U = {u["id"]: u for u in inv["units"]}
 BY = "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
 DATE = "2026-12-15"
@@ -78,6 +78,8 @@ C = {
  "time-series-in-pandas": ("Time series in pandas (resample, rolling, seasonality)", "extension", [], "Needed for marketing reporting and forecasting (Finance Lab chapter 8)."),
  "data-validation": ("Checking data before trusting it (schemas, ranges, duplicates)", "extension", [], "Mobile teaches cleaning functions, not systematic checks; reports built on unchecked exports are the usual failure."),
  "reproducible-analysis": ("Reproducible analysis (seeds, pinned versions, scripts over notebooks)", "extension", [], "Partly touched by py-outils-1 (notebooks) and py-ia-1 (seeds); not taught as a practice."),
+ "seo-technical-audit": ("Technical SEO audit on saved HTML and explicit crawl fixtures", "extension", [], "Prepared for the SEO track: observable metadata, canonical, robots, link and duplicate checks on local synthetic HTML and explicit crawl fixtures; never a live crawl or a full-site ranking claim."),
+ "data-engineering-pipelines": ("Data pipelines: extract, validate, deduplicate, load idempotently and export", "extension", [], "Mobile covers APIs, JSON and sqlite3 as vocabulary; Academy adds end-to-end reliability with simulated transports, logged rejects, idempotent loads and deterministic exports."),
 }
 assert all(c in U for v in C.values() for c, _ in v[2]), "unknown unit"
 concepts, links = [], []
@@ -114,21 +116,22 @@ P = {
  "ab-test-reanalysis": ("A/B test re-analysis: recompute a test's effect, interval and power in code and compare with the Finance Lab",
    ["statistical-tests-in-python", "descriptive-statistics-in-python", "numpy-arrays", "charts-with-matplotlib", "reproducible-analysis", "functions"]),
  "seo-crawl-audit": ("SEO crawl audit: status codes, titles, canonicals and duplicates from a crawl export and saved pages (prepares the SEO track)",
-   ["web-scraping", "http-requests", "regular-expressions", "pandas-cleaning", "pandas-aggregating", "data-validation", "csv-and-json-stdlib"]),
- "api-data-pipeline": ("API data pipeline: paginate, retry and store recorded API responses in SQLite, tested with fakes; run live on your own computer",
-   ["http-requests", "web-apis-and-secrets", "exception-handling", "testing-with-pytest", "classes-and-objects", "advanced-functions", "sql-from-python", "local-dev-environment"]),
+   ["web-scraping", "http-requests", "regular-expressions", "urls-and-tracking-parameters", "seo-technical-audit", "data-validation", "csv-and-json-stdlib", "local-dev-environment"]),
+ "api-data-pipeline": ("API data pipeline: paginate, retry and store simulated API responses in SQLite with validation, deduplication, deterministic exports and tests; runs locally with no live network or real key",
+   ["http-requests", "web-apis-and-secrets", "exception-handling", "testing-with-pytest", "sql-from-python", "data-engineering-pipelines", "data-validation", "csv-and-json-stdlib", "debugging-and-logging", "local-dev-environment"]),
  "churn-model-from-scratch": ("Churn model from scratch: logistic regression in NumPy, a time-ordered split, honest evaluation (bridge to AI Engineering)",
    ["numpy-arrays", "functions", "reproducible-analysis", "statistical-tests-in-python", "reviewing-generated-code", "model-training-loop"]),
 }
 ids = {c["id"] for c in concepts}
 projects = []
-AVAILABLE = {"utm-url-cleaner"}  # built in Academy (python/content/module1.mjs); checked by academy/python/content.test.mjs
+AVAILABLE = {"utm-url-cleaner", "seo-crawl-audit", "api-data-pipeline"}  # built in Academy; checked by academy/curriculum.test.mjs
 for pid, (label, applied) in P.items():
     projects.append({"id": pid, "labels": {"en": label}, "status": "available" if pid in AVAILABLE else "proposed"})
     for cid in applied:
         assert cid in ids, cid
         links.append({"from": f"project:{pid}", "type": "applies", "to": f"concept:{cid}", "reviewedBy": BY})
-json.dump({"version": 0, "domain": "python", "concepts": concepts, "projects": projects, "links": links}, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
+with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as f:
+    json.dump({"version": 0, "domain": "python", "concepts": concepts, "projects": projects, "links": links}, f, ensure_ascii=False, indent=1)
 print(len(concepts), "concepts", len(links), "links")
 # Coverage: every Python unit is linked; card coverage.
 linked_units = {l["from"].split(":")[1] for l in links}
