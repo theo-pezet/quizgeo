@@ -36,7 +36,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 - `files`: at most 5 files, each `{name, bytes: ArrayBuffer ≤ 2 MB}`. A name is `[A-Za-z0-9_.-]`, at most 64 characters, with no `..`.
 - `tests`: `null`, or `{code: string ≤ 60,000, seed: integer}`.
 - `timeoutMs`: from 100 to 60,000.
-- `project` (tranche 4, optional): `{entry, files: [{path, text}], runTests?}`. At most 30 files, 200,000 characters per code file, 2 MB per data file (`.csv`, `.json`, `.txt`), 5 MB in total; paths checked again by the runner (relative, ≤ 3 segments of `[A-Za-z0-9_.-]` not starting with a dot, no `.`/`..`, allowed extensions, no case-insensitive duplicates); `entry` must be one of the `.py` files. The worker writes the files under `/project` (emptied before every run), makes it the working folder and the first entry of `sys.path`, and runs the entry with `__file__` and `sys.argv[0]` set to it; packages imported by **any** project file are loaded. With `runTests: true` (always in a fresh interpreter), the entry is not run: each `test_*.py` or `tests/…` file is imported and its `test_` functions are called — a small runner, not pytest.
+- `project` (tranche 4, optional): `{entry, files: [{path, text}], runTests?}`. At most 30 files, 200,000 characters per code file, 2 MB per data file (`.csv`, `.json`, `.txt`, inert `.html`), 5 MB in total; paths checked again by the runner (relative, ≤ 3 segments of `[A-Za-z0-9_.-]` not starting with a dot, no `.`/`..`, allowed extensions, no case-insensitive duplicates); `entry` must be one of the `.py` files. The worker writes the files under `/project` (emptied before every run), makes it the working folder and the first entry of `sys.path`, and runs the entry with `__file__` and `sys.argv[0]` set to it; packages imported by **any** project file are loaded. With `runTests: true` (always in a fresh interpreter), the entry is not run: each `test_*.py` or `tests/…` file is imported and its `test_` functions are called — a small runner, not pytest.
 - Rejection reasons added: `bad project`, `bad project files`, `bad project file`, `project file too large`, `duplicate project path`, `project too large`, `bad entry`, `bad project mode`, `code is not the entry file`.
 
 **Runner → Academy:**
@@ -68,6 +68,7 @@ The first origin that says `hello` is then fixed. The runner posts only to that 
 
 - Academy opens the runner at `/` (never `/index.html`: the hosted runner redirects it to `/`).
 - The runner's service worker never stores or serves a redirected response. A redirected page response is refused by the browser for a page load, which made every start after the first one fail (QA-001, fixed in cache `…-v2`).
+- **QA4 → QA5 transition (cache `…-v3`):** existing QA4 profiles can execute the cached QA4 runner for their very first Runner load after the QA5 deployment, until the new Service Worker activates and removes the old cache. That old runner rejects inert `.html` project files with `bad project file`; the Academy UI now explains that the Runner is updating, invites a normal page reload, confirms the files are saved, and does not claim the project has no tests. A reload finishes the update; subsequent cold/warm loads use the QA5 runner. No pedagogical data is deleted or rewritten by this transition.
 
 ## Stopping
 

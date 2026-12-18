@@ -858,3 +858,60 @@ def test_churn_model_project_runs_in_runner(page):
         pytest.skip("numpy wheel not fetched in this copy; the scientific workflow runs Project 7 with wheels")
     _complete_template_project(page, "churn-project", "churn-model", "project7.mjs", "CHURN_MODEL_TEMPLATE", 4, "Rows 1000 | churn 27.7%")
     assert page.csp == [] and page.errors == []
+
+
+def test_import_project_text_mentions_html(page):
+    """The ZIP import help lists every allowed text type, including inert .html files."""
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    assert "A .zip of text files (.py, .csv, .json, .txt, .html, .md)" in page.inner_text("main")
+    assert page.errors == []
+
+
+def test_stale_runner_html_project_gives_reload_message_and_keeps_files(page, origins):
+    """QA4→QA5 regression: a cached old runner rejecting .html must explain a reload, not claim missing tests or lose files."""
+    fake_runner = """
+let ready = false;
+const send = (m) => parent.postMessage({ v: 1, ...m }, "*");
+addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || m.v !== 1) return;
+  if (m.type === "hello") {
+    if (!ready) { ready = true; send({ type: "starting" }); send({ type: "ready", pyodide: "314.0.8", loadMs: 1, isolated: false, interrupt: false }); }
+    return;
+  }
+  if (m.type === "run") {
+    const hasHtml = m.project && Array.isArray(m.project.files) && m.project.files.some((f) => /\\.html$/i.test(f.path || ""));
+    if (hasHtml) send({ type: "rejected", reason: "bad project file", id: m.id });
+    else send({ type: "done", id: m.id, ms: 1 });
+  }
+});
+"""
+    page.context.route(origins[1] + "/runner.mjs", lambda route: route.fulfill(status=200, content_type="text/javascript", body=fake_runner))
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    page.fill("#pyNewName", "stale-cache")
+    page.select_option("#pyNewTemplate", "empty")
+    act(page, "py-pjnew")
+    page.wait_for_selector('[data-action="py-pjfile-main.py"]')
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 15000)
+    page.fill("#pyNewFile", "data/page.html")
+    act(page, "py-pjadd")
+    page.wait_for_selector('[data-action="py-pjfile-data/page.html"]')
+    # The project page auto-starts the runner; the fake cached old runner
+    # rejects the project because it contains data/page.html.
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-pjtest")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 10000)
+    status = page.inner_text("#pyStatus")
+    assert "updating on this device" in status and "Reload the page" in status and "files are saved" in status, status
+    tests = page.inner_text("#pyTests")
+    assert "The tests did not run" in tests and "Reload the page" in tests, tests
+    assert "No test file found" not in tests, tests
+    doc = saved(page, lambda s: "stale-cache" in s.get("projects", {}) and "data/page.html" in s["projects"]["stale-cache"]["files"])
+    assert doc and "main.py" in doc["projects"]["stale-cache"]["files"]
+    assert not page.errors

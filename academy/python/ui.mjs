@@ -614,7 +614,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
       `<div class="section"><h2>Editor</h2><label class="check"><input type="checkbox" id="pyEditorPref"${editorPref() ? " checked" : ""}> Use CodeMirror in projects (beta): syntax colours, line numbers, search. About 135 kB more, loaded only when this is on.</label><p class="tiny muted" id="pyEditorNote">The simple editor stays available: untick to go back.</p></div>` +
       `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div>` +
-      `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
+      `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
       `<p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>`;
   }
 
@@ -700,8 +700,31 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     running = false;
     flushOut();
     const secs = ((r.wallMs ?? 0) / 1000).toFixed(2);
-    if (r.type === "rejected") setStatus("The runner refused this run (" + r.message + ").");
-    else if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), flushOut(), setStatus("Stopped — your files are kept."));
+    if (r.type === "rejected") {
+      // QA4→QA5: an existing QA4 profile can briefly execute the cached QA4
+      // runner on its first load after deployment. That runner rejects inert
+      // .html project files with "bad project file" until the new Service
+      // Worker (cache v3) activates; a normal reload finishes the update.
+      // Explain it plainly instead of showing a cryptic rejection and do not
+      // claim the project has no tests.
+      const staleRunner = r.message === "bad project file" && files.some((f) => f.path.toLowerCase().endsWith(".html"));
+      if (staleRunner) {
+        setStatus("The Python runner is updating on this device. Reload the page, then run your project again. Your files are saved.");
+        if (withTests) {
+          const el = document.getElementById("pyTests");
+          if (el) el.innerHTML = `<li class="fail">The tests did not run: the Python runner is updating. Reload the page, then run your project again; your files are saved.</li>`;
+        }
+      } else {
+        setStatus("The runner refused this run (" + r.message + ").");
+        if (withTests) {
+          const el = document.getElementById("pyTests");
+          if (el) el.innerHTML = `<li class="fail">The tests did not run: the runner refused this run.</li>`;
+        }
+      }
+      done();
+      return;
+    }
+    if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), flushOut(), setStatus("Stopped — your files are kept."));
     else if (r.type === "error") (setStatus(`Stopped on an error (${secs} s)`), showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join(""))));
     else setStatus(`Finished in ${secs} s`);
     for (const png of r.figures ?? []) {
