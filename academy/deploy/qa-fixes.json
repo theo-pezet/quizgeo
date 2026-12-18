@@ -1,4 +1,4 @@
 {
-  "comment": "QA5 packaging: the approved product P5 pinned by build-qa.py and verify-qa.py already includes CORE 01, FORGE 6, FORGE 7, UX-003 and the confirmed Runner service-worker cache bump. No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA6 packaging: the approved product P6 pinned by build-qa.py and verify-qa.py is the deployed QA5 product P5 plus the FORGE final review fixes QA-005 (stale Runner guidance), QA-006 (real persistence state, unsaved-work protection and review 03 temporal validity) and UX-005 (ZIP help lists .html). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
   "fixes": []
 }
