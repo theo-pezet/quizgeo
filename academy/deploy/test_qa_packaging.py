@@ -6,9 +6,14 @@ Covers: dirty tracked product changes (unstaged and staged), untracked product
 files excluded, source SHA falsification, unauthorized committed product
 change hidden by a forged release.json productDiff, pin/qaFixes/packages
 falsification, unauthorized QA_PRODUCT_COMMIT override, version.json presence
-and exact correspondence with release.json, and compatibility with ignored
-generated dependencies.
+and exact correspondence with release.json, compatibility with ignored
+generated dependencies, and QA5-PKG-001 bundle integrity attacks with
+recomputed manifests (tampered/deleted/added Academy file, altered CSP,
+altered Runner script, altered wheel, inconsistent generated files, duplicate
+manifest entries, symlink and non-empty qa-fixes.json), always keeping the
+authentic bundle accepted.
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -203,6 +208,147 @@ try:
     check("falsified packages list is refused", verify(), False, "unexpected packages")
     write_release(original)
     check("restored release.json verifies", verify(), True)
+
+    # 9. QA5-PKG-001: even when the manifest is recomputed to look internally
+    # consistent, every file is checked against approved P5 blobs, approved
+    # templates, expected generated values and Pyodide integrity references.
+    def update_manifest(name, rel, add=False, remove=False):
+        mp = WORK / "qa-dist" / f"{name}-manifest.json"
+        doc = json.loads(mp.read_text(encoding="utf-8"))
+        if remove:
+            doc["files"] = [entry for entry in doc["files"] if entry.get("path") != rel]
+        else:
+            data = (WORK / "qa-dist" / name / rel).read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            matched = False
+            for entry in doc["files"]:
+                if entry.get("path") == rel:
+                    entry["bytes"] = len(data)
+                    entry["sha256"] = digest
+                    matched = True
+            if not matched and add:
+                doc["files"].append({"path": rel, "bytes": len(data), "sha256": digest})
+            doc["files"].sort(key=lambda entry: entry["path"])
+        mp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+
+    academy_manifest = WORK / "qa-dist" / "academy-manifest.json"
+    runner_manifest = WORK / "qa-dist" / "runner-manifest.json"
+    orig_academy_manifest = academy_manifest.read_bytes()
+    orig_runner_manifest = runner_manifest.read_bytes()
+
+    # 9a. Tampered product file with a recomputed manifest.
+    target = WORK / "qa-dist" / "academy" / "academy.mjs"
+    orig_product = target.read_bytes()
+    target.write_bytes(orig_product + b"\n/* QA5-PKG-001 TAMPER */\n")
+    update_manifest("academy", "academy.mjs")
+    check("tampered product file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
+    target.write_bytes(orig_product)
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9b. Deleted product file with its manifest entry removed.
+    target.unlink()
+    update_manifest("academy", "academy.mjs", remove=True)
+    check("deleted product file is refused with updated manifest", verify(), False, "missing expected file academy.mjs")
+    target.write_bytes(orig_product)
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9c. Unauthorized added file with an apparently valid manifest entry.
+    added = WORK / "qa-dist" / "academy" / "not-approved.mjs"
+    added.write_bytes(b"export const injected = true;\n")
+    update_manifest("academy", "not-approved.mjs", add=True)
+    check("unexpected added product file is refused with valid manifest entry", verify(), False, "unexpected file not-approved.mjs")
+    added.unlink()
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9d. Altered CSP header with a recomputed manifest.
+    headers = WORK / "qa-dist" / "academy" / "_headers"
+    orig_headers = headers.read_bytes()
+    headers.write_bytes(orig_headers.replace(b"object-src 'none'", b"object-src *"))
+    update_manifest("academy", "_headers")
+    check("altered Academy CSP is refused with recomputed manifest", verify(), False, "does not exactly match the approved template")
+    headers.write_bytes(orig_headers)
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9e. Altered Runner script with a recomputed manifest.
+    runner_file = WORK / "qa-dist" / "runner" / "runner.mjs"
+    orig_runner_file = runner_file.read_bytes()
+    runner_file.write_bytes(orig_runner_file + b"\n// QA5-PKG-001 RUNNER TAMPER\n")
+    update_manifest("runner", "runner.mjs")
+    check("altered Runner file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
+    runner_file.write_bytes(orig_runner_file)
+    runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9f. Altered Pyodide wheel with a recomputed manifest.
+    runner_doc = json.loads(orig_runner_manifest.decode("utf-8"))
+    wheel_entry = min((entry for entry in runner_doc["files"] if entry["path"].startswith("pyodide/") and entry["path"].endswith(".whl")), key=lambda entry: entry["bytes"])
+    wheel_rel = wheel_entry["path"]
+    wheel_path = WORK / "qa-dist" / "runner" / wheel_rel
+    orig_wheel = wheel_path.read_bytes()
+    wheel_path.write_bytes(orig_wheel + b"\x00QA5-PKG-001")
+    update_manifest("runner", wheel_rel)
+    check("altered Pyodide wheel is refused with recomputed manifest", verify(), False, "differs from the approved expected")
+    wheel_path.write_bytes(orig_wheel)
+    runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9g. Inconsistent generated file (version metadata and runner config) with recomputed manifest.
+    version_file = WORK / "qa-dist" / "academy" / "version.json"
+    orig_version_bytes = version_file.read_bytes()
+    version_file.write_text(json.dumps(dict(original_version, release="qa4"), indent=2) + "\n", encoding="utf-8")
+    update_manifest("academy", "version.json")
+    check("inconsistent generated version.json is refused with recomputed manifest", verify(), False, "version.json does not match release.json")
+    version_file.write_bytes(orig_version_bytes)
+    academy_manifest.write_bytes(orig_academy_manifest)
+    config_file = WORK / "qa-dist" / "runner" / "config.json"
+    orig_config = config_file.read_bytes()
+    config_file.write_text(json.dumps({"hostOrigins": ["https://evil.invalid"], "packages": EXPECTED_PACKAGES}, indent=2) + "\n", encoding="utf-8")
+    update_manifest("runner", "config.json")
+    check("inconsistent generated runner config.json is refused with recomputed manifest", verify(), False, "runner config.json hostOrigins")
+    config_file.write_bytes(orig_config)
+    runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9h. Duplicate manifest entry.
+    doc = json.loads(orig_academy_manifest.decode("utf-8"))
+    doc["files"].append(dict(doc["files"][0]))
+    academy_manifest.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    check("duplicate manifest entries are refused", verify(), False, "duplicate manifest entry")
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9i. Non-empty qa-fixes.json is refused for QA5 and preserved requirement.
+    fixes_file = WORK / "academy" / "deploy" / "qa-fixes.json"
+    orig_fixes = fixes_file.read_bytes()
+    fixes_file.write_text(json.dumps({"comment": "probe", "fixes": [{"id": "FAKE", "files": ["academy/academy.mjs"]}]}, indent=2) + "\n", encoding="utf-8")
+    check("non-empty qa-fixes.json is refused for QA5", verify(), False, "must remain empty for QA5")
+    fixes_file.write_bytes(orig_fixes)
+
+    # 9j. Symlink (or Windows directory junction fallback) in the bundle is refused.
+    link = WORK / "qa-dist" / "academy" / "symlink-probe.mjs"
+    link_dir = WORK / "qa-dist" / "academy" / "junction-probe"
+    made_link = None
+    try:
+        os.symlink(target.name, link)
+        made_link = "symlink"
+    except (OSError, NotImplementedError, AttributeError):
+        if os.name == "nt":
+            made = subprocess.run(["cmd", "/c", "mklink", "/J", str(link_dir), str(WORK / "qa-dist" / "academy" / "python")],
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if made.returncode == 0:
+                made_link = "junction"
+    if made_link == "symlink":
+        update_manifest("academy", "symlink-probe.mjs", add=True)
+        check("symlink in bundle is refused", verify(), False, "symlink/junction not allowed")
+        link.unlink()
+        academy_manifest.write_bytes(orig_academy_manifest)
+    elif made_link == "junction":
+        check("directory junction in bundle is refused", verify(), False, "symlink/junction not allowed")
+        os.rmdir(link_dir)
+    else:
+        print("SKIP symlink/junction creation not permitted on this host")
+
+    # 9k. The authentic bundle must still be accepted after restoring all probes.
+    target.write_bytes(orig_product)
+    academy_manifest.write_bytes(orig_academy_manifest)
+    runner_manifest.write_bytes(orig_runner_manifest)
+    check("authentic bundle still verifies after integrity tests", verify(), True, "product " + EXPECTED_PRODUCT + " + fixes []")
 
     print("ALL QA5 PACKAGING NEGATIVE TESTS PASSED")
 finally:
