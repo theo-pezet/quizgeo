@@ -92,3 +92,107 @@ Format : `ID — date — statut — décision — justification / conséquences
 - La fermeture réelle d'une page en cours d'import (testée par pause contrôlée puis fermeture au milieu de la section Python) laisse le journal et les données de la section déjà terminée ; la reprise avec le même fichier termine les sections manquantes sans doublon.
 
 **Conséquences :** aucun journal de récupération n'est écrasé silencieusement par un autre fichier ; la compatibilité avec les journaux antérieurs est préservée.
+
+## D-009 — 2026-12-17 — Acceptée
+
+**Contrat commun des laboratoires par registre et composition (CP-011, CP-012).**
+
+- Un laboratoire est un descripteur JavaScript léger validé par `defineLab` puis enregistré dans `createLabRegistry` (`academy/labs.mjs`) : identifiant stable, métadonnées, statut, contenu/version/modules/activités/compétences, navigation, rendu et contributions optionnelles (passeport, révisions, libellés de session, progression, adaptateur de sauvegarde). Pas de framework de plugins, pas de chargement distant, pas de modèle interne imposé.
+- Le registre résout les pages, actions, événements, formulaires, sections de passeport et bannières de révision ; le shell ne contient plus de conditions spécifiques à Python ni de table locale des laboratoires. Finance et Python sont intégrés par `labs-finance.mjs` et `labs-python.mjs`, avec leurs moteurs et politiques séparés.
+- Les primitives d'interface partagées sont extraites dans `academy/ui-kit.mjs` ; le workspace CAC historique de Finance reste un port shell temporaire (`renderWorkspace`) et les panneaux de sauvegarde natifs Finance restent dans le shell, sans bloquer l'ajout d'un laboratoire par simple enregistrement.
+- Les entrées planifiées restent des métadonnées sans contenu ; la fixture `atlas-fixture` de `labs.test.mjs` démontre l'ajout d'un troisième laboratoire sans modification du noyau et n'est jamais publiée dans l'interface.
+
+**Conséquences :** intégration progressive sans réécriture complète ; voir `LABS.md` et `labs.test.mjs`.
+
+## D-010 — 2026-12-17 — Acceptée
+
+**Stratégie de stockage et de sauvegarde des laboratoires (CP-013).**
+
+- Les moteurs restent séparés : Finance en `localStorage` (v3 + lecture v1/v2), Python en IndexedDB (format 2 + legacy conservé), préférences globales séparées ; aucune fusion, aucun stockage distant, aucune synchronisation réseau.
+- Chaque laboratoire disponible déclare un descripteur `backup` non destructif validé par `validateBackupAdapter` (section stable, format natif, versions, moteur, capacités), exposé par `registry.backupAdapters()`. Finance déclare `skilltrail.academy.backup` v1/localStorage ; Python déclare `skilltrail.python.backup` v1-v2/IndexedDB.
+- Le format global v1 (`skilltrail.academy.global-backup`, sections Finance/Python/Préférences, journal lié au SHA-256, fusion idempotente et reprise) reste strictement inchangé. Un futur laboratoire avec données utilisera sa sauvegarde native puis, après décision explicite, un format global v2 additif conservant les sections v1 à l'identique et généralisant le journal séquentiel aux sections enregistrées, sans transaction atomique inter-moteurs.
+- Les formats historiques, règles de fusion, référentiels d'évaluation et mécanismes de récupération restent préservés.
+
+**Conséquences :** extension non destructive immédiate limitée au contrat/registre ; évolution v2 différée tant qu'aucun nouveau laboratoire avec données n'est approuvé. Voir `LABS.md` §6.
+
+## D-011 — 2026-12-17 — Acceptée
+
+**Libellés des activités restaurées (UX-001) et étude de version applicative (UX-003).**
+
+- UX-001 : les libellés de session repris sont fournis par le laboratoire propriétaire (`describeSessionSlot`). Finance distingue `Training`, `Deep work`, les activités de leçon (`ex:<lesson>/<item>` → titre de la leçon et de l'élément) et les revues (`rv:...`) ; le message de restauration globale n'affiche plus plusieurs fois « Deep work » pour des activités différentes, sans changer les données restaurées.
+- UX-003 : l'identification de la version réellement chargée n'est pas implémentée dans cette mission ; une proposition distincte (`UX-003-VERSION-PROPOSAL.md`) recommande un fichier `version.json` généré au packaging à partir de `release.json` et affiché avec repli local honnête, sans secret. Toute modification de packaging/workflow reste soumise à autorisation.
+- UX-002 et UX-004 sont enregistrées dans `QA.md` sans refonte graphique.
+
+**Conséquences :** UX-001 corrigé et testé (unitaire + navigateur) ; UX-003 en attente d'arbitrage packaging ; UX-002/UX-004 ouvertes.
+
+## D-012 — 2026-12-18 — Acceptée
+
+**Revendications de registre sans collision silencieuse (LOT 2).**
+
+- `createLabRegistry` refuse à la construction deux laboratoires disponibles qui déclarent la même `backup.section`.
+- La résolution échoue désormais explicitement si plusieurs laboratoires disponibles revendiquent la même page (`matchesPage`), la même action (`ownsAction`) ou le même formulaire (`handlesSubmit`). L'ordre d'enregistrement reste un ordre d'affichage et n'arbitre jamais un conflit ; un seul propriétaire est renvoyé, sinon une erreur nomme les laboratoires en conflit.
+- Conventions documentées dans `LABS.md` §3.1 : pages/actions préfixées par l'`id` pour les nouveaux laboratoires, espaces historiques Finance/Python réservés, `backup.section` unique (par défaut l'`id`), format natif préfixé par le laboratoire, formulaires reconnus uniquement par leur propriétaire. Aucune abstraction de plugins ni changement de format de sauvegarde.
+
+**Conséquences :** un troisième laboratoire ne peut plus masquer silencieusement une route, une action, un formulaire ou une sauvegarde existants ; les tests `labs.test.mjs` couvrent les collisions et le câblage existant reste inchangé.
+
+## D-013 — 2026-12-18 — Acceptée
+
+**Données HTML inertes et pédagogie web/API simulée (FORGE 6).**
+
+- Les fichiers `.html` sont autorisés comme données texte dans les projets, l'import/export ZIP, les fichiers de données chargés à la demande et les contrôles de fichiers du Runner (même plafond que `.csv/.json/.txt`). Ils ne sont jamais servis comme pages, rendus dans l'interface ou exécutés ; le Runner continue de n'exécuter que `.py` et les CSP/origines restent inchangées.
+- Toute la pédagogie HTTP/API de Module 6 et des Projets 5–6 utilise des réponses simulées, des fixtures locales ou des transports injectés : aucun appel réseau réel, aucune clé réelle, aucun crawl de site réel. Les jetons sont lus dans l'environnement ou remplacés par un jeton de démonstration local explicitement factice et jamais journalisé.
+- SQLite est utilisé via la bibliothèque standard (`sqlite3`) sans nouveau wheel : disponibilité vérifiée dans Pyodide 314.0.8 (SQLite 3.39.0, clés étrangères, CHECK et upserts en mémoire).
+
+**Conséquences :** Projet 5 combine HTML local et export crawl explicite (les statuts/redirections/erreurs réseau ne sont jamais déduits du HTML) ; Projet 6 s'exécute sur un fixture scripté déterministe avec chargement idempotent, exports reproductibles et journal sans secret. Aucun déploiement, changement Cloudflare/mobile/workflow ni dépendance payante.
+
+## D-014 — 2026-12-18 — Acceptée
+
+**Module 6, Projets 5–6, compétences et référentiels append-only (FORGE 6).**
+
+- Module 6 « Web & Data Engineering » ajoute 15 activités (`py6.*`, 13 exercices codés et 2 ensembles de questions) couvrant URLs/encodage/déduplication/liens, HTML sauvegardé et audit SEO technique observable, HTTP/API simulé (statuts, JSON, pagination, erreurs, timeouts, limites de débit, retries bornés, Retry-After, validation, clés), SQLite (schéma, contraintes, SELECT/WHERE/ORDER BY/GROUP BY/JOIN/NULL, requêtes paramétrées), et data engineering (extraction, validation, normalisation, déduplication, valeurs manquantes, chargement idempotent, exports CSV/JSON déterministes, journal).
+- Deux concepts Academy-extension (`seo-technical-audit`, `data-engineering-pipelines`) et 12 compétences (`*.write`/`.interpret`) sont ajoutés ; chaque nouvelle compétence est pratiquée par au moins deux activités pour les revues. Les liens de concepts des Projets 5–6 dans la carte sont alignés sur leurs implémentations ; la carte marque les Projets 5–6 `available` via leurs activités contributrices, sans modifier les statuts historiques des Projets 2–4.
+- Seize entrées de référentiels sont ajoutées à `referentials.mjs` et au manifeste SHA-256 append-only (75 → 91 entrées) sans modifier aucune entrée historique : les quinze `py6.*@1` plus `py6.load-sqlite@2`, ajouté par le protocole append-only pour mapper `test_idempotent_rerun_and_update` à `data-engineering-pipelines.interpret` (l'entrée `@1` reste figée). Les modèles et fichiers starters/réponses fausses sont vérifiés en Python réel ; les templates incomplets échouent à leurs propres tests dans le Runner et passent avec les fichiers modèles.
+- Aucune réécriture d'historique, aucun changement de format de stockage/sauvegarde (IndexedDB v2 et sauvegardes Python/globale inchangées), aucune fusion de PR, aucun déploiement.
+
+**Conséquences :** FORGE 6 est livré sur `academy/forge-6` avec PR brouillon vers `academy/core` ; Module 7, Projet 7 et ATLAS restent hors périmètre et ne sont pas commencés.
+
+## D-015 — 2026-12-18 — Acceptée
+
+**Disponibilité des projets dérivée des templates implémentés, pas seulement des étapes (correction FORGE 7).**
+
+- La carte `curriculum/python.json` marquait les Projets 2–4 `proposed` alors que leurs templates multi-fichiers existaient : `curriculum.test.mjs` déduisait `available` uniquement des activités portant un champ `project` (étapes du Projet 1), ce qui ne représentait pas les projets livrés sous forme de templates.
+- Source unique ajoutée : `academy/python/content/projects.mjs` exporte `PROJECT_TEMPLATES`, `PROJECT_ID_BY_TEMPLATE` (template id → project id de la carte) et `AVAILABLE_PROJECT_IDS`. `python/ui.mjs` construit ses templates depuis ce registre ; `academy/tools/python-activities.mjs` publie `availableProjects` dans `curriculum/python-activities.json` ; `curriculum.test.mjs` vérifie la disponibilité par l'union des étapes du Projet 1 (`py1.utm-*`) et de `availableProjects`.
+- `build_python_map.py` déclare disponibles les sept projets effectivement livrés (Projet 1 par étapes, Projets 2–7 par templates). Aucune tentative, preuve, aide, référence d'évaluation, sauvegarde ou historique de projet n'est modifiée ; la correction est limitée à l'affichage/carte et à sa source.
+
+**Conséquences :** la carte et la page Projects reflètent les projets réellement disponibles ; `forge7.test.mjs` et `curriculum.test.mjs` couvrent la non-régression ; les preuves historiques restent intactes.
+
+## D-016 — 2026-12-18 — Acceptée
+
+**Module 7 et Projet 7 : NumPy + bibliothèque standard uniquement, données synthétiques locales et évaluation sans fuite.**
+
+- Module 7 « Towards AI Engineering » (15 activités) et Projet 7 « Churn Model from Scratch » n'ajoutent aucun package : NumPy (déjà vérifié pour les modules 3–5) et la bibliothèque standard suffisent ; aucun PyTorch, TensorFlow, scikit-learn, pandas, matplotlib, backend, réseau ou service externe. Aucun laboratoire NEURAL/AI Engineering n'est créé ou activé.
+- Le dataset `datasets/churn/churn-2026.csv` est synthétique et reproductible (`tools/make-churn-dataset.py`, seed 7101, 1 000 clients, 7 variables, 277 résiliations = 27,7 %, aucune donnée réelle) ; les paramètres du générateur sont explicitement documentés comme non causaux.
+- Règles imposées et testées : split train/validation/test avant toute transformation apprise ; scaler (moyenne/écart-type de population, colonne constante → échelle 1) ajusté sur le train uniquement ; baseline majoritaire apprise sur le train ; métriques de confusion avec précision/rappel/F1 `None` si dénominateur nul et F1 harmonique ; seuil choisi sur la validation par coût explicite (`fn_cost` FN + `fp_cost` FP, égalité → seuil le plus haut) puis gelé pour une évaluation test unique ; early stopping sur perte de validation uniquement. Les tests vérifient qu'inverser les étiquettes de test ne change ni scaler, ni poids, ni baseline, ni seuil, ni métriques de validation.
+
+**Conséquences :** le pont vers l'AI Engineering reste honnête, local et 0 € ; aucune conclusion causale n'est présentée ; le Projet 7 est exportable et exécutable localement avec `numpy` et `pytest` uniquement.
+
+## D-017 — 2026-12-18 — Acceptée
+
+**Intégration Module 7/Projet 7 : compétences, référentiels append-only, preuves et sauvegardes inchangées.**
+
+- Six compétences ajoutées : `numpy-arrays.write/interpret`, `logistic-regression-from-scratch.write/interpret`, `honest-model-evaluation.write/interpret` ; chacune est pratiquée dans au moins deux activités distinctes (vérifié par test) pour les revues de rétention. Deux concepts Academy-extension (`logistic-regression-from-scratch`, `honest-model-evaluation`) sont ajoutés à la carte ; `numpy-arrays` reste le concept mobile existant.
+- Quinze référentiels `py7.*@1` sont ajoutés à `referentials.mjs` et au manifeste SHA-256 append-only (91 → 106 entrées), sans modifier aucune entrée historique. La politique `python@2` est conservée : voir une solution ne produit jamais de preuve autonome ; `forge7.test.mjs` vérifie qu'une tentative `py7.logistic-train` après solution reste `with-help` et que la sauvegarde native, la fusion idempotente et l'historique de projet restaurent exactement les faits et fichiers.
+- Aucun changement de format de sauvegarde (IndexedDB v2, sauvegardes natives Python v1/v2 et globale v1 inchangés), aucune migration destructive, aucun workflow/Cloudflare/mobile modifié, aucun merge/tag/déploiement.
+
+**Conséquences :** FORGE 7 est livré sur `academy/forge-7` avec PR brouillon vers `academy/forge-6` ; ATLAS/NEURAL et QA5 restent hors périmètre de cette mission.
+
+## D-018 — 2026-12-18 — Acceptée
+
+**Consolidation QA5, identification de version UX-003 et cache Service Worker du Runner.**
+
+- QA5 est une consolidation de CORE 01, FORGE 6 et FORGE 7 au-dessus de `academy/checkpoint-qa` (`academy/qa5-candidate`), sans nouveau développement fonctionnel hors défauts reproductibles confirmés et UX-003 autorisé. Le produit P5 final est épinglé par la branche distincte `academy/qa5-packaging` ; les corrections QA restent portées par `qa-fixes.json` vide, et le différentiel produit est revérifié indépendamment.
+- UX-003 est implémenté : l'application charge de façon optionnelle un petit `version.json` de même origine (`cache: "no-store"`) et affiche dans le pied de page la version packagée avec SHA abrégés et SHA complets dans le titre, ou un repli explicite `Version locale non packagée` / `Version non vérifiée` sans inventer de SHA. Le fichier source contient seulement un marqueur local ; le build QA5 génère les métadonnées depuis `release.json` et `verify-qa.py` vérifie leur correspondance exacte, leur présence et leur inclusion au manifeste. Aucun secret, appel externe, télémétrie, workflow ou ressource payante.
+- **Défaut QA4→QA5 confirmé et corrigé :** en réutilisant un profil QA4, le Service Worker du Runner servait encore l'ancien `runner.mjs` en cache, qui rejetait les fichiers projet `.html` inertes ajoutés par FORGE 6. La version de cache de `sw.js` passe à `v3` pour installer le Runner QA5 et supprimer l'ancien cache ; un premier chargement juste après le déploiement peut encore utiliser l'ancienne réponse avant l'activation du nouveau Service Worker, puis un rechargement charge la version QA5 (limite consignée dans le rapport de porte QA5).
+- La migration QA4→QA5 est vérifiée dans des profils persistants isolés et synthétiques sur les mêmes origines locales : données Finance/Python, projets, révisions, preuves et référentiels conservés à l'identique ; exports QA4 natifs et globaux importables dans QA5 vierge, double import idempotent, conflits conservés, échecs de stockage injectés et reprise par journal ; le rollback du code vers QA4 ne restaure pas automatiquement les données. Les tests répétés CP-014 et démarrage à chaud, ainsi que les vérifications CP-004/CP-010, sont documentés sans modification arbitraire de tolérance.
+
+**Conséquences :** QA5 est livrée en brouillons de PR sans fusion, tag ni déploiement ; UX-002, UX-004 et CP-006 restent ouverts ; toute modification de workflow ou de packaging hors branche QA5 dédiée reste soumise à une autorisation distincte.

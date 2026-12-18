@@ -16,7 +16,7 @@ const dataRoot = () => {
 export async function loadDataFiles(map = {}) {
   const out = {};
   for (const [name, path] of Object.entries(map)) {
-    if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*\.(csv|json|txt)$/.test(path)) throw Error("bad data path " + path);
+    if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*\.(csv|json|txt|html)$/.test(path)) throw Error("bad data path " + path);
     if (!cache.has(path))
       cache.set(
         path,

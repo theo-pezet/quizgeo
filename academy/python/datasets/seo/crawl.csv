@@ -1,0 +1,10 @@
+url,page_file,status,redirect_to,content_type,error
+https://brightleaf.example/,home.html,200,,text/html,
+https://brightleaf.example/pricing,pricing.html,200,,text/html,
+https://brightleaf.example/guide/seo-basics,guide-seo.html,200,,text/html,
+https://brightleaf.example/guide/seo-basics-copy,guide-copy.html,200,,text/html,
+https://brightleaf.example/guide/old,old-guide.html,301,/guide/seo-basics,text/html,
+https://brightleaf.example/contact,contact.html,200,,text/html,
+https://brightleaf.example/missing-page,,404,,text/html,
+https://brightleaf.example/server-error,,500,,text/html,
+https://brightleaf.example/status,,,,,timeout

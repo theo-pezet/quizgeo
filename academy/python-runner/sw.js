@@ -6,7 +6,10 @@
 // that redirected response: the browser refuses a redirected response for a
 // page load, so every start after the first one failed. A redirected
 // response is now never stored nor served.
-const CACHE = "skilltrail-python-runner-314.0.8-v2";
+// v3 (QA5): runner.mjs now accepts inert .html project files; bumping the
+// cache name makes existing QA4 profiles fetch the updated runner instead of
+// keeping the cached QA4 copy (reproduced in the QA4->QA5 upgrade check).
+const CACHE = "skilltrail-python-runner-314.0.8-v3";
 const CORE = ["./", "runner.mjs", "worker.mjs", "harness.py", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json"];
 const CORE_PATHS = CORE.map((p) => new URL(p, self.registration.scope).pathname);
 

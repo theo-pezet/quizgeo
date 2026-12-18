@@ -6,6 +6,8 @@ import { MODULE3_FIRST_LOOK } from "./module3.mjs";
 import { MODULE3_PANDAS } from "./module3-pandas.mjs";
 import { MODULE4 } from "./module4.mjs";
 import { MODULE5 } from "./module5.mjs";
+import { MODULE6 } from "./module6.mjs";
+import { MODULE7 } from "./module7.mjs";
 
 import { M0_EXTRA, M2_EXTRA, M3_EXTRA, M5_EXTRA } from "./consolidation.mjs";
 
@@ -16,9 +18,9 @@ MODULE2.exercises.push(...M2_EXTRA);
 MODULE3_PANDAS.exercises.push(...M3_EXTRA);
 MODULE5.exercises.push(...M5_EXTRA);
 
-export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5];
+export const MODULES = [MODULE0, MODULE1, MODULE2, MODULE3_FIRST_LOOK, MODULE3_PANDAS, MODULE4, MODULE5, MODULE6, MODULE7];
 // Modules allowed to use the scientific stack (pandas, NumPy, SciPy, matplotlib).
-export const SCIENTIFIC_MODULES = new Set([MODULE3_PANDAS.id, MODULE4.id, MODULE5.id]);
+export const SCIENTIFIC_MODULES = new Set([MODULE3_PANDAS.id, MODULE4.id, MODULE5.id, MODULE7.id]);
 export const EXERCISES = MODULES.flatMap((m) => m.exercises.map((e) => ({ ...e, module: m.id })));
 export const exerciseById = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 export const moduleOf = (id) => MODULES.find((m) => m.exercises.some((e) => e.id === id));

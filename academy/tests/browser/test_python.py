@@ -696,3 +696,165 @@ def test_missions_page_lists_existing_missions(page):
     assert rows.count() >= 3, page.inner_text("main")
     rows.first.click()
     assert "Mission" in page.inner_text("main")
+
+
+def _complete_template_project(page, name, template_key, module_file, template_name, test_count, main_text):
+    """Create a project template, prove the incomplete template fails its
+    own tests in the real Runner, fill the model files through the editor,
+    then prove its tests and entry point pass. Returns the saved project doc."""
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    assert "Web & Data Engineering" in page.inner_text("main")
+    act(page, "py-projects")
+    page.fill("#pyNewName", name)
+    page.select_option("#pyNewTemplate", template_key)
+    act(page, "py-pjnew")
+    page.wait_for_selector('[data-action="py-pjfile-main.py"]')
+    assert page.locator("#pyGrid input").count() == 8
+    doc = saved(page, lambda s: name in s.get("projects", {}))
+    assert doc["projects"][name]["template"] == template_key
+    files = doc["projects"][name]["files"]
+    expected_data = {
+        "seo-crawl-audit": ("data/crawl.csv", "data/site/home.html"),
+        "api-data-pipeline": ("data/api_fixture.json",),
+        "churn-model": ("data/churn.csv",),
+    }[template_key]
+    for path in expected_data:
+        assert path in files, path
+    model = page.evaluate("([file, tpl]) => import(file).then(m => m[tpl].modelFiles)", [f"/python/content/{module_file}", template_name])
+    for path in model:
+        assert "NotImplementedError" in files[path]["revisions"][-1]["content"], path
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    runs = lambda: page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    before = runs()
+    act(page, "py-pjtest")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 60000)
+    assert page.locator("#pyTests li.pass").count() == 0, page.inner_text("#pyTests")
+    assert page.locator("#pyTests li.fail").count() >= 1, page.inner_text("#pyTests")
+    for path, code in model.items():
+        act(page, f"py-pjfile-{path}")
+        page.fill("#pyCode", code)
+    before = runs()
+    act(page, "py-pjtest")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 60000)
+    assert page.locator("#pyTests li.fail").count() == 0, page.inner_text("#pyTests")
+    assert page.locator("#pyTests li.pass").count() == test_count, page.inner_text("#pyTests")
+    before = runs()
+    act(page, "py-pjrun")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 60000)
+    assert main_text in page.inner_text("#pyConsole"), page.inner_text("#pyConsole")
+    doc = saved(page, lambda s: all("NotImplementedError" not in v["revisions"][-1]["content"] for k, v in s["projects"][name]["files"].items() if k in model))
+    assert all("NotImplementedError" not in doc["projects"][name]["files"][k]["revisions"][-1]["content"] for k in model)
+    return doc
+
+
+def test_seo_crawl_audit_project_runs_in_runner(page):
+    """Project 5: incomplete template fails, model passes its 5 own tests and main writes the 18-issue fixture audit."""
+    _complete_template_project(page, "seo-audit", "seo-crawl-audit", "project5.mjs", "SEO_CRAWL_AUDIT_TEMPLATE", 5, "Audited 9 crawl rows: 18 issues")
+    assert page.csp == [] and page.errors == []
+
+
+def test_api_data_pipeline_project_runs_in_runner(page):
+    """Project 6: incomplete template fails, model passes its 5 own tests and main runs simulated pagination/retry/SQLite in the Runner."""
+    _complete_template_project(page, "api-pipeline", "api-data-pipeline", "project6.mjs", "API_DATA_PIPELINE_TEMPLATE", 5, "Accepted 5 orders, rejected 7 records; 5 rows in pipeline.db")
+    assert page.csp == [] and page.errors == []
+
+
+def test_cp009_message_limits_and_structure(page):
+    """CP-009: unexpected types, invalid ids/timeouts/tests and oversized files/counts are rejected."""
+    open_exercise(page)
+    rejected = page.evaluate("""() => new Promise(res => {
+      const f = document.querySelector('iframe[title="Python runner"]');
+      const reasons = [];
+      const base = { v: 1, type: 'run', id: 'ok', code: 'print(1)', timeoutMs: 1000, files: [] };
+      const msgs = [
+        { v: 1, type: 'unexpected' },
+        { ...base, id: 'bad id!' },
+        { ...base, id: 't1', timeoutMs: 99 },
+        { ...base, id: 't2', files: Array.from({ length: 6 }, (_, i) => ({ name: `f${i}.txt`, bytes: new ArrayBuffer(0) })) },
+        { ...base, id: 't3', files: [{ name: 'big.txt', bytes: new ArrayBuffer(2000001) }] },
+        { ...base, id: 't4', tests: { code: 'x'.repeat(60001), seed: 1 } },
+        { ...base, id: 't5', project: { entry: 'main.py', files: [{ path: '../x.py', text: 'x' }] } },
+      ];
+      const h = e => {
+        if (e.source === f.contentWindow && e.data?.type === 'rejected') {
+          reasons.push(e.data.reason);
+          if (reasons.length === msgs.length) { removeEventListener('message', h); res(reasons.sort()); }
+        }
+      };
+      addEventListener('message', h);
+      const o = new URL(f.src).origin;
+      for (const m of msgs) f.contentWindow.postMessage(m, o);
+    })""")
+    assert rejected == ["bad file", "bad id", "bad project file", "bad tests", "bad timeout", "too many files", "unknown type"], rejected
+    assert "still ok" in run(page, "print('still ok')")
+
+
+def test_cp009_imported_html_is_inert_and_output_is_escaped(page, tmp_path):
+    """CP-009: imported .html is inert text (never rendered/executed); Python output/errors cannot inject DOM."""
+    import zipfile
+    z = tmp_path / "inert.zip"
+    html = '<script>window.__htmlExecuted=1</script><img src="x" onerror="window.__htmlExecuted=2">'
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("inert/main.py", "print(open('data/page.html', encoding='utf-8').read())\n")
+        zf.writestr("inert/data/page.html", html)
+        zf.writestr("inert/README.md", "# inert\n")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    page.set_input_files("#pyProjectImport", str(z))
+    page.wait_for_selector("text=Imported as")
+    assert page.locator("h1#pyTitle").inner_text() == "inert"
+    assert page.evaluate("window.__htmlExecuted") is None
+    page.locator('[data-action="py-pjfile-data/page.html"]').click()
+    assert "<script>window.__htmlExecuted=1</script>" in page.input_value("#pyCode")
+    assert page.evaluate("window.__htmlExecuted") is None
+    page.locator('[data-action="py-pjfile-main.py"]').click()
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-pjrun")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    console = page.inner_text("#pyConsole")
+    assert "<script>window.__htmlExecuted=1</script>" in console
+    assert page.evaluate("window.__htmlExecuted") is None
+    assert page.locator('#pyConsole script, #pyConsole img, img[src="x"]').count() == 0
+    # Output and tracebacks containing HTML remain literal text.
+    open_exercise(page)
+    code = "print('<img src=x onerror=\"window.__pyXss=1\"><script>window.__pyXss=2</script>')\nraise ValueError('<b>bad</b>')\n"
+    page.fill("#pyCode", code)
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-run-py0.ctr")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    assert "<img src=x" in page.inner_text("#pyConsole")
+    assert page.locator("#pyConsole img, #pyConsole script, #pyExplain b, #pyExplain img, #pyExplain script").count() == 0
+    assert page.evaluate("window.__pyXss") is None
+    assert page.errors == []
+
+
+def test_module7_exercise_runs_in_runner(page):
+    """Module 7: starter fails, solution passes tests and NumPy works in the real Runner (when the wheel is present)."""
+    if not any((ACADEMY / "python-runner" / "pyodide").glob("numpy-*.whl")):
+        pytest.skip("numpy wheel not fetched in this copy; the scientific workflow runs Module 7 with wheels")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    assert "Towards AI Engineering" in page.inner_text("main")
+    act(page, "py-open-py7.logistic-predict")
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    ex = page.evaluate("import('/python/content/module7.mjs').then(m => { const e = m.MODULE7.exercises.find(x => x.id === 'py7.logistic-predict'); return { starter: e.starter, solution: e.solution }; })")
+    run(page, ex["starter"], tests=True, ex="py7.logistic-predict")
+    assert page.locator("#pyTests li.pass").count() == 0, page.inner_text("#pyTests")
+    assert page.locator("#pyTests li.fail").count() >= 1, page.inner_text("#pyTests")
+    run(page, ex["solution"], tests=True, ex="py7.logistic-predict")
+    assert page.locator("#pyTests li.fail").count() == 0, page.inner_text("#pyTests")
+    assert page.locator("#pyTests li.pass").count() >= 5, page.inner_text("#pyTests")
+    assert page.errors == [] and page.csp == []
+
+
+def test_churn_model_project_runs_in_runner(page):
+    """Project 7: incomplete template fails, NumPy model passes its 4 own tests and main reports the synthetic fixture honestly."""
+    if not any((ACADEMY / "python-runner" / "pyodide").glob("numpy-*.whl")):
+        pytest.skip("numpy wheel not fetched in this copy; the scientific workflow runs Project 7 with wheels")
+    _complete_template_project(page, "churn-project", "churn-model", "project7.mjs", "CHURN_MODEL_TEMPLATE", 4, "Rows 1000 | churn 27.7%")
+    assert page.csp == [] and page.errors == []

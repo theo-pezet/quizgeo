@@ -14,10 +14,8 @@ import { openIdbStorage } from "./idb.mjs";
 import { headOf, runFiles, checkPath, PROJECT_LIMITS } from "./projects.mjs";
 import { unzipProject } from "./unzip.mjs";
 import { loadDataFiles } from "./datafiles.mjs";
-import { CAMPAIGN_REPORT_TEMPLATE } from "./content/module3-pandas.mjs";
+import { PROJECT_TEMPLATES } from "./content/projects.mjs";
 import { lessonById } from "../content/index.mjs";
-import { AB_REANALYSIS_TEMPLATE } from "./content/project3.mjs";
-import { WEEKLY_REPORT_TEMPLATE } from "./content/project4.mjs";
 import { createClient } from "./client.mjs";
 import { explain } from "./errors.mjs";
 import { zip } from "./zip.mjs";
@@ -603,9 +601,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         "README.md": "# My project\n\nRun: `python main.py`. Tests: `python -m pytest`.\n",
       },
     },
-    [CAMPAIGN_REPORT_TEMPLATE.id]: CAMPAIGN_REPORT_TEMPLATE,
-    [AB_REANALYSIS_TEMPLATE.id]: AB_REANALYSIS_TEMPLATE,
-    [WEEKLY_REPORT_TEMPLATE.id]: WEEKLY_REPORT_TEMPLATE,
+    ...PROJECT_TEMPLATES,
   };
   const slug = (t) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 

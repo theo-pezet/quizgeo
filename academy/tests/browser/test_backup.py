@@ -420,6 +420,36 @@ def test_global_export_waits_for_pending_python_save(pybrowser, origins, tmp_pat
         ctx.close()
 
 
+def test_cp007_python_save_failure_is_reported_not_confirmed(pybrowser, origins):
+    """CP-007: when IndexedDB refuses a write, the editor never says Saved and the typed code is not persisted."""
+    ctx, p = new_page(pybrowser, origins)
+    try:
+        open_python_home(p)
+        p.wait_for_selector('[data-action="py-open-py0.ctr"]')
+        act(p, "py-open-py0.ctr")
+        p.wait_for_selector("#pyCode")
+        wait_until(p, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+        p.evaluate("""() => {
+          const orig = IDBObjectStore.prototype.put;
+          window.__origPut = orig;
+          IDBObjectStore.prototype.put = function(value, key) {
+            if (key === 'state') throw new DOMException('Synthetic IndexedDB quota failure', 'QuotaExceededError');
+            return orig.call(this, value, key);
+          };
+        }""")
+        p.fill("#pyCode", "# cp007 unsaved code must not be confirmed\n")
+        wait_until(p, "document.getElementById('pySaved').textContent.includes('Not saved')", 10000)
+        text = p.inner_text("#pySaved")
+        assert "Saved on this device" not in text, text
+        assert "no room" in text or "Not saved" in text, text
+        doc = saved(p)
+        revisions = [] if not doc else [r.get("code", "") for e in doc.get("exercises", {}).values() for r in e.get("revisions", [])]
+        assert all("cp007 unsaved" not in code for code in revisions), revisions
+        assert not p.errors
+    finally:
+        ctx.close()
+
+
 def test_global_import_python_indexeddb_failure_keeps_existing_data_and_recovers(pybrowser, origins, tmp_path):
     ctx_a, a = new_page(pybrowser, origins)
     try:
@@ -730,6 +760,53 @@ def test_global_import_read_only_tab_does_not_offer_or_run_confirm(pybrowser, or
         assert json.loads(second.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))["attempts"] == FINANCE_FIXTURE["state"]["attempts"]
         assert saved(second) == PYTHON_FIXTURE["data"]
         second.close()
+        assert not b.errors
+    finally:
+        ctx_b.close()
+
+
+def test_restored_session_labels_distinguish_learning_activities(pybrowser, origins, tmp_path):
+    """UX-001: distinct pending activities must not all be labelled Deep work."""
+    ctx_a, a = new_page(pybrowser, origins)
+    try:
+        seed_synthetic_profile(a)
+        # The fixture already has the CAC Deep work pending slot; opening these
+        # two lessons adds their Quick check pending slots.
+        act(a, "lab")
+        act(a, "lab-0")
+        act(a, "l-chapter-statistics")
+        act(a, "l-lesson-stat.centre")
+        a.wait_for_selector('#demo input[name="big"]')
+        act(a, "l-chapter-statistics")
+        act(a, "l-lesson-stat.confidence")
+        a.wait_for_selector("#demoOut .chart.intervals svg")
+        expected_finance = json.loads(a.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))
+        pending = expected_finance["pending"]
+        assert {"pro", "ex:stat.centre/check", "ex:stat.confidence/check"} <= set(pending)
+        act(a, "backup")
+        dl = download_click(a, '[data-action="global-export"]')
+        global_path = tmp_path / "global-ux001.json"
+        dl.save_as(global_path)
+        wait_until(a, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+    finally:
+        ctx_a.close()
+
+    ctx_b, b = new_page(pybrowser, origins)
+    try:
+        act(b, "backup")
+        b.set_input_files("#globalImportFile", str(global_path))
+        wait_until(b, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        act(b, "global-import-confirm")
+        wait_until(b, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        outcome = b.inner_text("#globalOutcome")
+        assert "Open exercise restored:" in outcome
+        restored = outcome.split("Open exercise restored:", 1)[1].split(".", 1)[0]
+        expected_labels = "Deep work, Mean, median and mode \u00b7 Quick check, Confidence intervals \u00b7 Quick check"
+        assert restored.strip() == expected_labels, restored
+        assert restored.count("Deep work") == 1
+        assert "Deep work, Deep work" not in outcome
+        assert business_finance(json.loads(b.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))) == business_finance(expected_finance)
+        assert saved(b) == PYTHON_FIXTURE["data"]
         assert not b.errors
     finally:
         ctx_b.close()

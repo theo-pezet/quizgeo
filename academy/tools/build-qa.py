@@ -11,18 +11,20 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ACADEMY = ROOT / "academy"
 OUT = ROOT / "qa-dist"
+RELEASE = "qa5"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
-# QA4 approved product (CONSOLIDATION). The bundle must equal this commit,
-# apart from the deployment tooling listed below; verify-qa.py independently
-# pins the same product and refuses any difference outside the reviewed QA
-# fixes list (empty for QA4: QA-001..QA-004 are part of the product).
-PRODUCT = "011d770ee7ea62d0e789ff08e8c7466b6960a7c4"
+# QA5 approved product (P5: consolidation CORE 01 / FORGE 6 / FORGE 7 + UX-003).
+# The bundle must equal this commit, apart from the deployment tooling listed
+# below; verify-qa.py independently pins the same product and refuses any
+# difference outside the reviewed QA fixes list (empty for QA5: the QA fixes
+# belong to the pinned product itself).
+PRODUCT = "08452ac9f57e4e140230a4354863c99c8d38eee1"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
-    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA4 product is pinned to " + PRODUCT)
+    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA5 product is pinned to " + PRODUCT)
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 
@@ -139,6 +141,17 @@ def main():
         copy(runtime / file, runner / "pyodide" / file)
     write(app / "python/runner-origin.json", {"runnerOrigin": RUNNER})
     write(runner / "config.json", {"hostOrigins": [HOST], "packages": PACKAGES})
+    # UX-003: generated static metadata from the same values as release.json.
+    # The tracked source academy/version.json only carries the local marker.
+    write(app / "version.json", {
+        "schema": "skilltrail.academy.version",
+        "version": 1,
+        "release": RELEASE,
+        "source": source,
+        "product": PRODUCT,
+        "pyodide": "314.0.8",
+        "packages": PACKAGES,
+    })
     (app / "_headers").write_bytes(committed_text("academy/_headers.example").replace("RUNNER_ORIGIN", RUNNER).encode("utf-8"))
     (runner / "_headers").write_bytes(committed_text("academy/python-runner/_headers").replace("https://academy.example.org", HOST).encode("utf-8"))
     for root in (app, runner):
@@ -152,7 +165,7 @@ def main():
     assert not (app / "python-runner").exists()
     assert not (runner / "academy.mjs").exists()
     fixes = json.loads((ROOT / "academy" / "deploy" / "qa-fixes.json").read_text(encoding="utf-8"))["fixes"]
-    write(OUT / "release.json", {"source": source, "product": PRODUCT, "productDiff": diff, "qaFixes": [{"id": f["id"], "files": f["files"]} for f in fixes], "academyOrigin": HOST, "runnerOrigin": RUNNER, "pyodide": "314.0.8", "packages": PACKAGES})
+    write(OUT / "release.json", {"release": RELEASE, "source": source, "product": PRODUCT, "productDiff": diff, "qaFixes": [{"id": f["id"], "files": f["files"]} for f in fixes], "academyOrigin": HOST, "runnerOrigin": RUNNER, "pyodide": "314.0.8", "packages": PACKAGES})
 
 
 if __name__ == "__main__":

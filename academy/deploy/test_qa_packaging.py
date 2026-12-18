@@ -1,12 +1,19 @@
-"""Negative tests for QA4 packaging guards (local, no network, no secret).
+"""Negative tests for QA5 packaging guards (local, no network, no secret).
 
 Runs build-qa.py and verify-qa.py in a temporary detached Git worktree of the
 current commit, with the ignored generated Pyodide dependencies copied in.
 Covers: dirty tracked product changes (unstaged and staged), untracked product
 files excluded, source SHA falsification, unauthorized committed product
 change hidden by a forged release.json productDiff, pin/qaFixes/packages
-falsification, and compatibility with ignored generated dependencies.
+falsification, unauthorized QA_PRODUCT_COMMIT override, version.json presence
+and exact correspondence with release.json, compatibility with ignored
+generated dependencies, and QA5-PKG-001 bundle integrity attacks with
+recomputed manifests (tampered/deleted/added Academy file, altered CSP,
+altered Runner script, altered wheel, inconsistent generated files, duplicate
+manifest entries, symlink and non-empty qa-fixes.json), always keeping the
+authentic bundle accepted.
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -17,9 +24,10 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PY = sys.executable
-EXPECTED_PRODUCT = "011d770ee7ea62d0e789ff08e8c7466b6960a7c4"
+EXPECTED_PRODUCT = "08452ac9f57e4e140230a4354863c99c8d38eee1"
+EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 BASE = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
-WORK = pathlib.Path(tempfile.mkdtemp(prefix="qa4-packaging-test-"))
+WORK = pathlib.Path(tempfile.mkdtemp(prefix="qa5-packaging-test-"))
 WORK.rmdir()
 ENV = {k: v for k, v in os.environ.items() if k != "QA_PRODUCT_COMMIT"}
 
@@ -28,12 +36,12 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=WORK, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
 
-def run(script, *args):
-    return subprocess.run([PY, f"academy/tools/{script}", *args], cwd=WORK, env=ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+def run(script, *args, env=None):
+    return subprocess.run([PY, f"academy/tools/{script}", *args], cwd=WORK, env=env or ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
 
-def build():
-    return run("build-qa.py")
+def build(env=None):
+    return run("build-qa.py", env=env)
 
 
 def verify():
@@ -66,6 +74,18 @@ def write_release(data):
     (WORK / "qa-dist" / "release.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def version_path():
+    return WORK / "qa-dist" / "academy" / "version.json"
+
+
+def read_version():
+    return json.loads(version_path().read_text(encoding="utf-8"))
+
+
+def write_version(data):
+    version_path().write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
 def check(label, proc, expect_ok, message=None):
     ok = (proc.returncode == 0) == expect_ok
     if message is not None:
@@ -82,19 +102,37 @@ try:
         raise SystemExit("Generated Pyodide dependencies are missing: fetch-pyodide.sh must be run locally.")
     shutil.copytree(source_runtime, WORK / "academy" / "python-runner" / "pyodide")
 
-    # 1. Clean build, verify and ignored generated dependencies.
+    # 1. Clean build, verify, version.json generation and ignored generated dependencies.
     clean_dist()
     b = build()
     check("clean build succeeds with ignored generated dependencies", b, True)
     rel = release()
-    assert rel["product"] == EXPECTED_PRODUCT and rel["source"] == BASE, rel
+    assert rel["release"] == "qa5" and rel["product"] == EXPECTED_PRODUCT and rel["source"] == BASE, rel
     assert rel["productDiff"] == [] and rel["qaFixes"] == [], rel
+    expected_version = {
+        "schema": "skilltrail.academy.version",
+        "version": 1,
+        "release": "qa5",
+        "source": BASE,
+        "product": EXPECTED_PRODUCT,
+        "pyodide": "314.0.8",
+        "packages": EXPECTED_PACKAGES,
+    }
+    assert read_version() == expected_version, read_version()
+    manifest_paths = [f["path"] for f in json.loads((WORK / "qa-dist" / "academy-manifest.json").read_text(encoding="utf-8"))["files"]]
+    assert "version.json" in manifest_paths, "generated version.json missing from Academy manifest"
     check("clean verify succeeds with empty product diff", verify(), True, "product " + EXPECTED_PRODUCT + " + fixes []")
     assert not (WORK / "academy" / "python-runner" / "pyodide").is_symlink()
 
-    # 2. Uncommitted tracked product changes are refused (unstaged and staged).
+    # 2. Unauthorized product override environment variable is refused.
+    clean_dist()
+    override_env = dict(ENV, QA_PRODUCT_COMMIT="0" * 40)
+    check("unauthorized QA_PRODUCT_COMMIT override is refused", build(env=override_env), False, "QA_PRODUCT_COMMIT override refused")
+    assert not (WORK / "qa-dist").exists(), "refused override must not leave qa-dist"
+
+    # 3. Uncommitted tracked product changes are refused (unstaged and staged).
     target = WORK / "academy" / "academy.mjs"
-    target.write_text(target.read_text(encoding="utf-8") + "\n/* DIRTY_QA4_PROBE */\n", encoding="utf-8")
+    target.write_text(target.read_text(encoding="utf-8") + "\n/* DIRTY_QA5_PROBE */\n", encoding="utf-8")
     clean_dist()
     check("dirty tracked product change refused by build", build(), False, "uncommitted changes")
     assert not (WORK / "qa-dist").exists(), "refused build must not leave qa-dist"
@@ -102,7 +140,7 @@ try:
     check("staged product change refused by build", build(), False, "uncommitted changes")
     reset_state()
 
-    # 3. Untracked product files are excluded from the bundles.
+    # 4. Untracked product files are excluded from the bundles.
     probe = WORK / "academy" / "untracked-probe.mjs"
     probe.write_text("export const untracked = true;\n", encoding="utf-8")
     clean_dist()
@@ -111,7 +149,26 @@ try:
     assert not (WORK / "qa-dist" / "academy" / "untracked-probe.mjs").exists(), "untracked product file leaked into bundle"
     reset_state()
 
-    # 4. A falsified source SHA does not match the checked-out commit.
+    # 5. UX-003 version.json must be present and exactly match release.json.
+    clean_dist()
+    check("clean build before version metadata falsification", build(), True)
+    original_version = read_version()
+    write_version(dict(original_version, product="0" * 40))
+    check("falsified version product is refused", verify(), False, "version.json does not match release.json")
+    write_version(dict(original_version, source="0" * 40))
+    check("falsified version source is refused", verify(), False, "version.json does not match release.json")
+    write_version(dict(original_version, release="qa4"))
+    check("falsified version release is refused", verify(), False, "version.json does not match release.json")
+    write_version(dict(original_version, packages=["numpy"]))
+    check("falsified version packages list is refused", verify(), False, "version.json does not match release.json")
+    write_version(dict(original_version, extra="field"))
+    check("extra version.json field is refused", verify(), False, "version.json does not match release.json")
+    version_path().unlink()
+    check("missing version.json is refused", verify(), False, "version.json missing or unreadable")
+    write_version(original_version)
+    check("restored version.json verifies", verify(), True)
+
+    # 6. A falsified release source SHA does not match the checked-out commit.
     clean_dist()
     check("clean build before source falsification", build(), True)
     rel = release()
@@ -120,10 +177,10 @@ try:
     check("falsified release source SHA is refused", verify(), False, "does not match the checked-out commit")
     reset_state()
 
-    # 5. An unauthorized committed product change cannot be hidden by forging release.json.
-    target.write_text(target.read_text(encoding="utf-8") + "\n/* UNAUTHORIZED_COMMIT_QA4_PROBE */\n", encoding="utf-8")
+    # 7. An unauthorized committed product change cannot be hidden by forging release.json.
+    target.write_text(target.read_text(encoding="utf-8") + "\n/* UNAUTHORIZED_COMMIT_QA5_PROBE */\n", encoding="utf-8")
     git("add", "academy/academy.mjs")
-    commit = git("-c", "user.name=QA4 Packaging Test", "-c", "user.email=qa4-test@example.invalid", "commit", "-m", "probe: unauthorized product change")
+    commit = git("-c", "user.name=QA5 Packaging Test", "-c", "user.email=qa5-test@example.invalid", "commit", "-m", "probe: unauthorized product change")
     if commit.returncode != 0:
         raise AssertionError("could not create temporary probe commit: " + output(commit))
     clean_dist()
@@ -136,13 +193,15 @@ try:
     check("forged empty productDiff does not bypass independent Git diff", verify(), False, "does not match the independently recomputed Git diff")
     reset_state()
 
-    # 6. Pin, qaFixes and package metadata cannot be forged in release.json.
+    # 8. Pin, release, qaFixes and package metadata cannot be forged in release.json.
     clean_dist()
     check("clean build before metadata falsification", build(), True)
     original = release()
     forged = dict(original, product="41c82ca4bae89a8b859d54a702d9b963eb6674f0")
     write_release(forged)
-    check("falsified product pin is refused", verify(), False, "is not the approved QA4 product")
+    check("falsified product pin is refused", verify(), False, "is not the approved QA5 product")
+    write_release(dict(original, release="qa4"))
+    check("falsified release label is refused", verify(), False, "unexpected release")
     write_release(dict(original, qaFixes=[{"id": "FAKE", "files": []}]))
     check("falsified qaFixes is refused", verify(), False, "does not match academy/deploy/qa-fixes.json")
     write_release(dict(original, packages=["numpy"]))
@@ -150,7 +209,148 @@ try:
     write_release(original)
     check("restored release.json verifies", verify(), True)
 
-    print("ALL QA4 PACKAGING NEGATIVE TESTS PASSED")
+    # 9. QA5-PKG-001: even when the manifest is recomputed to look internally
+    # consistent, every file is checked against approved P5 blobs, approved
+    # templates, expected generated values and Pyodide integrity references.
+    def update_manifest(name, rel, add=False, remove=False):
+        mp = WORK / "qa-dist" / f"{name}-manifest.json"
+        doc = json.loads(mp.read_text(encoding="utf-8"))
+        if remove:
+            doc["files"] = [entry for entry in doc["files"] if entry.get("path") != rel]
+        else:
+            data = (WORK / "qa-dist" / name / rel).read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            matched = False
+            for entry in doc["files"]:
+                if entry.get("path") == rel:
+                    entry["bytes"] = len(data)
+                    entry["sha256"] = digest
+                    matched = True
+            if not matched and add:
+                doc["files"].append({"path": rel, "bytes": len(data), "sha256": digest})
+            doc["files"].sort(key=lambda entry: entry["path"])
+        mp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+
+    academy_manifest = WORK / "qa-dist" / "academy-manifest.json"
+    runner_manifest = WORK / "qa-dist" / "runner-manifest.json"
+    orig_academy_manifest = academy_manifest.read_bytes()
+    orig_runner_manifest = runner_manifest.read_bytes()
+
+    # 9a. Tampered product file with a recomputed manifest.
+    target = WORK / "qa-dist" / "academy" / "academy.mjs"
+    orig_product = target.read_bytes()
+    target.write_bytes(orig_product + b"\n/* QA5-PKG-001 TAMPER */\n")
+    update_manifest("academy", "academy.mjs")
+    check("tampered product file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
+    target.write_bytes(orig_product)
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9b. Deleted product file with its manifest entry removed.
+    target.unlink()
+    update_manifest("academy", "academy.mjs", remove=True)
+    check("deleted product file is refused with updated manifest", verify(), False, "missing expected file academy.mjs")
+    target.write_bytes(orig_product)
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9c. Unauthorized added file with an apparently valid manifest entry.
+    added = WORK / "qa-dist" / "academy" / "not-approved.mjs"
+    added.write_bytes(b"export const injected = true;\n")
+    update_manifest("academy", "not-approved.mjs", add=True)
+    check("unexpected added product file is refused with valid manifest entry", verify(), False, "unexpected file not-approved.mjs")
+    added.unlink()
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9d. Altered CSP header with a recomputed manifest.
+    headers = WORK / "qa-dist" / "academy" / "_headers"
+    orig_headers = headers.read_bytes()
+    headers.write_bytes(orig_headers.replace(b"object-src 'none'", b"object-src *"))
+    update_manifest("academy", "_headers")
+    check("altered Academy CSP is refused with recomputed manifest", verify(), False, "does not exactly match the approved template")
+    headers.write_bytes(orig_headers)
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9e. Altered Runner script with a recomputed manifest.
+    runner_file = WORK / "qa-dist" / "runner" / "runner.mjs"
+    orig_runner_file = runner_file.read_bytes()
+    runner_file.write_bytes(orig_runner_file + b"\n// QA5-PKG-001 RUNNER TAMPER\n")
+    update_manifest("runner", "runner.mjs")
+    check("altered Runner file is refused with recomputed manifest", verify(), False, "differs from the approved expected")
+    runner_file.write_bytes(orig_runner_file)
+    runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9f. Altered Pyodide wheel with a recomputed manifest.
+    runner_doc = json.loads(orig_runner_manifest.decode("utf-8"))
+    wheel_entry = min((entry for entry in runner_doc["files"] if entry["path"].startswith("pyodide/") and entry["path"].endswith(".whl")), key=lambda entry: entry["bytes"])
+    wheel_rel = wheel_entry["path"]
+    wheel_path = WORK / "qa-dist" / "runner" / wheel_rel
+    orig_wheel = wheel_path.read_bytes()
+    wheel_path.write_bytes(orig_wheel + b"\x00QA5-PKG-001")
+    update_manifest("runner", wheel_rel)
+    check("altered Pyodide wheel is refused with recomputed manifest", verify(), False, "differs from the approved expected")
+    wheel_path.write_bytes(orig_wheel)
+    runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9g. Inconsistent generated file (version metadata and runner config) with recomputed manifest.
+    version_file = WORK / "qa-dist" / "academy" / "version.json"
+    orig_version_bytes = version_file.read_bytes()
+    version_file.write_text(json.dumps(dict(original_version, release="qa4"), indent=2) + "\n", encoding="utf-8")
+    update_manifest("academy", "version.json")
+    check("inconsistent generated version.json is refused with recomputed manifest", verify(), False, "version.json does not match release.json")
+    version_file.write_bytes(orig_version_bytes)
+    academy_manifest.write_bytes(orig_academy_manifest)
+    config_file = WORK / "qa-dist" / "runner" / "config.json"
+    orig_config = config_file.read_bytes()
+    config_file.write_text(json.dumps({"hostOrigins": ["https://evil.invalid"], "packages": EXPECTED_PACKAGES}, indent=2) + "\n", encoding="utf-8")
+    update_manifest("runner", "config.json")
+    check("inconsistent generated runner config.json is refused with recomputed manifest", verify(), False, "runner config.json hostOrigins")
+    config_file.write_bytes(orig_config)
+    runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9h. Duplicate manifest entry.
+    doc = json.loads(orig_academy_manifest.decode("utf-8"))
+    doc["files"].append(dict(doc["files"][0]))
+    academy_manifest.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    check("duplicate manifest entries are refused", verify(), False, "duplicate manifest entry")
+    academy_manifest.write_bytes(orig_academy_manifest)
+
+    # 9i. Non-empty qa-fixes.json is refused for QA5 and preserved requirement.
+    fixes_file = WORK / "academy" / "deploy" / "qa-fixes.json"
+    orig_fixes = fixes_file.read_bytes()
+    fixes_file.write_text(json.dumps({"comment": "probe", "fixes": [{"id": "FAKE", "files": ["academy/academy.mjs"]}]}, indent=2) + "\n", encoding="utf-8")
+    check("non-empty qa-fixes.json is refused for QA5", verify(), False, "must remain empty for QA5")
+    fixes_file.write_bytes(orig_fixes)
+
+    # 9j. Symlink (or Windows directory junction fallback) in the bundle is refused.
+    link = WORK / "qa-dist" / "academy" / "symlink-probe.mjs"
+    link_dir = WORK / "qa-dist" / "academy" / "junction-probe"
+    made_link = None
+    try:
+        os.symlink(target.name, link)
+        made_link = "symlink"
+    except (OSError, NotImplementedError, AttributeError):
+        if os.name == "nt":
+            made = subprocess.run(["cmd", "/c", "mklink", "/J", str(link_dir), str(WORK / "qa-dist" / "academy" / "python")],
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if made.returncode == 0:
+                made_link = "junction"
+    if made_link == "symlink":
+        update_manifest("academy", "symlink-probe.mjs", add=True)
+        check("symlink in bundle is refused", verify(), False, "symlink/junction not allowed")
+        link.unlink()
+        academy_manifest.write_bytes(orig_academy_manifest)
+    elif made_link == "junction":
+        check("directory junction in bundle is refused", verify(), False, "symlink/junction not allowed")
+        os.rmdir(link_dir)
+    else:
+        print("SKIP symlink/junction creation not permitted on this host")
+
+    # 9k. The authentic bundle must still be accepted after restoring all probes.
+    target.write_bytes(orig_product)
+    academy_manifest.write_bytes(orig_academy_manifest)
+    runner_manifest.write_bytes(orig_runner_manifest)
+    check("authentic bundle still verifies after integrity tests", verify(), True, "product " + EXPECTED_PRODUCT + " + fixes []")
+
+    print("ALL QA5 PACKAGING NEGATIVE TESTS PASSED")
 finally:
     clean_dist()
     subprocess.run(["git", "worktree", "remove", "--force", str(WORK)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
