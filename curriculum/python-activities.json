@@ -1288,7 +1288,226 @@
     "python.sql-from-python.interpret",
     "python.data-engineering-pipelines.interpret"
    ]
+  },
+  {
+   "id": "python:py7.numpy-shapes",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py7.numpy-masks",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py7.numpy-linear",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.numpy-arrays.write"
+   ]
+  },
+  {
+   "id": "python:py7.sigmoid-stable",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.logistic-regression-from-scratch.write"
+   ]
+  },
+  {
+   "id": "python:py7.log-loss-gradient",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.logistic-regression-from-scratch.write"
+   ]
+  },
+  {
+   "id": "python:py7.logistic-train",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1",
+    "py-advanced-1"
+   ],
+   "skills": [
+    "python.logistic-regression-from-scratch.write"
+   ]
+  },
+  {
+   "id": "python:py7.logistic-predict",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.logistic-regression-from-scratch.write"
+   ]
+  },
+  {
+   "id": "python:py7.split-scale",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1",
+    "py-pratiques-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py7.metrics",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.honest-model-evaluation.interpret"
+   ]
+  },
+  {
+   "id": "python:py7.baseline",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1",
+    "py-pratiques-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.interpret",
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py7.threshold",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1",
+    "py-pratiques-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.honest-model-evaluation.interpret"
+   ]
+  },
+  {
+   "id": "python:py7.early-stop",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "function",
+   "project": null,
+   "mobile": [
+    "py-ia-1",
+    "py-pratiques-1"
+   ],
+   "skills": [
+    "python.honest-model-evaluation.write",
+    "python.honest-model-evaluation.interpret"
+   ]
+  },
+  {
+   "id": "python:py7.debug-leakage",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "debug",
+   "project": null,
+   "mobile": [
+    "py-audit-1",
+    "py-ia-1"
+   ],
+   "skills": [
+    "python.reviewing-generated-code.debug",
+    "python.honest-model-evaluation.interpret",
+    "python.honest-model-evaluation.write"
+   ]
+  },
+  {
+   "id": "python:py7.read-model",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "questions",
+   "project": null,
+   "mobile": [],
+   "skills": [
+    "python.numpy-arrays.interpret",
+    "python.logistic-regression-from-scratch.interpret",
+    "python.honest-model-evaluation.interpret"
+   ]
+  },
+  {
+   "id": "python:py7.ai-audit",
+   "version": 1,
+   "module": "towards-ai-engineering",
+   "kind": "questions",
+   "project": null,
+   "mobile": [
+    "py-audit-1"
+   ],
+   "skills": [
+    "python.reviewing-generated-code.read",
+    "python.numpy-arrays.interpret",
+    "python.honest-model-evaluation.interpret",
+    "python.logistic-regression-from-scratch.interpret",
+    "python.reviewing-generated-code.debug"
+   ]
   }
+ ],
+ "availableProjects": [
+  "campaign-performance-report",
+  "ab-test-reanalysis",
+  "weekly-report-automation",
+  "seo-crawl-audit",
+  "api-data-pipeline",
+  "churn-model-from-scratch"
  ],
  "links": [
   {
@@ -2405,6 +2624,191 @@
    "from": "python:py6.read-data",
    "type": "practises",
    "to": "concept:web-scraping"
+  },
+  {
+   "from": "python:py7.numpy-shapes",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.numpy-shapes",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py7.numpy-masks",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.numpy-masks",
+   "type": "practises",
+   "to": "concept:loops"
+  },
+  {
+   "from": "python:py7.numpy-linear",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.numpy-linear",
+   "type": "practises",
+   "to": "concept:functions"
+  },
+  {
+   "from": "python:py7.sigmoid-stable",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.sigmoid-stable",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.log-loss-gradient",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.log-loss-gradient",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.logistic-train",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.logistic-train",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.logistic-train",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py7.logistic-predict",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.logistic-predict",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.split-scale",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.split-scale",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.split-scale",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py7.metrics",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.metrics",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.baseline",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.baseline",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.threshold",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.threshold",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.early-stop",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.early-stop",
+   "type": "practises",
+   "to": "concept:reproducible-analysis"
+  },
+  {
+   "from": "python:py7.debug-leakage",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py7.debug-leakage",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.debug-leakage",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.debug-leakage",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.read-model",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.read-model",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.read-model",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
+  },
+  {
+   "from": "python:py7.ai-audit",
+   "type": "practises",
+   "to": "concept:reviewing-generated-code"
+  },
+  {
+   "from": "python:py7.ai-audit",
+   "type": "practises",
+   "to": "concept:numpy-arrays"
+  },
+  {
+   "from": "python:py7.ai-audit",
+   "type": "practises",
+   "to": "concept:logistic-regression-from-scratch"
+  },
+  {
+   "from": "python:py7.ai-audit",
+   "type": "practises",
+   "to": "concept:honest-model-evaluation"
   }
  ]
 }

@@ -352,7 +352,7 @@ test("Module 4 references: recomputed in JavaScript with the Finance Lab's libra
   close(S.linearRegression(R.spend, R.conversions).slope, R.slope, 1e-9);
 });
 
-for (const [file, name] of [["project3.mjs", "AB_REANALYSIS_TEMPLATE"], ["project4.mjs", "WEEKLY_REPORT_TEMPLATE"], ["project5.mjs", "SEO_CRAWL_AUDIT_TEMPLATE"], ["project6.mjs", "API_DATA_PIPELINE_TEMPLATE"]])
+for (const [file, name] of [["project3.mjs", "AB_REANALYSIS_TEMPLATE"], ["project4.mjs", "WEEKLY_REPORT_TEMPLATE"], ["project5.mjs", "SEO_CRAWL_AUDIT_TEMPLATE"], ["project6.mjs", "API_DATA_PIPELINE_TEMPLATE"], ["project7.mjs", "CHURN_MODEL_TEMPLATE"]])
 test(`${name}: valid paths, data present, tests on their own data, grid and model`, async () => {
   const T = (await import("./content/" + file))[name];
   const { checkPath } = await import("./projects.mjs");

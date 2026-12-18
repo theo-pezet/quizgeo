@@ -112,7 +112,9 @@ test("python activities: the generated list is current, and every concept it pra
   assert.deepEqual(file, JSON.parse(JSON.stringify(activities())), "run: node academy/tools/python-activities.mjs");
   const concepts = new Set(map.concepts.map((c) => c.id));
   for (const l of file.links) assert.ok(concepts.has(l.to.slice(8)), l.to);
-  // A project is "available" in the map exactly when Academy has its steps.
-  const built = new Set(file.activities.map((a) => a.project).filter(Boolean));
+  // A project is "available" in the map when Academy has its exercise steps
+  // (Project 1) or an implemented multi-file template registered in
+  // academy/python/content/projects.mjs (Projects 2-7).
+  const built = new Set([...file.activities.map((a) => a.project).filter(Boolean), ...(file.availableProjects ?? [])]);
   for (const p of map.projects) assert.equal(p.status === "available", built.has(p.id), p.id);
 });
