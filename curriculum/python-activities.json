@@ -1232,7 +1232,7 @@
   },
   {
    "id": "python:py6.load-sqlite",
-   "version": 1,
+   "version": 2,
    "module": "web-data",
    "kind": "function",
    "project": "api-data-pipeline",
@@ -1242,6 +1242,7 @@
    ],
    "skills": [
     "python.data-engineering-pipelines.write",
+    "python.data-engineering-pipelines.interpret",
     "python.exception-handling.write"
    ]
   },

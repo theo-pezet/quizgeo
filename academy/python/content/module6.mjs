@@ -2234,7 +2234,7 @@ print(transform_orders([{"id": "O-1", "campaign": " Brand ", "channel": "SEARCH"
     },
     {
       id: "py6.load-sqlite",
-      version: 1,
+      version: 2,
       kind: "function",
       project: "api-data-pipeline",
       title: "Idempotent load into SQLite",
@@ -2444,7 +2444,7 @@ print(load_orders(conn, rows), load_orders(conn, rows))
       ],
       takeaway: "Idempotence means the same input twice leaves the same database state — and a corrected input updates cleanly.",
       skill: "python.data-engineering-pipelines.write",
-      objectives: { test_invalid_rolls_back_all: "python.exception-handling.write", test_idempotent_rerun_and_update: "python.data-engineering-pipelines.write" },
+      objectives: { test_invalid_rolls_back_all: "python.exception-handling.write", test_idempotent_rerun_and_update: "python.data-engineering-pipelines.interpret" },
     },
     {
       id: "py6.export",

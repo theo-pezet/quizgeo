@@ -117,7 +117,7 @@ P = {
    ["statistical-tests-in-python", "descriptive-statistics-in-python", "numpy-arrays", "charts-with-matplotlib", "reproducible-analysis", "functions"]),
  "seo-crawl-audit": ("SEO crawl audit: status codes, titles, canonicals and duplicates from a crawl export and saved pages (prepares the SEO track)",
    ["web-scraping", "http-requests", "regular-expressions", "urls-and-tracking-parameters", "seo-technical-audit", "data-validation", "csv-and-json-stdlib", "local-dev-environment"]),
- "api-data-pipeline": ("API data pipeline: paginate, retry and store recorded API responses in SQLite, tested with fakes; run live on your own computer",
+ "api-data-pipeline": ("API data pipeline: paginate, retry and store simulated API responses in SQLite with validation, deduplication, deterministic exports and tests; runs locally with no live network or real key",
    ["http-requests", "web-apis-and-secrets", "exception-handling", "testing-with-pytest", "sql-from-python", "data-engineering-pipelines", "data-validation", "csv-and-json-stdlib", "debugging-and-logging", "local-dev-environment"]),
  "churn-model-from-scratch": ("Churn model from scratch: logistic regression in NumPy, a time-ordered split, honest evaluation (bridge to AI Engineering)",
    ["numpy-arrays", "functions", "reproducible-analysis", "statistical-tests-in-python", "reviewing-generated-code", "model-training-loop"]),

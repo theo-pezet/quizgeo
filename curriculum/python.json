@@ -684,7 +684,7 @@
   {
    "id": "api-data-pipeline",
    "labels": {
-    "en": "API data pipeline: paginate, retry and store recorded API responses in SQLite, tested with fakes; run live on your own computer"
+    "en": "API data pipeline: paginate, retry and store simulated API responses in SQLite with validation, deduplication, deterministic exports and tests; runs locally with no live network or real key"
    },
    "status": "available"
   },

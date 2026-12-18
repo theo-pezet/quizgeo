@@ -138,6 +138,8 @@ console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([
     for label, module, name, expect in [
         ("Project 3", "project3.mjs", "AB_REANALYSIS_TEMPLATE", ["McNemar exact p = 0.00936", "Sample ratio mismatch: no reading", "rows_used': 5970"]),
         ("Project 4", "project4.mjs", "WEEKLY_REPORT_TEMPLATE", ["| Sessions | 23,970 | 23,101 | +3.8% |", "| Orders | 488 | 479 | +1.9% |"]),
+        ("Project 5", "project5.mjs", "SEO_CRAWL_AUDIT_TEMPLATE", ["Audited 9 crawl rows: 18 issues"]),
+        ("Project 6", "project6.mjs", "API_DATA_PIPELINE_TEMPLATE", ["Accepted 5 orders, rejected 7 records; 5 rows in pipeline.db"]),
     ]:
         tpl = template_project(module, name)
         r = page.evaluate(PROJECT, [{**tpl, "runTests": True}])
