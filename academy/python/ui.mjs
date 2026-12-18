@@ -391,6 +391,7 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
   // QA-004: "Saved" only once the database confirmed the write (IndexedDB
   // writes finish later); until then "Saving…", and the error if it failed.
   let saveSeq = 0;
+  let editRevision = 0;
   async function showSaved(el) {
     const n = ++saveSeq;
     el.textContent = "Saving…";
@@ -614,7 +615,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       `<div class="section"><div class="rows">${list.length ? list.map((p) => `<button class="listrow" data-action="py-pjopen-${esc(p.id)}"><span class="grow"><strong>${esc(p.id)}</strong><small>${Object.keys(p.files).length} files · runs ${esc(p.entry)}</small></span><span aria-hidden="true">›</span></button>`).join("") : `<p class="muted">No project yet.</p>`}</div></div>` +
       `<div class="section"><h2>Editor</h2><label class="check"><input type="checkbox" id="pyEditorPref"${editorPref() ? " checked" : ""}> Use CodeMirror in projects (beta): syntax colours, line numbers, search. About 135 kB more, loaded only when this is on.</label><p class="tiny muted" id="pyEditorNote">The simple editor stays available: untick to go back.</p></div>` +
       `<div class="section"><h2>New project</h2><div class="actions"><label>Name <input id="pyNewName" maxlength="40" autocomplete="off" placeholder="campaign-report"></label><label>Start from <select id="pyNewTemplate">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join("")}</select></label>${btn("Create", "py-pjnew", true)}</div>` +
-      `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
+      `<h2>Import a project</h2><p class="tiny muted">A .zip of text files (.py, .csv, .json, .txt, .html, .md), at most ${PROJECT_LIMITS.files} files. Archives that point outside the project, contain links, or unpack to more than ${PROJECT_LIMITS.totalChars / 1e6} MB are refused.</p><label class="btn">Import a .zip <input type="file" id="pyProjectImport" accept=".zip,application/zip" hidden></label>` +
       `<p class="tiny" id="pyProjectResult" role="status">${esc(pj.message)}</p></div>`;
   }
 
@@ -683,9 +684,97 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     return r.ok;
   }
 
+  // QA-006: saving a project is asynchronous (IndexedDB). Before telling the
+  // learner anything about their files, confirm the real persistence state:
+  // the synchronous store result is only provisional; an async write can
+  // still fail, a pending write is not yet confirmed, and a read-only tab
+  // never persists its edits.
+  function saveProjectForRun(kind = "autosave") {
+    const el = document.getElementById("pyCode");
+    const savedEl = document.getElementById("pySaved");
+    const s = st();
+    if (!el?.dataset.project) return { state: "failed", done: Promise.resolve("failed") };
+    const r = s.saveProjectFile(el.dataset.project, el.dataset.path, el.value, kind);
+    if (!r.ok) {
+      const state = s.readOnly() ? "readonly" : "failed";
+      if (savedEl) savedEl.textContent = "Not saved: " + r.why;
+      return { state, done: Promise.resolve(state) };
+    }
+    const n = ++saveSeq;
+    if (savedEl) savedEl.textContent = "Saving…";
+    const record = { state: "pending" };
+    record.done = Promise.resolve()
+      .then(() => backing?.flush?.())
+      .catch(() => {})
+      .then(() => {
+        const e = backing?.error?.();
+        let state;
+        if (e) {
+          state = "failed";
+          if (savedEl && n === saveSeq && savedEl.isConnected) savedEl.textContent = "Not saved: " + (e.message ?? e);
+        } else if (s.readOnly() || s.problem()) {
+          state = s.readOnly() ? "readonly" : "failed";
+          if (savedEl && n === saveSeq && savedEl.isConnected) savedEl.textContent = s.readOnly() ? "Not saved in this tab" : "Not saved: " + s.problem();
+        } else {
+          state = "saved";
+          if (savedEl && n === saveSeq && savedEl.isConnected) savedEl.textContent = "Saved on this device";
+        }
+        record.state = state;
+        return state;
+      });
+    return record;
+  }
+
+  const STALE_RUNNER_PREFIX = "The Python runner refused this project (bad project file). If this is the first run after an update, an older cached Runner may still be active; if not, the Runner itself refused a file.";
+  const STALE_RUNNER_SAVE_TEXT = Object.freeze({
+    saved: " The code from this run was saved on this device. Reload the page once to try the updated Runner. If it still fails after reloading, keep this message (bad project file) and check the project file types and paths.",
+    pending: " Saving the code from this run… Do not reload yet. Wait for the editor to confirm the save; if saving fails, Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+    readonly: " This tab is read-only, so the code from this run is not saved on this device. If you need to reload the page, Export (.zip) first: it protects only the current unsaved file in the editor, not earlier unsaved edits in other files. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
+    failed: " The code from this run is not saved on this device. If you need to reload the page, Export (.zip) first: it protects only the current unsaved file in the editor, not earlier unsaved edits in other files. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
+  });
+  const staleRunnerMessage = (state) => STALE_RUNNER_PREFIX + (STALE_RUNNER_SAVE_TEXT[state] ?? STALE_RUNNER_SAVE_TEXT.failed);
+  const STALE_RUNNER_TEST_TEXT = Object.freeze({
+    saved: "The tests did not run: the Runner refused the project. The code from this run was saved on this device: reload the page once to try the updated Runner.",
+    pending: "The tests did not run: the Runner refused the project. Saving the code from this run… Do not reload yet; wait for the editor to confirm the save.",
+    readonly: "The tests did not run: the Runner refused the project. This tab is read-only, so the code from this run is not saved on this device; Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+    failed: "The tests did not run: the Runner refused the project. The code from this run is not saved on this device; Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+  });
+  const STALE_RUNNER_EDITED_STATUS = "You edited the project after this run was refused (bad project file). The code executed by that run is separate from your newer edits; the previous reload advice no longer applies. Run the project again for an up-to-date result.";
+  const STALE_RUNNER_EDITED_TESTS = "You edited the project after these tests were refused. The previous reload advice no longer applies; run the tests again for an up-to-date result.";
+  let rejectionSeq = 0;
+
+  // QA-006 review 03: any newer edit invalidates the refusal message's reload
+  // advice and blocks the old save confirmation from applying to the new text.
+  // The editor's own save indicator remains responsible for later edits.
+  function invalidateRejectionAfterEdit() {
+    const el = document.getElementById("pyStatus");
+    if (!el?.dataset.rejectionToken) return;
+    const wasTests = el.dataset.rejectionTests === "1";
+    delete el.dataset.rejectionToken;
+    delete el.dataset.saveState;
+    delete el.dataset.rejectionTests;
+    el.textContent = STALE_RUNNER_EDITED_STATUS;
+    if (wasTests) {
+      const testsEl = document.getElementById("pyTests");
+      if (testsEl) testsEl.innerHTML = `<li class="muted">${esc(STALE_RUNNER_EDITED_TESTS)}</li>`;
+    }
+  }
+
   async function runProject(withTests) {
     if (running || !pj.id) return;
-    saveProjectNow(withTests ? "test" : "run");
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    pendingEdit = null;
+    const runRevision = editRevision;
+    const statusEl = document.getElementById("pyStatus");
+    if (statusEl) {
+      delete statusEl.dataset.rejectionToken;
+      delete statusEl.dataset.saveState;
+      delete statusEl.dataset.rejectionTests;
+    }
+    const save = saveProjectForRun(withTests ? "test" : "run");
     const p = st().project(pj.id);
     const done = () => (document.getElementById("pyStatus").dataset.runs = String(++runsFinished));
     if (!(await ensureRunner())) return void done();
@@ -700,8 +789,55 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     running = false;
     flushOut();
     const secs = ((r.wallMs ?? 0) / 1000).toFixed(2);
-    if (r.type === "rejected") setStatus("The runner refused this run (" + r.message + ").");
-    else if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), flushOut(), setStatus("Stopped — your files are kept."));
+    if (r.type === "rejected") {
+      // A "bad project file" rejection of an inert .html project can come
+      // from an older cached Runner just after an update, but not always:
+      // keep the cache explanation provisional (QA-005) and never promise a
+      // reload until the actual persistence state is known (QA-006).
+      const possibleOldRunner = r.message === "bad project file" && files.some((f) => f.path.toLowerCase().endsWith(".html"));
+      if (possibleOldRunner && editRevision !== runRevision) {
+        setStatus(STALE_RUNNER_EDITED_STATUS);
+        if (withTests) {
+          const testsEl = document.getElementById("pyTests");
+          if (testsEl) testsEl.innerHTML = `<li class="muted">${esc(STALE_RUNNER_EDITED_TESTS)}</li>`;
+        }
+      } else if (possibleOldRunner) {
+        const token = String(++rejectionSeq);
+        const apply = (state) => {
+          const el = document.getElementById("pyStatus");
+          if (!el || el.dataset.rejectionToken !== token) return;
+          el.dataset.saveState = state;
+          el.textContent = staleRunnerMessage(state);
+        };
+        const applyTests = (state) => {
+          const el = document.getElementById("pyStatus");
+          if (!withTests || !el || el.dataset.rejectionToken !== token) return;
+          const testsEl = document.getElementById("pyTests");
+          if (testsEl) testsEl.innerHTML = `<li class="fail">${esc(STALE_RUNNER_TEST_TEXT[state] ?? STALE_RUNNER_TEST_TEXT.failed)}</li>`;
+        };
+        const el = document.getElementById("pyStatus");
+        if (el) {
+          el.dataset.rejectionToken = token;
+          el.dataset.saveState = save.state;
+          el.dataset.rejectionTests = withTests ? "1" : "0";
+        }
+        apply(save.state);
+        applyTests(save.state);
+        save.done.then((state) => {
+          apply(state);
+          applyTests(state);
+        });
+      } else {
+        setStatus("The runner refused this run (" + r.message + ").");
+        if (withTests) {
+          const el = document.getElementById("pyTests");
+          if (el) el.innerHTML = `<li class="fail">The tests did not run: the runner refused this run.</li>`;
+        }
+      }
+      done();
+      return;
+    }
+    if (r.type === "stopped") (out("stderr", `\n[${r.message || "Stopped."}]\n`), flushOut(), setStatus("Stopped — your files are kept."));
     else if (r.type === "error") (setStatus(`Stopped on an error (${secs} s)`), showExplain(explain(r.out.filter(([k]) => k === "stderr").map(([, t]) => t).join(""))));
     else setStatus(`Finished in ${secs} s`);
     for (const png of r.figures ?? []) {
@@ -786,7 +922,13 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         saveProjectNow();
         const p = s.project(pj.id);
         const root = pj.id.replace(/-/g, "_");
-        const files = runFiles(p).map((f) => [root + "/" + f.path, f.text]);
+        const byPath = new Map(runFiles(p).map((f) => [f.path, f.text]));
+        // QA-006: an export is also the proposed way to protect edits that
+        // are not persisted yet (read-only tab, pending or failed write), so
+        // include the current editor buffer of this project in the archive.
+        const ta = document.getElementById("pyCode");
+        if (ta?.dataset.project === pj.id && ta.dataset.path) byPath.set(ta.dataset.path, ta.value);
+        const files = [...byPath.entries()].map(([path, text]) => [root + "/" + path, text]);
         files.push([root + "/skilltrail-project.json", JSON.stringify({ format: "skilltrail.python.project", version: 2, project: p.id, entry: p.entry, exportedAt: new Date().toISOString(), python: ">=3.10" }, null, 1)]);
         return download(root + ".zip", new Blob([zip(files)], { type: "application/zip" }));
       }
@@ -901,6 +1043,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       return;
     }
     if (el.id !== "pyCode") return;
+    editRevision++;
+    // An old async save confirmation must not claim the edited text as saved.
+    saveSeq++;
+    invalidateRejectionAfterEdit();
     clearTimeout(timer);
     if (el.dataset.project) {
       pendingEdit = { project: el.dataset.project, path: el.dataset.path, value: el.value };

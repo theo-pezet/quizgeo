@@ -858,3 +858,324 @@ def test_churn_model_project_runs_in_runner(page):
         pytest.skip("numpy wheel not fetched in this copy; the scientific workflow runs Project 7 with wheels")
     _complete_template_project(page, "churn-project", "churn-model", "project7.mjs", "CHURN_MODEL_TEMPLATE", 4, "Rows 1000 | churn 27.7%")
     assert page.csp == [] and page.errors == []
+
+
+def test_import_project_text_mentions_html(page):
+    """The ZIP import help lists every allowed text type, including inert .html files."""
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    assert "A .zip of text files (.py, .csv, .json, .txt, .html, .md)" in page.inner_text("main")
+    assert page.errors == []
+
+
+STALE_RUNNER_PREFIX = (
+    "The Python runner refused this project (bad project file). If this is the first run after an update, "
+    "an older cached Runner may still be active; if not, the Runner itself refused a file."
+)
+STALE_RUNNER_STATUS = {
+    "saved": STALE_RUNNER_PREFIX + " The code from this run was saved on this device. Reload the page once to try the updated Runner. If it still fails after reloading, keep this message (bad project file) and check the project file types and paths.",
+    "pending": STALE_RUNNER_PREFIX + " Saving the code from this run… Do not reload yet. Wait for the editor to confirm the save; if saving fails, Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+    "readonly": STALE_RUNNER_PREFIX + " This tab is read-only, so the code from this run is not saved on this device. If you need to reload the page, Export (.zip) first: it protects only the current unsaved file in the editor, not earlier unsaved edits in other files. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
+    "failed": STALE_RUNNER_PREFIX + " The code from this run is not saved on this device. If you need to reload the page, Export (.zip) first: it protects only the current unsaved file in the editor, not earlier unsaved edits in other files. If it still fails after a reload, keep this message (bad project file) and check the project file types and paths.",
+}
+STALE_RUNNER_TESTS = {
+    "saved": "The tests did not run: the Runner refused the project. The code from this run was saved on this device: reload the page once to try the updated Runner.",
+    "pending": "The tests did not run: the Runner refused the project. Saving the code from this run… Do not reload yet; wait for the editor to confirm the save.",
+    "readonly": "The tests did not run: the Runner refused the project. This tab is read-only, so the code from this run is not saved on this device; Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+    "failed": "The tests did not run: the Runner refused the project. The code from this run is not saved on this device; Export (.zip) protects only the current unsaved file in the editor, not earlier unsaved edits in other files.",
+}
+STALE_RUNNER_EDITED_STATUS = (
+    "You edited the project after this run was refused (bad project file). The code executed by that run is separate from "
+    "your newer edits; the previous reload advice no longer applies. Run the project again for an up-to-date result."
+)
+STALE_RUNNER_EDITED_TESTS = (
+    "You edited the project after these tests were refused. The previous reload advice no longer applies; "
+    "run the tests again for an up-to-date result."
+)
+
+
+def _fake_runner_js(reject_all=False):
+    reject = "true" if reject_all else "hasHtml"
+    return """
+let ready = false;
+const send = (m) => parent.postMessage({ v: 1, ...m }, "*");
+addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || m.v !== 1) return;
+  if (m.type === "hello") {
+    if (!ready) { ready = true; send({ type: "starting" }); send({ type: "ready", pyodide: "314.0.8", loadMs: 1, isolated: false, interrupt: false }); }
+    return;
+  }
+  if (m.type === "run") {
+    const hasHtml = m.project && Array.isArray(m.project.files) && m.project.files.some((f) => /\\.html$/i.test(f.path || ""));
+    if (""" + reject + """) send({ type: "rejected", reason: "bad project file", id: m.id });
+    else send({ type: "done", id: m.id, ms: 1 });
+  }
+});
+"""
+
+
+def _install_fake_runner(page, origins, reject_all=False):
+    body = _fake_runner_js(reject_all)
+    page.context.route(origins[1] + "/runner.mjs", lambda route: route.fulfill(status=200, content_type="text/javascript", body=body))
+
+
+def _open_probe_project(page, name, with_html=True):
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    page.fill("#pyNewName", name)
+    page.select_option("#pyNewTemplate", "empty")
+    act(page, "py-pjnew")
+    page.wait_for_selector('[data-action="py-pjfile-main.py"]')
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 15000)
+    if with_html:
+        page.fill("#pyNewFile", "data/page.html")
+        act(page, "py-pjadd")
+        page.wait_for_selector('[data-action="py-pjfile-data/page.html"]')
+    page.locator('[data-action="py-pjfile-main.py"]').click()
+    page.wait_for_selector('[data-action="py-pjfile-main.py"]')
+    wait_until(page, "document.getElementById('pyCode').dataset.path === 'main.py'", 5000)
+
+
+def _doc_has_main_marker(doc, project, marker):
+    if not doc:
+        return False
+    revisions = doc.get("projects", {}).get(project, {}).get("files", {}).get("main.py", {}).get("revisions", [])
+    return any(marker in r.get("content", "") for r in revisions)
+
+
+def _stored_has_main_marker(page, project, marker):
+    return _doc_has_main_marker(saved(page), project, marker)
+
+
+def _run_project_tests_and_wait(page):
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-pjtest")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 10000)
+
+
+def _export_zip_main(page, tmp_path, name):
+    import zipfile
+    with page.expect_download() as dl:
+        act(page, "py-pjzip")
+    path = tmp_path / f"{name}.zip"
+    dl.value.save_as(path)
+    with zipfile.ZipFile(path) as z:
+        return "\n".join(z.read(n).decode("utf-8") for n in z.namelist() if n.endswith("/main.py"))
+
+
+def test_stale_runner_saved_project_reports_persisted_state(page, origins):
+    """QA-006 saved case: only after IndexedDB confirms the edit may the message say it is saved and advise reload."""
+    _install_fake_runner(page, origins)
+    _open_probe_project(page, "qa006-saved")
+    page.fill("#pyCode", "# qa006 saved marker\n")
+    doc = saved(page, lambda s: _doc_has_main_marker(s, "qa006-saved", "# qa006 saved marker"), timeout=10)
+    assert _doc_has_main_marker(doc, "qa006-saved", "# qa006 saved marker")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    _run_project_tests_and_wait(page)
+    wait_until(page, "document.getElementById('pyStatus').dataset.saveState === 'saved'", 5000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_STATUS["saved"]
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState") == "saved"
+    assert page.inner_text("#pySaved") == "Saved on this device"
+    assert page.inner_text("#pyTests") == STALE_RUNNER_TESTS["saved"]
+    assert "No test file found" not in page.inner_text("#pyTests")
+    assert _stored_has_main_marker(page, "qa006-saved", "# qa006 saved marker")
+    assert not page.errors
+
+
+def test_stale_runner_read_only_tab_never_claims_saved_and_export_keeps_edits(page, origins, tmp_path):
+    """QA-006 read-only case: a read-only tab has unsaved edits; advise export before reload and keep editor text in the ZIP."""
+    _install_fake_runner(page, origins)
+    _open_probe_project(page, "qa006-readonly")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    other = page.context.new_page()
+    other.set_default_timeout(20000)
+    other.errors = []
+    other.on("pageerror", lambda e: other.errors.append(str(e)))
+    try:
+        other.goto(origins[0] + "/")
+        other.wait_for_selector("#nav button")
+        wait_until(other, "document.getElementById('warning').textContent.includes('Another tab')", 10000)
+        act(other, "lab")
+        other.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+        other.wait_for_selector('[data-action="py-projects"]')
+        act(other, "py-projects")
+        act(other, "py-pjopen-qa006-readonly")
+        other.wait_for_selector('[data-action="py-pjfile-main.py"]')
+        wait_until(other, "document.getElementById('pyStatus').textContent.includes('ready')", 15000)
+        other.locator('[data-action="py-pjfile-main.py"]').click()
+        other.wait_for_selector('[data-action="py-pjfile-main.py"]')
+        wait_until(other, "document.getElementById('pyCode').dataset.path === 'main.py'", 5000)
+        other.fill("#pyCode", "# qa006 readonly marker\n")
+        _run_project_tests_and_wait(other)
+        assert other.inner_text("#pyStatus") == STALE_RUNNER_STATUS["readonly"]
+        assert other.evaluate("document.getElementById('pyStatus').dataset.saveState") == "readonly"
+        assert other.inner_text("#pySaved") == "Not saved: Another tab is active: this tab can read your Python code but not save it."
+        assert other.inner_text("#pyTests") == STALE_RUNNER_TESTS["readonly"]
+        assert "Export (.zip)" in other.inner_text("#pyStatus")
+        assert "protects only the current unsaved file in the editor, not earlier unsaved edits in other files" in other.inner_text("#pyStatus")
+        assert "protects only the current unsaved file in the editor, not earlier unsaved edits in other files" in other.inner_text("#pyTests")
+        assert "Saved on this device" not in other.inner_text("#pyStatus")
+        assert not _stored_has_main_marker(other, "qa006-readonly", "# qa006 readonly marker")
+        assert "# qa006 readonly marker" in _export_zip_main(other, tmp_path, "qa006-readonly")
+        assert not other.errors and not page.errors
+    finally:
+        other.close()
+
+
+def test_stale_runner_indexeddb_failure_never_claims_saved_and_export_keeps_edits(page, origins, tmp_path):
+    """QA-006 storage failure: an injected IndexedDB write error must produce the not-saved message and export guidance."""
+    _install_fake_runner(page, origins)
+    _open_probe_project(page, "qa006-idbfail")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    page.evaluate("""() => {
+      const orig = IDBObjectStore.prototype.put;
+      window.__origPut = orig;
+      IDBObjectStore.prototype.put = function(value, key) {
+        if (key === 'state') throw new DOMException('Synthetic IndexedDB quota failure', 'QuotaExceededError');
+        return orig.call(this, value, key);
+      };
+    }""")
+    page.fill("#pyCode", "# qa006 indexeddb failure marker\n")
+    _run_project_tests_and_wait(page)
+    wait_until(page, "document.getElementById('pyStatus').dataset.saveState === 'failed'", 10000)
+    wait_until(page, "document.getElementById('pySaved').textContent.includes('Not saved')", 10000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_STATUS["failed"]
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState") == "failed"
+    assert page.inner_text("#pySaved") == "Not saved: This browser has no room left to save your Python work. Export it, then free some space."
+    assert page.inner_text("#pyTests") == STALE_RUNNER_TESTS["failed"]
+    assert "Export (.zip)" in page.inner_text("#pyStatus")
+    assert "protects only the current unsaved file in the editor, not earlier unsaved edits in other files" in page.inner_text("#pyStatus")
+    assert "Saved on this device" not in page.inner_text("#pyStatus")
+    assert not _stored_has_main_marker(page, "qa006-idbfail", "# qa006 indexeddb failure marker")
+    assert "# qa006 indexeddb failure marker" in _export_zip_main(page, tmp_path, "qa006-idbfail")
+    assert not page.errors
+
+
+def test_stale_runner_pending_write_waits_before_reload_advice(page, origins):
+    """QA-006 pending async write: while confirmation is pending, say Saving…, do not claim saved or advise reload; then confirm."""
+    _install_fake_runner(page, origins)
+    _open_probe_project(page, "qa006-pending")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    page.evaluate("""() => {
+      const desc = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+      window.__origOnComplete = desc;
+      Object.defineProperty(IDBTransaction.prototype, 'oncomplete', {
+        configurable: true,
+        get() { return desc.get.call(this); },
+        set(fn) {
+          desc.set.call(this, function(ev) {
+            const self = this;
+            setTimeout(() => fn.call(self, ev), 900);
+          });
+        },
+      });
+    }""")
+    page.fill("#pyCode", "# qa006 pending write marker\n")
+    _run_project_tests_and_wait(page)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_STATUS["pending"]
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState") == "pending"
+    assert page.inner_text("#pySaved") == "Saving…"
+    assert page.inner_text("#pyTests") == STALE_RUNNER_TESTS["pending"]
+    assert "Do not reload yet" in page.inner_text("#pyStatus")
+    assert "protects only the current unsaved file in the editor, not earlier unsaved edits in other files" in page.inner_text("#pyStatus")
+    assert "latest changes are persisted" not in page.inner_text("#pyStatus")
+    wait_until(page, "document.getElementById('pyStatus').dataset.saveState === 'saved'", 5000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_STATUS["saved"]
+    assert page.inner_text("#pySaved") == "Saved on this device"
+    assert page.inner_text("#pyTests") == STALE_RUNNER_TESTS["saved"]
+    assert _stored_has_main_marker(page, "qa006-pending", "# qa006 pending write marker")
+    assert not page.errors
+
+
+def test_runner_rejection_without_html_stays_generic(page, origins):
+    """QA-006: a 'bad project file' rejection on a project without .html gets no cached-Runner/reload/saved-state diagnostic."""
+    _install_fake_runner(page, origins, reject_all=True)
+    _open_probe_project(page, "qa006-plain", with_html=False)
+    page.fill("#pyCode", "# qa006 plain rejection marker\n")
+    doc = saved(page, lambda s: _doc_has_main_marker(s, "qa006-plain", "# qa006 plain rejection marker"), timeout=10)
+    assert _doc_has_main_marker(doc, "qa006-plain", "# qa006 plain rejection marker")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    _run_project_tests_and_wait(page)
+    assert page.inner_text("#pyStatus") == "The runner refused this run (bad project file)."
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState ?? null") is None
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    assert page.inner_text("#pySaved") == "Saved on this device"
+    assert page.inner_text("#pyTests") == "The tests did not run: the runner refused this run."
+    assert not page.errors
+
+
+def test_stale_runner_edit_after_confirmation_invalidates_reload_advice(page, origins):
+    """QA-006 review 03: a newer edit supersedes the previous run's saved/reload advice; later saves stay separate."""
+    _install_fake_runner(page, origins)
+    _open_probe_project(page, "qa03-edit-confirmed")
+    page.fill("#pyCode", "# qa03 first executed marker\n")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    _run_project_tests_and_wait(page)
+    wait_until(page, "document.getElementById('pyStatus').dataset.saveState === 'saved'", 5000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_STATUS["saved"]
+    assert page.inner_text("#pyTests") == STALE_RUNNER_TESTS["saved"]
+    assert "The code from this run was saved" in page.inner_text("#pyStatus")
+    page.fill("#pyCode", "# qa03 later edit marker\n")
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_EDITED_STATUS
+    assert page.inner_text("#pyTests") == STALE_RUNNER_EDITED_TESTS
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState ?? null") is None
+    assert page.evaluate("document.getElementById('pyStatus').dataset.rejectionToken ?? null") is None
+    assert "Reload the page" not in page.inner_text("#pyStatus")
+    assert "latest changes are persisted" not in page.inner_text("#pyStatus")
+    # The newer edit saves on its own, but the old reload advice is not reapplied.
+    doc = saved(page, lambda s: _doc_has_main_marker(s, "qa03-edit-confirmed", "# qa03 later edit marker"), timeout=10)
+    assert _doc_has_main_marker(doc, "qa03-edit-confirmed", "# qa03 later edit marker")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_EDITED_STATUS
+    assert page.inner_text("#pyTests") == STALE_RUNNER_EDITED_TESTS
+    assert not page.errors
+
+
+def test_stale_runner_old_confirmation_does_not_confirm_new_edit(page, origins):
+    """QA-006 review 03: after an edit, the old pending write's confirmation must not mark the new content saved."""
+    _install_fake_runner(page, origins)
+    _open_probe_project(page, "qa03-edit-pending")
+    page.fill("#pyCode", "# qa03 pending first marker\n")
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
+    page.evaluate("""(delay) => {
+      const desc = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+      window.__origOnComplete = desc;
+      window.__delayedOncompleteCount = 0;
+      Object.defineProperty(IDBTransaction.prototype, 'oncomplete', {
+        configurable: true,
+        get() { return desc.get.call(this); },
+        set(fn) {
+          desc.set.call(this, function(ev) {
+            const self = this;
+            setTimeout(() => {
+              fn.call(self, ev);
+              window.__delayedOncompleteCount = (window.__delayedOncompleteCount || 0) + 1;
+            }, delay);
+          });
+        },
+      });
+    }""", 1200)
+    _run_project_tests_and_wait(page)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_STATUS["pending"]
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState") == "pending"
+    page.fill("#pyCode", "# qa03 pending new edit marker\n")
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_EDITED_STATUS
+    assert page.inner_text("#pyTests") == STALE_RUNNER_EDITED_TESTS
+    assert page.evaluate("document.getElementById('pyStatus').dataset.saveState ?? null") is None
+    # The old transaction confirms while the newer autosave is still pending.
+    wait_until(page, "(window.__delayedOncompleteCount || 0) >= 1", 10000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_EDITED_STATUS
+    assert page.inner_text("#pyTests") == STALE_RUNNER_EDITED_TESTS
+    assert "Reload the page" not in page.inner_text("#pyStatus")
+    assert page.inner_text("#pySaved") == "Saving…"
+    # The newer write confirms separately; the refusal message stays neutral.
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 15000)
+    assert page.inner_text("#pyStatus") == STALE_RUNNER_EDITED_STATUS
+    assert page.inner_text("#pyTests") == STALE_RUNNER_EDITED_TESTS
+    assert _stored_has_main_marker(page, "qa03-edit-pending", "# qa03 pending new edit marker")
+    assert not page.errors
