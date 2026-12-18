@@ -1,0 +1,53 @@
+{
+  "base_url": "https://api.brightleaf.example/v1/orders",
+  "script": {
+    "first": [
+      { "status": 503, "headers": {} },
+      {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "json": {
+          "items": [
+            { "id": "O-1001", "campaign": "Brand Search", "channel": "Search", "day": "2026-11-02", "amount": "120.50", "discount": null },
+            { "id": "O-1002", "campaign": "  Retargeting   Q4 ", "channel": "SOCIAL", "day": "2026-11-02", "amount": 80, "discount": "5.00" },
+            { "id": "O-1003", "campaign": "", "channel": "search", "day": "2026-11-03", "amount": "30.00", "discount": null },
+            { "id": "O-1001", "campaign": "Brand Search", "channel": "search", "day": "2026-11-02", "amount": "999.00", "discount": null }
+          ],
+          "next_cursor": "p2"
+        }
+      }
+    ],
+    "p2": [
+      { "status": 429, "headers": { "Retry-After": "2" } },
+      {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "json": {
+          "items": [
+            { "id": "O-1004", "campaign": "Newsletter", "channel": "email", "day": "2026-11-03", "amount": "45.5", "discount": "" },
+            { "id": "O-1005", "campaign": "Affiliate", "channel": "affiliate", "day": "2026-11-04", "amount": "20.00", "discount": null },
+            { "id": "O-1006", "campaign": "Brand Search", "channel": "search", "day": "2026-11-04", "amount": "200", "discount": "0" },
+            { "id": "O-1007", "campaign": "Retargeting Q4", "channel": "social", "day": "2026-11-05", "amount": "60", "discount": "70" }
+          ],
+          "next_cursor": "p3"
+        }
+      }
+    ],
+    "p3": [
+      { "raise": "TimeoutError" },
+      {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "json": {
+          "items": [
+            { "id": "O-1002", "campaign": "Retargeting Q4", "channel": "social", "day": "2026-11-02", "amount": 80, "discount": 5 },
+            { "id": "O-1008", "campaign": "Newsletter", "channel": "email", "day": "2026-02-30", "amount": "10", "discount": null },
+            { "id": "O-1009", "campaign": "Brand Search", "channel": "search", "day": "2026-11-05", "amount": "150.00", "discount": null },
+            { "id": "O-1010", "campaign": "Direct", "channel": "direct", "day": "2026-11-06", "amount": "-5", "discount": null }
+          ],
+          "next_cursor": null
+        }
+      }
+    ]
+  }
+}

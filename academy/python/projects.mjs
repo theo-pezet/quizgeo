@@ -7,7 +7,9 @@
 // [A-Za-z0-9_.-], no leading dot, no "..", no "/" at either end, and no two
 // paths that differ only by letter case (they would collide on some
 // systems). Types come from the name: .py → python (test_*.py or tests/… →
-// test), .csv/.json/.txt → data, .md → readme. Text only, bounded sizes.
+// test), .csv/.json/.txt/.html → data, .md → readme. Text only, bounded sizes.
+// Saved .html files are text data for parsers and fixtures: they are never
+// served as pages or executed in the workspace or the runner.
 
 import { uuid } from "../ids.mjs";
 
@@ -25,7 +27,7 @@ export function checkPath(path) {
     if (p === "." || p === "..") return "“.” and “..” are not allowed";
     if (!SEGMENT.test(p)) return "letters, digits, _ - and . only (no space, no leading dot)";
   }
-  if (!typeOf(path)) return "allowed types: .py, .csv, .json, .txt, .md";
+  if (!typeOf(path)) return "allowed types: .py, .csv, .json, .txt, .html, .md";
   if (path.endsWith(".py") && SHADOWING.has(parts[0].replace(/\.py$/, "").toLowerCase())) return `“${parts[0]}” would hide Python's own ${parts[0].replace(/\.py$/, "")} module: choose another name`;
   return null;
 }
@@ -37,7 +39,7 @@ const SHADOWING = new Set("pandas numpy matplotlib scipy csv json math random st
 export function typeOf(path) {
   const name = path.split("/").at(-1);
   if (path.endsWith(".py")) return name.startsWith("test_") || path.startsWith("tests/") ? "test" : "python";
-  if (/\.(csv|json|txt)$/.test(path)) return "data";
+  if (/\.(csv|json|txt|html)$/.test(path)) return "data";
   if (path.endsWith(".md")) return "readme";
   return null;
 }
