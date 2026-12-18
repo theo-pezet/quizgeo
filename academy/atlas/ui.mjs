@@ -8,7 +8,6 @@ import { renderPreviewDocument } from "./render.mjs";
 import { evaluateAtlasWork } from "./evaluate.mjs";
 import {
   ATLAS_EVIDENCE_POLICY,
-  classifyAttempt,
   createAtlasAttempt,
   createAtlasHelpEvent,
   outcomeLabel,
@@ -203,6 +202,7 @@ export function createAtlasUI(ctx) {
       const event = createAtlasHelpEvent({
         id: newId("atlas-help"),
         activityId: id,
+        version: item.version,
         index: shown + 1,
         at: new Date().toISOString(),
       });
@@ -212,18 +212,18 @@ export function createAtlasUI(ctx) {
     }
     if (action === "atlas-check") {
       const result = evaluateAtlasWork(item, { html: draft.html, css: draft.css });
-      const helpEventIds = state.helpEvents.filter((e) => e.activityId === id).map((e) => e.id);
+      const helpEventIds = state.helpEvents
+        .filter((e) => e.activityId === id && e.version === item.version)
+        .map((e) => e.id);
       const attempt = createAtlasAttempt({
         id: newId("atlas-attempt"),
         activityId: id,
         version: item.version,
         passed: result.ok,
-        checks: result.checks.map((c) => c.id),
+        checks: result.checks.map((c) => ({ id: c.id, ok: c.ok })),
         helpEventIds,
         at: new Date().toISOString(),
       });
-      // Keep the attempt coherent: recompute the outcome from the facts.
-      attempt.outcome = classifyAttempt(attempt);
       state.attempts.push(attempt);
       state.results[id] = { result, attempt };
       state.note = "";

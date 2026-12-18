@@ -64,15 +64,167 @@ const ALLOWED_PROPERTIES = new Set([
 
 const SAFE_FUNCTIONS = new Set(["rgb", "rgba", "hsl", "hsla"]);
 const SAFE_DISPLAY_VALUES = new Set(["block", "inline", "inline-block", "flex", "inline-flex", "grid", "inline-grid", "none", "contents"]);
-const SAFE_KEYWORD_VALUES = new Set([
-  "auto", "inherit", "initial", "unset", "none", "normal", "bold", "bolder", "lighter", "italic", "oblique",
-  "left", "right", "center", "justify", "underline", "line-through", "overline", "uppercase", "lowercase",
-  "capitalize", "solid", "dashed", "dotted", "double", "hidden", "visible", "scroll", "clip",
-  "flex", "row", "row-reverse", "column", "column-reverse", "nowrap", "wrap", "wrap-reverse",
-  "flex-start", "flex-end", "space-between", "space-around", "space-evenly", "stretch", "baseline",
-  "start", "end", "break-word", "pre", "pre-wrap", "pre-line",
-]);
-const SAFE_UNIT_RE = /^-?(?:\d+|\d*\.\d+)(?:px|rem|em|%|vh|vw|ch|fr|ms|s|deg)?$/i;
+
+// Standard CSS named colours (+ currentColor). transparent is syntactically
+// valid but the pedagogical checks reject it when a visible colour is required.
+const NAMED_COLORS = new Set(`aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen transparent currentcolor`.split(/\s+/));
+
+const BORDER_STYLES = new Set(["solid", "dashed", "dotted", "double", "none", "hidden"]);
+
+function collapse(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim();
+}
+
+export function splitCssValueTokens(value) {
+  const tokens = [];
+  let current = "";
+  let quote = null;
+  let depth = 0;
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (quote) {
+      current += ch;
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === "(") {
+      depth++;
+      current += ch;
+      continue;
+    }
+    if (ch === ")") {
+      depth--;
+      current += ch;
+      continue;
+    }
+    if (/\s/.test(ch) && depth === 0) {
+      if (current) {
+        tokens.push(current);
+        current = "";
+      }
+      continue;
+    }
+    current += ch;
+  }
+  if (current) tokens.push(current);
+  return tokens;
+}
+
+export function isLengthToken(token, { allowNegative = false } = {}) {
+  const lower = String(token ?? "").trim().toLowerCase();
+  if (lower === "0") return true;
+  const m = /^(-?(?:\d+|\d*\.\d+))(px|rem|em|%|vh|vw|ch|fr|pt)$/.exec(lower);
+  if (!m) return false;
+  const n = Number(m[1]);
+  if (!Number.isFinite(n)) return false;
+  if (!allowNegative && n < 0) return false;
+  return true;
+}
+
+function isNumberToken(token) {
+  return /^-?(?:\d+|\d*\.\d+)$/.test(String(token ?? "").trim());
+}
+
+function isValidColor(value) {
+  const v = collapse(value);
+  if (!v) return false;
+  if (/^[a-z]+$/i.test(v)) return NAMED_COLORS.has(v.toLowerCase());
+  if (/^#[0-9a-f]+$/i.test(v) && [4, 5, 7, 9].includes(v.length)) return true;
+  const fn = /^(rgba?|hsla?)\(([^()]*)\)$/i.exec(v);
+  if (!fn) return false;
+  const name = fn[1].toLowerCase();
+  const parts = fn[2].split(",").map((p) => p.trim());
+  if (parts.some((p) => !p)) return false;
+  if (name === "rgb" || name === "rgba") {
+    if (parts.length !== 3 && parts.length !== 4) return false;
+    for (let i = 0; i < 3; i++) {
+      const m = /^(\d+(?:\.\d+)?)(%?)$/.exec(parts[i]);
+      if (!m) return false;
+      const n = Number(m[1]);
+      const max = m[2] ? 100 : 255;
+      if (!Number.isFinite(n) || n < 0 || n > max) return false;
+    }
+    if (parts.length === 4) {
+      const m = /^(\d*(?:\.\d+)?)(%?)$/.exec(parts[3]);
+      if (!m || m[1] === "") return false;
+      const n = Number(m[1]);
+      const max = m[2] ? 100 : 1;
+      if (!Number.isFinite(n) || n < 0 || n > max) return false;
+    }
+    return true;
+  }
+  if (parts.length !== 3 && parts.length !== 4) return false;
+  if (!/^-?\d+(?:\.\d+)?(?:deg)?$/i.test(parts[0])) return false;
+  for (let i = 1; i < 3; i++) {
+    const m = /^(\d+(?:\.\d+)?)%$/.exec(parts[i]);
+    if (!m || Number(m[1]) < 0 || Number(m[1]) > 100) return false;
+  }
+  if (parts.length === 4) {
+    const m = /^(\d*(?:\.\d+)?)(%?)$/.exec(parts[3]);
+    if (!m || m[1] === "") return false;
+    const n = Number(m[1]);
+    const max = m[2] ? 100 : 1;
+    if (!Number.isFinite(n) || n < 0 || n > max) return false;
+  }
+  return true;
+}
+
+function isValidFontFamily(value) {
+  if (value.includes("(") || /[\\/<>{};:@!]/.test(value)) return false;
+  const groups = splitTop(value, ",").map((g) => g.trim());
+  if (!groups.length) return false;
+  for (const group of groups) {
+    if (!group) return false;
+    if ((group.startsWith('"') && group.endsWith('"')) || (group.startsWith("'") && group.endsWith("'"))) {
+      const inside = group.slice(1, -1).trim();
+      if (inside.length < 1 || !/^[A-Za-z0-9][A-Za-z0-9 _-]*$/.test(inside)) return false;
+      continue;
+    }
+    if (/["']/.test(group)) return false;
+    const tokens = group.split(/\s+/);
+    for (const token of tokens) {
+      if (!/^-?[A-Za-z][A-Za-z0-9-]*$/.test(token)) return false;
+      if (/^\d/.test(token)) return false;
+      if (/[0-9](?:px|rem|em|%|vh|vw|ch|fr|pt)$/i.test(token)) return false;
+    }
+  }
+  return true;
+}
+
+function validateLengthList(value, { min = 1, max = 4, allowAuto = false, allowNegative = false, allowNone = false } = {}) {
+  const tokens = splitCssValueTokens(value);
+  if (tokens.length < min || tokens.length > max) return false;
+  return tokens.every((token) => {
+    const lower = token.toLowerCase();
+    if (lower === "auto" && allowAuto) return true;
+    if (lower === "none" && allowNone) return true;
+    return isLengthToken(token, { allowNegative });
+  });
+}
+
+function validateBorderShorthand(value) {
+  const tokens = splitCssValueTokens(value);
+  if (tokens.length < 1 || tokens.length > 3) return false;
+  for (const token of tokens) {
+    const lower = token.toLowerCase();
+    if (BORDER_STYLES.has(lower)) continue;
+    if (["thin", "medium", "thick"].includes(lower)) continue;
+    if (isLengthToken(token)) continue;
+    if (isValidColor(token)) continue;
+    return false;
+  }
+  return true;
+}
+
+function validateLengthKeywordList(value, set, min = 1, max = 1) {
+  const tokens = splitCssValueTokens(value).map((t) => t.toLowerCase());
+  return tokens.length >= min && tokens.length <= max && tokens.every((t) => set.has(t));
+}
 
 const COMPOUND = "(?:\\*|[A-Za-z][A-Za-z0-9-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*|#[A-Za-z][A-Za-z0-9_-]*|:(?:hover|focus))*|\\.[A-Za-z][A-Za-z0-9_-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*|#[A-Za-z][A-Za-z0-9_-]*|:(?:hover|focus))*|#[A-Za-z][A-Za-z0-9_-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*|#[A-Za-z][A-Za-z0-9_-]*|:(?:hover|focus))*)";
 const SELECTOR_PART_RE = new RegExp("^" + COMPOUND + "(?:(?:\\s*>\\s*|\\s+)" + COMPOUND + ")*$");
@@ -157,13 +309,19 @@ function splitTop(text, delimiter) {
 export function validateSelectorList(raw) {
   const text = String(raw ?? "").trim();
   if (!text || text.length > ATLAS_LIMITS.cssSelectorChars) return null;
-  const parts = splitTop(text, ",").map((part) => part.trim().replace(/\s+/g, " "));
+  const parts = splitTop(text, ",").map((part) =>
+    part
+      .trim()
+      .replace(/\s*>\s*/g, " > ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
   if (!parts.length || parts.some((part) => !part || !SELECTOR_PART_RE.test(part))) return null;
   return { selector: parts.join(", "), selectors: parts };
 }
 
 export function validateCssValue(prop, raw) {
-  let value = String(raw ?? "").replace(/\s+/g, " ").trim();
+  const value = collapse(raw);
   if (!value || value.length > ATLAS_LIMITS.cssValueChars) return null;
   if (/!important/i.test(value)) return null;
   // Reject escapes, markup delimiters, declaration/selector separators,
@@ -190,30 +348,76 @@ export function validateCssValue(prop, raw) {
     const sq = (value.match(/'/g) ?? []).length;
     if (dq % 2 || sq % 2) return null;
   }
-  if (prop === "display") return SAFE_DISPLAY_VALUES.has(value.toLowerCase()) ? value : null;
-  if (prop === "box-sizing") return value.toLowerCase() === "border-box" || value.toLowerCase() === "content-box" ? value.toLowerCase() : null;
-  // Values are a whitespace list of numbers/lengths/keywords/colours/functions
-  // and quoted font names. Reject arbitrary punctuation already filtered.
-  for (const rawToken of value.match(/(?:rgb|rgba|hsl|hsla)\([^)]*\)|"[^"]*"|'[^']*'|\S+/gi) ?? []) {
-    if (rawToken === ",") continue;
-    const token = rawToken.endsWith(",") ? rawToken.slice(0, -1) : rawToken;
-    if (!token) continue;
-    const lower = token.toLowerCase();
-    if (/^(?:rgb|rgba|hsl|hsla)\([^)]*\)$/i.test(token)) {
-      if (!/^[A-Za-z]+\(\s*[0-9.%,\s/]+\)$/.test(token)) return null;
-      continue;
-    }
-    if ((token.startsWith('"') && token.endsWith('"')) || (token.startsWith("'") && token.endsWith("'"))) continue;
-    if (/^#[0-9a-f]{3}(?:[0-9a-f]{3})?(?:[0-9a-f]{2})?$/i.test(token)) continue;
-    if (SAFE_UNIT_RE.test(token)) continue;
-    if (SAFE_KEYWORD_VALUES.has(lower)) continue;
-    if (/^[a-z][a-z-]*$/i.test(token)) {
-      // Named colours and generic font families / keywords. No slash/url.
-      continue;
-    }
-    return null;
+  const lower = value.toLowerCase();
+
+  if (prop === "color" || prop === "background-color") return isValidColor(value) ? value : null;
+  if (prop === "border-color") {
+    const tokens = splitCssValueTokens(value);
+    return tokens.length >= 1 && tokens.length <= 4 && tokens.every(isValidColor) ? value : null;
   }
-  return value;
+  if (prop === "font-family") return isValidFontFamily(value) ? value : null;
+  if (prop === "font-size") {
+    const tokens = splitCssValueTokens(value);
+    if (tokens.length !== 1) return null;
+    const t = tokens[0];
+    if (isLengthToken(t)) return value;
+    return ["xx-small", "x-small", "small", "medium", "large", "x-large", "xx-large", "smaller", "larger"].includes(t.toLowerCase()) ? value : null;
+  }
+  if (prop === "font-weight") {
+    if (["normal", "bold", "bolder", "lighter"].includes(lower)) return value;
+    const n = Number(value);
+    return isNumberToken(value) && Number.isFinite(n) && n >= 1 && n <= 1000 ? value : null;
+  }
+  if (prop === "font-style") return ["normal", "italic", "oblique"].includes(lower) ? value : null;
+  if (prop === "line-height") {
+    if (lower === "normal") return value;
+    const tokens = splitCssValueTokens(value);
+    if (tokens.length !== 1) return null;
+    const t = tokens[0];
+    if (isNumberToken(t)) return Number(t) > 0 ? value : null;
+    return isLengthToken(t) && !t.startsWith("-") ? value : null;
+  }
+  if (prop === "letter-spacing") {
+    if (lower === "normal") return value;
+    return validateLengthList(value, { min: 1, max: 1, allowNegative: true }) ? value : null;
+  }
+  if (prop === "text-align") return ["left", "right", "center", "justify", "start", "end"].includes(lower) ? value : null;
+  if (prop === "text-decoration") {
+    const tokens = splitCssValueTokens(value).map((t) => t.toLowerCase());
+    const allowed = new Set(["none", "underline", "line-through", "overline"]);
+    return tokens.length >= 1 && tokens.length <= 3 && tokens.every((t) => allowed.has(t)) ? value : null;
+  }
+  if (prop === "text-transform") return ["none", "capitalize", "uppercase", "lowercase"].includes(lower) ? value : null;
+  if (prop === "margin" || prop === "padding") {
+    return validateLengthList(value, { min: 1, max: 4, allowAuto: prop === "margin", allowNegative: prop === "margin" }) ? value : null;
+  }
+  if (/^(margin|padding)-(top|right|bottom|left)$/.test(prop)) {
+    const base = prop.split("-")[0];
+    return validateLengthList(value, { min: 1, max: 1, allowAuto: base === "margin", allowNegative: base === "margin" }) ? value : null;
+  }
+  if (prop === "border" || /^border-(top|right|bottom|left)$/.test(prop)) return validateBorderShorthand(value) ? value : null;
+  if (prop === "border-width") return validateLengthList(value, { min: 1, max: 4 }) ? value : null;
+  if (prop === "border-style") return validateLengthKeywordList(value, BORDER_STYLES, 1, 4) ? value : null;
+  if (prop === "border-radius") return validateLengthList(value, { min: 1, max: 4 }) ? value : null;
+  if (prop === "width" || prop === "height" || prop === "min-width" || prop === "max-width" || prop === "min-height" || prop === "max-height") {
+    return validateLengthList(value, { min: 1, max: 1, allowAuto: true, allowNone: prop.startsWith("max-") }) ? value : null;
+  }
+  if (prop === "gap" || prop === "row-gap" || prop === "column-gap") {
+    return validateLengthList(value, { min: 1, max: 2 }) ? value : null;
+  }
+  if (prop === "display") return SAFE_DISPLAY_VALUES.has(lower) ? value : null;
+  if (prop === "box-sizing") return lower === "border-box" || lower === "content-box" ? lower : null;
+  if (prop === "flex-direction") return ["row", "row-reverse", "column", "column-reverse"].includes(lower) ? value : null;
+  if (prop === "flex-wrap") return ["nowrap", "wrap", "wrap-reverse"].includes(lower) ? value : null;
+  if (prop === "justify-content") return ["flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly", "start", "end"].includes(lower) ? value : null;
+  if (prop === "align-items") return ["stretch", "flex-start", "flex-end", "center", "baseline", "start", "end"].includes(lower) ? value : null;
+  if (prop === "order") return /^-?\d+$/.test(value) ? value : null;
+  if (prop === "flex-grow") return isNumberToken(value) && Number(value) >= 0 ? value : null;
+  if (prop === "overflow") return validateLengthKeywordList(value, new Set(["visible", "hidden", "clip", "scroll", "auto"]), 1, 2) ? value : null;
+  if (prop === "overflow-wrap") return ["normal", "break-word", "anywhere"].includes(lower) ? value : null;
+  if (prop === "word-break") return ["normal", "break-all", "keep-all", "break-word"].includes(lower) ? value : null;
+  if (prop === "white-space") return ["normal", "nowrap", "pre", "pre-wrap", "pre-line", "break-spaces"].includes(lower) ? value : null;
+  return null;
 }
 
 // Parse CSS into validated rules and diagnostics. Invalid or unsafe pieces

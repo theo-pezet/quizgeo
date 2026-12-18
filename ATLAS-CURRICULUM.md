@@ -1,7 +1,7 @@
-# ATLAS — Cartographie pédagogique et feuille de route (ATLAS FOUNDATION 01)
+# ATLAS — Cartographie pédagogique et feuille de route (ATLAS FOUNDATION 01 + REVUE 01)
 
-**Date :** 2026-12-18  
-**Base :** `academy/atlas-foundation` depuis QA6 (`e96fda55…`).  
+**Date :** 2026-12-18
+**Base :** `academy/atlas-foundation` depuis QA6 (`e96fda55…`) ; revue 01 appliquée au-dessus du candidat `7295d48…` (carte pédagogique inchangée).
 **Principe :** l'application mobile enseigne les concepts ; Academy/ATLAS les fait appliquer par la construction réelle, l'inspection du code et des projets professionnels. Les identifiants mobiles ci-dessous ont été lus dans les sources mobiles en lecture seule (`src/content/units.ts`, `src/data/units.extra.json`, `src/data/cards.manual.json`, `src/data/deck.json`) puis figés dans `curriculum/inventory/mobile-web.json` par `academy/tools/mobile-web-inventory.mjs`. Aucun contenu mobile n'a été modifié ; aucun identifiant n'a été inventé.
 
 ## 1. Feuille de route ATLAS (huit domaines)
@@ -21,15 +21,17 @@
 
 | Activité | ID | Compétence | Pratique déterministe (contrôles + sécurité) |
 |---|---|---|---|
-| Structure d'un document HTML | `atlas.html-document` | `web.html-structure.apply` | doctype, `lang`, titre, charset UTF-8, viewport, contenu body, HTML/CSS sûrs |
-| Titres et hiérarchie sémantique | `atlas.html-headings` | `web.html-headings.apply` | un seul `h1`, ≥3 titres, premier titre `h1`, aucun niveau sauté, textes non vides |
-| Sections, listes et liens | `atlas.html-sections-links` | `web.html-sections-links.apply` | landmarks header/nav/main/footer, ≥2 sections avec titres, liste ≥3 items, liens internes descriptifs vers `#about`/`#services` existants |
-| Accessibilité élémentaire | `atlas.html-accessibility` | `web.html-accessibility.apply` | `lang`, `main#main` unique + un `h1`, `nav` avec `aria-label`, skip link `#main`, liens descriptifs et cibles existantes |
-| Sélecteurs CSS et propriétés | `atlas.css-selectors` | `web.css-selectors.apply` | `body` font-family + couleur, `.site-header` fond + couleur, `h1` font-size positive, `a` couleur |
-| Box model et espacement | `atlas.css-box-model` | `web.css-box-model.apply` | `*` box-sizing border-box, `.card` padding ≥16px, bordure visible, margin ≥16px |
-| Mini-projet professionnel | `atlas.company-page` | applique les 6 compétences | 14 contrôles : document, landmarks, hiérarchie, sections `#about/#services/#contact`, liste de services, navigation descriptive, accessibilité, typographie, en-tête, box-sizing, `.content`, `section` |
+| Structure d'un document HTML | `atlas.html-document` | `web.html-structure.apply` | squelette `<html><head>…</head><body>…</body></html>` valide (doctype avant `<html>`, pas de texte/élément hors structure), `lang`, titre, charset UTF-8, viewport dans `<head>`, `<body>` réel avec contenu visible, HTML/CSS sûrs — **9 contrôles** |
+| Titres et hiérarchie sémantique | `atlas.html-headings` | `web.html-headings.apply` | document valide, un seul `h1`, ≥3 titres, premier titre `h1`, aucun niveau sauté, textes non vides — **7 contrôles** |
+| Sections, listes et liens | `atlas.html-sections-links` | `web.html-sections-links.apply` | document valide, landmarks header/nav/main/footer, ≥2 sections avec titres, liste ≥3 items, liens internes descriptifs vers `#about`/`#services` existants — **7 contrôles** |
+| Accessibilité élémentaire | `atlas.html-accessibility` | `web.html-accessibility.apply` | document valide, `lang`, `main#main` unique + un `h1`, `nav` avec `aria-label`, skip link `#main`, liens descriptifs et cibles existantes — **8 contrôles** |
+| Sélecteurs CSS et propriétés | `atlas.css-selectors` | `web.css-selectors.apply` | document valide, `body` font-family + couleur visibles, `.site-header` fond + couleur sur un élément réel, `h1` font-size positive, `a` couleur visible, valeur CSS valides — **7 contrôles** |
+| Box model et espacement | `atlas.css-box-model` | `web.css-box-model.apply` | document valide, `*` box-sizing border-box effectif, `.card` padding ≥16px / bordure visible / margin ≥16px résolus par cascade, aucune contradiction `display: none` — **7 contrôles** |
+| Mini-projet professionnel | `atlas.company-page` | applique les 6 compétences | **16 contrôles** : document valide, landmarks, hiérarchie, sections `#about/#services/#contact`, liste de services, navigation descriptive, accessibilité, typographie, en-tête, box-sizing, `.content`, `section`, contradictions CSS et `safe-content` |
 
-Chaque activité et le projet comportent **3 indices progressifs** (`hints`). Les consignes, indices et solutions sont en anglais, cohérents avec Academy. Les contrôles renvoient des diagnostics précis ; le contrôle final « Safe, supported HTML and CSS » échoue si un contenu interdit ou non supporté a été retiré (script, gestionnaire d'événement, URL externe, formulaire, SVG, iframe, CSS `url()`/`@import`, etc.). Aucun contrôle ne note la beauté visuelle ni la qualité d'une recommandation ouverte.
+Chaque activité et le projet comportent **3 indices progressifs** (`hints`). Les consignes, indices et solutions sont en anglais, cohérents avec Academy. Les contrôles renvoient des diagnostics précis ; le contrôle final « Safe, supported HTML and CSS » échoue si un contenu interdit ou non supporté a été retiré (script, gestionnaire d'événement, URL externe, formulaire, SVG, iframe, CSS `url()`/`@import`, etc.), et les contrôles communs `document-structure` et `css-contradictions` exigent un document valide et une cascade qui ne masque pas le contenu attendu. Aucun contrôle ne note la beauté visuelle ni la qualité d'une recommandation ouverte.
+
+**Revue 01 — fiabilité pédagogique :** chaque activité et le projet ont été vérifiés avec la solution officielle, plusieurs alternatives HTML/CSS valides dans le sous-ensemble supporté, le starter incomplet (échec), des réponses fausses plausibles, des valeurs CSS invalides et des tentatives de contournement (sélecteur sans cible, spécificité, `display: none`, script dans `<head>`/tête imbriquée ou dupliquée, limites). Les matrices détaillées sont dans `ATLAS-FOUNDATION-REVIEW-01-NEGATIVE-TESTS.md` ; les limites honnêtes du moteur statique (pas d'héritage/layout/polices réelles, sous-ensemble de sélecteurs, pas de HTML5 complet) sont dans `ATLAS-ARCHITECTURE.md` §4.
 
 ### Distinction des statuts
 

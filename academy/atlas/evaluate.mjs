@@ -4,7 +4,7 @@
 
 import { sanitizeHtml, removedTotal } from "./html.mjs";
 import { parseCss, sanitizeCss, cssRemovedTotal } from "./css.mjs";
-import { checksForWork } from "./checks.mjs";
+import { checksForWork, createStyleEngine } from "./checks.mjs";
 import { atlasWorkItem } from "./content.mjs";
 
 function describeRemoved(removed) {
@@ -59,7 +59,8 @@ export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
     if (diagnostics.some((d) => d.message.includes(err.message))) continue;
     diagnostics.push({ code: err.code, message: err.message });
   }
-  const context = { parsed: safe.parsed, css: parsedCss, html: safe.html, lang: safe.lang };
+  const engine = createStyleEngine(safe.parsed, parsedCss);
+  const context = { parsed: safe.parsed, css: parsedCss, html: safe.html, lang: safe.lang, engine };
   const checks = checksForWork(work.id).map((definition) => {
     const outcome = definition.test(context);
     const ok = outcome === true;

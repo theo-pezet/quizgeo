@@ -129,12 +129,13 @@ test("registry preserves the built-in metadata order, statuses and uniqueness ru
       ["seo-geo", "planned", "SEO & GEO"],
       ["paid-acquisition", "planned", "Paid Acquisition"],
       ["marketing-strategy", "planned", "Marketing Strategy"],
+      ["web-development", "planned", "Web Development"],
       ["ai-engineering", "planned", "AI Engineering"],
       ["cmo-leadership", "planned", "CMO Leadership"],
     ],
   );
   assert.equal(registry.available().length, 2);
-  assert.equal(registry.planned().length, 5);
+  assert.equal(registry.planned().length, 6);
   assert.equal(registry.get("finance").id, "finance");
   assert.equal(registry.get("atlas-fixture"), null, "test fixture is not registered in the app catalog");
   assert.equal(registry.at(0).id, "finance");
@@ -376,10 +377,11 @@ test("ATLAS foundation integrates by registration, exposes six activities and a 
   assert.equal(atlasLab.backup, undefined, "ATLAS must not participate in Backup until its recovery contract is approved");
   assert.deepEqual(Object.keys(atlasLab.ui).sort(), ["activeNav", "click", "crumb", "describeSessionSlot", "input", "keydown", "passport", "render"].sort());
 
-  const registry = createLabRegistry([financeLab, pythonLab, atlasLab, ...PLANNED_LABS]);
+  const activatedPlanned = PLANNED_LABS.filter((lab) => lab.id !== "web-development");
+  const registry = createLabRegistry([financeLab, pythonLab, atlasLab, ...activatedPlanned]);
   assert.deepEqual(registry.available().map((lab) => lab.id), ["finance", "python", "atlas"]);
   assert.deepEqual(registry.backupAdapters().map((adapter) => adapter.labId), ["finance", "python"]);
-  assert.equal(registry.get("web-development"), null, "the web-development placeholder is replaced by ATLAS");
+  assert.equal(registry.get("web-development"), null, "the web-development placeholder is replaced by ATLAS only in the explicit local preview");
   assert.equal(atlasLab.navigation.homePage, "atlas");
   assert.equal(atlasLab.navigation.matchesPage("atlas"), true);
   assert.equal(atlasLab.navigation.matchesPage("atlas:work:atlas.html-document"), true);
@@ -417,4 +419,16 @@ test("ATLAS foundation integrates by registration, exposes six activities and a 
     drafts: 1,
   });
   assert.deepEqual(atlasProgress({}), { attempts: 0, completedActivities: 0, helpEvents: 0, drafts: 0 });
+
+  // Default (non-development) registration keeps Web Development planned and exposes no ATLAS route/action/evidence.
+  const disabled = createLabRegistry([financeLab, pythonLab, ...PLANNED_LABS]);
+  assert.deepEqual(disabled.available().map((lab) => lab.id), ["finance", "python"]);
+  assert.equal(disabled.get("web-development").status, "planned");
+  assert.equal(disabled.get("atlas"), null);
+  assert.equal(disabled.page("atlas"), null);
+  assert.equal(disabled.page("atlas:work:atlas.html-document"), null);
+  assert.equal(disabled.actionOwner("atlas-open-atlas.html-document"), null);
+  assert.equal(disabled.click("atlas-open-atlas.html-document"), false);
+  assert.deepEqual(disabled.passportSections().map((entry) => entry.lab.id), ["finance", "python"]);
+  assert.equal(disabled.describeSessionSlot("atlas:work:atlas.html-document"), "atlas:work:atlas.html-document");
 });

@@ -1,30 +1,51 @@
 // Deterministic ATLAS checks for Module 0. They inspect the parsed HTML tree
-// and validated CSS declarations only: structure, semantics, accessibility
-// basics and box-model properties. No check scores design beauty or subjective
-// recommendation quality.
+// and a small static CSS cascade over the allowlisted rules. No check executes
+// learner code, touches the live DOM or scores design beauty/subjective advice.
+//
+// Honest limits: the static cascade knows only the supported selector subset
+// and properties; it does not render a layout engine, resolve inherited
+// properties, fonts availability or pixel-perfect visual quality.
 
-import { cleanText, documentLang, elements } from "./html.mjs";
-import { declarationsFor, hasSelector } from "./css.mjs";
+import { cleanText, documentLang, elements, walk } from "./html.mjs";
+import { splitCssValueTokens } from "./css.mjs";
 
 const GENERIC_LINK_TEXT = new Set(["here", "click here", "link", "read more", "more", "this", "this link"]);
 const HEADING_TAGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
+const VISIBLE_BORDER_STYLES = new Set(["solid", "dashed", "dotted", "double"]);
 
 function attr(node, name) {
   return typeof node?.attrs?.[name] === "string" ? node.attrs[name] : "";
 }
 
-function bodyRoot(parsed) {
-  return elements(parsed.root, "body")[0] ?? parsed.root;
+function isElementNode(node) {
+  return node && node.type === "element";
 }
 
-function headingsInOrder(parsed) {
+export function documentParts(parsed) {
+  const rootEls = (parsed?.root?.children ?? []).filter(isElementNode);
+  const html = rootEls.length === 1 && rootEls[0].tag === "html" ? rootEls[0] : null;
+  const htmlChildren = html ? (html.children ?? []).filter(isElementNode) : [];
+  const heads = htmlChildren.filter((node) => node.tag === "head");
+  const bodies = htmlChildren.filter((node) => node.tag === "body");
+  return { rootEls, html, htmlChildren, heads, bodies, head: heads.length === 1 ? heads[0] : null, body: bodies.length === 1 ? bodies[0] : null };
+}
+
+function bodyOf(parsed) {
+  return documentParts(parsed).body;
+}
+
+function headOf(parsed) {
+  return documentParts(parsed).head;
+}
+
+function headingsInOrder(root) {
   const found = [];
   const visit = (node) => {
     if (!node) return;
     if (node.type === "element" && /^h[1-6]$/.test(node.tag)) found.push(node);
     for (const child of node.children ?? []) visit(child);
   };
-  visit(parsed.root);
+  visit(root);
   return found;
 }
 
@@ -32,9 +53,10 @@ function headingLevel(node) {
   return Number(node.tag.slice(1));
 }
 
-function idsIn(parsed) {
+function idsIn(root) {
   const ids = new Set();
-  for (const el of elements(parsed.root)) {
+  if (!root) return ids;
+  for (const el of elements(root)) {
     const id = attr(el, "id");
     if (id) ids.add(id);
   }
@@ -52,24 +74,29 @@ function linkProblems(links, ids) {
   return problems;
 }
 
-function metaTags(parsed) {
-  return elements(parsed.root, "meta");
+function hasNonEmptyTitle(parsed) {
+  const head = headOf(parsed);
+  if (!head) return false;
+  return elements(head, "title").some((t) => cleanText(t).length > 0);
+}
+
+function metaInHead(parsed) {
+  const head = headOf(parsed);
+  return head ? elements(head, "meta") : [];
 }
 
 function hasCharset(parsed) {
-  return metaTags(parsed).some((m) => attr(m, "charset").trim().toLowerCase() === "utf-8");
+  return metaInHead(parsed).some((m) => attr(m, "charset").trim().toLowerCase() === "utf-8");
 }
 
 function hasViewport(parsed) {
-  return metaTags(parsed).some((m) => attr(m, "name").toLowerCase() === "viewport" && /width\s*=\s*device-width/i.test(attr(m, "content")));
-}
-
-function hasNonEmptyTitle(parsed) {
-  return elements(parsed.root, "title").some((t) => cleanText(t).length > 0);
+  return metaInHead(parsed).some((m) => attr(m, "name").toLowerCase() === "viewport" && /width\s*=\s*device-width/i.test(attr(m, "content")));
 }
 
 export function lengthPx(token) {
-  const match = /^(-?(?:\d+|\d*\.\d+))(px|rem|em)$/i.exec(String(token ?? "").trim());
+  const raw = String(token ?? "").trim().toLowerCase();
+  if (raw === "0") return 0;
+  const match = /^(-?(?:\d+|\d*\.\d+))(px|rem|em)$/i.exec(raw);
   if (!match) return null;
   const n = Number(match[1]);
   if (!Number.isFinite(n)) return null;
@@ -78,9 +105,7 @@ export function lengthPx(token) {
 }
 
 export function spacingLengths(value) {
-  return String(value ?? "")
-    .trim()
-    .split(/\s+/)
+  return splitCssValueTokens(String(value ?? ""))
     .map(lengthPx)
     .filter((n) => n !== null);
 }
@@ -98,21 +123,341 @@ export function isVisibleColor(value) {
   return Boolean(lower) && lower !== "transparent";
 }
 
-export function isBorder(value) {
-  return /^(?:\d+|\d*\.\d+)(?:px|rem|em)\s+(?:solid|dashed|dotted|double)(?:\s+|$)/i.test(String(value ?? "").trim());
+function borderTokensParts(value) {
+  let widthPx = null;
+  let style = null;
+  let color = null;
+  for (const rawToken of splitCssValueTokens(String(value ?? ""))) {
+    const lower = rawToken.toLowerCase();
+    if (["thin", "medium", "thick"].includes(lower)) {
+      widthPx = lower === "thin" ? 1 : lower === "medium" ? 3 : 5;
+    } else if (VISIBLE_BORDER_STYLES.has(lower) || lower === "none" || lower === "hidden") {
+      style = lower;
+    } else if (lengthPx(rawToken) !== null) {
+      widthPx = lengthPx(rawToken);
+    } else if (/^(?:#|rgb|rgba|hsl|hsla)/i.test(rawToken) || /^[a-z]+$/i.test(rawToken)) {
+      color = rawToken;
+    }
+  }
+  return { widthPx, style, color };
 }
 
-function hasDecls(css, selector, requirements) {
-  if (!hasSelector(css, selector)) return false;
-  const decls = declarationsFor(css, selector);
-  return requirements(decls);
+export function isBorder(value) {
+  const parsed = borderTokensParts(value);
+  return parsed.widthPx !== null && parsed.widthPx > 0 && VISIBLE_BORDER_STYLES.has(parsed.style) && (parsed.color === null || parsed.color.toLowerCase() !== "transparent");
 }
+
+// ---------- Static selector matching and cascade (supported subset only) ----------
+
+const selectorCache = new Map();
+
+function parseCompound(token) {
+  let rest = token;
+  let tag = null;
+  let id = null;
+  let ids = 0;
+  const classes = [];
+  const pseudos = [];
+  if (rest.startsWith("*")) {
+    rest = rest.slice(1);
+  } else {
+    const m = /^[A-Za-z][A-Za-z0-9-]*/.exec(rest);
+    if (m) {
+      tag = m[0].toLowerCase();
+      rest = rest.slice(m[0].length);
+    }
+  }
+  while (rest) {
+    if (rest[0] === ".") {
+      const m = /^\.([A-Za-z][A-Za-z0-9_-]*)/.exec(rest);
+      if (!m) return null;
+      classes.push(m[1]);
+      rest = rest.slice(m[0].length);
+    } else if (rest[0] === "#") {
+      const m = /^#([A-Za-z][A-Za-z0-9_-]*)/.exec(rest);
+      if (!m) return null;
+      id = m[1];
+      ids++;
+      rest = rest.slice(m[0].length);
+    } else if (rest[0] === ":") {
+      const m = /^:(hover|focus)/.exec(rest);
+      if (!m) return null;
+      pseudos.push(m[1]);
+      rest = rest.slice(m[0].length);
+    } else {
+      return null;
+    }
+  }
+  return { tag, id, classes, pseudos, statePseudo: pseudos.length > 0, specificity: [ids, classes.length + pseudos.length, tag ? 1 : 0] };
+}
+
+function compileSelectorString(selector) {
+  const tokens = String(selector ?? "")
+    .trim()
+    .replace(/\s*>\s*/g, " > ")
+    .replace(/\s+/g, " ")
+    .split(" ");
+  const parts = [];
+  let nextCombinator = null;
+  for (const token of tokens) {
+    if (token === ">") {
+      nextCombinator = ">";
+      continue;
+    }
+    const compound = parseCompound(token);
+    if (!compound) return null;
+    parts.push({ ...compound, combinator: parts.length === 0 ? null : nextCombinator ?? " " });
+    nextCombinator = null;
+  }
+  return parts.length ? parts : null;
+}
+
+function compiledSelector(selector) {
+  if (!selectorCache.has(selector)) selectorCache.set(selector, compileSelectorString(selector));
+  return selectorCache.get(selector);
+}
+
+function compareSpecificity(a, b) {
+  for (let i = 0; i < 3; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+// Specificity of the whole supported selector (sum of every compound), so a
+// descendant selector such as `main .card` correctly outranks `.card`.
+function compiledSpecificity(compiled) {
+  const total = [0, 0, 0];
+  for (const part of compiled) {
+    for (let i = 0; i < 3; i++) total[i] += part.specificity[i];
+  }
+  return total;
+}
+
+function matchesCompound(el, compound) {
+  if (!isElementNode(el) || compound.statePseudo) return false;
+  if (compound.tag && el.tag !== compound.tag) return false;
+  if (compound.id && attr(el, "id") !== compound.id) return false;
+  if (compound.classes.length) {
+    const classes = new Set(attr(el, "class").split(/\s+/).filter(Boolean));
+    if (!compound.classes.every((name) => classes.has(name))) return false;
+  }
+  return true;
+}
+
+function matchesCompiled(el, parts, index, parentMap) {
+  if (!matchesCompound(el, parts[index])) return false;
+  if (index === 0) return true;
+  const parent = parentMap.get(el);
+  if (parts[index].combinator === ">") return Boolean(parent && isElementNode(parent) && matchesCompiled(parent, parts, index - 1, parentMap));
+  let ancestor = parent;
+  while (ancestor && isElementNode(ancestor)) {
+    if (matchesCompiled(ancestor, parts, index - 1, parentMap)) return true;
+    ancestor = parentMap.get(ancestor);
+  }
+  return false;
+}
+
+function buildParentMap(root) {
+  const map = new Map();
+  const visit = (node, parent) => {
+    if (!node) return;
+    if (isElementNode(node)) map.set(node, parent);
+    for (const child of node.children ?? []) visit(child, isElementNode(node) ? node : parent);
+  };
+  visit(root, null);
+  return map;
+}
+
+export function createStyleEngine(parsed, css) {
+  const parentMap = buildParentMap(parsed.root);
+  const rules = css.rules.map((rule, ruleIndex) => ({
+    rule,
+    ruleIndex,
+    selectors: rule.selectors.map(compiledSelector).filter(Boolean),
+  }));
+  const cache = new WeakMap();
+
+  function entries(el) {
+    if (!isElementNode(el)) return {};
+    if (cache.has(el)) return cache.get(el);
+    const resolved = {};
+    for (const { rule, ruleIndex, selectors } of rules) {
+      let bestSpec = null;
+      for (const compiled of selectors) {
+        if (!compiled || !matchesCompiled(el, compiled, compiled.length - 1, parentMap)) continue;
+        const spec = compiledSpecificity(compiled);
+        if (!bestSpec || compareSpecificity(spec, bestSpec) > 0) bestSpec = spec;
+      }
+      if (!bestSpec) continue;
+      for (const [prop, value] of Object.entries(rule.declarations)) {
+        const previous = resolved[prop];
+        if (!previous || compareSpecificity(bestSpec, previous.spec) > 0 || (compareSpecificity(bestSpec, previous.spec) === 0 && ruleIndex >= previous.order)) {
+          resolved[prop] = { value, spec: bestSpec, order: ruleIndex };
+        }
+      }
+    }
+    cache.set(el, resolved);
+    return resolved;
+  }
+
+  function value(el, prop) {
+    const entry = entries(el)[prop];
+    return entry ? entry.value : null;
+  }
+
+  function matchesSelector(el, selector) {
+    const compiled = compiledSelector(selector);
+    return Boolean(compiled && matchesCompiled(el, compiled, compiled.length - 1, parentMap));
+  }
+
+  return { entries, value, matchesSelector, parentMap };
+}
+
+function entryAfter(entry, base) {
+  if (!entry) return false;
+  if (!base) return true;
+  const cmp = compareSpecificity(entry.spec, base.spec);
+  return cmp > 0 || (cmp === 0 && entry.order >= base.order);
+}
+
+function spacingToken(token) {
+  const lower = String(token ?? "").toLowerCase();
+  if (lower === "auto") return { auto: true, px: null };
+  const px = lengthPx(token);
+  return { auto: false, px };
+}
+
+function expandBoxTokens(value) {
+  const tokens = splitCssValueTokens(String(value ?? ""));
+  if (tokens.length < 1 || tokens.length > 4) return null;
+  const vals = tokens.map(spacingToken);
+  if (vals.length === 1) return [vals[0], vals[0], vals[0], vals[0]];
+  if (vals.length === 2) return [vals[0], vals[1], vals[0], vals[1]];
+  if (vals.length === 3) return [vals[0], vals[1], vals[2], vals[1]];
+  return vals;
+}
+
+function resolvedBoxSides(engine, el, kind) {
+  const style = engine.entries(el);
+  const shorthand = style[kind];
+  const base = shorthand ? expandBoxTokens(shorthand.value) : null;
+  const sides = ["top", "right", "bottom", "left"].map((side, index) => {
+    let result = base ? base[index] : null;
+    const longhand = style[`${kind}-${side}`];
+    if (longhand && entryAfter(longhand, shorthand)) result = spacingToken(longhand.value);
+    return result;
+  });
+  return sides;
+}
+
+function spacingCheck(engine, el, kind, min) {
+  const sides = resolvedBoxSides(engine, el, kind);
+  if (!sides.some((side) => side && !side.auto && side.px !== null && side.px >= min)) return false;
+  if (sides.some((side) => side && !side.auto && (side.px === null || side.px < 0))) return false;
+  return true;
+}
+
+function positiveLengthOn(engine, el, prop) {
+  const value = engine.value(el, prop);
+  if (!value) return false;
+  return splitCssValueTokens(value).some((token) => {
+    const px = lengthPx(token);
+    return px !== null && px > 0;
+  });
+}
+
+function effectiveBorder(engine, el) {
+  const style = engine.entries(el);
+  const shorthand = style.border;
+  const parsed = shorthand ? borderTokensParts(shorthand.value) : { widthPx: null, style: null, color: null };
+  let widthPx = parsed.widthPx;
+  let borderStyle = parsed.style;
+  let borderColor = parsed.color;
+  const widthEntry = style["border-width"];
+  if (widthEntry && entryAfter(widthEntry, shorthand)) {
+    const first = splitCssValueTokens(widthEntry.value)[0] ?? "";
+    const lower = first.toLowerCase();
+    widthPx = ["thin", "medium", "thick"].includes(lower) ? (lower === "thin" ? 1 : lower === "medium" ? 3 : 5) : lengthPx(first);
+  }
+  const styleEntry = style["border-style"];
+  if (styleEntry && entryAfter(styleEntry, shorthand)) borderStyle = (splitCssValueTokens(styleEntry.value)[0] ?? "").toLowerCase();
+  const colorEntry = style["border-color"];
+  if (colorEntry && entryAfter(colorEntry, shorthand)) borderColor = splitCssValueTokens(colorEntry.value)[0] ?? null;
+  return { widthPx, style: borderStyle, color: borderColor };
+}
+
+function borderCheck(engine, el) {
+  const border = effectiveBorder(engine, el);
+  if (border.widthPx === null || border.widthPx <= 0 || !VISIBLE_BORDER_STYLES.has(border.style)) return false;
+  if (border.color && border.color.toLowerCase() === "transparent") return false;
+  return true;
+}
+
+function elementsWithClass(root, className) {
+  if (!root) return [];
+  return elements(root).filter((el) => new Set(attr(el, "class").split(/\s+/).filter(Boolean)).has(className));
+}
+
+function bodyOrFail(parsed, label = "page content") {
+  const body = bodyOf(parsed);
+  return body ? { body } : { error: `Add a real <body> element containing the ${label}.` };
+}
+
+// ---------- Common checks (every work item) ----------
+
+const documentStructureCheck = {
+  id: "document-structure",
+  label: "Valid HTML document skeleton",
+  test: ({ parsed }) => {
+    if (parsed.doctype !== "html") return "Start the file with <!doctype html>.";
+    if (parsed.lateDoctype) return "Place <!doctype html> before the <html> element.";
+    const parts = documentParts(parsed);
+    if (!parts.html) return "Root the document with a single <html> element.";
+    if (parts.rootEls.length !== 1) return "Keep a single <html> element at the document root (no elements outside it).";
+    const hasStrayText = (parsed.root.children ?? []).some((child) => child.type === "text" && child.text.trim().length > 0)
+      || (parts.html.children ?? []).some((child) => child.type === "text" && child.text.trim().length > 0);
+    if (hasStrayText) return "Keep visible text inside <body> and elements inside <head> or <body>.";
+    const childTags = parts.htmlChildren.map((child) => child.tag);
+    if (childTags.length !== 2 || childTags[0] !== "head" || childTags[1] !== "body") {
+      return "Structure the document as <html><head>...</head><body>...</body></html> with one <head> followed by one <body>.";
+    }
+    return true;
+  },
+};
+
+const cssContradictionsCheck = {
+  id: "css-contradictions",
+  label: "No contradictory CSS hiding the expected result",
+  test: ({ parsed, engine }) => {
+    if (!engine) return true;
+    const parts = documentParts(parsed);
+    const nodes = new Set();
+    if (parts.html) {
+      walk(parts.html, (node) => {
+        if (isElementNode(node)) nodes.add(node);
+      });
+    }
+    for (const node of nodes) {
+      const display = engine.value(node, "display");
+      if (typeof display === "string" && display.toLowerCase() === "none") {
+        const isStructural = node === parts.html || node === parts.head || node === parts.body;
+        if (isStructural || cleanText(node).trim().length > 0) {
+          return "A CSS rule hides content with display: none, which contradicts the expected visible page.";
+        }
+      }
+    }
+    return true;
+  },
+};
 
 const headingChecks = {
   id: "heading-hierarchy",
   label: "Heading hierarchy",
   test: ({ parsed }) => {
-    const headings = headingsInOrder(parsed);
+    const body = bodyOf(parsed);
+    if (!body) return "Add a <body> element with headings.";
+    const headings = headingsInOrder(body);
     if (!headings.length) return "Add headings to the page.";
     if (!headings.every((h) => cleanText(h).length > 0)) return "Every heading needs visible text.";
     const levels = headings.map(headingLevel);
@@ -129,7 +474,7 @@ const checksByWork = {
     {
       id: "doctype",
       label: "HTML5 doctype",
-      test: ({ parsed }) => (parsed.doctype === "html" ? true : "Start the document with <!doctype html>."),
+      test: ({ parsed }) => (parsed.doctype === "html" && !parsed.lateDoctype ? true : "Start the document with <!doctype html> before <html>."),
     },
     {
       id: "html-lang",
@@ -138,23 +483,27 @@ const checksByWork = {
     },
     {
       id: "title",
-      label: "Non-empty title",
+      label: "Non-empty title in head",
       test: ({ parsed }) => (hasNonEmptyTitle(parsed) ? true : "Add a non-empty <title> inside <head>."),
     },
     {
       id: "charset",
-      label: "UTF-8 charset",
+      label: "UTF-8 charset in head",
       test: ({ parsed }) => (hasCharset(parsed) ? true : 'Add <meta charset="utf-8"> inside <head>.'),
     },
     {
       id: "viewport",
-      label: "Mobile viewport",
+      label: "Mobile viewport in head",
       test: ({ parsed }) => (hasViewport(parsed) ? true : 'Add <meta name="viewport" content="width=device-width, initial-scale=1"> inside <head>.'),
     },
     {
       id: "body-content",
-      label: "Visible body content",
-      test: ({ parsed }) => (cleanText(bodyRoot(parsed)).length > 0 ? true : "Add visible content inside <body>."),
+      label: "Real body with visible content",
+      test: ({ parsed }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a real <body> element with visible content.";
+        return cleanText(body).trim().length > 0 ? true : "Add visible content inside <body> (the head and title do not count).";
+      },
     },
   ],
   "atlas.html-headings": [
@@ -162,8 +511,10 @@ const checksByWork = {
       id: "single-h1",
       label: "Exactly one h1",
       test: ({ parsed }) => {
-        const h1s = elements(parsed.root, "h1");
-        if (h1s.length !== 1) return `Use exactly one <h1>; found ${h1s.length}.`;
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> element with one <h1>.";
+        const h1s = elements(body, "h1");
+        if (h1s.length !== 1) return `Use exactly one <h1> in the body; found ${h1s.length}.`;
         if (cleanText(h1s[0]).length === 0) return "The <h1> needs visible text.";
         return true;
       },
@@ -171,15 +522,21 @@ const checksByWork = {
     {
       id: "three-headings",
       label: "At least three headings",
-      test: ({ parsed }) => (headingsInOrder(parsed).length >= 3 ? true : "Use at least three headings to structure the page."),
+      test: ({ parsed }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> element with headings.";
+        return headingsInOrder(body).length >= 3 ? true : "Use at least three headings in the body to structure the page.";
+      },
     },
     {
       id: "first-heading-h1",
       label: "First heading is h1",
       test: ({ parsed }) => {
-        const headings = headingsInOrder(parsed);
-        if (!headings.length) return "Add a page heading.";
-        return headingLevel(headings[0]) === 1 ? true : "The first heading on the page must be the <h1>.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> element with headings.";
+        const headings = headingsInOrder(body);
+        if (!headings.length) return "Add a page heading in the body.";
+        return headingLevel(headings[0]) === 1 ? true : "The first heading in the body must be the <h1>.";
       },
     },
     headingChecks,
@@ -189,16 +546,19 @@ const checksByWork = {
       id: "landmarks",
       label: "Header, nav, main and footer landmarks",
       test: ({ parsed }) => {
-        const missing = ["header", "nav", "main", "footer"].filter((tag) => elements(parsed.root, tag).length === 0);
-        return missing.length ? `Add these landmarks: ${missing.map((t) => `<${t}>`).join(", ")}.` : true;
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with header, nav, main and footer landmarks.";
+        const missing = ["header", "nav", "main", "footer"].filter((tag) => elements(body, tag).length === 0);
+        return missing.length ? `Add these landmarks inside <body>: ${missing.map((t) => `<${t}>`).join(", ")}.` : true;
       },
     },
     {
       id: "main-sections",
       label: "At least two main sections",
       test: ({ parsed }) => {
-        const main = elements(parsed.root, "main")[0];
-        if (!main) return "Add a <main> landmark.";
+        const body = bodyOf(parsed);
+        const main = body ? elements(body, "main")[0] : null;
+        if (!main) return "Add a <main> landmark inside <body>.";
         const sections = elements(main, "section");
         if (sections.length < 2) return "Inside <main>, add at least two <section> elements.";
         const missingHeading = sections.some((s) => !["h2", "h3", "h4", "h5", "h6"].some((tag) => elements(s, tag).some((h) => cleanText(h).length > 0)));
@@ -209,7 +569,8 @@ const checksByWork = {
       id: "services-list",
       label: "List of at least three items",
       test: ({ parsed }) => {
-        const main = elements(parsed.root, "main")[0];
+        const body = bodyOf(parsed);
+        const main = body ? elements(body, "main")[0] : null;
         if (!main) return "Add a <main> landmark with a list inside.";
         const lists = elements(main, "ul").concat(elements(main, "ol"));
         const ok = lists.some((list) => {
@@ -223,12 +584,12 @@ const checksByWork = {
       id: "nav-links",
       label: "Descriptive internal navigation links",
       test: ({ parsed }) => {
-        const nav = elements(parsed.root, "nav")[0];
-        if (!nav) return "Add a <nav> with links to the page sections.";
+        const body = bodyOf(parsed);
+        const nav = body ? elements(body, "nav")[0] : null;
+        if (!nav) return "Add a <nav> inside <body> with links to the page sections.";
         const links = elements(nav, "a");
         if (links.length < 2) return "Add at least two links inside <nav>.";
-        const ids = idsIn(parsed);
-        const problems = linkProblems(links, ids);
+        const problems = linkProblems(links, idsIn(body));
         if (problems.length) return problems[0] + ".";
         const targets = new Set(links.map((a) => attr(a, "href").slice(1)));
         if (!targets.has("about") || !targets.has("services")) return "Link to both #about and #services from <nav>.";
@@ -246,10 +607,12 @@ const checksByWork = {
       id: "main-and-h1",
       label: "Main landmark with id main and one h1",
       test: ({ parsed }) => {
-        const mains = elements(parsed.root, "main");
-        if (mains.length !== 1 || attr(mains[0], "id") !== "main") return 'Use one <main> element with id="main".';
-        const h1s = elements(parsed.root, "h1");
-        if (h1s.length !== 1 || cleanText(h1s[0]).length === 0) return "Keep exactly one non-empty <h1>.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with one <main> and one <h1>.";
+        const mains = elements(body, "main");
+        if (mains.length !== 1 || attr(mains[0], "id") !== "main") return 'Use one <main> element with id="main" in the body.';
+        const h1s = elements(body, "h1");
+        if (h1s.length !== 1 || cleanText(h1s[0]).length === 0) return "Keep exactly one non-empty <h1> in the body.";
         return true;
       },
     },
@@ -257,8 +620,10 @@ const checksByWork = {
       id: "nav-label",
       label: "Labelled navigation",
       test: ({ parsed }) => {
-        const navs = elements(parsed.root, "nav");
-        if (!navs.length) return "Add a <nav> landmark.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with a <nav> landmark.";
+        const navs = elements(body, "nav");
+        if (!navs.length) return "Add a <nav> landmark in the body.";
         return navs.every((nav) => attr(nav, "aria-label").trim().length > 0) ? true : 'Give each <nav> a non-empty aria-label, for example aria-label="Main navigation".';
       },
     },
@@ -266,20 +631,23 @@ const checksByWork = {
       id: "skip-link",
       label: "Skip link to main content",
       test: ({ parsed }) => {
-        const links = elements(bodyRoot(parsed), "a");
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with a skip link as its first link.";
+        const links = elements(body, "a");
         if (!links.length) return "Add a skip link as the first link in <body>.";
         const first = links[0];
         const href = attr(first, "href");
         const text = cleanText(first);
-        return href === "#main" && /skip/i.test(text) ? true : 'Make the first link a skip link: <a href="#main">Skip to main content</a>.';
+        return href === "#main" && /skip/i.test(text) ? true : 'Make the first link in <body> a skip link: <a href="#main">Skip to main content</a>.';
       },
     },
     {
       id: "descriptive-links",
       label: "Descriptive links with existing targets",
       test: ({ parsed }) => {
-        const links = elements(bodyRoot(parsed), "a");
-        const problems = linkProblems(links, idsIn(parsed));
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with descriptive links.";
+        const problems = linkProblems(elements(body, "a"), idsIn(body));
         return problems.length ? problems[0] + "." : true;
       },
     },
@@ -287,80 +655,116 @@ const checksByWork = {
   "atlas.css-selectors": [
     {
       id: "body-typography",
-      label: "Body font-family and color",
-      test: ({ css }) => {
-        if (!hasSelector(css, "body")) return "Add a body rule.";
-        const decls = declarationsFor(css, "body");
-        if (!decls["font-family"]) return "Set font-family in the body rule.";
-        if (!isVisibleColor(decls.color)) return "Set a visible color in the body rule.";
+      label: "Body font-family and visible color",
+      test: ({ parsed, engine }) => {
+        const parts = documentParts(parsed);
+        if (!parts.body) return "Add a real <body> element in the HTML.";
+        if (!isVisibleColor(engine.value(parts.body, "color"))) return "Give the body element a valid visible color (hex, rgb/hsl or named CSS colour); invalid values such as not-a-real-colour are refused.";
+        if (!engine.value(parts.body, "font-family")) return "Give the body element a valid font-family list (not a length such as 20px).";
         return true;
       },
     },
     {
       id: "header-colours",
-      label: ".site-header background-color and color",
-      test: ({ css }) => hasDecls(css, ".site-header", (d) => isVisibleColor(d["background-color"]) && isVisibleColor(d.color))
-        ? true
-        : "In .site-header, set both background-color and color.",
+      label: ".site-header background-color and color on a matching element",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> containing an element with class site-header.";
+        const headers = elementsWithClass(body, "site-header");
+        if (!headers.length) return "Add an element with class site-header in the body so the .site-header rule applies to it.";
+        return headers.every((header) => isVisibleColor(engine.value(header, "background-color")) && isVisibleColor(engine.value(header, "color")))
+          ? true
+          : "The .site-header element needs a valid visible background-color and color.";
+      },
     },
     {
       id: "h1-size",
-      label: "h1 font-size",
-      test: ({ css }) => {
-        if (!hasSelector(css, "h1")) return "Add an h1 rule.";
-        const decls = declarationsFor(css, "h1");
-        return hasPositiveLength(decls["font-size"]) ? true : "Set a positive font-size (for example 2rem) in the h1 rule.";
+      label: "h1 font-size on a real h1",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> containing an h1.";
+        const h1s = elements(body, "h1");
+        if (!h1s.length) return "Add an h1 element in the body so the h1 rule applies to it.";
+        return h1s.every((h1) => positiveLengthOn(engine, h1, "font-size")) ? true : "Give h1 a positive font-size with a valid unit (for example 2rem).";
       },
     },
     {
       id: "link-colour",
-      label: "a color",
-      test: ({ css }) => hasDecls(css, "a", (d) => isVisibleColor(d.color)) ? true : "Add an a rule with a visible color.",
+      label: "a visible color on a real link",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> containing a link.";
+        const links = elements(body, "a");
+        if (!links.length) return "Add an a element in the body so the a rule applies to it.";
+        return links.every((link) => isVisibleColor(engine.value(link, "color"))) ? true : "Give links a valid visible color.";
+      },
     },
   ],
   "atlas.css-box-model": [
     {
       id: "box-sizing",
       label: "Universal border-box sizing",
-      test: ({ css }) => hasDecls(css, "*", (d) => d["box-sizing"] === "border-box")
-        ? true
-        : "Add * { box-sizing: border-box; }.",
+      test: ({ parsed, css, engine }) => {
+        const hasUniversal = css.rules.some((rule) => rule.selectors.includes("*") && rule.declarations["box-sizing"] === "border-box");
+        if (!hasUniversal) return "Add * { box-sizing: border-box; }.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> element to apply box-sizing to.";
+        const cands = elements(body).concat([body]);
+        return cands.every((el) => engine.value(el, "box-sizing") === "border-box")
+          ? true
+          : "Another CSS rule overrides border-box sizing; keep * { box-sizing: border-box; } effective on the page elements.";
+      },
     },
     {
       id: "card-padding",
-      label: ".card padding of at least 16px",
-      test: ({ css }) => hasDecls(css, ".card", (d) => hasSpacingAtLeast(d.padding, 16))
-        ? true
-        : "Give .card padding of at least 16px, for example padding: 24px;.",
+      label: ".card padding of at least 16px on a matching element",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        const cards = body ? elementsWithClass(body, "card") : [];
+        if (!cards.length) return "Add an element with class card in the body.";
+        return cards.every((card) => spacingCheck(engine, card, "padding", 16))
+          ? true
+          : "Give .card padding of at least 16px (for example padding: 24px;).";
+      },
     },
     {
       id: "card-border",
-      label: ".card visible border",
-      test: ({ css }) => hasDecls(css, ".card", (d) => isBorder(d.border) || (isBorder(d["border-width"]) && Boolean(d["border-style"])))
-        ? true
-        : "Give .card a border such as border: 1px solid #d6dde0;.",
+      label: ".card visible border on a matching element",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        const cards = body ? elementsWithClass(body, "card") : [];
+        if (!cards.length) return "Add an element with class card in the body.";
+        return cards.every((card) => borderCheck(engine, card))
+          ? true
+          : "Give .card a visible border with a positive width and a solid/dashed/dotted/double style, for example border: 1px solid #d6dde0;.";
+      },
     },
     {
       id: "card-margin",
-      label: ".card margin spacing of at least 16px",
-      test: ({ css }) => hasDecls(css, ".card", (d) => hasSpacingAtLeast(d.margin, 16))
-        ? true
-        : "Give .card margin spacing of at least 16px, for example margin: 24px auto;.",
+      label: ".card margin spacing of at least 16px on a matching element",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        const cards = body ? elementsWithClass(body, "card") : [];
+        if (!cards.length) return "Add an element with class card in the body.";
+        return cards.every((card) => spacingCheck(engine, card, "margin", 16))
+          ? true
+          : "Give .card margin spacing of at least 16px (for example margin: 24px auto;).";
+      },
     },
   ],
   "atlas.company-page": [
     {
       id: "doctype-lang",
       label: "HTML5 doctype and document language",
-      test: ({ parsed }) => (parsed.doctype === "html" && documentLang(parsed) ? true : 'Start with <!doctype html> and give <html> a valid lang attribute such as lang="en".'),
+      test: ({ parsed }) => (parsed.doctype === "html" && !parsed.lateDoctype && documentLang(parsed) ? true : 'Start with <!doctype html> before <html> and give <html> a valid lang attribute such as lang="en".'),
     },
     {
       id: "head-meta",
-      label: "Title, charset and mobile viewport",
+      label: "Title, charset and mobile viewport in head",
       test: ({ parsed }) => {
         if (!hasNonEmptyTitle(parsed)) return "Add a non-empty <title> in <head>.";
-        if (!hasCharset(parsed)) return 'Add <meta charset="utf-8">.';
-        if (!hasViewport(parsed)) return 'Add a viewport meta tag with width=device-width.';
+        if (!hasCharset(parsed)) return 'Add <meta charset="utf-8"> in <head>.';
+        if (!hasViewport(parsed)) return 'Add a viewport <meta> tag with width=device-width in <head>.';
         return true;
       },
     },
@@ -368,9 +772,11 @@ const checksByWork = {
       id: "landmarks",
       label: "Header, nav, main and footer landmarks",
       test: ({ parsed }) => {
-        const missing = ["header", "nav", "main", "footer"].filter((tag) => elements(parsed.root, tag).length === 0);
-        if (missing.length) return `Add these landmarks: ${missing.map((t) => `<${t}>`).join(", ")}.`;
-        if (elements(parsed.root, "main").length !== 1) return "Use exactly one <main> landmark.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with header, nav, main and footer landmarks.";
+        const missing = ["header", "nav", "main", "footer"].filter((tag) => elements(body, tag).length === 0);
+        if (missing.length) return `Add these landmarks inside <body>: ${missing.map((t) => `<${t}>`).join(", ")}.`;
+        if (elements(body, "main").length !== 1) return "Use exactly one <main> landmark inside <body>.";
         return true;
       },
     },
@@ -378,10 +784,12 @@ const checksByWork = {
       id: "heading-hierarchy",
       label: "One h1 and no skipped heading levels",
       test: ({ parsed }) => {
-        const h1s = elements(parsed.root, "h1");
-        if (h1s.length !== 1 || cleanText(h1s[0]).length === 0) return "Use exactly one non-empty <h1>.";
-        const headings = headingsInOrder(parsed);
-        if (!headings.length || headingLevel(headings[0]) !== 1) return "The first heading must be the h1.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with headings.";
+        const h1s = elements(body, "h1");
+        if (h1s.length !== 1 || cleanText(h1s[0]).length === 0) return "Use exactly one non-empty <h1> in the body.";
+        const headings = headingsInOrder(body);
+        if (!headings.length || headingLevel(headings[0]) !== 1) return "The first heading in the body must be the h1.";
         if (!headings.every((h) => cleanText(h).length > 0)) return "Every heading needs visible text.";
         for (let i = 1; i < headings.length; i++) {
           if (headingLevel(headings[i]) > headingLevel(headings[i - 1]) + 1) return `The outline skips from h${headingLevel(headings[i - 1])} to h${headingLevel(headings[i])}.`;
@@ -394,8 +802,9 @@ const checksByWork = {
       id: "sections",
       label: "About, services and contact sections",
       test: ({ parsed }) => {
-        const main = elements(parsed.root, "main")[0];
-        if (!main) return "Add a <main> landmark.";
+        const body = bodyOf(parsed);
+        const main = body ? elements(body, "main")[0] : null;
+        if (!main) return "Add a <main> landmark inside <body>.";
         for (const id of ["about", "services", "contact"]) {
           const section = elements(main, "section").find((s) => attr(s, "id") === id);
           if (!section) return `Add <section id="${id}"> inside <main>.`;
@@ -408,9 +817,10 @@ const checksByWork = {
       id: "services-list",
       label: "Service list with at least three items",
       test: ({ parsed }) => {
-        const main = elements(parsed.root, "main")[0];
+        const body = bodyOf(parsed);
+        const main = body ? elements(body, "main")[0] : null;
         const section = main ? elements(main, "section").find((s) => attr(s, "id") === "services") : null;
-        if (!section) return "Add the services section.";
+        if (!section) return "Add the services section inside <main>.";
         const lists = elements(section, "ul").concat(elements(section, "ol"));
         const ok = lists.some((list) => {
           const items = (list.children ?? []).filter((n) => n.type === "element" && n.tag === "li");
@@ -423,11 +833,12 @@ const checksByWork = {
       id: "nav-links",
       label: "Descriptive navigation to all sections",
       test: ({ parsed }) => {
-        const nav = elements(parsed.root, "nav")[0];
-        if (!nav) return "Add a <nav> landmark.";
+        const body = bodyOf(parsed);
+        const nav = body ? elements(body, "nav")[0] : null;
+        if (!nav) return "Add a <nav> landmark inside <body>.";
         const links = elements(nav, "a");
         if (links.length < 3) return "Add at least three links in <nav>.";
-        const problems = linkProblems(links, idsIn(parsed));
+        const problems = linkProblems(links, idsIn(body));
         if (problems.length) return problems[0] + ".";
         const targets = new Set(links.map((a) => attr(a, "href").slice(1)));
         for (const id of ["about", "services", "contact"]) if (!targets.has(id)) return `Add a navigation link to #${id}.`;
@@ -438,64 +849,90 @@ const checksByWork = {
       id: "accessibility",
       label: "Skip link, labelled nav and main target",
       test: ({ parsed }) => {
-        const mains = elements(parsed.root, "main");
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with an accessible main landmark.";
+        const mains = elements(body, "main");
         if (mains.length !== 1 || attr(mains[0], "id") !== "main") return 'Give the single <main> element id="main".';
-        const navs = elements(parsed.root, "nav");
+        const navs = elements(body, "nav");
         if (!navs.length || !navs.every((nav) => attr(nav, "aria-label").trim().length > 0)) return 'Give every <nav> a non-empty aria-label, for example aria-label="Main navigation".';
-        const links = elements(bodyRoot(parsed), "a");
+        const links = elements(body, "a");
         if (!links.length) return "Add a skip link as the first link in <body>.";
         const first = links[0];
-        if (attr(first, "href") !== "#main" || !/skip/i.test(cleanText(first))) return 'Make the first link a skip link: <a href="#main">Skip to main content</a>.';
-        const problems = linkProblems(links, idsIn(parsed));
+        if (attr(first, "href") !== "#main" || !/skip/i.test(cleanText(first))) return 'Make the first link in <body> a skip link: <a href="#main">Skip to main content</a>.';
+        const problems = linkProblems(links, idsIn(body));
         return problems.length ? problems[0] + "." : true;
       },
     },
     {
       id: "css-typography",
-      label: "CSS body typography and colour",
-      test: ({ css }) => {
-        if (!hasSelector(css, "body")) return "Add a body rule.";
-        const decls = declarationsFor(css, "body");
-        if (!decls["font-family"]) return "Set font-family in the body rule.";
-        if (!isVisibleColor(decls.color)) return "Set a visible color in the body rule.";
+      label: "CSS body typography and visible colour",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a real <body> element in the HTML.";
+        if (!engine.value(body, "font-family")) return "Give body a valid font-family list (not a length such as 20px).";
+        if (!isVisibleColor(engine.value(body, "color"))) return "Give body a valid visible color (hex, rgb/hsl or named CSS colour).";
         return true;
       },
     },
     {
       id: "css-header",
       label: "CSS site header colours",
-      test: ({ css }) => hasDecls(css, ".site-header", (d) => isVisibleColor(d["background-color"]) && isVisibleColor(d.color))
-        ? true
-        : "In .site-header, set both background-color and color.",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> with a .site-header element.";
+        const headers = elementsWithClass(body, "site-header");
+        if (!headers.length) return "Add an element with class site-header in the body.";
+        return headers.every((header) => isVisibleColor(engine.value(header, "background-color")) && isVisibleColor(engine.value(header, "color")))
+          ? true
+          : "In .site-header, set a valid visible background-color and color.";
+      },
     },
     {
       id: "css-box-sizing",
       label: "CSS universal border-box sizing",
-      test: ({ css }) => hasDecls(css, "*", (d) => d["box-sizing"] === "border-box")
-        ? true
-        : "Add * { box-sizing: border-box; }.",
+      test: ({ parsed, css, engine }) => {
+        const hasUniversal = css.rules.some((rule) => rule.selectors.includes("*") && rule.declarations["box-sizing"] === "border-box");
+        if (!hasUniversal) return "Add * { box-sizing: border-box; }.";
+        const body = bodyOf(parsed);
+        if (!body) return "Add a <body> element to apply box-sizing to.";
+        const cands = elements(body).concat([body]);
+        return cands.every((el) => engine.value(el, "box-sizing") === "border-box")
+          ? true
+          : "Another CSS rule overrides border-box sizing; keep * { box-sizing: border-box; } effective on the page elements.";
+      },
     },
     {
       id: "css-content-layout",
       label: "CSS .content max-width and padding",
-      test: ({ css }) => hasDecls(css, ".content", (d) => hasPositiveLength(d["max-width"]) && hasSpacingAtLeast(d.padding, 16))
-        ? true
-        : "In .content, set a positive max-width and padding of at least 16px.",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        const contents = body ? elementsWithClass(body, "content") : [];
+        if (!contents.length) return "Add an element with class content in the body.";
+        return contents.every((content) => positiveLengthOn(engine, content, "max-width") && spacingCheck(engine, content, "padding", 16))
+          ? true
+          : "In .content, set a positive max-width and effective padding of at least 16px.";
+      },
     },
     {
       id: "css-section-spacing",
       label: "CSS section border and padding",
-      test: ({ css }) => hasDecls(css, "section", (d) => isBorder(d.border) && hasSpacingAtLeast(d.padding, 16))
-        ? true
-        : "In the section rule, set a border and padding of at least 16px.",
+      test: ({ parsed, engine }) => {
+        const body = bodyOf(parsed);
+        const sections = body ? elements(body, "section") : [];
+        if (!sections.length) return "Add <section> elements in the body.";
+        return sections.every((section) => borderCheck(engine, section) && spacingCheck(engine, section, "padding", 16))
+          ? true
+          : "In the CSS rules applying to section, set a visible border and effective padding of at least 16px.";
+      },
     },
   ],
 };
 
 export function checksForWork(workId) {
-  return checksByWork[workId] ?? [];
+  return [documentStructureCheck, cssContradictionsCheck, ...(checksByWork[workId] ?? [])];
 }
 
 export function headingOrder(parsed) {
-  return headingsInOrder(parsed).map((h) => ({ tag: h.tag, text: cleanText(h) }));
+  const body = bodyOf(parsed);
+  return body ? headingsInOrder(body).map((h) => ({ tag: h.tag, text: cleanText(h) })) : [];
 }

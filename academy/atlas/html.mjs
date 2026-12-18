@@ -163,6 +163,8 @@ export function parseHtml(source) {
   const root = { type: "root", tag: "#root", attrs: {}, children: [] };
   const stack = [root];
   let doctype = null;
+  let seenHtml = false;
+  let lateDoctype = false;
   let nodes = 0;
   let nodeLimitHit = false;
   let pos = 0;
@@ -216,8 +218,10 @@ export function parseHtml(source) {
       const end = text.indexOf(">", lt + 2);
       if (end < 0) break;
       const body = text.slice(lt + 2, end).trim().replace(/\s+/g, " ");
-      if (/^doctype\s+html$/i.test(body)) doctype = "html";
-      else warnings.push("Unsupported declaration ignored.");
+      if (/^doctype\s+html$/i.test(body)) {
+        doctype = "html";
+        if (seenHtml) lateDoctype = true;
+      } else warnings.push("Unsupported declaration ignored.");
       pos = end + 1;
       continue;
     }
@@ -251,6 +255,7 @@ export function parseHtml(source) {
     let nameEnd = nameStart;
     while (nameEnd < len && /[A-Za-z0-9:-]/.test(text[nameEnd])) nameEnd++;
     const tag = text.slice(nameStart, nameEnd).toLowerCase();
+    if (tag === "html") seenHtml = true;
     const parsedAttrs = parseAttributes(text, nameEnd);
     pos = parsedAttrs.end;
     if (parsedAttrs.malformed) warnings.push("Malformed HTML tag treated leniently.");
@@ -277,7 +282,7 @@ export function parseHtml(source) {
     if (!parsedAttrs.selfClosing && !VOID_TAGS.has(tag)) stack.push(node);
   }
 
-  return { root, doctype, warnings, limitsExceeded };
+  return { root, doctype, lateDoctype, warnings, limitsExceeded };
 }
 
 function findFirstElement(node, tag) {
@@ -448,7 +453,15 @@ function sanitizeNode(node, out, removed, limits) {
     for (const child of node.children ?? []) sanitizeNode(child, out, removed, limits);
     return;
   }
-  if (tag === "head") return;
+  if (tag === "head") {
+    // A <head> nested outside the expected document head (for example inside
+    // <body>) is never rendered: audit it and its whole subtree so hidden
+    // scripts/links cannot disappear silently.
+    bump(removed.tags, tag);
+    sanitizeAttributes(tag, node.attrs, removed, limits);
+    for (const child of node.children ?? []) auditHeadNode(child, removed);
+    return;
+  }
   if (!RENDER_TAGS.has(tag)) {
     bump(removed.tags, tag);
     return;
@@ -461,8 +474,42 @@ function sanitizeNode(node, out, removed, limits) {
   out.push(`</${tag}>`);
 }
 
+function auditHeadAttributes(tag, attrs, removed) {
+  const allowed = tag === "meta" ? new Set(["charset", "name", "content"]) : new Set();
+  for (const [rawName] of Object.entries(attrs ?? {})) {
+    const name = rawName.toLowerCase();
+    if (name.startsWith("on")) removed.eventAttributes++;
+    else if (name === "style") removed.styleAttributes++;
+    else if (!allowed.has(name)) bump(removed.attributes, name);
+  }
+}
+
+function auditHeadNode(node, removed) {
+  if (!node) return;
+  if (node.type === "text") return;
+  if (node.type !== "element") return;
+  if (node.tag === "title" || node.tag === "meta") {
+    auditHeadAttributes(node.tag, node.attrs, removed);
+    return;
+  }
+  bump(removed.tags, node.tag);
+  for (const child of node.children ?? []) auditHeadNode(child, removed);
+}
+
+// Audit an entire non-rendered subtree (root-level sibling, extra element
+// outside body, etc.): every element tag is reported and attributes are
+// inspected, recursively, so nothing hidden there is silently ignored.
+function auditHiddenNode(node, removed, limits) {
+  if (!node || node.type !== "element") return;
+  bump(removed.tags, node.tag);
+  sanitizeAttributes(node.tag, node.attrs, removed, limits);
+  for (const child of node.children ?? []) auditHiddenNode(child, removed, limits);
+}
+
 // Parse and sanitize learner HTML for the preview iframe. Returns only freshly
 // serialized allowlisted markup; no source substring is ever copied through.
+// Elements outside the rendered body (including <head>) are still audited so
+// a disallowed script/link/meta-refresh is reported, never silently ignored.
 export function sanitizeHtml(source) {
   const parsed = parseHtml(source);
   const removed = emptyRemoved();
@@ -470,10 +517,50 @@ export function sanitizeHtml(source) {
   const out = [];
   const htmlNode = findFirstElement(parsed.root, "html");
   const bodyNode = findFirstElement(parsed.root, "body");
+  const headNode = htmlNode ? findFirstElement(htmlNode, "head") : findFirstElement(parsed.root, "head");
   // Wrapper attributes are never serialized, but dangerous ones are counted
   // so diagnostics do not silently ignore e.g. <body onload=...>.
   if (htmlNode) sanitizeAttributes("html", htmlNode.attrs, removed, limits);
-  if (bodyNode) sanitizeAttributes("body", bodyNode.attrs, removed, limits);
+  const auditHeadForRemoval = (head, isExpected) => {
+    if (!isExpected) bump(removed.tags, head.tag);
+    sanitizeAttributes("head", head.attrs, removed, limits);
+    for (const child of head.children ?? []) auditHeadNode(child, removed);
+  };
+  if (htmlNode) {
+    // Audit every direct <head> of <html> (the expected one is kept out of
+    // the preview, duplicates are reported), and every non-head/body child.
+    for (const child of htmlNode.children ?? []) {
+      if (child.type !== "element") continue;
+      if (child.tag === "head") {
+        auditHeadForRemoval(child, child === headNode);
+        continue;
+      }
+      if (child === bodyNode) continue;
+      auditHiddenNode(child, removed, limits);
+    }
+  }
+  if (bodyNode) {
+    sanitizeAttributes("body", bodyNode.attrs, removed, limits);
+    if (!htmlNode) {
+      for (const child of parsed.root.children ?? []) {
+        if (child.type !== "element" || child === bodyNode) continue;
+        if (child.tag === "head") auditHeadForRemoval(child, false);
+        else auditHiddenNode(child, removed, limits);
+      }
+    }
+  }
+  // Elements at the document root outside <html> are never rendered, but are
+  // audited so they cannot hide scripts or other disallowed content silently.
+  if (htmlNode) {
+    for (const child of parsed.root.children ?? []) {
+      if (child.type === "element" && child !== htmlNode) auditHiddenNode(child, removed, limits);
+    }
+  } else if (!bodyNode) {
+    for (const child of parsed.root.children ?? []) {
+      if (child.type !== "element") continue;
+      if (child.tag === "head") auditHeadForRemoval(child, false);
+    }
+  }
   for (const child of bodyChildren(parsed)) sanitizeNode(child, out, removed, limits);
   return {
     html: out.join(""),

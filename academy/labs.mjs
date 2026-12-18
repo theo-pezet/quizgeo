@@ -26,6 +26,7 @@ export const PLANNED_LABS = Object.freeze([
   Object.freeze({ id: "seo-geo", name: "SEO & GEO", description: "Organic acquisition and visibility", icon: "search", status: "planned" }),
   Object.freeze({ id: "paid-acquisition", name: "Paid Acquisition", description: "Campaign economics and experiments", icon: "mission", status: "planned" }),
   Object.freeze({ id: "marketing-strategy", name: "Marketing Strategy", description: "Positioning, segmentation and growth", icon: "route", status: "planned" }),
+  Object.freeze({ id: "web-development", name: "Web Development", description: "Build and ship real projects", icon: "code", status: "planned" }),
   Object.freeze({ id: "ai-engineering", name: "AI Engineering", description: "AI workflows and evaluation", icon: "ai", status: "planned" }),
   Object.freeze({ id: "cmo-leadership", name: "CMO Leadership", description: "Budget, teams and executive decisions", icon: "skill", status: "planned" }),
 ]);

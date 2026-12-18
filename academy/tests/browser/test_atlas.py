@@ -39,6 +39,20 @@ def atlas_browser(request, pw):
 
 @pytest.fixture
 def apage(atlas_browser, base_url):
+    # ATLAS is a local prototype disabled by default; tests explicitly opt in.
+    ctx = atlas_browser.new_context(accept_downloads=True)
+    p = ctx.new_page()
+    p.set_default_timeout(15000)
+    p.errors = []
+    p.on("pageerror", lambda e: p.errors.append(str(e)))
+    p.goto(base_url + "?atlas=1")
+    p.wait_for_selector("#nav button")
+    yield p
+    ctx.close()
+
+
+@pytest.fixture
+def default_page(atlas_browser, base_url):
     ctx = atlas_browser.new_context(accept_downloads=True)
     p = ctx.new_page()
     p.set_default_timeout(15000)
@@ -77,6 +91,72 @@ def fill_solution(p, work_id):
     sol = solution(p, work_id)
     p.fill("#atlasHtml", sol["html"])
     p.fill("#atlasCss", sol["css"])
+
+
+def test_atlas_disabled_by_default_and_no_direct_access(default_page):
+    p = default_page
+    assert "?atlas=1" not in p.url
+    act(p, "lab")
+    labs = p.inner_text("main")
+    assert "Web Development" in labs and "Planned" in labs
+    assert "ATLAS" not in labs
+    assert p.locator('[data-action^="atlas-open-"]').count() == 0
+    # Clicking the planned Web Development row only says it is planned.
+    p.locator('[data-action^="lab-"]', has_text="Web Development").first.click()
+    assert "Web Development is planned." in p.inner_text("#labNote")
+    assert p.locator("#atlasHtml").count() == 0
+    # A diverted action cannot open ATLAS or render its page.
+    p.evaluate("""() => {
+      const b = document.createElement('button');
+      b.id = 'atlasDivertedAction';
+      b.dataset.action = 'atlas-open-atlas.html-document';
+      b.textContent = 'probe';
+      document.body.appendChild(b);
+      b.click();
+    }""")
+    assert p.locator("#atlasHtml").count() == 0
+    assert "Build pages you can explain" not in p.inner_text("main")
+    # The existing passport is unchanged and has no ATLAS section.
+    act(p, "skill")
+    assert p.locator("#atlasPassport").count() == 0
+    assert "ATLAS · Web development" not in p.inner_text("main")
+    assert p.evaluate("Object.keys(localStorage).filter((k) => k.toLowerCase().includes('atlas')).length") == 0
+    assert p.errors == []
+
+
+def test_atlas_disabled_on_simulated_hosted_origin_even_with_query(pw, base_url):
+    """A non-local hosted origin cannot activate ATLAS with ?atlas=1."""
+    import urllib.parse
+    port = urllib.parse.urlparse(base_url).port
+    try:
+        browser = pw.chromium.launch(args=["--no-sandbox", "--host-resolver-rules=MAP skilltrail-qa.test 127.0.0.1"])
+    except Exception as e:
+        pytest.skip(f"chromium host-resolver simulation unavailable: {str(e).splitlines()[0][:120]}")
+    try:
+        p = browser.new_page()
+        p.set_default_timeout(15000)
+        p.errors = []
+        p.on("pageerror", lambda e: p.errors.append(str(e)))
+        p.goto(f"http://skilltrail-qa.test:{port}/?atlas=1")
+        p.wait_for_selector("#nav button")
+        act(p, "lab")
+        labs = p.inner_text("main")
+        assert "Web Development" in labs and "Planned" in labs
+        assert "ATLAS" not in labs
+        assert p.locator('[data-action^="atlas-open-"]').count() == 0
+        p.evaluate("""() => {
+          const b = document.createElement('button');
+          b.dataset.action = 'atlas-open-atlas.html-document';
+          document.body.appendChild(b);
+          b.click();
+        }""")
+        assert p.locator("#atlasHtml").count() == 0
+        assert "Build pages you can explain" not in p.inner_text("main")
+        act(p, "skill")
+        assert p.locator("#atlasPassport").count() == 0
+        assert p.errors == []
+    finally:
+        browser.close()
 
 
 def test_atlas_home_explains_prototype_roadmap_and_limits(apage):

@@ -25,6 +25,8 @@ import {
   evidenceId,
   classifyAttempt,
   outcomeLabel,
+  getReferential,
+  creditedSkills,
 } from "./contract.mjs";
 import { FORMAT as GLOBAL_BACKUP_FORMAT, VERSION as GLOBAL_BACKUP_VERSION } from "../global-backup.mjs";
 
@@ -217,10 +219,13 @@ test("evidence policy distinguishes independent success from help and keeps eval
   assert.equal(outcomeLabel("independent"), "Solved on your own");
   assert.equal(outcomeLabel("with-help"), "Solved with guidance");
   assert.equal(outcomeLabel("nope"), "Not yet complete");
-  const independent = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", passed: true, checks: ["doctype"], helpEventIds: [], at: NOW });
+  const ref = getReferential("atlas.html-document", 1);
+  const fullChecks = ref.checks.map((id) => ({ id, ok: true }));
+  assert.ok(fullChecks.length >= 8);
+  const independent = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", passed: true, checks: fullChecks, helpEventIds: [], at: NOW });
   assert.equal(independent.outcome, "independent");
   assert.equal(independent.evaluationRef, "atlas:atlas.html-document@1");
-  const helped = createAtlasAttempt({ id: "a2", activityId: "atlas.html-document", passed: true, checks: ["doctype"], helpEventIds: ["h1"], at: NOW });
+  const helped = createAtlasAttempt({ id: "a2", activityId: "atlas.html-document", passed: true, checks: fullChecks, helpEventIds: ["h1"], at: NOW });
   assert.equal(helped.outcome, "with-help");
 });
 
@@ -235,8 +240,10 @@ test("ATLAS native schema: validation, round-trip, additive idempotent merge and
   assert.deepEqual([...ATLAS_GLOBAL_V2_PROPOSAL.v1Sections], ["finance", "python", "preferences"]);
 
   const state = createAtlasState();
-  const help = createAtlasHelpEvent({ id: "h1", activityId: "atlas.html-document", index: 1, at: NOW });
-  const attempt = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", passed: true, checks: ["doctype"], helpEventIds: ["h1"], at: NOW });
+  const ref = getReferential("atlas.html-document", 1);
+  const fullChecks = ref.checks.map((id) => ({ id, ok: true }));
+  const help = createAtlasHelpEvent({ id: "h1", activityId: "atlas.html-document", version: 1, index: 1, at: NOW });
+  const attempt = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", version: 1, passed: true, checks: fullChecks, helpEventIds: ["h1"], at: NOW });
   state.helpEvents.push(help);
   state.attempts.push(attempt);
   state.drafts["atlas.html-document"] = { html: "<h1>x</h1>", css: "", updatedAt: NOW };
@@ -256,7 +263,8 @@ test("ATLAS native schema: validation, round-trip, additive idempotent merge and
   assert.deepEqual(second.state, first.state);
 
   const changed = createAtlasState();
-  const otherAttempt = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", passed: false, checks: ["doctype"], helpEventIds: [], at: NOW });
+  const failedChecks = fullChecks.map((c, index) => (index === 0 ? { ...c, ok: false } : c));
+  const otherAttempt = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", version: 1, passed: false, checks: failedChecks, helpEventIds: [], at: NOW });
   changed.attempts.push(otherAttempt);
   changed.drafts["atlas.html-document"] = { html: "<p>changed</p>", css: "", updatedAt: NOW };
   const preview = previewAtlasMerge(changed, backup);
@@ -267,6 +275,9 @@ test("ATLAS native schema: validation, round-trip, additive idempotent merge and
   assert.equal(merged.state.attempts[0].passed, false, "conflict keeps current attempt");
   assert.equal(merged.state.drafts["atlas.html-document"].html, "<p>changed</p>", "draft conflict keeps current");
   assert.equal(merged.state.helpEvents.length, 1);
+  assert.deepEqual(creditedSkills(state), {
+    "web.html-structure.apply": { independent: false, withHelp: true, attempts: 1 },
+  });
   assert.throws(() => validateAtlasState({ ...state, version: 2 }), /unsupported version/);
   assert.throws(() => validateAtlasState({ ...state, attempts: [attempt, attempt] }), /duplicate attempt id/);
   assert.throws(() => validateAtlasState({ ...state, attempts: [{ ...attempt, outcome: "independent" }] }), /contradicts/);

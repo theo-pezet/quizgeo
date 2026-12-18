@@ -1,9 +1,12 @@
 // Proposed ATLAS native storage, backup and evidence contract (foundation
-// stage). These pure functions define and test the future contract without
-// wiring any browser storage or the global v1 backup. The local prototype UI
-// deliberately keeps its attempts in memory only, and the ATLAS lab descriptor
-// does not declare an active backup adapter yet: public activation stays
-// blocked until this contract is approved and its recovery path is tested.
+// stage, hardened by REVIEW 01). Pure functions only: no browser storage and
+// no global backup integration are activated. ATLAS stays in memory in the
+// prototype and public activation remains blocked until this contract is
+// approved and its recovery path is tested.
+//
+// Evidence honesty: local JSON is not signed or tamper-proof. A record is a
+// practice fact, not a professional certificate. Unknown historical
+// references are preserved but never credited with skills.
 
 import { ATLAS_LIMITS } from "./limits.mjs";
 
@@ -35,6 +38,7 @@ export const ATLAS_EVIDENCE_POLICY = Object.freeze({
   withHelp: "Solved with guidance",
   incomplete: "Not yet complete",
   rule: "An attempt is independent only when every deterministic check passes and no hint was opened for that activity before the attempt. Any hint makes the attempt solved with guidance, never independent.",
+  tamperEvidence: "Local ATLAS backups are plain JSON, not signed: they are practice records, not a certificate or tamper-proof proof.",
 });
 
 export function evaluationRef(activityId, version = 1) {
@@ -51,6 +55,129 @@ export function outcomeLabel(outcome) {
   return ATLAS_EVIDENCE_POLICY.incomplete;
 }
 
+// Append-only evaluation referentials (FORGE principle): each activity
+// version freezes the exact check ids and skills it can credit. These entries
+// are declared statically and never rebuilt from current objectives. A future
+// change to checks or skills must increment the activity version and APPEND a
+// new entry; review01-contract.test.mjs fails if code and this table drift.
+const REFERENTIAL_ENTRIES = Object.freeze([
+  {
+    activityId: "atlas.html-document",
+    version: 1,
+    checks: ["document-structure", "css-contradictions", "doctype", "html-lang", "title", "charset", "viewport", "body-content", "safe-content"],
+    skills: ["web.html-structure.apply"],
+  },
+  {
+    activityId: "atlas.html-headings",
+    version: 1,
+    checks: ["document-structure", "css-contradictions", "single-h1", "three-headings", "first-heading-h1", "heading-hierarchy", "safe-content"],
+    skills: ["web.html-headings.apply"],
+  },
+  {
+    activityId: "atlas.html-sections-links",
+    version: 1,
+    checks: ["document-structure", "css-contradictions", "landmarks", "main-sections", "services-list", "nav-links", "safe-content"],
+    skills: ["web.html-sections-links.apply"],
+  },
+  {
+    activityId: "atlas.html-accessibility",
+    version: 1,
+    checks: ["document-structure", "css-contradictions", "lang", "main-and-h1", "nav-label", "skip-link", "descriptive-links", "safe-content"],
+    skills: ["web.html-accessibility.apply"],
+  },
+  {
+    activityId: "atlas.css-selectors",
+    version: 1,
+    checks: ["document-structure", "css-contradictions", "body-typography", "header-colours", "h1-size", "link-colour", "safe-content"],
+    skills: ["web.css-selectors.apply"],
+  },
+  {
+    activityId: "atlas.css-box-model",
+    version: 1,
+    checks: ["document-structure", "css-contradictions", "box-sizing", "card-padding", "card-border", "card-margin", "safe-content"],
+    skills: ["web.css-box-model.apply"],
+  },
+  {
+    activityId: "atlas.company-page",
+    version: 1,
+    checks: [
+      "document-structure",
+      "css-contradictions",
+      "doctype-lang",
+      "head-meta",
+      "landmarks",
+      "heading-hierarchy",
+      "sections",
+      "services-list",
+      "nav-links",
+      "accessibility",
+      "css-typography",
+      "css-header",
+      "css-box-sizing",
+      "css-content-layout",
+      "css-section-spacing",
+      "safe-content",
+    ],
+    skills: [
+      "web.html-structure.apply",
+      "web.html-headings.apply",
+      "web.html-sections-links.apply",
+      "web.html-accessibility.apply",
+      "web.css-selectors.apply",
+      "web.css-box-model.apply",
+    ],
+  },
+]);
+
+function buildReferentials() {
+  const table = Object.create(null);
+  for (const entry of REFERENTIAL_ENTRIES) {
+    const key = evaluationRef(entry.activityId, entry.version);
+    if (Object.hasOwn(table, key)) throw Error("ATLAS referential: duplicate entry " + key);
+    table[key] = Object.freeze({
+      activityId: entry.activityId,
+      version: entry.version,
+      checks: Object.freeze([...entry.checks]),
+      skills: Object.freeze([...entry.skills]),
+      policy: ATLAS_EVIDENCE_POLICY.id,
+    });
+  }
+  return Object.freeze(table);
+}
+
+export const ATLAS_EVALUATION_REFERENTIALS = buildReferentials();
+
+export function getReferential(activityId, version = 1) {
+  const key = evaluationRef(activityId, version);
+  return Object.hasOwn(ATLAS_EVALUATION_REFERENTIALS, key) ? ATLAS_EVALUATION_REFERENTIALS[key] : null;
+}
+
+export function knownActivityVersion(activityId, version = 1) {
+  return Boolean(getReferential(activityId, version));
+}
+
+// Strict real calendar/timestamp validation (ISO 8601, explicit timezone).
+export function isValidAtlasDate(value) {
+  if (typeof value !== "string") return false;
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const hour = Number(m[4]);
+  const minute = Number(m[5]);
+  const second = Number(m[6]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  if (hour > 23 || minute > 59 || second > 59) return false;
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return false;
+  if (m[8] !== "Z") {
+    const [oh, om] = m[8].slice(1).split(":").map(Number);
+    if (oh > 23 || om > 59) return false;
+  }
+  return !Number.isNaN(Date.parse(value));
+}
+
 export function classifyAttempt({ passed, helpEventIds = [] }) {
   if (!passed) return "not-yet";
   return helpEventIds.length ? "with-help" : "independent";
@@ -60,14 +187,39 @@ export function createAtlasState() {
   return { schema: ATLAS_STATE_SCHEMA, version: ATLAS_STATE_VERSION, attempts: [], helpEvents: [], drafts: {} };
 }
 
+function validateAttemptChecks(activityId, version, checks, passed, { allowUnknownReferences = false } = {}) {
+  if (!Array.isArray(checks) || checks.length === 0) throw Error("ATLAS attempt checks must be a non-empty list of individual check results.");
+  const seen = new Set();
+  for (const check of checks) {
+    if (!check || typeof check !== "object" || Array.isArray(check)) throw Error("ATLAS attempt checks must contain { id, ok } objects.");
+    if (typeof check.id !== "string" || !check.id) throw Error("ATLAS attempt check missing id.");
+    if (seen.has(check.id)) throw Error("ATLAS attempt has duplicate check id " + check.id);
+    seen.add(check.id);
+    if (typeof check.ok !== "boolean") throw Error("ATLAS attempt check ok must be a boolean.");
+  }
+  const ref = getReferential(activityId, version);
+  if (!ref) {
+    if (!allowUnknownReferences) throw Error(`ATLAS attempt references unknown activity/version: ${activityId}@${version}.`);
+  } else {
+    const expected = new Set(ref.checks);
+    for (const id of seen) if (!expected.has(id)) throw Error(`ATLAS attempt has an unknown check id for ${activityId}@${version}: ${id}.`);
+    const missing = [...expected].filter((id) => !seen.has(id));
+    if (missing.length) throw Error(`ATLAS attempt is missing check results for ${activityId}@${version}: ${missing.join(", ")}.`);
+  }
+  const computedPassed = checks.every((c) => c.ok === true);
+  if (passed !== computedPassed) throw Error("ATLAS attempt passed must equal the combined individual check results.");
+}
+
 export function createAtlasAttempt({ id, activityId, version = 1, passed, checks = [], helpEventIds = [], at }) {
-  if (!id || typeof id !== "string") throw Error("ATLAS attempt needs an id.");
-  if (!activityId || typeof activityId !== "string") throw Error("ATLAS attempt needs an activityId.");
+  if (typeof id !== "string" || !id.trim()) throw Error("ATLAS attempt needs an id.");
+  if (typeof activityId !== "string" || !activityId.trim()) throw Error("ATLAS attempt needs an activityId.");
   if (!Number.isInteger(version) || version < 1) throw Error("ATLAS attempt version must be a positive integer.");
+  if (!knownActivityVersion(activityId, version)) throw Error(`ATLAS attempt references unknown activity/version: ${activityId}@${version}.`);
+  if (!isValidAtlasDate(at)) throw Error("ATLAS attempt at must be a real ISO 8601 date-time string.");
   if (typeof passed !== "boolean") throw Error("ATLAS attempt passed must be a boolean.");
-  if (!Array.isArray(checks) || !checks.every((c) => typeof c === "string")) throw Error("ATLAS attempt checks must be a list of check ids.");
-  if (!Array.isArray(helpEventIds) || !helpEventIds.every((h) => typeof h === "string")) throw Error("ATLAS attempt helpEventIds must be a list of ids.");
-  if (typeof at !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(at)) throw Error("ATLAS attempt at must be an ISO date string.");
+  if (!Array.isArray(helpEventIds) || !helpEventIds.every((h) => typeof h === "string" && h)) throw Error("ATLAS attempt helpEventIds must be a list of ids.");
+  if (new Set(helpEventIds).size !== helpEventIds.length) throw Error("ATLAS attempt helpEventIds contains a duplicate id.");
+  validateAttemptChecks(activityId, version, checks, passed);
   const attempt = {
     id,
     activityId,
@@ -75,26 +227,27 @@ export function createAtlasAttempt({ id, activityId, version = 1, passed, checks
     evaluationRef: evaluationRef(activityId, version),
     at,
     passed,
-    checks: [...checks],
+    checks: checks.map((c) => ({ id: c.id, ok: c.ok })),
     helpEventIds: [...helpEventIds],
     outcome: classifyAttempt({ passed, helpEventIds }),
   };
   return attempt;
 }
 
-export function createAtlasHelpEvent({ id, activityId, index = 1, at, type = "hint" }) {
-  if (!id || typeof id !== "string") throw Error("ATLAS help event needs an id.");
-  if (!activityId || typeof activityId !== "string") throw Error("ATLAS help event needs an activityId.");
-  if (!Number.isInteger(index) || index < 1) throw Error("ATLAS help event index must be a positive integer.");
+export function createAtlasHelpEvent({ id, activityId, version = 1, index = 1, at, type = "hint" }) {
+  if (typeof id !== "string" || !id.trim()) throw Error("ATLAS help event needs an id.");
+  if (typeof activityId !== "string" || !activityId.trim()) throw Error("ATLAS help event needs an activityId.");
+  if (!Number.isInteger(version) || version < 1) throw Error("ATLAS help event version must be a positive integer.");
+  if (!knownActivityVersion(activityId, version)) throw Error(`ATLAS help event references unknown activity/version: ${activityId}@${version}.`);
+  if (!Number.isInteger(index) || index < 1 || index > ATLAS_LIMITS.hintsPerActivity) throw Error("ATLAS help event index must be between 1 and " + ATLAS_LIMITS.hintsPerActivity + ".");
   if (type !== "hint") throw Error("ATLAS prototype only records hint help events.");
-  if (typeof at !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(at)) throw Error("ATLAS help event at must be an ISO date string.");
-  return { id, activityId, type, index, at };
+  if (!isValidAtlasDate(at)) throw Error("ATLAS help event at must be a real ISO 8601 date-time string.");
+  return { id, activityId, version, type, index, at };
 }
 
 const isRecord = (x) => Boolean(x) && typeof x === "object" && !Array.isArray(x);
-const isIso = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}T/.test(x);
 
-export function validateAtlasState(doc) {
+export function validateAtlasState(doc, { allowUnknownReferences = false } = {}) {
   if (!isRecord(doc)) throw Error("ATLAS state: expected an object.");
   if (doc.schema !== ATLAS_STATE_SCHEMA) throw Error("ATLAS state: schema must be " + ATLAS_STATE_SCHEMA);
   if (doc.version !== ATLAS_STATE_VERSION) throw Error("ATLAS state: unsupported version " + doc.version);
@@ -103,33 +256,46 @@ export function validateAtlasState(doc) {
   if (!isRecord(doc.drafts)) throw Error("ATLAS state: drafts must be an object.");
   if (doc.attempts.length > 5000) throw Error("ATLAS state: too many attempts.");
   if (doc.helpEvents.length > 5000) throw Error("ATLAS state: too many help events.");
+
+  const helpById = new Map();
+  for (const h of doc.helpEvents) {
+    if (!isRecord(h)) throw Error("ATLAS state: help event must be an object.");
+    if (typeof h.id !== "string" || !h.id.trim()) throw Error("ATLAS state: help event id missing.");
+    if (helpById.has(h.id)) throw Error("ATLAS state: duplicate help event id " + h.id);
+    if (typeof h.activityId !== "string" || !h.activityId.trim()) throw Error("ATLAS state: help event activityId missing.");
+    if (!Number.isInteger(h.version) || h.version < 1) throw Error("ATLAS state: help event version invalid.");
+    if (!allowUnknownReferences && !knownActivityVersion(h.activityId, h.version)) throw Error(`ATLAS state: help event references unknown activity/version: ${h.activityId}@${h.version}.`);
+    if (h.type !== "hint") throw Error("ATLAS state: help event type invalid.");
+    if (!Number.isInteger(h.index) || h.index < 1 || h.index > ATLAS_LIMITS.hintsPerActivity) throw Error("ATLAS state: help event index invalid.");
+    if (!isValidAtlasDate(h.at)) throw Error("ATLAS state: help event date invalid.");
+    helpById.set(h.id, h);
+  }
+
   const attemptIds = new Set();
   for (const a of doc.attempts) {
     if (!isRecord(a)) throw Error("ATLAS state: attempt must be an object.");
-    if (typeof a.id !== "string" || !a.id) throw Error("ATLAS state: attempt id missing.");
+    if (typeof a.id !== "string" || !a.id.trim()) throw Error("ATLAS state: attempt id missing.");
     if (attemptIds.has(a.id)) throw Error("ATLAS state: duplicate attempt id " + a.id);
     attemptIds.add(a.id);
-    if (typeof a.activityId !== "string" || !a.activityId) throw Error("ATLAS state: attempt activityId missing.");
+    if (typeof a.activityId !== "string" || !a.activityId.trim()) throw Error("ATLAS state: attempt activityId missing.");
     if (!Number.isInteger(a.version) || a.version < 1) throw Error("ATLAS state: attempt version invalid.");
     if (a.evaluationRef !== evaluationRef(a.activityId, a.version)) throw Error("ATLAS state: attempt evaluationRef does not match activity and version.");
-    if (!isIso(a.at)) throw Error("ATLAS state: attempt date invalid.");
+    if (!isValidAtlasDate(a.at)) throw Error("ATLAS state: attempt date invalid.");
     if (typeof a.passed !== "boolean") throw Error("ATLAS state: attempt passed must be boolean.");
-    if (!Array.isArray(a.checks) || !a.checks.every((c) => typeof c === "string")) throw Error("ATLAS state: attempt checks invalid.");
-    if (!Array.isArray(a.helpEventIds) || !a.helpEventIds.every((h) => typeof h === "string")) throw Error("ATLAS state: attempt helpEventIds invalid.");
+    if (!Array.isArray(a.helpEventIds) || !a.helpEventIds.every((h) => typeof h === "string" && h)) throw Error("ATLAS state: attempt helpEventIds invalid.");
+    if (new Set(a.helpEventIds).size !== a.helpEventIds.length) throw Error("ATLAS state: attempt helpEventIds contains a duplicate id.");
     if (!["independent", "with-help", "not-yet"].includes(a.outcome)) throw Error("ATLAS state: attempt outcome invalid.");
+    validateAttemptChecks(a.activityId, a.version, a.checks, a.passed, { allowUnknownReferences });
     if (a.outcome !== classifyAttempt(a)) throw Error("ATLAS state: attempt outcome contradicts its passed/help facts.");
+    const attemptTime = Date.parse(a.at);
+    for (const helpId of a.helpEventIds) {
+      const h = helpById.get(helpId);
+      if (!h) throw Error(`ATLAS state: attempt ${a.id} references a missing help event ${helpId}.`);
+      if (h.activityId !== a.activityId || h.version !== a.version) throw Error(`ATLAS state: help event ${helpId} belongs to another activity/version than attempt ${a.id}.`);
+      if (Date.parse(h.at) > attemptTime) throw Error(`ATLAS state: help event ${helpId} is dated after attempt ${a.id}.`);
+    }
   }
-  const helpIds = new Set();
-  for (const h of doc.helpEvents) {
-    if (!isRecord(h)) throw Error("ATLAS state: help event must be an object.");
-    if (typeof h.id !== "string" || !h.id) throw Error("ATLAS state: help event id missing.");
-    if (helpIds.has(h.id)) throw Error("ATLAS state: duplicate help event id " + h.id);
-    helpIds.add(h.id);
-    if (typeof h.activityId !== "string" || !h.activityId) throw Error("ATLAS state: help event activityId missing.");
-    if (h.type !== "hint") throw Error("ATLAS state: help event type invalid.");
-    if (!Number.isInteger(h.index) || h.index < 1) throw Error("ATLAS state: help event index invalid.");
-    if (!isIso(h.at)) throw Error("ATLAS state: help event date invalid.");
-  }
+
   const draftIds = Object.keys(doc.drafts);
   if (draftIds.length > 100) throw Error("ATLAS state: too many drafts.");
   for (const id of draftIds) {
@@ -137,7 +303,7 @@ export function validateAtlasState(doc) {
     if (!isRecord(d)) throw Error("ATLAS state: draft must be an object.");
     if (typeof d.html !== "string" || typeof d.css !== "string") throw Error("ATLAS state: draft html/css must be strings.");
     if (d.html.length > ATLAS_LIMITS.htmlChars || d.css.length > ATLAS_LIMITS.cssChars) throw Error("ATLAS state: draft exceeds size limits.");
-    if (!isIso(d.updatedAt)) throw Error("ATLAS state: draft date invalid.");
+    if (!isValidAtlasDate(d.updatedAt)) throw Error("ATLAS state: draft date invalid.");
   }
   return true;
 }
@@ -147,9 +313,9 @@ export function cloneAtlasState(state) {
   return JSON.parse(JSON.stringify(state));
 }
 
-export function exportAtlasBackup(state, exportedAt = new Date().toISOString()) {
-  validateAtlasState(state);
-  if (!isIso(exportedAt)) throw Error("ATLAS backup: exportedAt must be an ISO date string.");
+export function exportAtlasBackup(state, exportedAt = new Date().toISOString(), { allowUnknownReferences = false } = {}) {
+  validateAtlasState(state, { allowUnknownReferences });
+  if (!isValidAtlasDate(exportedAt)) throw Error("ATLAS backup: exportedAt must be a real ISO 8601 date-time string.");
   return { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt, data: cloneAtlasState(state) };
 }
 
@@ -157,15 +323,17 @@ export function parseAtlasBackup(doc) {
   if (!isRecord(doc)) throw Error("ATLAS backup: expected an object.");
   if (doc.format !== ATLAS_BACKUP_FORMAT) throw Error("ATLAS backup: format must be " + ATLAS_BACKUP_FORMAT);
   if (doc.version !== ATLAS_BACKUP_VERSION) throw Error("ATLAS backup: unsupported version " + doc.version);
-  if (!isIso(doc.exportedAt)) throw Error("ATLAS backup: exportedAt invalid.");
-  validateAtlasState(doc.data);
+  if (!isValidAtlasDate(doc.exportedAt)) throw Error("ATLAS backup: exportedAt invalid.");
+  // Preserve unknown historical activity references structurally, but never
+  // credit them (see creditedSkills) — they remain visible facts without skills.
+  validateAtlasState(doc.data, { allowUnknownReferences: true });
   return cloneAtlasState(doc);
 }
 
 const canonical = (x) => JSON.stringify(x);
 
 export function previewAtlasMerge(current, backupDoc) {
-  validateAtlasState(current);
+  validateAtlasState(current, { allowUnknownReferences: true });
   const backup = parseAtlasBackup(backupDoc);
   const conflicts = [];
   const report = {
@@ -202,10 +370,8 @@ export function previewAtlasMerge(current, backupDoc) {
   return report;
 }
 
-// Additive, idempotent merge: missing records are added, identical records
-// are ignored as duplicates, and conflicting records keep the current version.
 export function mergeAtlasBackup(current, backupDoc) {
-  validateAtlasState(current);
+  validateAtlasState(current, { allowUnknownReferences: true });
   const backup = parseAtlasBackup(backupDoc);
   const report = previewAtlasMerge(current, backup);
   const next = cloneAtlasState(current);
@@ -221,6 +387,31 @@ export function mergeAtlasBackup(current, backupDoc) {
   for (const [id, draft] of Object.entries(backup.data.drafts)) {
     if (!Object.hasOwn(next.drafts, id)) next.drafts[id] = cloneAtlasState(draft);
   }
-  validateAtlasState(next);
+  validateAtlasState(next, { allowUnknownReferences: true });
   return { state: next, report };
+}
+
+// Evidence projection: only structurally valid attempts with a known frozen
+// referential can credit skills. Unknown historical references are preserved
+// by state/merge but ignored here. This is practice evidence, not certification.
+export function creditedSkills(state) {
+  validateAtlasState(state, { allowUnknownReferences: true });
+  const helpById = new Map(state.helpEvents.map((h) => [h.id, h]));
+  const credited = {};
+  for (const attempt of state.attempts) {
+    if (!attempt.passed) continue;
+    if (!attempt.checks.every((c) => c.ok === true)) continue;
+    if (attempt.outcome !== "independent" && attempt.outcome !== "with-help") continue;
+    if (attempt.outcome === "independent" && attempt.helpEventIds.length) continue;
+    if (attempt.outcome === "with-help" && !attempt.helpEventIds.length) continue;
+    const ref = getReferential(attempt.activityId, attempt.version);
+    if (!ref) continue; // unknown historical reference: never credit skills
+    for (const skill of ref.skills) {
+      const entry = (credited[skill] ??= { independent: false, withHelp: false, attempts: 0 });
+      entry.attempts++;
+      if (attempt.outcome === "independent") entry.independent = true;
+      else entry.withHelp = true;
+    }
+  }
+  return credited;
 }
