@@ -81,13 +81,13 @@ def run_checks():
         check(f"runner serves the pandas wheel ({wheel})", st2 == 200, f"{st2}")
     except Exception as e:
         check("runner pyodide-lock.json readable", False, f"{st} {e}")
-    for path in ("/academy.mjs", "/python/runner-origin.json", "/index.html.bak"):
+    for path in ("/academy.mjs", "/python/runner-origin.json", "/index.html.bak", "/version.json"):
         st, _, _ = get(RUNNER + path, "HEAD")
         check(f"runner does not serve {path}", st == 404, str(st))
 
     if "--runner-only" not in sys.argv:
         # ---------- Academy (protected by Access) ----------
-        for path in ("/", "/python/runner-origin.json", "/academy.mjs"):
+        for path in ("/", "/python/runner-origin.json", "/academy.mjs", "/version.json"):
             st, h, body = get(HOST + path)
             loc = h.get("location", "")
             check(f"Academy {path}: anonymous visitor redirected to Cloudflare Access", st in (302, 303) and ".cloudflareaccess.com" in loc, f"{st} location={loc[:120]} body={body[:80]!r}")

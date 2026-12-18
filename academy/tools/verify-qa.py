@@ -8,11 +8,15 @@ Fails (exit 1) unless:
   such as python-runner/pyodide are allowed);
 - every file of academy/ and runner/ matches its manifest (sha256, size),
   with no extra and no missing file;
-- the product is the approved QA4 one: release.json names the pinned product
+- the product is the approved QA5 one: release.json names the pinned product
   commit, its source equals the checked-out built commit HEAD, and the Git
   diff from the pinned product to HEAD (tooling excluded) is recomputed here;
   nothing under academy/ may differ outside the reviewed QA fixes listed in
-  academy/deploy/qa-fixes.json (empty for QA4);
+  academy/deploy/qa-fixes.json (empty for QA5);
+- UX-003 version.json in the Academy bundle is present and exactly matches
+  release.json (schema, version, release, source, product, pyodide, packages);
+  it is generated build tooling and is covered by the manifest, not a
+  product-source difference;
 - the two bundles are strictly separate (no runner file or wheel in Academy,
   no Academy page, script or data in the runner);
 - the origins are the QA ones, in runner config.json, Academy's
@@ -33,7 +37,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "qa-dist"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
-EXPECTED_PRODUCT = "011d770ee7ea62d0e789ff08e8c7466b6960a7c4"
+EXPECTED_RELEASE = "qa5"
+EXPECTED_PRODUCT = "08452ac9f57e4e140230a4354863c99c8d38eee1"
 EXPECTED_PYODIDE = "314.0.8"
 EXPECTED_PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
@@ -57,17 +62,39 @@ def git_text(result):
 
 
 release = json.loads((DIST / "release.json").read_text(encoding="utf-8"))
-for key in ("source", "product", "academyOrigin", "runnerOrigin"):
+for key in ("source", "product", "release", "academyOrigin", "runnerOrigin"):
     if not release.get(key):
         fail(f"release.json: {key} missing")
+if release.get("release") != EXPECTED_RELEASE:
+    fail(f"release.json: unexpected release {release.get('release')}")
 if release.get("product") != EXPECTED_PRODUCT:
-    fail(f"release.json: product {release.get('product')} is not the approved QA4 product {EXPECTED_PRODUCT}")
+    fail(f"release.json: product {release.get('product')} is not the approved QA5 product {EXPECTED_PRODUCT}")
 if release.get("academyOrigin") != HOST or release.get("runnerOrigin") != RUNNER:
     fail("release.json: unexpected origins")
 if release.get("pyodide") != EXPECTED_PYODIDE:
     fail(f"release.json: unexpected Pyodide version {release.get('pyodide')}")
 if release.get("packages") != EXPECTED_PACKAGES:
     fail(f"release.json: unexpected packages {release.get('packages')}")
+
+# UX-003: generated static metadata, checked against the release values only.
+version_path = DIST / "academy" / "version.json"
+try:
+    version_meta = json.loads(version_path.read_text(encoding="utf-8"))
+except Exception as e:
+    fail(f"academy/version.json missing or unreadable: {e}")
+    version_meta = None
+if version_meta is not None:
+    expected_version = {
+        "schema": "skilltrail.academy.version",
+        "version": 1,
+        "release": EXPECTED_RELEASE,
+        "source": release.get("source"),
+        "product": release.get("product"),
+        "pyodide": release.get("pyodide"),
+        "packages": release.get("packages"),
+    }
+    if version_meta != expected_version:
+        fail("academy/version.json does not match release.json exactly (schema, version, release, source, product, pyodide, packages)")
 
 try:
     qa_fixes = json.loads((ROOT / "academy" / "deploy" / "qa-fixes.json").read_text(encoding="utf-8"))["fixes"]
@@ -101,11 +128,11 @@ if release.get("source") != head:
 
 product_result = git_command("rev-parse", "--verify", EXPECTED_PRODUCT + "^{commit}")
 if git_text(product_result) != EXPECTED_PRODUCT:
-    fail("pinned QA4 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
+    fail("pinned QA5 product commit is missing or does not resolve exactly: " + EXPECTED_PRODUCT)
 else:
     ancestor = git_command("merge-base", "--is-ancestor", EXPECTED_PRODUCT, head) if head else None
     if ancestor is None or ancestor.returncode != 0:
-        fail("pinned QA4 product commit is not an ancestor of the checked-out commit")
+        fail("pinned QA5 product commit is not an ancestor of the checked-out commit")
     elif head:
         diff_result = git_command("diff", "--name-only", EXPECTED_PRODUCT, head, "--", "academy", *TOOLING)
         if diff_result.returncode != 0:
