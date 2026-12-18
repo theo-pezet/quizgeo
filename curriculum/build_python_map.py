@@ -80,6 +80,8 @@ C = {
  "reproducible-analysis": ("Reproducible analysis (seeds, pinned versions, scripts over notebooks)", "extension", [], "Partly touched by py-outils-1 (notebooks) and py-ia-1 (seeds); not taught as a practice."),
  "seo-technical-audit": ("Technical SEO audit on saved HTML and explicit crawl fixtures", "extension", [], "Prepared for the SEO track: observable metadata, canonical, robots, link and duplicate checks on local synthetic HTML and explicit crawl fixtures; never a live crawl or a full-site ranking claim."),
  "data-engineering-pipelines": ("Data pipelines: extract, validate, deduplicate, load idempotently and export", "extension", [], "Mobile covers APIs, JSON and sqlite3 as vocabulary; Academy adds end-to-end reliability with simulated transports, logged rejects, idempotent loads and deterministic exports."),
+ "logistic-regression-from-scratch": ("Logistic regression from scratch with NumPy (stable sigmoid, log-loss, gradients, threshold)", "extension", [], "Mobile introduces Python for AI as reading vocabulary; Academy implements a classifier in NumPy with stable numerics, exact gradients and explicit prediction thresholds."),
+ "honest-model-evaluation": ("Honest model evaluation: leak-free splits, baselines, imbalanced metrics, threshold and overfitting", "extension", [], "Mobile has no modelling workflow; Academy practises train/validation/test separation before learned transformations, majority baseline, confusion metrics, cost-based validation threshold and limits of accuracy."),
 }
 assert all(c in U for v in C.values() for c, _ in v[2]), "unknown unit"
 concepts, links = [], []
@@ -119,12 +121,14 @@ P = {
    ["web-scraping", "http-requests", "regular-expressions", "urls-and-tracking-parameters", "seo-technical-audit", "data-validation", "csv-and-json-stdlib", "local-dev-environment"]),
  "api-data-pipeline": ("API data pipeline: paginate, retry and store simulated API responses in SQLite with validation, deduplication, deterministic exports and tests; runs locally with no live network or real key",
    ["http-requests", "web-apis-and-secrets", "exception-handling", "testing-with-pytest", "sql-from-python", "data-engineering-pipelines", "data-validation", "csv-and-json-stdlib", "debugging-and-logging", "local-dev-environment"]),
- "churn-model-from-scratch": ("Churn model from scratch: logistic regression in NumPy, a time-ordered split, honest evaluation (bridge to AI Engineering)",
-   ["numpy-arrays", "functions", "reproducible-analysis", "statistical-tests-in-python", "reviewing-generated-code", "model-training-loop"]),
+ "churn-model-from-scratch": ("Churn model from scratch: logistic regression in NumPy, leak-free train/validation/test split, imbalanced metrics, validation threshold and honest evaluation (bridge to AI Engineering)",
+   ["numpy-arrays", "logistic-regression-from-scratch", "honest-model-evaluation", "data-validation", "reproducible-analysis", "reviewing-generated-code", "writing-code-from-scratch", "files-and-paths", "csv-and-json-stdlib"]),
 }
 ids = {c["id"] for c in concepts}
 projects = []
-AVAILABLE = {"utm-url-cleaner", "seo-crawl-audit", "api-data-pipeline"}  # built in Academy; checked by academy/curriculum.test.mjs
+# Project 1 is built as exercise steps and Projects 2-7 as implemented templates
+# (academy/python/content/projects.mjs); checked by academy/curriculum.test.mjs.
+AVAILABLE = {"utm-url-cleaner", "campaign-performance-report", "weekly-report-automation", "ab-test-reanalysis", "seo-crawl-audit", "api-data-pipeline", "churn-model-from-scratch"}
 for pid, (label, applied) in P.items():
     projects.append({"id": pid, "labels": {"en": label}, "status": "available" if pid in AVAILABLE else "proposed"})
     for cid in applied:

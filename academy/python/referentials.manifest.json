@@ -92,6 +92,21 @@
     "py6.seo-page@1": "462e707f701c09acff5cbd46ebb301c8266ba86929108d828ce94254dc05f5c1",
     "py6.sql-queries@1": "b43d506d0eb7b7abc00dae486bdcfeb99618bdb05be7a868296f671af98e6cf4",
     "py6.sql-schema@1": "5ce69171fd406da24125620b308fc5d6b28f82cf87d0b1f324cc8b63cfade1d5",
-    "py6.transform@1": "b617a5a1a013e16ccac2c2cb573d35b0863763ed5189af33437f1222b3403781"
+    "py6.transform@1": "b617a5a1a013e16ccac2c2cb573d35b0863763ed5189af33437f1222b3403781",
+    "py7.ai-audit@1": "7f3702e28b2b02dafd453f69e3c2ba3347456d86f76b116827ce7ab06e129bee",
+    "py7.baseline@1": "06eabe68261933313b526f1ba4687c79c018cb15223d68b3ebda300913aaff5e",
+    "py7.debug-leakage@1": "8b8d1019c72c535b6ac3ba5917eb2e597b8fc9ff2b45a66443f5bb0f974f6403",
+    "py7.early-stop@1": "afc8bba5d6c57cb2ce28d80f48fa8ea55a7ed001210a3ecbf3ab7a7e440b74a0",
+    "py7.log-loss-gradient@1": "97f3ac9dce4efba20089758e4b3e9a0e86c05b1dcfb0a7bf251764b468089150",
+    "py7.logistic-predict@1": "2d271e5e9e5787e1de3b66b4902cb4c4ebd4ad416ed98473cc445a16623e6e4d",
+    "py7.logistic-train@1": "352b9b68c707b6d1eee0a8060e3c5dd340b7a23fcfc5e1de329195ba9f13fc5d",
+    "py7.metrics@1": "eafec289a9051ddd9596910452d3408bc948f2c85b2310ee8f91329ca4947b9e",
+    "py7.numpy-linear@1": "39478bf2026cf5c15d05a388fdc0f4491614a18d180f589dfe546570abefbf3a",
+    "py7.numpy-masks@1": "b3b7fc9ac02062132369c7680704eb63213570d905375eeb15a2b0ee653f87ad",
+    "py7.numpy-shapes@1": "78835d19b9fcce19300232b79d03d1bb1cec1906705f36526b3d506ad3a7b6b1",
+    "py7.read-model@1": "bdd097e9afccbac258db297f2f7f8f435972d2b91fa896d39498e2f6288cf969",
+    "py7.sigmoid-stable@1": "1412653bafccf10070e0f416ef895735d360db14cf9a9c398e0f3bd7962a0dc9",
+    "py7.split-scale@1": "3dd88445b20b1d198e2f6d068555161389ea9f042dd5ee98100dc27b8d5f810f",
+    "py7.threshold@1": "1140e17829fa23c905481a537f2d70a751b3978a07ec810abd2d561de6a727d7"
   }
 }

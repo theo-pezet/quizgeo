@@ -1,8 +1,8 @@
 # Skilltrail Academy — état courant
 
-- **Dernière mise à jour :** 2026-12-18 (FORGE 6 — Web & Data Engineering)
-- **Base de la mission FORGE 6 :** `academy/core` @ `10a2a4fb0dd1038296eaf5da7a078181bfa08d70` (lui-même issu de `academy/checkpoint-qa` @ `9a35e2e3c68795b665dd15882f01736428efb6b5`)
-- **Branche de développement :** `academy/forge-6` (créée depuis `academy/core` ; push et PR brouillon vers `academy/core` uniquement sur cette branche, aucune fusion)
+- **Dernière mise à jour :** 2026-12-18 (FORGE 7 — Towards AI Engineering)
+- **Base de la mission FORGE 7 :** `academy/forge-6` @ `81d572b5bc42cd70df7392b25e58e3746ef612ff` (accepté après CI)
+- **Branche de développement :** `academy/forge-7` (créée depuis `academy/forge-6` ; push et PR brouillon vers `academy/forge-6` uniquement sur cette branche, aucune fusion)
 
 Ce document est la synthèse courante. Les détails chronologiques restent dans `HANDOFF.md` ; les procédures spécialisées dans les documents cités en fin de page.
 
@@ -14,13 +14,16 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 - Le déploiement QA reste distinct du produit : Cloudflare Access protège `skilltrail-qa.theo-pezet.fr`, le Runner Python est sur une origine séparée, et `verify-qa.py` épingle le produit P4 (`011d770…`) avec liste `qa-fixes.json` vide. Toute nouvelle évolution de packaging exige une autorisation distincte.
 - `academy/core` porte la mission ACADEMY CORE 01 (contrat commun des laboratoires, découplage progressif, stratégie de stockage, UX-001) ; aucune fusion dans QA et aucun déploiement.
 - `academy/forge-6` porte FORGE 6 (Module 6 Web & Data Engineering, Projets 5 SEO Crawl Audit et 6 API Data Pipeline, durcissement LOT 2 des collisions du registre, prolongement `.html` en données inertes) ; aucune fusion dans QA/core et aucun déploiement.
+- `academy/forge-7` porte FORGE 7 (Module 7 Towards AI Engineering, Projet 7 Churn Model from Scratch, correction de la source de disponibilité des Projets 2–4, 15 référentiels `py7.*@1` append-only) ; aucune fusion dans QA/forge-6/core et aucun déploiement.
 - Personal Alpha (`skilltrail.theo-pezet.fr`) n'est configuré ni déployé par ce dépôt.
 
 ## Laboratoires et modules
 
 - **Finance & Analytics** : v1 clôturée pour usage alpha personnel (`FINANCE-LAB-V1.md`) ; 9 chapitres, 73 leçons, 3 missions ; workspace CAC historique ; preuves et politique `evidence.mjs` v2, passeport Finance séparé.
-- **FORGE — Python Workspace** : modules 0 à 6 présents, soit 88 activités (module 3 scindé standard library / pandas ; Module 6 Web & Data Engineering : 15 activités sur fixtures locales et transports simulés, sans réseau réel ni clé réelle). Projets 1 à 6 implémentés : UTM Cleaner, Campaign Performance Report, A/B Test Re-analysis, Weekly Report Automation, SEO Crawl Audit, API Data Pipeline ; le module 7 et le projet 7 restent à construire (`ROADMAP.md`, `PYTHON-CURRICULUM.md`). SQLite est disponible dans Pyodide 314.0.8 (SQLite 3.39.0, standard library, aucun wheel ajouté) ; les fichiers `.html` sont des données texte inertes, jamais rendues ni exécutées.
-- **Passeport Python** : politique `python@2`, `python@1` conservée pour relecture ; référentiels d'évaluation figés par exercice et version (`python/referentials.mjs`, `evaluationRef` sur les nouvelles tentatives, références inconnues signalées sans être comptées) ; 16 entrées `py6.*` ajoutées de façon append-only (15 `@1` + `py6.load-sqlite@2`) et manifeste SHA-256 à 91 entrées ; 12 nouvelles compétences (chacune pratiquée par au moins deux activités) ; preuves Finance et Python jamais fusionnées.
+- **FORGE — Python Workspace** : modules 0 à 7 présents, soit 103 activités (module 3 scindé standard library / pandas ; Module 6 Web & Data Engineering : 15 activités sur fixtures locales et transports simulés ; Module 7 Towards AI Engineering : 15 activités NumPy + bibliothèque standard uniquement, sans PyTorch/TensorFlow/scikit-learn ni nouveau package). Projets 1 à 7 implémentés : UTM Cleaner, Campaign Performance Report, A/B Test Re-analysis, Weekly Report Automation, SEO Crawl Audit, API Data Pipeline, Churn Model from Scratch (`ROADMAP.md`, `PYTHON-CURRICULUM.md`). SQLite disponible dans Pyodide 314.0.8 (SQLite 3.39.0, standard library) ; fichiers `.html` inertes jamais rendus ni exécutés ; aucune fusion ATLAS/NEURAL.
+- **Passeport Python** : politique `python@2`, `python@1` conservée pour relecture ; référentiels d'évaluation figés par exercice et version (`python/referentials.mjs`, `evaluationRef` sur les nouvelles tentatives, références inconnues signalées sans être comptées) ; 16 entrées `py6.*` + 15 entrées `py7.*@1` ajoutées de façon append-only et manifeste SHA-256 à 106 entrées ; 18 nouvelles compétences au total sur FORGE 6–7 (chacune pratiquée par au moins deux activités) ; 61 compétences Python ; preuves Finance et Python jamais fusionnées. Voir une solution ne donne jamais de preuve autonome (`python@2`).
+- **Projet 7 — Churn Model from Scratch (FORGE 7)** : template `churn-model`, dataset synthétique local reproductible `datasets/churn/churn-2026.csv` (1 000 clients, 7 variables, 277 résiliations = 27,7 %, générateur `tools/make-churn-dataset.py`, seed 7101), modules `churn/prepare.py`, `churn/model.py`, `churn/evaluate.py` à compléter, `main.py`/`churn/load.py`/`churn/report.py` fournis, tests indépendants sur données fabriquées (4 tests), grille 8 points, modèle et README/SYNTHESIS. Split train/validation/test avant transformations apprises, scaler sur train uniquement, baseline majoritaire, régression logistique NumPy stable, métriques de confusion, seuil choisi sur validation par coût puis gelé pour un test unique ; sorties déterministes (`metrics.json`, `churn_report.md`, `predictions_test.csv`, `run.log`).
+- **Carte des projets (correction FORGE 7)** : `academy/python/content/projects.mjs` est le registre canonique des templates implémentés (`PROJECT_TEMPLATES`, `PROJECT_ID_BY_TEMPLATE`, `AVAILABLE_PROJECT_IDS`) ; `ui.mjs` s'en sert, `curriculum/python-activities.json` expose `availableProjects`, et `curriculum.test.mjs` vérifie la disponibilité par l'union des étapes Projet 1 et de `availableProjects`. Les Projets 1 à 7 sont désormais tous `available` dans la carte (les Projets 2–4 étaient à tort `proposed` alors que leurs templates existaient) ; aucune tentative, preuve, référence ou sauvegarde historique n'a été modifiée.
 - **Projets 5 et 6 (FORGE 6)** : templates multi-fichiers sur la page Projects, fichiers modèles à compléter, tests propres sur données fabriquées, grille d'auto-évaluation en 8 points et réponse modèle ; Projet 5 combine corpus HTML local et export crawl explicite (statuts/redirections/erreurs réseau jamais déduits du HTML), Projet 6 simule pagination/retries/validation/déduplication/SQLite idempotent/exports déterministes avec transport injecté et jeton de démonstration local. Les deux tournent et exportent dans le Runner isolé.
 - **Autres laboratoires** (ATLAS, NEURAL, SEO/GEO, Paid Acquisition, Marketing Strategy, CMO Leadership) : entrées planifiées, métadonnées seules, aucun contenu ni activité.
 - **Contrat commun (CP-012, `academy/core`)** : `academy/labs.mjs` définit `defineLab`/`createLabRegistry` (contrat léger, pas de plugins distants) ; `academy/labs-finance.mjs` et `academy/labs-python.mjs` intègrent les deux laboratoires existants ; `academy/ui-kit.mjs` extrait les primitives d'interface du shell ; `academy.mjs` résout pages, actions, événements, formulaires, passeport et bannières de révision via le registre. Détail dans `LABS.md`. **LOT 2 (`academy/forge-6`)** : les revendications multiples de page, action, formulaire ou section de sauvegarde échouent désormais explicitement (plus de choix silencieux du premier laboratoire) ; conventions de nommage/responsabilité documentées dans `LABS.md` §3.1 et couvertes par `labs.test.mjs`.
@@ -35,18 +38,17 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 
 ## Prochaines priorités
 
-1. Revue indépendante de `academy/forge-6` (Module 6, Projets 5–6, LOT 2) et de la PR brouillon vers `academy/core`, puis de `academy/core` (CP-011/012/013, UX-001).
-2. Poursuite de FORGE : module 7 et projet 7 (Churn Model from Scratch), sans démarrer ATLAS.
+1. Revue indépendante de `academy/forge-7` (Module 7, Projet 7, correction carte des projets) et de la PR brouillon vers `academy/forge-6`, puis des branches `academy/forge-6`/`academy/core`.
+2. Clôture de FORGE : audit final (isolation multi-moteurs, migration réelle, CI scientifique verte sur deux runs consécutifs, test utilisateur de Théo) ; aucun démarrage d'ATLAS/NEURAL sans mission dédiée.
 3. Décider UX-003 et, si autorisé, évolution de packaging distincte pour exposer la version chargée.
-4. Préparer ATLAS et NEURAL sur le contrat commun, sans développement prématuré.
-5. Vérifications complémentaires restantes : CP-001, CP-004, CP-006, CP-007, CP-009, CP-010, CP-014, UX-002, UX-004.
+4. Vérifications complémentaires restantes : CP-001, CP-004, CP-006, CP-007, CP-009, CP-010, CP-014, UX-002, UX-004 ; surveiller les tests `test_warm_start_with_service_worker` et CP-014.
 
 ## Références
 
 - `AGENTS.md` : règles communes Academy.
 - `QA.md` : stratégie de tests, commandes, registre des anomalies.
 - `DECISIONS.md` : décisions architecturales et techniques.
-- `HANDOFF.md` : historique détaillé jusqu'à Forge tranche 5 et mission FORGE 6 (et notes QA dans `DEPLOY-QA.md`).
+- `HANDOFF.md` : historique détaillé jusqu'à Forge tranche 5 et missions FORGE 6–7 (et notes QA dans `DEPLOY-QA.md`).
 - `ROADMAP.md`, `content/PROGRAM.md`, `FINANCE-LAB-V1.md` : produit et contenus Finance.
 - `PYTHON-WORKSPACE.md`, `PYTHON-CURRICULUM.md`, `TESTING-PYTHON.md`, `python/PROTOCOL.md`, `python/STORAGE.md` : FORGE et Runner.
 - `LABS.md` : contrat commun des laboratoires, registre, intégration Finance/Python, stratégie de stockage et sauvegarde.

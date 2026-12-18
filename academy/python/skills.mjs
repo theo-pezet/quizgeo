@@ -67,6 +67,12 @@ export const PYTHON_SKILLS = Object.freeze(Object.fromEntries([
   S("sql-from-python", "interpret", "Explain joins, NULL aggregates and parameterised queries"),
   S("data-engineering-pipelines", "write", "Extract, validate, deduplicate, load and export data idempotently"),
   S("data-engineering-pipelines", "interpret", "Explain rejected rows, idempotent reruns and missing-value exports"),
+  S("numpy-arrays", "write", "Build, reshape, index, mask and vectorise NumPy arrays"),
+  S("numpy-arrays", "interpret", "Reason about shapes, axes, broadcasting and matrix products"),
+  S("logistic-regression-from-scratch", "write", "Implement sigmoid, log-loss, gradients, training and prediction in NumPy"),
+  S("logistic-regression-from-scratch", "interpret", "Interpret probabilities, coefficients, loss and thresholds honestly"),
+  S("honest-model-evaluation", "write", "Split, scale without leakage, compute confusion metrics, baselines and thresholds"),
+  S("honest-model-evaluation", "interpret", "Explain imbalance, baselines, overfitting, leakage and causal limits"),
 ]));
 
 // Objectives of the Module 0 and 1 exercises (Module 2 declares its own):

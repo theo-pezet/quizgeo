@@ -643,6 +643,30 @@
     "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
     "date": "2026-12-15"
    }
+  },
+  {
+   "id": "logistic-regression-from-scratch",
+   "labels": {
+    "en": "Logistic regression from scratch with NumPy (stable sigmoid, log-loss, gradients, threshold)"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile introduces Python for AI as reading vocabulary; Academy implements a classifier in NumPy with stable numerics, exact gradients and explicit prediction thresholds.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "honest-model-evaluation",
+   "labels": {
+    "en": "Honest model evaluation: leak-free splits, baselines, imbalanced metrics, threshold and overfitting"
+   },
+   "decision": {
+    "status": "academy-extension",
+    "reason": "No mobile lesson; needed for data analysis or AI work in Academy. Mobile has no modelling workflow; Academy practises train/validation/test separation before learned transformations, majority baseline, confusion metrics, cost-based validation threshold and limits of accuracy.",
+    "by": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)",
+    "date": "2026-12-15"
+   }
   }
  ],
  "projects": [
@@ -651,7 +675,7 @@
    "labels": {
     "en": "Campaign performance report: from a raw ads export to CPA and ROAS by channel, a chart and a written conclusion"
    },
-   "status": "proposed"
+   "status": "available"
   },
   {
    "id": "utm-url-cleaner",
@@ -665,14 +689,14 @@
    "labels": {
     "en": "Weekly report automation: a folder of exports becomes a week-over-week report, logged and robust; run on a schedule on your own computer"
    },
-   "status": "proposed"
+   "status": "available"
   },
   {
    "id": "ab-test-reanalysis",
    "labels": {
     "en": "A/B test re-analysis: recompute a test's effect, interval and power in code and compare with the Finance Lab"
    },
-   "status": "proposed"
+   "status": "available"
   },
   {
    "id": "seo-crawl-audit",
@@ -691,9 +715,9 @@
   {
    "id": "churn-model-from-scratch",
    "labels": {
-    "en": "Churn model from scratch: logistic regression in NumPy, a time-ordered split, honest evaluation (bridge to AI Engineering)"
+    "en": "Churn model from scratch: logistic regression in NumPy, leak-free train/validation/test split, imbalanced metrics, validation threshold and honest evaluation (bridge to AI Engineering)"
    },
-   "status": "proposed"
+   "status": "available"
   }
  ],
  "links": [
@@ -1779,7 +1803,19 @@
   {
    "from": "project:churn-model-from-scratch",
    "type": "applies",
-   "to": "concept:functions",
+   "to": "concept:logistic-regression-from-scratch",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:honest-model-evaluation",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:data-validation",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {
@@ -1791,19 +1827,25 @@
   {
    "from": "project:churn-model-from-scratch",
    "type": "applies",
-   "to": "concept:statistical-tests-in-python",
-   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
-  },
-  {
-   "from": "project:churn-model-from-scratch",
-   "type": "applies",
    "to": "concept:reviewing-generated-code",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   },
   {
    "from": "project:churn-model-from-scratch",
    "type": "applies",
-   "to": "concept:model-training-loop",
+   "to": "concept:writing-code-from-scratch",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:files-and-paths",
+   "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
+  },
+  {
+   "from": "project:churn-model-from-scratch",
+   "type": "applies",
+   "to": "concept:csv-and-json-stdlib",
    "reviewedBy": "Claude (Forge lot A, read from the mobile content; to be confirmed by Théo and ChatGPT)"
   }
  ]
