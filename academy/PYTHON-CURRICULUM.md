@@ -2,7 +2,8 @@
 
 **Status:**
 - Lots A and B were validated by ChatGPT (Forge tranche 1).
-- **Forge tranche 2 built Module 0, Module 1 and Project 1** (the UTM cleaner). They are listed in `curriculum/python-activities.json`, which is generated from the content and checked in CI. The other modules and projects are still proposals (`status: proposed` in the map).
+- **Forge tranche 2 built Module 0, Module 1 and Project 1** (the UTM cleaner). They are listed in `curriculum/python-activities.json`, which is generated from the content and checked in CI.
+- **Forge 6 (tranche 6) built Module 6 and Projects 5 and 6** on `academy/forge-6`: 15 Module 6 activities, two new Academy-extension concepts (`seo-technical-audit`, `data-engineering-pipelines`), 12 new skills and 16 appended frozen referentials (15 `py6.*@1` + `py6.load-sqlite@2`; 91 entries in the append-only manifest). Projects 5 and 6 are templates plus project-tagged module activities and are marked `available` in the map; Module 7 and Project 7 remain proposals.
 - Nothing in the mobile app was changed.
 
 **Files:**
@@ -56,15 +57,15 @@ The exercise forms break down as follows:
 5. **Ids are preserved.** The map uses the mobile unit ids and card ids as they are. A card-level link is checked to belong to its unit. All 269 cards are covered, because every unit is either mapped whole or split card by card.
 
 ### The map in numbers (`curriculum/python.json`)
-There are 50 concepts, each with a dated, reviewable decision:
+There are 53 concepts, each with a dated, reviewable decision (updated in Forge 6):
 
 | Decision | Concepts | Detail |
 |---|---|---|
-| Practice planned | 42 | 36 in the browser workspace; 2 on the learner's computer (local environment, scheduling); 4 in later labs (Git, FastAPI, the training loop, transformers) |
+| Practice planned | 43 | 37 in the browser workspace; 2 on the learner's computer (local environment, scheduling); 4 in later labs (Git, FastAPI, the training loop, transformers) |
 | Theory only | 2 | `user-input`, `modules-and-packages` |
-| Academy extension | 6 | writing from scratch, descriptive statistics, statistical tests, time series, data validation, reproducible analysis |
+| Academy extension | 8 | writing from scratch, descriptive statistics, statistical tests, time series, data validation, reproducible analysis, SEO technical audit, data-engineering pipelines |
 
-The map also has 79 `teaches` links from mobile, and 56 `applies` links from 7 proposed projects. **Every link was written after reading the unit**, never inferred from a name. Each one is marked as reviewed by Claude, pending confirmation by Théo and ChatGPT.
+The map also has 81 `teaches` links from mobile, and 62 `applies` links from 7 projects (3 marked available: UTM cleaner, SEO Crawl Audit, API Data Pipeline). **Every link was written after reading the unit**, never inferred from a name. Each one is marked as reviewed by Claude, pending confirmation by Théo and ChatGPT. Projects 2–4 have standalone templates from earlier tranches but remain `proposed` in the map's step-activity convention, unchanged here.
 
 ## 2. Proposed Academy programme (lot B)
 
@@ -83,7 +84,7 @@ The map also has 79 `teaches` links from mobile, and 56 `applies` links from 7 p
 | 3 | **Data analysis with pandas** — read, check, clean, group, join, chart | `py-9`, `py-10`, `py-11`, `py-data-1` | guided notebooks-as-scripts on one campaign dataset | **Project 2 — Campaign performance report** |
 | 4 | **Statistics with Python** — descriptive statistics, intervals, tests, power, all re-done in code | Finance Lab ch. 6–7 (Academy extension) | each result is checked against the Finance Lab figures | **Project 3 — A/B test re-analysis** |
 | 5 | **Dates, time series and automation** — datetime, resample, rolling, week-over-week; scripts that run unattended | `py-regex-1` (dates), `py-outils-1`, `py-web-1` (cron), `py-case-1` | in the browser, then exported | **Project 4 — Weekly report automation** (scheduled on the learner's computer) |
-| 6 | **Web data** — HTTP and APIs on recorded responses, parsing saved HTML, SQLite | `py-12`, `py-http-1`, `py-web-1`, `py-sql-1` | no live network in the browser | **Project 5 — SEO crawl audit** (prepares the SEO track); **Project 6 — API data pipeline** (run live locally) |
+| 6 | **Web data** — HTTP and APIs on recorded/simulated responses, parsing saved HTML, SQLite | `py-12`, `py-http-1`, `py-web-1`, `py-sql-1` | no live network in the browser | **Project 5 — SEO crawl audit** (local HTML + explicit crawl fixture; prepares the SEO track); **Project 6 — API data pipeline** (simulated local fixture, no live network or real key) |
 | 7 | **Towards AI Engineering** — NumPy arrays, a model from scratch, honest evaluation | `py-ia-1`, `py-advanced-1`, `py-oop-1` | NumPy only (no PyTorch in the browser) | **Project 7 — Churn model from scratch** |
 
 ### Opinions (argued)
@@ -197,3 +198,27 @@ Tests are plain functions with `assert`, in the pytest style. **pytest is not of
 **Lot C · consolidation.** Every skill now has at least two different activities: ranking with eligibility and ties; form fields to types; a weekly digest's three crashes; an email normalisation that merged people; a three-function traceback; an AI helper's side effect; another shop's export by month in pandas; a logging validation step; a monthly-summary repair; a dashboard review covering the interpretation skills.
 
 **Mobile.** Module 5 links to the existing units (Regex, dates and files; Files, modules and network errors; The developer's workshop; Handle errors). Statistics with SciPy and time series in pandas are Academy extensions (no mobile unit), shown as such on their pages; the mobile content is unchanged.
+
+## 7. Built in Forge 6 (tranche 6)
+
+**Module 6 — Web & Data Engineering** (`python/content/module6.mjs`, 15 activities: 13 coding exercises and 2 question sets) covers the five requested blocks on local synthetic fixtures and injected transports only. No live network, real API key or real-site crawl is used, and saved HTML is parsed as text, never executed.
+
+| Block | Activities |
+|---|---|
+| URLs, encoding, dedup, link analysis | `py6.normalize-url` (canonical URLs, tracking removal, sorting, percent-encoding, refusals), `py6.link-map` (saved HTML anchors with `html.parser`, internal/external/duplicates/skipped) |
+| Saved HTML and technical SEO | `py6.seo-page` (observable title/description/robots/canonical/headings), `py6.seo-duplicates` (duplicate titles/descriptions, 3-word shingle Jaccard near-duplicates, short snippets and missing values ignored) |
+| HTTP / APIs | `py6.http-status` (status families, JSON content-type parsing, retryable set incl. 408/429 and 500/502/503/504 vs 501), `py6.pagination` (cursor loop guard and max_pages refusal), `py6.retry` (bounded retry, capped exponential backoff, numeric Retry-After, no secret leaks), `py6.api-key` (environment token, header validation, redaction of raw and URL-encoded secrets) |
+| SQL | `py6.sql-schema` (SQLite primary keys, foreign key + cascade, CHECK constraints, nullable conversions, index), `py6.sql-queries` (LEFT JOIN, GROUP BY, HAVING threshold, NULL counts, ORDER BY, parameterised `?` against injection) |
+| Data engineering | `py6.transform` (validation reasons, normalisation, first valid id wins, missing discount stays None vs 0), `py6.load-sqlite` (validation before transaction, upsert idempotence, rollback, SQL NULL preserved), `py6.export` (deterministic sorted CSV/JSON, two-decimal amounts, quoting, empty/null missing values), `py6.read-api` and `py6.read-data` (interpretation questions) |
+
+**SQLite availability.** The browser Runner was checked directly in Pyodide 314.0.8: `import sqlite3` works and reports SQLite 3.39.0 with in-memory foreign keys, CHECK constraints and `ON CONFLICT` upserts. No new wheel or package was added; Module 6 and Projects 5–6 need only the standard library.
+
+**Skills added (12):** `web-scraping.write/interpret`, `seo-technical-audit.write/interpret`, `http-requests.write/interpret`, `web-apis-and-secrets.write/interpret`, `sql-from-python.write/interpret`, `data-engineering-pipelines.write/interpret`. New Academy-extension concepts `seo-technical-audit` and `data-engineering-pipelines` were added to `curriculum/python.json`; the project links for SEO (removed the unused pandas concepts) and API now match the actual projects. Every new skill is evidenced by at least two distinct activities so Python Reviews can check retention, and the 15 `py6.*@1` entries plus `py6.load-sqlite@2` were appended to `referentials.mjs` and the append-only manifest (75 → 91 entries) without touching any historical referential. The v2 bump maps `test_idempotent_rerun_and_update` to the interpretation skill; `py6.load-sqlite@1` stays frozen.
+
+**Fixtures.** `datasets/seo/crawl.csv` and `datasets/seo/site/*.html` form the fictional Brightleaf corpus: 9 explicit crawl rows (200, 301 redirect, 404, 500, network timeout) and 6 saved HTML pages with deliberate observable issues (missing description, duplicate title/copy with canonical pointing elsewhere, missing h1/canonical, noindex, skipped heading level, duplicate/broken/redirecting internal links). `datasets/api/fixture.json` is a scripted 3-page simulated API (503 retry, 429 with Retry-After, timeout retry, 12 raw records → 5 accepted, 7 rejected) loaded only by the given `FixtureTransport`. Both fixtures use reserved `.example` domains and a dummy local token.
+
+**Project 5 — SEO Crawl Audit** (`python/content/project5.mjs`, template `seo-crawl-audit`). Files: given `main.py`, `seo/crawl.py`, `seo/report.py`, tests and README; learner writes `seo/extract.py` and `seo/audit.py` plus `SYNTHESIS.md`. It merges saved HTML facts with the explicit crawl export, never infers HTTP status from HTML, validates link targets only against supplied rows, produces prioritised JSON/CSV/Markdown reports deterministically (18 issues on the fixture) and logs errors with exit code 1. Eight-point self-assessment grid, model answer and model files; own tests use hand-made HTML/crawl rows. `.html` files are now allowed as inert text data in projects and fixtures, still never rendered or executed.
+
+**Project 6 — API Data Pipeline** (`python/content/project6.mjs`, template `api-data-pipeline`). Files: given `main.py`, `pipeline/fixture_api.py` (deterministic `FixtureTransport`, no network), tests and README; learner writes `pipeline/client.py`, `pipeline/transform.py`, `pipeline/store.py` plus `SYNTHESIS.md`. It retries bounded transient failures/Retry-After, validates JSON/envelopes, follows cursors with loop guard, normalises/deduplicates with rejects rationale, loads SQLite via upsert in one transaction, exports deterministic `orders.csv`/`orders.json`/`rejects.csv` and appends a secret-free `run.log`; token comes from an environment variable or a clearly fake demo token. Eight-point grid, model answer and model files; own tests use hand-made transports/fixtures and demonstrate token non-leakage, rerun idempotence and failure logging.
+
+**Mobile.** Module 6 links to the existing web/SQL mobile units (`py-12`, `py-13`, `py-web-1`, `py-http-1`, `py-sql-1`, `py-10`, `py-9`, `py-1` etc. as appropriate); the two new concepts are marked Academy extensions, shown as such on the page. Nothing in mobile was changed.

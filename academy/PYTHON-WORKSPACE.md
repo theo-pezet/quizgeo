@@ -1,4 +1,4 @@
-# Python Workspace — v1 (Forge tranches 2–5)
+# Python Workspace — v1 (Forge tranches 2–6)
 
 **Status:**
 - Built in Academy, in `academy/python/` (interface, storage, content) and `academy/python-runner/` (the runner, served on its own origin).
@@ -21,9 +21,9 @@ Related documents:
 | Storage | Format 2 in IndexedDB (`skilltrail-python`), migrated from `localStorage` (`skilltrail.python.v1`, kept), independent of the Finance Lab save (STORAGE.md): autosave, revision history, test runs, hints and solution, projects, grids, validated import |
 | Projects (tranche 4) | Multi-file projects: files and folders, an explicit entry point, data files, the learner's own test files, README; history per file, deleted files kept and restorable, export `.zip`, bounded `.zip` import (§2) |
 | Reviews (tranche 4) | Python Reviews v1: pick a skill, get another activity, start from its starting code (§3) |
-| Content | 72 activities: Modules 0–2, Module 3 (standard library, then pandas), Module 4 Statistics with Python (11), Module 5 Dates, time series & automation (11), and second activities for every skill that had one (tranche 5). Projects 1–4: UTM cleaner, Campaign Performance Report, A/B Test Re-analysis, Weekly Report Automation. See PYTHON-CURRICULUM.md §3–6 |
+| Content | 88 activities: Modules 0–2, Module 3 (standard library, then pandas), Module 4 Statistics with Python (11), Module 5 Dates, time series & automation (12), second activities for skills that had one (tranche 5), and Module 6 Web & Data Engineering (15: URLs/HTML/SEO, simulated HTTP/APIs, SQLite, data pipeline, two question sets). Projects 1–6: UTM cleaner, Campaign Performance Report, A/B Test Re-analysis, Weekly Report Automation, SEO Crawl Audit, API Data Pipeline. See PYTHON-CURRICULUM.md §3–7 |
 | Editor (tranche 5) | A textarea by default; CodeMirror 6 as an option for projects (§1 "CodeMirror") |
-| Data files (tranche 5) | Datasets of Modules 4–5 and Projects 3–4 are static files under `python/datasets/`, fetched from Academy's origin only when an activity runs or a template project is created (`python/datafiles.mjs`) |
+| Data files (tranche 5/6) | Datasets of Modules 4–6 and Projects 3–6 are static files under `python/datasets/` (CSV, JSON, and inert saved HTML for Project 5), fetched from Academy's origin only when an activity runs or a template project is created (`python/datafiles.mjs`). Saved `.html` files are text data only: never served as pages, rendered or executed. |
 
 **Python loads only when an exercise or project page opens, and the scientific packages only when code imports them.** `tzdata` (0.35 MB, Apache-2.0) is loaded with pandas or `zoneinfo`, because Pyodide has no system time-zone database. The Finance Lab never creates the runner iframe and never requests Pyodide (tested). The Finance Lab single-file preview has no runner: its Python page explains how to start the local server.
 
@@ -231,3 +231,12 @@ The second command needs access to `cdn.jsdelivr.net` (or `github.com` releases)
 - Tranche 5: the same CI job also runs Projects 3 and 4 end to end with their model files (own tests in a fresh interpreter, then `main.py`), and the content tests run every Module 4–5 solution, starter and wrong answer in Pyodide with the packages. CI machine, run of 5307688: Project 3 own tests 6.2 s (SciPy, pandas and matplotlib loaded in a fresh interpreter), `main.py` 2.2 s; Project 4 own tests 3.0 s, `main.py` 0.2 s (packages already loaded). 15 packages with tzdata: 31.8 MB, all sha256 verified.
 
 **None of these is Théo's computer or phone.**
+
+## 6c. Forge 6 — Web & Data Engineering decisions (tranche 6)
+
+- **No live network in the workspace.** All HTTP/API exercises and both projects use injected transports, recorded/simulated responses or local fixtures. Tokens are environment variables or an openly fake local demo token; no real key is shipped or typed into Academy, and no real-site crawling is performed. Exported projects can be adapted locally, with credentials read from the environment and never committed.
+- **Saved HTML is inert data.** Project 5 and the SEO fixture need `.html` files in `data/site/`; `.html` was added as a text data type to project paths, ZIP import/export, lazy data files and the runner file checks. The runner still only executes `.py`; HTML is never served from the Academy origin as a page, injected into the DOM or evaluated. The CSP and origin separation are unchanged.
+- **SQLite is standard-library, not a new wheel.** In the bundled Pyodide 314.0.8 runtime, `import sqlite3` works and reports SQLite 3.39.0 with in-memory foreign keys, CHECK constraints and `ON CONFLICT` upserts. Module 6's SQL activities and Project 6 therefore need no additional package, and `requires` stays empty for Module 6.
+- **Project 5 (SEO Crawl Audit)** accepts only supplied crawl rows and saved HTML: statuses, redirects and network errors come from the explicit crawl fixture, never from markup; reports state that this is not a full crawl and claims no rankings/traffic. **Project 6 (API Data Pipeline)** runs a deterministic scripted fixture (pagination, 503/429/Retry-After/timeout retries, invalid records, duplicates) and stores SQLite idempotently with deterministic exports and a secret-free log.
+- **Content integration.** `curriculum/python-activities.json` was regenerated, the map gained the two Academy-extension concepts and 15 module activities, and Projects 5/6 are tagged through project-contributing module activities so they are marked `available` while preserving the existing convention for Projects 2–4. Sixteen frozen referential entries were appended to `referentials.mjs` and to the append-only manifest (15 `py6.*@1` + `py6.load-sqlite@2`; 75 → 91 entries); no historical referential changed.
+- **Benchmark and tests.** `bench.py` now also runs Projects 5 and 6 in the real browser Runner with their model files and checks their own tests and entry points; browser tests prove incomplete templates fail their own tests in the Runner, then pass with the model files. Results from this mission are recorded in the delivery report.

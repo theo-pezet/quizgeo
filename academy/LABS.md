@@ -1,7 +1,7 @@
 # Skilltrail Academy — contrat commun des laboratoires (CP-012) et stockage (CP-013)
 
-- **Branche de référence :** `academy/core` (depuis `academy/checkpoint-qa` @ `9a35e2e3c68795b665dd15882f01736428efb6b5`, QA4 déployé)
-- **Statut :** première version implémentée et testée ; aucune nouvelle interface graphique, aucun faux laboratoire publié.
+- **Branche de référence :** `academy/core` (depuis `academy/checkpoint-qa` @ `9a35e2e3c68795b665dd15882f01736428efb6b5`, QA4 déployé) ; durcissement collision LOT 2 sur `academy/forge-6`.
+- **Statut :** première version implémentée et testée, collisions de revendications refusées explicitement (§3.1) ; aucune nouvelle interface graphique, aucun faux laboratoire publié.
 
 Ce document décrit :
 
