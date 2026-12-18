@@ -1,6 +1,6 @@
 # UX-003 — Identifier la version applicative réellement chargée (proposition distincte)
 
-- **Statut :** étude terminée, aucune modification de packaging, de workflow ou de l'interface publiée dans ACADEMY CORE 01.
+- **Statut :** mise en œuvre autorisée pour QA5. L'application est équipée sur `academy/qa5-candidate` ; la génération et la vérification packaging sont portées par `academy/qa5-packaging` (pin produit P5). Aucun workflow, aucune ressource Cloudflare ni dépense supplémentaire.
 - **Constat QA4 :** l'interface affiche seulement `Practice · 0.2` (statique dans `academy/index.html`). Aucun SHA source, aucune référence produit P4, aucun `release.json` n'est lisible par l'utilisateur ni par un contrôleur depuis l'application chargée. Une page mise en cache ou servie depuis un ancien Worker ne peut donc pas être distinguée de la version attendue par la seule UI.
 
 ## Contraintes
@@ -47,3 +47,11 @@
 ## Pourquoi une proposition distincte
 
 Cette évolution touche `build-qa.py`, `verify-qa.py`, le contenu du bundle Academy et donc la procédure de packaging QA. Elle n'est pas nécessaire au contrat commun des laboratoires et ne doit pas être appliquée sans arbitrage de la direction technique. ACADEMY CORE 01 ne modifie ni les workflows ni le packaging : la mention actuelle `Practice · 0.2` reste inchangée.
+
+## Implémentation QA5 (autorisée)
+
+- **Application** : `academy/version.mjs` charge de façon optionnelle `./version.json` avec `fetch(..., { cache: "no-store" })`. Un fichier valide (`schema: skilltrail.academy.version`, `version: 1`, `release`, `source`, `product`, `pyodide`, `packages`) alimente le pied de page discret (`QA5 · source … · produit …`, titre avec les SHA complets) ; un fichier absent ou non configuré affiche `Version locale non packagée`, un fichier présent mais invalide affiche `Version non vérifiée`. Aucun champ supplémentaire n'est rendu, aucun secret ni appel externe, aucune télémétrie.
+- **Métadonnées locales** : le fichier source `academy/version.json` contient seulement `{"schema":"skilltrail.academy.version","version":1,"release":"local"}`. Le build QA5 le remplace dans le bundle Academy par les métadonnées dérivées de `release.json` (`release: "qa5"`, `source`, `product` P5, `pyodide`, `packages`).
+- **Packaging** : `build-qa.py` génère `qa-dist/academy/version.json` depuis les mêmes valeurs que `release.json` ; `verify-qa.py` vérifie sa présence, sa validité et l'égalité exacte avec `release.json`, l'inclut dans le manifeste et refuse toute divergence. Le pin produit P5, les contrôles de source/différentiel Git, les gardes d'arbre sale et les tests négatifs restent en place.
+- **Tests** : `academy/version.test.mjs` couvre parsing, repli, absence, JSON invalide, chemins/URL et absence de fuite de champs ; `test_core.py::test_ux003_version_badge_local_packaged_invalid_and_absent` couvre l'affichage navigateur (local, valide, invalide, absent) ; les tests négatifs packaging couvrent la falsification de `version.json`.
+- **Limites** : la mention identifie le build chargé et permet de distinguer une version packagée d'un build local ; elle ne prouve pas l'authenticité du fichier servi ni ne remplace les contrôles de déploiement (`check-qa-live.py`, `verify-qa.py`). Le fichier `version.json` local n'est pas un SHA inventé. La mention de version n'est pas spécifique au mobile et reste discrète dans le pied de page (masquée sous 650 px avec le pied de page comme le reste de cette zone).

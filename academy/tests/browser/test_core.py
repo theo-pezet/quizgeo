@@ -214,6 +214,61 @@ def test_favicon_and_no_missing_resources(page, base_url):
     assert page.failed == []
 
 
+def _wait_version(page, expected):
+    for _ in range(60):
+        if expected in page.inner_text("#versionBadge"):
+            return
+        page.wait_for_timeout(100)
+    raise AssertionError(f"version badge never showed {expected!r}: {page.inner_text('#versionBadge')!r}")
+
+
+def test_ux003_version_badge_local_packaged_invalid_and_absent(page):
+    """UX-003: local build shows no invented SHA; valid version.json shows QA5/release SHAs; invalid/missing fall back honestly."""
+    badge = page.locator("#versionBadge")
+    _wait_version(page, "Version locale non packagée")
+    assert badge.get_attribute("title") == "Build local ou fichier version.json absent : aucune version packagée vérifiée."
+    assert badge.get_attribute("data-version-state") == "local"
+    assert page.evaluate("document.querySelector('#versionBadge').dataset.versionState") == "local"
+    # A valid packaged metadata file is displayed discreetly with full SHAs in the title.
+    source = "a" * 40
+    product = "b" * 40
+    payload = {
+        "schema": "skilltrail.academy.version",
+        "version": 1,
+        "release": "qa5",
+        "source": source,
+        "product": product,
+        "pyodide": "314.0.8",
+        "packages": ["numpy", "pandas", "matplotlib", "scipy", "tzdata"],
+        "unexpectedPrivate": "must-not-appear",
+    }
+    page.route("**/version.json", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(payload)))
+    page.reload()
+    page.wait_for_selector("#nav button")
+    _wait_version(page, "QA5 · source aaaaaaaa · produit bbbbbbbb")
+    title = badge.get_attribute("title")
+    assert source in title and product in title and "Pyodide 314.0.8" in title and "must-not-appear" not in title
+    assert page.evaluate("document.querySelector('#versionBadge').dataset.versionState") == "packaged"
+    assert page.errors == []
+    # Invalid metadata never claims a version.
+    page.unroute("**/version.json")
+    page.route("**/version.json", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps({"schema": "skilltrail.academy.version", "version": 1, "release": "qa5", "source": "short"})))
+    page.reload()
+    page.wait_for_selector("#nav button")
+    _wait_version(page, "Version non vérifiée")
+    assert "invalide" in badge.get_attribute("title")
+    assert page.evaluate("document.querySelector('#versionBadge').dataset.versionState") == "invalid"
+    # Missing file (404) behaves as a local build.
+    page.unroute("**/version.json")
+    page.route("**/version.json", lambda route: route.fulfill(status=404, content_type="application/json", body="{}"))
+    page.reload()
+    page.wait_for_selector("#nav button")
+    _wait_version(page, "Version locale non packagée")
+    assert page.evaluate("document.querySelector('#versionBadge').dataset.versionState") == "local"
+    page.unroute("**/version.json")
+    assert page.errors == []
+
+
 def test_theme_is_remembered(page):
     dark = page.evaluate("document.body.classList.contains('dark')")
     act(page, "theme")
