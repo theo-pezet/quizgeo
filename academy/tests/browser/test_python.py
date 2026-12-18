@@ -715,7 +715,12 @@ def _complete_template_project(page, name, template_key, module_file, template_n
     doc = saved(page, lambda s: name in s.get("projects", {}))
     assert doc["projects"][name]["template"] == template_key
     files = doc["projects"][name]["files"]
-    for path in ("data/crawl.csv", "data/site/home.html") if template_key == "seo-crawl-audit" else ("data/api_fixture.json",):
+    expected_data = {
+        "seo-crawl-audit": ("data/crawl.csv", "data/site/home.html"),
+        "api-data-pipeline": ("data/api_fixture.json",),
+        "churn-model": ("data/churn.csv",),
+    }[template_key]
+    for path in expected_data:
         assert path in files, path
     model = page.evaluate("([file, tpl]) => import(file).then(m => m[tpl].modelFiles)", [f"/python/content/{module_file}", template_name])
     for path in model:
@@ -753,4 +758,32 @@ def test_seo_crawl_audit_project_runs_in_runner(page):
 def test_api_data_pipeline_project_runs_in_runner(page):
     """Project 6: incomplete template fails, model passes its 5 own tests and main runs simulated pagination/retry/SQLite in the Runner."""
     _complete_template_project(page, "api-pipeline", "api-data-pipeline", "project6.mjs", "API_DATA_PIPELINE_TEMPLATE", 5, "Accepted 5 orders, rejected 7 records; 5 rows in pipeline.db")
+    assert page.csp == [] and page.errors == []
+
+
+def test_module7_exercise_runs_in_runner(page):
+    """Module 7: starter fails, solution passes tests and NumPy works in the real Runner (when the wheel is present)."""
+    if not any((ACADEMY / "python-runner" / "pyodide").glob("numpy-*.whl")):
+        pytest.skip("numpy wheel not fetched in this copy; the scientific workflow runs Module 7 with wheels")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    assert "Towards AI Engineering" in page.inner_text("main")
+    act(page, "py-open-py7.logistic-predict")
+    wait_until(page, "document.getElementById('pyStatus').textContent.includes('ready')", 60000)
+    ex = page.evaluate("import('/python/content/module7.mjs').then(m => { const e = m.MODULE7.exercises.find(x => x.id === 'py7.logistic-predict'); return { starter: e.starter, solution: e.solution }; })")
+    run(page, ex["starter"], tests=True, ex="py7.logistic-predict")
+    assert page.locator("#pyTests li.pass").count() == 0, page.inner_text("#pyTests")
+    assert page.locator("#pyTests li.fail").count() >= 1, page.inner_text("#pyTests")
+    run(page, ex["solution"], tests=True, ex="py7.logistic-predict")
+    assert page.locator("#pyTests li.fail").count() == 0, page.inner_text("#pyTests")
+    assert page.locator("#pyTests li.pass").count() >= 5, page.inner_text("#pyTests")
+    assert page.errors == [] and page.csp == []
+
+
+def test_churn_model_project_runs_in_runner(page):
+    """Project 7: incomplete template fails, NumPy model passes its 4 own tests and main reports the synthetic fixture honestly."""
+    if not any((ACADEMY / "python-runner" / "pyodide").glob("numpy-*.whl")):
+        pytest.skip("numpy wheel not fetched in this copy; the scientific workflow runs Project 7 with wheels")
+    _complete_template_project(page, "churn-project", "churn-model", "project7.mjs", "CHURN_MODEL_TEMPLATE", 4, "Rows 1000 | churn 27.7%")
     assert page.csp == [] and page.errors == []

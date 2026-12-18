@@ -69,6 +69,14 @@ with sync_playwright() as pw:
     check("no wheel requested before any import", not wheels, [u for _, u in wheels][:3])
     r = run("numpy: first import", "import numpy as np\nprint(np.arange(5).mean())")
     check("NumPy works", r["type"] == "done" and "2.0" in r["out"], r["out"][-200:])
+    r = run("Module 7: stable NumPy sigmoid", """import numpy as np
+with np.errstate(over="raise", invalid="raise", divide="raise"):
+    z = np.array([-1000.0, 0.0, 1000.0])
+    e = np.exp(-np.abs(z))
+    p = np.where(z >= 0, 1.0 / (1.0 + e), e / (1.0 + e))
+print(p[0], p[1], p[2], np.all(np.isfinite(p)))
+""")
+    check("Module 7: stable sigmoid on extreme logits", r["type"] == "done" and "0.0 0.5 1.0 True" in r["out"], r["out"][-200:])
     run("numpy: again, same interpreter", "import numpy as np\nprint(np.ones(3).sum())")
     r = run("pandas: first import + dataset", "import pandas as pd\ndf = pd.read_csv('/data/campaigns.csv')\nprint(df.shape)", files=[["campaigns.csv", CSV]])
     check("pandas reads the dataset (93 rows, 8 columns)", r["type"] == "done" and "(93, 8)" in r["out"], r["out"][-200:])
@@ -140,6 +148,7 @@ console.log(JSON.stringify({ entry: t.entry, files: Object.entries(files).map(([
         ("Project 4", "project4.mjs", "WEEKLY_REPORT_TEMPLATE", ["| Sessions | 23,970 | 23,101 | +3.8% |", "| Orders | 488 | 479 | +1.9% |"]),
         ("Project 5", "project5.mjs", "SEO_CRAWL_AUDIT_TEMPLATE", ["Audited 9 crawl rows: 18 issues"]),
         ("Project 6", "project6.mjs", "API_DATA_PIPELINE_TEMPLATE", ["Accepted 5 orders, rejected 7 records; 5 rows in pipeline.db"]),
+        ("Project 7", "project7.mjs", "CHURN_MODEL_TEMPLATE", ["Rows 1000 | churn 27.7%", "test F1 0.627"]),
     ]:
         tpl = template_project(module, name)
         r = page.evaluate(PROJECT, [{**tpl, "runTests": True}])
