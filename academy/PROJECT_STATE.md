@@ -1,8 +1,8 @@
 # Skilltrail Academy — état courant
 
-- **Dernière mise à jour :** 2026-12-18 (FORGE 7 — Towards AI Engineering)
-- **Base de la mission FORGE 7 :** `academy/forge-6` @ `81d572b5bc42cd70df7392b25e58e3746ef612ff` (accepté après CI)
-- **Branche de développement :** `academy/forge-7` (créée depuis `academy/forge-6` ; push et PR brouillon vers `academy/forge-6` uniquement sur cette branche, aucune fusion)
+- **Dernière mise à jour :** 2026-12-18 (QA5 — intégration CORE 01 / FORGE 6 / FORGE 7 et UX-003)
+- **Base de la mission QA5 :** `academy/forge-7` @ `728a403fc0a01c4bef850ed9571215de85348578` (accepté après CI)
+- **Branche de développement :** `academy/qa5-candidate` (créée depuis `academy/forge-7` ; PR brouillon vers `academy/checkpoint-qa`, aucune fusion, aucun tag, aucun déploiement). La branche distincte `academy/qa5-packaging` est créée depuis le commit produit P5 final pour le pin packaging et `version.json`.
 
 Ce document est la synthèse courante. Les détails chronologiques restent dans `HANDOFF.md` ; les procédures spécialisées dans les documents cités en fin de page.
 
@@ -15,6 +15,8 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 - `academy/core` porte la mission ACADEMY CORE 01 (contrat commun des laboratoires, découplage progressif, stratégie de stockage, UX-001) ; aucune fusion dans QA et aucun déploiement.
 - `academy/forge-6` porte FORGE 6 (Module 6 Web & Data Engineering, Projets 5 SEO Crawl Audit et 6 API Data Pipeline, durcissement LOT 2 des collisions du registre, prolongement `.html` en données inertes) ; aucune fusion dans QA/core et aucun déploiement.
 - `academy/forge-7` porte FORGE 7 (Module 7 Towards AI Engineering, Projet 7 Churn Model from Scratch, correction de la source de disponibilité des Projets 2–4, 15 référentiels `py7.*@1` append-only) ; aucune fusion dans QA/forge-6/core et aucun déploiement.
+- `academy/qa5-candidate` consolide CORE 01, FORGE 6 et FORGE 7 au-dessus de `academy/checkpoint-qa` : 103 activités, 7 projets disponibles, 61 compétences Python, 106 référentiels append-only, aucun crédit autonome sur solution vue, preuves et référentiels historiques conservés. UX-003 y est implémenté (identification discrète de version via `version.mjs`, métadonnées locales honnêtes, génération packaging à venir sur `academy/qa5-packaging`).
+- **Correctif QA5 confirmé (cache du Runner)** : la réutilisation d'un profil QA4 montrait que `runner.mjs` (extension `.html` inerte de FORGE 6) restait servi depuis l'ancien cache du Service Worker malgré le déploiement QA5 ; `sw.js` passe en cache `v3` pour forcer la mise à jour. Un premier chargement du Runner juste après le déploiement peut encore utiliser l'ancienne réponse en cache jusqu'à l'activation du nouveau Service Worker ; un rechargement suffit (limite documentée dans `QA5-RELEASE-GATE-REPORT.md`).
 - Personal Alpha (`skilltrail.theo-pezet.fr`) n'est configuré ni déployé par ce dépôt.
 
 ## Laboratoires et modules
@@ -33,15 +35,16 @@ Ce document est la synthèse courante. Les détails chronologiques restent dans 
 
 - **QA :** QA-001 à QA-004 résolues (voir `DEPLOY-QA.md`). QA4 déployée et acceptée avec réserves après recette indépendante (restauration dans un second profil hébergé BLOCKED, couverte en contexte isolé sur la source exacte S avec l'export hébergé).
 - **Corrigées sur `academy/consolidation` / QA4 :** CP-002, CP-003, CP-005, CP-008, CP-015, DR-001, DR-002, DR-003, CP-011/CP-012/CP-013 (première version sur `academy/core`), UX-001 (libellés d'activités restaurées distincts sur `academy/core`).
-- **Ouvertes ou à traiter :** CP-001 (verrou Firefox), CP-004 (généralisation), CP-006 (lecteur d'écran CodeMirror), CP-007 (confirmation de sauvegarde en défaillance), CP-009 (frontières du Runner), CP-010 (précision numérique), CP-014 (test multifichier intermittent) ; UX-002 et UX-004 (observations ergonomiques QA4 enregistrées, aucune refonte graphique lancée) ; UX-003 (proposition d'identification de version chargée dans `UX-003-VERSION-PROPOSAL.md`, en attente d'autorisation packaging). Voir `QA.md`.
+- **Revus en QA5 :** CP-001 (reprise d'onglet sous Firefox/WebKit), CP-004 (évaluations sur graines complémentaires), CP-007 (échec d'écriture IndexedDB injecté), CP-008 (défaillances localStorage/IndexedDB injectées avec export QA4), CP-009 (limites, HTML inerte, sorties échappées, origines/CSP), CP-010 (précision numérique et tolérances inchangées). Détails, limites et résultats répétés CP-014 / démarrage à chaud dans `QA5-RELEASE-GATE-REPORT.md` et `QA.md`.
+- **Ouvertes :** CP-006 (lecteur d'écran CodeMirror, non démontré), UX-002 et UX-004 (observations ergonomiques QA4 enregistrées, aucune refonte graphique lancée). CP-014 et les tests de démarrage à chaud restent surveillés. UX-003 est implémenté pour QA5 avec repli local honnête et vérification packaging dédiée.
 - **Limites :** validation locale Windows/Chromium et CI Linux ; Firefox/WebKit/mobiles non validés par la recette hébergée QA4. Le workspace CAC historique et les panneaux de sauvegarde natifs Finance restent des ports shell temporaires. Le format global v1 reste limité aux sections Finance/Python/Préférences ; un futur laboratoire avec données nécessitera un format v2 additif approuvé.
 
 ## Prochaines priorités
 
-1. Revue indépendante de `academy/forge-7` (Module 7, Projet 7, correction carte des projets) et de la PR brouillon vers `academy/forge-6`, puis des branches `academy/forge-6`/`academy/core`.
+1. Revue de la PR brouillon `academy/qa5-candidate` → `academy/checkpoint-qa` et de la PR brouillon `academy/qa5-packaging` → `academy/qa5-candidate` ; lire `QA5-RELEASE-GATE-REPORT.md` (verdict, preuves, réserves, procédures d'intégration/rollback). Aucune fusion, aucun tag, aucun déploiement n'est effectué par la mission QA5.
 2. Clôture de FORGE : audit final (isolation multi-moteurs, migration réelle, CI scientifique verte sur deux runs consécutifs, test utilisateur de Théo) ; aucun démarrage d'ATLAS/NEURAL sans mission dédiée.
-3. Décider UX-003 et, si autorisé, évolution de packaging distincte pour exposer la version chargée.
-4. Vérifications complémentaires restantes : CP-001, CP-004, CP-006, CP-007, CP-009, CP-010, CP-014, UX-002, UX-004 ; surveiller les tests `test_warm_start_with_service_worker` et CP-014.
+3. UX-003 est couvert par QA5 ; conserver UX-002/UX-004 et CP-006 ouverts jusqu'à décision dédiée.
+4. Surveiller CP-014 et `test_warm_start_with_service_worker` ; vérifier le cache Service Worker du Runner `v3` lors du premier déploiement QA5 réel et consigner toute trace d'échec.
 
 ## Références
 

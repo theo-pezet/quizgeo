@@ -761,6 +761,77 @@ def test_api_data_pipeline_project_runs_in_runner(page):
     assert page.csp == [] and page.errors == []
 
 
+def test_cp009_message_limits_and_structure(page):
+    """CP-009: unexpected types, invalid ids/timeouts/tests and oversized files/counts are rejected."""
+    open_exercise(page)
+    rejected = page.evaluate("""() => new Promise(res => {
+      const f = document.querySelector('iframe[title="Python runner"]');
+      const reasons = [];
+      const base = { v: 1, type: 'run', id: 'ok', code: 'print(1)', timeoutMs: 1000, files: [] };
+      const msgs = [
+        { v: 1, type: 'unexpected' },
+        { ...base, id: 'bad id!' },
+        { ...base, id: 't1', timeoutMs: 99 },
+        { ...base, id: 't2', files: Array.from({ length: 6 }, (_, i) => ({ name: `f${i}.txt`, bytes: new ArrayBuffer(0) })) },
+        { ...base, id: 't3', files: [{ name: 'big.txt', bytes: new ArrayBuffer(2000001) }] },
+        { ...base, id: 't4', tests: { code: 'x'.repeat(60001), seed: 1 } },
+        { ...base, id: 't5', project: { entry: 'main.py', files: [{ path: '../x.py', text: 'x' }] } },
+      ];
+      const h = e => {
+        if (e.source === f.contentWindow && e.data?.type === 'rejected') {
+          reasons.push(e.data.reason);
+          if (reasons.length === msgs.length) { removeEventListener('message', h); res(reasons.sort()); }
+        }
+      };
+      addEventListener('message', h);
+      const o = new URL(f.src).origin;
+      for (const m of msgs) f.contentWindow.postMessage(m, o);
+    })""")
+    assert rejected == ["bad file", "bad id", "bad project file", "bad tests", "bad timeout", "too many files", "unknown type"], rejected
+    assert "still ok" in run(page, "print('still ok')")
+
+
+def test_cp009_imported_html_is_inert_and_output_is_escaped(page, tmp_path):
+    """CP-009: imported .html is inert text (never rendered/executed); Python output/errors cannot inject DOM."""
+    import zipfile
+    z = tmp_path / "inert.zip"
+    html = '<script>window.__htmlExecuted=1</script><img src="x" onerror="window.__htmlExecuted=2">'
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("inert/main.py", "print(open('data/page.html', encoding='utf-8').read())\n")
+        zf.writestr("inert/data/page.html", html)
+        zf.writestr("inert/README.md", "# inert\n")
+    act(page, "lab")
+    page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+    page.wait_for_selector('[data-action="py-projects"]')
+    act(page, "py-projects")
+    page.set_input_files("#pyProjectImport", str(z))
+    page.wait_for_selector("text=Imported as")
+    assert page.locator("h1#pyTitle").inner_text() == "inert"
+    assert page.evaluate("window.__htmlExecuted") is None
+    page.locator('[data-action="py-pjfile-data/page.html"]').click()
+    assert "<script>window.__htmlExecuted=1</script>" in page.input_value("#pyCode")
+    assert page.evaluate("window.__htmlExecuted") is None
+    page.locator('[data-action="py-pjfile-main.py"]').click()
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-pjrun")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    console = page.inner_text("#pyConsole")
+    assert "<script>window.__htmlExecuted=1</script>" in console
+    assert page.evaluate("window.__htmlExecuted") is None
+    assert page.locator('#pyConsole script, #pyConsole img, img[src="x"]').count() == 0
+    # Output and tracebacks containing HTML remain literal text.
+    open_exercise(page)
+    code = "print('<img src=x onerror=\"window.__pyXss=1\"><script>window.__pyXss=2</script>')\nraise ValueError('<b>bad</b>')\n"
+    page.fill("#pyCode", code)
+    before = page.evaluate("document.getElementById('pyStatus').dataset.runs")
+    act(page, "py-run-py0.ctr")
+    wait_until(page, f"document.getElementById('pyStatus').dataset.runs !== '{before}'", 40000)
+    assert "<img src=x" in page.inner_text("#pyConsole")
+    assert page.locator("#pyConsole img, #pyConsole script, #pyExplain b, #pyExplain img, #pyExplain script").count() == 0
+    assert page.evaluate("window.__pyXss") is None
+    assert page.errors == []
+
+
 def test_module7_exercise_runs_in_runner(page):
     """Module 7: starter fails, solution passes tests and NumPy works in the real Runner (when the wheel is present)."""
     if not any((ACADEMY / "python-runner" / "pyodide").glob("numpy-*.whl")):
