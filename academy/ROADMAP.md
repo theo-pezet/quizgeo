@@ -253,3 +253,19 @@ Next (tranche 3, to agree):
 3. A screen-reader check of CodeMirror before making it the default.
 4. The closing audit of Python Workspace v1 (conditions in PYTHON-WORKSPACE.md §6b).
 5. Hosting decision (unchanged: needs Théo's go).
+
+## 14. Forge 7 (tranche 7) — Towards AI Engineering
+
+**Done on `academy/forge-7` (base `academy/forge-6` @ `81d572b5bc42cd70df7392b25e58e3746ef612ff`):**
+- Module 7 — Towards AI Engineering, 15 activities (13 coding/debug + 2 question sets): NumPy shapes/axes, boolean masks, broadcasting/matrix product, stable sigmoid, stable log-loss and gradients with finite-difference checks, gradient-descent training with L2, prediction and threshold boundary, leak-free split/scaling, confusion metrics with undefined None, majority baseline, validation cost threshold, validation-only early stopping, repair of AI-written leaky pipeline, model reading and AI-code audit questions.
+- Project 7 — Churn Model from Scratch: template `churn-model` on synthetic reproducible Brightleaf Subscriptions dataset (1,000 customers, 27.7% churn, seed 7101), given loader/main/report, learner modules `churn/prepare.py`, `churn/model.py`, `churn/evaluate.py`, independent hand-made tests (4), 8-point grid, model answer with actual fixture figures, README/SYNTHESIS. NumPy + standard library only; no new package, no network, no PyTorch/TensorFlow/scikit-learn.
+- Content/integration: 2 Academy-extension concepts (`logistic-regression-from-scratch`, `honest-model-evaluation`), 6 new skills each practised by ≥2 activities, 15 appended frozen referentials `py7.*@1` (manifest 91 → 106 entries; historical entries untouched), 103 activities / 61 skills / 55 concepts total.
+- Project map correction: canonical `academy/python/content/projects.mjs` registry; `python-activities.json` now carries `availableProjects`; all implemented templates (Projects 2–7) plus Project 1's steps are `available` in the map, with non-regression tests and no historical proof/attempt change.
+- Validation: content tests with all wheels, `forge7.test.mjs` (reviews, solution-seen with-help, backup/merge/history, dataset contract, map correction), browser tests for Module 7 exercise and Project 7, benchmark controls for stable sigmoid + Project 7 in the real Runner, capture of CP-014 and `test_warm_start_with_service_worker`.
+
+**Next, to agree (closing Forge):**
+1. Independent review of `academy/forge-7` and its draft PR to `academy/forge-6`, then closing audit of Python Workspace v1 (isolation probes in three engines, real storage migration/restore, two consecutive green scientific CI runs, Théo's own TESTING-PYTHON.md run and phone check of Finance Lab, no open intermittent failure).
+2. A third activity for the core write skills where FORGE 7 did not already add one; keep `python@2` evidence policy and reviews.
+3. Decide whether to start ATLAS or NEURAL on the common lab contract in a separate mission; neither is started here.
+4. Decide UX-003 packaging/VERSION proposal (distinct packaging authorisation required).
+5. Decide QA5 scope/hosting and Close Forge zero-cost options; no deployment is authorised by FORGE 7.

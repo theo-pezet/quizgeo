@@ -155,3 +155,33 @@ Format : `ID — date — statut — décision — justification / conséquences
 - Aucune réécriture d'historique, aucun changement de format de stockage/sauvegarde (IndexedDB v2 et sauvegardes Python/globale inchangées), aucune fusion de PR, aucun déploiement.
 
 **Conséquences :** FORGE 6 est livré sur `academy/forge-6` avec PR brouillon vers `academy/core` ; Module 7, Projet 7 et ATLAS restent hors périmètre et ne sont pas commencés.
+
+## D-015 — 2026-12-18 — Acceptée
+
+**Disponibilité des projets dérivée des templates implémentés, pas seulement des étapes (correction FORGE 7).**
+
+- La carte `curriculum/python.json` marquait les Projets 2–4 `proposed` alors que leurs templates multi-fichiers existaient : `curriculum.test.mjs` déduisait `available` uniquement des activités portant un champ `project` (étapes du Projet 1), ce qui ne représentait pas les projets livrés sous forme de templates.
+- Source unique ajoutée : `academy/python/content/projects.mjs` exporte `PROJECT_TEMPLATES`, `PROJECT_ID_BY_TEMPLATE` (template id → project id de la carte) et `AVAILABLE_PROJECT_IDS`. `python/ui.mjs` construit ses templates depuis ce registre ; `academy/tools/python-activities.mjs` publie `availableProjects` dans `curriculum/python-activities.json` ; `curriculum.test.mjs` vérifie la disponibilité par l'union des étapes du Projet 1 (`py1.utm-*`) et de `availableProjects`.
+- `build_python_map.py` déclare disponibles les sept projets effectivement livrés (Projet 1 par étapes, Projets 2–7 par templates). Aucune tentative, preuve, aide, référence d'évaluation, sauvegarde ou historique de projet n'est modifiée ; la correction est limitée à l'affichage/carte et à sa source.
+
+**Conséquences :** la carte et la page Projects reflètent les projets réellement disponibles ; `forge7.test.mjs` et `curriculum.test.mjs` couvrent la non-régression ; les preuves historiques restent intactes.
+
+## D-016 — 2026-12-18 — Acceptée
+
+**Module 7 et Projet 7 : NumPy + bibliothèque standard uniquement, données synthétiques locales et évaluation sans fuite.**
+
+- Module 7 « Towards AI Engineering » (15 activités) et Projet 7 « Churn Model from Scratch » n'ajoutent aucun package : NumPy (déjà vérifié pour les modules 3–5) et la bibliothèque standard suffisent ; aucun PyTorch, TensorFlow, scikit-learn, pandas, matplotlib, backend, réseau ou service externe. Aucun laboratoire NEURAL/AI Engineering n'est créé ou activé.
+- Le dataset `datasets/churn/churn-2026.csv` est synthétique et reproductible (`tools/make-churn-dataset.py`, seed 7101, 1 000 clients, 7 variables, 277 résiliations = 27,7 %, aucune donnée réelle) ; les paramètres du générateur sont explicitement documentés comme non causaux.
+- Règles imposées et testées : split train/validation/test avant toute transformation apprise ; scaler (moyenne/écart-type de population, colonne constante → échelle 1) ajusté sur le train uniquement ; baseline majoritaire apprise sur le train ; métriques de confusion avec précision/rappel/F1 `None` si dénominateur nul et F1 harmonique ; seuil choisi sur la validation par coût explicite (`fn_cost` FN + `fp_cost` FP, égalité → seuil le plus haut) puis gelé pour une évaluation test unique ; early stopping sur perte de validation uniquement. Les tests vérifient qu'inverser les étiquettes de test ne change ni scaler, ni poids, ni baseline, ni seuil, ni métriques de validation.
+
+**Conséquences :** le pont vers l'AI Engineering reste honnête, local et 0 € ; aucune conclusion causale n'est présentée ; le Projet 7 est exportable et exécutable localement avec `numpy` et `pytest` uniquement.
+
+## D-017 — 2026-12-18 — Acceptée
+
+**Intégration Module 7/Projet 7 : compétences, référentiels append-only, preuves et sauvegardes inchangées.**
+
+- Six compétences ajoutées : `numpy-arrays.write/interpret`, `logistic-regression-from-scratch.write/interpret`, `honest-model-evaluation.write/interpret` ; chacune est pratiquée dans au moins deux activités distinctes (vérifié par test) pour les revues de rétention. Deux concepts Academy-extension (`logistic-regression-from-scratch`, `honest-model-evaluation`) sont ajoutés à la carte ; `numpy-arrays` reste le concept mobile existant.
+- Quinze référentiels `py7.*@1` sont ajoutés à `referentials.mjs` et au manifeste SHA-256 append-only (91 → 106 entrées), sans modifier aucune entrée historique. La politique `python@2` est conservée : voir une solution ne produit jamais de preuve autonome ; `forge7.test.mjs` vérifie qu'une tentative `py7.logistic-train` après solution reste `with-help` et que la sauvegarde native, la fusion idempotente et l'historique de projet restaurent exactement les faits et fichiers.
+- Aucun changement de format de sauvegarde (IndexedDB v2, sauvegardes natives Python v1/v2 et globale v1 inchangés), aucune migration destructive, aucun workflow/Cloudflare/mobile modifié, aucun merge/tag/déploiement.
+
+**Conséquences :** FORGE 7 est livré sur `academy/forge-7` avec PR brouillon vers `academy/forge-6` ; ATLAS/NEURAL et QA5 restent hors périmètre de cette mission.
