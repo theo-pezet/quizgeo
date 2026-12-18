@@ -1103,6 +1103,7 @@ def test_runner_rejection_without_html_stays_generic(page, origins):
     _run_project_tests_and_wait(page)
     assert page.inner_text("#pyStatus") == "The runner refused this run (bad project file)."
     assert page.evaluate("document.getElementById('pyStatus').dataset.saveState ?? null") is None
+    wait_until(page, "document.getElementById('pySaved').textContent === 'Saved on this device'", 10000)
     assert page.inner_text("#pySaved") == "Saved on this device"
     assert page.inner_text("#pyTests") == "The tests did not run: the runner refused this run."
     assert not page.errors
