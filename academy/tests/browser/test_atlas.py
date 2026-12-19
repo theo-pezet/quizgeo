@@ -680,6 +680,110 @@ def test_atlas_module1_guided_example_preview_widths_rendering_and_passport(apag
     assert p.errors == []
 
 
+def test_atlas_module1_review01_viewport_alignment_grid_limits_and_credit(apage):
+    """MODULE 01 REVIEW 01: AT-M1-001 grid false positives and AT-M1-002 viewport/preview alignment."""
+    p = apage
+    open_work(p, "atlas.storefront-collection")
+    sol = solution(p, "atlas.storefront-collection")
+    p.fill("#atlasHtml", sol["html"])
+    p.fill("#atlasCss", sol["css"])
+
+    def grid_styles():
+        frame = preview_frame(p, ".product-grid")
+        return frame.evaluate("""() => {
+          const grid = getComputedStyle(document.querySelector('.product-grid'));
+          const header = getComputedStyle(document.querySelector('.header-inner'));
+          return {
+            innerWidth: window.innerWidth,
+            cols: grid.gridTemplateColumns,
+            colCount: grid.gridTemplateColumns.split(' ').filter(Boolean).length,
+            headerDir: header.flexDirection,
+            matches48rem: matchMedia('(min-width: 48rem)').matches,
+            matches64rem: matchMedia('(min-width: 64rem)').matches,
+            scrollWidth: document.documentElement.scrollWidth,
+          };
+        }""")
+
+    # Reference previews are real 375px/900px iframes matching the checker's static widths.
+    act(p, "atlas-preview-width-mobile")
+    wait_until(p, "document.getElementById('atlasPreview')?.classList.contains('atlas-preview-mobile') && document.getElementById('atlasPreview').clientWidth === 375")
+    status = p.inner_text("#atlasPreviewWidthStatus")
+    assert "375px mobile" in status
+    assert "not a full responsive rendering audit" in status and "intermediate width" in status
+    mobile = grid_styles()
+    assert mobile["innerWidth"] == 375, mobile
+    assert mobile["colCount"] == 1 and mobile["headerDir"] == "column" and mobile["matches48rem"] is False, mobile
+    assert mobile["scrollWidth"] <= 375, mobile
+
+    act(p, "atlas-preview-width-desktop")
+    wait_until(p, "document.getElementById('atlasPreview')?.classList.contains('atlas-preview-desktop') && document.getElementById('atlasPreview').clientWidth === 900")
+    assert "900px desktop" in p.inner_text("#atlasPreviewWidthStatus")
+    desktop = grid_styles()
+    assert desktop["innerWidth"] == 900, desktop
+    assert desktop["headerDir"] == "row" and desktop["colCount"] == 3 and desktop["matches48rem"] is True, desktop
+    assert desktop["matches64rem"] is False, desktop
+    assert desktop["scrollWidth"] <= 900, desktop
+
+    # AT-M1-002: 64rem is inactive at the real 900px desktop preview, so the project must fail.
+    css64 = sol["css"].replace("48rem", "64rem")
+    assert css64 != sol["css"]
+    p.fill("#atlasCss", css64)
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Not yet complete"
+    assert "16 / 20 deterministic checks passed." in p.inner_text("#atlasResultSummary")
+    failed64 = p.locator("#atlasChecks li.fail")
+    assert failed64.count() == 4
+    failed64_text = " | ".join(failed64.all_inner_texts())
+    assert "product grid adapts" in failed64_text and "media query" in failed64_text and "mobile-first" in failed64_text, failed64_text
+    act(p, "atlas-preview-width-desktop")
+    wait_until(p, "document.getElementById('atlasPreview')?.classList.contains('atlas-preview-desktop') && document.getElementById('atlasPreview').clientWidth === 900")
+    after64 = grid_styles()
+    assert after64["innerWidth"] == 900 and after64["colCount"] == 1 and after64["headerDir"] == "column", after64
+    assert after64["matches48rem"] is True and after64["matches64rem"] is False, after64
+
+    # AT-M1-001: zero-sized and 1000px fixed tracks must fail instead of scoring 20/20.
+    for label, tracks in (("zero", "0px 0px 0px"), ("huge", "1000px 1000px 1000px")):
+        variant = sol["css"].replace("grid-template-columns: 1fr 1fr 1fr", f"grid-template-columns: {tracks}")
+        assert variant != sol["css"]
+        p.fill("#atlasCss", variant)
+        act(p, "atlas-check")
+        wait_status(p, "saved")
+        assert p.inner_text("#atlasOutcomeTag") == "Not yet complete", label
+        assert "18 / 20 deterministic checks passed." in p.inner_text("#atlasResultSummary"), label
+        failed = p.locator("#atlasChecks li.fail")
+        assert failed.count() == 2, label
+        failed_text = " | ".join(failed.all_inner_texts())
+        assert "product grid adapts" in failed_text and "mobile-first" in failed_text, (label, failed_text)
+        act(p, "atlas-preview-width-desktop")
+        wait_until(p, "document.getElementById('atlasPreview')?.classList.contains('atlas-preview-desktop') && document.getElementById('atlasPreview').clientWidth === 900")
+        rendered = grid_styles()
+        tokens = rendered["cols"].split()
+        assert rendered["innerWidth"] == 900 and len(tokens) == 3, (label, rendered)
+        expected = "0" if label == "zero" else "1000"
+        assert all(token == expected + "px" for token in tokens), (label, tokens)
+        if label == "huge":
+            assert rendered["scrollWidth"] > 900, rendered
+
+    # Failed project attempts never credit the Grid or responsive mobile-first skills in the durable passport.
+    act(p, "skill")
+    wait_until(p, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    for skill in ("web.grid-layout.apply", "web.mobile-first-layout.apply"):
+        row = p.locator(f'[data-atlas-skill="{skill}"]')
+        assert row.get_attribute("data-atlas-evidence") == "not-yet", skill
+        cells = [c.strip() for c in row.locator("td").all_inner_texts()]
+        assert cells[1] == "Not yet complete" and cells[2:5] == ["0", "0", "3"], (skill, cells)
+    projects = p.locator("#atlasPassportProjectsTable tbody tr")
+    assert projects.count() == 3
+    for index in range(projects.count()):
+        text = projects.nth(index).inner_text()
+        assert "Not yet complete" in text and "20 / 20" not in text, text
+    # Partial credit stays honest: checks demonstrated in the same failed attempts still credit their own skills.
+    assert p.locator('[data-atlas-skill="web.flexbox-layout.apply"]').get_attribute("data-atlas-evidence") == "independent"
+    assert p.locator('[data-atlas-skill="web.html-structure.apply"]').get_attribute("data-atlas-evidence") == "independent"
+    assert p.errors == []
+
+
 def test_atlas_persists_drafts_history_attempts_help_and_progress_after_reload(apage):
     p = apage
     baseline = p.evaluate("Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))")

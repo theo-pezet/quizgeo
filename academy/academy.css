@@ -1324,13 +1324,21 @@ td.answer .live {
   background: #ffffff;
   display: block;
 }
+/* Keep these widths in sync with ATLAS_STATIC_VIEWPORTS (academy/atlas/checks.mjs);
+   module01-review01.test.mjs and the browser tests enforce the match. The iframe
+   uses border-box globally, so fixed previews drop horizontal borders to make the
+   real content viewport exactly 375px / 900px. */
 .atlas-preview-mobile {
   width: 375px;
+  border-left-width: 0;
+  border-right-width: 0;
   max-width: none;
   margin: 0 auto;
 }
 .atlas-preview-desktop {
   width: 900px;
+  border-left-width: 0;
+  border-right-width: 0;
   max-width: none;
   margin: 0 auto;
 }

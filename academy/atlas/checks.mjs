@@ -1,18 +1,24 @@
-// Deterministic ATLAS checks for Module 0. They inspect the parsed HTML tree
+// Deterministic ATLAS checks for Modules 0-1. They inspect the parsed HTML tree
 // and a small static CSS cascade over the allowlisted rules. No check executes
 // learner code, touches the live DOM or scores design beauty/subjective advice.
 //
 // Honest limits: the static cascade knows only the supported selector subset
 // and properties; it does not render a layout engine, resolve inherited
 // properties, fonts availability or pixel-perfect visual quality.
+//
+// Static viewport reference widths are the single source used by the checks,
+// the preview width buttons/classes and the browser tests. They are two
+// reference points only: no claim is made for every intermediate width.
 
 import { cleanText, documentLang, elements, walk } from "./html.mjs";
 import { splitCssValueTokens, isFullyTransparentColor, isLengthToken, mediaMatchesViewport } from "./css.mjs";
 
 // Static checks evaluate the supported CSS subset at these two viewport
 // widths. They validate declarations and media-query logic, not a real layout
-// engine or pixel output; browser tests separately check real computed layout.
-export const ATLAS_STATIC_VIEWPORTS = Object.freeze({ mobile: 320, desktop: 1280 });
+// engine or pixel output; browser tests separately check real computed layout
+// and the matching preview iframe widths.
+export const ATLAS_STATIC_VIEWPORTS = Object.freeze({ mobile: 375, desktop: 900 });
+const ATLAS_BREAKPOINT_FLOOR_PX = 640; // 40rem, the documented lower bound for a wider-layout breakpoint
 
 const GENERIC_LINK_TEXT = new Set(["here", "click here", "link", "read more", "more", "this", "this link"]);
 const HEADING_TAGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
@@ -554,10 +560,50 @@ function hasGapAtLeast(engine, el, minPx = 8) {
   return spacingLengths(engine?.value(el, "gap")).some((n) => n >= minPx);
 }
 
-function gridTrackCount(value) {
+function horizontalGapPx(value) {
+  const tokens = splitCssValueTokens(String(value ?? "").trim().toLowerCase());
+  if (!tokens.length || tokens.length > 2) return null;
+  // CSS gap shorthand: one value sets row and column gaps; two values set row then column.
+  const columnToken = tokens.length === 2 ? tokens[1] : tokens[0];
+  return lengthPx(columnToken);
+}
+
+// Static, deliberately bounded grid-column inspection (not a layout engine):
+// - a column track must be a supported keyword or a strictly positive length
+//   (zero-sized tracks such as 0px are refused);
+// - at a reference viewport, the sum of definite widths we can estimate
+//   (px, rem/em at 16px, pt, %/vw of the reference width) plus the known
+//   horizontal gaps must not exceed that viewport width. This refuses manifest
+//   contradictions such as three 1000px columns at the 900px desktop reference
+//   while still accepting fixed tracks that fit (for example 200px 1fr 200px).
+// - fr, auto/min-content/max-content and ch/vh tracks are counted as positive
+//   tracks but not measured: container caps, minmax()/repeat() (unsupported),
+//   wrapping, nested grids and actual rendered glyph widths are not simulated.
+function gridTrackCount(value, viewportWidth = null, gapValue = "") {
   const tokens = splitCssValueTokens(String(value ?? "")).map((t) => t.toLowerCase());
   if (!tokens.length || (tokens.length === 1 && tokens[0] === "none")) return 0;
-  return tokens.every((t) => ["auto", "min-content", "max-content"].includes(t) || isLengthToken(t)) ? tokens.length : 0;
+  if (tokens.length > 6) return 0;
+  let definitePx = 0;
+  for (const token of tokens) {
+    if (["auto", "min-content", "max-content"].includes(token)) continue;
+    if (!isLengthToken(token) || token === "0") return 0;
+    const match = /^(\d+|\d*\.\d+)(px|rem|em|%|vh|vw|ch|fr|pt)$/.exec(token);
+    if (!match) return 0;
+    const amount = Number(match[1]);
+    if (!Number.isFinite(amount) || amount <= 0) return 0;
+    const unit = match[2];
+    if (unit === "px") definitePx += amount;
+    else if (unit === "rem" || unit === "em") definitePx += amount * 16;
+    else if (unit === "pt") definitePx += amount * (4 / 3);
+    else if ((unit === "%" || unit === "vw") && Number.isFinite(viewportWidth)) definitePx += (amount / 100) * viewportWidth;
+    // fr, vh and ch remain accepted positive tracks without a definite width estimate.
+  }
+  if (Number.isFinite(viewportWidth)) {
+    const gap = horizontalGapPx(gapValue);
+    const totalGapPx = gap !== null && gap > 0 ? (tokens.length - 1) * gap : 0;
+    if (definitePx + totalGapPx > viewportWidth) return 0;
+  }
+  return tokens.length;
 }
 
 function flexGrowAtLeast(engine, el, min = 1) {
@@ -609,7 +655,7 @@ function maxMediaRules(css, feature) {
   return css.rules.filter((rule) => rule.media?.feature === feature);
 }
 
-function hasBreakpoint(css, minPx = 640, maxPx = 1024) {
+function hasBreakpoint(css, minPx = ATLAS_BREAKPOINT_FLOOR_PX, maxPx = ATLAS_STATIC_VIEWPORTS.desktop) {
   return css.rules.some((rule) => rule.media?.feature === "min-width" && rule.media.px >= minPx && rule.media.px <= maxPx);
 }
 
@@ -1309,9 +1355,9 @@ const checksByWork = {
         const { parsed } = context;
         const els = classElements(parsed, "cards");
         if (!els.length) return "Add an element with class cards in the body.";
-        return eachViewport(context, (engine) => els.every((el) => gridTrackCount(cssText(engine, el, "grid-template-columns")) === 3))
+        return eachViewport(context, (engine, width) => els.every((el) => gridTrackCount(cssText(engine, el, "grid-template-columns"), width, engine.value(el, "gap")) === 3))
           ? true
-          : "Set grid-template-columns on .cards with exactly three valid tracks (for example 1fr 1fr 1fr). Functions such as repeat() are not supported in this safe subset.";
+          : `Set grid-template-columns on .cards with exactly three positive tracks that fit the ${ATLAS_STATIC_VIEWPORTS.mobile}px mobile and ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference widths (for example 1fr 1fr 1fr or fitting fixed tracks). Functions such as repeat() are not supported in this safe subset; zero-sized or overflowing tracks are refused.`;
       },
     },
     {
@@ -1394,7 +1440,7 @@ const checksByWork = {
     {
       id: "media-query-min-width",
       label: "A supported min-width media query defines the wider layout",
-      test: ({ css }) => (hasBreakpoint(css, 640, 1024) ? true : "Add a supported @media (min-width: 48rem) block (breakpoint between 40rem and 64rem) for the wider layout. Other conditions and functions are refused."),
+      test: ({ css }) => (hasBreakpoint(css) ? true : `Add a supported @media (min-width: 48rem) block with a breakpoint from 40rem up to the ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference width for the wider layout. Other conditions and functions are refused.`),
     },
     {
       id: "media-mobile-base",
@@ -1459,9 +1505,9 @@ const checksByWork = {
       test: ({ css }) => {
         const grid = baseDeclarations(css, ".page-grid");
         const display = String(grid.display ?? "").trim().toLowerCase();
-        return ["grid", "inline-grid"].includes(display) && gridTrackCount(grid["grid-template-columns"]) === 1
+        return ["grid", "inline-grid"].includes(display) && gridTrackCount(grid["grid-template-columns"], ATLAS_STATIC_VIEWPORTS.mobile, grid.gap) === 1
           ? true
-          : "Base .page-grid on mobile with display: grid and a single grid-template-columns track (for example 1fr).";
+          : `Base .page-grid on mobile with display: grid and a single positive grid-template-columns track that fits the ${ATLAS_STATIC_VIEWPORTS.mobile}px mobile reference (for example 1fr).`;
       },
     },
     {
@@ -1469,7 +1515,7 @@ const checksByWork = {
       label: "A min-width media query layers wider styles (no max-width desktop-first query)",
       test: ({ css }) => {
         if (css.rules.some((rule) => rule.media?.feature === "max-width")) return "Use @media (min-width: 48rem) after the mobile base styles, not max-width desktop-first rules.";
-        return hasBreakpoint(css, 640, 1024) ? true : "Add a supported @media (min-width: 48rem) block for wider screens.";
+        return hasBreakpoint(css) ? true : `Add a supported @media (min-width: 48rem) block active at the ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference for wider screens.`;
       },
     },
     {
@@ -1483,7 +1529,7 @@ const checksByWork = {
         if (!heads.length || !navs.length || !grids.length) return "Add elements with classes site-head, site-nav and page-grid.";
         const desktop = engineAtWidth(context, ATLAS_STATIC_VIEWPORTS.desktop);
         const rowOk = heads.every((el) => cssText(desktop, el, "flex-direction") === "row") && navs.every((el) => cssText(desktop, el, "flex-direction") === "row");
-        const gridOk = grids.every((el) => isGridContainer(desktop, el) && gridTrackCount(cssText(desktop, el, "grid-template-columns")) === 3 && hasGapAtLeast(desktop, el, 8));
+        const gridOk = grids.every((el) => isGridContainer(desktop, el) && gridTrackCount(cssText(desktop, el, "grid-template-columns"), ATLAS_STATIC_VIEWPORTS.desktop, desktop.value(el, "gap")) === 3 && hasGapAtLeast(desktop, el, 8));
         return rowOk && gridOk && !css.rules.some((rule) => rule.media?.feature === "max-width")
           ? true
           : "Inside @media (min-width: 48rem), switch .site-head and .site-nav to flex-direction: row and .page-grid to three grid columns with a positive gap.";
@@ -1663,9 +1709,9 @@ const checksByWork = {
         const mobile = engineAtWidth(context, ATLAS_STATIC_VIEWPORTS.mobile);
         const desktop = engineAtWidth(context, ATLAS_STATIC_VIEWPORTS.desktop);
         const ok =
-          grids.every((el) => isGridContainer(mobile, el) && gridTrackCount(cssText(mobile, el, "grid-template-columns")) === 1 && hasGapAtLeast(mobile, el, 8)) &&
-          grids.every((el) => isGridContainer(desktop, el) && gridTrackCount(cssText(desktop, el, "grid-template-columns")) === 3 && hasGapAtLeast(desktop, el, 8));
-        return ok ? true : "Make .product-grid a one-column grid on mobile and a three-column grid at the wider breakpoint, with a gap of at least 0.5rem.";
+          grids.every((el) => isGridContainer(mobile, el) && gridTrackCount(cssText(mobile, el, "grid-template-columns"), ATLAS_STATIC_VIEWPORTS.mobile, mobile.value(el, "gap")) === 1 && hasGapAtLeast(mobile, el, 8)) &&
+          grids.every((el) => isGridContainer(desktop, el) && gridTrackCount(cssText(desktop, el, "grid-template-columns"), ATLAS_STATIC_VIEWPORTS.desktop, desktop.value(el, "gap")) === 3 && hasGapAtLeast(desktop, el, 8));
+        return ok ? true : `Make .product-grid a one-column grid at the ${ATLAS_STATIC_VIEWPORTS.mobile}px mobile reference and a three-column grid at the ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference, with positive track sizes that fit the viewport and a gap of at least 0.5rem.`;
       },
     },
     {
@@ -1690,8 +1736,8 @@ const checksByWork = {
       id: "storefront-media-query",
       label: "A supported min-width media query upgrades the header and product grid",
       test: ({ css }) => {
-        const media = css.rules.filter((rule) => rule.media?.feature === "min-width" && rule.media.px >= 640 && rule.media.px <= 1024);
-        if (!media.length) return "Add a supported @media (min-width: 48rem) block (breakpoint between 40rem and 64rem).";
+        const media = css.rules.filter((rule) => rule.media?.feature === "min-width" && rule.media.px >= ATLAS_BREAKPOINT_FLOOR_PX && rule.media.px <= ATLAS_STATIC_VIEWPORTS.desktop);
+        if (!media.length) return `Add a supported @media (min-width: 48rem) block active at the ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference (breakpoint from 40rem up to ${ATLAS_STATIC_VIEWPORTS.desktop}px).`;
         if (!media.some((rule) => rule.selectors.includes(".header-inner")) || !media.some((rule) => rule.selectors.includes(".product-grid"))) {
           return "Inside @media (min-width: 48rem), place the wider .header-inner and .product-grid overrides.";
         }
@@ -1704,7 +1750,7 @@ const checksByWork = {
       test: (context) => {
         const { parsed, css } = context;
         if (css.rules.some((rule) => rule.media?.feature === "max-width")) return "Use mobile-first @media (min-width: 48rem) rules after the base styles, not max-width desktop-first rules.";
-        if (!hasBreakpoint(css, 640, 1024)) return "Add a supported @media (min-width: 48rem) block for the wider layout.";
+        if (!hasBreakpoint(css)) return `Add a supported @media (min-width: 48rem) block active at the ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference for the wider layout.`;
         const headBase = baseDeclarations(css, ".header-inner");
         const navBase = baseDeclarations(css, ".site-nav");
         const gridBase = baseDeclarations(css, ".product-grid");
@@ -1712,8 +1758,8 @@ const checksByWork = {
           String(headBase["flex-direction"] ?? "").trim().toLowerCase() === "column" &&
           String(navBase["flex-direction"] ?? "").trim().toLowerCase() === "column" &&
           ["grid", "inline-grid"].includes(String(gridBase.display ?? "").trim().toLowerCase()) &&
-          gridTrackCount(gridBase["grid-template-columns"]) === 1;
-        if (!baseOk) return "Start mobile-first: base .header-inner and .site-nav use flex-direction: column and base .product-grid uses one grid column.";
+          gridTrackCount(gridBase["grid-template-columns"], ATLAS_STATIC_VIEWPORTS.mobile, gridBase.gap) === 1;
+        if (!baseOk) return `Start mobile-first: base .header-inner and .site-nav use flex-direction: column and base .product-grid uses one positive grid column that fits the ${ATLAS_STATIC_VIEWPORTS.mobile}px mobile reference.`;
         const heads = classElements(parsed, "header-inner");
         const navs = classElements(parsed, "site-nav");
         const grids = classElements(parsed, "product-grid");
@@ -1722,8 +1768,8 @@ const checksByWork = {
         const desktopOk =
           heads.every((el) => cssText(desktop, el, "flex-direction") === "row" && cssText(desktop, el, "justify-content") === "space-between" && cssText(desktop, el, "align-items") === "center") &&
           navs.every((el) => cssText(desktop, el, "flex-direction") === "row") &&
-          grids.every((el) => isGridContainer(desktop, el) && gridTrackCount(cssText(desktop, el, "grid-template-columns")) === 3);
-        return desktopOk ? true : "In the min-width layout, .header-inner becomes a row with justify-content: space-between and align-items: center, .site-nav becomes a row, and .product-grid gets three columns.";
+          grids.every((el) => isGridContainer(desktop, el) && gridTrackCount(cssText(desktop, el, "grid-template-columns"), ATLAS_STATIC_VIEWPORTS.desktop, desktop.value(el, "gap")) === 3);
+        return desktopOk ? true : `In the min-width layout active at the ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference, .header-inner becomes a row with justify-content: space-between and align-items: center, .site-nav becomes a row, and .product-grid gets three positive columns that fit the viewport.`;
       },
     },
   ],

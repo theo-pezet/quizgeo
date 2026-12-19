@@ -820,7 +820,7 @@ const ATLAS_MODULE_1_ACTIVITIES = [
       "Arrange the three product cards in a three-column CSS Grid. Use explicit column tracks, a positive gap and stretch alignment so cards share row height.",
     tasks: [
       "Make .cards a grid container with display: grid.",
-      "Define exactly three column tracks in grid-template-columns (for example 1fr 1fr 1fr; repeat() is not supported).",
+      "Define exactly three positive column tracks in grid-template-columns that fit the 375px mobile and 900px desktop reference previews (for example 1fr 1fr 1fr; fixed tracks are accepted when they fit; repeat() is not supported).",
       "Set a gap of at least 0.5rem and align-items: stretch on .cards.",
     ],
     starterHtml: `<!doctype html>
@@ -965,7 +965,7 @@ body { font-family: system-ui, sans-serif; color: #20282b; background-color: #f7
       "Build a mobile-first two-panel layout. On small screens both panels stack vertically and fill the width; from a 48rem min-width breakpoint, the layout becomes a spaced row and the sidebar gets a fixed relative width.",
     tasks: [
       "Base styles: .layout is a flex column with a gap; .sidebar and .content have width: 100%.",
-      "Add one supported @media (min-width: 48rem) block (a breakpoint between 40rem and 64rem); no other media condition.",
+      "Add one supported @media (min-width: 48rem) block active at the 900px desktop reference (the mobile preview is 375px); its breakpoint must be from 40rem up to 900px and no other media condition is allowed.",
       "Inside the media block, make .layout a spaced row aligned to flex-start and set .sidebar width between 10rem and 25rem (for example 16rem).",
     ],
     starterHtml: `<!doctype html>
@@ -1043,7 +1043,7 @@ body { margin: 0; font-family: system-ui, sans-serif; color: #20282b; background
       "Build a mobile-first responsive page for the Harbor & Pine shell. Base styles must stack the header and navigation and use one content column; one supported @media (min-width: 48rem) block upgrades the header and navigation to rows and the content grid to three columns.",
     tasks: [
       "Base (outside any media query): .site-head and .site-nav are flex columns; .page-grid is a grid with one column track and gap.",
-      "Add one supported @media (min-width: 48rem) block; do not use max-width desktop-first rules.",
+      "Add one supported @media (min-width: 48rem) block active at the 900px desktop reference (mobile reference 375px); do not use max-width desktop-first rules.",
       "Inside the media block: .site-head becomes a row with space-between and centered items, .site-nav becomes a row, and .page-grid has three columns and a gap.",
     ],
     starterHtml: `<!doctype html>
@@ -1161,8 +1161,8 @@ export const ATLAS_PROJECT_1 = {
     "Include a skip link, header with the brand and labelled navigation, one main#main, sections for collection, products and contact, three product cards and a footer.",
     "Use .site-header colours and readable links, .site-nav as a wrapping flex container, and .header-inner as a flex column on mobile and a spaced, centred row on wide screens.",
     "Use fluid .header-inner and .page containers with width: 100% and a relative max-width between 40rem and 90rem; give .page padding of at least 16px.",
-    "Make .product-grid one column on mobile and three columns in @media (min-width: 48rem), with gap and visible card padding/borders; use box-sizing: border-box throughout.",
-    "Use mobile-first base rules followed by min-width media queries; do not use max-width desktop-first rules, JavaScript, external assets or unsupported CSS functions.",
+    "Make .product-grid one column at the 375px mobile reference and three columns at the 900px desktop reference using @media (min-width: 48rem) (breakpoint up to 900px), with positive track sizes that fit the viewport, gap and visible card padding/borders; use box-sizing: border-box throughout.",
+    "Use mobile-first base rules followed by min-width media queries; do not use max-width desktop-first rules, zero-sized or overflowing fixed grid tracks, JavaScript, external assets or unsupported CSS functions. Static checks cover only the 375px and 900px reference points, not every intermediate width.",
   ],
   starterHtml: `<!doctype html>
 <html lang="en">
