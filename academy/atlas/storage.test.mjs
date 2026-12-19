@@ -14,6 +14,7 @@ import {
   createAtlasAttempt,
   createAtlasHelpEvent,
   validateAtlasState,
+  validateAtlasStateStructure,
   exportAtlasBackup,
   parseAtlasBackup,
   previewAtlasMerge,
@@ -21,6 +22,8 @@ import {
   creditedSkills,
   migrateAtlasStateDocument,
   getReferential,
+  utf8ByteLength,
+  serializeAtlasBackup,
 } from "./contract.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import {
@@ -549,6 +552,172 @@ test("PERSISTENCE01 storage: replaceDoc (import) is atomic and leaves current sa
   assert.equal(store.getDraft("atlas.html-document").html, "<p>imported</p>");
   assert.deepEqual(JSON.parse(rawRecord(idb, ATLAS_STATE_KEY).text), beforeFail);
   assert.equal(beforeFail.schema, "skilltrail.atlas");
+  store.close();
+});
+
+test("PERSISTENCE REVIEW01 AP-001: unknown historical references stay valid on save/import/reopen without crediting skills; corrupt and newer documents are still refused", async () => {
+  const legacyState = createAtlasState();
+  legacyState.attempts.push({
+    id: "attempt-legacy-v999",
+    activityId: "atlas.html-document",
+    version: 999,
+    evaluationRef: "atlas:atlas.html-document@999",
+    at: T0,
+    passed: true,
+    checks: [{ id: "legacy-check", ok: true }],
+    helpEventIds: [],
+    outcome: "independent",
+  });
+  // Strict validation remains available for callers that ask for it, while all
+  // persistence/backup paths share the structural rule.
+  assert.throws(() => validateAtlasState(legacyState), /unknown activity\/version/i);
+  assert.equal(validateAtlasStateStructure(legacyState), true);
+  const exported = exportAtlasBackup(legacyState, T1);
+  assert.deepEqual(parseAtlasBackup(exported).data, legacyState);
+  assert.deepEqual(creditedSkills(legacyState), {}, "unknown historical version credits no skill");
+  assert.deepEqual(mergeAtlasBackup(createAtlasState(), exported).state.attempts[0].evaluationRef, "atlas:atlas.html-document@999");
+
+  const idb = fakeIndexedDB();
+  const store = await storeDb(idb, true, () => T1);
+  const imported = parseAtlasBackup(exported);
+  assert.equal((await store.replaceDoc(imported.data)).ok, true);
+  assert.equal((await store.flush()).ok, true);
+  assert.equal(store.doc.attempts[0].evaluationRef, "atlas:atlas.html-document@999");
+  assert.deepEqual(creditedSkills(store.doc), {});
+  store.close();
+
+  // The independent reproduction case: reopening the exact saved document must
+  // not turn it unreadable/read-only, and new writes must still work.
+  const reopened = await storeDb(idb, true, () => T2);
+  assert.equal(reopened.readOnly(), false);
+  assert.equal(reopened.error(), null);
+  assert.equal(reopened.canWrite(), true);
+  assert.equal(reopened.doc.attempts.length, 1);
+  assert.equal(reopened.doc.attempts[0].evaluationRef, "atlas:atlas.html-document@999");
+  assert.deepEqual(creditedSkills(reopened.doc), {});
+  const later = await reopened.saveDraft("atlas.html-document", "<p>after reopen</p>", "", "autosave");
+  assert.equal(later.ok, true);
+  assert.equal((await reopened.flush()).ok, true);
+  assert.equal(reopened.getDraft("atlas.html-document").html, "<p>after reopen</p>");
+  reopened.close();
+
+  // Truly corrupt historical records and incompatible schema versions stay refused.
+  const corrupt = structuredClone(legacyState);
+  corrupt.attempts[0].checks[0].ok = "yes";
+  assert.throws(() => validateAtlasStateStructure(corrupt), /boolean/i);
+  assert.throws(() => exportAtlasBackup(corrupt, T1), /boolean/i);
+  assert.throws(() => parseAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T1, data: corrupt }), /boolean/i);
+  const badIdb = fakeIndexedDB();
+  const badStore = await storeDb(badIdb, true, () => T1);
+  const refused = await badStore.replaceDoc(corrupt);
+  assert.equal(refused.ok, false);
+  assert.equal(rawRecord(badIdb, ATLAS_STATE_KEY), undefined, "corrupt documents never reach IndexedDB");
+  const corruptSaved = structuredClone(legacyState);
+  corruptSaved.attempts[0].checks = [];
+  assert.throws(() => validateAtlasStateStructure(corruptSaved), /non-empty/i, "corrupt check list still refused");
+  badStore.close();
+});
+
+test("PERSISTENCE REVIEW01 AP-002: real UTF-8 bytes (ASCII, accents, CJK, emoji, JSON indentation) bound state and backups; accepted exports stay re-importable", async () => {
+  for (const [text, expected] of [["", 0], ["abc", 3], ["éàç", 6], ["漢字", 6], ["😀", 4], ["Aé漢😀", 10]]) {
+    assert.equal(utf8ByteLength(text), expected);
+    assert.equal(utf8ByteLength(text), Buffer.byteLength(text, "utf8"));
+  }
+  const draftsState = (text, count) => {
+    const state = createAtlasState();
+    for (let i = 0; i < count; i++) state.drafts[`atlas.work-${i}`] = { html: text, css: "", updatedAt: T0 };
+    return state;
+  };
+  const acceptedCases = [
+    ["ascii", "a".repeat(20000), 90],
+    ["accent", "é".repeat(20000), 60],
+    ["cjk", "漢".repeat(20000), 50],
+    ["emoji", "😀".repeat(10000), 80],
+  ];
+  for (const [label, text, count] of acceptedCases) {
+    const state = draftsState(text, count);
+    const compactBytes = utf8ByteLength(JSON.stringify(state));
+    assert.ok(compactBytes <= ATLAS_LIMITS.stateBytes, label + " compact state fits the byte limit");
+    const backup = exportAtlasBackup(state, T2);
+    const textOut = serializeAtlasBackup(backup);
+    assert.equal(utf8ByteLength(textOut), Buffer.byteLength(textOut, "utf8"), label + " export byte count matches disk bytes");
+    assert.ok(utf8ByteLength(textOut) <= ATLAS_LIMITS.backupBytes);
+    assert.deepEqual(parseAtlasBackup(JSON.parse(textOut)), backup, label + " export is re-importable");
+    assert.equal(parseAtlasBackup(backup).data.drafts["atlas.work-0"].html.length, text.length);
+  }
+
+  // Independent reproduction: 90 drafts of 20,000 CJK chars are under the old
+  // JavaScript length limit but over 5 MB UTF-8 on disk.
+  const repro = draftsState("漢".repeat(20000), 90);
+  assert.ok(JSON.stringify(repro).length < ATLAS_LIMITS.stateChars);
+  assert.ok(utf8ByteLength(JSON.stringify(repro)) > ATLAS_LIMITS.backupBytes);
+  assert.throws(() => validateAtlasStateStructure(repro), /UTF-8 bytes|byte storage limit/i);
+  assert.throws(() => exportAtlasBackup(repro, T2), /UTF-8 bytes|byte storage limit/i);
+  assert.throws(() => parseAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T2, data: repro }), /UTF-8 bytes|byte storage limit/i);
+  const emojiOver = draftsState("😀".repeat(10000), 100);
+  assert.throws(() => validateAtlasStateStructure(emojiOver), /UTF-8 bytes|byte storage limit/i);
+
+  // JSON indentation effect: the compact state fits the 4 MB byte limit, but
+  // the final indented backup file exceeds 5 MB. Both export and import refuse it.
+  const indented = createAtlasState();
+  for (let a = 0; a < 1000; a++) {
+    const checks = [];
+    for (let c = 0; c < 100; c++) checks.push({ id: "c" + c, ok: true });
+    indented.attempts.push({
+      id: "a" + a,
+      activityId: "atlas.html-document",
+      version: 999,
+      evaluationRef: "atlas:atlas.html-document@999",
+      at: T0,
+      passed: true,
+      checks,
+      helpEventIds: [],
+      outcome: "independent",
+    });
+  }
+  assert.equal(validateAtlasStateStructure(indented), true);
+  const compact = utf8ByteLength(JSON.stringify(indented));
+  const pretty = utf8ByteLength(serializeAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T2, data: indented }));
+  assert.ok(compact < ATLAS_LIMITS.stateBytes, "compact state " + compact + " fits 4 MB");
+  assert.ok(pretty > ATLAS_LIMITS.backupBytes, "indented backup " + pretty + " exceeds 5 MB");
+  assert.throws(() => exportAtlasBackup(indented, T2), /UTF-8 bytes after JSON indentation|5,000,000-byte limit/i);
+  assert.throws(() => parseAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T2, data: indented }), /UTF-8 bytes after JSON indentation|5,000,000-byte limit/i);
+
+  // Storage validation uses the same real byte count and never writes the oversized state.
+  const idb = fakeIndexedDB();
+  const store = await storeDb(idb, true, () => T0);
+  const refused = await store.replaceDoc(repro);
+  assert.equal(refused.ok, false);
+  assert.match(refused.error.message, /UTF-8 bytes|byte storage limit/i);
+  assert.equal((await store.flush()).ok, false);
+  assert.equal(rawRecord(idb, ATLAS_STATE_KEY), undefined);
+  store.close();
+});
+
+test("PERSISTENCE REVIEW01 AP-003: a rejected draft keeps the previous saved version, flush does not report success, and later valid saves still work", async () => {
+  const idb = fakeIndexedDB();
+  const store = await storeDb(idb, true, () => T0);
+  assert.equal((await store.saveDraft("atlas.html-document", "<p>old saved</p>", "", "autosave")).ok, true);
+  assert.equal((await store.flush()).ok, true);
+  const before = JSON.parse(rawRecord(idb, ATLAS_STATE_KEY).text);
+  const tooLong = "<p>" + "x".repeat(ATLAS_LIMITS.htmlChars) + "</p>";
+  const failed = await store.saveDraft("atlas.html-document", tooLong, "", "autosave");
+  assert.equal(failed.ok, false);
+  assert.equal(failed.error.name, "AtlasValidationError");
+  assert.match(failed.error.message, /size limit/i);
+  assert.equal(store.getDraft("atlas.html-document").html, "<p>old saved</p>", "the failed draft does not replace the saved version");
+  const flushed = await store.flush();
+  assert.equal(flushed.ok, false, "flush surfaces the rejected write instead of claiming success");
+  assert.match(flushed.error.message, /size limit/i);
+  assert.equal(store.error(), null, "a validation rejection does not permanently lock storage");
+  assert.equal(store.canWrite(), true);
+  assert.deepEqual(JSON.parse(rawRecord(idb, ATLAS_STATE_KEY).text), before, "the persisted state is untouched");
+
+  assert.equal((await store.saveDraft("atlas.html-document", "<p>later valid</p>", "", "autosave")).ok, true);
+  const flushedLater = await store.flush();
+  assert.equal(flushedLater.ok, true);
+  assert.equal(flushedLater.error, null);
+  assert.equal(store.getDraft("atlas.html-document").html, "<p>later valid</p>");
   store.close();
 });
 

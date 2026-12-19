@@ -18,9 +18,10 @@ import {
   ATLAS_REVISION_KINDS,
   createAtlasState,
   cloneAtlasState,
-  validateAtlasState,
+  validateAtlasStateStructure,
   migrateAtlasStateDocument,
   isValidAtlasDate,
+  utf8ByteLength,
 } from "./contract.mjs";
 import { atlasWorkItem } from "./content.mjs";
 
@@ -189,8 +190,11 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     try {
       next = cloneAtlasState(doc);
       const detail = mutator(next);
-      validateAtlasState(next, { allowUnknownReferences: true });
-      if (JSON.stringify(next).length > ATLAS_LIMITS.stateChars) throw Error("ATLAS work exceeds the " + ATLAS_LIMITS.stateChars + "-character storage limit.");
+      validateAtlasStateStructure(next);
+      const bytes = utf8ByteLength(JSON.stringify(next));
+      if (bytes > ATLAS_LIMITS.stateBytes) {
+        throw Error("ATLAS work is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes, above the " + ATLAS_LIMITS.stateBytes.toLocaleString("en-GB") + "-byte storage limit.");
+      }
       if (optimistic) doc = next;
       return Promise.resolve({ ok: false, error: failure, detail });
     } catch (e) {
@@ -222,7 +226,7 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
   };
 }
 
-export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, writable = true, validate = validateAtlasState, now = () => new Date().toISOString() } = {}) {
+export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, writable = true, validate = validateAtlasStateStructure, now = () => new Date().toISOString() } = {}) {
   if (!idb) {
     throw Object.assign(Error("IndexedDB is not available in this browser, so ATLAS cannot save on this device. Export your work before closing the tab."), { name: "AtlasStorageUnavailableError" });
   }
@@ -270,6 +274,8 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   let queuedRev = storedRev;
   let chain = Promise.resolve();
   let failure = null;
+  let mutationSeq = 0;
+  let pendingRejection = null;
   const listeners = new Set();
   let closed = false;
 
@@ -282,14 +288,15 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   }
 
   function validateNext(next) {
-    validateAtlasState(next, { allowUnknownReferences: true });
-    if (JSON.stringify(next).length > ATLAS_LIMITS.stateChars) {
-      throw Error("ATLAS work exceeds the " + ATLAS_LIMITS.stateChars + "-character storage limit and was not saved. Export or trim older drafts/revisions.");
+    validateAtlasStateStructure(next);
+    const bytes = utf8ByteLength(JSON.stringify(next));
+    if (bytes > ATLAS_LIMITS.stateBytes) {
+      throw Error("ATLAS work is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes, above the " + ATLAS_LIMITS.stateBytes.toLocaleString("en-GB") + "-byte storage limit and was not saved. Export or trim older drafts/revisions.");
     }
     return JSON.stringify(next);
   }
 
-  function enqueueNext(next, text, optimistic) {
+  function enqueueNext(next, text, optimistic, seq) {
     if (failure) {
       if (optimistic) currentDoc = next;
       return Promise.resolve({ ok: false, error: failure });
@@ -307,6 +314,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
         const result = await writeTransaction(db, text, expected, meta, now());
         meta = result.meta;
         storedRev = result.rev;
+        if (pendingRejection && seq > pendingRejection.seq) pendingRejection = null;
         return { ok: true, rev: storedRev };
       } catch (e) {
         failure = describeAtlasStorageError(e);
@@ -325,6 +333,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
   }
 
   function commitMutation(mutator, { optimistic = true } = {}) {
+    const seq = ++mutationSeq;
     let next;
     let text;
     let detail;
@@ -333,9 +342,11 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       detail = mutator(next);
       text = validateNext(next);
     } catch (e) {
-      return Promise.resolve({ ok: false, error: Object.assign(Error(e?.message ?? String(e)), { name: e?.name ?? "AtlasValidationError" }) });
+      const error = Object.assign(Error(e?.message ?? String(e)), { name: e?.name && e.name !== "Error" ? e.name : "AtlasValidationError" });
+      pendingRejection = { seq, error };
+      return Promise.resolve({ ok: false, error });
     }
-    return enqueueNext(next, text, optimistic).then((result) => ({ ...result, detail }));
+    return enqueueNext(next, text, optimistic, seq).then((result) => ({ ...result, detail }));
   }
 
   const store = {
@@ -390,19 +401,23 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       );
     },
     replaceDoc(nextDoc) {
+      const seq = ++mutationSeq;
       let next;
       let text;
       try {
         next = cloneAtlasState(nextDoc);
         text = validateNext(next);
       } catch (e) {
-        return Promise.resolve({ ok: false, error: Object.assign(Error(e?.message ?? String(e)), { name: e?.name ?? "AtlasValidationError" }) });
+        const error = Object.assign(Error(e?.message ?? String(e)), { name: e?.name && e.name !== "Error" ? e.name : "AtlasValidationError" });
+        pendingRejection = { seq, error };
+        return Promise.resolve({ ok: false, error });
       }
-      return enqueueNext(next, text, false);
+      return enqueueNext(next, text, false, seq);
     },
     async flush() {
       await chain;
-      return { ok: !failure, error: failure };
+      const error = failure ?? pendingRejection?.error ?? null;
+      return { ok: !error, error };
     },
     error: () => failure,
     readOnly: () => !writable || failure?.name === "ConflictError",

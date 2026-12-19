@@ -20,6 +20,10 @@ export const ATLAS_LIMITS = Object.freeze({
   attempts: 5000,
   helpEvents: 5000,
   autosaveMergeMs: 120000,
+  // Both limits are measured in real UTF-8 bytes (not UTF-16 code units):
+  // state is the stored JSON document, backup is the final indented JSON file.
+  stateBytes: 4000000,
+  // Legacy alias kept for existing callers; it is enforced in UTF-8 bytes.
   stateChars: 4000000,
   backupBytes: 5000000,
 });

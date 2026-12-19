@@ -124,6 +124,17 @@ def wait_status(p, state="saved", timeout=10000):
     return p.inner_text("#atlasSaveStatus")
 
 
+def wait_atlas_db(p, predicate, timeout=10000):
+    end = time.time() + timeout / 1000
+    last = None
+    while time.time() < end:
+        last = atlas_db_state(p)
+        if predicate(last):
+            return last
+        time.sleep(0.05)
+    raise AssertionError("timed out waiting for ATLAS database condition; last=" + repr(last))
+
+
 def atlas_db_state(p):
     """Read the dedicated skilltrail-atlas IndexedDB document/meta as JSON."""
     return p.evaluate("""async () => {
@@ -936,3 +947,335 @@ def test_atlas_two_tabs_read_only_resume_keeps_typed_draft_and_history(apage):
     assert any("Read-only tab marker." in r["html"] for r in revisions)
     assert any(r["kind"] == "import" for r in revisions)
     assert other_errors == []
+
+
+def test_atlas_historical_unknown_references_reopen_and_credit_nothing(apage, tmp_path):
+    """PERSISTENCE REVIEW 01 AP-001: unknown historical version stays readable/writable after reopen and credits no skill."""
+    p = apage
+    legacy_html = "<p>Legacy é 漢 😀</p>"
+    now = "2026-12-19T10:00:00.000Z"
+    state = {
+        "schema": "skilltrail.atlas",
+        "version": 1,
+        "attempts": [
+            {
+                "id": "attempt-legacy-v999",
+                "activityId": "atlas.html-document",
+                "version": 999,
+                "evaluationRef": "atlas:atlas.html-document@999",
+                "at": now,
+                "passed": True,
+                "checks": [{"id": "legacy-check", "ok": True}],
+                "helpEventIds": [],
+                "outcome": "independent",
+            }
+        ],
+        "helpEvents": [],
+        "drafts": {"atlas.html-document": {"html": legacy_html, "css": "", "updatedAt": now}},
+        "revisions": {"atlas.html-document": [{"id": "rev-legacy", "at": now, "kind": "import", "html": legacy_html, "css": ""}]},
+    }
+    backup = {"format": "skilltrail.atlas.backup", "version": 1, "exportedAt": "2026-12-19T10:00:01.000Z", "data": state}
+    path = tmp_path / "legacy-v999.json"
+    path.write_text(json.dumps(backup, ensure_ascii=False), encoding="utf-8")
+    open_atlas(p)
+    p.set_input_files("#atlasImport", str(path))
+    p.wait_for_selector("#atlasImportBox")
+    assert "3 new records to add" in p.inner_text("#atlasImportPreview")
+    p.click('[data-action="atlas-import-confirm"]')
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.startsWith('Imported:')")
+    wait_status(p, "saved")
+    doc = atlas_db_state(p)["state"]["doc"]
+    assert doc["attempts"][0]["evaluationRef"] == "atlas:atlas.html-document@999"
+    assert doc["drafts"]["atlas.html-document"]["html"] == legacy_html
+    assert p.evaluate("async (d) => (await import('/atlas/contract.mjs')).creditedSkills(d)", doc) == {}
+
+    # Close and reopen the exact same saved document: it must stay writable, not become unreadable/read-only.
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_atlas(p)
+    wait_status(p, "saved")
+    assert "Storage error" not in p.inner_text("#atlasSaveStatus")
+    doc2 = atlas_db_state(p)["state"]["doc"]
+    assert doc2["attempts"][0]["evaluationRef"] == "atlas:atlas.html-document@999"
+    assert doc2["drafts"]["atlas.html-document"]["html"] == legacy_html
+    assert p.evaluate("async (d) => (await import('/atlas/contract.mjs')).creditedSkills(d)", doc2) == {}
+    p.click('[data-action="atlas-open-atlas.html-document"]')
+    p.wait_for_selector("#atlasHtml")
+    assert p.input_value("#atlasHtml") == legacy_html
+    p.fill("#atlasHtml", "<h1>Still writable after reopen</h1>")
+    wait_status(p, "saved")
+    doc3 = atlas_db_state(p)["state"]["doc"]
+    assert doc3["drafts"]["atlas.html-document"]["html"] == "<h1>Still writable after reopen</h1>"
+    assert doc3["attempts"][0]["evaluationRef"] == "atlas:atlas.html-document@999"
+    assert p.evaluate("async (d) => (await import('/atlas/contract.mjs')).creditedSkills(d)", doc3) == {}
+    assert p.errors == []
+
+
+def test_atlas_export_refuses_indented_utf8_backup_above_byte_limit(apage):
+    """PERSISTENCE REVIEW 01 AP-002: compact state under 4 MB but indented JSON over 5,000,000 UTF-8 bytes is never exported."""
+    p = apage
+    seeded = p.evaluate("""async () => {
+      const now = '2026-12-19T10:00:00.000Z';
+      const checks = Array.from({ length: 100 }, (_, c) => ({ id: 'c' + c, ok: true }));
+      const attempts = Array.from({ length: 1000 }, (_, a) => ({
+        id: 'a' + a,
+        activityId: 'atlas.html-document',
+        version: 999,
+        evaluationRef: 'atlas:atlas.html-document@999',
+        at: now,
+        passed: true,
+        checks,
+        helpEventIds: [],
+        outcome: 'independent',
+      }));
+      const state = { schema: 'skilltrail.atlas', version: 1, attempts, helpEvents: [], drafts: {}, revisions: {} };
+      const text = JSON.stringify(state);
+      const db = await new Promise((ok, ko) => {
+        const r = indexedDB.open('skilltrail-atlas', 1);
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('kv')) r.result.createObjectStore('kv'); };
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => ko(r.error);
+      });
+      await new Promise((ok, ko) => {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put({ text, rev: 1 }, 'state');
+        tx.objectStore('kv').put({ schema: 'skilltrail.atlas', version: 1, rev: 1, createdAt: now, updatedAt: now }, 'meta');
+        tx.oncomplete = () => ok();
+        tx.onerror = () => ko(tx.error);
+        tx.onabort = () => ko(tx.error);
+      });
+      db.close();
+      const encoder = new TextEncoder();
+      const backup = { format: 'skilltrail.atlas.backup', version: 1, exportedAt: now, data: state };
+      return {
+        stateChars: text.length,
+        stateBytes: encoder.encode(text).length,
+        prettyBackupBytes: encoder.encode(JSON.stringify(backup, null, 1)).length,
+      };
+    }""")
+    assert seeded["stateChars"] < 4_000_000
+    assert seeded["stateBytes"] < 4_000_000
+    assert seeded["prettyBackupBytes"] > 5_000_000
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_atlas(p)
+    wait_status(p, "saved")
+    downloads = []
+    p.on("download", lambda d: downloads.append(d))
+    act(p, "atlas-export")
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup was not exported')")
+    status = p.inner_text("#atlasBackupStatus")
+    assert "UTF-8 bytes after JSON indentation" in status
+    assert "5,000,000-byte limit" in status
+    assert "No complete ATLAS backup was produced" in status
+    assert "ATLAS backup complete" not in status
+    assert downloads == [], "an oversized native backup must not be downloaded"
+    assert wait_status(p, "saved") == "Saved on this device."
+    assert p.errors == []
+
+
+def test_atlas_unsaved_draft_blocks_complete_export_and_offers_raw_recovery(apage, tmp_path):
+    """PERSISTENCE REVIEW 01 AP-003: a rejected newer draft is preserved, never silently omitted from a 'complete' export, and has separate raw recovery."""
+    p = apage
+    open_work(p, "atlas.html-document")
+    old_html = "<h1>Old saved draft</h1>"
+    p.fill("#atlasHtml", old_html)
+    wait_status(p, "saved")
+    assert atlas_db_state(p)["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == old_html
+
+    big_html = "<p>" + "x" * 20000 + "</p>"
+    assert len(big_html) > 20000
+    p.evaluate("""(value) => {
+      const el = document.getElementById('atlasHtml');
+      el.removeAttribute('maxlength');
+      el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }""", big_html)
+    wait_status(p, "storage-error", 10000)
+    status_text = p.inner_text("#atlasSaveStatus")
+    assert "Storage error" in status_text and "Not saved" in status_text and "size limit" in status_text
+    assert "Saved on this device" not in status_text
+    assert p.evaluate("document.getElementById('atlasHtml').value") == big_html
+    assert atlas_db_state(p)["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == old_html
+    assert p.evaluate("JSON.parse(sessionStorage.getItem('skilltrail.atlas.draft'))['atlas.html-document'].html") == big_html
+
+    # A later successful write (hint) must not hide or replace the newer rejected draft.
+    act(p, "atlas-hint")
+    wait_atlas_db(p, lambda s: len(s["state"]["doc"]["helpEvents"]) == 1)
+    wait_status(p, "storage-error", 10000)
+    assert "Not saved" in p.inner_text("#atlasSaveStatus")
+    assert p.evaluate("document.getElementById('atlasHtml').value") == big_html
+    assert atlas_db_state(p)["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == old_html
+
+    # Navigating home immediately after typing flushes what can be saved; export must not claim complete coverage of the rejected draft.
+    act(p, "atlas-home")
+    p.wait_for_selector('[data-action="atlas-export-recovery"]')
+    assert "Not saved" in p.inner_text("#atlasSaveStatus")
+    downloads = []
+    p.on("download", lambda d: downloads.append(d))
+    act(p, "atlas-export")
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup was not exported')")
+    backup_status = p.inner_text("#atlasBackupStatus")
+    assert "not in the saved native document" in backup_status
+    assert "No complete ATLAS backup was produced" in backup_status
+    assert "ATLAS backup complete" not in backup_status
+    assert downloads == []
+
+    # Distinct explicit raw-text recovery (plain text, not an importable native backup).
+    with p.expect_download() as dl:
+        act(p, "atlas-export-recovery")
+    assert dl.value.suggested_filename.endswith(".txt")
+    recovery = tmp_path / "recovery.txt"
+    dl.value.save_as(str(recovery))
+    content = recovery.read_text(encoding="utf-8")
+    assert "NOT A NATIVE BACKUP" in content
+    assert "cannot be imported" in content
+    assert "WORK ITEM: atlas.html-document" in content
+    assert big_html in content
+    assert old_html not in content
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.startsWith('Raw draft recovery downloaded')")
+
+    # Reload: the newer rejected draft is still shown and recoverable, still not claimed saved, saved DB unchanged.
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_atlas(p)
+    wait_status(p, "storage-error", 10000)
+    assert "Not saved" in p.inner_text("#atlasSaveStatus")
+    assert p.locator('[data-action="atlas-export-recovery"]').count() == 1
+    assert atlas_db_state(p)["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == old_html
+    act(p, "atlas-open-atlas.html-document")
+    p.wait_for_selector("#atlasHtml")
+    assert p.input_value("#atlasHtml") == big_html
+    # Fixing the draft to a valid size saves it normally and supersedes the stale rejected session draft.
+    fixed_html = "<h1>Fixed draft after rejection</h1>"
+    p.fill("#atlasHtml", fixed_html)
+    wait_status(p, "saved")
+    assert atlas_db_state(p)["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == fixed_html
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_atlas(p)
+    wait_status(p, "saved")
+    assert p.locator('[data-action="atlas-export-recovery"]').count() == 0
+    act(p, "atlas-open-atlas.html-document")
+    p.wait_for_selector("#atlasHtml")
+    assert p.input_value("#atlasHtml") == fixed_html
+    assert p.errors == []
+
+
+def test_atlas_unsaved_draft_survives_navigation_and_session_storage_failure(apage, tmp_path):
+    """PERSISTENCE REVIEW 01 AP-003: immediate navigation flushes valid edits; unavailable sessionStorage still preserves/recoveries the on-screen draft."""
+    p = apage
+    open_work(p, "atlas.html-document")
+    typed_quick = "<h1>Typed just before leaving</h1>"
+    p.fill("#atlasHtml", typed_quick)
+    p.click('[data-action="atlas-home"]')
+    wait_status(p, "saved")
+    with p.expect_download() as dl:
+        act(p, "atlas-export")
+    quick_file = tmp_path / "quick.json"
+    dl.value.save_as(str(quick_file))
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup complete')")
+    quick_backup = json.loads(quick_file.read_text(encoding="utf-8"))
+    assert quick_backup["data"]["drafts"]["atlas.html-document"]["html"] == typed_quick
+
+    act(p, "atlas-open-atlas.html-document")
+    p.wait_for_selector("#atlasHtml")
+    p.evaluate("""() => {
+      const fail = function() { throw new DOMException('sessionStorage unavailable', 'SecurityError'); };
+      for (const name of ['getItem', 'setItem', 'removeItem']) {
+        const orig = Storage.prototype[name];
+        Storage.prototype[name] = function(...args) {
+          if (this === window.sessionStorage) return fail();
+          return orig.apply(this, args);
+        };
+      }
+    }""")
+    big_html = "<p>" + "y" * 20005 + "</p>"
+    p.evaluate("""(value) => {
+      const el = document.getElementById('atlasHtml');
+      el.removeAttribute('maxlength');
+      el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }""", big_html)
+    wait_status(p, "storage-error", 10000)
+    assert "Not saved" in p.inner_text("#atlasSaveStatus")
+    assert p.evaluate("document.getElementById('atlasHtml').value") == big_html
+    act(p, "atlas-home")
+    p.wait_for_selector('[data-action="atlas-export-recovery"]')
+    with p.expect_download() as dl2:
+        act(p, "atlas-export-recovery")
+    recovery = tmp_path / "recovery-no-session.txt"
+    dl2.value.save_as(str(recovery))
+    recovery_text = recovery.read_text(encoding="utf-8")
+    assert "NOT A NATIVE BACKUP" in recovery_text and big_html in recovery_text
+    act(p, "atlas-open-atlas.html-document")
+    p.wait_for_selector("#atlasHtml")
+    assert p.input_value("#atlasHtml") == big_html
+    assert p.errors == []
+
+
+def test_atlas_newer_rejected_draft_is_not_replaced_by_older_successful_save(apage, tmp_path):
+    """PERSISTENCE REVIEW 01 AP-003: when an older save finally commits, the newer rejected draft stays current and blocks a 'complete' export."""
+    p = apage
+    open_work(p, "atlas.html-document")
+    p.evaluate("""() => {
+      window.__atlasPutSeen = false;
+      const origPut = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function(value, key) {
+        if (key === 'state') window.__atlasPutSeen = true;
+        return origPut.call(this, value, key);
+      };
+      const desc = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+      window.__origOnComplete = desc;
+      window.__atlasDelayedCount = 0;
+      Object.defineProperty(IDBTransaction.prototype, 'oncomplete', {
+        configurable: true,
+        get() { return desc.get.call(this); },
+        set(fn) {
+          desc.set.call(this, function(ev) {
+            const self = this;
+            setTimeout(() => {
+              window.__atlasDelayedCount++;
+              fn.call(self, ev);
+            }, 1500);
+          });
+        },
+      });
+    }""")
+    older_html = "<h1>Older valid save</h1>"
+    p.fill("#atlasHtml", older_html)
+    wait_until(p, "window.__atlasPutSeen === true", 10000)
+    big_html = "<p>" + "z" * 20007 + "</p>"
+    p.evaluate("""(value) => {
+      const el = document.getElementById('atlasHtml');
+      el.removeAttribute('maxlength');
+      el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }""", big_html)
+    wait_status(p, "storage-error", 10000)
+    wait_until(p, "window.__atlasDelayedCount >= 1", 10000)
+    saved = wait_atlas_db(p, lambda s: s["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == older_html)
+    assert saved["state"]["doc"]["drafts"]["atlas.html-document"]["html"] == older_html
+    # The older save succeeded, but the newer rejected draft remains current on screen and not claimed saved.
+    assert p.evaluate("document.getElementById('atlasHtml').value") == big_html
+    wait_status(p, "storage-error", 10000)
+    assert "Not saved" in p.inner_text("#atlasSaveStatus")
+    assert "Saved on this device" not in p.inner_text("#atlasSaveStatus")
+    act(p, "atlas-home")
+    p.wait_for_selector('[data-action="atlas-export-recovery"]')
+    downloads = []
+    p.on("download", lambda d: downloads.append(d))
+    act(p, "atlas-export")
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup was not exported')")
+    assert "not in the saved native document" in p.inner_text("#atlasBackupStatus")
+    assert downloads == []
+    with p.expect_download() as dl:
+        act(p, "atlas-export-recovery")
+    recovery = tmp_path / "recovery-older-save.txt"
+    dl.value.save_as(str(recovery))
+    text = recovery.read_text(encoding="utf-8")
+    assert big_html in text and older_html not in text
+    act(p, "atlas-open-atlas.html-document")
+    p.wait_for_selector("#atlasHtml")
+    assert p.input_value("#atlasHtml") == big_html
+    assert p.errors == []

@@ -19,6 +19,8 @@ import {
   parseAtlasBackup,
   previewAtlasMerge,
   mergeAtlasBackup,
+  serializeAtlasBackup,
+  utf8ByteLength,
 } from "./contract.mjs";
 import { openAtlasStore, createAtlasMemoryStore } from "./storage.mjs";
 
@@ -51,6 +53,12 @@ export function createAtlasUI(ctx) {
   let timer = null;
   let pendingEdit = null;
   let exporting = false;
+  let editSeq = 0;
+  // Latest editor text per work item that has not been confirmed as saved in
+  // the validated native document. Kept in memory as well as sessionStorage so
+  // a rejected/quota/read-only draft is never silently replaced by an older
+  // saved version and native export never claims to include it when it does not.
+  const unsavedDrafts = new Map();
   const ui = {
     activityId: null,
     note: "",
@@ -93,11 +101,58 @@ export function createAtlasUI(ctx) {
   // QA-002-style preservation: a read-only tab keeps typed drafts in
   // sessionStorage and the explicit Resume saving here reload restores them as
   // new import revisions once the tab may write.
+  function validDraftEdit(edit) {
+    return Boolean(edit && atlasWorkItem(edit.id) && typeof edit.html === "string" && typeof edit.css === "string");
+  }
+  function noteUnsaved(edit, at = new Date().toISOString()) {
+    if (!validDraftEdit(edit)) return 0;
+    const seq = Number.isInteger(edit.seq) && edit.seq > 0 ? edit.seq : ++editSeq;
+    if (seq > editSeq) editSeq = seq;
+    unsavedDrafts.set(edit.id, { html: edit.html, css: edit.css, at: edit.at ?? at, seq });
+    return seq;
+  }
   function rememberDraft(edit) {
-    if (!edit || !atlasWorkItem(edit.id)) return;
+    if (!validDraftEdit(edit)) return;
+    const seq = noteUnsaved(edit);
     const drafts = readSessionDrafts();
-    drafts[edit.id] = { html: edit.html, css: edit.css, at: new Date().toISOString() };
+    drafts[edit.id] = { html: edit.html, css: edit.css, at: edit.at ?? new Date().toISOString(), seq };
     writeSessionDrafts(drafts);
+  }
+  function forgetSavedDraft(edit) {
+    if (!validDraftEdit(edit)) return;
+    const seq = Number.isInteger(edit.seq) && edit.seq > 0 ? edit.seq : editSeq;
+    const current = unsavedDrafts.get(edit.id);
+    if (current && (current.seq ?? 0) <= seq) unsavedDrafts.delete(edit.id);
+    const drafts = readSessionDrafts();
+    const stored = drafts[edit.id];
+    if (stored && (Number(stored.seq) || 0) <= seq) {
+      delete drafts[edit.id];
+      writeSessionDrafts(drafts);
+    }
+  }
+  function collectUnsavedCandidates() {
+    const candidates = new Map();
+    for (const [id, d] of Object.entries(readSessionDrafts())) {
+      if (!atlasWorkItem(id) || typeof d?.html !== "string" || typeof d?.css !== "string") continue;
+      candidates.set(id, { html: d.html, css: d.css, at: typeof d.at === "string" ? d.at : "", seq: Number(d.seq) || 0 });
+    }
+    for (const [id, d] of unsavedDrafts) {
+      if (!atlasWorkItem(id)) continue;
+      candidates.set(id, { ...d });
+    }
+    if (validDraftEdit(pendingEdit)) {
+      candidates.set(pendingEdit.id, { html: pendingEdit.html, css: pendingEdit.css, at: pendingEdit.at ?? "", seq: pendingEdit.seq ?? 0 });
+    }
+    return candidates;
+  }
+  function uncoveredUnsavedDrafts() {
+    if (!store) return [];
+    const uncovered = [];
+    for (const [id, draft] of collectUnsavedCandidates()) {
+      const saved = store.getDraft(id);
+      if (!saved || saved.html !== draft.html || saved.css !== draft.css) uncovered.push({ id, ...draft });
+    }
+    return uncovered;
   }
 
   function keepDraft() {
@@ -109,30 +164,37 @@ export function createAtlasUI(ctx) {
       const h = document.getElementById("atlasHtml");
       const c = document.getElementById("atlasCss");
       if (h && c) {
-        drafts[id] = { html: h.value, css: c.value, at: new Date().toISOString() };
+        drafts[id] = { html: h.value, css: c.value, at: new Date().toISOString(), seq: ++editSeq };
         changed = true;
       } else {
         const saved = store.getDraft(id);
         if (saved) {
-          drafts[id] = { html: saved.html, css: saved.css, at: saved.updatedAt };
+          drafts[id] = { html: saved.html, css: saved.css, at: saved.updatedAt, seq: ++editSeq };
           changed = true;
         }
       }
     }
     if (pendingEdit) {
-      drafts[pendingEdit.id] = { html: pendingEdit.html, css: pendingEdit.css, at: new Date().toISOString() };
+      drafts[pendingEdit.id] = { html: pendingEdit.html, css: pendingEdit.css, at: new Date().toISOString(), seq: pendingEdit.seq ?? ++editSeq };
       changed = true;
     }
     if (changed) writeSessionDrafts(drafts);
   }
 
   async function restoreDraft() {
-    if (!store || !store.canWrite()) return;
     const drafts = readSessionDrafts();
+    for (const [id, d] of Object.entries(drafts)) {
+      if (!atlasWorkItem(id) || typeof d?.html !== "string" || typeof d?.css !== "string") continue;
+      const seq = Number(d.seq) || 0;
+      if (seq > editSeq) editSeq = seq;
+      if (!unsavedDrafts.has(id)) unsavedDrafts.set(id, { html: d.html, css: d.css, at: typeof d.at === "string" ? d.at : new Date().toISOString(), seq });
+    }
+    if (!store || !store.canWrite()) return;
     const ids = Object.keys(drafts);
     if (!ids.length) return;
     let savedAny = false;
     let failed = false;
+    let failureError = null;
     for (const id of ids) {
       const d = drafts[id];
       if (!atlasWorkItem(id) || typeof d?.html !== "string" || typeof d?.css !== "string") {
@@ -143,9 +205,17 @@ export function createAtlasUI(ctx) {
       if (res.ok) {
         delete drafts[id];
         savedAny = true;
-      } else failed = true;
+        const current = unsavedDrafts.get(id);
+        if (current && (current.seq ?? 0) <= (Number(d.seq) || 0)) unsavedDrafts.delete(id);
+      } else {
+        failed = true;
+        failureError = res.error ?? failureError;
+        const seq = Number(d.seq) || 0;
+        unsavedDrafts.set(id, { html: d.html, css: d.css, at: typeof d.at === "string" ? d.at : new Date().toISOString(), seq });
+      }
     }
     writeSessionDrafts(drafts);
+    if (failed && failureError) lastWriteError = failureError;
     if (savedAny) ui.storageNotice = failed ? "Some ATLAS work typed while read-only was saved as new revisions; the rest could not be saved yet and is kept in this tab." : "The ATLAS work you typed while this tab was read-only was saved as a new revision.";
     else if (failed) ui.storageNotice = "ATLAS work typed while read-only could not be saved yet. It is still kept in this tab: reload once more to try again.";
   }
@@ -187,6 +257,9 @@ export function createAtlasUI(ctx) {
       return { state: "storage-error", text: "Storage error — " + lastWriteError.message + " Not saved." };
     }
     if (saving) return { state: "saving", text: "Saving…" };
+    if (uncoveredUnsavedDrafts().length) {
+      return { state: "storage-error", text: "Storage error — your newest on-screen draft is not saved in the validated ATLAS native format. Not saved." };
+    }
     return { state: "saved", text: "Saved on this device." };
   }
 
@@ -225,8 +298,10 @@ export function createAtlasUI(ctx) {
     }
     const tracked = Promise.resolve(promise)
       .then((res) => {
-        if (res?.ok) lastWriteError = null;
-        else if (res?.error && !store?.error() && res.error.name !== "ReadOnlyError") lastWriteError = res.error;
+        if (res?.ok) {
+          lastWriteError = null;
+          if (edit) forgetSavedDraft(edit);
+        } else if (res?.error && !store?.error() && res.error.name !== "ReadOnlyError") lastWriteError = res.error;
         if (seq === saveSeq) {
           saving = false;
           updateSaveStatusDom();
@@ -242,6 +317,7 @@ export function createAtlasUI(ctx) {
       .catch((e) => {
         lastWriteError = Object.assign(Error(e?.message ?? String(e)), { name: e?.name ?? "AtlasWriteError" });
         saving = false;
+        if (edit) rememberDraft(edit);
         updateSaveStatusDom();
         return { ok: false, error: lastWriteError };
       });
@@ -257,8 +333,8 @@ export function createAtlasUI(ctx) {
     const edit = pendingEdit;
     pendingEdit = null;
     const promise = store.saveDraft(edit.id, edit.html, edit.css, kind);
-    trackStoreWrite(promise, edit);
-    return promise;
+    const tracked = trackStoreWrite(promise, edit);
+    return tracked;
   }
 
   function latestAttempt(id) {
@@ -275,17 +351,25 @@ export function createAtlasUI(ctx) {
     return helpEventsFor(id, version).length;
   }
 
-  function currentEditorDraft(id) {
+  function displayDraft(id) {
     const work = atlasWorkItem(id);
+    const unsaved = unsavedDrafts.get(id);
+    if (work && unsaved && typeof unsaved.html === "string" && typeof unsaved.css === "string") {
+      return { html: unsaved.html, css: unsaved.css };
+    }
     const saved = store?.getDraft(id);
-    const h = document.getElementById("atlasHtml");
-    const c = document.getElementById("atlasCss");
-    if (ui.activityId === id && h && c) return { html: h.value, css: c.value };
     return saved ? { html: saved.html, css: saved.css } : { html: work?.starterHtml ?? "", css: work?.starterCss ?? "" };
   }
 
-  function downloadText(filename, text) {
-    const blob = new Blob([text], { type: "application/json" });
+  function currentEditorDraft(id) {
+    const h = document.getElementById("atlasHtml");
+    const c = document.getElementById("atlasCss");
+    if (ui.activityId === id && h && c) return { html: h.value, css: c.value };
+    return displayDraft(id);
+  }
+
+  function downloadText(filename, text, type = "application/json") {
+    const blob = new Blob([text], { type });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -330,6 +414,9 @@ export function createAtlasUI(ctx) {
     const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
     const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
     const backupStatusClass = ui.backupStatusKind === "error" ? "notice" : ui.backupStatusKind === "success" ? "notice" : "tiny muted";
+    const recoveryHtml = collectUnsavedCandidates().size
+      ? `<div class="actions">${btn("Download raw draft recovery (not a backup)", "atlas-export-recovery")}</div><p class="tiny muted" id="atlasRecoveryHelp">Separate raw recovery: downloads unsaved on-screen draft text as a plain-text file explicitly marked <strong>not a native ATLAS backup</strong>. It cannot be imported as a backup.</p>`
+      : "";
     return (
       heading(
         "ATLAS · WEB DEVELOPMENT",
@@ -340,7 +427,7 @@ export function createAtlasUI(ctx) {
       saveStatusHtml() +
       storageNoticeHtml() +
       `<div class="section"><div class="sectionhead"><h2>${esc(ATLAS_MODULE_0.title)}</h2><span class="tag">Foundation slice</span></div><p class="muted">${esc(ATLAS_MODULE_0.summary)}</p><div class="rows">${rows}</div><p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p></div>` +
-      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It does not include Finance, Python or global preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div><p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is not part of the global Backup v1 or durable passport evidence yet.</p></div>` +
+      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It does not include Finance, Python or global preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}<p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is not part of the global Backup v1 or durable passport evidence yet.</p></div>` +
       `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
       `<div class="section panel"><h2>Module 0 skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
     );
@@ -392,8 +479,7 @@ export function createAtlasUI(ctx) {
     const item = atlasWorkItem(id);
     if (!item) return renderHome();
     ui.activityId = id;
-    const saved = store.getDraft(id);
-    const draft = saved ? { html: saved.html, css: saved.css } : { html: item.starterHtml, css: item.starterCss };
+    const draft = displayDraft(id);
     const preview = renderPreviewDocument({ html: draft.html, css: draft.css });
     const shown = shownHints(id, item.version);
     const hints = item.hints ?? [];
@@ -465,12 +551,48 @@ export function createAtlasUI(ctx) {
 
   async function exportNativeBackup(at = new Date().toISOString()) {
     if (!store) throw Error("ATLAS storage is not ready.");
-    flushPendingEdit("autosave");
-    await store.flush();
-    const backup = exportAtlasBackup(store.doc, at, { allowUnknownReferences: true });
-    const text = JSON.stringify(backup, null, 1);
-    if (text.length > ATLAS_LIMITS.backupBytes) throw Error("ATLAS backup is larger than the supported limit (" + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + " bytes).");
+    const pending = flushPendingEdit("autosave");
+    if (pending) await pending;
+    const flushed = await store.flush();
+    const uncovered = uncoveredUnsavedDrafts();
+    if (uncovered.length) {
+      const reason = lastWriteError?.message ?? flushed.error?.message ?? "a newer draft could not enter the validated native format";
+      throw Error("a newer on-screen draft is not in the saved native document (" + reason + "). Use the separate raw draft recovery download to keep that text.");
+    }
+    if (!flushed.ok && flushed.error && !store.error() && !store.readOnly()) {
+      throw Error((flushed.error.message ?? String(flushed.error)) + " Use the separate raw draft recovery download to keep any unsaved text.");
+    }
+    const backup = exportAtlasBackup(store.doc, at);
+    const text = serializeAtlasBackup(backup);
+    const bytes = utf8ByteLength(text);
+    if (bytes > ATLAS_LIMITS.backupBytes) {
+      throw Error("ATLAS backup is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes after JSON indentation, above the " + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + "-byte limit. No backup file was produced.");
+    }
     return { backup, text };
+  }
+
+  function exportRawRecovery(at = new Date().toISOString()) {
+    const entries = [...collectUnsavedCandidates().entries()];
+    if (!entries.length) throw Error("No unsaved draft text is available to recover.");
+    const lines = [
+      "ATLAS UNSAVED DRAFT RECOVERY — NOT A NATIVE BACKUP",
+      "This plain-text file is not a validated skilltrail.atlas.backup and cannot be imported as an ATLAS backup.",
+      "It contains raw draft text that is not saved in the validated local ATLAS document.",
+      "Recovered at: " + at,
+      "",
+    ];
+    for (const [id, draft] of entries) {
+      lines.push("===== WORK ITEM: " + id + " =====");
+      lines.push("Updated: " + (draft.at || "unknown"));
+      lines.push("----- HTML (raw) -----");
+      lines.push(draft.html);
+      lines.push("----- CSS (raw) -----");
+      lines.push(draft.css);
+      lines.push("");
+    }
+    const text = lines.join("\n");
+    downloadText(`skilltrail-atlas-unsaved-recovery-${at.slice(0, 10)}.txt`, text, "text/plain");
+    return { entries: entries.map(([id]) => id), text };
   }
 
   async function confirmAtlasImport() {
@@ -554,7 +676,8 @@ export function createAtlasUI(ctx) {
           downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
           exporting = false;
           ui.backupStatusKind = "success";
-          ui.backupStatus = `ATLAS backup complete and download started (${backup.exportedAt.slice(0, 10)}). It includes your drafts, revision history, attempts, help and evaluation references.` + (store.error() || store.readOnly() ? " It includes the work currently on screen; some changes are not saved in browser storage." : "");
+          const unconfirmed = Boolean(store.error() || store.readOnly() || collectUnsavedCandidates().size);
+          ui.backupStatus = `ATLAS backup complete and download started (${backup.exportedAt.slice(0, 10)}). It includes your drafts, revision history, attempts, help and evaluation references.` + (unconfirmed ? " It includes the work currently on screen; some changes are not saved in browser storage." : "");
         } catch (e) {
           exporting = false;
           ui.backupStatusKind = "error";
@@ -563,6 +686,19 @@ export function createAtlasUI(ctx) {
         updateSaveStatusDom();
         rerender();
       })();
+      return;
+    }
+    if (action === "atlas-export-recovery") {
+      try {
+        const result = exportRawRecovery();
+        ui.backupStatusKind = "status";
+        ui.backupStatus = "Raw draft recovery downloaded as plain text (" + result.entries.join(", ") + "). It is not a native ATLAS backup and cannot be imported; your saved ATLAS work was not changed.";
+      } catch (e) {
+        ui.backupStatusKind = "error";
+        ui.backupStatus = e?.message ?? String(e);
+      }
+      updateSaveStatusDom();
+      rerender();
       return;
     }
     const id = ui.activityId;
@@ -609,7 +745,8 @@ export function createAtlasUI(ctx) {
       });
       ui.stale[id] = false;
       ui.sessionResults[id] = { attemptId: attempt.id, result };
-      trackStoreWrite(store.saveCheck({ activityId: id, html: draft.html, css: draft.css, attempt, at }), { id, html: draft.html, css: draft.css });
+      const checkEdit = { id, html: draft.html, css: draft.css, seq: ++editSeq, at };
+      trackStoreWrite(store.saveCheck({ activityId: id, html: draft.html, css: draft.css, attempt, at }), checkEdit);
       ui.note = "";
       return go(`atlas:work:${id}`, "#atlasFeedback");
     }
@@ -620,7 +757,8 @@ export function createAtlasUI(ctx) {
     if (!store || !ui.activityId || !atlasWorkItem(ui.activityId)) return;
     const id = ui.activityId;
     const draft = currentEditorDraft(id);
-    pendingEdit = { id, html: draft.html, css: draft.css };
+    pendingEdit = { id, html: draft.html, css: draft.css, seq: ++editSeq, at: new Date().toISOString() };
+    noteUnsaved(pendingEdit, pendingEdit.at);
     const hadAttempt = Boolean(latestAttempt(id));
     ui.stale[id] = true;
     if (hadAttempt) {
@@ -676,7 +814,8 @@ export function createAtlasUI(ctx) {
     ui.backupStatusKind = "status";
     try {
       if (file.size > ATLAS_LIMITS.backupBytes) throw Error(`File too large (${file.size.toLocaleString("en-GB")} bytes; limit ${ATLAS_LIMITS.backupBytes.toLocaleString("en-GB")} bytes).`);
-      if (text.length > ATLAS_LIMITS.backupBytes) throw Error("File too large for the ATLAS backup limit.");
+      const textBytes = utf8ByteLength(text);
+      if (textBytes > ATLAS_LIMITS.backupBytes) throw Error(`File too large (${textBytes.toLocaleString("en-GB")} UTF-8 bytes; limit ${ATLAS_LIMITS.backupBytes.toLocaleString("en-GB")} bytes).`);
       let parsed;
       try {
         parsed = JSON.parse(text);
@@ -711,7 +850,8 @@ export function createAtlasUI(ctx) {
     whenReady: () => prepare(),
     keepDraft,
     exportNativeBackup,
-    storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null } : null),
+    exportRawRecovery,
+    storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null, unsavedDrafts: collectUnsavedCandidates().size, uncoveredDrafts: uncoveredUnsavedDrafts().length } : null),
     render,
     activeNav: () => "lab",
     crumb,

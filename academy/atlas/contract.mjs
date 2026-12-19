@@ -1,8 +1,7 @@
-// Proposed ATLAS native storage, backup and evidence contract (foundation
-// stage, hardened by REVIEW 01). Pure functions only: no browser storage and
-// no global backup integration are activated. ATLAS stays in memory in the
-// prototype and public activation remains blocked until this contract is
-// approved and its recovery path is tested.
+// ATLAS native storage, backup and evidence contract (foundation, PERSISTENCE
+// 01 and PERSISTENCE REVIEW 01). Pure functions only: no browser storage and
+// no global backup integration live here. Browser persistence is implemented
+// in storage.mjs; global backup v1 stays unchanged and ATLAS is not part of it.
 //
 // Evidence honesty: local JSON is not signed or tamper-proof. A record is a
 // practice fact, not a professional certificate. Unknown historical
@@ -189,6 +188,34 @@ export function createAtlasState() {
   return { schema: ATLAS_STATE_SCHEMA, version: ATLAS_STATE_VERSION, attempts: [], helpEvents: [], drafts: {}, revisions: {} };
 }
 
+// Measure real UTF-8 bytes, not JavaScript UTF-16 code units: a CJK/emoji
+// character is 3–4 bytes on disk even though `.length` counts it as 1–2.
+let utf8Encoder = null;
+export function utf8ByteLength(value) {
+  const text = String(value ?? "");
+  if (typeof TextEncoder === "function") {
+    utf8Encoder ??= new TextEncoder();
+    return utf8Encoder.encode(text).length;
+  }
+  if (typeof Buffer !== "undefined") return Buffer.byteLength(text, "utf8");
+  let bytes = 0;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code < 0x80) bytes += 1;
+    else if (code < 0x800) bytes += 2;
+    else if (code >= 0xd800 && code <= 0xdbff && text.charCodeAt(i + 1) >= 0xdc00 && text.charCodeAt(i + 1) <= 0xdfff) {
+      bytes += 4;
+      i++;
+    } else bytes += 3;
+  }
+  return bytes;
+}
+
+// Canonical pretty serialization used by the native backup download.
+export function serializeAtlasBackup(backup) {
+  return JSON.stringify(backup, null, 1);
+}
+
 // Future document migrations hook. Version 1 is the only current format; a
 // newer saved version is refused (left untouched) rather than misread. To add
 // a future version, append an explicit migration case here and bump
@@ -351,7 +378,10 @@ export function validateAtlasState(doc, { allowUnknownReferences = false } = {})
       if (revision.html.length > ATLAS_LIMITS.htmlChars || revision.css.length > ATLAS_LIMITS.cssChars) throw Error("ATLAS state: revision exceeds size limits.");
     }
   }
-  if (JSON.stringify(doc).length > ATLAS_LIMITS.stateChars) throw Error("ATLAS state: document exceeds the " + ATLAS_LIMITS.stateChars + "-character storage limit.");
+  const stateBytes = utf8ByteLength(JSON.stringify(doc));
+  if (stateBytes > ATLAS_LIMITS.stateBytes) {
+    throw Error("ATLAS state: document is " + stateBytes.toLocaleString("en-GB") + " UTF-8 bytes, above the " + ATLAS_LIMITS.stateBytes.toLocaleString("en-GB") + "-byte storage limit.");
+  }
   return true;
 }
 
@@ -360,11 +390,22 @@ export function cloneAtlasState(state) {
   return JSON.parse(JSON.stringify(state));
 }
 
-export function exportAtlasBackup(state, exportedAt = new Date().toISOString(), { allowUnknownReferences = false } = {}) {
+// Structural validation shared by storage read/write/import/export: unknown
+// historical activity versions and their check ids are kept as facts (never
+// credited by creditedSkills), while schema versions, dates, references,
+// bool checks, limits and corrupted documents remain strictly rejected.
+export function validateAtlasStateStructure(doc) {
+  return validateAtlasState(doc, { allowUnknownReferences: true });
+}
+
+export function exportAtlasBackup(state, exportedAt = new Date().toISOString(), { allowUnknownReferences = true } = {}) {
   validateAtlasState(state, { allowUnknownReferences });
   if (!isValidAtlasDate(exportedAt)) throw Error("ATLAS backup: exportedAt must be a real ISO 8601 date-time string.");
   const backup = { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt, data: cloneAtlasState(state) };
-  if (JSON.stringify(backup).length > ATLAS_LIMITS.backupBytes) throw Error("ATLAS backup: export exceeds the " + ATLAS_LIMITS.backupBytes + "-byte limit.");
+  const bytes = utf8ByteLength(serializeAtlasBackup(backup));
+  if (bytes > ATLAS_LIMITS.backupBytes) {
+    throw Error("ATLAS backup: export is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes after JSON indentation, above the " + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + "-byte limit. No backup file was produced.");
+  }
   return backup;
 }
 
@@ -373,17 +414,20 @@ export function parseAtlasBackup(doc) {
   if (doc.format !== ATLAS_BACKUP_FORMAT) throw Error("ATLAS backup: format must be " + ATLAS_BACKUP_FORMAT);
   if (doc.version !== ATLAS_BACKUP_VERSION) throw Error("ATLAS backup: unsupported version " + doc.version);
   if (!isValidAtlasDate(doc.exportedAt)) throw Error("ATLAS backup: exportedAt invalid.");
-  if (JSON.stringify(doc).length > ATLAS_LIMITS.backupBytes) throw Error("ATLAS backup: file exceeds the " + ATLAS_LIMITS.backupBytes + "-byte limit.");
+  const bytes = utf8ByteLength(serializeAtlasBackup(doc));
+  if (bytes > ATLAS_LIMITS.backupBytes) {
+    throw Error("ATLAS backup: file is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes after JSON indentation, above the " + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + "-byte limit.");
+  }
   // Preserve unknown historical activity references structurally, but never
   // credit them (see creditedSkills) — they remain visible facts without skills.
-  validateAtlasState(doc.data, { allowUnknownReferences: true });
+  validateAtlasStateStructure(doc.data);
   return cloneAtlasState(doc);
 }
 
 const canonical = (x) => JSON.stringify(x);
 
 export function previewAtlasMerge(current, backupDoc) {
-  validateAtlasState(current, { allowUnknownReferences: true });
+  validateAtlasStateStructure(current);
   const backup = parseAtlasBackup(backupDoc);
   const conflicts = [];
   const currentRevisions = current.revisions ?? {};
@@ -460,7 +504,7 @@ export function previewAtlasMerge(current, backupDoc) {
 }
 
 export function mergeAtlasBackup(current, backupDoc) {
-  validateAtlasState(current, { allowUnknownReferences: true });
+  validateAtlasStateStructure(current);
   const backup = parseAtlasBackup(backupDoc);
   const report = previewAtlasMerge(current, backup);
   report.dropped = 0;
@@ -500,7 +544,7 @@ export function mergeAtlasBackup(current, backupDoc) {
     }
     if (!mine.length) delete next.revisions[workId];
   }
-  validateAtlasState(next, { allowUnknownReferences: true });
+  validateAtlasStateStructure(next);
   return { state: next, report };
 }
 
@@ -508,7 +552,7 @@ export function mergeAtlasBackup(current, backupDoc) {
 // referential can credit skills. Unknown historical references are preserved
 // by state/merge but ignored here. This is practice evidence, not certification.
 export function creditedSkills(state) {
-  validateAtlasState(state, { allowUnknownReferences: true });
+  validateAtlasStateStructure(state);
   const helpById = new Map(state.helpEvents.map((h) => [h.id, h]));
   const credited = {};
   for (const attempt of state.attempts) {
