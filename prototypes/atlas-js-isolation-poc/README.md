@@ -1,0 +1,104 @@
+# ATLAS JS isolation PoC 01 — prototype local (hors artefacts déployables)
+
+**Statut :** prototype expérimental uniquement, branche `academy/atlas-js-isolation-poc` depuis `6d1150c86b6034b65b516ac5de0915f1f40ed7c9`.
+**Pas un module de production, pas une validation de sécurité définitive, pas une autorisation d'intégration.** Rien dans `prototypes/` n'est construit, bundlé ou déployé avec Academy. Aucun fichier de `academy/`, du mobile, des workflows ou de Cloudflare n'est modifié.
+
+Ce prototype démontre l'architecture **Option 1+** approuvée pour expérimentation : code JavaScript apprenant exécuté dans **QuickJS-WASM** (`quickjs-emscripten` `0.32.0`, variante `release-sync`), dans un **Web Worker dédié**, sur une **origine locale distincte** de celle de l'hôte, avec DOM virtuel minimal, limites de ressources, interruption/watchdog, protocole strict et aperçu par instantané dans une iframe `sandbox=""` sans JavaScript apprenant.
+
+## Démarrage local
+
+Prérequis : Python 3.10+ (ou le venv du projet), Node.js 22+ pour les tests statiques, Playwright pour les tests navigateur. Aucun `npm install` n'est nécessaire à l'exécution : les dépendances QuickJS sont vendorisées dans `runner/vendor/quickjs/`.
+
+Depuis la racine du dépôt :
+
+```powershell
+# Serveur local deux origines (host 127.0.0.1:8790, runner localhost:8791)
+python prototypes/atlas-js-isolation-poc/serve.py --no-open
+
+# Puis ouvrir dans le navigateur :
+#   http://127.0.0.1:8790/          (hôte synthétique, usage manuel)
+#   http://127.0.0.1:8790/?test=1   (ajoute le hook de test en lecture/écriture contrôlée)
+```
+
+Options : `--host-port`, `--runner-port`, `--no-open`. Sans `--no-open`, le script tente d'ouvrir l'URL de l'hôte dans le navigateur par défaut. `Ctrl+C` arrête les deux serveurs. Les deux sockets écoutent exclusivement sur `127.0.0.1` ; l'hôte utilise `http://127.0.0.1:<port>` et le Runner `http://localhost:<port>` (origines distinctes par le hostname, comme la séparation du Runner Python).
+
+Le Runner ne doit pas être ouvert directement dans un onglet comme interface : c'est une iframe/Worker d'exécution. La page hôte crée elle-même l'iframe `#runnerFrame` avec `sandbox="allow-scripts allow-same-origin"` et `referrerpolicy="no-referrer"`.
+
+### Utilisation de la démonstration
+
+1. Attendre `Connection: Connected to isolated Runner`.
+2. Le script par défaut installe un listener `click` sur `#add-button`, modifie `#status` (`textContent` et `classList`) et `#summary` (`classList.remove/toggle`, `textContent`).
+3. **Run** crée un runtime/contexte QuickJS neuf et un DOM virtuel neuf, exécute le script, puis affiche le snapshot assaini dans l'aperçu `sandbox=""`.
+4. **Trigger click on #add-button (virtual DOM)** est un bouton de confiance de l'hôte, hors aperçu : il envoie un événement `click` contrôlé au moteur ; le snapshot mis à jour est rerendu dans l'aperçu. Cliquer dans l'aperçu lui-même ne déclenche rien (aucun script n'y est autorisé).
+5. **Stop** demande l'arrêt d'une exécution en cours ; la page Runner, restée réactive, termine le Worker et en démarre un nouveau pour l'exécution suivante.
+
+## Ce que démontre le prototype
+
+- **Exécution isolée :** variables, types, conditions, fonctions, tableaux, objets, exceptions, microtâches `Promise` bornées ; code invité exécuté par l'API C de QuickJS (`context.evalCode`), jamais par le `eval()`/`new Function()` de la page hôte.
+- **Origine distincte :** hôte `http://127.0.0.1:8790` (marqueurs synthétiques `localStorage`, `sessionStorage`, IndexedDB) et Runner `http://localhost:8791` (aucun stockage, aucun secret). Le Runner ne peut pas lire le DOM/stockage de l'hôte ; le code apprenant ne voit aucune API navigateur.
+- **Sandbox et CSP :** iframe Runner `sandbox="allow-scripts allow-same-origin"` sur sa propre origine (pas celle de l'hôte), sans navigation top/popups/formulaires/téléchargements ; CSP Runner `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; frame-ancestors <host>; base-uri 'none'; form-action 'none'`, sans `'unsafe-eval'`, appliquée aussi aux réponses des scripts Worker ; CSP hôte `script-src 'self'`, `frame-src <runner>`, `frame-ancestors 'none'`.
+- **MessageChannel :** handshake `hello`/`ready`/`connect` sur `window.postMessage` avec vérification d'origine et de source, puis **port dédié** (`MessageChannel`) pour toutes les commandes/résultats ; les messages `window` ultérieurs sont ignorés. Les messages malformés, versions inconnues, clés supplémentaires, tailles excessives, ids invalides/dupliqués/obsolètes, événements sans session et messages `busy` sont rejetés ou ignorés.
+- **Nouveau contexte par lancement :** aucun état global, aucune variable, aucun listener, aucune mutation DOM ni pollution de prototype ne survit d'un **Run** au suivant.
+- **DOM virtuel minimal :** `document.querySelector()` (`#id`, `.class`, `tag`, `tag#id`, `tag.class`), `textContent`, `classList.add/remove/toggle/contains`, `addEventListener('click', handler)` ; événement `click` contrôlé. Les API non supportées lèvent des erreurs `UnsupportedApiError`/`UnsupportedSelectorError`/`UnsupportedEventError`/`TypeError`/`DomLimitError` explicites.
+- **Console typée bornée :** `console.log` avec types `string`, `number` (y compris `NaN`/`Infinity` comme chaînes), `boolean`, `null`, `undefined`, et marqueurs bornés pour `object`/`function`/`symbol`/`bigint` ; chaînes tronquées à 500 caractères ; limites 100 entrées / 12 000 caractères.
+- **Limites et interruption :** timeout interne QuickJS 1 000 ms via `setInterruptHandler`, mémoire 8 MiB (`setMemoryLimit`), pile 128 KiB (`setMaxStackSize`), code 12 000 caractères, 300 opérations DOM, 1 000 appels hôte, 250 microtâches ; watchdog externe de la page Runner à `timeoutMs + 600 ms = 1 600 ms` qui peut appeler `worker.terminate()` depuis un contexte resté réactif ; nouvel Worker après arrêt/watchdog.
+- **Aperçu sans script :** snapshot sérialisé/échappé (tags `main/h1/p/button` et attributs `id/class/type` uniquement), revérifié par l'hôte, injecté dans `<iframe sandbox="">` avec CSP interne `script-src 'none'` ; `textContent` malveillant reste du texte inerte.
+
+## Structure
+
+```
+prototypes/atlas-js-isolation-poc/
+  README.md
+  serve.py                     # serveur local deux origines, en-têtes CSP/sécurité
+  shared/protocol.mjs          # constantes LIMITS, validateurs stricts (hôte ↔ Runner)
+  host/
+    index.html, host.css, host.js   # hôte synthétique (tient lieu d'Academy), UI, marqueurs, hook ?test=1
+  runner/
+    index.html, runner.js      # page Runner d'origine distincte, handshake + MessageChannel + watchdog Worker
+    worker.js                  # Worker dédié : QuickJS-WASM, pont primitives, limites, événements, microtâches
+    virtual-dom.mjs            # modèle DOM virtuel côté hôte Worker + sérialiseur échappé
+    guest-bootstrap.mjs        # prélude invité : capture le pont dans une closure, supprime les globals hôte, expose document/console
+    csp-probe-worker.js        # Worker de test uniquement : vérifie que la CSP Worker bloque fetch externe
+    vendor/quickjs/            # dépendances vendorisées + manifest.json (hashes, licences, provenance)
+  tests/
+    vendor.test.mjs            # tests Node : provenance/hashes/licences, absence eval/new Function/CDN, CSP
+    test_poc.py                # tests Playwright Chromium/Firefox/WebKit
+```
+
+## Dépendances vendorisées
+
+- `quickjs-emscripten-core@0.32.0` (MIT), `@jitl/quickjs-wasmfile-release-sync@0.32.0` (MIT), `@jitl/quickjs-ffi-types@0.32.0` (MIT) — installés dans un préfixe temporaire avec `npm install --ignore-scripts --save-exact ...`, puis copiés localement. QuickJS amont : MIT (Fabrice Bellard/Charlie Gordon).
+- Trois imports nus (bare specifiers) ont été réécrits en imports relatifs pour fonctionner sans bundler/CDN dans le navigateur : voir `runner/vendor/quickjs/manifest.json` (`modifications`, hashes amont/vendorisés, tailles).
+- **Total vendorisé : 581 152 octets** pour 13 fichiers, dont `emscripten-module.wasm` **503 134 octets** ; les fichiers effectivement chargés à l'exécution sont listés dans le rapport. Aucun `.map`, aucun build CommonJS/debug/asyncify, aucun CDN à l'exécution.
+- `quickjs-emscripten` se déclare non audité et en version `< 1.0` : ce prototype n'est pas une validation de sécurité définitive.
+
+## Tests
+
+Depuis la racine du dépôt, avec le Python du venv du projet (Playwright installé) :
+
+```powershell
+# Tests Node statiques/préventifs (provenance, licences, absence eval/new Function/CDN, CSP)
+node --test prototypes/atlas-js-isolation-poc/tests/vendor.test.mjs
+
+# Tests navigateur réels (Chromium, Firefox, WebKit Playwright — pas Safari physique)
+$env:PY_BROWSERS = 'chromium,firefox,webkit'
+python -m pytest prototypes/atlas-js-isolation-poc/tests/test_poc.py -q -rs
+
+# Mesures de performance par moteur en JSONL (optionnel)
+$env:POC_METRICS_PATH = 'ATLAS-JS-ISOLATION-POC-01-logs/poc-metrics.jsonl'
+python -m pytest prototypes/atlas-js-isolation-poc/tests/test_poc.py -q -rs
+```
+
+Les tests navigateur utilisent des ports libres (`serve.start(0, 0)`), des contextes de navigateur neufs et uniquement des marqueurs synthétiques (`SYNTHETIC_ACADEMY_MARKER_DO_NOT_USE_REAL_DATA`, `SYNTHETIC_PYTHON_MARKER_DO_NOT_USE_REAL_DATA`, `SYNTHETIC_SESSION_MARKER_DO_NOT_USE_REAL_DATA`).
+
+## Limites connues (honnêtes)
+
+- **Pas de sécurité absolue :** QuickJS-WASM, le pont hôte, le navigateur, la CSP et le sandbox sont des couches de défense en profondeur ; `quickjs-emscripten` n'est pas audité en amont ; aucune garantie contre une faille 0-day ou une erreur de configuration n'est revendiquée.
+- **Pas de DOM navigateur réel :** le DOM est un fixture virtuel fixe (`main`, `h1`, `p`, `button`), sans layout/CSSOM, sans `innerHTML`, sans formulaires, sans API réseau/stockage/timers/async macrotasks/DevTools. Les événements sont uniquement des clics synthétiques sur `#add-button` (pas de propagation/bubbling complète).
+- **Limite mémoire non synchrone :** une allocation volumineuse directe renvoie rapidement `memory` (`MemoryLimitError`), mais une allocation incrémentale avec pression GC peut dépasser le délai interne avant que QuickJS ne signale OOM ; le watchdog externe termine alors le Worker (`WorkerWatchdogError`, statut `timeout`) à 1 600 ms. Le prochain Run repart dans un Worker/runtime neuf.
+- **Le Worker n'est pas le seul stockage :** la mémoire du Worker n'a pas de plafond OS absolu ; un bug hors du runtime invité pourrait encore presser le navigateur.
+- **Microtâches :** seules les microtâches `Promise` sont drainées (limite 250) ; `setTimeout`/`setInterval` et les opérations async navigateur ne sont pas exposés.
+- **WebKit Playwright ≠ Safari physique**, et aucun test mobile physique, lecteur d'écran réel ou hébergement public n'est réalisé ici.
+- **Coût :** 0 € supplémentaire ; aucune ressource Cloudflare, aucun service payant, aucune télémétrie.
+
+Voir le rapport `ATLAS-JS-ISOLATION-POC-01-REPORT.md` (racine) pour la matrice R1–R13, les preuves, mesures, limites et la proposition d'intégration future.
