@@ -163,7 +163,7 @@ function pyMemory(initialData) {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
 }
 
-function parseFinanceSection(section) {
+function parseFinanceSection(section, { strictBytes = false } = {}) {
   if (!isRecord(section) || section.format !== "skilltrail.academy.backup") throw Error("Invalid Finance section: wrong format.");
   if (section.version !== 1) throw Error(`Unsupported Finance section version: ${section.version}.`);
   if (!isDate(section.exportedAt)) throw Error("Invalid Finance section date.");
@@ -179,8 +179,21 @@ function parseFinanceSection(section) {
     state: data.state ?? null,
   };
   const text = JSON.stringify(native);
-  if (text.length > MAX_FINANCE_SECTION_CHARS || utf8Bytes(text) > MAX_FINANCE_SECTION_CHARS) {
-    throw Error("Finance section too large (limit 5,000,000 UTF-8 bytes).");
+  // Global version 1 keeps its historical QA6 contract: the section limit is
+  // counted in JavaScript characters, not UTF-8 bytes. Global version 2 adds
+  // the stricter real-UTF-8 byte bound below.
+  if (text.length > MAX_FINANCE_SECTION_CHARS) {
+    if (strictBytes) {
+      throw Error(
+        "Finance section too large for global version 2 (limit 5,000,000 characters). No data was truncated. Use the explicit global version 1 compatibility export or the native Finance export instead.",
+      );
+    }
+    throw Error("Finance section too large (limit 5,000,000 characters).");
+  }
+  if (strictBytes && utf8Bytes(text) > MAX_FINANCE_SECTION_CHARS) {
+    throw Error(
+      "Finance section too large for global version 2 (limit 5,000,000 UTF-8 bytes). No data was truncated. Use the explicit global version 1 compatibility export or the native Finance export instead.",
+    );
   }
   let parsed;
   try {
@@ -191,7 +204,7 @@ function parseFinanceSection(section) {
   return { native, parsed };
 }
 
-function parsePythonSection(section) {
+function parsePythonSection(section, { strictBytes = false } = {}) {
   if (!isRecord(section) || section.format !== "skilltrail.python.backup") throw Error("Invalid Python section: wrong format.");
   if (![1, 2].includes(section.version)) throw Error(`Unsupported Python section version: ${section.version}.`);
   if (!isDate(section.exportedAt)) throw Error("Invalid Python section date.");
@@ -204,8 +217,20 @@ function parsePythonSection(section) {
     data: section.data,
   };
   const text = JSON.stringify(native);
-  if (text.length > PY_LIMITS.importBytes || utf8Bytes(text) > PY_LIMITS.importBytes) {
-    throw Error(`Python section too large (limit ${PY_LIMITS.importBytes.toLocaleString("en-GB")} UTF-8 bytes).`);
+  // Global version 1 keeps its historical QA6 character-count limit; version 2
+  // enforces the additional real-UTF-8 byte limit without truncating anything.
+  if (text.length > PY_LIMITS.importBytes) {
+    if (strictBytes) {
+      throw Error(
+        `Python section too large for global version 2 (limit ${PY_LIMITS.importBytes.toLocaleString("en-GB")} characters). No data was truncated. Use the explicit global version 1 compatibility export or the native Python export instead.`,
+      );
+    }
+    throw Error(`Python section too large (limit ${PY_LIMITS.importBytes.toLocaleString("en-GB")} characters).`);
+  }
+  if (strictBytes && utf8Bytes(text) > PY_LIMITS.importBytes) {
+    throw Error(
+      `Python section too large for global version 2 (limit ${PY_LIMITS.importBytes.toLocaleString("en-GB")} UTF-8 bytes). No data was truncated. Use the explicit global version 1 compatibility export or the native Python export instead.`,
+    );
   }
   const store = openPythonStore(pyMemory());
   try {
@@ -279,8 +304,9 @@ function validateSections(sections, version = VERSION_V1) {
   const unknown = keys.filter((k) => !allowed.includes(k));
   if (unknown.length) throw Error(`Unsupported backup section: ${unknown[0]}.`);
   for (const name of allowed) if (!has(sections, name)) throw Error(`Missing backup section: ${name}.`);
-  const finance = parseFinanceSection(sections.finance);
-  const python = parsePythonSection(sections.python);
+  const strictBytes = version === VERSION_V2;
+  const finance = parseFinanceSection(sections.finance, { strictBytes });
+  const python = parsePythonSection(sections.python, { strictBytes });
   const prefsSection = sections.preferences;
   if (!isRecord(prefsSection) || prefsSection.format !== "skilltrail.academy.preferences") throw Error("Invalid preferences section: wrong format.");
   if (prefsSection.version !== 1) throw Error(`Unsupported preferences section version: ${prefsSection.version}.`);

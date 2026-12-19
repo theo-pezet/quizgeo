@@ -335,6 +335,115 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
         ctx_a.close()
 
 
+def test_global_v2_gb001_legacy_unicode_v1_import_v2_refusal_and_v1_fallback(gb_browser, base_url, tmp_path):
+    """GB-001: a QA6-compatible v1 Python section over 5M UTF-8 bytes (<5M chars) imports in v1; v2 refuses explicitly and v1 export remains available."""
+    code = "# " + "漢" * 99_998
+    assert len(code) == 100_000
+    revisions = [
+        {"id": f"py-rev-gb001-{i}", "at": f"2026-12-19T10:00:{i:02d}.000Z", "kind": "start" if i == 0 else "autosave", "code": code}
+        for i in range(20)
+    ]
+    python_data = {
+        "schema": "skilltrail.python",
+        "version": 2,
+        "exercises": {"py0.ctr": {"head": revisions[-1]["id"], "revisions": revisions}},
+        "attempts": [],
+        "help": [],
+        "projects": {},
+    }
+    python_native = {
+        "format": "skilltrail.python.backup",
+        "version": 2,
+        "exportedAt": T2,
+        "notice": "Python practice data from this browser. Not a certificate and not tamper-proof.",
+        "data": python_data,
+    }
+    finance_native = {
+        "format": "skilltrail.academy.backup",
+        "version": 1,
+        "notice": "Practice data recorded by this browser. Not a certificate and not tamper-proof.",
+        "exportedAt": T2,
+        "raw": {"skilltrail.academy.finance.v3": json.dumps(FINANCE_FIXTURE["state"], ensure_ascii=False)},
+        "state": FINANCE_FIXTURE["state"],
+    }
+    envelope = {
+        "format": "skilltrail.academy.global-backup",
+        "version": 1,
+        "exportedAt": T2,
+        "product": {"name": "Skilltrail Academy", "backupFormat": "skilltrail.academy.global-backup", "backupVersion": 1},
+        "sections": {
+            "finance": {
+                "format": "skilltrail.academy.backup",
+                "version": 1,
+                "exportedAt": T2,
+                "data": {"notice": finance_native["notice"], "raw": finance_native["raw"], "state": finance_native["state"]},
+            },
+            "python": {"format": "skilltrail.python.backup", "version": 2, "exportedAt": T2, "data": python_data},
+            "preferences": {"format": "skilltrail.academy.preferences", "version": 1, "exportedAt": T2, "data": {}},
+        },
+        "inventory": [
+            {"section": "finance", "format": "skilltrail.academy.backup", "version": 1, "exportedAt": T2, "counts": {}},
+            {"section": "python", "format": "skilltrail.python.backup", "version": 2, "exportedAt": T2, "counts": {}},
+            {"section": "preferences", "format": "skilltrail.academy.preferences", "version": 1, "exportedAt": T2, "counts": {"keys": 0}},
+        ],
+    }
+    section_text = json.dumps(python_native, ensure_ascii=False)
+    assert len(section_text) < 5_000_000
+    assert len(section_text.encode("utf-8")) > 5_000_000
+    legacy_path = tmp_path / "qa6-python-unicode-v1.json"
+    legacy_path.write_text(json.dumps(envelope, ensure_ascii=False), encoding="utf-8")
+    assert legacy_path.stat().st_size > 5_000_000 and legacy_path.stat().st_size < 20_000_000
+
+    ctx, p = new_page(gb_browser, base_url, atlas=True)
+    try:
+        open_backup(p)
+        p.set_input_files("#globalImportFile", str(legacy_path))
+        wait_until(p, "document.getElementById('globalImportPreview').textContent.includes('global backup v1')")
+        preview = p.inner_text("#globalImportPreview")
+        assert "Sections present: Finance & Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section)." in preview
+        assert "20 code/file revisions, 0 attempts and 0 help records to add" in preview
+        act(p, "global-import-confirm")
+        wait_until(p, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        assert "Python workspace: imported 20 code/file revisions" in p.inner_text("#globalOutcome")
+        saved = p.evaluate("""async () => {
+          const db = await new Promise((ok, ko) => { const r = indexedDB.open('skilltrail-python'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+          const v = await new Promise((ok, ko) => { const r = db.transaction('kv').objectStore('kv').get('state'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+          db.close();
+          const doc = JSON.parse(v.text);
+          const ex = doc.exercises['py0.ctr'];
+          return { count: ex.revisions.length, head: ex.head, len: ex.revisions[0].code.length, prefix: ex.revisions[0].code.slice(0, 4), sameLast: ex.revisions[19].code === ex.revisions[0].code };
+        }""")
+        assert saved == {"count": 20, "head": "py-rev-gb001-19", "len": 100000, "prefix": "# 漢漢", "sameLast": True}
+
+        # Global v2 strict UTF-8 section limit: explicit refusal, no download, no truncation.
+        downloads = []
+        p.on("download", lambda d: downloads.append(d))
+        act(p, "global-export")
+        wait_until(p, "document.getElementById('backupStatus').textContent.includes('Global export failed')")
+        status = p.inner_text("#backupStatus")
+        assert "Python section too large for global version 2" in status
+        assert "No data was truncated" in status and "global version 1 compatibility export or the native Python export" in status
+        assert "No complete global backup was produced" in status
+        assert downloads == []
+
+        # Explicit v1 compatibility export remains available and keeps every character.
+        with p.expect_download() as dl:
+            act(p, "global-export-v1")
+        v1_path = tmp_path / "candidate-reexport-v1.json"
+        dl.value.save_as(v1_path)
+        wait_until(p, "document.getElementById('backupStatus').textContent.includes('Global backup complete')")
+        status_v1 = p.inner_text("#backupStatus")
+        assert "version 1 compatibility" in status_v1 and "ATLAS is not included" in status_v1
+        reexport = json.loads(v1_path.read_text(encoding="utf-8"))
+        assert reexport["version"] == 1 and list(reexport["sections"].keys()) == ["finance", "python", "preferences"]
+        revs = reexport["sections"]["python"]["data"]["exercises"]["py0.ctr"]["revisions"]
+        assert len(revs) == 20 and len(revs[0]["code"]) == 100_000 and revs[19]["code"] == revs[0]["code"]
+        assert v1_path.stat().st_size > 5_000_000
+        assert not p.errors
+    finally:
+        ctx.close()
+
+
 def test_global_v2_conflicts_keep_current_in_every_lab(gb_browser, base_url, blank_origin, tmp_path):
     ctx_a, a = new_page(gb_browser, base_url)
     try:
