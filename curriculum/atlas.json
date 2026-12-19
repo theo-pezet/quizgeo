@@ -35,13 +35,14 @@
     {
       "id": "flexbox-grid-responsive",
       "labels": { "en": "Flexbox, Grid and responsive design" },
-      "skills": ["web.flexbox-grid-responsive.apply"],
-      "decision": {
-        "status": "practice-planned",
-        "reason": "Taught on mobile (CSS layout and responsive units); needs building and inspecting layouts in ATLAS after Module 0.",
-        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
-        "date": "2026-12-18"
-      }
+      "skills": [
+        "web.flexbox-layout.apply",
+        "web.flex-alignment.apply",
+        "web.grid-layout.apply",
+        "web.relative-sizing.apply",
+        "web.media-queries.apply",
+        "web.mobile-first-layout.apply"
+      ]
     },
     {
       "id": "javascript-dom",
@@ -92,6 +93,11 @@
     {
       "id": "atlas-company-page",
       "labels": { "en": "Harbor & Pine company presentation page: semantic HTML, accessible navigation and box-model CSS" },
+      "status": "available"
+    },
+    {
+      "id": "atlas-storefront-collection",
+      "labels": { "en": "Harbor & Pine responsive collection page: Flexbox, CSS Grid, relative sizing and mobile-first media queries" },
       "status": "available"
     }
   ],
@@ -153,6 +159,13 @@
     { "from": "project:atlas-company-page", "type": "applies", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
     { "from": "project:atlas-company-page", "type": "applies", "to": "concept:html-accessibility", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
     { "from": "project:atlas-company-page", "type": "applies", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
-    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS foundation Module 0)" }
+    { "from": "project:atlas-company-page", "type": "applies", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS foundation Module 0)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:html-structure", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:html-headings", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:html-sections-links", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:html-accessibility", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS Module 01)" }
   ]
 }

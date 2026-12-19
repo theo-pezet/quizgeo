@@ -346,7 +346,7 @@ test("a synthetic third lab is integrated by registration only and never publish
   );
 });
 
-test("ATLAS integrates by registration, exposes six activities and a project, and declares its native backup and persistence UI", () => {
+test("ATLAS integrates by registration, exposes two modules of activities/projects, and declares its native backup and persistence UI", () => {
   const atlasUIMock = {
     render: (page) => `<section data-mock="atlas-ui">${page}</section>`,
     crumb: (page) => `atlas-crumb:${page}`,
@@ -361,18 +361,21 @@ test("ATLAS integrates by registration, exposes six activities and a project, an
   assert.equal(atlasLab.name, "ATLAS");
   assert.equal(atlasLab.status, "available");
   assert.equal(atlasLab.icon, "code");
-  assert.equal(atlasLab.content.version, 1);
-  assert.equal(atlasLab.content.modules().length, 1);
+  assert.equal(atlasLab.content.version, 2);
+  assert.equal(atlasLab.content.modules().length, 2);
   assert.equal(atlasLab.content.modules()[0].id, "module0-foundations");
   assert.equal(atlasLab.content.modules()[0].availableActivities, 6);
   assert.equal(atlasLab.content.modules()[0].projectId, "atlas.company-page");
+  assert.equal(atlasLab.content.modules()[1].id, "module1-layout-responsive");
+  assert.equal(atlasLab.content.modules()[1].availableActivities, 6);
+  assert.equal(atlasLab.content.modules()[1].projectId, "atlas.storefront-collection");
   const activities = atlasLab.content.activities();
-  assert.equal(activities.length, 7);
-  assert.equal(activities.filter((a) => a.kind === "activity").length, 6);
-  assert.equal(activities.filter((a) => a.kind === "project").length, 1);
+  assert.equal(activities.length, 14);
+  assert.equal(activities.filter((a) => a.kind === "activity").length, 12);
+  assert.equal(activities.filter((a) => a.kind === "project").length, 2);
   assert.ok(activities.every((a) => a.id && a.title && a.version === 1 && a.skills.length >= 1));
   const skills = atlasLab.content.skills();
-  assert.equal(skills.length, 6);
+  assert.equal(skills.length, 12);
   assert.ok(skills.every((s) => /^web\.[a-z-]+\.apply$/.test(s)));
   assert.ok(activities.every((a) => a.skills.every((s) => skills.includes(s))));
   assert.deepEqual(atlasLab.backup, {

@@ -12,7 +12,7 @@ import pytest
 from conftest import act
 
 BROWSERS = [b for b in os.environ.get("PY_BROWSERS", "chromium").split(",") if b]
-WORK_IDS = [
+MODULE0_WORK_IDS = [
     "atlas.html-document",
     "atlas.html-headings",
     "atlas.html-sections-links",
@@ -21,6 +21,18 @@ WORK_IDS = [
     "atlas.css-box-model",
     "atlas.company-page",
 ]
+MODULE1_WORK_IDS = [
+    "atlas.layout-flex-row",
+    "atlas.layout-align-distribute",
+    "atlas.layout-grid-cards",
+    "atlas.layout-fluid-panel",
+    "atlas.layout-media-query",
+    "atlas.layout-mobile-first",
+    "atlas.storefront-collection",
+]
+WORK_IDS = MODULE0_WORK_IDS + MODULE1_WORK_IDS
+TOTAL_WORK_ITEMS = len(WORK_IDS)
+TOTAL_SKILLS = 12
 
 
 @pytest.fixture(scope="module", params=BROWSERS)
@@ -244,10 +256,11 @@ def test_atlas_home_explains_prototype_roadmap_and_limits(apage):
     assert "not included in Backup" not in text
     assert "Public activation stays blocked" in text
     assert "Module 0 · HTML and CSS foundations" in text
+    assert "Module 1 · CSS layout and responsive design" in text
     assert "HTML semantics and accessibility" in text
     assert "Professional projects" in text
-    assert p.locator('[data-action^="atlas-open-"]').count() == 7
-    assert "0 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
+    assert p.locator('[data-action^="atlas-open-"]').count() == TOTAL_WORK_ITEMS
+    assert "0 of 14 work items checked successfully" in p.inner_text("#atlasSessionSummary")
     assert p.inner_text("#atlasSaveStatus") == "Saved on this device."
     assert p.locator('[data-action="atlas-export"]').count() == 1
     assert p.locator("#atlasImport").count() == 1
@@ -280,7 +293,7 @@ def test_atlas_all_work_items_starter_fails_and_solution_passes(apage):
         assert "No hint was opened" in p.inner_text("#atlasResultSummary")
         act(p, "atlas-home")
         assert p.locator('[data-action="atlas-open-atlas.html-document"]').count() == 1
-        assert p.locator('[data-action^="atlas-open-"]').count() == 7
+        assert p.locator('[data-action^="atlas-open-"]').count() == TOTAL_WORK_ITEMS
     assert p.errors == []
 
 
@@ -326,9 +339,9 @@ def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage)
     def skill_row(skill):
         return p.locator(f'[data-atlas-skill="{skill}"]')
 
-    # No practice: six Module 0 skills shown honestly, no project/history, no retention claim.
+    # No practice: all 12 Module 0 + Module 1 skills shown honestly, no project/history, no retention claim.
     open_passport_ready()
-    assert p.locator("#atlasPassport [data-atlas-skill]").count() == 6
+    assert p.locator("#atlasPassport [data-atlas-skill]").count() == TOTAL_SKILLS
     for skill in (
         "web.html-structure.apply",
         "web.html-headings.apply",
@@ -336,6 +349,12 @@ def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage)
         "web.html-accessibility.apply",
         "web.css-selectors.apply",
         "web.css-box-model.apply",
+        "web.flexbox-layout.apply",
+        "web.flex-alignment.apply",
+        "web.grid-layout.apply",
+        "web.relative-sizing.apply",
+        "web.media-queries.apply",
+        "web.mobile-first-layout.apply",
     ):
         row = skill_row(skill)
         assert row.get_attribute("data-atlas-evidence") == "none"
@@ -463,6 +482,204 @@ def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage)
     assert p.errors == []
 
 
+def test_atlas_passport_rejected_validation_attempt_not_credited_and_warns(apage):
+    """LOT A: a storage-limit validation rejection of an attempt is never credited and is explained."""
+    p = apage
+    seeded = p.evaluate("""async () => {
+      const enc = new TextEncoder();
+      const now = '2026-12-19T10:00:00.000Z';
+      const cjk = '漢';
+      const drafts = {};
+      for (let i = 0; i < 66; i++) drafts[`atlas.bulk-${i}`] = { html: cjk.repeat(20000), css: '', updatedAt: now };
+      const state = { schema: 'skilltrail.atlas', version: 1, attempts: [], helpEvents: [], drafts, revisions: {} };
+      state.drafts['atlas.bulk-last'] = { html: '', css: '', updatedAt: now };
+      const emptyBytes = enc.encode(JSON.stringify(state)).length;
+      if (emptyBytes >= 4000000) throw Error('seed already at limit');
+      const chars = Math.min(20000, Math.floor((4000000 - emptyBytes - 350) / 3));
+      state.drafts['atlas.bulk-last'].html = cjk.repeat(chars);
+      const text = JSON.stringify(state);
+      const bytes = enc.encode(text).length;
+      if (!(bytes <= 4000000 && 4000000 - bytes < 1200)) throw Error('seed not near the limit: ' + bytes);
+      const db = await new Promise((ok, ko) => {
+        const r = indexedDB.open('skilltrail-atlas', 1);
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('kv')) r.result.createObjectStore('kv'); };
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => ko(r.error);
+      });
+      await new Promise((ok, ko) => {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put({ text, rev: 1 }, 'state');
+        tx.objectStore('kv').put({ schema: 'skilltrail.atlas', version: 1, rev: 1, createdAt: now, updatedAt: now }, 'meta');
+        tx.oncomplete = () => ok();
+        tx.onerror = tx.onabort = () => ko(tx.error);
+      });
+      db.close();
+      return { bytes, headRoom: 4000000 - bytes, chars };
+    }""")
+    assert seeded["bytes"] <= 4_000_000 and seeded["headRoom"] < 1200
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_work(p, "atlas.html-document")
+    sol = solution(p, "atlas.html-document")
+    # Bypass the input/autosave timer and run the real check action directly:
+    # saveCheck's validation rejection is recorded in pendingRejection and lastWriteError,
+    # not in store.error(), and must still be explained by the passport.
+    p.evaluate(
+        """([html, css]) => {
+          document.getElementById('atlasHtml').value = html;
+          document.getElementById('atlasCss').value = css;
+          document.querySelector('[data-action="atlas-check"]').click();
+        }""",
+        [sol["html"], sol["css"]],
+    )
+    wait_status(p, "storage-error", 10000)
+    status = p.inner_text("#atlasSaveStatus")
+    assert "4,000,000-byte storage limit" in status and "Not saved" in status
+    act(p, "skill")
+    wait_until(p, "document.getElementById('atlasPassportStorageNotice')?.textContent.includes('write refused by storage validation')")
+    notice = p.inner_text("#atlasPassportStorageNotice")
+    assert "write refused by storage validation" in notice
+    assert "not credited here" in notice and "4,000,000-byte storage limit" in notice
+    row = p.locator('[data-atlas-skill="web.html-structure.apply"]')
+    assert row.get_attribute("data-atlas-evidence") == "none"
+    assert [c.strip() for c in row.locator("td").all_inner_texts()][1:5] == ["Not practised yet", "0", "0", "0"]
+    assert p.locator("#atlasPassportNoHistory").count() == 1
+    assert "Solved on your own" not in p.inner_text("#atlasPassportSkills")
+    assert p.errors == []
+
+
+def test_atlas_passport_read_only_tab_does_not_credit_new_attempt(apage):
+    """LOT A: read-only tab keeps confirmed evidence visible but never credits a new local attempt."""
+    p = apage
+    open_work(p, "atlas.html-document")
+    fill_solution(p, "atlas.html-document")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+
+    other = p.context.new_page()
+    other.set_default_timeout(15000)
+    other_errors = []
+    other.on("pageerror", lambda e: other_errors.append(str(e)))
+    other.goto(p.url)
+    other.wait_for_selector("#nav button")
+    assert "Another tab" in other.locator("#warning").inner_text()
+    act(other, "skill")
+    wait_until(other, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    notice = other.locator("#atlasPassportReadOnlyNotice")
+    assert notice.count() == 1
+    assert "Read-only ATLAS tab" in notice.inner_text() and "not saved and are not credited" in notice.inner_text()
+    assert other.locator('[data-atlas-skill="web.html-structure.apply"]').get_attribute("data-atlas-evidence") == "independent"
+    assert other.locator("#atlasPassportHistory li").count() == 1
+
+    # A new check in the read-only tab looks solved in memory, but is not confirmed or credited.
+    open_work(other, "atlas.css-box-model")
+    fill_solution(other, "atlas.css-box-model")
+    act(other, "atlas-check")
+    wait_until(other, "document.getElementById('atlasOutcomeTag')?.textContent === 'Solved on your own'")
+    assert "Read-only" in other.inner_text("#atlasSaveStatus")
+    act(other, "skill")
+    wait_until(other, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    row = other.locator('[data-atlas-skill="web.css-box-model.apply"]')
+    assert row.get_attribute("data-atlas-evidence") == "none"
+    assert [c.strip() for c in row.locator("td").all_inner_texts()][1:5] == ["Not practised yet", "0", "0", "0"]
+    assert other.locator("#atlasPassportReadOnlyNotice").count() == 1
+    assert other.locator("#atlasPassportHistory li").count() == 1
+    assert len(atlas_db_state(other)["state"]["doc"]["attempts"]) == 1
+    assert other_errors == []
+
+
+def test_atlas_module1_guided_example_preview_widths_rendering_and_passport(apage):
+    """MODULE 01: guided examples, mobile/desktop preview viewports, media-query rendering and passport credit."""
+    p = apage
+    open_work(p, "atlas.storefront-collection")
+    assert p.locator("#atlasConceptPanel").count() == 1
+    concept = p.inner_text("#atlasConceptPanel")
+    assert "Concept" in concept and "Guided example" in concept
+    assert "min-width" in concept and "grid-template-columns" in concept
+    assert "not a full responsive rendering audit" in p.inner_text("#atlasPreviewWidthStatus")
+
+    fill_solution(p, "atlas.storefront-collection")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    assert p.locator("#atlasChecks li.fail").count() == 0
+    assert p.locator("#atlasChecks li.pass").count() == 20
+
+    def preview_styles():
+        frame = preview_frame(p, ".product-grid")
+        return frame.evaluate("""() => {
+          const header = getComputedStyle(document.querySelector('.header-inner'));
+          const nav = getComputedStyle(document.querySelector('.site-nav'));
+          const grid = getComputedStyle(document.querySelector('.product-grid'));
+          const card = getComputedStyle(document.querySelector('.product-card'));
+          return {
+            headerDir: header.flexDirection,
+            headerJustify: header.justifyContent,
+            headerAlign: header.alignItems,
+            navDir: nav.flexDirection,
+            gridCols: grid.gridTemplateColumns.split(' ').filter(Boolean).length,
+            gridGap: grid.gap,
+            cardPadding: card.paddingTop,
+            cardBorder: card.borderTopWidth,
+          };
+        }""")
+
+    # Mobile preview: real narrow CSS viewport, media query inactive, stacked mobile base.
+    act(p, "atlas-preview-width-mobile")
+    wait_until(p, "document.getElementById('atlasPreview')?.classList.contains('atlas-preview-mobile') && document.getElementById('atlasPreview').clientWidth < 400")
+    assert "375px mobile" in p.inner_text("#atlasPreviewWidthStatus")
+    mobile = preview_styles()
+    assert mobile["headerDir"] == "column" and mobile["navDir"] == "column"
+    assert mobile["gridCols"] == 1
+    assert mobile["gridGap"].startswith("16px")
+    assert mobile["cardPadding"] == "16px" and mobile["cardBorder"] == "1px"
+
+    # Desktop preview: real wide CSS viewport, min-width media query active, row header and three grid columns.
+    act(p, "atlas-preview-width-desktop")
+    wait_until(p, "document.getElementById('atlasPreview')?.classList.contains('atlas-preview-desktop') && document.getElementById('atlasPreview').clientWidth > 850")
+    assert "900px desktop" in p.inner_text("#atlasPreviewWidthStatus")
+    desktop = preview_styles()
+    assert desktop["headerDir"] == "row"
+    assert desktop["headerJustify"] == "space-between" and desktop["headerAlign"] == "center"
+    assert desktop["navDir"] == "row"
+    assert desktop["gridCols"] == 3
+    assert desktop["gridGap"].startswith("24px")
+    # Direct proof the media query is real browser CSS, not a static declaration report.
+    frame = preview_frame(p, ".product-grid")
+    media_state = frame.evaluate("""() => ({
+      matchesDesktop: matchMedia('(min-width: 48rem)').matches,
+      innerWidth: window.innerWidth,
+    })""")
+    assert media_state["matchesDesktop"] is True and media_state["innerWidth"] > 800
+
+    # Desktop preview inside a narrow Academy viewport scrolls inside its shell, not the page.
+    p.set_viewport_size({"width": 320, "height": 720})
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.set_viewport_size({"width": 1280, "height": 900})
+
+    # Module 1 project solution credits all twelve skills and records its real project result once.
+    act(p, "skill")
+    wait_until(p, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    for skill in (
+        "web.flexbox-layout.apply",
+        "web.flex-alignment.apply",
+        "web.grid-layout.apply",
+        "web.relative-sizing.apply",
+        "web.media-queries.apply",
+        "web.mobile-first-layout.apply",
+    ):
+        row = p.locator(f'[data-atlas-skill="{skill}"]')
+        assert row.get_attribute("data-atlas-evidence") == "independent", skill
+        assert [c.strip() for c in row.locator("td").all_inner_texts()][2:5] == ["1", "0", "0"], skill
+    projects = p.locator("#atlasPassportProjectsTable tbody tr")
+    assert projects.count() == 1
+    project_text = projects.first.inner_text()
+    assert "responsive collection page" in project_text and "20 / 20" in project_text and "Solved on your own" in project_text
+    assert "atlas:atlas.storefront-collection@1" in p.inner_text("#atlasPassportHistory")
+    assert p.errors == []
+
+
 def test_atlas_persists_drafts_history_attempts_help_and_progress_after_reload(apage):
     p = apage
     baseline = p.evaluate("Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))")
@@ -517,11 +734,11 @@ def test_atlas_persists_drafts_history_attempts_help_and_progress_after_reload(a
     assert any(r["id"].startswith("atlas-revision-") for r in revisions)
 
     act(p, "atlas-home")
-    assert "2 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
+    assert "2 of 14 work items checked successfully" in p.inner_text("#atlasSessionSummary")
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "2 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
+    assert "2 of 14 work items checked successfully" in p.inner_text("#atlasSessionSummary")
     assert p.inner_text("#atlasSaveStatus") == "Saved on this device."
     act(p, "atlas-open-atlas.css-box-model")
     wait_status(p, "saved")
@@ -890,7 +1107,7 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     page2.goto(base_url)
     page2.wait_for_selector("#nav button")
     open_atlas(page2)
-    assert "0 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    assert "0 of 14 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
     page2.set_input_files("#atlasImport", str(file))
     page2.wait_for_selector("#atlasImportBox")
     preview = page2.inner_text("#atlasImportPreview")
@@ -899,7 +1116,7 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     page2.click('[data-action="atlas-import-confirm"]')
     wait_until(page2, "document.getElementById('atlasBackupStatus').textContent.startsWith('Imported:')")
     wait_status(page2, "saved")
-    assert "1 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    assert "1 of 14 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
     state2 = atlas_db_state(page2)
     doc2 = state2["state"]["doc"]
     counts_before = (
@@ -944,7 +1161,7 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     page2.reload()
     page2.wait_for_selector("#nav button")
     open_atlas(page2)
-    assert "1 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    assert "1 of 14 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
     # Double import did not double attribution: same single guided success in the passport.
     act(page2, "skill")
     wait_until(page2, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
@@ -1200,7 +1417,7 @@ def test_atlas_historical_unknown_references_reopen_and_credit_nothing(apage, tm
     assert p.locator("#atlasPassportUnresolved").count() == 1
     unresolved_text = p.inner_text("#atlasPassportUnresolved")
     assert "atlas:atlas.html-document@999" in unresolved_text and "not credited to any skill" in unresolved_text
-    assert p.locator("#atlasPassport [data-atlas-skill]").count() == 6
+    assert p.locator("#atlasPassport [data-atlas-skill]").count() == TOTAL_SKILLS
     for row in p.locator("#atlasPassport [data-atlas-skill]").all():
         assert row.get_attribute("data-atlas-evidence") == "none"
         assert [c.strip() for c in row.locator("td").all_inner_texts()][2:5] == ["0", "0", "0"]

@@ -4,7 +4,7 @@
 
 import { sanitizeHtml, removedTotal } from "./html.mjs";
 import { parseCss, sanitizeCss, cssRemovedTotal } from "./css.mjs";
-import { checksForWork, createStyleEngine } from "./checks.mjs";
+import { checksForWork, createStyleEngine, ATLAS_STATIC_VIEWPORTS } from "./checks.mjs";
 import { atlasWorkItem } from "./content.mjs";
 
 function describeRemoved(removed) {
@@ -59,8 +59,16 @@ export function evaluateAtlasWork(workOrId, { html = "", css = "" } = {}) {
     if (diagnostics.some((d) => d.message.includes(err.message))) continue;
     diagnostics.push({ code: err.code, message: err.message });
   }
-  const engine = createStyleEngine(safe.parsed, parsedCss);
-  const context = { parsed: safe.parsed, css: parsedCss, html: safe.html, lang: safe.lang, engine };
+  const engineCache = new Map();
+  const engineAt = (viewportWidth) => {
+    if (!engineCache.has(viewportWidth)) {
+      engineCache.set(viewportWidth, createStyleEngine(safe.parsed, parsedCss, { viewportWidth }));
+    }
+    return engineCache.get(viewportWidth);
+  };
+  const engines = [engineAt(ATLAS_STATIC_VIEWPORTS.mobile), engineAt(ATLAS_STATIC_VIEWPORTS.desktop)];
+  const engine = engineAt(ATLAS_STATIC_VIEWPORTS.desktop);
+  const context = { parsed: safe.parsed, css: parsedCss, html: safe.html, lang: safe.lang, engine, engineAt, engines, viewports: ATLAS_STATIC_VIEWPORTS };
   const checks = checksForWork(work.id).map((definition) => {
     const outcome = definition.test(context);
     const ok = outcome === true;

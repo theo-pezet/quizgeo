@@ -54,8 +54,17 @@ const ALLOWED_PROPERTIES = new Set([
   "flex-wrap",
   "justify-content",
   "align-items",
+  "align-content",
+  "justify-items",
+  "align-self",
+  "justify-self",
   "order",
   "flex-grow",
+  "flex-shrink",
+  "flex-basis",
+  "grid-template-columns",
+  "grid-template-rows",
+  "grid-auto-flow",
   "overflow",
   "overflow-wrap",
   "word-break",
@@ -432,14 +441,68 @@ export function validateCssValue(prop, raw) {
   if (prop === "flex-direction") return ["row", "row-reverse", "column", "column-reverse"].includes(lower) ? value : null;
   if (prop === "flex-wrap") return ["nowrap", "wrap", "wrap-reverse"].includes(lower) ? value : null;
   if (prop === "justify-content") return ["flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly", "start", "end"].includes(lower) ? value : null;
-  if (prop === "align-items") return ["stretch", "flex-start", "flex-end", "center", "baseline", "start", "end"].includes(lower) ? value : null;
+  if (prop === "align-items" || prop === "align-content") {
+    const allowed = prop === "align-content" ? ["stretch", "flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly", "start", "end"] : ["stretch", "flex-start", "flex-end", "center", "baseline", "start", "end"];
+    return allowed.includes(lower) ? value : null;
+  }
+  if (prop === "justify-items" || prop === "justify-self") {
+    const allowed = prop === "justify-items" ? ["stretch", "flex-start", "flex-end", "center", "start", "end"] : ["auto", "stretch", "flex-start", "flex-end", "center", "start", "end"];
+    return allowed.includes(lower) ? value : null;
+  }
+  if (prop === "align-self") return ["auto", "stretch", "flex-start", "flex-end", "center", "baseline", "start", "end"].includes(lower) ? value : null;
   if (prop === "order") return /^-?\d+$/.test(value) ? value : null;
-  if (prop === "flex-grow") return isNumberToken(value) && Number(value) >= 0 ? value : null;
+  if (prop === "flex-grow" || prop === "flex-shrink") return isNumberToken(value) && Number(value) >= 0 ? value : null;
+  if (prop === "flex-basis") return validateLengthList(value, { min: 1, max: 1, allowAuto: true }) ? value : null;
+  if (prop === "grid-template-columns" || prop === "grid-template-rows") {
+    if (lower === "none") return value;
+    const tracks = splitCssValueTokens(value);
+    if (tracks.length < 1 || tracks.length > 6) return null;
+    return tracks.every((track) => {
+      const t = track.toLowerCase();
+      return ["auto", "min-content", "max-content"].includes(t) || isLengthToken(t);
+    })
+      ? value
+      : null;
+  }
+  if (prop === "grid-auto-flow") {
+    const tokens = splitCssValueTokens(value).map((t) => t.toLowerCase());
+    const allowed = new Set(["row", "column", "dense"]);
+    if (tokens.length < 1 || tokens.length > 2 || new Set(tokens).size !== tokens.length || !tokens.every((t) => allowed.has(t))) return null;
+    if (tokens.length === 2 && !tokens.includes("dense")) return null;
+    return value;
+  }
   if (prop === "overflow") return validateLengthKeywordList(value, new Set(["visible", "hidden", "clip", "scroll", "auto"]), 1, 2) ? value : null;
   if (prop === "overflow-wrap") return ["normal", "break-word", "anywhere"].includes(lower) ? value : null;
   if (prop === "word-break") return ["normal", "break-all", "keep-all", "break-word"].includes(lower) ? value : null;
   if (prop === "white-space") return ["normal", "nowrap", "pre", "pre-wrap", "pre-line", "break-spaces"].includes(lower) ? value : null;
   return null;
+}
+
+// Safe media-query subset: a single width feature, min-width or max-width,
+// with an explicit px, rem or em length. Other media features, queries with
+// `and`/OR lists, prefers-*, and nested media blocks are refused.
+function parseMediaCondition(header) {
+  const raw = collapse(header);
+  const match = /^@media\s+(.*)$/i.exec(raw);
+  if (!match) return null;
+  const condition = match[1].trim();
+  const part = /^\(\s*(min-width|max-width)\s*:\s*([^()]+?)\s*\)$/i.exec(condition);
+  if (!part) return null;
+  const feature = part[1].toLowerCase();
+  const value = collapse(part[2]).toLowerCase();
+  const length = /^(\d+|\d*\.\d+)(px|rem|em)$/.exec(value);
+  if (!length) return null;
+  const n = Number(length[1]);
+  if (!Number.isFinite(n) || n < 0 || n > 10000) return null;
+  const px = length[2] === "px" ? n : n * 16;
+  if (px > 160000) return null;
+  return Object.freeze({ feature, value, px, text: `${feature}: ${value}` });
+}
+
+export function mediaMatchesViewport(media, viewportWidth) {
+  if (!media) return true;
+  if (!Number.isFinite(viewportWidth)) return true;
+  return media.feature === "min-width" ? viewportWidth >= media.px : viewportWidth <= media.px;
 }
 
 // Parse CSS into validated rules and diagnostics. Invalid or unsafe pieces
@@ -455,163 +518,202 @@ export function parseCss(source) {
   }
   text = stripCssComments(text, errors);
   const rules = [];
-  let i = 0;
   const len = text.length;
-  const skipBlock = (from) => {
-    let depth = 1;
-    let quote = null;
-    let j = from;
-    while (j < len && depth > 0) {
-      const ch = text[j];
-      if (quote) {
-        if (ch === quote) quote = null;
-      } else if (ch === "'" || ch === '"') quote = ch;
-      else if (ch === "{") depth++;
-      else if (ch === "}") depth--;
-      j++;
-    }
-    return j;
+  const pushLimit = (key) => {
+    if (!limitsExceeded.includes(key)) limitsExceeded.push(key);
+    removed.limits++;
   };
-  while (i < len) {
-    while (i < len && /\s/.test(text[i])) i++;
-    if (i >= len) break;
-    if (text[i] === "}") {
-      errors.push({ code: "css-malformed", message: "Unexpected closing brace in CSS was ignored." });
-      removed.malformed++;
-      i++;
-      continue;
-    }
-    if (text[i] === "@") {
-      const start = i;
-      let j = i;
-      let quote = null;
-      let parens = 0;
-      while (j < len) {
-        const ch = text[j];
-        if (quote) {
-          if (ch === quote) quote = null;
-        } else if (ch === "'" || ch === '"') quote = ch;
-        else if (ch === "(") parens++;
-        else if (ch === ")") parens = Math.max(0, parens - 1);
-        else if (parens === 0 && (ch === ";" || ch === "{")) break;
-        j++;
-      }
-      const nameMatch = /^@([A-Za-z-]+)/.exec(text.slice(start, j));
-      const name = nameMatch ? nameMatch[1].toLowerCase() : "unknown";
-      removed.atRules[name] = (removed.atRules[name] ?? 0) + 1;
-      errors.push({ code: "css-at-rule", message: `CSS at-rule @${name} is not supported in this prototype and was ignored.` });
-      if (text[j] === "{") i = skipBlock(j + 1);
-      else i = j < len ? j + 1 : len;
-      continue;
-    }
-    const open = text.indexOf("{", i);
-    if (open < 0) {
-      errors.push({ code: "css-malformed", message: "CSS rule without a block was ignored." });
-      removed.malformed++;
-      break;
-    }
-    const selectorRaw = text.slice(i, open);
+  const findBlockEnd = (afterOpen, end) => {
     let depth = 1;
     let quote = null;
-    let j = open + 1;
-    while (j < len && depth > 0) {
+    for (let j = afterOpen; j < end; j++) {
       const ch = text[j];
       if (quote) {
         if (ch === quote) quote = null;
       } else if (ch === "'" || ch === '"') quote = ch;
       else if (ch === "{") depth++;
-      else if (ch === "}") depth--;
-      j++;
-    }
-    if (depth !== 0) {
-      errors.push({ code: "css-malformed", message: "Unclosed CSS block was ignored." });
-      removed.malformed++;
-      break;
-    }
-    const body = text.slice(open + 1, j - 1);
-    i = j;
-    const selectorParsed = validateSelectorList(selectorRaw);
-    if (!selectorParsed) {
-      removed.selectors++;
-      errors.push({ code: "css-selector", message: "Unsupported or malformed CSS selector was ignored: " + selectorRaw.trim().slice(0, 60) });
-      continue;
-    }
-    if (rules.length >= ATLAS_LIMITS.cssRules) {
-      if (!limitsExceeded.includes("cssRules")) limitsExceeded.push("cssRules");
-      removed.limits++;
-      continue;
-    }
-    if (body.includes("{")) {
-      errors.push({ code: "css-malformed", message: "Nested CSS blocks are not supported in this prototype." });
-      removed.malformed++;
-      continue;
-    }
-    const rawDeclarations = [];
-    const parts = splitTop(body, ";");
-    let declCount = 0;
-    for (const part of parts) {
-      const trimmed = part.trim();
-      if (!trimmed) continue;
-      if (++declCount > ATLAS_LIMITS.cssDeclarationsPerRule) {
-        if (!limitsExceeded.includes("cssDeclarationsPerRule")) limitsExceeded.push("cssDeclarationsPerRule");
-        removed.limits++;
-        continue;
+      else if (ch === "}") {
+        depth--;
+        if (depth === 0) return j;
       }
-      const colon = trimmed.indexOf(":");
-      if (colon < 1) {
+    }
+    return -1;
+  };
+  const parseRange = (start, end, media) => {
+    let i = start;
+    while (i < end) {
+      while (i < end && /\s/.test(text[i])) i++;
+      if (i >= end) break;
+      if (text[i] === "}") {
+        errors.push({ code: "css-malformed", message: "Unexpected closing brace in CSS was ignored." });
         removed.malformed++;
-        errors.push({ code: "css-malformed", message: "Malformed CSS declaration was ignored: " + trimmed.slice(0, 60) });
+        i++;
         continue;
       }
-      const prop = trimmed.slice(0, colon).trim().toLowerCase();
-      const rawValue = trimmed.slice(colon + 1).trim();
-      if (!/^-?[a-z][a-z-]*$/.test(prop)) {
-        removed.unknownProperties++;
-        errors.push({ code: "css-property", message: "CSS property is not supported and was ignored: " + prop.slice(0, 60) });
+      if (text[i] === "@") {
+        const atStart = i;
+        let j = i;
+        let quote = null;
+        let parens = 0;
+        while (j < end) {
+          const ch = text[j];
+          if (quote) {
+            if (ch === quote) quote = null;
+          } else if (ch === "'" || ch === '"') quote = ch;
+          else if (ch === "(") parens++;
+          else if (ch === ")") parens = Math.max(0, parens - 1);
+          else if (parens === 0 && (ch === ";" || ch === "{")) break;
+          j++;
+        }
+        const headerText = text.slice(atStart, j);
+        const nameMatch = /^@([A-Za-z-]+)/.exec(headerText);
+        const name = nameMatch ? nameMatch[1].toLowerCase() : "unknown";
+        if (name === "media" && text[j] === "{") {
+          const condition = media ? null : parseMediaCondition(headerText);
+          if (!condition) {
+            removed.atRules.media = (removed.atRules.media ?? 0) + 1;
+            errors.push({
+              code: "css-at-rule",
+              message: media
+                ? "Nested @media blocks are not supported in this prototype and were ignored."
+                : "This @media condition is not supported in this prototype (only a single min-width or max-width length is accepted) and was ignored.",
+            });
+            const close = findBlockEnd(j + 1, end);
+            i = close < 0 ? end : close + 1;
+            continue;
+          }
+          const close = findBlockEnd(j + 1, end);
+          if (close < 0) {
+            errors.push({ code: "css-malformed", message: "Unclosed CSS block was ignored." });
+            removed.malformed++;
+            break;
+          }
+          parseRange(j + 1, close, condition);
+          i = close + 1;
+          continue;
+        }
+        removed.atRules[name] = (removed.atRules[name] ?? 0) + 1;
+        errors.push({ code: "css-at-rule", message: `CSS at-rule @${name} is not supported in this prototype and was ignored.` });
+        if (text[j] === "{") {
+          const close = findBlockEnd(j + 1, end);
+          i = close < 0 ? end : close + 1;
+        } else i = j < end ? j + 1 : end;
         continue;
       }
-      if (!isAllowedProperty(prop)) {
-        removed.unknownProperties++;
-        errors.push({ code: "css-property", message: `CSS property "${prop}" is not supported in this prototype and was ignored.` });
+      const open = text.indexOf("{", i);
+      if (open < 0 || open >= end) {
+        errors.push({ code: "css-malformed", message: "CSS rule without a block was ignored." });
+        removed.malformed++;
+        break;
+      }
+      const selectorRaw = text.slice(i, open);
+      const close = findBlockEnd(open + 1, end);
+      if (close < 0) {
+        errors.push({ code: "css-malformed", message: "Unclosed CSS block was ignored." });
+        removed.malformed++;
+        break;
+      }
+      const body = text.slice(open + 1, close);
+      i = close + 1;
+      const selectorParsed = validateSelectorList(selectorRaw);
+      if (!selectorParsed) {
+        removed.selectors++;
+        errors.push({ code: "css-selector", message: "Unsupported or malformed CSS selector was ignored: " + selectorRaw.trim().slice(0, 60) });
         continue;
       }
-      const value = validateCssValue(prop, rawValue);
-      if (value === null) {
-        removed.unsafeValues++;
-        errors.push({ code: "css-value", message: `CSS value for "${prop}" was refused (only safe colours, lengths, fonts and keywords are accepted).` });
+      if (rules.length >= ATLAS_LIMITS.cssRules) {
+        pushLimit("cssRules");
         continue;
       }
-      rawDeclarations.push([prop, value]);
+      if (body.includes("{")) {
+        errors.push({ code: "css-malformed", message: "Nested CSS blocks are not supported in this prototype." });
+        removed.malformed++;
+        continue;
+      }
+      const rawDeclarations = [];
+      const parts = splitTop(body, ";");
+      let declCount = 0;
+      for (const part of parts) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        if (++declCount > ATLAS_LIMITS.cssDeclarationsPerRule) {
+          pushLimit("cssDeclarationsPerRule");
+          continue;
+        }
+        const colon = trimmed.indexOf(":");
+        if (colon < 1) {
+          removed.malformed++;
+          errors.push({ code: "css-malformed", message: "Malformed CSS declaration was ignored: " + trimmed.slice(0, 60) });
+          continue;
+        }
+        const prop = trimmed.slice(0, colon).trim().toLowerCase();
+        const rawValue = trimmed.slice(colon + 1).trim();
+        if (!/^-?[a-z][a-z-]*$/.test(prop)) {
+          removed.unknownProperties++;
+          errors.push({ code: "css-property", message: "CSS property is not supported and was ignored: " + prop.slice(0, 60) });
+          continue;
+        }
+        if (!isAllowedProperty(prop)) {
+          removed.unknownProperties++;
+          errors.push({ code: "css-property", message: `CSS property "${prop}" is not supported in this prototype and was ignored.` });
+          continue;
+        }
+        const value = validateCssValue(prop, rawValue);
+        if (value === null) {
+          removed.unsafeValues++;
+          errors.push({ code: "css-value", message: `CSS value for "${prop}" was refused (only safe colours, lengths, fonts and keywords are accepted).` });
+          continue;
+        }
+        rawDeclarations.push([prop, value]);
+      }
+      if (rawDeclarations.length) {
+        // Repeated properties: the last declaration wins. Keep each winning
+        // property at the position of its LAST declaration so shorthand/longhand
+        // order inside one rule is preserved for both cascade and preview.
+        const lastIndex = new Map();
+        rawDeclarations.forEach(([prop], index) => lastIndex.set(prop, index));
+        const declarations = {};
+        const declarationOrder = [];
+        rawDeclarations.forEach(([prop, value], index) => {
+          if (lastIndex.get(prop) !== index) return;
+          declarations[prop] = value;
+          declarationOrder.push(prop);
+        });
+        const rule = { selector: selectorParsed.selector, selectors: selectorParsed.selectors, declarations, declarationOrder };
+        if (media) rule.media = media;
+        rules.push(rule);
+      }
     }
-    if (rawDeclarations.length) {
-      // Repeated properties: the last declaration wins. Keep each winning
-      // property at the position of its LAST declaration so shorthand/longhand
-      // order inside one rule is preserved for both cascade and preview.
-      const lastIndex = new Map();
-      rawDeclarations.forEach(([prop], index) => lastIndex.set(prop, index));
-      const declarations = {};
-      const declarationOrder = [];
-      rawDeclarations.forEach(([prop, value], index) => {
-        if (lastIndex.get(prop) !== index) return;
-        declarations[prop] = value;
-        declarationOrder.push(prop);
-      });
-      rules.push({ selector: selectorParsed.selector, selectors: selectorParsed.selectors, declarations, declarationOrder });
-    }
-  }
+  };
+  parseRange(0, len, null);
   return { rules, errors, removed, limitsExceeded };
 }
 
+function serializeCssRule(rule) {
+  const order = Array.isArray(rule.declarationOrder) ? rule.declarationOrder : Object.keys(rule.declarations);
+  const body = order.map((prop) => `${prop}: ${rule.declarations[prop]};`).join(" ");
+  return `${rule.selector} { ${body} }`;
+}
+
 export function sanitizeCss(parsed) {
-  return parsed.rules
-    .map((rule) => {
-      const order = Array.isArray(rule.declarationOrder) ? rule.declarationOrder : Object.keys(rule.declarations);
-      const body = order
-        .map((prop) => `${prop}: ${rule.declarations[prop]};`)
-        .join(" ");
-      return `${rule.selector} { ${body} }`;
-    })
-    .join("\n");
+  const blocks = [];
+  const rules = parsed.rules;
+  for (let i = 0; i < rules.length; ) {
+    const rule = rules[i];
+    if (!rule.media) {
+      blocks.push(serializeCssRule(rule));
+      i++;
+      continue;
+    }
+    const group = [];
+    const mediaText = rule.media.text;
+    while (i < rules.length && rules[i].media && rules[i].media.text === mediaText) {
+      group.push(serializeCssRule(rules[i]));
+      i++;
+    }
+    blocks.push(`@media (${mediaText}) { ${group.join(" ")} }`);
+  }
+  return blocks.join("\n");
 }
 
 // Helpers used by deterministic checks.

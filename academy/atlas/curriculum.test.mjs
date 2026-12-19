@@ -67,7 +67,7 @@ test("ATLAS map: every concept is taught on mobile or explicitly an Academy exte
   ]));
 });
 
-test("ATLAS Module 0 skills are all mapped to a concept in curriculum/atlas.json", () => {
+test("ATLAS Module 0 and Module 1 skills are all mapped to concepts and projects in curriculum/atlas.json", () => {
   const mappedSkills = new Set(map.concepts.flatMap((c) => c.skills ?? []));
   for (const skill of Object.keys(ATLAS_SKILLS)) assert.ok(mappedSkills.has(skill), "skill missing from map: " + skill);
   for (const item of ATLAS_WORK_ITEMS) {
@@ -75,6 +75,12 @@ test("ATLAS Module 0 skills are all mapped to a concept in curriculum/atlas.json
     for (const skill of skills) assert.ok(mappedSkills.has(skill), `${item.id} skill not mapped: ${skill}`);
   }
   assert.ok(map.links.some((l) => l.from === "project:atlas-company-page" && l.type === "applies"));
+  assert.equal(map.projects.find((p) => p.id === "atlas-storefront-collection")?.status, "available");
+  const responsive = map.links.filter((l) => l.from === "project:atlas-storefront-collection" && l.type === "applies").map((l) => l.to);
+  assert.ok(responsive.includes("concept:flexbox-grid-responsive"));
+  for (const conceptId of ["html-structure", "html-headings", "html-sections-links", "html-accessibility", "css-selectors", "css-box-model"]) {
+    assert.ok(responsive.includes("concept:" + conceptId), "responsive project reuses " + conceptId);
+  }
 });
 
 test("mobile web snapshot is read-only, bounded and exposes real ids for HTML, CSS, JavaScript and security", () => {

@@ -4,7 +4,7 @@ import { ATLAS_LIMITS } from "./limits.mjs";
 import { parseHtml, sanitizeHtml, removedTotal, documentLang, elements } from "./html.mjs";
 import { parseCss, sanitizeCss, cssRemovedTotal, validateSelectorList, validateCssValue } from "./css.mjs";
 import { renderPreviewDocument, PREVIEW_CSP } from "./render.mjs";
-import { ATLAS_ACTIVITIES, ATLAS_PROJECT, ATLAS_WORK_ITEMS, ATLAS_SKILLS, ATLAS_MODULE_0, atlasWorkItem } from "./content.mjs";
+import { ATLAS_ACTIVITIES, ATLAS_CONTENT_VERSION, ATLAS_PROJECT, ATLAS_PROJECTS, ATLAS_WORK_ITEMS, ATLAS_SKILLS, ATLAS_MODULE_0, ATLAS_MODULE_1, ATLAS_MODULES, atlasWorkItem } from "./content.mjs";
 import { evaluateAtlasWork } from "./evaluate.mjs";
 import {
   ATLAS_STATE_SCHEMA,
@@ -32,28 +32,49 @@ import { FORMAT as GLOBAL_BACKUP_FORMAT, VERSION as GLOBAL_BACKUP_VERSION } from
 
 const NOW = "2026-12-18T12:00:00.000Z";
 
-test("ATLAS content: six progressive activities, one project, valid ids and skills", () => {
-  assert.equal(ATLAS_ACTIVITIES.length, 6);
+test("ATLAS content: two modules, 12 progressive activities, two projects, valid ids and skills", () => {
+  assert.equal(ATLAS_CONTENT_VERSION, 2);
+  assert.equal(ATLAS_MODULES.length, 2);
+  assert.equal(ATLAS_ACTIVITIES.length, 12);
   assert.equal(ATLAS_PROJECT.kind, "project");
-  assert.equal(ATLAS_WORK_ITEMS.length, 7);
+  assert.equal(ATLAS_PROJECTS.length, 2);
+  assert.equal(ATLAS_PROJECTS[1].kind, "project");
+  assert.equal(ATLAS_WORK_ITEMS.length, 14);
   assert.equal(ATLAS_MODULE_0.activityIds.length, 6);
+  assert.equal(ATLAS_MODULE_1.activityIds.length, 6);
+  assert.deepEqual(ATLAS_MODULES.map((m) => m.id), [ATLAS_MODULE_0.id, ATLAS_MODULE_1.id]);
   const ids = new Set();
   for (const item of ATLAS_WORK_ITEMS) {
     assert.match(item.id, /^atlas\.[a-z0-9-]+$/);
     assert.ok(!ids.has(item.id), "duplicate id " + item.id);
     ids.add(item.id);
-    assert.equal(item.moduleId, ATLAS_MODULE_0.id);
+    assert.ok(ATLAS_MODULES.some((m) => m.id === item.moduleId), "known module " + item.moduleId);
     assert.equal(item.version, 1);
     assert.ok(item.title && item.summary && item.brief);
     assert.ok(Array.isArray(item.tasks) && item.tasks.length >= 3);
     assert.equal(item.hints.length, 3);
     assert.ok(item.starterHtml && item.starterCss !== undefined);
     assert.ok(item.solutionHtml && item.solutionCss !== undefined);
+    if (item.moduleId === ATLAS_MODULE_1.id) {
+      assert.ok(item.explanation && item.explanation.length >= 40, item.id + " explanation");
+      assert.ok(item.guidedExample && item.guidedExample.title && item.guidedExample.note && item.guidedExample.html && item.guidedExample.css, item.id + " guided example");
+    }
     const skills = item.skills ?? [item.skill];
     for (const skill of skills) assert.ok(Object.hasOwn(ATLAS_SKILLS, skill), "unknown skill " + skill);
   }
-  assert.deepEqual([...new Set(ATLAS_ACTIVITIES.map((a) => a.skill))].sort(), Object.keys(ATLAS_SKILLS).sort());
-  assert.deepEqual([...ATLAS_PROJECT.skills].sort(), Object.keys(ATLAS_SKILLS).sort());
+  for (const module of ATLAS_MODULES) {
+    const own = ATLAS_WORK_ITEMS.filter((item) => item.moduleId === module.id);
+    assert.equal(own.length, 7);
+    assert.ok(module.activityIds.every((id) => own.some((item) => item.id === id && item.kind === "activity")));
+    assert.ok(own.some((item) => item.id === module.projectId && item.kind === "project"));
+  }
+  const module0Skills = ATLAS_ACTIVITIES.filter((a) => a.moduleId === ATLAS_MODULE_0.id).map((a) => a.skill);
+  const module1Skills = ATLAS_ACTIVITIES.filter((a) => a.moduleId === ATLAS_MODULE_1.id).map((a) => a.skill);
+  assert.equal(new Set(module0Skills).size, 6);
+  assert.equal(new Set(module1Skills).size, 6);
+  assert.deepEqual([...new Set([...module0Skills, ...module1Skills])].sort(), Object.keys(ATLAS_SKILLS).sort());
+  assert.deepEqual([...ATLAS_PROJECT.skills].sort(), [...module0Skills].sort());
+  assert.deepEqual([...ATLAS_PROJECTS[1].skills].sort(), Object.keys(ATLAS_SKILLS).sort());
 });
 
 test("deterministic evaluation: every starter fails, every solution passes, results are stable", () => {
@@ -145,7 +166,7 @@ test("HTML sanitizer drops dangerous raw-text subtrees even with tricky closing 
 test("CSS parser and sanitizer keep only validated selectors/properties and block dangerous constructs", () => {
   const css = `/* comment */ @import url("https://evil.invalid/x.css");
 @font-face { font-family: Evil; src: url("https://evil.invalid/f.woff2"); }
-@media (max-width: 600px) { body { color: red; } }
+@media (prefers-color-scheme: dark) { body { color: red; } }
 body { color: #20282b; background: url("https://evil.invalid/bg.png"); font-family: "Segoe UI", system-ui, sans-serif; margin: 0; }
 .x { background-image: url(data:image/svg+xml,<svg/>); width: expression(alert(1)); behavior: url(x); color: red; }
 a { color: rgb(1, 2, 3); padding: 12px 24px; text-decoration: none; }
@@ -288,6 +309,8 @@ test("ATLAS native schema: validation, round-trip, additive idempotent merge and
 
 test("content lookup and module descriptor helpers are coherent", () => {
   assert.equal(atlasWorkItem("atlas.company-page").kind, "project");
+  assert.equal(atlasWorkItem("atlas.storefront-collection").kind, "project");
   assert.equal(atlasWorkItem("missing"), null);
   assert.ok(ATLAS_MODULE_0.activityIds.every((id) => ATLAS_ACTIVITIES.some((a) => a.id === id)));
+  assert.ok(ATLAS_MODULE_1.activityIds.every((id) => ATLAS_ACTIVITIES.some((a) => a.id === id)));
 });

@@ -8,7 +8,7 @@
 // unchanged without ATLAS, and public activation stays disabled outside the
 // explicit local ?atlas=1 development opt-in.
 
-import { ATLAS_ACTIVITIES, ATLAS_PROJECT, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, ATLAS_MODULE_0, atlasWorkItem } from "./content.mjs";
+import { ATLAS_MODULES, ATLAS_PROJECTS, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { renderPreviewDocument } from "./render.mjs";
 import { evaluateAtlasWork } from "./evaluate.mjs";
@@ -74,6 +74,7 @@ export function createAtlasUI(ctx) {
     backupStatus: "",
     backupStatusKind: "status",
     storageNotice: "",
+    previewWidth: "full",
   };
 
   const checkLabelMaps = new Map();
@@ -416,12 +417,19 @@ export function createAtlasUI(ctx) {
   }
 
   function renderHome() {
-    const rows = ATLAS_WORK_ITEMS.map((item) => {
-      const latest = latestAttempt(item.id);
-      const status = latest ? outcomeLabel(latest.outcome) : "Not checked";
-      const badge = item.kind === "project" ? "PROJECT" : "ACTIVITY";
-      return `<button class="listrow atlas-row" type="button" data-action="atlas-open-${esc(item.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(item.title)}</strong><small>${esc(item.summary)}</small></span><span class="status">${badge} · ${esc(status)}</span></button>`;
-    }).join("");
+    const rowsFor = (module) =>
+      ATLAS_WORK_ITEMS.filter((item) => item.moduleId === module.id)
+        .map((item) => {
+          const latest = latestAttempt(item.id);
+          const status = latest ? outcomeLabel(latest.outcome) : "Not checked";
+          const badge = item.kind === "project" ? "PROJECT" : "ACTIVITY";
+          return `<button class="listrow atlas-row" type="button" data-action="atlas-open-${esc(item.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(item.title)}</strong><small>${esc(item.summary)}</small></span><span class="status">${badge} · ${esc(status)}</span></button>`;
+        })
+        .join("");
+    const modulesHtml = ATLAS_MODULES.map(
+      (module) =>
+        `<div class="section" data-atlas-module="${esc(module.id)}"><div class="sectionhead"><h2>${esc(module.title)}</h2><span class="tag">${module.number === 0 ? "Foundation slice" : "Layout slice"}</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rowsFor(module)}</div></div>`,
+    ).join("");
     const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)} <span class="tag">${esc(area.status)}</span></li>`).join("");
     const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
     const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
@@ -438,10 +446,11 @@ export function createAtlasUI(ctx) {
       `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>` +
       saveStatusHtml() +
       storageNoticeHtml() +
-      `<div class="section"><div class="sectionhead"><h2>${esc(ATLAS_MODULE_0.title)}</h2><span class="tag">Foundation slice</span></div><p class="muted">${esc(ATLAS_MODULE_0.summary)}</p><div class="rows">${rows}</div><p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p></div>` +
+      modulesHtml +
+      `<p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p>` +
       `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It contains ATLAS only; for all four sections use Backup, whose global version 2 export includes ATLAS, Finance &amp; Analytics, the Python workspace and preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}<p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is included in the complete global version 2 backup (not in the version 1 compatibility export), and saved ATLAS attempts and help feed the Skill passport on this device.</p></div>` +
-      `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
-      `<div class="section panel"><h2>Module 0 skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
+      `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate. For layout activities, static checks validate the supported declarations at mobile and desktop widths; use the preview width buttons to inspect the real sandboxed browser rendering.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
+      `<div class="section panel"><h2>ATLAS skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
     );
   }
 
@@ -491,8 +500,16 @@ export function createAtlasUI(ctx) {
     const item = atlasWorkItem(id);
     if (!item) return renderHome();
     ui.activityId = id;
+    const module = ATLAS_MODULES.find((entry) => entry.id === item.moduleId) ?? ATLAS_MODULES[0];
     const draft = displayDraft(id);
     const preview = renderPreviewDocument({ html: draft.html, css: draft.css });
+    const previewMode = ["full", "mobile", "desktop"].includes(ui.previewWidth) ? ui.previewWidth : "full";
+    const previewClass = previewMode === "mobile" ? "atlas-preview atlas-preview-mobile" : previewMode === "desktop" ? "atlas-preview atlas-preview-desktop" : "atlas-preview";
+    const guided = item.guidedExample;
+    const guidedCode = guided ? [guided.html ? "HTML:\n" + guided.html : "", guided.css ? "CSS:\n" + guided.css : ""].filter(Boolean).join("\n\n") : "";
+    const conceptHtml = item.explanation
+      ? `<div class="section panel" id="atlasConceptPanel"><h2>Concept</h2><p class="muted">${esc(item.explanation)}</p>${guided ? `<h3>Guided example: ${esc(guided.title ?? "worked example")}</h3><div class="tablewrap"><pre class="tiny">${esc(guidedCode)}</pre></div><p class="tiny muted">${esc(guided.note ?? "")}</p>` : ""}</div>`
+      : "";
     const shown = shownHints(id, item.version);
     const hints = item.hints ?? [];
     const hintItems = hints
@@ -509,25 +526,26 @@ export function createAtlasUI(ctx) {
     return (
       `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
       heading(
-        `ATLAS · MODULE 0 · ${item.kind === "project" ? "PROJECT" : "ACTIVITY"}`,
+        `ATLAS · ${module.title.toUpperCase()} · ${item.kind === "project" ? "PROJECT" : "ACTIVITY"}`,
         item.title,
         item.summary,
       ) +
       saveStatusHtml() +
       storageNoticeHtml() +
+      conceptHtml +
       `<div class="section panel"><p class="muted">${esc(item.brief)}</p><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — included in the complete global version 2 backup (not in the version 1 compatibility export) and shown in the Skill passport.</strong></p></div>` +
       `<div class="atlas-work">` +
       `<div class="atlas-main">` +
       `<div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>` +
       `<label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>` +
       `<label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>` +
-      `<p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS are rendered; scripts, events, external URLs, forms, images, embedded content and CSS url()/@import are refused.</p>` +
+      `<p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS (including a bounded flex/grid and single-condition min-width/max-width media subset) are rendered; scripts, events, external URLs, forms, images, embedded content, CSS url()/@import, unsupported functions such as repeat()/calc() and unsupported media conditions are refused.</p>` +
       `<p class="tiny muted" id="atlasRevisionSummary">Revision history: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"} for this work item.</p>` +
       `<div class="actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}${hintButton}${btn("← Back to module", "atlas-home")}</div></div>` +
       `<div class="panel" id="atlasHints" tabindex="-1"><h2>Hints (help)</h2>${hintItems || '<p class="tiny muted">No hint opened yet. Hints are help: opening one before a check marks the next successful attempt as solved with guidance, not independent success.</p>'}<p class="tiny muted">Hints used before a successful check: ${helpEventsFor(id, item.version).length}.</p></div>` +
       `</div>` +
       `<div class="atlas-side">` +
-      `<div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Safe preview</h2><span class="tag">Sandboxed iframe</span></div><p class="tiny muted" id="atlasPreviewStatus">Rendered from sanitized HTML and CSS in a sandboxed iframe: no scripts, network, storage, cookies, forms, popups or downloads.</p><iframe id="atlasPreview" class="atlas-preview" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe><p class="tiny muted">Sanitized allowlist only. The Academy page, its storage and its DOM are never exposed to learner content.</p></div>` +
+      `<div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Safe preview</h2><span class="tag">Sandboxed iframe</span></div><p class="tiny muted" id="atlasPreviewStatus">Rendered from sanitized HTML and CSS in a sandboxed iframe: no scripts, network, storage, cookies, forms, popups or downloads.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn("Mobile 375px", "atlas-preview-width-mobile", previewMode === "mobile")}${btn("Desktop 900px", "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Preview viewport: ${previewMode === "mobile" ? "375px mobile" : previewMode === "desktop" ? "900px desktop" : "fit panel"}. Media queries respond to the iframe width; layout checks are a deterministic static subset, not a full responsive rendering audit.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div><p class="tiny muted">Sanitized allowlist only. The Academy page, its storage and its DOM are never exposed to learner content.</p></div>` +
       `<div class="panel" id="atlasFeedbackPanel"><div class="sectionhead"><h2>Check results</h2><span class="tag">Deterministic</span></div>${noteHtml}<div id="atlasFeedback" tabindex="-1" aria-live="polite">${feedbackHtml(item, id)}</div><div class="actions">${nextButton}</div></div>` +
       `</div></div>`
     );
@@ -735,6 +753,12 @@ export function createAtlasUI(ctx) {
   function click(action) {
     if (typeof action !== "string" || !action.startsWith("atlas-")) return;
     if (!store) return;
+    if (action.startsWith("atlas-preview-width-")) {
+      const mode = action.slice("atlas-preview-width-".length);
+      if (!["full", "mobile", "desktop"].includes(mode)) return;
+      ui.previewWidth = mode;
+      return rerender();
+    }
     if (action === "atlas-home") {
       flushPendingEdit("autosave");
       ui.activityId = null;
@@ -949,12 +973,19 @@ export function createAtlasUI(ctx) {
     // the transaction settles.
     const data = store.confirmedSnapshot();
     const evidence = atlasEvidence(data);
-    const storageFailed = Boolean(store.error());
-    const storageNotice = storageFailed
-      ? `<p class="notice" id="atlasPassportStorageNotice" role="alert"><strong>ATLAS storage error.</strong> Recent ATLAS changes are not confirmed as saved and are not credited here; only confirmed saved records are shown. ${esc(store.error()?.message ?? "Storage is unavailable.")}</p>`
-      : saving
-        ? '<p class="tiny muted" id="atlasPassportSaving" role="status">Saving ATLAS work… newly checked evidence appears in the passport after the write is confirmed.</p>'
-        : "";
+    const storageError = store.error();
+    const validationError = !storageError && lastWriteError ? lastWriteError : null;
+    const storageFailed = Boolean(storageError || validationError);
+    const readOnly = !storageFailed && !saving && store.readOnly();
+    const storageNotice = storageError
+      ? `<p class="notice" id="atlasPassportStorageNotice" role="alert"><strong>ATLAS storage error.</strong> Recent ATLAS changes are not confirmed as saved and are not credited here; only confirmed saved records are shown. ${esc(storageError?.message ?? "Storage is unavailable.")}</p>`
+      : validationError
+        ? `<p class="notice" id="atlasPassportStorageNotice" role="alert"><strong>ATLAS write refused by storage validation.</strong> The latest ATLAS attempt or change was not saved by storage validation and is not credited here; only confirmed saved records are shown. ${esc(validationError.message ?? String(validationError))}</p>`
+        : saving
+          ? '<p class="tiny muted" id="atlasPassportSaving" role="status">Saving ATLAS work… newly checked evidence appears in the passport after the write is confirmed.</p>'
+          : readOnly
+            ? `<p class="notice" id="atlasPassportReadOnlyNotice" role="status"><strong>Read-only ATLAS tab.</strong> Confirmed saved evidence is shown, but new checks or help recorded in this tab are not saved and are not credited. ${esc(store.readOnlyReason?.() ?? "This tab cannot write ATLAS work.")}</p>`
+            : "";
     const unresolvedNotice = evidence.unresolved.length
       ? `<p class="notice" id="atlasPassportUnresolved" role="status"><strong>Unknown historical evaluation reference${evidence.unresolved.length === 1 ? "" : "s"}.</strong> ${evidence.unresolved.length} attempt${evidence.unresolved.length === 1 ? " is" : "s are"} preserved in ATLAS work and shown in the history below, but not credited to any skill: ${evidence.unresolved.map((u) => `<code>${esc(u.evaluationRef)}</code>`).join(", ")}.</p>`
       : "";
@@ -971,16 +1002,18 @@ export function createAtlasUI(ctx) {
         return `<tr data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td><span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span></td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
       })
       .join("");
-    const projectAttempts = evidence.attempts.filter((attempt) => attempt.activityId === ATLAS_PROJECT.id).reverse();
+    const projectIds = new Set(ATLAS_PROJECTS.map((project) => project.id));
+    const projectAttempts = evidence.attempts.filter((attempt) => projectIds.has(attempt.activityId)).reverse();
     const projectHtml = projectAttempts.length
-      ? `<div class="tablewrap"><table class="table" id="atlasPassportProjectsTable"><thead><tr><th scope="col">Date</th><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Skills demonstrated</th></tr></thead><tbody>${projectAttempts
+      ? `<div class="tablewrap"><table class="table" id="atlasPassportProjectsTable"><thead><tr><th scope="col">Date</th><th scope="col">Project</th><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Skills demonstrated</th></tr></thead><tbody>${projectAttempts
           .map((attempt) => {
             const credited = attempt.creditedSkills;
-            const notYet = ATLAS_PROJECT.skills.filter((skill) => !credited.includes(skill));
+            const project = ATLAS_PROJECTS.find((entry) => entry.id === attempt.activityId);
+            const notYet = (project?.skills ?? attempt.creditedSkills).filter((skill) => !credited.includes(skill));
             const skillsCell = credited.length
               ? credited.map((skill) => `<code>${esc(skill)}</code>`).join(", ") + (notYet.length ? `<br><span class="tiny muted">Not yet: ${notYet.map((skill) => `<code>${esc(skill)}</code>`).join(", ")}</span>` : "")
               : "No skill credited";
-            return `<tr data-atlas-project-attempt="${esc(attempt.id)}"><td>${esc(attempt.at.slice(0, 10))}</td><td>${esc(attempt.outcomeLabel)}</td><td>${attempt.passedChecks} / ${attempt.totalChecks}</td><td class="tiny">${skillsCell}</td></tr>`;
+            return `<tr data-atlas-project-attempt="${esc(attempt.id)}"><td>${esc(attempt.at.slice(0, 10))}</td><td>${esc(project?.title ?? attempt.activityId)}</td><td>${esc(attempt.outcomeLabel)}</td><td>${attempt.passedChecks} / ${attempt.totalChecks}</td><td class="tiny">${skillsCell}</td></tr>`;
           })
           .join("")}</tbody></table></div>`
       : '<p class="muted tiny" id="atlasPassportNoProject">No project attempt recorded yet.</p>';
