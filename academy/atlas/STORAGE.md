@@ -1,6 +1,6 @@
 # ATLAS — stockage local, récupération et sauvegarde native (PERSISTENCE 01)
 
-**Date :** 2026-12-19  
+**Date :** 2026-12-19
 **Périmètre :** ATLAS Module 0 (6 activités + 1 projet), toujours activable uniquement en développement local explicite (`?atlas=1` sur loopback). Aucune activation publique, aucun stockage global, aucun changement des formats Finance/Python ni du format global v1.
 
 ## 1. Où sont stockées les données ATLAS
