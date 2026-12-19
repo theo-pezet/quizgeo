@@ -988,10 +988,11 @@ document.addEventListener("click", (e) => {
     case "global-import-confirm":
       return void confirmGlobalImport();
     case "resume-writing":
-      // QA-002: this tab now holds the lock (the other tab closed). Code
-      // typed here while read-only is kept for the reloaded page, which
-      // saves it as a new revision (history keeps every earlier one).
+      // QA-002: this tab now holds the lock (the other tab closed). Drafts
+      // typed here while read-only are kept for the reloaded page, which
+      // saves them as new revisions (history keeps every earlier one).
       pythonUI.keepDraft();
+      atlasUI?.keepDraft?.();
       location.reload();
       break;
     case "import-cancel":
@@ -1072,6 +1073,8 @@ const atlasUI = atlasPreviewEnabled
       btn: (...a) => btn(...a),
       heading: (...a) => heading(...a),
       go: (t, f) => go(t, f),
+      writable: () => tabWritable,
+      rerender: () => render(),
     })
   : null;
 const registry = createLabRegistry([
@@ -1105,6 +1108,7 @@ function start(writable) {
   returnMode = Object.keys(state.pending).at(-1);
   render();
   pythonUI.prepare();
+  atlasUI?.prepare();
 }
 // QA-002: a read-only tab waits for the lock. When the other tab closes,
 // this tab gets the lock (so no third tab can take it) and offers to resume
@@ -1116,7 +1120,7 @@ function waitForLock() {
   navigator.locks
     .request(LOCK, () => {
       $("warning").innerHTML =
-        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code on screen is kept. Finance Lab answers given in this tab since it became read-only are not.</span>`;
+        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code and ATLAS drafts on screen are kept. Finance Lab answers and new ATLAS checks/help given in this tab since it became read-only are not.</span>`;
       return holdUntilLeaving();
     })
     .catch(() => {});

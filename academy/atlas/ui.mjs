@@ -1,17 +1,26 @@
-// ATLAS foundation UI: Module 0 local prototype. All work state lives in this
-// tab's memory only; nothing is written to localStorage/IndexedDB, nothing is
-// sent to a server and the lab is not part of the global Backup.
+// ATLAS PERSISTENCE 01 UI: Module 0 work is saved on this device in a
+// dedicated IndexedDB database (atlas/storage.mjs, schema skilltrail.atlas v1).
+// The UI shows explicit Saving…/Saved/Read-only/Storage error states, keeps
+// unsaved drafts on screen/sessionStorage on failure, and offers native ATLAS
+// export/import. ATLAS evidence is still not integrated into the global
+// passport or global backup v1, and public activation stays disabled.
 
 import { ATLAS_ACTIVITIES, ATLAS_PROJECT, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, ATLAS_MODULE_0, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { renderPreviewDocument } from "./render.mjs";
 import { evaluateAtlasWork } from "./evaluate.mjs";
+import { checksForWork } from "./checks.mjs";
 import {
   ATLAS_EVIDENCE_POLICY,
   createAtlasAttempt,
   createAtlasHelpEvent,
   outcomeLabel,
+  exportAtlasBackup,
+  parseAtlasBackup,
+  previewAtlasMerge,
+  mergeAtlasBackup,
 } from "./contract.mjs";
+import { openAtlasStore, createAtlasMemoryStore } from "./storage.mjs";
 
 let idCounter = 0;
 function newId(prefix) {
@@ -22,6 +31,8 @@ function newId(prefix) {
   return `${prefix}-${Date.now()}-${idCounter}`;
 }
 
+const DRAFT_KEY = "skilltrail.atlas.draft";
+
 export function createAtlasUI(ctx) {
   if (!ctx || typeof ctx.esc !== "function" || typeof ctx.btn !== "function" || typeof ctx.heading !== "function" || typeof ctx.go !== "function")
     throw Error("ATLAS UI requires esc, btn, heading and go helpers.");
@@ -29,38 +40,283 @@ export function createAtlasUI(ctx) {
   const btn = ctx.btn;
   const heading = ctx.heading;
   const go = ctx.go;
+  const rerender = typeof ctx.rerender === "function" ? ctx.rerender : () => {};
+  const writable = typeof ctx.writable === "function" ? ctx.writable : () => true;
 
-  const state = {
+  let store = null;
+  let preparing = null;
+  let saveSeq = 0;
+  let saving = false;
+  let lastWriteError = null;
+  let timer = null;
+  let pendingEdit = null;
+  let exporting = false;
+  const ui = {
     activityId: null,
-    drafts: {}, // activityId -> { html, css }
-    hints: {}, // activityId -> number shown
-    results: {}, // activityId -> { result, attempt }
-    helpEvents: [], // in-memory synthetic session events only
-    attempts: [], // in-memory synthetic session attempts only
     note: "",
+    stale: {},
+    sessionResults: {},
+    importPreview: null,
+    importError: "",
+    importBusy: false,
+    backupStatus: "",
+    backupStatusKind: "status",
+    storageNotice: "",
   };
 
-  function ensureDraft(id) {
-    const work = atlasWorkItem(id);
-    if (!work) return null;
-    if (!state.drafts[id]) state.drafts[id] = { html: work.starterHtml, css: work.starterCss };
-    return state.drafts[id];
+  const checkLabelMaps = new Map();
+  function checkLabel(workId, checkId) {
+    let labels = checkLabelMaps.get(workId);
+    if (!labels) {
+      labels = new Map(checksForWork(workId).map((c) => [c.id, c.label]));
+      labels.set("safe-content", "Safe, supported HTML and CSS");
+      checkLabelMaps.set(workId, labels);
+    }
+    return labels.get(checkId) ?? checkId;
   }
 
-  function currentWork() {
-    return atlasWorkItem(state.activityId);
+  function readSessionDrafts() {
+    try {
+      const value = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch {
+      return {};
+    }
+  }
+  function writeSessionDrafts(map) {
+    try {
+      if (Object.keys(map).length) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(map));
+      else sessionStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  }
+
+  // QA-002-style preservation: a read-only tab keeps typed drafts in
+  // sessionStorage and the explicit Resume saving here reload restores them as
+  // new import revisions once the tab may write.
+  function rememberDraft(edit) {
+    if (!edit || !atlasWorkItem(edit.id)) return;
+    const drafts = readSessionDrafts();
+    drafts[edit.id] = { html: edit.html, css: edit.css, at: new Date().toISOString() };
+    writeSessionDrafts(drafts);
+  }
+
+  function keepDraft() {
+    if (!store) return;
+    const drafts = readSessionDrafts();
+    let changed = false;
+    const id = ui.activityId;
+    if (id && atlasWorkItem(id)) {
+      const h = document.getElementById("atlasHtml");
+      const c = document.getElementById("atlasCss");
+      if (h && c) {
+        drafts[id] = { html: h.value, css: c.value, at: new Date().toISOString() };
+        changed = true;
+      } else {
+        const saved = store.getDraft(id);
+        if (saved) {
+          drafts[id] = { html: saved.html, css: saved.css, at: saved.updatedAt };
+          changed = true;
+        }
+      }
+    }
+    if (pendingEdit) {
+      drafts[pendingEdit.id] = { html: pendingEdit.html, css: pendingEdit.css, at: new Date().toISOString() };
+      changed = true;
+    }
+    if (changed) writeSessionDrafts(drafts);
+  }
+
+  async function restoreDraft() {
+    if (!store || !store.canWrite()) return;
+    const drafts = readSessionDrafts();
+    const ids = Object.keys(drafts);
+    if (!ids.length) return;
+    let savedAny = false;
+    let failed = false;
+    for (const id of ids) {
+      const d = drafts[id];
+      if (!atlasWorkItem(id) || typeof d?.html !== "string" || typeof d?.css !== "string") {
+        delete drafts[id];
+        continue;
+      }
+      const res = await store.saveDraft(id, d.html, d.css, "import");
+      if (res.ok) {
+        delete drafts[id];
+        savedAny = true;
+      } else failed = true;
+    }
+    writeSessionDrafts(drafts);
+    if (savedAny) ui.storageNotice = failed ? "Some ATLAS work typed while read-only was saved as new revisions; the rest could not be saved yet and is kept in this tab." : "The ATLAS work you typed while this tab was read-only was saved as a new revision.";
+    else if (failed) ui.storageNotice = "ATLAS work typed while read-only could not be saved yet. It is still kept in this tab: reload once more to try again.";
+  }
+
+  async function initStorage() {
+    const canWriteInitially = Boolean(writable());
+    try {
+      const opened = await openAtlasStore({ writable: canWriteInitially, now: () => new Date().toISOString() });
+      store = opened;
+      store.onError(() => {
+        saving = false;
+        updateSaveStatusDom();
+      });
+      if (canWriteInitially) await restoreDraft();
+    } catch (e) {
+      store = createAtlasMemoryStore({ problem: e, now: () => new Date().toISOString() });
+      ui.storageNotice = e?.message ?? String(e);
+      store.onError(() => updateSaveStatusDom());
+    }
+    rerender();
+    return store;
+  }
+
+  function prepare() {
+    preparing ??= initStorage();
+    return preparing;
+  }
+
+  function statusInfo() {
+    if (!store) return { state: "loading", text: "Opening your saved ATLAS work…" };
+    const err = store.error();
+    if (err) {
+      if (err.name === "ConflictError") return { state: "read-only", text: "Read-only — " + err.message };
+      return { state: "storage-error", text: "Storage error — " + err.message + " Not saved." };
+    }
+    if (store.readOnly()) return { state: "read-only", text: "Read-only — " + (store.readOnlyReason() ?? "this tab cannot save ATLAS work.") };
+    if (lastWriteError) {
+      if (lastWriteError.name === "ReadOnlyError") return { state: "read-only", text: "Read-only — " + lastWriteError.message };
+      return { state: "storage-error", text: "Storage error — " + lastWriteError.message + " Not saved." };
+    }
+    if (saving) return { state: "saving", text: "Saving…" };
+    return { state: "saved", text: "Saved on this device." };
+  }
+
+  function saveStatusHtml() {
+    const info = statusInfo();
+    const cls = info.state === "storage-error" || info.state === "read-only" ? "notice" : "tiny muted";
+    return `<p class="${cls}" id="atlasSaveStatus" role="status" data-save-state="${esc(info.state)}">${esc(info.text)}</p>`;
+  }
+
+  function updateRevisionSummaryDom() {
+    const el = document.getElementById("atlasRevisionSummary");
+    if (!el || !store || !ui.activityId) return;
+    const count = store.revisionsOf(ui.activityId).length;
+    el.textContent = `Revision history: ${count} saved version${count === 1 ? "" : "s"} for this work item.`;
+  }
+
+  function updateSaveStatusDom() {
+    updateRevisionSummaryDom();
+    const el = document.getElementById("atlasSaveStatus");
+    if (!el) return;
+    const info = statusInfo();
+    el.textContent = info.text;
+    el.dataset.saveState = info.state;
+    el.className = info.state === "storage-error" || info.state === "read-only" ? "notice" : "tiny muted";
+  }
+
+  function storageNoticeHtml() {
+    return ui.storageNotice ? `<p class="notice" id="atlasStorageNotice" role="status">${esc(ui.storageNotice)}</p>` : "";
+  }
+
+  function trackStoreWrite(promise, edit = null) {
+    const seq = ++saveSeq;
+    if (store?.canWrite()) {
+      saving = true;
+      updateSaveStatusDom();
+    }
+    const tracked = Promise.resolve(promise)
+      .then((res) => {
+        if (res?.ok) lastWriteError = null;
+        else if (res?.error && !store?.error() && res.error.name !== "ReadOnlyError") lastWriteError = res.error;
+        if (seq === saveSeq) {
+          saving = false;
+          updateSaveStatusDom();
+        } else if (!res?.ok) updateSaveStatusDom();
+        if (res && !res.ok) {
+          try {
+            if (edit) rememberDraft(edit);
+            else keepDraft();
+          } catch {}
+        }
+        return res;
+      })
+      .catch((e) => {
+        lastWriteError = Object.assign(Error(e?.message ?? String(e)), { name: e?.name ?? "AtlasWriteError" });
+        saving = false;
+        updateSaveStatusDom();
+        return { ok: false, error: lastWriteError };
+      });
+    return tracked;
+  }
+
+  function flushPendingEdit(kind = "autosave") {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (!pendingEdit || !store) return null;
+    const edit = pendingEdit;
+    pendingEdit = null;
+    const promise = store.saveDraft(edit.id, edit.html, edit.css, kind);
+    trackStoreWrite(promise, edit);
+    return promise;
   }
 
   function latestAttempt(id) {
-    for (let i = state.attempts.length - 1; i >= 0; i--) {
-      if (state.attempts[i].activityId === id) return state.attempts[i];
-    }
+    const list = store?.doc.attempts ?? [];
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].activityId === id) return list[i];
     return null;
   }
 
-  function statusLabel(id) {
-    const latest = latestAttempt(id);
-    return latest ? outcomeLabel(latest.outcome) : "Not checked";
+  function helpEventsFor(id, version) {
+    return (store?.doc.helpEvents ?? []).filter((e) => e.activityId === id && e.version === version && e.type === "hint");
+  }
+
+  function shownHints(id, version) {
+    return helpEventsFor(id, version).length;
+  }
+
+  function currentEditorDraft(id) {
+    const work = atlasWorkItem(id);
+    const saved = store?.getDraft(id);
+    const h = document.getElementById("atlasHtml");
+    const c = document.getElementById("atlasCss");
+    if (ui.activityId === id && h && c) return { html: h.value, css: c.value };
+    return saved ? { html: saved.html, css: saved.css } : { html: work?.starterHtml ?? "", css: work?.starterCss ?? "" };
+  }
+
+  function downloadText(filename, text) {
+    const blob = new Blob([text], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function importPreviewHtml() {
+    if (ui.importError) return `<p class="notice" id="atlasImportError" role="alert"><strong>Nothing imported:</strong> ${esc(ui.importError)}</p>`;
+    if (!ui.importPreview) return "";
+    const { fileName, size, backup, preview } = ui.importPreview;
+    const conflictsText = preview.conflicts
+      .slice(0, 8)
+      .map((c) => `${c.kind}${c.workId ? " " + c.workId : ""}${c.id ? " " + c.id : ""}`)
+      .join("; ");
+    const canImport = Boolean(store && !ui.importBusy && store.canWrite() && !store.readOnly() && !store.error());
+    const actionText = ui.importBusy
+      ? '<span class="tag">Importing…</span>'
+      : canImport
+        ? btn(`Import ${preview.totals.added} item${preview.totals.added === 1 ? "" : "s"}`, "atlas-import-confirm", true) + btn("Cancel", "atlas-import-cancel")
+        : `<span class="tiny">${store?.readOnly() ? "This tab is read-only (another tab is active). Reload it before importing." : store?.error() ? "Storage error — importing is unavailable in this tab." : "Nothing to import."}</span>`;
+    return `<div id="atlasImportBox" role="status">
+  <p class="tiny"><strong>${esc(fileName)}</strong> · ATLAS backup v${backup.version} · exported ${esc(String(backup.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  <p><strong>${preview.totals.added} new record${preview.totals.added === 1 ? "" : "s"}</strong> to add · ${preview.totals.duplicates} already here · ${preview.totals.conflicts} conflict${preview.totals.conflicts === 1 ? "" : "s"} (your current versions will be kept)${preview.dropped ? ` · ${preview.dropped} old revision${preview.dropped === 1 ? "" : "s"} would exceed the history cap` : ""}.</p>
+  <p class="tiny">Drafts: ${preview.drafts.added} new, ${preview.drafts.duplicates} duplicates, ${preview.drafts.conflicts} conflicts · Revisions: ${preview.revisions.added} new, ${preview.revisions.duplicates} duplicates, ${preview.revisions.conflicts} conflicts · Attempts: ${preview.attempts.added} new, ${preview.attempts.duplicates} duplicates, ${preview.attempts.conflicts} conflicts · Help: ${preview.helpEvents.added} new, ${preview.helpEvents.duplicates} duplicates, ${preview.helpEvents.conflicts} conflicts</p>
+  ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictsText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}
+  <div class="actions">${actionText}</div>
+</div>`;
   }
 
   function renderHome() {
@@ -72,53 +328,74 @@ export function createAtlasUI(ctx) {
     }).join("");
     const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)} <span class="tag">${esc(area.status)}</span></li>`).join("");
     const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
-    const sessionCount = new Set(state.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
+    const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
+    const backupStatusClass = ui.backupStatusKind === "error" ? "notice" : ui.backupStatusKind === "success" ? "notice" : "tiny muted";
     return (
       heading(
         "ATLAS · WEB DEVELOPMENT",
         "Build pages you can explain",
         "ATLAS is the future web development laboratory: build real interfaces, inspect your code, find your errors and complete professional projects. The mobile app teaches the concepts; Academy lets you apply them.",
       ) +
-      `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> This Module 0 prototype is usable in this tab, but its work is kept in memory only: reloading the page clears it, it is not saved, and ATLAS is not included in Backup or the global passport. Public activation stays blocked until ATLAS has an approved and tested recovery contract.</div>` +
-      `<div class="section"><div class="sectionhead"><h2>${esc(ATLAS_MODULE_0.title)}</h2><span class="tag">Foundation slice</span></div><p class="muted">${esc(ATLAS_MODULE_0.summary)}</p><div class="rows">${rows}</div><p class="tiny muted" id="atlasSessionSummary">Session progress (not persisted): ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this tab.</p></div>` +
-      `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Results in this prototype are session-only and are not durable evidence.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
-      `<div class="section panel"><h2>Module 0 skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the future evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
+      `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is not included in Backup (global backup v1) or the durable passport yet. Public activation stays blocked.</div>` +
+      saveStatusHtml() +
+      storageNoticeHtml() +
+      `<div class="section"><div class="sectionhead"><h2>${esc(ATLAS_MODULE_0.title)}</h2><span class="tag">Foundation slice</span></div><p class="muted">${esc(ATLAS_MODULE_0.summary)}</p><div class="rows">${rows}</div><p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p></div>` +
+      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It does not include Finance, Python or global preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div><p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is not part of the global Backup v1 or durable passport evidence yet.</p></div>` +
+      `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
+      `<div class="section panel"><h2>Module 0 skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
     );
   }
 
   function feedbackHtml(item, id) {
-    const stored = state.results[id];
-    if (!stored) {
+    const latest = latestAttempt(id);
+    const draft = store.getDraft(id);
+    const stale = Boolean(latest && draft && (ui.stale[id] || Date.parse(draft.updatedAt) > Date.parse(latest.at)));
+    if (latest && stale) {
+      return `<p class="notice" id="atlasStaleResult" role="status">Edited since the last check. Run <strong>Check my work</strong> to evaluate the current text.</p>`;
+    }
+    if (!latest) {
       return `<p class="muted tiny" id="atlasResultSummary">No check has been run for this version yet. Update the preview to see the safe rendering, then run <strong>Check my work</strong>.</p>`;
     }
-    const { result, attempt } = stored;
-    const outcome = outcomeLabel(attempt.outcome);
-    const helpCount = attempt.helpEventIds.length;
-    const list = result.checks
+    const outcome = outcomeLabel(latest.outcome);
+    const helpCount = latest.helpEventIds.length;
+    const session = ui.sessionResults[id];
+    const useSession = session && session.attemptId === latest.id && session.result;
+    const checks = useSession
+      ? session.result.checks
+      : latest.checks.map((check) => ({
+          id: check.id,
+          label: checkLabel(id, check.id),
+          ok: check.ok === true,
+          message: check.ok === true ? "Pass" : "This check did not pass.",
+        }));
+    const passed = checks.filter((c) => c.ok).length;
+    const total = checks.length;
+    const list = checks
       .map((c) => `<li class="${c.ok ? "pass" : "fail"}"><strong>${esc(c.label)}</strong>${c.ok ? "" : " — " + esc(c.message)}</li>`)
       .join("");
-    const diagnostics = result.diagnostics.length
-      ? `<div class="notice" id="atlasDiagnostics"><strong>Diagnostics</strong><ul class="tiny">${result.diagnostics.map((d) => `<li>${esc(d.message)}</li>`).join("")}</ul></div>`
+    const diagnostics = useSession && session.result.diagnostics.length
+      ? `<div class="notice" id="atlasDiagnostics"><strong>Diagnostics</strong><ul class="tiny">${session.result.diagnostics.map((d) => `<li>${esc(d.message)}</li>`).join("")}</ul></div>`
       : "";
     let helpText;
-    if (attempt.outcome === "independent") {
+    if (latest.outcome === "independent") {
       helpText = `No hint was opened for this activity before this check: this attempt is recorded as <strong>${esc(outcome)}</strong>.`;
-    } else if (attempt.outcome === "with-help") {
+    } else if (latest.outcome === "with-help") {
       helpText = `${helpCount} hint${helpCount === 1 ? "" : "s"} opened before this check: this attempt counts as <strong>${esc(outcome)}</strong>, not independent success.`;
     } else {
       helpText = "Not all deterministic checks passed yet. Open a hint if you need one; any hint marks the next successful check as solved with guidance.";
     }
-    const outcomeTag = attempt.outcome === "independent" ? "Solved on your own" : attempt.outcome === "with-help" ? "Solved with guidance" : "Not yet complete";
-    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${result.passed} / ${result.total} deterministic checks passed.</strong> ${helpText}</p><p class="tiny muted">Evidence reference (session only): <code>${esc(attempt.evaluationRef)}</code> · attempt <code>${esc(attempt.id)}</code></p><ul class="pytests" id="atlasChecks">${list}</ul>${diagnostics}`;
+    const outcomeTag = latest.outcome === "independent" ? "Solved on your own" : latest.outcome === "with-help" ? "Solved with guidance" : "Not yet complete";
+    return `<p class="tag" id="atlasOutcomeTag">${esc(outcomeTag)}</p><p class="tiny" id="atlasResultSummary"><strong>${passed} / ${total} deterministic checks passed.</strong> ${helpText}</p><p class="tiny muted">Evidence reference (saved on this device, not proof): <code>${esc(latest.evaluationRef)}</code> · attempt <code>${esc(latest.id)}</code></p><ul class="pytests" id="atlasChecks">${list}</ul>${diagnostics}`;
   }
 
   function renderWork(id) {
     const item = atlasWorkItem(id);
     if (!item) return renderHome();
-    state.activityId = id;
-    const draft = ensureDraft(id);
+    ui.activityId = id;
+    const saved = store.getDraft(id);
+    const draft = saved ? { html: saved.html, css: saved.css } : { html: item.starterHtml, css: item.starterCss };
     const preview = renderPreviewDocument({ html: draft.html, css: draft.css });
-    const shown = state.hints[id] ?? 0;
+    const shown = shownHints(id, item.version);
     const hints = item.hints ?? [];
     const hintItems = hints
       .slice(0, shown)
@@ -129,7 +406,8 @@ export function createAtlasUI(ctx) {
     const next = ATLAS_WORK_ITEMS[ATLAS_WORK_ITEMS.findIndex((w) => w.id === id) + 1] ?? null;
     const nextButton = next ? btn(`Next: ${next.title} →`, `atlas-open-${next.id}`) : "";
     const hintButton = shown < hints.length && shown < ATLAS_LIMITS.hintsPerActivity ? btn(`Show hint ${shown + 1} of ${hints.length}`, "atlas-hint") : "";
-    const noteHtml = state.note ? `<p class="notice" id="atlasNote" role="status">${esc(state.note)}</p>` : "";
+    const noteHtml = ui.note ? `<p class="notice" id="atlasNote" role="status">${esc(ui.note)}</p>` : "";
+    const revisionCount = store.revisionsOf(id).length;
     return (
       `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
       heading(
@@ -137,15 +415,18 @@ export function createAtlasUI(ctx) {
         item.title,
         item.summary,
       ) +
-      `<div class="section panel"><p class="muted">${esc(item.brief)}</p><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Session only — not saved, not in Backup.</strong></p></div>` +
+      saveStatusHtml() +
+      storageNoticeHtml() +
+      `<div class="section panel"><p class="muted">${esc(item.brief)}</p><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — not in Backup (global backup v1) or the durable passport.</strong></p></div>` +
       `<div class="atlas-work">` +
       `<div class="atlas-main">` +
-      `<div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Memory only</span></div>` +
+      `<div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>` +
       `<label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>` +
       `<label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>` +
-      `<p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS stay in this tab's memory only. Only supported semantic HTML and safe CSS are rendered; scripts, events, external URLs, forms, images, embedded content and CSS url()/@import are refused.</p>` +
+      `<p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS are rendered; scripts, events, external URLs, forms, images, embedded content and CSS url()/@import are refused.</p>` +
+      `<p class="tiny muted" id="atlasRevisionSummary">Revision history: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"} for this work item.</p>` +
       `<div class="actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}${hintButton}${btn("← Back to module", "atlas-home")}</div></div>` +
-      `<div class="panel" id="atlasHints" tabindex="-1"><h2>Hints (help)</h2>${hintItems || '<p class="tiny muted">No hint opened yet. Hints are help: opening one before a check marks the next successful attempt as solved with guidance, not independent success.</p>'}<p class="tiny muted">Hints used before a successful check: ${state.helpEvents.filter((e) => e.activityId === id).length}.</p></div>` +
+      `<div class="panel" id="atlasHints" tabindex="-1"><h2>Hints (help)</h2>${hintItems || '<p class="tiny muted">No hint opened yet. Hints are help: opening one before a check marks the next successful attempt as solved with guidance, not independent success.</p>'}<p class="tiny muted">Hints used before a successful check: ${helpEventsFor(id, item.version).length}.</p></div>` +
       `</div>` +
       `<div class="atlas-side">` +
       `<div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Safe preview</h2><span class="tag">Sandboxed iframe</span></div><p class="tiny muted" id="atlasPreviewStatus">Rendered from sanitized HTML and CSS in a sandboxed iframe: no scripts, network, storage, cookies, forms, popups or downloads.</p><iframe id="atlasPreview" class="atlas-preview" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe><p class="tiny muted">Sanitized allowlist only. The Academy page, its storage and its DOM are never exposed to learner content.</p></div>` +
@@ -155,7 +436,17 @@ export function createAtlasUI(ctx) {
   }
 
   function render(page) {
-    if (page === "atlas") return renderHome();
+    prepare();
+    if (!store) {
+      return (
+        heading("ATLAS · WEB DEVELOPMENT", "Opening your saved ATLAS work…", "Reading what this device has saved for ATLAS.") +
+        `<p class="tiny muted" id="atlasSaveStatus" role="status" data-save-state="loading">Opening your saved ATLAS work…</p>`
+      );
+    }
+    if (page === "atlas") {
+      ui.activityId = null;
+      return renderHome();
+    }
     if (typeof page === "string" && page.startsWith("atlas:work:")) {
       const id = page.slice("atlas:work:".length);
       if (!atlasWorkItem(id)) return null;
@@ -172,33 +463,120 @@ export function createAtlasUI(ctx) {
     return "ATLAS";
   }
 
+  async function exportNativeBackup(at = new Date().toISOString()) {
+    if (!store) throw Error("ATLAS storage is not ready.");
+    flushPendingEdit("autosave");
+    await store.flush();
+    const backup = exportAtlasBackup(store.doc, at, { allowUnknownReferences: true });
+    const text = JSON.stringify(backup, null, 1);
+    if (text.length > ATLAS_LIMITS.backupBytes) throw Error("ATLAS backup is larger than the supported limit (" + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + " bytes).");
+    return { backup, text };
+  }
+
+  async function confirmAtlasImport() {
+    if (!ui.importPreview || ui.importBusy) return;
+    const { backup } = ui.importPreview;
+    if (!store || store.readOnly() || store.error() || !store.canWrite()) {
+      ui.importError = store?.readOnly() ? "This tab is read-only (another tab is active). Reload it before importing." : store?.error() ? "Storage error — importing is unavailable in this tab." : "Import is unavailable in this tab.";
+      ui.importPreview = null;
+      rerender();
+      return;
+    }
+    ui.importBusy = true;
+    ui.importError = "";
+    ui.backupStatus = "";
+    ui.backupStatusKind = "status";
+    lastWriteError = null;
+    rerender();
+    try {
+      const merged = mergeAtlasBackup(store.doc, backup);
+      const result = await store.replaceDoc(merged.state);
+      if (!result.ok) throw result.error ?? Error("Import could not be saved.");
+      const flushed = await store.flush();
+      if (!flushed.ok || store.error()) throw store.error() ?? flushed.error ?? Error("Import could not be confirmed.");
+      const r = merged.report;
+      ui.backupStatusKind = "success";
+      ui.backupStatus = `Imported: ${r.attempts.added} attempt${r.attempts.added === 1 ? "" : "s"}, ${r.helpEvents.added} help event${r.helpEvents.added === 1 ? "" : "s"}, ${r.drafts.added} draft${r.drafts.added === 1 ? "" : "s"}, ${r.revisions.added} revision${r.revisions.added === 1 ? "" : "s"}; ${r.totals.duplicates} already present; ${r.totals.conflicts} conflict${r.totals.conflicts === 1 ? "" : "s"} kept your current version.`;
+      ui.importPreview = null;
+      ui.importError = "";
+      ui.sessionResults = {};
+      ui.stale = {};
+      lastWriteError = null;
+    } catch (e) {
+      ui.importPreview = null;
+      ui.importError = e?.message ?? String(e);
+      ui.backupStatus = "";
+      ui.backupStatusKind = "status";
+    } finally {
+      ui.importBusy = false;
+      updateSaveStatusDom();
+      rerender();
+    }
+  }
+
   function click(action) {
     if (typeof action !== "string" || !action.startsWith("atlas-")) return;
+    if (!store) return;
     if (action === "atlas-home") {
-      state.activityId = null;
-      state.note = "";
+      flushPendingEdit("autosave");
+      ui.activityId = null;
+      ui.note = "";
       return go("atlas", "h1");
     }
     if (action.startsWith("atlas-open-")) {
       const id = action.slice("atlas-open-".length);
       if (!atlasWorkItem(id)) return;
-      ensureDraft(id);
-      state.activityId = id;
-      state.note = "";
+      flushPendingEdit("autosave");
+      ui.activityId = id;
+      ui.note = "";
       return go(`atlas:work:${id}`, "#atlasHtml");
     }
-    const id = state.activityId;
-    const item = currentWork();
+    if (action === "atlas-import-cancel") {
+      ui.importPreview = null;
+      ui.importError = "";
+      ui.backupStatus = "";
+      ui.backupStatusKind = "status";
+      return rerender();
+    }
+    if (action === "atlas-import-confirm") {
+      void confirmAtlasImport();
+      return;
+    }
+    if (action === "atlas-export") {
+      if (exporting) return;
+      exporting = true;
+      ui.backupStatus = "Preparing ATLAS backup: waiting for ATLAS saves to finish…";
+      ui.backupStatusKind = "status";
+      rerender();
+      void (async () => {
+        try {
+          const { backup, text } = await exportNativeBackup();
+          downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
+          exporting = false;
+          ui.backupStatusKind = "success";
+          ui.backupStatus = `ATLAS backup complete and download started (${backup.exportedAt.slice(0, 10)}). It includes your drafts, revision history, attempts, help and evaluation references.` + (store.error() || store.readOnly() ? " It includes the work currently on screen; some changes are not saved in browser storage." : "");
+        } catch (e) {
+          exporting = false;
+          ui.backupStatusKind = "error";
+          ui.backupStatus = "ATLAS backup was not exported: " + (e?.message ?? e) + " No complete ATLAS backup was produced.";
+        }
+        updateSaveStatusDom();
+        rerender();
+      })();
+      return;
+    }
+    const id = ui.activityId;
+    const item = atlasWorkItem(id);
     if (!id || !item) return;
-    const draft = ensureDraft(id);
     if (action === "atlas-preview") {
-      state.note = "Preview updated from the current editor text. The preview is sandboxed: no learner script or network request runs.";
+      flushPendingEdit("autosave");
+      ui.note = "Preview updated from the current editor text. The preview is sandboxed: no learner script or network request runs.";
       return go(`atlas:work:${id}`, "#atlasPreviewTitle");
     }
     if (action === "atlas-hint") {
-      const shown = state.hints[id] ?? 0;
+      const shown = shownHints(id, item.version);
       if (shown >= (item.hints?.length ?? 0) || shown >= ATLAS_LIMITS.hintsPerActivity) return;
-      state.hints[id] = shown + 1;
+      flushPendingEdit("autosave");
       const event = createAtlasHelpEvent({
         id: newId("atlas-help"),
         activityId: id,
@@ -206,15 +584,20 @@ export function createAtlasUI(ctx) {
         index: shown + 1,
         at: new Date().toISOString(),
       });
-      state.helpEvents.push(event);
-      state.note = `Hint ${shown + 1} opened. It is recorded as help for this activity: a later successful check will count as solved with guidance, not independent success.`;
+      trackStoreWrite(store.addHelp(event));
+      ui.note = `Hint ${shown + 1} opened. It is recorded as help for this activity: a later successful check will count as solved with guidance, not independent success.`;
       return go(`atlas:work:${id}`, "#atlasHints");
     }
     if (action === "atlas-check") {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      pendingEdit = null;
+      const draft = currentEditorDraft(id);
       const result = evaluateAtlasWork(item, { html: draft.html, css: draft.css });
-      const helpEventIds = state.helpEvents
-        .filter((e) => e.activityId === id && e.version === item.version)
-        .map((e) => e.id);
+      const at = new Date().toISOString();
+      const helpEventIds = helpEventsFor(id, item.version).map((e) => e.id);
       const attempt = createAtlasAttempt({
         id: newId("atlas-attempt"),
         activityId: id,
@@ -222,32 +605,92 @@ export function createAtlasUI(ctx) {
         passed: result.ok,
         checks: result.checks.map((c) => ({ id: c.id, ok: c.ok })),
         helpEventIds,
-        at: new Date().toISOString(),
+        at,
       });
-      state.attempts.push(attempt);
-      state.results[id] = { result, attempt };
-      state.note = "";
+      ui.stale[id] = false;
+      ui.sessionResults[id] = { attemptId: attempt.id, result };
+      trackStoreWrite(store.saveCheck({ activityId: id, html: draft.html, css: draft.css, attempt, at }), { id, html: draft.html, css: draft.css });
+      ui.note = "";
       return go(`atlas:work:${id}`, "#atlasFeedback");
     }
   }
 
   function input(el) {
     if (!el || (el.id !== "atlasHtml" && el.id !== "atlasCss")) return;
-    const id = state.activityId;
-    if (!id || !atlasWorkItem(id)) return;
-    const draft = ensureDraft(id);
-    if (el.id === "atlasHtml") draft.html = el.value;
-    else draft.css = el.value;
-    // Temporal validity: never leave an old "solved" verdict attached to
-    // edited text. Invalidate the stored result and the visible feedback.
-    const hadResult = Boolean(state.results[id]);
-    state.results[id] = null;
-    if (hadResult) {
+    if (!store || !ui.activityId || !atlasWorkItem(ui.activityId)) return;
+    const id = ui.activityId;
+    const draft = currentEditorDraft(id);
+    pendingEdit = { id, html: draft.html, css: draft.css };
+    const hadAttempt = Boolean(latestAttempt(id));
+    ui.stale[id] = true;
+    if (hadAttempt) {
       const feedback = document.getElementById("atlasFeedback");
       if (feedback) feedback.innerHTML = `<p class="notice" id="atlasStaleResult" role="status">Edited since the last check. Run <strong>Check my work</strong> to evaluate the current text.</p>`;
     }
     const previewStatus = document.getElementById("atlasPreviewStatus");
     if (previewStatus) previewStatus.textContent = "Preview may show the previous version. Click Update preview or Check my work to render the current text.";
+    if (store.readOnly() || store.error()) {
+      const edit = pendingEdit;
+      const promise = store.saveDraft(id, draft.html, draft.css, "autosave");
+      trackStoreWrite(promise, edit);
+      rememberDraft(edit);
+      pendingEdit = null;
+      updateSaveStatusDom();
+      return;
+    }
+    ++saveSeq;
+    saving = true;
+    updateSaveStatusDom();
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null;
+      if (!pendingEdit) return;
+      const edit = pendingEdit;
+      pendingEdit = null;
+      trackStoreWrite(store.saveDraft(edit.id, edit.html, edit.css, "autosave"), edit);
+    }, 350);
+  }
+
+  async function change(el) {
+    if (!el || el.id !== "atlasImport") return;
+    const file = el.files?.[0];
+    if (!file) return;
+    let text;
+    try {
+      text = await file.text();
+    } catch (e) {
+      ui.importPreview = null;
+      ui.importError = "The file could not be read (" + (e?.message ?? e) + ").";
+      try {
+        el.value = "";
+      } catch {}
+      rerender();
+      return;
+    }
+    try {
+      el.value = "";
+    } catch {}
+    ui.importPreview = null;
+    ui.importError = "";
+    ui.backupStatus = "";
+    ui.backupStatusKind = "status";
+    try {
+      if (file.size > ATLAS_LIMITS.backupBytes) throw Error(`File too large (${file.size.toLocaleString("en-GB")} bytes; limit ${ATLAS_LIMITS.backupBytes.toLocaleString("en-GB")} bytes).`);
+      if (text.length > ATLAS_LIMITS.backupBytes) throw Error("File too large for the ATLAS backup limit.");
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        throw Error("This file is not valid JSON.");
+      }
+      const backup = parseAtlasBackup(parsed);
+      const preview = previewAtlasMerge(store.doc, backup);
+      ui.importPreview = { fileName: file.name, size: file.size, backup, preview };
+    } catch (e) {
+      ui.importError = e?.message ?? String(e);
+    }
+    rerender();
+    document.querySelector('[data-action="atlas-import-confirm"]')?.focus?.();
   }
 
   function keydown(event) {
@@ -260,18 +703,23 @@ export function createAtlasUI(ctx) {
   }
 
   function passport() {
-    const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
-    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development (foundation prototype)</h2><p class="muted tiny">The local prototype keeps attempts in memory for the current tab only. No durable ATLAS evidence is recorded yet, and ATLAS does not participate in Backup or the global import yet.</p><ul class="tiny">${skills}</ul><p class="tiny muted">Policy reference: <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code> (proposed; not active).</p></div>`;
+    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS work is saved on this device in its own local database. Durable ATLAS evidence is not integrated into the global Skill passport yet: this informational section does not display or credit saved attempts or skills. Local records are practice facts, not a certificate. Policy reference: <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`;
   }
 
   return {
+    prepare,
+    whenReady: () => prepare(),
+    keepDraft,
+    exportNativeBackup,
+    storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null } : null),
     render,
     activeNav: () => "lab",
     crumb,
     click,
     input,
+    change,
     keydown,
     passport,
-    _state: state,
+    _state: ui,
   };
 }

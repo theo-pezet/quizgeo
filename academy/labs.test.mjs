@@ -346,12 +346,13 @@ test("a synthetic third lab is integrated by registration only and never publish
   );
 });
 
-test("ATLAS foundation integrates by registration, exposes six activities and a project, and has no active backup yet", () => {
+test("ATLAS integrates by registration, exposes six activities and a project, and declares its native backup and persistence UI", () => {
   const atlasUIMock = {
     render: (page) => `<section data-mock="atlas-ui">${page}</section>`,
     crumb: (page) => `atlas-crumb:${page}`,
     click: (action) => calls.push(`atlas-click:${action}`),
     input: (el) => calls.push(`atlas-input:${el?.id ?? ""}`),
+    change: (el) => calls.push(`atlas-change:${el?.id ?? ""}`),
     keydown: (e) => calls.push(`atlas-keydown:${e?.key ?? ""}`),
     passport: () => '<section data-mock="atlas-passport">ATLAS prototype passport</section>',
   };
@@ -374,13 +375,19 @@ test("ATLAS foundation integrates by registration, exposes six activities and a 
   assert.equal(skills.length, 6);
   assert.ok(skills.every((s) => /^web\.[a-z-]+\.apply$/.test(s)));
   assert.ok(activities.every((a) => a.skills.every((s) => skills.includes(s))));
-  assert.equal(atlasLab.backup, undefined, "ATLAS must not participate in Backup until its recovery contract is approved");
-  assert.deepEqual(Object.keys(atlasLab.ui).sort(), ["activeNav", "click", "crumb", "describeSessionSlot", "input", "keydown", "passport", "render"].sort());
+  assert.deepEqual(atlasLab.backup, {
+    section: "atlas",
+    nativeFormat: "skilltrail.atlas.backup",
+    versions: [1],
+    engine: "IndexedDB",
+    capabilities: ["export", "preview", "merge", "restore"],
+  }, "ATLAS declares its native backup descriptor; global backup v1 remains a separate unchanged format");
+  assert.deepEqual(Object.keys(atlasLab.ui).sort(), ["activeNav", "change", "click", "crumb", "describeSessionSlot", "input", "keydown", "passport", "render"].sort());
 
   const activatedPlanned = PLANNED_LABS.filter((lab) => lab.id !== "web-development");
   const registry = createLabRegistry([financeLab, pythonLab, atlasLab, ...activatedPlanned]);
   assert.deepEqual(registry.available().map((lab) => lab.id), ["finance", "python", "atlas"]);
-  assert.deepEqual(registry.backupAdapters().map((adapter) => adapter.labId), ["finance", "python"]);
+  assert.deepEqual(registry.backupAdapters().map((adapter) => adapter.labId), ["finance", "python", "atlas"]);
   assert.equal(registry.get("web-development"), null, "the web-development placeholder is replaced by ATLAS only in the explicit local preview");
   assert.equal(atlasLab.navigation.homePage, "atlas");
   assert.equal(atlasLab.navigation.matchesPage("atlas"), true);

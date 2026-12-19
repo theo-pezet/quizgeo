@@ -1,0 +1,137 @@
+# ATLAS — stockage local, récupération et sauvegarde native (PERSISTENCE 01)
+
+**Date :** 2026-12-19  
+**Périmètre :** ATLAS Module 0 (6 activités + 1 projet), toujours activable uniquement en développement local explicite (`?atlas=1` sur loopback). Aucune activation publique, aucun stockage global, aucun changement des formats Finance/Python ni du format global v1.
+
+## 1. Où sont stockées les données ATLAS
+
+ATLAS possède sa propre base **IndexedDB dédiée et namespacée** sur l'origine Academy :
+
+- base : `skilltrail-atlas`, version de base `1` ;
+- magasin : `kv` ;
+- clé `state` : `{ text, rev }` — le document `skilltrail.atlas` v1 sérialisé en JSON et son numéro de révision ;
+- clé `meta` : `{ schema: "skilltrail.atlas", version: 1, rev, createdAt, updatedAt }` — métadonnées de format et de révision.
+
+Elle est totalement séparée de Finance (`localStorage`, `skilltrail.academy.finance.v3`), de Python (`IndexedDB`, `skilltrail-python`) et du Backup global v1. ATLAS n'écrit aucune clé `localStorage`. Aucun moteur Finance/Python n'est réutilisé, fusionné ou modifié ; seuls les principes de fiabilité sont repris.
+
+Le code d'accès est dans `academy/atlas/storage.mjs` ; le contrat/validation/fusion est dans `academy/atlas/contract.mjs`.
+
+## 2. Document `skilltrail.atlas` v1
+
+```json
+{
+  "schema": "skilltrail.atlas",
+  "version": 1,
+  "attempts": [
+    {
+      "id": "atlas-attempt-…",
+      "activityId": "atlas.html-document",
+      "version": 1,
+      "evaluationRef": "atlas:atlas.html-document@1",
+      "at": "2026-12-19T10:00:00.000Z",
+      "passed": true,
+      "checks": [{ "id": "document-structure", "ok": true }],
+      "helpEventIds": ["atlas-help-…"],
+      "outcome": "with-help"
+    }
+  ],
+  "helpEvents": [
+    { "id": "atlas-help-…", "activityId": "atlas.html-document", "version": 1, "type": "hint", "index": 1, "at": "2026-12-19T09:59:50.000Z" }
+  ],
+  "drafts": {
+    "atlas.html-document": { "html": "…", "css": "…", "updatedAt": "2026-12-19T10:00:00.000Z" }
+  },
+  "revisions": {
+    "atlas.html-document": [
+      { "id": "atlas-revision-…", "at": "2026-12-19T09:58:00.000Z", "kind": "autosave", "html": "…", "css": "…" },
+      { "id": "atlas-revision-…", "at": "2026-12-19T10:00:00.000Z", "kind": "check", "html": "…", "css": "…" }
+    ]
+  }
+}
+```
+
+- **Brouillons HTML/CSS :** `drafts[workId]` contient le brouillon courant (sauvegarde automatique après une courte temporisation de saisie et avant chaque vérification/export).
+- **Historique des révisions :** `revisions[workId]` est une liste chronologique de snapshots `{ id, at, kind, html, css }`, avec `kind` parmi `autosave`, `check`, `import`, `manual`, `restore`, `start`. Une vérification crée un snapshot `check` distinct ; une importation crée un snapshot `import` ; les autosaves récents (< 120 s) se regroupent dans une même révision `autosave` pour ne pas saturer l'historique. L'historique est plafonné à **40 révisions par élément** : les plus anciennes sont retirées en premier, la plus récente est conservée. Les identifiants de révision sont uniques parmi tous les enregistrements.
+- **Tentatives et résultats individuels :** `attempts` conserve chaque tentative avec `passed`, la liste complète des résultats individuels `{ id, ok }` (non vide, sans doublon, conforme au référentiel figé), `evaluationRef` cohérent (`atlas:<activityId>@<version>`), les `helpEventIds` et l'`outcome` (`independent`, `with-help`, `not-yet`) cohérent avec ces faits. Politique **`atlas@1`** : une réussite sans indice préalable est autonome ; tout indice la transforme en réussite avec aide.
+- **Événements d'assistance :** `helpEvents` conserve chaque indice ouvert (activité/version connue, index 1–3, date réelle antérieure à la tentative qui le référence). Un indice déjà ouvert reste visible et compté après rechargement.
+- **Références d'évaluation versionnées :** `evaluationRef` est enregistré sur chaque tentative ; les référentiels sont figés statiquement et append-only dans `contract.mjs` (toute évolution exige une nouvelle version d'activité + une entrée ajoutée). Les références historiques inconnues sont préservées à l'import/fusion mais ne créditent jamais de compétence.
+- **Progression et projets :** le projet `atlas.company-page` est un élément de travail ATLAS comme les activités : ses brouillons, révisions, tentatives et aides vivent dans les mêmes collections indexées par son identifiant. La progression affichée est **calculée** à partir des faits (tentatives réussies distinctes, brouillons, aides, révisions) ; aucune note de beauté ni verdict synthétique n'est stocké. `atlasProgress` reste une lecture pure.
+- Les accesseurs UI (`store.getDraft`, `store.revisionsOf`, `store.doc`) ne persistent que des faits validés ; la validation complète du document est refaite avant chaque écriture et après chaque fusion.
+
+### Limites de taille et bornes
+
+Constantes dans `academy/atlas/limits.mjs` :
+
+| Limite | Valeur |
+|---|---:|
+| HTML / CSS par brouillon ou révision | 20 000 caractères chacun |
+| Nœuds HTML / attributs par balise / longueur attribut | 400 / 20 / 200 |
+| Règles CSS / déclarations par règle / sélecteur / valeur | 100 / 20 / 200 / 200 |
+| Jetons de classe / indices par activité | 8 / 3 |
+| Brouillons (éléments de travail) | 100 |
+| Révisions par élément de travail | 40 |
+| Tentatives / événements d'aide | 5 000 / 5 000 |
+| Taille totale du document JSON `state` | 4 000 000 caractères |
+| Taille d'une sauvegarde native (fichier / JSON) | 5 000 000 octets |
+| Regroupement d'autosaves | 120 s |
+
+Une écriture qui dépasserait une limite est refusée avec un message clair ; le brouillon reste à l'écran et peut être exporté (aucune troncature silencieuse, aucun demi-état). L'export natif inclut toutes les données ATLAS du document (brouillons, révisions, tentatives, résultats individuels, aides, références d'évaluation).
+
+## 3. Fiabilité des écritures
+
+Principes repris de Finance/Python, dans un moteur ATLAS séparé :
+
+1. **Écritures sérialisées.** Les mutations passent par une file de promesses ordonnée ; chaque transaction écrit le document complet et `meta` dans **une seule transaction IndexedDB**.
+2. **Confirmation après succès effectif.** La promesse d'écriture n'est résolue qu'après `transaction.oncomplete` (état + méta validés et commités). L'interface affiche `Saving…` tant que la transaction n'est pas confirmée, puis `Saved on this device.` uniquement après succès (test navigateur avec transaction retardée).
+3. **Contrôle de révision.** Chaque transaction relit `state.rev` et l'compare à la révision attendue par cette écriture. Si une autre écriture a modifié la base entre-temps, la transaction est annulée (`ConflictError`) sans rien écraser ; le message invite à recharger la page. C'est le garde-fou de concurrence même si le verrou d'onglet était contourné.
+4. **Verrou d'onglet et reprise explicite.** Le shell Academy partage son verrou `navigator.locks` (`skilltrail.finance.v2`) entre Finance, Python et ATLAS : un seul onglet est écrivain. Un second onglet ATLAS s'ouvre en **Read-only** : il lit les données enregistrées, ses saisies restent à l'écran (et dans `sessionStorage`, clé `skilltrail.atlas.draft`, limitée à cet onglet) mais ne sont jamais écrites. Quand l'onglet écrivain se ferme, le bouton explicite **Resume saving here** recharge l'onglet après avoir conservé le brouillon ; au rechargement, le brouillon est enregistré comme nouvelle révision `import` (historique conservé, aucune écrasement). Un onglet qui n'a pas cliqué explicitement ne prend jamais l'écriture.
+5. **Préservation des brouillons en cas d'échec.** En cas de quota, d'erreur ou d'interruption, la transaction est annulée atomiquement (aucune écriture partielle de `state` ou `meta`) ; le texte reste dans l'éditeur et le document en mémoire, le brouillon est conservé dans `sessionStorage` pour la reprise, et l'export natif reste possible depuis l'écran courant. Aucun message « Saved » n'est affiché.
+6. **Erreurs compréhensibles.** Messages explicites pour : IndexedDB indisponible ; stockage bloqué/verrouillé ; sauvegarde illisible ou invalide (laissée intacte) ; version plus récente (laissée intacte) ; quota (`no room left` → exporter ou libérer de l'espace) ; transaction interrompue ; conflit d'onglet ; erreur générique. Chaque échec est affiché comme `Storage error` ou `Read-only` avec `Not saved`.
+7. **États d'interface.** `Saving…`, `Saved on this device.`, `Read-only`, `Storage error` / `Not saved` sont affichés dans `#atlasSaveStatus` (`data-save-state`) sur l'accueil et la page de travail. Les avertissements « memory only / session only » ont été remplacés par un avertissement honnête : données sauvées sur cet appareil dans IndexedDB, perte possible si les données du navigateur sont effacées, pas de synchronisation entre appareils, sauvegardes non infalsifiables, pas d'intégration au Backup global v1 ni au passeport durable.
+
+### Matrice de défaillances
+
+| Situation | Comportement | Preuve |
+|---|---|---|
+| Quota IndexedDB | Transaction annulée, `QuotaExceededError` clair, brouillon à l'écran/exportable, `state`/`meta` inchangés | `storage.test.mjs` + navigateur `test_atlas_storage_quota_failure_reports_storage_error_and_preserves_draft` |
+| Transaction interrompue (`AbortError`) | Annulation, message « interrupted before confirmation », brouillon conservé, aucune écriture partielle | `storage.test.mjs` + navigateur `test_atlas_storage_interrupted_transaction_reports_not_saved_and_keeps_draft` |
+| Échec générique (ex. écriture `meta`) | `state` et `meta` commités ensemble ou pas du tout ; erreur claire | `storage.test.mjs` |
+| Conflit d'onglet / révision obsolète | `ConflictError`, `Read-only`, version persistée intacte, édition locale gardée à l'écran | `storage.test.mjs` + navigateur `test_atlas_two_tabs_read_only_resume_keeps_typed_draft_and_history` |
+| Onglet en lecture seule | Lectures IndexedDB autorisées, aucune écriture ; reprise explicite après fermeture de l'écrivain ; brouillon restauré en révision `import` | `storage.test.mjs` + navigateur (ci-dessus) |
+| Sauvegarde illisible/corrompue | Ouverture refusée sans écrasement ; repli mémoire read-only avec `Storage error`, export possible | `storage.test.mjs` + `createAtlasMemoryStore` |
+| Version de document/base plus récente | Refus explicite (`newer version … left untouched`), aucune migration sauvage | `storage.test.mjs`, `contract.mjs` |
+| IndexedDB indisponible | Repli mémoire read-only avec message clair ; aucune perte de l'existant | `storage.test.mjs` |
+| Fichier de sauvegarde corrompu/incompatible | `Nothing imported` avant toute écriture ; état inchangé | navigateur `test_atlas_backup_conflicts_keep_current_and_bad_files_are_refused` + `storage.test.mjs` |
+
+### Sauvegarde native ATLAS (`skilltrail.atlas.backup`, version 1)
+
+Enveloppe : `{ "format": "skilltrail.atlas.backup", "version": 1, "exportedAt": "ISO", "data": <document skilltrail.atlas> }`. Boutons sur l'accueil ATLAS : **Export my ATLAS work** (action `atlas-export`) et **Import ATLAS work** (`#atlasImport`). Le fichier est du JSON brut, pratique et non infalsifiable ; il ne contient pas Finance/Python/préférences. Aucune modification du format global v1 (`skilltrail.academy.global-backup` reste Finance + Python + préférences) ; le format global v2 reste une proposition non implémentée.
+
+**Import :**
+1. Taille du fichier vérifiée (≤ 5 000 000 octets), JSON lu avant de vider le champ (compatibilité WebKit), `parseAtlasBackup` valide complètement format, version 1, date réelle, schéma, limites, référentiels/activités, résultats individuels, événements d'aide/chronologie, révisions et doublons. Un fichier corrompu, d'un autre format, d'une autre version ou avec données invalides affiche `Nothing imported` et ne modifie rien.
+2. `previewAtlasMerge` calcule sans écrire les ajouts, doublons et conflits par catégorie (tentatives, aides, brouillons, révisions), les identifiants en conflit et les révisions qui dépasseraient le plafond. L'aperçu est affiché avant confirmation ; les boutons Confirmer/Cancel sont proposés, ou un message read-only/storage error.
+3. À la confirmation, `mergeAtlasBackup` applique les règles additives : les enregistrements absents par id sont ajoutés ; les doublons identiques sont ignorés ; tout conflit conserve la version **courante** (brouillon, tentative, aide, révision) et l'autre version n'écrase rien ; les listes de révisions sont triées chronologiquement et plafonnées à 40 (les plus anciennes sont retirées, `dropped` signalé). L'écriture est ensuite réalisée en une transaction `replaceDoc` ; en cas d'échec, l'état en mémoire et la base restent inchangés (`Nothing imported`).
+4. Réimporter le même fichier est idempotent : l'aperçu indique 0 nouvel enregistrement et uniquement des doublons ; aucune duplication n'est créée.
+5. Restauration dans un profil vierge : le fichier exporté contient brouillons, historique, tentatives/résultats individuels, aides, références d'évaluation et projet ; importé dans un nouveau contexte, il restaure l'état et la progression, puis persiste après rechargement.
+
+## 4. Migrations futures
+
+- **Base :** `skilltrail-atlas` version `1`. Une future évolution de structure IndexedDB devra incrémenter une constante de version dédiée et ajouter une migration explicite dans `onupgradeneeded` (création/mise à niveau des magasins sans supprimer les données existantes). Une base créée par une version plus récente n'est jamais rétrogradée ni écrasée.
+- **Document :** `skilltrail.atlas` version `1`. `migrateAtlasStateDocument` est le point unique de migration : aujourd'hui seule la version 1 existe ; une version plus récente est refusée explicitement (`AtlasNewerVersionError`, données laissées intactes) et une version antérieure inconnue n'est jamais devinée. Pour une future version approuvée : ajouter un cas de migration déterministe documenté, incrémenter la version du document et celle de la sauvegarde native avec l'accord de la direction, et conserver la lecture des sauvegardes v1. Les exports proposés antérieurs sans `revisions` restent valides et importables.
+- **Sauvegarde native :** format `skilltrail.atlas.backup` v1 figé pour cette mission ; une version ultérieure devra être additive/documentée et validée avant import. Aucun format global v1 n'est modifié.
+- **Pas de migration localStorage ATLAS :** le prototype précédent était uniquement en mémoire ; il n'existe aucune clé localStorage ATLAS à migrer. Le `sessionStorage` (`skilltrail.atlas.draft`) n'est qu'un brouillon de reprise temporaire par onglet, jamais une source durable.
+
+## 5. Limites honnêtes
+
+- Le stockage navigateur local n'est **ni permanent, ni infalsifiable, ni synchronisé** : l'utilisateur peut effacer les données du navigateur, changer d'appareil ou de profil ; les fichiers JSON peuvent être modifiés à la main. Ce sont des faits de pratique, pas un certificat.
+- ATLAS reste un prototype local désactivé par défaut (`?atlas=1` sur loopback) ; aucun déploiement, aucune activation publique. Aucune preuve ATLAS n'est intégrée au passeport durable global ni au Backup global v1.
+- Les écritures concurrentes sont limitées par le verrou d'onglet + contrôle de révision ; une restauration manuelle de la base par un outil externe hors application n'est pas couverte.
+- La reprise après fermeture de l'onglet écrivain est explicite (bouton) et conserve le brouillon saisi dans l'onglet lecture seule, mais les tentatives/aides effectuées dans cet onglet lecture seule ne sont pas conservées (avertissement du shell).
+- Aucun JavaScript apprenant, aucune ressource externe, aucun changement de sandbox/CSP ; la correction des liens internes de l'aperçu résout `#fragment` explicitement vers `about:srcdoc#fragment` (sans `<base>`, interdit par `base-uri 'none'`, et sans script), ce qui rend le lien Skip to main content fonctionnel dans Chromium, Firefox et WebKit.
+- Les sauvegardes globales v1 et les moteurs Finance/Python restent inchangés ; la non-régression est couverte par les suites existantes et les tests navigateur.
+
+## 6. Tests de référence
+
+- `academy/atlas/storage.test.mjs` : contrat des révisions/limites/migrations, aller-retour sauvegarde native, aperçu/fusion idempotente/conflits/plafond, IndexedDB simulée avec transactions sérialisées et confirmation après commit, coalescence des autosaves, conflit entre onglets, lecture seule, quota/transaction interrompue/échec atomique, données corrompues/version plus récente/refus d'écrasement, repli mémoire, `replaceDoc` atomique. Fixtures 100 % synthétiques.
+- `academy/tests/browser/test_atlas.py` : persistance réelle après rechargement (brouillons, historique, tentatives, aide, projet, progression, `evaluationRef`), états `Saving…`/`Saved on this device.`, export/restauration dans un contexte vierge, double import, conflits conservant la version courante, refus JSON/format/version/données invalides, quota et transaction interrompue avec brouillon conservé/export, deux onglets lecture seule + reprise explicite, liens internes réels et Skip to main content dans l'iframe sandboxée, en Chromium/Firefox/WebKit.
+- Non-régression : suite Node complète Academy, suite navigateur Chromium complète, ciblage Firefox/WebKit Finance/Python/isolation, Backup global v1, standalone.

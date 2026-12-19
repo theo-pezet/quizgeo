@@ -35,6 +35,8 @@ Chaque activité et le projet comportent **3 indices progressifs** (`hints`). Le
 
 **Final gate 01 — cohérence correcteur/aperçu :** l'ordre des déclarations dans une règle (propriétés répétées, shorthands/longhands), le texte invisible par `font-size: 0` hérité ou couleur entièrement transparente, les représentations transparentes `rgba/hsla/hex/transparent` et les attributs de wrapper `<html>`/`<body>` (`class`, `id`, etc.) sont désormais évalués et rendus de façon cohérente ; les alternatives valides restent acceptées et les constructions hors sous-ensemble sont explicitement refusées. Voir `ATLAS-ARCHITECTURE.md` §10 et `ATLAS-FOUNDATION-FINAL-GATE-01-REPORT.md`.
 
+**PERSISTENCE 01 — conservation locale :** brouillons, historique de révisions, tentatives/résultats individuels, événements d'aide, références d'évaluation et projet Module 0 sont conservés sur cet appareil dans la base IndexedDB dédiée `skilltrail-atlas` (sauvegarde native `skilltrail.atlas.backup` v1 et import avec aperçu/fusion). La carte pédagogique et les contrôles ne changent pas ; l'activation publique reste bloquée, le Backup global v1 et le passeport durable ne sont pas modifiés. Voir `academy/atlas/STORAGE.md` et `ATLAS-PERSISTENCE-01-REPORT.md`.
+
 ### Distinction des statuts
 
 - **Déjà enseigné sur mobile** : tous les concepts du Module 0 sont couverts par les cartes/unités mobiles réelles listées ci-dessus (liens `teaches` dans `curriculum/atlas.json`).

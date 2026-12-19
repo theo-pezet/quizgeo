@@ -20,6 +20,14 @@ import {
 
 export const ATLAS_CONTENT_VERSION = CONTENT_VERSION;
 
+export const ATLAS_BACKUP_ADAPTER = Object.freeze({
+  section: "atlas",
+  nativeFormat: "skilltrail.atlas.backup",
+  versions: Object.freeze([1]),
+  engine: "IndexedDB",
+  capabilities: Object.freeze(["export", "preview", "merge", "restore"]),
+});
+
 // Pure progress summary over the proposed native ATP state shape (or any
 // object with the same attempts/helpEvents/drafts fields). It reads facts only.
 export function atlasProgress(data = {}) {
@@ -85,14 +93,16 @@ export function createAtlasLabDefinition({ atlasUI }) {
       crumb: (page) => atlasUI.crumb(page),
       click: (action) => atlasUI.click(action),
       input: (el) => atlasUI.input(el),
+      change: (el) => atlasUI.change?.(el),
       keydown: (event) => atlasUI.keydown(event),
       passport: () => atlasUI.passport() ?? "",
       describeSessionSlot: describeAtlasSessionSlot,
     },
     progress: atlasProgress,
-    // Intentionally no `backup` descriptor in this foundation slice: ATLAS is
-    // not part of Backup yet. See atlas/contract.mjs for the proposed native
-    // format and ATLAS-ARCHITECTURE.md for the activation gate.
+    // Native ATLAS backup (skilltrail.atlas.backup v1) is implemented in the
+    // ATLAS UI with its own IndexedDB engine. The global backup v1 format is
+    // unchanged and does not include ATLAS; global v2 is still a proposal.
+    backup: ATLAS_BACKUP_ADAPTER,
   });
 }
 

@@ -2,7 +2,10 @@
 help/independent distinction, safe sandboxed preview, keyboard and responsive
 behaviour. Runs in Chromium by default; PY_BROWSERS=firefox,webkit runs the
 same tests in those engines too (Playwright WebKit, not Safari)."""
+import json
 import os
+import pathlib
+import time
 
 import pytest
 
@@ -107,6 +110,50 @@ def preview_frame(p, ready_selector):
     return frame
 
 
+def wait_until(p, expr, timeout=10000):
+    end = time.time() + timeout / 1000
+    while time.time() < end:
+        if p.evaluate(expr):
+            return
+        time.sleep(0.05)
+    raise AssertionError("timed out waiting for: " + expr)
+
+
+def wait_status(p, state="saved", timeout=10000):
+    wait_until(p, "document.getElementById('atlasSaveStatus')?.dataset.saveState === " + repr(state), timeout)
+    return p.inner_text("#atlasSaveStatus")
+
+
+def atlas_db_state(p):
+    """Read the dedicated skilltrail-atlas IndexedDB document/meta as JSON."""
+    return p.evaluate("""async () => {
+      const db = await new Promise((ok, ko) => {
+        const r = indexedDB.open('skilltrail-atlas');
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => ko(r.error);
+      });
+      const get = (key) => new Promise((ok, ko) => {
+        const tx = db.transaction('kv', 'readonly');
+        const r = tx.objectStore('kv').get(key);
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => ko(r.error);
+      });
+      const state = await get('state');
+      const meta = await get('meta');
+      db.close();
+      return { state: state ? { rev: state.rev, doc: JSON.parse(state.text) } : null, meta: meta ?? null };
+    }""")
+
+
+def wait_frame(frame, expr, timeout=5000):
+    end = time.time() + timeout / 1000
+    while time.time() < end:
+        if frame.evaluate(expr):
+            return
+        time.sleep(0.05)
+    raise AssertionError("timed out waiting in preview frame for: " + expr)
+
+
 def test_atlas_disabled_by_default_and_no_direct_access(default_page):
     p = default_page
     assert "?atlas=1" not in p.url
@@ -179,13 +226,17 @@ def test_atlas_home_explains_prototype_roadmap_and_limits(apage):
     text = p.inner_text("main")
     assert "Build pages you can explain" in text
     assert "Foundation prototype — local only" in text
-    assert "memory only" in text and "not included in Backup" in text
+    assert "dedicated browser database (IndexedDB)" in text
+    assert "not included in Backup" in text
     assert "Public activation stays blocked" in text
     assert "Module 0 · HTML and CSS foundations" in text
     assert "HTML semantics and accessibility" in text
     assert "Professional projects" in text
     assert p.locator('[data-action^="atlas-open-"]').count() == 7
     assert "0 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
+    assert p.inner_text("#atlasSaveStatus") == "Saved on this device."
+    assert p.locator('[data-action="atlas-export"]').count() == 1
+    assert p.locator("#atlasImport").count() == 1
     # The lab catalog includes ATLAS as available and no longer lists a fake Web Development placeholder.
     act(p, "lab")
     labs = p.inner_text("main")
@@ -250,23 +301,76 @@ def test_atlas_hints_mark_guidance_and_never_count_as_independent(apage):
     assert p.errors == []
 
 
-def test_atlas_stays_in_memory_only_and_reload_clears_session(apage):
+def test_atlas_persists_drafts_history_attempts_help_and_progress_after_reload(apage):
     p = apage
     baseline = p.evaluate("Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))")
     open_work(p, "atlas.css-box-model")
-    starter = p.evaluate("import('/atlas/content.mjs').then(m => m.atlasWorkItem('atlas.css-box-model').starterHtml)")
-    fill_solution(p, "atlas.css-box-model")
+    sol = solution(p, "atlas.css-box-model")
+    # Autosave: type a distinct draft, wait for confirmed Saved, then check.
+    draft_html = sol["html"].replace("Plan your visit", "Plan your visit persisted marker.")
+    p.fill("#atlasHtml", draft_html)
+    p.fill("#atlasCss", sol["css"])
+    assert wait_status(p, "saved") == "Saved on this device."
+    assert "1 saved version" in p.inner_text("#atlasRevisionSummary")
+    act(p, "atlas-hint")
+    wait_status(p, "saved")
+    assert "Hint 1" in p.inner_text("#atlasHints")
     act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved with guidance"
+    assert "1 hint opened before this check" in p.inner_text("#atlasResultSummary")
+    # A new edit after a check creates another autosave revision and marks the old feedback stale.
+    p.fill("#atlasHtml", draft_html.replace("Plan your visit persisted marker.", "Plan your visit persisted marker plus edit."))
+    assert p.locator("#atlasStaleResult").count() == 1
+    assert wait_status(p, "saved") == "Saved on this device."
+    assert "1 saved version" not in p.inner_text("#atlasRevisionSummary")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved with guidance"
+    # The project work item shares the same persistence path.
+    open_work(p, "atlas.company-page")
+    fill_solution(p, "atlas.company-page")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
     assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
-    assert p.evaluate("Object.keys(localStorage).filter((k) => k.includes('atlas')).length") == 0
+    # No ATLAS data in localStorage; the dedicated IndexedDB document holds everything.
+    assert p.evaluate("Object.keys(localStorage).filter((k) => k.toLowerCase().includes('atlas')).length") == 0
     assert p.evaluate("Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))") == baseline
+    state = atlas_db_state(p)
+    assert state["meta"]["schema"] == "skilltrail.atlas" and state["meta"]["version"] == 1
+    doc = state["state"]["doc"]
+    assert doc["schema"] == "skilltrail.atlas" and doc["version"] == 1
+    assert "persisted marker plus edit." in doc["drafts"]["atlas.css-box-model"]["html"]
+    assert doc["drafts"]["atlas.company-page"]["html"] and doc["drafts"]["atlas.company-page"]["css"]
+    revisions = doc["revisions"]["atlas.css-box-model"]
+    assert len(revisions) >= 4, [r["kind"] for r in revisions]
+    assert {r["kind"] for r in revisions} >= {"autosave", "check"}
+    assert any("Plan your visit persisted marker plus edit." in r["html"] for r in revisions)
+    assert len([a for a in doc["attempts"] if a["activityId"] == "atlas.css-box-model"]) >= 2
+    project_attempts = [a for a in doc["attempts"] if a["activityId"] == "atlas.company-page"]
+    assert project_attempts and project_attempts[-1]["passed"] is True
+    assert project_attempts[-1]["evaluationRef"] == "atlas:atlas.company-page@1"
+    assert all(isinstance(c.get("ok"), bool) for c in project_attempts[-1]["checks"])
+    assert any(e["activityId"] == "atlas.css-box-model" and e["index"] == 1 for e in doc["helpEvents"])
+    assert any(r["id"].startswith("atlas-revision-") for r in revisions)
+
+    act(p, "atlas-home")
+    assert "2 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
     p.reload()
     p.wait_for_selector("#nav button")
     open_atlas(p)
-    assert "0 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
+    assert "2 of 7 work items checked successfully" in p.inner_text("#atlasSessionSummary")
+    assert p.inner_text("#atlasSaveStatus") == "Saved on this device."
     act(p, "atlas-open-atlas.css-box-model")
-    assert p.input_value("#atlasHtml") == starter
-    assert p.locator("#atlasOutcomeTag").count() == 0
+    wait_status(p, "saved")
+    assert "persisted marker plus edit." in p.input_value("#atlasHtml")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved with guidance"
+    assert "1 hint opened before this check" in p.inner_text("#atlasResultSummary")
+    assert "Hint 1" in p.inner_text("#atlasHints")
+    assert p.locator("#atlasHint1").count() == 1
+    assert p.locator("#atlasHint2").count() == 0
+    assert "saved version" in p.inner_text("#atlasRevisionSummary")
+    assert p.locator("#atlasChecks li.pass").count() >= 4
     assert p.errors == []
 
 
@@ -493,7 +597,7 @@ a { color: expression(alert(1)); }
     })""")
     assert " ".join(frame_state["text"].split()) == "External JS Internal Safe text"
     assert frame_state["dangerous"] == 0 and frame_state["events"] == 0 and frame_state["styled"] == 0
-    assert frame_state["internalHref"] == "#ok"
+    assert frame_state["internalHref"] == "about:srcdoc#ok"
     assert frame_state["safeText"] == "Safe text"
     assert frame_state["background"] == "none"
     assert frame_state["color"] == "rgb(32, 40, 43)"
@@ -511,9 +615,324 @@ a { color: expression(alert(1)); }
     assert isolation["storage"] == "SecurityError"
     assert isolation["parentDoc"] == "SecurityError"
     assert isolation["cookie"] in ("", "SecurityError")
-    # Clicking the only surviving link is an internal fragment navigation; top URL is untouched.
+    # Clicking the only surviving link is an internal fragment navigation inside the preview; top URL is untouched.
     frame.evaluate("document.querySelector('#internal').click()")
+    wait_frame(frame, "location.hash === '#ok' && document.querySelector(':target')?.id === 'ok'")
     assert p.url == base_url
     assert dialogs == [] and downloads == [] and popups == []
     assert not [u for u in requests if "127.0.0.1:9" in u], requests
     assert p.errors == []
+
+
+def test_atlas_internal_links_and_skip_link_work_in_sandboxed_preview(apage):
+    p = apage
+    open_work(p, "atlas.html-accessibility")
+    fill_solution(p, "atlas.html-accessibility")
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    wait_status(p, "saved")
+    frame = preview_frame(p, "#main")
+    parent_url = p.url
+    assert frame.locator("text=Skip to main content").count() == 1
+    frame.locator('a[href$="#main"]').first.click()
+    wait_frame(frame, "location.hash === '#main' && document.querySelector(':target')?.id === 'main'")
+    state = frame.evaluate("""() => ({
+      hash: location.hash,
+      target: document.querySelector(':target')?.id ?? null,
+      main: document.querySelector('main#main')?.id ?? null,
+      skipHref: document.querySelector('a')?.getAttribute('href'),
+    })""")
+    assert state == {"hash": "#main", "target": "main", "main": "main", "skipHref": "about:srcdoc#main"}
+    # Internal navigation links to other fragment targets work too, without touching the parent URL.
+    frame.locator('a[href$="#contact"]').first.click()
+    wait_frame(frame, "location.hash === '#contact' && document.querySelector(':target')?.id === 'contact'")
+    assert frame.evaluate("document.querySelector(':target')?.textContent.includes('Contact')") is True
+    assert p.url == parent_url
+    assert p.errors == []
+
+
+def test_atlas_shows_saving_until_storage_confirms(apage):
+    p = apage
+    open_work(p, "atlas.html-document")
+    p.evaluate("""() => {
+      const desc = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+      window.__origOnComplete = desc;
+      window.__atlasTxPending = false;
+      window.__atlasDelayedCount = 0;
+      Object.defineProperty(IDBTransaction.prototype, 'oncomplete', {
+        configurable: true,
+        get() { return desc.get.call(this); },
+        set(fn) {
+          desc.set.call(this, function(ev) {
+            const self = this;
+            window.__atlasTxPending = true;
+            setTimeout(() => {
+              window.__atlasDelayedCount++;
+              window.__atlasTxPending = false;
+              fn.call(self, ev);
+            }, 900);
+          });
+        },
+      });
+    }""")
+    sol = solution(p, "atlas.html-document")
+    p.fill("#atlasHtml", sol["html"])
+    assert p.evaluate("document.getElementById('atlasSaveStatus').dataset.saveState") == "saving"
+    assert p.inner_text("#atlasSaveStatus") == "Saving…"
+    wait_until(p, "window.__atlasTxPending === true", 10000)
+    assert p.inner_text("#atlasSaveStatus") == "Saving…"
+    assert "Saved on this device" not in p.inner_text("#atlasSaveStatus")
+    assert wait_status(p, "saved", 10000) == "Saved on this device."
+    assert p.evaluate("window.__atlasDelayedCount >= 1") is True
+    doc = atlas_db_state(p)["state"]["doc"]
+    assert doc["drafts"]["atlas.html-document"]["html"] == sol["html"]
+    assert p.errors == []
+
+
+def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apage, tmp_path):
+    p = apage
+    base_url = p.url
+    open_work(p, "atlas.html-document")
+    act(p, "atlas-hint")
+    wait_status(p, "saved")
+    fill_solution(p, "atlas.html-document")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved with guidance"
+    act(p, "atlas-home")
+    wait_status(p, "saved")
+    with p.expect_download() as dl:
+        act(p, "atlas-export")
+    download = dl.value
+    assert download.suggested_filename.startswith("skilltrail-atlas-") and download.suggested_filename.endswith(".json")
+    file = tmp_path / "skilltrail-atlas-backup.json"
+    download.save_as(str(file))
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup complete')")
+    backup = json.loads(file.read_text(encoding="utf-8"))
+    assert backup["format"] == "skilltrail.atlas.backup" and backup["version"] == 1
+    data = backup["data"]
+    assert data["schema"] == "skilltrail.atlas" and data["version"] == 1
+    sol = solution(p, "atlas.html-document")
+    assert data["drafts"]["atlas.html-document"]["html"] == sol["html"]
+    assert len(data["revisions"]["atlas.html-document"]) >= 1
+    assert len(data["attempts"]) == 1 and data["attempts"][0]["evaluationRef"] == "atlas:atlas.html-document@1"
+    assert len(data["attempts"][0]["checks"]) >= 7 and all(isinstance(c["ok"], bool) for c in data["attempts"][0]["checks"])
+    assert len(data["helpEvents"]) == 1 and data["helpEvents"][0]["activityId"] == "atlas.html-document"
+
+    # Restore into a completely blank browser profile (new context).
+    ctx2 = p.context.browser.new_context(accept_downloads=True)
+    page2 = ctx2.new_page()
+    page2.set_default_timeout(15000)
+    errors = []
+    page2.on("pageerror", lambda e: errors.append(str(e)))
+    page2.goto(base_url)
+    page2.wait_for_selector("#nav button")
+    open_atlas(page2)
+    assert "0 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    page2.set_input_files("#atlasImport", str(file))
+    page2.wait_for_selector("#atlasImportBox")
+    preview = page2.inner_text("#atlasImportPreview")
+    assert "new record" in preview and "already here" in preview and "conflict" in preview
+    assert page2.locator('[data-action="atlas-import-confirm"]').count() == 1
+    page2.click('[data-action="atlas-import-confirm"]')
+    wait_until(page2, "document.getElementById('atlasBackupStatus').textContent.startsWith('Imported:')")
+    wait_status(page2, "saved")
+    assert "1 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    state2 = atlas_db_state(page2)
+    doc2 = state2["state"]["doc"]
+    counts_before = (
+        len(doc2["attempts"]),
+        len(doc2["helpEvents"]),
+        len(doc2["revisions"]["atlas.html-document"]),
+        len(doc2["drafts"]),
+    )
+    open_work(page2, "atlas.html-document")
+    wait_status(page2, "saved")
+    assert page2.input_value("#atlasHtml") == sol["html"]
+    assert page2.inner_text("#atlasOutcomeTag") == "Solved with guidance"
+    assert page2.locator("#atlasHint1").count() == 1
+    assert page2.locator("#atlasChecks li.pass").count() >= 7
+
+    # Double import: preview shows duplicates and confirming adds nothing.
+    act(page2, "atlas-home")
+    wait_status(page2, "saved")
+    page2.set_input_files("#atlasImport", str(file))
+    page2.wait_for_selector("#atlasImportBox")
+    preview2 = page2.inner_text("#atlasImportPreview")
+    assert "0 new records" in preview2 and "already here" in preview2
+    page2.click('[data-action="atlas-import-confirm"]')
+    wait_until(page2, "document.getElementById('atlasBackupStatus').textContent.startsWith('Imported:')")
+    wait_status(page2, "saved")
+    doc3 = atlas_db_state(page2)["state"]["doc"]
+    assert (
+        len(doc3["attempts"]),
+        len(doc3["helpEvents"]),
+        len(doc3["revisions"]["atlas.html-document"]),
+        len(doc3["drafts"]),
+    ) == counts_before
+    page2.reload()
+    page2.wait_for_selector("#nav button")
+    open_atlas(page2)
+    assert "1 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    assert errors == []
+    ctx2.close()
+
+
+def test_atlas_backup_conflicts_keep_current_and_bad_files_are_refused(apage, tmp_path):
+    p = apage
+    open_work(p, "atlas.html-document")
+    fill_solution(p, "atlas.html-document")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    act(p, "atlas-home")
+    wait_status(p, "saved")
+    with p.expect_download() as dl:
+        act(p, "atlas-export")
+    file = tmp_path / "base.json"
+    dl.value.save_as(str(file))
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup complete')")
+    backup = json.loads(file.read_text(encoding="utf-8"))
+    original_html = backup["data"]["drafts"]["atlas.html-document"]["html"]
+
+    # Local edit after the export: current draft must win on import conflict.
+    act(p, "atlas-open-atlas.html-document")
+    wait_status(p, "saved")
+    current_html = original_html.replace("Harbor &amp; Pine", "Harbor &amp; Pine local edit")
+    assert current_html != original_html
+    p.fill("#atlasHtml", current_html)
+    wait_status(p, "saved")
+    act(p, "atlas-home")
+    wait_status(p, "saved")
+    before = atlas_db_state(p)["state"]["doc"]
+    p.set_input_files("#atlasImport", str(file))
+    p.wait_for_selector("#atlasImportBox")
+    preview = p.inner_text("#atlasImportPreview")
+    assert "conflict" in preview and "kept" in preview and "Drafts:" in preview
+    p.click('[data-action="atlas-import-confirm"]')
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.startsWith('Imported:')")
+    wait_status(p, "saved")
+    assert "conflict" in p.inner_text("#atlasBackupStatus") and "kept your current version" in p.inner_text("#atlasBackupStatus")
+    after = atlas_db_state(p)["state"]["doc"]
+    assert after["drafts"]["atlas.html-document"]["html"] == current_html
+    assert after["drafts"]["atlas.html-document"]["html"] != original_html
+    assert len(after["attempts"]) == len(before["attempts"])
+    assert len(after["revisions"]["atlas.html-document"]) == len(before["revisions"]["atlas.html-document"])
+
+    # Corrupted / incompatible files are refused completely before any write.
+    state_before = atlas_db_state(p)
+    cases = [
+        ("bad-json.json", "{not json", "not valid JSON"),
+        ("wrong-format.json", json.dumps({**backup, "format": "wrong.format"}), "format must be"),
+        ("newer-version.json", json.dumps({**backup, "version": 2}), "unsupported version"),
+    ]
+    bad_data = json.loads(json.dumps(backup))
+    bad_data["data"]["attempts"] = [{"id": "forged"}]
+    cases.append(("bad-data.json", json.dumps(bad_data), "attempt"))
+    for name, content, expected in cases:
+        path = tmp_path / name
+        path.write_text(content, encoding="utf-8")
+        p.set_input_files("#atlasImport", str(path))
+        wait_until(p, "document.getElementById('atlasImportError')?.textContent.includes(" + repr(expected) + ")")
+        assert "Nothing imported" in p.inner_text("#atlasImportError")
+        assert p.locator('[data-action="atlas-import-confirm"]').count() == 0
+        assert atlas_db_state(p) == state_before
+
+
+def test_atlas_storage_quota_failure_reports_storage_error_and_preserves_draft(apage, tmp_path):
+    p = apage
+    open_work(p, "atlas.html-document")
+    p.evaluate("""() => {
+      const orig = IDBObjectStore.prototype.put;
+      window.__origPut = orig;
+      IDBObjectStore.prototype.put = function(value, key) {
+        if (key === 'state') throw new DOMException('Synthetic IndexedDB quota failure', 'QuotaExceededError');
+        return orig.call(this, value, key);
+      };
+    }""")
+    sol = solution(p, "atlas.html-document")
+    marker_html = sol["html"].replace("Outdoor furniture made from reused wood.", "Quota failure marker preserved.")
+    p.fill("#atlasHtml", marker_html)
+    wait_status(p, "storage-error", 10000)
+    status_text = p.inner_text("#atlasSaveStatus")
+    assert "Storage error" in status_text and "Not saved" in status_text and "no room left" in status_text
+    assert "Saved on this device" not in status_text
+    assert "Quota failure marker preserved." in p.input_value("#atlasHtml")
+    assert atlas_db_state(p)["state"] is None, "the failed transaction did not write a partial state"
+    # Export still captures the on-screen draft so nothing is silently lost.
+    act(p, "atlas-home")
+    with p.expect_download() as dl:
+        act(p, "atlas-export")
+    exported = tmp_path / "unsaved-export.json"
+    dl.value.save_as(str(exported))
+    wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup complete')")
+    data = json.loads(exported.read_text(encoding="utf-8"))
+    assert "Quota failure marker preserved." in data["data"]["drafts"]["atlas.html-document"]["html"]
+    assert "not saved" in p.inner_text("#atlasBackupStatus")
+    assert p.errors == []
+
+
+def test_atlas_storage_interrupted_transaction_reports_not_saved_and_keeps_draft(apage):
+    p = apage
+    open_work(p, "atlas.html-document")
+    p.evaluate("""() => {
+      const orig = IDBObjectStore.prototype.put;
+      window.__origPut = orig;
+      IDBObjectStore.prototype.put = function(value, key) {
+        if (key === 'state') throw new DOMException('Synthetic interrupted transaction', 'AbortError');
+        return orig.call(this, value, key);
+      };
+    }""")
+    sol = solution(p, "atlas.html-document")
+    marker_html = sol["html"].replace("Outdoor furniture made from reused wood.", "Interrupted marker preserved.")
+    p.fill("#atlasHtml", marker_html)
+    wait_status(p, "storage-error", 10000)
+    text = p.inner_text("#atlasSaveStatus")
+    assert "Storage error" in text and "interrupted before confirmation" in text and "Not saved" in text
+    assert "Interrupted marker preserved." in p.input_value("#atlasHtml")
+    assert atlas_db_state(p)["state"] is None
+    assert p.errors == []
+
+
+def test_atlas_two_tabs_read_only_resume_keeps_typed_draft_and_history(apage):
+    p = apage
+    open_work(p, "atlas.html-document")
+    sol = solution(p, "atlas.html-document")
+    first_html = sol["html"].replace("Outdoor furniture made from reused wood.", "First tab marker.")
+    p.fill("#atlasHtml", first_html)
+    wait_status(p, "saved")
+    other = p.context.new_page()
+    other.set_default_timeout(15000)
+    other_errors = []
+    other.on("pageerror", lambda e: other_errors.append(str(e)))
+    other.goto(p.url)
+    other.wait_for_selector("#nav button")
+    assert "Another tab" in other.locator("#warning").inner_text()
+    open_work(other, "atlas.html-document")
+    wait_until(other, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'read-only'")
+    assert "Read-only" in other.inner_text("#atlasSaveStatus")
+    assert "Another tab" in other.inner_text("#atlasSaveStatus")
+    assert "First tab marker." in other.input_value("#atlasHtml")
+    # The read-only tab never writes; its typed draft is kept on screen/session.
+    readonly_html = first_html.replace("First tab marker.", "Read-only tab marker.")
+    other.fill("#atlasHtml", readonly_html)
+    assert "Read-only" in other.inner_text("#atlasSaveStatus")
+    assert "Read-only tab marker." in other.input_value("#atlasHtml")
+    assert "First tab marker." in atlas_db_state(other)["state"]["doc"]["drafts"]["atlas.html-document"]["html"]
+    assert other.locator('[data-action="resume-writing"]').count() == 0
+    # Explicit resume only after the writing tab closes; reloaded page restores the typed draft as a new revision.
+    p.close()
+    other.locator('[data-action="resume-writing"]').wait_for(timeout=10000)
+    other.locator('[data-action="resume-writing"]').click()
+    other.wait_for_selector("#nav button")
+    assert "Another tab" not in other.locator("#warning").inner_text()
+    open_work(other, "atlas.html-document")
+    wait_status(other, "saved", 10000)
+    assert "Read-only tab marker." in other.input_value("#atlasHtml")
+    assert "First tab marker." not in other.input_value("#atlasHtml")
+    doc = atlas_db_state(other)["state"]["doc"]
+    assert doc["drafts"]["atlas.html-document"]["html"] == readonly_html
+    revisions = doc["revisions"]["atlas.html-document"]
+    assert any("First tab marker." in r["html"] for r in revisions)
+    assert any("Read-only tab marker." in r["html"] for r in revisions)
+    assert any(r["kind"] == "import" for r in revisions)
+    assert other_errors == []
