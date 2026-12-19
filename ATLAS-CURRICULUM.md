@@ -33,6 +33,8 @@ Chaque activité et le projet comportent **3 indices progressifs** (`hints`). Le
 
 **Revue 01 — fiabilité pédagogique :** chaque activité et le projet ont été vérifiés avec la solution officielle, plusieurs alternatives HTML/CSS valides dans le sous-ensemble supporté, le starter incomplet (échec), des réponses fausses plausibles, des valeurs CSS invalides et des tentatives de contournement (sélecteur sans cible, spécificité, `display: none`, script dans `<head>`/tête imbriquée ou dupliquée, limites). Les matrices détaillées sont dans `ATLAS-FOUNDATION-REVIEW-01-NEGATIVE-TESTS.md` ; les limites honnêtes du moteur statique (pas d'héritage/layout/polices réelles, sous-ensemble de sélecteurs, pas de HTML5 complet) sont dans `ATLAS-ARCHITECTURE.md` §4.
 
+**Final gate 01 — cohérence correcteur/aperçu :** l'ordre des déclarations dans une règle (propriétés répétées, shorthands/longhands), le texte invisible par `font-size: 0` hérité ou couleur entièrement transparente, les représentations transparentes `rgba/hsla/hex/transparent` et les attributs de wrapper `<html>`/`<body>` (`class`, `id`, etc.) sont désormais évalués et rendus de façon cohérente ; les alternatives valides restent acceptées et les constructions hors sous-ensemble sont explicitement refusées. Voir `ATLAS-ARCHITECTURE.md` §10 et `ATLAS-FOUNDATION-FINAL-GATE-01-REPORT.md`.
+
 ### Distinction des statuts
 
 - **Déjà enseigné sur mobile** : tous les concepts du Module 0 sont couverts par les cartes/unités mobiles réelles listées ci-dessus (liens `teaches` dans `curriculum/atlas.json`).

@@ -174,6 +174,28 @@ function isValidColor(value) {
   return true;
 }
 
+// True when a syntactically valid colour is fully transparent, across every
+// representation accepted by the Module 0 CSS subset: named `transparent`,
+// 4/8-digit hex with a zero alpha, and rgb/rgba/hsl/hsla with alpha 0 or 0%.
+export function isFullyTransparentColor(value) {
+  const v = collapse(value).toLowerCase();
+  if (!v) return false;
+  if (v === "transparent") return true;
+  if (/^#[0-9a-f]+$/.test(v)) {
+    if (v.length === 5) return v[4] === "0";
+    if (v.length === 9) return v.slice(7) === "00";
+    return false;
+  }
+  const fn = /^(rgba?|hsla?)\(([^()]*)\)$/.exec(v);
+  if (!fn) return false;
+  const parts = fn[2].split(",").map((p) => p.trim());
+  if (parts.length !== 4) return false;
+  const alpha = parts[3];
+  if (!alpha) return false;
+  const n = alpha.endsWith("%") ? Number(alpha.slice(0, -1)) : Number(alpha);
+  return Number.isFinite(n) && n === 0;
+}
+
 function isValidFontFamily(value) {
   if (value.includes("(") || /[\\/<>{};:@!]/.test(value)) return false;
   const groups = splitTop(value, ",").map((g) => g.trim());
@@ -524,7 +546,7 @@ export function parseCss(source) {
       removed.malformed++;
       continue;
     }
-    const declarations = {};
+    const rawDeclarations = [];
     const parts = splitTop(body, ";");
     let declCount = 0;
     for (const part of parts) {
@@ -559,10 +581,22 @@ export function parseCss(source) {
         errors.push({ code: "css-value", message: `CSS value for "${prop}" was refused (only safe colours, lengths, fonts and keywords are accepted).` });
         continue;
       }
-      declarations[prop] = value;
+      rawDeclarations.push([prop, value]);
     }
-    if (Object.keys(declarations).length) {
-      rules.push({ selector: selectorParsed.selector, selectors: selectorParsed.selectors, declarations });
+    if (rawDeclarations.length) {
+      // Repeated properties: the last declaration wins. Keep each winning
+      // property at the position of its LAST declaration so shorthand/longhand
+      // order inside one rule is preserved for both cascade and preview.
+      const lastIndex = new Map();
+      rawDeclarations.forEach(([prop], index) => lastIndex.set(prop, index));
+      const declarations = {};
+      const declarationOrder = [];
+      rawDeclarations.forEach(([prop, value], index) => {
+        if (lastIndex.get(prop) !== index) return;
+        declarations[prop] = value;
+        declarationOrder.push(prop);
+      });
+      rules.push({ selector: selectorParsed.selector, selectors: selectorParsed.selectors, declarations, declarationOrder });
     }
   }
   return { rules, errors, removed, limitsExceeded };
@@ -571,8 +605,9 @@ export function parseCss(source) {
 export function sanitizeCss(parsed) {
   return parsed.rules
     .map((rule) => {
-      const body = Object.entries(rule.declarations)
-        .map(([prop, value]) => `${prop}: ${value};`)
+      const order = Array.isArray(rule.declarationOrder) ? rule.declarationOrder : Object.keys(rule.declarations);
+      const body = order
+        .map((prop) => `${prop}: ${rule.declarations[prop]};`)
         .join(" ");
       return `${rule.selector} { ${body} }`;
     })
@@ -584,7 +619,8 @@ export function declarationsFor(css, selector) {
   const merged = {};
   for (const rule of css.rules) {
     if (!rule.selectors.includes(selector)) continue;
-    Object.assign(merged, rule.declarations);
+    const order = Array.isArray(rule.declarationOrder) ? rule.declarationOrder : Object.keys(rule.declarations);
+    for (const prop of order) merged[prop] = rule.declarations[prop];
   }
   return merged;
 }

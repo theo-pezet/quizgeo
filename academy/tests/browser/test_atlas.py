@@ -93,6 +93,20 @@ def fill_solution(p, work_id):
     p.fill("#atlasCss", sol["css"])
 
 
+def preview_frame(p, ready_selector):
+    """Return the sandboxed preview frame after its current srcdoc has parsed.
+
+    Re-rendering replaces the iframe synchronously, but its new about:srcdoc
+    document loads asynchronously: evaluating immediately can hit the initial
+    empty document (no .card yet). Wait on a real element of the expected
+    rendered document instead of adding an arbitrary sleep/timeout.
+    """
+    p.frame_locator("#atlasPreview").locator(ready_selector).first.wait_for()
+    frame = next((f for f in p.frames if f != p.main_frame), None)
+    assert frame is not None, "sandboxed ATLAS preview frame should exist"
+    return frame
+
+
 def test_atlas_disabled_by_default_and_no_direct_access(default_page):
     p = default_page
     assert "?atlas=1" not in p.url
@@ -262,7 +276,7 @@ def test_atlas_preview_reflects_solution_css_in_sandbox(apage):
     fill_solution(p, "atlas.css-box-model")
     act(p, "atlas-check")
     assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
-    frame = next(f for f in p.frames if f != p.main_frame)
+    frame = preview_frame(p, ".card")
     styles = frame.evaluate("""() => {
       const card = document.querySelector('.card');
       const s = getComputedStyle(card);
@@ -275,6 +289,110 @@ def test_atlas_preview_reflects_solution_css_in_sandbox(apage):
     assert styles["margin"] == "24px"
     assert styles["bodyColor"] == "rgb(32, 40, 43)"
     assert frame.locator("text=Plan your visit").count() == 1
+    assert p.errors == []
+
+
+def test_atlas_cascade_declaration_order_matches_evaluation_and_preview(apage):
+    p = apage
+    open_work(p, "atlas.css-box-model")
+    sol = solution(p, "atlas.css-box-model")
+    # padding-top 40px is cancelled by the later padding: 0 in the same rule.
+    p.fill("#atlasHtml", sol["html"])
+    p.fill("#atlasCss", sol["css"].replace("padding: 24px;", "padding-top: 40px;\n  padding: 0;"))
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Not yet complete"
+    assert p.locator("#atlasChecks li.fail", has_text=".card padding").count() == 1
+    frame = preview_frame(p, ".card")
+    styles = frame.evaluate("""() => {
+      const s = getComputedStyle(document.querySelector('.card'));
+      return { top: s.paddingTop, right: s.paddingRight, bottom: s.paddingBottom, left: s.paddingLeft };
+    }""")
+    assert styles == {"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"}
+    # Legitimate alternative: repeated padding, last declaration wins in both evaluator and real preview.
+    p.fill("#atlasCss", sol["css"].replace("padding: 24px;", "padding: 4px;\n  padding: 24px;"))
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    frame = preview_frame(p, ".card")
+    assert frame.evaluate("getComputedStyle(document.querySelector('.card')).paddingTop") == "24px"
+    assert p.errors == []
+
+
+def test_atlas_invisible_inherited_text_is_refused_and_visible_in_preview(apage):
+    p = apage
+    open_work(p, "atlas.css-box-model")
+    sol = solution(p, "atlas.css-box-model")
+    p.fill("#atlasHtml", sol["html"])
+    p.fill("#atlasCss", sol["css"] + "\nbody { font-size: 0; }\n")
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Not yet complete"
+    assert p.locator("#atlasChecks li.fail", has_text="No contradictory CSS").count() == 1
+    frame = preview_frame(p, ".card")
+    size = frame.evaluate("""() => ({
+      body: getComputedStyle(document.body).fontSize,
+      card: getComputedStyle(document.querySelector('.card')).fontSize,
+      hasText: document.querySelector('.card').textContent.includes('Plan your visit'),
+    })""")
+    assert size == {"body": "0px", "card": "0px", "hasText": True}
+    # Legitimate alternative: positive inherited size renders and passes.
+    p.fill("#atlasCss", sol["css"] + "\nbody { font-size: 16px; }\n")
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    frame = preview_frame(p, ".card")
+    assert frame.evaluate("getComputedStyle(document.querySelector('.card')).fontSize") == "16px"
+    assert p.errors == []
+
+
+def test_atlas_transparent_colours_are_refused_and_reflected_in_preview(apage):
+    p = apage
+    open_work(p, "atlas.css-box-model")
+    sol = solution(p, "atlas.css-box-model")
+    p.fill("#atlasHtml", sol["html"])
+    p.fill("#atlasCss", sol["css"].replace("border: 1px solid #d6dde0;", "border: 2px solid rgba(0,0,0,0);"))
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Not yet complete"
+    assert p.locator("#atlasChecks li.fail", has_text=".card visible border").count() == 1
+    frame = preview_frame(p, ".card")
+    border = frame.evaluate("""() => {
+      const s = getComputedStyle(document.querySelector('.card'));
+      return { width: s.borderTopWidth, style: s.borderTopStyle, color: s.borderTopColor };
+    }""")
+    assert border == {"width": "2px", "style": "solid", "color": "rgba(0, 0, 0, 0)"}
+    # Visible alpha > 0 border passes and renders its real colour.
+    p.fill("#atlasCss", sol["css"].replace("border: 1px solid #d6dde0;", "border: 2px solid rgba(0,0,0,0.2);"))
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    frame = preview_frame(p, ".card")
+    assert frame.evaluate("getComputedStyle(document.querySelector('.card')).borderTopColor") == "rgba(0, 0, 0, 0.2)"
+    # Link colour rgba(...,0) in css-selectors is refused and rendered transparent.
+    open_work(p, "atlas.css-selectors")
+    sel = solution(p, "atlas.css-selectors")
+    p.fill("#atlasHtml", sel["html"])
+    p.fill("#atlasCss", sel["css"] + "\na { color: rgba(0,0,0,0); }\n")
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Not yet complete"
+    assert p.locator("#atlasChecks li.fail", has_text="a visible color").count() == 1
+    frame = preview_frame(p, ".site-header")
+    assert frame.evaluate("getComputedStyle(document.querySelector('a')).color") == "rgba(0, 0, 0, 0)"
+    assert p.errors == []
+
+
+def test_atlas_body_class_shared_between_evaluation_and_preview(apage):
+    p = apage
+    open_work(p, "atlas.css-selectors")
+    sel = solution(p, "atlas.css-selectors")
+    html = sel["html"].replace("<body>", '<body class="design">')
+    css = sel["css"].replace("body {", "body.design {").replace("color: #20282b;", "color: #123456;")
+    p.fill("#atlasHtml", html)
+    p.fill("#atlasCss", css)
+    act(p, "atlas-check")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    assert p.locator("#atlasChecks li.fail").count() == 0
+    frame = preview_frame(p, ".site-header")
+    state = frame.evaluate("""() => ({
+      bodyClass: document.body.className,
+      bodyColor: getComputedStyle(document.body).color,
+    })""")
+    assert state == {"bodyClass": "design", "bodyColor": "rgb(18, 52, 86)"}
     assert p.errors == []
 
 
@@ -356,7 +474,7 @@ a { color: expression(alert(1)); }
     assert p.evaluate("window.__atlasXss") is None
     assert p.url == base_url
     assert p.evaluate("Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))") == baseline_storage
-    frame = next(f for f in p.frames if f != p.main_frame)
+    frame = preview_frame(p, "#ok")
     # The frame has its own strict CSP and contains only sanitized markup.
     csp = frame.evaluate("document.querySelector('meta[http-equiv=\"Content-Security-Policy\"]').content")
     assert "default-src 'none'" in csp and "script-src 'none'" in csp

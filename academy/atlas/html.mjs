@@ -518,9 +518,10 @@ export function sanitizeHtml(source) {
   const htmlNode = findFirstElement(parsed.root, "html");
   const bodyNode = findFirstElement(parsed.root, "body");
   const headNode = htmlNode ? findFirstElement(htmlNode, "head") : findFirstElement(parsed.root, "head");
-  // Wrapper attributes are never serialized, but dangerous ones are counted
-  // so diagnostics do not silently ignore e.g. <body onload=...>.
-  if (htmlNode) sanitizeAttributes("html", htmlNode.attrs, removed, limits);
+  // Wrapper attributes are sanitized once and returned so renderPreviewDocument
+  // serializes exactly the allowlisted html/body attributes that evaluation saw.
+  // Dangerous or unsupported ones are counted and never serialized.
+  const htmlAttrs = htmlNode ? sanitizeAttributes("html", htmlNode.attrs, removed, limits) : [];
   const auditHeadForRemoval = (head, isExpected) => {
     if (!isExpected) bump(removed.tags, head.tag);
     sanitizeAttributes("head", head.attrs, removed, limits);
@@ -539,8 +540,9 @@ export function sanitizeHtml(source) {
       auditHiddenNode(child, removed, limits);
     }
   }
+  let bodyAttrs = [];
   if (bodyNode) {
-    sanitizeAttributes("body", bodyNode.attrs, removed, limits);
+    bodyAttrs = sanitizeAttributes("body", bodyNode.attrs, removed, limits);
     if (!htmlNode) {
       for (const child of parsed.root.children ?? []) {
         if (child.type !== "element" || child === bodyNode) continue;
@@ -565,6 +567,8 @@ export function sanitizeHtml(source) {
   return {
     html: out.join(""),
     lang: documentLang(parsed),
+    htmlAttrs,
+    bodyAttrs,
     removed,
     limitsExceeded: limits,
     warnings: parsed.warnings,

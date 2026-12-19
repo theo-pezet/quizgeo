@@ -7,7 +7,7 @@
 // properties, fonts availability or pixel-perfect visual quality.
 
 import { cleanText, documentLang, elements, walk } from "./html.mjs";
-import { splitCssValueTokens } from "./css.mjs";
+import { splitCssValueTokens, isFullyTransparentColor } from "./css.mjs";
 
 const GENERIC_LINK_TEXT = new Set(["here", "click here", "link", "read more", "more", "this", "this link"]);
 const HEADING_TAGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
@@ -119,8 +119,8 @@ export function hasPositiveLength(value) {
 }
 
 export function isVisibleColor(value) {
-  const lower = String(value ?? "").trim().toLowerCase();
-  return Boolean(lower) && lower !== "transparent";
+  const raw = String(value ?? "").trim();
+  return Boolean(raw) && !isFullyTransparentColor(raw);
 }
 
 function borderTokensParts(value) {
@@ -144,12 +144,20 @@ function borderTokensParts(value) {
 
 export function isBorder(value) {
   const parsed = borderTokensParts(value);
-  return parsed.widthPx !== null && parsed.widthPx > 0 && VISIBLE_BORDER_STYLES.has(parsed.style) && (parsed.color === null || parsed.color.toLowerCase() !== "transparent");
+  return parsed.widthPx !== null && parsed.widthPx > 0 && VISIBLE_BORDER_STYLES.has(parsed.style) && (parsed.color === null || !isFullyTransparentColor(parsed.color));
 }
 
 // ---------- Static selector matching and cascade (supported subset only) ----------
 
+// Bounded LRU cache shared by repeated evaluations: learner selectors cannot
+// grow process memory without limit across many checks. Per-evaluation work is
+// already bounded by input limits (CSS chars, rules, selector/value lengths).
+export const ATLAS_SELECTOR_CACHE_LIMIT = 256;
 const selectorCache = new Map();
+
+export function selectorCacheSize() {
+  return selectorCache.size;
+}
 
 function parseCompound(token) {
   let rest = token;
@@ -213,8 +221,19 @@ function compileSelectorString(selector) {
 }
 
 function compiledSelector(selector) {
-  if (!selectorCache.has(selector)) selectorCache.set(selector, compileSelectorString(selector));
-  return selectorCache.get(selector);
+  if (selectorCache.has(selector)) {
+    const hit = selectorCache.get(selector);
+    selectorCache.delete(selector);
+    selectorCache.set(selector, hit);
+    return hit;
+  }
+  const compiled = compileSelectorString(selector);
+  selectorCache.set(selector, compiled);
+  while (selectorCache.size > ATLAS_SELECTOR_CACHE_LIMIT) {
+    const oldest = selectorCache.keys().next().value;
+    selectorCache.delete(oldest);
+  }
+  return compiled;
 }
 
 function compareSpecificity(a, b) {
@@ -274,6 +293,7 @@ export function createStyleEngine(parsed, css) {
   const rules = css.rules.map((rule, ruleIndex) => ({
     rule,
     ruleIndex,
+    declarationOrder: Array.isArray(rule.declarationOrder) ? rule.declarationOrder : Object.keys(rule.declarations),
     selectors: rule.selectors.map(compiledSelector).filter(Boolean),
   }));
   const cache = new WeakMap();
@@ -282,7 +302,7 @@ export function createStyleEngine(parsed, css) {
     if (!isElementNode(el)) return {};
     if (cache.has(el)) return cache.get(el);
     const resolved = {};
-    for (const { rule, ruleIndex, selectors } of rules) {
+    for (const { rule, ruleIndex, declarationOrder, selectors } of rules) {
       let bestSpec = null;
       for (const compiled of selectors) {
         if (!compiled || !matchesCompiled(el, compiled, compiled.length - 1, parentMap)) continue;
@@ -290,10 +310,16 @@ export function createStyleEngine(parsed, css) {
         if (!bestSpec || compareSpecificity(spec, bestSpec) > 0) bestSpec = spec;
       }
       if (!bestSpec) continue;
-      for (const [prop, value] of Object.entries(rule.declarations)) {
+      for (let declIndex = 0; declIndex < declarationOrder.length; declIndex++) {
+        const prop = declarationOrder[declIndex];
+        const value = rule.declarations[prop];
+        if (value === undefined) continue;
+        // Global source order = rule position then declaration position inside
+        // that rule, so shorthand/longhand order is exact within a rule too.
+        const order = ruleIndex * 1000 + declIndex;
         const previous = resolved[prop];
-        if (!previous || compareSpecificity(bestSpec, previous.spec) > 0 || (compareSpecificity(bestSpec, previous.spec) === 0 && ruleIndex >= previous.order)) {
-          resolved[prop] = { value, spec: bestSpec, order: ruleIndex };
+        if (!previous || compareSpecificity(bestSpec, previous.spec) > 0 || (compareSpecificity(bestSpec, previous.spec) === 0 && order >= previous.order)) {
+          resolved[prop] = { value, spec: bestSpec, order };
         }
       }
     }
@@ -367,30 +393,114 @@ function positiveLengthOn(engine, el, prop) {
   });
 }
 
-function effectiveBorder(engine, el) {
+function expandFourTokens(value) {
+  const tokens = splitCssValueTokens(String(value ?? ""));
+  if (tokens.length < 1 || tokens.length > 4) return null;
+  if (tokens.length === 1) return [tokens[0], tokens[0], tokens[0], tokens[0]];
+  if (tokens.length === 2) return [tokens[0], tokens[1], tokens[0], tokens[1]];
+  if (tokens.length === 3) return [tokens[0], tokens[1], tokens[2], tokens[1]];
+  return tokens;
+}
+
+function borderWidthValue(token) {
+  const lower = String(token ?? "").trim().toLowerCase();
+  if (["thin", "medium", "thick"].includes(lower)) return lower === "thin" ? 1 : lower === "medium" ? 3 : 5;
+  return lengthPx(token);
+}
+
+// Resolve every side independently across border shorthand, side shorthands
+// (border-top/...), and border-width/style/color longhands, honoring full
+// specificity then source/declaration order. Omitted components in a border
+// shorthand reset to CSS initial values (medium width, style none, currentColor).
+function effectiveBorderSides(engine, el) {
   const style = engine.entries(el);
-  const shorthand = style.border;
-  const parsed = shorthand ? borderTokensParts(shorthand.value) : { widthPx: null, style: null, color: null };
-  let widthPx = parsed.widthPx;
-  let borderStyle = parsed.style;
-  let borderColor = parsed.color;
-  const widthEntry = style["border-width"];
-  if (widthEntry && entryAfter(widthEntry, shorthand)) {
-    const first = splitCssValueTokens(widthEntry.value)[0] ?? "";
-    const lower = first.toLowerCase();
-    widthPx = ["thin", "medium", "thick"].includes(lower) ? (lower === "thin" ? 1 : lower === "medium" ? 3 : 5) : lengthPx(first);
+  const sideNames = ["top", "right", "bottom", "left"];
+  const result = Object.fromEntries(sideNames.map((side) => [side, { widthPx: null, style: null, color: null }]));
+  const entries = [];
+  for (const prop of ["border", "border-width", "border-style", "border-color", "border-top", "border-right", "border-bottom", "border-left"]) {
+    if (style[prop]) entries.push({ prop, entry: style[prop] });
   }
-  const styleEntry = style["border-style"];
-  if (styleEntry && entryAfter(styleEntry, shorthand)) borderStyle = (splitCssValueTokens(styleEntry.value)[0] ?? "").toLowerCase();
-  const colorEntry = style["border-color"];
-  if (colorEntry && entryAfter(colorEntry, shorthand)) borderColor = splitCssValueTokens(colorEntry.value)[0] ?? null;
-  return { widthPx, style: borderStyle, color: borderColor };
+  entries.sort((a, b) => {
+    const bySpec = compareSpecificity(a.entry.spec, b.entry.spec);
+    return bySpec !== 0 ? bySpec : a.entry.order - b.entry.order;
+  });
+  const applyShorthand = (side, value) => {
+    const parsed = borderTokensParts(value);
+    result[side].widthPx = parsed.widthPx !== null ? parsed.widthPx : 3;
+    result[side].style = parsed.style !== null ? parsed.style : "none";
+    result[side].color = parsed.color;
+  };
+  for (const { prop, entry } of entries) {
+    if (prop === "border") {
+      for (const side of sideNames) applyShorthand(side, entry.value);
+    } else if (/^border-(top|right|bottom|left)$/.test(prop)) {
+      applyShorthand(prop.slice("border-".length), entry.value);
+    } else if (prop === "border-width") {
+      const vals = expandFourTokens(entry.value);
+      if (vals) sideNames.forEach((side, index) => {
+        const px = borderWidthValue(vals[index]);
+        if (px !== null) result[side].widthPx = px;
+      });
+    } else if (prop === "border-style") {
+      const vals = expandFourTokens(entry.value);
+      if (vals) sideNames.forEach((side, index) => { result[side].style = String(vals[index]).toLowerCase(); });
+    } else if (prop === "border-color") {
+      const vals = expandFourTokens(entry.value);
+      if (vals) sideNames.forEach((side, index) => { result[side].color = vals[index]; });
+    }
+  }
+  return result;
+}
+
+function inheritedValue(engine, el, prop) {
+  let node = el;
+  while (isElementNode(node)) {
+    const entry = engine.entries(node)[prop];
+    if (entry) return entry.value;
+    node = engine.parentMap.get(node);
+  }
+  return null;
+}
+
+// `color: currentColor` on the color property behaves as inherited color;
+// skip it when resolving the effective text colour of an element.
+function inheritedTextColor(engine, el) {
+  let node = el;
+  while (isElementNode(node)) {
+    const entry = engine.entries(node).color;
+    if (entry && entry.value.trim().toLowerCase() !== "currentcolor") return entry.value;
+    node = engine.parentMap.get(node);
+  }
+  return null;
+}
+
+function directText(node) {
+  return (node.children ?? [])
+    .filter((child) => child.type === "text")
+    .map((child) => child.text)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isZeroFontSize(value) {
+  const tokens = splitCssValueTokens(String(value ?? ""));
+  if (tokens.length !== 1) return false;
+  const token = tokens[0].toLowerCase();
+  const match = /^([+-]?(?:\d+|\d*\.\d+))(?:px|rem|em|%|vh|vw|ch|fr|pt)?$/.exec(token);
+  return Boolean(match) && Number(match[1]) === 0;
 }
 
 function borderCheck(engine, el) {
-  const border = effectiveBorder(engine, el);
-  if (border.widthPx === null || border.widthPx <= 0 || !VISIBLE_BORDER_STYLES.has(border.style)) return false;
-  if (border.color && border.color.toLowerCase() === "transparent") return false;
+  const sides = effectiveBorderSides(engine, el);
+  for (const side of ["top", "right", "bottom", "left"]) {
+    const border = sides[side];
+    if (border.widthPx === null || border.widthPx <= 0 || !VISIBLE_BORDER_STYLES.has(border.style)) return false;
+    let color = border.color;
+    // The default border colour and currentColor both use the element's color.
+    if (color === null || color.toLowerCase() === "currentcolor") color = inheritedTextColor(engine, el);
+    if (color && isFullyTransparentColor(color)) return false;
+  }
   return true;
 }
 
@@ -446,6 +556,25 @@ const cssContradictionsCheck = {
           return "A CSS rule hides content with display: none, which contradicts the expected visible page.";
         }
       }
+    }
+    // Text visibility: the static engine only models inheritance of the two
+    // inherited properties relevant here (font-size, color), not full layout.
+    // A direct text node hidden by an inherited zero font-size or a fully
+    // transparent colour contradicts the expected visible page.
+    const scope = parts.body ?? parts.html;
+    if (scope) {
+      let hidden = null;
+      walk(scope, (node) => {
+        if (hidden || !isElementNode(node) || !directText(node)) return;
+        const fontSize = inheritedValue(engine, node, "font-size");
+        if (fontSize && isZeroFontSize(fontSize)) {
+          hidden = "font-size: 0 hides inherited text";
+          return;
+        }
+        const color = inheritedTextColor(engine, node);
+        if (color && isFullyTransparentColor(color)) hidden = "a fully transparent colour hides inherited text";
+      });
+      if (hidden) return `A CSS rule is contradictory: ${hidden}, which contradicts the expected visible page.`;
     }
     return true;
   },

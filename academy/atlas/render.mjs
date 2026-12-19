@@ -16,8 +16,21 @@ export function renderPreviewDocument({ html = "", css = "" } = {}) {
   const parsedCss = parseCss(css);
   const safeCss = sanitizeCss(parsedCss);
   const lang = safeHtml.lang ?? "en";
+  // Shared wrapper representation: the preview renders the same allowlisted
+  // html/body attributes (class, id, title, dir, role, aria-*, ...) that the
+  // sanitizer accepted and the deterministic checks evaluated. Unsafe or
+  // unsupported wrapper attributes were rejected and counted by sanitizeHtml.
+  const htmlAttrText =
+    ` lang="${escapeAttr(lang)}"` +
+    (safeHtml.htmlAttrs ?? [])
+      .filter(([name]) => name !== "lang")
+      .map(([name, value]) => ` ${name}="${escapeAttr(value)}"`)
+      .join("");
+  const bodyAttrText = (safeHtml.bodyAttrs ?? [])
+    .map(([name, value]) => ` ${name}="${escapeAttr(value)}"`)
+    .join("");
   const srcdoc = `<!doctype html>
-<html lang="${escapeAttr(lang)}">
+<html${htmlAttrText}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +39,7 @@ export function renderPreviewDocument({ html = "", css = "" } = {}) {
 <style>${BASE_PREVIEW_CSS}
 ${safeCss}</style>
 </head>
-<body>${safeHtml.html}</body>
+<body${bodyAttrText}>${safeHtml.html}</body>
 </html>`;
   return { srcdoc, safeHtml, parsedCss, safeCss };
 }
