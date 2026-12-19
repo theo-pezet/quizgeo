@@ -1,9 +1,11 @@
-// ATLAS PERSISTENCE 01 UI: Module 0 work is saved on this device in a
-// dedicated IndexedDB database (atlas/storage.mjs, schema skilltrail.atlas v1).
-// The UI shows explicit Saving…/Saved/Read-only/Storage error states, keeps
-// unsaved drafts on screen/sessionStorage on failure, and offers native ATLAS
-// export/import. ATLAS evidence is still not integrated into the global
-// passport or global backup v1, and public activation stays disabled.
+// ATLAS UI: Module 0 work is saved on this device in a dedicated IndexedDB
+// database (atlas/storage.mjs, schema skilltrail.atlas v1). The UI shows
+// explicit Saving…/Saved/Read-only/Storage error states, keeps unsaved drafts
+// on screen/sessionStorage on failure, and offers native ATLAS export/import
+// plus the adapter hooks used by ACADEMY GLOBAL BACKUP V2 (global version 2).
+// ATLAS evidence is still not integrated into the durable global passport,
+// global backup v1 stays unchanged without ATLAS, and public activation stays
+// disabled outside the explicit local ?atlas=1 development opt-in.
 
 import { ATLAS_ACTIVITIES, ATLAS_PROJECT, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, ATLAS_MODULE_0, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
@@ -571,6 +573,90 @@ export function createAtlasUI(ctx) {
     return { backup, text };
   }
 
+  // Global backup v2 integration: a complete export requires the active
+  // writable tab, confirmed writes and no unsaved/rejected ATLAS draft; import
+  // waits for the native ATLAS transaction and never claims success before it.
+  async function flushPendingForGlobal() {
+    await prepare();
+    if (!store) return;
+    if (pendingEdit) {
+      const pending = flushPendingEdit("autosave");
+      if (pending) await pending;
+    }
+    await store.flush();
+    if (store.error()) throw Error("ATLAS storage error: " + store.error().message + " Nothing was imported.");
+    if (uncoveredUnsavedDrafts().length) {
+      throw Error("ATLAS has a newer on-screen draft that is not in the validated native document. Save a valid draft or recover it before importing a global backup.");
+    }
+  }
+
+  async function backupSnapshot() {
+    await prepare();
+    if (!store) throw Error("ATLAS storage is not ready.");
+    if (store.error()) throw Error("ATLAS storage error: " + store.error().message);
+    return store.snapshot();
+  }
+
+  async function exportCompleteBackup(at = new Date().toISOString()) {
+    await prepare();
+    if (!store) throw Error("ATLAS storage is not ready.");
+    if (!writable() || store.readOnly() || store.error() || !store.canWrite()) {
+      const why = store.error()?.message ?? store.readOnlyReason() ?? "this tab cannot write ATLAS work";
+      throw Error("ATLAS storage is not in a confirmed writable state (" + why + "). A complete global version 2 backup requires the active tab with confirmed writes; no complete backup was produced.");
+    }
+    const exported = await exportNativeBackup(at);
+    if (!writable() || store.readOnly() || store.error() || uncoveredUnsavedDrafts().length || lastWriteError || timer || pendingEdit) {
+      const why = store.error()?.message ?? store.readOnlyReason() ?? lastWriteError?.message ?? "an unsaved ATLAS draft or unconfirmed save remains";
+      throw Error("ATLAS storage is not in a confirmed state (" + why + "). A complete global version 2 backup was not produced; use the native ATLAS export or raw draft recovery.");
+    }
+    return exported;
+  }
+
+  async function applyNativeBackup(backup) {
+    await prepare();
+    if (!store) throw Error("ATLAS storage is not ready.");
+    if (pendingEdit) {
+      const pending = flushPendingEdit("autosave");
+      if (pending) await pending;
+    }
+    if (store.error() || store.readOnly() || !writable() || !store.canWrite()) {
+      const why = store.error()?.message ?? store.readOnlyReason() ?? "this tab cannot write ATLAS work";
+      throw Error("ATLAS saving is disabled in this tab (" + why + "). Existing saved ATLAS work is unchanged.");
+    }
+    await store.flush();
+    if (store.error()) throw Error("ATLAS storage error: " + store.error().message + " Existing saved ATLAS work is unchanged.");
+    if (uncoveredUnsavedDrafts().length) {
+      throw Error("ATLAS has a newer on-screen draft that is not saved in the validated document. Save a valid draft or recover it before importing; existing saved ATLAS work is unchanged.");
+    }
+    const merged = mergeAtlasBackup(store.doc, backup);
+    const report = merged.report;
+    if (report.totals.added !== 0 || report.dropped) {
+      const result = await store.replaceDoc(merged.state);
+      if (!result.ok) throw Error(result.error?.message ?? "ATLAS import could not be saved.");
+      const flushed = await store.flush();
+      if (!flushed.ok || store.error()) throw Error(store.error()?.message ?? flushed.error?.message ?? "ATLAS import could not be confirmed.");
+    } else {
+      // Idempotent double import: nothing new to add, so no state/meta write is needed.
+      await store.flush();
+      if (store.error()) throw Error("ATLAS storage error: " + store.error().message);
+    }
+    lastWriteError = null;
+    ui.sessionResults = {};
+    ui.stale = {};
+    updateSaveStatusDom();
+    return {
+      ok: true,
+      added: report.totals.added,
+      duplicates: report.totals.duplicates,
+      conflicts: report.totals.conflicts,
+      dropped: report.dropped ?? 0,
+      attempts: { ...report.attempts },
+      helpEvents: { ...report.helpEvents },
+      drafts: { ...report.drafts },
+      revisions: { ...report.revisions },
+    };
+  }
+
   function exportRawRecovery(at = new Date().toISOString()) {
     const entries = [...collectUnsavedCandidates().entries()];
     if (!entries.length) throw Error("No unsaved draft text is available to recover.");
@@ -850,7 +936,11 @@ export function createAtlasUI(ctx) {
     whenReady: () => prepare(),
     keepDraft,
     exportNativeBackup,
+    exportCompleteBackup,
     exportRawRecovery,
+    backupSnapshot,
+    flushPendingForGlobal,
+    applyNativeBackup,
     storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null, unsavedDrafts: collectUnsavedCandidates().size, uncoveredDrafts: uncoveredUnsavedDrafts().length } : null),
     render,
     activeNav: () => "lab",

@@ -1,9 +1,8 @@
 // ATLAS laboratory adapter for the common laboratory contract (CP-012).
-// ATLAS is a foundation prototype on this branch: the UI keeps its Module 0
-// work in memory only and the descriptor intentionally declares no active
-// backup adapter yet. The proposed native contract lives in atlas/contract.mjs
-// and in ATLAS-ARCHITECTURE.md; public activation stays blocked until that
-// recovery contract is approved and tested.
+// ATLAS is a local development prototype: its Module 0 work is persisted in
+// the dedicated skilltrail-atlas IndexedDB database, its native backup adapter
+// is registered for the laboratory registry and ACADEMY GLOBAL BACKUP V2, and
+// public activation stays disabled outside the explicit local ?atlas=1 opt-in.
 
 import { defineLab } from "./labs.mjs";
 import {
@@ -100,8 +99,9 @@ export function createAtlasLabDefinition({ atlasUI }) {
     },
     progress: atlasProgress,
     // Native ATLAS backup (skilltrail.atlas.backup v1) is implemented in the
-    // ATLAS UI with its own IndexedDB engine. The global backup v1 format is
-    // unchanged and does not include ATLAS; global v2 is still a proposal.
+    // ATLAS UI with its own IndexedDB engine. Global backup v1 stays unchanged
+    // without ATLAS; global backup v2 embeds this native section through the
+    // registered adapter when ATLAS is available (local ?atlas=1 opt-in only).
     backup: ATLAS_BACKUP_ADAPTER,
   });
 }

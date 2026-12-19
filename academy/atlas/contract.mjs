@@ -29,7 +29,7 @@ export const ATLAS_GLOBAL_V2_PROPOSAL = Object.freeze({
   version: 2,
   v1Sections: Object.freeze(["finance", "python", "preferences"]),
   additiveSection: "atlas",
-  note: "Proposal only: keep v1 sections and readers unchanged, add the atlas section through its adapter, and generalise the sequential recovery journal. Not implemented or wired in this foundation.",
+  note: "Implemented by ACADEMY GLOBAL BACKUP V2: keep v1 sections, readers and the explicit v1 compatibility export unchanged; add the atlas section through its registered native adapter and extend the sequential recovery journal. ATLAS remains disabled in normal mode; a v2 import containing ATLAS is refused before any write when its adapter is unavailable.",
 });
 
 export const ATLAS_EVIDENCE_POLICY = Object.freeze({

@@ -1,0 +1,472 @@
+// ACADEMY GLOBAL BACKUP V2 — synthetic unit coverage for the additive global
+// format (Finance + Python + ATLAS + preferences), the v1 compatibility path,
+// the four-section recovery journal and UTF-8/byte limits. No real learner data.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { exportBundle } from "./backup.mjs";
+import { load, key as FIN_KEY, prefKeys } from "./progress.mjs";
+import { openPythonStore, exportBackup } from "./python/store.mjs";
+import {
+  createAtlasState,
+  createAtlasAttempt,
+  createAtlasHelpEvent,
+  exportAtlasBackup,
+  parseAtlasBackup,
+  previewAtlasMerge,
+  mergeAtlasBackup,
+  getReferential,
+  creditedSkills,
+} from "./atlas/contract.mjs";
+import {
+  FORMAT,
+  VERSION,
+  VERSION_V2,
+  V1_SECTIONS,
+  V2_SECTIONS,
+  IMPORT_JOURNAL_KEY,
+  PREFERENCES,
+  buildGlobalBackup,
+  parseGlobalBackup,
+  previewGlobalImport,
+  previewPythonImport,
+  previewAtlasImport,
+  serializeGlobalBackup,
+  readPreferences,
+  readPreferenceRaw,
+  validatePreferences,
+  applyPreferences,
+  readImportJournal,
+  writeImportJournal,
+  clearImportJournal,
+  applyGlobalImport,
+  mergeFinanceIntoState,
+  sha256Text,
+  journalMatchesBackup,
+  abandonImportJournal,
+} from "./global-backup.mjs";
+
+const FINANCE_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/finance-state-v3.json", import.meta.url), "utf8"));
+const PYTHON_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/python-workspace-v2.json", import.meta.url), "utf8"));
+const AT = "2026-12-19T10:00:00.000Z";
+const T0 = "2026-12-19T09:00:00.000Z";
+const T1 = "2026-12-19T09:30:00.000Z";
+const T2 = "2026-12-19T09:45:00.000Z";
+const utf8Bytes = (text) => new TextEncoder().encode(text).length;
+
+function memory(initial = {}, { failSet = null, failRemove = false } = {}) {
+  const m = new Map(Object.entries(initial));
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem(k, v) {
+      if (failSet?.(k, String(v))) throw Object.assign(Error("quota"), { name: "QuotaExceededError" });
+      m.set(k, String(v));
+    },
+    removeItem(k) {
+      if (failRemove) throw Error("remove refused");
+      m.delete(k);
+    },
+    key: (i) => [...m.keys()][i] ?? null,
+    get length() {
+      return m.size;
+    },
+    map: m,
+  };
+}
+
+function pythonMem(initialText) {
+  const m = new Map();
+  if (initialText !== undefined) m.set("skilltrail.python.v1", initialText);
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+}
+
+function nativeFinance() {
+  const raw = { [FIN_KEY]: JSON.stringify(FINANCE_FIXTURE.state), [prefKeys[0]]: FINANCE_FIXTURE.preferences.theme };
+  return exportBundle(raw, FINANCE_FIXTURE.state, AT);
+}
+
+function nativePython(data = PYTHON_FIXTURE.data) {
+  const s = openPythonStore(pythonMem());
+  s.replace(structuredClone(data));
+  return exportBackup(s, AT);
+}
+
+function atlasState({ draft = "<h1>Harbor &amp; Pine — é 漢 😀</h1>" } = {}) {
+  const state = createAtlasState();
+  state.drafts["atlas.html-document"] = { html: draft, css: "body { color: #20282b; }", updatedAt: T1 };
+  state.revisions["atlas.html-document"] = [
+    { id: "atlas-rev-1", at: T0, kind: "import", html: draft, css: "body { color: #20282b; }" },
+    { id: "atlas-rev-2", at: T1, kind: "check", html: draft, css: "body { color: #20282b; }" },
+  ];
+  state.helpEvents.push(createAtlasHelpEvent({ id: "atlas-help-1", activityId: "atlas.html-document", version: 1, index: 1, at: T0 }));
+  const checks = getReferential("atlas.html-document", 1).checks.map((id) => ({ id, ok: true }));
+  state.attempts.push(createAtlasAttempt({ id: "atlas-attempt-1", activityId: "atlas.html-document", version: 1, passed: true, checks, helpEventIds: ["atlas-help-1"], at: T1 }));
+  return state;
+}
+
+function nativeAtlas(options) {
+  return exportAtlasBackup(atlasState(options), AT);
+}
+
+function envelopeV2(overrides = {}) {
+  return buildGlobalBackup({
+    version: VERSION_V2,
+    finance: nativeFinance(),
+    python: nativePython(),
+    atlas: nativeAtlas(),
+    preferences: { theme: "dark", pythonEditor: "codemirror" },
+    exportedAt: AT,
+    ...overrides,
+  });
+}
+
+function envelopeV1() {
+  return buildGlobalBackup({
+    finance: nativeFinance(),
+    python: nativePython(),
+    preferences: { theme: "dark", pythonEditor: "codemirror" },
+    exportedAt: AT,
+  });
+}
+
+const emptyFinanceState = () => load({}).state;
+const emptyPythonData = () => ({ schema: "skilltrail.python", version: 2, exercises: {}, attempts: [], help: [], projects: {} });
+
+test("GLOBALV2 envelope: version 2 adds ATLAS additively with inventory, counts, Unicode and round-trip", () => {
+  const env = envelopeV2();
+  assert.equal(env.format, FORMAT);
+  assert.equal(env.version, 2);
+  assert.equal(env.product.backupVersion, 2);
+  assert.deepEqual(Object.keys(env.sections), ["finance", "python", "atlas", "preferences"]);
+  assert.deepEqual([...V2_SECTIONS], ["finance", "python", "atlas", "preferences"]);
+  assert.deepEqual([...V1_SECTIONS], ["finance", "python", "preferences"]);
+  assert.equal(env.sections.atlas.format, "skilltrail.atlas.backup");
+  assert.equal(env.sections.atlas.version, 1);
+  assert.equal(env.sections.atlas.data.drafts["atlas.html-document"].html, "<h1>Harbor &amp; Pine — é 漢 😀</h1>");
+  assert.deepEqual(env.sections.python.data, PYTHON_FIXTURE.data);
+  const inv = Object.fromEntries(env.inventory.map((item) => [item.section, item]));
+  assert.deepEqual(Object.keys(inv), ["finance", "python", "atlas", "preferences"]);
+  assert.equal(inv.finance.counts.attempts, FINANCE_FIXTURE.state.attempts.length);
+  assert.equal(inv.python.counts.projects, 1);
+  assert.deepEqual(inv.atlas.counts, { attempts: 1, helpEvents: 1, drafts: 1, revisions: 2 });
+  assert.equal(inv.preferences.counts.keys, 2);
+  const text = serializeGlobalBackup(env);
+  assert.ok(text.includes("\n "), "canonical serialization is indented");
+  assert.ok(utf8Bytes(text) > text.length, "Unicode content is measured in real UTF-8 bytes");
+  const parsed = parseGlobalBackup(text);
+  assert.equal(parsed.version, 2);
+  assert.equal(parsed.finance.counts.attempts, FINANCE_FIXTURE.state.attempts.length);
+  assert.equal(parsed.python.counts.projects, 1);
+  assert.equal(parsed.atlas.counts.drafts, 1);
+  assert.equal(parsed.atlas.data.drafts["atlas.html-document"].html, "<h1>Harbor &amp; Pine — é 漢 😀</h1>");
+  assert.deepEqual(parsed.preferences, { theme: "dark", pythonEditor: "codemirror" });
+  assert.equal(parsed.atlas.backup.format, "skilltrail.atlas.backup");
+  assert.deepEqual(parseAtlasBackup(parsed.atlas.backup).data, env.sections.atlas.data);
+});
+
+test("GLOBALV2 parser: versions, sections, adapter availability and invalid files are refused", () => {
+  const env = envelopeV2();
+  const text = serializeGlobalBackup(env);
+  assert.throws(() => parseGlobalBackup("nope"), /not valid JSON/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, format: "other" })), /not a Skilltrail global backup/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, version: 99 })), /Unsupported global backup version: 99/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ format: "skilltrail.atlas.backup", version: 1 })), /ATLAS-only backup/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, exportedAt: "not a date" })), /Invalid global backup date/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, product: null })), /product information/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, inventory: [{ section: "atlas", format: "x", version: 1 }, { section: "extra", format: "x", version: 1 }] })), /Invalid global backup inventory/);
+  const noAtlas = structuredClone(env);
+  delete noAtlas.sections.atlas;
+  assert.throws(() => parseGlobalBackup(JSON.stringify(noAtlas)), /Missing backup section: atlas|Unsupported global backup version/);
+  const extra = structuredClone(env);
+  extra.sections.extra = {};
+  assert.throws(() => parseGlobalBackup(JSON.stringify(extra)), /Unsupported backup section: extra/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, version: 2, sections: { finance: env.sections.finance, python: env.sections.python, preferences: env.sections.preferences } })), /Missing backup section: atlas|Unsupported global backup version/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, sections: { ...env.sections, atlas: { ...env.sections.atlas, version: 9 } } })), /Unsupported ATLAS section version/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, sections: { ...env.sections, atlas: { ...env.sections.atlas, format: "x" } } })), /Invalid ATLAS section/);
+  const badAtlas = structuredClone(env);
+  badAtlas.sections.atlas.data.attempts[0].checks[0].ok = "yes";
+  assert.throws(() => parseGlobalBackup(JSON.stringify(badAtlas)), /Invalid ATLAS section/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, sections: { ...env.sections, finance: { ...env.sections.finance, version: 99 } } })), /Unsupported Finance section version/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, sections: { ...env.sections, python: { ...env.sections.python, version: 99 } } })), /Unsupported Python section version/);
+  assert.throws(() => parseGlobalBackup(JSON.stringify({ ...env, sections: { ...env.sections, preferences: { ...env.sections.preferences, data: { theme: "neon" } } } })), /Invalid value for preference/);
+  assert.throws(() => parseGlobalBackup(serializeGlobalBackup(env), { maxBytes: 50 }), /Backup too large/);
+
+  // ATLAS adapter availability is explicit: a v2 file containing ATLAS is
+  // refused before any write path when the adapter is unavailable.
+  assert.throws(
+    () => parseGlobalBackup(text, { availableSections: ["finance", "python", "preferences"] }),
+    /ATLAS adapter is not available in this normal mode/i,
+  );
+  assert.equal(parseGlobalBackup(text, { availableSections: ["finance", "python", "atlas", "preferences"] }).version, 2);
+});
+
+test("GLOBALV2 preview/merge: additions, idempotent double import and conflicts kept in every laboratory", () => {
+  const parsed = parseGlobalBackup(serializeGlobalBackup(envelopeV2()));
+  const current = {
+    financeState: emptyFinanceState(),
+    pythonData: emptyPythonData(),
+    atlasState: createAtlasState(),
+    preferenceRaw: { theme: null, pythonEditor: null },
+  };
+  const snapshot = JSON.stringify(current);
+  const preview = previewGlobalImport(parsed, current);
+  assert.equal(JSON.stringify(current), snapshot, "preview never mutates current data");
+  assert.equal(preview.version, 2);
+  assert.equal(preview.finance.added, parsed.finance.counts.attempts + parsed.finance.counts.helpEvents + parsed.finance.counts.notes + parsed.finance.counts.games);
+  assert.equal(preview.python.attempts, PYTHON_FIXTURE.data.attempts.length);
+  assert.equal(preview.atlas.added, 5);
+  assert.equal(preview.atlas.duplicates, 0);
+  assert.equal(preview.atlas.drafts.added, 1);
+  assert.equal(preview.atlas.revisions.added, 2);
+  assert.equal(preview.atlas.attempts.added, 1);
+  assert.equal(preview.atlas.helpEvents.added, 1);
+  assert.deepEqual(preview.preferences.added.sort(), ["pythonEditor", "theme"]);
+  assert.equal(preview.totals.conflicts, 0);
+  assert.equal(preview.atlas.incomingCounts.attempts, 1);
+
+  // Apply in memory through the same pure merge functions as the UI.
+  const mergedFinance = emptyFinanceState();
+  mergeFinanceIntoState(mergedFinance, parsed.finance.records, parsed.finance.session);
+  const mergedPython = previewPythonImport(emptyPythonData(), parsed.python.text).merged;
+  const mergedAtlas = mergeAtlasBackup(createAtlasState(), parsed.atlas.backup).state;
+  assert.equal(creditedSkills(mergedAtlas)["web.html-structure.apply"].withHelp, true);
+  const second = previewGlobalImport(parsed, {
+    financeState: mergedFinance,
+    pythonData: mergedPython,
+    atlasState: mergedAtlas,
+    preferenceRaw: { theme: "dark", pythonEditor: "codemirror" },
+  });
+  assert.equal(second.finance.added, 0);
+  assert.equal(second.python.attempts, 0);
+  assert.equal(second.python.revisions, 0);
+  assert.equal(second.atlas.added, 0);
+  assert.equal(second.atlas.duplicates, 5);
+  assert.equal(second.preferences.added.length, 0);
+  assert.equal(second.totals.added, 0);
+  assert.equal(second.totals.conflicts, 0);
+  const secondAtlas = mergeAtlasBackup(mergedAtlas, parsed.atlas.backup);
+  assert.equal(secondAtlas.report.totals.added, 0);
+  assert.equal(secondAtlas.report.totals.duplicates, 5);
+  assert.deepEqual(secondAtlas.state, mergedAtlas, "double import adds no duplicate ATLAS record");
+
+  // Conflicts: current versions are kept in Finance, Python, ATLAS and preferences.
+  mergedFinance.notes[0] = { ...mergedFinance.notes[0], text: "Current Finance note kept" };
+  mergedPython.exercises["py0.ctr"].revisions[0].code = "# current Python code kept\n";
+  mergedAtlas.drafts["atlas.html-document"].html = "<h1>Current ATLAS draft kept</h1>";
+  mergedAtlas.revisions["atlas.html-document"][0].html = "<h1>Current ATLAS revision kept</h1>";
+  const conflict = previewGlobalImport(parsed, {
+    financeState: mergedFinance,
+    pythonData: mergedPython,
+    atlasState: mergedAtlas,
+    preferenceRaw: { theme: "light", pythonEditor: null },
+  });
+  assert.ok(conflict.finance.conflicts >= 1);
+  assert.ok(conflict.python.conflicts >= 1);
+  assert.ok(conflict.atlas.conflicts >= 2);
+  assert.equal(conflict.preferences.conflicts, 1);
+  assert.ok(conflict.conflicts.some((c) => c.section === "finance" && c.kind === "notes"));
+  assert.ok(conflict.conflicts.some((c) => c.section === "python" && c.kind === "revision"));
+  assert.ok(conflict.conflicts.some((c) => c.section === "atlas"));
+  assert.ok(conflict.conflicts.some((c) => c.section === "preferences" && c.key === "theme"));
+  const mergedConflictAtlas = mergeAtlasBackup(mergedAtlas, parsed.atlas.backup);
+  assert.equal(mergedConflictAtlas.state.drafts["atlas.html-document"].html, "<h1>Current ATLAS draft kept</h1>");
+  assert.equal(mergedConflictAtlas.state.revisions["atlas.html-document"][0].html, "<h1>Current ATLAS revision kept</h1>");
+  assert.equal(previewAtlasImport(mergedAtlas, parsed.atlas.backup).totals.added, 0);
+});
+
+function fakeParsedV2() {
+  return { format: FORMAT, version: 2, exportedAt: AT, product: { name: "Skilltrail Academy" }, finance: {}, python: {}, atlas: {}, preferences: {} };
+}
+function fakeParsedV1() {
+  return { format: FORMAT, version: 1, exportedAt: AT, product: { name: "Skilltrail Academy" }, finance: {}, python: {}, preferences: {} };
+}
+
+test("GLOBALV2 journal: four sections, SHA-256 binding, explicit resume, no false success and v2 without ATLAS refused before writes", async () => {
+  const storage = memory();
+  const HASH = await sha256Text("global v2 orchestration");
+  const calls = [];
+  const adapters = (fail = []) => ({
+    applyFinance: () => (calls.push("finance"), fail.includes("finance") ? { ok: false, error: "Finance failed" } : { ok: true, added: 1 }),
+    applyPython: () => (calls.push("python"), fail.includes("python") ? { ok: false, error: "Python failed" } : { ok: true, added: 2 }),
+    applyAtlas: () => (calls.push("atlas"), fail.includes("atlas") ? { ok: false, error: "ATLAS failed" } : { ok: true, added: 3 }),
+    applyPreferences: () => (calls.push("preferences"), fail.includes("preferences") ? { ok: false, error: "Preferences failed" } : { ok: true, added: 4 }),
+  });
+
+  // Missing ATLAS adapter: refused explicitly BEFORE any journal write or adapter call.
+  const untouched = memory();
+  const missing = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: HASH, journalStorage: untouched, applyFinance: adapters().applyFinance, applyPython: adapters().applyPython, applyPreferences: adapters().applyPreferences });
+  assert.equal(missing.ok, false);
+  assert.equal(missing.partial, false);
+  assert.match(missing.error, /ATLAS adapter is not available/i);
+  assert.equal(untouched.getItem(IMPORT_JOURNAL_KEY), null, "no journal was written when ATLAS is unavailable");
+  assert.equal(readImportJournal(untouched), null);
+  assert.deepEqual(calls, [], "no section adapter ran when ATLAS is unavailable");
+
+  // ATLAS failure is explicit, journaled as v2 with four sections, and never reported as success.
+  const partial = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: HASH, journalStorage: storage, ...adapters(["atlas"]), now: () => "2026-12-19T10:00:00.000Z" });
+  assert.equal(partial.ok, false);
+  assert.equal(partial.partial, true);
+  assert.deepEqual(calls, ["finance", "python", "atlas", "preferences"]);
+  assert.equal(partial.results.atlas.ok, false);
+  assert.match(partial.results.atlas.error, /ATLAS failed/);
+  const kept = readImportJournal(storage);
+  assert.equal(kept.format, "skilltrail.academy.global-import-journal");
+  assert.equal(kept.version, 2);
+  assert.equal(kept.backupVersion, 2);
+  assert.equal(kept.backupSha256, HASH);
+  assert.equal(kept.state, "incomplete");
+  assert.deepEqual(kept.sections, { finance: "done", python: "done", atlas: "failed", preferences: "done" });
+  assert.ok(journalMatchesBackup(kept, HASH));
+  assert.equal(journalMatchesBackup(kept, await sha256Text("another file")), false);
+  const rawJournal = storage.getItem(IMPORT_JOURNAL_KEY);
+  assert.ok(rawJournal.length < 600);
+  assert.ok(!rawJournal.includes("Skilltrail Academy"));
+  // A different file cannot replace this journal; no adapter runs.
+  const before = calls.length;
+  const conflict = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: await sha256Text("different file"), journalStorage: storage, ...adapters([]) });
+  assert.equal(conflict.ok, false);
+  assert.equal(conflict.journalConflict, true);
+  assert.equal(calls.length, before);
+  assert.deepEqual(readImportJournal(storage), kept);
+
+  // Same file with ATLAS fixed resumes and clears the journal only on full success.
+  const resumed = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: HASH, journalStorage: storage, ...adapters([]) });
+  assert.equal(resumed.ok, true);
+  assert.equal(resumed.partial, false);
+  assert.equal(readImportJournal(storage), null);
+
+  // All sections failing is still explicitly not a success.
+  const allFail = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: HASH, journalStorage: storage, ...adapters(["finance", "python", "atlas", "preferences"]) });
+  assert.equal(allFail.ok, false);
+  assert.equal(allFail.partial, false);
+  assert.equal(readImportJournal(storage).sections.finance, "failed");
+  assert.equal(readImportJournal(storage).sections.atlas, "failed");
+  assert.equal(clearImportJournal(storage), true);
+
+  // Preferences failure is journaled like any other engine and resumes idempotently.
+  const prefFail = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: HASH, journalStorage: storage, ...adapters(["preferences"]) });
+  assert.equal(prefFail.ok, false);
+  assert.equal(prefFail.partial, true);
+  assert.deepEqual(readImportJournal(storage).sections, { finance: "done", python: "done", atlas: "done", preferences: "failed" });
+  const prefResume = await applyGlobalImport({ parsed: fakeParsedV2(), backupSha256: HASH, journalStorage: storage, ...adapters([]) });
+  assert.equal(prefResume.ok, true);
+  assert.equal(readImportJournal(storage), null);
+
+  // Journal persistence after a reload is just localStorage JSON; malformed v2
+  // journals are ignored, legacy v1 journals remain readable and v1 orchestration is unchanged.
+  const legacy = { format: "skilltrail.academy.global-import-journal", version: 1, startedAt: AT, sections: { finance: "done", python: "failed", preferences: "done" } };
+  const legacyStorage = memory();
+  writeImportJournal(legacyStorage, legacy);
+  assert.deepEqual(readImportJournal(legacyStorage), legacy);
+  assert.throws(() => writeImportJournal(memory(), { format: "skilltrail.academy.global-import-journal", version: 2, startedAt: AT, sections: { finance: "done", python: "done", preferences: "done" } }), /Could not write the import recovery journal/);
+  const badV2 = memory({ [IMPORT_JOURNAL_KEY]: JSON.stringify({ format: "skilltrail.academy.global-import-journal", version: 2, sections: { finance: "done", python: "done", atlas: "bogus", preferences: "done" } }) });
+  assert.equal(readImportJournal(badV2), null);
+  const v1Calls = [];
+  const v1Result = await applyGlobalImport({
+    parsed: fakeParsedV1(),
+    backupSha256: HASH,
+    journalStorage: legacyStorage,
+    applyFinance: () => (v1Calls.push("finance"), { ok: true }),
+    applyPython: () => (v1Calls.push("python"), { ok: true }),
+    applyPreferences: () => (v1Calls.push("preferences"), { ok: true }),
+  });
+  // Legacy journal without fingerprint still requires explicit abandon first.
+  assert.equal(v1Result.journalConflict, true);
+  assert.equal(abandonImportJournal(legacyStorage), true);
+  const v1Ok = await applyGlobalImport({
+    parsed: fakeParsedV1(),
+    backupSha256: HASH,
+    journalStorage: legacyStorage,
+    applyFinance: () => (v1Calls.push("finance"), { ok: true }),
+    applyPython: () => (v1Calls.push("python"), { ok: true }),
+    applyPreferences: () => (v1Calls.push("preferences"), { ok: true }),
+  });
+  assert.equal(v1Ok.ok, true);
+  assert.equal(readImportJournal(legacyStorage), null);
+  assert.deepEqual(v1Calls, ["finance", "python", "preferences"]);
+});
+
+test("GLOBALV2 UTF-8 limits: final file bytes, section bytes and accepted multibyte exports remain re-importable", () => {
+  // Unicode content round-trips and raw-file parse limits use real UTF-8 bytes,
+  // not JavaScript UTF-16 length: maxBytes between text.length and utf8 bytes rejects.
+  const unicodeEnv = envelopeV2({
+    atlas: nativeAtlas({ draft: "<h1>é 漢 😀 Harbor &amp; Pine</h1>" }),
+    preferences: { theme: "light", pythonEditor: "codemirror" },
+  });
+  const unicodeText = serializeGlobalBackup(unicodeEnv);
+  const chars = unicodeText.length;
+  const bytes = utf8Bytes(unicodeText);
+  assert.ok(bytes > chars, `expected UTF-8 bytes ${bytes} > UTF-16 length ${chars}`);
+  assert.throws(() => parseGlobalBackup(unicodeText, { maxBytes: chars }), /Backup too large/);
+  const reparsed = parseGlobalBackup(unicodeText, { maxBytes: bytes });
+  assert.equal(reparsed.atlas.data.drafts["atlas.html-document"].html, "<h1>é 漢 😀 Harbor &amp; Pine</h1>");
+
+  // A Python section under the old 5,000,000-character check but over 5,000,000
+  // real UTF-8 bytes (CJK) is refused before it can enter a global v2 backup.
+  const huge = structuredClone(PYTHON_FIXTURE.data);
+  const revisions = [];
+  for (let i = 0; i < 40; i++) {
+    revisions.push({
+      id: "py-rev-huge-" + i,
+      at: new Date(Date.parse(T0) + i * 1000).toISOString(),
+      kind: i === 0 ? "start" : "autosave",
+      code: "漢".repeat(99_000),
+    });
+  }
+  huge.exercises["py0.ctr"] = { head: revisions[39].id, revisions };
+  huge.attempts = [];
+  huge.help = [];
+  huge.projects = {};
+  const nativeHuge = nativePython(huge);
+  const sectionText = JSON.stringify(nativeHuge);
+  assert.ok(sectionText.length < 5_000_000, "character length stays below the legacy 5M check");
+  assert.ok(utf8Bytes(sectionText) > 5_000_000, "real UTF-8 bytes exceed 5,000,000");
+  assert.throws(() => buildGlobalBackup({ version: 2, finance: nativeFinance(), python: nativeHuge, atlas: nativeAtlas(), preferences: {}, exportedAt: AT }), /Python section too large/i);
+
+  // No ATLAS export -> no version 2 complete backup; explicit v1 remains available and round-trips.
+  assert.throws(() => buildGlobalBackup({ version: 2, finance: nativeFinance(), python: nativePython(), preferences: {}, exportedAt: AT }), /ATLAS export is missing/);
+  const v1 = envelopeV1();
+  assert.equal(v1.version, VERSION);
+  assert.equal(v1.version, 1);
+  assert.deepEqual(Object.keys(v1.sections), ["finance", "python", "preferences"]);
+  assert.equal(parseGlobalBackup(serializeGlobalBackup(v1)).version, 1);
+  assert.equal(parseGlobalBackup(serializeGlobalBackup(v1)).atlas, undefined);
+
+  // Historical native Python version 1 section and historical unknown ATLAS
+  // evaluation reference are accepted inside v2 without credit.
+  const legacyAtlasState = atlasState();
+  legacyAtlasState.attempts.push({
+    id: "atlas-attempt-legacy-999",
+    activityId: "atlas.html-document",
+    version: 999,
+    evaluationRef: "atlas:atlas.html-document@999",
+    at: T2,
+    passed: true,
+    checks: [{ id: "legacy-check", ok: true }],
+    helpEventIds: [],
+    outcome: "independent",
+  });
+  const legacyAtlas = exportAtlasBackup(legacyAtlasState, AT);
+  const pythonV1 = { format: "skilltrail.python.backup", version: 1, exportedAt: AT, data: { schema: "skilltrail.python", version: 1, exercises: {}, attempts: [], help: [] } };
+  const mixedHistory = buildGlobalBackup({ version: 2, finance: nativeFinance(), python: pythonV1, atlas: legacyAtlas, preferences: {}, exportedAt: AT });
+  assert.equal(mixedHistory.sections.python.version, 1);
+  const parsedMixed = parseGlobalBackup(serializeGlobalBackup(mixedHistory));
+  assert.equal(parsedMixed.version, 2);
+  assert.equal(parsedMixed.python.counts.projects, 0);
+  assert.equal(parsedMixed.atlas.data.attempts.some((a) => a.id === "atlas-attempt-legacy-999"), true);
+  const credited = creditedSkills(parsedMixed.atlas.data);
+  assert.equal(credited["web.html-structure.apply"].withHelp, true);
+  assert.equal(credited["web.html-structure.apply"].independent, false, "the unknown historical version never adds independent credit");
+  assert.equal(credited["web.html-structure.apply"].attempts, 1);
+});
+
+test("GLOBALV2 preferences and Python v1 native compatibility", () => {
+  const storing = memory();
+  assert.deepEqual(applyPreferences(storing, { theme: "dark", pythonEditor: "codemirror" }).applied.sort(), ["pythonEditor", "theme"]);
+  assert.deepEqual(readPreferences(storing), { theme: "dark", pythonEditor: "codemirror" });
+  assert.deepEqual(readPreferenceRaw(storing), { theme: "dark", pythonEditor: "codemirror" });
+  assert.throws(() => validatePreferences({ theme: "neon" }), /Invalid value/);
+  const failing = memory({}, { failSet: (k) => k === PREFERENCES.pythonEditor.storageKey });
+  assert.throws(() => applyPreferences(failing, { theme: "light", pythonEditor: "codemirror" }), /could not be saved/);
+  assert.equal(failing.getItem(PREFERENCES.theme.storageKey), null);
+});
