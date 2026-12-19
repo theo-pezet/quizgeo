@@ -238,7 +238,10 @@ def test_atlas_home_explains_prototype_roadmap_and_limits(apage):
     assert "Build pages you can explain" in text
     assert "Foundation prototype — local only" in text
     assert "dedicated browser database (IndexedDB)" in text
-    assert "not included in Backup" in text
+    assert "included in the complete global version 2 backup" in text
+    assert "global version 1 compatibility export does not include ATLAS" in text
+    assert "shown in the Skill passport" in text
+    assert "not included in Backup" not in text
     assert "Public activation stays blocked" in text
     assert "Module 0 · HTML and CSS foundations" in text
     assert "HTML semantics and accessibility" in text
@@ -309,6 +312,154 @@ def test_atlas_hints_mark_guidance_and_never_count_as_independent(apage):
     act(p, "atlas-check")
     assert p.inner_text("#atlasOutcomeTag") == "Solved with guidance"
     assert "1 hint opened before this check" in p.inner_text("#atlasResultSummary")
+    assert p.errors == []
+
+
+def test_atlas_skill_passport_evidence_partial_project_history_and_reload(apage):
+    """ATLAS SKILL PASSPORT 01: durable passport statuses, partial project, real checks and reload."""
+    p = apage
+
+    def open_passport_ready():
+        act(p, "skill")
+        wait_until(p, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+
+    def skill_row(skill):
+        return p.locator(f'[data-atlas-skill="{skill}"]')
+
+    # No practice: six Module 0 skills shown honestly, no project/history, no retention claim.
+    open_passport_ready()
+    assert p.locator("#atlasPassport [data-atlas-skill]").count() == 6
+    for skill in (
+        "web.html-structure.apply",
+        "web.html-headings.apply",
+        "web.html-sections-links.apply",
+        "web.html-accessibility.apply",
+        "web.css-selectors.apply",
+        "web.css-box-model.apply",
+    ):
+        row = skill_row(skill)
+        assert row.get_attribute("data-atlas-evidence") == "none"
+        cells = [c.strip() for c in row.locator("td").all_inner_texts()]
+        assert cells[1] == "Not practised yet"
+        assert cells[2:5] == ["0", "0", "0"]
+        assert "Retention not assessed yet" in cells[5]
+    passport_text = p.inner_text("#atlasPassport")
+    assert "does not display or credit" not in passport_text
+    assert "Retention not assessed yet" in passport_text
+    assert "not enough distinct, spaced activities" in passport_text
+    assert "included in the complete global version 2 backup" in passport_text
+    assert "not part of the version 1 compatibility export" in passport_text
+    assert p.locator("#atlasPassportNoProject").count() == 1
+    assert p.locator("#atlasPassportNoHistory").count() == 1
+
+    # Assisted success on atlas.html-document -> guidance only, never independent.
+    open_work(p, "atlas.html-document")
+    assert "included in the complete global version 2 backup" in p.inner_text("main")
+    assert "not in the version 1 compatibility export" in p.inner_text("main")
+    act(p, "atlas-hint")
+    wait_status(p, "saved")
+    fill_solution(p, "atlas.html-document")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved with guidance"
+    open_passport_ready()
+    row = skill_row("web.html-structure.apply")
+    assert row.get_attribute("data-atlas-evidence") == "with-help"
+    cells = [c.strip() for c in row.locator("td").all_inner_texts()]
+    assert cells[1] == "Solved with guidance"
+    assert cells[2:5] == ["0", "1", "0"]
+    assert skill_row("web.css-selectors.apply").get_attribute("data-atlas-evidence") == "none"
+    assert p.locator("#atlasPassportHistory li").count() == 1
+    history = p.inner_text("#atlasPassportHistory")
+    assert "Solved with guidance" in history and "1 hint" in history
+    assert "atlas:atlas.html-document@1" in history
+    assert "Skills credited:" in history and "web.html-structure.apply" in history
+
+    # Independent success on atlas.css-box-model -> solved on your own.
+    open_work(p, "atlas.css-box-model")
+    fill_solution(p, "atlas.css-box-model")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    open_passport_ready()
+    own_row = skill_row("web.css-box-model.apply")
+    assert own_row.get_attribute("data-atlas-evidence") == "independent"
+    own_cells = [c.strip() for c in own_row.locator("td").all_inner_texts()]
+    assert own_cells[1] == "Solved on your own"
+    assert own_cells[2:5] == ["1", "0", "0"]
+    assert p.locator("#atlasPassportHistory li").count() == 2
+
+    # Partial project: one real deterministic check fails (heading hierarchy).
+    # Only the checks mapped to each skill plus the integrity gates decide credit:
+    # five skills are demonstrated, heading skill is NOT credited, never all six.
+    open_work(p, "atlas.company-page")
+    sol = solution(p, "atlas.company-page")
+    partial_html = sol["html"].replace(
+        "<h2>About us</h2>",
+        "<h1>About Harbor &amp; Pine</h1>\n        <h2>About us</h2>",
+    )
+    assert partial_html != sol["html"]
+    p.fill("#atlasHtml", partial_html)
+    p.fill("#atlasCss", sol["css"])
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Not yet complete"
+    failed = p.locator("#atlasChecks li.fail")
+    assert failed.count() == 1
+    assert "One h1 and no skipped heading levels" in failed.first.inner_text()
+    assert p.locator("#atlasChecks li.pass").count() == 15
+    open_passport_ready()
+    wait_until(p, "document.querySelector('[data-atlas-skill=\"web.html-headings.apply\"]')?.dataset.atlasEvidence === 'not-yet'")
+    heading_row = skill_row("web.html-headings.apply")
+    assert heading_row.get_attribute("data-atlas-evidence") == "not-yet"
+    heading_cells = [c.strip() for c in heading_row.locator("td").all_inner_texts()]
+    assert heading_cells[1] == "Not yet complete"
+    assert heading_cells[2:5] == ["0", "0", "1"]
+    # Five other skills demonstrated by the project checks; structure also keeps its assisted proof.
+    for skill in (
+        "web.html-sections-links.apply",
+        "web.html-accessibility.apply",
+        "web.css-selectors.apply",
+    ):
+        assert skill_row(skill).get_attribute("data-atlas-evidence") == "independent", skill
+    structure_cells = [c.strip() for c in skill_row("web.html-structure.apply").locator("td").all_inner_texts()]
+    assert structure_cells[2:5] == ["1", "1", "0"]
+    projects = p.locator("#atlasPassportProjectsTable tbody tr")
+    assert projects.count() == 1
+    project_text = projects.first.inner_text()
+    assert "15 / 16" in project_text and "Not yet complete" in project_text
+    assert "Not yet:" in project_text and "web.html-headings.apply" in project_text
+
+    # Complete project now independently demonstrates heading skill too; history keeps the partial attempt.
+    open_work(p, "atlas.company-page")
+    fill_solution(p, "atlas.company-page")
+    act(p, "atlas-check")
+    wait_status(p, "saved")
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    open_passport_ready()
+    wait_until(p, "document.querySelector('[data-atlas-skill=\"web.html-headings.apply\"]')?.dataset.atlasEvidence === 'independent'")
+    heading_row = skill_row("web.html-headings.apply")
+    heading_cells = [c.strip() for c in heading_row.locator("td").all_inner_texts()]
+    assert heading_cells[1] == "Solved on your own"
+    assert heading_cells[2:5] == ["1", "0", "1"]
+    projects = p.locator("#atlasPassportProjectsTable tbody tr")
+    assert projects.count() == 2
+    assert "16 / 16" in projects.nth(0).inner_text() and "Solved on your own" in projects.nth(0).inner_text()
+    assert "15 / 16" in projects.nth(1).inner_text() and "Not yet complete" in projects.nth(1).inner_text()
+    assert p.locator("#atlasPassportHistory li").count() == 4
+    assert "Retention not assessed yet" in p.inner_text("#atlasPassportRetention")
+
+    # History and evidence survive reload from the dedicated IndexedDB document.
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_passport_ready()
+    wait_until(p, "document.querySelector('[data-atlas-skill=\"web.html-headings.apply\"]')?.dataset.atlasEvidence === 'independent'")
+    assert p.locator("#atlasPassportHistory li").count() == 4
+    assert p.locator("#atlasPassportProjectsTable tbody tr").count() == 2
+    assert skill_row("web.html-structure.apply").get_attribute("data-atlas-evidence") == "independent"
+    assert [c.strip() for c in skill_row("web.html-structure.apply").locator("td").all_inner_texts()][2:5] == ["2", "1", "0"]
+    assert skill_row("web.html-headings.apply").get_attribute("data-atlas-evidence") == "independent"
+    assert [c.strip() for c in skill_row("web.html-headings.apply").locator("td").all_inner_texts()][1] == "Solved on your own"
     assert p.errors == []
 
 
@@ -763,6 +914,15 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     assert page2.inner_text("#atlasOutcomeTag") == "Solved with guidance"
     assert page2.locator("#atlasHint1").count() == 1
     assert page2.locator("#atlasChecks li.pass").count() >= 7
+    # Restored native backup produces the real passport evidence (guidance only, once).
+    act(page2, "skill")
+    wait_until(page2, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    restored_row = page2.locator('[data-atlas-skill="web.html-structure.apply"]')
+    assert restored_row.get_attribute("data-atlas-evidence") == "with-help"
+    assert [c.strip() for c in restored_row.locator("td").all_inner_texts()][2:5] == ["0", "1", "0"]
+    assert page2.locator("#atlasPassportHistory li").count() == 1
+    open_work(page2, "atlas.html-document")
+    wait_status(page2, "saved")
 
     # Double import: preview shows duplicates and confirming adds nothing.
     act(page2, "atlas-home")
@@ -785,6 +945,13 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     page2.wait_for_selector("#nav button")
     open_atlas(page2)
     assert "1 of 7 work items checked successfully" in page2.inner_text("#atlasSessionSummary")
+    # Double import did not double attribution: same single guided success in the passport.
+    act(page2, "skill")
+    wait_until(page2, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    after_double_row = page2.locator('[data-atlas-skill="web.html-structure.apply"]')
+    assert after_double_row.get_attribute("data-atlas-evidence") == "with-help"
+    assert [c.strip() for c in after_double_row.locator("td").all_inner_texts()][2:5] == ["0", "1", "0"]
+    assert page2.locator("#atlasPassportHistory li").count() == 1
     assert errors == []
     ctx2.close()
 
@@ -869,6 +1036,14 @@ def test_atlas_storage_quota_failure_reports_storage_error_and_preserves_draft(a
     assert "Saved on this device" not in status_text
     assert "Quota failure marker preserved." in p.input_value("#atlasHtml")
     assert atlas_db_state(p)["state"] is None, "the failed transaction did not write a partial state"
+    # A successful-looking check under the same failed store is only an
+    # optimistic memory result: it must never credit the durable passport.
+    p.fill("#atlasHtml", marker_html)
+    p.fill("#atlasCss", sol["css"])
+    act(p, "atlas-check")
+    wait_status(p, "storage-error", 10000)
+    assert p.inner_text("#atlasOutcomeTag") == "Solved on your own"
+    assert atlas_db_state(p)["state"] is None
     # Export still captures the on-screen draft so nothing is silently lost.
     act(p, "atlas-home")
     with p.expect_download() as dl:
@@ -879,6 +1054,17 @@ def test_atlas_storage_quota_failure_reports_storage_error_and_preserves_draft(a
     data = json.loads(exported.read_text(encoding="utf-8"))
     assert "Quota failure marker preserved." in data["data"]["drafts"]["atlas.html-document"]["html"]
     assert "not saved" in p.inner_text("#atlasBackupStatus")
+    act(p, "skill")
+    wait_until(p, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    assert p.locator("#atlasPassportStorageNotice").count() == 1
+    notice = p.inner_text("#atlasPassportStorageNotice")
+    assert "not confirmed as saved and are not credited" in notice
+    assert "no room left" in notice
+    row = p.locator('[data-atlas-skill="web.html-structure.apply"]')
+    assert row.get_attribute("data-atlas-evidence") == "none"
+    assert [c.strip() for c in row.locator("td").all_inner_texts()][1:5] == ["Not practised yet", "0", "0", "0"]
+    assert p.locator("#atlasPassportNoHistory").count() == 1
+    assert "Solved on your own" not in p.inner_text("#atlasPassportSkills")
     assert p.errors == []
 
 
@@ -1008,6 +1194,20 @@ def test_atlas_historical_unknown_references_reopen_and_credit_nothing(apage, tm
     assert doc3["drafts"]["atlas.html-document"]["html"] == "<h1>Still writable after reopen</h1>"
     assert doc3["attempts"][0]["evaluationRef"] == "atlas:atlas.html-document@999"
     assert p.evaluate("async (d) => (await import('/atlas/contract.mjs')).creditedSkills(d)", doc3) == {}
+    # The durable passport keeps the unknown historical attempt visible but credits nothing.
+    act(p, "skill")
+    wait_until(p, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    assert p.locator("#atlasPassportUnresolved").count() == 1
+    unresolved_text = p.inner_text("#atlasPassportUnresolved")
+    assert "atlas:atlas.html-document@999" in unresolved_text and "not credited to any skill" in unresolved_text
+    assert p.locator("#atlasPassport [data-atlas-skill]").count() == 6
+    for row in p.locator("#atlasPassport [data-atlas-skill]").all():
+        assert row.get_attribute("data-atlas-evidence") == "none"
+        assert [c.strip() for c in row.locator("td").all_inner_texts()][2:5] == ["0", "0", "0"]
+    history_item = p.locator('#atlasPassportHistory li[data-atlas-attempt="attempt-legacy-v999"]')
+    assert history_item.count() == 1
+    assert history_item.get_attribute("data-atlas-known") == "false"
+    assert "not recognised: preserved, not credited" in history_item.inner_text()
     assert p.errors == []
 
 

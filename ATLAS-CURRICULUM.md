@@ -49,3 +49,34 @@ Chaque activité et le projet comportent **3 indices progressifs** (`hints`). Le
 - `curriculum/inventory/mobile-web.json` est un instantané en lecture seule des 48 unités HTML/CSS/JS/sécurité (9 + 9 + 21 + 9) et 344 cartes, généré par `node academy/tools/mobile-web-inventory.mjs` sans modifier les fichiers mobiles.
 - `academy/atlas/curriculum.test.mjs` vérifie la forme de la carte, l'unicité des ids, l'existence de chaque unité/carte dans l'instantané, la couverture des compétences Module 0, les décisions `practice-planned` et le projet. Comme pour Python, les tests Academy lisent l'instantané commité, jamais les fichiers mobiles en direct, afin qu'un commit mobile ne casse pas Academy ; rafraîchir l'instantané reste une décision Academy explicite.
 - Les liens portent la mention « to be confirmed by Théo and ChatGPT » : la correspondance mobile ↔ concepts est une proposition documentée à revoir par la direction technique, pas une validation pédagogique automatique.
+
+## 4. ATLAS SKILL PASSPORT 01 — politique `atlas@1` et correspondance contrôles → compétences (2026-12-19)
+
+**Politique formalisée (`academy/atlas/contract.mjs`, `ATLAS_EVIDENCE_POLICY`, `atlasEvidence`) :**
+
+- Seuls les faits enregistrés par une vérification déterministe comptent ; saisir un brouillon, mettre à jour l'aperçu ou exécuter la page n'est jamais une preuve.
+- **Portes d'intégrité communes** à tout crédit : `document-structure`, `css-contradictions`, `safe-content`. Si une porte échoue, aucune compétence n'est créditée, même si des contrôles spécifiques passent.
+- Une compétence n'est créditée que si **tous les contrôles qui lui sont explicitement associés** dans le référentiel figé passent, en plus des portes. Un mini-projet partiellement réussi ne crédite donc que les compétences réellement démontrées, jamais automatiquement les six.
+- Statuts distincts : `Not practised yet` (aucune tentative), `Not yet complete` (tentatives sans compétence créditée), `Solved with guidance` (réussites uniquement assistées), `Solved on your own` (au moins une réussite autonome). Les compteurs **autonome / avec aide / non encore complet** restent séparés.
+- Une aide ouverte avant la vérification rend la tentative `with-help` pour toutes les compétences qu'elle crédite ; ouvrir une aide après une réussite ne réécrit pas le passé.
+- **Références historiques :** `evaluationRef` est conservé ; une référence inconnue reste visible dans l'historique et signalée « non reconnue — non créditée », sans aucun crédit.
+- **Rétention :** aucune preuve de rétention n'est revendiquée (`retentionClaim: false`) tant que Module 0 ne propose qu'une activité dédiée par compétence et un projet partagé, insuffisants pour des activités distinctes espacées.
+
+**Correspondance explicite (référentiels `@1` figés).** Portes communes à toutes les lignes : `document-structure`, `css-contradictions`, `safe-content`.
+
+| Activité / projet | ID | Compétence | Contrôles spécifiques associés |
+|---|---|---|---|
+| Structure d'un document HTML (9 contrôles) | `atlas.html-document` | `web.html-structure.apply` | `doctype`, `html-lang`, `title`, `charset`, `viewport`, `body-content` |
+| Titres et hiérarchie sémantique (7) | `atlas.html-headings` | `web.html-headings.apply` | `single-h1`, `three-headings`, `first-heading-h1`, `heading-hierarchy` |
+| Sections, listes et liens (7) | `atlas.html-sections-links` | `web.html-sections-links.apply` | `landmarks`, `main-sections`, `services-list`, `nav-links` |
+| Accessibilité élémentaire (8) | `atlas.html-accessibility` | `web.html-accessibility.apply` | `lang`, `main-and-h1`, `nav-label`, `skip-link`, `descriptive-links` |
+| Sélecteurs CSS et propriétés (7) | `atlas.css-selectors` | `web.css-selectors.apply` | `body-typography`, `header-colours`, `h1-size`, `link-colour` |
+| Box model et espacement (7) | `atlas.css-box-model` | `web.css-box-model.apply` | `box-sizing`, `card-padding`, `card-border`, `card-margin` |
+| Mini-projet professionnel (16) | `atlas.company-page` | `web.html-structure.apply` | `doctype-lang`, `head-meta` |
+| Mini-projet professionnel | `atlas.company-page` | `web.html-headings.apply` | `heading-hierarchy` |
+| Mini-projet professionnel | `atlas.company-page` | `web.html-sections-links.apply` | `landmarks`, `sections`, `services-list`, `nav-links` |
+| Mini-projet professionnel | `atlas.company-page` | `web.html-accessibility.apply` | `accessibility` |
+| Mini-projet professionnel | `atlas.company-page` | `web.css-selectors.apply` | `css-typography`, `css-header` |
+| Mini-projet professionnel | `atlas.company-page` | `web.css-box-model.apply` | `css-box-sizing`, `css-content-layout`, `css-section-spacing` |
+
+**Passeport durable (`academy/atlas/ui.mjs`, `atlasEvidence`) :** lorsque ATLAS est activé (`?atlas=1` sur loopback), la section Skill passport affiche les six compétences du Module 0 avec leur meilleur niveau de preuve, les compteurs de réussites autonomes, assistées et de tentatives non encore complètes, la mention explicite « Retention not assessed yet », les résultats réels du projet professionnel (date, résultat, contrôles réussis / total, compétences démontrées et non encore démontrées) et l'historique des tentatives avec leur `evaluationRef`. La source est le dernier snapshot confirmé par une transaction IndexedDB (`confirmedSnapshot`) : une tentative optimiste non enregistrée ou une écriture en erreur n'est jamais créditée, et un avertissement explicite est affiché en cas d'erreur de stockage. En mode normal sans activation ATLAS, aucune interface expérimentale, section de passeport ni preuve ATLAS n'est exposée. Les informations ATLAS indiquent que la sauvegarde globale v2 inclut ATLAS (contrairement à l'export v1 de compatibilité). Voir `ATLAS-SKILL-PASSPORT-01-REPORT.md`.

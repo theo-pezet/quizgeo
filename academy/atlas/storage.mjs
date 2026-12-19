@@ -185,6 +185,7 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
   const message = problem?.message ?? String(problem ?? "Storage is unavailable.");
   const failure = Object.assign(Error(message), { name: problem?.name ?? "AtlasStorageError" });
   let doc = createAtlasState();
+  const confirmedDoc = createAtlasState();
   function attempt(mutator, optimistic) {
     let next;
     try {
@@ -220,6 +221,7 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     canWrite: () => false,
     onError: () => () => {},
     snapshot: () => cloneAtlasState(doc),
+    confirmedSnapshot: () => cloneAtlasState(confirmedDoc),
     storageInfo: () => ({ engine: "memory", database: null, databaseVersion: null, store: null, stateVersion: ATLAS_STATE_VERSION, rev: 0, fresh: true, writable: false }),
     meta: () => null,
     close: () => {},
@@ -270,6 +272,10 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
 
   const initialProblem = writable ? null : "Another tab is active: this tab can read your ATLAS work but not save it.";
   let currentDoc = doc;
+  // Last document confirmed by a completed IndexedDB transaction. Optimistic
+  // in-memory writes are visible to the editor but never used as passport
+  // evidence until they are actually committed (or on any storage failure).
+  let confirmedDoc = cloneAtlasState(doc);
   let storedRev = stateRec?.rev ?? 0;
   let queuedRev = storedRev;
   let chain = Promise.resolve();
@@ -314,6 +320,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
         const result = await writeTransaction(db, text, expected, meta, now());
         meta = result.meta;
         storedRev = result.rev;
+        if (optimistic) confirmedDoc = cloneAtlasState(next);
         if (pendingRejection && seq > pendingRejection.seq) pendingRejection = null;
         return { ok: true, rev: storedRev };
       } catch (e) {
@@ -327,7 +334,10 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       () => undefined,
     );
     return operation.then((result) => {
-      if (result.ok && !optimistic) currentDoc = next;
+      if (result.ok && !optimistic) {
+        currentDoc = next;
+        confirmedDoc = cloneAtlasState(next);
+      }
       return result;
     });
   }
@@ -429,6 +439,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       return () => listeners.delete(listener);
     },
     snapshot: () => cloneAtlasState(currentDoc),
+    confirmedSnapshot: () => cloneAtlasState(confirmedDoc),
     storageInfo: () => ({
       engine: "IndexedDB",
       database: ATLAS_DB_NAME,

@@ -312,6 +312,13 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
             assert atlas_saved(b)["state"]["doc"] == ATLAS_STATE
             assert b.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "dark"
             assert b.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
+            # Restored global v2 ATLAS attempt is real durable passport evidence (guidance only, once).
+            act(b, "skill")
+            wait_until(b, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+            restored_row = b.locator('[data-atlas-skill="web.html-structure.apply"]')
+            assert restored_row.get_attribute("data-atlas-evidence") == "with-help"
+            assert [c.strip() for c in restored_row.locator("td").all_inner_texts()][2:5] == ["0", "1", "0"]
+            assert b.locator("#atlasPassportHistory li").count() == 1
             before_second = preseed_journal_snapshot(b)
 
             # Double import: 0 new records, duplicates recognised in every section, nothing changes.
@@ -328,6 +335,13 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
             wait_until(b, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
             reload(b)
             assert preseed_journal_snapshot(b) == before_second
+            # Double global v2 import did not double attribution in the durable passport.
+            act(b, "skill")
+            wait_until(b, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+            after_row = b.locator('[data-atlas-skill="web.html-structure.apply"]')
+            assert after_row.get_attribute("data-atlas-evidence") == "with-help"
+            assert [c.strip() for c in after_row.locator("td").all_inner_texts()][2:5] == ["0", "1", "0"]
+            assert b.locator("#atlasPassportHistory li").count() == 1
             assert not b.errors and not a.errors
         finally:
             ctx_b.close()
@@ -590,6 +604,16 @@ def test_global_v2_normal_mode_explicit_v1_compat_and_refusal_atlas_unavailable(
         assert "ATLAS" in panel and "unavailable in this normal mode" in panel
         assert "global version 2 backup cannot be produced" in panel
         assert "global v1 compatibility" in panel
+        limits_v1 = a.inner_text("#globalLimitsNote")
+        assert "Global version 1 compatibility (QA6) limits:" in limits_v1
+        assert "5,000,000 JavaScript characters each (historical character count, not UTF-8 bytes)" in limits_v1
+        assert "no per-section UTF-8 limit is applied to version 1" in limits_v1
+        assert "Version 1 never includes ATLAS" in limits_v1
+        limits_v2 = a.inner_text("#globalV2LimitsNote")
+        assert "Global version 2 (complete) limits:" in limits_v2
+        assert "strict limit of 5,000,000 UTF-8 bytes" in limits_v2
+        assert "no data is truncated" in limits_v2
+        assert "version 2 export is refused with an explicit message" in limits_v2
         dl = download_click(a, '[data-action="global-export"]')
         v1_path = tmp_path / "global-v1-normal.json"
         dl.save_as(v1_path)
@@ -663,6 +687,8 @@ def test_global_v2_normal_mode_explicit_v1_compat_and_refusal_atlas_unavailable(
         c.wait_for_selector("#exportPanel")
         panel = c.inner_text("#exportPanel")
         assert "global v2" in panel and "Export global v1 compatibility (QA6 — no ATLAS)" in panel
+        assert "5,000,000 JavaScript characters each (historical character count, not UTF-8 bytes)" in c.inner_text("#globalLimitsNote")
+        assert "strict limit of 5,000,000 UTF-8 bytes" in c.inner_text("#globalV2LimitsNote")
         dl = download_click(c, '[data-action="global-export-v1"]')
         explicit_v1 = tmp_path / "global-v1-atlas-enabled.json"
         dl.save_as(explicit_v1)

@@ -721,6 +721,63 @@ test("PERSISTENCE REVIEW01 AP-003: a rejected draft keeps the previous saved ver
   store.close();
 });
 
+test("ATLAS SKILL PASSPORT: confirmedSnapshot advances only after commit and excludes failed optimistic attempts", async () => {
+  let failStatePut = false;
+  const idb = fakeIndexedDB({
+    failPut: (key) => (failStatePut && key === ATLAS_STATE_KEY ? { name: "QuotaExceededError", message: "Synthetic quota failure" } : null),
+  });
+  const store = await storeDb(idb, true, () => T0);
+  assert.equal(store.confirmedSnapshot().attempts.length, 0);
+  const firstAttempt = createAtlasAttempt({
+    id: "saved-attempt",
+    activityId: "atlas.html-document",
+    version: 1,
+    passed: true,
+    checks: checksFor("atlas.html-document"),
+    helpEventIds: [],
+    at: T1,
+  });
+  const first = await store.saveCheck({
+    activityId: "atlas.html-document",
+    html: "<!doctype html><html lang='en'>…</html>",
+    css: "",
+    attempt: firstAttempt,
+    at: T1,
+  });
+  assert.equal(first.ok, true);
+  assert.equal((await store.flush()).ok, true);
+  assert.equal(store.confirmedSnapshot().attempts.length, 1);
+  assert.equal(store.confirmedSnapshot().attempts[0].id, "saved-attempt");
+  assert.deepEqual(creditedSkills(store.confirmedSnapshot()), {
+    "web.html-structure.apply": { independent: true, withHelp: false, attempts: 1 },
+  });
+
+  failStatePut = true;
+  const secondAttempt = createAtlasAttempt({
+    id: "unsaved-attempt",
+    activityId: "atlas.html-document",
+    version: 1,
+    passed: true,
+    checks: checksFor("atlas.html-document"),
+    helpEventIds: [],
+    at: T2,
+  });
+  const second = await store.saveCheck({
+    activityId: "atlas.html-document",
+    html: "<!doctype html><html lang='en'>…</html>",
+    css: "",
+    attempt: secondAttempt,
+    at: T2,
+  });
+  assert.equal(second.ok, false);
+  assert.equal(store.doc.attempts.length, 2, "the editor's optimistic document may include the unsaved attempt");
+  assert.equal(store.confirmedSnapshot().attempts.length, 1, "the confirmed snapshot keeps only the committed attempt");
+  assert.equal(store.confirmedSnapshot().attempts[0].id, "saved-attempt");
+  assert.equal(creditedSkills(store.confirmedSnapshot())["web.html-structure.apply"].attempts, 1, "failed write never increases credited evidence");
+  assert.equal(store.error()?.name, "QuotaExceededError");
+  store.close();
+});
+
 test("PERSISTENCE01 preview: internal fragment links resolve inside the same srcdoc document without changing CSP", () => {
   const preview = renderPreviewDocument({
     html: '<!doctype html><html lang="en"><head><title>x</title></head><body><a href="#main">Skip to main content</a><main id="main">Main</main><a href="https://evil.invalid">External</a><script>window.__x=1</script></body></html>',

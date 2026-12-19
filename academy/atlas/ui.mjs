@@ -3,9 +3,10 @@
 // explicit Saving…/Saved/Read-only/Storage error states, keeps unsaved drafts
 // on screen/sessionStorage on failure, and offers native ATLAS export/import
 // plus the adapter hooks used by ACADEMY GLOBAL BACKUP V2 (global version 2).
-// ATLAS evidence is still not integrated into the durable global passport,
-// global backup v1 stays unchanged without ATLAS, and public activation stays
-// disabled outside the explicit local ?atlas=1 development opt-in.
+// ATLAS evidence is projected into the durable Skill passport when ATLAS is
+// enabled; only confirmed saved attempts are credited, global backup v1 stays
+// unchanged without ATLAS, and public activation stays disabled outside the
+// explicit local ?atlas=1 development opt-in.
 
 import { ATLAS_ACTIVITIES, ATLAS_PROJECT, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, ATLAS_MODULE_0, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
@@ -17,6 +18,7 @@ import {
   createAtlasAttempt,
   createAtlasHelpEvent,
   outcomeLabel,
+  atlasEvidence,
   exportAtlasBackup,
   parseAtlasBackup,
   previewAtlasMerge,
@@ -230,12 +232,16 @@ export function createAtlasUI(ctx) {
       store.onError(() => {
         saving = false;
         updateSaveStatusDom();
+        if (document.getElementById("atlasPassport")) rerender();
       });
       if (canWriteInitially) await restoreDraft();
     } catch (e) {
       store = createAtlasMemoryStore({ problem: e, now: () => new Date().toISOString() });
       ui.storageNotice = e?.message ?? String(e);
-      store.onError(() => updateSaveStatusDom());
+      store.onError(() => {
+        updateSaveStatusDom();
+        if (document.getElementById("atlasPassport")) rerender();
+      });
     }
     rerender();
     return store;
@@ -314,6 +320,9 @@ export function createAtlasUI(ctx) {
             else keepDraft();
           } catch {}
         }
+        // The Skill passport reads confirmed snapshots; refresh it if a write
+        // just committed or failed while the passport is the visible page.
+        if (document.getElementById("atlasPassport")) rerender();
         return res;
       })
       .catch((e) => {
@@ -321,6 +330,7 @@ export function createAtlasUI(ctx) {
         saving = false;
         if (edit) rememberDraft(edit);
         updateSaveStatusDom();
+        if (document.getElementById("atlasPassport")) rerender();
         return { ok: false, error: lastWriteError };
       });
     return tracked;
@@ -425,11 +435,11 @@ export function createAtlasUI(ctx) {
         "Build pages you can explain",
         "ATLAS is the future web development laboratory: build real interfaces, inspect your code, find your errors and complete professional projects. The mobile app teaches the concepts; Academy lets you apply them.",
       ) +
-      `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is not included in Backup (global backup v1) or the durable passport yet. Public activation stays blocked.</div>` +
+      `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>` +
       saveStatusHtml() +
       storageNoticeHtml() +
       `<div class="section"><div class="sectionhead"><h2>${esc(ATLAS_MODULE_0.title)}</h2><span class="tag">Foundation slice</span></div><p class="muted">${esc(ATLAS_MODULE_0.summary)}</p><div class="rows">${rows}</div><p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p></div>` +
-      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It does not include Finance, Python or global preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}<p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is not part of the global Backup v1 or durable passport evidence yet.</p></div>` +
+      `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It contains ATLAS only; for all four sections use Backup, whose global version 2 export includes ATLAS, Finance &amp; Analytics, the Python workspace and preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}<p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is included in the complete global version 2 backup (not in the version 1 compatibility export), and saved ATLAS attempts and help feed the Skill passport on this device.</p></div>` +
       `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
       `<div class="section panel"><h2>Module 0 skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
     );
@@ -505,7 +515,7 @@ export function createAtlasUI(ctx) {
       ) +
       saveStatusHtml() +
       storageNoticeHtml() +
-      `<div class="section panel"><p class="muted">${esc(item.brief)}</p><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — not in Backup (global backup v1) or the durable passport.</strong></p></div>` +
+      `<div class="section panel"><p class="muted">${esc(item.brief)}</p><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — included in the complete global version 2 backup (not in the version 1 compatibility export) and shown in the Skill passport.</strong></p></div>` +
       `<div class="atlas-work">` +
       `<div class="atlas-main">` +
       `<div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>` +
@@ -928,7 +938,71 @@ export function createAtlasUI(ctx) {
   }
 
   function passport() {
-    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS work is saved on this device in its own local database. Durable ATLAS evidence is not integrated into the global Skill passport yet: this informational section does not display or credit saved attempts or skills. Local records are practice facts, not a certificate. Policy reference: <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`;
+    if (!store) {
+      prepare();
+      return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny" id="atlasPassportLoading" role="status">Opening saved ATLAS evidence…</p></div>`;
+    }
+    // Evidence is always projected from the last document confirmed by a
+    // completed IndexedDB transaction. Optimistic in-memory attempts from an
+    // in-flight or failed write are never credited here. If a write fails, the
+    // passport says so explicitly; if one is still saving, it refreshes when
+    // the transaction settles.
+    const data = store.confirmedSnapshot();
+    const evidence = atlasEvidence(data);
+    const storageFailed = Boolean(store.error());
+    const storageNotice = storageFailed
+      ? `<p class="notice" id="atlasPassportStorageNotice" role="alert"><strong>ATLAS storage error.</strong> Recent ATLAS changes are not confirmed as saved and are not credited here; only confirmed saved records are shown. ${esc(store.error()?.message ?? "Storage is unavailable.")}</p>`
+      : saving
+        ? '<p class="tiny muted" id="atlasPassportSaving" role="status">Saving ATLAS work… newly checked evidence appears in the passport after the write is confirmed.</p>'
+        : "";
+    const unresolvedNotice = evidence.unresolved.length
+      ? `<p class="notice" id="atlasPassportUnresolved" role="status"><strong>Unknown historical evaluation reference${evidence.unresolved.length === 1 ? "" : "s"}.</strong> ${evidence.unresolved.length} attempt${evidence.unresolved.length === 1 ? " is" : "s are"} preserved in ATLAS work and shown in the history below, but not credited to any skill: ${evidence.unresolved.map((u) => `<code>${esc(u.evaluationRef)}</code>`).join(", ")}.</p>`
+      : "";
+    const skillRows = Object.entries(ATLAS_SKILLS)
+      .map(([id, label]) => {
+        const entry = evidence.skills[id] ?? {
+          status: "none",
+          label: ATLAS_EVIDENCE_POLICY.noPractice,
+          independent: 0,
+          withHelp: 0,
+          notYet: 0,
+          retention: { label: ATLAS_EVIDENCE_POLICY.retentionLabel },
+        };
+        return `<tr data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td><span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span></td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
+      })
+      .join("");
+    const projectAttempts = evidence.attempts.filter((attempt) => attempt.activityId === ATLAS_PROJECT.id).reverse();
+    const projectHtml = projectAttempts.length
+      ? `<div class="tablewrap"><table class="table" id="atlasPassportProjectsTable"><thead><tr><th scope="col">Date</th><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Skills demonstrated</th></tr></thead><tbody>${projectAttempts
+          .map((attempt) => {
+            const credited = attempt.creditedSkills;
+            const notYet = ATLAS_PROJECT.skills.filter((skill) => !credited.includes(skill));
+            const skillsCell = credited.length
+              ? credited.map((skill) => `<code>${esc(skill)}</code>`).join(", ") + (notYet.length ? `<br><span class="tiny muted">Not yet: ${notYet.map((skill) => `<code>${esc(skill)}</code>`).join(", ")}</span>` : "")
+              : "No skill credited";
+            return `<tr data-atlas-project-attempt="${esc(attempt.id)}"><td>${esc(attempt.at.slice(0, 10))}</td><td>${esc(attempt.outcomeLabel)}</td><td>${attempt.passedChecks} / ${attempt.totalChecks}</td><td class="tiny">${skillsCell}</td></tr>`;
+          })
+          .join("")}</tbody></table></div>`
+      : '<p class="muted tiny" id="atlasPassportNoProject">No project attempt recorded yet.</p>';
+    const historyRows = evidence.attempts
+      .slice()
+      .reverse()
+      .map((attempt) => {
+        const work = atlasWorkItem(attempt.activityId);
+        const title = work ? work.title : attempt.activityId;
+        const kind = work ? (work.kind === "project" ? "PROJECT" : "ACTIVITY") : "UNKNOWN REFERENCE";
+        const creditsText = attempt.known
+          ? attempt.creditedSkills.length
+            ? "Skills credited: " + attempt.creditedSkills.map((skill) => `<code>${esc(skill)}</code>`).join(", ")
+            : "No skill credited"
+          : "Historical evaluation reference not recognised: preserved, not credited.";
+        return `<li data-atlas-attempt="${esc(attempt.id)}" data-atlas-known="${attempt.known ? "true" : "false"}"><strong>${esc(attempt.at.slice(0, 10))}</strong> · ${esc(title)} (${esc(kind)}) · <strong>${esc(attempt.outcomeLabel)}</strong> · ${attempt.passedChecks} / ${attempt.totalChecks} checks · ${attempt.helpCount} hint${attempt.helpCount === 1 ? "" : "s"} · <code>${esc(attempt.evaluationRef)}</code><br><span class="tiny muted">${creditsText}</span></li>`;
+      })
+      .join("");
+    const historyHtml = evidence.attempts.length
+      ? `<ol class="tiny" id="atlasPassportHistory">${historyRows}</ol>`
+      : '<p class="muted tiny" id="atlasPassportNoHistory">No ATLAS attempt recorded yet.</p>';
+    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS evidence is stored on this device in its dedicated IndexedDB database and shown here when ATLAS is enabled. A skill is credited only after a recorded deterministic check: the integrity gates and every check mapped to that skill in its frozen referential must pass. A partially successful project credits only the skills actually demonstrated, never all skills automatically. Drafts, previews and plain runs are not evidence. Local records are practice facts, not a certificate or tamper-proof proof.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><h3>Professional project results</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Attempt history</h3>${historyHtml}<p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>`;
   }
 
   return {
