@@ -456,6 +456,19 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     await flushPending();
     return structuredClone(exportBackup(st(), at));
   }
+  async function exportCompleteBackup(at = new Date().toISOString()) {
+    await prepare();
+    if (!ctx.writable() || st().readOnly()) {
+      throw Error("Python saving is disabled in this tab (read-only or another tab active). A complete global version 2 backup requires the active writable tab; no complete backup was produced.");
+    }
+    await flushPending();
+    const s = st();
+    if (!ctx.writable() || s.readOnly() || s.problem() || backing?.error?.() || timer || pendingEdit) {
+      const why = backing?.error?.()?.message ?? s.problem() ?? "a pending Python draft or save is not confirmed";
+      throw Error("Python storage is not in a confirmed state (" + why + "). A complete global version 2 backup was not produced.");
+    }
+    return structuredClone(exportBackup(s, at));
+  }
   async function dataSnapshot() {
     await prepare();
     const s = st();
@@ -1176,5 +1189,5 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
   const crumb = (page) =>
     page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page === "python:reviews" ? "Python workspace · Reviews" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
-  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, dataSnapshot, applyBackupText, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, applyBackupText, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

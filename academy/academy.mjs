@@ -18,13 +18,18 @@ import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
+import { createAtlasUI } from "./atlas/ui.mjs";
+import { isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { lessonById, LESSONS, lessonSkills } from "./content/index.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
+  VERSION_V1,
+  VERSION_V2,
   buildGlobalBackup,
   parseGlobalBackup,
   previewGlobalImport,
+  serializeGlobalBackup,
   readPreferences,
   readPreferenceRaw,
   applyPreferences,
@@ -40,6 +45,7 @@ import { btn, esc, heading, labRows, navHtml } from "./ui-kit.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
+import { createAtlasLabDefinition } from "./labs-atlas.mjs";
 import { loadVersion, showVersion } from "./version.mjs";
 
 const nav = [
@@ -492,14 +498,34 @@ function download(at = new Date().toISOString()) {
   return bundle;
 }
 
-// ---------- Central Backup page (DR-001) ----------
+// ---------- Central Backup page (DR-001 + global backup v2) ----------
+// Availability comes from the common laboratory registry: labs register their
+// native backup adapters; preferences are owned by the shell. ATLAS stays
+// disabled in normal mode, so its section is explicitly shown as unavailable
+// instead of being silently omitted from a "complete" version 2 export.
+function backupSectionPresence() {
+  const adapters = registry.backupAdapters();
+  const sections = new Set(adapters.map((adapter) => adapter.section));
+  return {
+    finance: sections.has("finance"),
+    python: sections.has("python"),
+    atlas: sections.has("atlas") && Boolean(atlasUI),
+    preferences: true,
+  };
+}
+function backupAvailableSections() {
+  const presence = backupSectionPresence();
+  return ["finance", "python", "atlas", "preferences"].filter((section) => presence[section]);
+}
 function globalJournalHtml() {
   let journal = null;
   try {
     journal = readImportJournal(window.localStorage);
   } catch {}
   if (!journal) return "";
-  const sections = ["finance", "python", "preferences"].map((s) => `${s}: ${journal.sections[s]}`).join(", ");
+  const names = journal.version === 2 ? ["finance", "python", "atlas", "preferences"] : ["finance", "python", "preferences"];
+  const sections = names.map((s) => `${s}: ${journal.sections[s]}`).join(", ");
+  const versionLabel = journal.version === 2 ? ` Global backup version ${journal.backupVersion ?? 2};` : "";
   const fingerprint = journal.backupSha256
     ? `Linked backup fingerprint (SHA-256, identity check only — not proof of authenticity): <code>${esc(journal.backupSha256.slice(0, 12))}…</code>. Only the same backup file can resume this recovery; another file is refused until you abandon this notice.`
     : "This older recovery notice has no backup fingerprint, so another selected file cannot be verified as the same one. You can explicitly abandon this notice to continue; already imported data are kept.";
@@ -508,7 +534,7 @@ function globalJournalHtml() {
     : tabWritable
       ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`
       : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p>';
-  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong>${esc(versionLabel)} Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
 }
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
@@ -532,6 +558,7 @@ function globalPreviewHtml() {
   const { parsed, preview, fileName, size, resuming } = globalImport;
   const f = preview.finance,
     py = preview.python,
+    at = preview.atlas,
     pr = preview.preferences;
   const conflictText = preview.conflicts
     .slice(0, 8)
@@ -539,11 +566,21 @@ function globalPreviewHtml() {
     .join("; ");
   const sessionNote = f.session ? " Case numbers move forward; an unfinished Finance exercise is restored only where none is open here (the current open exercise is kept)." : "";
   const unreadableNote = f.unreadable ? ` ${f.unreadable} unreadable Finance part${f.unreadable === 1 ? "" : "s"} in the file will not be imported.` : "";
+  const atlasLine =
+    parsed.version === VERSION_V2 && at
+      ? `<p><strong>ATLAS:</strong> ${at.added} new record${at.added === 1 ? "" : "s"} to add (${at.drafts.added} draft${at.drafts.added === 1 ? "" : "s"}, ${at.revisions.added} revision${at.revisions.added === 1 ? "" : "s"}, ${at.attempts.added} attempt${at.attempts.added === 1 ? "" : "s"}, ${at.helpEvents.added} help event${at.helpEvents.added === 1 ? "" : "s"}); ${at.duplicates} already present; ${at.conflicts} conflict${at.conflicts === 1 ? "" : "s"} (current kept).${at.dropped ? ` ${at.dropped} old revision${at.dropped === 1 ? "" : "s"} would exceed the native history cap.` : ""}</p>`
+      : "";
+  const sectionScope =
+    parsed.version === VERSION_V2
+      ? "Sections present: Finance &amp; Analytics, Python workspace, ATLAS, Preferences."
+      : "Sections present: Finance &amp; Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section).";
   return `<div id="globalPreviewBox" role="status">
   <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  <p class="tiny">${sectionScope}</p>
   ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
   <p><strong>Finance &amp; Analytics:</strong> ${f.added} new record${f.added === 1 ? "" : "s"}${f.extended ? ` (${f.extended} game${f.extended === 1 ? "" : "s"} continued further)` : ""}; ${f.duplicates} already present; ${f.conflicts} conflict${f.conflicts === 1 ? "" : "s"} (current kept).${sessionNote}${unreadableNote}</p>
   <p><strong>Python workspace:</strong> ${py.revisions} code/file revision${py.revisions === 1 ? "" : "s"}, ${py.attempts} attempt${py.attempts === 1 ? "" : "s"} and ${py.help} help record${py.help === 1 ? "" : "s"} to add; ${py.duplicates} already present; ${py.conflicts} conflict${py.conflicts === 1 ? "" : "s"} (current kept). Historical evaluation references and multi-file project histories are kept.${py.dropped ? ` ${py.dropped} old record${py.dropped === 1 ? "" : "s"} would be dropped by native caps.` : ""}</p>
+  ${atlasLine}
   <p><strong>Preferences:</strong> ${pr.added.length ? "will add " + esc(pr.added.join(", ")) : "nothing to add"}; ${pr.duplicates.length} already present; ${pr.conflicts} conflict${pr.conflicts === 1 ? "" : "s"} (current kept).</p>
   ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}
   <div class="actions">${
@@ -557,43 +594,90 @@ function globalPreviewHtml() {
 function backupPage() {
   let status = `<p class="tiny muted" id="backupStatus" role="status"></p>`;
   if (backupStatusText) status = `<p class="notice" id="backupStatus" role="${backupStatusKind === "error" ? "alert" : "status"}">${esc(backupStatusText)}</p>`;
+  const presence = backupSectionPresence();
+  const atlasAvailable = Boolean(presence.atlas);
+  const sectionSummary = `<ul class="tiny" id="backupSectionList">
+  <li><strong>Finance &amp; Analytics</strong> — available (localStorage): progress, attempts, help events, notes, simulator games and unreadable raw parts kept for recovery.</li>
+  <li><strong>Python workspace</strong> — available (IndexedDB): code and project revision history, attempts, hints, evaluation references and multi-file projects.</li>
+  <li><strong>ATLAS</strong> — ${atlasAvailable ? "available (dedicated IndexedDB, local development opt-in <code>?atlas=1</code>): drafts, revision history, attempts, help events, evaluation references and project." : "<strong>unavailable in this normal mode</strong>: ATLAS is disabled and exposed only with the local development opt-in <code>?atlas=1</code> on loopback. A complete global version 2 backup cannot be produced here; the version 1 compatibility export excludes ATLAS explicitly."}</li>
+  <li><strong>Preferences</strong> — available (localStorage): supported theme and Python editor preferences.</li>
+  </ul>`;
+  const primaryButtons = atlasAvailable
+    ? btn("Export all my Skilltrail data (global v2)", "global-export", true) + btn("Export global v1 compatibility (QA6 — no ATLAS)", "global-export-v1")
+    : btn("Export all my Skilltrail data (global v1 compatibility — ATLAS unavailable)", "global-export", true) + btn("Export global v1 compatibility (QA6 — no ATLAS)", "global-export-v1");
   return (
     heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
     globalOutcomeHtml() +
     globalJournalHtml() +
     status +
     `<div class="section panel" id="exportPanel"><h2>Export</h2>
-  <p class="muted tiny"><strong>Export all my Skilltrail data</strong> includes Finance &amp; Analytics (progress, attempts, help, notes and simulator games), the Python workspace (code history, attempts, hints, evaluation references and multi-file projects) and supported preferences (theme, Python editor). It does not include another browser or data outside Academy.</p>
-  <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : btn("Export all my Skilltrail data", "global-export", true)}</div>
-  <p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private.</p>
+  <p class="muted tiny"><strong>Export all my Skilltrail data</strong> with a global backup. ${atlasAvailable ? "Global version 2 includes Finance &amp; Analytics, the Python workspace, ATLAS and supported preferences; a separate version 1 compatibility export remains available for QA6 and does not contain ATLAS." : "In this normal mode ATLAS is disabled and its section is unavailable, so a complete global version 2 backup cannot be produced here. The export button creates an explicit global version 1 compatibility backup for Finance &amp; Analytics, the Python workspace and supported preferences; ATLAS is not included."}</p>
+  ${sectionSummary}
+  <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
+  <p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private. Version 1 compatibility exports stay readable and importable; version 2 adds the ATLAS section additively.</p>
   <h2 style="margin-top:18px">Advanced exports</h2>
-  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python")}</div>
-  <p class="tiny muted">Finance-only and Python-only backups remain available. Their dedicated restore controls are in the Skill passport (Finance) and the Python workspace.</p></div>` +
+  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python") + (atlasAvailable ? btn("Export ATLAS work only", "global-export-atlas") : "")}</div>
+  <p class="tiny muted">Finance-only, Python-only and ATLAS-only native backups remain available. Their dedicated restore controls are in the Skill passport (Finance), the Python workspace and the ATLAS module. Raw draft recovery for an unsaved ATLAS draft remains on the ATLAS page and is never presented as a validated native backup.</p></div>` +
     `<div class="section panel" id="importPanel"><h2>Restore or merge a backup</h2>
-  <p class="muted tiny">Select a Skilltrail global backup (version 1). All sections are validated and previewed before anything changes. Existing records and preferences are kept when they conflict; nothing is overwritten silently. Imports are idempotent, and old Finance-only or Python-only exports still use their dedicated restore controls.</p>
+  <p class="muted tiny">Select a Skilltrail global backup (version 1 or version 2). All sections are validated and previewed before anything changes. Existing records and preferences are kept when they conflict; nothing is overwritten silently. Imports are idempotent, and old Finance-only, Python-only or ATLAS-only exports still use their dedicated restore controls. A version 2 backup containing ATLAS is refused before any write when the ATLAS adapter is unavailable in this normal mode.</p>
   <label class="tiny">Restore or merge a backup <input type="file" id="globalImportFile" accept=".json,application/json"${globalBusy ? " disabled" : ""}></label>
   <div id="globalImportPreview" role="status" aria-live="polite">${globalPreviewHtml()}</div></div>` +
     `<div class="section panel"><h2>Limits and recovery</h2>
-  <p class="tiny muted">Global backup limit: ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} bytes; Finance section 5,000,000 characters; Python section 5,000,000 characters. Finance (localStorage) and Python (IndexedDB) are separate browser stores: an import is applied section by section with a small recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped.</p></div>`
+  <p class="tiny muted" id="globalLimitsNote"><strong>Global version 1 compatibility (QA6) limits:</strong> Finance and Python sections are limited to 5,000,000 JavaScript characters each (historical character count, not UTF-8 bytes) and the global file to ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} UTF-8 bytes; no per-section UTF-8 limit is applied to version 1. A valid QA6 version 1 backup with a Unicode section over 5,000,000 UTF-8 bytes but under 5,000,000 JavaScript characters remains readable, importable and re-exportable without truncation. Version 1 never includes ATLAS.</p>
+  <p class="tiny muted" id="globalV2LimitsNote"><strong>Global version 2 (complete) limits:</strong> the global file is limited to ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} UTF-8 bytes of the final indented JSON; Finance, Python and ATLAS sections each have a strict limit of 5,000,000 UTF-8 bytes (ATLAS measured on its canonical indented native backup). If a section exceeds a version 2 limit, no data is truncated: the version 2 export is refused with an explicit message, and the global version 1 compatibility export and native Finance, Python and ATLAS exports remain available.</p>
+  <p class="tiny muted">Finance (localStorage), Python (IndexedDB), ATLAS (dedicated IndexedDB) and preferences are separate browser stores and engines: an import is applied section by section with a small SHA-256-bound recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped. Global version 1 backups and journals remain readable and importable.</p></div>`
   );
 }
-async function exportGlobal() {
+async function exportGlobal({ version = null } = {}) {
   if (globalBusy) return;
+  const presence = backupSectionPresence();
+  const targetVersion = version ?? (presence.atlas && presence.finance && presence.python ? VERSION_V2 : VERSION_V1);
+  if (targetVersion === VERSION_V2 && !presence.atlas) {
+    globalOutcome = null;
+    backupStatusKind = "error";
+    backupStatusText =
+      "Global export failed: ATLAS is disabled in this normal mode, so its section is unavailable. No complete global version 2 backup was produced. Use the explicit global version 1 compatibility export (Finance & Analytics, Python workspace and supported preferences; ATLAS is not included).";
+    if (page === "backup") render();
+    return;
+  }
   globalBusy = true;
   globalOutcome = null;
   backupStatusKind = "status";
-  backupStatusText = "Preparing global backup: waiting for Python saves to finish…";
+  backupStatusText =
+    targetVersion === VERSION_V2
+      ? "Preparing global version 2 backup: waiting for Finance, Python and ATLAS saves to finish…"
+      : "Preparing global version 1 compatibility backup: waiting for Python saves to finish…";
   if (page === "backup") render();
   try {
     const at = new Date().toISOString();
-    const python = await pythonUI.exportNativeBackup(at);
-    const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
-    const envelope = buildGlobalBackup({ finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
-    const text = JSON.stringify(envelope, null, 1);
-    if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported limit.");
-    downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
-    backupStatusKind = "success";
-    backupStatusText = `Global backup complete and download started: Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}).`;
+    if (targetVersion === VERSION_V2) {
+      // Wait for confirmed writes in each lab before reading its section. No
+      // section is read from an unconfirmed/error/read-only state for a file
+      // presented as a complete global version 2 backup.
+      if (!tabWritable || store.blocked()) {
+        throw Error("Finance saving is disabled in this tab (another tab active, storage failure or unreadable saved data). A complete global version 2 backup requires the active writable tab; no complete backup was produced.");
+      }
+      if (!store.save()) throw Error("Finance data could not be saved and confirmed in browser storage. No complete global version 2 backup was produced.");
+      const finance = exportBundle(store.raw(), state, at);
+      const python = await pythonUI.exportCompleteBackup(at);
+      const atlas = await atlasUI.exportCompleteBackup(at);
+      const preferences = readPreferences(prefStorage());
+      const envelope = buildGlobalBackup({ version: VERSION_V2, finance, python, atlas: atlas.backup, preferences, exportedAt: at });
+      const text = serializeGlobalBackup(envelope);
+      if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global version 2 backup is larger than the supported UTF-8 byte limit.");
+      downloadText(`skilltrail-academy-global-backup-v2-${at.slice(0, 10)}.json`, text);
+      backupStatusKind = "success";
+      backupStatusText = `Global backup complete and download started: global version 2 — Finance & Analytics, Python workspace, ATLAS and supported preferences (${at.slice(0, 10)}).`;
+    } else {
+      const python = await pythonUI.exportNativeBackup(at);
+      const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
+      const envelope = buildGlobalBackup({ version: VERSION_V1, finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
+      const text = serializeGlobalBackup(envelope);
+      if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported UTF-8 byte limit.");
+      downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
+      backupStatusKind = "success";
+      backupStatusText = `Global backup complete and download started: global version 1 compatibility backup — Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}). ATLAS is not included in this version 1 export.`;
+    }
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
@@ -622,6 +706,26 @@ async function exportPythonOnly() {
     if (page === "backup") render();
   }
 }
+async function exportAtlasOnly() {
+  if (globalBusy || !atlasUI) return;
+  globalBusy = true;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = "Preparing ATLAS backup: waiting for ATLAS saves to finish…";
+  if (page === "backup") render();
+  try {
+    const { backup, text } = await atlasUI.exportNativeBackup();
+    downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
+    backupStatusKind = "success";
+    backupStatusText = `ATLAS-only backup complete and download started (${backup.exportedAt.slice(0, 10)}). It does not include Finance, Python or preferences.`;
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = "ATLAS export failed: " + (e?.message ?? e) + " No ATLAS backup was produced.";
+  } finally {
+    globalBusy = false;
+    if (page === "backup") render();
+  }
+}
 async function handleGlobalFile(input) {
   const file = input.files?.[0];
   if (!file || globalBusy) return;
@@ -644,7 +748,6 @@ async function handleGlobalFile(input) {
   if (page === "backup") render();
   try {
     const text = await file.text();
-    await pythonUI.flushPending();
     const sha = await sha256Text(text);
     let existing = null;
     try {
@@ -659,8 +762,22 @@ async function handleGlobalFile(input) {
       } catch {}
       return;
     }
-    const parsed = parseGlobalBackup(text);
-    const current = { financeState: state, pythonData: await pythonUI.dataSnapshot(), preferenceRaw: readPreferenceRaw(prefStorage()) };
+    // Validate the whole file and adapter availability BEFORE writing anything:
+    // a v2 backup containing ATLAS is refused here when ATLAS is unavailable.
+    const parsed = parseGlobalBackup(text, { availableSections: backupAvailableSections() });
+    if (parsed.version === VERSION_V2 && !atlasUI) {
+      throw Error("This global version 2 backup contains an ATLAS section, but the ATLAS adapter is not available in this mode. Nothing was imported and no section was written.");
+    }
+    // Only after full validation do pending lab drafts get flushed so the
+    // preview reflects confirmed native state.
+    await pythonUI.flushPending();
+    if (parsed.version === VERSION_V2) await atlasUI.flushPendingForGlobal();
+    const current = {
+      financeState: state,
+      pythonData: await pythonUI.dataSnapshot(),
+      preferenceRaw: readPreferenceRaw(prefStorage()),
+      ...(parsed.version === VERSION_V2 ? { atlasState: await atlasUI.backupSnapshot() } : {}),
+    };
     const preview = previewGlobalImport(parsed, current);
     globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing) };
     backupStatusText = "";
@@ -712,14 +829,29 @@ async function confirmGlobalImport() {
     const report = await pythonUI.applyBackupText(p.python.text);
     return { ok: true, revisions: report.revisions, attempts: report.attempts, help: report.help, duplicates: report.duplicates, conflicts: report.conflicts.length, updated: report.updated ?? 0, dropped: report.dropped ?? 0 };
   };
+  const applyAtlasSection = async (p) => {
+    if (!atlasUI) throw Error("The ATLAS adapter is not available in this mode. Existing saved ATLAS work is unchanged.");
+    if (!tabWritable) throw Error("ATLAS saving is disabled in this tab (read-only or another tab active). Existing saved ATLAS work is unchanged.");
+    const report = await atlasUI.applyNativeBackup(p.atlas.backup);
+    return { ok: true, ...report };
+  };
   const applyPreferencesSection = (p) => {
+    if (!tabWritable) throw Error("Preferences saving is disabled in this tab (read-only or another tab active).");
     const r = applyPreferences(prefStorage(), p.preferences);
     if (r.applied.includes("theme")) setTheme(p.preferences.theme === "dark", true);
-    return { ok: true, added: r.added, applied: r.applied, duplicates: r.duplicates, conflicts: r.conflicts.length };
+    return { ok: true, added: r.added.length, applied: r.applied, duplicates: r.duplicates.length, conflicts: r.conflicts.length };
   };
   let result;
   try {
-    result = await applyGlobalImport({ parsed, backupSha256: sha256, journalStorage: prefStorage(), applyFinance: applyFinanceSection, applyPython: applyPythonSection, applyPreferences: applyPreferencesSection });
+    result = await applyGlobalImport({
+      parsed,
+      backupSha256: sha256,
+      journalStorage: prefStorage(),
+      applyFinance: applyFinanceSection,
+      applyPython: applyPythonSection,
+      ...(parsed.version === VERSION_V2 ? { applyAtlas: applyAtlasSection } : {}),
+      applyPreferences: applyPreferencesSection,
+    });
   } catch (e) {
     result = { ok: false, partial: false, results: {}, error: e?.message ?? String(e), journal: null, journalError: null };
   }
@@ -740,6 +872,12 @@ async function confirmGlobalImport() {
       r.python.ok
         ? `Python workspace: imported ${r.python.revisions} code/file revision${r.python.revisions === 1 ? "" : "s"}, ${r.python.attempts} attempt${r.python.attempts === 1 ? "" : "s"}, ${r.python.help} help record${r.python.help === 1 ? "" : "s"}; ${r.python.duplicates} already present; ${r.python.conflicts} conflict${r.python.conflicts === 1 ? "" : "s"} kept current.`
         : `Python workspace: failed — ${r.python.error || "not saved"}. Existing saved Python work is unchanged.`,
+    );
+  if (r.atlas)
+    lines.push(
+      r.atlas.ok
+        ? `ATLAS: imported ${r.atlas.added} new record${r.atlas.added === 1 ? "" : "s"} (${r.atlas.drafts?.added ?? 0} draft${(r.atlas.drafts?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.revisions?.added ?? 0} revision${(r.atlas.revisions?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.attempts?.added ?? 0} attempt${(r.atlas.attempts?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.helpEvents?.added ?? 0} help event${(r.atlas.helpEvents?.added ?? 0) === 1 ? "" : "s"}); ${r.atlas.duplicates} already present; ${r.atlas.conflicts} conflict${r.atlas.conflicts === 1 ? "" : "s"} kept current.${r.atlas.dropped ? ` ${r.atlas.dropped} old revision${r.atlas.dropped === 1 ? "" : "s"} exceeded the native history cap.` : ""}`
+        : `ATLAS: failed — ${r.atlas.error || "not saved"}. Existing saved ATLAS work is unchanged.`,
     );
   if (r.preferences)
     lines.push(
@@ -935,6 +1073,12 @@ document.addEventListener("click", (e) => {
       break;
     case "global-export":
       return void exportGlobal();
+    case "global-export-v1":
+      return void exportGlobal({ version: VERSION_V1 });
+    case "global-export-v2":
+      return void exportGlobal({ version: VERSION_V2 });
+    case "global-export-atlas":
+      return void exportAtlasOnly();
     case "global-export-finance": {
       if (globalBusy) break;
       try {
@@ -985,10 +1129,11 @@ document.addEventListener("click", (e) => {
     case "global-import-confirm":
       return void confirmGlobalImport();
     case "resume-writing":
-      // QA-002: this tab now holds the lock (the other tab closed). Code
-      // typed here while read-only is kept for the reloaded page, which
-      // saves it as a new revision (history keeps every earlier one).
+      // QA-002: this tab now holds the lock (the other tab closed). Drafts
+      // typed here while read-only are kept for the reloaded page, which
+      // saves them as new revisions (history keeps every earlier one).
       pythonUI.keepDraft();
+      atlasUI?.keepDraft?.();
       location.reload();
       break;
     case "import-cancel":
@@ -1058,10 +1203,26 @@ const pythonUI = createPythonUI({
   writable: () => tabWritable,
   rerender: () => render(),
 });
+// ATLAS stays a local development prototype: disabled by default, enabled
+// only on a localhost/loopback origin with the explicit ?atlas=1 opt-in.
+// A normal hosted build keeps Web Development announced as planned and exposes
+// no ATLAS page, action, passport section or evidence. See atlas/activation.mjs.
+const atlasPreviewEnabled = isAtlasPreviewEnabled(globalThis.location);
+const atlasUI = atlasPreviewEnabled
+  ? createAtlasUI({
+      esc: (x) => esc(x),
+      btn: (...a) => btn(...a),
+      heading: (...a) => heading(...a),
+      go: (t, f) => go(t, f),
+      writable: () => tabWritable,
+      rerender: () => render(),
+    })
+  : null;
 const registry = createLabRegistry([
   createFinanceLabDefinition({ lessonsUI, renderWorkspace: () => workspace() }),
   createPythonLabDefinition({ pythonUI }),
-  ...PLANNED_LABS,
+  ...(atlasUI ? [createAtlasLabDefinition({ atlasUI })] : []),
+  ...PLANNED_LABS.filter((lab) => !(atlasUI && lab.id === "web-development")),
 ]);
 // UX-003: optional, same-origin static metadata generated by packaging; local
 // files or standalone builds fall back honestly without inventing a version.
@@ -1088,6 +1249,7 @@ function start(writable) {
   returnMode = Object.keys(state.pending).at(-1);
   render();
   pythonUI.prepare();
+  atlasUI?.prepare();
 }
 // QA-002: a read-only tab waits for the lock. When the other tab closes,
 // this tab gets the lock (so no third tab can take it) and offers to resume
@@ -1099,7 +1261,7 @@ function waitForLock() {
   navigator.locks
     .request(LOCK, () => {
       $("warning").innerHTML =
-        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code on screen is kept. Finance Lab answers given in this tab since it became read-only are not.</span>`;
+        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code and ATLAS drafts on screen are kept. Finance Lab answers and new ATLAS checks/help given in this tab since it became read-only are not.</span>`;
       return holdUntilLeaving();
     })
     .catch(() => {});
