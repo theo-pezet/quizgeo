@@ -45,6 +45,15 @@ export const LIMITS = Object.freeze({
   maxDocumentAttrs: 12,
   maxDocumentAttrChars: 200,
   maxDocumentClassesPerElement: 8,
+  // Experimental evaluation contract (atlas-js-evaluation@1) bounds.
+  maxEvaluationArgs: 16,
+  maxEvaluationClicks: 12,
+  maxEvaluationObserveIds: 8,
+  maxEvaluationArgDepth: 6,
+  maxEvaluationArgNodes: 512,
+  maxEvaluationStringChars: 1000,
+  maxEvaluationDomTextChars: 2000,
+  maxEvaluationValidationMessageChars: 500,
 });
 
 export const DOCUMENT_ELEMENT_TAGS = Object.freeze([
@@ -67,6 +76,19 @@ export const RESULT_STATUSES = Object.freeze([
   "runner_error",
 ]);
 
+export const EVALUATION_STATUSES = Object.freeze([
+  ...RESULT_STATUSES,
+  "out_of_scope",
+]);
+
+export const EVALUATION_VALIDATION_CODES = Object.freeze([
+  "in-scope",
+  "syntax-error",
+  "out-of-scope",
+  "code-too-large",
+  "not-run",
+]);
+
 export const REJECT_REASONS = Object.freeze([
   "malformed-message",
   "unexpected-message",
@@ -77,6 +99,7 @@ export const REJECT_REASONS = Object.freeze([
   "invalid-code",
   "invalid-event",
   "invalid-document",
+  "invalid-evaluation",
   "busy",
   "stale-run",
   "duplicate-run-id",
@@ -227,6 +250,180 @@ export function validateDocumentModel(document) {
   return { nodes };
 }
 
+const EVALUATION_STATUS_SET = new Set(EVALUATION_STATUSES);
+const EVALUATION_VALIDATION_SET = new Set(EVALUATION_VALIDATION_CODES);
+const EVALUATION_ENTRY_RE = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/;
+const EVALUATION_FORBIDDEN_ENTRY_NAMES = new Set(["Promise", "eval", "Function", "globalThis", "this", "new", "class", "async", "await", "yield"]);
+
+function validEvaluationArgValue(value, state, depth) {
+  if (depth > LIMITS.maxEvaluationArgDepth) return false;
+  state.nodes += 1;
+  if (state.nodes > LIMITS.maxEvaluationArgNodes) return false;
+  if (value === null) return true;
+  const kind = typeof value;
+  if (kind === "number") return Number.isFinite(value);
+  if (kind === "string") return value.length <= LIMITS.maxEvaluationStringChars;
+  if (kind === "boolean") return true;
+  if (kind !== "object") return false;
+  if (state.stack.has(value)) return false;
+  state.stack.add(value);
+  let ok = false;
+  if (Array.isArray(value)) {
+    if (value.length <= 64) {
+      ok = true;
+      for (let i = 0; i < value.length; i++) {
+        if (!validEvaluationArgValue(value[i], state, depth + 1)) {
+          ok = false;
+          break;
+        }
+      }
+    }
+  } else if (isPlainRecord(value)) {
+    const keys = Object.keys(value);
+    if (keys.length <= 64) {
+      ok = keys.every((key) => key.length <= 64 && !["__proto__", "constructor", "prototype"].includes(key) && validEvaluationArgValue(value[key], state, depth + 1));
+    }
+  }
+  state.stack.delete(value);
+  return ok;
+}
+
+function validEvaluationArgs(args) {
+  if (!Array.isArray(args) || args.length > LIMITS.maxEvaluationArgs) return false;
+  const state = { nodes: 0, stack: new Set() };
+  for (const arg of args) {
+    if (!validEvaluationArgValue(arg, state, 0)) return false;
+  }
+  return true;
+}
+
+function validEvaluationIdList(list, max) {
+  return Array.isArray(list) && list.length <= max && list.every((id) => isValidElementId(id));
+}
+
+function validateEvaluationRequest(data, expectedType) {
+  const required = ["v", "type", "id", "code", "entry", "args", "clicks", "observeIds"];
+  if (!hasRequiredAndOptionalKeys(data, required, ["document"])) return fail("unexpected-message");
+  if (data.v !== PROTOCOL_VERSION || data.type !== expectedType) return fail("unexpected-message");
+  if (!isValidProtocolId(data.id)) return fail("invalid-id");
+  if (typeof data.code !== "string") return fail("invalid-code");
+  if (data.code.length > LIMITS.maxCodeChars) return fail("payload-too-large");
+  let entry;
+  if (data.entry === null) {
+    entry = null;
+  } else if (typeof data.entry === "string" && EVALUATION_ENTRY_RE.test(data.entry) && !data.entry.startsWith("__atlas") && !EVALUATION_FORBIDDEN_ENTRY_NAMES.has(data.entry)) {
+    entry = data.entry;
+  } else {
+    return fail("invalid-evaluation");
+  }
+  if (!validEvaluationArgs(data.args)) return fail("invalid-evaluation");
+  if (!validEvaluationIdList(data.clicks, LIMITS.maxEvaluationClicks)) return fail("invalid-evaluation");
+  if (!validEvaluationIdList(data.observeIds, LIMITS.maxEvaluationObserveIds)) return fail("invalid-evaluation");
+  let document;
+  if (Object.prototype.hasOwnProperty.call(data, "document")) {
+    document = validateDocumentModel(data.document);
+    if (!document) return fail("invalid-document");
+  } else if (data.clicks.length > 0 || data.observeIds.length > 0) {
+    return fail("invalid-evaluation");
+  }
+  return pass({
+    v: PROTOCOL_VERSION,
+    type: expectedType,
+    id: data.id,
+    code: data.code,
+    entry,
+    args: data.args,
+    clicks: data.clicks,
+    observeIds: data.observeIds,
+    ...(document !== undefined ? { document } : {}),
+  });
+}
+
+function validEvaluationValidation(validation) {
+  if (!isPlainRecord(validation) || !hasExactKeys(validation, ["ok", "code", "message", "line", "column"])) return false;
+  if (typeof validation.ok !== "boolean" || !EVALUATION_VALIDATION_SET.has(validation.code)) return false;
+  if (!isBoundedString(validation.message, LIMITS.maxEvaluationValidationMessageChars) || !validation.message.length) return false;
+  if (validation.ok !== (validation.code === "in-scope")) return false;
+  for (const key of ["line", "column"]) {
+    const value = validation[key];
+    if (value !== null && (!Number.isInteger(value) || value < 1 || value > LIMITS.maxCodeChars + 1000)) return false;
+  }
+  if (validation.ok && (validation.line !== null || validation.column !== null)) return false;
+  return true;
+}
+
+function validObservation(observation) {
+  if (!isPlainRecord(observation) || !hasExactKeys(observation, ["type", "value"])) return false;
+  if (!CONSOLE_TYPES.has(observation.type)) return false;
+  if (observation.type === "string") return isBoundedString(observation.value, LIMITS.maxEvaluationStringChars);
+  if (observation.type === "number") {
+    return (typeof observation.value === "number" && Number.isFinite(observation.value)) ||
+      (typeof observation.value === "string" && ["NaN", "Infinity", "-Infinity"].includes(observation.value));
+  }
+  if (observation.type === "boolean") return typeof observation.value === "boolean";
+  if (observation.type === "null" || observation.type === "undefined") return observation.value === null;
+  return isBoundedString(observation.value, 64);
+}
+
+function validDomReadings(readings) {
+  if (!Array.isArray(readings) || readings.length > LIMITS.maxEvaluationObserveIds) return false;
+  return readings.every((reading) => {
+    if (!isPlainRecord(reading) || !hasExactKeys(reading, ["id", "exists", "text"])) return false;
+    if (!isValidElementId(reading.id) || typeof reading.exists !== "boolean") return false;
+    if (!isBoundedString(reading.text, LIMITS.maxEvaluationDomTextChars)) return false;
+    if (!reading.exists && reading.text.length > 0) return false;
+    return true;
+  });
+}
+
+function validateEvaluationResultMessage(data) {
+  if (!isPlainRecord(data) || !hasExactKeys(data, ["v", "type", "id", "kind", "status", "validation", "observation", "domReadings", "console", "snapshotHtml", "elements", "error", "timings"])) {
+    return fail("unexpected-message");
+  }
+  if (data.v !== PROTOCOL_VERSION || data.type !== "result" || data.kind !== "evaluation") return fail("unexpected-message");
+  if (!isValidProtocolId(data.id)) return fail("invalid-id");
+  if (!EVALUATION_STATUS_SET.has(data.status)) return fail("unexpected-message");
+  if (!validEvaluationValidation(data.validation)) return fail("malformed-message");
+  if (!validObservation(data.observation)) return fail("malformed-message");
+  if (!validDomReadings(data.domReadings)) return fail("malformed-message");
+  if (!validateConsole(data.console)) return fail("malformed-message");
+  if (data.snapshotHtml !== null && !isBoundedString(data.snapshotHtml, LIMITS.maxSnapshotHtmlChars)) return fail("payload-too-large");
+  if (data.elements !== null && (!Array.isArray(data.elements) || data.elements.length !== 0)) return fail("malformed-message");
+  if ((data.snapshotHtml === null) !== (data.elements === null)) return fail("malformed-message");
+  if (!validError(data.error)) return fail("malformed-message");
+  if (data.status === "ok") {
+    if (data.error !== null || data.validation.ok !== true) return fail("malformed-message");
+  } else if (data.status === "out_of_scope") {
+    if (data.error !== null || data.validation.ok === true || data.validation.code === "not-run") return fail("malformed-message");
+    if (data.snapshotHtml !== null || data.elements !== null || data.domReadings.length !== 0) return fail("malformed-message");
+  } else {
+    if (data.error === null) return fail("malformed-message");
+    if (!(data.validation.ok === true || data.validation.code === "not-run")) return fail("malformed-message");
+  }
+  if (!validTimings(data.timings)) return fail("malformed-message");
+  return pass({
+    v: PROTOCOL_VERSION,
+    type: "result",
+    id: data.id,
+    kind: "evaluation",
+    status: data.status,
+    validation: {
+      ok: data.validation.ok,
+      code: data.validation.code,
+      message: data.validation.message,
+      line: data.validation.line,
+      column: data.validation.column,
+    },
+    observation: { type: data.observation.type, value: data.observation.value },
+    domReadings: data.domReadings.map((reading) => ({ id: reading.id, exists: reading.exists, text: reading.text })),
+    console: data.console,
+    snapshotHtml: data.snapshotHtml,
+    elements: data.elements,
+    error: data.error,
+    timings: { executeMs: data.timings.executeMs, totalMs: data.timings.totalMs },
+  });
+}
+
 function isBoundedString(value, max) {
   return typeof value === "string" && value.length <= max;
 }
@@ -295,6 +492,9 @@ export function validateHostPortMessage(data) {
       if (!document) return fail("invalid-document");
     }
     return pass({ v: PROTOCOL_VERSION, type: "run", id: data.id, code: data.code, ...(document !== undefined ? { document } : {}) });
+  }
+  if (data.type === "evaluate") {
+    return validateEvaluationRequest(data, "evaluate");
   }
   if (data.type === "event") {
     if (!hasExactKeys(data, ["v", "type", "runId", "id", "eventType", "targetId"])) return fail("unexpected-message");
@@ -385,7 +585,7 @@ export function validateRunnerPortMessage(data) {
   if (data.type === "started") {
     if (!hasExactKeys(data, ["v", "type", "id", "kind"])) return fail("unexpected-message");
     if (!isValidProtocolId(data.id)) return fail("invalid-id");
-    if (data.kind !== "run" && data.kind !== "event") return fail("unexpected-message");
+    if (data.kind !== "run" && data.kind !== "event" && data.kind !== "evaluation") return fail("unexpected-message");
     return pass({ v: PROTOCOL_VERSION, type: "started", id: data.id, kind: data.kind });
   }
   if (data.type === "rejected") {
@@ -395,6 +595,7 @@ export function validateRunnerPortMessage(data) {
     return pass({ v: PROTOCOL_VERSION, type: "rejected", id: data.id, reason: data.reason });
   }
   if (data.type === "result") {
+    if (data.kind === "evaluation") return validateEvaluationResultMessage(data);
     if (!hasExactKeys(data, ["v", "type", "id", "kind", "status", "console", "snapshotHtml", "elements", "error", "timings"])) {
       return fail("unexpected-message");
     }
@@ -441,6 +642,9 @@ export function validateWorkerControlMessage(data) {
       if (!document) return fail("invalid-document");
     }
     return pass({ v: PROTOCOL_VERSION, type: "execute-run", id: data.id, code: data.code, ...(document !== undefined ? { document } : {}) });
+  }
+  if (data.type === "execute-evaluation") {
+    return validateEvaluationRequest(data, "execute-evaluation");
   }
   if (data.type === "execute-event") {
     if (!hasExactKeys(data, ["v", "type", "runId", "id", "eventType", "targetId"])) return fail("unexpected-message");

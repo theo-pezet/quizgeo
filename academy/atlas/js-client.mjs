@@ -18,9 +18,15 @@ export const ATLAS_JS_MAX_CONSOLE_ENTRIES = 100;
 export const ATLAS_JS_MAX_ERROR_CHARS = 1000;
 
 const RESULT_STATUSES = new Set(["ok", "error", "timeout", "memory", "stack", "output_limit", "microtask_limit", "dom_limit", "stopped", "runner_error"]);
+const EVALUATION_STATUSES = new Set([...RESULT_STATUSES, "out_of_scope"]);
+const EVALUATION_VALIDATION_CODES = new Set(["in-scope", "syntax-error", "out-of-scope", "code-too-large", "not-run"]);
 const CONSOLE_TYPES = new Set(["string", "number", "boolean", "null", "undefined", "object", "function", "symbol", "bigint"]);
 const HANDSHAKE_KEYS = ["v", "type", "protocol", "engine", "limits", "runner"];
 const RESULT_KEYS = ["v", "type", "id", "kind", "status", "console", "snapshotHtml", "elements", "error", "timings"];
+const EVALUATION_RESULT_KEYS = ["v", "type", "id", "kind", "status", "validation", "observation", "domReadings", "console", "snapshotHtml", "elements", "error", "timings"];
+const VALIDATION_KEYS = ["ok", "code", "message", "line", "column"];
+const OBSERVATION_KEYS = ["type", "value"];
+const DOM_READING_KEYS = ["id", "exists", "text"];
 const ERROR_KEYS = ["name", "message", "line", "column"];
 const TIMING_KEYS = ["executeMs", "totalMs"];
 
@@ -135,6 +141,84 @@ function validError(error) {
     if (value !== null && (!Number.isInteger(value) || value < 1 || value > 13000)) return false;
   }
   return true;
+}
+
+function validEvaluationValidation(validation) {
+  if (!isRecord(validation) || !hasExactKeys(validation, VALIDATION_KEYS)) return false;
+  if (typeof validation.ok !== "boolean" || !EVALUATION_VALIDATION_CODES.has(validation.code)) return false;
+  if (!boundedString(validation.message, 500) || validation.message.length === 0) return false;
+  if (validation.ok !== (validation.code === "in-scope")) return false;
+  for (const key of ["line", "column"]) {
+    const value = validation[key];
+    if (value !== null && (!Number.isInteger(value) || value < 1 || value > 13000)) return false;
+  }
+  if (validation.ok && (validation.line !== null || validation.column !== null)) return false;
+  return true;
+}
+
+function validObservation(observation) {
+  if (!isRecord(observation) || !hasExactKeys(observation, OBSERVATION_KEYS)) return false;
+  if (!CONSOLE_TYPES.has(observation.type)) return false;
+  if (observation.type === "string") return boundedString(observation.value, 1000);
+  if (observation.type === "number") {
+    return (typeof observation.value === "number" && Number.isFinite(observation.value)) ||
+      (typeof observation.value === "string" && ["NaN", "Infinity", "-Infinity"].includes(observation.value));
+  }
+  if (observation.type === "boolean") return typeof observation.value === "boolean";
+  if (observation.type === "null" || observation.type === "undefined") return observation.value === null;
+  return boundedString(observation.value, 64);
+}
+
+function validDomReadings(readings) {
+  if (!Array.isArray(readings) || readings.length > 8) return false;
+  return readings.every((reading) => {
+    if (!isRecord(reading) || !hasExactKeys(reading, DOM_READING_KEYS)) return false;
+    if (!boundedString(reading.id, 64) || !reading.id.length || typeof reading.exists !== "boolean") return false;
+    if (!boundedString(reading.text, 2000)) return false;
+    if (!reading.exists && reading.text.length > 0) return false;
+    return true;
+  });
+}
+
+function validateEvaluationResult(data, expectedId) {
+  if (!isRecord(data) || !hasExactKeys(data, EVALUATION_RESULT_KEYS)) return { ok: false, reason: "unexpected-result-shape" };
+  if (data.v !== ATLAS_JS_VERSION || data.type !== "result" || data.kind !== "evaluation") return { ok: false, reason: "unexpected-result-shape" };
+  if (data.id !== expectedId) return { ok: false, reason: "stale-or-mismatched-command" };
+  if (!EVALUATION_STATUSES.has(data.status)) return { ok: false, reason: "invalid-status" };
+  if (!validEvaluationValidation(data.validation)) return { ok: false, reason: "invalid-validation" };
+  if (!validObservation(data.observation)) return { ok: false, reason: "invalid-observation" };
+  if (!validDomReadings(data.domReadings)) return { ok: false, reason: "invalid-dom-readings" };
+  if (!validateConsole(data.console)) return { ok: false, reason: "invalid-console" };
+  if (data.snapshotHtml !== null && !boundedString(data.snapshotHtml, ATLAS_JS_MAX_SNAPSHOT_CHARS)) return { ok: false, reason: "invalid-snapshot" };
+  if (data.elements !== null && (!Array.isArray(data.elements) || data.elements.length !== 0)) return { ok: false, reason: "invalid-elements" };
+  if ((data.snapshotHtml === null) !== (data.elements === null)) return { ok: false, reason: "inconsistent-snapshot" };
+  if (!validError(data.error)) return { ok: false, reason: "invalid-error" };
+  if (data.status === "ok") {
+    if (data.error !== null || data.validation.ok !== true) return { ok: false, reason: "ambiguous-status-error" };
+  } else if (data.status === "out_of_scope") {
+    if (data.error !== null || data.validation.ok === true || data.validation.code === "not-run") return { ok: false, reason: "ambiguous-status-error" };
+    if (data.snapshotHtml !== null || data.elements !== null || data.domReadings.length !== 0) return { ok: false, reason: "inconsistent-out-of-scope" };
+  } else {
+    if (data.error === null) return { ok: false, reason: "ambiguous-status-error" };
+    if (!(data.validation.ok === true || data.validation.code === "not-run")) return { ok: false, reason: "invalid-validation" };
+  }
+  if (!isRecord(data.timings) || !hasExactKeys(data.timings, TIMING_KEYS) || !finiteNonNegative(data.timings.executeMs) || !finiteNonNegative(data.timings.totalMs) || data.timings.totalMs > 600000 || data.timings.executeMs > 600000) return { ok: false, reason: "invalid-timings" };
+  return {
+    ok: true,
+    value: {
+      id: data.id,
+      kind: "evaluation",
+      status: data.status,
+      validation: { ok: data.validation.ok, code: data.validation.code, message: data.validation.message, line: data.validation.line, column: data.validation.column },
+      observation: { type: data.observation.type, value: data.observation.value },
+      domReadings: data.domReadings.map((reading) => ({ id: reading.id, exists: reading.exists, text: reading.text })),
+      console: data.console.map((entry) => ({ args: entry.args.map((arg) => ({ type: arg.type, value: arg.value })) })),
+      snapshotHtml: data.snapshotHtml,
+      elements: data.elements,
+      error: data.error ? { name: data.error.name, message: data.error.message, line: data.error.line, column: data.error.column } : null,
+      timings: { executeMs: data.timings.executeMs, totalMs: data.timings.totalMs },
+    },
+  };
 }
 
 function validateResult(data, expectedId, expectedKind) {
@@ -304,7 +388,9 @@ export function createAtlasJsClient() {
     if (data.type === "result") {
       if (!current) return; // late/stale result with no pending command
       const request = current;
-      const validation = validateResult(data, request.id, request.kind);
+      const validation = request.kind === "evaluation"
+        ? validateEvaluationResult(data, request.id)
+        : validateResult(data, request.id, request.kind);
       current = null;
       clearTimeout(request.watchdog);
       if (!validation.ok) {
@@ -390,7 +476,7 @@ export function createAtlasJsClient() {
   function sendCommand(kind, payload) {
     if (!connected || !port) return Promise.resolve({ type: "rejected", reason: "not-ready", result: null, message: "The experimental JavaScript Runner is not ready." });
     if (current) return Promise.resolve({ type: "rejected", reason: "busy", result: null, message: "A command is already running in this JavaScript workspace." });
-    const id = `${kind === "run" ? "js-run" : "js-event"}-${++seq}-${Math.random().toString(36).slice(2, 8)}`;
+    const id = `${kind === "run" ? "js-run" : kind === "evaluation" ? "js-eval" : "js-event"}-${++seq}-${Math.random().toString(36).slice(2, 8)}`;
     return new Promise((resolve) => {
       const request = { id, kind, resolve, watchdog: null };
       current = request;
@@ -425,6 +511,26 @@ export function createAtlasJsClient() {
       }
       return sendCommand("run", { type: "run", code, ...(documentModel !== undefined ? { document: documentModel } : {}) });
     },
+    evaluate({ code, entry = null, args = [], clicks = [], observeIds = [], document: documentModel } = {}) {
+      if (typeof code !== "string" || code.length > 12000) {
+        return Promise.resolve({ type: "rejected", reason: "invalid-code", result: null, message: "The JavaScript source must be a string of at most 12,000 characters." });
+      }
+      if (!(entry === null || typeof entry === "string") || !Array.isArray(args) || !Array.isArray(clicks) || !Array.isArray(observeIds)) {
+        return Promise.resolve({ type: "rejected", reason: "invalid-evaluation", result: null, message: "Invalid evaluation request." });
+      }
+      if (documentModel === undefined && (clicks.length > 0 || observeIds.length > 0)) {
+        return Promise.resolve({ type: "rejected", reason: "invalid-evaluation", result: null, message: "Clicks/observations require a document model." });
+      }
+      return sendCommand("evaluation", {
+        type: "evaluate",
+        code,
+        entry,
+        args,
+        clicks,
+        observeIds,
+        ...(documentModel !== undefined ? { document: documentModel } : {}),
+      });
+    },
     event({ runId, id, eventType = "click", targetId } = {}) {
       return sendCommand("event", { type: "event", runId, id, eventType, targetId });
     },
@@ -447,6 +553,7 @@ export function createAtlasJsClient() {
     },
     _internals: {
       validateResult,
+      validateEvaluationResult,
       validHandshake,
     },
   };

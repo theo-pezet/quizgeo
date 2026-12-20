@@ -67,6 +67,29 @@ function roundMs(value) {
 
 function makeResult(id, kind, status, error, startedAt, extra = {}) {
   const elapsed = startedAt ? nowMs() - startedAt : 0;
+  const timings = {
+    executeMs: roundMs(extra.executeMs ?? 0),
+    totalMs: roundMs(extra.totalMs ?? elapsed),
+  };
+  if (kind === "evaluation") {
+    // Runner-originated failures (watchdog, Stop, Worker error) never claim a
+    // completed validation/execution. Expected values/grading live in Academy.
+    return {
+      v: PROTOCOL_VERSION,
+      type: "result",
+      id,
+      kind: "evaluation",
+      status,
+      validation: { ok: false, code: "not-run", message: "Evaluation did not complete in the Worker.", line: null, column: null },
+      observation: { type: "undefined", value: null },
+      domReadings: [],
+      console: [],
+      snapshotHtml: null,
+      elements: null,
+      error,
+      timings,
+    };
+  }
   return {
     v: PROTOCOL_VERSION,
     type: "result",
@@ -77,10 +100,7 @@ function makeResult(id, kind, status, error, startedAt, extra = {}) {
     snapshotHtml: typeof extra.snapshotHtml === "string" ? extra.snapshotHtml : null,
     elements: Array.isArray(extra.elements) ? extra.elements : null,
     error,
-    timings: {
-      executeMs: roundMs(extra.executeMs ?? 0),
-      totalMs: roundMs(extra.totalMs ?? elapsed),
-    },
+    timings,
   };
 }
 
@@ -340,6 +360,31 @@ function handleControlMessage(message) {
     const command = { v: PROTOCOL_VERSION, type: "execute-run", id: msg.id, code: msg.code };
     if (msg.document !== undefined) command.document = msg.document;
     dispatchToWorker(command, "run", msg.id);
+    return;
+  }
+  if (msg.type === "evaluate") {
+    if (seenRunIds.has(msg.id)) {
+      rejectMessage(controlPort, msg.id, "duplicate-run-id");
+      return;
+    }
+    if (active) {
+      rejectMessage(controlPort, msg.id, "busy");
+      return;
+    }
+    rememberBounded(seenRunIds, msg.id, LIMITS.maxRunIdHistory);
+    activeSessionRunId = null;
+    const command = {
+      v: PROTOCOL_VERSION,
+      type: "execute-evaluation",
+      id: msg.id,
+      code: msg.code,
+      entry: msg.entry,
+      args: msg.args,
+      clicks: msg.clicks,
+      observeIds: msg.observeIds,
+    };
+    if (msg.document !== undefined) command.document = msg.document;
+    dispatchToWorker(command, "evaluation", msg.id);
     return;
   }
   if (msg.type === "event") {

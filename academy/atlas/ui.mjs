@@ -944,6 +944,10 @@ export function createAtlasUI(ctx) {
   }
 
   async function change(el) {
+    if (el && el.id === "atlasJsPilot") {
+      jsWorkspace.change(el);
+      return;
+    }
     if (!el || el.id !== "atlasImport") return;
     const file = el.files?.[0];
     if (!file) return;

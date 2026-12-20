@@ -912,7 +912,7 @@ def test_no_unexpected_errors_and_clean_preview_sandbox_after_scenarios(page, po
         if url.startswith(runner):
             path = url[len(runner):].split("?")[0]
             assert path in {
-                "/", "/runner.js", "/worker.js", "/config.json", "/shared/protocol.mjs", "/guest-bootstrap.mjs",
+                "/", "/runner.js", "/worker.js", "/config.json", "/shared/protocol.mjs", "/shared/js-subset.mjs", "/guest-bootstrap.mjs",
                 "/virtual-dom.mjs", "/vendor/quickjs/quickjs-core.mjs", "/vendor/quickjs/quickjs-release-sync.mjs",
                 "/vendor/quickjs/chunk-TAV5CUKK.mjs", "/vendor/quickjs/chunk-V2S4ZYJR.mjs",
                 "/vendor/quickjs/quickjs-ffi-types.mjs", "/vendor/quickjs/emscripten-module.browser.mjs",

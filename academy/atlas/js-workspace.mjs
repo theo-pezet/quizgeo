@@ -11,6 +11,19 @@ import { createAtlasJsClient, loadAtlasJsRunnerConfig, ATLAS_JS_PROTOCOL, ATLAS_
 import { buildAtlasJsDocument, ATLAS_JS_DOCUMENT_LIMITS } from "./js-document.mjs";
 import { ATLAS_JS_DEMO_HTML, ATLAS_JS_DEMO_CSS, ATLAS_JS_DEMO_SCRIPT } from "./js-demo.mjs";
 import { renderPreviewDocument } from "./render.mjs";
+import { friendlyJsError, technicalJsError } from "./js-diagnostics.mjs";
+import {
+  ATLAS_JS_EVALUATION_CONTRACT,
+  ATLAS_JS_EVALUATION_REFERENTIAL,
+  getAtlasJsPilot,
+  getAtlasJsEvaluationPlan,
+  evaluateAtlasJsScenario,
+  summarizeAtlasJsEvaluation,
+  createSkippedScenarioResult,
+  pilotDisplayList,
+} from "./js-evaluation.mjs";
+
+export { friendlyJsError, technicalJsError };
 
 const JS_MAX_CODE_CHARS = 12000;
 const DEMO_DOCUMENT = buildAtlasJsDocument(ATLAS_JS_DEMO_HTML);
@@ -38,39 +51,7 @@ function formatConsoleArg(arg) {
   return arg.type + " " + String(arg.value);
 }
 
-export function friendlyJsError(error) {
-  if (!error) return "";
-  const name = typeof error.name === "string" ? error.name : "Error";
-  const message = typeof error.message === "string" ? error.message : "";
-  if (name === "SyntaxError") return "Syntax error: JavaScript could not be parsed. Check quotes, parentheses, braces and semicolons. " + message;
-  if (name === "ReferenceError") {
-    if (/Unsupported browser API:/i.test(message)) return "Unavailable browser API: the isolated JavaScript Runner does not expose browser, network, storage or timer APIs. " + message;
-    return "Unknown name: a variable or function used here is not defined (or is outside the supported synchronous subset). " + message;
-  }
-  if (name === "TypeError") return "Type problem: a value or API was used with an unsupported type or argument. " + message;
-  if (name === "UncaughtValueError") return "The script threw a value that is not an Error object; execution did not complete successfully. " + message;
-  if (name === "UnhandledRejectionError") return "The script left a Promise rejection unhandled. Promise/async are experimental and outside the evaluated synchronous contract. " + message;
-  if (name === "TimeoutError") return "The script exceeded the 1000 ms execution limit and was interrupted. Check for an infinite loop. " + message;
-  if (name === "MemoryLimitError") return "The script exceeded the isolated runtime memory limit. " + message;
-  if (name === "StackLimitError") return "The script exceeded the stack limit; check for infinite recursion. " + message;
-  if (name === "OutputLimitError") return "Console output exceeded the configured bound. " + message;
-  if (name === "MicrotaskLimitError") return "Asynchronous microtask work exceeded the configured bound; evaluated activities should use synchronous JavaScript. " + message;
-  if (name === "DomLimitError") return "The script exceeded a virtual DOM, host-call or snapshot limit. " + message;
-  if (name === "StoppedError") return "Execution was stopped. " + message;
-  if (name === "UnsupportedApiError" || name === "UnsupportedSelectorError" || name === "UnsupportedEventError") return "Unsupported virtual DOM feature: " + message;
-  if (name === "UnknownElementError" || name === "NoActiveSessionError") return "No matching virtual element or active session: " + message;
-  if (name === "RunnerError" || name === "RunnerWatchdogError") return "The isolated Runner reported an internal or protocol failure; this is not a success. " + message;
-  return name + ": " + message;
-}
 
-export function technicalJsError(error) {
-  if (!error) return "";
-  const name = typeof error.name === "string" ? error.name : "Error";
-  const message = typeof error.message === "string" ? error.message : "";
-  let text = name + ": " + message;
-  if (Number.isInteger(error.line)) text += " (line " + error.line + (Number.isInteger(error.column) ? ", column " + error.column : "") + ")";
-  return text;
-}
 
 export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, requested = false, isVisible = () => true }) {
   const state = {
@@ -86,6 +67,10 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     staleCleared: false,
     servedSha: null,
     runnerOrigin: null,
+    pilotId: "pilot-dom-counter",
+    evaluation: null,
+    evaluationNotice: "",
+    evalPreview: null,
   };
   let opCounter = 0;
   let client = createAtlasJsClient();
@@ -135,6 +120,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     if (session && typeof session.snapshotHtml === "string") {
       return renderPreviewDocument({ html: session.snapshotHtml, css: ATLAS_JS_DEMO_CSS });
     }
+    if (state.evalPreview && typeof state.evalPreview.snapshotHtml === "string") {
+      return renderPreviewDocument({ html: state.evalPreview.snapshotHtml, css: ATLAS_JS_DEMO_CSS });
+    }
     return basePreview();
   }
 
@@ -144,7 +132,11 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       if (typeof session.snapshotHtml === "string") return `Preview from the displayed ${session.lastAction === "click" ? "click event" : "run"} result (run ${session.runId}); sanitized snapshot in sandbox="" with CSP script-src 'none'.`;
       return "No new snapshot was returned for this result; the built-in sanitized demo document is shown. No learner script runs in the preview.";
     }
+    if (state.evalPreview) {
+      return `Preview from pilot evaluation scenario "${state.evalPreview.scenarioId}" (${state.evalPreview.pilotTitle}); sanitized snapshot in sandbox="" with CSP script-src 'none'. The preview is static (no learner script); exercise 3 checks that this preview matches the observed virtual DOM readings.`;
+    }
     if (state.running) {
+      if (state.runningKind === "evaluation") return "Running pilot tests in fresh isolated contexts; the preview will show the DOM scenario snapshot from the current code when available. No stale result is displayed.";
       if (state.runningKind === "run") return "Preview cleared for the new run: showing the built-in sanitized demo document until the current code produces a result. No stale result is displayed.";
       return "Click event running; preview will update when the isolated Runner returns a snapshot.";
     }
@@ -162,7 +154,13 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     }
     if (state.running) {
       const phase = state.active?.phase === "command" ? "command" : "starting";
-      const actionText = phase === "starting" ? "Starting the isolated QuickJS Runner…" : state.runningKind === "click" ? `Triggering controlled click on #${state.active?.targetId ?? "add-item"}…` : "Running the current code in a fresh isolated QuickJS context…";
+      const actionText = phase === "starting"
+        ? (state.runningKind === "evaluation" ? "Starting the isolated QuickJS Runner for pilot tests…" : "Starting the isolated QuickJS Runner…")
+        : state.runningKind === "evaluation"
+          ? "Running the selected pilot tests in fresh isolated contexts…"
+          : state.runningKind === "click"
+            ? `Triggering controlled click on #${state.active?.targetId ?? "add-item"}…`
+            : "Running the current code in a fresh isolated QuickJS context…";
       parts.push(`<p class="tiny" id="atlasJsRunning" data-phase="${phase}" role="status">${esc(actionText)}${state.active?.editorChanged ? " The editor changed while this command is running; its result will be discarded." : ""}</p>`);
     }
     if (session) {
@@ -195,11 +193,46 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     return '<p class="tiny" id="atlasJsExecutedState"><strong>Executed code:</strong> none for the current editor text. The code in the editor is kept in tab memory only and has not been executed.</p>';
   }
 
+  function evaluationHtml() {
+    const contractLine = `<p class="tiny muted" id="atlasJsEvaluationVersion">Evaluation contract <code>${esc(ATLAS_JS_EVALUATION_CONTRACT)}</code> · pilot referential <code>${esc(ATLAS_JS_EVALUATION_REFERENTIAL)}</code> · experimental pilots outside the durable curriculum · no skill credit, no passport entry, no saved code.</p>`;
+    let body;
+    const evaluationRunning = state.running && state.runningKind === "evaluation";
+    if (evaluationRunning) {
+      const active = state.active;
+      body = `<p class="tiny" id="atlasJsEvaluationRunning" role="status">Running pilot tests in fresh isolated contexts (scenario ${esc(Number(active?.scenarioIndex ?? 0))}/${esc(Number(active?.scenarioTotal ?? 0))})…${active?.editorChanged ? " The editor changed while tests are running; arriving results will be discarded." : ""}</p>`;
+    } else if (state.evaluation) {
+      const evaluation = state.evaluation;
+      const rows = evaluation.results
+        .map((result) => {
+          const label = result.status === "passed" ? "Passed" : result.status === "failed" ? "Failed" : "Not evaluated";
+          return (
+            `<li data-test-id="${esc(result.scenarioId)}" data-test-status="${esc(result.status)}">` +
+            `<strong>${esc(result.label)}</strong> — <span class="tag" data-test-label>${esc(label)}</span><br>` +
+            `<span class="tiny">Expected: <code>${esc(result.expectedDisplay)}</code> · Obtained: <code>${esc(result.observedDisplay)}</code></span><br>` +
+            `<span class="tiny">${esc(result.explanation)}</span>` +
+            (result.technical ? `<br><span class="tiny muted">Technical: <code>${esc(result.technical)}</code></span>` : "") +
+            `</li>`
+          );
+        })
+        .join("");
+      body =
+        `<p class="tiny" id="atlasJsEvaluationOverall" data-evaluation-status="${esc(evaluation.status)}"><strong>${esc(evaluation.statusLabel)}</strong> — ${esc(Number(evaluation.passedCount))}/${esc(Number(evaluation.total))} tests matched; pilot <code>${esc(evaluation.pilotTitle)}</code>.</p>` +
+        `<p class="tiny" id="atlasJsEvaluationExplanation">${esc(evaluation.explanation)}</p>` +
+        `<ol class="console" id="atlasJsEvaluationTests">${rows}</ol>`;
+    } else if (state.evaluationNotice) {
+      body = `<p class="notice" id="atlasJsEvaluationNotice" role="status">${esc(state.evaluationNotice)}</p>`;
+    } else {
+      body = '<p class="tiny" id="atlasJsEvaluationEmpty">No pilot tests displayed for the current editor code. Select an experimental pilot exercise and click <strong>Run tests</strong> (distinct from Run).</p>';
+    }
+    return `<div class="panel" id="atlasJsEvaluationPanel"><div class="sectionhead"><h2>Evaluation tests</h2><span class="tag">Pilot only · no credit</span></div>${contractLine}${body}</div>`;
+  }
+
   function dynamicHtml() {
     const preview = currentPreview();
     const ready = configReady();
     const canClick = ready && !state.running && Boolean(state.session?.sessionActive);
     return (
+      evaluationHtml() +
       `<div class="panel" id="atlasJsResultPanel"><div class="sectionhead"><h2>Execution result</h2><span class="tag">Diagnostic only</span></div>` +
       `<p class="tiny muted" id="atlasJsSavedState"><strong>Saved code:</strong> none — JavaScript code is not saved in browser storage (no IndexedDB, revision history, native or global backup entry, and no passport evidence). The demo HTML/CSS document is built in and read-only.</p>` +
       executedStateHtml() +
@@ -216,6 +249,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   function controlsDisabled() {
     return {
       run: !configReady() || state.running,
+      runTests: !configReady() || state.running,
+      loadStarter: !configReady() || state.running,
+      pilot: !configReady() || state.running,
       stop: !configReady() || !state.running,
       click: !configReady() || state.running || !state.session?.sessionActive,
       reset: !configReady(),
@@ -226,7 +262,16 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   function updateControlsDom() {
     if (typeof document === "undefined") return;
     const disabled = controlsDisabled();
-    const map = { atlasJsRun: disabled.run, atlasJsStop: disabled.stop, atlasJsClickButton: disabled.click, atlasJsReset: disabled.reset, atlasJsRestoreDemo: disabled.demo };
+    const map = {
+      atlasJsRun: disabled.run,
+      atlasJsRunTests: disabled.runTests,
+      atlasJsLoadStarter: disabled.loadStarter,
+      atlasJsPilot: disabled.pilot,
+      atlasJsStop: disabled.stop,
+      atlasJsClickButton: disabled.click,
+      atlasJsReset: disabled.reset,
+      atlasJsRestoreDemo: disabled.demo,
+    };
     for (const [id, value] of Object.entries(map)) {
       const el = document.getElementById(id);
       if (el) el.disabled = Boolean(value);
@@ -270,18 +315,29 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     }
     const disabled = controlsDisabled();
     const code = state.code;
+    const selectedPilot = getAtlasJsPilot(state.pilotId) ?? pilotDisplayList()[0];
+    const pilotOptions = pilotDisplayList()
+      .map((pilot) => `<option value="${esc(pilot.id)}"${pilot.id === selectedPilot.id ? " selected" : ""}>${esc(pilot.title)}</option>`)
+      .join("");
     return (
       heading("ATLAS · EXPERIMENTAL JAVASCRIPT", "Mini-cart JavaScript workspace", "Experimental local integration of the isolated QuickJS-WASM Runner with an ATLAS-sanitized virtual DOM document, controlled click and sandboxed preview. Diagnostics only — no JavaScript skill credit, passport entry or saved JavaScript code.") +
       `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
       `<div class="notice" id="atlasJsContractNotice" role="status"><strong>Execution contract 01 (<code>atlas-js-execution-contract@1</code>).</strong> Evaluated scope: synchronous JavaScript features, virtual DOM <code>querySelector/textContent/classList</code>, typed <code>console.log</code> and one controlled <code>click</code> on <code>#add-item</code>. Promise / async / await are experimental and outside the first-module evaluated competencies; a technical <code>ok</code> is not a pedagogical proof. No JavaScript skill is credited, no passport evidence is written and no save format changes. Runner origin: <code>${esc(state.runnerOrigin ?? "")}</code>${state.servedSha ? ` · served commit <code>${esc(state.servedSha)}</code>` : ""} · protocol <code>${esc(ATLAS_JS_PROTOCOL)}</code> · engine <code>${esc(ATLAS_JS_ENGINE)}</code>.</div>` +
       `<div class="atlas-work">` +
       `<div class="atlas-main">` +
+      `<div class="panel" id="atlasJsPilotPanel"><div class="sectionhead"><h2>Experimental pilot exercise</h2><span class="tag">Outside curriculum · no credit</span></div>` +
+      `<label class="tiny" for="atlasJsPilot">Pilot exercise (in memory only — not saved, no skill credit)</label>` +
+      `<select id="atlasJsPilot" class="field"${disabled.pilot ? " disabled" : ""}>${pilotOptions}</select>` +
+      `<div class="actions"><button id="atlasJsLoadStarter" class="btn" type="button" data-action="atlas-js-load-starter"${disabled.loadStarter ? " disabled" : ""}>Load pilot starter</button></div>` +
+      `<p class="tiny muted" id="atlasJsPilotPrompt">${esc(selectedPilot.prompt)}</p>` +
+      `<p class="tiny muted">Evaluation contract <code>${esc(ATLAS_JS_EVALUATION_CONTRACT)}</code> · pilot referential <code>${esc(ATLAS_JS_EVALUATION_REFERENTIAL)}</code>. Entry: <code>${esc(selectedPilot.entry ? selectedPilot.entry : "none (script with click listener)")}</code>. Expected values and grading stay in the trusted host corrector; Run tests is distinct from Run and always produces a pilot-only result, never a durable skill, passport entry or saved code.</p></div>` +
       `<div class="panel" id="atlasJsEditorPanel"><div class="sectionhead"><h2>JavaScript editor</h2><span class="tag">In-memory only · not saved</span></div>` +
       `<label class="tiny" for="atlasJsCode">JavaScript (synchronous subset; kept in this tab only — not saved)</label>` +
       `<textarea id="atlasJsCode" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${JS_MAX_CODE_CHARS}" aria-describedby="atlasJsEditorHelp">${esc(code)}</textarea>` +
       `<p class="tiny muted" id="atlasJsEditorHelp">Edit with the keyboard; Ctrl+Enter (or Cmd+Enter) runs the current code. The demo document is a fixed Harbor &amp; Pine mini-cart built from the ATLAS HTML subset and is not saved. The editor code is kept in memory only: changing it clears any displayed result, and a result arriving after a change is discarded.</p>` +
       `<div class="actions">` +
       `<button id="atlasJsRun" class="btn primary" type="button" data-action="atlas-js-run"${disabled.run ? " disabled" : ""}>Run</button>` +
+      `<button id="atlasJsRunTests" class="btn" type="button" data-action="atlas-js-run-tests"${disabled.runTests ? " disabled" : ""}>Run tests</button>` +
       `<button id="atlasJsStop" class="btn" type="button" data-action="atlas-js-stop"${disabled.stop ? " disabled" : ""}>Stop</button>` +
       `<button id="atlasJsClickButton" class="btn" type="button" data-action="atlas-js-click"${disabled.click ? " disabled" : ""}>Trigger click on #add-item (virtual DOM)</button>` +
       `<button id="atlasJsReset" class="btn" type="button" data-action="atlas-js-reset"${disabled.reset ? " disabled" : ""}>Reset execution session</button>` +
@@ -376,6 +432,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.runningKind = "run";
     state.active = { ...captured, kind: "run", phase: "starting", editorChanged: false };
     state.session = null; // never display a previous result while the current code runs
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
     state.discardNotice = "";
     state.error = "";
     state.notice = "";
@@ -404,6 +463,141 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.running = false;
       state.active = null;
       state.session = null;
+      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
+      rerender();
+    }
+  }
+
+  async function runEvaluationTests() {
+    if (!configReady() || state.running) return;
+    const code = state.code;
+    if (typeof code !== "string" || code.length > JS_MAX_CODE_CHARS) {
+      state.evaluation = null;
+      state.evalPreview = null;
+      state.evaluationNotice = "";
+      state.error = `The JavaScript source must be a string of at most ${JS_MAX_CODE_CHARS.toLocaleString("en-GB")} characters. No test was executed.`;
+      rerender();
+      return;
+    }
+    let plan;
+    try {
+      plan = getAtlasJsEvaluationPlan(state.pilotId);
+    } catch (error) {
+      state.evaluation = null;
+      state.evalPreview = null;
+      state.evaluationNotice = "";
+      state.error = String(error?.message ?? error).slice(0, 240);
+      rerender();
+      return;
+    }
+    const op = ++opCounter;
+    const captured = { op, code, revision: state.inputRevision, pilotId: state.pilotId };
+    state.running = true;
+    state.runningKind = "evaluation";
+    state.active = { ...captured, kind: "evaluation", phase: "starting", scenarioIndex: 0, scenarioTotal: plan.scenarios.length, editorChanged: false };
+    state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
+    state.discardNotice = "";
+    state.error = "";
+    state.notice = "";
+    state.staleCleared = false;
+    rerender();
+    const results = [];
+    const discardStale = () => {
+      if (state.active?.op !== op) return;
+      state.running = false;
+      state.active = null;
+      state.session = null;
+      state.evaluation = null;
+      state.evalPreview = null;
+      state.evaluationNotice = "Editor changed while pilot tests were running. The arriving results were discarded and are not displayed for the current code. Click Run tests to evaluate the current code.";
+      state.discardNotice = "";
+      state.error = "";
+      state.notice = "";
+      state.staleCleared = true;
+      try {
+        client.reset();
+      } catch {}
+      client = createAtlasJsClient();
+      rerender();
+    };
+    try {
+      const info = await client.start();
+      if (state.active?.op !== op) return;
+      if (!info) {
+        state.running = false;
+        state.active = null;
+        state.error = "The experimental JavaScript Runner is not configured in this mode. No code was executed; HTML/CSS ATLAS activities remain available.";
+        rerender();
+        return;
+      }
+      for (let index = 0; index < plan.scenarios.length; index++) {
+        if (state.active?.op !== op) return;
+        if (state.inputRevision !== captured.revision || state.code !== captured.code || state.pilotId !== captured.pilotId) {
+          discardStale();
+          return;
+        }
+        const scenario = plan.scenarios[index];
+        state.active.scenarioIndex = index + 1;
+        state.active.phase = "starting";
+        state.active.editorChanged = false;
+        rerender();
+        const payload = { code: captured.code, entry: scenario.entry, args: scenario.args, clicks: scenario.clicks, observeIds: scenario.observeIds };
+        if (scenario.document !== undefined) payload.document = scenario.document;
+        const evalPromise = client.evaluate(payload);
+        if (state.active?.op !== op) return;
+        state.active.phase = "command";
+        rerender();
+        const response = await evalPromise;
+        if (state.active?.op !== op) return;
+        if (state.inputRevision !== captured.revision || state.code !== captured.code || state.pilotId !== captured.pilotId) {
+          discardStale();
+          return;
+        }
+        const graded = evaluateAtlasJsScenario(plan.pilot, scenario, response);
+        results.push(graded);
+        if (
+          response.type === "result" &&
+          response.result &&
+          response.result.kind === "evaluation" &&
+          response.result.status === "ok" &&
+          typeof response.result.snapshotHtml === "string" &&
+          scenario.observeIds.length > 0
+        ) {
+          state.evalPreview = {
+            snapshotHtml: response.result.snapshotHtml,
+            scenarioId: scenario.id,
+            pilotId: plan.pilot.id,
+            pilotTitle: plan.pilot.title,
+            revision: captured.revision,
+          };
+        }
+        if (graded.status === "not-evaluated") {
+          for (let rest = index + 1; rest < plan.scenarios.length; rest++) {
+            results.push(createSkippedScenarioResult(plan.pilot, plan.scenarios[rest], graded));
+          }
+          break;
+        }
+      }
+      if (state.active?.op !== op) return;
+      if (state.inputRevision !== captured.revision || state.code !== captured.code || state.pilotId !== captured.pilotId) {
+        discardStale();
+        return;
+      }
+      state.evaluation = summarizeAtlasJsEvaluation(plan.pilot, results, { codeRevision: captured.revision, scenariosRun: results.length });
+      state.evaluationNotice = "";
+      state.running = false;
+      state.active = null;
+      rerender();
+    } catch (error) {
+      if (state.active?.op !== op) return;
+      state.running = false;
+      state.active = null;
+      state.session = null;
+      state.evaluation = null;
+      state.evalPreview = null;
       state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
       rerender();
     }
@@ -528,9 +722,12 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   function resetSession() {
     cancelCurrentForReset();
     state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
     state.discardNotice = "";
     state.error = "";
-    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. The JavaScript code stays in this tab's editor (in memory only, not saved).";
+    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution and pilot evaluation results were cleared. The JavaScript code stays in this tab's editor (in memory only, not saved).";
     state.staleCleared = false;
     try {
       client.reset();
@@ -550,6 +747,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.running = false;
     state.active = null;
     state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
     state.discardNotice = "";
     state.error = "";
     state.staleCleared = false;
@@ -565,10 +765,44 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.code = ATLAS_JS_DEMO_SCRIPT;
     state.inputRevision += 1;
     state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
     state.discardNotice = "";
     state.error = "";
     state.staleCleared = false;
-    state.notice = "Demo script restored in the editor. No code was executed; click Run to execute the restored code.";
+    state.notice = "Demo script restored in the editor. No code was executed; click Run or Run tests to execute the restored code.";
+    rerender();
+  }
+
+  function loadPilotStarter() {
+    if (state.running) return;
+    const pilot = getAtlasJsPilot(state.pilotId);
+    if (!pilot) return;
+    state.code = pilot.starterCode;
+    state.inputRevision += 1;
+    state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
+    state.discardNotice = "";
+    state.error = "";
+    state.staleCleared = false;
+    state.notice = `Starter code for ${pilot.title} loaded in the editor (in memory only, not saved). No code was executed; click Run or Run tests.`;
+    rerender();
+  }
+
+  function change(el) {
+    if (!el || el.id !== "atlasJsPilot" || state.running) return;
+    const pilot = getAtlasJsPilot(String(el.value ?? ""));
+    if (!pilot || pilot.id === state.pilotId) return;
+    state.pilotId = pilot.id;
+    state.evaluation = null;
+    state.evalPreview = null;
+    state.discardNotice = "";
+    state.error = "";
+    state.notice = "";
+    state.evaluationNotice = `Experimental pilot selected: ${pilot.title}. No code was executed; click Run tests to evaluate the current code against this pilot.`;
     rerender();
   }
 
@@ -579,17 +813,26 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.code = value;
     state.inputRevision += 1;
     const hadSession = Boolean(state.session);
-    if (state.session) {
-      state.session = null;
-      state.staleCleared = hadSession;
+    const hadEvaluation = Boolean(state.evaluation) || Boolean(state.evalPreview) || Boolean(state.evaluationNotice);
+    state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
+    if (hadSession) {
+      state.staleCleared = true;
       state.error = "";
       state.notice = "";
       state.discardNotice = "Editor changed. The previously displayed result belonged to an earlier version of the code and has been cleared; it is not the result of the current editor text. Click Run to execute the current code.";
+    } else if (hadEvaluation) {
+      state.staleCleared = true;
+      state.error = "";
+      state.notice = "";
+      state.discardNotice = "Editor changed. The previously displayed pilot evaluation results belonged to an earlier version of the code and have been cleared; they are not the result of the current editor text. Click Run tests to evaluate the current code.";
     }
     if (state.running && state.active) {
       state.active.editorChanged = true;
     }
-    if (hadSession || state.running) refreshDynamicDom();
+    if (hadSession || hadEvaluation || state.running) refreshDynamicDom();
     else updateControlsDom();
   }
 
@@ -611,6 +854,14 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     if (!configReady()) return true;
     if (action === "atlas-js-run") {
       void runCurrent();
+      return true;
+    }
+    if (action === "atlas-js-run-tests") {
+      void runEvaluationTests();
+      return true;
+    }
+    if (action === "atlas-js-load-starter") {
+      loadPilotStarter();
       return true;
     }
     if (action === "atlas-js-stop") {
@@ -637,6 +888,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     homeEntryHtml,
     click,
     input,
+    change,
     keydown,
     reset: resetSession,
     leave,

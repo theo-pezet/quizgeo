@@ -88,7 +88,9 @@ test("POC runtime code uses no host eval()/new Function() or external CDN URLs",
     ...walk(path.join(POC, "runner")).filter((file) => !file.includes(`${path.sep}vendor${path.sep}`)),
     ...walk(path.join(POC, "shared")),
   ].filter((file) => /\.(?:m?js|html|css)$/.test(file));
-  assert.equal(runtimeFiles.length, 10);
+  // 10 original runtime files + shared/js-subset.mjs (trusted synchronous
+  // subset lexer/parser/scope validator, ATLAS JS EVALUATION 01).
+  assert.equal(runtimeFiles.length, 11);
   for (const file of runtimeFiles) {
     const rel = path.relative(POC, file).split(path.sep).join("/");
     const text = readFileSync(file, "utf8");

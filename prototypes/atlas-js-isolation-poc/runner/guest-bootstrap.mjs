@@ -60,17 +60,20 @@ export const BOOTSTRAP_CODE = String.raw`
   var WeakMapCtor = WeakMap;
   var weakMapGet = WeakMap.prototype.get;
   var weakMapSet = WeakMap.prototype.set;
-  var NativePromise = Promise;
+  // Evaluation contexts may be created without the Promise intrinsic
+  // (atlas-js-evaluation@1). The Promise facade below is only installed when a
+  // native Promise exists; free execution keeps the exact existing behavior.
+  var NativePromise = typeof Promise === "function" ? Promise : null;
   var NativeTypeError = TypeError;
-  var nativeThen = NativePromise.prototype.then;
-  var nativeFinally = NativePromise.prototype.finally;
-  var nativeResolve = NativePromise.resolve;
-  var nativeReject = NativePromise.reject;
-  var nativeAll = NativePromise.all;
-  var nativeRace = NativePromise.race;
-  var nativeAllSettled = NativePromise.allSettled;
-  var nativeAny = NativePromise.any;
-  var nativeWithResolvers = NativePromise.withResolvers;
+  var nativeThen = NativePromise ? NativePromise.prototype.then : null;
+  var nativeFinally = NativePromise ? NativePromise.prototype.finally : null;
+  var nativeResolve = NativePromise ? NativePromise.resolve : null;
+  var nativeReject = NativePromise ? NativePromise.reject : null;
+  var nativeAll = NativePromise ? NativePromise.all : null;
+  var nativeRace = NativePromise ? NativePromise.race : null;
+  var nativeAllSettled = NativePromise ? NativePromise.allSettled : null;
+  var nativeAny = NativePromise ? NativePromise.any : null;
+  var nativeWithResolvers = NativePromise ? NativePromise.withResolvers : null;
 
   var errorProtoNames = [];
   function rememberErrorPrototype(ctor, name) {
@@ -394,6 +397,7 @@ export const BOOTSTRAP_CODE = String.raw`
   var unhandledOverflowCount = 0;
 
   function trackPromise(promise) {
+    if (!NativePromise) return promise;
     if (promise === null || (typeof promise !== "object" && typeof promise !== "function")) return promise;
     var existing = reflectApply(weakMapGet, stateMap, [promise]);
     if (existing) return promise;
@@ -417,6 +421,7 @@ export const BOOTSTRAP_CODE = String.raw`
   }
 
   function markHandled(promise) {
+    if (!NativePromise) return;
     if (promise === null || (typeof promise !== "object" && typeof promise !== "function")) return;
     var state = reflectApply(weakMapGet, stateMap, [promise]);
     if (!state || state.handled) return;
@@ -468,6 +473,7 @@ export const BOOTSTRAP_CODE = String.raw`
   }
 
   function markArrayInputsHandled(iterable) {
+    if (!NativePromise) return;
     var isArray = false;
     try {
       isArray = reflectApply(arrayIsArray, Array, [iterable]);
@@ -517,35 +523,37 @@ export const BOOTSTRAP_CODE = String.raw`
     trackPromise(promise);
     return promise;
   }
-  TrackedPromise.prototype = NativePromise.prototype;
-  TrackedPromise.resolve = trackedResolve;
-  TrackedPromise.reject = trackedReject;
-  TrackedPromise.all = trackedAll;
-  TrackedPromise.race = trackedRace;
-  TrackedPromise.allSettled = trackedAllSettled;
-  if (typeof nativeAny === "function") TrackedPromise.any = trackedAny;
-  if (typeof nativeWithResolvers === "function") {
-    TrackedPromise.withResolvers = function () {
-      var result = reflectApply(nativeWithResolvers, NativePromise, []);
-      trackPromise(result.promise);
-      return result;
-    };
-  }
-  try {
-    NativePromise.prototype.then = trackedThen;
-    NativePromise.prototype.catch = trackedCatch;
-    NativePromise.prototype.finally = trackedFinally;
-    // Make await / PromiseResolve go through the tracked then path instead of
-    // returning the native promise by identity, so awaited promises are marked
-    // handled and handled rejections never produce false unhandled errors.
-    NativePromise.prototype.constructor = TrackedPromise;
-  } catch (eProto) {}
-  try {
-    globalThis.Promise = TrackedPromise;
-  } catch (eAssign) {
+  if (NativePromise) {
+    TrackedPromise.prototype = NativePromise.prototype;
+    TrackedPromise.resolve = trackedResolve;
+    TrackedPromise.reject = trackedReject;
+    TrackedPromise.all = trackedAll;
+    TrackedPromise.race = trackedRace;
+    TrackedPromise.allSettled = trackedAllSettled;
+    if (typeof nativeAny === "function") TrackedPromise.any = trackedAny;
+    if (typeof nativeWithResolvers === "function") {
+      TrackedPromise.withResolvers = function () {
+        var result = reflectApply(nativeWithResolvers, NativePromise, []);
+        trackPromise(result.promise);
+        return result;
+      };
+    }
     try {
-      defineProperty(globalThis, "Promise", { value: TrackedPromise, writable: true, configurable: true, enumerable: false });
-    } catch (eDefine) {}
+      NativePromise.prototype.then = trackedThen;
+      NativePromise.prototype.catch = trackedCatch;
+      NativePromise.prototype.finally = trackedFinally;
+      // Make await / PromiseResolve go through the tracked then path instead of
+      // returning the native promise by identity, so awaited promises are marked
+      // handled and handled rejections never produce false unhandled errors.
+      NativePromise.prototype.constructor = TrackedPromise;
+    } catch (eProto) {}
+    try {
+      globalThis.Promise = TrackedPromise;
+    } catch (eAssign) {
+      try {
+        defineProperty(globalThis, "Promise", { value: TrackedPromise, writable: true, configurable: true, enumerable: false });
+      } catch (eDefine) {}
+    }
   }
 
   function takeUnhandledRejection() {
@@ -601,3 +609,5 @@ export const BOOTSTRAP_CODE = String.raw`
   });
 })()
 `;
+
+

@@ -6,6 +6,11 @@ base `c97517167f7d510cb50532b6ffad06a05dfb6622`). Il documente l'activation,
 les frontières d'isolation, le modèle de document, la démo, la persistance et
 l'exclusion QA6. Le rapport de mission `ATLAS-JS-INTEGRATION-01-REPORT.md`
 (racine, non suivi) contient les preuves d'exécution et la recette locale.
+**Évaluation expérimentale 01 (`atlas-js-evaluation@1`) :** voir
+`EVALUATION-CONTRACT.md` — commande `Run tests` distincte de `Run`, valideur
+AST synchrone `atlas-js-sync-subset@1`, profil d'évaluation sans
+Promise/Proxy et eval/Function neutralisés, trois exercices pilotes hors
+curriculum, attendus/notation dans le correcteur hôte, aucun crédit durable.
 
 ## 1. Périmètre et garanties
 
@@ -78,7 +83,8 @@ l'exclusion QA6. Le rapport de mission `ATLAS-JS-INTEGRATION-01-REPORT.md`
 | `academy/atlas/ui.mjs`, `academy/academy.mjs` | Branchement minimal : entrée `atlas-js-open` uniquement si demandé et config valide, route `atlas:js`, notices contrat/limites, aucun stockage. |
 | `academy/tools/serve-atlas-js.py` | Serveur local trois origines pour la recette : Academy `127.0.0.1`, Runner Python `localhost`, Runner JS `localhost` sur un port distinct ; CSP dédiées ; `/config.json` Runner JS ; `/shared/protocol.mjs`. |
 | `academy/tests/browser/test_atlas_js.py` | Tests navigateur permanents de l'intégration (Chromium, Firefox, WebKit Playwright). |
-| `academy/atlas/js-workspace.test.mjs`, `academy/atlas/js-client-lifecycle.test.mjs` | Tests Node : activation, sanitizer `button`/`type="button"`, modèle de document/limites, protocole, validateurs client, diagnostics, absence de compétence/référentiel JS ; cycle de vie du client avec transport simulé (timeout avant/après `ready`, `connected` malformé, annulation, fermeture, reconnexion, résultats tardifs). |
+| `academy/atlas/js-workspace.test.mjs`, `academy/atlas/js-client-lifecycle.test.mjs`, `academy/atlas/js-evaluation.test.mjs` | Tests Node : activation, sanitizer `button`/`type="button"`, modèle de document/limites, protocole, validateurs client, diagnostics, absence de compétence/référentiel JS ; cycle de vie du client avec transport simulé ; valideur de sous-ensemble synchrone, protocole d'évaluation, correcteur hôte pilote, limites et absence de crédit durable. |
+| `academy/atlas/js-evaluation.mjs`, `js-diagnostics.mjs`, `prototypes/atlas-js-isolation-poc/shared/js-subset.mjs`, `EVALUATION-CONTRACT.md` | Contrat `atlas-js-evaluation@1` : 3 pilotes techniques hors curriculum (revenu, total panier, compteur/total DOM), correcteur hôte de confiance (attendus/notation jamais envoyés au Worker), valideur syntaxique structuré sans dépendance `atlas-js-sync-subset@1`, profil d'évaluation sans Promise/Proxy + verrouillage eval/Function, commande `Run tests` distincte de `Run`, résultats individuels attendu/obtenu, aucun crédit/persistance. |
 | `prototypes/atlas-js-isolation-poc/shared/protocol.mjs` | Limites document, `DOCUMENT_ELEMENT_TAGS`, raison `invalid-document`, `validateDocumentModel`, `document` optionnel dans `run`/`execute-run`. Le chemin sans `document` (fixture fixe du prototype) est inchangé. |
 | `prototypes/atlas-js-isolation-poc/runner/virtual-dom.mjs` | Mode fixture inchangé + mode document : références internes opaques `_nN` strictement disjointes des ids HTML (`htmlId` conserve l'id HTML original, casse, doublons et absents), références internes jamais sérialisées/exposées ; `querySelector` avec balises insensibles à la casse et ids/classes sensibles à la casse ; arbre attaché seul pour les requêtes, les cibles d'événements et le snapshot ; `textContent` remplacé détache les descendants (références préexistantes conservées comme objets détachés, mutations invisibles dans l'aperçu) ; sérialisation HTML échappée. |
 | `prototypes/atlas-js-isolation-poc/runner/worker.js`, `runner/runner.js` | Transmission du `document` optionnel validé ; en mode document, `elements: []` et `snapshotHtml` borné (≤ 12 000 caractères). `guest-bootstrap.mjs`, `vendor/quickjs/` et le manifeste vendorisé ne sont pas modifiés. |
@@ -234,11 +240,12 @@ exclusion physique des fichiers. Les règles réelles de `build-qa.py` doivent
   `.csv`, `.svg`, `.png`, `.webp`, `.woff2` ou nommés `LICENSES.txt`.
 - **Conséquence si `build-qa.py` était lancé sur un commit contenant cette
   intégration** : `academy/atlas/js-client.mjs`, `js-demo.mjs`,
-  `js-document.mjs`, `js-workspace.mjs` et `academy/atlas/js-runner-origin.json`
+  `js-document.mjs`, `js-workspace.mjs`, `js-evaluation.mjs`,
+  `js-diagnostics.mjs` et `academy/atlas/js-runner-origin.json`
   seraient **physiquement copiés** dans `qa-dist/academy/` (comme
   `academy/atlas/ui.mjs`, `html.mjs`, `activation.mjs`, etc.). Seuls
-  `academy/atlas/js-workspace.test.mjs` et `js-client-lifecycle.test.mjs`
-  seraient exclus (règle `*.test.mjs`), avec `academy/tests/**`,
+  `academy/atlas/js-workspace.test.mjs`, `js-client-lifecycle.test.mjs` et
+  `js-evaluation.test.mjs` seraient exclus (règle `*.test.mjs`), avec `academy/tests/**`,
   `academy/tools/serve-atlas-js.py`, `academy/tools/build-qa.py`,
   `academy/deploy/**` et tout `prototypes/**`.
 - **Hors périmètre de packaging `academy/`** : `prototypes/atlas-js-isolation-poc/**`

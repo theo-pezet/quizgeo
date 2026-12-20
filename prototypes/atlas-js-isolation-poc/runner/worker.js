@@ -9,7 +9,7 @@
 // bounded own data-property strings (never generic QuickJS object
 // serialization), and Promise rejections are reported as unhandled errors.
 
-import { newQuickJSWASMModuleFromVariant } from "./vendor/quickjs/quickjs-core.mjs";
+import { newQuickJSWASMModuleFromVariant, DefaultIntrinsics } from "./vendor/quickjs/quickjs-core.mjs";
 import RELEASE_SYNC from "./vendor/quickjs/quickjs-release-sync.mjs";
 import {
   ENGINE,
@@ -19,6 +19,23 @@ import {
 } from "/shared/protocol.mjs";
 import { BOOTSTRAP_CODE } from "./guest-bootstrap.mjs";
 import { createVirtualDom, hostError, serializeVirtualDom } from "./virtual-dom.mjs";
+import { validateSynchronousSource } from "/shared/js-subset.mjs";
+
+// Trusted evaluation-profile lockdown evaluated in the isolated QuickJS context
+// AFTER the bootstrap and BEFORE learner code. Evaluation contexts are created
+// with the Promise and Proxy intrinsics disabled; this additionally removes
+// global eval and the Function constructor (including
+// Function.prototype.constructor) so indirect constructor access cannot compile
+// or evaluate code. It is defense in depth with the AST subset validator, not a
+// replacement for it. Learner code never sees this source.
+const EVALUATION_LOCKDOWN_CODE = String.raw`(function () {
+  "use strict";
+  var g = globalThis;
+  var F = g.Function;
+  try { Object.defineProperty(g, "eval", { value: undefined, writable: false, configurable: false }); } catch (e) { try { g.eval = undefined; } catch (e2) {} }
+  try { if (F && F.prototype) Object.defineProperty(F.prototype, "constructor", { value: undefined, writable: false, configurable: false }); } catch (e3) {}
+  try { Object.defineProperty(g, "Function", { value: undefined, writable: false, configurable: false }); } catch (e4) { try { g.Function = undefined; } catch (e5) {} }
+})();`;
 
 const INSPECTION_BUDGET_MS = 50;
 
@@ -481,6 +498,59 @@ function buildResult(id, kind, status, consoleEntries, snapshotHtml, elements, e
   };
 }
 
+function buildEvaluationResult(id, status, validation, observation, domReadings, consoleEntries, snapshotHtml, elements, error, timings) {
+  return {
+    v: PROTOCOL_VERSION,
+    type: "result",
+    id,
+    kind: "evaluation",
+    status,
+    validation,
+    observation,
+    domReadings,
+    console: consoleEntries,
+    snapshotHtml,
+    elements,
+    error,
+    timings: { executeMs: roundMs(timings.executeMs), totalMs: roundMs(timings.totalMs) },
+  };
+}
+
+function normalizeValidation(checked) {
+  if (checked && checked.ok === true) {
+    return { ok: true, code: "in-scope", message: String(checked.message || "Source accepted by the synchronous subset validator.").slice(0, LIMITS.maxEvaluationValidationMessageChars), line: null, column: null };
+  }
+  const safeCode = checked && ["syntax-error", "out-of-scope", "code-too-large"].includes(checked.code) ? checked.code : "out-of-scope";
+  const safeLine = Number.isInteger(checked?.line) && checked.line >= 1 && checked.line <= LIMITS.maxCodeChars + 1000 ? checked.line : null;
+  const safeColumn = Number.isInteger(checked?.column) && checked.column >= 1 && checked.column <= LIMITS.maxCodeChars + 1000 ? checked.column : null;
+  return {
+    ok: false,
+    code: safeCode,
+    message: String(checked?.message || "Source rejected by the synchronous subset validator.").slice(0, LIMITS.maxEvaluationValidationMessageChars),
+    line: safeLine,
+    column: safeLine === null ? null : safeColumn,
+  };
+}
+
+function describeObservation(context, handle) {
+  const type = context.typeof(handle);
+  if (type === "string") return { type: "string", value: context.getString(handle).slice(0, LIMITS.maxEvaluationStringChars) };
+  if (type === "number") {
+    const value = context.getNumber(handle);
+    return { type: "number", value: Number.isFinite(value) ? value : String(value) };
+  }
+  if (type === "boolean") return { type: "boolean", value: context.eq(handle, context.true) };
+  if (type === "undefined") return { type: "undefined", value: null };
+  if (type === "object") {
+    if (context.eq(handle, context.null)) return { type: "null", value: null };
+    return { type: "object", value: "[object]" };
+  }
+  if (type === "function") return { type: "function", value: "[function]" };
+  if (type === "symbol") return { type: "symbol", value: "[symbol]" };
+  if (type === "bigint") return { type: "bigint", value: "[bigint]" };
+  return { type: "object", value: "[unknown]" };
+}
+
 function drainMicrotasks(session, step) {
   let total = 0;
   while (session.runtime.hasPendingJob()) {
@@ -837,6 +907,306 @@ async function executeEvent(runId, eventId, targetId) {
   return buildResult(eventId, "event", status, consoleEntries, snapshotHtml, elements, error, { executeMs, totalMs });
 }
 
+function runClickListeners(session, targetId) {
+  const context = session.context;
+  let targetRef = null;
+  try {
+    targetRef = session.dom.resolveTarget(targetId);
+    if (targetRef === null) {
+      throw hostError("UnknownElementError", "Unknown virtual element or the target is not attached to the document. Run your code again.");
+    }
+  } catch (domError) {
+    return {
+      exceptionPresent: true,
+      exceptionMeta: {
+        name: typeof domError?.name === "string" && domError.name ? domError.name : "UnknownElementError",
+        message: typeof domError?.message === "string" ? domError.message : "Unknown virtual element.",
+        stack: "",
+        inspected: true,
+      },
+    };
+  }
+  const listeners = session.listeners.filter((listener) => listener.id === targetRef && listener.type === "click");
+  for (const listener of listeners) {
+    if (session.currentStep?.interruptReason) break;
+    let typeHandle = null;
+    let targetHandle = null;
+    let currentTargetHandle = null;
+    let eventResult = null;
+    let callResult = null;
+    try {
+      typeHandle = context.newString("click");
+      targetHandle = context.newString(targetRef);
+      eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle]);
+      if (eventResult.error) {
+        return { exceptionPresent: true, exceptionMeta: inspectThrownHandle(session, eventResult.error) };
+      }
+      const eventHandle = eventResult.value;
+      currentTargetHandle = context.getProp(eventHandle, "currentTarget");
+      callResult = context.callFunction(listener.handler, currentTargetHandle, [eventHandle]);
+      if (callResult.error) {
+        return { exceptionPresent: true, exceptionMeta: inspectThrownHandle(session, callResult.error) };
+      }
+    } finally {
+      disposeHandle(typeHandle);
+      disposeHandle(targetHandle);
+      disposeHandle(currentTargetHandle);
+      releaseResult(eventResult);
+      releaseResult(callResult);
+    }
+  }
+  return { exceptionPresent: false, exceptionMeta: null };
+}
+
+// Experimental evaluation scenario under atlas-js-evaluation@1. The source is
+// validated against the explicit synchronous subset BEFORE any QuickJS runtime
+// is created. The evaluation context has Promise/Proxy intrinsics disabled and
+// neutralises eval/Function before learner code; trusted wrapper code (local
+// names reserved by the validator) invokes the requested entry function and
+// returns a bounded technical observation. Expected values and grading stay in
+// the Academy host corrector: the Worker never receives expected results.
+async function executeEvaluation(id, code, entry, args, clicks, observeIds, document) {
+  disposeActiveSession();
+  const t0 = performance.now();
+  const undefinedObservation = { type: "undefined", value: null };
+  const checked = validateSynchronousSource(typeof code === "string" ? code : "");
+  if (!checked.ok) {
+    return buildEvaluationResult(
+      id,
+      "out_of_scope",
+      normalizeValidation(checked),
+      undefinedObservation,
+      [],
+      [],
+      null,
+      null,
+      null,
+      { executeMs: 0, totalMs: performance.now() - t0 },
+    );
+  }
+  const validation = normalizeValidation(checked);
+  const step = newStepState();
+  let session = null;
+  let status = "ok";
+  let error = null;
+  let observation = undefinedObservation;
+  let domReadings = [];
+  let consoleEntries = [];
+  let snapshotHtml = null;
+  let elements = null;
+  let executeMs = 0;
+  let wrapperPrefixLength = 0;
+  try {
+    await bootPromise;
+    const runtime = QuickJS.newRuntime();
+    session = {
+      runId: id,
+      runtime,
+      context: null,
+      dom: createVirtualDom(document),
+      documentMode: document !== undefined,
+      listeners: [],
+      createEventHandle: null,
+      inspectErrorHandle: null,
+      takeUnhandledHandle: null,
+      currentStep: step,
+      phase: "execute",
+      inspectDeadline: 0,
+      alive: true,
+      evaluation: true,
+    };
+    runtime.setMemoryLimit(LIMITS.memoryLimitBytes);
+    runtime.setMaxStackSize(LIMITS.maxStackBytes);
+    const context = runtime.newContext({ intrinsics: { ...DefaultIntrinsics, Promise: false, Proxy: false } });
+    session.context = context;
+    runtime.setInterruptHandler(() => {
+      const current = session.currentStep;
+      if (!current) return false;
+      if (session.phase === "inspect") return Date.now() > session.inspectDeadline;
+      if (current.interruptReason) return true;
+      if (Date.now() > current.deadline) {
+        current.interruptReason = "timeout";
+        return true;
+      }
+      return false;
+    });
+
+    const bridgeHandles = installHostBridge(session, context);
+    try {
+    } finally {
+      for (const handle of bridgeHandles) disposeHandle(handle);
+    }
+    let bootstrapResult = null;
+    try {
+      bootstrapResult = context.evalCode(BOOTSTRAP_CODE, "atlas-bootstrap.js");
+      if (bootstrapResult.error) throw hostError("RunnerError", "Bootstrap failed.");
+      const bootstrapObject = bootstrapResult.value;
+      try {
+        session.createEventHandle = context.getProp(bootstrapObject, "createEvent");
+        session.inspectErrorHandle = context.getProp(bootstrapObject, "inspectError");
+        session.takeUnhandledHandle = context.getProp(bootstrapObject, "takeUnhandledRejection");
+      } finally {
+        disposeHandle(bootstrapObject);
+      }
+    } finally {
+      releaseResult(bootstrapResult);
+    }
+    if (
+      context.typeof(session.createEventHandle) !== "function" ||
+      context.typeof(session.inspectErrorHandle) !== "function" ||
+      context.typeof(session.takeUnhandledHandle) !== "function"
+    ) {
+      throw hostError("RunnerError", "Bootstrap did not provide the trusted evaluation helpers.");
+    }
+
+    let lockdownResult = null;
+    try {
+      lockdownResult = context.evalCode(EVALUATION_LOCKDOWN_CODE, "atlas-evaluation-lockdown.js");
+      if (lockdownResult.error) throw hostError("RunnerError", "Evaluation lockdown failed.");
+    } finally {
+      releaseResult(lockdownResult);
+    }
+
+    let wrapperSource;
+    if (entry) {
+      const argsJson = JSON.stringify(args);
+      // Escape JS line separators so the JSON string literal cannot terminate
+      // a line inside the trusted wrapper source.
+      const argsLiteral = JSON.stringify(argsJson).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+      const prefix = `(function(){"use strict";var __atlas_parse=JSON.parse;var __atlas_args=__atlas_parse(${argsLiteral});`;
+      wrapperPrefixLength = prefix.length;
+      const callArgs = args.map((_, index) => `__atlas_args[${index}]`).join(", ");
+      wrapperSource = `${prefix}${code}\nreturn ${entry}(${callArgs});\n})()`;
+    } else {
+      const prefix = `(function(){"use strict";`;
+      wrapperPrefixLength = prefix.length;
+      wrapperSource = `${prefix}${code}\nreturn undefined;\n})()`;
+    }
+
+    const execStart = performance.now();
+    let exceptionPresent = false;
+    let exceptionMeta = null;
+    let unhandledMeta = null;
+    let unhandledFailed = false;
+    let evalResult = null;
+    try {
+      evalResult = context.evalCode(wrapperSource, "learner.js");
+      if (evalResult.error) {
+        exceptionPresent = true;
+        exceptionMeta = inspectThrownHandle(session, evalResult.error);
+      } else {
+        observation = describeObservation(context, evalResult.value);
+        releaseResult(evalResult);
+        evalResult = null;
+        for (const targetId of clicks) {
+          if (step.interruptReason) break;
+          const clickOutcome = runClickListeners(session, targetId);
+          if (clickOutcome.exceptionPresent) {
+            exceptionPresent = true;
+            exceptionMeta = clickOutcome.exceptionMeta;
+            break;
+          }
+        }
+        if (!exceptionPresent && !step.interruptReason) {
+          const jobOutcome = drainMicrotasks(session, step);
+          if (jobOutcome.errorPresent) {
+            exceptionPresent = true;
+            exceptionMeta = jobOutcome.meta;
+          }
+        }
+        if (!exceptionPresent && !step.interruptReason) {
+          const unhandled = readUnhandledRejection(session);
+          unhandledFailed = unhandled.failed;
+          unhandledMeta = unhandled.meta;
+        }
+      }
+    } finally {
+      releaseResult(evalResult);
+    }
+
+    if (step.interruptReason || exceptionPresent || unhandledFailed || unhandledMeta) {
+      if (!exceptionPresent && !unhandledMeta && !step.interruptReason && unhandledFailed) {
+        status = "error";
+        error = {
+          name: "UnhandledRejectionInspectionError",
+          message: "Unhandled promise rejection state could not be inspected within the diagnostic budget.",
+          line: null,
+          column: null,
+        };
+      } else {
+        const meta = exceptionPresent ? exceptionMeta : unhandledMeta;
+        status = classifyFailure(meta, step);
+        if (status === "error") {
+          error = exceptionPresent || !unhandledMeta
+            ? normalizeError(meta)
+            : normalizeError(meta, { unhandled: true });
+        } else {
+          error = limitError(status, meta);
+        }
+      }
+    }
+    if (error && error.line === 1 && Number.isInteger(error.column)) {
+      // The learner source begins after the trusted wrapper prefix on line 1.
+      error.column = Math.max(1, error.column - wrapperPrefixLength);
+    }
+    executeMs = performance.now() - execStart;
+    consoleEntries = step.consoleEntries.map((entry) => ({ args: entry.args.map((arg) => ({ ...arg })) }));
+    if (status === "ok" && document !== undefined) {
+      const serialized = serializeVirtualDom(session.dom);
+      if (serialized.length > LIMITS.maxSnapshotHtmlChars) {
+        status = "dom_limit";
+        error = snapshotOverflowError();
+      } else {
+        snapshotHtml = serialized;
+        elements = [];
+        domReadings = observeIds.map((targetId) => {
+          let ref = null;
+          try {
+            ref = session.dom.resolveTarget(targetId);
+          } catch {
+            ref = null;
+          }
+          if (ref === null) return { id: targetId, exists: false, text: "" };
+          let text = "";
+          try {
+            text = session.dom.getText(ref);
+          } catch {
+            text = "";
+          }
+          return { id: targetId, exists: true, text: String(text).slice(0, LIMITS.maxEvaluationDomTextChars) };
+        });
+      }
+    }
+    if (status !== "ok") {
+      snapshotHtml = null;
+      elements = null;
+      domReadings = [];
+    }
+    step.interruptReason = null;
+  } catch (unexpected) {
+    status = "runner_error";
+    error = {
+      name: "RunnerError",
+      message: String(unexpected?.message ?? "The isolated runner failed during evaluation.").slice(0, LIMITS.maxErrorChars),
+      line: null,
+      column: null,
+    };
+    consoleEntries = step.consoleEntries.map((entry) => ({ args: entry.args.map((arg) => ({ ...arg })) }));
+    snapshotHtml = null;
+    elements = null;
+    domReadings = [];
+    observation = undefinedObservation;
+  }
+  if (session) {
+    try {
+      session.currentStep = null;
+    } catch {}
+    disposeSessionObject(session);
+  }
+  const totalMs = performance.now() - t0;
+  return buildEvaluationResult(id, status, validation, observation, domReadings, consoleEntries, snapshotHtml, elements, error, { executeMs, totalMs });
+}
+
 self.addEventListener("message", async (event) => {
   const validation = validateWorkerControlMessage(event.data);
   if (!validation.ok) {
@@ -852,6 +1222,9 @@ self.addEventListener("message", async (event) => {
     const message = validation.value;
     if (message.type === "execute-run") {
       const result = await executeRun(message.id, message.code, message.document);
+      self.postMessage(result);
+    } else if (message.type === "execute-evaluation") {
+      const result = await executeEvaluation(message.id, message.code, message.entry, message.args, message.clicks, message.observeIds, message.document);
       self.postMessage(result);
     } else if (message.type === "execute-event") {
       const result = await executeEvent(message.runId, message.id, message.targetId);
