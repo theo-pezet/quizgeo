@@ -37,7 +37,22 @@ export const LIMITS = Object.freeze({
   maxRunIdHistory: 128,
   maxEventIdHistory: 128,
   maxRejectionsHistory: 50,
+  // Optional document model (ATLAS HTML subset) accepted by integration hosts.
+  maxDocumentNodes: 300,
+  maxDocumentElements: 120,
+  maxDocumentDepth: 24,
+  maxDocumentTextChars: 12000,
+  maxDocumentAttrs: 12,
+  maxDocumentAttrChars: 200,
+  maxDocumentClassesPerElement: 8,
 });
+
+export const DOCUMENT_ELEMENT_TAGS = Object.freeze([
+  "header", "nav", "main", "section", "article", "aside", "footer",
+  "h1", "h2", "h3", "h4", "h5", "h6", "p", "ul", "ol", "li", "dl", "dt", "dd",
+  "a", "strong", "em", "b", "i", "small", "mark", "abbr", "code", "pre", "blockquote",
+  "figure", "figcaption", "div", "span", "br", "hr", "button",
+]);
 
 export const RESULT_STATUSES = Object.freeze([
   "ok",
@@ -61,6 +76,7 @@ export const REJECT_REASONS = Object.freeze([
   "invalid-id",
   "invalid-code",
   "invalid-event",
+  "invalid-document",
   "busy",
   "stale-run",
   "duplicate-run-id",
@@ -110,6 +126,105 @@ function hasExactKeys(obj, required) {
     if (!Object.prototype.hasOwnProperty.call(obj, key)) return false;
   }
   return true;
+}
+
+function hasRequiredAndOptionalKeys(obj, required, optional = []) {
+  for (const key of Object.keys(obj)) {
+    if (!required.includes(key) && !optional.includes(key)) return false;
+  }
+  for (const key of required) {
+    if (!Object.prototype.hasOwnProperty.call(obj, key)) return false;
+  }
+  return true;
+}
+
+const DOCUMENT_TAG_SET = new Set(DOCUMENT_ELEMENT_TAGS);
+const DOCUMENT_VOID_TAGS = new Set(["br", "hr"]);
+const DOCUMENT_ATTRS = new Set(["id", "class", "href", "title", "aria-label", "lang", "dir", "role", "aria-labelledby", "aria-describedby", "type"]);
+const DOCUMENT_ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+const DOCUMENT_LINK_RE = /^#[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+const DOCUMENT_LANG_RE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+const DOCUMENT_ROLES = new Set(["banner", "navigation", "main", "contentinfo", "region", "article", "complementary", "list", "listitem", "note", "presentation", "none"]);
+
+function validateDocumentNode(raw, depth, counts) {
+  if (!isPlainRecord(raw) || depth > LIMITS.maxDocumentDepth) return null;
+  counts.nodes += 1;
+  if (counts.nodes > LIMITS.maxDocumentNodes) return null;
+  if (raw.type === "text") {
+    if (!hasExactKeys(raw, ["type", "text"])) return null;
+    if (typeof raw.text !== "string" || raw.text.length > LIMITS.maxDocumentTextChars) return null;
+    counts.textChars += raw.text.length;
+    if (counts.textChars > LIMITS.maxDocumentTextChars) return null;
+    return { type: "text", text: raw.text };
+  }
+  if (raw.type !== "element") return null;
+  if (!hasExactKeys(raw, ["type", "tag", "attrs", "children"])) return null;
+  if (typeof raw.tag !== "string" || !DOCUMENT_TAG_SET.has(raw.tag)) return null;
+  counts.elements += 1;
+  if (counts.elements > LIMITS.maxDocumentElements) return null;
+  if (!isPlainRecord(raw.attrs)) return null;
+  const entries = Object.entries(raw.attrs);
+  if (entries.length > LIMITS.maxDocumentAttrs) return null;
+  const attrs = {};
+  for (const [name, value] of entries) {
+    if (!DOCUMENT_ATTRS.has(name) || typeof value !== "string" || value.length > LIMITS.maxDocumentAttrChars) return null;
+    if (name === "id") {
+      if (!DOCUMENT_ID_RE.test(value)) return null;
+      attrs.id = value;
+    } else if (name === "class") {
+      const tokens = value.trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length || tokens.length > LIMITS.maxDocumentClassesPerElement || !tokens.every(isValidClassToken)) return null;
+      attrs.class = tokens.join(" ");
+    } else if (name === "href") {
+      if (raw.tag !== "a" || !DOCUMENT_LINK_RE.test(value.trim())) return null;
+      attrs.href = value.trim();
+    } else if (name === "lang") {
+      if (!DOCUMENT_LANG_RE.test(value.trim())) return null;
+      attrs.lang = value.trim();
+    } else if (name === "dir") {
+      const dir = value.trim().toLowerCase();
+      if (!["ltr", "rtl", "auto"].includes(dir)) return null;
+      attrs.dir = dir;
+    } else if (name === "role") {
+      const role = value.trim().toLowerCase();
+      if (!DOCUMENT_ROLES.has(role)) return null;
+      attrs.role = role;
+    } else if (name === "aria-labelledby" || name === "aria-describedby") {
+      const ids = value.trim().split(/\s+/).filter(Boolean);
+      if (!ids.length || !ids.every((id) => DOCUMENT_ID_RE.test(id))) return null;
+      attrs[name] = ids.join(" ");
+    } else if (name === "type") {
+      if (raw.tag !== "button" || value.trim().toLowerCase() !== "button") return null;
+      attrs.type = "button";
+    } else {
+      // title / aria-label
+      const clean = value.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+      if (!clean) return null;
+      attrs[name] = clean;
+    }
+  }
+  if (!Array.isArray(raw.children) || raw.children.length > LIMITS.maxDocumentNodes) return null;
+  if (DOCUMENT_VOID_TAGS.has(raw.tag) && raw.children.length) return null;
+  const children = [];
+  for (const child of raw.children) {
+    const normalized = validateDocumentNode(child, depth + 1, counts);
+    if (!normalized) return null;
+    children.push(normalized);
+  }
+  return { type: "element", tag: raw.tag, attrs, children };
+}
+
+export function validateDocumentModel(document) {
+  if (!isPlainRecord(document) || !hasExactKeys(document, ["nodes"])) return null;
+  if (!Array.isArray(document.nodes) || document.nodes.length > LIMITS.maxDocumentNodes) return null;
+  const counts = { nodes: 0, elements: 0, textChars: 0 };
+  const nodes = [];
+  for (const raw of document.nodes) {
+    const normalized = validateDocumentNode(raw, 1, counts);
+    if (!normalized) return null;
+    nodes.push(normalized);
+  }
+  return { nodes };
 }
 
 function isBoundedString(value, max) {
@@ -170,11 +285,16 @@ export function validateHostPortMessage(data) {
   if (data.v !== PROTOCOL_VERSION) return fail("unsupported-version");
   if (typeof data.type !== "string") return fail("malformed-message");
   if (data.type === "run") {
-    if (!hasExactKeys(data, ["v", "type", "id", "code"])) return fail("unexpected-message");
+    if (!hasRequiredAndOptionalKeys(data, ["v", "type", "id", "code"], ["document"])) return fail("unexpected-message");
     if (!isValidProtocolId(data.id)) return fail("invalid-id");
     if (typeof data.code !== "string") return fail("invalid-code");
     if (data.code.length > LIMITS.maxCodeChars) return fail("payload-too-large");
-    return pass({ v: PROTOCOL_VERSION, type: "run", id: data.id, code: data.code });
+    let document;
+    if (Object.prototype.hasOwnProperty.call(data, "document")) {
+      document = validateDocumentModel(data.document);
+      if (!document) return fail("invalid-document");
+    }
+    return pass({ v: PROTOCOL_VERSION, type: "run", id: data.id, code: data.code, ...(document !== undefined ? { document } : {}) });
   }
   if (data.type === "event") {
     if (!hasExactKeys(data, ["v", "type", "runId", "id", "eventType", "targetId"])) return fail("unexpected-message");
@@ -312,10 +432,15 @@ export function validateWorkerControlMessage(data) {
   if (data.v !== PROTOCOL_VERSION) return fail("unsupported-version");
   if (typeof data.type !== "string") return fail("malformed-message");
   if (data.type === "execute-run") {
-    if (!hasExactKeys(data, ["v", "type", "id", "code"])) return fail("unexpected-message");
+    if (!hasRequiredAndOptionalKeys(data, ["v", "type", "id", "code"], ["document"])) return fail("unexpected-message");
     if (!isValidProtocolId(data.id)) return fail("invalid-id");
     if (typeof data.code !== "string" || data.code.length > LIMITS.maxCodeChars) return fail("invalid-code");
-    return pass({ v: PROTOCOL_VERSION, type: "execute-run", id: data.id, code: data.code });
+    let document;
+    if (Object.prototype.hasOwnProperty.call(data, "document")) {
+      document = validateDocumentModel(data.document);
+      if (!document) return fail("invalid-document");
+    }
+    return pass({ v: PROTOCOL_VERSION, type: "execute-run", id: data.id, code: data.code, ...(document !== undefined ? { document } : {}) });
   }
   if (data.type === "execute-event") {
     if (!hasExactKeys(data, ["v", "type", "runId", "id", "eventType", "targetId"])) return fail("unexpected-message");

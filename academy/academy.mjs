@@ -1216,6 +1216,7 @@ const atlasUI = atlasPreviewEnabled
       go: (t, f) => go(t, f),
       writable: () => tabWritable,
       rerender: () => render(),
+      isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
     })
   : null;
 const registry = createLabRegistry([

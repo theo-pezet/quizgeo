@@ -520,7 +520,9 @@ function collectStepOutput(session) {
   return {
     ok: true,
     snapshotHtml: serialized,
-    elements: session.dom.elementList(),
+    // Integration document mode uses snapshotHtml as the bounded observation;
+    // the fixed prototype fixture keeps its traditional element summary.
+    elements: session.documentMode ? [] : session.dom.elementList(),
     consoleEntries,
   };
 }
@@ -534,7 +536,7 @@ function snapshotOverflowError() {
   };
 }
 
-async function executeRun(id, code) {
+async function executeRun(id, code, document) {
   disposeActiveSession();
   const t0 = performance.now();
   const step = newStepState();
@@ -552,7 +554,8 @@ async function executeRun(id, code) {
       runId: id,
       runtime,
       context: null,
-      dom: createVirtualDom(),
+      dom: createVirtualDom(document),
+      documentMode: document !== undefined,
       listeners: [],
       createEventHandle: null,
       inspectErrorHandle: null,
@@ -841,7 +844,7 @@ self.addEventListener("message", async (event) => {
   try {
     const message = validation.value;
     if (message.type === "execute-run") {
-      const result = await executeRun(message.id, message.code);
+      const result = await executeRun(message.id, message.code, message.document);
       self.postMessage(result);
     } else if (message.type === "execute-event") {
       const result = await executeEvent(message.runId, message.id, message.targetId);

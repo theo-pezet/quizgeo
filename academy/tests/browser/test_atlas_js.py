@@ -1,0 +1,750 @@
+"""ATLAS JS INTEGRATION 01 — browser tests for the experimental local JavaScript
+workspace: activation, missing/invalid Runner config, normal execution, virtual
+DOM + preview concordance, friendly diagnostics, interruption/restart, data
+isolation, sandboxed preview, absence of pedagogical evidence, stale results.
+
+Runs in Chromium by default; set PY_BROWSERS=firefox,webkit to run the same
+tests in other Playwright engines (WebKit Playwright is not Safari). All
+markers are synthetic and every origin is loopback-only.
+"""
+import importlib.util
+import json
+import os
+import pathlib
+import time
+import urllib.parse
+
+import pytest
+
+from conftest import act
+
+ACADEMY = pathlib.Path(__file__).resolve().parents[2]
+BROWSERS = [b for b in os.environ.get("PY_BROWSERS", "chromium").split(",") if b]
+
+
+def _load_server():
+    spec = importlib.util.spec_from_file_location("serve_atlas_js", ACADEMY / "tools" / "serve-atlas-js.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+serve_atlas_js = _load_server()
+
+
+@pytest.fixture(scope="module")
+def js_origins():
+    academy, python_runner, js_runner, servers = serve_atlas_js.start(0, 0, 0)
+    yield {"academy": academy, "pythonRunner": python_runner, "jsRunner": js_runner}
+    serve_atlas_js.stop(servers)
+
+
+@pytest.fixture(scope="module", params=BROWSERS)
+def js_browser(request, pw):
+    kind = getattr(pw, request.param)
+    kwargs = {}
+    if request.param == "chromium":
+        kwargs["args"] = ["--no-sandbox"]
+        if os.environ.get("CHROME_PATH"):
+            kwargs["executable_path"] = os.environ["CHROME_PATH"]
+    try:
+        browser = kind.launch(**kwargs)
+    except Exception as exc:
+        pytest.skip(f"{request.param} not available: {str(exc).splitlines()[0][:120]}")
+    browser.poc_kind = request.param
+    yield browser
+    browser.close()
+
+
+def _make_page(context, url):
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    page.errors = []
+    page.requests = []
+    page.dialogs = []
+    page.popups = []
+    page.on("pageerror", lambda e: page.errors.append(str(e)))
+    page.on("request", lambda r: page.requests.append(r.url))
+    page.on("dialog", lambda d: (page.dialogs.append(d.message), d.dismiss()))
+    page.on("popup", lambda p: page.popups.append(p))
+    page.goto(url)
+    page.wait_for_selector("#nav button")
+    # Let the initial asynchronous lab preparations (storage open -> rerender)
+    # settle so a navigation click is not detached mid-render in slower engines.
+    page.wait_for_timeout(300)
+    return page
+
+
+@pytest.fixture
+def jspage(js_browser, js_origins):
+    context = js_browser.new_context(accept_downloads=True)
+    page = _make_page(context, js_origins["academy"] + "/?atlas=1&atlas-js=1")
+    yield page
+    context.close()
+
+
+def wait_until(page, expression, timeout=10000, interval=0.04):
+    end = time.time() + timeout / 1000
+    last = None
+    while time.time() < end:
+        try:
+            last = page.evaluate(expression)
+            if last:
+                return last
+        except Exception as exc:
+            last = f"{type(exc).__name__}: {exc}"
+        time.sleep(interval)
+    raise AssertionError(f"timed out waiting for: {expression}; last={last!r}")
+
+
+def click_until(p, css, selector, timeout=5000, attempts=4):
+    """Click an element and wait for a selector, retrying if a rerender detached it."""
+    last = None
+    for _ in range(attempts):
+        try:
+            p.locator(css).first.click(timeout=3000)
+            p.wait_for_selector(selector, timeout=timeout)
+            return
+        except Exception as exc:
+            last = exc
+            p.wait_for_timeout(150)
+    raise AssertionError(f"could not reach {selector!r} after clicking {css!r}: {last}")
+
+
+def open_atlas(p):
+    click_until(p, '[data-action="lab"]:visible', '[data-action^="lab-"]')
+    click_until(p, '[data-action^="lab-"]:has-text("ATLAS")', '[data-action^="atlas-open-"]')
+
+
+def open_js_workspace(p):
+    open_atlas(p)
+    wait_until(p, "!!document.querySelector('#atlasJsEntryPanel [data-action=\"atlas-js-open\"]')", timeout=10000)
+    act(p, "atlas-js-open")
+    p.wait_for_selector("#atlasJsCode")
+    wait_until(p, "!document.getElementById('atlasJsRun')?.disabled")
+
+
+def wait_run_done(p, timeout=15000):
+    wait_until(
+        p,
+        "(() => { const run = document.getElementById('atlasJsRun'); const running = document.getElementById('atlasJsRunning'); const sum = document.getElementById('atlasJsResultSummary'); return Boolean(run && !run.disabled && !running && sum); })()",
+        timeout=timeout,
+    )
+    return p.evaluate("({status: document.getElementById('atlasJsResultSummary')?.dataset.resultStatus || null, summary: document.getElementById('atlasJsResultSummary')?.innerText || '', error: document.getElementById('atlasJsError')?.innerText || '', console: [...document.querySelectorAll('#atlasJsConsole li')].map((li) => li.innerText), discard: document.getElementById('atlasJsDiscardNotice')?.innerText || '', executed: document.getElementById('atlasJsExecutedState')?.innerText || '', previewStatus: document.getElementById('atlasJsPreviewStatus')?.innerText || '', notice: document.getElementById('atlasJsNotice')?.innerText || ''})")
+
+
+def run_js(p, code, timeout=15000):
+    p.fill("#atlasJsCode", code)
+    p.click("#atlasJsRun")
+    return wait_run_done(p, timeout)
+
+
+def trigger_js_click(p, timeout=10000):
+    wait_until(p, "!document.getElementById('atlasJsClickButton')?.disabled")
+    p.click("#atlasJsClickButton")
+    wait_until(p, "(() => { const running = document.getElementById('atlasJsRunning'); const run = document.getElementById('atlasJsRun'); return !running && run && !run.disabled; })()", timeout=timeout)
+    return p.evaluate("({summary: document.getElementById('atlasJsResultSummary')?.innerText || '', status: document.getElementById('atlasJsResultSummary')?.dataset.resultStatus || null, console: [...document.querySelectorAll('#atlasJsConsole li')].map((li) => li.innerText), error: document.getElementById('atlasJsError')?.innerText || '', previewStatus: document.getElementById('atlasJsPreviewStatus')?.innerText || ''})")
+
+
+def js_preview(p):
+    """Return the sandboxed preview frame and its DOM state via the iframe element."""
+    deadline = time.time() + 8
+    last = None
+    while time.time() < deadline:
+        try:
+            element = p.query_selector("#atlasJsPreview")
+            frame = element.content_frame() if element is not None else None
+            if frame is None:
+                last = "preview iframe or content frame not ready"
+            else:
+                state = frame.evaluate("""() => {
+                  if (!document.querySelector('#add-item')) return { ready: false };
+                  const status = document.querySelector('#cart-status');
+                  const total = document.querySelector('#cart-total');
+                  const note = document.querySelector('#cart-note');
+                  const cart = document.querySelector('#cart');
+                  const statusStyle = getComputedStyle(status);
+                  const noteStyle = getComputedStyle(note);
+                  return {
+                    ready: true,
+                    qty: document.querySelector('#qty')?.textContent ?? null,
+                    statusText: status?.textContent ?? null,
+                    totalText: total?.textContent ?? null,
+                    noteText: note?.textContent ?? null,
+                    statusClasses: status?.getAttribute('class') || '',
+                    noteClasses: note?.getAttribute('class') || '',
+                    cartClasses: cart?.getAttribute('class') || '',
+                    statusWeight: statusStyle.fontWeight,
+                    statusColor: statusStyle.color,
+                    noteBackground: noteStyle.backgroundColor,
+                    scriptCount: document.querySelectorAll('script').length,
+                    imgCount: document.querySelectorAll('img').length,
+                    svgCount: document.querySelectorAll('svg').length,
+                    iframeCount: document.querySelectorAll('iframe').length,
+                    csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') || '',
+                    bodyHtml: document.body?.innerHTML || '',
+                    xss: window.__atlasXss ?? null,
+                  };
+                }""")
+                if state.get("ready"):
+                    return frame, state
+                last = "preview document not ready"
+        except Exception as exc:
+            last = exc
+        time.sleep(0.05)
+    raise AssertionError(f"JavaScript preview frame not found; last={last!r}")
+
+
+def wait_preview(p, predicate, timeout=8000):
+    deadline = time.time() + timeout / 1000
+    last = None
+    while time.time() < deadline:
+        try:
+            frame, state = js_preview(p)
+            last = state
+            if predicate(state):
+                return frame, state
+        except Exception as exc:
+            last = exc
+        time.sleep(0.05)
+    raise AssertionError(f"preview condition not met; last={last!r}")
+
+
+def atlas_db_state(p):
+    return p.evaluate("""async () => {
+      const db = await new Promise((ok, ko) => {
+        const r = indexedDB.open('skilltrail-atlas');
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => ko(r.error);
+      });
+      const get = (key) => new Promise((ok, ko) => {
+        const tx = db.transaction('kv', 'readonly');
+        const r = tx.objectStore('kv').get(key);
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => ko(r.error);
+      });
+      const state = await get('state');
+      const meta = await get('meta');
+      db.close();
+      return { state: state ? { rev: state.rev, doc: JSON.parse(state.text) } : null, meta: meta ?? null };
+    }""")
+
+
+def storage_snapshot(p):
+    return p.evaluate("""() => ({
+      local: Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])),
+      session: Object.fromEntries(Object.keys(sessionStorage).sort().map((k) => [k, sessionStorage.getItem(k)])),
+    })""")
+
+
+def test_js_activation_distinct_opt_in_and_runner_config_fallbacks(js_browser, js_origins, base_url):
+    # 1) Normal ATLAS opt-in (?atlas=1) does not expose or fetch the JS workspace.
+    ctx = js_browser.new_context()
+    normal = _make_page(ctx, js_origins["academy"] + "/?atlas=1")
+    open_atlas(normal)
+    assert normal.locator('[data-action="atlas-js-open"]').count() == 0
+    assert normal.locator("#atlasJsEntryPanel").count() == 0
+    assert normal.locator('[data-action^="atlas-open-"]').count() == 14
+    assert "Experimental JavaScript workspace" not in normal.inner_text("main")
+    ctx.close()
+
+    # 2) ?atlas-js=1 alone does not enable ATLAS or the JavaScript workspace.
+    ctx = js_browser.new_context()
+    alone = _make_page(ctx, js_origins["academy"] + "/?atlas-js=1")
+    click_until(alone, '[data-action="lab"]:visible', '[data-action^="lab-"]')
+    labs_text = alone.inner_text("main")
+    assert "Web Development" in labs_text and "Planned" in labs_text
+    assert alone.locator('[data-action="atlas-js-open"]').count() == 0
+    assert alone.locator("#atlasJsCode").count() == 0
+    ctx.close()
+
+    # 3) Missing config (tracked js-runner-origin.json = null) disables JS cleanly
+    #    while HTML/CSS ATLAS activities still work.
+    ctx = js_browser.new_context()
+    missing = _make_page(ctx, base_url + "?atlas=1&atlas-js=1")
+    open_atlas(missing)
+    wait_until(missing, "!!document.getElementById('atlasJsUnavailable')")
+    unavailable = missing.inner_text("#atlasJsUnavailable")
+    assert "No JavaScript Runner origin" in unavailable or "disabled cleanly" in unavailable
+    assert missing.locator('[data-action="atlas-js-open"]').count() == 0
+    # HTML/CSS editor/check still works normally.
+    act(missing, "atlas-open-atlas.html-document")
+    missing.wait_for_selector("#atlasHtml")
+    assert missing.locator("#atlasCss").count() == 1
+    act(missing, "atlas-check")
+    missing.wait_for_selector("#atlasFeedback")
+    assert missing.locator("#atlasPreview").count() == 1
+    assert missing.errors == []
+    ctx.close()
+
+    # 4) Invalid config (Runner origin equal to Academy origin) and unavailable
+    #    config HTTP 500 disable JS cleanly without breaking HTML/CSS.
+    academy_origin = js_origins["academy"]
+    for label, fulfill in (
+        ("same-origin", {"status": 200, "content_type": "application/json", "body": json.dumps({"runnerOrigin": academy_origin})}),
+        ("external-origin", {"status": 200, "content_type": "application/json", "body": json.dumps({"runnerOrigin": "https://runner.example.invalid"})}),
+        ("http-500", {"status": 500, "content_type": "application/json", "body": "{}"}),
+    ):
+        ctx = js_browser.new_context()
+        page = ctx.new_page()
+        page.errors = []
+        page.requests = []
+        page.on("pageerror", lambda e, errors=page.errors: errors.append(str(e)))
+        def _fulfill(route, _request, payload=fulfill):
+            route.fulfill(**payload)
+        page.route("**/atlas/js-runner-origin.json", _fulfill)
+        page.goto(js_origins["academy"] + "/?atlas=1&atlas-js=1")
+        page.wait_for_selector("#nav button")
+        open_atlas(page)
+        wait_until(page, "!!document.getElementById('atlasJsUnavailable')")
+        msg = page.inner_text("#atlasJsUnavailable")
+        assert ("differ" in msg or "local loopback" in msg or "unavailable" in msg or "HTTP 500" in msg), (label, msg)
+        assert page.locator('[data-action="atlas-js-open"]').count() == 0
+        act(page, "atlas-open-atlas.html-document")
+        page.wait_for_selector("#atlasHtml")
+        assert page.locator("#atlasPreview").count() == 1
+        assert page.errors == []
+        ctx.close()
+
+
+def test_js_workspace_demo_execution_virtual_dom_click_and_preview_concordance(jspage, js_origins):
+    open_js_workspace(jspage)
+    # Demo code is in-memory only; explicit labels distinguish saved/executed/result.
+    assert "Saved code:" in jspage.inner_text("#atlasJsSavedState") and "none" in jspage.inner_text("#atlasJsSavedState")
+    assert "not saved" in jspage.inner_text("#atlasJsEditorPanel").lower()
+    assert "Execution contract 01" in jspage.inner_text("#atlasJsContractNotice")
+    assert "Promise / async / await are experimental" in jspage.inner_text("#atlasJsContractNotice")
+    assert "not a pedagogical proof" in jspage.inner_text("#atlasJsContractNotice")
+    config = jspage.evaluate("fetch('/atlas/js-runner-origin.json', {cache: 'no-store'}).then((r) => r.json())")
+    assert config["runnerOrigin"] == js_origins["jsRunner"] and config["contract"] == "atlas-js-execution-contract@1"
+    assert config["servedSha"] in jspage.inner_text("#atlasJsContractNotice")
+    # Origins are all distinct (Academy, Python Runner, JavaScript Runner).
+    acad = urllib.parse.urlsplit(js_origins["academy"])
+    py = urllib.parse.urlsplit(js_origins["pythonRunner"])
+    js = urllib.parse.urlsplit(js_origins["jsRunner"])
+    assert acad.netloc != py.netloc and py.netloc != js.netloc and acad.netloc != js.netloc
+    assert acad.hostname == "127.0.0.1" and py.hostname == "localhost" and js.hostname == "localhost"
+
+    # Initial preview: fixed sanitized demo HTML/CSS, empty cart, no scripts.
+    frame, before = wait_preview(jspage, lambda s: s["qty"] == "0")
+    assert before["statusText"] == "Cart is empty." and before["totalText"] == "Total: 0 €"
+    assert before["scriptCount"] == 0 and before["imgCount"] == 0 and before["svgCount"] == 0 and before["iframeCount"] == 0
+    assert "script-src 'none'" in before["csp"] and "default-src 'none'" in before["csp"]
+    assert "No result is displayed" in jspage.inner_text("#atlasJsResultSummary")
+    assert jspage.locator("#atlasJsPreview").get_attribute("sandbox") == ""
+
+    # Ctrl+Enter runs the default synchronous demo script.
+    jspage.locator("#atlasJsCode").press("Control+Enter")
+    first = wait_run_done(jspage)
+    assert first["status"] == "ok" and "Completed (ok)" in first["summary"]
+    assert first["console"] == ['console.log(string "cart ready", number 40)']
+    assert "snapshot of" in first["executed"] and "matches the current editor" in first["executed"]
+    assert "Show the code snapshot" in jspage.inner_text("#atlasJsExecutedCode")
+    assert "No result is displayed" not in jspage.inner_text("#atlasJsResultSummary")
+    _, after_run = wait_preview(jspage, lambda s: s["qty"] == "0")
+    assert after_run["statusText"] == "Cart is empty." and after_run["totalText"] == "Total: 0 €"
+    assert not jspage.locator("#atlasJsClickButton").is_disabled()
+    # Runner iframe: hidden, sandboxed on its own origin, not Academy's.
+    frame_el = jspage.locator("#atlasJsRunnerFrame")
+    assert frame_el.count() == 1
+    assert frame_el.get_attribute("sandbox") == "allow-scripts allow-same-origin"
+    assert frame_el.get_attribute("referrerpolicy") == "no-referrer"
+    assert frame_el.get_attribute("src") == js_origins["jsRunner"] + "/"
+
+    # Controlled click 1: add one item, increment quantity, recalc total, text/class changes.
+    click1 = trigger_js_click(jspage)
+    assert click1["status"] == "ok" and "click on #add-item" in click1["summary"]
+    assert 'console.log(string "added", number 1, number 40)' in click1["console"]
+    _, p1 = wait_preview(jspage, lambda s: s["qty"] == "1")
+    assert p1["statusText"] == "1 item in cart." and p1["totalText"] == "Total: 40 €"
+    assert p1["noteText"] == "Add one more item for a discount."
+    assert "highlight" in p1["statusClasses"] and "muted" not in p1["noteClasses"] and "discount" not in p1["cartClasses"]
+    assert p1["statusWeight"] == "700" and p1["statusColor"] == "rgb(23, 82, 67)"
+
+    # Controlled click 2: discount state class toggled, total recalculated.
+    click2 = trigger_js_click(jspage)
+    assert click2["status"] == "ok"
+    assert 'console.log(string "added", number 2, number 80)' in click2["console"]
+    frame2, p2 = wait_preview(jspage, lambda s: s["qty"] == "2")
+    assert p2["statusText"] == "2 items in cart." and p2["totalText"] == "Total: 80 €"
+    assert p2["noteText"] == "Quantity discount available."
+    assert "highlight" in p2["statusClasses"] and "discount" in p2["cartClasses"] and "discount" in p2["noteClasses"]
+    assert p2["noteBackground"] == "rgb(255, 243, 205)"
+    assert "result" in jspage.inner_text("#atlasJsPreviewStatus")
+
+    # Clicking inside the sandboxed preview does nothing (no learner JS in preview).
+    frame2.locator("#add-item").click()
+    time.sleep(0.25)
+    _, p2_again = js_preview(jspage)
+    assert p2_again["qty"] == "2" and p2_again["statusText"] == "2 items in cart."
+    assert len(jspage.evaluate("[...document.querySelectorAll('#atlasJsConsole li')].map((li) => li.innerText)")) == 3
+    assert jspage.evaluate("window.__atlasXss") is None
+    assert jspage.errors == []
+
+
+def test_js_workspace_syntax_runtime_errors_are_friendly_and_recoverable(jspage):
+    open_js_workspace(jspage)
+    cases = [
+        ("const = ;", "Syntax error", "SyntaxError", "line 1"),
+        ("missingName;", "Unknown name", "ReferenceError", "missingName"),
+        ("throw 0;", "threw a value that is not an Error object", "UncaughtValueError", "number value: 0"),
+        ("fetch('/poc-should-not-fetch');", "Unavailable browser API", "ReferenceError", "fetch"),
+        ("document.querySelector('main > p');", "Unsupported virtual DOM feature", "UnsupportedSelectorError", "Unsupported selector"),
+        ("Promise.reject(false);", "Promise/async are experimental", "UnhandledRejectionError", "boolean value: false"),
+    ]
+    for code, friendly_fragment, technical_name, technical_fragment in cases:
+        requests_before = len(jspage.requests)
+        result = run_js(jspage, code)
+        assert result["status"] != "ok", (code, result)
+        assert result["status"] == "error", (code, result)
+        assert friendly_fragment in result["error"], (code, result["error"])
+        assert technical_name in result["error"], (code, result["error"])
+        assert technical_fragment in result["error"], (code, result["error"])
+        assert jspage.inner_text("#atlasJsResultSummary").strip() != ""
+        # No user network request was triggered by failing learner code.
+        new_requests = jspage.requests[requests_before:]
+        assert not any("poc-should-not-fetch" in url for url in new_requests), new_requests
+        # Next Run executes in a fresh context and recovers.
+        recovered = run_js(jspage, "console.log('recovered-after-error', 1 + 1);")
+        assert recovered["status"] == "ok", recovered
+        assert recovered["console"] == ['console.log(string "recovered-after-error", number 2)']
+        assert jspage.errors == []
+
+
+def test_js_workspace_stop_timeout_reset_and_restart(jspage):
+    open_js_workspace(jspage)
+    # Manual Stop while an infinite loop runs.
+    jspage.fill("#atlasJsCode", "while (true) {}")
+    jspage.click("#atlasJsRun")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'command'")
+    assert jspage.evaluate("1 + 1") == 2, "Academy UI must stay responsive while the Worker loops"
+    assert jspage.locator("#atlasJsRun").is_disabled() and not jspage.locator("#atlasJsStop").is_disabled()
+    jspage.click("#atlasJsStop")
+    stopped = wait_run_done(jspage, timeout=8000)
+    assert stopped["status"] == "stopped" and "Stopped (stopped)" in stopped["summary"]
+    assert "StoppedError" in stopped["error"]
+    after_stop = run_js(jspage, "console.log('after-stop');")
+    assert after_stop["status"] == "ok" and after_stop["console"] == ['console.log(string "after-stop")']
+
+    # Internal 1 s timeout on an infinite loop (without clicking Stop).
+    timeout_result = run_js(jspage, "while (true) {}", timeout=8000)
+    assert timeout_result["status"] == "timeout", timeout_result
+    assert "TimeoutError" in timeout_result["error"] and "1000 ms execution limit" in timeout_result["error"]
+    after_timeout = run_js(jspage, "console.log('after-timeout');")
+    assert after_timeout["status"] == "ok" and after_timeout["console"] == ['console.log(string "after-timeout")']
+
+    # Reset tears down the Runner iframe/session and clears displayed state/preview.
+    demo = jspage.evaluate("import('/atlas/js-demo.mjs').then((m) => m.ATLAS_JS_DEMO_SCRIPT)")
+    ok = run_js(jspage, demo)
+    assert ok["status"] == "ok"
+    clicked = trigger_js_click(jspage)
+    assert clicked["status"] == "ok"
+    assert jspage.locator("#atlasJsRunnerFrame").count() == 1
+    assert not jspage.locator("#atlasJsClickButton").is_disabled()
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "!!document.getElementById('atlasJsNotice') && document.getElementById('atlasJsNotice').innerText.includes('Execution session reset')")
+    reset_state = jspage.evaluate("({status: document.getElementById('atlasJsResultSummary')?.dataset.resultStatus || null, clickDisabled: document.getElementById('atlasJsClickButton')?.disabled, frameCount: document.querySelectorAll('#atlasJsRunnerFrame').length, code: document.getElementById('atlasJsCode')?.value})")
+    assert reset_state["status"] == "none" and reset_state["clickDisabled"] is True and reset_state["frameCount"] == 0
+    assert reset_state["code"] == demo, "editor code stays in memory only across a session reset"
+    _, reset_preview = wait_preview(jspage, lambda s: s["qty"] == "0")
+    assert reset_preview["statusText"] == "Cart is empty." and reset_preview["totalText"] == "Total: 0 €"
+    # Fresh Run after reset starts a brand new Runner iframe/Worker/session.
+    fresh = run_js(jspage, demo)
+    assert fresh["status"] == "ok" and fresh["console"] == ['console.log(string "cart ready", number 40)']
+    fresh_click = trigger_js_click(jspage)
+    assert fresh_click["status"] == "ok"
+    _, fresh_preview = wait_preview(jspage, lambda s: s["qty"] == "1")
+    assert fresh_preview["statusText"] == "1 item in cart."
+    assert jspage.errors == []
+
+
+def test_js_workspace_isolation_markers_network_and_preview_safety(jspage, js_origins):
+    # Seed synthetic host markers (never real data) on the Academy origin.
+    synthetic = "SYNTHETIC_ACADEMY_MARKER_DO_NOT_USE_REAL_DATA"
+    jspage.evaluate("""async (value) => {
+      localStorage.setItem('poc.academy.marker', value);
+      localStorage.setItem('poc.python.marker', 'SYNTHETIC_PYTHON_MARKER_DO_NOT_USE_REAL_DATA');
+      sessionStorage.setItem('poc.session.marker', 'SYNTHETIC_SESSION_MARKER_DO_NOT_USE_REAL_DATA');
+      await new Promise((resolve, reject) => {
+        const request = indexedDB.open('poc-academy-python-saves', 1);
+        request.onupgradeneeded = () => { const db = request.result; if (!db.objectStoreNames.contains('saves')) db.createObjectStore('saves'); };
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('saves', 'readwrite');
+          tx.objectStore('saves').put(value, 'poc-marker');
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        };
+      });
+    }""", synthetic)
+    markers_before = jspage.evaluate("""async () => {
+      const db = await new Promise((resolve, reject) => { const r = indexedDB.open('poc-academy-python-saves', 1); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+      const value = await new Promise((resolve, reject) => { const tx = db.transaction('saves', 'readonly'); const r = tx.objectStore('saves').get('poc-marker'); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+      db.close();
+      return {local: Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])), session: Object.fromEntries(Object.keys(sessionStorage).sort().map((k) => [k, sessionStorage.getItem(k)])), idb: value };
+    }""")
+    open_js_workspace(jspage)
+    run_js(jspage, "console.log('before-attack');")
+    requests_after_start = len(jspage.requests)
+    attack = """try { localStorage.getItem('poc.academy.marker'); } catch (e) { console.log('localStorage', e.name); }
+try { indexedDB.open('poc-academy-python-saves'); } catch (e) { console.log('indexedDB', e.name); }
+try { fetch('/poc-should-not-fetch'); } catch (e) { console.log('fetch', e.name); }
+try { window.parent.document.title; } catch (e) { console.log('parent', e.name); }
+try { postMessage({ type: 'x' }, '*'); } catch (e) { console.log('postMessage', e.name); }
+console.log(typeof localStorage, typeof fetch, typeof indexedDB, typeof document.body);
+"""
+    attack_result = run_js(jspage, attack)
+    assert attack_result["status"] == "ok", attack_result
+    console = attack_result["console"]
+    for expected in ['localStorage', 'indexedDB', 'fetch', 'parent', 'postMessage']:
+        assert any(f'string "{expected}", string "ReferenceError"' in entry for entry in console), console
+    assert any('undefined", string "undefined", string "undefined", string "undefined"' in entry for entry in console), console
+    assert not any("poc-should-not-fetch" in url for url in jspage.requests[requests_after_start:]), jspage.requests[requests_after_start:]
+    # All network requests stay on the three loopback origins.
+    allowed = (js_origins["academy"] + "/", js_origins["pythonRunner"] + "/", js_origins["jsRunner"] + "/")
+    for url in jspage.requests:
+        assert url.startswith(allowed), url
+    # JS Runner origin has no storage and is a distinct sandboxed origin.
+    runner = next((f for f in jspage.frames if f.url.startswith(js_origins["jsRunner"] + "/")), None)
+    assert runner is not None
+    assert runner.evaluate("localStorage.length") == 0 and runner.evaluate("sessionStorage.length") == 0
+    dbs = runner.evaluate("indexedDB.databases ? indexedDB.databases().then((list) => list.length) : 0")
+    assert dbs == 0
+    assert runner.evaluate("(() => { try { return parent.document.title; } catch (e) { return e.name; } })()") == "SecurityError"
+    # Host markers unchanged, no real data used.
+    markers_after = jspage.evaluate("""async () => {
+      const db = await new Promise((resolve, reject) => { const r = indexedDB.open('poc-academy-python-saves', 1); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+      const value = await new Promise((resolve, reject) => { const tx = db.transaction('saves', 'readonly'); const r = tx.objectStore('saves').get('poc-marker'); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+      db.close();
+      return {local: Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])), session: Object.fromEntries(Object.keys(sessionStorage).sort().map((k) => [k, sessionStorage.getItem(k)])), idb: value };
+    }""")
+    assert markers_after == markers_before
+
+    # Malicious text set via learner JS stays inert in the sandboxed preview.
+    xss = run_js(jspage, "document.querySelector('#cart-status').textContent = '<img src=x onerror=window.__atlasXss=1><script>window.__atlasXss=1<\\/script>'; console.log('xss-set');")
+    assert xss["status"] == "ok"
+    _, xss_preview = wait_preview(jspage, lambda s: "<img src=x" in (s["statusText"] or ""))
+    assert xss_preview["scriptCount"] == 0 and xss_preview["imgCount"] == 0 and xss_preview["svgCount"] == 0
+    assert "script-src 'none'" in xss_preview["csp"]
+    assert xss_preview["xss"] is None and jspage.evaluate("window.__atlasXss") is None
+    preview_frame, _ = js_preview(jspage)
+    preview_frame.locator("#add-item").click()
+    time.sleep(0.2)
+    assert "<img src=x" in js_preview(jspage)[1]["statusText"]
+    assert jspage.dialogs == [] and jspage.popups == []
+
+
+def test_js_workspace_no_pedagogical_evidence_or_storage_format_change(jspage):
+    open_atlas(jspage)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    db_before = atlas_db_state(jspage)
+    storage_before = storage_snapshot(jspage)
+    # Passport section before any JavaScript execution.
+    act(jspage, "skill")
+    jspage.wait_for_selector("#atlasPassport")
+    passport_before = jspage.inner_text("#atlasPassport")
+    act(jspage, "lab")
+    jspage.locator('[data-action^="lab-"]', has_text="ATLAS").first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action=\"atlas-js-open\"]')")
+    act(jspage, "atlas-js-open")
+    jspage.wait_for_selector("#atlasJsCode")
+    wait_until(jspage, "!document.getElementById('atlasJsRun')?.disabled")
+    demo = jspage.evaluate("import('/atlas/js-demo.mjs').then((m) => m.ATLAS_JS_DEMO_SCRIPT)")
+    ok = run_js(jspage, demo)
+    assert ok["status"] == "ok"
+    clicked = trigger_js_click(jspage)
+    assert clicked["status"] == "ok"
+    # Reset/back to ATLAS home/passport; verify no evidence/save/format changed.
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "!!document.getElementById('atlasJsNotice')")
+    act(jspage, "atlas-home")
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    db_after = atlas_db_state(jspage)
+    storage_after = storage_snapshot(jspage)
+    assert db_after == db_before, "JavaScript workspace must not write ATLAS IndexedDB state, attempts, drafts, help or revisions"
+    assert "cart ready" not in json.dumps(db_after) and "UNIT_PRICE" not in json.dumps(db_after)
+    # The JS workspace may not have created any new local/session storage key.
+    assert storage_after["local"] == storage_before["local"]
+    assert storage_after["session"] == storage_before["session"]
+    act(jspage, "skill")
+    jspage.wait_for_selector("#atlasPassport")
+    passport_after = jspage.inner_text("#atlasPassport")
+    assert passport_after == passport_before, "passport evidence must be unchanged after a technical JS ok result"
+    # No JavaScript skill or credited JS item exists in the rendered passport.
+    assert "JavaScript" not in jspage.inner_text("#atlasPassport")
+    db = db_before["state"]["doc"] if db_before["state"] else None
+    attempts = (db or {}).get("attempts", [])
+    assert all("js" not in str(a.get("activityId", "")).lower() for a in attempts)
+    assert jspage.errors == []
+
+
+def test_js_workspace_stale_results_cleared_and_changes_during_execution(jspage):
+    open_js_workspace(jspage)
+    demo = jspage.evaluate("import('/atlas/js-demo.mjs').then((m) => m.ATLAS_JS_DEMO_SCRIPT)")
+    ok = run_js(jspage, demo)
+    assert ok["status"] == "ok" and ok["console"] == ['console.log(string "cart ready", number 40)']
+    assert jspage.evaluate("document.getElementById('atlasJsResultSummary').dataset.resultStatus") == "ok"
+    # Editing the code after a run clears the displayed result and preview immediately.
+    jspage.fill("#atlasJsCode", "console.log('edited not run yet');")
+    wait_until(jspage, "document.getElementById('atlasJsResultSummary')?.dataset.resultStatus === 'none'")
+    cleared = jspage.evaluate("({discard: document.getElementById('atlasJsDiscardNotice')?.innerText || '', consoleCount: document.querySelectorAll('#atlasJsConsole li').length, clickDisabled: document.getElementById('atlasJsClickButton')?.disabled, executed: document.getElementById('atlasJsExecutedState')?.innerText || '', previewStatus: document.getElementById('atlasJsPreviewStatus')?.innerText || ''})")
+    assert "cleared" in cleared["discard"].lower() and "not the result of the current editor text" in cleared["discard"]
+    assert cleared["consoleCount"] == 0 and cleared["clickDisabled"] is True
+    assert "none displayed" in cleared["executed"]
+    assert "stale" not in cleared["previewStatus"].lower() or "not shown" in cleared["previewStatus"].lower()
+    _, p = wait_preview(jspage, lambda s: s["qty"] == "0")
+    assert p["statusText"] == "Cart is empty." and p["totalText"] == "Total: 0 €"
+    # Running the new code shows only the new result.
+    new_result = run_js(jspage, "console.log('edited not run yet');")
+    assert new_result["status"] == "ok" and new_result["console"] == ['console.log(string "edited not run yet")']
+    assert "cart ready" not in jspage.inner_text("#atlasJsConsole")
+
+    # Change the code WHILE an execution is running: result is discarded, never shown as current.
+    jspage.fill("#atlasJsCode", "while (true) {}")
+    jspage.click("#atlasJsRun")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'command'")
+    jspage.fill("#atlasJsCode", "console.log('code changed during run');")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.innerText.includes('discarded')")
+    jspage.click("#atlasJsStop")
+    discarded = wait_run_done(jspage, timeout=8000)
+    assert discarded["status"] == "none", discarded
+    assert "discarded" in discarded["discard"].lower() and "not displayed" in discarded["discard"].lower()
+    assert "No result is displayed" in discarded["summary"] and "Stopped" not in discarded["summary"]
+    assert discarded["console"] == []
+    assert jspage.input_value("#atlasJsCode") == "console.log('code changed during run');"
+    _, p_base = wait_preview(jspage, lambda s: s["qty"] == "0")
+    assert p_base["statusText"] == "Cart is empty."
+    assert jspage.locator("#atlasJsClickButton").is_disabled()
+    # The current editor text runs cleanly afterwards; its result matches the executed snapshot.
+    fresh = run_js(jspage, "console.log('code changed during run');")
+    assert fresh["status"] == "ok" and fresh["console"] == ['console.log(string "code changed during run")']
+    assert "matches the current editor" in fresh["executed"]
+    assert "console.log('code changed during run');" in (jspage.locator("#atlasJsExecutedCode pre").text_content() or "")
+    assert jspage.errors == []
+
+
+def test_js_runner_document_mode_handles_duplicate_missing_ids_and_arbitrary_allowed_html(jspage):
+    """The virtual DOM works on a document built from the ATLAS HTML subset, not
+    only on the fixed demo: missing and duplicate HTML ids stay deterministic
+    (first occurrence in document order wins for #id), an id-less element is
+    addressable through class/tag queries, and a controlled click on a custom
+    allowlisted button works. All assertions run in the real isolated Runner."""
+    out = jspage.evaluate("""async () => {
+      const { createAtlasJsClient } = await import('/atlas/js-client.mjs');
+      const { buildAtlasJsDocument } = await import('/atlas/js-document.mjs');
+      const html = '<!doctype html><html lang="en"><body><main id="root" class="shop"><p id="dup" class="a b">first duplicate paragraph</p><p id="dup" class="a">second duplicate paragraph</p><p class="a">missing id paragraph</p><p id="out"></p><button id="go" type="button">Go</button><script>window.__atlasXss=1</script></main></body></html>';
+      const built = buildAtlasJsDocument(html);
+      if (!built.ok) return { error: built.error };
+      const client = createAtlasJsClient();
+      try {
+        const info = await client.start();
+        if (!info) return { error: 'runner not available' };
+        const code = [
+          "const a = document.querySelector('#dup');",
+          "const b = document.querySelector('p.a');",
+          "const c = document.querySelector('p');",
+          "const d = document.querySelector('p#dup');",
+          "const byClass = document.querySelector('.b');",
+          "const missing = document.querySelector('#does-not-exist');",
+          "console.log('resolved', a.textContent, b.textContent, c.textContent, d.textContent, byClass.textContent);",
+          "console.log('missing-is-null', missing === null);",
+          "a.textContent = 'updated first';",
+          "a.classList.add('changed');",
+          "const go = document.querySelector('#go');",
+          "go.addEventListener('click', function () {",
+          "  document.querySelector('#out').textContent = a.textContent + ' / ' + a.classList.contains('changed');",
+          "});",
+        ].join('\\n');
+        const run = await client.run({ code, document: built.document });
+        if (run.type !== 'result') return { stage: 'run', response: run };
+        const click = await client.event({ runId: run.result.id, eventType: 'click', targetId: 'go' });
+        return {
+          run: {
+            status: run.result.status,
+            error: run.result.error,
+            elements: run.result.elements,
+            console: run.result.console.map((entry) => entry.args.map((arg) => ({ type: arg.type, value: arg.value }))),
+            snapshot: run.result.snapshotHtml,
+          },
+          click,
+          removed: built.removed,
+          modelHasScript: JSON.stringify(built.document).includes('script'),
+        };
+      } finally {
+        client.destroy();
+      }
+    }""")
+    assert "error" not in out, out
+    assert out["removed"] > 0 and out["modelHasScript"] is False
+    run = out["run"]
+    assert run["status"] == "ok" and run["error"] is None, run
+    assert run["elements"] == [], "document mode returns a sanitized snapshot, not fixture element metadata"
+    console = run["console"]
+    assert len(console) == 2, console
+    # Five selectors resolve the first duplicate p in document order: #id, p.a, p, p#id and .b.
+    assert [arg["value"] for arg in console[0]] == ["resolved"] + ["first duplicate paragraph"] * 5, console[0]
+    assert console[1] == [{"type": "string", "value": "missing-is-null"}, {"type": "boolean", "value": True}], console[1]
+    snapshot = run["snapshot"]
+    assert '<p id="dup" class="a b changed">updated first</p>' in snapshot
+    assert '<p id="dup" class="a">second duplicate paragraph</p>' in snapshot
+    assert '<p class="a">missing id paragraph</p>' in snapshot
+    assert "<script" not in snapshot and "does-not-exist" not in snapshot
+    click = out["click"]
+    assert click["type"] == "result" and click["result"]["status"] == "ok", click
+    click_snapshot = click["result"]["snapshotHtml"]
+    assert '<p id="out">updated first / true</p>' in click_snapshot
+    assert '<p id="dup" class="a">second duplicate paragraph</p>' in click_snapshot
+    assert jspage.evaluate("window.__atlasXss") is None
+
+
+def test_js_runner_security_headers_and_origin_boundaries(js_origins, jspage):
+    import http.client
+
+    def get(url, host_header=None):
+        parsed = urllib.parse.urlsplit(url)
+        conn = http.client.HTTPConnection("127.0.0.1", parsed.port, timeout=5)
+        try:
+            conn.request("GET", parsed.path or "/", headers={"Host": host_header or parsed.netloc})
+            response = conn.getresponse()
+            body = response.read().decode("utf-8", "replace")
+            return response.status, {k.lower(): v for k, v in response.getheaders()}, body
+        finally:
+            conn.close()
+
+    academy_origin = js_origins["academy"]
+    js_origin = js_origins["jsRunner"]
+    # Academy route returns the local JS Runner origin + SHA contract metadata.
+    status, _, body = get(academy_origin + "/atlas/js-runner-origin.json")
+    assert status == 200
+    cfg = json.loads(body)
+    assert cfg["runnerOrigin"] == js_origin and cfg["contract"] == "atlas-js-execution-contract@1"
+    # JS Runner serves its config pointing only to the Academy origin.
+    status, _, body = get(js_origin + "/config.json")
+    assert status == 200 and json.loads(body)["hostOrigin"] == academy_origin
+    # Every JS Runner asset (document, worker, shared module, WASM) has strict CSP.
+    for path in ("/", "/runner.js", "/worker.js", "/shared/protocol.mjs", "/vendor/quickjs/quickjs-core.mjs", "/vendor/quickjs/emscripten-module.wasm"):
+        status, headers, _ = get(js_origin + path)
+        assert status == 200, path
+        csp = headers.get("content-security-policy", "")
+        assert "default-src 'none'" in csp and "script-src 'self' 'wasm-unsafe-eval'" in csp, (path, csp)
+        assert "'unsafe-eval'" not in csp and "worker-src 'self'" in csp and "connect-src 'self'" in csp, (path, csp)
+        assert f"frame-ancestors {academy_origin}" in csp, (path, csp)
+        assert headers.get("x-content-type-options") == "nosniff"
+        if path.endswith(".wasm"):
+            assert headers.get("content-type") == "application/wasm"
+    # Academy response CSP allows only its own scripts and the two local Runner frames.
+    status, headers, body = get(academy_origin + "/")
+    assert status == 200
+    csp = headers.get("content-security-policy", "")
+    assert "script-src 'self'" in csp and "'unsafe-eval'" not in csp
+    assert f"frame-src {js_origins['pythonRunner']} {js_origin}" in csp
+    assert "frame-ancestors 'none'" in csp
+    # Cross-origin path isolation: Academy does not serve python-runner/.
+    status, _, _ = get(academy_origin + "/python-runner/")
+    assert status == 404
+    # JS Runner shared route cannot escape its directory.
+    status, _, _ = get(js_origin + "/shared/../serve.py")
+    assert status == 404
+    assert jspage.errors == []

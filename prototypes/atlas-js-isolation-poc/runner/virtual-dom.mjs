@@ -1,8 +1,17 @@
 // ATLAS JS ISOLATION POC 01 — trusted host-side virtual DOM model.
 // Runs inside the dedicated Worker. It never touches real browser DOM APIs.
-import { LIMITS, isValidClassToken, isValidElementId } from "/shared/protocol.mjs";
+//
+// Integration 01: in addition to the fixed prototype fixture (no argument),
+// createVirtualDom(document) builds a bounded model from a validated document
+// payload { nodes: [...] } produced by the Academy ATLAS HTML sanitizer. The
+// document model has no browser DOM dependency; missing or duplicate HTML ids
+// are handled with unique internal element ids (first occurrence keeps the HTML
+// id as internal id, later duplicates/missing ids get "el-N").
+import { LIMITS, DOCUMENT_ELEMENT_TAGS, isValidClassToken, isValidElementId } from "/shared/protocol.mjs";
 
 const TAG_ALLOWLIST = new Set(["main", "h1", "p", "button"]);
+const DOCUMENT_TAG_SET = new Set(DOCUMENT_ELEMENT_TAGS);
+const DOCUMENT_VOID_TAGS = new Set(["br", "hr"]);
 
 export function hostError(name, message) {
   const error = new Error(message);
@@ -15,10 +24,10 @@ function textNode(text) {
 }
 
 function elementNode(tag, id, classes, children, attrs = {}) {
-  return { kind: "element", tag, id, classes: [...classes], children, attrs: { ...attrs } };
+  return { kind: "element", tag, id, htmlId: id, classes: [...classes], children, attrs: { ...attrs } };
 }
 
-export function createVirtualDom() {
+function createFixtureVirtualDom() {
   const root = elementNode("main", "app", ["app"], [
     elementNode("h1", "title", [], [textNode("Harbor & Pine JS isolation PoC")]),
     elementNode("p", "status", [], [textNode("Cart: 0 items")]),
@@ -36,7 +45,48 @@ export function createVirtualDom() {
     for (const child of node.children) index(child);
   }
   index(root);
+  return buildDomApi(root, elements, { mode: "fixture", maxClassesPerElement: LIMITS.maxClassesPerElement });
+}
 
+function createDocumentVirtualDom(document) {
+  const elements = new Map();
+  let generated = 0;
+  function nextInternalId() {
+    let id;
+    do {
+      generated += 1;
+      id = `el-${generated}`;
+    } while (elements.has(id));
+    return id;
+  }
+  function buildNode(raw) {
+    if (raw.type === "text") return textNode(raw.text);
+    if (!DOCUMENT_TAG_SET.has(raw.tag)) throw hostError("DomError", "Unsupported element in document model.");
+    const attrs = {};
+    for (const [name, value] of Object.entries(raw.attrs ?? {})) {
+      if (name !== "class") attrs[name] = value;
+    }
+    const classes = typeof raw.attrs?.class === "string" ? raw.attrs.class.trim().split(/\s+/).filter(Boolean) : [];
+    const htmlId = typeof attrs.id === "string" && attrs.id ? attrs.id : null;
+    let id = null;
+    if (htmlId && isValidElementId(htmlId) && !elements.has(htmlId)) id = htmlId;
+    if (!id) id = nextInternalId();
+    const node = { kind: "element", tag: raw.tag, id, htmlId, classes: [...classes], children: [], attrs };
+    elements.set(id, node);
+    for (const child of raw.children ?? []) node.children.push(buildNode(child));
+    return node;
+  }
+  const children = [];
+  for (const raw of document?.nodes ?? []) children.push(buildNode(raw));
+  const root = { kind: "root", children };
+  return buildDomApi(root, elements, {
+    mode: "document",
+    maxClassesPerElement: LIMITS.maxDocumentClassesPerElement,
+    documentOrder: true,
+  });
+}
+
+function buildDomApi(root, elements, options) {
   function nodeById(id) {
     if (!isValidElementId(id)) throw hostError("UnknownElementError", "Invalid virtual element reference. Use document.querySelector().");
     const node = elements.get(id);
@@ -62,14 +112,14 @@ export function createVirtualDom() {
 
   function textContent(node) {
     if (node.kind === "text") return node.text;
-    return node.children.map(textContent).join("");
+    return (node.children ?? []).map(textContent).join("");
   }
 
   function query(selector) {
     const parsed = parseSelector(selector);
     for (const node of elements.values()) {
       if (parsed.tag && node.tag !== parsed.tag) continue;
-      if (parsed.id && node.id !== parsed.id) continue;
+      if (parsed.id && node.htmlId !== parsed.id) continue;
       if (parsed.className && !node.classes.includes(parsed.className)) continue;
       return node.id;
     }
@@ -111,8 +161,8 @@ export function createVirtualDom() {
       else add = !present;
     }
     if (add && !present) {
-      if (node.classes.length >= LIMITS.maxClassesPerElement) {
-        throw hostError("DomLimitError", `classList exceeds the ${LIMITS.maxClassesPerElement} classes per element limit.`);
+      if (node.classes.length >= options.maxClassesPerElement) {
+        throw hostError("DomLimitError", `classList exceeds the ${options.maxClassesPerElement} classes per element limit.`);
       }
       node.classes.push(token);
     } else if (!add && present) {
@@ -130,7 +180,11 @@ export function createVirtualDom() {
     }));
   }
 
-  return { root, nodeById, query, getText, setText, classOp, elementList };
+  return { root, nodeById, query, getText, setText, classOp, elementList, mode: options.mode };
+}
+
+export function createVirtualDom(document) {
+  return document === undefined ? createFixtureVirtualDom() : createDocumentVirtualDom(document);
 }
 
 function escapeText(value) {
@@ -159,7 +213,19 @@ function renderElement(node, depth) {
   return `${open}\n${inner}\n${"  ".repeat(depth)}${close}`;
 }
 
+function renderDocumentNode(node) {
+  if (node.kind === "text") return escapeText(node.text);
+  if (!DOCUMENT_TAG_SET.has(node.tag)) throw hostError("DomError", "Element tag is outside the document allowlist.");
+  const attrs = [];
+  for (const [name, value] of Object.entries(node.attrs)) attrs.push(`${name}="${escapeAttr(value)}"`);
+  if (node.classes.length) attrs.push(`class="${escapeAttr(node.classes.join(" "))}"`);
+  const open = `<${node.tag}${attrs.length ? " " + attrs.join(" ") : ""}>`;
+  if (DOCUMENT_VOID_TAGS.has(node.tag)) return open;
+  return `${open}${node.children.map(renderDocumentNode).join("")}</${node.tag}>`;
+}
+
 export function serializeVirtualDom(dom) {
+  if (dom.mode === "document") return dom.root.children.map(renderDocumentNode).join("");
   return renderElement(dom.root, 0);
 }
 

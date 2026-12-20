@@ -337,7 +337,9 @@ function handleControlMessage(message) {
     }
     rememberBounded(seenRunIds, msg.id, LIMITS.maxRunIdHistory);
     activeSessionRunId = null;
-    dispatchToWorker({ v: PROTOCOL_VERSION, type: "execute-run", id: msg.id, code: msg.code }, "run", msg.id);
+    const command = { v: PROTOCOL_VERSION, type: "execute-run", id: msg.id, code: msg.code };
+    if (msg.document !== undefined) command.document = msg.document;
+    dispatchToWorker(command, "run", msg.id);
     return;
   }
   if (msg.type === "event") {

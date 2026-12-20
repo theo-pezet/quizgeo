@@ -27,6 +27,8 @@ import {
   utf8ByteLength,
 } from "./contract.mjs";
 import { openAtlasStore, createAtlasMemoryStore } from "./storage.mjs";
+import { isAtlasJsWorkspaceRequested } from "./activation.mjs";
+import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 
 let idCounter = 0;
 function newId(prefix) {
@@ -76,6 +78,18 @@ export function createAtlasUI(ctx) {
     storageNotice: "",
     previewWidth: "full",
   };
+  // Experimental JavaScript workspace: only requested on a loopback page with
+  // the normal ?atlas=1 opt-in AND the distinct ?atlas-js=1 flag. A missing or
+  // invalid Runner configuration disables it cleanly without changing HTML/CSS.
+  const jsWorkspace = createAtlasJsWorkspace({
+    esc,
+    btn,
+    heading,
+    go,
+    rerender,
+    requested: isAtlasJsWorkspaceRequested(globalThis.location),
+    isVisible: typeof ctx.isAtlasPage === "function" ? ctx.isAtlasPage : () => true,
+  });
 
   const checkLabelMaps = new Map();
   function checkLabel(workId, checkId) {
@@ -446,6 +460,7 @@ export function createAtlasUI(ctx) {
       `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>` +
       saveStatusHtml() +
       storageNoticeHtml() +
+      jsWorkspace.homeEntryHtml() +
       modulesHtml +
       `<p class="tiny muted" id="atlasSessionSummary">Progress saved on this device: ${sessionCount} of ${ATLAS_WORK_ITEMS.length} work items checked successfully in this browser.</p>` +
       `<div class="section panel" id="atlasBackupPanel"><div class="sectionhead"><h2>Save or restore your ATLAS work</h2><span class="tag">Native backup</span></div><p class="muted tiny">Export a native ATLAS backup (${esc("skilltrail.atlas.backup")} v1) with your drafts, revision history, attempts, help events and evaluation references. The file is plain JSON: a local practice record, not a certificate and not tamper-proof. It contains ATLAS only; for all four sections use Backup, whose global version 2 export includes ATLAS, Finance &amp; Analytics, the Python workspace and preferences.</p><div class="actions">${btn(exporting ? "Preparing ATLAS backup…" : "Export my ATLAS work", "atlas-export")}<label class="btn">Import ATLAS work <input type="file" id="atlasImport" accept=".json,application/json"${ui.importBusy ? " disabled" : ""} hidden></label></div><p class="${backupStatusClass}" id="atlasBackupStatus" role="${ui.backupStatusKind === "error" ? "alert" : "status"}">${esc(ui.backupStatus)}</p><div id="atlasImportPreview" role="status" aria-live="polite">${importPreviewHtml()}</div>${recoveryHtml}<p class="tiny muted">Local storage: dedicated IndexedDB database <code>skilltrail-atlas</code> on this device only. ATLAS is included in the complete global version 2 backup (not in the version 1 compatibility export), and saved ATLAS attempts and help feed the Skill passport on this device.</p></div>` +
@@ -564,6 +579,10 @@ export function createAtlasUI(ctx) {
       ui.activityId = null;
       return renderHome();
     }
+    if (page === "atlas:js") {
+      ui.activityId = null;
+      return jsWorkspace.render();
+    }
     if (typeof page === "string" && page.startsWith("atlas:work:")) {
       const id = page.slice("atlas:work:".length);
       if (!atlasWorkItem(id)) return null;
@@ -573,6 +592,7 @@ export function createAtlasUI(ctx) {
   }
 
   function crumb(page) {
+    if (page === "atlas:js") return "ATLAS · Experimental JavaScript";
     if (typeof page === "string" && page.startsWith("atlas:work:")) {
       const item = atlasWorkItem(page.slice("atlas:work:".length));
       return item ? `ATLAS · ${item.title}` : "ATLAS";
@@ -754,6 +774,10 @@ export function createAtlasUI(ctx) {
   function click(action) {
     if (typeof action !== "string" || !action.startsWith("atlas-")) return;
     if (!store) return;
+    if (action.startsWith("atlas-js-")) {
+      jsWorkspace.click(action);
+      return;
+    }
     if (action.startsWith("atlas-preview-width-")) {
       const mode = action.slice("atlas-preview-width-".length);
       if (!["full", "mobile", "desktop"].includes(mode)) return;
@@ -874,7 +898,12 @@ export function createAtlasUI(ctx) {
   }
 
   function input(el) {
-    if (!el || (el.id !== "atlasHtml" && el.id !== "atlasCss")) return;
+    if (!el) return;
+    if (el.id === "atlasJsCode") {
+      jsWorkspace.input(el);
+      return;
+    }
+    if (el.id !== "atlasHtml" && el.id !== "atlasCss") return;
     if (!store || !ui.activityId || !atlasWorkItem(ui.activityId)) return;
     const id = ui.activityId;
     const draft = currentEditorDraft(id);
@@ -956,6 +985,11 @@ export function createAtlasUI(ctx) {
   function keydown(event) {
     if (!event || !(event.ctrlKey || event.metaKey) || event.key !== "Enter") return;
     const id = event.target?.id;
+    if (id === "atlasJsCode") {
+      event.preventDefault();
+      jsWorkspace.keydown(event);
+      return;
+    }
     if (id === "atlasHtml" || id === "atlasCss") {
       event.preventDefault();
       click("atlas-check");
