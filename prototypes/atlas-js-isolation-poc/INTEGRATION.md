@@ -19,12 +19,24 @@ bornés/reproductibles par graine (attendus calculés dans le correcteur hôte) 
 attendu et transforme toute incohérence en résultat technique non évalué.
 Preuves et limites : `ATLAS-JS-EVALUATION-REVIEW-01-REPORT.md`.
 **Module 2 — JavaScript Fundamentals (curriculum expérimental local) :** voir
-`academy/atlas/JS-CURRICULUM.md` et `ATLAS-JS-CURRICULUM-01-REPORT.md` —
-six activités progressives + mini-projet `atlas.js-order-engine`, contrat
-`atlas-js-curriculum@1`, référentiels `atlas:atlas.js-*@1`, scénarios fixes et
-générés, correcteur hôte, `Run` libre distinct de `Run tests` ; aucune
-extension du sous-ensemble synchrone, aucun crédit durable ni persistance,
-pilotes expérimentaux conservés séparément.
+`academy/atlas/JS-CURRICULUM.md`, `ATLAS-JS-CURRICULUM-01-REPORT.md` et
+`ATLAS-JS-CURRICULUM-REVIEW-01-REPORT.md` — six activités progressives +
+mini-projet `atlas.js-order-engine`, contrat `atlas-js-curriculum@1`, édition
+courante `atlas-js-module2@2`, politique `atlas-js-module2-experimental@2`,
+référentiels courants `atlas:atlas.js-*@2` (les `@1` remplacés restent gelés
+et documentés), scénarios fixes et générés, correcteur hôte, `Run` libre
+distinct de `Run tests`. **Revue 01 (M2-001 à M2-005) :** portes
+`sync-subset`/`observations-valid` obligatoires avant toute attribution de
+compétence ; solution de référence repliable accessible au clavier suivie
+comme assistance distincte des indices en mémoire (jamais `independent` après
+consultation, pas d'effacement silencieux, non-rétroactif, modèle
+`atlas-js-curriculum-assistance@1` sans persistance) ; starter de débogage
+avec appel d'exemple reproduisant la `TypeError` au `Run` libre ; 18 scénarios
+fixes de validation couvrant toutes les catégories promises (32 fixes + 5
+générés) et variantes incomplètes rejetées ; libellé `order-regular` et
+exemples guidés/règles/résultats corrigés. Aucune extension du sous-ensemble
+synchrone, aucun crédit durable ni persistance, pilotes expérimentaux
+conservés séparément.
 
 ## 1. Périmètre et garanties
 

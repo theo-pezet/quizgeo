@@ -10,11 +10,29 @@
 
 export const ATLAS_JS_CURRICULUM_CONTRACT = "atlas-js-curriculum@1";
 export const ATLAS_JS_MODULE2_ID = "module2-javascript-fundamentals";
-export const ATLAS_JS_MODULE2_VERSION = "atlas-js-module2@1";
+// CURRICULUM REVIEW 01 (M2-001 to M2-005): the edition, the experimental
+// policy and all seven referentials move to version 2. The previous edition
+// `atlas-js-module2@1`, policy `atlas-js-module2-experimental@1` and frozen
+// referentials `atlas:atlas.js-*@1` are kept unchanged below (append-only) and
+// documented in academy/atlas/JS-CURRICULUM.md. The evaluation contract
+// identifier `atlas-js-curriculum@1` keeps its result/summary format.
+export const ATLAS_JS_MODULE2_VERSION = "atlas-js-module2@2";
+export const ATLAS_JS_MODULE2_SUPERSEDED_VERSION = "atlas-js-module2@1";
 export const ATLAS_JS_CURRICULUM_DEFAULT_SEED = 20261220;
-export const ATLAS_JS_CURRICULUM_POLICY = "atlas-js-module2-experimental@1";
+export const ATLAS_JS_CURRICULUM_POLICY = "atlas-js-module2-experimental@2";
+export const ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY = "atlas-js-module2-experimental@1";
 export const ATLAS_JS_CURRICULUM_DURABLE_CREDIT = false;
 export const ATLAS_JS_CURRICULUM_GATES = Object.freeze(["sync-subset", "observations-valid"]);
+
+// Assistance is tracked per activity in tab memory only (no persistence and
+// no durable credit). Hints and reference-solution consultations are distinct
+// events; the pure builder prepares a future durable event model without
+// writing anything to storage in this mission.
+export const ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA = "atlas-js-curriculum-assistance@1";
+export const ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS = Object.freeze({
+  hint: "hint-opened",
+  solution: "solution-consulted",
+});
 
 // Experimental outcomes distinguish free execution from evaluated outcomes.
 // They are displayed in the workspace and never written to storage/passport.
@@ -52,12 +70,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 1,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Variables, constants and types",
     summary: "Declare constants and variables, recognise numbers, strings and booleans, and build an exact product price label.",
     skill: "web.js-variables-types.apply",
     skills: Object.freeze(["web.js-variables-types.apply"]),
-    evaluationRef: "atlas:atlas.js-variables-types@1",
+    evaluationRef: "atlas:atlas.js-variables-types@2",
     entry: "productPriceLabel",
     entryFunctions: Object.freeze(["productPriceLabel"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -110,12 +128,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 2,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Operators and commercial indicators",
     summary: "Use arithmetic operators, percentages and cent rounding to compute a net revenue after a discount.",
     skill: "web.js-operators-metrics.apply",
     skills: Object.freeze(["web.js-operators-metrics.apply"]),
-    evaluationRef: "atlas:atlas.js-operators-metrics@1",
+    evaluationRef: "atlas:atlas.js-operators-metrics@2",
     entry: "netRevenue",
     entryFunctions: Object.freeze(["netRevenue"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -170,15 +188,15 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 3,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Conditions and decision rules",
     summary: "Write comparison and logical conditions with if / else if / else to decide free-shipping eligibility.",
     skill: "web.js-conditions.apply",
     skills: Object.freeze(["web.js-conditions.apply"]),
-    evaluationRef: "atlas:atlas.js-conditions@1",
+    evaluationRef: "atlas:atlas.js-conditions@2",
     entry: "shippingFee",
     entryFunctions: Object.freeze(["shippingFee"]),
-    scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
+    scenarioCounts: Object.freeze({ fixed: 5, generated: 3 }),
     objectives: Object.freeze([
       "Use comparison operators such as >=, <=, === and !== to express commercial thresholds.",
       "Combine conditions with logical operators and ordered if / else if / else branches.",
@@ -230,15 +248,15 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 4,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Functions and reusable calculations",
     summary: "Define reusable helper functions with parameters and return values, then compose them into a final order charge.",
     skill: "web.js-functions.apply",
     skills: Object.freeze(["web.js-functions.apply"]),
-    evaluationRef: "atlas:atlas.js-functions@1",
+    evaluationRef: "atlas:atlas.js-functions@2",
     entry: "finalCharge",
     entryFunctions: Object.freeze(["lineTotal", "discountAmount", "finalCharge"]),
-    scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
+    scenarioCounts: Object.freeze({ fixed: 6, generated: 3 }),
     objectives: Object.freeze([
       "Declare functions with parameters and return a value from each helper.",
       "Call one function from another to reuse a calculation instead of duplicating it.",
@@ -290,12 +308,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 5,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Arrays, objects and loops",
     summary: "Store products as objects in an array and accumulate the catalogue value with a loop.",
     skill: "web.js-arrays-objects.apply",
     skills: Object.freeze(["web.js-arrays-objects.apply"]),
-    evaluationRef: "atlas:atlas.js-arrays-objects@1",
+    evaluationRef: "atlas:atlas.js-arrays-objects@2",
     entry: "catalogueValue",
     entryFunctions: Object.freeze(["catalogueValue"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -350,12 +368,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 6,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Diagnosing and fixing a broken calculation",
-    summary: "Read a runtime diagnostic and repair a broken order rule: missing total, wrong boundary and an assignment in a condition.",
+    summary: "Reproduce a runtime TypeError with Run, read the diagnostic and repair a broken order rule: null placeholder, missing total and an assignment in a condition.",
     skill: "web.js-debugging.apply",
     skills: Object.freeze(["web.js-debugging.apply"]),
-    evaluationRef: "atlas:atlas.js-debugging@1",
+    evaluationRef: "atlas:atlas.js-debugging@2",
     entry: "orderStatus",
     entryFunctions: Object.freeze(["orderStatus"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -369,7 +387,7 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
       "Ability to read a function name and line number in an error diagnostic.",
     ]),
     explanation:
-      "Debugging starts by reproducing the failure with Run or Run tests, then reading the diagnostic: the error name, message and line number point to the statement that broke. The starter below declares const details = null and then reads details.total, which raises a TypeError because null has no properties. It also never computes price * quantity. After removing that broken placeholder, check the decision rules carefully: priority orders need total >= 100 so exactly 100 is included, and the membership test must be isMember === true. A single = in a condition is an assignment, not a comparison, and would overwrite isMember and make every non-priority order look like a member order. Fix the code and re-run the tests until every case and boundary passes.",
+      "Debugging starts by reproducing the failure with Run or Run tests, then reading the diagnostic: the error name, message and line number point to the statement that broke. The starter below ends with a sample call to orderStatus(100, 1, false), so clicking Run immediately reproduces the failure: it declares const details = null and then reads details.total, which raises a TypeError because null has no properties. It also never computes price * quantity. After removing that broken placeholder, compute const total = price * quantity. The priority rule uses total >= 100 so exactly 100 is included, and the membership test must be isMember === true. A single = in a condition is an assignment, not a comparison, and would overwrite isMember and make every non-priority order look like a member order. Fix the code and re-run the tests until every case and boundary passes.",
     guidedExample: Object.freeze({
       title: "Reading a diagnostic and fixing an assignment bug",
       code: "function badge(total) {\n  if (total > 100) {\n    return \"priority\";\n  }\n  return \"standard\";\n}\nconsole.log(badge(100));",
@@ -377,7 +395,7 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
       note: "The first version used total > 100, so an order of exactly 100 was not priority. Changing the comparison to total >= 100 makes the boundary inclusive. When a condition uses a single = by mistake, it assigns instead of comparing; use === true for a boolean test.",
     }),
     brief:
-      "The order status starter for Harbor & Pine is broken: it crashes when it tries to read a total from a placeholder object, it never computes price * quantity, its priority threshold is off by one, and its membership condition uses assignment instead of comparison. Diagnose the failures and repair orderStatus(price, quantity, isMember).",
+      "The order status starter for Harbor & Pine is broken: clicking Run crashes when it tries to read a total from a null placeholder. It never computes price * quantity, and its membership condition uses assignment instead of comparison. Its inclusive priority rule must return priority whenever total >= 100, including exactly 100. Diagnose the failures and repair orderStatus(price, quantity, isMember).",
     tasks: Object.freeze([
       "Run the starter to observe the runtime error, then remove the broken placeholder and compute const total = price * quantity.",
       "Return \"priority\" when total >= 100, including orders whose total is exactly 100.",
@@ -385,10 +403,10 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
       "Use strict comparison operators (>= and ===), keep the classic function and stay inside the supported synchronous subset.",
     ]),
     starterCode:
-      "function orderStatus(price, quantity, isMember) {\n  const details = null;\n  if (details.total >= 100) {\n    return \"priority\";\n  }\n  if (isMember = true) {\n    return \"member\";\n  }\n  return \"standard\";\n}\n",
+      "function orderStatus(price, quantity, isMember) {\n  const details = null;\n  if (details.total >= 100) {\n    return \"priority\";\n  }\n  if (isMember = true) {\n    return \"member\";\n  }\n  return \"standard\";\n}\n\nconsole.log(orderStatus(100, 1, false));\n",
     hints: Object.freeze([
       "Run the starter and read the TypeError message: details is null, so reading details.total fails. Replace that placeholder with the real total price * quantity.",
-      "The priority rule must include an order exactly equal to 100: use total >= 100 instead of > 100.",
+      "Once total is computed, keep the inclusive priority rule total >= 100 so an order of exactly 100 returns priority.",
       "In the second condition use strict comparison isMember === true. A single = assigns true to isMember and sends every non-priority order to the member branch.",
     ]),
     solutionCode:
@@ -412,7 +430,7 @@ export const ATLAS_JS_MODULE2_PROJECT = Object.freeze({
   moduleId: ATLAS_JS_MODULE2_ID,
   number: 7,
   kind: "project",
-  version: 1,
+  version: 2,
   title: "Mini-project — Harbor & Pine order engine",
   summary: "Build the calculation engine for a fictional Harbor & Pine order: subtotal, discount, shipping, total and validation.",
   skills: Object.freeze([
@@ -422,10 +440,10 @@ export const ATLAS_JS_MODULE2_PROJECT = Object.freeze({
     "web.js-functions.apply",
     "web.js-arrays-objects.apply",
   ]),
-  evaluationRef: "atlas:atlas.js-order-engine@1",
+  evaluationRef: "atlas:atlas.js-order-engine@2",
   entry: null,
   entryFunctions: Object.freeze(["calculateSubtotal", "discountRate", "shippingCost", "calculateOrder", "validateOrder"]),
-  scenarioCounts: Object.freeze({ fixed: 16, generated: 5 }),
+  scenarioCounts: Object.freeze({ fixed: 32, generated: 5 }),
   objectives: Object.freeze([
     "Model a fictional order as an object containing an items array and a customer object.",
     "Reuse functions to compute a subtotal from product objects, apply member and threshold discount rules, decide shipping and produce the final rounded total.",
@@ -450,7 +468,7 @@ export const ATLAS_JS_MODULE2_PROJECT = Object.freeze({
       "discountRate(customer, subtotal): members get 0.15 when subtotal >= 150 and 0.10 otherwise; non-members get 0.05 when subtotal >= 200 and 0 otherwise.",
       "shippingCost(subtotal, customer): return 0 when subtotal === 0, when customer.member === true, or when subtotal >= 75; otherwise return 9.9.",
       "calculateOrder(order): call calculateSubtotal, discountRate and shippingCost, subtract the discount (subtotal * rate), add shipping and return the final total rounded to cents with Math.round(value * 100) / 100.",
-      "validateOrder(order): return true only for a non-null plain order object with an items array and a customer object whose member is a boolean; each item must be a non-null object with a finite non-negative numeric price and a finite positive integer quantity. Empty items are valid. Return false without throwing for any invalid input.",
+      "validateOrder(order): return true only for a non-null non-array order object with an items array and a non-null non-array customer object whose member is a boolean; each item must be a non-null non-array object with a finite non-negative numeric price and a finite positive integer quantity. Empty items are valid. Return false without throwing for any invalid input.",
       "Use only the supported synchronous subset. Do not use DOM APIs, events, classes, arrow functions, templates, external requests or storage.",
     ]),
     starterCode:
@@ -458,7 +476,7 @@ export const ATLAS_JS_MODULE2_PROJECT = Object.freeze({
     hints: Object.freeze([
       "Build the engine bottom-up: calculateSubtotal needs a loop that adds item.price * item.quantity to a running total that starts at 0, so an empty array returns 0.",
       "Encode the exact discount and shipping rules with if / else if / else. Members ship free, non-members ship free from 75, empty orders ship for 0, and calculateOrder must reuse the three helpers and round only its final result to cents.",
-      "validateOrder must reject null orders, missing items or customer, non-object items, non-numeric prices or quantities, negative prices and quantities that are not positive integers. Use typeof, Array.isArray, isFinite and Math.floor(item.quantity) !== item.quantity, and return a boolean without throwing.",
+      "validateOrder must reject null or array orders, missing or non-array items, null or non-object customers, a missing or non-boolean customer.member, null or non-object items, non-numeric prices or quantities, negative prices and quantities that are not positive integers. Use typeof, Array.isArray, isFinite and Math.floor(item.quantity) !== item.quantity, and return a boolean without throwing.",
     ]),
     solutionCode:
       "function calculateSubtotal(items) {\n  let subtotal = 0;\n  for (const item of items) {\n    subtotal = subtotal + item.price * item.quantity;\n  }\n  return subtotal;\n}\n\nfunction discountRate(customer, subtotal) {\n  if (customer.member === true) {\n    if (subtotal >= 150) {\n      return 0.15;\n    }\n    return 0.10;\n  }\n  if (subtotal >= 200) {\n    return 0.05;\n  }\n  return 0;\n}\n\nfunction shippingCost(subtotal, customer) {\n  if (subtotal === 0) {\n    return 0;\n  }\n  if (customer.member === true) {\n    return 0;\n  }\n  if (subtotal >= 75) {\n    return 0;\n  }\n  return 9.9;\n}\n\nfunction calculateOrder(order) {\n  const subtotal = calculateSubtotal(order.items);\n  const rate = discountRate(order.customer, subtotal);\n  const discount = subtotal * rate;\n  const shipping = shippingCost(subtotal, order.customer);\n  return Math.round((subtotal - discount + shipping) * 100) / 100;\n}\n\nfunction validateOrder(order) {\n  if (order === null || typeof order !== \"object\" || Array.isArray(order)) {\n    return false;\n  }\n  if (!Array.isArray(order.items)) {\n    return false;\n  }\n  if (order.customer === null || typeof order.customer !== \"object\" || Array.isArray(order.customer)) {\n    return false;\n  }\n  if (typeof order.customer.member !== \"boolean\") {\n    return false;\n  }\n  for (const item of order.items) {\n    if (item === null || typeof item !== \"object\" || Array.isArray(item)) {\n      return false;\n    }\n    if (typeof item.price !== \"number\" || !isFinite(item.price) || item.price < 0) {\n      return false;\n    }\n    if (typeof item.quantity !== \"number\" || !isFinite(item.quantity) || item.quantity <= 0) {\n      return false;\n    }\n    if (Math.floor(item.quantity) !== item.quantity) {\n      return false;\n    }\n  }\n  return true;\n}\n",
@@ -508,45 +526,141 @@ function deepFreeze(value) {
 for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) deepFreeze(item);
 deepFreeze(ATLAS_JS_MODULE2_MODULE);
 
+function freezeReferential({ activityId, version, edition, evaluationRef, policy, checks, skills, skillChecks, fixedScenarioCount, generatedScenarioCount }) {
+  for (const skill of skills) {
+    const mapped = skillChecks?.[skill];
+    if (!Array.isArray(mapped) || mapped.length === 0) throw Error(`Module 2 referential ${evaluationRef}: missing skill mapping for ${skill}.`);
+    for (const checkId of mapped) {
+      if (!checks.includes(checkId)) throw Error(`Module 2 referential ${evaluationRef}: skill ${skill} maps unknown check ${checkId}.`);
+    }
+  }
+  for (const checkId of Object.values(skillChecks ?? {}).flat()) {
+    if (!checks.includes(checkId)) throw Error(`Module 2 referential ${evaluationRef}: unknown check ${checkId}.`);
+  }
+  return deepFreeze({
+    activityId,
+    version,
+    moduleId: ATLAS_JS_MODULE2_ID,
+    edition,
+    evaluationRef,
+    policy,
+    durableCredit: ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
+    checks: [...checks],
+    gates: [...ATLAS_JS_CURRICULUM_GATES],
+    skills: [...skills],
+    skillChecks: Object.fromEntries(Object.entries(skillChecks).map(([skill, list]) => [skill, [...list]])),
+    fixedScenarioCount,
+    generatedScenarioCount,
+  });
+}
+
 export function buildCurriculumReferential(item) {
   if (!item || typeof item !== "object") throw Error("Module 2 referential requires an item.");
   const skills = item.skills ?? (item.skill ? [item.skill] : []);
-  const checks = item.tests.map((test) => test.id);
-  const skillChecks = {};
-  for (const skill of skills) {
-    const mapped = item.skillChecks?.[skill];
-    if (!Array.isArray(mapped) || mapped.length === 0) throw Error(`Module 2 referential ${item.evaluationRef}: missing skill mapping for ${skill}.`);
-    for (const checkId of mapped) {
-      if (!checks.includes(checkId)) throw Error(`Module 2 referential ${item.evaluationRef}: skill ${skill} maps unknown check ${checkId}.`);
-    }
-    skillChecks[skill] = [...mapped];
-  }
-  for (const checkId of Object.values(skillChecks).flat()) {
-    if (!checks.includes(checkId)) throw Error(`Module 2 referential ${item.evaluationRef}: unknown check ${checkId}.`);
-  }
-  return Object.freeze({
+  return freezeReferential({
     activityId: item.id,
     version: item.version,
-    moduleId: item.moduleId,
     edition: ATLAS_JS_MODULE2_VERSION,
     evaluationRef: item.evaluationRef,
     policy: ATLAS_JS_CURRICULUM_POLICY,
-    durableCredit: ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
-    checks: Object.freeze([...checks]),
-    gates: Object.freeze([...ATLAS_JS_CURRICULUM_GATES]),
-    skills: Object.freeze([...skills]),
-    skillChecks: Object.freeze(Object.fromEntries(Object.entries(skillChecks).map(([skill, list]) => [skill, Object.freeze(list)]))),
+    checks: item.tests.map((test) => test.id),
+    skills,
+    skillChecks: item.skillChecks ?? {},
     fixedScenarioCount: item.scenarioCounts.fixed,
     generatedScenarioCount: item.scenarioCounts.generated,
   });
 }
 
-export const ATLAS_JS_CURRICULUM_REFERENTIALS = Object.freeze(
-  Object.fromEntries(ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => {
+// Frozen version-1 experimental referentials from CURRICULUM 01, preserved
+// append-only (never rebuilt from the current objectives). They stay
+// queryable for audit/replay and document the superseded edition/policy.
+const LEGACY_V1_REFERENTIAL_SPECS = Object.freeze([
+  {
+    activityId: "atlas.js-variables-types",
+    checks: ["variables-typed-output", "variables-zero-boundaries"],
+    skills: ["web.js-variables-types.apply"],
+    skillChecks: { "web.js-variables-types.apply": ["variables-typed-output", "variables-zero-boundaries"] },
+    fixedScenarioCount: 4, generatedScenarioCount: 3,
+  },
+  {
+    activityId: "atlas.js-operators-metrics",
+    checks: ["operators-commercial-formula", "operators-boundary-discount", "operators-rounding-cents"],
+    skills: ["web.js-operators-metrics.apply"],
+    skillChecks: { "web.js-operators-metrics.apply": ["operators-commercial-formula", "operators-boundary-discount", "operators-rounding-cents"] },
+    fixedScenarioCount: 4, generatedScenarioCount: 3,
+  },
+  {
+    activityId: "atlas.js-conditions",
+    checks: ["conditions-threshold-boundaries", "conditions-membership-rule", "conditions-zero-order"],
+    skills: ["web.js-conditions.apply"],
+    skillChecks: { "web.js-conditions.apply": ["conditions-threshold-boundaries", "conditions-membership-rule", "conditions-zero-order"] },
+    fixedScenarioCount: 4, generatedScenarioCount: 3,
+  },
+  {
+    activityId: "atlas.js-functions",
+    checks: ["functions-line-total", "functions-discount-helper", "functions-composition"],
+    skills: ["web.js-functions.apply"],
+    skillChecks: { "web.js-functions.apply": ["functions-line-total", "functions-discount-helper", "functions-composition"] },
+    fixedScenarioCount: 4, generatedScenarioCount: 3,
+  },
+  {
+    activityId: "atlas.js-arrays-objects",
+    checks: ["arrays-catalogue-sum", "arrays-empty-catalogue", "arrays-mixed-stock"],
+    skills: ["web.js-arrays-objects.apply"],
+    skillChecks: { "web.js-arrays-objects.apply": ["arrays-catalogue-sum", "arrays-empty-catalogue", "arrays-mixed-stock"] },
+    fixedScenarioCount: 4, generatedScenarioCount: 3,
+  },
+  {
+    activityId: "atlas.js-debugging",
+    checks: ["debugging-priority-rule", "debugging-boundary-rule", "debugging-membership-branch"],
+    skills: ["web.js-debugging.apply"],
+    skillChecks: { "web.js-debugging.apply": ["debugging-priority-rule", "debugging-boundary-rule", "debugging-membership-branch"] },
+    fixedScenarioCount: 4, generatedScenarioCount: 3,
+  },
+  {
+    activityId: "atlas.js-order-engine",
+    checks: ["project-subtotal", "project-discount-rate", "project-shipping-cost", "project-order-total", "project-order-validation"],
+    skills: [
+      "web.js-variables-types.apply",
+      "web.js-operators-metrics.apply",
+      "web.js-conditions.apply",
+      "web.js-functions.apply",
+      "web.js-arrays-objects.apply",
+    ],
+    skillChecks: {
+      "web.js-variables-types.apply": ["project-order-validation", "project-order-total"],
+      "web.js-operators-metrics.apply": ["project-subtotal", "project-discount-rate", "project-order-total"],
+      "web.js-conditions.apply": ["project-discount-rate", "project-shipping-cost"],
+      "web.js-functions.apply": ["project-order-total", "project-order-validation"],
+      "web.js-arrays-objects.apply": ["project-subtotal"],
+    },
+    fixedScenarioCount: 16, generatedScenarioCount: 5,
+  },
+]);
+
+const LEGACY_V1_REFERENTIALS = Object.fromEntries(LEGACY_V1_REFERENTIAL_SPECS.map((spec) => {
+  const evaluationRef = `atlas:${spec.activityId}@1`;
+  return [evaluationRef, freezeReferential({
+    activityId: spec.activityId,
+    version: 1,
+    edition: ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
+    evaluationRef,
+    policy: ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
+    checks: spec.checks,
+    skills: spec.skills,
+    skillChecks: spec.skillChecks,
+    fixedScenarioCount: spec.fixedScenarioCount,
+    generatedScenarioCount: spec.generatedScenarioCount,
+  })];
+}));
+
+export const ATLAS_JS_CURRICULUM_REFERENTIALS = Object.freeze({
+  ...LEGACY_V1_REFERENTIALS,
+  ...Object.fromEntries(ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => {
     const ref = buildCurriculumReferential(item);
-    return [ref.evaluationRef, deepFreeze(ref)];
+    return [ref.evaluationRef, ref];
   })),
-);
+});
 
 const ITEM_BY_ID = new Map(ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => [item.id, item]));
 
@@ -554,8 +668,44 @@ export function getAtlasJsCurriculumItem(id) {
   return ITEM_BY_ID.get(id) ?? null;
 }
 
-export function getAtlasJsCurriculumReferential(itemOrId, version = 1) {
-  const item = typeof itemOrId === "string" ? ITEM_BY_ID.get(itemOrId) : itemOrId;
-  if (!item || !Number.isInteger(version) || version !== item.version) return null;
-  return ATLAS_JS_CURRICULUM_REFERENTIALS[`atlas:${item.id}@${version}`] ?? null;
+export function getAtlasJsCurriculumReferential(itemOrId, version = undefined) {
+  const candidate = typeof itemOrId === "string" ? ITEM_BY_ID.get(itemOrId) : itemOrId;
+  const item = candidate ? ITEM_BY_ID.get(candidate.id) : null;
+  if (!item) return null;
+  const resolvedVersion = version === undefined ? item.version : version;
+  if (!Number.isInteger(resolvedVersion) || resolvedVersion <= 0) return null;
+  return ATLAS_JS_CURRICULUM_REFERENTIALS[`atlas:${item.id}@${resolvedVersion}`] ?? null;
+}
+
+// Pure, frozen assistance event for tab-memory tracking today and a possible
+// future durable evidence model. It performs no I/O and never persists.
+export function createAtlasJsCurriculumAssistanceEvent({ itemId, kind, hintIndex = null, sequence = null } = {}) {
+  const item = ITEM_BY_ID.get(String(itemId ?? "")) ?? null;
+  if (!item) throw Error("Module 2 assistance event requires a known item id.");
+  const kinds = Object.values(ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS);
+  if (!kinds.includes(kind)) throw Error("Module 2 assistance event requires a known kind.");
+  let normalizedHintIndex = null;
+  if (kind === ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint) {
+    const hintTotal = item.hints?.length ?? 0;
+    if (!Number.isInteger(hintIndex) || hintIndex < 1 || hintIndex > hintTotal) {
+      throw Error("Module 2 hint assistance event requires a valid hint index.");
+    }
+    normalizedHintIndex = hintIndex;
+  }
+  const normalizedSequence = Number.isInteger(sequence) && sequence >= 0 && sequence <= 100000 ? sequence : null;
+  return Object.freeze({
+    schema: ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA,
+    moduleId: ATLAS_JS_MODULE2_ID,
+    itemId: item.id,
+    evaluationRef: item.evaluationRef,
+    itemVersion: item.version,
+    edition: ATLAS_JS_MODULE2_VERSION,
+    policy: ATLAS_JS_CURRICULUM_POLICY,
+    kind,
+    hintIndex: normalizedHintIndex,
+    sequence: normalizedSequence,
+    assistance: true,
+    durable: false,
+    persisted: false,
+  });
 }

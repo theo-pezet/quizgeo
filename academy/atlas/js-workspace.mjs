@@ -30,6 +30,7 @@ import {
   ATLAS_JS_CURRICULUM_STATUS_LABELS,
   ATLAS_JS_CURRICULUM_OUTCOME_LABELS,
   ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL,
+  ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS,
   ATLAS_JS_MODULE2_MODULE,
   ATLAS_JS_MODULE2_WORK_ITEMS,
   curriculumDisplayList,
@@ -38,6 +39,7 @@ import {
   getAtlasJsCurriculumPlan,
   evaluateAtlasJsCurriculumScenario,
   createAtlasJsCurriculumSkippedResult,
+  createAtlasJsCurriculumAssistanceEvent,
   summarizeAtlasJsCurriculumEvaluation,
 } from "./js-curriculum.mjs";
 
@@ -93,6 +95,12 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     curriculumEvaluation: null,
     curriculumEvaluationNotice: "",
     shownHints: {},
+    // M2-002: reference-solution disclosure and assistance are tracked per
+    // activity in tab memory only. They are never reset silently by Reset,
+    // starter loading or activity changes, and never persisted.
+    solutionOpen: {},
+    solutionConsultations: {},
+    assistanceEvents: [],
   };
   let opCounter = 0;
   let client = createAtlasJsClient();
@@ -103,6 +111,30 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   function shownHintsFor(itemId) {
     const value = state.shownHints[itemId];
     return Number.isInteger(value) ? Math.max(0, Math.min(3, value)) : 0;
+  }
+  function solutionConsultationsFor(itemId) {
+    const value = state.solutionConsultations[itemId];
+    return Number.isInteger(value) ? Math.max(0, Math.min(99, value)) : 0;
+  }
+  function solutionConsultedFor(itemId) {
+    return solutionConsultationsFor(itemId) > 0;
+  }
+  function isSolutionOpenFor(itemId) {
+    return state.solutionOpen[itemId] === true;
+  }
+  function recordCurriculumAssistance(item, kind, hintIndex = null) {
+    const event = createAtlasJsCurriculumAssistanceEvent({
+      itemId: item.id,
+      kind,
+      hintIndex,
+      sequence: state.assistanceEvents.length,
+    });
+    state.assistanceEvents = [...state.assistanceEvents, event];
+  }
+  function focusById(id) {
+    if (typeof document === "undefined") return;
+    const el = document.getElementById(id);
+    if (el && typeof el.focus === "function") el.focus();
   }
   function activitySkills(item) {
     return item.skills ?? (item.skill ? [item.skill] : []);
@@ -288,6 +320,10 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const item = selectedActivity();
     const skills = activitySkills(item);
     const shown = shownHintsFor(item.id);
+    const solutionOpen = isSolutionOpenFor(item.id);
+    const solutionConsulted = solutionConsultedFor(item.id);
+    const consultations = solutionConsultationsFor(item.id);
+    const solutionEvents = consultations;
     const hints = item.hints ?? [];
     const objectives = (item.objectives ?? []).map((entry) => `<li>${esc(entry)}</li>`).join("");
     const prerequisites = (item.prerequisites ?? []).map((entry) => `<li>${esc(entry)}</li>`).join("");
@@ -319,8 +355,16 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       `<h4 class="tiny">Your tasks</h4><ol class="tiny" id="atlasJsActivityTasks">${tasks}</ol>` +
       `<h4 class="tiny">Pedagogical checks (evaluated by the trusted host corrector)</h4><ul class="tiny" id="atlasJsActivityTests">${tests}</ul>` +
       `<p class="tiny muted" id="atlasJsActivityScenarioInfo">Each Run tests uses ${esc(Number(item.scenarioCounts.fixed))} fixed + ${esc(Number(item.scenarioCounts.generated))} generated scenarios (seed <code>${esc(String(ATLAS_JS_CURRICULUM_DEFAULT_SEED))}</code> by default, reproducible).</p>` +
-      `<h4 class="tiny">Hints (help)</h4><div id="atlasJsActivityHints" tabindex="-1">${hintItems || '<p class="tiny muted">No hint opened yet for this activity. Opening a hint before a successful Run tests marks the attempt as solved with guidance, not as independent success.</p>'}<p class="tiny muted">Hints used in this tab for this activity: ${esc(Number(shown))}. Hints are kept in memory only and are not saved.</p></div>` +
-      `<details class="tiny" id="atlasJsSolution"><summary>Reference solution and explanation</summary><div class="tablewrap"><pre class="tiny" id="atlasJsSolutionCode">${esc(item.solutionCode)}</pre></div><p class="tiny muted" id="atlasJsSolutionExplanation">${esc(item.solutionExplanation)}</p></details>`
+      `<h4 class="tiny">Hints (help)</h4><div id="atlasJsActivityHints" tabindex="-1">${hintItems || '<p class="tiny muted">No hint opened yet for this activity. Opening a hint before a successful Run tests marks the attempt as solved with guidance, not as independent success.</p>'}<p class="tiny muted">Hints used in this tab for this activity: <span id="atlasJsHintCount" data-hints-used="${esc(Number(shown))}">${esc(Number(shown))}</span>. Hints are guidance events, distinct from reference-solution consultation; counts are kept in memory only and are not saved.</p></div>` +
+      `<div class="tiny" id="atlasJsSolution" data-solution-open="${solutionOpen ? "true" : "false"}" data-solution-consulted="${solutionConsulted ? "true" : "false"}" data-solution-consultations="${esc(Number(consultations))}" data-assistance-events="${esc(Number(solutionEvents))}">` +
+      `<h4 class="tiny">Reference solution (assistance)</h4>` +
+      `<p class="tiny muted" id="atlasJsSolutionAssistanceStatus">Consulting the reference solution counts as assistance for this activity and is distinct from hints. Solution consultations in this tab for this activity: <span id="atlasJsSolutionConsultations" data-solution-consultations="${esc(Number(consultations))}">${esc(Number(consultations))}</span>. Kept in memory only and not saved.</p>` +
+      `<div class="actions"><button id="atlasJsToggleSolution" class="btn" type="button" data-action="atlas-js-toggle-solution" aria-expanded="${solutionOpen ? "true" : "false"}" aria-controls="atlasJsSolutionContent"${state.running ? " disabled" : ""}>${solutionOpen ? "Hide reference solution" : "Show reference solution"}</button></div>` +
+      (solutionOpen
+        ? '<p class="notice tiny" id="atlasJsSolutionNotice" role="status">Reference solution consulted — this activity can no longer be reported as independent success in this tab. The next Run tests records it as solved with guidance; a previously displayed attempt is not rewritten retroactively.</p>'
+        : "") +
+      `<div id="atlasJsSolutionContent"${solutionOpen ? "" : " hidden"}><div class="tablewrap"><pre class="tiny" id="atlasJsSolutionCode">${esc(item.solutionCode)}</pre></div><p class="tiny muted" id="atlasJsSolutionExplanation">${esc(item.solutionExplanation)}</p></div>` +
+      `</div>`
     );
   }
 
@@ -355,9 +399,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
         .map((skill) => `<li data-skill-id="${esc(skill.id)}" data-skill-status="${esc(skill.status)}"><code>${esc(skill.id)}</code> — <strong>${esc(skillStatusLabel(skill.status))}</strong> (${esc(Number(skill.passedChecks))}/${esc(Number(skill.requiredChecks.length))} mapped checks) · ${esc(skill.label)}</li>`)
         .join("");
       body =
-        `<p class="tiny" id="atlasJsCurriculumEvaluationOverall" data-curriculum-status="${esc(evaluation.status)}" data-curriculum-outcome="${esc(evaluation.outcome)}" data-curriculum-activity="${esc(evaluation.itemId)}" data-curriculum-seed="${esc(String(evaluation.seed))}" data-hints-used="${esc(Number(evaluation.hintsUsed))}"><strong>${esc(evaluation.outcomeLabel)}</strong> — ${esc(Number(evaluation.passedCount))}/${esc(Number(evaluation.total))} scenario tests passed; status <code>${esc(evaluation.status)}</code>; outcome <code>${esc(evaluation.outcome)}</code>; hints used ${esc(Number(evaluation.hintsUsed))}; item <code>${esc(evaluation.itemTitle)}</code>; seed <code>${esc(String(evaluation.seed))}</code> (${esc(Number(evaluation.fixedScenarioCount))} fixed + ${esc(Number(evaluation.generatedScenarioCount))} generated).</p>` +
+        `<p class="tiny" id="atlasJsCurriculumEvaluationOverall" data-curriculum-status="${esc(evaluation.status)}" data-curriculum-outcome="${esc(evaluation.outcome)}" data-curriculum-activity="${esc(evaluation.itemId)}" data-curriculum-seed="${esc(String(evaluation.seed))}" data-hints-used="${esc(Number(evaluation.hintsUsed))}" data-solution-consulted="${evaluation.solutionConsulted === true ? "true" : "false"}" data-solution-consultations="${esc(Number(evaluation.solutionConsultations ?? 0))}"><strong>${esc(evaluation.outcomeLabel)}</strong> — ${esc(Number(evaluation.passedCount))}/${esc(Number(evaluation.total))} scenario tests passed; status <code>${esc(evaluation.status)}</code>; outcome <code>${esc(evaluation.outcome)}</code>; hints used ${esc(Number(evaluation.hintsUsed))}; solution consultations ${esc(Number(evaluation.solutionConsultations ?? 0))}; item <code>${esc(evaluation.itemTitle)}</code>; seed <code>${esc(String(evaluation.seed))}</code> (${esc(Number(evaluation.fixedScenarioCount))} fixed + ${esc(Number(evaluation.generatedScenarioCount))} generated).</p>` +
         `<p class="tiny" id="atlasJsCurriculumEvaluationExplanation">${esc(evaluation.explanation)}</p>` +
-        `<p class="tiny muted" id="atlasJsCurriculumOutcomeLegend">${esc(ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL)}: free Run is never an evaluation outcome. Run tests outcomes: ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.failed)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.partial)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS["with-help"])} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.independent)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS["not-evaluated"])}.</p>` +
+        `<p class="tiny muted" id="atlasJsCurriculumOutcomeLegend">${esc(ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL)}: free Run is never an evaluation outcome. Run tests outcomes: ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.failed)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.partial)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS["with-help"])} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.independent)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS["not-evaluated"])}. Hints and reference-solution consultation are distinct assistance events; consulting the solution prevents any later independent success for this activity in this tab.</p>` +
         `<h3 class="tiny">Checks (${esc(Number(evaluation.checks.length))})</h3><ul class="tiny" id="atlasJsCurriculumChecks">${checkRows}</ul>` +
         `<h3 class="tiny">Skills (${esc(Number(evaluation.skills.length))})</h3><ul class="tiny" id="atlasJsCurriculumSkills">${skillRows}</ul>` +
         `<h3 class="tiny">Scenario tests (${esc(Number(evaluation.total))})</h3><ol class="console" id="atlasJsCurriculumTests">${scenarioRows}</ol>`;
@@ -802,8 +846,10 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       return;
     }
     const hintsUsed = shownHintsFor(item.id);
+    const solutionConsultations = solutionConsultationsFor(item.id);
+    const solutionConsulted = solutionConsultations > 0;
     const op = ++opCounter;
-    const captured = { op, code, revision: state.inputRevision, activityId: item.id, hintsUsed };
+    const captured = { op, code, revision: state.inputRevision, activityId: item.id, hintsUsed, solutionConsulted, solutionConsultations };
     state.running = true;
     state.runningKind = "curriculum";
     state.active = { ...captured, kind: "curriculum", phase: "starting", seed: plan.seed, scenarioIndex: 0, scenarioTotal: plan.scenarios.length, editorChanged: false };
@@ -887,6 +933,8 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
         fixedScenarioCount: plan.fixedScenarioCount,
         generatedScenarioCount: plan.generatedScenarioCount,
         hintsUsed: captured.hintsUsed,
+        solutionConsulted: captured.solutionConsulted,
+        solutionConsultations: captured.solutionConsultations,
       });
       state.curriculumEvaluationNotice = "";
       state.running = false;
@@ -1029,7 +1077,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
-    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution, pilot evaluation and Module 2 activity results were cleared. The JavaScript code stays in this tab's editor (in memory only, not saved).";
+    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution, pilot evaluation and Module 2 activity results were cleared. The JavaScript code stays in this tab's editor (in memory only, not saved). Hints and reference-solution consultations already recorded in this tab remain counted.";
     state.staleCleared = false;
     try {
       client.reset();
@@ -1109,7 +1157,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.discardNotice = "";
     state.error = "";
     state.staleCleared = false;
-    state.notice = `Starter code for ${item.title} loaded in the editor (in memory only, not saved). Hints already opened in this tab for this activity remain counted; no code was executed. Click Run for free execution or Run tests for Module 2 evaluation.`;
+    state.notice = `Starter code for ${item.title} loaded in the editor (in memory only, not saved). Hints and reference-solution consultations already opened in this tab for this activity remain counted; no code was executed. Click Run for free execution or Run tests for Module 2 evaluation.`;
     rerender();
   }
 
@@ -1120,7 +1168,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       if (!item || item.id === state.activityId) return;
       state.activityId = item.id;
       clearCurriculumDisplay();
-      state.curriculumEvaluationNotice = `Module 2 item selected: ${item.title}. No tests were executed; the displayed Module 2 result was cleared. Click Load activity starter or edit the code, then Run tests. Run remains free execution.`;
+      state.curriculumEvaluationNotice = `Module 2 item selected: ${item.title}. No tests were executed; the displayed Module 2 result was cleared. Hints and reference-solution consultations already recorded in this tab remain counted. Click Load activity starter or edit the code, then Run tests. Run remains free execution.`;
       state.discardNotice = "";
       state.error = "";
       state.notice = "";
@@ -1219,8 +1267,24 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       const total = item.hints?.length ?? 0;
       if (shown < total) {
         state.shownHints = { ...state.shownHints, [item.id]: shown + 1 };
+        recordCurriculumAssistance(item, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, shown + 1);
         rerender();
+        focusById("atlasJsShowHint");
       }
+      return true;
+    }
+    if (action === "atlas-js-toggle-solution") {
+      if (state.running) return true;
+      const item = selectedActivity();
+      const nextOpen = !isSolutionOpenFor(item.id);
+      state.solutionOpen = { ...state.solutionOpen, [item.id]: nextOpen };
+      if (nextOpen) {
+        const nextCount = Math.min(99, solutionConsultationsFor(item.id) + 1);
+        state.solutionConsultations = { ...state.solutionConsultations, [item.id]: nextCount };
+        recordCurriculumAssistance(item, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.solution);
+      }
+      rerender();
+      focusById("atlasJsToggleSolution");
       return true;
     }
     if (action === "atlas-js-stop") {

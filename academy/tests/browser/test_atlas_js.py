@@ -1859,10 +1859,29 @@ def curriculum_snapshot(p):
         hintDisabled: Boolean(document.getElementById('atlasJsShowHint')?.disabled),
         solutionCode: document.getElementById('atlasJsSolutionCode')?.textContent || '',
         solutionExplanation: document.getElementById('atlasJsSolutionExplanation')?.textContent || '',
+        solutionWrapper: (() => {
+          const el = document.getElementById('atlasJsSolution');
+          return el ? {
+            open: el.dataset.solutionOpen,
+            consulted: el.dataset.solutionConsulted,
+            consultations: el.dataset.solutionConsultations,
+            events: el.dataset.assistanceEvents,
+          } : null;
+        })(),
+        toggleExists: Boolean(document.getElementById('atlasJsToggleSolution')),
+        toggleText: document.getElementById('atlasJsToggleSolution')?.innerText || '',
+        toggleExpanded: document.getElementById('atlasJsToggleSolution')?.getAttribute('aria-expanded') || null,
+        toggleControls: document.getElementById('atlasJsToggleSolution')?.getAttribute('aria-controls') || null,
+        toggleDisabled: Boolean(document.getElementById('atlasJsToggleSolution')?.disabled),
+        contentHidden: (() => { const el = document.getElementById('atlasJsSolutionContent'); return el ? Boolean(el.hidden) : null; })(),
+        solutionNotice: document.getElementById('atlasJsSolutionNotice')?.innerText || '',
+        hintCount: document.getElementById('atlasJsHintCount')?.dataset.hintsUsed || null,
         status: overall?.dataset.curriculumStatus || null,
         outcome: overall?.dataset.curriculumOutcome || null,
         seed: overall?.dataset.curriculumSeed || null,
         hintsUsed: overall?.dataset.hintsUsed || null,
+        overallSolutionConsulted: overall?.dataset.solutionConsulted || null,
+        overallSolutionConsultations: overall?.dataset.solutionConsultations || null,
         overall: overall?.innerText || '',
         evaluationExplanation: document.getElementById('atlasJsCurriculumEvaluationExplanation')?.innerText || '',
         checks: [...document.querySelectorAll('#atlasJsCurriculumChecks li')].map((li) => ({
@@ -1888,6 +1907,8 @@ def curriculum_snapshot(p):
         discard: document.getElementById('atlasJsDiscardNotice')?.innerText || '',
         runSummary: document.getElementById('atlasJsResultSummary')?.innerText || '',
         runStatus: document.getElementById('atlasJsResultSummary')?.dataset.resultStatus || null,
+        runError: document.getElementById('atlasJsError')?.innerText || '',
+        runConsole: [...document.querySelectorAll('#atlasJsConsole li')].map((li) => li.innerText),
         pilotOverallCount: document.querySelectorAll('#atlasJsEvaluationOverall').length,
       };
     }""")
@@ -1932,7 +1953,8 @@ def test_curriculum_module2_official_solutions_ui_and_debugging_starter(jspage):
     assert initial["activity"] == "atlas.js-variables-types"
     assert jspage.locator("#atlasJsActivity option").count() == 7
     assert "Activity 1 of 6" in initial["meta"]
-    assert "atlas:atlas.js-variables-types@1" in initial["meta"]
+    assert "Version 2" in initial["meta"]
+    assert "atlas:atlas.js-variables-types@2" in initial["meta"]
     assert "web.js-variables-types.apply" in initial["meta"]
     assert "const" in initial["objectives"].lower() or "declare" in initial["objectives"].lower()
     assert "Basic arithmetic" in initial["prerequisites"]
@@ -1949,7 +1971,7 @@ def test_curriculum_module2_official_solutions_ui_and_debugging_starter(jspage):
     assert len(initial["solutionExplanation"]) > 40
     assert initial["empty"] is True and initial["rows"] == [] and initial["status"] is None
     assert "atlas-js-curriculum@1" in initial["version"]
-    assert "atlas-js-module2@1" in initial["version"]
+    assert "atlas-js-module2@2" in initial["version"]
     assert "20261220" in initial["version"]
     assert "no durable javascript credit" in initial["version"].lower()
     assert "Run = free execution only" in initial["version"]
@@ -2212,6 +2234,228 @@ def test_curriculum_module2_stale_results_and_no_durable_credit(jspage):
     passport_after = jspage.inner_text("#atlasPassport")
     assert passport_after == passport_before, "Module 2 must not modify passport evidence"
     assert "JavaScript" not in passport_after
+    assert jspage.errors == []
+
+
+def test_curriculum_module2_review_m2_001_gates_prevent_demonstrated_skills_after_timeout(jspage):
+    """ATLAS JS CURRICULUM REVIEW 01 M2-001: a timeout in the last project
+    scenario must leave global status/outcome not-evaluated, both mandatory
+    gates not passed and every skill not-evaluated while keeping individual
+    passed diagnostics visible for the learner."""
+    open_js_workspace(jspage)
+    content = curriculum_content(jspage)
+    solution = content["items"]["atlas.js-order-engine"]["solutionCode"]
+    timeout_code = solution.replace("function validateOrder(order) {\n", "function validateOrder(order) {\n  while (true) { }\n")
+    assert timeout_code != solution
+    snap = run_curriculum_tests(jspage, code=timeout_code, activity="atlas.js-order-engine", timeout=30000)
+    assert snap["status"] == "not-evaluated" and snap["outcome"] == "not-evaluated", snap["overall"]
+    assert "Not evaluated" in snap["overall"]
+    assert "Not evaluated" in snap["evaluationExplanation"]
+    gates = {check["id"]: check["status"] for check in snap["checks"]}
+    assert gates["sync-subset"] == "not-evaluated"
+    assert gates["observations-valid"] == "not-evaluated"
+    assert len(snap["skills"]) == 5
+    assert all(skill["status"] == "not-evaluated" for skill in snap["skills"]), snap["skills"]
+    assert not any(skill["status"] == "demonstrated" for skill in snap["skills"])
+    assert len(snap["rows"]) == 37
+    passed_rows = [row for row in snap["rows"] if row["status"] == "passed"]
+    not_evaluated_rows = [row for row in snap["rows"] if row["status"] == "not-evaluated"]
+    assert len(passed_rows) == 14, [row["id"] for row in passed_rows]
+    assert len(not_evaluated_rows) == 23
+    assert any(row["id"] == "order-regular" and row["status"] == "passed" for row in passed_rows)
+    assert all("Expected:" in row["text"] and "Obtained:" in row["text"] for row in passed_rows)
+    assert any(row["id"] == "validation-valid" and row["status"] == "not-evaluated" for row in not_evaluated_rows)
+    assert "No test or skill is considered demonstrated" in snap["evaluationExplanation"]
+    assert "Solved on your own" not in snap["overall"] and "Partial completion" not in snap["overall"]
+    assert jspage.errors == []
+
+
+def test_curriculum_module2_review_m2_002_solution_consultation_assistance_keyboard_and_no_silent_clear(jspage):
+    """ATLAS JS CURRICULUM REVIEW 01 M2-002: the reference solution is a
+    keyboard-accessible disclosure explicitly tracked as assistance distinct
+    from hints, making later evaluations non-independent for that activity,
+    never rewriting a displayed attempt and never cleared silently by Reset or
+    an activity change; no persistence is involved."""
+    open_js_workspace(jspage)
+    items = curriculum_content(jspage)["items"]
+    select_activity(jspage, "atlas.js-variables-types")
+    initial = curriculum_snapshot(jspage)
+    assert initial["solutionWrapper"] == {"open": "false", "consulted": "false", "consultations": "0", "events": "0"}
+    assert initial["toggleExists"] is True
+    assert jspage.locator("#atlasJsSolution summary").count() == 0
+    assert initial["toggleText"] == "Show reference solution"
+    assert initial["toggleExpanded"] == "false" and initial["toggleControls"] == "atlasJsSolutionContent"
+    assert initial["contentHidden"] is True
+    assert initial["hintCount"] == "0" and initial["hintLabel"] == "Show hint 1 of 3"
+
+    # Independent attempt displayed before any consultation.
+    independent = run_curriculum_tests(jspage, code=items["atlas.js-variables-types"]["solutionCode"])
+    assert independent["status"] == "passed" and independent["outcome"] == "independent"
+    assert independent["overallSolutionConsulted"] == "false" and independent["overallSolutionConsultations"] == "0"
+    assert independent["hintsUsed"] == "0"
+
+    # Open the reference solution from the keyboard (real button, Enter).
+    jspage.focus("#atlasJsToggleSolution")
+    jspage.keyboard.press("Enter")
+    wait_until(jspage, "document.getElementById('atlasJsToggleSolution')?.getAttribute('aria-expanded') === 'true'")
+    opened = curriculum_snapshot(jspage)
+    assert opened["solutionWrapper"] == {"open": "true", "consulted": "true", "consultations": "1", "events": "1"}
+    assert opened["toggleText"] == "Hide reference solution" and opened["contentHidden"] is False
+    assert "Reference solution consulted" in opened["solutionNotice"]
+    assert "independent success" in opened["solutionNotice"]
+    # Opening a hint is a distinct assistance counter (still 0 here).
+    assert opened["hintCount"] == "0"
+    # The displayed attempt is not rewritten retroactively.
+    assert opened["status"] == "passed" and opened["outcome"] == "independent"
+    assert opened["overallSolutionConsulted"] == "false" and opened["overallSolutionConsultations"] == "0"
+    assert "not rewritten retroactively" in opened["solutionNotice"]
+
+    # Space closes without recording; Space reopens and records a second
+    # consultation. Focus stays on the toggle button for keyboard users.
+    assert jspage.evaluate("document.activeElement?.id || null") == "atlasJsToggleSolution"
+    jspage.keyboard.press("Space")
+    wait_until(jspage, "document.getElementById('atlasJsToggleSolution')?.getAttribute('aria-expanded') === 'false'")
+    closed = curriculum_snapshot(jspage)
+    assert closed["solutionWrapper"] == {"open": "false", "consulted": "true", "consultations": "1", "events": "1"}
+    assert closed["contentHidden"] is True
+    assert jspage.evaluate("document.activeElement?.id || null") == "atlasJsToggleSolution"
+    jspage.keyboard.press("Space")
+    wait_until(jspage, "document.getElementById('atlasJsToggleSolution')?.getAttribute('aria-expanded') === 'true'")
+    reopened = curriculum_snapshot(jspage)
+    assert reopened["solutionWrapper"] == {"open": "true", "consulted": "true", "consultations": "2", "events": "2"}
+
+    # Reset clears the displayed result but never silently clears assistance.
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "!document.getElementById('atlasJsCurriculumEvaluationOverall')")
+    after_reset = curriculum_snapshot(jspage)
+    assert after_reset["status"] is None and after_reset["rows"] == []
+    assert after_reset["solutionWrapper"] == {"open": "true", "consulted": "true", "consultations": "2", "events": "2"}
+    assert after_reset["hintCount"] == "0"
+
+    # Changing activity keeps per-activity state distinct and does not erase it.
+    select_activity(jspage, "atlas.js-operators-metrics")
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumEvaluationNotice')?.innerText.includes('Module 2 item selected')")
+    other_activity = curriculum_snapshot(jspage)
+    assert other_activity["solutionWrapper"] == {"open": "false", "consulted": "false", "consultations": "0", "events": "0"}
+    assert "remain counted" in other_activity["notice"]
+    select_activity(jspage, "atlas.js-variables-types")
+    back = curriculum_snapshot(jspage)
+    assert back["solutionWrapper"] == {"open": "true", "consulted": "true", "consultations": "2", "events": "2"}
+
+    # Later evaluation for the consulted activity is never independent.
+    assisted = run_curriculum_tests(jspage, code=items["atlas.js-variables-types"]["solutionCode"])
+    assert assisted["status"] == "passed" and assisted["outcome"] == "with-help"
+    assert assisted["hintsUsed"] == "0"
+    assert assisted["overallSolutionConsulted"] == "true" and assisted["overallSolutionConsultations"] == "2"
+    assert "Solved with guidance" in assisted["overall"]
+    assert "Solved on your own" not in assisted["overall"]
+    assert "reference solution consulted in this tab (2 consultations)" in assisted["evaluationExplanation"]
+
+    # Hints and solution consultation are distinct counters and combine in the
+    # next evaluation of another activity.
+    select_activity(jspage, "atlas.js-conditions")
+    wait_until(jspage, "!document.getElementById('atlasJsShowHint')?.disabled")
+    jspage.click("#atlasJsShowHint")
+    wait_until(jspage, "!!document.getElementById('atlasJsActivityHint1')")
+    hint_only = curriculum_snapshot(jspage)
+    assert hint_only["hintCount"] == "1" and hint_only["solutionWrapper"]["consultations"] == "0"
+    jspage.focus("#atlasJsToggleSolution")
+    jspage.keyboard.press("Enter")
+    wait_until(jspage, "document.getElementById('atlasJsToggleSolution')?.getAttribute('aria-expanded') === 'true'")
+    both_live = curriculum_snapshot(jspage)
+    assert both_live["hintCount"] == "1"
+    assert both_live["solutionWrapper"] == {"open": "true", "consulted": "true", "consultations": "1", "events": "1"}
+    both = run_curriculum_tests(jspage, code=items["atlas.js-conditions"]["solutionCode"])
+    assert both["status"] == "passed" and both["outcome"] == "with-help"
+    assert both["hintsUsed"] == "1" and both["overallSolutionConsulted"] == "true" and both["overallSolutionConsultations"] == "1"
+    assert "1 hint opened in this tab" in both["evaluationExplanation"]
+    assert "the reference solution consulted in this tab (1 consultation)" in both["evaluationExplanation"]
+    assert jspage.errors == []
+
+
+def test_curriculum_module2_review_m2_003_debugging_starter_free_run_reproduces_type_error(jspage):
+    """ATLAS JS CURRICULUM REVIEW 01 M2-003: loading the debugging starter and
+    clicking the free Run button reproduces the announced TypeError with a
+    friendly diagnostic and line/column, while Run stays free execution and Run
+    tests still fails the starter through the mapped runtime error."""
+    open_js_workspace(jspage)
+    select_activity(jspage, "atlas.js-debugging")
+    jspage.click("#atlasJsLoadActivityStarter")
+    wait_until(jspage, "document.getElementById('atlasJsCode')?.value.includes('console.log(orderStatus(100, 1, false));')")
+    loaded = curriculum_snapshot(jspage)
+    assert "const details = null" in loaded["code"]
+    assert loaded["code"].rstrip().endswith("console.log(orderStatus(100, 1, false));")
+    assert loaded["status"] is None and loaded["rows"] == [] and loaded["empty"] is True
+    wait_until(jspage, "!document.getElementById('atlasJsRun')?.disabled")
+    jspage.click("#atlasJsRun")
+    wait_run_done(jspage)
+    ran = curriculum_snapshot(jspage)
+    assert ran["runStatus"] == "error"
+    assert "Execution error (error)" in ran["runSummary"]
+    assert "TypeError" in ran["runError"]
+    assert "Type problem" in ran["runError"]
+    assert "cannot read property 'total' of null" in ran["runError"]
+    assert "(line 3, column 14)" in ran["runError"]
+    assert "Technical: TypeError" in ran["runError"]
+    assert ran["runConsole"] == []
+    # Free execution remains distinct from evaluation: no Module 2 result appears.
+    assert ran["status"] is None and ran["outcome"] is None and ran["rows"] == []
+    assert ran["empty"] is True
+    assert ran["pilotOverallCount"] == 0
+    assert "Run = free execution only" in ran["version"]
+    # Run tests still evaluates the starter and maps the runtime failure.
+    evaluated = run_curriculum_tests(jspage)
+    assert evaluated["status"] == "failed" and evaluated["outcome"] == "failed"
+    assert len(evaluated["rows"]) == 7 and all(row["status"] == "failed" for row in evaluated["rows"])
+    assert "raised an error" in evaluated["rows"][0]["text"]
+    assert "TypeError" in evaluated["rows"][0]["text"]
+    assert "null" in evaluated["rows"][0]["text"]
+    assert jspage.errors == []
+
+
+def test_curriculum_module2_review_m2_004_m2_005_mutation_caught_fixed_validation_and_regular_label(jspage):
+    """ATLAS JS CURRICULUM REVIEW 01 M2-004/M2-005: removing the member boolean
+    check from the official project solution is caught by fixed validation
+    scenarios (not only a random generated mutation), keeps a legitimate
+    partial outcome, and the order-regular row displays its corrected free
+    shipping label with the correct 83 result."""
+    open_js_workspace(jspage)
+    items = curriculum_content(jspage)["items"]
+    solution = items["atlas.js-order-engine"]["solutionCode"]
+    removed_line = '  if (typeof order.customer.member !== "boolean") {\n    return false;\n  }\n'
+    assert removed_line in solution
+    mutated = solution.replace(removed_line, "")
+    snap = run_curriculum_tests(jspage, code=mutated, activity="atlas.js-order-engine")
+    assert snap["status"] == "failed" and snap["outcome"] == "partial", snap["overall"]
+    assert "Partial completion" in snap["overall"]
+    assert "atlas-js-module2@2" in snap["version"]
+    assert "atlas:atlas.js-order-engine@2" in snap["version"]
+    assert len(snap["rows"]) == 37
+    passed = [row for row in snap["rows"] if row["status"] == "passed"]
+    failed = [row for row in snap["rows"] if row["status"] != "passed"]
+    assert len(passed) == 35 and len(failed) == 2, [row["id"] for row in failed]
+    failed_ids = sorted(row["id"] for row in failed)
+    assert failed_ids == ["validation-member-missing", "validation-member-wrong-type"]
+    fixed_validation = [row for row in snap["rows"] if row["id"].startswith("validation-") and row["kind"] == "fixed"]
+    assert len(fixed_validation) == 18
+    assert all(row["status"] == "passed" for row in fixed_validation if row["id"] not in failed_ids)
+    assert all(row["kind"] == "fixed" for row in failed), "fixed validation scenarios catch the omitted rule independently of generated-5"
+    assert len([row for row in snap["rows"] if row["kind"] == "generated"]) == 5
+    checks = {check["id"]: check["status"] for check in snap["checks"]}
+    assert checks["project-order-validation"] == "failed"
+    assert checks["sync-subset"] == "passed" and checks["observations-valid"] == "passed"
+    assert checks["project-subtotal"] == "passed" and checks["project-order-total"] == "passed"
+    skills = {skill["id"]: skill["status"] for skill in snap["skills"]}
+    assert skills["web.js-variables-types.apply"] == "not-demonstrated"
+    assert skills["web.js-functions.apply"] == "not-demonstrated"
+    assert skills["web.js-operators-metrics.apply"] == "demonstrated"
+    assert skills["web.js-conditions.apply"] == "demonstrated"
+    assert skills["web.js-arrays-objects.apply"] == "demonstrated"
+    regular = next(row for row in snap["rows"] if row["id"] == "order-regular")
+    assert regular["status"] == "passed" and regular["kind"] == "fixed"
+    assert "non-member above 75 with free shipping and no discount" in regular["text"]
+    assert "paid shipping" not in regular["text"].lower()
+    assert "Expected: 83" in regular["text"] and "Obtained: 83" in regular["text"]
     assert jspage.errors == []
 
 

@@ -16,8 +16,10 @@ import {
   ATLAS_JS_CURRICULUM_CONTRACT,
   ATLAS_JS_MODULE2_ID,
   ATLAS_JS_MODULE2_VERSION,
+  ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
   ATLAS_JS_CURRICULUM_DEFAULT_SEED,
   ATLAS_JS_CURRICULUM_POLICY,
+  ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
   ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
   ATLAS_JS_CURRICULUM_GATES,
   ATLAS_JS_CURRICULUM_OUTCOME_LABELS,
@@ -25,6 +27,8 @@ import {
   ATLAS_JS_CURRICULUM_FREE_EXECUTION_OUTCOME,
   ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL,
   ATLAS_JS_CURRICULUM_SKILLS,
+  ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA,
+  ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS,
   ATLAS_JS_MODULE2_ACTIVITIES,
   ATLAS_JS_MODULE2_PROJECT,
   ATLAS_JS_MODULE2_WORK_ITEMS,
@@ -32,14 +36,17 @@ import {
   ATLAS_JS_CURRICULUM_REFERENTIALS,
   getAtlasJsCurriculumItem,
   getAtlasJsCurriculumReferential,
+  createAtlasJsCurriculumAssistanceEvent,
 } from "./js-curriculum-content.mjs";
 
 export {
   ATLAS_JS_CURRICULUM_CONTRACT,
   ATLAS_JS_MODULE2_ID,
   ATLAS_JS_MODULE2_VERSION,
+  ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
   ATLAS_JS_CURRICULUM_DEFAULT_SEED,
   ATLAS_JS_CURRICULUM_POLICY,
+  ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
   ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
   ATLAS_JS_CURRICULUM_GATES,
   ATLAS_JS_CURRICULUM_OUTCOME_LABELS,
@@ -47,6 +54,8 @@ export {
   ATLAS_JS_CURRICULUM_FREE_EXECUTION_OUTCOME,
   ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL,
   ATLAS_JS_CURRICULUM_SKILLS,
+  ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA,
+  ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS,
   ATLAS_JS_MODULE2_ACTIVITIES,
   ATLAS_JS_MODULE2_PROJECT,
   ATLAS_JS_MODULE2_WORK_ITEMS,
@@ -54,6 +63,7 @@ export {
   ATLAS_JS_CURRICULUM_REFERENTIALS,
   getAtlasJsCurriculumItem,
   getAtlasJsCurriculumReferential,
+  createAtlasJsCurriculumAssistanceEvent,
 };
 
 const STATUSES = Object.freeze(["passed", "failed", "not-evaluated"]);
@@ -204,12 +214,15 @@ const FIXED = {
     makeScenario({ id: "at-threshold", label: "Exactly at free-shipping threshold: subtotal 75, non-member", entry: "shippingFee", args: [75, false], expectedType: "number", expectedValue: expectedShippingFee(75, false), checkId: "conditions-threshold-boundaries" }),
     makeScenario({ id: "member-free", label: "Member below threshold: subtotal 20, member", entry: "shippingFee", args: [20, true], expectedType: "number", expectedValue: expectedShippingFee(20, true), checkId: "conditions-membership-rule" }),
     makeScenario({ id: "empty-order", label: "Empty order: subtotal 0, non-member", entry: "shippingFee", args: [0, false], expectedType: "number", expectedValue: expectedShippingFee(0, false), checkId: "conditions-zero-order" }),
+    makeScenario({ id: "negative-subtotal", label: "Negative subtotal: subtotal -10, non-member", entry: "shippingFee", args: [-10, false], expectedType: "number", expectedValue: expectedShippingFee(-10, false), checkId: "conditions-zero-order" }),
   ],
   "atlas.js-functions": [
     makeScenario({ id: "line-total", label: "Line total helper: price 12.5, quantity 4", entry: "lineTotal", args: [12.5, 4], expectedType: "number", expectedValue: expectedLineTotal(12.5, 4), checkId: "functions-line-total" }),
     makeScenario({ id: "discount-helper", label: "Discount helper: gross 80, 15%", entry: "discountAmount", args: [80, 15], expectedType: "number", expectedValue: expectedDiscountAmount(80, 15), checkId: "functions-discount-helper" }),
+    makeScenario({ id: "discount-helper-rounding", label: "Discount helper rounding to cents: gross 19.99, 15%", entry: "discountAmount", args: [19.99, 15], expectedType: "number", expectedValue: expectedDiscountAmount(19.99, 15), checkId: "functions-discount-helper" }),
     makeScenario({ id: "final-charge-standard", label: "Composed final charge: price 24, quantity 2, 10% discount, shipping 9.9", entry: "finalCharge", args: [24, 2, 10, 9.9], expectedType: "number", expectedValue: expectedFinalCharge(24, 2, 10, 9.9), checkId: "functions-composition" }),
     makeScenario({ id: "final-charge-free-shipping", label: "Composed final charge with free shipping: price 15, quantity 4, 20% discount", entry: "finalCharge", args: [15, 4, 20, 0], expectedType: "number", expectedValue: expectedFinalCharge(15, 4, 20, 0), checkId: "functions-composition" }),
+    makeScenario({ id: "final-charge-rounding", label: "Composed final charge rounding to cents: price 19.99, quantity 2, 10% discount, shipping 9.9", entry: "finalCharge", args: [19.99, 2, 10, 9.9], expectedType: "number", expectedValue: expectedFinalCharge(19.99, 2, 10, 9.9), checkId: "functions-composition" }),
   ],
   "atlas.js-arrays-objects": [
     makeScenario({ id: "two-products", label: "Two products in the catalogue", entry: "catalogueValue", args: [[{ name: "Ash chair", price: 80, quantity: 2 }, { name: "Cedar table", price: 45, quantity: 1 }]], expectedType: "number", expectedValue: expectedCatalogueValue([{ price: 80, quantity: 2 }, { price: 45, quantity: 1 }]), checkId: "arrays-catalogue-sum" }),
@@ -234,12 +247,28 @@ const FIXED = {
     makeScenario({ id: "shipping-nonmember-paid", label: "Project shipping: non-member below 75", entry: "shippingCost", args: [50, { member: false }], expectedType: "number", expectedValue: expectedProjectShippingCost(50, { member: false }), checkId: "project-shipping-cost" }),
     makeScenario({ id: "shipping-nonmember-free", label: "Project shipping: non-member at 75", entry: "shippingCost", args: [75, { member: false }], expectedType: "number", expectedValue: expectedProjectShippingCost(75, { member: false }), checkId: "project-shipping-cost" }),
     makeScenario({ id: "shipping-member-free", label: "Project shipping: member below 75", entry: "shippingCost", args: [20, { member: true }], expectedType: "number", expectedValue: expectedProjectShippingCost(20, { member: true }), checkId: "project-shipping-cost" }),
-    makeScenario({ id: "order-regular", label: "Project order total: non-member with paid shipping", entry: "calculateOrder", args: [{ items: [{ name: "Ash chair", price: 24, quantity: 2 }, { name: "Cedar table", price: 35, quantity: 1 }], customer: { member: false } }], expectedType: "number", expectedValue: expectedProjectOrderTotal({ items: [{ price: 24, quantity: 2 }, { price: 35, quantity: 1 }], customer: { member: false } }), checkId: "project-order-total" }),
+    makeScenario({ id: "order-regular", label: "Project order total: non-member above 75 with free shipping and no discount", entry: "calculateOrder", args: [{ items: [{ name: "Ash chair", price: 24, quantity: 2 }, { name: "Cedar table", price: 35, quantity: 1 }], customer: { member: false } }], expectedType: "number", expectedValue: expectedProjectOrderTotal({ items: [{ price: 24, quantity: 2 }, { price: 35, quantity: 1 }], customer: { member: false } }), checkId: "project-order-total" }),
     makeScenario({ id: "order-member", label: "Project order total: member with large-order discount and free shipping", entry: "calculateOrder", args: [{ items: [{ name: "Oak desk", price: 30, quantity: 4 }, { name: "Linen lamp", price: 20, quantity: 3 }], customer: { member: true } }], expectedType: "number", expectedValue: expectedProjectOrderTotal({ items: [{ price: 30, quantity: 4 }, { price: 20, quantity: 3 }], customer: { member: true } }), checkId: "project-order-total" }),
+    makeScenario({ id: "order-small-nonmember", label: "Project order total: non-member below 75 with paid shipping and a decimal subtotal", entry: "calculateOrder", args: [{ items: [{ name: "Reed stool", price: 19.99, quantity: 2 }], customer: { member: false } }], expectedType: "number", expectedValue: expectedProjectOrderTotal({ items: [{ price: 19.99, quantity: 2 }], customer: { member: false } }), checkId: "project-order-total" }),
+    makeScenario({ id: "order-large-nonmember", label: "Project order total: non-member at 200 with 5% discount and free shipping", entry: "calculateOrder", args: [{ items: [{ name: "Harbor bench", price: 55, quantity: 4 }], customer: { member: false } }], expectedType: "number", expectedValue: expectedProjectOrderTotal({ items: [{ price: 55, quantity: 4 }], customer: { member: false } }), checkId: "project-order-total" }),
     makeScenario({ id: "validation-valid", label: "Project validation: valid non-empty order", entry: "validateOrder", args: [{ items: [{ name: "Ash chair", price: 80, quantity: 2 }], customer: { member: true } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 80, quantity: 2 }], customer: { member: true } }), checkId: "project-order-validation" }),
     makeScenario({ id: "validation-empty-cart", label: "Project validation: empty items array is valid", entry: "validateOrder", args: [{ items: [], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [], customer: { member: false } }), checkId: "project-order-validation" }),
-    makeScenario({ id: "validation-zero-quantity", label: "Project validation: quantity 0 is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 0 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 0 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-valid-zero-price", label: "Project validation: valid order with zero price and a non-member customer", entry: "validateOrder", args: [{ items: [{ name: "Cushion sample", price: 0, quantity: 2 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 0, quantity: 2 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-null-order", label: "Project validation: null order is invalid", entry: "validateOrder", args: [null], expectedType: "boolean", expectedValue: expectedProjectOrderValid(null), checkId: "project-order-validation" }),
     makeScenario({ id: "validation-missing-customer", label: "Project validation: missing customer is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 1 }] }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 1 }] }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-null-customer", label: "Project validation: null customer is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 1 }], customer: null }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 1 }], customer: null }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-member-missing", label: "Project validation: missing member property is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 1 }], customer: {} }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 1 }], customer: {} }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-member-wrong-type", label: "Project validation: non-boolean member property is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 1 }], customer: { member: "true" } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 1 }], customer: { member: "true" } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-items-missing", label: "Project validation: missing items property is invalid", entry: "validateOrder", args: [{ customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-items-wrong-type", label: "Project validation: non-array items object is invalid", entry: "validateOrder", args: [{ items: { name: "Ash chair" }, customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: { name: "Ash chair" }, customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-zero-quantity", label: "Project validation: quantity 0 is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 0 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 0 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-negative-quantity", label: "Project validation: negative quantity is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: -2 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: -2 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-fractional-quantity", label: "Project validation: fractional quantity is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: 1.5 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: 1.5 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-non-numeric-quantity", label: "Project validation: non-numeric quantity is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: 15, quantity: "2" }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: 15, quantity: "2" }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-negative-price", label: "Project validation: negative price is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: -5, quantity: 1 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: -5, quantity: 1 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-non-numeric-price", label: "Project validation: non-numeric price is invalid", entry: "validateOrder", args: [{ items: [{ name: "Reed stool", price: "20", quantity: 1 }], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [{ price: "20", quantity: 1 }], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-null-item", label: "Project validation: null item is invalid", entry: "validateOrder", args: [{ items: [null], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: [null], customer: { member: false } }), checkId: "project-order-validation" }),
+    makeScenario({ id: "validation-non-object-item", label: "Project validation: non-object item is invalid", entry: "validateOrder", args: [{ items: ["Ash chair"], customer: { member: false } }], expectedType: "boolean", expectedValue: expectedProjectOrderValid({ items: ["Ash chair"], customer: { member: false } }), checkId: "project-order-validation" }),
   ],
 };
 
@@ -453,32 +482,44 @@ function generatedChecksFor(item, seed) {
       const order = { items, customer };
       push({ id: "generated-4", label: `Generated 4: full order total for ${size} products and a ${customer.member ? "member" : "non-member"}`, entry: "calculateOrder", args: [order], expectedType: "number", expectedValue: expectedProjectOrderTotal(order), checkId: "project-order-total" });
     }
-    // Generated validation scenario: an invalid order mutation chosen from a
-    // bounded family (missing customer, negative price, non-integer quantity,
-    // string price, null order, null item). Expected false computed host-side.
-    const mutation = randomInt(rand, 0, 5);
-    let invalidOrder;
-    let mutationLabel;
-    if (mutation === 0) {
-      invalidOrder = { items: [{ name: "Ash chair", price: 20, quantity: 2 }] };
-      mutationLabel = "missing customer";
-    } else if (mutation === 1) {
-      invalidOrder = { items: [{ name: "Ash chair", price: -5, quantity: 2 }], customer: { member: false } };
-      mutationLabel = "negative price";
-    } else if (mutation === 2) {
-      invalidOrder = { items: [{ name: "Ash chair", price: 20, quantity: 1.5 }], customer: { member: false } };
-      mutationLabel = "non-integer quantity";
-    } else if (mutation === 3) {
-      invalidOrder = { items: [{ name: "Ash chair", price: "20", quantity: 2 }], customer: { member: false } };
-      mutationLabel = "non-numeric price";
-    } else if (mutation === 4) {
-      invalidOrder = null;
-      mutationLabel = "null order";
-    } else {
-      invalidOrder = { items: [null], customer: { member: false } };
-      mutationLabel = "null item";
+    // Generated validation scenario: one invalid order chosen from a bounded,
+    // reproducible family. The fixed validation scenarios cover every promised
+    // invalid category independently of this random choice. Retry
+    // deterministically when the drawn mutation duplicates a fixed scenario so
+    // every seed still yields 5 generated scenarios.
+    let validationAttempts = 0;
+    while (generated.filter((s) => s.id === "generated-5").length === 0 && validationAttempts < 64) {
+      validationAttempts += 1;
+      const mutation = randomInt(rand, 0, 7);
+      let invalidOrder;
+      let mutationLabel;
+      if (mutation === 0) {
+        invalidOrder = { items: [{ name: "Ash chair", price: 20, quantity: 2 }] };
+        mutationLabel = "missing customer";
+      } else if (mutation === 1) {
+        invalidOrder = { items: [{ name: "Ash chair", price: -5, quantity: 2 }], customer: { member: false } };
+        mutationLabel = "negative price";
+      } else if (mutation === 2) {
+        invalidOrder = { items: [{ name: "Ash chair", price: 20, quantity: 1.5 }], customer: { member: false } };
+        mutationLabel = "non-integer quantity";
+      } else if (mutation === 3) {
+        invalidOrder = { items: [{ name: "Ash chair", price: "20", quantity: 2 }], customer: { member: false } };
+        mutationLabel = "non-numeric price";
+      } else if (mutation === 4) {
+        invalidOrder = null;
+        mutationLabel = "null order";
+      } else if (mutation === 5) {
+        invalidOrder = { items: [null], customer: { member: false } };
+        mutationLabel = "null item";
+      } else if (mutation === 6) {
+        invalidOrder = { items: [{ name: "Ash chair", price: 20, quantity: 2 }], customer: { member: "true" } };
+        mutationLabel = "non-boolean member";
+      } else {
+        invalidOrder = { items: { name: "Ash chair" }, customer: { member: false } };
+        mutationLabel = "non-array items";
+      }
+      push({ id: "generated-5", label: `Generated 5: invalid order (${mutationLabel})`, entry: "validateOrder", args: [invalidOrder], expectedType: "boolean", expectedValue: expectedProjectOrderValid(invalidOrder), checkId: "project-order-validation" });
     }
-    push({ id: "generated-5", label: `Generated 5: invalid order (${mutationLabel})`, entry: "validateOrder", args: [invalidOrder], expectedType: "boolean", expectedValue: expectedProjectOrderValid(invalidOrder), checkId: "project-order-validation" });
   } else {
     throw Error(`No generated scenario family for Module 2 item ${item.id}.`);
   }
@@ -793,6 +834,14 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
   const hintsRaw = restMeta.hintsUsed;
   const hintsUsed = Number.isInteger(hintsRaw) && hintsRaw > 0 ? Math.min(3, hintsRaw) : 0;
   delete restMeta.hintsUsed;
+  const solutionConsultationsRaw = restMeta.solutionConsultations;
+  const solutionConsultedRaw = restMeta.solutionConsulted;
+  delete restMeta.solutionConsulted;
+  delete restMeta.solutionConsultations;
+  const solutionConsultations = Number.isInteger(solutionConsultationsRaw) && solutionConsultationsRaw > 0 ? Math.min(99, solutionConsultationsRaw) : 0;
+  const solutionConsulted = solutionConsultedRaw === true || solutionConsultations > 0;
+  const normalizedSolutionConsultations = solutionConsulted ? Math.max(1, solutionConsultations) : 0;
+  const assistance = hintsUsed > 0 || solutionConsulted ? "with-help" : "independent";
   const seed = Number.isInteger(restMeta.seed) && restMeta.seed >= 0 && restMeta.seed <= 0xffffffff ? restMeta.seed : null;
   const fixedCount = Number.isInteger(restMeta.fixedScenarioCount) && restMeta.fixedScenarioCount >= 0 ? restMeta.fixedScenarioCount : item?.scenarioCounts?.fixed ?? null;
   const generatedCount = Number.isInteger(restMeta.generatedScenarioCount) && restMeta.generatedScenarioCount >= 0 ? restMeta.generatedScenarioCount : item?.scenarioCounts?.generated ?? null;
@@ -842,11 +891,16 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
       }
     }
     const skills = [];
+    // M2-001: every mandatory integrity gate must pass before any skill can be
+    // attributed. Timeout, Stop, protocol failure, out-of-scope or malformed
+    // observations therefore never demonstrate a skill, while individual
+    // diagnostic rows stay visible in the results list.
+    const requiredGatesPassed = ATLAS_JS_CURRICULUM_GATES.every((gateId) => payLoad.gates?.[gateId] === "passed");
     for (const skillId of referential?.skills ?? []) {
       const mappedChecks = referential.skillChecks[skillId] ?? [];
       const statuses = mappedChecks.map((checkId) => payLoad.checkStatuses[checkId] ?? "not-evaluated");
       let status;
-      if (expectedError || integrityError) status = "not-evaluated";
+      if (expectedError || integrityError || !requiredGatesPassed) status = "not-evaluated";
       else if (statuses.some((s) => s === "not-evaluated")) status = "not-evaluated";
       else if (statuses.every((s) => s === "passed")) status = "demonstrated";
       else status = "not-demonstrated";
@@ -886,8 +940,10 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
       statusLabel: ATLAS_JS_CURRICULUM_STATUS_LABELS["not-evaluated"],
       outcome: "not-evaluated",
       outcomeLabel: ATLAS_JS_CURRICULUM_OUTCOME_LABELS["not-evaluated"],
-      assistance: hintsUsed > 0 ? "with-help" : "independent",
+      assistance,
       hintsUsed,
+      solutionConsulted,
+      solutionConsultations: normalizedSolutionConsultations,
       explanation: `Not evaluated — the Module 2 result set failed the integrity check: ${safeError}. No test or skill is considered demonstrated and nothing is credited.`,
       results: placeholders,
       checks,
@@ -930,7 +986,10 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
     "observations-valid": notEvaluatedPresent ? "not-evaluated" : "passed",
   };
   const { checks, skills } = buildCheckAndSkillShells(normalizedResults, { gates, checkStatuses });
-  const demonstratedSkills = skills.filter((skill) => skill.status === "demonstrated").map((skill) => skill.id);
+  const requiredGatesPassed = ATLAS_JS_CURRICULUM_GATES.every((gateId) => gates[gateId] === "passed");
+  const demonstratedSkills = requiredGatesPassed
+    ? skills.filter((skill) => skill.status === "demonstrated").map((skill) => skill.id)
+    : [];
   const firstNotEvaluated = normalizedResults.find((result) => result.status === "not-evaluated");
 
   let status;
@@ -939,13 +998,19 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
   if (notEvaluatedCount > 0) {
     status = "not-evaluated";
     outcome = "not-evaluated";
-    explanation = `Not evaluated — ${notEvaluatedCount} of ${total} Module 2 scenario tests could not be evaluated under ${ATLAS_JS_CURRICULUM_CONTRACT}. No test or skill is considered demonstrated and nothing is credited.`;
+    const gateSummary = ATLAS_JS_CURRICULUM_GATES.map((gateId) => `${gateId} ${gates[gateId]}`).join(", ");
+    explanation = `Not evaluated — ${notEvaluatedCount} of ${total} Module 2 scenario tests could not be evaluated under ${ATLAS_JS_CURRICULUM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is considered demonstrated and nothing is credited.`;
   } else if (passedCount === total) {
     status = "passed";
-    outcome = hintsUsed > 0 ? "with-help" : "independent";
-    explanation = outcome === "independent"
-      ? `All ${total} Module 2 tests passed without hints used in this tab. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. This is an experimental local result only: no durable JavaScript credit, no passport entry, nothing is saved.`
-      : `All ${total} Module 2 tests passed with ${hintsUsed} hint${hintsUsed === 1 ? "" : "s"} opened in this tab. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. This is an experimental local result only: no durable JavaScript credit, no passport entry, nothing is saved.`;
+    outcome = assistance === "with-help" ? "with-help" : "independent";
+    if (outcome === "independent") {
+      explanation = `All ${total} Module 2 tests passed without hints or reference-solution consultation in this tab. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. This is an experimental local result only: no durable JavaScript credit, no passport entry, nothing is saved.`;
+    } else {
+      const assistanceParts = [];
+      if (hintsUsed > 0) assistanceParts.push(`${hintsUsed} hint${hintsUsed === 1 ? "" : "s"} opened in this tab`);
+      if (solutionConsulted) assistanceParts.push(`the reference solution consulted in this tab (${normalizedSolutionConsultations} consultation${normalizedSolutionConsultations === 1 ? "" : "s"})`);
+      explanation = `All ${total} Module 2 tests passed with ${assistanceParts.join(" and ")}. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. This is an experimental local result only: no durable JavaScript credit, no passport entry, nothing is saved.`;
+    }
   } else {
     status = "failed";
     outcome = passedCount > 0 ? "partial" : "failed";
@@ -967,8 +1032,10 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
     statusLabel: ATLAS_JS_CURRICULUM_STATUS_LABELS[status],
     outcome,
     outcomeLabel: ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome],
-    assistance: hintsUsed > 0 ? "with-help" : "independent",
+    assistance,
     hintsUsed,
+    solutionConsulted,
+    solutionConsultations: normalizedSolutionConsultations,
     explanation,
     results: normalizedResults,
     checks,
