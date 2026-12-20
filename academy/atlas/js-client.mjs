@@ -31,10 +31,32 @@ const finiteNonNegative = (value) => typeof value === "number" && Number.isFinit
 
 let configPromise = null;
 
+// The Python Runner origin is published by the same local Academy server at
+// /python/runner-origin.json (tracked default null). A local configuration
+// must never point the JavaScript Runner at the Python Runner origin: the two
+// isolated runners are distinct trust boundaries. A missing/unreadable file
+// simply means no Python Runner origin is known for the comparison.
+async function readPythonRunnerOrigin() {
+  try {
+    const response = await fetch(new URL("../python/runner-origin.json", import.meta.url), { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!isRecord(data) || typeof data.runnerOrigin !== "string" || !data.runnerOrigin) return null;
+    try {
+      return new URL(data.runnerOrigin).origin;
+    } catch {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+}
+
 // Reads the local-only Runner origin configuration. The tracked source file
 // contains {"runnerOrigin": null}; only the local integration server/hosted
 // configuration may provide a real Runner origin, and it must differ from the
-// Academy origin. Missing/null configuration disables the workspace cleanly.
+// Academy origin and from the Python Runner origin. Missing/null configuration
+// disables the workspace cleanly.
 export function loadAtlasJsRunnerConfig() {
   configPromise ??= (async () => {
     try {
@@ -60,6 +82,10 @@ export function loadAtlasJsRunnerConfig() {
       }
       if (parsed.origin === location.origin) {
         return { status: "unavailable", reason: "JavaScript Runner origin must differ from the Academy origin." };
+      }
+      const pythonRunnerOrigin = await readPythonRunnerOrigin();
+      if (pythonRunnerOrigin && parsed.origin === pythonRunnerOrigin) {
+        return { status: "unavailable", reason: "JavaScript Runner origin must differ from the Python Runner origin." };
       }
       const servedSha = typeof data.servedSha === "string" ? data.servedSha.slice(0, 64) : null;
       return { status: "ready", origin: parsed.origin, servedSha };
@@ -185,9 +211,12 @@ export function createAtlasJsClient() {
 
   function failStart(message) {
     const deferred = startDeferred;
+    if (!deferred) return;
     startDeferred = null;
     cleanupTransport();
-    if (deferred) deferred.reject(Error(String(message).slice(0, 300)));
+    origin = null;
+    servedSha = null;
+    deferred.reject(Error(String(message).slice(0, 300)));
   }
 
   function resolveStart(info) {
@@ -209,20 +238,27 @@ export function createAtlasJsClient() {
     if (!isRecord(data)) return;
     if (data.type === "ready") {
       if (port || connected || !startDeferred) return;
-      if (!validHandshake(data, "ready")) return;
-      if (handshakeTimer) {
-        clearTimeout(handshakeTimer);
-        handshakeTimer = null;
+      if (!validHandshake(data, "ready")) {
+        failStart("The experimental JavaScript Runner sent an invalid ready handshake.");
+        return;
       }
+      // The handshake timeout deliberately stays armed across the entire
+      // cycle: ready is only the first phase. It is cleared when a valid
+      // `connected` message arrives, or by fail/reset/destroy cleanup.
       if (helloInterval) {
         clearInterval(helloInterval);
         helloInterval = null;
       }
       try {
         const channel = new MessageChannel();
-        port = channel.port1;
-        port.onmessage = (portEvent) => onPortMessage(portEvent.data);
-        port.start?.();
+        const nextPort = channel.port1;
+        port = nextPort;
+        // Ignore anything delivered through an older/closed port after reset,
+        // failure or reconnection: only the currently active port may speak.
+        nextPort.onmessage = (portEvent) => {
+          if (port === nextPort) onPortMessage(portEvent.data);
+        };
+        nextPort.start?.();
         frame.contentWindow.postMessage({ v: ATLAS_JS_VERSION, type: "connect" }, origin, [channel.port2]);
       } catch (error) {
         failStart("The experimental JavaScript Runner handshake could not be upgraded: " + (error?.message ?? error));
@@ -233,7 +269,12 @@ export function createAtlasJsClient() {
   function onPortMessage(data) {
     if (!isRecord(data)) return;
     if (data.type === "connected") {
-      if (connected || !startDeferred || !validHandshake(data, "connected")) return;
+      if (connected) return;
+      if (!startDeferred) return; // late message after reset/cancel/destroy
+      if (!validHandshake(data, "connected")) {
+        failStart("The experimental JavaScript Runner sent an invalid connected handshake.");
+        return;
+      }
       clearHandshakeTimers();
       connected = true;
       readyInfo = {
@@ -334,7 +375,7 @@ export function createAtlasJsClient() {
             sendHello();
           });
           nextFrame.addEventListener("error", () => failStart("The experimental JavaScript Runner page could not be opened."));
-          handshakeTimer = setTimeout(() => failStart("The experimental JavaScript Runner did not answer the handshake within 15 s. Check the local integration server."), ATLAS_JS_HANDSHAKE_TIMEOUT_MS);
+          handshakeTimer = setTimeout(() => failStart("The experimental JavaScript Runner did not complete the handshake within 15 s. Check the local integration server."), ATLAS_JS_HANDSHAKE_TIMEOUT_MS);
           nextFrame.src = origin + "/";
           document.body.append(nextFrame);
         } catch (error) {

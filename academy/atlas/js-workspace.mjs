@@ -289,8 +289,8 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       `</div></div>` +
       `<div class="panel" id="atlasJsSupportedPanel"><h2>Supported features and explicit limits</h2>` +
       `<p class="tiny"><strong>Supported synchronous JavaScript:</strong> variables, operators, conditions, loops, functions/closures, arrays/objects, strings/numbers/booleans/null/undefined, JSON/Math and standard built-ins, synchronous <code>try/catch/finally/throw</code>.</p>` +
-      `<p class="tiny"><strong>Virtual DOM:</strong> <code>document.querySelector()</code> supports only <code>#id</code>, <code>.class</code>, <code>tag</code>, <code>tag#id</code>, <code>tag.class</code>; <code>textContent</code> (≤ 2,000 characters per write); <code>classList.add/remove/toggle/contains</code> (≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxClassesPerElement} classes per element, tokens ≤ 64 characters); <code>addEventListener('click', handler)</code>; typed <code>console.log</code> (≤ 100 entries, ≤ 16 args, ≤ 500 characters per arg). One controlled click target: <code>#add-item</code>.</p>` +
-      `<p class="tiny"><strong>Document/snapshot limits:</strong> ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxNodes} nodes, ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxElements} elements, depth ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxDepth}, ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxTextChars} text characters, snapshot ≤ 12,000 characters. Duplicate HTML ids are preserved; <code>#id</code> resolves the first element in document order.</p>` +
+      `<p class="tiny"><strong>Virtual DOM:</strong> <code>document.querySelector()</code> supports only <code>#id</code>, <code>.class</code>, <code>tag</code>, <code>tag#id</code>, <code>tag.class</code>; tag names are case-insensitive while ids and classes are case-sensitive like HTML querySelector. <code>textContent</code> (≤ 2,000 characters per write); <code>classList.add/remove/toggle/contains</code> (≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxClassesPerElement} classes per element, tokens ≤ 64 characters); <code>addEventListener('click', handler)</code>; typed <code>console.log</code> (≤ 100 entries, ≤ 16 args, ≤ 500 characters per arg). One controlled click target: <code>#add-item</code>. Replacing <code>textContent</code> detaches element descendants: they leave document queries, the preview and controlled click targets. Preexisting references to a detached element remain usable detached objects, but <code>appendChild</code>/<code>remove</code> are unavailable (no reattachment).</p>` +
+      `<p class="tiny"><strong>Document/snapshot limits:</strong> ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxNodes} nodes, ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxElements} elements, depth ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxDepth}, ≤ ${ATLAS_JS_DOCUMENT_LIMITS.maxTextChars} text characters, snapshot ≤ 12,000 characters. Duplicate and missing HTML ids are preserved; internal engine references are never exposed; <code>#id</code> and controlled click targets resolve the first attached element with that exact HTML id in document order.</p>` +
       `<p class="tiny"><strong>Not available:</strong> browser DOM, <code>innerHTML</code>/CSSOM, <code>querySelectorAll</code>, bubbling, network, storage, <code>setTimeout</code>/timers, forms, layout. <strong>Promise/async/await are experimental and outside the evaluated contract;</strong> an unhandled rejection is a non-success diagnostic, and a code path whose promise tracking is incomplete (for example an abandoned async function promise) is indeterminate — an <code>ok</code> is never proof of absence of rejection. No parser or modified QuickJS is introduced and the Promise facade is not extended.</p>` +
       `<p class="tiny"><strong>Diagnostics:</strong> syntax/runtime errors are explained for learners and paired with a bounded technical name/message/line/column. Resource limits: 1,000 ms, 8 MiB QuickJS memory, 128 KiB stack, 250 microtasks, 300 DOM operations, 1,000 host calls, 12,000-character code, 1,600 ms Worker watchdog. Statuses are execution facts, never pedagogical proof or skill credit.</p></div>` +
       `<p class="tiny muted" id="atlasJsDemoInfo">Built-in demo document (fixed, read-only, ATLAS allowlist): a fictional Harbor &amp; Pine mini-cart with <code>#add-item</code>, <code>#qty</code>, <code>#cart-status</code>, <code>#cart-total</code>, <code>#cart-note</code> and <code>#cart</code>. The default script adds one chair per click, increments quantity, recalculates the total and toggles CSS classes.</p>` +
@@ -540,6 +540,26 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     rerender();
   }
 
+  function leave() {
+    // Called when the ATLAS UI navigates away from the experimental workspace.
+    // A pending handshake/command is cancelled explicitly so the hidden Runner
+    // iframe, port and timers never survive outside the workspace; the next
+    // Run starts from a fresh client.
+    if (!state.running) return;
+    opCounter += 1;
+    state.running = false;
+    state.active = null;
+    state.session = null;
+    state.discardNotice = "";
+    state.error = "";
+    state.staleCleared = false;
+    state.notice = "Workspace closed while the Runner was starting or running. The pending operation was cancelled and the isolated Runner session was reset; no result is displayed.";
+    try {
+      client.reset();
+    } catch {}
+    client = createAtlasJsClient();
+  }
+
   function restoreDemoScript() {
     if (state.running) return;
     state.code = ATLAS_JS_DEMO_SCRIPT;
@@ -619,6 +639,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     input,
     keydown,
     reset: resetSession,
+    leave,
     _state: state,
     _configReady: configReady,
   };

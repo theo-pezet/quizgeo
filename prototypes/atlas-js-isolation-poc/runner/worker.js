@@ -721,8 +721,15 @@ async function executeEvent(runId, eventId, targetId) {
     let exceptionMeta = null;
     let unhandledMeta = null;
     let unhandledFailed = false;
+    let targetRef = null;
     try {
-      session.dom.nodeById(targetId);
+      // Event commands carry an HTML id, never an internal reference. Resolve
+      // it against the attached tree in document order; a detached element is
+      // never an active click target.
+      targetRef = session.dom.resolveTarget(targetId);
+      if (targetRef === null) {
+        throw hostError("UnknownElementError", "Unknown virtual element or the target is not attached to the document. Run your code again.");
+      }
     } catch (domError) {
       exceptionPresent = true;
       exceptionMeta = {
@@ -733,7 +740,7 @@ async function executeEvent(runId, eventId, targetId) {
       };
     }
     if (!exceptionPresent) {
-      const listeners = session.listeners.filter((listener) => listener.id === targetId && listener.type === "click");
+      const listeners = session.listeners.filter((listener) => listener.id === targetRef && listener.type === "click");
       for (const listener of listeners) {
         if (step.interruptReason) break;
         let typeHandle = null;
@@ -743,7 +750,7 @@ async function executeEvent(runId, eventId, targetId) {
         let callResult = null;
         try {
           typeHandle = context.newString("click");
-          targetHandle = context.newString(targetId);
+          targetHandle = context.newString(targetRef);
           eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle]);
           if (eventResult.error) {
             exceptionPresent = true;

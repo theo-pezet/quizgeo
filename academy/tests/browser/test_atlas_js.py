@@ -283,6 +283,7 @@ def test_js_activation_distinct_opt_in_and_runner_config_fallbacks(js_browser, j
     for label, fulfill in (
         ("same-origin", {"status": 200, "content_type": "application/json", "body": json.dumps({"runnerOrigin": academy_origin})}),
         ("external-origin", {"status": 200, "content_type": "application/json", "body": json.dumps({"runnerOrigin": "https://runner.example.invalid"})}),
+        ("python-runner-origin", {"status": 200, "content_type": "application/json", "body": json.dumps({"runnerOrigin": js_origins["pythonRunner"]})}),
         ("http-500", {"status": 500, "content_type": "application/json", "body": "{}"}),
     ):
         ctx = js_browser.new_context()
@@ -298,7 +299,9 @@ def test_js_activation_distinct_opt_in_and_runner_config_fallbacks(js_browser, j
         open_atlas(page)
         wait_until(page, "!!document.getElementById('atlasJsUnavailable')")
         msg = page.inner_text("#atlasJsUnavailable")
-        assert ("differ" in msg or "local loopback" in msg or "unavailable" in msg or "HTTP 500" in msg), (label, msg)
+        assert ("differ" in msg or "local loopback" in msg or "Python Runner" in msg or "unavailable" in msg or "HTTP 500" in msg), (label, msg)
+        if label == "python-runner-origin":
+            assert "Python Runner" in msg, msg
         assert page.locator('[data-action="atlas-js-open"]').count() == 0
         act(page, "atlas-open-atlas.html-document")
         page.wait_for_selector("#atlasHtml")
@@ -697,6 +700,282 @@ def test_js_runner_document_mode_handles_duplicate_missing_ids_and_arbitrary_all
     assert '<p id="out">updated first / true</p>' in click_snapshot
     assert '<p id="dup" class="a">second duplicate paragraph</p>' in click_snapshot
     assert jspage.evaluate("window.__atlasXss") is None
+
+
+def _js_run_document(page, html, code, events=None):
+    """Run a custom ATLAS-subset document through the real isolated Runner and
+    optionally trigger controlled clicks by HTML id target."""
+    return page.evaluate("""async ({ html, code, events }) => {
+      const { createAtlasJsClient } = await import('/atlas/js-client.mjs');
+      const { buildAtlasJsDocument } = await import('/atlas/js-document.mjs');
+      const built = buildAtlasJsDocument(html);
+      if (!built.ok) return { buildError: built.error };
+      const client = createAtlasJsClient();
+      const results = [];
+      try {
+        const info = await client.start();
+        if (!info) return { startError: 'runner not available' };
+        const run = await client.run({ code, document: built.document });
+        results.push({ kind: 'run', response: run });
+        const runId = run.type === 'result' ? run.result.id : null;
+        let active = run.type === 'result' && run.result.status === 'ok';
+        for (const targetId of events || []) {
+          if (!active) break;
+          const resp = await client.event({ runId, eventType: 'click', targetId });
+          results.push({ kind: 'event:' + targetId, response: resp });
+          active = resp.type === 'result' && resp.result.status === 'ok';
+        }
+        return { removed: built.removed, results };
+      } finally {
+        client.destroy();
+      }
+    }""", {"html": html, "code": code, "events": events or []})
+
+
+def _console_values(result):
+    return [[arg["value"] for arg in entry["args"]] for entry in result["console"]]
+
+
+def _result_of(item):
+    assert item["response"]["type"] == "result", item["response"]
+    return item["response"]["result"]
+
+
+def test_jsi001_selector_case_sensitivity_matches_supported_html_subset(jspage):
+    """JSI-001: ids and classes stay case-sensitive like HTML querySelector;
+    only tag names are case-insensitive. Combined tag#id / tag.class work."""
+    html = (
+        '<!doctype html><html lang="en"><body><main id="root">'
+        '<section id="MixedCase" class="Featured"><p id="inner-a">first mixed</p></section>'
+        '<section id="mixedcase" class="featured"><p id="inner-b">second lower</p></section>'
+        '<p id="class-holder" class="MixedCase">class mixed</p>'
+        '<button id="go" type="button">Go</button>'
+        '</main></body></html>'
+    )
+    code = "\n".join([
+        "console.log('id-upper', document.querySelector('#MixedCase').textContent);",
+        "console.log('id-lower', document.querySelector('#mixedcase').textContent);",
+        "console.log('id-wrong-case-null', document.querySelector('#MIXEDCASE') === null);",
+        "console.log('class-upper', document.querySelector('.Featured').textContent);",
+        "console.log('class-lower', document.querySelector('.featured').textContent);",
+        "console.log('class-mixed', document.querySelector('.MixedCase').textContent);",
+        "console.log('class-wrong-case-null', document.querySelector('.MIXEDCASE') === null);",
+        "console.log('tag-upper', document.querySelector('SECTION#MixedCase').textContent);",
+        "console.log('tag-class', document.querySelector('section.Featured').textContent);",
+        "console.log('tag-lower', document.querySelector('P#inner-b').textContent);",
+    ])
+    out = _js_run_document(jspage, html, code)
+    assert "error" not in out, out
+    run = _result_of(out["results"][0])
+    assert run["status"] == "ok", run
+    assert _console_values(run) == [
+        ["id-upper", "first mixed"],
+        ["id-lower", "second lower"],
+        ["id-wrong-case-null", True],
+        ["class-upper", "first mixed"],
+        ["class-lower", "second lower"],
+        ["class-mixed", "class mixed"],
+        ["class-wrong-case-null", True],
+        ["tag-upper", "first mixed"],
+        ["tag-class", "first mixed"],
+        ["tag-lower", "second lower"],
+    ], _console_values(run)
+    snapshot = run["snapshotHtml"]
+    assert 'id="MixedCase"' in snapshot and 'class="Featured"' in snapshot
+    assert 'id="mixedcase"' in snapshot and 'class="featured"' in snapshot
+
+
+def test_jsi002_detached_subtree_removed_from_index_snapshot_and_events(jspage):
+    """JSI-002: replacing textContent detaches descendants from document order,
+    querySelector and controlled click targets while existing references stay
+    detached objects whose mutations never affect the snapshot."""
+    html = (
+        '<!doctype html><html lang="en"><body><main id="root">'
+        '<section id="container"><p id="child" class="child">child text</p>'
+        '<button id="child-button" type="button">Child</button></section>'
+        '<p id="other" class="other">other text</p>'
+        '</main></body></html>'
+    )
+    code = "\n".join([
+        "const container = document.querySelector('#container');",
+        "const child = document.querySelector('#child');",
+        "child.addEventListener('click', function () { child.textContent = 'detached click handler ran'; });",
+        "document.querySelector('#child-button').addEventListener('click', function () { console.log('detached button listener ran'); });",
+        "container.addEventListener('click', function () { document.querySelector('#other').textContent = 'container clicked'; });",
+        "console.log('initial-query', document.querySelector('#child').textContent);",
+        "container.textContent = 'replaced container';",
+        "console.log('query-after-detach-null', document.querySelector('#child') === null, document.querySelector('#child-button') === null, document.querySelector('.child') === null);",
+        "console.log('existing-ref', child.textContent);",
+        "child.textContent = 'detached mutation';",
+        "child.classList.add('detached');",
+        "console.log('existing-ref-after-mutation', child.textContent, child.classList.contains('detached'));",
+    ])
+    out = _js_run_document(jspage, html, code, events=["container", "child-button"])
+    assert "error" not in out, out
+    run = _result_of(out["results"][0])
+    assert run["status"] == "ok", run
+    assert _console_values(run) == [
+        ["initial-query", "child text"],
+        ["query-after-detach-null", True, True, True],
+        ["existing-ref", "child text"],
+        ["existing-ref-after-mutation", "detached mutation", True],
+    ], _console_values(run)
+    assert run["snapshotHtml"] == (
+        '<main id="root"><section id="container">replaced container</section>'
+        '<p id="other" class="other">other text</p></main>'
+    ), run["snapshotHtml"]
+    assert "detached mutation" not in run["snapshotHtml"] and "child" not in run["snapshotHtml"]
+
+    container_event = _result_of(out["results"][1])
+    assert container_event["status"] == "ok", container_event
+    assert '<p id="other" class="other">container clicked</p>' in container_event["snapshotHtml"]
+    assert "child" not in container_event["snapshotHtml"]
+
+    detached_event = _result_of(out["results"][2])
+    assert detached_event["status"] == "error", detached_event
+    assert detached_event["error"]["name"] == "UnknownElementError", detached_event["error"]
+    detached_snapshot = detached_event["snapshotHtml"] or ""
+    assert "detached click handler ran" not in detached_snapshot
+    assert "detached button listener ran" not in detached_snapshot
+    assert "child" not in detached_snapshot
+
+
+def test_jsi003_internal_references_disjoint_from_html_ids_classes_and_duplicates(jspage):
+    """JSI-003: missing ids, generated-looking HTML ids (el-1), duplicate ids
+    and repeated classes resolve deterministically; events target the attached
+    HTML element, not an internal reference; snapshots never expose internal ids."""
+    html = (
+        '<!doctype html><html lang="en"><body><main id="root">'
+        '<p class="same">no id first</p>'
+        '<p id="el-1" class="same">html el-1</p>'
+        '<p id="el-2" class="same">html el-2</p>'
+        '<p id="Dup" class="same">dup first</p>'
+        '<p id="Dup" class="same second">dup second</p>'
+        '<button id="trigger" class="same" type="button">trigger</button>'
+        '</main></body></html>'
+    )
+    code = "\n".join([
+        "const first = document.querySelector('.same');",
+        "const htmlEl1 = document.querySelector('#el-1');",
+        "const htmlEl2 = document.querySelector('#el-2');",
+        "const dupFirst = document.querySelector('#Dup');",
+        "const dupSecond = document.querySelector('.second');",
+        "console.log('resolved', first.textContent, htmlEl1.textContent, htmlEl2.textContent, dupFirst.textContent, dupSecond.textContent);",
+        "first.textContent = 'first changed';",
+        "htmlEl1.textContent = 'el-1 changed';",
+        "htmlEl2.textContent = 'el-2 changed';",
+        "dupFirst.classList.add('changed');",
+        "dupSecond.textContent = 'dup second changed';",
+        "htmlEl1.addEventListener('click', function () { document.querySelector('#el-2').textContent = 'el-1 clicked'; });",
+        "dupFirst.addEventListener('click', function () { document.querySelector('#trigger').textContent = 'dup first clicked'; });",
+        "dupSecond.addEventListener('click', function () { document.querySelector('#trigger').textContent = 'dup second clicked'; });",
+    ])
+    out = _js_run_document(jspage, html, code, events=["el-1", "Dup"])
+    run = _result_of(out["results"][0])
+    assert run["status"] == "ok", run
+    assert _console_values(run) == [[
+        "resolved",
+        "no id first",
+        "html el-1",
+        "html el-2",
+        "dup first",
+        "dup second",
+    ]], _console_values(run)
+    assert run["snapshotHtml"] == (
+        '<main id="root"><p class="same">first changed</p>'
+        '<p id="el-1" class="same">el-1 changed</p>'
+        '<p id="el-2" class="same">el-2 changed</p>'
+        '<p id="Dup" class="same changed">dup first</p>'
+        '<p id="Dup" class="same second">dup second changed</p>'
+        '<button id="trigger" type="button" class="same">trigger</button></main>'
+    ), run["snapshotHtml"]
+    assert "id=\"_n" not in run["snapshotHtml"] and "id=\"el-3" not in run["snapshotHtml"]
+
+    el1_event = _result_of(out["results"][1])
+    assert el1_event["status"] == "ok", el1_event
+    assert '<p id="el-2" class="same">el-1 clicked</p>' in el1_event["snapshotHtml"]
+    assert '<p id="el-1" class="same">el-1 changed</p>' in el1_event["snapshotHtml"]
+    assert "first changed" in el1_event["snapshotHtml"]
+
+    dup_event = _result_of(out["results"][2])
+    assert dup_event["status"] == "ok", dup_event
+    assert '<button id="trigger" type="button" class="same">dup first clicked</button>' in dup_event["snapshotHtml"]
+    assert "dup second clicked" not in dup_event["snapshotHtml"]
+
+    # Second session: duplicate ids + detachment. After the first duplicate is
+    # detached, a controlled click on that HTML id resolves the remaining
+    # attached duplicate and never invokes the detached listener.
+    html2 = (
+        '<!doctype html><html lang="en"><body><main id="root">'
+        '<section id="wrap"><p id="Dup" class="dup">first dup in wrap</p></section>'
+        '<p id="Dup" class="dup second">second dup outside</p>'
+        '<button id="go" type="button">Go</button>'
+        '</main></body></html>'
+    )
+    code2 = "\n".join([
+        "const firstDup = document.querySelector('#Dup');",
+        "const secondDup = document.querySelector('.second');",
+        "firstDup.addEventListener('click', function () { document.querySelector('#go').textContent = 'first active'; });",
+        "secondDup.addEventListener('click', function () { document.querySelector('#go').textContent = 'second active'; });",
+        "document.querySelector('#go').addEventListener('click', function () { document.querySelector('#wrap').textContent = 'wrap replaced'; });",
+    ])
+    out2 = _js_run_document(jspage, html2, code2, events=["go", "Dup"])
+    run2 = _result_of(out2["results"][0])
+    assert run2["status"] == "ok", run2
+    go_event = _result_of(out2["results"][1])
+    assert go_event["status"] == "ok", go_event
+    assert '<section id="wrap">wrap replaced</section>' in go_event["snapshotHtml"]
+    assert '<p id="Dup" class="dup second">second dup outside</p>' in go_event["snapshotHtml"]
+    assert "first dup in wrap" not in go_event["snapshotHtml"]
+    dup_event2 = _result_of(out2["results"][2])
+    assert dup_event2["status"] == "ok", dup_event2
+    assert '<button id="go" type="button">second active</button>' in dup_event2["snapshotHtml"]
+    assert "first active" not in dup_event2["snapshotHtml"]
+
+
+def test_jsi004_workspace_cancels_pending_handshake_on_reset_and_close(jspage, js_origins):
+    """JSI-004 UI lifecycle: Reset and closing the workspace during a pending
+    handshake tear down the hidden Runner iframe and the next Run recovers."""
+    origin = js_origins["jsRunner"] + "/"
+
+    def silent_runner(route, _request):
+        route.fulfill(status=200, content_type="text/html", body="<!doctype html><html><body><p>silent runner</p></body></html>")
+
+    open_js_workspace(jspage)
+    jspage.route(origin, silent_runner)
+    jspage.fill("#atlasJsCode", "console.log('after-reset');")
+    jspage.click("#atlasJsRun")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'starting'")
+    wait_until(jspage, "document.querySelectorAll('#atlasJsRunnerFrame').length === 1")
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "document.getElementById('atlasJsNotice')?.innerText.includes('Execution session reset')")
+    assert jspage.locator("#atlasJsRunnerFrame").count() == 0
+    assert not jspage.locator("#atlasJsRun").is_disabled()
+    jspage.unroute(origin, silent_runner)
+    reset_result = run_js(jspage, "console.log('after-reset');")
+    assert reset_result["status"] == "ok" and reset_result["console"] == ['console.log(string "after-reset")'], reset_result
+    # Tear down the established connection so the next Run starts a fresh handshake.
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "document.getElementById('atlasJsNotice')?.innerText.includes('Execution session reset')")
+    wait_until(jspage, "document.querySelectorAll('#atlasJsRunnerFrame').length === 0")
+
+    jspage.route(origin, silent_runner)
+    jspage.fill("#atlasJsCode", "console.log('after-close');")
+    jspage.click("#atlasJsRun")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'starting'")
+    wait_until(jspage, "document.querySelectorAll('#atlasJsRunnerFrame').length === 1")
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    wait_until(jspage, "document.querySelectorAll('#atlasJsRunnerFrame').length === 0")
+    jspage.unroute(origin, silent_runner)
+    wait_until(jspage, "!!document.querySelector('[data-action=\"atlas-js-open\"]')")
+    jspage.locator('[data-action="atlas-js-open"]').click()
+    jspage.wait_for_selector("#atlasJsCode")
+    wait_until(jspage, "!document.getElementById('atlasJsRun')?.disabled")
+    assert jspage.input_value("#atlasJsCode") == "console.log('after-close');"
+    close_result = run_js(jspage, "console.log('after-close');")
+    assert close_result["status"] == "ok" and close_result["console"] == ['console.log(string "after-close")'], close_result
+    assert jspage.errors == []
 
 
 def test_js_runner_security_headers_and_origin_boundaries(js_origins, jspage):

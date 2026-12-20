@@ -50,23 +50,37 @@ l'exclusion QA6. Le rapport de mission `ATLAS-JS-INTEGRATION-01-REPORT.md`
   désactive le workspace avec un message explicite ; les activités HTML/CSS
   ATLAS restent disponibles et fonctionnelles.
 - Origine Runner : http(s), sans identifiants/chemin/requête/fragment, hôte
-  loopback (`localhost`/`127.0.0.1`/`::1`), différente de l'origine Academy.
-  L'iframe n'est créée qu'au premier Run, jamais au chargement de la page.
+  loopback (`localhost`/`127.0.0.1`/`::1`), différente de l'origine Academy
+  **et de l'origine du Runner Python** publiée par le serveur local sur
+  `/python/runner-origin.json` (le client refuse explicitement une
+  configuration pointant vers cette origine). L'iframe n'est créée qu'au
+  premier Run, jamais au chargement de la page.
+- **Cycle de connexion (JSI-004)** : le timeout de handshake de 15 000 ms est
+  armé avant l'iframe et reste actif après `ready` jusqu'à un message
+  `connected` valide ; un silence avant `ready` ou après `ready`, une erreur
+  d'iframe, un `ready`/`connected` malformé échouent explicitement avec
+  nettoyage (iframe retirée, listener retiré, port fermé, timers annulés) et
+  permettent une reconnexion propre. `reset()`/`destroy()` pendant le
+  handshake rejettent le démarrage en attente ; un port/iframe obsolète ne
+  peut plus livrer de message ou de résultat tardif (garde d'identité du port
+  courant + `onmessage=null`). Quitter le workspace ATLAS pendant un
+  démarrage en cours appelle `leave()` et annule le handshake. Un message
+  `connected` reçu sans `startDeferred` ou après connexion est ignoré.
 
 ## 3. Architecture de l'intégration
 
 | Fichier | Rôle |
 |---|---|
 | `academy/atlas/js-workspace.mjs` | Adaptateur UI expérimental : éditeur, Run, Stop, Reset, clic contrôlé, console/diagnostics, aperçu, états code enregistré / code exécuté / résultat, invalidation des résultats périmés. |
-| `academy/atlas/js-client.mjs` | Client Academy du Runner : lecture/validation de config, handshake `hello`/`ready`/`connect` par origine + source, `MessageChannel`, validation stricte des messages et résultats, watchdog hôte 5 s, `run/event/stop/reset/destroy`. |
+| `academy/atlas/js-client.mjs` | Client Academy du Runner : lecture/validation de config (rejet des origines Academy, non loopback et Python Runner), handshake `hello`/`ready`/`connect` par origine + source avec timeout de 15 s couvrant tout le cycle jusqu'à `connected`, échec explicite sur `ready`/`connected` malformé, `MessageChannel` filtrant les ports obsolètes, validation stricte des messages et résultats, watchdog hôte 5 s, `run/event/stop/reset/destroy`. |
 | `academy/atlas/js-document.mjs` | Construction du modèle de document `{nodes:[...]}` à partir du HTML assaini par `academy/atlas/html.mjs` (`sanitizeHtml`, `parseHtml`, `ATLAS_RENDER_TAGS`), avec limites explicites. |
 | `academy/atlas/js-demo.mjs` | Démo unique Harbor & Pine : HTML/CSS du sous-ensemble ATLAS et script synchrone de mini-panier. |
 | `academy/atlas/ui.mjs`, `academy/academy.mjs` | Branchement minimal : entrée `atlas-js-open` uniquement si demandé et config valide, route `atlas:js`, notices contrat/limites, aucun stockage. |
 | `academy/tools/serve-atlas-js.py` | Serveur local trois origines pour la recette : Academy `127.0.0.1`, Runner Python `localhost`, Runner JS `localhost` sur un port distinct ; CSP dédiées ; `/config.json` Runner JS ; `/shared/protocol.mjs`. |
 | `academy/tests/browser/test_atlas_js.py` | Tests navigateur permanents de l'intégration (Chromium, Firefox, WebKit Playwright). |
-| `academy/atlas/js-workspace.test.mjs` | Tests Node : activation, sanitizer `button`/`type="button"`, modèle de document/limites, protocole, validateurs client, diagnostics, absence de compétence/référentiel JS. |
+| `academy/atlas/js-workspace.test.mjs`, `academy/atlas/js-client-lifecycle.test.mjs` | Tests Node : activation, sanitizer `button`/`type="button"`, modèle de document/limites, protocole, validateurs client, diagnostics, absence de compétence/référentiel JS ; cycle de vie du client avec transport simulé (timeout avant/après `ready`, `connected` malformé, annulation, fermeture, reconnexion, résultats tardifs). |
 | `prototypes/atlas-js-isolation-poc/shared/protocol.mjs` | Limites document, `DOCUMENT_ELEMENT_TAGS`, raison `invalid-document`, `validateDocumentModel`, `document` optionnel dans `run`/`execute-run`. Le chemin sans `document` (fixture fixe du prototype) est inchangé. |
-| `prototypes/atlas-js-isolation-poc/runner/virtual-dom.mjs` | Mode fixture inchangé + mode document : IDs internes uniques, première occurrence d'un id HTML conservée, doublons/absents reçoivent `el-N`, `querySelector('#id')` renvoie la première occurrence en ordre document, sérialisation HTML échappée. |
+| `prototypes/atlas-js-isolation-poc/runner/virtual-dom.mjs` | Mode fixture inchangé + mode document : références internes opaques `_nN` strictement disjointes des ids HTML (`htmlId` conserve l'id HTML original, casse, doublons et absents), références internes jamais sérialisées/exposées ; `querySelector` avec balises insensibles à la casse et ids/classes sensibles à la casse ; arbre attaché seul pour les requêtes, les cibles d'événements et le snapshot ; `textContent` remplacé détache les descendants (références préexistantes conservées comme objets détachés, mutations invisibles dans l'aperçu) ; sérialisation HTML échappée. |
 | `prototypes/atlas-js-isolation-poc/runner/worker.js`, `runner/runner.js` | Transmission du `document` optionnel validé ; en mode document, `elements: []` et `snapshotHtml` borné (≤ 12 000 caractères). `guest-bootstrap.mjs`, `vendor/quickjs/` et le manifeste vendorisé ne sont pas modifiés. |
 
 ### 3.1 Ressources et limites
@@ -97,14 +111,40 @@ Limites du modèle de document : 300 nœuds, 120 éléments, profondeur 24,
   apprenant ne s'exécute dans l'aperçu**, un clic dans l'aperçu ne déclenche
   rien. Le seul clic est le bouton de confiance de l'hôte `#add-item`
   (événement virtuel `click` sur le DOM virtuel du Worker).
-- IDs absents ou dupliqués : chaque élément reçoit un id interne unique
-  déterministe (première occurrence d'un id HTML valide conservée, doublons et
-  absents reçoivent `el-N`) ; `querySelector('#id')` renvoie la première
-  occurrence en ordre document ; le snapshot HTML conserve les attributs `id`
-  d'origine. Le DOM virtuel n'est pas le DOM navigateur : pas de
-  `innerHTML`/CSSOM/`querySelectorAll`/propagation/bubbling/layout/formulaires/
-  timers/réseau/stockage. Sélecteurs supportés : `#id`, `.class`, `tag`,
-  `tag#id`, `tag.class`.
+- **Sélecteurs (JSI-001)** : les noms de balise sont insensibles à la casse
+  (`SECTION#MixedCase`), tandis que les ids et les classes restent sensibles à
+  la casse comme `document.querySelector` en HTML (`#MixedCase` ≠
+  `#mixedcase`, `.Featured` ≠ `.featured`). Sélecteurs supportés : `#id`,
+  `.class`, `tag`, `tag#id`, `tag.class` (et leurs combinaisons acceptées par
+  la grammaire compound bornée existante).
+- **Références internes et ids HTML (JSI-003)** : en mode document, chaque
+  élément reçoit une référence interne opaque `_nN` (espace de noms disjoint
+  des ids HTML ATLAS valides qui commencent par une lettre, y compris des ids
+  ressemblant à des identifiants générés comme `el-1`). `htmlId` conserve l'id
+  HTML exact (casse préservée, doublons et absents autorisés). Les références
+  internes ne sont jamais sérialisées dans le snapshot ni renvoyées à
+  l'apprenant ; le wrapper `Element` les conserve dans une `WeakMap` captive.
+  `querySelector('#id')`, `querySelector('.class')` et les cibles d'événements
+  résolvent la première occurrence **rattachée** en ordre document (casse
+  exacte pour id/classe) ; plusieurs éléments peuvent partager les mêmes
+  classes ; le snapshot conserve les attributs `id`/`class` d'origine.
+- **Arbre attaché, éléments détachés et événements (JSI-002)** : le modèle est
+  un arbre. Remplacer `element.textContent` retire tous les descendants
+  éléments de l'arbre rattaché : ils disparaissent du snapshot, ne sont plus
+  retournés par `document.querySelector` (même par id/classe) et ne peuvent
+  plus être la cible d'un clic contrôlé (cible introuvable →
+  `UnknownElementError`, le listener détaché n'est jamais invoqué). Une
+  référence préexistante à un descendant détaché reste utilisable comme objet
+  détaché (lire/écrire son `textContent`/`classList`/listener), mais ses
+  mutations n'affectent jamais le snapshot ni l'aperçu. Les listeners sont
+  indexés par référence interne ; une cible d'événement est un id HTML et
+  jamais une référence interne. Sémantiques natives hors périmètre :
+  réattachement/insertion (`appendChild`, `remove`, `insertBefore`, clone),
+  collections vivantes (`children`, `parentNode`, `querySelectorAll`),
+  propagation/bubbling, formulaires, timers, layout, réseau et stockage.
+  Le DOM virtuel n'est pas le DOM navigateur : pas de
+  `innerHTML`/CSSOM/`querySelectorAll`/propagation/layout/timers/réseau/
+  stockage.
 
 ### 3.3 UI, états et résultats périmés
 
@@ -174,27 +214,103 @@ affichée.
   accès devtools au propre profil de l'utilisateur reste hors modèle. Le
   serveur local n'a pas de TLS (loopback uniquement).
 
-## 5. Exclusion QA6 et non-régression
+## 5. Garde-fou de packaging QA6 (JSI-005) et non-régression
 
-- `academy/tools/build-qa.py` et `academy/tools/verify-qa.py` ne sont **pas
-  modifiés** : les épingles P6 restent `PRODUCT=855d41b5b82263d1eaf2f795fadee6c4d7813ae5`
-  et `RELEASE=qa6`. Les artefacts QA6 sont construits depuis ce commit produit
-  épinglé, qui ne contient aucun composant de cette intégration expérimentale.
-- Le Runner, le Worker, le bootstrap invité, le protocole et les dépendances
-  QuickJS-WASM vendorisées restent sous `prototypes/atlas-js-isolation-poc/`,
-  hors de l'arborescence `academy/` copiée dans les bundles QA6 ; aucune
-  dépendance n'est ajoutée côté `academy/`.
-- Côté client Academy, les nouveaux modules sont **inertes par défaut** : le
-  fichier suivi `academy/atlas/js-runner-origin.json` vaut
-  `{"runnerOrigin": null}` et aucun iframe/fetch Runner n'a lieu sans le double
-  opt-in local et une config valide. Aucun changement n'est apporté aux
-  en-têtes hébergés (`academy/_headers.example`, `academy/python-runner/_headers`),
-  à la CSP de production, aux outils QA6, à `qa-fixes.json` ou au service
-  worker ; aucune activation publique.
+**Constat corrigé (revue 01, JSI-005) :** le feature flag local
+(`?atlas=1&atlas-js=1`), l'inertie par défaut et la CSP ne sont **pas** une
+exclusion physique des fichiers. Les règles réelles de `build-qa.py` doivent
+être lues telles quelles ; cette mission ne modifie ni les workflows, ni les
+épingles QA6, ni le packaging actif.
+
+### 5.1 Règles réelles de `build-qa.py` / `verify-qa.py`
+
+- `build-qa.py` énumère `git ls-files -z -- academy` à `HEAD` puis ignore
+  uniquement : `academy/tests/**`, `academy/tools/**`,
+  `academy/python-runner/**`, `academy/deploy/**`, les chemins cachés, les
+  fichiers `*.test.mjs`, et sous `academy/vendor/` tout sauf
+  `vendor/codemirror/codemirror.bundle.mjs` et
+  `vendor/codemirror/LICENSES.txt`. Il copie ensuite depuis `HEAD` les
+  fichiers restants d'extension `.html`, `.css`, `.mjs`, `.js`, `.json`,
+  `.csv`, `.svg`, `.png`, `.webp`, `.woff2` ou nommés `LICENSES.txt`.
+- **Conséquence si `build-qa.py` était lancé sur un commit contenant cette
+  intégration** : `academy/atlas/js-client.mjs`, `js-demo.mjs`,
+  `js-document.mjs`, `js-workspace.mjs` et `academy/atlas/js-runner-origin.json`
+  seraient **physiquement copiés** dans `qa-dist/academy/` (comme
+  `academy/atlas/ui.mjs`, `html.mjs`, `activation.mjs`, etc.). Seuls
+  `academy/atlas/js-workspace.test.mjs` et `js-client-lifecycle.test.mjs`
+  seraient exclus (règle `*.test.mjs`), avec `academy/tests/**`,
+  `academy/tools/serve-atlas-js.py`, `academy/tools/build-qa.py`,
+  `academy/deploy/**` et tout `prototypes/**`.
+- **Hors périmètre de packaging `academy/`** : `prototypes/atlas-js-isolation-poc/**`
+  (Runner, Worker, bootstrap, protocole, vendor QuickJS-WASM, tests,
+  documentation) n'est jamais copié par `build-qa.py` ; `academy/tests/**` et
+  `academy/tools/**` ne sont pas copiés dans `qa-dist/academy/` ;
+  `academy/python-runner/**` alimente le bundle `runner/` séparé avec ses
+  fichiers propres (`index.html`, `runner.mjs`, `worker.mjs`, `sw.js`,
+  `harness.py`, Pyodide) ; certains fichiers générés (`python/runner-origin.json`,
+  `runner/config.json`, `academy/version.json`, `_headers`) sont écrits par
+  `build-qa.py` et non copiés tels quels depuis `HEAD`.
+- **Protection réelle apportée par le commit produit épinglé** :
+  `build-qa.py` fixe `RELEASE="qa6"` et
+  `PRODUCT="855d41b5b82263d1eaf2f795fadee6c4d7813ae5"` (refuse toute variable
+  `QA_PRODUCT_COMMIT` différente) ; `verify-qa.py` épingle indépendamment le
+  même produit et la même release, exige que le commit produit existe et soit
+  ancêtre de `HEAD`, recalcule `git diff EXPECTED_PRODUCT..HEAD -- academy
+  <outils exclus>`, exige que `release.json.productDiff` corresponde exactement
+  et qu'aucun chemin hors `qa-fixes.json` (qui doit rester vide pour QA6) ne
+  diffère du produit approuvé, puis **reconstruit l'inventaire attendu depuis
+  `git ls-tree EXPECTED_PRODUCT -- academy`** (blobs, manifestes, en-têtes,
+  CSP) et compare les octets du bundle. Un bundle QA6 officiel reste donc
+  celui du commit produit épinglé `855d41b5…`, où aucun fichier de cette
+  intégration expérimentale n'existe ; un bundle construit depuis le `HEAD`
+  expérimental contenant ces fichiers serait refusé par `verify-qa.py`
+  (`productDiff` inattendu et inventaire différent). En revanche
+  `build-qa.py` seul ne refuse pas ces fichiers : il ne faut pas le présenter
+  comme un mécanisme d'exclusion, et aucun bundle QA6 n'est construit ni
+  déployé depuis cette branche.
+- **Aucun changement actif** : `academy/tools/build-qa.py`,
+  `verify-qa.py`, `check-qa-live.py`, `academy/deploy/qa-fixes.json`,
+  `academy/_headers.example` et `academy/python-runner/_headers` restent
+  inchangés (aucun `localhost:18797`, aucun `atlas-js`, aucune origine JS
+  Runner dans les en-têtes hébergés). Le fichier suivi
+  `academy/atlas/js-runner-origin.json` vaut `{"runnerOrigin": null}` : sur un
+  hôte hébergé/non loopback, le workspace JS reste inerte et non activé, mais
+  cela ne retire pas les fichiers du paquet.
+
+### 5.2 Procédure future (hors périmètre de cette mission)
+
+- **Exclusion physique si l'expérimentation reste hors produit** : déplacer
+  les modules clients expérimentaux hors de `academy/` (par exemple sous
+  `prototypes/`), ou ajouter une règle d'exclusion explicite dans les deux
+  outils de packaging et leurs tests, avec décision de la direction technique ;
+  ne jamais se contenter du feature flag local. Toute modification de
+  `build-qa.py`/`verify-qa.py` exige un arbitrage de pin QA et n'est pas faite
+  ici.
+- **Intégration autorisée dans un futur produit** : nouvel arbitrage de pin
+  (`PRODUCT`/release mis à jour dans `build-qa.py` et `verify-qa.py`), revue
+  des en-têtes hébergés (CSP Academy `frame-src` pour l'origine JS Runner
+  séparée, `frame-ancestors` du Runner JS) et des origines de déploiement,
+  reconstruction/vérification complète du bundle depuis le nouveau commit
+  produit, puis recette indépendante ; aucune activation publique sans cette
+  décision.
+- **Tests nécessaires pour démontrer une future exclusion** : test exécutant
+  la logique de copie de `build-qa.py` (ou important sa fonction) sur un
+  checkout contenant les fichiers expérimentaux et vérifiant que le manifeste
+  `academy/` ne contient ni `academy/atlas/js-*.mjs` ni
+  `js-runner-origin.json` tout en conservant les modules ATLAS légitimes ;
+  test `verify-qa.py` passant sur le bundle du produit épinglé et échouant si
+  un fichier expérimental est injecté ou si `productDiff` diffère des
+  `qa-fixes` autorisés ; contrôle des manifestes Academy/Runner (séparation
+  stricte, aucun fichier Runner dans Academy) ; test des en-têtes hébergés
+  (CSP `frame-src` limitée aux origines approuvées, aucune origine JS Runner
+  tant que non autorisée) ; conservation des tests d'activation/config
+  existants (le flag n'étant qu'une défense d'exécution). Aucun de ces tests
+  de packaging n'est ajouté ni exécuté dans la présente mission de correction.
+
 - Les tests de non-régression HTML/CSS ATLAS (`test_atlas.py`), les tests Node
   Academy (dont sauvegardes/backups), les tests navigateur d'intégration et
   les tests du prototype sont rejoués sur le SHA candidat (voir le rapport et
-  `ATLAS-JS-INTEGRATION-01-logs/`).
+  `ATLAS-JS-INTEGRATION-REVIEW-01-logs/`).
 
 ## 6. Tests et recette locale
 
@@ -222,4 +338,6 @@ python academy/tools/serve-atlas-js.py --academy-port 18795 --python-runner-port
 Notes de couverture : Playwright WebKit n'est pas Safari physique ; aucun
 test mobile, lecteur d'écran réel, hôte public ou audit exhaustif/fuzzing
 QuickJS-WASM n'est réalisé. Les résultats détaillés, tests non exécutés,
-risques résiduels et limites figurent dans `ATLAS-JS-INTEGRATION-01-REPORT.md`.
+risques résiduels et limites figurent dans les rapports
+`ATLAS-JS-INTEGRATION-01-REPORT.md` (intégration) et
+`ATLAS-JS-INTEGRATION-REVIEW-01-REPORT.md` (corrections JSI-001 à JSI-005).

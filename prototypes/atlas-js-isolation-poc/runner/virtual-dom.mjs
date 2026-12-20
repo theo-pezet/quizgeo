@@ -1,17 +1,31 @@
 // ATLAS JS ISOLATION POC 01 — trusted host-side virtual DOM model.
 // Runs inside the dedicated Worker. It never touches real browser DOM APIs.
 //
-// Integration 01: in addition to the fixed prototype fixture (no argument),
-// createVirtualDom(document) builds a bounded model from a validated document
-// payload { nodes: [...] } produced by the Academy ATLAS HTML sanitizer. The
-// document model has no browser DOM dependency; missing or duplicate HTML ids
-// are handled with unique internal element ids (first occurrence keeps the HTML
-// id as internal id, later duplicates/missing ids get "el-N").
+// Integration 01 + REVIEW 01:
+// - The fixed prototype fixture (no argument) keeps its legacy ids.
+// - createVirtualDom(document) builds a bounded model from a validated document
+//   payload { nodes: [...] } produced by the Academy ATLAS HTML sanitizer.
+// - Internal engine references and HTML ids are strictly disjoint: document
+//   mode internal references are opaque "_nN" tokens (valid protocol element
+//   references, never valid ATLAS HTML ids because HTML ids start with a letter)
+//   and `htmlId` carries the original HTML id (case preserved, duplicates and
+//   missing ids allowed). Internal references are never serialized or exposed
+//   to learner code; document.querySelector() and controlled events resolve
+//   through the attached tree only.
+// - parseSelector() follows HTML querySelector within the supported subset:
+//   tag names are case-insensitive, ids and classes stay case-sensitive.
+// - The model is a tree. Replacing textContent detaches descendants from the
+//   document tree/index/preview and from controlled event targets. Preexisting
+//   learner references to a detached node remain usable detached objects (like
+//   DOM node references), but mutating them never changes the snapshot. Native
+//   reattachment/insertion APIs (appendChild/remove/insertBefore) are outside
+//   the supported subset and are explicitly unsupported in the guest bridge.
 import { LIMITS, DOCUMENT_ELEMENT_TAGS, isValidClassToken, isValidElementId } from "/shared/protocol.mjs";
 
 const TAG_ALLOWLIST = new Set(["main", "h1", "p", "button"]);
 const DOCUMENT_TAG_SET = new Set(DOCUMENT_ELEMENT_TAGS);
 const DOCUMENT_VOID_TAGS = new Set(["br", "hr"]);
+const DOCUMENT_HTML_ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 
 export function hostError(name, message) {
   const error = new Error(message);
@@ -23,41 +37,37 @@ function textNode(text) {
   return { kind: "text", text };
 }
 
-function elementNode(tag, id, classes, children, attrs = {}) {
-  return { kind: "element", tag, id, htmlId: id, classes: [...classes], children, attrs: { ...attrs } };
+function elementNode(tag, id, htmlId, classes, children, attrs = {}) {
+  return { kind: "element", tag, id, htmlId, classes: [...classes], children, attrs: { ...attrs } };
 }
 
 function createFixtureVirtualDom() {
-  const root = elementNode("main", "app", ["app"], [
-    elementNode("h1", "title", [], [textNode("Harbor & Pine JS isolation PoC")]),
-    elementNode("p", "status", [], [textNode("Cart: 0 items")]),
-    elementNode("button", "add-button", ["btn"], [textNode("Add item")], { type: "button" }),
-    elementNode("p", "summary", ["summary", "muted"], [textNode("No item added yet.")]),
+  const root = elementNode("main", "app", "app", ["app"], [
+    elementNode("h1", "title", "title", [], [textNode("Harbor & Pine JS isolation PoC")]),
+    elementNode("p", "status", "status", [], [textNode("Cart: 0 items")]),
+    elementNode("button", "add-button", "add-button", ["btn"], [textNode("Add item")], { type: "button" }),
+    elementNode("p", "summary", "summary", ["summary", "muted"], [textNode("No item added yet.")]),
   ]);
-  const elements = new Map();
+  const nodes = new Map();
 
   function index(node) {
     if (node.kind === "text") return;
     if (!TAG_ALLOWLIST.has(node.tag)) throw hostError("DomError", "Unsupported element in fixed fixture.");
     if (!isValidElementId(node.id)) throw hostError("DomError", "Invalid element id in fixed fixture.");
-    if (elements.has(node.id)) throw hostError("DomError", "Duplicate element id in fixed fixture.");
-    elements.set(node.id, node);
+    if (nodes.has(node.id)) throw hostError("DomError", "Duplicate element id in fixed fixture.");
+    nodes.set(node.id, node);
     for (const child of node.children) index(child);
   }
   index(root);
-  return buildDomApi(root, elements, { mode: "fixture", maxClassesPerElement: LIMITS.maxClassesPerElement });
+  return buildDomApi(root, nodes, { mode: "fixture", maxClassesPerElement: LIMITS.maxClassesPerElement });
 }
 
 function createDocumentVirtualDom(document) {
-  const elements = new Map();
+  const nodes = new Map();
   let generated = 0;
-  function nextInternalId() {
-    let id;
-    do {
-      generated += 1;
-      id = `el-${generated}`;
-    } while (elements.has(id));
-    return id;
+  function nextInternalRef() {
+    generated += 1;
+    return `_n${generated}`;
   }
   function buildNode(raw) {
     if (raw.type === "text") return textNode(raw.text);
@@ -67,29 +77,42 @@ function createDocumentVirtualDom(document) {
       if (name !== "class") attrs[name] = value;
     }
     const classes = typeof raw.attrs?.class === "string" ? raw.attrs.class.trim().split(/\s+/).filter(Boolean) : [];
-    const htmlId = typeof attrs.id === "string" && attrs.id ? attrs.id : null;
-    let id = null;
-    if (htmlId && isValidElementId(htmlId) && !elements.has(htmlId)) id = htmlId;
-    if (!id) id = nextInternalId();
+    // HTML ids come from the validated ATLAS document model (letter start,
+    // case preserved, duplicates allowed). The internal reference is always a
+    // separate opaque token from the "_nN" namespace, so it can never collide
+    // with an HTML id, including generated-looking ids such as "el-1".
+    const htmlId = typeof attrs.id === "string" && DOCUMENT_HTML_ID_RE.test(attrs.id) ? attrs.id : null;
+    const id = nextInternalRef();
     const node = { kind: "element", tag: raw.tag, id, htmlId, classes: [...classes], children: [], attrs };
-    elements.set(id, node);
+    nodes.set(id, node);
     for (const child of raw.children ?? []) node.children.push(buildNode(child));
     return node;
   }
   const children = [];
   for (const raw of document?.nodes ?? []) children.push(buildNode(raw));
   const root = { kind: "root", children };
-  return buildDomApi(root, elements, {
+  return buildDomApi(root, nodes, {
     mode: "document",
     maxClassesPerElement: LIMITS.maxDocumentClassesPerElement,
-    documentOrder: true,
   });
 }
 
-function buildDomApi(root, elements, options) {
+// Depth-first, pre-order traversal of the *attached* tree. Detached subtrees
+// were removed from their former parent's children when textContent replaced
+// them, so they are never visited here even though old references stay alive
+// in the `nodes` map for direct reference operations.
+function walkElements(node, visit) {
+  if (node.kind === "element" && visit(node)) return true;
+  for (const child of node.children ?? []) {
+    if (walkElements(child, visit)) return true;
+  }
+  return false;
+}
+
+function buildDomApi(root, nodes, options) {
   function nodeById(id) {
     if (!isValidElementId(id)) throw hostError("UnknownElementError", "Invalid virtual element reference. Use document.querySelector().");
-    const node = elements.get(id);
+    const node = nodes.get(id);
     if (!node) throw hostError("UnknownElementError", "Unknown virtual element. The DOM may belong to a previous execution; run your code again.");
     return node;
   }
@@ -103,11 +126,19 @@ function buildDomApi(root, elements, options) {
     if (/[\s>+~,:\[\]()="'\\]/.test(trimmed)) {
       throw hostError("UnsupportedSelectorError", "Unsupported selector syntax. This prototype supports only #id, .class, tag, tag#id and tag.class; descendant combinators, attribute selectors and pseudo-classes are not available.");
     }
-    const match = /^([a-z][a-z0-9]*)?(?:#([A-Za-z_][A-Za-z0-9_-]*))?(?:\.([A-Za-z_][A-Za-z0-9_-]*))?$/.exec(trimmed.toLowerCase());
+    // Match before lowercasing: only the tag part is case-insensitive (as in
+    // HTML). Id and class names preserve their exact case and are compared
+    // case-sensitively against the model, matching real document.querySelector
+    // within the supported subset.
+    const match = /^([A-Za-z][A-Za-z0-9]*)?(?:#([A-Za-z_][A-Za-z0-9_-]*))?(?:\.([A-Za-z_][A-Za-z0-9_-]*))?$/.exec(trimmed);
     if (!match || (!match[1] && !match[2] && !match[3])) {
       throw hostError("UnsupportedSelectorError", "Unsupported selector syntax. This prototype supports only #id, .class, tag, tag#id and tag.class.");
     }
-    return { tag: match[1] ?? null, id: match[2] ?? null, className: match[3] ?? null };
+    return {
+      tag: match[1] ? match[1].toLowerCase() : null,
+      id: match[2] ?? null,
+      className: match[3] ?? null,
+    };
   }
 
   function textContent(node) {
@@ -117,13 +148,32 @@ function buildDomApi(root, elements, options) {
 
   function query(selector) {
     const parsed = parseSelector(selector);
-    for (const node of elements.values()) {
-      if (parsed.tag && node.tag !== parsed.tag) continue;
-      if (parsed.id && node.htmlId !== parsed.id) continue;
-      if (parsed.className && !node.classes.includes(parsed.className)) continue;
-      return node.id;
-    }
-    return null;
+    let found = null;
+    walkElements(root, (node) => {
+      if (parsed.tag && node.tag !== parsed.tag) return false;
+      if (parsed.id && node.htmlId !== parsed.id) return false;
+      if (parsed.className && !node.classes.includes(parsed.className)) return false;
+      found = node.id;
+      return true;
+    });
+    return found;
+  }
+
+  // Controlled click target resolution: event commands name an HTML id, never
+  // an internal reference. The first *attached* element in document order with
+  // that exact (case-sensitive) HTML id is targeted; detached elements are
+  // ignored, so a detached element can never be an active preview target.
+  function resolveTarget(htmlId) {
+    if (typeof htmlId !== "string" || htmlId.length < 1 || htmlId.length > 64) return null;
+    let found = null;
+    walkElements(root, (node) => {
+      if (node.htmlId === htmlId) {
+        found = node.id;
+        return true;
+      }
+      return false;
+    });
+    return found;
   }
 
   function getText(id) {
@@ -136,6 +186,10 @@ function buildDomApi(root, elements, options) {
       throw hostError("DomLimitError", `textContent exceeds the ${LIMITS.maxTextChars} character limit.`);
     }
     const node = nodeById(id);
+    // Replacing children detaches any element descendants from the attached
+    // tree (query, event targets and snapshot). Their old node objects stay in
+    // `nodes` so existing references remain usable as detached objects, but
+    // their later mutations cannot reach the snapshot or the document query.
     node.children = text.length ? [textNode(text)] : [];
   }
 
@@ -172,15 +226,20 @@ function buildDomApi(root, elements, options) {
   }
 
   function elementList() {
-    return [...elements.values()].map((node) => ({
-      id: node.id,
-      tag: node.tag,
-      classes: [...node.classes],
-      text: textContent(node),
-    }));
+    const list = [];
+    walkElements(root, (node) => {
+      list.push({
+        id: node.id,
+        tag: node.tag,
+        classes: [...node.classes],
+        text: textContent(node),
+      });
+      return false;
+    });
+    return list;
   }
 
-  return { root, nodeById, query, getText, setText, classOp, elementList, mode: options.mode };
+  return { root, nodeById, query, resolveTarget, getText, setText, classOp, elementList, mode: options.mode };
 }
 
 export function createVirtualDom(document) {

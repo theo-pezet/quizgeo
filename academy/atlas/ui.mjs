@@ -567,7 +567,11 @@ export function createAtlasUI(ctx) {
     );
   }
 
+  let renderedPage = null;
   function render(page) {
+    const previousPage = renderedPage;
+    renderedPage = page;
+    if (previousPage === "atlas:js" && page !== "atlas:js") jsWorkspace.leave();
     prepare();
     if (!store) {
       return (
