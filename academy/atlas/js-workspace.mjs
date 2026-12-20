@@ -23,6 +23,23 @@ import {
   createSkippedScenarioResult,
   pilotDisplayList,
 } from "./js-evaluation.mjs";
+import {
+  ATLAS_JS_CURRICULUM_CONTRACT,
+  ATLAS_JS_MODULE2_VERSION,
+  ATLAS_JS_CURRICULUM_DEFAULT_SEED,
+  ATLAS_JS_CURRICULUM_STATUS_LABELS,
+  ATLAS_JS_CURRICULUM_OUTCOME_LABELS,
+  ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL,
+  ATLAS_JS_MODULE2_MODULE,
+  ATLAS_JS_MODULE2_WORK_ITEMS,
+  curriculumDisplayList,
+  getAtlasJsCurriculumItem,
+  getAtlasJsCurriculumReferential,
+  getAtlasJsCurriculumPlan,
+  evaluateAtlasJsCurriculumScenario,
+  createAtlasJsCurriculumSkippedResult,
+  summarizeAtlasJsCurriculumEvaluation,
+} from "./js-curriculum.mjs";
 
 export { friendlyJsError, technicalJsError };
 
@@ -72,9 +89,33 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     evaluation: null,
     evaluationNotice: "",
     evalPreview: null,
+    activityId: "atlas.js-variables-types",
+    curriculumEvaluation: null,
+    curriculumEvaluationNotice: "",
+    shownHints: {},
   };
   let opCounter = 0;
   let client = createAtlasJsClient();
+
+  function selectedActivity() {
+    return getAtlasJsCurriculumItem(state.activityId) ?? ATLAS_JS_MODULE2_WORK_ITEMS[0];
+  }
+  function shownHintsFor(itemId) {
+    const value = state.shownHints[itemId];
+    return Number.isInteger(value) ? Math.max(0, Math.min(3, value)) : 0;
+  }
+  function activitySkills(item) {
+    return item.skills ?? (item.skill ? [item.skill] : []);
+  }
+  function clearCurriculumDisplay() {
+    state.curriculumEvaluation = null;
+    state.curriculumEvaluationNotice = "";
+  }
+  function clearPilotDisplay() {
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
+  }
 
   // Config arrives asynchronously. Refresh only when the ATLAS UI is on screen
   // (never replace another page under the user's pointer) and, on the ATLAS
@@ -138,6 +179,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     }
     if (state.running) {
       if (state.runningKind === "evaluation") return "Running pilot tests in fresh isolated contexts; the preview will show the DOM scenario snapshot from the current code when available. No stale result is displayed.";
+      if (state.runningKind === "curriculum") return "Running Module 2 activity tests in fresh isolated contexts; Module 2 activities do not use the DOM or events, so the preview stays on the built-in sanitized demo document. No stale result is displayed.";
       if (state.runningKind === "run") return "Preview cleared for the new run: showing the built-in sanitized demo document until the current code produces a result. No stale result is displayed.";
       return "Click event running; preview will update when the isolated Runner returns a snapshot.";
     }
@@ -156,12 +198,14 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     if (state.running) {
       const phase = state.active?.phase === "command" ? "command" : "starting";
       const actionText = phase === "starting"
-        ? (state.runningKind === "evaluation" ? "Starting the isolated QuickJS Runner for pilot tests…" : "Starting the isolated QuickJS Runner…")
+        ? (state.runningKind === "evaluation" ? "Starting the isolated QuickJS Runner for pilot tests…" : state.runningKind === "curriculum" ? "Starting the isolated QuickJS Runner for Module 2 activity tests…" : "Starting the isolated QuickJS Runner…")
         : state.runningKind === "evaluation"
           ? "Running the selected pilot tests in fresh isolated contexts…"
-          : state.runningKind === "click"
-            ? `Triggering controlled click on #${state.active?.targetId ?? "add-item"}…`
-            : "Running the current code in a fresh isolated QuickJS context…";
+          : state.runningKind === "curriculum"
+            ? "Running the selected Module 2 activity tests in fresh isolated contexts…"
+            : state.runningKind === "click"
+              ? `Triggering controlled click on #${state.active?.targetId ?? "add-item"}…`
+              : "Running the current code in a fresh isolated QuickJS context…";
       parts.push(`<p class="tiny" id="atlasJsRunning" data-phase="${phase}" role="status">${esc(actionText)}${state.active?.editorChanged ? " The editor changed while this command is running; its result will be discarded." : ""}</p>`);
     }
     if (session) {
@@ -229,11 +273,108 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     return `<div class="panel" id="atlasJsEvaluationPanel"><div class="sectionhead"><h2>Evaluation tests</h2><span class="tag">Pilot only · no credit</span></div>${contractLine}${body}</div>`;
   }
 
+  function checkStatusLabel(status) {
+    if (status === "passed") return "Passed";
+    if (status === "failed") return "Failed";
+    return "Not evaluated";
+  }
+  function skillStatusLabel(status) {
+    if (status === "demonstrated") return "Demonstrated";
+    if (status === "not-demonstrated") return "Not yet demonstrated";
+    return "Not evaluated";
+  }
+
+  function curriculumActivityHtml() {
+    const item = selectedActivity();
+    const skills = activitySkills(item);
+    const shown = shownHintsFor(item.id);
+    const hints = item.hints ?? [];
+    const objectives = (item.objectives ?? []).map((entry) => `<li>${esc(entry)}</li>`).join("");
+    const prerequisites = (item.prerequisites ?? []).map((entry) => `<li>${esc(entry)}</li>`).join("");
+    const tasks = (item.tasks ?? []).map((entry) => `<li>${esc(entry)}</li>`).join("");
+    const tests = (item.tests ?? [])
+      .map((test) => `<li data-check-id="${esc(test.id)}"><strong>${esc(test.label)}</strong> — ${esc(test.description)} <span class="tiny muted">(<code>${esc(test.id)}</code>)</span></li>`)
+      .join("");
+    const hintItems = hints
+      .slice(0, shown)
+      .map((hint, index) => `<p class="tiny" id="atlasJsActivityHint${index + 1}"><strong>Hint ${index + 1}</strong> — ${esc(hint)}</p>`)
+      .join("");
+    const guided = item.guidedExample;
+    const meta = `${item.kind === "project" ? "Mini-project" : `Activity ${item.number} of ${ATLAS_JS_MODULE2_MODULE.activityIds.length}`} · Version ${item.version} · Referential <code>${esc(item.evaluationRef)}</code> · ${skills.length > 1 ? "Skills" : "Skill"} ${skills.map((skill) => `<code>${esc(skill)}</code>`).join(", ")}`;
+    const entries = (item.entryFunctions ?? []).join(", ");
+    const guidedHtml = guided
+      ? `<h3>Guided example: ${esc(guided.title ?? "worked example")}</h3>` +
+        `<div class="tablewrap"><pre class="tiny" id="atlasJsGuidedExampleCode">${esc(guided.code ?? "")}</pre></div>` +
+        (guided.expectedOutput ? `<p class="tiny muted">Expected console output: <code>${esc(guided.expectedOutput)}</code></p>` : "") +
+        `<p class="tiny muted" id="atlasJsGuidedExampleNote">${esc(guided.note ?? "")}</p>`
+      : "";
+    return (
+      `<p class="tiny muted" id="atlasJsActivityMeta">${meta} · Entry function${(item.entryFunctions ?? []).length > 1 ? "s" : ""}: <code>${esc(entries)}</code></p>` +
+      `<h3 id="atlasJsActivityTitle">${esc(item.title)}</h3>` +
+      `<p class="tiny muted">${esc(item.summary)}</p>` +
+      `<h4 class="tiny">Objectives</h4><ul class="tiny" id="atlasJsActivityObjectives">${objectives}</ul>` +
+      `<h4 class="tiny">Prerequisites</h4><ul class="tiny" id="atlasJsActivityPrerequisites">${prerequisites}</ul>` +
+      `<div class="panel" id="atlasJsActivityConcept"><h4 class="tiny">Concept</h4><p class="tiny" id="atlasJsActivityExplanation">${esc(item.explanation)}</p>${guidedHtml}</div>` +
+      `<p class="tiny" id="atlasJsActivityBrief">${esc(item.brief)}</p>` +
+      `<h4 class="tiny">Your tasks</h4><ol class="tiny" id="atlasJsActivityTasks">${tasks}</ol>` +
+      `<h4 class="tiny">Pedagogical checks (evaluated by the trusted host corrector)</h4><ul class="tiny" id="atlasJsActivityTests">${tests}</ul>` +
+      `<p class="tiny muted" id="atlasJsActivityScenarioInfo">Each Run tests uses ${esc(Number(item.scenarioCounts.fixed))} fixed + ${esc(Number(item.scenarioCounts.generated))} generated scenarios (seed <code>${esc(String(ATLAS_JS_CURRICULUM_DEFAULT_SEED))}</code> by default, reproducible).</p>` +
+      `<h4 class="tiny">Hints (help)</h4><div id="atlasJsActivityHints" tabindex="-1">${hintItems || '<p class="tiny muted">No hint opened yet for this activity. Opening a hint before a successful Run tests marks the attempt as solved with guidance, not as independent success.</p>'}<p class="tiny muted">Hints used in this tab for this activity: ${esc(Number(shown))}. Hints are kept in memory only and are not saved.</p></div>` +
+      `<details class="tiny" id="atlasJsSolution"><summary>Reference solution and explanation</summary><div class="tablewrap"><pre class="tiny" id="atlasJsSolutionCode">${esc(item.solutionCode)}</pre></div><p class="tiny muted" id="atlasJsSolutionExplanation">${esc(item.solutionExplanation)}</p></details>`
+    );
+  }
+
+  function curriculumEvaluationHtml() {
+    const item = selectedActivity();
+    const displayedSeed = state.curriculumEvaluation?.seed ?? state.active?.seed ?? ATLAS_JS_CURRICULUM_DEFAULT_SEED;
+    const versionLine = `<p class="tiny muted" id="atlasJsCurriculumEvaluationVersion">Curriculum contract <code>${esc(ATLAS_JS_CURRICULUM_CONTRACT)}</code> · Module 2 edition <code>${esc(ATLAS_JS_MODULE2_VERSION)}</code> · activity referential <code>${esc(item.evaluationRef)}</code> · generated scenarios seed <code>${esc(String(displayedSeed))}</code> (reproducible) · Run = free execution only; Run tests = experimental evaluation. No durable JavaScript credit, no passport entry, no saved code.</p>`;
+    let body;
+    const evaluationRunning = state.running && state.runningKind === "curriculum";
+    if (evaluationRunning) {
+      const active = state.active;
+      body = `<p class="tiny" id="atlasJsCurriculumEvaluationRunning" role="status">Running Module 2 activity tests in fresh isolated contexts (scenario ${esc(Number(active?.scenarioIndex ?? 0))}/${esc(Number(active?.scenarioTotal ?? 0))})…${active?.editorChanged ? " The editor changed while tests are running; arriving results will be discarded." : ""}</p>`;
+    } else if (state.curriculumEvaluation) {
+      const evaluation = state.curriculumEvaluation;
+      const scenarioRows = evaluation.results
+        .map((result) => {
+          const label = checkStatusLabel(result.status);
+          return (
+            `<li data-test-id="${esc(result.scenarioId)}" data-test-status="${esc(result.status)}" data-scenario-kind="${result.generated ? "generated" : "fixed"}" data-check-id="${esc(result.checkId)}">` +
+            `<strong>${esc(result.label)}</strong> — <span class="tag" data-test-label>${esc(label)}</span> <span class="tiny muted">(<code>${esc(result.checkId)}</code>)</span><br>` +
+            `<span class="tiny">Expected: <code>${esc(result.expectedDisplay)}</code> · Obtained: <code>${esc(result.observedDisplay)}</code></span><br>` +
+            `<span class="tiny">${esc(result.explanation)}</span>` +
+            (result.technical ? `<br><span class="tiny muted">Technical: <code>${esc(result.technical)}</code></span>` : "") +
+            `</li>`
+          );
+        })
+        .join("");
+      const checkRows = evaluation.checks
+        .map((check) => `<li data-check-id="${esc(check.id)}" data-check-status="${esc(check.status)}"><strong>${esc(check.label)}</strong> — ${esc(checkStatusLabel(check.status))}${check.kind === "gate" ? " (integrity gate)" : ""} <span class="tiny muted"><code>${esc(check.id)}</code></span></li>`)
+        .join("");
+      const skillRows = evaluation.skills
+        .map((skill) => `<li data-skill-id="${esc(skill.id)}" data-skill-status="${esc(skill.status)}"><code>${esc(skill.id)}</code> — <strong>${esc(skillStatusLabel(skill.status))}</strong> (${esc(Number(skill.passedChecks))}/${esc(Number(skill.requiredChecks.length))} mapped checks) · ${esc(skill.label)}</li>`)
+        .join("");
+      body =
+        `<p class="tiny" id="atlasJsCurriculumEvaluationOverall" data-curriculum-status="${esc(evaluation.status)}" data-curriculum-outcome="${esc(evaluation.outcome)}" data-curriculum-activity="${esc(evaluation.itemId)}" data-curriculum-seed="${esc(String(evaluation.seed))}" data-hints-used="${esc(Number(evaluation.hintsUsed))}"><strong>${esc(evaluation.outcomeLabel)}</strong> — ${esc(Number(evaluation.passedCount))}/${esc(Number(evaluation.total))} scenario tests passed; status <code>${esc(evaluation.status)}</code>; outcome <code>${esc(evaluation.outcome)}</code>; hints used ${esc(Number(evaluation.hintsUsed))}; item <code>${esc(evaluation.itemTitle)}</code>; seed <code>${esc(String(evaluation.seed))}</code> (${esc(Number(evaluation.fixedScenarioCount))} fixed + ${esc(Number(evaluation.generatedScenarioCount))} generated).</p>` +
+        `<p class="tiny" id="atlasJsCurriculumEvaluationExplanation">${esc(evaluation.explanation)}</p>` +
+        `<p class="tiny muted" id="atlasJsCurriculumOutcomeLegend">${esc(ATLAS_JS_CURRICULUM_FREE_EXECUTION_LABEL)}: free Run is never an evaluation outcome. Run tests outcomes: ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.failed)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.partial)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS["with-help"])} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS.independent)} · ${esc(ATLAS_JS_CURRICULUM_OUTCOME_LABELS["not-evaluated"])}.</p>` +
+        `<h3 class="tiny">Checks (${esc(Number(evaluation.checks.length))})</h3><ul class="tiny" id="atlasJsCurriculumChecks">${checkRows}</ul>` +
+        `<h3 class="tiny">Skills (${esc(Number(evaluation.skills.length))})</h3><ul class="tiny" id="atlasJsCurriculumSkills">${skillRows}</ul>` +
+        `<h3 class="tiny">Scenario tests (${esc(Number(evaluation.total))})</h3><ol class="console" id="atlasJsCurriculumTests">${scenarioRows}</ol>`;
+    } else if (state.curriculumEvaluationNotice) {
+      body = `<p class="notice" id="atlasJsCurriculumEvaluationNotice" role="status">${esc(state.curriculumEvaluationNotice)}</p>`;
+    } else {
+      body = '<p class="tiny" id="atlasJsCurriculumEvaluationEmpty">No Module 2 activity result displayed for the current editor code. Select an activity or the mini-project, load its starter or write a solution, then click <strong>Run tests</strong>. Run is free execution and is never an evaluation outcome.</p>';
+    }
+    return `<div class="panel" id="atlasJsCurriculumEvaluationPanel"><div class="sectionhead"><h2>Module 2 evaluation</h2><span class="tag">In memory only · no durable credit</span></div>${versionLine}${body}</div>`;
+  }
+
   function dynamicHtml() {
     const preview = currentPreview();
     const ready = configReady();
     const canClick = ready && !state.running && Boolean(state.session?.sessionActive);
     return (
+      curriculumEvaluationHtml() +
       evaluationHtml() +
       `<div class="panel" id="atlasJsResultPanel"><div class="sectionhead"><h2>Execution result</h2><span class="tag">Diagnostic only</span></div>` +
       `<p class="tiny muted" id="atlasJsSavedState"><strong>Saved code:</strong> none — JavaScript code is not saved in browser storage (no IndexedDB, revision history, native or global backup entry, and no passport evidence). The demo HTML/CSS document is built in and read-only.</p>` +
@@ -249,11 +390,17 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   }
 
   function controlsDisabled() {
+    const item = selectedActivity();
+    const shown = shownHintsFor(item.id);
     return {
       run: !configReady() || state.running,
       runTests: !configReady() || state.running,
+      runCurriculumTests: !configReady() || state.running,
       loadStarter: !configReady() || state.running,
+      loadActivityStarter: !configReady() || state.running,
+      showHint: !configReady() || state.running || shown >= (item.hints?.length ?? 0),
       pilot: !configReady() || state.running,
+      activity: !configReady() || state.running,
       stop: !configReady() || !state.running,
       click: !configReady() || state.running || !state.session?.sessionActive,
       reset: !configReady(),
@@ -267,7 +414,11 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const map = {
       atlasJsRun: disabled.run,
       atlasJsRunTests: disabled.runTests,
+      atlasJsCurriculumRunTests: disabled.runCurriculumTests,
       atlasJsLoadStarter: disabled.loadStarter,
+      atlasJsLoadActivityStarter: disabled.loadActivityStarter,
+      atlasJsShowHint: disabled.showHint,
+      atlasJsActivity: disabled.activity,
       atlasJsPilot: disabled.pilot,
       atlasJsStop: disabled.stop,
       atlasJsClickButton: disabled.click,
@@ -296,7 +447,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     if (config.status === "ready") {
       return (
         '<div class="section panel" id="atlasJsEntryPanel"><div class="sectionhead"><h2>Experimental JavaScript workspace (local only)</h2><span class="tag">Opt-in · local</span></div>' +
-        '<p class="tiny muted">QuickJS-WASM isolated Runner on a separate local origin. Contract <code>atlas-js-execution-contract@1</code>: synchronous JavaScript + virtual DOM + controlled click. Promise/async/await are experimental and outside evaluated competencies. Execution diagnostics are never pedagogical proofs, never credit a skill, never enter the passport, and JavaScript code is not saved or backed up.</p>' +
+        '<p class="tiny muted">QuickJS-WASM isolated Runner on a separate local origin. Contract <code>atlas-js-execution-contract@1</code>: synchronous JavaScript + virtual DOM + controlled click. Module 2 — JavaScript Fundamentals offers six progressive activities and an order-engine mini-project under <code>atlas-js-curriculum@1</code>, alongside three separate diagnostic pilots. Promise/async/await are experimental and outside evaluated competencies. Execution diagnostics and Module 2 results are never durable skill credit or passport proofs, and JavaScript code is not saved or backed up.</p>' +
         `<div class="actions">${btn("Open experimental JavaScript workspace", "atlas-js-open", true)}</div>` +
         `<p class="tiny muted" id="atlasJsServedSha">Runner origin: <code>${esc(config.origin)}</code>${config.servedSha ? ` · served commit <code>${esc(config.servedSha)}</code>` : ""}</p></div>`
       );
@@ -321,12 +472,26 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const pilotOptions = pilotDisplayList()
       .map((pilot) => `<option value="${esc(pilot.id)}"${pilot.id === selectedPilot.id ? " selected" : ""}>${esc(pilot.title)}</option>`)
       .join("");
+    const selectedActivityItem = selectedActivity();
+    const activityOptions = curriculumDisplayList()
+      .map((entry) => `<option value="${esc(entry.id)}"${entry.id === selectedActivityItem.id ? " selected" : ""}>${esc(entry.kind === "project" ? "Mini-project — " : `Activity ${entry.number} — `)}${esc(entry.title)}</option>`)
+      .join("");
+    const activityShown = shownHintsFor(selectedActivityItem.id);
+    const activityHintsTotal = selectedActivityItem.hints?.length ?? 0;
+    const showHintLabel = activityShown >= activityHintsTotal ? "All hints shown" : `Show hint ${activityShown + 1} of ${activityHintsTotal}`;
     return (
-      heading("ATLAS · EXPERIMENTAL JAVASCRIPT", "Mini-cart JavaScript workspace", "Experimental local integration of the isolated QuickJS-WASM Runner with an ATLAS-sanitized virtual DOM document, controlled click and sandboxed preview. Diagnostics only — no JavaScript skill credit, passport entry or saved JavaScript code.") +
+      heading("ATLAS · EXPERIMENTAL JAVASCRIPT", "JavaScript laboratory — Module 2 Fundamentals and diagnostic pilots", "Local-only experimental integration of the isolated QuickJS-WASM Runner. Module 2 offers six progressive activities and an order-engine mini-project in the Harbour & Pine universe; the three diagnostic pilots remain separate tools. Run is free execution; Run tests evaluates the selected item with the trusted host corrector. No durable JavaScript skill credit, passport entry, save format change or saved JavaScript code.") +
       `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
       `<div class="notice" id="atlasJsContractNotice" role="status"><strong>Execution contract 01 (<code>atlas-js-execution-contract@1</code>).</strong> Evaluated scope: synchronous JavaScript features, virtual DOM <code>querySelector/textContent/classList</code>, typed <code>console.log</code> and one controlled <code>click</code> on <code>#add-item</code>. Promise / async / await are experimental and outside the first-module evaluated competencies; a technical <code>ok</code> is not a pedagogical proof. No JavaScript skill is credited, no passport evidence is written and no save format changes. Runner origin: <code>${esc(state.runnerOrigin ?? "")}</code>${state.servedSha ? ` · served commit <code>${esc(state.servedSha)}</code>` : ""} · protocol <code>${esc(ATLAS_JS_PROTOCOL)}</code> · engine <code>${esc(ATLAS_JS_ENGINE)}</code>.</div>` +
       `<div class="atlas-work">` +
       `<div class="atlas-main">` +
+      `<div class="panel" id="atlasJsModule2Panel"><div class="sectionhead"><h2>Module 2 — JavaScript Fundamentals</h2><span class="tag">6 activities + mini-project · local only</span></div>` +
+      `<p class="tiny muted" id="atlasJsCurriculumNotice">Experimental curriculum contract <code>${esc(ATLAS_JS_CURRICULUM_CONTRACT)}</code> · Module 2 edition <code>${esc(ATLAS_JS_MODULE2_VERSION)}</code>. Six progressive activities and a mini-project in the fictional Harbor &amp; Pine e-commerce universe, written as pure synchronous functions: they do not use the DOM, events, network or storage; the sandboxed preview belongs to the separate diagnostic pilots. <strong>Run</strong> is free execution and never records a result; <strong>Run tests</strong> evaluates the selected activity with fixed and generated scenarios in fresh isolated contexts. Results stay in this tab only: no durable JavaScript credit, no passport entry, no saved code. The three experimental diagnostic pilots remain separate below.</p>` +
+      `<label class="tiny" for="atlasJsActivity">Module 2 activity or mini-project (in memory only — not saved, no durable credit)</label>` +
+      `<select id="atlasJsActivity" class="field"${disabled.activity ? " disabled" : ""}>${activityOptions}</select>` +
+      `<div class="actions"><button id="atlasJsLoadActivityStarter" class="btn" type="button" data-action="atlas-js-load-activity-starter"${disabled.loadActivityStarter ? " disabled" : ""}>Load activity starter</button><button id="atlasJsShowHint" class="btn" type="button" data-action="atlas-js-show-hint"${disabled.showHint ? " disabled" : ""}>${esc(showHintLabel)}</button><button id="atlasJsCurriculumRunTests" class="btn primary" type="button" data-action="atlas-js-curriculum-run-tests"${disabled.runCurriculumTests ? " disabled" : ""}>Run tests</button></div>` +
+      `<div id="atlasJsActivityDetails">${curriculumActivityHtml()}</div>` +
+      `</div>` +
       `<div class="panel" id="atlasJsPilotPanel"><div class="sectionhead"><h2>Experimental pilot exercise</h2><span class="tag">Outside curriculum · no credit</span></div>` +
       `<label class="tiny" for="atlasJsPilot">Pilot exercise (in memory only — not saved, no skill credit)</label>` +
       `<select id="atlasJsPilot" class="field"${disabled.pilot ? " disabled" : ""}>${pilotOptions}</select>` +
@@ -437,6 +602,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
     state.notice = "";
@@ -477,6 +643,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.evaluation = null;
       state.evalPreview = null;
       state.evaluationNotice = "";
+      clearCurriculumDisplay();
       state.error = `The JavaScript source must be a string of at most ${JS_MAX_CODE_CHARS.toLocaleString("en-GB")} characters. No test was executed.`;
       rerender();
       return;
@@ -488,6 +655,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.evaluation = null;
       state.evalPreview = null;
       state.evaluationNotice = "";
+      clearCurriculumDisplay();
       state.error = String(error?.message ?? error).slice(0, 240);
       rerender();
       return;
@@ -501,6 +669,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
     state.notice = "";
@@ -612,6 +781,128 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     }
   }
 
+  async function runCurriculumTests() {
+    if (!configReady() || state.running) return;
+    const code = state.code;
+    const item = selectedActivity();
+    if (typeof code !== "string" || code.length > JS_MAX_CODE_CHARS) {
+      clearCurriculumDisplay();
+      clearPilotDisplay();
+      state.error = `The JavaScript source must be a string of at most ${JS_MAX_CODE_CHARS.toLocaleString("en-GB")} characters. No test was executed.`;
+      rerender();
+      return;
+    }
+    let plan;
+    try {
+      plan = getAtlasJsCurriculumPlan(item.id);
+    } catch (error) {
+      clearCurriculumDisplay();
+      state.error = String(error?.message ?? error).slice(0, 240);
+      rerender();
+      return;
+    }
+    const hintsUsed = shownHintsFor(item.id);
+    const op = ++opCounter;
+    const captured = { op, code, revision: state.inputRevision, activityId: item.id, hintsUsed };
+    state.running = true;
+    state.runningKind = "curriculum";
+    state.active = { ...captured, kind: "curriculum", phase: "starting", seed: plan.seed, scenarioIndex: 0, scenarioTotal: plan.scenarios.length, editorChanged: false };
+    state.session = null;
+    clearPilotDisplay();
+    clearCurriculumDisplay();
+    state.discardNotice = "";
+    state.error = "";
+    state.notice = "";
+    state.staleCleared = false;
+    rerender();
+    const results = [];
+    const discardStale = () => {
+      if (state.active?.op !== op) return;
+      state.running = false;
+      state.active = null;
+      state.session = null;
+      clearCurriculumDisplay();
+      state.curriculumEvaluationNotice = "Editor changed while Module 2 activity tests were running. The arriving results were discarded and are not displayed for the current code. Click Run tests to evaluate the current code.";
+      state.discardNotice = "";
+      state.error = "";
+      state.notice = "";
+      state.staleCleared = true;
+      try {
+        client.reset();
+      } catch {}
+      client = createAtlasJsClient();
+      rerender();
+    };
+    try {
+      const info = await client.start();
+      if (state.active?.op !== op) return;
+      if (!info) {
+        state.running = false;
+        state.active = null;
+        state.error = "The experimental JavaScript Runner is not configured in this mode. No code was executed; HTML/CSS ATLAS activities remain available.";
+        rerender();
+        return;
+      }
+      for (let index = 0; index < plan.scenarios.length; index++) {
+        if (state.active?.op !== op) return;
+        if (state.inputRevision !== captured.revision || state.code !== captured.code || state.activityId !== captured.activityId) {
+          discardStale();
+          return;
+        }
+        const scenario = plan.scenarios[index];
+        state.active.scenarioIndex = index + 1;
+        state.active.phase = "starting";
+        state.active.editorChanged = false;
+        rerender();
+        const payload = { code: captured.code, entry: scenario.entry, args: scenario.args, clicks: scenario.clicks, observeIds: scenario.observeIds };
+        const evalPromise = client.evaluate(payload);
+        if (state.active?.op !== op) return;
+        state.active.phase = "command";
+        rerender();
+        const response = await evalPromise;
+        if (state.active?.op !== op) return;
+        if (state.inputRevision !== captured.revision || state.code !== captured.code || state.activityId !== captured.activityId) {
+          discardStale();
+          return;
+        }
+        const graded = evaluateAtlasJsCurriculumScenario(plan.item, scenario, response);
+        results.push(graded);
+        if (graded.status === "not-evaluated") {
+          for (let rest = index + 1; rest < plan.scenarios.length; rest++) {
+            results.push(createAtlasJsCurriculumSkippedResult(plan.item, plan.scenarios[rest], graded));
+          }
+          break;
+        }
+      }
+      if (state.active?.op !== op) return;
+      if (state.inputRevision !== captured.revision || state.code !== captured.code || state.activityId !== captured.activityId) {
+        discardStale();
+        return;
+      }
+      state.curriculumEvaluation = summarizeAtlasJsCurriculumEvaluation(plan.item, results, {
+        codeRevision: captured.revision,
+        scenariosRun: results.length,
+        expectedScenarios: plan.scenarios,
+        seed: plan.seed,
+        fixedScenarioCount: plan.fixedScenarioCount,
+        generatedScenarioCount: plan.generatedScenarioCount,
+        hintsUsed: captured.hintsUsed,
+      });
+      state.curriculumEvaluationNotice = "";
+      state.running = false;
+      state.active = null;
+      rerender();
+    } catch (error) {
+      if (state.active?.op !== op) return;
+      state.running = false;
+      state.active = null;
+      state.session = null;
+      clearCurriculumDisplay();
+      state.error = "The experimental JavaScript Runner could not be started: " + String(error?.message ?? error).slice(0, 240) + " No code was executed; check the local integration server.";
+      rerender();
+    }
+  }
+
   function applyEventResponse(op, captured, response) {
     if (state.active?.op !== op) return;
     state.running = false;
@@ -715,6 +1006,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.running = false;
       state.active = null;
       state.session = null;
+      clearCurriculumDisplay();
       state.discardNotice = "";
       state.error = "";
       state.staleCleared = false;
@@ -734,9 +1026,10 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
-    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution and pilot evaluation results were cleared. The JavaScript code stays in this tab's editor (in memory only, not saved).";
+    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution, pilot evaluation and Module 2 activity results were cleared. The JavaScript code stays in this tab's editor (in memory only, not saved).";
     state.staleCleared = false;
     try {
       client.reset();
@@ -759,6 +1052,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
     state.staleCleared = false;
@@ -777,6 +1071,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
     state.staleCleared = false;
@@ -794,6 +1089,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearCurriculumDisplay();
     state.discardNotice = "";
     state.error = "";
     state.staleCleared = false;
@@ -801,8 +1097,37 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     rerender();
   }
 
+  function loadActivityStarter() {
+    if (state.running) return;
+    const item = selectedActivity();
+    if (!item) return;
+    state.code = item.starterCode;
+    state.inputRevision += 1;
+    state.session = null;
+    clearPilotDisplay();
+    clearCurriculumDisplay();
+    state.discardNotice = "";
+    state.error = "";
+    state.staleCleared = false;
+    state.notice = `Starter code for ${item.title} loaded in the editor (in memory only, not saved). Hints already opened in this tab for this activity remain counted; no code was executed. Click Run for free execution or Run tests for Module 2 evaluation.`;
+    rerender();
+  }
+
   function change(el) {
-    if (!el || el.id !== "atlasJsPilot" || state.running) return;
+    if (!el || state.running) return;
+    if (el.id === "atlasJsActivity") {
+      const item = getAtlasJsCurriculumItem(String(el.value ?? ""));
+      if (!item || item.id === state.activityId) return;
+      state.activityId = item.id;
+      clearCurriculumDisplay();
+      state.curriculumEvaluationNotice = `Module 2 item selected: ${item.title}. No tests were executed; the displayed Module 2 result was cleared. Click Load activity starter or edit the code, then Run tests. Run remains free execution.`;
+      state.discardNotice = "";
+      state.error = "";
+      state.notice = "";
+      rerender();
+      return;
+    }
+    if (el.id !== "atlasJsPilot") return;
     const pilot = getAtlasJsPilot(String(el.value ?? ""));
     if (!pilot || pilot.id === state.pilotId) return;
     state.pilotId = pilot.id;
@@ -822,11 +1147,12 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.code = value;
     state.inputRevision += 1;
     const hadSession = Boolean(state.session);
-    const hadEvaluation = Boolean(state.evaluation) || Boolean(state.evalPreview) || Boolean(state.evaluationNotice);
+    const hadPilotEvaluation = Boolean(state.evaluation) || Boolean(state.evalPreview) || Boolean(state.evaluationNotice);
+    const hadCurriculumEvaluation = Boolean(state.curriculumEvaluation) || Boolean(state.curriculumEvaluationNotice);
+    const hadEvaluation = hadPilotEvaluation || hadCurriculumEvaluation;
     state.session = null;
-    state.evaluation = null;
-    state.evaluationNotice = "";
-    state.evalPreview = null;
+    clearPilotDisplay();
+    clearCurriculumDisplay();
     if (hadSession) {
       state.staleCleared = true;
       state.error = "";
@@ -836,7 +1162,12 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       state.staleCleared = true;
       state.error = "";
       state.notice = "";
-      state.discardNotice = "Editor changed. The previously displayed pilot evaluation results belonged to an earlier version of the code and have been cleared; they are not the result of the current editor text. Click Run tests to evaluate the current code.";
+      state.discardNotice = hadCurriculumEvaluation && !hadPilotEvaluation
+        ? "Editor changed. The previously displayed Module 2 activity results belonged to an earlier version of the code and have been cleared; they are not the result of the current editor text. Click Run tests to evaluate the current code."
+        : "Editor changed. The previously displayed pilot evaluation results belonged to an earlier version of the code and have been cleared; they are not the result of the current editor text. Click Run tests to evaluate the current code.";
+      if (hadCurriculumEvaluation && !hadPilotEvaluation) {
+        state.curriculumEvaluationNotice = "Editor changed. The previously displayed Module 2 activity results belonged to an earlier version of the code and have been cleared; they are not the result of the current editor text. Click Run tests to evaluate the current code.";
+      }
     }
     if (state.running && state.active) {
       state.active.editorChanged = true;
@@ -869,8 +1200,27 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       void runEvaluationTests();
       return true;
     }
+    if (action === "atlas-js-curriculum-run-tests") {
+      void runCurriculumTests();
+      return true;
+    }
     if (action === "atlas-js-load-starter") {
       loadPilotStarter();
+      return true;
+    }
+    if (action === "atlas-js-load-activity-starter") {
+      loadActivityStarter();
+      return true;
+    }
+    if (action === "atlas-js-show-hint") {
+      if (state.running) return true;
+      const item = selectedActivity();
+      const shown = shownHintsFor(item.id);
+      const total = item.hints?.length ?? 0;
+      if (shown < total) {
+        state.shownHints = { ...state.shownHints, [item.id]: shown + 1 };
+        rerender();
+      }
       return true;
     }
     if (action === "atlas-js-stop") {

@@ -944,7 +944,7 @@ export function createAtlasUI(ctx) {
   }
 
   async function change(el) {
-    if (el && el.id === "atlasJsPilot") {
+    if (el && (el.id === "atlasJsPilot" || el.id === "atlasJsActivity")) {
       jsWorkspace.change(el);
       return;
     }

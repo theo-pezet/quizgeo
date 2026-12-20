@@ -1656,6 +1656,565 @@ def test_evaluation_line_terminator_comment_parity_and_sync_conventions(jspage, 
         ctx.close()
 
 
+MODULE2_ALTERNATIVES = {
+    "atlas.js-variables-types": (
+        "function productPriceLabel(price, quantity, inStock) {\n"
+        "  const total = quantity * price;\n"
+        "  const available = String(inStock);\n"
+        "  return \"price=\" + price + \", quantity=\" + quantity + \", total=\" + total + \", available=\" + available;\n"
+        "}\n"
+    ),
+    "atlas.js-operators-metrics": (
+        "function netRevenue(price, quantity, discountPercent) {\n"
+        "  let gross = price * quantity;\n"
+        "  let net = gross - gross * discountPercent / 100;\n"
+        "  return Math.round(net * 100) / 100;\n"
+        "}\n"
+    ),
+    "atlas.js-conditions": (
+        "function shippingFee(subtotal, member) {\n"
+        "  if (subtotal <= 0 || member === true || subtotal >= 75) {\n"
+        "    return 0;\n"
+        "  }\n"
+        "  return 9.9;\n"
+        "}\n"
+    ),
+    "atlas.js-functions": (
+        "function lineTotal(price, quantity) {\n"
+        "  return quantity * price;\n"
+        "}\n"
+        "function discountAmount(gross, discountPercent) {\n"
+        "  return Math.round(gross * discountPercent) / 100;\n"
+        "}\n"
+        "function finalCharge(price, quantity, discountPercent, shippingFee) {\n"
+        "  const subtotal = lineTotal(price, quantity);\n"
+        "  const discount = discountAmount(subtotal, discountPercent);\n"
+        "  const amount = subtotal - discount + shippingFee;\n"
+        "  return Math.round(amount * 100) / 100;\n"
+        "}\n"
+    ),
+    "atlas.js-arrays-objects": (
+        "function catalogueValue(items) {\n"
+        "  let total = 0;\n"
+        "  for (let i = 0; i < items.length; i = i + 1) {\n"
+        "    total += items[i].price * items[i].quantity;\n"
+        "  }\n"
+        "  return total;\n"
+        "}\n"
+    ),
+    "atlas.js-debugging": (
+        "function orderStatus(price, quantity, isMember) {\n"
+        "  const total = price * quantity;\n"
+        "  if (total >= 100) {\n"
+        "    return \"priority\";\n"
+        "  }\n"
+        "  return isMember === true ? \"member\" : \"standard\";\n"
+        "}\n"
+    ),
+    "atlas.js-order-engine": (
+        "function calculateSubtotal(items) {\n"
+        "  let subtotal = 0;\n"
+        "  items.forEach(function (item) {\n"
+        "    subtotal = subtotal + item.price * item.quantity;\n"
+        "  });\n"
+        "  return subtotal;\n"
+        "}\n"
+        "function discountRate(customer, subtotal) {\n"
+        "  if (customer.member === true) {\n"
+        "    return subtotal >= 150 ? 0.15 : 0.10;\n"
+        "  }\n"
+        "  return subtotal >= 200 ? 0.05 : 0;\n"
+        "}\n"
+        "function shippingCost(subtotal, customer) {\n"
+        "  return (subtotal === 0 || customer.member === true || subtotal >= 75) ? 0 : 9.9;\n"
+        "}\n"
+        "function calculateOrder(order) {\n"
+        "  const subtotal = calculateSubtotal(order.items);\n"
+        "  const rate = discountRate(order.customer, subtotal);\n"
+        "  const shipping = shippingCost(subtotal, order.customer);\n"
+        "  return Math.round((subtotal - subtotal * rate + shipping) * 100) / 100;\n"
+        "}\n"
+        "function validateOrder(order) {\n"
+        "  if (order === null || typeof order !== \"object\" || Array.isArray(order)) {\n"
+        "    return false;\n"
+        "  }\n"
+        "  if (!Array.isArray(order.items)) {\n"
+        "    return false;\n"
+        "  }\n"
+        "  if (order.customer === null || typeof order.customer !== \"object\" || Array.isArray(order.customer)) {\n"
+        "    return false;\n"
+        "  }\n"
+        "  if (typeof order.customer.member !== \"boolean\") {\n"
+        "    return false;\n"
+        "  }\n"
+        "  for (let i = 0; i < order.items.length; i = i + 1) {\n"
+        "    const item = order.items[i];\n"
+        "    if (item === null || typeof item !== \"object\" || Array.isArray(item)) {\n"
+        "      return false;\n"
+        "    }\n"
+        "    if (typeof item.price !== \"number\" || !isFinite(item.price) || item.price < 0) {\n"
+        "      return false;\n"
+        "    }\n"
+        "    if (typeof item.quantity !== \"number\" || !isFinite(item.quantity) || item.quantity <= 0) {\n"
+        "      return false;\n"
+        "    }\n"
+        "    if (Math.floor(item.quantity) !== item.quantity) {\n"
+        "      return false;\n"
+        "    }\n"
+        "  }\n"
+        "  return true;\n"
+        "}\n"
+    ),
+}
+MODULE2_PARTIAL_PROJECT = (
+    "function calculateSubtotal(items) {\n"
+    "  let subtotal = 0;\n"
+    "  for (const item of items) {\n"
+    "    subtotal = subtotal + item.price * item.quantity;\n"
+    "  }\n"
+    "  return subtotal;\n"
+    "}\n"
+    "function discountRate(customer, subtotal) {\n"
+    "  if (customer.member === true) {\n"
+    "    if (subtotal >= 150) { return 0.15; }\n"
+    "    return 0.10;\n"
+    "  }\n"
+    "  if (subtotal >= 200) { return 0.05; }\n"
+    "  return 0;\n"
+    "}\n"
+    "function shippingCost(subtotal, customer) {\n"
+    "  if (subtotal === 0) { return 0; }\n"
+    "  if (customer.member === true) { return 0; }\n"
+    "  if (subtotal >= 75) { return 0; }\n"
+    "  return 9.9;\n"
+    "}\n"
+    "function calculateOrder(order) {\n"
+    "  return calculateSubtotal(order.items);\n"
+    "}\n"
+    "function validateOrder(order) {\n"
+    "  return true;\n"
+    "}\n"
+)
+
+
+def curriculum_content(page):
+    return page.evaluate("""async () => {
+      const mod = await import('/atlas/js-curriculum-content.mjs');
+      const items = {};
+      for (const item of mod.ATLAS_JS_MODULE2_WORK_ITEMS) {
+        items[item.id] = {
+          id: item.id,
+          title: item.title,
+          kind: item.kind,
+          version: item.version,
+          solutionCode: item.solutionCode,
+          starterCode: item.starterCode,
+          hints: [...item.hints],
+          skills: [...(item.skills ?? [item.skill])],
+          tests: item.tests.map((t) => ({ id: t.id, label: t.label, description: t.description })),
+          objectives: [...item.objectives],
+          prerequisites: [...item.prerequisites],
+          tasks: [...item.tasks],
+          evaluationRef: item.evaluationRef,
+          scenarioCounts: { fixed: item.scenarioCounts.fixed, generated: item.scenarioCounts.generated },
+        };
+      }
+      return {
+        items,
+        module: {
+          title: mod.ATLAS_JS_MODULE2_MODULE.title,
+          activityIds: [...mod.ATLAS_JS_MODULE2_MODULE.activityIds],
+          projectId: mod.ATLAS_JS_MODULE2_MODULE.projectId,
+        },
+      };
+    }""")
+
+
+def select_activity(p, item_id):
+    p.select_option("#atlasJsActivity", item_id)
+    wait_until(
+        p,
+        f"document.getElementById('atlasJsActivity')?.value === {json.dumps(item_id)} && "
+        f"document.getElementById('atlasJsActivityMeta')?.innerText.includes({json.dumps(item_id)})",
+    )
+
+
+def curriculum_snapshot(p):
+    return p.evaluate("""() => {
+      const overall = document.getElementById('atlasJsCurriculumEvaluationOverall');
+      return {
+        activity: document.getElementById('atlasJsActivity')?.value || null,
+        activityTitle: document.getElementById('atlasJsActivityTitle')?.innerText || '',
+        meta: document.getElementById('atlasJsActivityMeta')?.innerText || '',
+        objectives: document.getElementById('atlasJsActivityObjectives')?.innerText || '',
+        prerequisites: document.getElementById('atlasJsActivityPrerequisites')?.innerText || '',
+        activityExplanation: document.getElementById('atlasJsActivityExplanation')?.innerText || '',
+        guidedCode: document.getElementById('atlasJsGuidedExampleCode')?.textContent || '',
+        guidedNote: document.getElementById('atlasJsGuidedExampleNote')?.innerText || '',
+        brief: document.getElementById('atlasJsActivityBrief')?.innerText || '',
+        tasks: document.getElementById('atlasJsActivityTasks')?.innerText || '',
+        tests: [...document.querySelectorAll('#atlasJsActivityTests li')].map((li) => li.innerText),
+        hints: [...document.querySelectorAll('#atlasJsActivityHints p[id^="atlasJsActivityHint"]')].map((el) => el.innerText),
+        hintLabel: document.getElementById('atlasJsShowHint')?.innerText || '',
+        hintDisabled: Boolean(document.getElementById('atlasJsShowHint')?.disabled),
+        solutionCode: document.getElementById('atlasJsSolutionCode')?.textContent || '',
+        solutionExplanation: document.getElementById('atlasJsSolutionExplanation')?.textContent || '',
+        status: overall?.dataset.curriculumStatus || null,
+        outcome: overall?.dataset.curriculumOutcome || null,
+        seed: overall?.dataset.curriculumSeed || null,
+        hintsUsed: overall?.dataset.hintsUsed || null,
+        overall: overall?.innerText || '',
+        evaluationExplanation: document.getElementById('atlasJsCurriculumEvaluationExplanation')?.innerText || '',
+        checks: [...document.querySelectorAll('#atlasJsCurriculumChecks li')].map((li) => ({
+          id: li.dataset.checkId, status: li.dataset.checkStatus, text: li.innerText,
+        })),
+        skills: [...document.querySelectorAll('#atlasJsCurriculumSkills li')].map((li) => ({
+          id: li.dataset.skillId, status: li.dataset.skillStatus, text: li.innerText,
+        })),
+        rows: [...document.querySelectorAll('#atlasJsCurriculumTests li')].map((li) => ({
+          id: li.dataset.testId,
+          status: li.dataset.testStatus,
+          kind: li.dataset.scenarioKind,
+          checkId: li.dataset.checkId,
+          label: li.querySelector('[data-test-label]')?.innerText || '',
+          text: li.innerText || '',
+        })),
+        notice: document.getElementById('atlasJsCurriculumEvaluationNotice')?.innerText || '',
+        empty: Boolean(document.getElementById('atlasJsCurriculumEvaluationEmpty')),
+        running: Boolean(document.getElementById('atlasJsCurriculumEvaluationRunning')),
+        version: document.getElementById('atlasJsCurriculumEvaluationVersion')?.innerText || '',
+        code: document.getElementById('atlasJsCode')?.value || '',
+        evalPanelText: document.getElementById('atlasJsCurriculumEvaluationPanel')?.innerText || '',
+        discard: document.getElementById('atlasJsDiscardNotice')?.innerText || '',
+        runSummary: document.getElementById('atlasJsResultSummary')?.innerText || '',
+        runStatus: document.getElementById('atlasJsResultSummary')?.dataset.resultStatus || null,
+        pilotOverallCount: document.querySelectorAll('#atlasJsEvaluationOverall').length,
+      };
+    }""")
+
+
+def run_curriculum_tests(p, code=None, activity=None, timeout=40000):
+    if activity is not None:
+        select_activity(p, activity)
+    if code is not None:
+        p.fill("#atlasJsCode", code)
+    wait_until(p, "!document.getElementById('atlasJsCurriculumRunTests')?.disabled")
+    p.click("#atlasJsCurriculumRunTests")
+    wait_until(
+        p,
+        "(() => { const run = document.getElementById('atlasJsCurriculumRunTests'); const running = document.getElementById('atlasJsCurriculumEvaluationRunning'); const overall = document.getElementById('atlasJsCurriculumEvaluationOverall'); const notice = document.getElementById('atlasJsCurriculumEvaluationNotice'); const error = document.getElementById('atlasJsError'); return Boolean(run && !run.disabled && !running && (overall || notice || error)); })()",
+        timeout=timeout,
+    )
+    return curriculum_snapshot(p)
+
+
+def test_curriculum_module2_official_solutions_ui_and_debugging_starter(jspage):
+    """ATLAS JS CURRICULUM 01: the Module 2 panel exposes six activities and the
+    order-engine mini-project, and every official solution passes real Run tests
+    through the isolated Runner. The debugging starter fails with a mapped
+    runtime diagnostic."""
+    open_js_workspace(jspage)
+    content = curriculum_content(jspage)
+    items = content["items"]
+    assert list(items.keys()) == [
+        "atlas.js-variables-types",
+        "atlas.js-operators-metrics",
+        "atlas.js-conditions",
+        "atlas.js-functions",
+        "atlas.js-arrays-objects",
+        "atlas.js-debugging",
+        "atlas.js-order-engine",
+    ]
+    assert content["module"]["title"] == "Module 2 — JavaScript Fundamentals"
+    assert content["module"]["activityIds"] == list(items.keys())[:6]
+    assert content["module"]["projectId"] == "atlas.js-order-engine"
+    initial = curriculum_snapshot(jspage)
+    assert initial["activity"] == "atlas.js-variables-types"
+    assert jspage.locator("#atlasJsActivity option").count() == 7
+    assert "Activity 1 of 6" in initial["meta"]
+    assert "atlas:atlas.js-variables-types@1" in initial["meta"]
+    assert "web.js-variables-types.apply" in initial["meta"]
+    assert "const" in initial["objectives"].lower() or "declare" in initial["objectives"].lower()
+    assert "Basic arithmetic" in initial["prerequisites"]
+    assert "variable" in initial["activityExplanation"].lower()
+    assert "const price = 24" in initial["guidedCode"]
+    assert initial["guidedNote"]
+    assert "Harbor & Pine" in initial["brief"]
+    assert "productPriceLabel" in initial["brief"] and "productPriceLabel" in initial["tasks"]
+    assert len(initial["tests"]) == len(items["atlas.js-variables-types"]["tests"])
+    assert all(test_entry["label"] in " ".join(initial["tests"]) for test_entry in items["atlas.js-variables-types"]["tests"])
+    assert initial["hints"] == []
+    assert initial["hintLabel"] == "Show hint 1 of 3" and initial["hintDisabled"] is False
+    assert "function productPriceLabel" in initial["solutionCode"]
+    assert len(initial["solutionExplanation"]) > 40
+    assert initial["empty"] is True and initial["rows"] == [] and initial["status"] is None
+    assert "atlas-js-curriculum@1" in initial["version"]
+    assert "atlas-js-module2@1" in initial["version"]
+    assert "20261220" in initial["version"]
+    assert "no durable javascript credit" in initial["version"].lower()
+    assert "Run = free execution only" in initial["version"]
+    assert "Module 2 — JavaScript Fundamentals" in jspage.inner_text("#atlasJsModule2Panel")
+    assert "6 activities + mini-project" in jspage.inner_text("#atlasJsModule2Panel")
+    # Distinct commands: Run free execution and Run tests (pilot + Module 2).
+    assert jspage.locator("#atlasJsRun").count() == 1 and jspage.locator("#atlasJsRunTests").count() == 1
+    assert jspage.locator("#atlasJsCurriculumRunTests").count() == 1
+    assert jspage.inner_text("#atlasJsRun") == "Run"
+    assert jspage.inner_text("#atlasJsRunTests") == "Run tests"
+    assert jspage.inner_text("#atlasJsCurriculumRunTests") == "Run tests"
+    assert jspage.locator("#atlasJsPilot option").count() == 3, "experimental pilots remain distinct tools"
+
+    # Free Run is distinct from Run tests: executing the loaded starter freely
+    # produces an execution diagnostic, never a Module 2 evaluation result.
+    jspage.click("#atlasJsLoadActivityStarter")
+    wait_until(jspage, "document.getElementById('atlasJsCode')?.value.includes('productPriceLabel')")
+    wait_until(jspage, "!document.getElementById('atlasJsRun')?.disabled")
+    jspage.click("#atlasJsRun")
+    wait_run_done(jspage)
+    after_free = curriculum_snapshot(jspage)
+    assert after_free["runStatus"] == "ok" and "Completed (ok)" in after_free["runSummary"]
+    assert after_free["status"] is None and after_free["rows"] == []
+    assert "Run = free execution only" in after_free["version"]
+
+    for item_id, item in items.items():
+        snap = run_curriculum_tests(jspage, code=item["solutionCode"], activity=item_id)
+        assert snap["status"] == "passed", (item_id, snap["overall"], snap["evaluationExplanation"], [r for r in snap["rows"] if r["status"] != "passed"][:3])
+        assert snap["outcome"] == "independent", (item_id, snap["overall"])
+        assert snap["hintsUsed"] == "0" and snap["seed"] == "20261220"
+        fixed = item["scenarioCounts"]["fixed"]
+        generated = item["scenarioCounts"]["generated"]
+        assert len(snap["rows"]) == fixed + generated
+        assert sum(1 for row in snap["rows"] if row["kind"] == "fixed") == fixed
+        assert sum(1 for row in snap["rows"] if row["kind"] == "generated") == generated
+        assert all(row["status"] == "passed" and row["label"] == "Passed" for row in snap["rows"])
+        assert any("Expected:" in row["text"] and "Obtained:" in row["text"] for row in snap["rows"])
+        assert len(snap["checks"]) == 2 + len(item["tests"])
+        assert [check["id"] for check in snap["checks"]][:2] == ["sync-subset", "observations-valid"]
+        assert all(check["status"] == "passed" for check in snap["checks"])
+        assert len(snap["skills"]) == len(item["skills"])
+        assert all(skill["status"] == "demonstrated" for skill in snap["skills"])
+        assert "Solved on your own" in snap["overall"]
+        assert "no durable javascript credit" in snap["evaluationExplanation"].lower()
+        assert item["evaluationRef"] in snap["version"]
+        assert snap["pilotOverallCount"] == 0, "Module 2 Run tests is separate from pilot evaluation"
+        if item_id == "atlas.js-order-engine":
+            assert len(snap["skills"]) == 5
+            assert all(check["status"] == "passed" for check in snap["checks"])
+
+    # Load activity starter and exercise the debugging runtime diagnostic.
+    select_activity(jspage, "atlas.js-debugging")
+    jspage.click("#atlasJsLoadActivityStarter")
+    wait_until(jspage, "document.getElementById('atlasJsCode')?.value.includes('const details = null')")
+    loaded = curriculum_snapshot(jspage)
+    assert loaded["empty"] is True and loaded["code"].startswith("function orderStatus(")
+    assert "function orderStatus" in loaded["solutionCode"]
+    debug_snap = run_curriculum_tests(jspage)
+    assert debug_snap["status"] == "failed", debug_snap
+    assert debug_snap["outcome"] == "failed", debug_snap["outcome"]
+    assert len(debug_snap["rows"]) == 7 and all(row["status"] == "failed" for row in debug_snap["rows"])
+    assert "raised an error" in debug_snap["rows"][0]["text"]
+    assert "TypeError" in debug_snap["rows"][0]["text"] or "null" in debug_snap["rows"][0]["text"]
+    assert "Not evaluated" not in debug_snap["rows"][0]["text"]
+    assert jspage.errors == []
+
+
+def test_curriculum_module2_alternatives_incorrect_partial_hints_and_outcomes(jspage):
+    """Legitimate alternative solutions pass, every starter fails, hints switch
+    a successful attempt to solved with guidance without rewriting a displayed
+    result, the project reports partial skill success, fake console output and
+    out-of-contract code never pass."""
+    open_js_workspace(jspage)
+    content = curriculum_content(jspage)
+    items = content["items"]
+    # Legitimate alternatives across all six activities and the project.
+    for item_id, code in MODULE2_ALTERNATIVES.items():
+        snap = run_curriculum_tests(jspage, code=code, activity=item_id)
+        assert snap["status"] == "passed", (item_id, snap["overall"], [r for r in snap["rows"] if r["status"] != "passed"][:3])
+        assert snap["outcome"] == "independent", (item_id, snap["outcome"])
+        assert all(row["status"] == "passed" for row in snap["rows"])
+    # Every official starter is a failing/partial incorrect answer, never a pass.
+    for item_id, item in items.items():
+        snap = run_curriculum_tests(jspage, code=item["starterCode"], activity=item_id)
+        assert snap["status"] == "failed", (item_id, snap["overall"], snap["outcome"])
+        assert snap["outcome"] in ("failed", "partial"), (item_id, snap["outcome"])
+        assert any(row["status"] != "passed" for row in snap["rows"])
+        assert not all(row["status"] == "passed" for row in snap["rows"])
+
+    # Hints: opening a hint before a successful evaluation marks it with-help.
+    select_activity(jspage, "atlas.js-variables-types")
+    jspage.fill("#atlasJsCode", items["atlas.js-variables-types"]["solutionCode"])
+    wait_until(jspage, "!document.getElementById('atlasJsShowHint')?.disabled")
+    assert jspage.inner_text("#atlasJsShowHint") == "Show hint 1 of 3"
+    jspage.click("#atlasJsShowHint")
+    wait_until(jspage, "document.getElementById('atlasJsActivityHint1')?.innerText.includes('required format')")
+    assert jspage.inner_text("#atlasJsShowHint") == "Show hint 2 of 3"
+    helped = run_curriculum_tests(jspage)
+    assert helped["status"] == "passed" and helped["outcome"] == "with-help", helped["overall"]
+    assert helped["hintsUsed"] == "1"
+    assert "Solved with guidance" in helped["overall"]
+    assert "1 hint" in helped["evaluationExplanation"]
+    # Opening another hint after the result does not rewrite the displayed attempt.
+    jspage.click("#atlasJsShowHint")
+    wait_until(jspage, "document.getElementById('atlasJsActivityHint2')?.innerText.includes('price * quantity')")
+    still = curriculum_snapshot(jspage)
+    assert still["outcome"] == "with-help" and still["hintsUsed"] == "1"
+    assert jspage.inner_text("#atlasJsShowHint") == "Show hint 3 of 3"
+    helped2 = run_curriculum_tests(jspage)
+    assert helped2["status"] == "passed" and helped2["outcome"] == "with-help" and helped2["hintsUsed"] == "2"
+    jspage.click("#atlasJsShowHint")
+    wait_until(jspage, "document.getElementById('atlasJsActivityHint3')?.innerText.length > 0")
+    assert jspage.inner_text("#atlasJsShowHint") == "All hints shown"
+    assert jspage.locator("#atlasJsShowHint").is_disabled()
+
+    # Mini-project partial success: subtotal/discount/shipping work, total and
+    # validation are incomplete -> partial outcome with only the mapped skills.
+    partial = run_curriculum_tests(jspage, code=MODULE2_PARTIAL_PROJECT, activity="atlas.js-order-engine")
+    assert partial["status"] == "failed" and partial["outcome"] == "partial", partial["overall"]
+    assert "Partial completion" in partial["overall"]
+    skill_statuses = {skill["id"]: skill["status"] for skill in partial["skills"]}
+    assert skill_statuses == {
+        "web.js-variables-types.apply": "not-demonstrated",
+        "web.js-operators-metrics.apply": "not-demonstrated",
+        "web.js-conditions.apply": "demonstrated",
+        "web.js-functions.apply": "not-demonstrated",
+        "web.js-arrays-objects.apply": "demonstrated",
+    }
+    assert sum(1 for skill in partial["skills"] if skill["status"] == "demonstrated") == 2
+    check_statuses = {check["id"]: check["status"] for check in partial["checks"]}
+    assert check_statuses["project-subtotal"] == "passed"
+    assert check_statuses["project-discount-rate"] == "passed"
+    assert check_statuses["project-shipping-cost"] == "passed"
+    assert check_statuses["project-order-total"] == "failed"
+    assert check_statuses["project-order-validation"] == "failed"
+    assert check_statuses["sync-subset"] == "passed" and check_statuses["observations-valid"] == "passed"
+    assert "2 of 5 skills demonstrated" in partial["evaluationExplanation"]
+
+    # Fake console success and out-of-contract constructs never validate a test.
+    select_activity(jspage, "atlas.js-variables-types")
+    fake_console = (
+        "function productPriceLabel(price, quantity, inStock) {\n"
+        "  console.log('PASS');\n"
+        "  return 'wrong';\n"
+        "}\n"
+    )
+    fake = run_curriculum_tests(jspage, code=fake_console)
+    assert fake["status"] == "failed" and fake["outcome"] == "failed"
+    assert all(row["status"] == "failed" for row in fake["rows"])
+    assert "PASS" not in fake["evalPanelText"]
+    out_of_scope = (
+        "function productPriceLabel(price, quantity, inStock) {\n"
+        "  return Promise.resolve('x');\n"
+        "}\n"
+    )
+    out = run_curriculum_tests(jspage, code=out_of_scope)
+    assert out["status"] == "not-evaluated" and out["outcome"] == "not-evaluated", out["overall"]
+    assert all(row["status"] == "not-evaluated" and row["label"] == "Not evaluated" for row in out["rows"])
+    assert "outside the supported synchronous subset" in out["evalPanelText"]
+    assert "Promise" in out["evalPanelText"]
+    assert "Not evaluated" in out["evaluationExplanation"]
+
+    # Timeout and Stop on the Module 2 path are explicit Not evaluated states
+    # and the next evaluation recovers in a fresh context.
+    timeout_snap = run_curriculum_tests(jspage, code="while (true) { }", activity="atlas.js-variables-types", timeout=25000)
+    assert timeout_snap["status"] == "not-evaluated" and timeout_snap["outcome"] == "not-evaluated", timeout_snap["overall"]
+    assert all(row["status"] == "not-evaluated" for row in timeout_snap["rows"])
+    assert "Not evaluated" in timeout_snap["evaluationExplanation"]
+    jspage.fill("#atlasJsCode", "while (true) { }")
+    wait_until(jspage, "!document.getElementById('atlasJsCurriculumRunTests')?.disabled")
+    jspage.click("#atlasJsCurriculumRunTests")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'command'")
+    jspage.click("#atlasJsStop")
+    wait_until(
+        jspage,
+        "document.getElementById('atlasJsCurriculumEvaluationOverall')?.dataset.curriculumOutcome === 'not-evaluated' && !document.getElementById('atlasJsCurriculumEvaluationRunning')",
+        timeout=15000,
+    )
+    stopped = curriculum_snapshot(jspage)
+    assert stopped["status"] == "not-evaluated" and stopped["outcome"] == "not-evaluated"
+    assert "stopped" in stopped["evaluationExplanation"].lower() or "stopped" in stopped["evalPanelText"].lower()
+    recovered = run_curriculum_tests(jspage, code=items["atlas.js-variables-types"]["solutionCode"])
+    assert recovered["status"] == "passed"
+    assert jspage.errors == []
+
+
+def test_curriculum_module2_stale_results_and_no_durable_credit(jspage):
+    """Editing, changing the activity, or editing during execution clears or
+    discards Module 2 results. Passing Module 2 runs, including with hints,
+    never changes ATLAS IndexedDB, local/session storage or the passport."""
+    open_atlas(jspage)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    db_before = atlas_db_state(jspage)
+    storage_before = storage_snapshot(jspage)
+    act(jspage, "skill")
+    jspage.wait_for_selector("#atlasPassport")
+    passport_before = jspage.inner_text("#atlasPassport")
+    act(jspage, "lab")
+    jspage.locator('[data-action^="lab-"]', has_text="ATLAS").first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action=\"atlas-js-open\"]')")
+    act(jspage, "atlas-js-open")
+    jspage.wait_for_selector("#atlasJsCode")
+    wait_until(jspage, "!document.getElementById('atlasJsCurriculumRunTests')?.disabled")
+    content = curriculum_content(jspage)
+    solution = content["items"]["atlas.js-variables-types"]["solutionCode"]
+    jspage.click("#atlasJsShowHint")
+    wait_until(jspage, "!!document.getElementById('atlasJsActivityHint1')")
+    passed = run_curriculum_tests(jspage, code=solution, activity="atlas.js-variables-types")
+    assert passed["status"] == "passed" and passed["outcome"] == "with-help"
+    # Editing clears the displayed result and shows a Module 2 stale notice.
+    jspage.fill("#atlasJsCode", "// edited\n" + solution)
+    wait_until(
+        jspage,
+        "!document.getElementById('atlasJsCurriculumEvaluationOverall') && "
+        "document.getElementById('atlasJsCurriculumEvaluationNotice')?.innerText.includes('cleared')",
+    )
+    edited = curriculum_snapshot(jspage)
+    assert edited["rows"] == [] and edited["status"] is None and edited["empty"] is False
+    assert "Module 2" in edited["notice"]
+    assert "not the result of the current editor text" in edited["notice"]
+    assert "Module 2" in edited["discard"]
+    assert "not the result of the current editor text" in edited["discard"]
+    # Changing the activity clears a displayed result too.
+    rerun = run_curriculum_tests(jspage, code=solution)
+    assert rerun["status"] == "passed"
+    select_activity(jspage, "atlas.js-operators-metrics")
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumEvaluationNotice')?.innerText.includes('Module 2 item selected')")
+    changed = curriculum_snapshot(jspage)
+    assert changed["rows"] == [] and changed["status"] is None
+    assert "Module 2 item selected" in changed["notice"]
+    # Code change during a running evaluation discards the arriving result.
+    select_activity(jspage, "atlas.js-variables-types")
+    jspage.fill("#atlasJsCode", "while (true) { }")
+    wait_until(jspage, "!document.getElementById('atlasJsCurriculumRunTests')?.disabled")
+    jspage.click("#atlasJsCurriculumRunTests")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'command'")
+    jspage.fill("#atlasJsCode", solution)
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumEvaluationRunning')?.innerText.includes('discarded')")
+    jspage.click("#atlasJsStop")
+    wait_until(
+        jspage,
+        "document.getElementById('atlasJsCurriculumEvaluationNotice')?.innerText.includes('discarded') && !document.getElementById('atlasJsCurriculumEvaluationRunning')",
+        timeout=15000,
+    )
+    discarded = curriculum_snapshot(jspage)
+    assert discarded["status"] is None and discarded["rows"] == [] and discarded["running"] is False
+    assert "discarded and are not displayed for the current code" in discarded["notice"]
+    # No durable credit, database, storage or passport change after Module 2.
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    db_after = atlas_db_state(jspage)
+    storage_after = storage_snapshot(jspage)
+    assert db_after == db_before, "Module 2 evaluation must not write ATLAS IndexedDB attempts, drafts, help or revisions"
+    assert storage_after == storage_before, "Module 2 evaluation must not add local/session storage keys"
+    db_json = json.dumps(db_after)
+    assert "productPriceLabel" not in db_json and "orderStatus" not in db_json and "PASS" not in db_json
+    act(jspage, "skill")
+    jspage.wait_for_selector("#atlasPassport")
+    passport_after = jspage.inner_text("#atlasPassport")
+    assert passport_after == passport_before, "Module 2 must not modify passport evidence"
+    assert "JavaScript" not in passport_after
+    assert jspage.errors == []
+
+
 def test_js_runner_security_headers_and_origin_boundaries(js_origins, jspage):
     import http.client
 

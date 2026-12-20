@@ -18,6 +18,13 @@ bornés/reproductibles par graine (attendus calculés dans le correcteur hôte) 
 `summarizeAtlasJsEvaluation` exige exactement un résultat valide par scénario
 attendu et transforme toute incohérence en résultat technique non évalué.
 Preuves et limites : `ATLAS-JS-EVALUATION-REVIEW-01-REPORT.md`.
+**Module 2 — JavaScript Fundamentals (curriculum expérimental local) :** voir
+`academy/atlas/JS-CURRICULUM.md` et `ATLAS-JS-CURRICULUM-01-REPORT.md` —
+six activités progressives + mini-projet `atlas.js-order-engine`, contrat
+`atlas-js-curriculum@1`, référentiels `atlas:atlas.js-*@1`, scénarios fixes et
+générés, correcteur hôte, `Run` libre distinct de `Run tests` ; aucune
+extension du sous-ensemble synchrone, aucun crédit durable ni persistance,
+pilotes expérimentaux conservés séparément.
 
 ## 1. Périmètre et garanties
 
