@@ -131,6 +131,13 @@ function isIdentPart(ch) {
 function isDigit(ch) {
   return ch >= "0" && ch <= "9";
 }
+// ECMAScript LineTerminator code points: LF, CR, LS and PS. CRLF is a single
+// line terminator sequence. The lexer must track all of them exactly like the
+// engine: a single-line comment ends at CR/LS/PS too, and token line numbers
+// (used for ASI and diagnostics) advance on every line terminator.
+function isLineTerminator(ch) {
+  return ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029";
+}
 
 function tokenize(source) {
   const tokens = [];
@@ -140,16 +147,36 @@ function tokenize(source) {
   const len = source.length;
   const startLine = () => line;
   const startColumn = () => column;
-  function advance(count = 1) {
-    for (let k = 0; k < count; k++) {
+  // Advance `count` UTF-16 code units. By default ECMAScript line terminators
+  // update line/column and CRLF counts as one break; inside a string literal
+  // raw U+2028/U+2029 are ordinary characters (options.lineBreaks = false).
+  function advance(count = 1, options = {}) {
+    const lineBreaks = options.lineBreaks !== false;
+    let remaining = count;
+    while (remaining > 0 && i < len) {
       const ch = source[i];
-      if (ch === "\n") {
+      if (lineBreaks && ch === "\r") {
+        if (source[i + 1] === "\n") {
+          i += 2;
+          remaining -= 2;
+        } else {
+          i += 1;
+          remaining -= 1;
+        }
         line += 1;
         column = 1;
-      } else {
-        column += 1;
+        continue;
+      }
+      if (lineBreaks && (ch === "\n" || ch === "\u2028" || ch === "\u2029")) {
+        i += 1;
+        remaining -= 1;
+        line += 1;
+        column = 1;
+        continue;
       }
       i += 1;
+      remaining -= 1;
+      column += 1;
     }
   }
   function push(type, value, l, c) {
@@ -176,7 +203,7 @@ function tokenize(source) {
         advance();
         if (i >= len) throw new SubsetError("syntax-error", "Unterminated string escape.", l, c);
         const esc = source[i];
-        if (esc === "\n" || esc === "\r") {
+        if (isLineTerminator(esc)) {
           throw new SubsetError("out-of-scope", "Line-continuation escapes in strings are outside the supported synchronous subset.", l, c);
         }
         const simple = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f", v: "\v", "0": "\0", "\\": "\\", "'": "'", '"': '"' };
@@ -211,7 +238,9 @@ function tokenize(source) {
         throw new SubsetError("syntax-error", `Unsupported string escape "\\${String(esc).slice(0, 8)}".`, l, c);
       }
       out += ch;
-      advance();
+      // Raw U+2028/U+2029 are allowed by ES2019/QuickJS inside string literals
+      // and are data, not source line breaks: preserve the current line.
+      advance(1, { lineBreaks: false });
     }
     throw new SubsetError("syntax-error", "Unterminated string literal.", l, c);
   }
@@ -250,15 +279,22 @@ function tokenize(source) {
   }
   while (i < len) {
     const ch = source[i];
-    if (ch === " " || ch === "\t" || ch === "\r" || ch === "\n" || ch === "\f" || ch === "\v") {
+    if (ch === " " || ch === "\t" || ch === "\f" || ch === "\v" || isLineTerminator(ch)) {
       advance();
       continue;
     }
     const l = startLine();
     const c = startColumn();
+    // Annex B HTML-like open comments (`<!--`) are recognized by script-goal
+    // engines such as QuickJS even mid-line, where this subset would read
+    // `< ! --`. Reject the contiguous marker structurally so accepted code is
+    // never partially commented out by the engine.
+    if (ch === "<" && source.startsWith("<!--", i)) {
+      throw new SubsetError("out-of-scope", "HTML-like comments (<!-- ...) are outside the supported synchronous subset.", l, c);
+    }
     if (ch === "/" && source[i + 1] === "/") {
       advance(2);
-      while (i < len && source[i] !== "\n") advance();
+      while (i < len && !isLineTerminator(source[i])) advance();
       continue;
     }
     if (ch === "/" && source[i + 1] === "*") {
@@ -489,13 +525,14 @@ class Parser {
   }
   parseProgram() {
     const body = [];
-    while (!this.is("eof")) body.push(this.parseStatement());
+    while (!this.is("eof")) body.push(this.parseStatement({ singleStatement: false }));
     return this.node("Program", { body });
   }
-  parseStatement() {
+  parseStatement(options = {}) {
     this.enter();
     try {
       const tok = this.current();
+      const singleStatement = options.singleStatement === true;
       if (tok.type === "punct") {
         if (tok.value === ";") {
           this.advance();
@@ -505,11 +542,19 @@ class Parser {
       }
       if (tok.type === "word") {
         if (tok.value === "var" || tok.value === "let" || tok.value === "const") {
+          if (singleStatement && tok.value !== "var") {
+            throw this.error("syntax-error", `Lexical declarations (${tok.value}) cannot appear in a single-statement context.`, tok);
+          }
           const decl = this.parseVariableDeclaration(false);
           this.consumeSemicolon();
           return decl;
         }
-        if (tok.value === "function") return this.parseFunctionDeclaration();
+        if (tok.value === "function") {
+          if (singleStatement) {
+            throw this.error("syntax-error", "Function declarations cannot appear in a single-statement context.", tok);
+          }
+          return this.parseFunctionDeclaration();
+        }
         if (tok.value === "if") return this.parseIfStatement();
         if (tok.value === "while") return this.parseWhileStatement();
         if (tok.value === "do") return this.parseDoWhileStatement();
@@ -537,7 +582,7 @@ class Parser {
     const body = [];
     while (!this.isPunct("}")) {
       if (this.is("eof")) throw this.error("syntax-error", "Unterminated block; expected \"}\".");
-      body.push(this.parseStatement());
+      body.push(this.parseStatement({ singleStatement: false }));
     }
     this.expect("}");
     return this.node("BlockStatement", { body });
@@ -640,11 +685,11 @@ class Parser {
     this.expect("(");
     const test = this.parseExpression();
     this.expect(")");
-    const consequent = this.parseStatement();
+    const consequent = this.parseStatement({ singleStatement: true });
     let alternate = null;
     if (this.isWord("else")) {
       this.advance();
-      alternate = this.parseStatement();
+      alternate = this.parseStatement({ singleStatement: true });
     }
     return this.node("IfStatement", { test, consequent, alternate });
   }
@@ -656,7 +701,7 @@ class Parser {
     this.loopDepth += 1;
     let body;
     try {
-      body = this.parseStatement();
+      body = this.parseStatement({ singleStatement: true });
     } finally {
       this.loopDepth -= 1;
     }
@@ -667,7 +712,7 @@ class Parser {
     this.loopDepth += 1;
     let body;
     try {
-      body = this.parseStatement();
+      body = this.parseStatement({ singleStatement: true });
     } finally {
       this.loopDepth -= 1;
     }
@@ -701,7 +746,7 @@ class Parser {
         this.loopDepth += 1;
         let body;
         try {
-          body = this.parseStatement();
+          body = this.parseStatement({ singleStatement: true });
         } finally {
           this.loopDepth -= 1;
         }
@@ -757,7 +802,7 @@ class Parser {
     this.loopDepth += 1;
     let body;
     try {
-      body = this.parseStatement();
+      body = this.parseStatement({ singleStatement: true });
     } finally {
       this.loopDepth -= 1;
     }
@@ -1112,15 +1157,21 @@ function validateAst(program) {
       this.parent = parent;
       this.isFunction = isFunction;
       this.names = new Set();
+      this.lexicalOwners = new Map();
+      this.varNames = new Set();
+      this.functionVarNames = new Set();
+      this.paramNames = new Set();
     }
-    declare(name, tok = null) {
-      if (this.names.has(name)) {
-        // Duplicate declarations are a syntax-level issue only when they are
-        // lexical; keeping this lenient lets the engine raise its SyntaxError
-        // while no success is possible. Still reject reserved names explicitly.
-        return;
-      }
+    declarePlain(name) {
       this.names.add(name);
+    }
+    declareParam(name) {
+      this.names.add(name);
+      this.paramNames.add(name);
+    }
+    declareVarName(name) {
+      this.names.add(name);
+      this.varNames.add(name);
     }
     has(name) {
       for (let scope = this; scope; scope = scope.parent) {
@@ -1137,16 +1188,39 @@ function validateAst(program) {
   function isFunctionNode(node) {
     return node && (node.type === "FunctionDeclaration" || node.type === "FunctionExpression");
   }
+  function declareLexical(scope, name, owner, loc) {
+    const existing = scope.lexicalOwners.get(name);
+    if (existing) {
+      if (existing.owner === owner) return;
+      throw new SubsetError("syntax-error", `Identifier "${name}" has already been declared in this scope.`, loc?.line ?? 1, loc?.column ?? 1);
+    }
+    if (scope.varNames.has(name) || scope.functionVarNames.has(name)) {
+      throw new SubsetError("syntax-error", `Identifier "${name}" conflicts with a var/function declaration in the same scope.`, loc?.line ?? 1, loc?.column ?? 1);
+    }
+    if (scope.paramNames.has(name)) {
+      throw new SubsetError("syntax-error", `Identifier "${name}" conflicts with a parameter in the same scope.`, loc?.line ?? 1, loc?.column ?? 1);
+    }
+    scope.lexicalOwners.set(name, { owner, line: loc?.line ?? 1, column: loc?.column ?? 1 });
+    scope.names.add(name);
+  }
+  function declareVarLikeFunction(scope, name, loc) {
+    if (scope.lexicalOwners.has(name)) {
+      throw new SubsetError("syntax-error", `Identifier "${name}" conflicts with a lexical declaration in the same scope.`, loc?.line ?? 1, loc?.column ?? 1);
+    }
+    scope.names.add(name);
+    scope.functionVarNames.add(name);
+  }
   function collectVarsAndFunctions(node, fnScope) {
     if (!node) return;
     if (isFunctionNode(node)) {
-      if (node.type === "FunctionDeclaration" && node.id) fnScope.declare(node.id.name);
-      // Do not descend into the nested function body for var/function hoisting.
+      // Do not descend into nested function bodies for var hoisting; function
+      // declaration bindings are handled by collectDirectLexical with strict
+      // block-scoping rules (block functions are lexical in blocks).
       return;
     }
     if (node.type === "VariableDeclaration") {
       if (node.kind === "var") {
-        for (const decl of node.declarations) fnScope.declare(decl.id.name);
+        for (const decl of node.declarations) fnScope.declareVarName(decl.id.name);
       }
       for (const decl of node.declarations) if (decl.init) collectVarsAndFunctions(decl.init, fnScope);
       return;
@@ -1177,21 +1251,42 @@ function validateAst(program) {
   function collectDirectLexical(block, scope) {
     for (const stmt of block.body) {
       if (stmt.type === "VariableDeclaration" && stmt.kind !== "var") {
-        for (const decl of stmt.declarations) scope.declare(decl.id.name);
+        for (const decl of stmt.declarations) {
+          declareLexical(scope, decl.id.name, decl, decl.id);
+        }
       }
       if (stmt.type === "FunctionDeclaration" && stmt.id) {
-        // Function declarations are hoisted to the nearest function scope by
-        // collectVarsAndFunctions; also visible in this block.
-        scope.declare(stmt.id.name);
+        // Strict-mode semantics of the trusted wrapper: a function declared
+        // directly in a program/function body is var-like (duplicates allowed,
+        // conflicts with lexical names in that scope); a function declared in a
+        // nested block is block-scoped lexical and never leaks outside it.
+        if (scope.isFunction) declareVarLikeFunction(scope, stmt.id.name, stmt.id);
+        else declareLexical(scope, stmt.id.name, stmt, stmt.id);
       }
+    }
+  }
+  function checkVarLexicalConflicts(scope, name, loc) {
+    let current = scope;
+    while (current) {
+      if (current.lexicalOwners.has(name)) {
+        throw new SubsetError("syntax-error", `Identifier "${name}" conflicts with a lexical declaration in an enclosing scope.`, loc?.line ?? 1, loc?.column ?? 1);
+      }
+      if (current.isFunction) break;
+      current = current.parent;
     }
   }
   function declareVariableDeclaration(node, scope) {
     if (node.kind === "var") {
-      const fnScope = nearestFunctionScope(scope);
-      for (const decl of node.declarations) fnScope.declare(decl.id.name);
+      if (nearestFunctionScope(scope) === null) {
+        throw new SubsetError("syntax-error", "var declaration outside a function/program scope.", 1, 1);
+      }
+      for (const decl of node.declarations) {
+        checkVarLexicalConflicts(scope, decl.id.name, decl.id);
+        const fnScope = nearestFunctionScope(scope);
+        fnScope.declareVarName(decl.id.name);
+      }
     } else {
-      for (const decl of node.declarations) scope.declare(decl.id.name);
+      for (const decl of node.declarations) declareLexical(scope, decl.id.name, decl, decl.id);
     }
   }
   function visitExpression(node, scope) {
@@ -1235,14 +1330,24 @@ function validateAst(program) {
   }
   function visitFunction(node, outerScope) {
     const fnScope = new Scope(outerScope, true);
-    if (node.type === "FunctionExpression" && node.id) fnScope.declare(node.id.name);
-    for (const param of node.params) fnScope.declare(param.name);
+    if (node.type === "FunctionExpression" && node.id) fnScope.declarePlain(node.id.name);
+    for (const param of node.params) fnScope.declareParam(param.name);
     collectVarsAndFunctions(node.body, fnScope);
-    visitBlock(node.body, fnScope);
+    // The function body shares the function scope: direct lexical declarations
+    // conflict with parameters/vars/functions, while nested blocks shadow.
+    collectDirectLexical(node.body, fnScope);
+    for (const stmt of node.body.body) visitStatement(stmt, fnScope);
   }
-  function visitBlock(node, outerScope) {
+  function visitBlock(node, outerScope, options = {}) {
     const blockScope = new Scope(outerScope, false);
     collectDirectLexical(node, blockScope);
+    if (options.conflictNames) {
+      for (const [name, info] of blockScope.lexicalOwners) {
+        if (options.conflictNames.has(name)) {
+          throw new SubsetError("syntax-error", `Identifier "${name}" conflicts with the catch parameter of the enclosing catch clause.`, info.line, info.column);
+        }
+      }
+    }
     for (const stmt of node.body) visitStatement(stmt, blockScope);
   }
   function visitStatement(node, scope) {
@@ -1258,7 +1363,6 @@ function validateAst(program) {
         return;
       }
       case "FunctionDeclaration": {
-        if (node.id) (nearestFunctionScope(scope) ?? scope).declare(node.id.name);
         visitFunction(node, scope);
         return;
       }
@@ -1281,9 +1385,6 @@ function validateAst(program) {
       case "ForStatement": {
         const loopScope = new Scope(scope, false);
         if (node.init) {
-          if (node.init.type === "VariableDeclaration" && node.init.kind !== "var") {
-            for (const decl of node.init.declarations) loopScope.declare(decl.id.name);
-          }
           if (node.init.type === "VariableDeclaration") visitStatement(node.init, loopScope);
           else visitExpression(node.init, loopScope);
         }
@@ -1294,9 +1395,6 @@ function validateAst(program) {
       }
       case "ForOfStatement": {
         const loopScope = new Scope(scope, false);
-        if (node.left.type === "VariableDeclaration" && node.left.kind !== "var") {
-          for (const decl of node.left.declarations) loopScope.declare(decl.id.name);
-        }
         if (node.left.type === "VariableDeclaration") visitStatement(node.left, loopScope);
         visitExpression(node.iterable, loopScope);
         visitStatement(node.body, loopScope);
@@ -1310,8 +1408,12 @@ function validateAst(program) {
         visitBlock(node.block, scope);
         if (node.handler) {
           const catchScope = new Scope(scope, false);
-          if (node.handler.param) catchScope.declare(node.handler.param.name);
-          visitBlock(node.handler.body, catchScope);
+          const conflictNames = new Set();
+          if (node.handler.param) {
+            catchScope.declarePlain(node.handler.param.name);
+            conflictNames.add(node.handler.param.name);
+          }
+          visitBlock(node.handler.body, catchScope, { conflictNames });
         }
         if (node.finalizer) visitBlock(node.finalizer, scope);
         return;

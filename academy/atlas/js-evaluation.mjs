@@ -23,9 +23,16 @@ import { sanitizeHtml, parseHtml, walk, textContent } from "./html.mjs";
 import { ATLAS_JS_DEMO_HTML, ATLAS_JS_DEMO_CSS } from "./js-demo.mjs";
 import { buildAtlasJsDocument } from "./js-document.mjs";
 import { friendlyJsError, technicalJsError } from "./js-diagnostics.mjs";
+import { stream } from "../sim/prng.mjs";
 
 export const ATLAS_JS_EVALUATION_CONTRACT = "atlas-js-evaluation@1";
 export const ATLAS_JS_EVALUATION_REFERENTIAL = "atlas-js-evaluation-pilot@1";
+export const ATLAS_JS_EVALUATION_DEFAULT_SEED = 20261220;
+export const ATLAS_JS_EVALUATION_GENERATED_COUNTS = Object.freeze({
+  "pilot-revenue": 3,
+  "pilot-cart-total": 3,
+  "pilot-dom-counter": 3,
+});
 export const ATLAS_JS_EVALUATION_STATUSES = Object.freeze(["passed", "failed", "not-evaluated"]);
 export const ATLAS_JS_EVALUATION_STATUS_LABELS = Object.freeze({
   passed: "Pilot tests passed",
@@ -35,6 +42,14 @@ export const ATLAS_JS_EVALUATION_STATUS_LABELS = Object.freeze({
 
 const DOM_OBSERVE_IDS = Object.freeze(["qty", "cart-total"]);
 const DOM_ZERO_TEXT = Object.freeze({ qty: "0", "cart-total": "Total: 0 €" });
+const SUMMARY_RESULT_KEYS = new Set([
+  "scenarioId", "label", "status", "reasonCode", "expectedDisplay", "observedDisplay", "explanation", "technical", "generated",
+]);
+const FAILURE_REASON_CODES = new Set(["value-mismatch", "type-mismatch", "runtime-error"]);
+const NOT_EVALUATED_REASON_CODES = new Set([
+  "out-of-scope", "syntax-error", "code-too-large", "timeout", "stopped", "memory", "stack",
+  "output_limit", "microtask_limit", "dom_limit", "runner_error", "protocol", "technical", "not-run", "error",
+]);
 
 export const ATLAS_JS_PILOTS = Object.freeze([
   Object.freeze({
@@ -98,6 +113,128 @@ export function getAtlasJsPilot(id) {
   return PILOT_BY_ID.get(id) ?? null;
 }
 
+export function isValidAtlasJsEvaluationSeed(seed) {
+  return Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff;
+}
+
+function normalizeEvaluationSeed(seed) {
+  if (seed === undefined) return ATLAS_JS_EVALUATION_DEFAULT_SEED;
+  if (!isValidAtlasJsEvaluationSeed(seed)) {
+    throw Error("Evaluation seed must be an unsigned 32-bit integer.");
+  }
+  return seed;
+}
+
+// Generated scenarios are bounded, deterministic for a given seed, and their
+// expected values are computed here in the trusted host corrector. They are
+// kept alongside (never instead of) the five/five/three fixed scenarios. They
+// improve pedagogical coverage and resist constant/fixed-only lookup answers;
+// they are not presented as a tamper-proof anti-cheat device: evaluation is
+// entirely local and the generator/seed are public.
+function generateRevenueScenarios(seed) {
+  const rand = stream(seed, "atlas-js-evaluation.pilot-revenue.generated@1");
+  const fixedExpected = new Set([50, 0, 7.5, 10000]);
+  const seen = new Set();
+  const out = [];
+  let attempts = 0;
+  const count = ATLAS_JS_EVALUATION_GENERATED_COUNTS["pilot-revenue"];
+  while (out.length < count && attempts < 500) {
+    attempts += 1;
+    // Quarter-euro prices and integer quantities keep binary products exact
+    // for every mathematically equivalent legitimate solution.
+    const price = (1 + Math.floor(rand() * 396)) / 4; // 0.25 .. 99.00
+    const quantity = 1 + Math.floor(rand() * 24); // 1 .. 24
+    const expected = price * quantity;
+    if (fixedExpected.has(expected) || seen.has(expected)) continue;
+    seen.add(expected);
+    const index = out.length + 1;
+    out.push(Object.freeze({
+      id: `generated-${index}`,
+      label: `Generated ${index}: price ${price}, quantity ${quantity}`,
+      args: Object.freeze([price, quantity]),
+      clicks: Object.freeze([]),
+      expectedNumber: expected,
+      generated: true,
+    }));
+  }
+  if (out.length !== count) throw Error("Generated revenue scenarios could not be built within bounds.");
+  return out;
+}
+
+function generateCartScenarios(seed) {
+  const rand = stream(seed, "atlas-js-evaluation.pilot-cart-total.generated@1");
+  const fixedExpected = new Set([40, 0, 28, 5, 17]);
+  const seen = new Set();
+  const out = [];
+  const sizes = [4, 5, 6]; // bounded variable sizes, distinct from fixed carts 0..3
+  for (let i = sizes.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    const tmp = sizes[i];
+    sizes[i] = sizes[j];
+    sizes[j] = tmp;
+  }
+  const count = ATLAS_JS_EVALUATION_GENERATED_COUNTS["pilot-cart-total"];
+  for (let n = 0; n < count; n += 1) {
+    let built = null;
+    let attempts = 0;
+    while (!built && attempts < 500) {
+      attempts += 1;
+      const size = sizes[n];
+      const items = [];
+      let total = 0;
+      for (let k = 0; k < size; k += 1) {
+        let price = (1 + Math.floor(rand() * 160)) / 4; // 0.25 .. 40.00 (quarters)
+        let quantity = Math.floor(rand() * 8); // 0 .. 7
+        if (k === 0) {
+          quantity = 1 + Math.floor(rand() * 7); // positive first line keeps total > 0
+          if (Number.isInteger(price)) price += 0.25; // guarantee a decimal price
+        }
+        if (k === size - 1) quantity = 0; // guaranteed zero-quantity line
+        const item = Object.freeze({ price, quantity });
+        items.push(item);
+        total += price * quantity;
+      }
+      if (fixedExpected.has(total) || seen.has(total)) continue;
+      seen.add(total);
+      const index = n + 1;
+      built = Object.freeze({
+        id: `generated-${index}`,
+        label: `Generated ${index}: ${size} items with decimal prices and a zero-quantity item`,
+        args: Object.freeze([Object.freeze(items)]),
+        clicks: Object.freeze([]),
+        expectedNumber: total,
+        generated: true,
+      });
+    }
+    if (!built) throw Error("Generated cart scenarios could not be built within bounds.");
+    out.push(built);
+  }
+  return out;
+}
+
+function generateDomScenarios(seed) {
+  const rand = stream(seed, "atlas-js-evaluation.pilot-dom-counter.generated@1");
+  const candidates = [2, 4, 5, 6, 7, 8];
+  for (let i = candidates.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    const tmp = candidates[i];
+    candidates[i] = candidates[j];
+    candidates[j] = tmp;
+  }
+  const count = ATLAS_JS_EVALUATION_GENERATED_COUNTS["pilot-dom-counter"];
+  return candidates.slice(0, count).map((clickCount, index) => Object.freeze({
+    id: `generated-${index + 1}`,
+    label: `Generated ${index + 1}: ${clickCount} controlled clicks on #add-item`,
+    args: Object.freeze([]),
+    clicks: Object.freeze(Array(clickCount).fill("add-item")),
+    expectedDom: Object.freeze({
+      qty: String(clickCount),
+      "cart-total": `Total: ${clickCount * 40} €`,
+    }),
+    generated: true,
+  }));
+}
+
 function expectedDisplayFor(pilot, scenario) {
   if (pilot.mode === "dom") {
     return DOM_OBSERVE_IDS.map((id) => `${id} = ${JSON.stringify(scenario.expectedDom[id])}`).join(", ");
@@ -138,6 +275,7 @@ function baseScenarioResult(pilot, scenario) {
     observedDisplay: "not evaluated",
     explanation: "Not evaluated.",
     technical: "",
+    generated: scenario.generated === true,
   };
 }
 
@@ -313,18 +451,164 @@ export function createSkippedScenarioResult(pilot, scenario, previous) {
   return notEvaluated(pilot, scenario, reasonCode, "Not evaluated — this test was not run." + message);
 }
 
+function summaryInconsistencyResult(expectedEntry, message) {
+  return {
+    scenarioId: expectedEntry.id,
+    label: expectedEntry.label,
+    status: "not-evaluated",
+    reasonCode: "technical",
+    expectedDisplay: "not evaluated",
+    observedDisplay: "not evaluated",
+    explanation: `Not evaluated — ${message}.`,
+    technical: "",
+    generated: expectedEntry.generated === true,
+  };
+}
+
+function validateSummaryScenarioResult(result, expectedById, seenIds) {
+  if (!result || typeof result !== "object" || Array.isArray(result)) return "result is not an object";
+  if (typeof result.scenarioId !== "string" || !result.scenarioId) return "missing scenarioId";
+  if (!expectedById.has(result.scenarioId)) return `unknown scenario id "${result.scenarioId.slice(0, 64)}"`;
+  if (seenIds.has(result.scenarioId)) return `duplicate result for scenario "${result.scenarioId}"`;
+  for (const key of Object.keys(result)) {
+    if (!SUMMARY_RESULT_KEYS.has(key)) return `unexpected field "${String(key).slice(0, 40)}"`;
+  }
+  for (const key of ["scenarioId", "label", "status", "reasonCode", "expectedDisplay", "observedDisplay", "explanation", "technical"]) {
+    if (!Object.prototype.hasOwnProperty.call(result, key)) return `missing field "${key}"`;
+  }
+  if (typeof result.label !== "string" || !result.label.length || result.label.length > 400) return "invalid label";
+  if (!ATLAS_JS_EVALUATION_STATUSES.includes(result.status)) return `invalid status "${String(result.status).slice(0, 32)}"`;
+  if (!(result.reasonCode === null || (typeof result.reasonCode === "string" && result.reasonCode.length > 0 && result.reasonCode.length <= 64))) return "invalid reasonCode";
+  if (typeof result.expectedDisplay !== "string" || !result.expectedDisplay.length || result.expectedDisplay.length > 1000) return "invalid expectedDisplay";
+  if (typeof result.observedDisplay !== "string" || !result.observedDisplay.length || result.observedDisplay.length > 1000) return "invalid observedDisplay";
+  if (typeof result.explanation !== "string" || !result.explanation.length || result.explanation.length > 2000) return "invalid explanation";
+  if (typeof result.technical !== "string" || result.technical.length > 400) return "invalid technical";
+  if (Object.prototype.hasOwnProperty.call(result, "generated") && typeof result.generated !== "boolean") return "invalid generated flag";
+  if (result.status === "passed") {
+    if (result.reasonCode !== null) return "passed status requires a null reasonCode";
+    if (result.observedDisplay === "not evaluated") return "passed status requires an observation";
+    if (/^\s*(not evaluated|test failed)/i.test(result.explanation)) return "passed status conflicts with its explanation";
+  } else if (result.status === "failed") {
+    if (typeof result.reasonCode !== "string") return "failed status requires a reasonCode";
+    if (NOT_EVALUATED_REASON_CODES.has(result.reasonCode)) return "failed status conflicts with its reasonCode";
+    if (/^\s*not evaluated/i.test(result.explanation)) return "failed status conflicts with its explanation";
+  } else {
+    if (typeof result.reasonCode !== "string") return "not-evaluated status requires a reasonCode";
+    if (FAILURE_REASON_CODES.has(result.reasonCode) || result.reasonCode === "failed" || result.reasonCode === "passed" || result.reasonCode === "not-evaluated") {
+      return "not-evaluated status conflicts with its reasonCode";
+    }
+    if (result.observedDisplay !== "not evaluated") return "not-evaluated status must not expose an observation";
+  }
+  return null;
+}
+
+// Integrity-hardened summary: a global "passed" requires exactly one valid
+// result for every expected scenario (fixed + generated from the plan), with
+// coherent status/fields. Unknown ids, duplicates, missing/extra results,
+// malformed results or incompatible statuses make the whole summary
+// "not-evaluated" (technical) instead of a false success.
 export function summarizeAtlasJsEvaluation(pilot, results, meta = {}) {
-  const safeResults = Array.isArray(results) ? results : [];
-  const total = pilot.scenarios.length;
+  const rawMeta = meta && typeof meta === "object" && !Array.isArray(meta) ? meta : {};
+  const expectedSource = rawMeta.expectedScenarios ?? rawMeta.scenarios ?? rawMeta.plan?.scenarios ?? (pilot && Array.isArray(pilot.scenarios) ? pilot.scenarios : null);
+  const restMeta = { ...rawMeta };
+  delete restMeta.expectedScenarios;
+  delete restMeta.scenarios;
+  delete restMeta.plan;
+
+  let expectedError = null;
+  const expected = [];
+  if (!Array.isArray(expectedSource)) {
+    expectedError = "missing expected scenario list";
+  } else {
+    const seenExpected = new Set();
+    for (const scenario of expectedSource) {
+      if (!scenario || typeof scenario !== "object" || Array.isArray(scenario)) { expectedError = "malformed expected scenario"; break; }
+      if (typeof scenario.id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(scenario.id)) { expectedError = "malformed expected scenario id"; break; }
+      if (seenExpected.has(scenario.id)) { expectedError = `duplicate expected scenario id "${scenario.id}"`; break; }
+      seenExpected.add(scenario.id);
+      expected.push({
+        id: scenario.id,
+        label: typeof scenario.label === "string" && scenario.label.length ? scenario.label.slice(0, 400) : scenario.id,
+        generated: scenario.generated === true,
+      });
+    }
+  }
+  const expectedById = new Map(expected.map((entry) => [entry.id, entry]));
+  let integrityError = expectedError;
+  const list = Array.isArray(results) ? results : null;
+  if (!integrityError && list === null) integrityError = "results must be an array";
+  if (!integrityError && list.length !== expected.length) {
+    integrityError = `expected exactly ${expected.length} results for the expected scenarios, received ${list.length}`;
+  }
+  if (!integrityError) {
+    const seenIds = new Set();
+    for (const result of list) {
+      const shapeError = validateSummaryScenarioResult(result, expectedById, seenIds);
+      if (shapeError) {
+        integrityError = shapeError;
+        break;
+      }
+      seenIds.add(result.scenarioId);
+    }
+    if (!integrityError) {
+      for (const entry of expected) {
+        if (!seenIds.has(entry.id)) {
+          integrityError = `missing result for scenario "${entry.id}"`;
+          break;
+        }
+      }
+    }
+  }
+
+  const baseMetaFields = {
+    contract: ATLAS_JS_EVALUATION_CONTRACT,
+    referentialVersion: ATLAS_JS_EVALUATION_REFERENTIAL,
+    pilotId: pilot?.id ?? "unknown",
+    pilotTitle: pilot?.title ?? "Unknown pilot",
+  };
+
+  if (integrityError) {
+    const safeError = String(integrityError).slice(0, 240);
+    const placeholders = expected.map((entry) => summaryInconsistencyResult(entry, `result set failed the integrity check (${safeError})`));
+    return {
+      ...restMeta,
+      ...baseMetaFields,
+      seed: restMeta.seed ?? null,
+      total: expected.length,
+      fixedScenarioCount: restMeta.fixedScenarioCount ?? pilot?.scenarios?.length ?? 0,
+      generatedScenarioCount: restMeta.generatedScenarioCount ?? Math.max(0, expected.length - (pilot?.scenarios?.length ?? 0)),
+      passedCount: 0,
+      failedCount: 0,
+      notEvaluatedCount: expected.length,
+      status: "not-evaluated",
+      statusLabel: ATLAS_JS_EVALUATION_STATUS_LABELS["not-evaluated"],
+      explanation: `Not evaluated — the pilot evaluation result set failed the integrity check: ${safeError}. No test is considered passed and nothing is credited.`,
+      results: placeholders,
+      reasonCode: "technical",
+      integrity: { ok: false, error: safeError },
+    };
+  }
+
+  const normalizedResults = list.map((result) => ({
+    scenarioId: result.scenarioId,
+    label: result.label,
+    status: result.status,
+    reasonCode: result.reasonCode,
+    expectedDisplay: result.expectedDisplay,
+    observedDisplay: result.observedDisplay,
+    explanation: result.explanation,
+    technical: result.technical,
+    generated: result.generated === true,
+  }));
+  const total = expected.length;
   let passedCount = 0;
   let failedCount = 0;
   let notEvaluatedCount = 0;
-  for (const result of safeResults) {
+  for (const result of normalizedResults) {
     if (result.status === "passed") passedCount += 1;
     else if (result.status === "failed") failedCount += 1;
     else notEvaluatedCount += 1;
   }
-  if (safeResults.length < total) notEvaluatedCount += total - safeResults.length;
   let status;
   let explanation;
   if (notEvaluatedCount > 0) {
@@ -337,35 +621,49 @@ export function summarizeAtlasJsEvaluation(pilot, results, meta = {}) {
     status = "failed";
     explanation = `Pilot tests failed — ${passedCount} of ${total} tests matched, ${failedCount} did not match. No skill is credited and nothing is saved.`;
   }
-  const firstNotEvaluated = safeResults.find((result) => result.status === "not-evaluated");
+  const firstNotEvaluated = normalizedResults.find((result) => result.status === "not-evaluated");
   return {
-    contract: ATLAS_JS_EVALUATION_CONTRACT,
-    referentialVersion: ATLAS_JS_EVALUATION_REFERENTIAL,
-    pilotId: pilot.id,
-    pilotTitle: pilot.title,
+    ...restMeta,
+    ...baseMetaFields,
+    seed: restMeta.seed ?? null,
     total,
+    fixedScenarioCount: restMeta.fixedScenarioCount ?? pilot?.scenarios?.length ?? null,
+    generatedScenarioCount: restMeta.generatedScenarioCount ?? Math.max(0, total - (pilot?.scenarios?.length ?? 0)),
     passedCount,
     failedCount,
     notEvaluatedCount,
     status,
     statusLabel: ATLAS_JS_EVALUATION_STATUS_LABELS[status],
     explanation,
-    results: safeResults.map((result) => ({ ...result })),
+    results: normalizedResults,
     reasonCode: status === "not-evaluated" ? firstNotEvaluated?.reasonCode ?? "technical" : null,
-    ...meta,
+    integrity: { ok: true },
   };
 }
 
-export function getAtlasJsEvaluationPlan(pilotId) {
+function generatedScenariosFor(pilot, seed) {
+  if (pilot.id === "pilot-revenue") return generateRevenueScenarios(seed);
+  if (pilot.id === "pilot-cart-total") return generateCartScenarios(seed);
+  if (pilot.id === "pilot-dom-counter") return generateDomScenarios(seed);
+  throw Error("No generated scenario family is defined for this experimental pilot.");
+}
+
+export function getAtlasJsEvaluationPlan(pilotId, options = {}) {
   const pilot = getAtlasJsPilot(pilotId);
   if (!pilot) throw Error("Unknown experimental pilot exercise.");
+  const seed = normalizeEvaluationSeed(options && typeof options === "object" ? options.seed : undefined);
+  const generated = generatedScenariosFor(pilot, seed);
   let documentModel;
   if (pilot.usesDemoDocument) {
     const built = buildAtlasJsDocument(ATLAS_JS_DEMO_HTML);
     if (!built.ok) throw Error(built.error || "The built-in pilot document is outside the experimental subset.");
     documentModel = built.document;
   }
-  const scenarios = pilot.scenarios.map((scenario) => ({
+  const allScenarioDefinitions = [
+    ...pilot.scenarios.map((scenario) => ({ ...scenario, generated: false })),
+    ...generated,
+  ];
+  const scenarios = allScenarioDefinitions.map((scenario) => ({
     id: scenario.id,
     label: scenario.label,
     entry: pilot.entry,
@@ -375,10 +673,14 @@ export function getAtlasJsEvaluationPlan(pilotId) {
     document: documentModel,
     expectedNumber: scenario.expectedNumber,
     expectedDom: scenario.expectedDom,
+    generated: scenario.generated === true,
   }));
   return {
     contract: ATLAS_JS_EVALUATION_CONTRACT,
     referentialVersion: ATLAS_JS_EVALUATION_REFERENTIAL,
+    seed,
+    fixedScenarioCount: pilot.scenarios.length,
+    generatedScenarioCount: generated.length,
     pilot,
     scenarios,
     previewCss: ATLAS_JS_DEMO_CSS,

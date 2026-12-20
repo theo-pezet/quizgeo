@@ -22,6 +22,8 @@ import { createAtlasJsClient } from "./js-client.mjs";
 import {
   ATLAS_JS_EVALUATION_CONTRACT,
   ATLAS_JS_EVALUATION_REFERENTIAL,
+  ATLAS_JS_EVALUATION_DEFAULT_SEED,
+  ATLAS_JS_EVALUATION_GENERATED_COUNTS,
   ATLAS_JS_PILOTS,
   getAtlasJsPilot,
   getAtlasJsEvaluationPlan,
@@ -76,6 +78,121 @@ test("sync subset validator accepts documented synchronous solutions and constru
     assert.equal(r.ok, true, `${code}\n=> ${r.code}: ${r.message}`);
     assert.equal(r.code, "in-scope");
   }
+});
+
+test("sync subset validator treats LF, CRLF, CR, U+2028 and U+2029 as line terminators in comments, diagnostics and ASI", () => {
+  const lineTerminators = [
+    ["LF", "\n"],
+    ["CRLF", "\r\n"],
+    ["CR", "\r"],
+    ["U+2028", "\u2028"],
+    ["U+2029", "\u2029"],
+  ];
+  for (const [name, lt] of lineTerminators) {
+    // JS-EVAL-001: a single-line comment must end at EVERY ECMAScript line
+    // terminator, not only LF. Otherwise async/Promise code after a CR/LS/PS
+    // line comment is hidden from the validator while QuickJS executes it.
+    const hiddenAsync = "// harmless" + lt + "async function computeRevenue(price, quantity) { return price * quantity; }";
+    const hiddenAsyncResult = validateSynchronousSource(hiddenAsync);
+    assert.equal(hiddenAsyncResult.ok, false, `${name}: async code after a line comment must be rejected`);
+    assert.equal(hiddenAsyncResult.code, "out-of-scope", name);
+    assert.equal(hiddenAsyncResult.line, 2, `${name}: diagnostic line after line comment`);
+    assert.equal(hiddenAsyncResult.column, 1, `${name}: diagnostic column after line comment`);
+    assert.match(hiddenAsyncResult.message, /async/i, name);
+
+    const hiddenPromise = "// harmless" + lt + "function f() { return Promise.resolve(1); }";
+    const hiddenPromiseResult = validateSynchronousSource(hiddenPromise);
+    assert.equal(hiddenPromiseResult.ok, false, `${name}: Promise after a line comment must be rejected`);
+    assert.equal(hiddenPromiseResult.code, "out-of-scope", name);
+    assert.equal(hiddenPromiseResult.line, 2, name);
+    assert.equal(hiddenPromiseResult.column, 23, `${name}: column of Promise after a line comment`);
+    assert.match(hiddenPromiseResult.message, /Promise/i, name);
+
+    // A multi-line block comment counts every line terminator once (CRLF is a
+    // single line break) for subsequent diagnostics.
+    const blockCommentCase = "/* first" + lt + "second */ async function f() {}";
+    const blockResult = validateSynchronousSource(blockCommentCase);
+    assert.equal(blockResult.ok, false, name);
+    assert.equal(blockResult.code, "out-of-scope", name);
+    assert.equal(blockResult.line, 2, `${name}: line after a multi-line block comment`);
+    assert.equal(blockResult.column, 11, `${name}: column inside the line after a multi-line block comment`);
+
+    // Legitimate synchronous programs must be accepted with any convention,
+    // including comments and explicit line breaks and block comments.
+    const validLineComment = "// compute revenue" + lt + "function computeRevenue(price, quantity) {" + lt + "  return price * quantity;" + lt + "}";
+    const validLineResult = validateSynchronousSource(validLineComment);
+    assert.equal(validLineResult.ok, true, `${name}: ${validLineResult.code}: ${validLineResult.message}`);
+    const validBlockComment = "/* note" + lt + "continued */" + lt + "function computeRevenue(price, quantity) { return price * quantity; }";
+    const validBlockResult = validateSynchronousSource(validBlockComment);
+    assert.equal(validBlockResult.ok, true, `${name}: ${validBlockResult.code}: ${validBlockResult.message}`);
+
+    // ASI depends on token line numbers: CR/LS/PS must separate statements and
+    // allow a postfix/return restriction exactly like LF/CRLF do.
+    const twoReturns = "function f() { return 1" + lt + "return 2; }";
+    const twoReturnsResult = validateSynchronousSource(twoReturns);
+    assert.equal(twoReturnsResult.ok, true, `${name}: ASI between statements: ${twoReturnsResult.code}: ${twoReturnsResult.message}`);
+    const postfixNextLine = "function f() { let x = 1" + lt + "++x; return x; }";
+    const postfixResult = validateSynchronousSource(postfixNextLine);
+    assert.equal(postfixResult.ok, true, `${name}: ASI before prefix ++: ${postfixResult.code}: ${postfixResult.message}`);
+    const returnInBlockComment = "function f() { return 1 /* note" + lt + "continued */ return 2; }";
+    const returnBlockResult = validateSynchronousSource(returnInBlockComment);
+    assert.equal(returnBlockResult.ok, true, `${name}: ASI after block comment line break: ${returnBlockResult.code}: ${returnBlockResult.message}`);
+    // QuickJS restricts postfix ++ to the same line; a multi-line block
+    // comment between operand and ++ counts as a line terminator for ASI.
+    const postfixBlockComment = "function f() { let x = 1 /* note" + lt + "continued */ ++x; return x; }";
+    const postfixBlockResult = validateSynchronousSource(postfixBlockComment);
+    assert.equal(postfixBlockResult.ok, true, `${name}: block comment line break before ++: ${postfixBlockResult.code}: ${postfixBlockResult.message}`);
+  }
+
+  // Raw U+2028/U+2029 inside a string literal are characters (allowed by
+  // QuickJS/ES2019), not source line breaks: they must not desynchronise later
+  // diagnostic line numbers. LF/CR remain forbidden raw inside strings.
+  for (const [name, lt] of lineTerminators) {
+    const stringThenError = "const s = \"a" + lt + "b\"; async function f() {}";
+    const result = validateSynchronousSource(stringThenError);
+    assert.equal(result.ok, false, name);
+    if (lt === "\n" || lt === "\r") {
+      assert.equal(result.code, "syntax-error", `${name}: raw line break inside a string literal`);
+    } else if (lt === "\u2028" || lt === "\u2029") {
+      assert.equal(result.line, 1, `${name}: U+2028/U+2029 inside a string must not start a new source line`);
+      assert.equal(result.column, 18, `${name}: column after a raw U+2028/U+2029 string character`);
+    } else {
+      // CRLF contains a raw CR, rejected as an unterminated string on line 1.
+      assert.equal(result.code, "syntax-error", name);
+      assert.equal(result.line, 1, name);
+    }
+    // Line-continuation escapes in strings are outside the subset for every line terminator.
+    const continuation = "var s = 'a\\" + lt + "b';";
+    const continuationResult = validateSynchronousSource(continuation);
+    assert.equal(continuationResult.ok, false, `${name}: line-continuation escape`);
+    assert.equal(continuationResult.code, "out-of-scope", `${name}: line-continuation escape code`);
+  }
+
+  // NUL characters: allowed inside strings/comments like QuickJS, rejected as
+  // source tokens; NUL escapes remain supported and legacy octals rejected.
+  assert.equal(validateSynchronousSource("var s = \"a\u0000b\"; s.length;").ok, true);
+  assert.equal(validateSynchronousSource("// a\u0000b\n1 + 1;").ok, true);
+  assert.equal(validateSynchronousSource("/* a\u0000b */ 1 + 1;").ok, true);
+  const rawNul = validateSynchronousSource("1\u0000+1;");
+  assert.equal(rawNul.ok, false);
+  assert.equal(rawNul.code, "syntax-error");
+  assert.equal(rawNul.line, 1);
+  assert.equal(rawNul.column, 2);
+  assert.equal(validateSynchronousSource("var a = \"\\0\"; var b = \"\\x00\"; var c = \"\\u0000\";").ok, true);
+  assert.equal(validateSynchronousSource("var a = \"\\00\";").code, "out-of-scope");
+  assert.equal(validateSynchronousSource("var a = \"\\08\";").code, "out-of-scope");
+
+  // HTML-like comments are an Annex B lexical divergence: `<!--` can comment
+  // out the rest of a line in QuickJS although it looks like `< ! --`. Reject
+  // the contiguous marker explicitly outside strings/comments.
+  const htmlComment = validateSynchronousSource("var comment = 9; var r = 1 <!--comment;");
+  assert.equal(htmlComment.ok, false);
+  assert.equal(htmlComment.code, "out-of-scope");
+  assert.match(htmlComment.message, /HTML-like/i);
+  // The same character sequence inside a string or comment is harmless data.
+  assert.equal(validateSynchronousSource("var s = \"<!--\"; s.length;").ok, true);
+  assert.equal(validateSynchronousSource("// <!--\n1 + 1;").ok, true);
+  assert.equal(validateSynchronousSource("var r = 1 < !--count; var count = 2;").ok, true);
 });
 
 test("sync subset validator rejects asynchronous, Promise and dynamic-evaluation attempts structurally", () => {
@@ -143,6 +260,61 @@ test("sync subset validator rejects asynchronous, Promise and dynamic-evaluation
     assert.equal(r.code, "out-of-scope", `${code} => ${r.code}: ${r.message}`);
     assert.match(r.message, expected, code);
     assert.ok(Number.isInteger(r.line) && r.line >= 1 && Number.isInteger(r.column) && r.column >= 1, code);
+  }
+});
+
+test("sync subset validator mirrors strict early errors for scope, block functions and single-statement contexts", () => {
+  const rejected = [
+    ["let a = 1; let a = 2; a;", /already been declared/i],
+    ["const a = 1; const a = 2; a;", /already been declared/i],
+    ["let a = 1; var a = 2; a;", /conflicts with a var\/function declaration/i],
+    ["var a = 2; let a = 1; a;", /conflicts with a var\/function declaration/i],
+    ["{ let a = 1; var a = 2; }", /conflicts with a lexical declaration/i],
+    ["let a = 1; { var a = 2; }", /conflicts with a var\/function declaration/i],
+    ["function f(a) { let a = 2; return a; }", /conflicts with a parameter/i],
+    ["function f(a) { const a = 2; return a; }", /conflicts with a parameter/i],
+    ["try { throw 1; } catch (e) { let e = 2; }", /conflicts with the catch parameter/i],
+    ["function f() { { function g() { return 1; } } return g(); }", /Global identifier "g"/i],
+    ["{ function g() { return 1; } function g() { return 2; } }", /already been declared/i],
+    ["{ let g = 1; function g() { return 2; } }", /already been declared/i],
+    ["{ function g() { return 1; } let g = 2; }", /already been declared/i],
+    ["function f() { let g = 1; function g() { return 2; } return g; }", /already been declared|conflicts with a lexical declaration/i],
+    ["if (true) let x = 1;", /single-statement context/i],
+    ["while (false) const x = 1;", /single-statement context/i],
+    ["for (;;) let x = 1;", /single-statement context/i],
+    ["if (true) function g() { return 1; }", /single-statement context/i],
+    ["while (false) function g() { return 1; }", /single-statement context/i],
+  ];
+  for (const [code, fragment] of rejected) {
+    const result = validateSynchronousSource(code);
+    assert.equal(result.ok, false, `expected rejection: ${code}`);
+    const expectedCode = fragment.source.includes("Global identifier") ? "out-of-scope" : "syntax-error";
+    assert.equal(result.code, expectedCode, `${code} => ${result.code}: ${result.message}`);
+    assert.match(result.message, fragment, code);
+    assert.ok(Number.isInteger(result.line) && result.line >= 1, code);
+  }
+  const accepted = [
+    "function f(){ return 1; } function f(){ return 2; } f();",
+    "function f() { { function g() { return 1; } return g(); } } f();",
+    "function f() { function g(n) { return n <= 1 ? 1 : n * g(n - 1); } return g(4); } f();",
+    "var f = function g(g) { return g; }; f(3);",
+    "function f(a) { function a() { return 2; } return typeof a; } f(1);",
+    "function f(a) { var a = 2; return a; } f(1);",
+    "function f(a) { { let a = 2; return a; } } f(1);",
+    "try { throw 1; } catch (e) { var e = 2; }",
+    "try { throw 1; } catch (e) { { let e = 2; } }",
+    "var a = 1; { let a = 2; } a;",
+    "function f() { var a = 1; { let a = 2; return a; } } f();",
+    "if (true) var x = 1; x;",
+    "while (false) var y = 2; typeof y;",
+    "for (var i = 0; i < 3; i = i + 1) { } i;",
+    "function f(items) { let t = 0; for (let i = 0; i < items.length; i = i + 1) { t += items[i]; } return t; } f([1, 2]);",
+    "function f(items) { let t = 0; for (const it of items) { t += it; } return t; } f([1, 2]);",
+    "{ function g() { return 1; } console.log(g()); }",
+  ];
+  for (const code of accepted) {
+    const result = validateSynchronousSource(code);
+    assert.equal(result.ok, true, `${code}\n=> ${result.code}: ${result.message}`);
   }
 });
 
@@ -280,11 +452,141 @@ test("pilot definitions document three experimental exercises and expected value
     [3, "3", "Total: 120 €"],
   ]);
   const plan = getAtlasJsEvaluationPlan("pilot-dom-counter");
-  assert.equal(plan.scenarios.length, 3);
+  assert.equal(plan.fixedScenarioCount, 3);
+  assert.equal(plan.generatedScenarioCount, 3);
+  assert.equal(plan.scenarios.length, 6);
+  assert.deepEqual(plan.scenarios.slice(0, 3).map((s) => s.id), ["zero-clicks", "one-click", "three-clicks"]);
   assert.equal(validateDocumentModel(plan.scenarios[0].document) !== null, true);
   const revenuePlan = getAtlasJsEvaluationPlan("pilot-revenue");
+  assert.equal(revenuePlan.scenarios.length, 8);
   assert.equal(revenuePlan.scenarios[0].document, undefined);
   assert.throws(() => getAtlasJsEvaluationPlan("missing"), /Unknown experimental pilot exercise/);
+});
+
+test("generated scenarios are bounded, reproducible from a seed and expected values stay host-side", () => {
+  assert.equal(Number.isInteger(ATLAS_JS_EVALUATION_DEFAULT_SEED), true);
+  assert.ok(ATLAS_JS_EVALUATION_DEFAULT_SEED >= 0 && ATLAS_JS_EVALUATION_DEFAULT_SEED <= 0xffffffff);
+  const revenueFixed = new Set(getAtlasJsPilot("pilot-revenue").scenarios.map((s) => s.expectedNumber));
+  const cartFixed = new Set(getAtlasJsPilot("pilot-cart-total").scenarios.map((s) => s.expectedNumber));
+  const domFixedCounts = new Set(getAtlasJsPilot("pilot-dom-counter").scenarios.map((s) => s.clicks.length));
+
+  for (const pilot of ATLAS_JS_PILOTS) {
+    const fixedCount = pilot.scenarios.length;
+    const plan = getAtlasJsEvaluationPlan(pilot.id);
+    const repeat = getAtlasJsEvaluationPlan(pilot.id, { seed: ATLAS_JS_EVALUATION_DEFAULT_SEED });
+    assert.equal(plan.seed, ATLAS_JS_EVALUATION_DEFAULT_SEED);
+    assert.equal(plan.fixedScenarioCount, fixedCount);
+    assert.equal(plan.generatedScenarioCount, ATLAS_JS_EVALUATION_GENERATED_COUNTS[pilot.id]);
+    assert.equal(plan.scenarios.length, fixedCount + plan.generatedScenarioCount);
+    assert.deepEqual(plan.scenarios, repeat.scenarios, `${pilot.id}: same seed reproduces scenarios`);
+    const otherSeed = getAtlasJsEvaluationPlan(pilot.id, { seed: (ATLAS_JS_EVALUATION_DEFAULT_SEED + 1) >>> 0 });
+    assert.deepEqual(
+      plan.scenarios.filter((s) => s.generated).map((s) => ({ args: s.args, clicks: s.clicks, expectedNumber: s.expectedNumber, expectedDom: s.expectedDom })),
+      repeat.scenarios.filter((s) => s.generated).map((s) => ({ args: s.args, clicks: s.clicks, expectedNumber: s.expectedNumber, expectedDom: s.expectedDom })),
+    );
+    assert.notDeepEqual(
+      plan.scenarios.filter((s) => s.generated).map((s) => ({ args: s.args, clicks: s.clicks, expectedNumber: s.expectedNumber, expectedDom: s.expectedDom })),
+      otherSeed.scenarios.filter((s) => s.generated).map((s) => ({ args: s.args, clicks: s.clicks, expectedNumber: s.expectedNumber, expectedDom: s.expectedDom })),
+      `${pilot.id}: another seed should change the generated scenarios`,
+    );
+    // The fixed scenarios remain present, unchanged, first and frozen.
+    assert.deepEqual(plan.scenarios.slice(0, fixedCount).map((s) => s.id), pilot.scenarios.map((s) => s.id));
+    for (let i = 0; i < fixedCount; i += 1) {
+      const fixed = pilot.scenarios[i];
+      const planned = plan.scenarios[i];
+      assert.equal(planned.generated, false);
+      assert.deepEqual(planned.args, fixed.args);
+      assert.deepEqual(planned.clicks, fixed.clicks);
+      assert.equal(planned.expectedNumber, fixed.expectedNumber);
+      assert.deepEqual(planned.expectedDom, fixed.expectedDom);
+    }
+    const generated = plan.scenarios.slice(fixedCount);
+    assert.equal(new Set(plan.scenarios.map((s) => s.id)).size, plan.scenarios.length);
+    for (const scenario of generated) {
+      assert.equal(scenario.generated, true);
+      assert.match(scenario.id, /^generated-\d+$/);
+      assert.equal(typeof scenario.label, "string");
+      assert.ok(scenario.label.length > 0 && scenario.label.length <= 400);
+      if (pilot.id === "pilot-revenue") {
+        assert.equal(scenario.args.length, 2);
+        for (const value of scenario.args) assert.ok(Number.isFinite(value) && value >= 0 && value <= 100);
+        assert.equal(scenario.expectedNumber, scenario.args[0] * scenario.args[1]);
+        assert.ok(Number.isFinite(scenario.expectedNumber) && scenario.expectedNumber > 0);
+        assert.ok(!revenueFixed.has(scenario.expectedNumber), "generated revenue expected value must differ from fixed values");
+      } else if (pilot.id === "pilot-cart-total") {
+        assert.equal(scenario.args.length, 1);
+        const items = scenario.args[0];
+        assert.ok(Array.isArray(items) && items.length >= 4 && items.length <= 6);
+        let sum = 0;
+        let hasZeroQuantity = false;
+        let hasDecimalPrice = false;
+        for (const item of items) {
+          assert.deepEqual(Object.keys(item).sort(), ["price", "quantity"]);
+          assert.ok(Number.isFinite(item.price) && item.price >= 0 && item.price <= 40);
+          assert.ok(Number.isInteger(item.quantity) && item.quantity >= 0 && item.quantity <= 12);
+          if (item.quantity === 0) hasZeroQuantity = true;
+          if (!Number.isInteger(item.price)) hasDecimalPrice = true;
+          sum += item.price * item.quantity;
+        }
+        assert.equal(hasZeroQuantity, true);
+        assert.equal(hasDecimalPrice, true);
+        assert.equal(scenario.expectedNumber, sum);
+        assert.ok(scenario.expectedNumber > 0);
+        assert.ok(!cartFixed.has(scenario.expectedNumber), "generated cart expected value must differ from fixed values");
+      } else {
+        assert.equal(pilot.id, "pilot-dom-counter");
+        assert.equal(scenario.entry, null);
+        assert.equal(scenario.clicks.length >= 2 && scenario.clicks.length <= 8, true);
+        assert.ok(!domFixedCounts.has(scenario.clicks.length));
+        assert.ok(scenario.clicks.every((id) => id === "add-item"));
+        assert.equal(scenario.expectedDom.qty, String(scenario.clicks.length));
+        assert.equal(scenario.expectedDom["cart-total"], `Total: ${scenario.clicks.length * 40} €`);
+      }
+    }
+  }
+
+  // Fixed-value lookup tables cannot pass the generated scenarios: a constant
+  // fixed answer is evaluated by the same host corrector and fails.
+  const revenuePlan = getAtlasJsEvaluationPlan("pilot-revenue");
+  const fixedRevenueOnly = (scenario) => evaluateAtlasJsScenario(revenuePlan.pilot, scenario, {
+    type: "result",
+    result: evalResult({ observation: { type: "number", value: 50 } }),
+  });
+  for (const scenario of revenuePlan.scenarios.filter((s) => s.generated)) {
+    const graded = fixedRevenueOnly(scenario);
+    assert.equal(graded.status, "failed", `fixed revenue answer must fail generated ${scenario.id}`);
+    assert.equal(graded.generated, true);
+  }
+  const cartPlan = getAtlasJsEvaluationPlan("pilot-cart-total");
+  const fixedCartOnly = (scenario) => evaluateAtlasJsScenario(cartPlan.pilot, scenario, {
+    type: "result",
+    result: evalResult({ observation: { type: "number", value: 40 } }),
+  });
+  for (const scenario of cartPlan.scenarios.filter((s) => s.generated)) {
+    assert.equal(fixedCartOnly(scenario).status, "failed", `fixed cart answer must fail generated ${scenario.id}`);
+  }
+  const domPlan = getAtlasJsEvaluationPlan("pilot-dom-counter");
+  const snapshotFor = (qty, total) => `<main id="shop"><p id="qty">${qty}</p><p id="cart-total">${total}</p></main>`;
+  const fixedDomOnly = (scenario) => {
+    const html = snapshotFor("1", "Total: 40 €");
+    return evaluateAtlasJsScenario(domPlan.pilot, scenario, {
+      type: "result",
+      result: evalResult({
+        observation: { type: "undefined", value: null },
+        snapshotHtml: html,
+        elements: [],
+        domReadings: [{ id: "qty", exists: true, text: "1" }, { id: "cart-total", exists: true, text: "Total: 40 €" }],
+      }),
+    });
+  };
+  for (const scenario of domPlan.scenarios.filter((s) => s.generated)) {
+    assert.equal(fixedDomOnly(scenario).status, "failed", `fixed DOM values must fail generated ${scenario.id}`);
+  }
+
+  // Invalid seeds are rejected rather than silently coerced.
+  for (const badSeed of [-1, 1.5, null, "42", 0x100000000, Number.NaN]) {
+    assert.throws(() => getAtlasJsEvaluationPlan("pilot-revenue", { seed: badSeed }), /seed/i, String(badSeed));
+  }
 });
 
 test("host corrector requires expected value match, valid types and never uses technical ok alone", () => {
@@ -427,12 +729,21 @@ test("DOM corrector compares readings to expected values and cross-checks the sa
   assert.equal(hostile.reasonCode, "protocol");
 });
 
-test("evaluation summary passes only when every test passed; failures and not-evaluated are distinct", () => {
+test("evaluation summary requires exactly one valid result per expected scenario and rejects every inconsistency as not-evaluated", () => {
   const pilot = getAtlasJsPilot("pilot-revenue");
-  const pass = { scenarioId: "a", label: "a", status: "passed", reasonCode: null, expectedDisplay: "1", observedDisplay: "1", explanation: "ok", technical: "" };
-  const fail = { scenarioId: "b", label: "b", status: "failed", reasonCode: "value-mismatch", expectedDisplay: "2", observedDisplay: "3", explanation: "bad", technical: "" };
-  const notEval = { scenarioId: "c", label: "c", status: "not-evaluated", reasonCode: "out-of-scope", expectedDisplay: "3", observedDisplay: "not evaluated", explanation: "Not evaluated", technical: "" };
-  const results = pilot.scenarios.map((_, index) => ({ ...pass, scenarioId: `t${index}` }));
+  const base = (scenarioId, label, overrides = {}) => ({
+    scenarioId,
+    label,
+    status: "passed",
+    reasonCode: null,
+    expectedDisplay: "1",
+    observedDisplay: "1",
+    explanation: "Expected 1, obtained 1.",
+    technical: "",
+    generated: false,
+    ...overrides,
+  });
+  const results = pilot.scenarios.map((scenario) => base(scenario.id, scenario.label));
   const allPassed = summarizeAtlasJsEvaluation(pilot, results, { codeRevision: 4 });
   assert.equal(allPassed.status, "passed");
   assert.equal(allPassed.passedCount, 5);
@@ -440,33 +751,162 @@ test("evaluation summary passes only when every test passed; failures and not-ev
   assert.equal(allPassed.contract, ATLAS_JS_EVALUATION_CONTRACT);
   assert.equal(allPassed.referentialVersion, ATLAS_JS_EVALUATION_REFERENTIAL);
   assert.equal(allPassed.codeRevision, 4);
+  assert.equal(allPassed.integrity.ok, true);
   assert.match(allPassed.explanation, /no skill is credited/i);
+  // Caller meta cannot overwrite canonical trusted summary fields.
+  const overridden = summarizeAtlasJsEvaluation(pilot, results, { status: "failed", passedCount: 99, total: 1, codeRevision: 5 });
+  assert.equal(overridden.status, "passed");
+  assert.equal(overridden.passedCount, 5);
+  assert.equal(overridden.total, 5);
+  assert.equal(overridden.codeRevision, 5);
 
-  const failedResults = results.map((r, i) => (i === 1 ? fail : r));
+  const failedResult = base(pilot.scenarios[1].id, pilot.scenarios[1].label, {
+    status: "failed",
+    reasonCode: "value-mismatch",
+    expectedDisplay: "2",
+    observedDisplay: "3",
+    explanation: "Test failed — expected 2, obtained 3.",
+  });
+  const failedResults = results.map((r, i) => (i === 1 ? failedResult : r));
   const failed = summarizeAtlasJsEvaluation(pilot, failedResults);
   assert.equal(failed.status, "failed");
   assert.equal(failed.passedCount, 4);
   assert.equal(failed.failedCount, 1);
   assert.match(failed.explanation, /No skill is credited/);
 
-  const notEvaluatedResults = results.map((r, i) => (i === 0 ? notEval : r));
+  const notEvalResult = base(pilot.scenarios[0].id, pilot.scenarios[0].label, {
+    status: "not-evaluated",
+    reasonCode: "out-of-scope",
+    expectedDisplay: "3",
+    observedDisplay: "not evaluated",
+    explanation: "Not evaluated — outside the supported synchronous subset.",
+  });
+  const notEvaluatedResults = results.map((r, i) => (i === 0 ? notEvalResult : r));
   const notEvaluated = summarizeAtlasJsEvaluation(pilot, notEvaluatedResults);
   assert.equal(notEvaluated.status, "not-evaluated");
   assert.equal(notEvaluated.notEvaluatedCount, 1);
   assert.equal(notEvaluated.reasonCode, "out-of-scope");
   assert.match(notEvaluated.explanation, /No test is considered passed/);
 
-  const missingResults = summarizeAtlasJsEvaluation(pilot, [results[0]]);
-  assert.equal(missingResults.status, "not-evaluated");
-  assert.equal(missingResults.notEvaluatedCount, 4);
+  const assertIntegrityFailure = (label, summary, expectedTotal = 5) => {
+    assert.equal(summary.status, "not-evaluated", label);
+    assert.equal(summary.integrity.ok, false, label);
+    assert.equal(summary.passedCount, 0, label);
+    assert.equal(summary.failedCount, 0, label);
+    assert.equal(summary.notEvaluatedCount, expectedTotal, label);
+    assert.equal(summary.total, expectedTotal, label);
+    assert.equal(summary.reasonCode, "technical", label);
+    assert.match(summary.explanation, /integrity check/i, label);
+    assert.ok(Array.isArray(summary.results) && summary.results.length === expectedTotal, label);
+    assert.ok(summary.results.every((r) => r.status === "not-evaluated"), label);
+  };
 
-  const skipped = createSkippedScenarioResult(pilot, pilot.scenarios[2], notEval);
+  // Missing results, extra results, unknown ids, duplicates, malformed arrays/objects.
+  assertIntegrityFailure("missing", summarizeAtlasJsEvaluation(pilot, results.slice(0, 4)));
+  assertIntegrityFailure("missing first", summarizeAtlasJsEvaluation(pilot, results.slice(1)));
+  assertIntegrityFailure("extra", summarizeAtlasJsEvaluation(pilot, [...results, base("extra", "Extra")]));
+  assertIntegrityFailure("duplicate replacing expected", summarizeAtlasJsEvaluation(pilot, results.map((r, i) => (i === 4 ? { ...results[0] } : r))));
+  assertIntegrityFailure("unknown id", summarizeAtlasJsEvaluation(pilot, results.map((r, i) => (i === 4 ? { ...r, scenarioId: "unknown-scenario" } : r))));
+  assertIntegrityFailure("non-array", summarizeAtlasJsEvaluation(pilot, { 0: results[0] }));
+  assertIntegrityFailure("null array", summarizeAtlasJsEvaluation(pilot, null));
+  assertIntegrityFailure("result null", summarizeAtlasJsEvaluation(pilot, [null, ...results.slice(1)]));
+  assertIntegrityFailure("result string", summarizeAtlasJsEvaluation(pilot, ["passed", ...results.slice(1)]));
+  assertIntegrityFailure("result array", summarizeAtlasJsEvaluation(pilot, [[], ...results.slice(1)]));
+  assertIntegrityFailure("empty result", summarizeAtlasJsEvaluation(pilot, [{}, ...results.slice(1)]));
+
+  const malformedResultCases = [
+    ["status ok", { status: "ok" }],
+    ["unknown status", { status: "unknown" }],
+    ["status non-string", { status: 1 }],
+    ["passed with reasonCode", { status: "passed", reasonCode: "value-mismatch" }],
+    ["passed without observation", { status: "passed", observedDisplay: "not evaluated" }],
+    ["passed with failure explanation", { status: "passed", explanation: "Test failed — expected 1." }],
+    ["passed with not-evaluated explanation", { status: "passed", explanation: "Not evaluated — nope." }],
+    ["failed with null reason", { status: "failed", reasonCode: null }],
+    ["failed with not-evaluated reasonCode", { status: "failed", reasonCode: "out-of-scope" }],
+    ["failed with timeout reasonCode", { status: "failed", reasonCode: "timeout" }],
+    ["failed with not-evaluated explanation", { status: "failed", reasonCode: "value-mismatch", explanation: "Not evaluated — nope." }],
+    ["not-evaluated with observation", { status: "not-evaluated", reasonCode: "timeout", observedDisplay: "1" }],
+    ["not-evaluated with failure reasonCode", { status: "not-evaluated", reasonCode: "value-mismatch", observedDisplay: "not evaluated", explanation: "Not evaluated — nope." }],
+    ["not-evaluated with runtime-error reasonCode", { status: "not-evaluated", reasonCode: "runtime-error", observedDisplay: "not evaluated", explanation: "Not evaluated — nope." }],
+    ["not-evaluated with status-like reasonCode", { status: "not-evaluated", reasonCode: "passed", observedDisplay: "not evaluated", explanation: "Not evaluated — nope." }],
+    ["not-evaluated with null reason", { status: "not-evaluated", reasonCode: null, observedDisplay: "not evaluated", explanation: "Not evaluated — timeout." }],
+    ["missing label", { label: undefined }],
+    ["empty label", { label: "" }],
+    ["long label", { label: "x".repeat(401) }],
+    ["missing explanation", { explanation: undefined }],
+    ["empty explanation", { explanation: "" }],
+    ["missing technical", { technical: undefined }],
+    ["technical non-string", { technical: 5 }],
+    ["expected non-string", { expectedDisplay: 1 }],
+    ["observed empty", { observedDisplay: "" }],
+    ["generated non-boolean", { generated: "yes" }],
+    ["unexpected extra field", { extra: true }],
+  ];
+  for (const [label, overrides] of malformedResultCases) {
+    const malformed = { ...results[0], ...overrides };
+    if (Object.prototype.hasOwnProperty.call(overrides, "label") && overrides.label === undefined) delete malformed.label;
+    if (Object.prototype.hasOwnProperty.call(overrides, "explanation") && overrides.explanation === undefined) delete malformed.explanation;
+    if (Object.prototype.hasOwnProperty.call(overrides, "technical") && overrides.technical === undefined) delete malformed.technical;
+    assertIntegrityFailure(label, summarizeAtlasJsEvaluation(pilot, [malformed, ...results.slice(1)]));
+  }
+
+  // Malformed/duplicate/empty expected scenario lists also fail closed.
+  assertIntegrityFailure("duplicate expected ids", summarizeAtlasJsEvaluation(pilot, results, {
+    expectedScenarios: [pilot.scenarios[0], pilot.scenarios[0], pilot.scenarios[1], pilot.scenarios[2], pilot.scenarios[3]],
+  }), 1);
+  assertIntegrityFailure("malformed expected list", summarizeAtlasJsEvaluation(pilot, results, { expectedScenarios: [{ id: "bad id!" }] }), 0);
+  const missingExpectedList = summarizeAtlasJsEvaluation(null, results);
+  assert.equal(missingExpectedList.status, "not-evaluated");
+  assert.equal(missingExpectedList.integrity.ok, false);
+
+  // Plan-aware fixed + generated summaries require all eight results exactly once.
+  const plan = getAtlasJsEvaluationPlan("pilot-revenue", { seed: 7 });
+  const planResults = plan.scenarios.map((scenario) => base(scenario.id, scenario.label, { generated: scenario.generated === true }));
+  const planSummary = summarizeAtlasJsEvaluation(plan.pilot, planResults, {
+    expectedScenarios: plan.scenarios,
+    seed: plan.seed,
+    codeRevision: 9,
+    fixedScenarioCount: plan.fixedScenarioCount,
+    generatedScenarioCount: plan.generatedScenarioCount,
+  });
+  assert.equal(planSummary.status, "passed");
+  assert.equal(planSummary.total, 8);
+  assert.equal(planSummary.passedCount, 8);
+  assert.equal(planSummary.seed, 7);
+  assert.equal(planSummary.fixedScenarioCount, 5);
+  assert.equal(planSummary.generatedScenarioCount, 3);
+  assert.equal(planSummary.results.filter((r) => r.generated).length, 3);
+  assert.equal(planSummary.codeRevision, 9);
+  const missingGenerated = summarizeAtlasJsEvaluation(plan.pilot, planResults.slice(0, 7), {
+    expectedScenarios: plan.scenarios,
+    seed: plan.seed,
+  });
+  assertIntegrityFailure("missing generated", missingGenerated, 8);
+  const extraGenerated = summarizeAtlasJsEvaluation(plan.pilot, [...planResults, base("generated-4", "Extra")], {
+    expectedScenarios: plan.scenarios,
+  });
+  assertIntegrityFailure("extra generated", extraGenerated, 8);
+  const duplicateGenerated = summarizeAtlasJsEvaluation(plan.pilot, [planResults[0], ...planResults.slice(0, 7)], {
+    expectedScenarios: plan.scenarios,
+  });
+  assertIntegrityFailure("duplicate generated", duplicateGenerated, 8);
+  const notEvalGenerated = summarizeAtlasJsEvaluation(plan.pilot, planResults.map((r, i) => (i === 7 ? { ...r, status: "not-evaluated", reasonCode: "timeout", observedDisplay: "not evaluated", explanation: "Not evaluated — timeout." } : r)), {
+    expectedScenarios: plan.scenarios,
+  });
+  assert.equal(notEvalGenerated.status, "not-evaluated");
+  assert.equal(notEvalGenerated.integrity.ok, true);
+  assert.equal(notEvalGenerated.notEvaluatedCount, 1);
+  assert.equal(notEvalGenerated.reasonCode, "timeout");
+
+  const skipped = createSkippedScenarioResult(pilot, pilot.scenarios[2], notEvalResult);
   assert.equal(skipped.status, "not-evaluated");
   assert.equal(skipped.reasonCode, "out-of-scope");
+  assert.equal(skipped.generated, false);
   assert.match(skipped.explanation, /Not evaluated/);
 
   // Summaries never carry pedagogical credit markers.
-  for (const summary of [allPassed, failed, notEvaluated]) {
+  for (const summary of [allPassed, failed, notEvaluated, missingGenerated, missingExpectedList]) {
     assert.ok(!("passed" in summary) && !("credit" in summary) && !("skills" in summary));
     assert.ok(!/mastery|skill credited|passport updated/i.test(summary.statusLabel));
   }

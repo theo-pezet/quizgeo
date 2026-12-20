@@ -15,6 +15,7 @@ import { friendlyJsError, technicalJsError } from "./js-diagnostics.mjs";
 import {
   ATLAS_JS_EVALUATION_CONTRACT,
   ATLAS_JS_EVALUATION_REFERENTIAL,
+  ATLAS_JS_EVALUATION_DEFAULT_SEED,
   getAtlasJsPilot,
   getAtlasJsEvaluationPlan,
   evaluateAtlasJsScenario,
@@ -194,7 +195,8 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
   }
 
   function evaluationHtml() {
-    const contractLine = `<p class="tiny muted" id="atlasJsEvaluationVersion">Evaluation contract <code>${esc(ATLAS_JS_EVALUATION_CONTRACT)}</code> · pilot referential <code>${esc(ATLAS_JS_EVALUATION_REFERENTIAL)}</code> · experimental pilots outside the durable curriculum · no skill credit, no passport entry, no saved code.</p>`;
+    const displayedSeed = state.evaluation?.seed ?? state.active?.seed ?? ATLAS_JS_EVALUATION_DEFAULT_SEED;
+    const contractLine = `<p class="tiny muted" id="atlasJsEvaluationVersion">Evaluation contract <code>${esc(ATLAS_JS_EVALUATION_CONTRACT)}</code> · pilot referential <code>${esc(ATLAS_JS_EVALUATION_REFERENTIAL)}</code> · generated scenarios seed <code>${esc(String(displayedSeed))}</code> (reproducible) · experimental pilots outside the durable curriculum · no skill credit, no passport entry, no saved code.</p>`;
     let body;
     const evaluationRunning = state.running && state.runningKind === "evaluation";
     if (evaluationRunning) {
@@ -206,7 +208,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
         .map((result) => {
           const label = result.status === "passed" ? "Passed" : result.status === "failed" ? "Failed" : "Not evaluated";
           return (
-            `<li data-test-id="${esc(result.scenarioId)}" data-test-status="${esc(result.status)}">` +
+            `<li data-test-id="${esc(result.scenarioId)}" data-test-status="${esc(result.status)}" data-scenario-kind="${result.generated ? "generated" : "fixed"}">` +
             `<strong>${esc(result.label)}</strong> — <span class="tag" data-test-label>${esc(label)}</span><br>` +
             `<span class="tiny">Expected: <code>${esc(result.expectedDisplay)}</code> · Obtained: <code>${esc(result.observedDisplay)}</code></span><br>` +
             `<span class="tiny">${esc(result.explanation)}</span>` +
@@ -216,7 +218,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
         })
         .join("");
       body =
-        `<p class="tiny" id="atlasJsEvaluationOverall" data-evaluation-status="${esc(evaluation.status)}"><strong>${esc(evaluation.statusLabel)}</strong> — ${esc(Number(evaluation.passedCount))}/${esc(Number(evaluation.total))} tests matched; pilot <code>${esc(evaluation.pilotTitle)}</code>.</p>` +
+        `<p class="tiny" id="atlasJsEvaluationOverall" data-evaluation-status="${esc(evaluation.status)}" data-evaluation-seed="${esc(String(evaluation.seed))}"><strong>${esc(evaluation.statusLabel)}</strong> — ${esc(Number(evaluation.passedCount))}/${esc(Number(evaluation.total))} tests matched; pilot <code>${esc(evaluation.pilotTitle)}</code>; seed <code>${esc(String(evaluation.seed))}</code> (${esc(Number(evaluation.fixedScenarioCount))} fixed + ${esc(Number(evaluation.generatedScenarioCount))} generated).</p>` +
         `<p class="tiny" id="atlasJsEvaluationExplanation">${esc(evaluation.explanation)}</p>` +
         `<ol class="console" id="atlasJsEvaluationTests">${rows}</ol>`;
     } else if (state.evaluationNotice) {
@@ -494,7 +496,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const captured = { op, code, revision: state.inputRevision, pilotId: state.pilotId };
     state.running = true;
     state.runningKind = "evaluation";
-    state.active = { ...captured, kind: "evaluation", phase: "starting", scenarioIndex: 0, scenarioTotal: plan.scenarios.length, editorChanged: false };
+    state.active = { ...captured, kind: "evaluation", phase: "starting", seed: plan.seed, scenarioIndex: 0, scenarioTotal: plan.scenarios.length, editorChanged: false };
     state.session = null;
     state.evaluation = null;
     state.evaluationNotice = "";
@@ -586,7 +588,14 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
         discardStale();
         return;
       }
-      state.evaluation = summarizeAtlasJsEvaluation(plan.pilot, results, { codeRevision: captured.revision, scenariosRun: results.length });
+      state.evaluation = summarizeAtlasJsEvaluation(plan.pilot, results, {
+        codeRevision: captured.revision,
+        scenariosRun: results.length,
+        expectedScenarios: plan.scenarios,
+        seed: plan.seed,
+        fixedScenarioCount: plan.fixedScenarioCount,
+        generatedScenarioCount: plan.generatedScenarioCount,
+      });
       state.evaluationNotice = "";
       state.running = false;
       state.active = null;

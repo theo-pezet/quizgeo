@@ -1082,6 +1082,12 @@ async function executeEvaluation(id, code, entry, args, clicks, observeIds, docu
       wrapperPrefixLength = prefix.length;
       wrapperSource = `${prefix}${code}\nreturn undefined;\n})()`;
     }
+    // The exact validated source string must be embedded verbatim in the
+    // trusted wrapper without any normalization or rewriting (line endings,
+    // Unicode separators and positions are preserved as validated).
+    if (wrapperSource.slice(wrapperPrefixLength, wrapperPrefixLength + code.length) !== code) {
+      throw hostError("RunnerError", "Evaluation wrapper did not preserve the validated source verbatim.");
+    }
 
     const execStart = performance.now();
     let exceptionPresent = false;

@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import time
 import urllib.parse
 
@@ -219,9 +220,28 @@ def wait_preview(p, predicate, timeout=8000):
 
 
 REVENUE_CORRECT = "function computeRevenue(price, quantity) {\n  return price * quantity;\n}\n"
+REVENUE_EQUIVALENT = "function computeRevenue(price, quantity) {\n  return quantity * price;\n}\n"
+REVENUE_EQUIVALENT_LOOP = (
+    "function computeRevenue(price, quantity) {\n"
+    "  let total = 0;\n"
+    "  for (let i = 0; i < quantity; i = i + 1) {\n"
+    "    total = total + price;\n"
+    "  }\n"
+    "  return total;\n"
+    "}\n"
+)
 REVENUE_HARDCODED = "function computeRevenue(price, quantity) {\n  return 50;\n}\n"
 REVENUE_PARTIAL = "function computeRevenue(price, quantity) {\n  return 0;\n}\n"
 CART_CORRECT = "function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total;\n}\n"
+CART_EQUIVALENT = (
+    "function cartTotal(items) {\n"
+    "  let total = 0;\n"
+    "  for (let i = 0; i < items.length; i = i + 1) {\n"
+    "    total = total + items[i].quantity * items[i].price;\n"
+    "  }\n"
+    "  return total;\n"
+    "}\n"
+)
 CART_HARDCODED = "function cartTotal(items) {\n  return 40;\n}\n"
 CART_WRONG_TYPE = "function cartTotal(items) {\n  return '40';\n}\n"
 CART_PARTIAL = "function cartTotal(items) {\n  return 0;\n}\n"
@@ -234,6 +254,15 @@ DOM_CORRECT = (
     "  document.querySelector('#cart-total').textContent = 'Total: ' + (count * 40) + ' €';\n"
     "});\n"
 )
+DOM_EQUIVALENT = (
+    "const addButton = document.querySelector('#add-item');\n"
+    "let clicks = 0;\n"
+    "addButton.addEventListener('click', function () {\n"
+    "  clicks += 1;\n"
+    "  document.querySelector('#qty').textContent = clicks + '';\n"
+    "  document.querySelector('#cart-total').textContent = 'Total: ' + clicks * 40 + ' €';\n"
+    "});\n"
+)
 DOM_FLAWED = (
     "const button = document.querySelector('#add-item');\n"
     "let count = 0;\n"
@@ -242,6 +271,13 @@ DOM_FLAWED = (
     "  document.querySelector('#qty').textContent = String(count);\n"
     "});\n"
 )
+PILOT_FIXED_COUNTS = {"pilot-revenue": 5, "pilot-cart-total": 5, "pilot-dom-counter": 3}
+PILOT_GENERATED_COUNTS = {"pilot-revenue": 3, "pilot-cart-total": 3, "pilot-dom-counter": 3}
+PILOT_TOTAL_COUNTS = {
+    "pilot-revenue": PILOT_FIXED_COUNTS["pilot-revenue"] + PILOT_GENERATED_COUNTS["pilot-revenue"],
+    "pilot-cart-total": PILOT_FIXED_COUNTS["pilot-cart-total"] + PILOT_GENERATED_COUNTS["pilot-cart-total"],
+    "pilot-dom-counter": PILOT_FIXED_COUNTS["pilot-dom-counter"] + PILOT_GENERATED_COUNTS["pilot-dom-counter"],
+}
 PILOT_PROMPT_FRAGMENTS = {
     "pilot-revenue": "computeRevenue",
     "pilot-cart-total": "cartTotal",
@@ -257,12 +293,14 @@ def select_pilot(p, pilot_id):
 def evaluation_snapshot(p):
     return p.evaluate("""() => ({
       status: document.getElementById('atlasJsEvaluationOverall')?.dataset.evaluationStatus || null,
+      seed: document.getElementById('atlasJsEvaluationOverall')?.dataset.evaluationSeed || null,
       overall: document.getElementById('atlasJsEvaluationOverall')?.innerText || '',
       explanation: document.getElementById('atlasJsEvaluationExplanation')?.innerText || '',
       version: document.getElementById('atlasJsEvaluationVersion')?.innerText || '',
       rows: [...document.querySelectorAll('#atlasJsEvaluationTests li')].map((li) => ({
         id: li.dataset.testId || '',
         status: li.dataset.testStatus || '',
+        kind: li.dataset.scenarioKind || '',
         label: li.querySelector('[data-test-label]')?.innerText || '',
         text: li.innerText || '',
       })),
@@ -1111,6 +1149,7 @@ def test_evaluation_pilots_revenue_and_cart_values_partial_hardcoded(jspage):
     assert "atlas-js-evaluation@1" in initial["version"]
     assert "atlas-js-evaluation-pilot@1" in initial["version"]
     assert "no skill credit" in initial["version"].lower()
+    assert "seed" in initial["version"].lower() and "20261220" in initial["version"]
     assert "Pilot only · no credit" in initial["panel"]
     assert jspage.locator("#atlasJsPilot option").count() == 3
     assert jspage.input_value("#atlasJsPilot") == "pilot-dom-counter"
@@ -1120,49 +1159,84 @@ def test_evaluation_pilots_revenue_and_cart_values_partial_hardcoded(jspage):
     assert "computeRevenue(price, quantity)" in jspage.inner_text("#atlasJsPilotPrompt")
     snap = run_tests(jspage, code=REVENUE_CORRECT)
     assert snap["status"] == "passed", snap
-    assert len(snap["rows"]) == 5 and all(row["status"] == "passed" for row in snap["rows"])
+    assert len(snap["rows"]) == PILOT_TOTAL_COUNTS["pilot-revenue"] and all(row["status"] == "passed" for row in snap["rows"])
+    assert [row["kind"] for row in snap["rows"]] == ["fixed"] * PILOT_FIXED_COUNTS["pilot-revenue"] + ["generated"] * PILOT_GENERATED_COUNTS["pilot-revenue"]
+    assert [row["id"] for row in snap["rows"][:5]] == ["standard", "zero-quantity", "zero-price", "decimal-price", "large-order"]
+    assert [row["id"] for row in snap["rows"][5:]] == ["generated-1", "generated-2", "generated-3"]
     assert all(row["label"] == "Passed" for row in snap["rows"])
     assert all("Expected:" in row["text"] and "Obtained:" in row["text"] for row in snap["rows"])
     assert "Expected: 50" in snap["rows"][0]["text"] and "Obtained: 50" in snap["rows"][0]["text"]
-    assert "5/5" in snap["overall"]
+    assert "8/8" in snap["overall"] and "5 fixed + 3 generated" in snap["overall"] and snap["seed"] == "20261220"
     assert "no skill is credited" in snap["explanation"].lower()
     assert "mastery" not in snap["panel"].lower()
+
+    # Mathematically equivalent legitimate solutions pass all fixed and generated cases.
+    rev_alt = run_tests(jspage, code=REVENUE_EQUIVALENT)
+    assert rev_alt["status"] == "passed", rev_alt
+    assert [row["status"] for row in rev_alt["rows"]] == ["passed"] * 8
+    rev_loop = run_tests(jspage, code=REVENUE_EQUIVALENT_LOOP)
+    assert rev_loop["status"] == "passed", rev_loop
+    assert [row["status"] for row in rev_loop["rows"]] == ["passed"] * 8
+    # A response specific to the fixed cases (return 50) fails the generated cases.
+    fixed_only = "function computeRevenue(price, quantity) {\n  if (quantity === 4) { return 50; }\n  return 0;\n}\n"
+    fixed_only_snap = run_tests(jspage, code=fixed_only)
+    assert fixed_only_snap["status"] == "failed", fixed_only_snap
+    assert [row["status"] for row in fixed_only_snap["rows"][:5]] == ["passed", "passed", "passed", "failed", "failed"]
+    assert [row["status"] for row in fixed_only_snap["rows"][5:]] == ["failed"] * 3
 
     hardcoded = run_tests(jspage, code=REVENUE_HARDCODED)
     assert hardcoded["status"] == "failed", hardcoded
     statuses = [row["status"] for row in hardcoded["rows"]]
-    assert statuses[0] == "passed" and statuses[1] == "failed" and statuses[3] == "failed" and statuses[4] == "failed", statuses
+    assert len(statuses) == 8
+    assert statuses == ["passed", "failed", "failed", "failed", "failed", "failed", "failed", "failed"], statuses
     assert "Expected: 0" in hardcoded["rows"][1]["text"] and "Obtained: 50" in hardcoded["rows"][1]["text"]
     assert "did not match" in hardcoded["explanation"].lower()
     assert "No skill is credited" in hardcoded["explanation"]
+    assert "1/8" in hardcoded["overall"]
 
     partial = run_tests(jspage, code=REVENUE_PARTIAL)
     assert partial["status"] == "failed", partial
-    assert [row["status"] for row in partial["rows"]] == ["failed", "passed", "passed", "failed", "failed"]
-    assert "2/5" in partial["overall"]
+    assert [row["status"] for row in partial["rows"]] == ["failed", "passed", "passed", "failed", "failed", "failed", "failed", "failed"]
+    assert "2/8" in partial["overall"]
 
     select_pilot(jspage, "pilot-cart-total")
     assert "cartTotal(items)" in jspage.inner_text("#atlasJsPilotPrompt")
     cart_ok = run_tests(jspage, code=CART_CORRECT)
     assert cart_ok["status"] == "passed", cart_ok
-    assert [row["status"] for row in cart_ok["rows"]] == ["passed"] * 5
+    assert [row["status"] for row in cart_ok["rows"]] == ["passed"] * 8
+    assert [row["kind"] for row in cart_ok["rows"]] == ["fixed"] * 5 + ["generated"] * 3
+    assert [row["id"] for row in cart_ok["rows"][:5]] == ["two-items", "empty-cart", "single-item", "zero-quantity-item", "three-items"]
     assert "Expected: 0" in cart_ok["rows"][1]["text"]
+    assert "8/8" in cart_ok["overall"] and "5 fixed + 3 generated" in cart_ok["overall"]
+    cart_alt = run_tests(jspage, code=CART_EQUIVALENT)
+    assert cart_alt["status"] == "passed", cart_alt
+    assert [row["status"] for row in cart_alt["rows"]] == ["passed"] * 8
+    # A fixed-case lookup table (40) fails every generated cart.
+    cart_fixed_only = "function cartTotal(items) {\n  if (items.length === 2) { return 40; }\n  return 0;\n}\n"
+    cart_fixed_only_snap = run_tests(jspage, code=cart_fixed_only)
+    assert cart_fixed_only_snap["status"] == "failed", cart_fixed_only_snap
+    assert [row["status"] for row in cart_fixed_only_snap["rows"][:5]] == ["passed", "passed", "failed", "failed", "failed"]
+    assert [row["status"] for row in cart_fixed_only_snap["rows"][5:]] == ["failed"] * 3
 
     cart_hard = run_tests(jspage, code=CART_HARDCODED)
     assert cart_hard["status"] == "failed", cart_hard
+    assert len(cart_hard["rows"]) == 8
     assert cart_hard["rows"][0]["status"] == "passed"
-    assert [row["status"] for row in cart_hard["rows"][1:]] == ["failed"] * 4
+    assert [row["status"] for row in cart_hard["rows"][1:]] == ["failed"] * 7
+    assert "1/8" in cart_hard["overall"]
 
     cart_type = run_tests(jspage, code=CART_WRONG_TYPE)
     assert cart_type["status"] == "failed", cart_type
-    assert cart_type["rows"][0]["status"] == "failed"
+    assert len(cart_type["rows"]) == 8 and all(row["status"] == "failed" for row in cart_type["rows"])
     assert "expected a finite number (40)" in cart_type["rows"][0]["text"]
     assert 'string "40"' in cart_type["rows"][0]["text"]
 
     cart_partial = run_tests(jspage, code=CART_PARTIAL)
     assert cart_partial["status"] == "failed", cart_partial
+    assert len(cart_partial["rows"]) == 8
     assert cart_partial["rows"][1]["status"] == "passed" and cart_partial["rows"][0]["status"] == "failed"
-    assert "1/5" in cart_partial["overall"]
+    assert [row["status"] for row in cart_partial["rows"][2:]] == ["failed"] * 6
+    assert "1/8" in cart_partial["overall"]
     assert jspage.errors == []
 
 
@@ -1173,37 +1247,66 @@ def test_evaluation_dom_pilot_preview_concordance_and_flawed_solution(jspage):
     open_js_workspace(jspage)
     select_pilot(jspage, "pilot-dom-counter")
     assert "#qty" in jspage.inner_text("#atlasJsPilotPrompt") and "#cart-total" in jspage.inner_text("#atlasJsPilotPrompt")
+    def expected_dom_of(row):
+        match = re.search(r'Expected: qty = "(\d+)", cart-total = "Total: (\d+) €"', row["text"])
+        assert match, row["text"]
+        return match.group(1), match.group(2)
+
     flawed = run_tests(jspage, code=DOM_FLAWED)
     assert flawed["status"] == "failed", flawed
+    assert len(flawed["rows"]) == PILOT_TOTAL_COUNTS["pilot-dom-counter"] == 6
+    assert [row["kind"] for row in flawed["rows"]] == ["fixed"] * 3 + ["generated"] * 3
+    assert [row["id"] for row in flawed["rows"][:3]] == ["zero-clicks", "one-click", "three-clicks"]
+    assert [row["id"] for row in flawed["rows"][3:]] == ["generated-1", "generated-2", "generated-3"]
     assert flawed["rows"][0]["status"] == "passed"
-    assert flawed["rows"][1]["status"] == "failed" and flawed["rows"][2]["status"] == "failed"
+    assert [row["status"] for row in flawed["rows"][1:]] == ["failed"] * 5
     last = flawed["rows"][2]["text"]
     assert 'Expected: qty = "3", cart-total = "Total: 120 €"' in last
     assert 'Obtained: qty = "3", cart-total = "Total: 0 €"' in last
-    frame, preview = wait_preview(jspage, lambda s: s["qty"] == "3")
+    generated_counts = [int(expected_dom_of(row)[0]) for row in flawed["rows"][3:]]
+    assert len(set(generated_counts)) == 3 and all(2 <= n <= 8 and n not in (0, 1, 3) for n in generated_counts), generated_counts
+    assert [expected_dom_of(row)[1] for row in flawed["rows"][3:]] == [str(n * 40) for n in generated_counts]
+    last_row = flawed["rows"][-1]
+    last_qty, last_total = expected_dom_of(last_row)
+    frame, preview = wait_preview(jspage, lambda s: s["qty"] == last_qty)
     assert preview["totalText"] == "Total: 0 €"
     assert preview["scriptCount"] == 0 and preview["imgCount"] == 0 and preview["svgCount"] == 0 and preview["iframeCount"] == 0
     assert "script-src 'none'" in preview["csp"] and "default-src 'none'" in preview["csp"]
     assert jspage.locator("#atlasJsPreview").get_attribute("sandbox") == ""
     status = jspage.inner_text("#atlasJsPreviewStatus")
-    assert 'pilot evaluation scenario "three-clicks"' in status and "matches the observed virtual DOM readings" in status
+    assert f'pilot evaluation scenario "{last_row["id"]}"' in status and "matches the observed virtual DOM readings" in status
+    assert "6/6" not in flawed["overall"] and "1/6" in flawed["overall"]
 
     ok = run_tests(jspage, code=DOM_CORRECT)
     assert ok["status"] == "passed", ok
-    assert [row["status"] for row in ok["rows"]] == ["passed"] * 3
+    assert [row["status"] for row in ok["rows"]] == ["passed"] * 6
+    assert [row["kind"] for row in ok["rows"]] == ["fixed"] * 3 + ["generated"] * 3
     assert 'Expected: qty = "3", cart-total = "Total: 120 €"' in ok["rows"][2]["text"]
     assert 'Obtained: qty = "3", cart-total = "Total: 120 €"' in ok["rows"][2]["text"]
-    frame2, preview2 = wait_preview(jspage, lambda s: s["qty"] == "3" and s["totalText"] == "Total: 120 €")
+    assert "6/6" in ok["overall"] and "3 fixed + 3 generated" in ok["overall"] and ok["seed"] == "20261220"
+    ok_last = ok["rows"][-1]
+    ok_qty, ok_total = expected_dom_of(ok_last)
+    frame2, preview2 = wait_preview(jspage, lambda s: s["qty"] == ok_qty and s["totalText"] == f"Total: {ok_total} €")
     assert preview2["statusText"] == "Cart is empty."
+    assert f'pilot evaluation scenario "{ok_last["id"]}"' in jspage.inner_text("#atlasJsPreviewStatus")
+
+    dom_alt = run_tests(jspage, code=DOM_EQUIVALENT)
+    assert dom_alt["status"] == "passed", dom_alt
+    assert [row["status"] for row in dom_alt["rows"]] == ["passed"] * 6
+    alt_last = dom_alt["rows"][-1]
+    alt_qty, alt_total = expected_dom_of(alt_last)
+    frame_alt, preview_alt = wait_preview(jspage, lambda s: s["qty"] == alt_qty and s["totalText"] == f"Total: {alt_total} €")
+    assert preview_alt["statusText"] == "Cart is empty."
     assert jspage.errors == []
     # Clicking inside the static sandboxed preview does nothing and cannot
     # change the displayed evaluation result or observations.
     rows_before = evaluation_snapshot(jspage)["rows"]
-    frame2.locator("#add-item").click()
+    frame_alt.locator("#add-item").click()
     time.sleep(0.2)
-    _, preview_after = js_preview(jspage)
-    assert preview_after["qty"] == "3" and preview_after["totalText"] == "Total: 120 €"
-    assert evaluation_snapshot(jspage)["rows"] == rows_before
+    snap_after_click = evaluation_snapshot(jspage)
+    assert snap_after_click["rows"] == rows_before
+    _, preview_after = wait_preview(jspage, lambda s: s["qty"] == alt_qty and s["totalText"] == f"Total: {alt_total} €")
+    assert preview_after["qty"] == alt_qty and preview_after["totalText"] == f"Total: {alt_total} €"
     assert jspage.evaluate("window.__atlasXss") is None
 
 
@@ -1225,7 +1328,7 @@ def test_evaluation_out_of_scope_adversarial_no_execution_no_pass(jspage):
     for code, fragment, checks_no_side_effect in out_of_scope_cases:
         snap = run_tests(jspage, code=code)
         assert snap["status"] == "not-evaluated", (code, snap)
-        assert len(snap["rows"]) == 5 and all(row["status"] == "not-evaluated" for row in snap["rows"]), snap["rows"]
+        assert len(snap["rows"]) == PILOT_TOTAL_COUNTS["pilot-revenue"] and all(row["status"] == "not-evaluated" for row in snap["rows"]), snap["rows"]
         assert all(row["label"] == "Not evaluated" for row in snap["rows"])
         assert fragment in snap["panel"], (code, snap["panel"][:500])
         assert "Passed" not in " ".join(row["label"] for row in snap["rows"])
@@ -1282,7 +1385,8 @@ def test_evaluation_out_of_scope_adversarial_no_execution_no_pass(jspage):
     )
     dom_async = run_tests(jspage, code=async_listener)
     assert dom_async["status"] == "not-evaluated", dom_async
-    assert [row["status"] for row in dom_async["rows"]] == ["not-evaluated"] * 3
+    assert [row["status"] for row in dom_async["rows"]] == ["not-evaluated"] * 6
+    assert len(dom_async["rows"]) == PILOT_TOTAL_COUNTS["pilot-dom-counter"]
     assert "outside the supported synchronous subset" in dom_async["panel"]
 
     throwing_listener = (
@@ -1293,8 +1397,9 @@ def test_evaluation_out_of_scope_adversarial_no_execution_no_pass(jspage):
     )
     dom_throw = run_tests(jspage, code=throwing_listener)
     assert dom_throw["status"] == "failed", dom_throw
-    assert [row["status"] for row in dom_throw["rows"]] == ["passed", "failed", "failed"]
+    assert [row["status"] for row in dom_throw["rows"]] == ["passed"] + ["failed"] * 5
     assert "click boom" in dom_throw["rows"][1]["text"]
+    assert "1/6" in dom_throw["overall"]
 
     fake_dom = (
         "document.querySelector('#qty').textContent = '1';\n"
@@ -1302,8 +1407,9 @@ def test_evaluation_out_of_scope_adversarial_no_execution_no_pass(jspage):
     )
     dom_fake = run_tests(jspage, code=fake_dom)
     assert dom_fake["status"] == "failed", dom_fake
-    assert [row["status"] for row in dom_fake["rows"]] == ["failed", "passed", "failed"]
+    assert [row["status"] for row in dom_fake["rows"]] == ["failed", "passed"] + ["failed"] * 4
     assert "Expected: qty = \"0\", cart-total = \"Total: 0 €\"" in dom_fake["rows"][0]["text"]
+    assert "1/6" in dom_fake["overall"]
     assert jspage.errors == []
 
 
@@ -1324,7 +1430,8 @@ def test_evaluation_timeout_stop_and_cross_context_prototype_integrity(jspage):
     )
     fresh = run_tests(jspage, code=pollution)
     assert fresh["status"] == "passed", fresh
-    assert [row["status"] for row in fresh["rows"]] == ["passed"] * 5
+    assert [row["status"] for row in fresh["rows"]] == ["passed"] * 8
+    assert [row["kind"] for row in fresh["rows"]] == ["fixed"] * 5 + ["generated"] * 3
 
     spoof_value = (
         "function computeRevenue(price, quantity) {\n"
@@ -1340,7 +1447,7 @@ def test_evaluation_timeout_stop_and_cross_context_prototype_integrity(jspage):
 
     timeout = run_tests(jspage, code="while (true) { }", timeout=25000)
     assert timeout["status"] == "not-evaluated", timeout
-    assert len(timeout["rows"]) == 5 and all(row["status"] == "not-evaluated" for row in timeout["rows"])
+    assert len(timeout["rows"]) == 8 and all(row["status"] == "not-evaluated" for row in timeout["rows"])
     assert "1000 ms" in timeout["rows"][0]["text"] or "execution limit" in timeout["rows"][0]["text"]
     assert "Not evaluated" in timeout["explanation"]
 
@@ -1435,6 +1542,118 @@ def test_evaluation_stale_results_no_durable_credit_pilot_change_and_storage_unc
     assert passport_after == passport_before, "pilot evaluation must not modify passport evidence"
     assert "JavaScript" not in passport_after
     assert jspage.errors == []
+
+
+def test_evaluation_line_terminator_comment_parity_and_sync_conventions(jspage, js_browser, js_origins):
+    """JS-EVAL-001 through the real evaluation path: LF, CRLF, CR, U+2028 and
+    U+2029 end line comments in the validator as in QuickJS. Async code hidden
+    after a line comment is never evaluated; legitimate synchronous solutions
+    using any line-ending convention pass. The UI textarea path covers LF,
+    CRLF, U+2028 and U+2029; the real Academy client + Runner + Worker + host
+    corrector path also sends raw CR/U+2028/U+2029 bytes over postMessage."""
+    open_js_workspace(jspage)
+    select_pilot(jspage, "pilot-revenue")
+    ui_terminators = [("LF", "\n"), ("CRLF", "\r\n"), ("U+2028", "\u2028"), ("U+2029", "\u2029")]
+    for name, lt in ui_terminators:
+        hidden_async = "// harmless" + lt + "async function computeRevenue(price, quantity) { return price * quantity; }"
+        hidden_snap = run_tests(jspage, code=hidden_async)
+        assert hidden_snap["status"] == "not-evaluated", (name, hidden_snap)
+        assert len(hidden_snap["rows"]) == PILOT_TOTAL_COUNTS["pilot-revenue"]
+        assert all(row["status"] == "not-evaluated" for row in hidden_snap["rows"]), (name, hidden_snap["rows"])
+        assert "outside the supported synchronous subset" in hidden_snap["panel"], (name, hidden_snap["panel"])
+        assert "async" in hidden_snap["panel"].lower(), name
+        valid_sync = (
+            "// compute revenue" + lt +
+            "function computeRevenue(price, quantity) {" + lt +
+            "  return price * quantity;" + lt +
+            "}"
+        )
+        valid_snap = run_tests(jspage, code=valid_sync)
+        assert valid_snap["status"] == "passed", (name, valid_snap)
+        assert len(valid_snap["rows"]) == PILOT_TOTAL_COUNTS["pilot-revenue"]
+        assert all(row["status"] == "passed" for row in valid_snap["rows"]), (name, valid_snap["rows"])
+    # A raw LS/PS inside a legal string literal is data, not a comment break:
+    # the solution still passes when the string precedes the return statement.
+    string_solution = (
+        "function computeRevenue(price, quantity) {\n"
+        "  const separator = \"a\u2028b\u2029c\";\n"
+        "  return separator.length > 0 ? price * quantity : 0;\n"
+        "}\n"
+    )
+    string_snap = run_tests(jspage, code=string_solution)
+    assert string_snap["status"] == "passed", string_snap
+    assert all(row["status"] == "passed" for row in string_snap["rows"])
+    assert jspage.errors == []
+
+    # Direct real evaluation path for all five line terminators, including raw
+    # CR/CRLF/U+2028/U+2029 sent through the validated Academy client.
+    cases = []
+    for name, lt in [("LF", "\n"), ("CRLF", "\r\n"), ("CR", "\r"), ("U+2028", "\u2028"), ("U+2029", "\u2029")]:
+        cases.append({
+            "name": name,
+            "hidden": "// harmless" + lt + "console.log('SHOULD NOT RUN'); async function computeRevenue(price, quantity) { return price * quantity; }",
+            "valid": "// compute revenue" + lt + "function computeRevenue(price, quantity) {" + lt + "  return price * quantity;" + lt + "}",
+        })
+    ctx = js_browser.new_context()
+    try:
+        probe = _make_page(ctx, js_origins["academy"] + "/?atlas=1&atlas-js=1")
+        data = probe.evaluate(
+            """async ({ cases }) => {
+              const { createAtlasJsClient } = await import('/atlas/js-client.mjs');
+              const evaluation = await import('/atlas/js-evaluation.mjs');
+              const pilot = evaluation.getAtlasJsPilot('pilot-revenue');
+              const scenario = pilot.scenarios[0];
+              const client = createAtlasJsClient();
+              const out = [];
+              try {
+                const info = await client.start();
+                if (!info) return { start: null, out };
+                for (const item of cases) {
+                  const hiddenResp = await client.evaluate({ code: item.hidden, entry: 'computeRevenue', args: [12.5, 4], clicks: [], observeIds: [] });
+                  const hiddenGraded = evaluation.evaluateAtlasJsScenario(pilot, scenario, hiddenResp);
+                  const validResp = await client.evaluate({ code: item.valid, entry: 'computeRevenue', args: [12.5, 4], clicks: [], observeIds: [] });
+                  const validGraded = evaluation.evaluateAtlasJsScenario(pilot, scenario, validResp);
+                  out.push({
+                    name: item.name,
+                    hiddenType: hiddenResp.type,
+                    hiddenStatus: hiddenResp.type === 'result' ? hiddenResp.result.status : null,
+                    hiddenValidationCode: hiddenResp.type === 'result' ? hiddenResp.result.validation.code : null,
+                    hiddenValidationLine: hiddenResp.type === 'result' ? hiddenResp.result.validation.line : null,
+                    hiddenConsole: hiddenResp.type === 'result' ? hiddenResp.result.console.length : -1,
+                    hiddenGradedStatus: hiddenGraded.status,
+                    hiddenExplanation: hiddenGraded.explanation,
+                    validType: validResp.type,
+                    validStatus: validResp.type === 'result' ? validResp.result.status : null,
+                    validValidationCode: validResp.type === 'result' ? validResp.result.validation.code : null,
+                    validGradedStatus: validGraded.status,
+                  });
+                }
+                return { start: { origin: info.origin, servedSha: info.servedSha }, out };
+              } finally {
+                client.destroy();
+              }
+            }""",
+            {"cases": cases},
+        )
+        assert data["start"] is not None, data
+        assert data["start"]["origin"] == js_origins["jsRunner"]
+        assert [item["name"] for item in data["out"]] == ["LF", "CRLF", "CR", "U+2028", "U+2029"]
+        for item in data["out"]:
+            name = item["name"]
+            assert item["hiddenType"] == "result", (name, item)
+            assert item["hiddenStatus"] == "out_of_scope", (name, item)
+            assert item["hiddenValidationCode"] == "out-of-scope", (name, item)
+            assert item["hiddenValidationLine"] == 2, (name, item)
+            assert item["hiddenConsole"] == 0, (name, item)
+            assert item["hiddenGradedStatus"] == "not-evaluated", (name, item)
+            assert "outside the supported synchronous subset" in item["hiddenExplanation"], (name, item)
+            assert item["validType"] == "result", (name, item)
+            assert item["validStatus"] == "ok", (name, item)
+            assert item["validValidationCode"] == "in-scope", (name, item)
+            assert item["validGradedStatus"] == "passed", (name, item)
+        assert probe.errors == []
+    finally:
+        ctx.close()
 
 
 def test_js_runner_security_headers_and_origin_boundaries(js_origins, jspage):

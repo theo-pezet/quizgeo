@@ -11,6 +11,13 @@ l'exclusion QA6. Le rapport de mission `ATLAS-JS-INTEGRATION-01-REPORT.md`
 AST synchrone `atlas-js-sync-subset@1`, profil d'évaluation sans
 Promise/Proxy et eval/Function neutralisés, trois exercices pilotes hors
 curriculum, attendus/notation dans le correcteur hôte, aucun crédit durable.
+**Revue 01 (JS-EVAL-001 à 003) :** le valideur traite toutes les fins de ligne
+ECMAScript (LF/CRLF/CR/U+2028/U+2029) et les early errors de portée stricte ;
+chaque pilote conserve ses scénarios fixes et ajoute 3 scénarios générés
+bornés/reproductibles par graine (attendus calculés dans le correcteur hôte) ;
+`summarizeAtlasJsEvaluation` exige exactement un résultat valide par scénario
+attendu et transforme toute incohérence en résultat technique non évalué.
+Preuves et limites : `ATLAS-JS-EVALUATION-REVIEW-01-REPORT.md`.
 
 ## 1. Périmètre et garanties
 
