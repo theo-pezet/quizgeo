@@ -742,44 +742,75 @@ def _result_of(item):
 
 
 def test_jsi001_selector_case_sensitivity_matches_supported_html_subset(jspage):
-    """JSI-001: ids and classes stay case-sensitive like HTML querySelector;
-    only tag names are case-insensitive. Combined tag#id / tag.class work."""
-    html = (
-        '<!doctype html><html lang="en"><body><main id="root">'
+    """JSI-001: the Worker querySelector matches the real browser DOM for the
+    supported subset: ids and classes stay case-sensitive, tag names are
+    case-insensitive, and combined tag#id / tag.class forms agree."""
+    fragment = (
+        '<main id="root">'
         '<section id="MixedCase" class="Featured"><p id="inner-a">first mixed</p></section>'
         '<section id="mixedcase" class="featured"><p id="inner-b">second lower</p></section>'
         '<p id="class-holder" class="MixedCase">class mixed</p>'
         '<button id="go" type="button">Go</button>'
-        '</main></body></html>'
+        '</main>'
+    )
+    html = '<!doctype html><html lang="en"><body>' + fragment + '</body></html>'
+    selectors = [
+        "#MixedCase",
+        "#mixedcase",
+        "#MIXEDCASE",
+        ".Featured",
+        ".featured",
+        ".MixedCase",
+        ".MIXEDCASE",
+        "SECTION#MixedCase",
+        "section.Featured",
+        "P#inner-b",
+        "section#MIXEDCASE",
+        "button.Featured",
+    ]
+    # Reference values from the real browser DOM (test harness only; this is
+    # not learner code and not the virtual DOM under test).
+    browser_values = jspage.evaluate(
+        """({ fragment, selectors }) => {
+          const host = document.createElement('div');
+          host.innerHTML = fragment;
+          return selectors.map((selector) => {
+            const el = host.querySelector(selector);
+            return el ? el.textContent : null;
+          });
+        }""",
+        {"fragment": fragment, "selectors": selectors},
     )
     code = "\n".join([
-        "console.log('id-upper', document.querySelector('#MixedCase').textContent);",
-        "console.log('id-lower', document.querySelector('#mixedcase').textContent);",
-        "console.log('id-wrong-case-null', document.querySelector('#MIXEDCASE') === null);",
-        "console.log('class-upper', document.querySelector('.Featured').textContent);",
-        "console.log('class-lower', document.querySelector('.featured').textContent);",
-        "console.log('class-mixed', document.querySelector('.MixedCase').textContent);",
-        "console.log('class-wrong-case-null', document.querySelector('.MIXEDCASE') === null);",
-        "console.log('tag-upper', document.querySelector('SECTION#MixedCase').textContent);",
-        "console.log('tag-class', document.querySelector('section.Featured').textContent);",
-        "console.log('tag-lower', document.querySelector('P#inner-b').textContent);",
+        f"const selectors = {json.dumps(selectors)};",
+        "for (const selector of selectors) {",
+        "  const el = document.querySelector(selector);",
+        "  console.log('selector', selector, el ? el.textContent : null);",
+        "}",
     ])
     out = _js_run_document(jspage, html, code)
     assert "error" not in out, out
     run = _result_of(out["results"][0])
     assert run["status"] == "ok", run
-    assert _console_values(run) == [
-        ["id-upper", "first mixed"],
-        ["id-lower", "second lower"],
-        ["id-wrong-case-null", True],
-        ["class-upper", "first mixed"],
-        ["class-lower", "second lower"],
-        ["class-mixed", "class mixed"],
-        ["class-wrong-case-null", True],
-        ["tag-upper", "first mixed"],
-        ["tag-class", "first mixed"],
-        ["tag-lower", "second lower"],
-    ], _console_values(run)
+    worker_values = []
+    for entry in _console_values(run):
+        assert entry[0] == "selector", entry
+        worker_values.append(entry[2])
+    assert browser_values == [
+        "first mixed",
+        "second lower",
+        None,
+        "first mixed",
+        "second lower",
+        "class mixed",
+        None,
+        "first mixed",
+        "first mixed",
+        "second lower",
+        None,
+        None,
+    ], browser_values
+    assert worker_values == browser_values, {"worker": worker_values, "browser": browser_values}
     snapshot = run["snapshotHtml"]
     assert 'id="MixedCase"' in snapshot and 'class="Featured"' in snapshot
     assert 'id="mixedcase"' in snapshot and 'class="featured"' in snapshot
@@ -849,8 +880,8 @@ def test_jsi003_internal_references_disjoint_from_html_ids_classes_and_duplicate
         '<p class="same">no id first</p>'
         '<p id="el-1" class="same">html el-1</p>'
         '<p id="el-2" class="same">html el-2</p>'
-        '<p id="Dup" class="same">dup first</p>'
-        '<p id="Dup" class="same second">dup second</p>'
+        '<p id="dup" class="same">dup first</p>'
+        '<p id="dup" class="same second">dup second</p>'
         '<button id="trigger" class="same" type="button">trigger</button>'
         '</main></body></html>'
     )
@@ -858,7 +889,7 @@ def test_jsi003_internal_references_disjoint_from_html_ids_classes_and_duplicate
         "const first = document.querySelector('.same');",
         "const htmlEl1 = document.querySelector('#el-1');",
         "const htmlEl2 = document.querySelector('#el-2');",
-        "const dupFirst = document.querySelector('#Dup');",
+        "const dupFirst = document.querySelector('#dup');",
         "const dupSecond = document.querySelector('.second');",
         "console.log('resolved', first.textContent, htmlEl1.textContent, htmlEl2.textContent, dupFirst.textContent, dupSecond.textContent);",
         "first.textContent = 'first changed';",
@@ -870,7 +901,7 @@ def test_jsi003_internal_references_disjoint_from_html_ids_classes_and_duplicate
         "dupFirst.addEventListener('click', function () { document.querySelector('#trigger').textContent = 'dup first clicked'; });",
         "dupSecond.addEventListener('click', function () { document.querySelector('#trigger').textContent = 'dup second clicked'; });",
     ])
-    out = _js_run_document(jspage, html, code, events=["el-1", "Dup"])
+    out = _js_run_document(jspage, html, code, events=["el-1", "dup"])
     run = _result_of(out["results"][0])
     assert run["status"] == "ok", run
     assert _console_values(run) == [[
@@ -885,8 +916,8 @@ def test_jsi003_internal_references_disjoint_from_html_ids_classes_and_duplicate
         '<main id="root"><p class="same">first changed</p>'
         '<p id="el-1" class="same">el-1 changed</p>'
         '<p id="el-2" class="same">el-2 changed</p>'
-        '<p id="Dup" class="same changed">dup first</p>'
-        '<p id="Dup" class="same second">dup second changed</p>'
+        '<p id="dup" class="same changed">dup first</p>'
+        '<p id="dup" class="same second">dup second changed</p>'
         '<button id="trigger" type="button" class="same">trigger</button></main>'
     ), run["snapshotHtml"]
     assert "id=\"_n" not in run["snapshotHtml"] and "id=\"el-3" not in run["snapshotHtml"]
@@ -907,25 +938,25 @@ def test_jsi003_internal_references_disjoint_from_html_ids_classes_and_duplicate
     # attached duplicate and never invokes the detached listener.
     html2 = (
         '<!doctype html><html lang="en"><body><main id="root">'
-        '<section id="wrap"><p id="Dup" class="dup">first dup in wrap</p></section>'
-        '<p id="Dup" class="dup second">second dup outside</p>'
+        '<section id="wrap"><p id="dup" class="dup">first dup in wrap</p></section>'
+        '<p id="dup" class="dup second">second dup outside</p>'
         '<button id="go" type="button">Go</button>'
         '</main></body></html>'
     )
     code2 = "\n".join([
-        "const firstDup = document.querySelector('#Dup');",
+        "const firstDup = document.querySelector('#dup');",
         "const secondDup = document.querySelector('.second');",
         "firstDup.addEventListener('click', function () { document.querySelector('#go').textContent = 'first active'; });",
         "secondDup.addEventListener('click', function () { document.querySelector('#go').textContent = 'second active'; });",
         "document.querySelector('#go').addEventListener('click', function () { document.querySelector('#wrap').textContent = 'wrap replaced'; });",
     ])
-    out2 = _js_run_document(jspage, html2, code2, events=["go", "Dup"])
+    out2 = _js_run_document(jspage, html2, code2, events=["go", "dup"])
     run2 = _result_of(out2["results"][0])
     assert run2["status"] == "ok", run2
     go_event = _result_of(out2["results"][1])
     assert go_event["status"] == "ok", go_event
     assert '<section id="wrap">wrap replaced</section>' in go_event["snapshotHtml"]
-    assert '<p id="Dup" class="dup second">second dup outside</p>' in go_event["snapshotHtml"]
+    assert '<p id="dup" class="dup second">second dup outside</p>' in go_event["snapshotHtml"]
     assert "first dup in wrap" not in go_event["snapshotHtml"]
     dup_event2 = _result_of(out2["results"][2])
     assert dup_event2["status"] == "ok", dup_event2
