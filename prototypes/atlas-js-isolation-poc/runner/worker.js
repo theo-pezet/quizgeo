@@ -101,9 +101,18 @@ function normalizeError(meta, options = {}) {
   }
   if (options.unhandled) {
     const count = typeof safe.count === "string" && safe.count ? safe.count : "1";
+    const overflow = typeof safe.overflow === "string" && safe.overflow ? safe.overflow : "0";
     const innerName = name;
+    const prefix = `Unhandled promise rejection${count !== "1" ? ` (${count})` : ""}: `;
     name = "UnhandledRejectionError";
-    message = `Unhandled promise rejection${count !== "1" ? ` (${count})` : ""}: ${innerName}: ${message}`;
+    if (innerName === "UnhandledRejectionLimitError") {
+      message = `${prefix}${message}`;
+    } else {
+      message = `${prefix}${innerName}: ${message}`;
+      if (overflow !== "0") {
+        message += ` [tracking capacity exceeded: ${overflow} additional unhandled rejection(s) were not inspected]`;
+      }
+    }
   }
   const { line, column } = extractLocation(safe.stack);
   if (name === "ReferenceError") {
@@ -412,6 +421,7 @@ function readUnhandledRejection(session) {
         message: readStringProp(context, resultHandle, "message", LIMITS.maxErrorChars + 64),
         stack: readStringProp(context, resultHandle, "stack", 1600),
         count: readStringProp(context, resultHandle, "count", 16),
+        overflow: readStringProp(context, resultHandle, "overflow", 16),
         kind: readStringProp(context, resultHandle, "kind", 32),
         inspected: true,
       },

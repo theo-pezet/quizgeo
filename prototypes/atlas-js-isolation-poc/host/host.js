@@ -49,6 +49,7 @@ const ui = {
   consoleOutput: document.getElementById("consoleOutput"),
   previewFrame: document.getElementById("previewFrame"),
   previewStatus: document.getElementById("previewStatus"),
+  servedSha: document.getElementById("servedSha"),
   runnerFrame: document.getElementById("runnerFrame"),
 };
 
@@ -65,6 +66,7 @@ const state = {
   lastPreviewHtml: null,
   connectedInfo: null,
   runnerOrigin: null,
+  servedSha: null,
   handshakeMs: null,
   connectionError: null,
   rejections: [],
@@ -591,6 +593,7 @@ function snapshotState() {
     connectedInfo: state.connectedInfo,
     runnerOrigin: state.runnerOrigin,
     hostOrigin: location.origin,
+    servedSha: state.servedSha,
     handshakeMs: state.handshakeMs,
     connectionError: state.connectionError,
     rejections: [...state.rejections],
@@ -690,6 +693,8 @@ async function init() {
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error("Runner origin protocol invalid.");
     if (parsed.origin === location.origin) throw new Error("Runner origin must differ from the host origin.");
     state.runnerOrigin = parsed.origin;
+    state.servedSha = typeof config.servedSha === "string" ? config.servedSha.slice(0, 64) : "unknown";
+    if (ui.servedSha) ui.servedSha.textContent = state.servedSha;
   } catch (error) {
     failConnection(error?.message ?? "Host configuration error.");
     return;

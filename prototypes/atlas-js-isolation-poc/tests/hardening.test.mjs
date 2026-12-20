@@ -146,3 +146,27 @@ test("hardening static: runner/host replay, reload and bounded-history hooks are
   // Test-only runner hook must be gated on ?test=1.
   assert.match(runner, /new URLSearchParams\(location\.search\)\.get\("test"\) === "1"/);
 });
+
+test("execution contract 01: JS-005 overflow counter and served SHA hooks are present", () => {
+  const bootstrap = read("runner", "guest-bootstrap.mjs");
+  assert.match(bootstrap, /unhandledOverflowCount/);
+  assert.match(bootstrap, /state\.overflowed/);
+  assert.match(bootstrap, /out\.overflow/);
+  assert.match(bootstrap, /UnhandledRejectionLimitError/);
+  assert.ok(!/unhandledOverflow\s*=\s*true/.test(bootstrap), "old boolean-only overflow flag must be gone");
+  const worker = read("runner", "worker.js");
+  assert.match(worker, /overflow:\s*readStringProp\(context, resultHandle, "overflow", 16\)/);
+  assert.match(worker, /tracking capacity exceeded:/);
+  const serve = read("serve.py");
+  assert.match(serve, /def resolve_served_sha\(\):/);
+  assert.match(serve, /"servedSha":/);
+  const host = read("host", "host.js");
+  assert.match(host, /servedSha: document\.getElementById\("servedSha"\)/);
+  assert.match(host, /state\.servedSha = typeof config\.servedSha/);
+  const hostHtml = read("host", "index.html");
+  assert.match(hostHtml, /id="servedSha"/);
+  assert.match(hostHtml, /Execution contract 01:/);
+  const runner = read("runner", "runner.js");
+  assert.match(runner, /servedSha = typeof config\.servedSha/);
+  assert.match(runner, /servedSha,/);
+});

@@ -12,12 +12,18 @@
 //   object graphs, and ignores accessor properties. Consequently getters,
 //   custom toJSON methods, circular/large objects and polluted prototypes are
 //   not traversed; only three fixed descriptor probes (name/message/stack) plus
-//   one prototype-identity check (for native Error names) can occur, and a
-//   Proxy may still run its getOwnPropertyDescriptor trap for those probes.
+//   one prototype-identity check (for native Error names) can occur. A Proxy may
+//   still run its getOwnPropertyDescriptor trap for those probes: that trap is
+//   learner code and may perform bounded guest side effects (console/DOM) within
+//   the normal budgets; diagnostics are therefore NOT side-effect free for
+//   adversarial Proxy objects, and no host code is executed by the trap.
 // - Promise facade: tracks rejections produced through the standard Promise
 //   API/microtask chains so unhandled rejections are reported as errors instead
-//   of being silently treated as success. This is not an engine hook for every
-//   internally-created promise (documented limitation in the hardening report).
+//   of being silently treated as success. Up to 4 rejected promises keep an
+//   inspected reason record; additional rejections are counted exactly and
+//   reported as an explicit tracking-capacity error unless they are handled.
+//   This is not an engine hook for every internally-created promise (documented
+//   limitation: a discarded promise from a bare async function is not tracked).
 //
 // This code is not part of the learner script; error stack lines from learner
 // code are attributed to the separate filename "learner.js".
@@ -378,25 +384,32 @@ export const BOOTSTRAP_CODE = String.raw`
   }
 
   // --- Unhandled Promise rejection tracking (standard Promise facade) ---
+  // Up to 4 rejected promises keep an inspected reason record. Rejections beyond
+  // that capacity are still counted exactly (per-state handled flag + numeric
+  // overflow counter, constant memory) so an overflow can never vanish behind a
+  // misleading present=false / count=0+ when stored records are later handled.
   var MAX_UNHANDLED_RECORDS = 4;
   var stateMap = new WeakMapCtor();
   var unhandledStates = [];
-  var unhandledOverflow = false;
+  var unhandledOverflowCount = 0;
 
   function trackPromise(promise) {
     if (promise === null || (typeof promise !== "object" && typeof promise !== "function")) return promise;
     var existing = reflectApply(weakMapGet, stateMap, [promise]);
     if (existing) return promise;
-    var state = { handled: false, record: null };
+    var state = { handled: false, overflowed: false, record: null };
     reflectApply(weakMapSet, stateMap, [promise, state]);
     try {
       reflectApply(nativeThen, promise, [undefined, function (reason) {
         if (state.handled) return;
-        state.record = inspectValue(reason);
         if (unhandledStates.length < MAX_UNHANDLED_RECORDS) {
+          state.record = inspectValue(reason);
           reflectApply(arrayPush, unhandledStates, [state]);
         } else {
-          unhandledOverflow = true;
+          // Do not inspect an unbounded overflow reason: report the overflow
+          // explicitly from the numeric counter instead.
+          state.overflowed = true;
+          unhandledOverflowCount += 1;
         }
       }]);
     } catch (e) {}
@@ -406,7 +419,12 @@ export const BOOTSTRAP_CODE = String.raw`
   function markHandled(promise) {
     if (promise === null || (typeof promise !== "object" && typeof promise !== "function")) return;
     var state = reflectApply(weakMapGet, stateMap, [promise]);
-    if (state) state.handled = true;
+    if (!state || state.handled) return;
+    state.handled = true;
+    if (state.overflowed) {
+      state.overflowed = false;
+      if (unhandledOverflowCount > 0) unhandledOverflowCount -= 1;
+    }
   }
 
   function trackedThen(onFulfilled, onRejected) {
@@ -534,29 +552,45 @@ export const BOOTSTRAP_CODE = String.raw`
     var out = emptyRecord();
     out.present = "false";
     out.count = "0";
+    out.overflow = "0";
     var chosen = null;
-    var count = 0;
+    var storedUnhandled = 0;
     for (var i = 0; i < unhandledStates.length; i++) {
       var state = unhandledStates[i];
       if (state && !state.handled) {
-        count += 1;
+        storedUnhandled += 1;
         if (!chosen) chosen = state;
       }
     }
-    var countText = StringCtor(count);
-    if (unhandledOverflow) countText = countText + "+";
-    out.count = clip(countText, 16);
-    if (chosen) {
-      var record = chosen.record || emptyRecord();
+    var overflowUnhandled = unhandledOverflowCount;
+    var totalUnhandled = storedUnhandled + overflowUnhandled;
+    out.count = clip(StringCtor(totalUnhandled), 16);
+    out.overflow = clip(StringCtor(overflowUnhandled), 16);
+    if (totalUnhandled > 0) {
       out.present = "true";
-      out.kind = clip(typeof record.kind === "string" ? record.kind : "unknown", 32);
-      out.name = clip(typeof record.name === "string" ? record.name : "UncaughtValueError", 80);
-      out.message = clip(typeof record.message === "string" ? record.message : "Unhandled promise rejection.", 1000);
-      out.stack = clip(typeof record.stack === "string" ? record.stack : "", 1600);
+      if (chosen) {
+        var record = chosen.record || emptyRecord();
+        out.kind = clip(typeof record.kind === "string" ? record.kind : "unknown", 32);
+        out.name = clip(typeof record.name === "string" ? record.name : "UncaughtValueError", 80);
+        out.message = clip(typeof record.message === "string" ? record.message : "Unhandled promise rejection.", 1000);
+        out.stack = clip(typeof record.stack === "string" ? record.stack : "", 1600);
+      } else {
+        // Capacity overflow with no stored unhandled record left: explicit,
+        // bounded, non-success state. Never present this as a clean run.
+        out.kind = "overflow";
+        out.name = "UnhandledRejectionLimitError";
+        out.message = clip(
+          "Promise rejection tracking capacity exceeded; " + StringCtor(overflowUnhandled) +
+          " unhandled rejection(s) beyond the " + StringCtor(MAX_UNHANDLED_RECORDS) +
+          " inspected record(s) were not inspected and cannot be reported as success.",
+          1000
+        );
+        out.stack = "";
+      }
     }
     // Consume records so bounded storage is also released between inspections.
     unhandledStates.length = 0;
-    unhandledOverflow = false;
+    unhandledOverflowCount = 0;
     return out;
   }
 

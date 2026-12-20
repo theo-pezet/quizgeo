@@ -23,6 +23,7 @@ const pageStart = performance.now();
 const ownOrigin = location.origin;
 
 let hostOrigin = null;
+let servedSha = null;
 let connected = false;
 let controlPort = null;
 let worker = null;
@@ -51,6 +52,7 @@ const configPromise = fetch("/config.json", { cache: "no-store" })
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error("Runner config protocol invalid.");
     if (parsed.origin === ownOrigin) throw new Error("Runner refuses a host origin equal to its own origin.");
     hostOrigin = parsed.origin;
+    servedSha = typeof config.servedSha === "string" ? config.servedSha.slice(0, 64) : "unknown";
     return hostOrigin;
   });
 configPromise.catch(() => {});
@@ -421,6 +423,7 @@ function snapshotMetrics() {
   return Object.freeze({
     ownOrigin,
     hostOrigin,
+    servedSha,
     connected,
     workerRestartCount,
     firstWorkerReadyMs,

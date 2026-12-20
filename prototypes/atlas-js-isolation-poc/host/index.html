@@ -13,6 +13,7 @@
         <div>
           <h1>ATLAS JS isolation PoC 01</h1>
           <p class="tiny muted">Throwaway prototype outside Academy deployable artifacts. Synthetic markers only.</p>
+          <p class="tiny muted">Served commit: <code id="servedSha">loading</code></p>
         </div>
         <span class="tag">Experimental</span>
       </header>
@@ -20,6 +21,7 @@
       <section class="panel notice" aria-label="Scope notice">
         <strong>Not a product feature.</strong> This host stands in for Academy. Learner JavaScript runs only in the isolated QuickJS-WASM Worker on a distinct local origin. The preview is a sanitized snapshot in
         <code>sandbox=""</code> with no scripts. No real data or secrets are used.
+        <br /><strong>Execution contract 01:</strong> evaluated surface = synchronous JavaScript features and controlled virtual-DOM <code>click</code> events. Promise / async / await are experimental and outside the first-module evaluated competencies; diagnostic statuses are never pedagogical proofs.
       </section>
 
       <section class="panel" aria-label="Connection status">

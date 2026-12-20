@@ -18,9 +18,12 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import pathlib
 import posixpath
+import re
 import socketserver
+import subprocess
 import sys
 import threading
 import urllib.parse
@@ -30,6 +33,29 @@ HERE = pathlib.Path(__file__).resolve().parent
 HOST_DIR = HERE / "host"
 RUNNER_DIR = HERE / "runner"
 SHARED_DIR = HERE / "shared"
+
+
+def resolve_served_sha():
+    """Return the commit SHA served by this local instance.
+
+    Read from the local git checkout (no network); ATLAS_JS_SERVED_SHA can
+    override it for an explicit label. Falls back to "unknown" without git.
+    """
+    override = os.environ.get("ATLAS_JS_SERVED_SHA", "").strip()
+    if override:
+        return override[:64]
+    try:
+        output = subprocess.check_output(
+            ["git", "-C", str(HERE), "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=5,
+        ).strip()
+        if re.fullmatch(r"[0-9a-f]{40}", output):
+            return output
+    except Exception:
+        pass
+    return "unknown"
 
 
 def host_csp(runner_origin):
@@ -111,9 +137,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         route = urllib.parse.urlsplit(self.path).path
         if route == "/config.json":
             if self.role == "host":
-                payload = {"runnerOrigin": self.cfg["runner"]}
+                payload = {"runnerOrigin": self.cfg["runner"], "servedSha": self.cfg["servedSha"]}
             else:
-                payload = {"hostOrigin": self.cfg["host"]}
+                payload = {"hostOrigin": self.cfg["host"], "servedSha": self.cfg["servedSha"]}
             body = json.dumps(payload).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -139,7 +165,7 @@ def start(host_port=0, runner_port=0):
     Returns (host_origin, runner_origin, servers) where servers is a tuple of
     ThreadingHTTPServer instances; call shutdown()/server_close() to stop.
     """
-    cfg = {}
+    cfg = {"servedSha": resolve_served_sha()}
     host_dir = str(HOST_DIR)
     runner_dir = str(RUNNER_DIR)
     host_server = ReusableThreadingHTTPServer(("127.0.0.1", host_port), functools.partial(_handler_class("host", cfg), directory=host_dir))
@@ -175,6 +201,7 @@ def main(argv=None):
     parser.add_argument("--no-open", action="store_true", help="do not try to open the browser")
     args = parser.parse_args(argv)
     host_origin, runner_origin, servers = start(args.host_port, args.runner_port)
+    print(f"Served SHA: {resolve_served_sha()}", flush=True)
     print(f"Host:   {host_origin}/?test=1 (optional test hook) or {host_origin}/", flush=True)
     print(f"Runner: {runner_origin}/ (distinct local origin; do not open directly)", flush=True)
     print("Press Ctrl+C to stop.", flush=True)
