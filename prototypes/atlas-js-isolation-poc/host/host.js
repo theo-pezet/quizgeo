@@ -68,10 +68,13 @@ const state = {
   handshakeMs: null,
   connectionError: null,
   rejections: [],
+  totalRejections: 0,
+  totalResults: 0,
   protocolEvents: [],
   ignored: 0,
   messagesReceived: 0,
   snapshotRejected: 0,
+  runnerReloadCount: 0,
   metrics: { commands: [] },
 };
 
@@ -79,6 +82,7 @@ let controlPort = null;
 let helloInterval = null;
 let handshakeTimer = null;
 let handshakeStart = 0;
+let runnerLoadedOnce = false;
 let markersReady = Promise.resolve();
 let resolveReady;
 let rejectReady;
@@ -291,7 +295,7 @@ function finishPendingRejected(reason) {
   state.busy = false;
   state.stopping = false;
   state.pending = null;
-  if (pending.kind === "event") state.sessionRunId = null;
+  if (pending.kind === "event" && reason !== "duplicate-event-id") state.sessionRunId = null;
   state.lastStatus = "rejected";
   ui.statusLine.textContent = `Runner rejected the command (${reason}).`;
   ui.errorLine.textContent = `Protocol rejection: ${reason}`;
@@ -312,6 +316,7 @@ function finishPendingResult(rawResult) {
   state.busy = false;
   state.stopping = false;
   state.pending = null;
+  state.totalResults += 1;
   state.lastResult = result;
   state.lastStatus = result.status;
   state.metrics.commands.push({
@@ -388,7 +393,8 @@ function handlePortMessage(data) {
     return;
   }
   if (msg.type === "rejected") {
-    state.rejections.push({ id: msg.id, reason: msg.reason });
+    state.totalRejections += 1;
+    pushBounded(state.rejections, { id: msg.id, reason: msg.reason }, LIMITS.maxRejectionsHistory);
     if (state.pending && msg.id === state.pending.id) finishPendingRejected(msg.reason);
     return;
   }
@@ -436,11 +442,63 @@ function clearHelloTimer() {
   }
 }
 
+function clearHandshakeTimer() {
+  if (handshakeTimer) {
+    clearTimeout(handshakeTimer);
+    handshakeTimer = null;
+  }
+}
+
 function sendHello() {
   if (state.connected || state.portConnecting || !ui.runnerFrame?.contentWindow || !state.runnerOrigin) return;
   try {
     ui.runnerFrame.contentWindow.postMessage({ v: PROTOCOL_VERSION, type: "hello" }, state.runnerOrigin);
   } catch {}
+}
+
+function armHandshakeTimers() {
+  clearHelloTimer();
+  clearHandshakeTimer();
+  handshakeStart = performance.now();
+  handshakeTimer = setTimeout(() => {
+    if (!state.connected) failConnection("The isolated Runner did not answer the handshake within 15 s.");
+  }, 15000);
+  helloInterval = setInterval(sendHello, 250);
+  sendHello();
+}
+
+function resetConnectionForReload() {
+  const pending = state.pending;
+  if (pending) {
+    clearPendingTimer(pending);
+    state.pending = null;
+    state.busy = false;
+    state.stopping = false;
+    state.sessionRunId = null;
+    state.lastStatus = "runner_error";
+    ui.statusLine.textContent = "Runner reloaded before answering.";
+    ui.errorLine.textContent = "The isolated Runner frame was reloaded or disconnected. Reconnecting…";
+  }
+  clearHelloTimer();
+  clearHandshakeTimer();
+  const oldPort = controlPort;
+  controlPort = null;
+  if (oldPort) {
+    try { oldPort.onmessage = null; } catch {}
+    try { oldPort.close?.(); } catch {}
+  }
+  state.connected = false;
+  state.portConnecting = false;
+  state.connectedInfo = null;
+  state.sessionRunId = null;
+  state.busy = false;
+  state.stopping = false;
+  state.runnerReloadCount += 1;
+  state.handshakeMs = null;
+  state.connectionError = null;
+  ui.connectionStatus.textContent = "Reconnecting to isolated Runner…";
+  updateUI();
+  armHandshakeTimers();
 }
 
 function populateLimits(limits) {
@@ -536,10 +594,13 @@ function snapshotState() {
     handshakeMs: state.handshakeMs,
     connectionError: state.connectionError,
     rejections: [...state.rejections],
+    totalRejections: state.totalRejections,
+    totalResults: state.totalResults,
     protocolEvents: [...state.protocolEvents],
     ignored: state.ignored,
     messagesReceived: state.messagesReceived,
     snapshotRejected: state.snapshotRejected,
+    runnerReloadCount: state.runnerReloadCount,
     metrics: {
       commands: state.metrics.commands.map((entry) => ({ ...entry })),
     },
@@ -560,6 +621,10 @@ function installTestHook() {
         if (!controlPort) return false;
         controlPort.postMessage(data);
         return true;
+      },
+      sendRawCommand(message) {
+        if (!controlPort) return false;
+        return sendCommand(message);
       },
       injectPortMessage(data) {
         handlePortMessage(data);
@@ -597,8 +662,9 @@ function failConnection(message) {
   ui.connectionStatus.textContent = `Connection failed: ${state.connectionError}`;
   ui.statusLine.textContent = "Runner unavailable.";
   ui.errorLine.textContent = state.connectionError;
-  clearInterval(helloInterval);
-  clearTimeout(handshakeTimer);
+  clearHelloTimer();
+  clearHandshakeTimer();
+  state.portConnecting = false;
   rejectReady(new Error(state.connectionError));
   updateUI();
 }
@@ -629,15 +695,16 @@ async function init() {
     return;
   }
 
-  handshakeStart = performance.now();
   ui.runnerFrame.addEventListener("load", () => {
-    if (!helloInterval) helloInterval = setInterval(sendHello, 250);
-    sendHello();
+    if (!state.runnerOrigin) return;
+    if (runnerLoadedOnce) {
+      resetConnectionForReload();
+      return;
+    }
+    runnerLoadedOnce = true;
+    armHandshakeTimers();
   });
-  ui.runnerFrame.src = `${state.runnerOrigin}/`;
-  handshakeTimer = setTimeout(() => {
-    if (!state.connected) failConnection("The isolated Runner did not answer the handshake within 15 s.");
-  }, 15000);
+  ui.runnerFrame.src = `${state.runnerOrigin}/${TEST_MODE ? "?test=1" : ""}`;
 }
 
 void init();

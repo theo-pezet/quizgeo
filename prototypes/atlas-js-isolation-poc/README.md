@@ -38,10 +38,12 @@ Le Runner ne doit pas être ouvert directement dans un onglet comme interface : 
 - **Origine distincte :** hôte `http://127.0.0.1:8790` (marqueurs synthétiques `localStorage`, `sessionStorage`, IndexedDB) et Runner `http://localhost:8791` (aucun stockage, aucun secret). Le Runner ne peut pas lire le DOM/stockage de l'hôte ; le code apprenant ne voit aucune API navigateur.
 - **Sandbox et CSP :** iframe Runner `sandbox="allow-scripts allow-same-origin"` sur sa propre origine (pas celle de l'hôte), sans navigation top/popups/formulaires/téléchargements ; CSP Runner `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; frame-ancestors <host>; base-uri 'none'; form-action 'none'`, sans `'unsafe-eval'`, appliquée aussi aux réponses des scripts Worker ; CSP hôte `script-src 'self'`, `frame-src <runner>`, `frame-ancestors 'none'`.
 - **MessageChannel :** handshake `hello`/`ready`/`connect` sur `window.postMessage` avec vérification d'origine et de source, puis **port dédié** (`MessageChannel`) pour toutes les commandes/résultats ; les messages `window` ultérieurs sont ignorés. Les messages malformés, versions inconnues, clés supplémentaires, tailles excessives, ids invalides/dupliqués/obsolètes, événements sans session et messages `busy` sont rejetés ou ignorés.
+- **Durcissement 01 (protocole) :** les identifiants de Run et d'événement sont mémorisés par la page Runner dans des fenêtres bornées (128 chacun, FIFO ; `duplicate-run-id`, `duplicate-event-id`) ; un événement rejoué ne modifie pas le DOM virtuel une seconde fois. L'historique des rejets de l'hôte est borné (50, compteur `totalRejections`) ; les résultats tardifs/anciens et d'anciennes générations de Worker sont ignorés ; le rechargement de l'iframe Runner est détecté par l'hôte, la commande en attente est terminée en `runner_error`, puis le handshake/MessageChannel est rétabli. L'historique de rejeu est en mémoire et expiré avec la page Runner (FIFO après 128 ids, remis à zéro au rechargement) : ce n'est pas une garantie inter-sessions/inter-onglets.
+- **Durcissement 01 (exceptions/diagnostics) :** la présence d'une exception est distincte de la valeur transportée : `throw 0`, `false`, `""`, `undefined`, `null`, `NaN` (exécution initiale ou callback `click`) ne produisent jamais `ok` et donnent `UncaughtValueError` avec type/valeur bornés. Les rejets de promesses non gérés issus de l'API `Promise`/microtâches standard donnent `UnhandledRejectionError` (les rejets interceptés par `.catch`/`try/catch`/`await` restent `ok`). Les diagnostics ne passent plus par une sérialisation générique d'objet QuickJS : le bootstrap extrait uniquement les propriétés de données propres `name`/`message`/`stack` (longueurs bornées, sans getters, `toJSON`, `toString`, parcours d'objets, cycles ni prototypes pollués ; une inspection de Proxy est plafonnée à 50 ms) ; les handles QuickJS sont libérés sur les chemins succès/erreur/interruption.
 - **Nouveau contexte par lancement :** aucun état global, aucune variable, aucun listener, aucune mutation DOM ni pollution de prototype ne survit d'un **Run** au suivant.
 - **DOM virtuel minimal :** `document.querySelector()` (`#id`, `.class`, `tag`, `tag#id`, `tag.class`), `textContent`, `classList.add/remove/toggle/contains`, `addEventListener('click', handler)` ; événement `click` contrôlé. Les API non supportées lèvent des erreurs `UnsupportedApiError`/`UnsupportedSelectorError`/`UnsupportedEventError`/`TypeError`/`DomLimitError` explicites.
 - **Console typée bornée :** `console.log` avec types `string`, `number` (y compris `NaN`/`Infinity` comme chaînes), `boolean`, `null`, `undefined`, et marqueurs bornés pour `object`/`function`/`symbol`/`bigint` ; chaînes tronquées à 500 caractères ; limites 100 entrées / 12 000 caractères.
-- **Limites et interruption :** timeout interne QuickJS 1 000 ms via `setInterruptHandler`, mémoire 8 MiB (`setMemoryLimit`), pile 128 KiB (`setMaxStackSize`), code 12 000 caractères, 300 opérations DOM, 1 000 appels hôte, 250 microtâches ; watchdog externe de la page Runner à `timeoutMs + 600 ms = 1 600 ms` qui peut appeler `worker.terminate()` depuis un contexte resté réactif ; nouvel Worker après arrêt/watchdog.
+- **Limites et interruption :** timeout interne QuickJS 1 000 ms via `setInterruptHandler`, mémoire 8 MiB (`setMemoryLimit`), pile 128 KiB (`setMaxStackSize`), code 12 000 caractères, 300 opérations DOM, 1 000 appels hôte, 250 microtâches, historiques d'ids 128/128, rejets hôte 50 ; watchdog externe de la page Runner à `timeoutMs + 600 ms = 1 600 ms` qui peut appeler `worker.terminate()` depuis un contexte resté réactif ; nouvel Worker après arrêt/watchdog. Un snapshot sérialisé qui dépasserait 12 000 caractères produit un `DomLimitError` contrôlé (statut `dom_limit`) au lieu d'un résultat invalide ; le texte agrégé des éléments est admis jusqu'à 8 000 caractères (racine + feuilles, chaque écriture `textContent` restant plafonnée à 2 000).
 - **Aperçu sans script :** snapshot sérialisé/échappé (tags `main/h1/p/button` et attributs `id/class/type` uniquement), revérifié par l'hôte, injecté dans `<iframe sandbox="">` avec CSP interne `script-src 'none'` ; `textContent` malveillant reste du texte inerte.
 
 ## Structure
@@ -62,7 +64,12 @@ prototypes/atlas-js-isolation-poc/
     vendor/quickjs/            # dépendances vendorisées + manifest.json (hashes, licences, provenance)
   tests/
     vendor.test.mjs            # tests Node : provenance/hashes/licences, absence eval/new Function/CDN, CSP
-    test_poc.py                # tests Playwright Chromium/Firefox/WebKit
+    hardening.test.mjs         # tests Node : validateurs protocole, absence context.dump, hooks de rejeu/bornes
+    test_poc.py                # tests Playwright POC 01 (12 tests × 3 moteurs)
+    test_hardening.py          # tests Playwright durcissement JS-001/JS-002/JS-003 + campagne de robustesse
+    test_concurrency.py        # essais bornés 1/2/4 onglets (JS-004 / R13) + métriques JSONL
+    poc_support.py             # helpers partagés des nouvelles suites
+    conftest.py                # instance Playwright unique par session pytest
 ```
 
 ## Dépendances vendorisées
@@ -77,16 +84,22 @@ prototypes/atlas-js-isolation-poc/
 Depuis la racine du dépôt, avec le Python du venv du projet (Playwright installé) :
 
 ```powershell
-# Tests Node statiques/préventifs (provenance, licences, absence eval/new Function/CDN, CSP)
-node --test prototypes/atlas-js-isolation-poc/tests/vendor.test.mjs
+# Tests Node statiques/préventifs (provenance, licences, absence eval/new Function/CDN, CSP, protocole)
+node --test prototypes/atlas-js-isolation-poc/tests/vendor.test.mjs prototypes/atlas-js-isolation-poc/tests/hardening.test.mjs
 
 # Tests navigateur réels (Chromium, Firefox, WebKit Playwright — pas Safari physique)
 $env:PY_BROWSERS = 'chromium,firefox,webkit'
 python -m pytest prototypes/atlas-js-isolation-poc/tests/test_poc.py -q -rs
+python -m pytest prototypes/atlas-js-isolation-poc/tests/test_hardening.py prototypes/atlas-js-isolation-poc/tests/test_concurrency.py -q -rs -s
 
-# Mesures de performance par moteur en JSONL (optionnel)
+# Mesures de performance POC 01 par moteur en JSONL (optionnel)
 $env:POC_METRICS_PATH = 'ATLAS-JS-ISOLATION-POC-01-logs/poc-metrics.jsonl'
 python -m pytest prototypes/atlas-js-isolation-poc/tests/test_poc.py -q -rs
+
+# Mesures de concurrence 1/2/4 onglets en JSONL (optionnel)
+$env:POC_CONCURRENCY_LOG = 'ATLAS-JS-ISOLATION-HARDENING-01-logs/hardening-concurrency.jsonl'
+python -m pytest prototypes/atlas-js-isolation-poc/tests/test_concurrency.py -q -rs -s
+python -m pytest prototypes/atlas-js-isolation-poc/tests/test_poc.py prototypes/atlas-js-isolation-poc/tests/test_hardening.py prototypes/atlas-js-isolation-poc/tests/test_concurrency.py -q -rs
 ```
 
 Les tests navigateur utilisent des ports libres (`serve.start(0, 0)`), des contextes de navigateur neufs et uniquement des marqueurs synthétiques (`SYNTHETIC_ACADEMY_MARKER_DO_NOT_USE_REAL_DATA`, `SYNTHETIC_PYTHON_MARKER_DO_NOT_USE_REAL_DATA`, `SYNTHETIC_SESSION_MARKER_DO_NOT_USE_REAL_DATA`).
@@ -98,7 +111,10 @@ Les tests navigateur utilisent des ports libres (`serve.start(0, 0)`), des conte
 - **Limite mémoire non synchrone :** une allocation volumineuse directe renvoie rapidement `memory` (`MemoryLimitError`), mais une allocation incrémentale avec pression GC peut dépasser le délai interne avant que QuickJS ne signale OOM ; le watchdog externe termine alors le Worker (`WorkerWatchdogError`, statut `timeout`) à 1 600 ms. Le prochain Run repart dans un Worker/runtime neuf.
 - **Le Worker n'est pas le seul stockage :** la mémoire du Worker n'a pas de plafond OS absolu ; un bug hors du runtime invité pourrait encore presser le navigateur.
 - **Microtâches :** seules les microtâches `Promise` sont drainées (limite 250) ; `setTimeout`/`setInterval` et les opérations async navigateur ne sont pas exposés.
-- **WebKit Playwright ≠ Safari physique**, et aucun test mobile physique, lecteur d'écran réel ou hébergement public n'est réalisé ici.
+- **Rejets de promesses — limite connue :** le suivi des rejets non gérés est une façade `Promise` en JavaScript invité (elle intercepte `new Promise`, `Promise.resolve/reject/all/race/allSettled/any`, `.then/.catch/.finally` et `await`). Une promesse rejetée créée par une fonction `async` puis **abandonnée sans `.then`, `.catch` ni `await`** n'est pas observée par cette façade (pas de hook de rejet dans le binding `quickjs-emscripten` épinglé) ; de même, un objet `Promise` reconstruit hors façade n'est pas suivi. Cette limite est documentée dans le rapport de durcissement et n'est pas couverte par une revendication de sécurité.
+- **Historiques de rejeu :** fenêtres FIFO de 128 identifiants de Run et 128 identifiants d'événement par document Runner, en mémoire ; après expiration l'ancien identifiant redevient acceptable, et un rechargement du Runner remet l'historique à zéro. Ce n'est pas une garantie distribuée/inter-onglets/inter-redémarrages.
+- **Durcissement des diagnostics :** l'extraction des erreurs évite toute sérialisation générique d'objet apprenant et n'invoque ni getters ni `toJSON`/`toString`/`valueOf` ; un `Proxy` peut néanmoins recevoir les trois sondes `getOwnPropertyDescriptor` fixes (bornées par le budget d'inspection de 50 ms et le watchdog Worker). Les propriétés héritées et prototypes modifiés ne sont pas utilisés pour le nom/message/stack.
+- **WebKit Playwright ≠ Safari physique**, et aucun test mobile physique, lecteur d'écran réel ou hébergement public n'est réalisé ici. Les essais de concurrence utilisent un contexte Playwright neuf (profil temporaire) avec 1, 2 ou 4 onglets, sans données personnelles et sans saturation prolongée de la machine.
 - **Coût :** 0 € supplémentaire ; aucune ressource Cloudflare, aucun service payant, aucune télémétrie.
 
-Voir le rapport `ATLAS-JS-ISOLATION-POC-01-REPORT.md` (racine) pour la matrice R1–R13, les preuves, mesures, limites et la proposition d'intégration future.
+Voir le rapport `ATLAS-JS-ISOLATION-POC-01-REPORT.md` (racine) pour la conception et `ATLAS-JS-ISOLATION-HARDENING-01-REPORT.md` pour la revue de durcissement (matrices R1–R13 et JS-001 à JS-004, preuves avant/après, limites et instructions de reproduction).

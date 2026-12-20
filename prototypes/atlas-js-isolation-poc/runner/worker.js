@@ -3,6 +3,11 @@
 // runtime/context for every Run, and exposes only a tiny virtual DOM + typed
 // console bridge. The learner code is executed by QuickJS's C API
 // (context.evalCode); this host file never invokes host-side dynamic evaluation.
+//
+// Hardening 01: exception presence is tracked independently from the thrown
+// value; diagnostics are produced by the trusted bootstrap extractor from
+// bounded own data-property strings (never generic QuickJS object
+// serialization), and Promise rejections are reported as unhandled errors.
 
 import { newQuickJSWASMModuleFromVariant } from "./vendor/quickjs/quickjs-core.mjs";
 import RELEASE_SYNC from "./vendor/quickjs/quickjs-release-sync.mjs";
@@ -14,6 +19,8 @@ import {
 } from "/shared/protocol.mjs";
 import { BOOTSTRAP_CODE } from "./guest-bootstrap.mjs";
 import { createVirtualDom, hostError, serializeVirtualDom } from "./virtual-dom.mjs";
+
+const INSPECTION_BUDGET_MS = 50;
 
 const BROWSER_API_NAMES = new Set([
   "fetch", "XMLHttpRequest", "WebSocket", "EventSource", "localStorage", "sessionStorage",
@@ -48,12 +55,24 @@ function roundMs(value) {
   return Math.max(0, Math.round(Number(value) * 1000) / 1000);
 }
 
-function safeDump(context, handle) {
+function disposeHandle(handle) {
   try {
-    const dumped = context.dump(handle);
-    return dumped;
-  } catch {
-    return { name: "Error", message: "The error could not be serialized." };
+    handle?.dispose?.();
+  } catch {}
+}
+
+function releaseResult(result) {
+  if (!result) return;
+  let composite = false;
+  try {
+    if (typeof result.dispose === "function") {
+      result.dispose();
+      composite = true;
+    }
+  } catch {}
+  if (!composite) {
+    disposeHandle(result.error);
+    disposeHandle(result.value);
   }
 }
 
@@ -62,17 +81,31 @@ function clampLine(value) {
   return value;
 }
 
-function normalizeError(raw) {
-  let name = typeof raw?.name === "string" && raw.name ? raw.name.slice(0, 80) : "Error";
-  let message = typeof raw?.message === "string" && raw.message
-    ? raw.message
-    : typeof raw === "string" && raw
-      ? raw
+function extractLocation(stack) {
+  if (typeof stack !== "string" || !stack) return { line: null, column: null };
+  const match = /learner\.js:(\d+)(?::(\d+))?/.exec(stack);
+  if (!match) return { line: null, column: null };
+  const line = clampLine(Number(match[1]));
+  const column = match[2] ? clampLine(Number(match[2])) : null;
+  return { line, column: line === null ? null : column };
+}
+
+function normalizeError(meta, options = {}) {
+  const safe = meta && typeof meta === "object" ? meta : {};
+  let name = typeof safe.name === "string" && safe.name ? safe.name.slice(0, 80) : "UncaughtValueError";
+  let message = typeof safe.message === "string" ? safe.message : "";
+  if (!message) {
+    message = safe.inspected === false
+      ? "Uncaught value could not be inspected within the diagnostic budget."
       : "Unknown execution error.";
-  const stack = typeof raw?.stack === "string" ? raw.stack : "";
-  const match = /learner\.js:(\d+):(\d+)/.exec(stack) || /learner\.js:(\d+)/.exec(stack);
-  let line = match ? clampLine(Number(match[1])) : null;
-  let column = match && match[2] ? clampLine(Number(match[2])) : null;
+  }
+  if (options.unhandled) {
+    const count = typeof safe.count === "string" && safe.count ? safe.count : "1";
+    const innerName = name;
+    name = "UnhandledRejectionError";
+    message = `Unhandled promise rejection${count !== "1" ? ` (${count})` : ""}: ${innerName}: ${message}`;
+  }
+  const { line, column } = extractLocation(safe.stack);
   if (name === "ReferenceError") {
     const missing = /^'?([A-Za-z_$][A-Za-z0-9_$]*)'? is not defined$/.exec(message);
     if (missing && BROWSER_API_NAMES.has(missing[1])) {
@@ -81,14 +114,11 @@ function normalizeError(raw) {
   }
   message = message.slice(0, LIMITS.maxErrorChars);
   if (!message) message = "Unknown execution error.";
-  if (line === null) column = null;
-  return { name, message, line, column };
+  return { name, message, line: line === null ? null : line, column: line === null ? null : column };
 }
 
-function limitError(status, raw) {
-  const parsed = raw ? normalizeError(raw) : null;
-  const line = parsed?.line ?? null;
-  const column = parsed?.column ?? null;
+function limitError(status, meta) {
+  const { line, column } = extractLocation(meta?.stack);
   if (status === "timeout") {
     return { name: "TimeoutError", message: `Execution exceeded the ${LIMITS.timeoutMs} ms limit.`, line, column };
   }
@@ -127,13 +157,13 @@ function limitError(status, raw) {
   return { name: "RunnerError", message: "The isolated runner did not complete.", line: null, column: null };
 }
 
-function classifyFailure(raw, step) {
+function classifyFailure(meta, step) {
   if (step.interruptReason === "output_limit") return "output_limit";
   if (step.interruptReason === "dom_limit") return "dom_limit";
   if (step.interruptReason === "microtask_limit") return "microtask_limit";
   if (step.interruptReason === "timeout") return "timeout";
-  const name = typeof raw?.name === "string" ? raw.name : "";
-  const message = typeof raw?.message === "string" ? raw.message : "";
+  const name = typeof meta?.name === "string" ? meta.name : "";
+  const message = typeof meta?.message === "string" ? meta.message : "";
   if (name === "InternalError" && /out of memory/i.test(message)) return "memory";
   if ((name === "InternalError" || name === "RangeError") && /stack overflow/i.test(message)) return "stack";
   if (name === "InternalError" && /interrupted/i.test(message)) return "timeout";
@@ -236,7 +266,7 @@ function installHostBridge(session, context) {
   });
 
   register("__atlas_host_query", (selectorHandle) => {
-    const step = guardStep(session);
+    guardStep(session);
     if (context.typeof(selectorHandle) !== "string") {
       throw hostError("TypeError", "document.querySelector expects one string selector.");
     }
@@ -315,21 +345,101 @@ function installHostBridge(session, context) {
   return disposableFunctions;
 }
 
+function readStringProp(context, objectHandle, key, max) {
+  let propHandle = null;
+  try {
+    propHandle = context.getProp(objectHandle, key);
+    if (context.typeof(propHandle) !== "string") return "";
+    return context.getString(propHandle).slice(0, max);
+  } catch {
+    return "";
+  } finally {
+    disposeHandle(propHandle);
+  }
+}
+
+function inspectThrownHandle(session, handle) {
+  const context = session.context;
+  const inspectHandle = session.inspectErrorHandle;
+  if (!context || !inspectHandle) {
+    return { name: "", message: "", stack: "", inspected: false };
+  }
+  const previousPhase = session.phase;
+  const previousDeadline = session.inspectDeadline;
+  session.phase = "inspect";
+  session.inspectDeadline = Date.now() + INSPECTION_BUDGET_MS;
+  let callResult = null;
+  try {
+    callResult = context.callFunction(inspectHandle, context.undefined, [handle]);
+    if (callResult.error) {
+      return { name: "", message: "", stack: "", inspected: false };
+    }
+    const resultHandle = callResult.value;
+    return {
+      name: readStringProp(context, resultHandle, "name", 80),
+      message: readStringProp(context, resultHandle, "message", LIMITS.maxErrorChars + 64),
+      stack: readStringProp(context, resultHandle, "stack", 1600),
+      inspected: true,
+    };
+  } catch {
+    return { name: "", message: "", stack: "", inspected: false };
+  } finally {
+    releaseResult(callResult);
+    session.phase = previousPhase;
+    session.inspectDeadline = previousDeadline;
+  }
+}
+
+function readUnhandledRejection(session) {
+  const context = session.context;
+  const takeHandle = session.takeUnhandledHandle;
+  if (!context || !takeHandle) return { failed: false, meta: null };
+  const previousPhase = session.phase;
+  const previousDeadline = session.inspectDeadline;
+  session.phase = "inspect";
+  session.inspectDeadline = Date.now() + INSPECTION_BUDGET_MS;
+  let callResult = null;
+  try {
+    callResult = context.callFunction(takeHandle, context.undefined);
+    if (callResult.error) return { failed: true, meta: null };
+    const resultHandle = callResult.value;
+    const present = readStringProp(context, resultHandle, "present", 8) === "true";
+    if (!present) return { failed: false, meta: null };
+    return {
+      failed: false,
+      meta: {
+        name: readStringProp(context, resultHandle, "name", 80),
+        message: readStringProp(context, resultHandle, "message", LIMITS.maxErrorChars + 64),
+        stack: readStringProp(context, resultHandle, "stack", 1600),
+        count: readStringProp(context, resultHandle, "count", 16),
+        kind: readStringProp(context, resultHandle, "kind", 32),
+        inspected: true,
+      },
+    };
+  } catch {
+    return { failed: true, meta: null };
+  } finally {
+    releaseResult(callResult);
+    session.phase = previousPhase;
+    session.inspectDeadline = previousDeadline;
+  }
+}
+
 function disposeSessionObject(session) {
   if (!session) return;
   session.alive = false;
   try {
     for (const listener of session.listeners ?? []) {
-      try {
-        listener.handler?.dispose?.();
-      } catch {}
+      disposeHandle(listener.handler);
     }
     session.listeners = [];
   } catch {}
-  try {
-    session.createEventHandle?.dispose?.();
-  } catch {}
+  disposeHandle(session.createEventHandle);
   session.createEventHandle = null;
+  disposeHandle(session.inspectErrorHandle);
+  session.inspectErrorHandle = null;
+  disposeHandle(session.takeUnhandledHandle);
+  session.takeUnhandledHandle = null;
   try {
     session.context?.dispose?.();
   } catch {}
@@ -362,30 +472,56 @@ function buildResult(id, kind, status, consoleEntries, snapshotHtml, elements, e
 }
 
 function drainMicrotasks(session, step) {
-  const context = session.context;
   let total = 0;
   while (session.runtime.hasPendingJob()) {
-    if (step.interruptReason) return null;
+    if (step.interruptReason) return { errorPresent: false, meta: null };
     if (Date.now() > step.deadline) {
       step.interruptReason = step.interruptReason || "timeout";
-      return null;
+      return { errorPresent: false, meta: null };
     }
     if (total >= LIMITS.maxMicrotasks) {
       step.interruptReason = step.interruptReason || "microtask_limit";
-      return null;
+      return { errorPresent: false, meta: null };
     }
-    const jobResult = session.runtime.executePendingJobs(LIMITS.microtaskBatchSize);
-    if (jobResult.error) {
-      const raw = safeDump(context, jobResult.error);
-      jobResult.dispose();
-      return raw;
+    let jobResult = null;
+    try {
+      jobResult = session.runtime.executePendingJobs(LIMITS.microtaskBatchSize);
+      if (jobResult.error) {
+        const meta = inspectThrownHandle(session, jobResult.error);
+        return { errorPresent: true, meta };
+      }
+      const executed = typeof jobResult.value === "number" ? jobResult.value : 0;
+      if (executed === 0) break;
+      total += executed;
+    } finally {
+      releaseResult(jobResult);
     }
-    const executed = typeof jobResult.value === "number" ? jobResult.value : 0;
-    jobResult.dispose();
-    if (executed === 0) break;
-    total += executed;
   }
-  return null;
+  return { errorPresent: false, meta: null };
+}
+
+function collectStepOutput(session) {
+  const step = session.currentStep;
+  const consoleEntries = step.consoleEntries.map((entry) => ({ args: entry.args.map((arg) => ({ ...arg })) }));
+  const serialized = serializeVirtualDom(session.dom);
+  if (serialized.length > LIMITS.maxSnapshotHtmlChars) {
+    return { ok: false, consoleEntries };
+  }
+  return {
+    ok: true,
+    snapshotHtml: serialized,
+    elements: session.dom.elementList(),
+    consoleEntries,
+  };
+}
+
+function snapshotOverflowError() {
+  return {
+    name: "DomLimitError",
+    message: `Serialized virtual DOM snapshot exceeds the ${LIMITS.maxSnapshotHtmlChars} character limit.`,
+    line: null,
+    column: null,
+  };
 }
 
 async function executeRun(id, code) {
@@ -402,22 +538,28 @@ async function executeRun(id, code) {
   try {
     await bootPromise;
     const runtime = QuickJS.newRuntime();
-    runtime.setMemoryLimit(LIMITS.memoryLimitBytes);
-    runtime.setMaxStackSize(LIMITS.maxStackBytes);
-    const context = runtime.newContext();
     session = {
       runId: id,
       runtime,
-      context,
+      context: null,
       dom: createVirtualDom(),
       listeners: [],
       createEventHandle: null,
+      inspectErrorHandle: null,
+      takeUnhandledHandle: null,
       currentStep: step,
+      phase: "execute",
+      inspectDeadline: 0,
       alive: true,
     };
+    runtime.setMemoryLimit(LIMITS.memoryLimitBytes);
+    runtime.setMaxStackSize(LIMITS.maxStackBytes);
+    const context = runtime.newContext();
+    session.context = context;
     runtime.setInterruptHandler(() => {
       const current = session.currentStep;
       if (!current) return false;
+      if (session.phase === "inspect") return Date.now() > session.inspectDeadline;
       if (current.interruptReason) return true;
       if (Date.now() > current.deadline) {
         current.interruptReason = "timeout";
@@ -427,40 +569,95 @@ async function executeRun(id, code) {
     });
 
     const bridgeHandles = installHostBridge(session, context);
-    for (const handle of bridgeHandles) {
-      try { handle.dispose(); } catch {}
+    try {
+      // Bridge globals are deleted by the bootstrap; dispose host function handles now.
+    } finally {
+      for (const handle of bridgeHandles) disposeHandle(handle);
     }
-    const bootstrapResult = context.evalCode(BOOTSTRAP_CODE, "atlas-bootstrap.js");
-    if (bootstrapResult.error) {
-      const raw = safeDump(context, bootstrapResult.error);
-      bootstrapResult.error.dispose();
-      throw hostError("RunnerError", `Bootstrap failed: ${String(raw?.message ?? "unknown error").slice(0, 200)}`);
+    let bootstrapResult = null;
+    try {
+      bootstrapResult = context.evalCode(BOOTSTRAP_CODE, "atlas-bootstrap.js");
+      if (bootstrapResult.error) {
+        throw hostError("RunnerError", "Bootstrap failed.");
+      }
+      const bootstrapObject = bootstrapResult.value;
+      try {
+        session.createEventHandle = context.getProp(bootstrapObject, "createEvent");
+        session.inspectErrorHandle = context.getProp(bootstrapObject, "inspectError");
+        session.takeUnhandledHandle = context.getProp(bootstrapObject, "takeUnhandledRejection");
+      } finally {
+        disposeHandle(bootstrapObject);
+      }
+    } finally {
+      releaseResult(bootstrapResult);
     }
-    const bootstrapObject = bootstrapResult.value;
-    session.createEventHandle = context.getProp(bootstrapObject, "createEvent");
-    bootstrapObject.dispose();
-    if (context.typeof(session.createEventHandle) !== "function") {
-      throw hostError("RunnerError", "Bootstrap did not provide the event factory.");
+    if (
+      context.typeof(session.createEventHandle) !== "function" ||
+      context.typeof(session.inspectErrorHandle) !== "function" ||
+      context.typeof(session.takeUnhandledHandle) !== "function"
+    ) {
+      throw hostError("RunnerError", "Bootstrap did not provide the trusted execution helpers.");
     }
 
     const execStart = performance.now();
-    const evalResult = context.evalCode(typeof code === "string" ? code : "", "learner.js");
-    let rawError = null;
-    if (evalResult.error) {
-      rawError = safeDump(context, evalResult.error);
-      evalResult.error.dispose();
-    } else {
-      evalResult.value.dispose();
-      rawError = drainMicrotasks(session, step);
+    let exceptionPresent = false;
+    let exceptionMeta = null;
+    let unhandledMeta = null;
+    let unhandledFailed = false;
+    let evalResult = null;
+    try {
+      evalResult = context.evalCode(typeof code === "string" ? code : "", "learner.js");
+      if (evalResult.error) {
+        // Presence is the error-handle itself, never the truthiness of the thrown value.
+        exceptionPresent = true;
+        exceptionMeta = inspectThrownHandle(session, evalResult.error);
+      } else {
+        const jobOutcome = drainMicrotasks(session, step);
+        if (jobOutcome.errorPresent) {
+          exceptionPresent = true;
+          exceptionMeta = jobOutcome.meta;
+        }
+        if (!exceptionPresent && !step.interruptReason) {
+          const unhandled = readUnhandledRejection(session);
+          unhandledFailed = unhandled.failed;
+          unhandledMeta = unhandled.meta;
+        }
+      }
+    } finally {
+      releaseResult(evalResult);
+    }
+
+    if (step.interruptReason || exceptionPresent || unhandledFailed || unhandledMeta) {
+      if (!exceptionPresent && !unhandledMeta && !step.interruptReason && unhandledFailed) {
+        status = "error";
+        error = {
+          name: "UnhandledRejectionInspectionError",
+          message: "Unhandled promise rejection state could not be inspected within the diagnostic budget.",
+          line: null,
+          column: null,
+        };
+      } else {
+        const meta = exceptionPresent ? exceptionMeta : unhandledMeta;
+        status = classifyFailure(meta, step);
+        if (status === "error") {
+          error = exceptionPresent || !unhandledMeta
+            ? normalizeError(meta)
+            : normalizeError(meta, { unhandled: true });
+        } else {
+          error = limitError(status, meta);
+        }
+      }
     }
     executeMs = performance.now() - execStart;
-    if (rawError || step.interruptReason) {
-      status = classifyFailure(rawError, step);
-      error = status === "error" ? normalizeError(rawError) : limitError(status, rawError);
+    const output = collectStepOutput(session);
+    consoleEntries = output.consoleEntries;
+    if (output.ok) {
+      snapshotHtml = output.snapshotHtml;
+      elements = output.elements;
+    } else if (status === "ok") {
+      status = "dom_limit";
+      error = snapshotOverflowError();
     }
-    snapshotHtml = serializeVirtualDom(session.dom);
-    elements = session.dom.elementList();
-    consoleEntries = step.consoleEntries.map((entry) => ({ args: entry.args.map((arg) => ({ ...arg })) }));
     step.interruptReason = null;
   } catch (unexpected) {
     status = "runner_error";
@@ -507,55 +704,99 @@ async function executeEvent(runId, eventId, targetId) {
   try {
     const context = session.context;
     const execStart = performance.now();
-    let rawError = null;
+    let exceptionPresent = false;
+    let exceptionMeta = null;
+    let unhandledMeta = null;
+    let unhandledFailed = false;
     try {
       session.dom.nodeById(targetId);
     } catch (domError) {
-      rawError = { name: domError.name || "UnknownElementError", message: domError.message };
+      exceptionPresent = true;
+      exceptionMeta = {
+        name: typeof domError?.name === "string" && domError.name ? domError.name : "UnknownElementError",
+        message: typeof domError?.message === "string" ? domError.message : "Unknown virtual element.",
+        stack: "",
+        inspected: true,
+      };
     }
-    if (!rawError) {
+    if (!exceptionPresent) {
       const listeners = session.listeners.filter((listener) => listener.id === targetId && listener.type === "click");
       for (const listener of listeners) {
         if (step.interruptReason) break;
         let typeHandle = null;
         let targetHandle = null;
-        let eventHandle = null;
         let currentTargetHandle = null;
+        let eventResult = null;
+        let callResult = null;
         try {
           typeHandle = context.newString("click");
           targetHandle = context.newString(targetId);
-          const eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle]);
+          eventResult = context.callFunction(session.createEventHandle, context.undefined, [typeHandle, targetHandle]);
           if (eventResult.error) {
-            rawError = safeDump(context, eventResult.error);
-            eventResult.error.dispose();
+            exceptionPresent = true;
+            exceptionMeta = inspectThrownHandle(session, eventResult.error);
             break;
           }
-          eventHandle = eventResult.value;
+          const eventHandle = eventResult.value;
           currentTargetHandle = context.getProp(eventHandle, "currentTarget");
-          const callResult = context.callFunction(listener.handler, currentTargetHandle, [eventHandle]);
+          callResult = context.callFunction(listener.handler, currentTargetHandle, [eventHandle]);
           if (callResult.error) {
-            rawError = safeDump(context, callResult.error);
-            callResult.error.dispose();
+            exceptionPresent = true;
+            exceptionMeta = inspectThrownHandle(session, callResult.error);
             break;
           }
-          callResult.value.dispose();
         } finally {
-          try { typeHandle?.dispose?.(); } catch {}
-          try { targetHandle?.dispose?.(); } catch {}
-          try { currentTargetHandle?.dispose?.(); } catch {}
-          try { eventHandle?.dispose?.(); } catch {}
+          disposeHandle(typeHandle);
+          disposeHandle(targetHandle);
+          disposeHandle(currentTargetHandle);
+          releaseResult(eventResult);
+          releaseResult(callResult);
         }
       }
-      if (!rawError && !step.interruptReason) rawError = drainMicrotasks(session, step);
+      if (!exceptionPresent && !step.interruptReason) {
+        const jobOutcome = drainMicrotasks(session, step);
+        if (jobOutcome.errorPresent) {
+          exceptionPresent = true;
+          exceptionMeta = jobOutcome.meta;
+        }
+      }
+      if (!exceptionPresent && !step.interruptReason) {
+        const unhandled = readUnhandledRejection(session);
+        unhandledFailed = unhandled.failed;
+        unhandledMeta = unhandled.meta;
+      }
+    }
+    if (step.interruptReason || exceptionPresent || unhandledFailed || unhandledMeta) {
+      if (!exceptionPresent && !unhandledMeta && !step.interruptReason && unhandledFailed) {
+        status = "error";
+        error = {
+          name: "UnhandledRejectionInspectionError",
+          message: "Unhandled promise rejection state could not be inspected within the diagnostic budget.",
+          line: null,
+          column: null,
+        };
+      } else {
+        const meta = exceptionPresent ? exceptionMeta : unhandledMeta;
+        status = classifyFailure(meta, step);
+        if (status === "error") {
+          error = exceptionPresent || !unhandledMeta
+            ? normalizeError(meta)
+            : normalizeError(meta, { unhandled: true });
+        } else {
+          error = limitError(status, meta);
+        }
+      }
     }
     executeMs = performance.now() - execStart;
-    if (rawError || step.interruptReason) {
-      status = classifyFailure(rawError, step);
-      error = status === "error" ? normalizeError(rawError) : limitError(status, rawError);
+    const output = collectStepOutput(session);
+    consoleEntries = output.consoleEntries;
+    if (output.ok) {
+      snapshotHtml = output.snapshotHtml;
+      elements = output.elements;
+    } else if (status === "ok") {
+      status = "dom_limit";
+      error = snapshotOverflowError();
     }
-    snapshotHtml = serializeVirtualDom(session.dom);
-    elements = session.dom.elementList();
-    consoleEntries = step.consoleEntries.map((entry) => ({ args: entry.args.map((arg) => ({ ...arg })) }));
   } catch (unexpected) {
     status = "runner_error";
     error = {

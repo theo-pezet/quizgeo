@@ -4,6 +4,21 @@
 // API. It never gets a reference to a host object: every bridge exchange uses
 // primitive strings/numbers/booleans only.
 //
+// Hardening 01 additions (bootstrap-side, never exposed as globals):
+// - inspectError(): turns any thrown value into a small null-prototype record
+//   of bounded strings using captured intrinsics and own data-property
+//   descriptors only. It never calls generic serializers (JSON/dump/toString/
+//   valueOf/toJSON), never follows prototypes for property reads, never walks
+//   object graphs, and ignores accessor properties. Consequently getters,
+//   custom toJSON methods, circular/large objects and polluted prototypes are
+//   not traversed; only three fixed descriptor probes (name/message/stack) plus
+//   one prototype-identity check (for native Error names) can occur, and a
+//   Proxy may still run its getOwnPropertyDescriptor trap for those probes.
+// - Promise facade: tracks rejections produced through the standard Promise
+//   API/microtask chains so unhandled rejections are reported as errors instead
+//   of being silently treated as success. This is not an engine hook for every
+//   internally-created promise (documented limitation in the hardening report).
+//
 // This code is not part of the learner script; error stack lines from learner
 // code are attributed to the separate filename "learner.js".
 
@@ -24,6 +39,188 @@ export const BOOTSTRAP_CODE = String.raw`
   delete globalThis.__atlas_host_set_text;
   delete globalThis.__atlas_host_class_op;
   delete globalThis.__atlas_host_add_listener;
+
+  // Capture intrinsics before any learner code can alter globals/prototypes.
+  var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+  var getPrototypeOf = Object.getPrototypeOf;
+  var createNullObject = Object.create;
+  var defineProperty = Object.defineProperty;
+  var hasOwn = Object.prototype.hasOwnProperty;
+  var reflectApply = Reflect.apply;
+  var stringSlice = String.prototype.slice;
+  var StringCtor = String;
+  var arrayPush = Array.prototype.push;
+  var arrayIsArray = Array.isArray;
+  var WeakMapCtor = WeakMap;
+  var weakMapGet = WeakMap.prototype.get;
+  var weakMapSet = WeakMap.prototype.set;
+  var NativePromise = Promise;
+  var NativeTypeError = TypeError;
+  var nativeThen = NativePromise.prototype.then;
+  var nativeFinally = NativePromise.prototype.finally;
+  var nativeResolve = NativePromise.resolve;
+  var nativeReject = NativePromise.reject;
+  var nativeAll = NativePromise.all;
+  var nativeRace = NativePromise.race;
+  var nativeAllSettled = NativePromise.allSettled;
+  var nativeAny = NativePromise.any;
+  var nativeWithResolvers = NativePromise.withResolvers;
+
+  var errorProtoNames = [];
+  function rememberErrorPrototype(ctor, name) {
+    if (typeof ctor === "function" && ctor.prototype) {
+      errorProtoNames[errorProtoNames.length] = [ctor.prototype, name];
+    }
+  }
+  rememberErrorPrototype(Error, "Error");
+  rememberErrorPrototype(TypeError, "TypeError");
+  rememberErrorPrototype(ReferenceError, "ReferenceError");
+  rememberErrorPrototype(SyntaxError, "SyntaxError");
+  rememberErrorPrototype(RangeError, "RangeError");
+  rememberErrorPrototype(EvalError, "EvalError");
+  rememberErrorPrototype(URIError, "URIError");
+  if (typeof AggregateError === "function") rememberErrorPrototype(AggregateError, "AggregateError");
+  if (typeof InternalError === "function") rememberErrorPrototype(InternalError, "InternalError");
+
+  function clip(value, max) {
+    if (value.length <= max) return value;
+    return reflectApply(stringSlice, value, [0, max]);
+  }
+
+  function readOwnDataString(value, key) {
+    var desc;
+    try {
+      desc = getOwnPropertyDescriptor(value, key);
+    } catch (e) {
+      return null;
+    }
+    if (!desc || typeof desc !== "object") return null;
+    var hasValue = false;
+    try {
+      hasValue = reflectApply(hasOwn, desc, ["value"]);
+    } catch (e2) {
+      return null;
+    }
+    if (!hasValue) return null;
+    var propValue = desc.value;
+    return typeof propValue === "string" ? propValue : null;
+  }
+
+  function errorNameFromPrototype(value) {
+    var proto;
+    try {
+      proto = getPrototypeOf(value);
+    } catch (e) {
+      return null;
+    }
+    if (!proto) return null;
+    for (var i = 0; i < errorProtoNames.length; i++) {
+      if (errorProtoNames[i][0] === proto) return errorProtoNames[i][1];
+    }
+    return null;
+  }
+
+  function emptyRecord() {
+    var record = createNullObject(null);
+    record.kind = "";
+    record.name = "";
+    record.message = "";
+    record.stack = "";
+    return record;
+  }
+
+  function inspectValue(value) {
+    var out = emptyRecord();
+    var type = typeof value;
+    try {
+      if (value === null) {
+        out.kind = "null";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught null value.";
+        return out;
+      }
+      if (type === "undefined") {
+        out.kind = "undefined";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught undefined value.";
+        return out;
+      }
+      if (type === "boolean") {
+        out.kind = "boolean";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught boolean value: " + (value ? "true" : "false");
+        return out;
+      }
+      if (type === "number") {
+        out.kind = "number";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught number value: " + clip(StringCtor(value), 64);
+        return out;
+      }
+      if (type === "string") {
+        out.kind = "string";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught string value: \"" + clip(value, 900) + "\"";
+        return out;
+      }
+      if (type === "symbol") {
+        out.kind = "symbol";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught symbol value.";
+        return out;
+      }
+      if (type === "bigint") {
+        out.kind = "bigint";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught bigint value.";
+        return out;
+      }
+      if (type === "function") {
+        out.kind = "function";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught function value.";
+        return out;
+      }
+      if (type !== "object") {
+        out.kind = "unknown";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught value of unsupported type.";
+        return out;
+      }
+      // Objects: only own data-property descriptors for three fixed keys.
+      // Accessors/getters/toJSON/toString are never invoked and no traversal
+      // of other keys, elements or prototypes for property values is done.
+      var ownName = readOwnDataString(value, "name");
+      var ownMessage = readOwnDataString(value, "message");
+      var ownStack = readOwnDataString(value, "stack");
+      if (ownName === null && ownMessage === null && ownStack === null) {
+        out.kind = "object";
+        out.name = "UncaughtValueError";
+        out.message = "Uncaught object value (no own string name, message or stack).";
+        return out;
+      }
+      var protoName = ownName === null ? errorNameFromPrototype(value) : null;
+      out.kind = "object";
+      out.name = ownName !== null
+        ? clip(ownName, 80)
+        : (protoName !== null ? protoName : (ownMessage !== null ? "Error" : "UncaughtValueError"));
+      if (ownMessage !== null) {
+        out.message = clip(ownMessage, 1000);
+      } else if (protoName !== null || ownName !== null) {
+        out.message = "Unknown execution error.";
+      } else {
+        out.message = "Uncaught object value (no own string message).";
+      }
+      if (ownStack !== null) out.stack = clip(ownStack, 1600);
+      return out;
+    } catch (e) {
+      var fallback = emptyRecord();
+      fallback.kind = "unknown";
+      fallback.name = "UncaughtValueError";
+      fallback.message = "Uncaught value could not be inspected within the diagnostic budget.";
+      return fallback;
+    }
+  }
 
   function unsupported(api, hint) {
     var error = new Error("Unsupported API: " + api + " is not available in this isolated prototype." + (hint ? " " + hint : ""));
@@ -180,6 +377,193 @@ export const BOOTSTRAP_CODE = String.raw`
     };
   }
 
-  return Object.freeze({ createEvent: createEvent });
+  // --- Unhandled Promise rejection tracking (standard Promise facade) ---
+  var MAX_UNHANDLED_RECORDS = 4;
+  var stateMap = new WeakMapCtor();
+  var unhandledStates = [];
+  var unhandledOverflow = false;
+
+  function trackPromise(promise) {
+    if (promise === null || (typeof promise !== "object" && typeof promise !== "function")) return promise;
+    var existing = reflectApply(weakMapGet, stateMap, [promise]);
+    if (existing) return promise;
+    var state = { handled: false, record: null };
+    reflectApply(weakMapSet, stateMap, [promise, state]);
+    try {
+      reflectApply(nativeThen, promise, [undefined, function (reason) {
+        if (state.handled) return;
+        state.record = inspectValue(reason);
+        if (unhandledStates.length < MAX_UNHANDLED_RECORDS) {
+          reflectApply(arrayPush, unhandledStates, [state]);
+        } else {
+          unhandledOverflow = true;
+        }
+      }]);
+    } catch (e) {}
+    return promise;
+  }
+
+  function markHandled(promise) {
+    if (promise === null || (typeof promise !== "object" && typeof promise !== "function")) return;
+    var state = reflectApply(weakMapGet, stateMap, [promise]);
+    if (state) state.handled = true;
+  }
+
+  function trackedThen(onFulfilled, onRejected) {
+    markHandled(this);
+    var derived = reflectApply(nativeThen, this, arguments);
+    trackPromise(derived);
+    return derived;
+  }
+
+  function trackedCatch(onRejected) {
+    return reflectApply(trackedThen, this, [undefined, onRejected]);
+  }
+
+  function trackedFinally(onFinally) {
+    markHandled(this);
+    var derived = reflectApply(nativeFinally, this, arguments);
+    trackPromise(derived);
+    return derived;
+  }
+
+  function trackedResolve(value) {
+    // Preserve Promise.resolve(p) === p for native promises whose constructor
+    // was re-pointed to TrackedPromise for await tracking; still attach tracking.
+    if (value !== null && (typeof value === "object" || typeof value === "function")) {
+      var isNativePromise = false;
+      try { isNativePromise = value instanceof NativePromise; } catch (e) { isNativePromise = false; }
+      if (isNativePromise) {
+        trackPromise(value);
+        return value;
+      }
+    }
+    var promise = reflectApply(nativeResolve, NativePromise, [value]);
+    trackPromise(promise);
+    return promise;
+  }
+
+  function trackedReject(reason) {
+    var promise = reflectApply(nativeReject, NativePromise, [reason]);
+    trackPromise(promise);
+    return promise;
+  }
+
+  function markArrayInputsHandled(iterable) {
+    var isArray = false;
+    try {
+      isArray = reflectApply(arrayIsArray, Array, [iterable]);
+    } catch (e) {}
+    if (!isArray) return;
+    var length = 0;
+    try { length = iterable.length; } catch (e2) { return; }
+    if (typeof length !== "number" || length < 0 || length > 1024) return;
+    for (var i = 0; i < length; i++) {
+      try { markHandled(iterable[i]); } catch (e3) {}
+    }
+  }
+
+  function trackedAll(iterable) {
+    markArrayInputsHandled(iterable);
+    var promise = reflectApply(nativeAll, NativePromise, [iterable]);
+    trackPromise(promise);
+    return promise;
+  }
+
+  function trackedRace(iterable) {
+    markArrayInputsHandled(iterable);
+    var promise = reflectApply(nativeRace, NativePromise, [iterable]);
+    trackPromise(promise);
+    return promise;
+  }
+
+  function trackedAllSettled(iterable) {
+    markArrayInputsHandled(iterable);
+    var promise = reflectApply(nativeAllSettled, NativePromise, [iterable]);
+    trackPromise(promise);
+    return promise;
+  }
+
+  function trackedAny(iterable) {
+    markArrayInputsHandled(iterable);
+    var promise = reflectApply(nativeAny, NativePromise, [iterable]);
+    trackPromise(promise);
+    return promise;
+  }
+
+  function TrackedPromise(executor) {
+    if (this === undefined || this === null || !(this instanceof TrackedPromise)) {
+      throw new NativeTypeError("Promise constructor cannot be invoked without 'new'");
+    }
+    var promise = new NativePromise(executor);
+    trackPromise(promise);
+    return promise;
+  }
+  TrackedPromise.prototype = NativePromise.prototype;
+  TrackedPromise.resolve = trackedResolve;
+  TrackedPromise.reject = trackedReject;
+  TrackedPromise.all = trackedAll;
+  TrackedPromise.race = trackedRace;
+  TrackedPromise.allSettled = trackedAllSettled;
+  if (typeof nativeAny === "function") TrackedPromise.any = trackedAny;
+  if (typeof nativeWithResolvers === "function") {
+    TrackedPromise.withResolvers = function () {
+      var result = reflectApply(nativeWithResolvers, NativePromise, []);
+      trackPromise(result.promise);
+      return result;
+    };
+  }
+  try {
+    NativePromise.prototype.then = trackedThen;
+    NativePromise.prototype.catch = trackedCatch;
+    NativePromise.prototype.finally = trackedFinally;
+    // Make await / PromiseResolve go through the tracked then path instead of
+    // returning the native promise by identity, so awaited promises are marked
+    // handled and handled rejections never produce false unhandled errors.
+    NativePromise.prototype.constructor = TrackedPromise;
+  } catch (eProto) {}
+  try {
+    globalThis.Promise = TrackedPromise;
+  } catch (eAssign) {
+    try {
+      defineProperty(globalThis, "Promise", { value: TrackedPromise, writable: true, configurable: true, enumerable: false });
+    } catch (eDefine) {}
+  }
+
+  function takeUnhandledRejection() {
+    var out = emptyRecord();
+    out.present = "false";
+    out.count = "0";
+    var chosen = null;
+    var count = 0;
+    for (var i = 0; i < unhandledStates.length; i++) {
+      var state = unhandledStates[i];
+      if (state && !state.handled) {
+        count += 1;
+        if (!chosen) chosen = state;
+      }
+    }
+    var countText = StringCtor(count);
+    if (unhandledOverflow) countText = countText + "+";
+    out.count = clip(countText, 16);
+    if (chosen) {
+      var record = chosen.record || emptyRecord();
+      out.present = "true";
+      out.kind = clip(typeof record.kind === "string" ? record.kind : "unknown", 32);
+      out.name = clip(typeof record.name === "string" ? record.name : "UncaughtValueError", 80);
+      out.message = clip(typeof record.message === "string" ? record.message : "Unhandled promise rejection.", 1000);
+      out.stack = clip(typeof record.stack === "string" ? record.stack : "", 1600);
+    }
+    // Consume records so bounded storage is also released between inspections.
+    unhandledStates.length = 0;
+    unhandledOverflow = false;
+    return out;
+  }
+
+  return Object.freeze({
+    createEvent: createEvent,
+    inspectError: inspectValue,
+    takeUnhandledRejection: takeUnhandledRejection
+  });
 })()
 `;

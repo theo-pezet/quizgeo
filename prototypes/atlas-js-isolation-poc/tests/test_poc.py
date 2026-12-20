@@ -44,12 +44,6 @@ def poc_servers():
     serve.stop(servers)
 
 
-@pytest.fixture(scope="session")
-def playwright_instance():
-    with sync_playwright() as pw:
-        yield pw
-
-
 @pytest.fixture(scope="session", params=BROWSERS, ids=BROWSERS)
 def browser_engine(request, playwright_instance):
     name = request.param

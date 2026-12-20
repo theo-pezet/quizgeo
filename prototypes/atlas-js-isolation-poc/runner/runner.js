@@ -34,7 +34,10 @@ let workerRestartCount = 0;
 let active = null; // { id, kind, startedAt, timer, workerGen }
 let activeSessionRunId = null;
 let totalCommands = 0;
+let totalRejections = 0;
+let lastRejectReason = null;
 const seenRunIds = new Set();
+const seenEventIds = new Set();
 const blockedReasons = new Set(REJECT_REASONS);
 
 const configPromise = fetch("/config.json", { cache: "no-store" })
@@ -209,6 +212,8 @@ function failWorker(generation, message) {
 }
 
 function handleWorkerResult(data, generation) {
+  // Defense in depth: only the current Worker generation may resolve a command.
+  if (generation !== workerGeneration || !worker) return;
   const current = active;
   if (!current) return; // stale/unsolicited worker result: ignore
   const validation = validateRunnerPortMessage(data);
@@ -239,9 +244,19 @@ function safeRawId(data) {
   }
 }
 
+function rememberBounded(history, id, limit) {
+  history.add(id);
+  while (history.size > limit) {
+    const oldest = history.values().next().value;
+    history.delete(oldest);
+  }
+}
+
 function rejectMessage(port, id, reason) {
   const safeId = isValidProtocolId(id) ? id : null;
   const safeReason = blockedReasons.has(reason) ? reason : "unexpected-message";
+  totalRejections += 1;
+  lastRejectReason = safeReason;
   try {
     port.postMessage({ v: PROTOCOL_VERSION, type: "rejected", id: safeId, reason: safeReason });
   } catch {}
@@ -318,16 +333,16 @@ function handleControlMessage(message) {
       rejectMessage(controlPort, msg.id, "busy");
       return;
     }
-    seenRunIds.add(msg.id);
-    if (seenRunIds.size > 200) {
-      const oldest = seenRunIds.values().next().value;
-      seenRunIds.delete(oldest);
-    }
+    rememberBounded(seenRunIds, msg.id, LIMITS.maxRunIdHistory);
     activeSessionRunId = null;
     dispatchToWorker({ v: PROTOCOL_VERSION, type: "execute-run", id: msg.id, code: msg.code }, "run", msg.id);
     return;
   }
   if (msg.type === "event") {
+    if (seenEventIds.has(msg.id)) {
+      rejectMessage(controlPort, msg.id, "duplicate-event-id");
+      return;
+    }
     if (active) {
       rejectMessage(controlPort, msg.id, "busy");
       return;
@@ -336,6 +351,7 @@ function handleControlMessage(message) {
       rejectMessage(controlPort, msg.id, "stale-run");
       return;
     }
+    rememberBounded(seenEventIds, msg.id, LIMITS.maxEventIdHistory);
     dispatchToWorker({ v: PROTOCOL_VERSION, type: "execute-event", runId: msg.runId, id: msg.id, eventType: msg.eventType, targetId: msg.targetId }, "event", msg.id);
     return;
   }
@@ -401,25 +417,57 @@ window.addEventListener("message", (event) => {
   void onWindowMessage(event);
 });
 
+function snapshotMetrics() {
+  return Object.freeze({
+    ownOrigin,
+    hostOrigin,
+    connected,
+    workerRestartCount,
+    firstWorkerReadyMs,
+    lastRestartReadyMs,
+    totalCommands,
+    workerPresent: worker !== null,
+    workerGeneration,
+    runIdHistorySize: seenRunIds.size,
+    eventIdHistorySize: seenEventIds.size,
+    totalRejections,
+    lastRejectReason,
+    activeCommandKind: active ? active.kind : null,
+    activeCommandId: active ? active.id : null,
+    sessionActive: activeSessionRunId !== null,
+  });
+}
+
 // Expose only read-only diagnostics on the Runner's own origin for tests and
 // debugging; never expose ports, worker objects, guest code or host data.
 Object.defineProperty(window, "__pocRunnerMetrics", {
   value: Object.freeze({
     snapshot() {
-      return Object.freeze({
-        ownOrigin,
-        hostOrigin,
-        connected,
-        workerRestartCount,
-        firstWorkerReadyMs,
-        lastRestartReadyMs,
-        totalCommands,
-      });
+      return snapshotMetrics();
     },
   }),
   writable: false,
   configurable: false,
   enumerable: false,
 });
+
+// Test-only injection hook (Runner iframe loaded with ?test=1) for deterministic
+// stale-generation/stale-result checks. Never installed on the normal path.
+if (new URLSearchParams(location.search).get("test") === "1") {
+  Object.defineProperty(window, "__pocRunnerTest", {
+    value: Object.freeze({
+      snapshot() {
+        return snapshotMetrics();
+      },
+      injectWorkerResult(data, generation) {
+        handleWorkerResult(data, generation);
+        return snapshotMetrics();
+      },
+    }),
+    writable: false,
+    configurable: false,
+    enumerable: false,
+  });
+}
 
 void startWorker().catch(() => {});

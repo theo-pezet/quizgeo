@@ -28,10 +28,15 @@ export const LIMITS = Object.freeze({
   maxStackLines: 4,
   maxSnapshotHtmlChars: 12000,
   maxElements: 20,
-  maxElementTextChars: 2000,
+  // Aggregate text of the fixed fixture (root + up to four mutated leaves, each
+  // bounded by maxTextChars = 2000) is bounded by 8000; per-node writes remain 2000.
+  maxElementTextChars: 8000,
   maxClassesReported: 20,
   maxMessageKeys: 24,
   watchdogGraceMs: 600,
+  maxRunIdHistory: 128,
+  maxEventIdHistory: 128,
+  maxRejectionsHistory: 50,
 });
 
 export const RESULT_STATUSES = Object.freeze([
@@ -59,6 +64,7 @@ export const REJECT_REASONS = Object.freeze([
   "busy",
   "stale-run",
   "duplicate-run-id",
+  "duplicate-event-id",
   "no-active-run",
   "worker-unavailable",
 ]);
@@ -236,7 +242,8 @@ function validElements(elements) {
 function validError(error) {
   if (error === null) return true;
   if (!isPlainRecord(error) || !hasExactKeys(error, ["name", "message", "line", "column"])) return false;
-  if (!isBoundedString(error.name, 80) || !isBoundedString(error.message, LIMITS.maxErrorChars)) return false;
+  if (!isBoundedString(error.name, 80) || error.name.length === 0) return false;
+  if (!isBoundedString(error.message, LIMITS.maxErrorChars) || error.message.length === 0) return false;
   for (const key of ["line", "column"]) {
     const v = error[key];
     if (v !== null && (!Number.isInteger(v) || v < 1 || v > LIMITS.maxCodeChars + 1000)) return false;
