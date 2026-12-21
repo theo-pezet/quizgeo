@@ -17,7 +17,16 @@ import {
   mergeAtlasBackup,
   getReferential,
   creditedSkills,
+  atlasEvidence,
 } from "./atlas/contract.mjs";
+import {
+  createStoredAtlasJsAssistanceEvent,
+  createAtlasJsAttemptFromSummary,
+  applyAtlasJsCheck,
+  appendAtlasJsAssistanceEvent,
+} from "./atlas/js-storage.mjs";
+import { getAtlasJsCurriculumItem, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS } from "./atlas/js-curriculum-content.mjs";
+import { getAtlasJsCurriculumPlan, evaluateAtlasJsCurriculumScenario, summarizeAtlasJsCurriculumEvaluation } from "./atlas/js-curriculum.mjs";
 import {
   FORMAT,
   VERSION,
@@ -469,4 +478,100 @@ test("GLOBALV2 preferences and Python v1 native compatibility", () => {
   const failing = memory({}, { failSet: (k) => k === PREFERENCES.pythonEditor.storageKey });
   assert.throws(() => applyPreferences(failing, { theme: "light", pythonEditor: "codemirror" }), /could not be saved/);
   assert.equal(failing.getItem(PREFERENCES.theme.storageKey), null);
+});
+
+test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through parse, preview and idempotent merge without passport credit", () => {
+  const itemId = "atlas.js-variables-types";
+  const item = getAtlasJsCurriculumItem(itemId);
+  const plan = getAtlasJsCurriculumPlan(itemId);
+  const envelopeFor = (scenario) => ({
+    type: "result",
+    result: {
+      v: 1, type: "result", id: "js-eval-1", kind: "evaluation", status: "ok",
+      validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null },
+      observation: { type: scenario.expectedType, value: scenario.expectedValue },
+      domReadings: [], console: [], snapshotHtml: null, elements: null, error: null,
+      timings: { executeMs: 1, totalMs: 2 },
+    },
+  });
+  const results = plan.scenarios.map((scenario) => evaluateAtlasJsCurriculumScenario(item, scenario, envelopeFor(scenario)));
+  const summary = summarizeAtlasJsCurriculumEvaluation(item, results, {
+    expectedScenarios: plan.scenarios,
+    seed: plan.seed,
+    fixedScenarioCount: plan.fixedScenarioCount,
+    generatedScenarioCount: plan.generatedScenarioCount,
+    hintsUsed: 1,
+  });
+  const state = atlasState();
+  const hint = createStoredAtlasJsAssistanceEvent({
+    id: "atlas-js-help-global-1",
+    itemId,
+    kind: ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint,
+    hintIndex: 1,
+    at: T0,
+    sequence: 0,
+  });
+  appendAtlasJsAssistanceEvent(state.javascript, hint);
+  const jsAttempt = createAtlasJsAttemptFromSummary(summary, {
+    id: "atlas-js-attempt-global-1",
+    at: T1,
+    codeRevisionId: "atlas-js-check-global-1",
+    assistanceEventIds: [hint.id],
+  });
+  applyAtlasJsCheck(state.javascript, {
+    activityId: itemId,
+    code: "// global backup JS é 漢 😀\nfunction productPriceLabel(price, quantity, inStock) { return 'x'; }",
+    attempt: jsAttempt,
+    at: T1,
+  });
+  const native = exportAtlasBackup(state, AT);
+  assert.equal(native.version, 2);
+  const env = envelopeV2({ atlas: native });
+  const text = serializeGlobalBackup(env);
+  const parsed = parseGlobalBackup(text);
+  assert.equal(parsed.version, 2);
+  assert.equal(parsed.atlas.sourceVersion, 2);
+  assert.deepEqual(parsed.atlas.backup.data.javascript, state.javascript);
+  assert.deepEqual(parsed.atlas.counts.javascript, { drafts: 1, revisions: 1, attempts: 1, assistanceEvents: 1 });
+
+  const current = createAtlasState();
+  const preview = previewGlobalImport(parsed, {
+    financeState: emptyFinanceState(),
+    pythonData: emptyPythonData(),
+    atlasState: current,
+    preferenceRaw: { theme: null, pythonEditor: null },
+  });
+  assert.equal(preview.atlas.javascript.attempts.added, 1);
+  assert.equal(preview.atlas.javascript.drafts.added, 1);
+  assert.equal(preview.atlas.javascript.revisions.added, 1);
+  assert.equal(preview.atlas.javascript.assistanceEvents.added, 1);
+  assert.equal(preview.atlas.javascript.added, 4);
+  assert.equal(preview.atlas.javascript.duplicates, 0);
+  const merged = mergeAtlasBackup(current, parsed.atlas.backup);
+  assert.deepEqual(merged.state.javascript, state.javascript);
+  assert.equal(merged.report.javascript.attempts.added, 1);
+  const credited = creditedSkills(merged.state);
+  assert.deepEqual(Object.keys(credited), ["web.html-structure.apply"], "only the HTML/CSS attempt projects skills");
+  assert.equal(credited["web.html-structure.apply"].withHelp, true);
+  assert.equal(Object.keys(credited).some((skill) => skill.startsWith("web.js-")), false, "JavaScript attempts never credit HTML/CSS or JavaScript skills");
+  const evidence = atlasEvidence(merged.state);
+  assert.equal(evidence.totals.attempts, 1, "the JavaScript attempt stays outside the durable passport evidence projection");
+  assert.equal(evidence.attempts.some((attempt) => attempt.attemptId === "atlas-js-attempt-global-1"), false);
+  assert.equal(merged.state.javascript.attempts[0].outcome, "with-help");
+  const second = mergeAtlasBackup(merged.state, parsed.atlas.backup);
+  assert.equal(second.report.totals.added, 0);
+  assert.equal(second.report.javascript.totals.duplicates, 4);
+  assert.deepEqual(second.state, merged.state, "global v2 JavaScript re-import is idempotent");
+
+  // A historical global v2 with an ATLAS native v1 section remains readable;
+  // merging it on a state with JavaScript data never drops the JS records.
+  const legacyState = { schema: "skilltrail.atlas", version: 1, attempts: [], helpEvents: [], drafts: {}, revisions: {} };
+  const legacyEnv = structuredClone(env);
+  legacyEnv.sections.atlas = { ...legacyEnv.sections.atlas, version: 1, data: legacyState };
+  legacyEnv.inventory = legacyEnv.inventory.map((entry) => entry.section === "atlas" ? { ...entry, version: 1 } : entry);
+  const parsedLegacy = parseGlobalBackup(JSON.stringify(legacyEnv));
+  assert.equal(parsedLegacy.atlas.sourceVersion, 1);
+  const legacyMerged = mergeAtlasBackup(merged.state, parsedLegacy.atlas.backup);
+  assert.deepEqual(legacyMerged.state.javascript, merged.state.javascript);
+  assert.equal(legacyMerged.report.totals.added, 0);
 });
