@@ -2664,6 +2664,7 @@ def test_persistence_module2_attempts_assistance_no_free_run_and_no_passport_cre
     assert jspage.locator("#atlasJsAssistanceSummary").get_attribute("data-hints-used") == "1"
     assert jspage.locator("#atlasJsAssistanceSummary").get_attribute("data-solution-consultations") == "2"
     assert "Show hint 2 of 3" in jspage.inner_text("#atlasJsShowHint")
+    wait_js_db(jspage, lambda s: js_section(s).get("preferences", {}).get("lastActivityId") == "atlas.js-variables-types")
 
     # Reload restores attempts, assistance counters and hint content.
     jspage.reload()

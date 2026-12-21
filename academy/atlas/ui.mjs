@@ -223,6 +223,9 @@ export function createAtlasUI(ctx) {
     if (!validJsDraftEdit(edit)) return 0;
     const seq = Number.isInteger(edit.seq) && edit.seq > 0 ? edit.seq : ++jsEditSeq;
     if (seq > jsEditSeq) jsEditSeq = seq;
+    const existing = unsavedJsDrafts.get(edit.id);
+    // Never let an older in-flight write overwrite a newer typed draft.
+    if (existing && (existing.seq ?? 0) > seq) return seq;
     unsavedJsDrafts.set(edit.id, { code: edit.code, at: edit.at ?? at, seq });
     return seq;
   }
@@ -230,6 +233,8 @@ export function createAtlasUI(ctx) {
     if (!validJsDraftEdit(edit)) return;
     const seq = noteUnsavedJs(edit);
     const drafts = readSessionMap(JS_DRAFT_KEY);
+    const stored = drafts[edit.id];
+    if (stored && (Number(stored.seq) || 0) > seq) return;
     drafts[edit.id] = { code: edit.code, at: edit.at ?? new Date().toISOString(), seq };
     writeSessionMap(JS_DRAFT_KEY, drafts);
   }
@@ -637,12 +642,27 @@ export function createAtlasUI(ctx) {
       jsTimer = null;
     }
     if (pendingJsEdit && pendingJsEdit.id === activityId) pendingJsEdit = null;
+    // Internal starter/restore writes must never erase a newer typed draft
+    // that arrives while an earlier preservation write is still in flight.
+    let ownSeq = jsEditSeq;
+    const writeInternal = (code, kind) => {
+      const at = new Date().toISOString();
+      const seq = ++jsEditSeq;
+      ownSeq = seq;
+      const edit = { id: activityId, code, seq, at };
+      noteUnsavedJs(edit, at);
+      rememberJsDraft(edit);
+      return trackJsWrite(store.saveJsDraft(activityId, code, kind, { at }), edit, { kind });
+    };
+    const superseded = () => jsEditSeq > ownSeq || Boolean(pendingJsEdit && pendingJsEdit.id === activityId);
     const saved = store.getJsDraft(activityId);
     if (previousCode !== nextCode && (!saved || saved.code !== previousCode)) {
-      const preserved = await saveJsDraftNow(activityId, previousCode, "manual");
+      const preserved = await writeInternal(previousCode, "manual");
       if (!preserved?.ok) return preserved;
+      if (superseded()) return { ok: true, superseded: true };
     }
-    return saveJsDraftNow(activityId, nextCode, nextKind);
+    if (superseded()) return { ok: true, superseded: true };
+    return writeInternal(nextCode, nextKind);
   }
 
   function persistJsEvaluation({ item, code, summary, assistanceEventIds }) {
