@@ -44,6 +44,10 @@ function newId(prefix) {
 const DRAFT_KEY = "skilltrail.atlas.draft";
 const JS_DRAFT_KEY = "skilltrail.atlas.js.draft";
 const JS_PENDING_ASSISTANCE_KEY = "skilltrail.atlas.js.pending-assistance";
+// Emergency fallback only when sessionStorage refuses the pending assistance
+// event: keeps an unconfirmed solution/hint consultation across reload so it
+// cannot silently become an autonomous confirmed proof. Cleared on persistence.
+const JS_PENDING_ASSISTANCE_FALLBACK_KEY = "skilltrail.atlas.js.pending-assistance.fallback";
 
 export function createAtlasUI(ctx) {
   if (!ctx || typeof ctx.esc !== "function" || typeof ctx.btn !== "function" || typeof ctx.heading !== "function" || typeof ctx.go !== "function")
@@ -70,6 +74,10 @@ export function createAtlasUI(ctx) {
   // saved version and native export never claims to include it when it does not.
   const unsavedDrafts = new Map();
   const unsavedJsDrafts = new Map();
+  // Pending assistance events live in memory even when sessionStorage is
+  // unavailable, so an unconfirmed solution/hint can never silently become an
+  // autonomous confirmed attempt in this tab.
+  const pendingJsAssistanceMemory = new Map();
   let pendingJsEdit = null;
   let jsTimer = null;
   let jsEditSeq = 0;
@@ -192,7 +200,7 @@ export function createAtlasUI(ctx) {
       else sessionStorage.removeItem(key);
     } catch {}
   }
-  function readPendingJsAssistance() {
+  function sessionPendingJsAssistance() {
     try {
       const value = JSON.parse(sessionStorage.getItem(JS_PENDING_ASSISTANCE_KEY) ?? "null");
       return Array.isArray(value) ? value.filter((e) => e && typeof e === "object" && typeof e.id === "string") : [];
@@ -200,21 +208,98 @@ export function createAtlasUI(ctx) {
       return [];
     }
   }
+  function fallbackPendingJsAssistance() {
+    try {
+      const value = JSON.parse(localStorage.getItem(JS_PENDING_ASSISTANCE_FALLBACK_KEY) ?? "null");
+      return Array.isArray(value) ? value.filter((e) => e && typeof e === "object" && typeof e.id === "string") : [];
+    } catch {
+      return [];
+    }
+  }
+  function pendingJsAssistanceEvents() {
+    const byId = new Map();
+    for (const event of sessionPendingJsAssistance()) byId.set(event.id, event);
+    for (const event of fallbackPendingJsAssistance()) byId.set(event.id, event);
+    for (const [id, event] of pendingJsAssistanceMemory) byId.set(id, event);
+    return [...byId.values()];
+  }
+  function readPendingJsAssistance() {
+    return pendingJsAssistanceEvents();
+  }
   function writePendingJsAssistance(list) {
     try {
       if (list.length) sessionStorage.setItem(JS_PENDING_ASSISTANCE_KEY, JSON.stringify(list));
       else sessionStorage.removeItem(JS_PENDING_ASSISTANCE_KEY);
-    } catch {}
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function writeFallbackPendingJsAssistance(list) {
+    try {
+      if (list.length) localStorage.setItem(JS_PENDING_ASSISTANCE_FALLBACK_KEY, JSON.stringify(list));
+      else localStorage.removeItem(JS_PENDING_ASSISTANCE_FALLBACK_KEY);
+      return true;
+    } catch {
+      return false;
+    }
   }
   function rememberPendingJsAssistance(event) {
-    const list = readPendingJsAssistance();
+    pendingJsAssistanceMemory.set(event.id, event);
+    const list = sessionPendingJsAssistance();
     if (!list.some((entry) => entry.id === event.id)) list.push(event);
-    writePendingJsAssistance(list);
+    if (!writePendingJsAssistance(list)) {
+      const fallback = fallbackPendingJsAssistance();
+      if (!fallback.some((entry) => entry.id === event.id)) fallback.push(event);
+      writeFallbackPendingJsAssistance(fallback);
+    }
   }
   function forgetPendingJsAssistance(eventId) {
-    const list = readPendingJsAssistance();
+    pendingJsAssistanceMemory.delete(eventId);
+    const list = sessionPendingJsAssistance();
     const next = list.filter((entry) => entry.id !== eventId);
     if (next.length !== list.length) writePendingJsAssistance(next);
+    const fallback = fallbackPendingJsAssistance();
+    const nextFallback = fallback.filter((entry) => entry.id !== eventId);
+    if (nextFallback.length !== fallback.length) writeFallbackPendingJsAssistance(nextFallback);
+  }
+  function retryPendingJsAssistanceSession() {
+    const list = sessionPendingJsAssistance();
+    const ids = new Set(list.map((event) => event.id));
+    let changed = false;
+    for (const event of fallbackPendingJsAssistance()) {
+      if (!ids.has(event.id)) {
+        list.push(event);
+        ids.add(event.id);
+        changed = true;
+      }
+    }
+    for (const [id, event] of pendingJsAssistanceMemory) {
+      if (!ids.has(id)) {
+        list.push(event);
+        ids.add(id);
+        changed = true;
+      }
+    }
+    if (changed && writePendingJsAssistance(list)) {
+      writeFallbackPendingJsAssistance([]);
+    } else if (fallbackPendingJsAssistance().length) {
+      const fallback = fallbackPendingJsAssistance();
+      const fallbackIds = new Set(fallback.map((event) => event.id));
+      let changedFallback = false;
+      for (const event of list) {
+        if (!fallbackIds.has(event.id)) {
+          fallback.push(event);
+          fallbackIds.add(event.id);
+          changedFallback = true;
+        }
+      }
+      if (changedFallback) writeFallbackPendingJsAssistance(fallback);
+    }
+    return list;
+  }
+  function confirmedJsAssistanceIds() {
+    return new Set((store?.confirmedSnapshot?.().javascript?.assistanceEvents ?? []).map((event) => event.id));
   }
   function validJsDraftEdit(edit) {
     return Boolean(edit && getAtlasJsCurriculumItem(edit.id) && typeof edit.code === "string" && edit.code.length <= ATLAS_LIMITS.jsCodeChars);
@@ -312,6 +397,9 @@ export function createAtlasUI(ctx) {
       changed = true;
     }
     if (changed) writeSessionDrafts(drafts);
+    try {
+      retryPendingJsAssistanceSession();
+    } catch {}
     if (jsWorkspace && typeof jsWorkspace.keepDraft === "function") jsWorkspace.keepDraft();
   }
 
@@ -387,7 +475,7 @@ export function createAtlasUI(ctx) {
     const pendingAssistance = readPendingJsAssistance();
     let assistanceFailed = false;
     for (const event of pendingAssistance) {
-      if (store.doc.javascript.assistanceEvents.some((existing) => existing.id === event.id)) {
+      if (confirmedJsAssistanceIds().has(event.id)) {
         forgetPendingJsAssistance(event.id);
         continue;
       }
@@ -665,11 +753,52 @@ export function createAtlasUI(ctx) {
     return writeInternal(nextCode, nextKind);
   }
 
-  function persistJsEvaluation({ item, code, summary, assistanceEventIds }) {
-    if (!store) return Promise.resolve({ ok: false, error: Object.assign(Error("ATLAS storage is not ready."), { name: "AtlasStorageUnavailableError" }) });
+  async function flushPendingJsAssistance() {
+    let failure = null;
+    for (const event of pendingJsAssistanceEvents()) {
+      if (confirmedJsAssistanceIds().has(event.id)) {
+        forgetPendingJsAssistance(event.id);
+        continue;
+      }
+      const res = await store.addJsAssistanceEvent(event);
+      if (res?.ok) {
+        forgetPendingJsAssistance(event.id);
+        lastWriteError = null;
+      } else {
+        failure = res?.error ?? store.error() ?? Error("ATLAS JavaScript assistance event could not be saved.");
+        break;
+      }
+    }
+    if (failure) {
+      lastWriteError = failure;
+      updateSaveStatusDom();
+      updateJsPersistenceViews();
+      return { ok: false, error: failure };
+    }
+    return { ok: true };
+  }
+
+  async function persistJsEvaluation({ item, code, summary, assistanceEventIds }) {
+    if (!store) return { ok: false, error: Object.assign(Error("ATLAS storage is not ready."), { name: "AtlasStorageUnavailableError" }) };
     if (jsTimer) {
       clearTimeout(jsTimer);
       jsTimer = null;
+    }
+    // Persist any unconfirmed help first. If assistance cannot be confirmed,
+    // refuse to save the attempt: an assisted attempt must never silently
+    // become an autonomous confirmed proof.
+    if (pendingJsAssistanceEvents().length) {
+      const flushed = await flushPendingJsAssistance();
+      if (!flushed.ok) return { ok: false, error: flushed.error };
+    }
+    const confirmedAssistance = confirmedJsAssistanceIds();
+    const missingAssistance = assistanceEventIds.filter((eventId) => !confirmedAssistance.has(eventId));
+    if (missingAssistance.length) {
+      const error = Object.assign(Error("JavaScript assistance history is not confirmed in storage; the evaluation was not saved as an independent or confirmed proof. Reload after storage recovers and try again."), { name: "AtlasAssistanceUnconfirmedError" });
+      lastWriteError = error;
+      updateSaveStatusDom();
+      updateJsPersistenceViews();
+      return { ok: false, error };
     }
     const at = new Date().toISOString();
     const codeRevisionId = newAtlasJsId("atlas-js-revision");
@@ -682,14 +811,19 @@ export function createAtlasUI(ctx) {
       lastWriteError = error;
       updateSaveStatusDom();
       updateJsPersistenceViews();
-      return Promise.resolve({ ok: false, error });
+      return { ok: false, error };
     }
     if (pendingJsEdit && pendingJsEdit.id === item.id && pendingJsEdit.code === code) pendingJsEdit = null;
     const edit = { id: item.id, code, seq: ++jsEditSeq, at };
     noteUnsavedJs(edit, at);
     rememberJsDraft(edit);
     const promise = store.saveJsCheck({ activityId: item.id, code, attempt, at });
-    return trackJsWrite(promise, edit, { kind: "check" }).then((res) => ({ ...res, attemptId: res?.ok ? attemptId : null, codeRevisionId }));
+    return trackJsWrite(promise, edit, { kind: "check" }).then((res) => ({
+      ...res,
+      ...(res?.detail ?? {}),
+      attemptId: res?.ok ? attemptId : null,
+      codeRevisionId,
+    }));
   }
 
   function persistJsAssistance(event) {
@@ -749,6 +883,18 @@ export function createAtlasUI(ctx) {
     persistEvaluation: persistJsEvaluation,
     persistAssistance: persistJsAssistance,
     setPreference: setJsPreference,
+    resumeGuard() {
+      const unresolved = pendingJsAssistanceEvents().filter((event) => !confirmedJsAssistanceIds().has(event.id));
+      if (!unresolved.length) return { ok: true };
+      const durableIds = new Set([...sessionPendingJsAssistance(), ...fallbackPendingJsAssistance()].map((event) => event.id));
+      if (unresolved.some((event) => !durableIds.has(event.id))) {
+        return {
+          ok: false,
+          reason: "A solution or hint consultation could not be saved to sessionStorage. Reloading now could lose it and allow an assisted attempt to be recorded as independent. Keep this tab open and free storage before resuming.",
+        };
+      }
+      return { ok: true };
+    },
     getStorageInfo: () => (store?.storageInfo?.() ?? null),
   };
 
@@ -1519,6 +1665,9 @@ export function createAtlasUI(ctx) {
         flushPendingEdit("autosave");
       } catch {}
       try {
+        retryPendingJsAssistanceSession();
+      } catch {}
+      try {
         void flushPendingJsDraft("autosave");
       } catch {}
     };
@@ -1536,7 +1685,8 @@ export function createAtlasUI(ctx) {
     backupSnapshot,
     flushPendingForGlobal,
     applyNativeBackup,
-    storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null, unsavedDrafts: collectUnsavedCandidates().size, uncoveredDrafts: uncoveredUnsavedDrafts().length, unsavedJsDrafts: collectUnsavedJsCandidates().size, uncoveredJsDrafts: uncoveredUnsavedJsDrafts().length } : null),
+    storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null, unsavedDrafts: collectUnsavedCandidates().size, uncoveredDrafts: uncoveredUnsavedDrafts().length, unsavedJsDrafts: collectUnsavedJsCandidates().size, uncoveredJsDrafts: uncoveredUnsavedJsDrafts().length, pendingJsAssistance: pendingJsAssistanceEvents().length, unconfirmedJsAssistance: pendingJsAssistanceEvents().filter((event) => !confirmedJsAssistanceIds().has(event.id)).length } : null),
+    resumeGuard: () => (jsPersistence?.resumeGuard ? jsPersistence.resumeGuard() : { ok: true }),
     render,
     activeNav: () => "lab",
     crumb,

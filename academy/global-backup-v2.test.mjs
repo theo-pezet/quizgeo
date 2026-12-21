@@ -563,6 +563,16 @@ test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through p
   assert.equal(second.report.javascript.totals.duplicates, 4);
   assert.deepEqual(second.state, merged.state, "global v2 JavaScript re-import is idempotent");
 
+  // A global v2 envelope containing an incoherent JavaScript attempt is refused
+  // by validation before any preview/write.
+  const corruptChecks = structuredClone(env);
+  const storedAttempt = corruptChecks.sections.atlas.data.javascript.attempts[0];
+  storedAttempt.checks.find((check) => check.kind === "check").status = "failed";
+  assert.throws(() => parseGlobalBackup(serializeGlobalBackup(corruptChecks)), /contradicts|frozen referential/i);
+  const corruptSkill = structuredClone(env);
+  corruptSkill.sections.atlas.data.javascript.attempts[0].skills[0].id = "web.js-forged.apply";
+  assert.throws(() => parseGlobalBackup(serializeGlobalBackup(corruptSkill)), /skill .*contradicts|frozen referential/i);
+
   // A historical global v2 with an ATLAS native v1 section remains readable;
   // merging it on a state with JavaScript data never drops the JS records.
   const legacyState = { schema: "skilltrail.atlas", version: 1, attempts: [], helpEvents: [], drafts: {}, revisions: {} };

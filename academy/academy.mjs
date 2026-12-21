@@ -1134,6 +1134,13 @@ document.addEventListener("click", (e) => {
       // saves them as new revisions (history keeps every earlier one).
       pythonUI.keepDraft();
       atlasUI?.keepDraft?.();
+      {
+        const guard = atlasUI?.resumeGuard?.();
+        if (guard && !guard.ok) {
+          $("warning").innerHTML = `<strong>Resume paused.</strong> ${esc(guard.reason ?? "A pending assistance event could not be kept for the reload.")} ${btn("Resume saving here", "resume-writing")}`;
+          break;
+        }
+      }
       location.reload();
       break;
     case "import-cancel":

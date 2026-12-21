@@ -979,30 +979,30 @@ test("JSPERSIST storage: queued JS writes collide safely across stale revisions 
   a.close();
   b.close();
 
-  // Fill the JS revision cap in one item through the public storage API.
+  // JSP-003 through the public storage API: ordinary draft revisions keep the
+  // 40-draft cap while an evaluated attempt and its check revision survive.
   const capIdb = fakeIndexedDB();
   let capTick = 0;
-  const capNow = () => addSeconds(T0, ++capTick);
+  const capNow = () => addSeconds(T0, ++capTick * 200);
   const cap = await storeDb(capIdb, true, capNow);
-  let last;
-  for (let i = 0; i < ATLAS_LIMITS.jsRevisionsPerWork + 3; i++) {
-    const at = capNow();
-    const attempt = createAtlasJsAttemptFromSummary(jsPassingSummary(), { id: `cap-attempt-${i}`, at, codeRevisionId: `cap-check-${i}`, assistanceEventIds: [] });
-    last = await cap.saveJsCheck({ activityId: "atlas.js-variables-types", code: `const cap = ${i};`, attempt, at });
-    assert.equal(last.ok, true);
+  const firstAt = capNow();
+  const firstAttempt = createAtlasJsAttemptFromSummary(jsPassingSummary(), { id: "cap-attempt-0", at: firstAt, codeRevisionId: "cap-check-0", assistanceEventIds: [] });
+  const firstCheck = await cap.saveJsCheck({ activityId: "atlas.js-variables-types", code: "const cap = 0;", attempt: firstAttempt, at: firstAt });
+  assert.equal(firstCheck.ok, true);
+  let lastDraft;
+  for (let i = 1; i <= 100; i++) {
+    lastDraft = await cap.saveJsDraft("atlas.js-variables-types", `const capDraft = ${i};`, "manual");
+    assert.equal(lastDraft.ok, true);
   }
   assert.equal((await cap.flush()).ok, true);
   const revisions = cap.jsRevisionsOf("atlas.js-variables-types");
   const attempts = cap.jsAttempts();
-  assert.equal(revisions.length, ATLAS_LIMITS.jsRevisionsPerWork);
-  assert.equal(attempts.length, ATLAS_LIMITS.jsRevisionsPerWork);
   const revisionIds = new Set(revisions.map((r) => r.id));
-  assert.equal(revisionIds.has("cap-check-0"), false);
-  assert.equal(revisionIds.has("cap-check-2"), false);
-  assert.equal(revisionIds.has("cap-check-3"), true);
-  assert.equal(revisionIds.has(`cap-check-${ATLAS_LIMITS.jsRevisionsPerWork + 2}`), true);
+  assert.equal(attempts.length, 1);
+  assert.equal(attempts[0].id, "cap-attempt-0");
+  assert.equal(revisionIds.has("cap-check-0"), true, "evaluated attempt check revision is retained after 100 draft saves");
+  assert.equal(revisions.length, ATLAS_LIMITS.jsRevisionsPerWork + 1);
   for (const attempt of attempts) assert.ok(revisionIds.has(attempt.codeRevisionId), "every persisted attempt references a retained revision");
-  assert.equal(attempts.some((attempt) => attempt.id === "cap-attempt-0"), false);
   assert.equal(validateAtlasStateStructure(cap.confirmedSnapshot()), true);
   cap.close();
 });

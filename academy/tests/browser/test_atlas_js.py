@@ -2953,6 +2953,24 @@ def test_persistence_module2_native_backup_v2_js_roundtrip_double_import_conflic
         assert b.locator('[data-action="atlas-import-confirm"]').count() == 0
         assert atlas_db_state(b) == before_second
 
+        # JSP-001: incoherent evaluated attempts (failed check in a passed
+        # attempt, bogus demonstrated skill) are refused before any write.
+        corrupt_checks = json.loads(json.dumps(backup))
+        for check in corrupt_checks["data"]["javascript"]["attempts"][0]["checks"]:
+            if check["kind"] == "check":
+                check["status"] = "failed"
+                break
+        corrupt_skill = json.loads(json.dumps(backup))
+        corrupt_skill["data"]["javascript"]["attempts"][0]["skills"][0]["id"] = "web.js-forged.apply"
+        for name, content in (("atlas-js-corrupt-check.json", corrupt_checks), ("atlas-js-corrupt-skill.json", corrupt_skill)):
+            path = tmp_path / name
+            path.write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
+            b.set_input_files("#atlasImport", str(path))
+            wait_until(b, "document.getElementById('atlasImportError')?.innerText.includes('contradicts')")
+            assert "Nothing imported" in b.inner_text("#atlasImportError")
+            assert b.locator('[data-action="atlas-import-confirm"]').count() == 0
+            assert atlas_db_state(b) == before_second
+
         # Local edit conflicts with an incoming draft: current version kept.
         open_js_workspace(b)
         local_code = "// local kept\n" + solution
@@ -3230,3 +3248,358 @@ def test_js_runner_security_headers_and_origin_boundaries(js_origins, jspage):
     status, _, _ = get(js_origin + "/shared/../serve.py")
     assert status == 404
     assert jspage.errors == []
+
+
+def seed_atlas_javascript_document(page, js_data):
+    page.evaluate("""async ({ jsData }) => {
+      const state = {
+        schema: 'skilltrail.atlas', version: 2, attempts: [], helpEvents: [], drafts: {}, revisions: {},
+        javascript: jsData,
+      };
+      const now = '2026-12-21T10:00:00.000Z';
+      await new Promise((resolve, reject) => {
+        const req = indexedDB.open('skilltrail-atlas', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put({ text: JSON.stringify(state), rev: 1 }, 'state');
+          tx.objectStore('kv').put({ schema: 'skilltrail.atlas', version: 2, rev: 1, createdAt: now, updatedAt: now }, 'meta');
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        };
+      });
+    }""", {"jsData": js_data})
+
+
+def test_persistence_review01_unconfirmed_assistance_never_becomes_independent(jspage):
+    """JSP-REVIEW LOT D: a solution consultation that cannot be written to
+    IndexedDB (pending in sessionStorage) or written while sessionStorage is
+    unavailable (written to IndexedDB) never becomes a confirmed independent
+    attempt after reload/recovery."""
+    open_js_workspace(jspage)
+    content = curriculum_content(jspage)
+    solution = content["items"]["atlas.js-variables-types"]["solutionCode"]
+    jspage.click("#atlasJsLoadActivityStarter")
+    wait_until(jspage, "document.getElementById('atlasJsCode')?.value.includes('productPriceLabel')")
+    jspage.fill("#atlasJsCode", solution)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    wait_js_db(jspage, lambda s: js_section(s).get("drafts", {}).get("atlas.js-variables-types", {}).get("code") == solution)
+
+    # 1) IndexedDB failure while sessionStorage works: consultation pending.
+    jspage.evaluate("""() => {
+      const orig = IDBObjectStore.prototype.put;
+      window.__origPut = orig;
+      IDBObjectStore.prototype.put = function(value, key) {
+        if (this.transaction.db.name === 'skilltrail-atlas' && key === 'state') throw new DOMException('Synthetic IDB failure for assistance', 'QuotaExceededError');
+        return orig.call(this, value, key);
+      };
+    }""")
+    jspage.click("#atlasJsToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsSolutionContent')?.hidden === false")
+    wait_until(jspage, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '1'")
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'storage-error'")
+    pending = session_pending_assistance(jspage)
+    assert len(pending) == 1 and pending[0]["kind"] == "solution-consulted"
+    assert js_section(atlas_db_state(jspage))["assistanceEvents"] == []
+    assert jspage.evaluate("Object.keys(localStorage).filter((k) => k.toLowerCase().includes('atlas')).length") == 0
+
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    open_js_workspace(jspage)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(solution)}")
+    state_replayed = wait_js_db(jspage, lambda s: len(js_section(s).get("assistanceEvents", [])) == 1)
+    assert pending[0]["id"] in {e["id"] for e in js_section(state_replayed)["assistanceEvents"]}
+    assert session_pending_assistance(jspage) == []
+    snap = run_curriculum_tests(jspage, code=solution, activity="atlas.js-variables-types")
+    assert snap["status"] == "passed" and snap["outcome"] == "with-help"
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+    state1 = wait_js_db(jspage, lambda s: len(js_section(s).get("attempts", [])) == 1)
+    attempt = js_section(state1)["attempts"][0]
+    assert attempt["outcome"] == "with-help" and attempt["assistance"] == "with-help"
+    assert attempt["solutionConsultations"] == 1 and attempt["solutionConsulted"] is True
+    assert attempt["assistanceEventIds"] == [pending[0]["id"]]
+
+    # 2) sessionStorage unavailable while IndexedDB works: event stored directly.
+    operators = content["items"]["atlas.js-operators-metrics"]
+    select_activity(jspage, "atlas.js-operators-metrics")
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(operators['starterCode'])}")
+    jspage.evaluate("""() => {
+      const orig = Storage.prototype.setItem;
+      window.__origSessionSet = orig;
+      Storage.prototype.setItem = function(k, v) {
+        if (this === window.sessionStorage) throw new DOMException('Synthetic sessionStorage unavailable', 'QuotaExceededError');
+        return orig.call(this, k, v);
+      };
+    }""")
+    jspage.click("#atlasJsToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '1'")
+    state2 = wait_js_db(jspage, lambda s: any(e["itemId"] == "atlas.js-operators-metrics" and e["kind"] == "solution-consulted" for e in js_section(s).get("assistanceEvents", [])))
+    assert session_pending_assistance(jspage) == []
+    assert jspage.evaluate("Object.keys(localStorage).filter((k) => k.toLowerCase().includes('atlas')).length") == 0
+    wait_js_db(jspage, lambda s: js_section(s).get("preferences", {}).get("lastActivityId") == "atlas.js-operators-metrics")
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    open_js_workspace(jspage)
+    wait_until(jspage, "document.getElementById('atlasJsActivity')?.value === 'atlas.js-operators-metrics'")
+    wait_until(jspage, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '1'")
+    snap2 = run_curriculum_tests(jspage, code=operators["solutionCode"])
+    assert snap2["status"] == "passed" and snap2["outcome"] == "with-help"
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+    state3 = wait_js_db(jspage, lambda s: len(js_section(s).get("attempts", [])) == 2)
+    operator_attempt = next(a for a in js_section(state3)["attempts"] if a["activityId"] == "atlas.js-operators-metrics")
+    assert operator_attempt["outcome"] == "with-help" and operator_attempt["solutionConsultations"] == 1
+    assert len(js_section(state3)["assistanceEvents"]) == 2
+    assert jspage.errors == []
+
+
+def test_persistence_review01_both_assistance_storages_unavailable_blocks_confirmed_attempt_and_readonly_resume(js_browser, js_origins):
+    """JSP-REVIEW LOT D: when neither IndexedDB nor sessionStorage can store a
+    consultation, the tab keeps it in memory, Run tests is refused as Not
+    saved, and a read-only Resume saving here reload is paused explicitly."""
+    url = js_origins["academy"] + "/?atlas=1&atlas-js=1"
+    ctx = js_browser.new_context(accept_downloads=True)
+    try:
+        page = _make_page(ctx, url)
+        open_js_workspace(page)
+        content = curriculum_content(page)
+        solution = content["items"]["atlas.js-variables-types"]["solutionCode"]
+        page.click("#atlasJsLoadActivityStarter")
+        wait_until(page, "document.getElementById('atlasJsCode')?.value.includes('productPriceLabel')")
+        page.fill("#atlasJsCode", solution)
+        wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+        wait_js_db(page, lambda s: js_section(s).get("drafts", {}).get("atlas.js-variables-types", {}).get("code") == solution)
+        page.evaluate("""() => {
+          const origSessionSet = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(k, v) {
+            if (this === window.sessionStorage) throw new DOMException('Synthetic sessionStorage unavailable', 'QuotaExceededError');
+            return origSessionSet.call(this, k, v);
+          };
+          const origPut = IDBObjectStore.prototype.put;
+          IDBObjectStore.prototype.put = function(value, key) {
+            if (this.transaction.db.name === 'skilltrail-atlas' && key === 'state') throw new DOMException('Synthetic IDB failure for assistance', 'QuotaExceededError');
+            return origPut.call(this, value, key);
+          };
+        }""")
+        page.click("#atlasJsToggleSolution")
+        wait_until(page, "document.getElementById('atlasJsSolutionContent')?.hidden === false")
+        # The in-memory pending event still counts in this tab.
+        wait_until(page, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '1'")
+        wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'storage-error'")
+        assert page.evaluate("sessionStorage.getItem('skilltrail.atlas.js.pending-assistance')") is None
+        snap = run_curriculum_tests(page, code=solution, activity="atlas.js-variables-types")
+        assert snap["status"] == "passed" and snap["outcome"] == "with-help"
+        wait_until(page, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Not saved')")
+        notice = page.inner_text("#atlasJsCurriculumSaveNotice")
+        assert "live diagnostic only" in notice and "does not appear in saved history" in notice
+        assert js_section(atlas_db_state(page))["attempts"] == []
+        assert js_section(atlas_db_state(page))["assistanceEvents"] == []
+        assert page.locator("#atlasJsAttemptHistoryEmpty").count() == 1
+        # Emergency fallback preserves the unconfirmed consultation across reload.
+        fallback = json.loads(page.evaluate("localStorage.getItem('skilltrail.atlas.js.pending-assistance.fallback')") or "[]")
+        assert len(fallback) == 1 and fallback[0]["kind"] == "solution-consulted"
+        page.reload()
+        page.wait_for_selector("#nav button")
+        open_js_workspace(page)
+        wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+        wait_until(page, f"document.getElementById('atlasJsCode')?.value === {json.dumps(solution)}")
+        recovered = wait_js_db(page, lambda s: len(js_section(s).get("assistanceEvents", [])) == 1)
+        assert page.evaluate("localStorage.getItem('skilltrail.atlas.js.pending-assistance.fallback')") is None
+        snap2 = run_curriculum_tests(page, code=solution, activity="atlas.js-variables-types")
+        assert snap2["status"] == "passed" and snap2["outcome"] == "with-help"
+        wait_until(page, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+        state_recovered = wait_js_db(page, lambda s: len(js_section(s).get("attempts", [])) == 1)
+        attempt_recovered = js_section(state_recovered)["attempts"][0]
+        assert attempt_recovered["outcome"] == "with-help" and attempt_recovered["assistance"] == "with-help"
+        assert attempt_recovered["solutionConsultations"] == 1
+        assert attempt_recovered["assistanceEventIds"] == [fallback[0]["id"]]
+        page.close()
+
+        # Read-only tab with neither sessionStorage nor localStorage available:
+        # a pending consultation is kept in memory only, and Resume saving here
+        # refuses to reload and lose it.
+        writer = _make_page(ctx, url)
+        open_js_workspace(writer)
+        operators = content["items"]["atlas.js-operators-metrics"]
+        select_activity(writer, "atlas.js-operators-metrics")
+        wait_until(writer, f"document.getElementById('atlasJsCode')?.value === {json.dumps(operators['starterCode'])}")
+        writer_code = "// writer tab guard\n" + operators["starterCode"]
+        writer.fill("#atlasJsCode", writer_code)
+        wait_until(writer, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+        wait_js_db(writer, lambda s: js_section(s).get("drafts", {}).get("atlas.js-operators-metrics", {}).get("code") == writer_code and js_section(s).get("preferences", {}).get("lastActivityId") == "atlas.js-operators-metrics")
+
+        reader = ctx.new_page()
+        reader.set_default_timeout(15000)
+        reader_errors = []
+        reader.on("pageerror", lambda e: reader_errors.append(str(e)))
+        reader.goto(url)
+        reader.wait_for_selector("#nav button")
+        assert "Another tab" in reader.locator("#warning").inner_text()
+        open_js_workspace(reader)
+        wait_until(reader, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'read-only'")
+        wait_until(reader, f"document.getElementById('atlasJsCode')?.value === {json.dumps(writer_code)}")
+        before_reader = atlas_db_state(reader)
+        reader.evaluate("""() => {
+          const orig = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(k, v) {
+            if (this === window.sessionStorage || this === window.localStorage) throw new DOMException('Synthetic storage unavailable', 'QuotaExceededError');
+            return orig.call(this, k, v);
+          };
+        }""")
+        reader.click("#atlasJsToggleSolution")
+        wait_until(reader, "document.getElementById('atlasJsSolutionContent')?.hidden === false")
+        wait_until(reader, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '1'")
+        assert reader.evaluate("sessionStorage.getItem('skilltrail.atlas.js.pending-assistance')") is None
+        assert reader.evaluate("localStorage.getItem('skilltrail.atlas.js.pending-assistance.fallback')") is None
+        assert atlas_db_state(reader) == before_reader
+        writer.close()
+        reader.locator('[data-action="resume-writing"]').wait_for(timeout=10000)
+        reader.locator('[data-action="resume-writing"]').click()
+        wait_until(reader, "document.getElementById('warning')?.innerText.includes('Resume paused')")
+        assert "could not be saved to sessionStorage" in reader.inner_text("#warning")
+        assert reader.locator('[data-action="resume-writing"]').count() == 1
+        assert atlas_db_state(reader) == before_reader
+        assert all(a["activityId"] != "atlas.js-operators-metrics" for a in js_section(atlas_db_state(reader)).get("attempts", []))
+        assert reader_errors == []
+    finally:
+        ctx.close()
+
+
+def test_persistence_review01_merged_assistance_ui_new_attempt_with_help_and_no_event_loss(js_browser, js_origins):
+    """JSP-002: merged duplicate hint events and 100 solution events remain
+    stored; the UI shows 3 distinct hints and 99 consultations and a new Run
+    tests attempt is accepted as with-help with all historical events kept."""
+    ctx = js_browser.new_context(accept_downloads=True)
+    try:
+        page = _make_page(ctx, js_origins["academy"] + "/")
+        js_data = page.evaluate("""async () => {
+          const js = await import('/atlas/js-storage.mjs');
+          const content = await import('/atlas/js-curriculum-content.mjs');
+          const item = content.getAtlasJsCurriculumItem('atlas.js-variables-types');
+          const T0 = '2026-12-21T10:00:00.000Z';
+          const T1 = '2026-12-21T10:00:01.000Z';
+          const K = content.ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS;
+          const mk = (id, kind, hintIndex) => js.createStoredAtlasJsAssistanceEvent({ id, itemId: item.id, kind, hintIndex, at: T0, sequence: 0 });
+          const docA = js.createAtlasJsData();
+          for (let i = 1; i <= 3; i++) js.appendAtlasJsAssistanceEvent(docA, mk(`seed-hint-a-${i}`, K.hint, i));
+          for (let i = 1; i <= 50; i++) js.appendAtlasJsAssistanceEvent(docA, mk(`seed-sol-a-${i}`, K.solution, null));
+          const docB = js.createAtlasJsData();
+          for (let i = 1; i <= 3; i++) js.appendAtlasJsAssistanceEvent(docB, mk(`seed-hint-b-${i}`, K.hint, i));
+          for (let i = 1; i <= 50; i++) js.appendAtlasJsAssistanceEvent(docB, mk(`seed-sol-b-${i}`, K.solution, null));
+          const merged = js.mergeAtlasJsData(docA, docB);
+          const data = merged.data;
+          js.applyAtlasJsDraft(data, { activityId: item.id, code: item.solutionCode, kind: 'start', at: T1, id: 'seed-start' });
+          return data;
+        }""")
+        assert len(js_data["assistanceEvents"]) == 106
+        seed_atlas_javascript_document(page, js_data)
+        page.goto(js_origins["academy"] + "/?atlas=1&atlas-js=1")
+        page.wait_for_selector("#nav button")
+        open_js_workspace(page)
+        wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+        wait_until(page, "document.getElementById('atlasJsCode')?.value.includes('function productPriceLabel')")
+        wait_until(page, "document.getElementById('atlasJsAssistanceSummary')?.dataset.hintsUsed === '3'")
+        wait_until(page, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '99'")
+        assert page.locator("#atlasJsActivityHint1").count() == 1
+        assert page.locator("#atlasJsActivityHint2").count() == 1
+        assert page.locator("#atlasJsActivityHint3").count() == 1
+        snap = run_curriculum_tests(page, code=page.input_value("#atlasJsCode"))
+        assert snap["status"] == "passed" and snap["outcome"] == "with-help"
+        wait_until(page, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+        state = wait_js_db(page, lambda s: len(js_section(s).get("attempts", [])) == 1)
+        attempt = js_section(state)["attempts"][0]
+        assert attempt["outcome"] == "with-help" and attempt["assistance"] == "with-help"
+        assert attempt["hintsUsed"] == 3, "distinct hint indices consulted = 3"
+        assert attempt["solutionConsultations"] == 99, "solution consultations capped at 99"
+        assert len(attempt["assistanceEventIds"]) == 106, "all 6 hint events and 100 solution events referenced"
+        assert len(js_section(state)["assistanceEvents"]) == 106, "no legitimate event was deleted"
+        row = page.locator("#atlasJsAttemptHistory li").first
+        assert row.get_attribute("data-js-attempt-hint-events") == "6"
+        assert row.get_attribute("data-js-attempt-solution-events") == "100"
+        row_text = row.inner_text()
+        assert "3 hints (6 historical hint events)" in row_text
+        assert "99 solution consultations (100 historical solution events)" in row_text
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_persistence_review01_evidence_survives_100_drafts_and_ui_distinguishes_revisions(js_browser, js_origins):
+    """JSP-003: a seeded confirmed success plus 100 draft revisions keeps the
+    attempt/evidence revision; the UI shows draft vs evidence counts and a new
+    evaluated attempt can still be saved after further edits and reload."""
+    ctx = js_browser.new_context(accept_downloads=True)
+    try:
+        page = _make_page(ctx, js_origins["academy"] + "/")
+        js_data = page.evaluate("""async () => {
+          const js = await import('/atlas/js-storage.mjs');
+          const content = await import('/atlas/js-curriculum-content.mjs');
+          const cur = await import('/atlas/js-curriculum.mjs');
+          const item = content.getAtlasJsCurriculumItem('atlas.js-variables-types');
+          const plan = cur.getAtlasJsCurriculumPlan(item.id);
+          const results = plan.scenarios.map((scenario) => cur.evaluateAtlasJsCurriculumScenario(item, scenario, {
+            type: 'result', result: {
+              v: 1, type: 'result', id: 'seed-eval', kind: 'evaluation', status: 'ok',
+              validation: { ok: true, code: 'in-scope', message: 'ok', line: null, column: null },
+              observation: { type: scenario.expectedType, value: scenario.expectedValue },
+              domReadings: [], console: [], snapshotHtml: null, elements: null, error: null, timings: { executeMs: 1, totalMs: 2 },
+            },
+          }));
+          const summary = cur.summarizeAtlasJsCurriculumEvaluation(item, results, {
+            expectedScenarios: plan.scenarios, seed: plan.seed, fixedScenarioCount: plan.fixedScenarioCount,
+            generatedScenarioCount: plan.generatedScenarioCount, hintsUsed: 0,
+          });
+          const data = js.createAtlasJsData();
+          const T1 = '2026-12-21T10:00:01.000Z';
+          const attempt = js.createAtlasJsAttemptFromSummary(summary, { id: 'seed-attempt-evidence', at: T1, codeRevisionId: 'seed-check-evidence', assistanceEventIds: [] });
+          js.applyAtlasJsCheck(data, { activityId: item.id, code: 'function productPriceLabel() { return "seed"; }', attempt, at: T1 });
+          for (let i = 1; i <= 100; i++) {
+            const at = new Date(Date.parse(T1) + i * 200).toISOString();
+            js.applyAtlasJsDraft(data, { activityId: item.id, code: `// seed draft ${i}\\n` + item.solutionCode, kind: 'manual', at, id: `seed-draft-${i}` });
+          }
+          return data;
+        }""")
+        assert len(js_data["revisions"]["atlas.js-variables-types"]) == 41
+        assert len(js_data["attempts"]) == 1
+        seed_atlas_javascript_document(page, js_data)
+        page.goto(js_origins["academy"] + "/?atlas=1&atlas-js=1")
+        page.wait_for_selector("#nav button")
+        open_js_workspace(page)
+        wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+        wait_until(page, "document.getElementById('atlasJsCode')?.value.includes('// seed draft 100')")
+        wait_until(page, "document.querySelectorAll('#atlasJsAttemptHistory li').length === 1")
+        summary_text = page.inner_text("#atlasJsPersistenceSummary")
+        assert "Saved code revisions: 40/40 draft revisions, 1 evaluated-attempt evidence revision retained (41 total) for this item; saved attempts: 1" in summary_text
+        assert page.locator("#atlasJsAttemptHistory li").first.get_attribute("data-js-attempt-outcome") == "independent"
+
+        # More draft edits plus a new evaluation keep the original success.
+        new_code = "// edited after 100 drafts\n" + js_data["drafts"]["atlas.js-variables-types"]["code"]
+        page.fill("#atlasJsCode", new_code)
+        wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+        page.click("#atlasJsCurriculumRunTests")
+        wait_until(page, "document.getElementById('atlasJsCurriculumEvaluationOverall')?.dataset.curriculumStatus === 'passed'", timeout=40000)
+        wait_until(page, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+        state = wait_js_db(page, lambda s: len(js_section(s).get("attempts", [])) == 2)
+        js = js_section(state)
+        attempts = js["attempts"]
+        assert {a["id"] for a in attempts} >= {"seed-attempt-evidence"}
+        assert attempts[0]["id"] == "seed-attempt-evidence" and attempts[0]["outcome"] == "independent"
+        revisions = js["revisions"]["atlas.js-variables-types"]
+        revision_ids = {r["id"] for r in revisions}
+        assert "seed-check-evidence" in revision_ids
+        for a in attempts:
+            assert a["codeRevisionId"] in revision_ids
+        evidence_count = sum(1 for r in revisions if r["id"] in {a["codeRevisionId"] for a in attempts})
+        assert len(revisions) - evidence_count == 40, "ordinary draft revisions stay capped at 40"
+        assert evidence_count == 2
+        page.reload()
+        page.wait_for_selector("#nav button")
+        open_js_workspace(page)
+        wait_until(page, "document.querySelectorAll('#atlasJsAttemptHistory li').length === 2")
+        assert page.locator("#atlasJsAttemptHistory li").first.get_attribute("data-js-attempt-outcome") == "independent"
+        assert "2 evaluated-attempt evidence revisions retained (42 total)" in page.inner_text("#atlasJsPersistenceSummary")
+        assert page.errors == []
+    finally:
+        ctx.close()
