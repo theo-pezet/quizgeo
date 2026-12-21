@@ -877,6 +877,37 @@ def test_lot2_today_resumes_atlas_html_and_js_activated_drafts(spage):
     assert page.errors == []
 
 
+def test_lot2_async_today_refresh_keeps_navigation_stable_and_clickable(sentier_browser, sentier_origins):
+    context = sentier_browser.new_context(accept_downloads=True)
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(sentier_origins["academy"] + "/")
+    page.wait_for_selector("#nav button")
+    page.evaluate("window.__navToday = document.querySelector('#nav [data-nav=\"today\"]')")
+    # The asynchronous Today data load must not replace an unchanged sidebar:
+    # replacing it can swallow a click made just after the page appears.
+    page.wait_for_selector('#today[data-today-loaded="true"]')
+    page.wait_for_timeout(150)
+    assert page.evaluate("window.__navToday === document.querySelector('#nav [data-nav=\"today\"]')")
+    page.locator('[data-action="backup"]:visible').first.click()
+    page.wait_for_selector("#importPanel")
+    assert page.inner_text("#crumb") == "Backup"
+    # A navigation click made immediately after first paint (while Today data is
+    # still loading) must also land.
+    page2 = context.new_page()
+    page2.set_default_timeout(15000)
+    page2.on("pageerror", lambda e: errors.append(str(e)))
+    page2.goto(sentier_origins["academy"] + "/")
+    page2.wait_for_selector("#nav button")
+    page2.locator('[data-action="backup"]:visible').first.click()
+    page2.wait_for_selector("#importPanel")
+    assert page2.inner_text("#crumb") == "Backup"
+    assert errors == []
+    context.close()
+
+
 def test_sentier_learner_preview_isolated_from_academy_theme(spage):
     page = spage
     open_atlas_html(page)

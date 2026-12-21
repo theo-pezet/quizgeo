@@ -148,6 +148,23 @@ const sessions = [
   ["Deep work", "30–60 min", "Work through a professional case."],
 ];
 const isoDate = (v) => (typeof v === "string" && Number.isFinite(Date.parse(v)) ? v : null);
+// Async Today/Learn refreshes must never swap the DOM between pointerdown and
+// click, which can swallow a navigation click on a slow device.
+let pointerHeld = false;
+let deferredRefreshRender = null;
+function flushDeferredRefreshRender() {
+  if (pointerHeld || !deferredRefreshRender) return;
+  const fn = deferredRefreshRender;
+  deferredRefreshRender = null;
+  fn();
+}
+document.addEventListener("pointerdown", () => { pointerHeld = true; }, true);
+const releasePointer = () => {
+  pointerHeld = false;
+  if (deferredRefreshRender) setTimeout(flushDeferredRefreshRender, 0);
+};
+document.addEventListener("pointerup", releasePointer, true);
+document.addEventListener("pointercancel", releasePointer, true);
 
 // Load real data for Today/Learn from the existing stores (read only). Until a
 // source has been read, its `*Loaded` flag is false: an unread store is never
@@ -201,17 +218,22 @@ function refreshTodayData(force = false) {
       todayRefresh = null;
       const changed = JSON.stringify(todayData) !== before;
       if (changed && (page === "today" || page === "learn")) {
-        const activeId = typeof document !== "undefined" ? document.activeElement?.id || null : null;
-        const hadFocus = typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body;
-        render();
-        if (activeId && document.getElementById(activeId)) document.getElementById(activeId).focus();
-        else if (hadFocus) {
-          const h = document.querySelector("#main h1");
-          if (h) {
-            h.tabIndex = -1;
-            h.focus();
+        const apply = () => {
+          if (page !== "today" && page !== "learn") return;
+          const activeId = typeof document !== "undefined" ? document.activeElement?.id || null : null;
+          const hadFocus = typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body;
+          render();
+          if (activeId && document.getElementById(activeId)) document.getElementById(activeId).focus();
+          else if (hadFocus) {
+            const h = document.querySelector("#main h1");
+            if (h) {
+              h.tabIndex = -1;
+              h.focus();
+            }
           }
-        }
+        };
+        if (pointerHeld) deferredRefreshRender = apply;
+        else apply();
       }
     }
   })();
@@ -936,10 +958,26 @@ function render() {
   }
   const sidebarActive = ["today", "learn", "missions", "passport", "library", "backup", "settings"].includes(activeKey) ? activeKey : "today";
   const mobileActive = reviewsPage || ["library", "backup", "settings", "more"].includes(activeKey) ? "more" : activeKey;
-  $("nav").innerHTML = navHtml(NAV_ALL, sidebarActive);
-  $("tabbar").innerHTML = tabbarHtml(TABBAR, mobileActive);
+  const navMarkup = navHtml(NAV_ALL, sidebarActive);
+  const tabMarkup = tabbarHtml(TABBAR, mobileActive);
+  const nav = $("nav");
+  const tabbar = $("tabbar");
+  const main = $("main");
+  // Keep nodes that did not change: an identical refresh leaves focus and an
+  // in-progress click targets untouched.
+  if (nav._html !== navMarkup) {
+    nav.innerHTML = navMarkup;
+    nav._html = navMarkup;
+  }
+  if (tabbar._html !== tabMarkup) {
+    tabbar.innerHTML = tabMarkup;
+    tabbar._html = tabMarkup;
+  }
   $("crumb").textContent = crumb;
-  $("main").innerHTML = html;
+  if (main._html !== html) {
+    main.innerHTML = html;
+    main._html = html;
+  }
 }
 const definitions = [
   "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
