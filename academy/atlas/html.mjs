@@ -18,8 +18,13 @@ const RENDER_TAGS = new Set([
   "header", "nav", "main", "section", "article", "aside", "footer",
   "h1", "h2", "h3", "h4", "h5", "h6", "p", "ul", "ol", "li", "dl", "dt", "dd",
   "a", "strong", "em", "b", "i", "small", "mark", "abbr", "code", "pre", "blockquote",
-  "figure", "figcaption", "div", "span", "br", "hr",
+  "figure", "figcaption", "div", "span", "br", "hr", "button",
 ]);
+
+// Shared allowlist for the experimental JavaScript workspace document model
+// (document HTML comes from this sanitizer; button is needed for controlled
+// virtual click demos and stays inert in the static preview).
+export const ATLAS_RENDER_TAGS = Object.freeze([...RENDER_TAGS]);
 
 const ROLES = new Set(["banner", "navigation", "main", "contentinfo", "region", "article", "complementary", "list", "listitem", "note", "presentation", "none"]);
 const ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
@@ -400,6 +405,14 @@ function sanitizeAttributes(tag, attrs, removed, limits) {
         continue;
       }
       out.push([name, value]);
+      continue;
+    }
+    if (name === "type") {
+      if (tag === "button" && rawTrim.toLowerCase() === "button") {
+        out.push(["type", "button"]);
+        continue;
+      }
+      bump(removed.attributes, name);
       continue;
     }
     if (name === "lang") {

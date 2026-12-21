@@ -43,9 +43,9 @@ function checksFor(activityId, version = 1, mutate = null) {
 
 test("REVIEW01 contract: referentials are versioned, frozen and match current checks/skills", () => {
   assert.equal(ATLAS_STATE_SCHEMA, "skilltrail.atlas");
-  assert.equal(ATLAS_STATE_VERSION, 1);
+  assert.equal(ATLAS_STATE_VERSION, 2);
   assert.equal(ATLAS_BACKUP_FORMAT, "skilltrail.atlas.backup");
-  assert.equal(ATLAS_BACKUP_VERSION, 1);
+  assert.equal(ATLAS_BACKUP_VERSION, 2);
   assert.equal(GLOBAL_FORMAT, "skilltrail.academy.global-backup");
   assert.equal(GLOBAL_VERSION, 1, "global v1 format remains unchanged");
   assert.equal(ATLAS_GLOBAL_V2_PROPOSAL.version, 2);
@@ -152,7 +152,8 @@ test("REVIEW01 contract: unknown historical references are preserved on import/m
   const knownAttempt = createAtlasAttempt({ id: "a1", activityId: "atlas.html-document", version: 1, passed: true, checks: checksFor("atlas.html-document"), helpEventIds: [], at: T1 });
   const futureState = {
     schema: ATLAS_STATE_SCHEMA,
-    version: 1,
+    version: ATLAS_STATE_VERSION,
+    javascript: createAtlasState().javascript,
     attempts: [
       {
         id: "future-attempt",
@@ -207,6 +208,6 @@ test("REVIEW01 contract: valid state round-trips, merge is idempotent and draft/
   assert.equal(merged.state.drafts["atlas.html-document"].html, "<p>current</p>");
   assert.equal(merged.report.totals.conflicts, 1);
   assert.throws(() => validateAtlasState({ ...state, drafts: { x: { html: "a", css: "", updatedAt: "bad" } } }), /draft date/i);
-  assert.throws(() => validateAtlasState({ ...state, version: 2 }), /unsupported version/i);
-  assert.throws(() => parseAtlasBackup({ ...backup, version: 2 }), /unsupported version/i);
+  assert.throws(() => validateAtlasState({ ...state, version: 3 }), /unsupported version/i);
+  assert.throws(() => parseAtlasBackup({ ...backup, version: 3 }), /unsupported version/i);
 });

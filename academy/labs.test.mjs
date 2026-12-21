@@ -381,10 +381,11 @@ test("ATLAS integrates by registration, exposes two modules of activities/projec
   assert.deepEqual(atlasLab.backup, {
     section: "atlas",
     nativeFormat: "skilltrail.atlas.backup",
-    versions: [1],
+    versions: [1, 2],
+    currentVersion: 2,
     engine: "IndexedDB",
     capabilities: ["export", "preview", "merge", "restore"],
-  }, "ATLAS declares its native backup descriptor; global backup v1 remains a separate unchanged format");
+  }, "ATLAS declares its native backup descriptor including historical v1 import and current v2; global backup v1 remains a separate unchanged format");
   assert.deepEqual(Object.keys(atlasLab.ui).sort(), ["activeNav", "change", "click", "crumb", "describeSessionSlot", "input", "keydown", "passport", "render"].sort());
 
   const activatedPlanned = PLANNED_LABS.filter((lab) => lab.id !== "web-development");

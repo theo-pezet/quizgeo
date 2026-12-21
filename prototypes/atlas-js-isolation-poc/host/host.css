@@ -1,0 +1,93 @@
+:root {
+  --bg: #f5f7f8;
+  --panel: #ffffff;
+  --ink: #1e292d;
+  --muted: #5d6a70;
+  --line: #d9e0e3;
+  --accent: #246b59;
+  --warn: #984b20;
+  --error: #9b1c1c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.poc { max-width: 1200px; margin: 0 auto; padding: 16px; display: grid; gap: 12px; }
+.poc-header, .section-head, .actions, .status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+p { margin: 4px 0; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.tiny { font-size: 12px; }
+.muted { color: var(--muted); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+.notice { border-color: #e6c9a8; background: #fffaf3; }
+.tag {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  background: #f0f4f5;
+}
+.grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+@media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+.code {
+  display: block;
+  width: 100%;
+  min-height: 250px;
+  margin: 4px 0 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 13px/1.45 ui-monospace, Consolas, monospace;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+#stopButton { background: #fff; color: var(--error); border-color: var(--error); }
+.status-line { font-weight: 600; margin-top: 8px; }
+.error-line { color: var(--error); white-space: pre-wrap; overflow-wrap: anywhere; }
+.console {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  max-height: 330px;
+  overflow: auto;
+  font: 12px/1.4 ui-monospace, Consolas, monospace;
+}
+.console li { margin: 2px 0; }
+.preview-shell { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+#previewFrame { display: block; width: 100%; min-height: 260px; border: 0; background: #fff; }
+.runner-frame {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+  top: -9999px;
+}

@@ -252,9 +252,9 @@ test("evidence policy distinguishes independent success from help and keeps eval
 
 test("ATLAS native schema: validation, round-trip, additive idempotent merge and conflicts kept current", () => {
   assert.equal(ATLAS_STATE_SCHEMA, "skilltrail.atlas");
-  assert.equal(ATLAS_STATE_VERSION, 1);
+  assert.equal(ATLAS_STATE_VERSION, 2);
   assert.equal(ATLAS_BACKUP_FORMAT, "skilltrail.atlas.backup");
-  assert.equal(ATLAS_BACKUP_VERSION, 1);
+  assert.equal(ATLAS_BACKUP_VERSION, 2);
   assert.equal(GLOBAL_BACKUP_FORMAT, "skilltrail.academy.global-backup");
   assert.equal(GLOBAL_BACKUP_VERSION, 1);
   assert.equal(ATLAS_GLOBAL_V2_PROPOSAL.version, 2);
@@ -271,7 +271,8 @@ test("ATLAS native schema: validation, round-trip, additive idempotent merge and
   assert.equal(validateAtlasState(state), true);
   const backup = exportAtlasBackup(state, NOW);
   assert.equal(backup.format, ATLAS_BACKUP_FORMAT);
-  assert.equal(backup.version, 1);
+  assert.equal(backup.version, 2);
+  assert.ok(backup.data.javascript && backup.data.javascript.schema === "skilltrail.atlas.javascript");
   assert.deepEqual(parseAtlasBackup(backup), backup);
 
   const empty = createAtlasState();
@@ -299,11 +300,11 @@ test("ATLAS native schema: validation, round-trip, additive idempotent merge and
   assert.deepEqual(creditedSkills(state), {
     "web.html-structure.apply": { independent: false, withHelp: true, attempts: 1 },
   });
-  assert.throws(() => validateAtlasState({ ...state, version: 2 }), /unsupported version/);
+  assert.throws(() => validateAtlasState({ ...state, version: 3 }), /unsupported version/);
   assert.throws(() => validateAtlasState({ ...state, attempts: [attempt, attempt] }), /duplicate attempt id/);
   assert.throws(() => validateAtlasState({ ...state, attempts: [{ ...attempt, outcome: "independent" }] }), /contradicts/);
   assert.throws(() => validateAtlasState({ ...state, drafts: { x: { html: "a", css: "", updatedAt: "bad" } } }), /draft date/);
-  assert.throws(() => parseAtlasBackup({ ...backup, version: 2 }), /unsupported version/);
+  assert.throws(() => parseAtlasBackup({ ...backup, version: 3 }), /unsupported version/);
   assert.throws(() => parseAtlasBackup({ ...backup, data: { ...state, schema: "other" } }), /schema/);
 });
 

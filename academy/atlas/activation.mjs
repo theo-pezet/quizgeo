@@ -5,6 +5,10 @@
 
 export const ATLAS_LOCAL_QUERY_PARAM = "atlas";
 export const ATLAS_LOCAL_QUERY_VALUE = "1";
+// Experimental JavaScript workspace: requires normal local ATLAS activation
+// AND a second explicit opt-in (?atlas=1&atlas-js=1 on loopback only).
+export const ATLAS_JS_QUERY_PARAM = "atlas-js";
+export const ATLAS_JS_QUERY_VALUE = "1";
 
 export function isLocalDevelopmentHost(hostname) {
   const host = String(hostname ?? "").toLowerCase();
@@ -21,4 +25,13 @@ export function isAtlasPreviewEnabled(locationLike = globalThis.location) {
   const search = String(locationLike.search ?? "");
   const params = new URLSearchParams(search);
   return params.get(ATLAS_LOCAL_QUERY_PARAM) === ATLAS_LOCAL_QUERY_VALUE;
+}
+
+// Explicit local experimental JavaScript workspace request. It never enables
+// JavaScript on its own and requires a valid Runner origin configuration
+// (js-runner-origin.json) before any workspace or iframe is offered.
+export function isAtlasJsWorkspaceRequested(locationLike = globalThis.location) {
+  if (!isAtlasPreviewEnabled(locationLike)) return false;
+  const params = new URLSearchParams(String(locationLike.search ?? ""));
+  return params.get(ATLAS_JS_QUERY_PARAM) === ATLAS_JS_QUERY_VALUE;
 }

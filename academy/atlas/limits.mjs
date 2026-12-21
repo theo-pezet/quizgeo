@@ -19,6 +19,13 @@ export const ATLAS_LIMITS = Object.freeze({
   revisionsPerWork: 40,
   attempts: 5000,
   helpEvents: 5000,
+  // JavaScript Module 2 persistence (atlas-js-persistence@1): code is bounded
+  // like the editor limit; revisions/attempts/assistance share explicit caps
+  // and the whole state remains bounded by stateBytes below.
+  jsCodeChars: 12000,
+  jsRevisionsPerWork: 40,
+  jsAttempts: 5000,
+  jsAssistanceEvents: 5000,
   autosaveMergeMs: 120000,
   // Both limits are measured in real UTF-8 bytes (not UTF-16 code units):
   // state is the stored JSON document, backup is the final indented JSON file.

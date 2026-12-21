@@ -1,0 +1,203 @@
+{
+  "schema": "atlas.js-isolation.poc.vendor-manifest@1",
+  "generatedAt": "2026-12-19T21:40:02.632Z",
+  "sourceRegistry": "https://registry.npmjs.org/",
+  "installation": "npm install --ignore-scripts --save-exact quickjs-emscripten-core@0.32.0 @jitl/quickjs-wasmfile-release-sync@0.32.0 (isolated temp prefix; no project dependency changes)",
+  "variant": "@jitl/quickjs-wasmfile-release-sync@0.32.0 (release-sync WASM file)",
+  "packages": [
+    {
+      "name": "@jitl/quickjs-ffi-types",
+      "version": "0.32.0",
+      "resolved": "https://registry.npmjs.org/@jitl/quickjs-ffi-types/-/quickjs-ffi-types-0.32.0.tgz",
+      "integrity": "sha512-v9T+GQpmk43VDJ7d72sf0Nexhk+ArvtUihW27dy7lqAl0zBObFKtSBBIm5RBjwIhE8VwsPPm9PNuvPvNqLWUEg==",
+      "license": "MIT"
+    },
+    {
+      "name": "@jitl/quickjs-wasmfile-release-sync",
+      "version": "0.32.0",
+      "resolved": "https://registry.npmjs.org/@jitl/quickjs-wasmfile-release-sync/-/quickjs-wasmfile-release-sync-0.32.0.tgz",
+      "integrity": "sha512-BKNDI/TPBfGlLNGYpLrhcDGXmIk4xHm4MRAisOBnOzpXVn9HZWsfmMAc9WMBrAHjvvds6HOikKeaOBKdPdpVrg==",
+      "license": "MIT"
+    },
+    {
+      "name": "quickjs-emscripten-core",
+      "version": "0.32.0",
+      "resolved": "https://registry.npmjs.org/quickjs-emscripten-core/-/quickjs-emscripten-core-0.32.0.tgz",
+      "integrity": "sha512-QFnPfjFey8EqknSrSxe1hZrf1/8z7/6s1QzGOmKo6++02r7QRRX7ZoyNaZh7JuVjWsVW87KnQrbZqnHkOAzUyg==",
+      "license": "MIT"
+    }
+  ],
+  "totalVendoredBytes": 581152,
+  "files": [
+    {
+      "name": "LICENSE-quickjs-emscripten-core.txt",
+      "package": "quickjs-emscripten-core",
+      "kind": "license",
+      "upstreamPath": "quickjs-emscripten-core/LICENSE",
+      "upstreamSha256": "3c6040aa318612a234cc951609b640c0c63d85ae5a98a9330d3116f1553a79db",
+      "vendoredSha256": "3c6040aa318612a234cc951609b640c0c63d85ae5a98a9330d3116f1553a79db",
+      "sizeBytes": 1102,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "chunk-TAV5CUKK.mjs",
+      "package": "quickjs-emscripten-core",
+      "kind": "code",
+      "upstreamPath": "quickjs-emscripten-core/dist/chunk-TAV5CUKK.mjs",
+      "upstreamSha256": "b423c720a9deef215b404e4ee212533bcef9de785a11f44aacf1ad8266ae6769",
+      "vendoredSha256": "b423c720a9deef215b404e4ee212533bcef9de785a11f44aacf1ad8266ae6769",
+      "sizeBytes": 3052,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "chunk-V2S4ZYJR.mjs",
+      "package": "quickjs-emscripten-core",
+      "kind": "code",
+      "upstreamPath": "quickjs-emscripten-core/dist/chunk-V2S4ZYJR.mjs",
+      "upstreamSha256": "9601ad84160a56f1321e1ed67910a3b79a4e29312f11de129e6f94a5b3e17b9a",
+      "vendoredSha256": "bda22cc398460383dcc1d366cf158f84a91cb34734b6b603c438eb89b11571ef",
+      "sizeBytes": 45838,
+      "patched": true,
+      "transformations": [
+        {
+          "from": "from\"@jitl/quickjs-ffi-types\"",
+          "to": "from\"./quickjs-ffi-types.mjs\""
+        }
+      ]
+    },
+    {
+      "name": "module-ES6BEMUI.mjs",
+      "package": "quickjs-emscripten-core",
+      "kind": "code",
+      "upstreamPath": "quickjs-emscripten-core/dist/module-ES6BEMUI.mjs",
+      "upstreamSha256": "289a200ab91f855ed79f75147eb674b81cea7adf032f9344bd8b29ff5e7a7d43",
+      "vendoredSha256": "289a200ab91f855ed79f75147eb674b81cea7adf032f9344bd8b29ff5e7a7d43",
+      "sizeBytes": 277,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "module-asyncify-2EFITU5U.mjs",
+      "package": "quickjs-emscripten-core",
+      "kind": "code",
+      "upstreamPath": "quickjs-emscripten-core/dist/module-asyncify-2EFITU5U.mjs",
+      "upstreamSha256": "c8cec04532f68af9aa436ad117defdc686d36a1670691d98cea9263345ba7b2b",
+      "vendoredSha256": "c8cec04532f68af9aa436ad117defdc686d36a1670691d98cea9263345ba7b2b",
+      "sizeBytes": 171,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "quickjs-core.mjs",
+      "package": "quickjs-emscripten-core",
+      "kind": "code",
+      "upstreamPath": "quickjs-emscripten-core/dist/index.mjs",
+      "upstreamSha256": "5f7a507ca71ffbff0ec0bad88a9c38f717d34fd8ab9222b58deacc9de5644a3e",
+      "vendoredSha256": "b51d704ac7dd79edfcb467f41aa862ea5f0855af2c03537f3110cb2be1141033",
+      "sizeBytes": 7103,
+      "patched": true,
+      "transformations": [
+        {
+          "from": "export*from\"@jitl/quickjs-ffi-types\"",
+          "to": "export*from\"./quickjs-ffi-types.mjs\""
+        }
+      ]
+    },
+    {
+      "name": "LICENSE-quickjs-wasmfile-release-sync.txt",
+      "package": "@jitl/quickjs-wasmfile-release-sync",
+      "kind": "license",
+      "upstreamPath": "@jitl/quickjs-wasmfile-release-sync/LICENSE",
+      "upstreamSha256": "446a69ae534aa8612d8b16d3bfc670c5a5050597dca3ce9820441a60d5d04fbb",
+      "vendoredSha256": "446a69ae534aa8612d8b16d3bfc670c5a5050597dca3ce9820441a60d5d04fbb",
+      "sizeBytes": 2263,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "ffi.mjs",
+      "package": "@jitl/quickjs-wasmfile-release-sync",
+      "kind": "code",
+      "upstreamPath": "@jitl/quickjs-wasmfile-release-sync/dist/ffi.mjs",
+      "upstreamSha256": "ccf8b3aa066c2be5755e3ea49d81b01dff5a671deb34b7ec3a1c983dd52e9335",
+      "vendoredSha256": "ccf8b3aa066c2be5755e3ea49d81b01dff5a671deb34b7ec3a1c983dd52e9335",
+      "sizeBytes": 6369,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "emscripten-module.browser.mjs",
+      "package": "@jitl/quickjs-wasmfile-release-sync",
+      "kind": "code",
+      "upstreamPath": "@jitl/quickjs-wasmfile-release-sync/dist/emscripten-module.browser.mjs",
+      "upstreamSha256": "3b8e916b3248062be4bbd3281c8d2832f074e6850596fc9951e93b846139ddea",
+      "vendoredSha256": "3b8e916b3248062be4bbd3281c8d2832f074e6850596fc9951e93b846139ddea",
+      "sizeBytes": 9368,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "emscripten-module.wasm",
+      "package": "@jitl/quickjs-wasmfile-release-sync",
+      "kind": "wasm",
+      "upstreamPath": "@jitl/quickjs-wasmfile-release-sync/dist/emscripten-module.wasm",
+      "upstreamSha256": "105c3bed22d457e43e3d1c3c1c6959fda62a8fe06f0fc8a985303c3a2be72232",
+      "vendoredSha256": "105c3bed22d457e43e3d1c3c1c6959fda62a8fe06f0fc8a985303c3a2be72232",
+      "sizeBytes": 503134,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "quickjs-release-sync.mjs",
+      "package": "@jitl/quickjs-wasmfile-release-sync",
+      "kind": "code",
+      "upstreamPath": "@jitl/quickjs-wasmfile-release-sync/dist/index.mjs",
+      "upstreamSha256": "334f0e7eec1af1be0737f6bcaaa430656686843e29b91aa5e74c661708094538",
+      "vendoredSha256": "ec568a54a299ccb91dc09b63cdc7a4494aeabd94a9ae2f30d70ec3405805e966",
+      "sizeBytes": 260,
+      "patched": true,
+      "transformations": [
+        {
+          "from": "import(\"@jitl/quickjs-wasmfile-release-sync/emscripten-module\")",
+          "to": "import(\"./emscripten-module.browser.mjs\")"
+        }
+      ]
+    },
+    {
+      "name": "LICENSE-quickjs-ffi-types.txt",
+      "package": "@jitl/quickjs-ffi-types",
+      "kind": "license",
+      "upstreamPath": "@jitl/quickjs-ffi-types/LICENSE",
+      "upstreamSha256": "3c6040aa318612a234cc951609b640c0c63d85ae5a98a9330d3116f1553a79db",
+      "vendoredSha256": "3c6040aa318612a234cc951609b640c0c63d85ae5a98a9330d3116f1553a79db",
+      "sizeBytes": 1102,
+      "patched": false,
+      "transformations": []
+    },
+    {
+      "name": "quickjs-ffi-types.mjs",
+      "package": "@jitl/quickjs-ffi-types",
+      "kind": "code",
+      "upstreamPath": "@jitl/quickjs-ffi-types/dist/index.mjs",
+      "upstreamSha256": "5b6ccfe50a0d0066411135c66964b0c15c05167f5324df2e8066493da807efbe",
+      "vendoredSha256": "5b6ccfe50a0d0066411135c66964b0c15c05167f5324df2e8066493da807efbe",
+      "sizeBytes": 1113,
+      "patched": false,
+      "transformations": []
+    }
+  ],
+  "modifications": [
+    "quickjs-core.mjs: bare re-export replaced with ./quickjs-ffi-types.mjs",
+    "chunk-V2S4ZYJR.mjs: bare @jitl/quickjs-ffi-types imports replaced with ./quickjs-ffi-types.mjs",
+    "quickjs-release-sync.mjs: bare dynamic import replaced with ./emscripten-module.browser.mjs"
+  ],
+  "omitted": [
+    "source maps (*.map)",
+    "CommonJS builds",
+    "debug/asyncify variants",
+    "quickjs meta-package",
+    "Node-only entry points"
+  ]
+}

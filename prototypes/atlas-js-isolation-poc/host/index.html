@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATLAS JS isolation PoC 01 — synthetic host</title>
+    <link rel="stylesheet" href="host.css" />
+    <script type="module" src="host.js"></script>
+  </head>
+  <body>
+    <main class="poc">
+      <header class="poc-header">
+        <div>
+          <h1>ATLAS JS isolation PoC 01</h1>
+          <p class="tiny muted">Throwaway prototype outside Academy deployable artifacts. Synthetic markers only.</p>
+          <p class="tiny muted">Served commit: <code id="servedSha">loading</code></p>
+        </div>
+        <span class="tag">Experimental</span>
+      </header>
+
+      <section class="panel notice" aria-label="Scope notice">
+        <strong>Not a product feature.</strong> This host stands in for Academy. Learner JavaScript runs only in the isolated QuickJS-WASM Worker on a distinct local origin. The preview is a sanitized snapshot in
+        <code>sandbox=""</code> with no scripts. No real data or secrets are used.
+        <br /><strong>Execution contract 01:</strong> evaluated surface = synchronous JavaScript features and controlled virtual-DOM <code>click</code> events. Promise / async / await are experimental and outside the first-module evaluated competencies; diagnostic statuses are never pedagogical proofs.
+      </section>
+
+      <section class="panel" aria-label="Connection status">
+        <div class="status-grid">
+          <p><strong>Connection:</strong> <span id="connectionStatus" role="status">Connecting…</span></p>
+          <p><strong>Engine:</strong> <span id="engineInfo">—</span></p>
+          <p><strong>Handshake:</strong> <span id="handshakeInfo">—</span></p>
+        </div>
+        <details class="tiny">
+          <summary>Limits and protocol</summary>
+          <ul id="limitsList"></ul>
+        </details>
+      </section>
+
+      <div class="grid">
+        <section class="panel" aria-label="Learner script">
+          <h2>Learner script</h2>
+          <p class="tiny muted">Supported: language primitives/objects/arrays, <code>document.querySelector()</code>, <code>textContent</code>, <code>classList</code>, a controlled <code>click</code> event and typed <code>console.log</code>. Browser APIs are not exposed.</p>
+          <label class="tiny" for="codeInput">JavaScript source</label>
+          <textarea id="codeInput" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+          <div class="actions">
+            <button id="runButton" type="button" disabled>Run</button>
+            <button id="triggerClickButton" type="button" disabled>Trigger click on #add-button (virtual DOM)</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+          </div>
+          <p id="statusLine" class="status-line" role="status">Waiting for the isolated Runner…</p>
+          <p id="errorLine" class="error-line" role="alert"></p>
+          <p id="timingsLine" class="tiny muted"></p>
+        </section>
+
+        <section class="panel" aria-label="Typed console">
+          <h2>Typed console</h2>
+          <p class="tiny muted">Primitive arguments are shown with their type; strings are capped at 500 characters. Non-primitive values are shown as a type marker.</p>
+          <ol id="consoleOutput" class="console"></ol>
+        </section>
+      </div>
+
+      <section class="panel" aria-label="Sandboxed preview">
+        <div class="section-head">
+          <h2>Preview — sanitized snapshot, no scripts</h2>
+          <span class="tag">sandbox="" · script-src 'none'</span>
+        </div>
+        <p class="tiny muted">
+          The preview renders the latest virtual DOM snapshot inside an iframe with an empty <code>sandbox</code> attribute and its own strict CSP meta. Clicking inside the preview does nothing: use the trusted
+          <strong>Trigger click on #add-button</strong> button above to send a controlled virtual event to the QuickJS DOM model; the updated snapshot is then re-rendered here.
+        </p>
+        <div class="preview-shell">
+          <iframe id="previewFrame" title="ATLAS JS PoC preview — no scripts" sandbox="" referrerpolicy="no-referrer" src="about:blank"></iframe>
+        </div>
+        <p id="previewStatus" class="tiny muted">No snapshot rendered yet. Click Run.</p>
+      </section>
+
+      <section class="panel tiny" aria-label="Synthetic host markers">
+        <strong>Synthetic host markers (for isolation tests only):</strong>
+        <code>poc.academy.marker</code> and <code>poc.python.marker</code> in this origin's localStorage, the session marker in sessionStorage, and a <code>poc-marker</code> entry in IndexedDB. They contain no real data.
+      </section>
+    </main>
+
+    <iframe id="runnerFrame" class="runner-frame" title="ATLAS JS isolation Runner (distinct local origin)" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+  </body>
+</html>
