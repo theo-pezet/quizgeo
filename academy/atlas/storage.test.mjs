@@ -20,6 +20,7 @@ import {
   previewAtlasMerge,
   mergeAtlasBackup,
   creditedSkills,
+  atlasEvidence,
   migrateAtlasStateDocument,
   getReferential,
   utf8ByteLength,
@@ -39,6 +40,12 @@ import {
 } from "./storage.mjs";
 import { FORMAT as GLOBAL_FORMAT, VERSION as GLOBAL_VERSION } from "../global-backup.mjs";
 import { renderPreviewDocument } from "./render.mjs";
+import {
+  createStoredAtlasJsAssistanceEvent,
+  createAtlasJsAttemptFromSummary,
+} from "./js-storage.mjs";
+import { ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS, getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
+import { evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan, summarizeAtlasJsCurriculumEvaluation } from "./js-curriculum.mjs";
 
 const T0 = "2026-12-19T10:00:00.000Z";
 const T1 = "2026-12-19T10:00:01.000Z";
@@ -188,15 +195,18 @@ const rawRecord = (idb, key) => idb.dbs.get(ATLAS_DB_NAME)?.data.get(key);
 
 test("PERSISTENCE01 contract: revision history, limits, migrations and native backup round-trip", () => {
   assert.equal(ATLAS_STATE_SCHEMA, "skilltrail.atlas");
-  assert.equal(ATLAS_STATE_VERSION, 1);
+  assert.equal(ATLAS_STATE_VERSION, 2);
   assert.equal(ATLAS_BACKUP_FORMAT, "skilltrail.atlas.backup");
-  assert.equal(ATLAS_BACKUP_VERSION, 1);
+  assert.equal(ATLAS_BACKUP_VERSION, 2);
   assert.equal(GLOBAL_FORMAT, "skilltrail.academy.global-backup");
   assert.equal(GLOBAL_VERSION, 1, "global backup v1 remains unchanged");
   assert.equal(ATLAS_EVIDENCE_POLICY.id, "atlas@1");
   assert.deepEqual([...ATLAS_REVISION_KINDS], ["autosave", "check", "import", "manual", "restore", "start"]);
   const empty = createAtlasState();
-  assert.deepEqual(empty, { schema: "skilltrail.atlas", version: 1, attempts: [], helpEvents: [], drafts: {}, revisions: {} });
+  assert.deepEqual(empty, {
+    schema: "skilltrail.atlas", version: 2, attempts: [], helpEvents: [], drafts: {}, revisions: {},
+    javascript: { schema: "skilltrail.atlas.javascript", version: 1, drafts: {}, revisions: {}, attempts: [], assistanceEvents: [], preferences: { lastActivityId: null } },
+  });
   const state = createAtlasState();
   const revision = applyAtlasDraft(state, { activityId: "atlas.html-document", html: "<h1>A</h1>", css: "body { color: #20282b; }", kind: "autosave", at: T0, id: "rev-1" });
   assert.equal(revision.id, "rev-1");
@@ -204,9 +214,11 @@ test("PERSISTENCE01 contract: revision history, limits, migrations and native ba
   assert.equal(state.revisions["atlas.html-document"].length, 1);
   assert.equal(validateAtlasState(state), true);
 
-  // Legacy proposed exports without `revisions` remain valid/importable.
+  // Legacy proposed exports without `revisions` remain valid/importable and
+  // migrate non-destructively to v2 with an empty JavaScript section.
   const legacy = { schema: "skilltrail.atlas", version: 1, attempts: [], helpEvents: [], drafts: { "atlas.html-document": { html: "<p>x</p>", css: "", updatedAt: T0 } } };
-  assert.equal(validateAtlasState(legacy), true);
+  assert.throws(() => validateAtlasState(legacy), /unsupported version/);
+  assert.equal(validateAtlasState(migrateAtlasStateDocument(legacy)), true);
   assert.equal(parseAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T0, data: legacy }).data.revisions, undefined);
   const mergedLegacy = mergeAtlasBackup(createAtlasState(), { format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T0, data: legacy });
   assert.equal(mergedLegacy.state.drafts["atlas.html-document"].html, "<p>x</p>");
@@ -230,19 +242,19 @@ test("PERSISTENCE01 contract: revision history, limits, migrations and native ba
 
   // Migration hook: current version accepted; a newer version is refused explicitly and never migrated.
   assert.equal(migrateAtlasStateDocument(state), state);
-  assert.throws(() => migrateAtlasStateDocument({ ...state, version: 2 }), /newer version|unsupported version/i);
+  assert.throws(() => migrateAtlasStateDocument({ ...state, version: 3 }), /newer version|unsupported version/i);
   assert.throws(() => migrateAtlasStateDocument({ ...state, schema: "other" }), /schema/);
 
   const backup = fullBackup();
   assert.equal(backup.format, ATLAS_BACKUP_FORMAT);
-  assert.equal(backup.version, 1);
+  assert.equal(backup.version, 2);
   assert.equal(backup.data.revisions["atlas.html-document"].length, 2);
   assert.equal(backup.data.drafts["atlas.html-document"].html, "<h1>Saved draft</h1>");
   assert.equal(backup.data.attempts[0].evaluationRef, "atlas:atlas.html-document@1");
   assert.equal(backup.data.attempts[0].checks.length, getReferential("atlas.html-document", 1).checks.length);
   assert.deepEqual(parseAtlasBackup(backup), backup);
   assert.throws(() => parseAtlasBackup({ ...backup, format: "wrong" }), /format/i);
-  assert.throws(() => parseAtlasBackup({ ...backup, version: 2 }), /version/i);
+  assert.throws(() => parseAtlasBackup({ ...backup, version: 3 }), /version/i);
   assert.throws(() => parseAtlasBackup({ ...backup, exportedAt: "bad" }), /exportedAt/i);
   assert.throws(() => parseAtlasBackup({ ...backup, data: { ...backup.data, revisions: { "atlas.html-document": [{ id: "bad", at: T0, kind: "weird", html: "", css: "" }] } } }), /revision kind/i);
   const parsed = parseAtlasBackup(backup);
@@ -503,11 +515,11 @@ test("PERSISTENCE01 storage: unreadable/corrupt/newer saved data and unavailable
   await assert.rejects(() => storeDb(invalidIdb, true), /could not be read|left untouched/i);
   assert.equal(JSON.parse(rawRecord(invalidIdb, ATLAS_STATE_KEY).text).attempts[0].id, "x");
 
-  const newerDoc = { ...createAtlasState(), version: 2 };
-  const newerSeed = new Map([[ATLAS_STATE_KEY, { text: JSON.stringify(newerDoc), rev: 1 }], [ATLAS_META_KEY, { schema: ATLAS_STATE_SCHEMA, version: 2, rev: 1, createdAt: T0, updatedAt: T0 }]]);
+  const newerDoc = { ...createAtlasState(), version: 3 };
+  const newerSeed = new Map([[ATLAS_STATE_KEY, { text: JSON.stringify(newerDoc), rev: 1 }], [ATLAS_META_KEY, { schema: ATLAS_STATE_SCHEMA, version: 3, rev: 1, createdAt: T0, updatedAt: T0 }]]);
   const newerIdb = fakeIndexedDB({ seed: { [ATLAS_DB_NAME]: newerSeed } });
   await assert.rejects(() => storeDb(newerIdb, true), /newer version|left untouched/i);
-  assert.equal(JSON.parse(rawRecord(newerIdb, ATLAS_STATE_KEY).text).version, 2, "newer saved state is left untouched");
+  assert.equal(JSON.parse(rawRecord(newerIdb, ATLAS_STATE_KEY).text).version, 3, "newer saved state is left untouched");
 
   await assert.rejects(() => openAtlasStore({ indexedDB: null }), /IndexedDB is not available/i);
   assert.match(describeAtlasStorageError(Object.assign(Error("q"), { name: "QuotaExceededError" })).message, /no room left/i);
@@ -606,7 +618,7 @@ test("PERSISTENCE REVIEW01 AP-001: unknown historical references stay valid on s
   corrupt.attempts[0].checks[0].ok = "yes";
   assert.throws(() => validateAtlasStateStructure(corrupt), /boolean/i);
   assert.throws(() => exportAtlasBackup(corrupt, T1), /boolean/i);
-  assert.throws(() => parseAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 1, exportedAt: T1, data: corrupt }), /boolean/i);
+  assert.throws(() => parseAtlasBackup({ format: ATLAS_BACKUP_FORMAT, version: 2, exportedAt: T1, data: corrupt }), /boolean/i);
   const badIdb = fakeIndexedDB();
   const badStore = await storeDb(badIdb, true, () => T1);
   const refused = await badStore.replaceDoc(corrupt);
@@ -790,4 +802,207 @@ test("PERSISTENCE01 preview: internal fragment links resolve inside the same src
   assert.ok(preview.srcdoc.includes("base-uri 'none'") && preview.srcdoc.includes("script-src 'none'"));
   assert.ok(preview.srcdoc.includes("about:srcdoc#main"));
   assert.match(preview.safeHtml.html, /href="#main"/, "the sanitized document keeps its original fragment for checks");
+});
+
+function jsPassingSummary(itemId = "atlas.js-variables-types", meta = {}) {
+  const item = getAtlasJsCurriculumItem(itemId);
+  const plan = getAtlasJsCurriculumPlan(itemId);
+  const envelope = (scenario) => ({ type: "result", result: {
+    v: 1, type: "result", id: "js-eval-1", kind: "evaluation", status: "ok",
+    validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null },
+    observation: { type: scenario.expectedType, value: scenario.expectedValue },
+    domReadings: [], console: [], snapshotHtml: null, elements: null, error: null, timings: { executeMs: 1, totalMs: 2 },
+  } });
+  const results = plan.scenarios.map((scenario) => evaluateAtlasJsCurriculumScenario(item, scenario, envelope(scenario)));
+  return summarizeAtlasJsCurriculumEvaluation(item, results, {
+    expectedScenarios: plan.scenarios, seed: plan.seed, fixedScenarioCount: plan.fixedScenarioCount,
+    generatedScenarioCount: plan.generatedScenarioCount, hintsUsed: 0, ...meta,
+  });
+}
+
+function jsStoredAssistance(id, kind, hintIndex, at, itemId = "atlas.js-variables-types") {
+  return createStoredAtlasJsAssistanceEvent({ id, itemId, kind, hintIndex, at, sequence: 0 });
+}
+
+test("JSPERSIST storage: v1 saved document migrates to v2 non-destructively and JS data survives reload in the same ATLAS database", async () => {
+  const v1Doc = {
+    schema: ATLAS_STATE_SCHEMA, version: 1,
+    attempts: [createAtlasAttempt({ id: "html-attempt-1", activityId: "atlas.html-document", version: 1, passed: true, checks: checksFor("atlas.html-document"), helpEventIds: ["html-help-1"], at: T1 })],
+    helpEvents: [createAtlasHelpEvent({ id: "html-help-1", activityId: "atlas.html-document", version: 1, index: 1, at: T0 })],
+    drafts: { "atlas.html-document": { html: "<h1>Preserved HTML draft</h1>", css: "body { color: #20282b; }", updatedAt: T1 } },
+    revisions: { "atlas.html-document": [{ id: "html-rev-1", at: T0, kind: "import", html: "<h1>Preserved HTML draft</h1>", css: "body { color: #20282b; }" }] },
+  };
+  const v1Seed = new Map([
+    [ATLAS_STATE_KEY, { text: JSON.stringify(v1Doc), rev: 1 }],
+    [ATLAS_META_KEY, { schema: ATLAS_STATE_SCHEMA, version: 1, rev: 1, createdAt: T0, updatedAt: T0 }],
+  ]);
+  const idb = fakeIndexedDB({ seed: { [ATLAS_DB_NAME]: v1Seed } });
+  let tick = 0;
+  const now = () => addSeconds(T0, ++tick);
+  const store = await storeDb(idb, true, now);
+  assert.equal(store.doc.version, 2);
+  assert.equal(store.doc.schema, "skilltrail.atlas");
+  assert.equal(store.doc.drafts["atlas.html-document"].html, "<h1>Preserved HTML draft</h1>");
+  assert.equal(store.doc.revisions["atlas.html-document"][0].id, "html-rev-1");
+  assert.equal(store.doc.attempts[0].id, "html-attempt-1");
+  assert.equal(store.doc.helpEvents[0].id, "html-help-1");
+  assert.deepEqual(store.doc.javascript.drafts, {});
+  assert.equal(store.doc.javascript.schema, "skilltrail.atlas.javascript");
+
+  const first = await store.saveJsDraft("atlas.js-variables-types", "function productPriceLabel() { return 'v1'; }", "start");
+  assert.equal(first.ok, true);
+  const nowAt = addSeconds(T0, 50);
+  const hint = jsStoredAssistance("js-help-hint-1", ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, 1, addSeconds(T0, 40));
+  assert.equal((await store.addJsAssistanceEvent(hint)).ok, true);
+  const attempt = createAtlasJsAttemptFromSummary(jsPassingSummary("atlas.js-variables-types", { hintsUsed: 1 }), {
+    id: "js-attempt-1", at: nowAt, codeRevisionId: "js-check-1", assistanceEventIds: [hint.id],
+  });
+  const check = await store.saveJsCheck({ activityId: "atlas.js-variables-types", code: "function productPriceLabel() { return 'checked'; }", attempt, at: nowAt });
+  assert.equal(check.ok, true);
+  assert.equal((await store.setJsPreference({ lastActivityId: "atlas.js-variables-types" })).ok, true);
+  assert.equal((await store.flush()).ok, true);
+  assert.equal(rawRecord(idb, ATLAS_META_KEY).version, ATLAS_STATE_VERSION);
+  assert.equal(rawRecord(idb, ATLAS_META_KEY).version, 2);
+  const raw = JSON.parse(rawRecord(idb, ATLAS_STATE_KEY).text);
+  assert.equal(raw.version, 2);
+  assert.equal(raw.drafts["atlas.html-document"].html, "<h1>Preserved HTML draft</h1>");
+  assert.equal(raw.javascript.attempts.length, 1);
+  assert.equal(raw.javascript.attempts[0].status, "passed");
+  assert.equal(raw.javascript.attempts[0].outcome, "with-help");
+  assert.equal(raw.javascript.attempts[0].assistanceEventIds[0], hint.id);
+  assert.equal(raw.javascript.assistanceEvents.length, 1);
+  assert.equal(raw.javascript.preferences.lastActivityId, "atlas.js-variables-types");
+  assert.equal(store.confirmedSnapshot().javascript.attempts.length, 1);
+  store.close();
+
+  const reopened = await storeDb(idb, true, () => addSeconds(T0, 80));
+  assert.equal(reopened.doc.version, 2);
+  assert.equal(reopened.getDraft("atlas.html-document").html, "<h1>Preserved HTML draft</h1>");
+  assert.equal(reopened.getJsDraft("atlas.js-variables-types").code, "function productPriceLabel() { return 'checked'; }");
+  assert.equal(reopened.jsRevisionsOf("atlas.js-variables-types").length, 2);
+  assert.equal(reopened.jsAttempts().length, 1);
+  assert.equal(reopened.jsAttempts()[0].id, "js-attempt-1");
+  assert.equal(reopened.jsAssistanceEvents()[0].id, "js-help-hint-1");
+  assert.equal(reopened.jsPreferences().lastActivityId, "atlas.js-variables-types");
+  assert.equal(reopened.confirmedSnapshot().attempts[0].id, "html-attempt-1");
+  assert.equal(reopened.confirmedSnapshot().javascript.attempts[0].id, "js-attempt-1");
+  assert.deepEqual(creditedSkills(reopened.doc), { "web.html-structure.apply": { independent: false, withHelp: true, attempts: 1 } });
+  assert.equal(atlasEvidence(reopened.doc).totals.attempts, 1, "JavaScript stored attempts stay outside the HTML/CSS passport projection");
+  reopened.close();
+});
+
+test("JSPERSIST storage: serialized JS writes confirm only after transaction commit; quota failure never confirms an optimistic attempt; read-only and memory fallback stay honest", async () => {
+  let failStatePut = false;
+  const idb = fakeIndexedDB({
+    delayCompleteMs: 20,
+    failPut: (key) => (failStatePut && key === ATLAS_STATE_KEY ? { name: "QuotaExceededError", message: "Synthetic quota failure" } : null),
+  });
+  let tick = 0;
+  const now = () => addSeconds(T0, ++tick);
+  const store = await storeDb(idb, true, now);
+  const save1 = store.saveJsDraft("atlas.js-variables-types", "const first = 1;", "autosave");
+  assert.equal(store.getJsDraft("atlas.js-variables-types").code, "const first = 1;", "optimistic editor draft is visible");
+  assert.equal(store.confirmedSnapshot().javascript.drafts["atlas.js-variables-types"], undefined, "nothing is confirmed before transaction completion");
+  assert.equal((await save1).ok, true);
+  assert.equal((await store.flush()).ok, true);
+  assert.equal(store.confirmedSnapshot().javascript.drafts["atlas.js-variables-types"].code, "const first = 1;");
+
+  const hint = jsStoredAssistance("js-help-hint-1", ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, 1, addSeconds(T0, 5));
+  const attempt1 = createAtlasJsAttemptFromSummary(jsPassingSummary("atlas.js-variables-types", { hintsUsed: 1 }), {
+    id: "js-attempt-1", at: addSeconds(T0, 6), codeRevisionId: "js-check-1", assistanceEventIds: [hint.id],
+  });
+  assert.equal((await store.addJsAssistanceEvent(hint)).ok, true);
+  const savedCheck = await store.saveJsCheck({ activityId: "atlas.js-variables-types", code: "const checked = 1;", attempt: attempt1, at: addSeconds(T0, 6) });
+  assert.equal(savedCheck.ok, true);
+  assert.equal((await store.flush()).ok, true);
+  assert.equal(store.confirmedSnapshot().javascript.attempts.length, 1);
+  const beforeFailureRaw = rawRecord(idb, ATLAS_STATE_KEY).text;
+
+  failStatePut = true;
+  const attempt2 = createAtlasJsAttemptFromSummary(jsPassingSummary("atlas.js-variables-types", { hintsUsed: 1 }), {
+    id: "js-attempt-2", at: addSeconds(T0, 12), codeRevisionId: "js-check-2", assistanceEventIds: [hint.id],
+  });
+  const failedCheck = await store.saveJsCheck({ activityId: "atlas.js-variables-types", code: "const unsaved = 2;", attempt: attempt2, at: addSeconds(T0, 12) });
+  assert.equal(failedCheck.ok, false);
+  assert.equal(store.error()?.name, "QuotaExceededError");
+  assert.equal(store.doc.javascript.attempts.length, 2, "optimistic editor document may hold the unsaved attempt");
+  assert.equal(store.confirmedSnapshot().javascript.attempts.length, 1, "confirmed snapshot excludes the unconfirmed attempt");
+  assert.equal(store.confirmedSnapshot().javascript.attempts[0].id, "js-attempt-1");
+  assert.equal(rawRecord(idb, ATLAS_STATE_KEY).text, beforeFailureRaw, "quota failure leaves stored document byte-for-byte unchanged");
+  const afterFailDraft = await store.saveJsDraft("atlas.js-variables-types", "const third = 3;", "autosave");
+  assert.equal(afterFailDraft.ok, false);
+  assert.equal(rawRecord(idb, ATLAS_STATE_KEY).text, beforeFailureRaw, "no later JS write overwrites saved data after a storage failure");
+  store.close();
+
+  // Read-only tab: JS writes never reach IndexedDB; optimistic currentDoc is in memory only.
+  const readOnlyIdb = fakeIndexedDB();
+  const writer = await storeDb(readOnlyIdb, true, () => T1);
+  const ro = await storeDb(readOnlyIdb, false, () => T2);
+  assert.equal(ro.canWrite(), false);
+  assert.equal(ro.readOnly(), true);
+  const roSave = await ro.saveJsDraft("atlas.js-variables-types", "const readonly = 1;", "autosave");
+  assert.equal(roSave.ok, false);
+  assert.equal(roSave.readOnly, true);
+  assert.equal(roSave.error?.name, "ReadOnlyError");
+  const roCheck = await ro.addJsAssistanceEvent(jsStoredAssistance("js-help-ro", ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.solution, null, T2));
+  assert.equal(roCheck.ok, false);
+  assert.equal(ro.confirmedSnapshot().javascript.drafts["atlas.js-variables-types"], undefined);
+  assert.equal(rawRecord(readOnlyIdb, ATLAS_STATE_KEY), undefined, "read-only JS writes never create or change stored data");
+  ro.close();
+  writer.close();
+
+  // Memory fallback reports failures and exposes optimistic JS work only in memory.
+  const fallback = createAtlasMemoryStore({ problem: Object.assign(Error("IndexedDB unavailable"), { name: "AtlasStorageUnavailableError" }), now: () => T0 });
+  const memSave = await fallback.saveJsDraft("atlas.js-variables-types", "const memory = 1;", "autosave");
+  assert.equal(memSave.ok, false);
+  assert.equal(fallback.getJsDraft("atlas.js-variables-types").code, "const memory = 1;");
+  assert.equal(fallback.confirmedSnapshot().javascript.drafts["atlas.js-variables-types"], undefined);
+  const memAttempt = createAtlasJsAttemptFromSummary(jsPassingSummary(), { id: "js-mem-attempt", at: T0, codeRevisionId: "js-mem-check", assistanceEventIds: [] });
+  const memCheck = await fallback.saveJsCheck({ activityId: "atlas.js-variables-types", code: "const memory = 1;", attempt: memAttempt, at: T0 });
+  assert.equal(memCheck.ok, false);
+  assert.equal(fallback.confirmedSnapshot().javascript.attempts.length, 0);
+});
+
+test("JSPERSIST storage: queued JS writes collide safely across stale revisions and retention never leaves orphan attempt references", async () => {
+  const idb = fakeIndexedDB({ delayCompleteMs: 5 });
+  let tick = 0;
+  const now = () => addSeconds(T0, ++tick);
+  const a = await storeDb(idb, true, now);
+  const b = await storeDb(idb, true, now);
+  assert.equal((await a.saveJsDraft("atlas.js-variables-types", "const a = 1;", "autosave")).ok, true);
+  assert.equal((await a.flush()).ok, true);
+  // Store b has a stale queued revision: its write is refused as a conflict.
+  const stale = await b.saveJsDraft("atlas.js-variables-types", "const stale = 1;", "autosave");
+  assert.equal(stale.ok, false);
+  assert.equal(stale.error?.name, "ConflictError");
+  assert.match(b.readOnlyReason() ?? "", /another tab|reload/i);
+  a.close();
+  b.close();
+
+  // Fill the JS revision cap in one item through the public storage API.
+  const capIdb = fakeIndexedDB();
+  let capTick = 0;
+  const capNow = () => addSeconds(T0, ++capTick);
+  const cap = await storeDb(capIdb, true, capNow);
+  let last;
+  for (let i = 0; i < ATLAS_LIMITS.jsRevisionsPerWork + 3; i++) {
+    const at = capNow();
+    const attempt = createAtlasJsAttemptFromSummary(jsPassingSummary(), { id: `cap-attempt-${i}`, at, codeRevisionId: `cap-check-${i}`, assistanceEventIds: [] });
+    last = await cap.saveJsCheck({ activityId: "atlas.js-variables-types", code: `const cap = ${i};`, attempt, at });
+    assert.equal(last.ok, true);
+  }
+  assert.equal((await cap.flush()).ok, true);
+  const revisions = cap.jsRevisionsOf("atlas.js-variables-types");
+  const attempts = cap.jsAttempts();
+  assert.equal(revisions.length, ATLAS_LIMITS.jsRevisionsPerWork);
+  assert.equal(attempts.length, ATLAS_LIMITS.jsRevisionsPerWork);
+  const revisionIds = new Set(revisions.map((r) => r.id));
+  assert.equal(revisionIds.has("cap-check-0"), false);
+  assert.equal(revisionIds.has("cap-check-2"), false);
+  assert.equal(revisionIds.has("cap-check-3"), true);
+  assert.equal(revisionIds.has(`cap-check-${ATLAS_LIMITS.jsRevisionsPerWork + 2}`), true);
+  for (const attempt of attempts) assert.ok(revisionIds.has(attempt.codeRevisionId), "every persisted attempt references a retained revision");
+  assert.equal(attempts.some((attempt) => attempt.id === "cap-attempt-0"), false);
+  assert.equal(validateAtlasStateStructure(cap.confirmedSnapshot()), true);
+  cap.close();
 });

@@ -72,6 +72,24 @@ def atlas_state(draft="<h1>Harbor &amp; Pine — é 漢 😀</h1>"):
 ATLAS_STATE = atlas_state()
 
 
+def expected_atlas_doc(state=None):
+    """Expected stored v2 ATLAS document after the additive v1 -> v2 migration."""
+    src = state or ATLAS_STATE
+    return {
+        **src,
+        "version": 2,
+        "javascript": {
+            "schema": "skilltrail.atlas.javascript",
+            "version": 1,
+            "drafts": {},
+            "revisions": {},
+            "attempts": [],
+            "assistanceEvents": [],
+            "preferences": {"lastActivityId": None},
+        },
+    }
+
+
 @pytest.fixture(scope="module", params=BROWSERS)
 def gb_browser(request, pw):
     kind = getattr(pw, request.param)
@@ -265,8 +283,8 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
         assert env["product"]["backupVersion"] == 2
         assert list(env["sections"].keys()) == ["finance", "python", "atlas", "preferences"]
         assert env["sections"]["atlas"]["format"] == "skilltrail.atlas.backup"
-        assert env["sections"]["atlas"]["version"] == 1
-        assert env["sections"]["atlas"]["data"] == ATLAS_STATE
+        assert env["sections"]["atlas"]["version"] == 2
+        assert env["sections"]["atlas"]["data"] == expected_atlas_doc()
         assert env["sections"]["python"]["data"] == PYTHON_FIXTURE["data"]
         assert env["sections"]["finance"]["format"] == "skilltrail.academy.backup"
         assert env["sections"]["preferences"]["data"] == {"theme": "dark", "pythonEditor": "codemirror"}
@@ -276,7 +294,10 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
         assert list(inv.keys()) == ["finance", "python", "atlas", "preferences"]
         assert inv["finance"]["counts"]["attempts"] == 2 and inv["finance"]["counts"]["games"] == 1
         assert inv["python"]["counts"]["projects"] == 1 and inv["python"]["counts"]["attempts"] == 4
-        assert inv["atlas"]["counts"] == {"attempts": 1, "helpEvents": 1, "drafts": 1, "revisions": 2}
+        assert inv["atlas"]["counts"] == {
+            "attempts": 1, "helpEvents": 1, "drafts": 1, "revisions": 2,
+            "javascript": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0},
+        }
         assert inv["preferences"]["counts"]["keys"] == 2
         assert "é 漢 😀" in raw
         assert len(raw.encode("utf-8")) > len(raw), "Unicode backup contains multibyte UTF-8 characters"
@@ -295,7 +316,7 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
             assert "global backup v2" in preview
             assert "Sections present: Finance & Analytics, Python workspace, ATLAS, Preferences." in preview
             assert "Finance & Analytics:" in preview and "Python workspace:" in preview and "ATLAS:" in preview and "Preferences:" in preview
-            assert "ATLAS: 5 new records to add (1 draft, 2 revisions, 1 attempt, 1 help event)" in preview
+            assert "ATLAS: 5 new records to add (1 HTML/CSS draft, 2 HTML/CSS revisions, 1 HTML/CSS attempt, 1 HTML/CSS help event, 0 JavaScript records to add (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events)); 0 already present; 0 conflicts (current kept)." in preview
             assert b.locator('[data-action="global-import-confirm"]').count() == 1
             assert preseed_journal_snapshot(b) == before_preview, "preview must not write any section"
             act(b, "global-import-confirm")
@@ -303,13 +324,13 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
             outcome = b.inner_text("#globalOutcome")
             assert "Finance & Analytics: imported" in outcome
             assert "Python workspace: imported" in outcome
-            assert "ATLAS: imported 5 new records (1 draft, 2 revisions, 1 attempt, 1 help event)" in outcome
+            assert "ATLAS: imported 5 new records (1 HTML/CSS draft, 2 HTML/CSS revisions, 1 HTML/CSS attempt, 1 HTML/CSS help event, 0 JavaScript records (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events)); 0 already present; 0 conflicts kept current." in outcome
             assert "Preferences: added" in outcome
             assert b.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
             reload(b)
             assert {k: finance_saved(b).get(k) for k in business_keys} == {k: FINANCE_FIXTURE["state"].get(k) for k in business_keys}
             assert python_saved(b) == PYTHON_FIXTURE["data"]
-            assert atlas_saved(b)["state"]["doc"] == ATLAS_STATE
+            assert atlas_saved(b)["state"]["doc"] == expected_atlas_doc()
             assert b.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "dark"
             assert b.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
             # Restored global v2 ATLAS attempt is real durable passport evidence (guidance only, once).
@@ -483,7 +504,7 @@ def test_global_v2_conflicts_keep_current_in_every_lab(gb_browser, base_url, bla
             preview = b.inner_text("#globalImportPreview")
             assert "Finance & Analytics:" in preview and "Python workspace:" in preview and "ATLAS:" in preview and "Preferences:" in preview
             assert "conflict" in preview and "current kept" in preview
-            assert "ATLAS: 0 new records to add (0 drafts, 0 revisions, 0 attempts, 0 help events); 2 already present; 3 conflicts (current kept)." in preview
+            assert "ATLAS: 0 new records to add (0 HTML/CSS drafts, 0 HTML/CSS revisions, 0 HTML/CSS attempts, 0 HTML/CSS help events, 0 JavaScript records to add (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events)); 2 already present; 3 conflicts (current kept)." in preview
             assert "Preferences:" in preview and "1 conflict (current kept)" in preview
             assert preseed_journal_snapshot(b) == before, "preview never changes current conflicted data"
             act(b, "global-import-confirm")
@@ -491,7 +512,7 @@ def test_global_v2_conflicts_keep_current_in_every_lab(gb_browser, base_url, bla
             outcome = b.inner_text("#globalOutcome")
             assert "Finance & Analytics: imported 0 new records;" in outcome and "1 conflict kept current." in outcome
             assert "Python workspace: imported 0 code/file revisions, 0 attempts, 0 help records;" in outcome
-            assert "ATLAS: imported 0 new records (0 drafts, 0 revisions, 0 attempts, 0 help events); 2 already present; 3 conflicts kept current." in outcome
+            assert "ATLAS: imported 0 new records (0 HTML/CSS drafts, 0 HTML/CSS revisions, 0 HTML/CSS attempts, 0 HTML/CSS help events, 0 JavaScript records (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events)); 2 already present; 3 conflicts kept current." in outcome
             assert "Preferences: added 1 (pythonEditor); 0 already present; 1 conflict kept current." in outcome
             reload(b)
             fin = finance_saved(b)
@@ -785,7 +806,7 @@ def test_global_v2_partial_failures_per_engine_recover_after_reload(gb_browser, 
         assert "Finance & Analytics: failed" in outcome and "Python workspace: imported" in outcome and "ATLAS: imported" in outcome
         assert finance_saved(f) is None
         assert python_saved(f) == PYTHON_FIXTURE["data"]
-        assert atlas_saved(f)["state"]["doc"] == ATLAS_STATE
+        assert atlas_saved(f)["state"]["doc"] == expected_atlas_doc()
         journal = json.loads(f.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
         assert journal["version"] == 2 and journal["backupVersion"] == 2
         assert journal["sections"] == {"finance": "failed", "python": "done", "atlas": "done", "preferences": "done"}
@@ -805,7 +826,7 @@ def test_global_v2_partial_failures_per_engine_recover_after_reload(gb_browser, 
         reload(f)
         assert finance_saved(f)["attempts"] == FINANCE_FIXTURE["state"]["attempts"]
         assert python_saved(f) == PYTHON_FIXTURE["data"]
-        assert atlas_saved(f)["state"]["doc"] == ATLAS_STATE
+        assert atlas_saved(f)["state"]["doc"] == expected_atlas_doc()
         assert not f.errors
     finally:
         ctx_f.close()
@@ -840,7 +861,7 @@ def test_global_v2_partial_failures_per_engine_recover_after_reload(gb_browser, 
         outcome = p.inner_text("#globalOutcome")
         assert "Python workspace: failed" in outcome and "Finance & Analytics: imported" in outcome and "ATLAS: imported" in outcome
         assert python_saved(p) == existing_python, "failed Python write leaves persisted IndexedDB document untouched"
-        assert atlas_saved(p)["state"]["doc"] == ATLAS_STATE
+        assert atlas_saved(p)["state"]["doc"] == expected_atlas_doc()
         journal = json.loads(p.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')"))
         assert journal["sections"] == {"finance": "done", "python": "failed", "atlas": "done", "preferences": "done"}
         reload(p)
@@ -880,7 +901,7 @@ def test_global_v2_partial_failures_per_engine_recover_after_reload(gb_browser, 
         a.set_input_files("#globalImportFile", str(source_path))
         wait_until(a, "document.getElementById('globalImportPreview').textContent.includes('global backup v2')")
         preview = a.inner_text("#globalImportPreview")
-        assert "ATLAS: 4 new records to add (0 drafts, 2 revisions, 1 attempt, 1 help event); 0 already present; 1 conflict (current kept)." in preview
+        assert "ATLAS: 4 new records to add (0 HTML/CSS drafts, 2 HTML/CSS revisions, 1 HTML/CSS attempt, 1 HTML/CSS help event, 0 JavaScript records to add (0 drafts, 0 code revisions, 0 evaluated attempts, 0 assistance events)); 0 already present; 1 conflict (current kept)." in preview
         act(a, "global-import-confirm")
         wait_until(a, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import incomplete')")
         outcome = a.inner_text("#globalOutcome")
@@ -965,7 +986,7 @@ def test_global_v2_real_page_close_during_import_resumes_same_file(gb_browser, b
         reload(c2)
         assert finance_saved(c2)["attempts"] == FINANCE_FIXTURE["state"]["attempts"]
         assert python_saved(c2) == PYTHON_FIXTURE["data"]
-        assert atlas_saved(c2)["state"]["doc"] == ATLAS_STATE
+        assert atlas_saved(c2)["state"]["doc"] == expected_atlas_doc()
         assert c2.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "dark"
         assert not c2.errors
     finally:
@@ -1028,7 +1049,7 @@ def test_global_v2_read_only_tab_cannot_confirm_import_or_export_complete(gb_bro
         reload(a)
         assert finance_saved(a)["attempts"] == FINANCE_FIXTURE["state"]["attempts"]
         assert python_saved(a) == PYTHON_FIXTURE["data"]
-        assert atlas_saved(a)["state"]["doc"] == ATLAS_STATE
+        assert atlas_saved(a)["state"]["doc"] == expected_atlas_doc()
         assert not a.errors
     finally:
         ctx_a.close()

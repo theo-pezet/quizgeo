@@ -8,16 +8,29 @@
 // references are preserved but never credited with skills.
 
 import { ATLAS_LIMITS } from "./limits.mjs";
+import {
+  ATLAS_JS_STATE_VERSION as JS_STATE_VERSION,
+  ATLAS_JS_STORAGE_CONTRACT,
+  createAtlasJsData,
+  validateAtlasJsData,
+  atlasJsRecordIds,
+  previewAtlasJsMerge,
+  mergeAtlasJsData,
+} from "./js-storage.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
-export const ATLAS_STATE_VERSION = 1;
+export const ATLAS_STATE_VERSION = 2;
+export const ATLAS_STATE_VERSION_V1 = 1;
 export const ATLAS_BACKUP_FORMAT = "skilltrail.atlas.backup";
-export const ATLAS_BACKUP_VERSION = 1;
+export const ATLAS_BACKUP_VERSION = 2;
+export const ATLAS_BACKUP_VERSION_V1 = 1;
+export const ATLAS_JS_STORAGE_REFERENCE = ATLAS_JS_STORAGE_CONTRACT;
 
 export const ATLAS_SECTION_PROPOSAL = Object.freeze({
   section: "atlas",
   nativeFormat: ATLAS_BACKUP_FORMAT,
-  versions: Object.freeze([1]),
+  versions: Object.freeze([1, 2]),
+  currentVersion: ATLAS_BACKUP_VERSION,
   engine: "IndexedDB (database skilltrail-atlas, object store kv)",
   capabilities: Object.freeze(["export", "preview", "merge", "restore"]),
 });
@@ -353,7 +366,7 @@ export function classifyAttempt({ passed, helpEventIds = [] }) {
 }
 
 export function createAtlasState() {
-  return { schema: ATLAS_STATE_SCHEMA, version: ATLAS_STATE_VERSION, attempts: [], helpEvents: [], drafts: {}, revisions: {} };
+  return { schema: ATLAS_STATE_SCHEMA, version: ATLAS_STATE_VERSION, attempts: [], helpEvents: [], drafts: {}, revisions: {}, javascript: createAtlasJsData() };
 }
 
 // Measure real UTF-8 bytes, not JavaScript UTF-16 code units: a CJK/emoji
@@ -384,10 +397,11 @@ export function serializeAtlasBackup(backup) {
   return JSON.stringify(backup, null, 1);
 }
 
-// Future document migrations hook. Version 1 is the only current format; a
-// newer saved version is refused (left untouched) rather than misread. To add
-// a future version, append an explicit migration case here and bump
-// ATLAS_STATE_VERSION / ATLAS_BACKUP_VERSION only with an approved contract.
+// Document migrations. Version 1 (HTML/CSS only) migrates non-destructively to
+// version 2 by adding an empty, versioned `javascript` persistence section and
+// preserving every HTML/CSS record as-is. A newer saved version is refused
+// (left untouched) rather than misread; older unknown versions are never
+// guessed.
 export function migrateAtlasStateDocument(doc) {
   if (!isRecord(doc)) throw Error("ATLAS state: expected an object.");
   if (doc.schema !== ATLAS_STATE_SCHEMA) throw Error("ATLAS state: schema must be " + ATLAS_STATE_SCHEMA);
@@ -395,8 +409,14 @@ export function migrateAtlasStateDocument(doc) {
   if (doc.version > ATLAS_STATE_VERSION) {
     throw Object.assign(Error("ATLAS state: unsupported version " + doc.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
   }
-  if (doc.version < ATLAS_STATE_VERSION) throw Error("ATLAS state: no migration is registered from version " + doc.version + " to " + ATLAS_STATE_VERSION + ".");
-  return doc;
+  if (doc.version === ATLAS_STATE_VERSION) return doc;
+  if (doc.version === ATLAS_STATE_VERSION_V1) {
+    const migrated = cloneAtlasState(doc);
+    migrated.version = ATLAS_STATE_VERSION;
+    migrated.javascript = createAtlasJsData();
+    return migrated;
+  }
+  throw Error("ATLAS state: no migration is registered from version " + doc.version + " to " + ATLAS_STATE_VERSION + ".");
 }
 
 function validateAttemptChecks(activityId, version, checks, passed, { allowUnknownReferences = false } = {}) {
@@ -463,6 +483,7 @@ export function validateAtlasState(doc, { allowUnknownReferences = false } = {})
   if (!isRecord(doc)) throw Error("ATLAS state: expected an object.");
   if (doc.schema !== ATLAS_STATE_SCHEMA) throw Error("ATLAS state: schema must be " + ATLAS_STATE_SCHEMA);
   if (doc.version !== ATLAS_STATE_VERSION) throw Error("ATLAS state: unsupported version " + doc.version);
+  if (!isRecord(doc.javascript)) throw Error("ATLAS state: missing versioned javascript persistence section.");
   if (!Array.isArray(doc.attempts)) throw Error("ATLAS state: attempts must be a list.");
   if (!Array.isArray(doc.helpEvents)) throw Error("ATLAS state: helpEvents must be a list.");
   if (!isRecord(doc.drafts)) throw Error("ATLAS state: drafts must be an object.");
@@ -546,6 +567,11 @@ export function validateAtlasState(doc, { allowUnknownReferences = false } = {})
       if (revision.html.length > ATLAS_LIMITS.htmlChars || revision.css.length > ATLAS_LIMITS.cssChars) throw Error("ATLAS state: revision exceeds size limits.");
     }
   }
+  validateAtlasJsData(doc.javascript);
+  const htmlRecordIds = new Set([...attemptIds, ...helpById.keys(), ...revisionIds]);
+  for (const jsId of atlasJsRecordIds(doc.javascript)) {
+    if (htmlRecordIds.has(jsId)) throw Error("ATLAS state: duplicate record id " + jsId);
+  }
   const stateBytes = utf8ByteLength(JSON.stringify(doc));
   if (stateBytes > ATLAS_LIMITS.stateBytes) {
     throw Error("ATLAS state: document is " + stateBytes.toLocaleString("en-GB") + " UTF-8 bytes, above the " + ATLAS_LIMITS.stateBytes.toLocaleString("en-GB") + "-byte storage limit.");
@@ -580,35 +606,62 @@ export function exportAtlasBackup(state, exportedAt = new Date().toISOString(), 
 export function parseAtlasBackup(doc) {
   if (!isRecord(doc)) throw Error("ATLAS backup: expected an object.");
   if (doc.format !== ATLAS_BACKUP_FORMAT) throw Error("ATLAS backup: format must be " + ATLAS_BACKUP_FORMAT);
-  if (doc.version !== ATLAS_BACKUP_VERSION) throw Error("ATLAS backup: unsupported version " + doc.version);
+  if (![ATLAS_BACKUP_VERSION_V1, ATLAS_BACKUP_VERSION].includes(doc.version)) throw Error("ATLAS backup: unsupported version " + doc.version);
   if (!isValidAtlasDate(doc.exportedAt)) throw Error("ATLAS backup: exportedAt invalid.");
   const bytes = utf8ByteLength(serializeAtlasBackup(doc));
   if (bytes > ATLAS_LIMITS.backupBytes) {
     throw Error("ATLAS backup: file is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes after JSON indentation, above the " + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + "-byte limit.");
   }
+  if (!isRecord(doc.data)) throw Error("ATLAS backup: data must be an ATLAS state object.");
+  let data;
+  if (doc.version === ATLAS_BACKUP_VERSION_V1) {
+    // A raw historical v1 file contains a v1 ATLAS state and is migrated in
+    // memory. A v2 state inside a v1 envelope is the normalized output of this
+    // same parser, kept parseable so preview/merge compose without a reparse
+    // failure. A future state version is still refused as newer.
+    if (doc.data.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + doc.data.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
+    if (doc.data.version === ATLAS_STATE_VERSION) data = cloneAtlasState(doc.data);
+    else if (doc.data.version === ATLAS_STATE_VERSION_V1) data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
+    else throw Error("ATLAS backup: version 1 backup must contain a version 1 ATLAS state.");
+  } else {
+    if (doc.data.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + doc.data.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
+    if (doc.data.version !== ATLAS_STATE_VERSION) throw Error("ATLAS backup: version 2 backup must contain a version 2 ATLAS state.");
+    data = cloneAtlasState(doc.data);
+  }
   // Preserve unknown historical activity references structurally, but never
   // credit them (see creditedSkills) — they remain visible facts without skills.
-  validateAtlasStateStructure(doc.data);
-  return cloneAtlasState(doc);
+  validateAtlasStateStructure(data);
+  const normalized = cloneAtlasState(doc);
+  normalized.data = data;
+  return normalized;
 }
 
 const canonical = (x) => JSON.stringify(x);
 
-export function previewAtlasMerge(current, backupDoc) {
+export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } = {}) {
   validateAtlasStateStructure(current);
-  const backup = parseAtlasBackup(backupDoc);
+  let backup;
+  if (alreadyParsed) {
+    if (!isRecord(backupDoc) || !isRecord(backupDoc.data)) throw Error("ATLAS backup: expected an object.");
+    validateAtlasStateStructure(backupDoc.data);
+    backup = backupDoc;
+  } else {
+    backup = parseAtlasBackup(backupDoc);
+  }
   const conflicts = [];
   const currentRevisions = current.revisions ?? {};
   const usedRevisionIds = new Set([
     ...current.attempts.map((item) => item.id),
     ...current.helpEvents.map((item) => item.id),
     ...Object.values(currentRevisions).flat().map((item) => item.id),
+    ...atlasJsRecordIds(current.javascript),
   ]);
   const report = {
     attempts: { added: 0, duplicates: 0, conflicts: 0 },
     helpEvents: { added: 0, duplicates: 0, conflicts: 0 },
     drafts: { added: 0, duplicates: 0, conflicts: 0 },
     revisions: { added: 0, duplicates: 0, conflicts: 0 },
+    javascript: null,
     dropped: 0,
     conflicts,
     totals: { added: 0, duplicates: 0, conflicts: 0 },
@@ -665,16 +718,20 @@ export function previewAtlasMerge(current, backupDoc) {
     const projected = mine.length + addedHere;
     if (projected > ATLAS_LIMITS.revisionsPerWork) report.dropped += projected - ATLAS_LIMITS.revisionsPerWork;
   }
-  report.totals.added = report.attempts.added + report.helpEvents.added + report.drafts.added + report.revisions.added;
-  report.totals.duplicates = report.attempts.duplicates + report.helpEvents.duplicates + report.drafts.duplicates + report.revisions.duplicates;
-  report.totals.conflicts = report.attempts.conflicts + report.helpEvents.conflicts + report.drafts.conflicts + report.revisions.conflicts;
+  const jsPreview = previewAtlasJsMerge(current.javascript, backup.data.javascript, usedRevisionIds);
+  report.javascript = jsPreview.report;
+  conflicts.push(...jsPreview.report.conflicts);
+  report.dropped += jsPreview.report.dropped;
+  report.totals.added = report.attempts.added + report.helpEvents.added + report.drafts.added + report.revisions.added + jsPreview.report.totals.added;
+  report.totals.duplicates = report.attempts.duplicates + report.helpEvents.duplicates + report.drafts.duplicates + report.revisions.duplicates + jsPreview.report.totals.duplicates;
+  report.totals.conflicts = report.attempts.conflicts + report.helpEvents.conflicts + report.drafts.conflicts + report.revisions.conflicts + jsPreview.report.totals.conflicts;
   return report;
 }
 
 export function mergeAtlasBackup(current, backupDoc) {
   validateAtlasStateStructure(current);
   const backup = parseAtlasBackup(backupDoc);
-  const report = previewAtlasMerge(current, backup);
+  const report = previewAtlasMerge(current, backupDoc);
   report.dropped = 0;
   const next = cloneAtlasState(current);
   next.revisions ??= {};
@@ -682,6 +739,7 @@ export function mergeAtlasBackup(current, backupDoc) {
     ...next.attempts.map((item) => item.id),
     ...next.helpEvents.map((item) => item.id),
     ...Object.values(next.revisions).flat().map((item) => item.id),
+    ...atlasJsRecordIds(next.javascript),
   ]);
   for (const kind of ["attempts", "helpEvents"]) {
     const existing = new Set(next[kind].map((item) => item.id));
@@ -712,6 +770,13 @@ export function mergeAtlasBackup(current, backupDoc) {
     }
     if (!mine.length) delete next.revisions[workId];
   }
+  const jsMerged = mergeAtlasJsData(current.javascript, backup.data.javascript, allUsedIds);
+  next.javascript = jsMerged.data;
+  report.javascript = jsMerged.report;
+  report.dropped += jsMerged.report.dropped;
+  report.totals.added = report.attempts.added + report.helpEvents.added + report.drafts.added + report.revisions.added + jsMerged.report.totals.added;
+  report.totals.duplicates = report.attempts.duplicates + report.helpEvents.duplicates + report.drafts.duplicates + report.revisions.duplicates + jsMerged.report.totals.duplicates;
+  report.totals.conflicts = report.attempts.conflicts + report.helpEvents.conflicts + report.drafts.conflicts + report.revisions.conflicts + jsMerged.report.totals.conflicts;
   validateAtlasStateStructure(next);
   return { state: next, report };
 }

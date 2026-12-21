@@ -141,14 +141,14 @@ test("GLOBALV2 envelope: version 2 adds ATLAS additively with inventory, counts,
   assert.deepEqual([...V2_SECTIONS], ["finance", "python", "atlas", "preferences"]);
   assert.deepEqual([...V1_SECTIONS], ["finance", "python", "preferences"]);
   assert.equal(env.sections.atlas.format, "skilltrail.atlas.backup");
-  assert.equal(env.sections.atlas.version, 1);
+  assert.equal(env.sections.atlas.version, 2);
   assert.equal(env.sections.atlas.data.drafts["atlas.html-document"].html, "<h1>Harbor &amp; Pine — é 漢 😀</h1>");
   assert.deepEqual(env.sections.python.data, PYTHON_FIXTURE.data);
   const inv = Object.fromEntries(env.inventory.map((item) => [item.section, item]));
   assert.deepEqual(Object.keys(inv), ["finance", "python", "atlas", "preferences"]);
   assert.equal(inv.finance.counts.attempts, FINANCE_FIXTURE.state.attempts.length);
   assert.equal(inv.python.counts.projects, 1);
-  assert.deepEqual(inv.atlas.counts, { attempts: 1, helpEvents: 1, drafts: 1, revisions: 2 });
+  assert.deepEqual(inv.atlas.counts, { attempts: 1, helpEvents: 1, drafts: 1, revisions: 2, javascript: { drafts: 0, revisions: 0, attempts: 0, assistanceEvents: 0 } });
   assert.equal(inv.preferences.counts.keys, 2);
   const text = serializeGlobalBackup(env);
   assert.ok(text.includes("\n "), "canonical serialization is indented");

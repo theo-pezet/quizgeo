@@ -820,9 +820,10 @@ def test_atlas_persists_drafts_history_attempts_help_and_progress_after_reload(a
     assert p.evaluate("Object.keys(localStorage).filter((k) => k.toLowerCase().includes('atlas')).length") == 0
     assert p.evaluate("Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))") == baseline
     state = atlas_db_state(p)
-    assert state["meta"]["schema"] == "skilltrail.atlas" and state["meta"]["version"] == 1
+    assert state["meta"]["schema"] == "skilltrail.atlas" and state["meta"]["version"] == 2
     doc = state["state"]["doc"]
-    assert doc["schema"] == "skilltrail.atlas" and doc["version"] == 1
+    assert doc["schema"] == "skilltrail.atlas" and doc["version"] == 2
+    assert doc["javascript"]["schema"] == "skilltrail.atlas.javascript" and doc["javascript"]["version"] == 1
     assert "persisted marker plus edit." in doc["drafts"]["atlas.css-box-model"]["html"]
     assert doc["drafts"]["atlas.company-page"]["html"] and doc["drafts"]["atlas.company-page"]["css"]
     revisions = doc["revisions"]["atlas.css-box-model"]
@@ -1192,9 +1193,10 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     download.save_as(str(file))
     wait_until(p, "document.getElementById('atlasBackupStatus').textContent.includes('ATLAS backup complete')")
     backup = json.loads(file.read_text(encoding="utf-8"))
-    assert backup["format"] == "skilltrail.atlas.backup" and backup["version"] == 1
+    assert backup["format"] == "skilltrail.atlas.backup" and backup["version"] == 2
     data = backup["data"]
-    assert data["schema"] == "skilltrail.atlas" and data["version"] == 1
+    assert data["schema"] == "skilltrail.atlas" and data["version"] == 2
+    assert data["javascript"]["schema"] == "skilltrail.atlas.javascript" and data["javascript"]["version"] == 1
     sol = solution(p, "atlas.html-document")
     assert data["drafts"]["atlas.html-document"]["html"] == sol["html"]
     assert len(data["revisions"]["atlas.html-document"]) >= 1
@@ -1322,7 +1324,7 @@ def test_atlas_backup_conflicts_keep_current_and_bad_files_are_refused(apage, tm
     cases = [
         ("bad-json.json", "{not json", "not valid JSON"),
         ("wrong-format.json", json.dumps({**backup, "format": "wrong.format"}), "format must be"),
-        ("newer-version.json", json.dumps({**backup, "version": 2}), "unsupported version"),
+        ("newer-version.json", json.dumps({**backup, "version": 3}), "unsupported version"),
     ]
     bad_data = json.loads(json.dumps(backup))
     bad_data["data"]["attempts"] = [{"id": "forged"}]

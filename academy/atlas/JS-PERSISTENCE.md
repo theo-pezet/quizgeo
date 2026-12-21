@@ -1,0 +1,236 @@
+# ATLAS — persistance locale expérimentale du Module 2 JavaScript
+
+**Date :** 2026-12-21
+**Mission :** ATLAS JS PERSISTENCE 01.
+**Contrat de stockage :** `atlas-js-persistence@1` (`ATLAS_JS_STORAGE_CONTRACT` dans `academy/atlas/js-storage.mjs`, référencé par `contract.mjs` sous `ATLAS_JS_STORAGE_REFERENCE`).
+**Schéma de section :** `skilltrail.atlas.javascript` version `1` (`ATLAS_JS_STATE_SCHEMA` / `ATLAS_JS_STATE_VERSION`), intégré additivement dans le document `skilltrail.atlas` version `2`.
+**Portée :** persistance locale uniquement, activée avec le double opt-in loopback existant `?atlas=1&atlas-js=1` et une configuration Runner locale valide. **Aucun crédit JavaScript dans le passeport durable, aucune preuve de passeport, aucun changement du sous-ensemble JavaScript, aucun nouveau module pédagogique, aucune activation publique, aucun backend, aucune dépendance supplémentaire.**
+
+Contrats liés : `atlas-js-curriculum@1` (évaluation), `atlas-js-curriculum-assistance@1` (événements d'assistance), `atlas-js-sync-subset@1` (sous-ensemble synchrone inchangé), `atlas-js-execution-contract@1`, édition `atlas-js-module2@2`, politique `atlas-js-module2-experimental@2`, référentiels courants `atlas:atlas.js-*@2` (les `@1` restent gelés).
+
+---
+
+## 1. Réutilisation de l'architecture ATLAS existante
+
+Aucun moteur de stockage indépendant n'est créé. La persistance JavaScript réutilise la base IndexedDB dédiée ATLAS **`skilltrail-atlas`**, le magasin **`kv`** et le même moteur transactionnel que les Modules 0–1 :
+
+- clé `state` : `{ text, rev }` — document `skilltrail.atlas` **v2** sérialisé (section `javascript` incluse) ;
+- clé `meta` : `{ schema: "skilltrail.atlas", version: 2, rev, createdAt, updatedAt }` ;
+- une seule transaction IndexedDB écrit `state` **et** `meta` (même transaction, même contrôle de révision `rev`, même file de promesses sérialisée, même confirmation après `transaction.oncomplete`) ;
+- mêmes limites UTF-8 réelles d'état (4 000 000 octets) et de sauvegarde native indentée (5 000 000 octets) ; une écriture JavaScript qui dépasse une limite est refusée avant transaction, sans troncature, et le document enregistré reste inchangé ;
+- même verrou d'onglet partagé (`navigator.locks` / verrou shell) : un second onglet est **Read-only**, ne persiste aucune écriture JavaScript et propose la reprise explicite (`Resume saving here`) ;
+- mêmes états d'interface : `Saving…`, `Saved on this device.`, `Not saved`, `Read-only`, `Storage error` ; jamais `Saved` avant la confirmation de la transaction ;
+- repli mémoire honnête si IndexedDB est indisponible ou illisible : `confirmedSnapshot().javascript` reste vide, aucune tentative optimiste n'est confirmée.
+
+Les brouillons HTML/CSS historiques, leurs révisions, tentatives et événements d'aide restent dans les mêmes collections et inchangés. La migration du document `skilltrail.atlas` v1 vers v2 est **additive et en mémoire** (`migrateAtlasStateDocument` ajoute `javascript: createAtlasJsData()` sans muter l'entrée) ; la persistance v2 a lieu au premier write confirmé. Un document ou une base créés par une version future sont refusés (`AtlasNewerVersionError` / version plus récente) et laissés intacts.
+
+---
+
+## 2. Modèle versionné (`skilltrail.atlas.javascript` v1)
+
+```json
+{
+  "schema": "skilltrail.atlas.javascript",
+  "version": 1,
+  "drafts": {
+    "atlas.js-variables-types": {
+      "code": "function productPriceLabel(price, quantity, inStock) { … }",
+      "updatedAt": "2026-12-21T10:00:00.000Z"
+    }
+  },
+  "revisions": {
+    "atlas.js-variables-types": [
+      { "id": "atlas-js-check-…", "at": "2026-12-21T10:00:00.000Z", "kind": "check", "code": "…" }
+    ]
+  },
+  "attempts": [
+    {
+      "id": "atlas-js-attempt-…",
+      "activityId": "atlas.js-variables-types",
+      "version": 2,
+      "evaluationRef": "atlas:atlas.js-variables-types@2",
+      "contract": "atlas-js-curriculum@1",
+      "moduleVersion": "atlas-js-module2@2",
+      "policy": "atlas-js-module2-experimental@2",
+      "at": "2026-12-21T10:00:00.400Z",
+      "seed": 20261220,
+      "codeRevisionId": "atlas-js-check-…",
+      "status": "passed",
+      "outcome": "with-help",
+      "assistance": "with-help",
+      "hintsUsed": 1,
+      "solutionConsulted": true,
+      "solutionConsultations": 1,
+      "assistanceEventIds": ["atlas-js-help-…", "atlas-js-help-…"],
+      "passedCount": 7,
+      "failedCount": 0,
+      "notEvaluatedCount": 0,
+      "total": 7,
+      "fixedScenarioCount": 4,
+      "generatedScenarioCount": 3,
+      "reasonCode": null,
+      "gates": { "sync-subset": "passed", "observations-valid": "passed" },
+      "checks": [{ "id": "sync-subset", "kind": "gate", "status": "passed" }],
+      "skills": [{ "id": "web.js-variables-types.apply", "status": "demonstrated" }],
+      "results": [
+        {
+          "scenarioId": "…", "label": "…", "status": "passed", "reasonCode": null,
+          "expectedDisplay": "…", "observedDisplay": "…", "explanation": "…",
+          "technical": "", "generated": false, "checkId": "variables-typed-output"
+        }
+      ]
+    }
+  ],
+  "assistanceEvents": [
+    {
+      "id": "atlas-js-help-…",
+      "schema": "atlas-js-curriculum-assistance@1",
+      "moduleId": "module2-javascript-fundamentals",
+      "itemId": "atlas.js-variables-types",
+      "evaluationRef": "atlas:atlas.js-variables-types@2",
+      "itemVersion": 2,
+      "edition": "atlas-js-module2@2",
+      "policy": "atlas-js-module2-experimental@2",
+      "kind": "hint-opened",
+      "hintIndex": 1,
+      "sequence": 0,
+      "at": "2026-12-21T09:59:50.000Z",
+      "assistance": true,
+      "durable": true,
+      "persisted": true
+    }
+  ],
+  "preferences": { "lastActivityId": "atlas.js-variables-types" }
+}
+```
+
+### Champs et invariants
+
+- **Brouillons (`drafts`)** : un brouillon courant par activité ou mini-projet Module 2 (`atlas.js-*`), `{ code, updatedAt }`. Code borné à `ATLAS_LIMITS.jsCodeChars` = **12 000 caractères**, date ISO 8601 réelle. Le code est une chaîne non fiable : il n'est **jamais exécuté** à la lecture, à la restauration, à l'import ou à la fusion.
+- **Révisions (`revisions`)** : listes chronologiques par activité, `{ id, at, kind, code }`, `kind` parmi `autosave`, `check`, `import`, `manual`, `restore`, `start`. Les autosaves espacés de moins de `autosaveMergeMs` (120 s) se regroupent dans la dernière révision `autosave`. Chaque `Run tests` crée une révision `check` distincte dont l'identifiant est `codeRevisionId` de la tentative, dans la même transaction. Maximum **40 révisions par activité** (`ATLAS_LIMITS.jsRevisionsPerWork`), listes triées, dates non décroissantes, identifiants uniques.
+- **Tentatives évaluées (`attempts`)** : uniquement créées par le vrai `Run tests` hôte, jamais par `Run` libre, un brouillon, un aperçu ou une simple exécution. Chaque tentative porte activité, version, `evaluationRef` cohérent `atlas:<activityId>@<version>`, contrat/édition/politique, date, graine, `codeRevisionId`, résultats individuels bornés (libellés, affichages, explications, détail technique borné, `checkId` connu pour les référentiels courants), portes `sync-subset` et `observations-valid`, contrôles, compétences, statut/outcome et assistance utilisée. Toute tentative référence une révision `check` existante de la même activité, antérieure ou égale à sa date, et tous ses événements d'assistance référencés ; aucune référence orpheline n'est acceptée par la validation.
+- **Portes et cohérence** : une tentative évaluée (`passed`/`failed`) exige les deux portes `passed` ; une tentative `not-evaluated` exige au moins un scénario non évalué, des portes non toutes `passed`, `demonstratedSkills` sans aucune compétence `demonstrated`, un `reasonCode` non évalué et ne peut jamais devenir une réussite. Une interruption, un timeout, un Stop, une erreur Runner/protocole ou une observation invalide restent `not-evaluated`. `failed` + `partial` est réservé à un échec pédagogique réel avec portes passées.
+- **Assistance (`assistanceEvents`)** : événements stockés au schéma `atlas-js-curriculum-assistance@1` (types `hint-opened` avec `hintIndex` 1–3, `solution-consulted` avec `hintIndex: null`), enrichis à l'écriture de `id`, `at`, `sequence`, `durable: true`, `persisted: true`. Indices et solutions restent distincts et cumulés par activité. Un événement déjà enregistré n'est jamais réécrit ni effacé par rechargement, Reset, chargement du starter, changement d'activité ou restauration ; une consultation de solution ultérieure ne modifie pas rétroactivement une tentative déjà enregistrée (elle s'applique aux tentatives suivantes).
+- **Préférences (`preferences`)** : strictement nécessaires, uniquement `lastActivityId` (`null` ou identifiant Module 2 connu) pour rouvrir la dernière activité sélectionnée. Aucune autre préférence, aucun historique de navigation.
+- **Validation** : `validateAtlasJsData` (pure, `js-storage.mjs`) vérifie schéma, version (`> 1` refusée comme écrite par une version plus récente ; `< 1` refusée sans migration enregistrée), champs autorisés, limites, dates, unicité, cohérence des compteurs, des portes, des scénarios, des références révision ↔ tentative et assistance ↔ tentative, et absence de doublons y compris entre sections via `validateAtlasStateStructure`.
+
+### Limites (`academy/atlas/limits.mjs`)
+
+| Limite | Valeur |
+|---|---:|
+| Code JavaScript par brouillon ou révision | 12 000 caractères |
+| Révisions JavaScript par activité | 40 |
+| Tentatives JavaScript | 5 000 |
+| Événements d'assistance JavaScript | 5 000 |
+| Brouillons / historiques par élément | 100 |
+| Taille totale du document `state` | 4 000 000 octets UTF-8 réels |
+| Taille de sauvegarde native indentée | 5 000 000 octets UTF-8 réels |
+| Regroupement d'autosaves | 120 s |
+
+Les limites JavaScript s'ajoutent aux limites HTML/CSS existantes dans le même document. Un dépassement est refusé avec un message explicite ; la version enregistrée précédente reste intacte.
+
+---
+
+## 3. Cycle de vie et interface (LOT B / LOT C / LOT D / LOT G)
+
+- **Portée éditeur** : `editorScope === "module2"` (activités et mini-projet Module 2) autosauvegarde le code, les révisions, les tentatives et l'assistance. Les contextes `pilot` (sélection pilote, starter pilote, `Run tests` pilote, démo) restent en mémoire d'onglet uniquement : ils n'écrivent aucun brouillon, aucune révision, aucune tentative et aucune assistance dans la base ATLAS. Les tests navigateur pilotes existants vérifient que la base et `sessionStorage` restent inchangés.
+- **Autosave** : la saisie Module 2 planifie un brouillon (révision `autosave`, coalescée) via la même file transactionnelle ; le statut passe par `Saving…`, puis `Saved on this device.` uniquement après commit confirmé. En cas de quota/erreur/interruption/lecture seule, l'état réel est `Storage error` ou `Read-only` avec `Not saved` ; le code reste dans l'éditeur et dans `sessionStorage` (`skilltrail.atlas.js.draft`) pour reprise, et la tentative optimiste n'entre jamais dans `confirmedSnapshot()`.
+- **Chargement initial** : si `lastActivityId` est enregistré, l'activité correspondante est restaurée avec son brouillon sauvegardé ; sinon le starter est affiché. Un brouillon sauvegardé n'est jamais remplacé silencieusement par le starter. Le chargement du starter Module 2 conserve le code précédent comme révision avant d'enregistrer le starter ; il est indisponible en lecture seule/erreur de stockage afin de ne pas écraser le travail courant.
+- **Changement d'activité** : le brouillon en attente de l'activité quittée est vidé vers la base avant le changement (même transaction) ; chaque activité a ses propres brouillons, révisions, tentatives et événements. Les indices et solutions déjà comptés pour une activité ne sont jamais remis à zéro par le changement d'activité.
+- **Restaurer une révision** : `Restore` sur une révision de l'historique conserve le code courant comme nouvelle révision avant d'enregistrer le code restauré comme révision `restore` ; indisponible en lecture seule/erreur de stockage. Le code restauré n'est pas exécuté.
+- **`Run tests` Module 2** : capture le code, la graine, l'assistance et les identifiants d'événements ; le résultat live n'est affiché qu'après le retour du Runner. La persistance atomique (`applyAtlasJsCheck` dans la même transaction) écrit la révision `check`, la tentative et le brouillon. Si la persistance échoue, l'interface affiche `Not saved`, la tentative live reste un diagnostic non confirmé et n'apparaît pas dans l'historique confirmé. Un `Run tests` interrompu/périmé/non évalué n'est jamais transformé en réussite.
+- **Assistance** : l'ouverture d'un indice ou de la solution crée un événement stocké (ou le met en attente dans `sessionStorage`, clé `skilltrail.atlas.js.pending-assistance`, si la persistance est indisponible/lecture seule, puis le rejoue à la reprise). Un événement antérieur au rechargement/reprise est associé aux nouvelles tentatives de la même activité (validation à `itemId` identique), sans réécrire les tentatives antérieures. Une tentative enregistrée référence exactement les événements qui la précèdent ; `hintsUsed` et `solutionConsultations` sont recalculés depuis ces références. Aucune remise à zéro opportuniste : seuls des événements persistés explicites sont comptés, et ils ne disparaissent jamais silencieusement.
+- **Historique et transparence** : le panneau `Saved Module 2 work` affiche la disponibilité du stockage local, le nombre de révisions/40 et de tentatives, l'historique des révisions (avec `Restore`), les tentatives enregistrées avec date, version du référentiel, graine, statut/outcome, portes, résultats individuels, indices et consultations de solution, compteurs d'assistance sauvegardés. L'interface est en anglais, cohérente avec les conventions ATLAS. La réussite est présentée comme un historique de pratique locale expérimentale, jamais comme une certification ni un crédit de passeport : `Saved work is local practice data, not a certificate, and never credits JavaScript skills in the durable passport.`
+
+### États et récupération
+
+| État | Affichage | Effet |
+|---|---|---|
+| Transaction en cours | `Saving…` | Aucune confirmation avant `transaction.oncomplete` ; le snapshot confirmé n'avance pas |
+| Transaction confirmée | `Saved on this device.` | `confirmedSnapshot()` et historique mis à jour |
+| Échec quota / interruption / validation / transaction | `Not saved` + `Storage error` | Document enregistré intact, code conservé à l'écran et en sessionStorage, aucune tentative optimiste confirmée |
+| Second onglet / verrou | `Read-only` + `Not saved` | Lectures autorisées, aucune écriture ; reprise explicite `Resume saving here` après fermeture de l'écrivain ; brouillons/assistance en attente rejoués au rechargement comme nouvelles révisions/événements |
+| IndexedDB indisponible/illisible | `Storage error` | Repli mémoire non confirmé, aucune écriture sur l'existant |
+| Version future / document corrompu | Erreur explicite | Refus sans écrasement, données laissées intactes |
+
+Clés `sessionStorage` strictement limitées à l'onglet : `skilltrail.atlas.js.draft` (brouillons Module 2 non confirmés) et `skilltrail.atlas.js.pending-assistance` (événements d'assistance en attente). Elles ne sont jamais une source durable et ne contiennent que des faits validés/bornés.
+
+---
+
+## 4. Sauvegardes, fusion et compatibilité (LOT E)
+
+### Formats
+
+- **Document interne** : `skilltrail.atlas` **v2**. La section `javascript` v1 est obligatoire dans tout document v2 valide ; la migration v1 → v2 ajoute une section vide.
+- **Sauvegarde native ATLAS** : `skilltrail.atlas.backup` **v2**. L'export courant produit v2 et inclut toutes les données HTML/CSS et JavaScript enregistrées ainsi que les modifications en attente couvertes par la confirmation d'export ; format v1 accepté à l'import et migré en mémoire. Un export est refusé si des données JavaScript ou HTML/CSS ne sont pas confirmées/persistées (aucun fichier « complet » si des données sont omises).
+- **Sauvegarde globale** : enveloppe `skilltrail.academy.global-backup` **v2** inchangée dans sa structure ; sa section `atlas` accepte désormais une sauvegarde native **v1 ou v2** (validation par `parseAtlasBackup`, conservation de `sourceVersion`). La globale **v1** (3 sections, sans ATLAS) reste strictement inchangée et lisible/importable/exportable en compatibilité QA6.
+- **Nouveaux formats** : le format natif ATLAS v2 et la section `javascript` v1 sont explicitement versionnés ; tout format futur devra incrémenter une version et ajouter un migrateur déterministe/testé sans casser la lecture des versions antérieures.
+- **Mode JS désactivé** : si le double opt-in JavaScript n'est pas actif mais que des données JavaScript préexistent dans la base ATLAS (cas d'un profil où la fonctionnalité a été utilisée puis désactivée), ces données restent préservées par les lectures/écritures HTML/CSS, les sauvegardes natives et globales v2 les incluent, et les compteurs/previews les signalent. Aucun effacement silencieux n'est effectué.
+- **Aucune exécution à l'import** : le code JavaScript importé reste du texte inerte.
+
+### Fusion et conflits
+
+`previewAtlasJsMerge` / `mergeAtlasJsData` (intégrés à `previewAtlasMerge` / `mergeAtlasBackup`, rapport `report.javascript` et `totals`) appliquent les règles additives :
+
+1. Validation complète avant toute écriture ; fichier corrompu, version inconnue ou références invalides → `Nothing imported`, état courant intact.
+2. Ajout par identifiant des brouillons, révisions, événements d'assistance et tentatives absents ; doublons canoniquement identiques ignorés (idempotence d'un double import).
+3. Tout conflit conserve la version **courante** ; l'entrée entrante n'écrase rien. Les identifiants utilisés dans une autre section (collision croisée) sont signalés en conflit.
+4. Une tentative entrante n'est fusionnée que si sa révision `check` référencée est retenue dans l'union plafonnée, qu'elle existe sans conflit de contenu et que tous ses événements d'assistance référencés se fusionnent sans conflit. Sinon elle est retirée (`dropped`/conflit explicite) — jamais de tentative orpheline.
+5. Rétention à la fusion : pour chaque activité, l'union triée est plafonnée à 40 révisions (les plus anciennes retirées, `report.dropped`); toute tentative courante ou entrante dont la révision `check` est retirée est retirée avec elle. Les conflits de révision/événement référencés sont listés (`js-attempt referenced revision differs`, `js-attempt referenced assistance event differs`, etc.).
+6. Préférences : la valeur courante est conservée ; la valeur entrante n'est adoptée que si la courante est `null`.
+7. L'écriture n'a lieu qu'après confirmation et dans une transaction `replaceDoc` (état + méta) ; en cas d'échec, base et mémoire restent inchangées.
+8. Une sauvegarde native v1 importée sur un état v2 courant fusionne ses données HTML/CSS sans toucher ni supprimer les données JavaScript existantes.
+
+### Matrice de compatibilité sauvegardes / stockage
+
+| Source / cible | Lecture / import | Export | Remarques |
+|---|---|---|---|
+| Document interne `skilltrail.atlas` v1 (ancienne base ou fichier) | Migré en mémoire vers v2 (section `javascript` vide), données HTML/CSS intactes ; persistance v2 au premier write | Non (l'export courant est v2) | Migration additive non destructive ; source non mutée |
+| Document interne `skilltrail.atlas` v2 | Courant, validation stricte sections HTML + JavaScript + unicité croisée | Courant | Section `javascript` requise |
+| Document / base v3+ (futur) | Refus explicite `newer version`, données laissées intactes | Refus | Aucune rétrogradation |
+| Sauvegarde native `skilltrail.atlas.backup` v1 | Acceptée, migrée en mémoire vers v2 ; réimportée sur état v2 sans perte JS | Non (nouvel export = v2) | Références historiques inconnues conservées sans crédit |
+| Sauvegarde native `skilltrail.atlas.backup` v2 | Courante, round-trip exact | Courante | Inclut la section `javascript` |
+| Sauvegarde native v3+ | Refusée | Refus | — |
+| Sauvegarde globale v1 (3 sections, sans ATLAS) | Toujours lisible/importable/exportable explicitement ; limites historiques QA6 (5 M caractères/section Finance/Python, 20 M octets UTF-8 globaux) | Export de compatibilité dédié | Ne contient jamais ATLAS |
+| Sauvegarde globale v2, section `atlas` natif v1 | Acceptée (normalisée en mémoire vers l'enveloppe courante), `sourceVersion: 1` conservé | — | Les données JS existantes côté courant restent préservées |
+| Sauvegarde globale v2, section `atlas` natif v2 | Courante | Courante | Compteurs `javascript: { drafts, revisions, attempts, assistanceEvents }` |
+| Sauvegarde globale v2, autre version de section ATLAS | Refusée avant écriture | — | Aucune section modifiée |
+| Mode JS désactivé, données JS préexistantes | Préservées ; sauvegardes natives/globales v2 les incluent et l'interface le signale | Incluses | Jamais supprimées silencieusement |
+| Anciens journaux d'import global v1/v2 | Toujours lus et repris ; l'identité SHA-256 du fichier reste requise | — | Inchangé |
+
+### Migration et rollback
+
+- **Migration ascendante** : v1 → v2 est centralisée dans `migrateAtlasStateDocument` (`academy/atlas/contract.mjs`). Elle est déterministe, sans I/O, sans mutation de l'entrée, ajoute une section `javascript` vide et conserve exactement les faits HTML/CSS. `openAtlasStore` migre en mémoire, vérifie les métadonnées, puis écrit `state`+`meta` v2 à la première transaction confirmée. Aucun script manuel n'est requis.
+- **Rollback applicatif** : pour revenir à un code antérieur ne connaissant que `skilltrail.atlas` v1 / natif v1, il faut d'abord exporter les données nécessaires (sauvegarde native v2 lisible seulement par le code v2, ou exporter les brouillons/résultats souhaités) ; un code v1 rencontrant une base/document v2 la refuse explicitement sans l'écraser (aucune rétrogradation automatique). Restaurer l'ancien code avant d'avoir exporté peut donc rendre la base v2 illisible pour lui, mais ne la corrompt pas ; le retour au code v2 retrouve les données intactes. Les sauvegardes natives v1 et globales v1 restent lisibles par les deux générations.
+- **Rollback de données** : restaurer une sauvegarde native v1 sur un état v2 n'efface pas les données JavaScript (fusion additive) ; pour repartir d'un état réellement vierge, utiliser un profil vierge ou importer une sauvegarde v2 maîtrisée. Aucune opération de rollback ne supprime silencieusement des faits.
+
+---
+
+## 5. Passeport durable et crédit
+
+La section `javascript` est **hors** de la projection de preuves du passeport durable :
+
+- `creditedSkills(state)` et `atlasEvidence(state)` n'itèrent que les tentatives HTML/CSS (`state.attempts`), jamais `state.javascript.attempts` ;
+- aucun identifiant de compétence JavaScript n'est ajouté à `ATLAS_SKILLS` (12), `ATLAS_WORK_ITEMS` (14) ni `ATLAS_EVALUATION_REFERENTIALS` (14) ;
+- le passeport n'affiche aucun badge, compteur ou crédit JavaScript ; les tentatives JS enregistrées restent un historique de pratique locale expérimentale ;
+- une sauvegarde native/globale v2 contenant des tentatives JS ne crée aucun crédit au réimport, y compris en double import ;
+- la réussite affichée locale (`passed`/`outcome`) est explicitement distinguée d'une certification ou d'une preuve de passeport.
+
+---
+
+## 6. Matrice de défaillances et preuves
+
+| Situation | Comportement | Preuves |
+|---|---|---|
+| Autosave/restauration après rechargement | Code, activité, indices, solution, révisions et tentatives restaurés depuis IndexedDB | Node `js-persistence.test.mjs`, `storage.test.mjs` ; navigateur `test_atlas_js.py` |
+| Quota / transaction interrompue | Aucune confirmation optimiste ; `state`/`meta` inchangés ; brouillon à l'écran et en sessionStorage ; `Not saved`/`Storage error` | `storage.test.mjs` (`JSPERSIST storage`), navigateur |
+| Second onglet | `Read-only`, aucune écriture JS, reprise explicite, brouillons/assistance rejoués | `storage.test.mjs`, navigateur |
+| Référence inconnue / corrompue | Refus de validation ; les références historiques HTML inconnues restent préservées sans crédit | `js-persistence.test.mjs`, `storage.test.mjs` |
+| Plafond de rétention | Plus ancienne révision et tentatives liées retirées ensemble ; aucune référence orpheline | `js-persistence.test.mjs` (40+), `storage.test.mjs` |
+| Conflits de fusion JS | Version courante conservée ; tentative dépendant d'une révision/événement en conflit non fusionnée | `js-persistence.test.mjs` |
+| Double import | Idempotent, 0 ajout | `js-persistence.test.mjs`, `storage.test.mjs` |
+| Sauvegardes v1/v2 natives & globales | v1 lisibles/importables, v2 courant, mode JS désactivé préservant/incluant les données JS | `js-persistence.test.mjs`, `global-backup-v2.test.mjs`, navigateur |
+| Unicode / limites UTF-8 | Mesure en octets UTF-8 réels, refus sans troncature | `storage.test.mjs`, `js-persistence.test.mjs` |
+| Aucun crédit passeport | `atlasEvidence`/`creditedSkills` ignorent les tentatives JS | `js-persistence.test.mjs`, `storage.test.mjs` |
+
+Le contrat est couvert par les tests Node `academy/atlas/js-persistence.test.mjs`, `academy/atlas/storage.test.mjs`, `academy/atlas/atlas.test.mjs`, `academy/atlas/review01-contract.test.mjs`, `academy/global-backup-v2.test.mjs`, `academy/labs.test.mjs`, ainsi que par les tests navigateur `academy/tests/browser/test_atlas_js.py`, `test_atlas.py`, `test_global_v2.py` et `test_backup.py`.

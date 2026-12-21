@@ -23,6 +23,14 @@ import {
   isValidAtlasDate,
   utf8ByteLength,
 } from "./contract.mjs";
+import {
+  newAtlasJsId,
+  applyAtlasJsDraft,
+  applyAtlasJsCheck,
+  appendAtlasJsAssistanceEvent,
+  setAtlasJsPreference,
+  cloneAtlasJsData,
+} from "./js-storage.mjs";
 import { atlasWorkItem } from "./content.mjs";
 
 export const ATLAS_DB_NAME = "skilltrail-atlas";
@@ -208,6 +216,23 @@ export function createAtlasMemoryStore({ problem, now = () => new Date().toISOSt
     },
     getDraft: (id) => (doc.drafts[id] ? { ...doc.drafts[id] } : null),
     revisionsOf: (id) => (doc.revisions?.[id] ?? []).map((r) => ({ ...r })),
+    getJsDraft: (activityId) => (doc.javascript?.drafts?.[activityId] ? { ...doc.javascript.drafts[activityId] } : null),
+    jsRevisionsOf: (activityId) => (doc.javascript?.revisions?.[activityId] ?? []).map((r) => ({ ...r })),
+    jsAttempts: () => (doc.javascript?.attempts ?? []).map((a) => cloneAtlasState(a)),
+    jsAssistanceEvents: () => (doc.javascript?.assistanceEvents ?? []).map((e) => cloneAtlasState(e)),
+    jsPreferences: () => ({ ...(doc.javascript?.preferences ?? { lastActivityId: null }) }),
+    saveJsDraft: (activityId, code, kind = "autosave", { at = now() } = {}) => attempt((next) => {
+      const r = applyAtlasJsDraft(next.javascript, { activityId, code, kind, at, id: newAtlasJsId("atlas-js-revision") });
+      return { revision: r.revision, droppedRevisions: r.droppedRevisions.length, droppedAttempts: r.droppedAttempts.length };
+    }, true),
+    saveJsCheck: ({ activityId, code, attempt: jsAttempt, at = now() }) => attempt((next) => {
+      if (!jsAttempt || typeof jsAttempt !== "object") throw Error("ATLAS JavaScript check: attempt is required.");
+      if (jsAttempt.at !== at) throw Error("ATLAS JavaScript check: attempt date must match the check date.");
+      const r = applyAtlasJsCheck(next.javascript, { activityId, code, attempt: jsAttempt, at });
+      return { attemptId: jsAttempt.id, codeRevisionId: jsAttempt.codeRevisionId, droppedRevisions: r.droppedRevisions.length, droppedAttempts: r.droppedAttempts.length };
+    }, true),
+    addJsAssistanceEvent: (event) => attempt((next) => { appendAtlasJsAssistanceEvent(next.javascript, event); return { eventId: event.id }; }, true),
+    setJsPreference: ({ lastActivityId }) => attempt((next) => { setAtlasJsPreference(next.javascript, { lastActivityId }); return { lastActivityId }; }, true),
     saveDraft: (activityId, html, css, kind = "autosave", { at = now() } = {}) => attempt((next) => applyAtlasDraft(next, { activityId, html, css, kind, at }), true),
     saveCheck: ({ activityId, html, css, attempt: checkAttempt, at = now() }) => attempt((next) => { applyAtlasDraft(next, { activityId, html, css, kind: "check", at }); next.attempts.push(cloneAtlasState(checkAttempt)); }, true),
     addHelp: (event) => attempt((next) => { next.helpEvents.push(cloneAtlasState(event)); }, true),
@@ -243,7 +268,7 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
       if (meta.schema !== ATLAS_STATE_SCHEMA) throw Object.assign(Error("ATLAS storage metadata has an unexpected schema."), { name: "AtlasUnreadableError" });
       if (!Number.isInteger(meta.version) || meta.version < 1) throw Object.assign(Error("ATLAS storage metadata has an invalid version."), { name: "AtlasUnreadableError" });
       if (meta.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + meta.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
-      if (meta.version < ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS storage uses an older format without a registered migration."), { name: "AtlasUnreadableError" });
+      if (meta.version < 1 || ![1, ATLAS_STATE_VERSION].includes(meta.version)) throw Object.assign(Error("ATLAS storage uses an older format without a registered migration."), { name: "AtlasUnreadableError" });
       if (stateRec && Number.isInteger(meta.rev) && meta.rev !== stateRec.rev) throw Object.assign(Error("ATLAS storage metadata does not match the saved document."), { name: "AtlasUnreadableError" });
       if (!stateRec && Number.isInteger(meta.rev) && meta.rev > 0) throw Object.assign(Error("ATLAS storage metadata points to a missing saved document."), { name: "AtlasUnreadableError" });
     }
@@ -252,9 +277,14 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
         throw Object.assign(Error("The saved ATLAS document is unreadable."), { name: "AtlasUnreadableError" });
       }
       try {
-        doc = migrateAtlasStateDocument(JSON.parse(stateRec.text));
+        const parsedDoc = JSON.parse(stateRec.text);
+        if (!parsedDoc || typeof parsedDoc !== "object" || Array.isArray(parsedDoc)) throw Error("ATLAS state: expected an object.");
+        if (parsedDoc.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + parsedDoc.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
+        if (meta && Number.isInteger(meta.version) && meta.version !== parsedDoc.version) throw Error("ATLAS storage metadata version does not match the saved document.");
+        doc = migrateAtlasStateDocument(parsedDoc);
         validate(doc);
       } catch (e) {
+        if (e?.name === "AtlasNewerVersionError") throw e;
         throw Object.assign(Error("The saved ATLAS work is invalid: " + (e?.message ?? e)), { name: "AtlasUnreadableError", cause: e });
       }
     } else {
@@ -369,6 +399,60 @@ export async function openAtlasStore({ indexedDB: idb = globalThis.indexedDB, wr
     },
     revisionsOf(activityId) {
       return (currentDoc.revisions?.[activityId] ?? []).map((revision) => ({ ...revision }));
+    },
+    getJsDraft(activityId) {
+      const draft = currentDoc.javascript?.drafts?.[activityId];
+      return draft ? { ...draft } : null;
+    },
+    jsRevisionsOf(activityId) {
+      return (currentDoc.javascript?.revisions?.[activityId] ?? []).map((revision) => ({ ...revision }));
+    },
+    jsAttempts() {
+      return (currentDoc.javascript?.attempts ?? []).map((attempt) => cloneAtlasState(attempt));
+    },
+    jsAssistanceEvents() {
+      return (currentDoc.javascript?.assistanceEvents ?? []).map((event) => cloneAtlasState(event));
+    },
+    jsPreferences() {
+      return { ...(currentDoc.javascript?.preferences ?? { lastActivityId: null }) };
+    },
+    saveJsDraft(activityId, code, kind = "autosave", { at = now() } = {}) {
+      return commitMutation(
+        (next) => {
+          const r = applyAtlasJsDraft(next.javascript, { activityId, code, kind, at, id: newAtlasJsId("atlas-js-revision") });
+          return { revision: r.revision, droppedRevisions: r.droppedRevisions.length, droppedAttempts: r.droppedAttempts.length };
+        },
+        { optimistic: true },
+      );
+    },
+    saveJsCheck({ activityId, code, attempt: jsAttempt, at = now() }) {
+      return commitMutation(
+        (next) => {
+          if (!jsAttempt || typeof jsAttempt !== "object") throw Error("ATLAS JavaScript check: attempt is required.");
+          if (jsAttempt.at !== at) throw Error("ATLAS JavaScript check: attempt date must match the check date.");
+          const r = applyAtlasJsCheck(next.javascript, { activityId, code, attempt: jsAttempt, at });
+          return { attemptId: jsAttempt.id, codeRevisionId: jsAttempt.codeRevisionId, droppedRevisions: r.droppedRevisions.length, droppedAttempts: r.droppedAttempts.length };
+        },
+        { optimistic: true },
+      );
+    },
+    addJsAssistanceEvent(event) {
+      return commitMutation(
+        (next) => {
+          appendAtlasJsAssistanceEvent(next.javascript, event);
+          return { eventId: event.id };
+        },
+        { optimistic: true },
+      );
+    },
+    setJsPreference({ lastActivityId }) {
+      return commitMutation(
+        (next) => {
+          setAtlasJsPreference(next.javascript, { lastActivityId });
+          return { lastActivityId };
+        },
+        { optimistic: true },
+      );
     },
     saveDraft(activityId, html, css, kind = "autosave", { at = now() } = {}) {
       return commitMutation(

@@ -24,7 +24,8 @@ export const ATLAS_CONTENT_VERSION = CONTENT_VERSION;
 export const ATLAS_BACKUP_ADAPTER = Object.freeze({
   section: "atlas",
   nativeFormat: "skilltrail.atlas.backup",
-  versions: Object.freeze([1]),
+  versions: Object.freeze([1, 2]),
+  currentVersion: 2,
   engine: "IndexedDB",
   capabilities: Object.freeze(["export", "preview", "merge", "restore"]),
 });

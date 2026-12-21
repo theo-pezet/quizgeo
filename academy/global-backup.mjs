@@ -22,7 +22,7 @@
 
 import { parseBackup, previewImport, restoreSession, applyImport } from "./backup.mjs";
 import { openPythonStore, mergeBackup, LIMITS as PY_LIMITS, KEY as PY_KEY } from "./python/store.mjs";
-import { ATLAS_BACKUP_FORMAT, ATLAS_BACKUP_VERSION, parseAtlasBackup, previewAtlasMerge } from "./atlas/contract.mjs";
+import { ATLAS_BACKUP_FORMAT, ATLAS_BACKUP_VERSION, ATLAS_BACKUP_VERSION_V1, parseAtlasBackup, previewAtlasMerge } from "./atlas/contract.mjs";
 import { ATLAS_LIMITS } from "./atlas/limits.mjs";
 
 export const FORMAT = "skilltrail.academy.global-backup";
@@ -243,22 +243,26 @@ function parsePythonSection(section, { strictBytes = false } = {}) {
 
 function parseAtlasSection(section) {
   if (!isRecord(section) || section.format !== ATLAS_BACKUP_FORMAT) throw Error("Invalid ATLAS section: wrong format.");
-  if (section.version !== ATLAS_BACKUP_VERSION) throw Error(`Unsupported ATLAS section version: ${section.version}.`);
+  if (![ATLAS_BACKUP_VERSION_V1, ATLAS_BACKUP_VERSION].includes(section.version)) throw Error(`Unsupported ATLAS section version: ${section.version}.`);
   if (!isDate(section.exportedAt)) throw Error("Invalid ATLAS section date.");
   if (!isRecord(section.data)) throw Error("Invalid ATLAS section: expected data.");
   const native = {
     format: ATLAS_BACKUP_FORMAT,
-    version: ATLAS_BACKUP_VERSION,
+    version: section.version,
     exportedAt: section.exportedAt,
     data: section.data,
   };
   let backup;
   try {
-    backup = parseAtlasBackup(native);
+    const parsed = parseAtlasBackup(native);
+    // Normalize the in-memory backup envelope so native/global import paths
+    // can replay a historical version 1 ATLAS section through the current
+    // version 2 merge without coercing the source file itself.
+    backup = { ...parsed, version: ATLAS_BACKUP_VERSION };
   } catch (e) {
     throw Error("Invalid ATLAS section: " + (e?.message ?? e));
   }
-  return { backup, counts: atlasCounts(backup.data) };
+  return { backup, counts: atlasCounts(backup.data), sourceVersion: section.version };
 }
 
 export function pythonCounts(data) {
@@ -289,11 +293,19 @@ export function financeCounts(parsed) {
 
 export function atlasCounts(data) {
   const revisions = data?.revisions && typeof data.revisions === "object" ? Object.values(data.revisions) : [];
+  const js = data?.javascript && typeof data.javascript === "object" ? data.javascript : {};
+  const jsRevisions = js.revisions && typeof js.revisions === "object" ? Object.values(js.revisions) : [];
   return {
     attempts: Array.isArray(data?.attempts) ? data.attempts.length : 0,
     helpEvents: Array.isArray(data?.helpEvents) ? data.helpEvents.length : 0,
     drafts: data?.drafts && typeof data.drafts === "object" ? Object.keys(data.drafts).length : 0,
     revisions: revisions.reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0),
+    javascript: {
+      drafts: js.drafts && typeof js.drafts === "object" ? Object.keys(js.drafts).length : 0,
+      revisions: jsRevisions.reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0),
+      attempts: Array.isArray(js.attempts) ? js.attempts.length : 0,
+      assistanceEvents: Array.isArray(js.assistanceEvents) ? js.assistanceEvents.length : 0,
+    },
   };
 }
 
@@ -364,7 +376,7 @@ export function buildGlobalBackup({ finance, python, atlas, preferences = {}, ex
     if (utf8Bytes(text) > MAX_GLOBAL_BACKUP_BYTES) throw Error(`Global backup too large (limit ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} bytes).`);
     return envelope;
   }
-  if (!isRecord(atlas) || atlas.format !== ATLAS_BACKUP_FORMAT || atlas.version !== ATLAS_BACKUP_VERSION || !isRecord(atlas.data)) {
+  if (!isRecord(atlas) || atlas.format !== ATLAS_BACKUP_FORMAT || ![ATLAS_BACKUP_VERSION_V1, ATLAS_BACKUP_VERSION].includes(atlas.version) || !isRecord(atlas.data)) {
     throw Error("ATLAS export is missing or invalid; no complete global version 2 backup was produced.");
   }
   const sections = {
@@ -382,7 +394,7 @@ export function buildGlobalBackup({ finance, python, atlas, preferences = {}, ex
     },
     atlas: {
       format: ATLAS_BACKUP_FORMAT,
-      version: ATLAS_BACKUP_VERSION,
+      version: atlas.version,
       exportedAt: atlas.exportedAt ?? exportedAt,
       data: atlas.data,
     },
@@ -474,6 +486,7 @@ export function parseGlobalBackup(text, { maxBytes = MAX_GLOBAL_BACKUP_BYTES, av
       backup: parsedSections.atlas.backup,
       data: parsedSections.atlas.backup.data,
       counts: parsedSections.atlas.counts,
+      sourceVersion: parsedSections.atlas.sourceVersion,
     };
   }
   return result;
@@ -486,7 +499,7 @@ export function previewPythonImport(currentData, nativeText) {
 }
 
 export function previewAtlasImport(currentAtlasState, backup) {
-  return previewAtlasMerge(currentAtlasState, backup);
+  return previewAtlasMerge(currentAtlasState, backup, { alreadyParsed: true });
 }
 
 export function previewGlobalImport(parsed, current) {
@@ -522,6 +535,15 @@ export function previewGlobalImport(parsed, current) {
       helpEvents: { ...atlasReport.helpEvents },
       drafts: { ...atlasReport.drafts },
       revisions: { ...atlasReport.revisions },
+      javascript: atlasReport.javascript ? {
+        added: atlasReport.javascript.totals.added,
+        duplicates: atlasReport.javascript.totals.duplicates,
+        conflicts: atlasReport.javascript.totals.conflicts,
+        drafts: { ...atlasReport.javascript.drafts },
+        revisions: { ...atlasReport.javascript.revisions },
+        attempts: { ...atlasReport.javascript.attempts },
+        assistanceEvents: { ...atlasReport.javascript.assistanceEvents },
+      } : null,
       incomingCounts: parsed.atlas.counts,
     };
   }

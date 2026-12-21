@@ -28,15 +28,20 @@ et documentés), scénarios fixes et générés, correcteur hôte, `Run` libre
 distinct de `Run tests`. **Revue 01 (M2-001 à M2-005) :** portes
 `sync-subset`/`observations-valid` obligatoires avant toute attribution de
 compétence ; solution de référence repliable accessible au clavier suivie
-comme assistance distincte des indices en mémoire (jamais `independent` après
-consultation, pas d'effacement silencieux, non-rétroactif, modèle
-`atlas-js-curriculum-assistance@1` sans persistance) ; starter de débogage
+comme assistance distincte des indices (jamais `independent` après
+consultation, pas d'effacement silencieux, non-rétroactif) ; starter de débogage
 avec appel d'exemple reproduisant la `TypeError` au `Run` libre ; 18 scénarios
 fixes de validation couvrant toutes les catégories promises (32 fixes + 5
 générés) et variantes incomplètes rejetées ; libellé `order-regular` et
-exemples guidés/règles/résultats corrigés. Aucune extension du sous-ensemble
-synchrone, aucun crédit durable ni persistance, pilotes expérimentaux
-conservés séparément.
+exemples guidés/règles/résultats corrigés. **PERSISTENCE 01 :** persistance
+locale expérimentale des sept activités Module 2 dans la base ATLAS existante
+(`skilltrail.atlas` v2, section `javascript` v1, contrat
+`atlas-js-persistence@1`) — brouillons, révisions bornées, tentatives du vrai
+`Run tests`, assistance persistée, sauvegardes natives/globales v2 ; les
+pilotes expérimentaux restent en mémoire, les tentatives JS ne créditent aucun
+skill ni passeport. Aucune extension du sous-ensemble synchrone, aucun crédit
+durable, pilotes expérimentaux conservés séparément. Voir
+`academy/atlas/JS-PERSISTENCE.md`.
 
 ## 1. Périmètre et garanties
 
@@ -44,11 +49,17 @@ conservés séparément.
   élément de compétence JavaScript, aucune activité évaluée, aucun référentiel
   ou crédit n'est ajouté. La démo est unique (mini-panier fictif « Harbor &
   Pine »).
-- **Aucune persistance JavaScript.** Le code de l'éditeur, les snapshots, les
-  résultats et la console restent en mémoire de l'onglet. Aucune écriture
-  IndexedDB, `localStorage`, `sessionStorage`, sauvegarde native/globale,
-  export ou nouvelle preuve dans le passeport. Les formats de sauvegarde
-  Finance, Python et ATLAS sont inchangés.
+- **Persistance locale limitée à Module 2 (PERSISTENCE 01).** Les brouillons,
+  révisions, tentatives évaluées et événements d'assistance des activités
+  Module 2 sont persistés dans la base ATLAS existante `skilltrail-atlas`
+  (document `skilltrail.atlas` v2, section `skilltrail.atlas.javascript` v1)
+  via le même moteur transactionnel/verrou, et inclus dans les sauvegardes
+  natives ATLAS v2 et globales v2 (v1 historiques toujours lisibles). Les
+  pilotes expérimentaux, le code de démonstration, les snapshots et la console
+  restent en mémoire de l'onglet ; aucun `localStorage` ATLAS, aucune preuve ni
+  crédit dans le passeport, aucune exécution de code à la lecture/import. Les
+  formats Finance/Python et global v1 restent inchangés. Détails :
+  `academy/atlas/JS-PERSISTENCE.md`.
 - **Diagnostics uniquement.** Un statut `ok` est un fait d'exécution borné,
   jamais une preuve pédagogique, une validation automatique ou un crédit de
   compétence. Timeout, mémoire, pile, sortie, microtâches, DOM, Stop, erreur ou
