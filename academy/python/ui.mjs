@@ -475,6 +475,18 @@ ${ex.kind === "questions" ? questionsSection(ex) : ` <section class="pyeditor" a
     if (s.readOnly() && /could not be read/i.test(s.problem() ?? "")) throw Error(s.problem());
     return structuredClone(s.data);
   }
+  // Read-only Today summary: also exposes storage/degraded states so Today
+  // never presents an unreadable/unopened Python storage as empty.
+  async function todaySummary() {
+    await prepare();
+    const s = st();
+    const problem = s.problem() ?? null;
+    const readOnly = Boolean(s.readOnly());
+    const unreadable = Boolean(problem && (!readOnly || /could not be read/i.test(problem)));
+    const fallback = backing?.report?.mode === "localstorage" ? storageNotice || backing.report.reason || "Python primary storage could not be opened." : null;
+    const error = unreadable ? problem : backing?.error?.()?.message ?? fallback;
+    return { data: structuredClone(s.data), readOnly, problem, error, storageNotice: storageNotice ?? null };
+  }
   async function applyBackupText(text) {
     await prepare();
     const s = st();
@@ -1201,5 +1213,5 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     } catch {}
     return null;
   }
-  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }

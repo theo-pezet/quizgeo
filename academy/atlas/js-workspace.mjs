@@ -245,21 +245,23 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     rerender();
   }
 
-  if (requested) {
-    loadAtlasJsRunnerConfig()
-      .then((config) => {
-        state.config = config;
-        if (config.status === "ready") {
-          state.runnerOrigin = config.origin;
-          state.servedSha = config.servedSha ?? null;
-        }
-        refreshEntryAfterConfig();
-      })
-      .catch(() => {
-        state.config = { status: "unavailable", reason: "JavaScript Runner configuration is unavailable." };
-        refreshEntryAfterConfig();
-      });
-  }
+  const configSettled = requested
+    ? loadAtlasJsRunnerConfig()
+        .then((config) => {
+          state.config = config;
+          if (config.status === "ready") {
+            state.runnerOrigin = config.origin;
+            state.servedSha = config.servedSha ?? null;
+          }
+          refreshEntryAfterConfig();
+          return state.config;
+        })
+        .catch(() => {
+          state.config = { status: "unavailable", reason: "JavaScript Runner configuration is unavailable." };
+          refreshEntryAfterConfig();
+          return state.config;
+        })
+    : Promise.resolve(state.config);
 
   function configReady() {
     return requested && state.config.status === "ready";
@@ -1585,6 +1587,13 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     refreshStorageViews,
     resetFromPersistence,
     flushPending: () => (persistence ? persistence.flushPendingDraft("autosave") : Promise.resolve(null)),
+    whenConfigSettled: () => configSettled,
+    availability: () => ({
+      requested,
+      ready: configReady(),
+      status: state.config.status,
+      reason: state.config.reason ?? "",
+    }),
     reset: resetSession,
     leave,
     _state: state,

@@ -16,6 +16,7 @@ import {
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
+import { simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
@@ -181,12 +182,12 @@ function refreshTodayData(force = false) {
   todayRefresh = (async () => {
     const jobs = [
       Promise.resolve()
-        .then(() => pythonUI.dataSnapshot())
-        .then((data) => {
+        .then(() => pythonUI.todaySummary())
+        .then((summary) => {
           if (seq !== todayRefreshSeq) return;
-          todayData.python = data;
+          todayData.python = summary.data;
           todayData.pythonLoaded = true;
-          todayData.pythonError = null;
+          todayData.pythonError = summary.error ?? null;
         })
         .catch((e) => {
           if (seq !== todayRefreshSeq) return;
@@ -253,36 +254,100 @@ function financeHasData() {
   );
 }
 function pythonHasData() {
+  let pending = null;
+  try {
+    pending = pythonUI.pendingSessionDraft?.() ?? null;
+  } catch {}
+  if (pending) return true;
   const d = todayData.python;
   if (!d) return false;
-  if ((d.attempts?.length ?? 0) || (d.help?.length ?? 0) || Object.keys(d.exercises ?? {}).length || Object.keys(d.projects ?? {}).length) return true;
-  try {
-    return Boolean(pythonUI.pendingSessionDraft?.());
-  } catch {
-    return false;
-  }
+  return Boolean((d.attempts?.length ?? 0) || (d.help?.length ?? 0) || Object.keys(d.exercises ?? {}).length || Object.keys(d.projects ?? {}).length);
 }
 function atlasHasData() {
   return Boolean(todayData.atlas?.hasData);
+}
+function todayIssues() {
+  const issues = [];
+  const unreadable = store?.unreadable?.() ?? [];
+  if (unreadable.length) {
+    issues.push({
+      key: "finance",
+      kind: "error",
+      section: "Finance & Analytics",
+      text: "A saved Finance file could not be read. It is kept untouched and remains available in backups; only the readable data is shown.",
+    });
+  }
+  if (!todayData.pythonLoaded) {
+    issues.push({ key: "python", kind: "loading", section: "Python Workspace", text: "Saved Python work is still being checked." });
+  } else if (todayData.pythonError) {
+    issues.push({
+      key: "python",
+      kind: "error",
+      section: "Python Workspace",
+      text: `${todayData.pythonError} Existing Python data is left untouched; it was not treated as empty.`,
+    });
+  }
+  if (atlasUI) {
+    if (!todayData.atlasLoaded) {
+      issues.push({ key: "atlas", kind: "loading", section: "ATLAS", text: "Saved ATLAS work is still being checked." });
+    } else if (todayData.atlasError) {
+      issues.push({
+        key: "atlas",
+        kind: "error",
+        section: "ATLAS",
+        text: `${todayData.atlasError} Existing ATLAS data is left untouched; it was not treated as empty.`,
+      });
+    }
+  }
+  return issues;
+}
+function todayUnconfirmed() {
+  const items = [];
+  let pending = null;
+  try {
+    pending = pythonUI.pendingSessionDraft?.() ?? null;
+  } catch {}
+  if (pending) {
+    items.push({
+      key: "python",
+      section: "Python Workspace",
+      text: pending.project
+        ? `Project ${pending.project} has a draft kept in this tab only; it has not been saved to storage yet and is not confirmed saved.`
+        : `Exercise ${pending.exercise} has code kept in this tab only; it has not been saved to storage yet and is not confirmed saved.`,
+    });
+  }
+  const html = todayData.atlas?.unsavedHtmlDrafts ?? [];
+  const js = todayData.atlas?.unsavedJsDrafts ?? [];
+  if (html.length) {
+    items.push({ key: "atlas", section: "ATLAS", text: `${html.length} HTML/CSS on-screen draft${html.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
+  }
+  if (js.length) {
+    items.push({ key: "atlas-js", section: "ATLAS JavaScript", text: `${js.length} JavaScript on-screen draft${js.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
+  }
+  return items;
 }
 function todayStateInfo() {
   const finance = financeHasData();
   const python = pythonHasData();
   const atlas = atlasUI ? atlasHasData() : false;
   const loaded = todayData.pythonLoaded && todayData.atlasLoaded;
-  const errors = Boolean(todayData.pythonError || todayData.atlasError || (store?.unreadable?.().length ?? 0));
+  const unreadable = store?.unreadable?.() ?? [];
+  const financeError = unreadable.length ? "A saved Finance file could not be read." : null;
+  const errors = Boolean(financeError || todayData.pythonError || todayData.atlasError);
   const hasData = finance || python || atlas;
   const stateName = hasData ? "returning" : !loaded ? "loading" : errors ? "attention" : "first";
-  return { state: stateName, loaded, hasData, errors, finance, python, atlas };
+  return { state: stateName, loaded, hasData, errors, finance, python, atlas, financeError, pythonError: todayData.pythonError ?? null, atlasError: todayData.atlasError ?? null, unreadable, issues: todayIssues(), unconfirmed: todayUnconfirmed() };
 }
 
 // Resume priority (documented in SENTIER-V2.md):
-//   rank 0 = open draft/pending case/project (unfinished work),
-//   rank 1 = most recent checked attempt or saved note,
+//   rank 0 = open unfinished work: pending case/exercise/game, project, or a
+//            current draft modified after its last saved check,
+//   rank 1 = most recent checked attempt/note/game whose current text was not
+//            edited after that check,
 //   rank 2 = last opened Finance lesson (no stored timestamp).
 // Inside a rank: most recent real timestamp first, then fixed lab order
 // Finance, Python, ATLAS, then a stable key. Nothing is invented: entries
-// come only from stored records.
+// come only from stored records, and an old attempt never validates a newer draft.
 function financeCandidates() {
   const out = [];
   const s = state || {};
@@ -366,19 +431,21 @@ function financeCandidates() {
       });
     }
   }
-  const notes = Array.isArray(s.notes) ? s.notes.filter((n) => n && isoDate(n.at)) : [];
+  const notes = Array.isArray(s.notes) ? s.notes.filter((n) => n && (n.at === null || isoDate(n.at))) : [];
   if (notes.length) {
-    const lastNote = [...notes].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    const noteTime = (n) => (isoDate(n.at) ? Date.parse(n.at) : -Infinity);
+    const lastNote = [...notes].sort((a, b) => noteTime(b) - noteTime(a))[0];
+    const info = resolveFinanceNote(lastNote);
     out.push({
       rank: 1,
       at: lastNote.at,
       labOrder: 0,
       key: "note:" + lastNote.id,
       lab: "Finance & Analytics",
-      title: "Customer acquisition cost · Deep work",
-      detail: "Recommendation saved on this device.",
-      action: "mode-pro",
-      cta: "Resume →",
+      title: info.title,
+      detail: info.detail,
+      action: info.action,
+      cta: info.cta,
     });
   }
   const lessonId = s.prefs?.last?.lessonId;
@@ -395,75 +462,158 @@ function financeCandidates() {
       cta: "Resume →",
     });
   }
+  // Run a quarter simulator games. An in-progress game or a played quarter
+  // waiting for its debrief is open work; an unsupported historical model is
+  // offered for read-only consultation only, never as a destructive resume.
+  for (const g of Array.isArray(s.games) ? s.games : []) {
+    if (!g || typeof g !== "object" || typeof g.id !== "string") continue;
+    const mission = lessonById[g.mission];
+    if (!mission || mission.game !== g.mission) continue;
+    const sim = simOf(g);
+    const months = Array.isArray(g.months) ? g.months : [];
+    const lastMonthAt = isoDate(months.at(-1)?.at);
+    const at = [lastMonthAt, isoDate(g.closedAt), isoDate(g.startedAt)].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+    const title = mission.title.replace(/^Mission: /, "");
+    const action = `l-item-${mission.id}|quarter`;
+    if (!sim) {
+      out.push({
+        rank: 1,
+        at,
+        labOrder: 0,
+        key: "game:" + g.id,
+        lab: "Finance & Analytics",
+        title,
+        detail: `Saved with simulator version ${g.model?.version ?? "unknown"} — this version cannot replay it; kept for consultation only.`,
+        action,
+        cta: "View saved quarter →",
+      });
+    } else if (!g.closedAt) {
+      const debriefReady = months.length >= sim.MONTHS;
+      out.push({
+        rank: 0,
+        at,
+        labOrder: 0,
+        key: "game:" + g.id,
+        lab: "Finance & Analytics",
+        title,
+        detail: debriefReady ? "Quarter played — debrief still to do." : `Quarter in progress — month ${Math.min(months.length + 1, sim.MONTHS)} of ${sim.MONTHS}.`,
+        action,
+        cta: debriefReady ? "Resume debrief →" : "Resume quarter →",
+      });
+    } else {
+      out.push({
+        rank: 1,
+        at,
+        labOrder: 0,
+        key: "game:" + g.id,
+        lab: "Finance & Analytics",
+        title,
+        detail: "Quarter debriefed — review available.",
+        action,
+        cta: "Review quarter →",
+      });
+    }
+  }
   return out;
+}
+
+// Resolve a saved note to its real activity: mission recommendations and
+// self-assessments stay on their mission; old CAC notes stay on the CAC case.
+function resolveFinanceNote(n) {
+  const caseId = typeof n?.caseId === "string" ? n.caseId : "";
+  const self = caseId.endsWith("#self-assessment");
+  const base = self ? caseId.slice(0, -"#self-assessment".length) : caseId;
+  const m = /^(.+)@1$/.exec(base);
+  const mission = m ? lessonById[m[1]] : null;
+  if (mission?.recommendation && typeof mission.id === "string" && mission.id.startsWith("mission.")) {
+    return {
+      title: mission.title.replace(/^Mission: /, ""),
+      detail: self ? "Self-assessment saved on this device." : "Recommendation saved on this device.",
+      action: `l-item-${mission.id}|recommend`,
+      cta: "Resume →",
+    };
+  }
+  if (caseId.startsWith("finance-v1-") || caseId.startsWith("finance-v2-")) {
+    return { title: "Customer acquisition cost · Deep work", detail: "Recommendation saved on this device.", action: "mode-pro", cta: "Resume →" };
+  }
+  return { title: "Saved note", detail: "Note saved on this device; its original activity could not be identified.", action: "l-overview", cta: "Open Finance overview →" };
 }
 
 function pythonCandidates() {
   const out = [];
   const d = todayData.python;
-  if (!d) return out;
-  const attempts = Array.isArray(d.attempts) ? d.attempts : [];
+  const attempts = Array.isArray(d?.attempts) ? d.attempts : [];
   const latestAttempt = (exId) => {
     let best = null;
     for (const a of attempts) if (a && a.exerciseId === exId && isoDate(a.at) && (!best || Date.parse(a.at) > Date.parse(best.at))) best = a;
     return best;
   };
   const attemptDetail = (att) => `Last test run · ${att.passed}/${att.total} tests passed${att.ok ? " (all passed)" : ""}.`;
-  const savedExercises = d.exercises && typeof d.exercises === "object" ? d.exercises : {};
-  for (const [exId, entry] of Object.entries(savedExercises)) {
-    const ex = pyExerciseById[exId];
-    if (!ex) continue;
-    const revs = Array.isArray(entry?.revisions) ? entry.revisions : [];
-    const lastRev = revs.filter((r) => isoDate(r?.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] ?? null;
-    const att = latestAttempt(exId);
-    const at = [isoDate(lastRev?.at), isoDate(att?.at)].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
-    out.push({
-      rank: att ? 1 : 0,
-      at,
-      labOrder: 1,
-      key: "py:" + exId,
-      lab: "Python Workspace",
-      title: ex.title,
-      detail: att ? attemptDetail(att) : "Draft saved on this device — not tested yet.",
-      action: "py-open-" + exId,
-      cta: "Resume exercise →",
-    });
-  }
-  const attByEx = new Map();
-  for (const a of attempts) {
-    if (!a || !a.exerciseId || savedExercises[a.exerciseId] || !isoDate(a.at)) continue;
-    const ex = pyExerciseById[a.exerciseId];
-    if (!ex) continue;
-    const prev = attByEx.get(a.exerciseId);
-    if (!prev || Date.parse(a.at) > Date.parse(prev.at)) attByEx.set(a.exerciseId, a);
-  }
-  for (const [exId, att] of attByEx) {
-    const ex = pyExerciseById[exId];
-    out.push({
-      rank: 1,
-      at: att.at,
-      labOrder: 1,
-      key: "py:" + exId,
-      lab: "Python Workspace",
-      title: ex.title,
-      detail: attemptDetail(att),
-      action: "py-open-" + exId,
-      cta: "Resume exercise →",
-    });
-  }
-  for (const [pid, project] of Object.entries(d.projects ?? {})) {
-    const files = project?.files && typeof project.files === "object" ? Object.keys(project.files).length : 0;
-    out.push({
-      rank: 0,
-      at: isoDate(project?.updatedAt),
-      labOrder: 1,
-      key: "pyp:" + pid,
-      lab: "Python Workspace",
-      title: "Project: " + pid,
-      detail: `Multi-file project · ${files} file${files === 1 ? "" : "s"} saved on this device.`,
-      action: "py-pjopen-" + pid,
-      cta: "Resume project →",
-    });
+  const savedExercises = d?.exercises && typeof d.exercises === "object" ? d.exercises : {};
+  if (d) {
+    for (const [exId, entry] of Object.entries(savedExercises)) {
+      const ex = pyExerciseById[exId];
+      if (!ex) continue;
+      const revs = Array.isArray(entry?.revisions) ? entry.revisions : [];
+      const lastRev = revs.filter((r) => isoDate(r?.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] ?? null;
+      const lastRevAt = isoDate(lastRev?.at);
+      const att = latestAttempt(exId);
+      const attAt = isoDate(att?.at);
+      const editedSinceAttempt = Boolean(lastRevAt && attAt && Date.parse(lastRevAt) > Date.parse(attAt));
+      const testedCurrent = Boolean(lastRevAt && attAt && Date.parse(lastRevAt) <= Date.parse(attAt));
+      const at = [lastRevAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+      out.push({
+        rank: testedCurrent ? 1 : 0,
+        at,
+        labOrder: 1,
+        key: "py:" + exId,
+        lab: "Python Workspace",
+        title: ex.title,
+        detail: testedCurrent
+          ? attemptDetail(att)
+          : editedSinceAttempt
+            ? "Draft saved on this device — edited since the last test run, not tested yet."
+            : "Draft saved on this device — not tested yet.",
+        action: "py-open-" + exId,
+        cta: "Resume exercise →",
+      });
+    }
+    const attByEx = new Map();
+    for (const a of attempts) {
+      if (!a || !a.exerciseId || savedExercises[a.exerciseId] || !isoDate(a.at)) continue;
+      const ex = pyExerciseById[a.exerciseId];
+      if (!ex) continue;
+      const prev = attByEx.get(a.exerciseId);
+      if (!prev || Date.parse(a.at) > Date.parse(prev.at)) attByEx.set(a.exerciseId, a);
+    }
+    for (const [exId, att] of attByEx) {
+      const ex = pyExerciseById[exId];
+      out.push({
+        rank: 1,
+        at: att.at,
+        labOrder: 1,
+        key: "py:" + exId,
+        lab: "Python Workspace",
+        title: ex.title,
+        detail: attemptDetail(att),
+        action: "py-open-" + exId,
+        cta: "Resume exercise →",
+      });
+    }
+    for (const [pid, project] of Object.entries(d.projects ?? {})) {
+      const files = project?.files && typeof project.files === "object" ? Object.keys(project.files).length : 0;
+      out.push({
+        rank: 0,
+        at: isoDate(project?.updatedAt),
+        labOrder: 1,
+        key: "pyp:" + pid,
+        lab: "Python Workspace",
+        title: "Project: " + pid,
+        detail: `Multi-file project · ${files} file${files === 1 ? "" : "s"} saved on this device.`,
+        action: "py-pjopen-" + pid,
+        cta: "Resume project →",
+      });
+    }
   }
   const pending = pythonUI.pendingSessionDraft?.();
   if (pending?.project) {
@@ -511,14 +661,23 @@ function atlasCandidates() {
     if (!d?.id) continue;
     const item = atlasWorkItem(d.id);
     const att = htmlLatest.get(d.id);
+    const draftAt = isoDate(d.updatedAt);
+    const attAt = isoDate(att?.at);
+    const testedCurrent = Boolean(attAt && draftAt && Date.parse(draftAt) <= Date.parse(attAt));
+    const editedSinceCheck = Boolean(attAt && draftAt && Date.parse(draftAt) > Date.parse(attAt));
+    const at = [draftAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
     out.push({
-      rank: att ? 1 : 0,
-      at: isoDate(d.updatedAt),
+      rank: testedCurrent ? 1 : 0,
+      at,
       labOrder: 2,
       key: "atlas:" + d.id,
       lab: "ATLAS · Web development",
       title: item?.title ?? d.id,
-      detail: att ? `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.` : "Saved HTML/CSS draft on this device — not checked yet.",
+      detail: testedCurrent
+        ? `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.`
+        : editedSinceCheck
+          ? "Saved HTML/CSS draft on this device — edited since the last check, not checked yet."
+          : "Saved HTML/CSS draft on this device — not checked yet.",
       action: "atlas-open-" + d.id,
       cta: "Resume activity →",
     });
@@ -539,44 +698,58 @@ function atlasCandidates() {
       cta: "Resume activity →",
     });
   }
-  const jsLatest = new Map();
-  for (const a of s.jsAttempts ?? []) {
-    if (!a?.activityId || !isoDate(a.at)) continue;
-    const prev = jsLatest.get(a.activityId);
-    if (!prev || Date.parse(a.at) > Date.parse(prev.at)) jsLatest.set(a.activityId, a);
-  }
-  for (const d of s.jsDrafts ?? []) {
-    if (!d?.id) continue;
-    const item = getAtlasJsCurriculumItem(d.id);
-    if (!item) continue;
-    const att = jsLatest.get(d.id);
-    out.push({
-      rank: att ? 1 : 0,
-      at: isoDate(d.updatedAt),
-      labOrder: 2,
-      key: "atlas-js:" + d.id,
-      lab: "ATLAS · JavaScript experimental",
-      title: item.title,
-      detail: `Saved Module 2 JavaScript draft (experimental, no passport credit).${att?.outcome ? " Last result: " + att.outcome + "." : ""}`,
-      action: "atlas-js-open-activity:" + d.id,
-      cta: "Resume →",
-    });
-  }
-  for (const [id, att] of jsLatest) {
-    if ((s.jsDrafts ?? []).some((d) => d.id === id)) continue;
-    const item = getAtlasJsCurriculumItem(id);
-    if (!item) continue;
-    out.push({
-      rank: 1,
-      at: isoDate(att.at),
-      labOrder: 2,
-      key: "atlas-js:" + id,
-      lab: "ATLAS · JavaScript experimental",
-      title: item.title,
-      detail: "Last JavaScript tests saved (experimental, no passport credit).",
-      action: "atlas-js-open-activity:" + id,
-      cta: "Resume →",
-    });
+  // JavaScript candidates exist only when the experimental workspace is truly
+  // available (requested gate AND ready Runner configuration). Preserved JS
+  // records stay in storage/backups and are reported honestly by todayPage.
+  if (s.jsAvailable === true) {
+    const jsLatest = new Map();
+    for (const a of s.jsAttempts ?? []) {
+      if (!a?.activityId || !isoDate(a.at)) continue;
+      const prev = jsLatest.get(a.activityId);
+      if (!prev || Date.parse(a.at) > Date.parse(prev.at)) jsLatest.set(a.activityId, a);
+    }
+    for (const d of s.jsDrafts ?? []) {
+      if (!d?.id) continue;
+      const item = getAtlasJsCurriculumItem(d.id);
+      if (!item) continue;
+      const att = jsLatest.get(d.id);
+      const draftAt = isoDate(d.updatedAt);
+      const attAt = isoDate(att?.at);
+      const testedCurrent = Boolean(attAt && draftAt && Date.parse(draftAt) <= Date.parse(attAt));
+      const editedSinceTests = Boolean(attAt && draftAt && Date.parse(draftAt) > Date.parse(attAt));
+      const at = [draftAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+      out.push({
+        rank: testedCurrent ? 1 : 0,
+        at,
+        labOrder: 2,
+        key: "atlas-js:" + d.id,
+        lab: "ATLAS · JavaScript experimental",
+        title: item.title,
+        detail: testedCurrent
+          ? `Saved Module 2 JavaScript draft (experimental, no passport credit).${att?.outcome ? " Last result: " + att.outcome + "." : ""}`
+          : editedSinceTests
+            ? "Saved Module 2 JavaScript draft (experimental, no passport credit) — edited since the last tests, not tested yet."
+            : "Saved Module 2 JavaScript draft (experimental, no passport credit) — not tested yet.",
+        action: "atlas-js-open-activity:" + d.id,
+        cta: "Resume →",
+      });
+    }
+    for (const [id, att] of jsLatest) {
+      if ((s.jsDrafts ?? []).some((d) => d.id === id)) continue;
+      const item = getAtlasJsCurriculumItem(id);
+      if (!item) continue;
+      out.push({
+        rank: 1,
+        at: isoDate(att.at),
+        labOrder: 2,
+        key: "atlas-js:" + id,
+        lab: "ATLAS · JavaScript experimental",
+        title: item.title,
+        detail: "Last JavaScript tests saved (experimental, no passport credit).",
+        action: "atlas-js-open-activity:" + id,
+        cta: "Resume →",
+      });
+    }
   }
   return out;
 }
@@ -637,14 +810,59 @@ function todayPage() {
   const info = todayStateInfo();
   const candidate = resumeCandidate();
   const returning = info.state === "returning";
+  const errorIssues = info.issues.filter((i) => i.kind === "error");
+  const issuesHtml = info.issues.length
+    ? `<div class="notice stack" id="todayIssues" role="status" aria-live="polite">
+        <p id="todayAttention"><strong>${errorIssues.length ? "Some saved work could not be opened yet." : "Checking your saved work on this device."}</strong>${errorIssues.length ? " Existing files are untouched; you can still open the workspace concerned." : ""}</p>
+        <ul>${info.issues.map((i) => `<li data-today-issue="${esc(i.key)}:${esc(i.kind)}"><strong>${esc(i.section)}</strong> — ${esc(i.text)}</li>`).join("")}</ul>
+      </div>`
+    : "";
+  const unconfirmedHtml = info.unconfirmed.length
+    ? `<div class="notice stack" id="todayUnconfirmed" role="status" aria-live="polite">
+        <strong>Work kept in this tab is not confirmed saved yet.</strong>
+        <ul>${info.unconfirmed.map((i) => `<li data-today-unconfirmed="${esc(i.key)}"><strong>${esc(i.section)}</strong> — ${esc(i.text)}</li>`).join("")}</ul>
+      </div>`
+    : "";
+  const atlas = todayData.atlas;
+  const jsUnavailable = Boolean(atlasUI && atlas && atlas.jsAvailable === false && atlas.jsHasData);
+  let jsUnavailableHtml = "";
+  if (jsUnavailable) {
+    const drafts = atlas.jsDrafts?.length ?? 0;
+    const attempts = atlas.jsAttempts?.length ?? 0;
+    const reason = atlas.jsReason || "The experimental JavaScript workspace is not available in this mode.";
+    const disabledHint = !atlas.jsRequested ? " Open ?atlas=1&atlas-js=1 on loopback to reopen the JavaScript editor." : "";
+    jsUnavailableHtml = `<div class="notice stack" id="todayJsUnavailable" role="status" aria-live="polite">
+      <strong>Saved JavaScript Module 2 work is preserved, but the JavaScript workspace is currently unavailable.</strong>
+      <p>${drafts} JavaScript draft${drafts === 1 ? "" : "s"} and ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} are kept in ATLAS storage and included in native ATLAS v2 and global version 2 backups. No resume action is offered while the workspace is unavailable.${disabledHint}</p>
+      <p>${esc(reason)} JavaScript attempts never credit durable passport skills.</p>
+    </div>`;
+  }
+  const unavailableCard = `<section class="card hero" id="todayUnavailable" aria-labelledby="today-unavailable-title">
+    <div class="stack"><span class="eyebrow">Saved work unavailable</span><h1 id="today-unavailable-title">Some saved work could not be opened</h1>
+    <p class="muted">Nothing was deleted or overwritten. The sections listed above are kept untouched and your backups remain available. You can open the workspace concerned, export a backup, or browse the available labs.</p>
+    <div class="row"><button class="btn" type="button" data-action="backup">Open backup</button><button class="btn" type="button" data-action="lab">Browse labs</button></div></div>
+  </section>`;
+  const loadingCard = `<section class="card hero" id="today-loading-card" aria-labelledby="today-loading-title">
+    <div class="stack"><span class="eyebrow">Opening saved work</span><h1 id="today-loading-title">Checking your saved work on this device</h1>
+    <p class="muted">Your existing work is being read; it is not treated as empty before every storage has answered.</p></div>
+  </section>`;
+  const mainCard = candidate
+    ? todayResumeCard(candidate)
+    : errorIssues.length
+      ? unavailableCard
+      : !info.loaded && info.state === "loading"
+        ? loadingCard
+        : todayStartCard(info.state === "first" ? "h2" : "h1");
   return `<div id="today" data-today-state="${info.state}" data-today-loaded="${info.loaded ? "true" : "false"}" data-resume-kind="${candidate ? esc(candidate.key.split(":")[0]) : ""}">
-    ${info.state === "loading" ? '<p class="notice" id="todayLoading" role="status">Checking your saved work on this device…</p>' : ""}
-    ${info.state === "attention" ? '<p class="notice" id="todayAttention" role="status">Some saved work could not be opened yet. Existing files are untouched; you can still open the workspace concerned.</p>' : ""}
+    ${info.state === "loading" && !issuesHtml ? '<p class="notice" id="todayLoading" role="status">Checking your saved work on this device…</p>' : ""}
+    ${issuesHtml}
+    ${jsUnavailableHtml}
+    ${unconfirmedHtml}
     ${info.state === "first" ? `<section class="welcome"><div class="stack"><span class="eyebrow">Welcome to Skilltrail Academy</span><h1>Practise real work, one step at a time.</h1><p class="muted lead">Spreadsheets, Python, web pages: here you do the work, and you get feedback on every attempt. Your work stays on this device.</p></div></section>` : ""}
-    ${candidate ? todayResumeCard(candidate) : todayStartCard(info.state === "first" ? "h2" : "h1")}
+    ${mainCard}
     ${info.state === "first" ? `<section class="stack" aria-labelledby="how-title"><h2 id="how-title">How Academy works</h2><ol class="how clean"><li><div><b>Learn</b> — pick a lab and follow its steps. Each step says how long it takes.</div></li><li><div><b>Missions</b> — when you are ready, solve a full professional business case.</div></li><li><div><b>Passport</b> — every skill you show is recorded, on your own or with help, under each lab's policy.</div></li></ol></section><div class="callout"><div>Already use the Skilltrail mobile app? It teaches the ideas; Academy is where you apply them. Progress is <b>not shared</b> between the two yet.</div></div>` : ""}
     <div class="section quicklinks"><span class="eyebrow">Explore</span><div class="row"><button class="btn small" type="button" data-action="review">Reviews</button><button class="btn small" type="button" data-action="route">Your path →</button><button class="btn small" type="button" data-action="lab">Browse labs →</button></div></div>
-    ${returning ? todayTiles() : ""}
+    ${returning && !info.errors ? todayTiles() : ""}
     ${registry.reviewBanners().map((entry) => entry.html).join("")}
     ${sessionPacesHtml()}
   </div>`;

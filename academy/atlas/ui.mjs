@@ -1663,6 +1663,15 @@ export function createAtlasUI(ctx) {
   // confirmed snapshot (no write, no policy verdict recomputation).
   async function todaySummary() {
     await prepare();
+    // JavaScript availability includes the real activation gate and Runner
+    // configuration state; callers must never offer a dead resume action while
+    // the workspace is disabled/loading/unavailable. Bound the wait so an
+    // unresponsive config request never leaves Today stuck on loading.
+    await Promise.race([
+      jsWorkspace?.whenConfigSettled?.() ?? Promise.resolve(),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
+    const jsAvail = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
     const info = statusInfo();
     const doc = store?.confirmedSnapshot?.() ?? null;
     const drafts = doc?.drafts && typeof doc.drafts === "object" ? doc.drafts : {};
@@ -1675,7 +1684,10 @@ export function createAtlasUI(ctx) {
     const jsAssistance = Array.isArray(js?.assistanceEvents) ? js.assistanceEvents : [];
     const jsRevisions = js?.revisions && typeof js.revisions === "object" ? js.revisions : {};
     const countRevisions = (map) => Object.values(map).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0);
-    const unsavedCount = collectUnsavedCandidates().size + collectUnsavedJsCandidates().size;
+    const unsavedHtmlDrafts = [...collectUnsavedCandidates().entries()].map(([id, d]) => ({ id, at: typeof d?.at === "string" ? d.at : null }));
+    const unsavedJsDrafts = [...collectUnsavedJsCandidates().entries()].map(([id, d]) => ({ id, at: typeof d?.at === "string" ? d.at : null }));
+    const unsavedCount = unsavedHtmlDrafts.length + unsavedJsDrafts.length;
+    const jsHasData = Boolean(Object.keys(jsDrafts).length || jsAttempts.length || jsAssistance.length || countRevisions(jsRevisions));
     return {
       ready: Boolean(store),
       state: info.state,
@@ -1687,10 +1699,7 @@ export function createAtlasUI(ctx) {
           attempts.length ||
           helpEvents.length ||
           countRevisions(revisions) ||
-          Object.keys(jsDrafts).length ||
-          jsAttempts.length ||
-          jsAssistance.length ||
-          countRevisions(jsRevisions) ||
+          jsHasData ||
           unsavedCount,
       ),
       htmlDrafts: Object.entries(drafts).map(([id, draft]) => ({ id, updatedAt: typeof draft?.updatedAt === "string" ? draft.updatedAt : null })),
@@ -1700,6 +1709,11 @@ export function createAtlasUI(ctx) {
         passed: Boolean(attempt?.passed),
         outcome: typeof attempt?.outcome === "string" ? attempt.outcome : null,
       })),
+      jsRequested: Boolean(jsAvail.requested),
+      jsAvailable: Boolean(jsAvail.ready),
+      jsStatus: typeof jsAvail.status === "string" ? jsAvail.status : "unavailable",
+      jsReason: typeof jsAvail.reason === "string" ? jsAvail.reason : "",
+      jsHasData,
       jsDrafts: Object.entries(jsDrafts).map(([id, draft]) => ({ id, updatedAt: typeof draft?.updatedAt === "string" ? draft.updatedAt : null })),
       jsAttempts: jsAttempts.map((attempt) => ({
         activityId: typeof attempt?.activityId === "string" ? attempt.activityId : null,
@@ -1708,6 +1722,8 @@ export function createAtlasUI(ctx) {
       })),
       jsLastActivityId: typeof js?.preferences?.lastActivityId === "string" ? js.preferences.lastActivityId : null,
       jsAssistanceCount: jsAssistance.length,
+      unsavedHtmlDrafts,
+      unsavedJsDrafts,
       unsavedCount,
     };
   }
