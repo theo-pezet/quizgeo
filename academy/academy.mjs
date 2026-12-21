@@ -1182,7 +1182,10 @@ $("theme").dataset.action = "theme";
 // still remember it. Defaults to the system setting.
 const THEME_KEY = "skilltrail.academy.prefs.theme";
 function setTheme(dark, remember) {
+  // Sentier V2 (data-theme on <html>) and the historical `.dark` class on
+  // <body> are kept in lockstep; the saved preference format is unchanged.
   document.body.classList.toggle("dark", dark);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   if (remember)
     try {
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");

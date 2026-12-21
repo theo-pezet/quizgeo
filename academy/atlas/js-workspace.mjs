@@ -685,7 +685,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       `<textarea id="atlasJsCode" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${JS_MAX_CODE_CHARS}" aria-describedby="atlasJsEditorHelp">${esc(code)}</textarea>` +
       `<p class="tiny muted" id="atlasJsEditorHelp">Edit with the keyboard; Ctrl+Enter (or Cmd+Enter) runs the current code. Module 2 code is autosaved as JavaScript text in the local ATLAS database; it is untrusted text and is never executed when read, restored or imported. Changing it clears any displayed result, and a result arriving after a change is discarded. The demo document is a fixed Harbor &amp; Pine mini-cart built from the ATLAS HTML subset and is not saved.</p>` +
       `<div class="actions">` +
-      `<button id="atlasJsRun" class="btn primary" type="button" data-action="atlas-js-run"${disabled.run ? " disabled" : ""}>Run</button>` +
+      `<button id="atlasJsRun" class="btn" type="button" data-action="atlas-js-run"${disabled.run ? " disabled" : ""}>Run</button>` +
       `<button id="atlasJsRunTests" class="btn" type="button" data-action="atlas-js-run-tests"${disabled.runTests ? " disabled" : ""}>Run tests</button>` +
       `<button id="atlasJsStop" class="btn" type="button" data-action="atlas-js-stop"${disabled.stop ? " disabled" : ""}>Stop</button>` +
       `<button id="atlasJsClickButton" class="btn" type="button" data-action="atlas-js-click"${disabled.click ? " disabled" : ""}>Trigger click on #add-item (virtual DOM)</button>` +
