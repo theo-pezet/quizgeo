@@ -20,7 +20,10 @@ import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
 import { isAtlasPreviewEnabled } from "./atlas/activation.mjs";
-import { lessonById, LESSONS, lessonSkills } from "./content/index.mjs";
+import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
+import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
+import { atlasWorkItem } from "./atlas/content.mjs";
+import { getAtlasJsCurriculumItem } from "./atlas/js-curriculum-content.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -41,22 +44,56 @@ import {
   abandonImportJournal,
 } from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
-import { btn, esc, heading, labRows, navHtml } from "./ui-kit.mjs";
+import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
 import { createAtlasLabDefinition } from "./labs-atlas.mjs";
 import { loadVersion, showVersion } from "./version.mjs";
 
-const nav = [
-  ["home", "Overview"],
-  ["route", "Career path"],
-  ["lab", "Laboratories"],
-  ["review", "Reviews"],
-  ["mission", "Missions"],
-  ["book", "Formula library"],
-  ["skill", "Skill passport"],
-  ["backup", "Backup"],
+// Sentier V2 navigation (Lot 2). Visible buttons keep the historical action
+// names where existing journeys/tests rely on them (lab, mission, skill, book,
+// backup, home); the click handler also accepts the canonical new names
+// (today, learn, missions, passport, library) as navigation aliases.
+const NAV_MAIN = [
+  { key: "today", label: "Today", action: "today", icon: "home", sub: "What to do now", group: "primary", groupLabel: "Workspace" },
+  { key: "learn", label: "Learn", action: "lab", icon: "route", sub: "Labs and your path", group: "primary" },
+  { key: "missions", label: "Missions", action: "mission", icon: "mission", sub: "Real business cases", group: "primary" },
+  { key: "passport", label: "Passport", action: "skill", icon: "passport", sub: "What you can prove", group: "primary" },
+];
+const NAV_SECONDARY = [
+  { key: "library", label: "Library", action: "book", icon: "book", sub: "Formulas and words", group: "secondary" },
+  { key: "backup", label: "Backup", action: "backup", icon: "backup", sub: "Keep your work safe", group: "secondary" },
+  { key: "settings", label: "Settings", action: "settings", icon: "settings", sub: "Preferences on this device", group: "secondary" },
+];
+const NAV_ALL = [...NAV_MAIN, ...NAV_SECONDARY];
+const TABBAR = [
+  { key: "today", label: "Today", action: "today", icon: "home" },
+  { key: "learn", label: "Learn", action: "lab", icon: "route" },
+  { key: "missions", label: "Missions", action: "mission", icon: "mission" },
+  { key: "passport", label: "Passport", action: "skill", icon: "passport" },
+  { key: "more", label: "More", action: "more", icon: "more" },
+];
+// Static glossary for Library > Academy words (no user data, no network).
+const ACADEMY_WORDS = [
+  ["Lab", "A workspace where you practise one field for real: spreadsheets and finance, Python, or web pages."],
+  ["Your path", "The suggested order across labs towards your goal. Prerequisites are recommendations, not locks."],
+  ["Mission", "A long, realistic professional case: you analyse, decide and justify, like at work."],
+  ["Review", "A short check of something practised earlier, brought back later as a new case with no lesson shown first."],
+  ["Passport", "The record of the skills you have shown, with your best evidence for each one and the policy that decides it."],
+  ["Light", "5–10 minutes. Read a worked example; nothing is graded."],
+  ["Training", "15–25 minutes. Exercises with hints and solutions available when you need them; help is recorded."],
+  ["Deep work", "30–60 minutes. A professional case, on your own."],
+  ["On your own", "You passed without using anything the exercise counts as help."],
+  ["With help", "You used something the exercise counts as help: a hint, the worked solution, or in some labs the documentation. It is recorded as practice history, not as independent evidence."],
+  ["Practice history", "Every checked attempt kept on this device. A success is not the same as a skill level in the Passport."],
+  ["Evidence", "A checked success linked to a skill. The Passport level comes from the lab's rules and all the evidence for that skill."],
+  ["Know · Do · Explain", "Know: remember it. Do: compute or build it. Explain: say what it means for a business (Finance uses recall, apply and interpret)."],
+  ["Foundations", "The first module of a lab. No prerequisites."],
+  ["Version", "Your work and revisions are kept on this device; history is bounded and older revisions are never rewritten."],
+  ["Experimental lab", "Still being built. It only works when Academy runs locally with the experimental flag on, and may change."],
+  ["Check my answer", "Runs the checks and records an attempt according to the lab's policy. Run only tries code: your draft is saved, but a run is never evidence."],
+  ["Saved on this device", "Academy has no account: your work lives in this browser. A backup file is a copy made at one moment; later changes are not in the file."],
 ];
 const formulas = [
   [
@@ -90,10 +127,17 @@ const formulas = [
     "Not net profit; other costs are excluded.",
   ],
 ];
-let page = "home",
+let page = "today",
   session = 0,
   mode = "learn",
-  step = 0;
+  step = 0,
+  learnTab = "finance",
+  libraryTab = "formulas";
+// Read-only Today/Learn data loaded asynchronously from the existing stores.
+// `*Loaded` distinguishes "not read yet" from "read and empty".
+const todayData = { python: null, pythonLoaded: false, pythonError: null, atlas: null, atlasLoaded: false, atlasError: null };
+let todayRefresh = null;
+let todayRefreshSeq = 0;
 const $ = (id) => document.getElementById(id);
 function labrows(all = false) {
   return labRows(registry.all(), all);
@@ -103,21 +147,651 @@ const sessions = [
   ["Training", "15–25 min", "Practice with help when you need it."],
   ["Deep work", "30–60 min", "Work through a professional case."],
 ];
-function programmeCard() {
-  const last = lessonsUI.resume();
-  return `<div class="section panel"><span class="eyebrow">FINANCE & MARKETING ANALYTICS</span><h2>${last ? "Continue: " + esc(last.title) : "Start with the foundations"}</h2><p class="muted">${last ? "Pick up the lesson you opened last, or browse the programme." : "Ratios, percentages, margins and break-even: short lessons you can read without calculating, then practise step by step."}</p><div class="actions">${last ? btn("Resume →", "l-lesson-" + last.id, true) : btn("Start: Fractions and ratios →", "l-lesson-math.ratios", true)}${btn("Open the programme", "l-overview")}</div></div>`;
+const isoDate = (v) => (typeof v === "string" && Number.isFinite(Date.parse(v)) ? v : null);
+
+// Load real data for Today/Learn from the existing stores (read only). Until a
+// source has been read, its `*Loaded` flag is false: an unread store is never
+// presented as "no data" or "first visit".
+function refreshTodayData(force = false) {
+  if (todayRefresh && !force) return todayRefresh;
+  const seq = ++todayRefreshSeq;
+  const before = JSON.stringify(todayData);
+  if (!atlasUI) {
+    todayData.atlas = null;
+    todayData.atlasLoaded = true;
+    todayData.atlasError = null;
+  }
+  todayRefresh = (async () => {
+    const jobs = [
+      Promise.resolve()
+        .then(() => pythonUI.dataSnapshot())
+        .then((data) => {
+          if (seq !== todayRefreshSeq) return;
+          todayData.python = data;
+          todayData.pythonLoaded = true;
+          todayData.pythonError = null;
+        })
+        .catch((e) => {
+          if (seq !== todayRefreshSeq) return;
+          todayData.python = null;
+          todayData.pythonLoaded = true;
+          todayData.pythonError = e?.message ?? String(e);
+        }),
+    ];
+    if (atlasUI) {
+      jobs.push(
+        Promise.resolve()
+          .then(() => atlasUI.todaySummary())
+          .then((summary) => {
+            if (seq !== todayRefreshSeq) return;
+            todayData.atlas = summary;
+            todayData.atlasLoaded = true;
+            todayData.atlasError = summary?.error ?? summary?.problem ?? null;
+          })
+          .catch((e) => {
+            if (seq !== todayRefreshSeq) return;
+            todayData.atlas = null;
+            todayData.atlasLoaded = true;
+            todayData.atlasError = e?.message ?? String(e);
+          }),
+      );
+    }
+    await Promise.allSettled(jobs);
+    if (seq === todayRefreshSeq) {
+      todayRefresh = null;
+      const changed = JSON.stringify(todayData) !== before;
+      if (changed && (page === "today" || page === "learn")) {
+        const activeId = typeof document !== "undefined" ? document.activeElement?.id || null : null;
+        const hadFocus = typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body;
+        render();
+        if (activeId && document.getElementById(activeId)) document.getElementById(activeId).focus();
+        else if (hadFocus) {
+          const h = document.querySelector("#main h1");
+          if (h) {
+            h.tabIndex = -1;
+            h.focus();
+          }
+        }
+      }
+    }
+  })();
+  return todayRefresh;
 }
-function home() {
-  return (
-    heading(
-      "YOUR WORKSPACE",
-      "Build skills that transfer.",
-      "Your path toward becoming a marketing director with expertise in web development and AI.",
-    ) +
-    programmeCard() +
-    registry.reviewBanners().map((entry) => entry.html).join("") +
-    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
+
+function financeHasData() {
+  const s = state || {};
+  return Boolean(
+    (s.attempts?.length ?? 0) ||
+      Object.keys(s.pending ?? {}).length ||
+      (s.notes?.length ?? 0) ||
+      (s.games?.length ?? 0) ||
+      (s.helpEvents?.length ?? 0) ||
+      s.prefs?.last?.lessonId ||
+      (store?.unreadable?.().length ?? 0),
   );
+}
+function pythonHasData() {
+  const d = todayData.python;
+  if (!d) return false;
+  if ((d.attempts?.length ?? 0) || (d.help?.length ?? 0) || Object.keys(d.exercises ?? {}).length || Object.keys(d.projects ?? {}).length) return true;
+  try {
+    return Boolean(pythonUI.pendingSessionDraft?.());
+  } catch {
+    return false;
+  }
+}
+function atlasHasData() {
+  return Boolean(todayData.atlas?.hasData);
+}
+function todayStateInfo() {
+  const finance = financeHasData();
+  const python = pythonHasData();
+  const atlas = atlasUI ? atlasHasData() : false;
+  const loaded = todayData.pythonLoaded && todayData.atlasLoaded;
+  const errors = Boolean(todayData.pythonError || todayData.atlasError || (store?.unreadable?.().length ?? 0));
+  const hasData = finance || python || atlas;
+  const stateName = hasData ? "returning" : !loaded ? "loading" : errors ? "attention" : "first";
+  return { state: stateName, loaded, hasData, errors, finance, python, atlas };
+}
+
+// Resume priority (documented in SENTIER-V2.md):
+//   rank 0 = open draft/pending case/project (unfinished work),
+//   rank 1 = most recent checked attempt or saved note,
+//   rank 2 = last opened Finance lesson (no stored timestamp).
+// Inside a rank: most recent real timestamp first, then fixed lab order
+// Finance, Python, ATLAS, then a stable key. Nothing is invented: entries
+// come only from stored records.
+function financeCandidates() {
+  const out = [];
+  const s = state || {};
+  for (const [slot, p] of Object.entries(s.pending ?? {})) {
+    if (!p) continue;
+    const at = isoDate(p.startedAt);
+    if (slot === "train" || slot === "pro") {
+      out.push({
+        rank: 0,
+        at,
+        labOrder: 0,
+        key: "pending:" + slot,
+        lab: "Finance & Analytics",
+        title: "Customer acquisition cost · " + (slot === "train" ? "Training" : "Deep work"),
+        detail: "Open practice case in progress — not checked yet.",
+        action: "mode-" + slot,
+        cta: "Resume case →",
+      });
+    } else if (slot.startsWith("ex:")) {
+      const [lessonId, itemId] = slot.slice(3).split("/");
+      const l = lessonById[lessonId];
+      if (!l) continue;
+      const it = [...(l.exercises ?? []), ...(l.checks ?? [])].find((x) => x.id === itemId);
+      out.push({
+        rank: 0,
+        at,
+        labOrder: 0,
+        key: "pending:" + slot,
+        lab: "Finance & Analytics",
+        title: l.title + (it?.title ? " · " + it.title : ""),
+        detail: "Open exercise draft — not checked yet.",
+        action: `l-item-${lessonId}|${itemId}`,
+        lessonAction: "l-lesson-" + lessonId,
+        cta: "Resume exercise →",
+      });
+    } else if (slot.startsWith("rv:")) {
+      const m = /^rv:([^/]+)\/([^@]+)@(.+)$/.exec(slot);
+      const l = m ? lessonById[m[1]] : null;
+      if (l) {
+        out.push({
+          rank: 0,
+          at,
+          labOrder: 0,
+          key: "pending:" + slot,
+          lab: "Finance & Analytics",
+          title: "Review · " + l.title,
+          detail: "Review in progress.",
+          action: m ? `l-review-${m[1]}|${m[2]}|${m[3]}` : "review",
+          cta: "Resume review →",
+        });
+      }
+    }
+  }
+  const attempts = Array.isArray(s.attempts) ? s.attempts.filter((a) => a && isoDate(a.at)) : [];
+  if (attempts.length) {
+    const last = [...attempts].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    if (last.lessonId && lessonById[last.lessonId]) {
+      out.push({
+        rank: 1,
+        at: last.at,
+        labOrder: 0,
+        key: "attempt:" + last.id,
+        lab: "Finance & Analytics",
+        title: lessonById[last.lessonId].title,
+        detail: `Last checked attempt · ${score(last)}/${last.skills?.length ?? 0} correct · ${attemptLabel(state, last)}`,
+        action: "l-lesson-" + last.lessonId,
+        cta: "Resume →",
+      });
+    } else if (last.mode) {
+      const m = last.mode === "train" ? "train" : "pro";
+      out.push({
+        rank: 1,
+        at: last.at,
+        labOrder: 0,
+        key: "attempt:" + last.id,
+        lab: "Finance & Analytics",
+        title: "Customer acquisition cost · " + (m === "train" ? "Training" : "Deep work"),
+        detail: `Last checked attempt · ${score(last)}/${last.skills?.length ?? 0} correct · ${attemptLabel(state, last)}`,
+        action: "mode-" + m,
+        cta: "Resume →",
+      });
+    }
+  }
+  const notes = Array.isArray(s.notes) ? s.notes.filter((n) => n && isoDate(n.at)) : [];
+  if (notes.length) {
+    const lastNote = [...notes].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    out.push({
+      rank: 1,
+      at: lastNote.at,
+      labOrder: 0,
+      key: "note:" + lastNote.id,
+      lab: "Finance & Analytics",
+      title: "Customer acquisition cost · Deep work",
+      detail: "Recommendation saved on this device.",
+      action: "mode-pro",
+      cta: "Resume →",
+    });
+  }
+  const lessonId = s.prefs?.last?.lessonId;
+  if (lessonId && lessonById[lessonId]) {
+    out.push({
+      rank: 2,
+      at: null,
+      labOrder: 0,
+      key: "last:" + lessonId,
+      lab: "Finance & Analytics",
+      title: lessonById[lessonId].title,
+      detail: "Last lesson opened on this device.",
+      action: "l-lesson-" + lessonId,
+      cta: "Resume →",
+    });
+  }
+  return out;
+}
+
+function pythonCandidates() {
+  const out = [];
+  const d = todayData.python;
+  if (!d) return out;
+  const attempts = Array.isArray(d.attempts) ? d.attempts : [];
+  const latestAttempt = (exId) => {
+    let best = null;
+    for (const a of attempts) if (a && a.exerciseId === exId && isoDate(a.at) && (!best || Date.parse(a.at) > Date.parse(best.at))) best = a;
+    return best;
+  };
+  const attemptDetail = (att) => `Last test run · ${att.passed}/${att.total} tests passed${att.ok ? " (all passed)" : ""}.`;
+  const savedExercises = d.exercises && typeof d.exercises === "object" ? d.exercises : {};
+  for (const [exId, entry] of Object.entries(savedExercises)) {
+    const ex = pyExerciseById[exId];
+    if (!ex) continue;
+    const revs = Array.isArray(entry?.revisions) ? entry.revisions : [];
+    const lastRev = revs.filter((r) => isoDate(r?.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] ?? null;
+    const att = latestAttempt(exId);
+    const at = [isoDate(lastRev?.at), isoDate(att?.at)].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+    out.push({
+      rank: att ? 1 : 0,
+      at,
+      labOrder: 1,
+      key: "py:" + exId,
+      lab: "Python Workspace",
+      title: ex.title,
+      detail: att ? attemptDetail(att) : "Draft saved on this device — not tested yet.",
+      action: "py-open-" + exId,
+      cta: "Resume exercise →",
+    });
+  }
+  const attByEx = new Map();
+  for (const a of attempts) {
+    if (!a || !a.exerciseId || savedExercises[a.exerciseId] || !isoDate(a.at)) continue;
+    const ex = pyExerciseById[a.exerciseId];
+    if (!ex) continue;
+    const prev = attByEx.get(a.exerciseId);
+    if (!prev || Date.parse(a.at) > Date.parse(prev.at)) attByEx.set(a.exerciseId, a);
+  }
+  for (const [exId, att] of attByEx) {
+    const ex = pyExerciseById[exId];
+    out.push({
+      rank: 1,
+      at: att.at,
+      labOrder: 1,
+      key: "py:" + exId,
+      lab: "Python Workspace",
+      title: ex.title,
+      detail: attemptDetail(att),
+      action: "py-open-" + exId,
+      cta: "Resume exercise →",
+    });
+  }
+  for (const [pid, project] of Object.entries(d.projects ?? {})) {
+    const files = project?.files && typeof project.files === "object" ? Object.keys(project.files).length : 0;
+    out.push({
+      rank: 0,
+      at: isoDate(project?.updatedAt),
+      labOrder: 1,
+      key: "pyp:" + pid,
+      lab: "Python Workspace",
+      title: "Project: " + pid,
+      detail: `Multi-file project · ${files} file${files === 1 ? "" : "s"} saved on this device.`,
+      action: "py-pjopen-" + pid,
+      cta: "Resume project →",
+    });
+  }
+  const pending = pythonUI.pendingSessionDraft?.();
+  if (pending?.project) {
+    out.push({
+      rank: 0,
+      at: null,
+      labOrder: 1,
+      key: "pyp-draft:" + pending.project,
+      lab: "Python Workspace",
+      title: "Project: " + pending.project,
+      detail: "Code typed in this tab has not been saved yet.",
+      action: "py-pjopen-" + pending.project,
+      cta: "Resume project →",
+    });
+  } else if (pending?.exercise) {
+    const ex = pyExerciseById[pending.exercise];
+    if (ex) {
+      out.push({
+        rank: 0,
+        at: null,
+        labOrder: 1,
+        key: "py-draft:" + pending.exercise,
+        lab: "Python Workspace",
+        title: ex.title,
+        detail: "Code typed in this tab has not been saved yet.",
+        action: "py-open-" + pending.exercise,
+        cta: "Resume exercise →",
+      });
+    }
+  }
+  return out;
+}
+
+function atlasCandidates() {
+  const out = [];
+  const s = todayData.atlas;
+  if (!s) return out;
+  const htmlLatest = new Map();
+  for (const a of s.htmlAttempts ?? []) {
+    if (!a?.activityId || !isoDate(a.at)) continue;
+    const prev = htmlLatest.get(a.activityId);
+    if (!prev || Date.parse(a.at) > Date.parse(prev.at)) htmlLatest.set(a.activityId, a);
+  }
+  for (const d of s.htmlDrafts ?? []) {
+    if (!d?.id) continue;
+    const item = atlasWorkItem(d.id);
+    const att = htmlLatest.get(d.id);
+    out.push({
+      rank: att ? 1 : 0,
+      at: isoDate(d.updatedAt),
+      labOrder: 2,
+      key: "atlas:" + d.id,
+      lab: "ATLAS · Web development",
+      title: item?.title ?? d.id,
+      detail: att ? `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.` : "Saved HTML/CSS draft on this device — not checked yet.",
+      action: "atlas-open-" + d.id,
+      cta: "Resume activity →",
+    });
+  }
+  for (const [id, att] of htmlLatest) {
+    if ((s.htmlDrafts ?? []).some((d) => d.id === id)) continue;
+    const item = atlasWorkItem(id);
+    if (!item) continue;
+    out.push({
+      rank: 1,
+      at: isoDate(att.at),
+      labOrder: 2,
+      key: "atlas:" + id,
+      lab: "ATLAS · Web development",
+      title: item.title,
+      detail: `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.`,
+      action: "atlas-open-" + id,
+      cta: "Resume activity →",
+    });
+  }
+  const jsLatest = new Map();
+  for (const a of s.jsAttempts ?? []) {
+    if (!a?.activityId || !isoDate(a.at)) continue;
+    const prev = jsLatest.get(a.activityId);
+    if (!prev || Date.parse(a.at) > Date.parse(prev.at)) jsLatest.set(a.activityId, a);
+  }
+  for (const d of s.jsDrafts ?? []) {
+    if (!d?.id) continue;
+    const item = getAtlasJsCurriculumItem(d.id);
+    if (!item) continue;
+    const att = jsLatest.get(d.id);
+    out.push({
+      rank: att ? 1 : 0,
+      at: isoDate(d.updatedAt),
+      labOrder: 2,
+      key: "atlas-js:" + d.id,
+      lab: "ATLAS · JavaScript experimental",
+      title: item.title,
+      detail: `Saved Module 2 JavaScript draft (experimental, no passport credit).${att?.outcome ? " Last result: " + att.outcome + "." : ""}`,
+      action: "atlas-js-open-activity:" + d.id,
+      cta: "Resume →",
+    });
+  }
+  for (const [id, att] of jsLatest) {
+    if ((s.jsDrafts ?? []).some((d) => d.id === id)) continue;
+    const item = getAtlasJsCurriculumItem(id);
+    if (!item) continue;
+    out.push({
+      rank: 1,
+      at: isoDate(att.at),
+      labOrder: 2,
+      key: "atlas-js:" + id,
+      lab: "ATLAS · JavaScript experimental",
+      title: item.title,
+      detail: "Last JavaScript tests saved (experimental, no passport credit).",
+      action: "atlas-js-open-activity:" + id,
+      cta: "Resume →",
+    });
+  }
+  return out;
+}
+
+function resumeCandidate() {
+  const all = [...financeCandidates(), ...pythonCandidates(), ...atlasCandidates()];
+  if (!all.length) return null;
+  return all.slice().sort((a, b) => {
+    if (a.rank !== b.rank) return a.rank - b.rank;
+    const ta = a.at ? Date.parse(a.at) : -Infinity;
+    const tb = b.at ? Date.parse(b.at) : -Infinity;
+    if (ta !== tb) return tb - ta;
+    if (a.labOrder !== b.labOrder) return a.labOrder - b.labOrder;
+    return String(a.key).localeCompare(String(b.key));
+  })[0];
+}
+
+function todayResumeCard(c) {
+  return `<section class="card hero" id="today-resume" aria-labelledby="today-resume-title">
+    <div class="stack">
+      <span class="eyebrow">Continue where you left off</span>
+      <h1 id="today-resume-title">Continue: ${esc(c.title)}</h1>
+      <p class="muted">${esc(c.lab)}</p>
+      <p>${esc(c.detail)}</p>
+      <div class="row"><button class="btn primary" type="button" data-action="${esc(c.action)}">${esc(c.cta)}</button>${c.lessonAction ? `<button class="btn" type="button" data-action="${esc(c.lessonAction)}">Open the lesson</button>` : ""}<button class="btn" type="button" data-action="lab">Browse labs</button></div>
+    </div>
+  </section>`;
+}
+function todayStartCard(tag = "h1") {
+  const t = tag === "h2" ? "h2" : "h1";
+  const last = lessonsUI.resume();
+  if (last) {
+    return `<section class="card hero" id="today-start" aria-labelledby="today-start-title">
+      <div class="stack"><span class="eyebrow">Continue where you left off</span><${t} id="today-start-title">Continue: ${esc(last.title)}</${t}>
+      <p class="muted">Finance &amp; Analytics</p><p>Last lesson opened on this device.</p>
+      <div class="row"><button class="btn primary" type="button" data-action="l-lesson-${esc(last.id)}">Resume →</button><button class="btn" type="button" data-action="l-overview">Open the programme</button></div></div>
+    </section>`;
+  }
+  return `<section class="card hero" id="today-start" aria-labelledby="today-start-title">
+    <div class="stack"><span class="eyebrow">Start here</span><${t} id="today-start-title">Start with the foundations</${t}>
+    <p class="muted">Ratios, percentages, margins and break-even: short lessons you can read without calculating, then practise step by step.</p>
+    <div class="row"><button class="btn primary" type="button" data-action="l-lesson-math.ratios">Start: Fractions and ratios →</button><button class="btn" type="button" data-action="l-overview">Open the programme</button></div></div>
+  </section>`;
+}
+function todayTiles() {
+  const due = lessonsUI.dueReviewCount();
+  const mission = lessonsUI.missionSummaries()[0];
+  return `<div class="grid-3 today-tiles section">
+    <button class="card tile" type="button" data-action="review"><span class="small muted">Reviews</span><b>${due ? `${due} to review` : "Nothing due yet"}</b><span class="small muted">Quick checks of past lessons</span><span class="go">Open reviews →</span></button>
+    <button class="card tile" type="button" data-action="mission"><span class="small muted">Mission</span><b>${esc(mission ? mission.title.replace(/^Mission: /, "") : "Missions")}</b><span class="small muted">${esc(mission ? mission.status : "Professional cases")}</span><span class="go">Open missions →</span></button>
+    <button class="card tile" type="button" data-action="skill"><span class="small muted">Passport</span><b>What you can prove</b><span class="small muted">Skills and evidence from your checked work, under each lab's policy</span><span class="go">Open passport →</span></button>
+  </div>`;
+}
+function sessionPacesHtml() {
+  return `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div>`;
+}
+function todayPage() {
+  const info = todayStateInfo();
+  const candidate = resumeCandidate();
+  const returning = info.state === "returning";
+  return `<div id="today" data-today-state="${info.state}" data-today-loaded="${info.loaded ? "true" : "false"}" data-resume-kind="${candidate ? esc(candidate.key.split(":")[0]) : ""}">
+    ${info.state === "loading" ? '<p class="notice" id="todayLoading" role="status">Checking your saved work on this device…</p>' : ""}
+    ${info.state === "attention" ? '<p class="notice" id="todayAttention" role="status">Some saved work could not be opened yet. Existing files are untouched; you can still open the workspace concerned.</p>' : ""}
+    ${info.state === "first" ? `<section class="welcome"><div class="stack"><span class="eyebrow">Welcome to Skilltrail Academy</span><h1>Practise real work, one step at a time.</h1><p class="muted lead">Spreadsheets, Python, web pages: here you do the work, and you get feedback on every attempt. Your work stays on this device.</p></div></section>` : ""}
+    ${candidate ? todayResumeCard(candidate) : todayStartCard(info.state === "first" ? "h2" : "h1")}
+    ${info.state === "first" ? `<section class="stack" aria-labelledby="how-title"><h2 id="how-title">How Academy works</h2><ol class="how clean"><li><div><b>Learn</b> — pick a lab and follow its steps. Each step says how long it takes.</div></li><li><div><b>Missions</b> — when you are ready, solve a full professional business case.</div></li><li><div><b>Passport</b> — every skill you show is recorded, on your own or with help, under each lab's policy.</div></li></ol></section><div class="callout"><div>Already use the Skilltrail mobile app? It teaches the ideas; Academy is where you apply them. Progress is <b>not shared</b> between the two yet.</div></div>` : ""}
+    <div class="section quicklinks"><span class="eyebrow">Explore</span><div class="row"><button class="btn small" type="button" data-action="review">Reviews</button><button class="btn small" type="button" data-action="route">Your path →</button><button class="btn small" type="button" data-action="lab">Browse labs →</button></div></div>
+    ${returning ? todayTiles() : ""}
+    ${registry.reviewBanners().map((entry) => entry.html).join("")}
+    ${sessionPacesHtml()}
+  </div>`;
+}
+
+function pathSection() {
+  return `<section class="section" id="path" tabindex="-1" aria-labelledby="path-title">
+    <div class="page-head"><span class="eyebrow">Your path</span><h2 id="path-title">Marketing director</h2><p class="muted">A progressive pathway from foundational knowledge to real-world decisions and projects.</p></div>
+    <div class="rows">${[
+      ["01", "Financial fundamentals", "Learn how revenue, costs and acquisition interact."],
+      ["02", "Acquisition & measurement", "Evaluate channels and experiments."],
+      ["03", "Strategy & leadership", "Allocate resources and defend decisions."],
+      ["04", "Web development & AI", "Build and evaluate useful digital systems."],
+    ]
+      .map((r, i) => `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${i === 0 ? btn("Explore", "start") : '<span class="status">Planned</span>'}</div>`)
+      .join("")}</div>
+  </section>`;
+}
+
+function learnTabsHtml() {
+  const tabs = [
+    { key: "finance", label: "Finance & Analytics", action: "learn-tab-finance" },
+    { key: "python", label: "Python Workspace", action: "learn-tab-python" },
+    ...(atlasUI ? [{ key: "atlas", label: "ATLAS", action: "learn-tab-atlas", exp: true }] : []),
+    { key: "planned", label: "Coming later", action: "learn-tab-planned" },
+  ];
+  if (!tabs.some((t) => t.key === learnTab)) learnTab = "finance";
+  return `<div class="labtabs" role="tablist" aria-label="Labs">${tabs
+    .map(
+      (t) =>
+        `<button type="button" role="tab" id="learn-tab-${t.key}" aria-selected="${learnTab === t.key}" aria-controls="learn-labpanel" tabindex="${learnTab === t.key ? 0 : -1}" data-action="${t.action}" data-lab-key="${t.key}">${esc(t.label)}${t.exp ? ' <span class="chip exp">Experimental</span>' : ""}</button>`,
+    )
+    .join("")}</div>`;
+}
+function learnFinancePanel() {
+  const idx = registry.indexOf("finance");
+  const attempts = Array.isArray(state?.attempts) ? state.attempts : [];
+  const practised = new Set(attempts.filter((a) => a?.lessonId).map((a) => a.lessonId));
+  const lessonsTotal = CHAPTERS.reduce((n, c) => n + c.lessons.length, 0);
+  let nowSet = false;
+  const trail = CHAPTERS.map((c, i) => {
+    const done = c.lessons.filter((lid) => practised.has(lid)).length;
+    const cls = !c.lessons.length ? "goal" : done === c.lessons.length && c.lessons.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
+    const meta = c.lessons.length ? `${done}/${c.lessons.length} practised` : "Planned";
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i + 1}</span><span class="t">${esc(c.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : cls === "goal" ? " (goal)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+  }).join("");
+  return `<div class="labpanel">
+    <div class="card stack"><div class="row"><h2>Finance &amp; Analytics</h2><span class="spacer"></span><span class="small muted">${practised.size ? `${practised.size} lesson${practised.size === 1 ? "" : "s"} practised` : "Not started"}</span></div>
+      <p class="small muted">Nine chapters, ${lessonsTotal} lessons, spreadsheet exercises, decision simulators and professional missions, on the numbers of fictional shops.</p>
+      <ol class="trail">${trail}</ol>
+      <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${practised.size || lessonsUI.resume() ? "Continue Finance & Analytics →" : "Start Finance & Analytics →"}</button></div>
+    </div>
+    <aside class="stack">
+      <div class="card soft stack"><h3>In this lab</h3><ul class="small"><li>Short lessons with worked examples</li><li>Spreadsheet exercises with checks</li><li>Decision simulators and professional missions</li></ul></div>
+      <button class="card tile" type="button" data-action="review"><b>${lessonsUI.dueReviewCount() ? `${lessonsUI.dueReviewCount()} to review` : "Reviews"}</b><span class="small muted">${lessonsUI.dueReviewCount() ? "Quick checks ready now" : "Nothing due yet"}</span><span class="go">Open reviews →</span></button>
+      <div class="card soft stack"><h3>Session length</h3><p class="small">Every step shows its pace: Light, Training or Deep work.</p></div>
+    </aside>
+  </div>`;
+}
+function learnPythonPanel() {
+  const idx = registry.indexOf("python");
+  const data = todayData.python;
+  const loaded = todayData.pythonLoaded;
+  const attempts = Array.isArray(data?.attempts) ? data.attempts : [];
+  const passed = new Set(attempts.filter((a) => a?.ok && a.exerciseId).map((a) => a.exerciseId));
+  const tried = new Set(attempts.filter((a) => a?.exerciseId).map((a) => a.exerciseId));
+  const codeIds = new Set(Object.keys(data?.exercises ?? {}));
+  const projects = Object.keys(data?.projects ?? {}).length;
+  let nowSet = false;
+  const trail = PY_MODULES.map((m, i) => {
+    const ids = m.exercises.map((e) => e.id);
+    const p = ids.filter((id) => passed.has(id)).length;
+    const t = ids.filter((id) => tried.has(id) || codeIds.has(id)).length;
+    const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet && (t > 0 || i === 0) ? ((nowSet = true), "now") : "";
+    const meta = !loaded ? (todayData.pythonError ? "Could not be read" : "Opening saved work…") : `${t}/${ids.length} tried · ${p} passed`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span><span class="t">${esc(m.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+  }).join("");
+  return `<div class="labpanel">
+    <div class="card stack"><div class="row"><h2>Python Workspace</h2><span class="spacer"></span><span class="small muted">${loaded ? (tried.size || projects || codeIds.size ? `${passed.size} passed · ${projects} project${projects === 1 ? "" : "s"}` : "Not started") : todayData.pythonError ? "Could not be read" : "Opening saved work…"}</span></div>
+      <p class="small muted">Write and run real Python in your browser, on marketing and finance tasks. Real Python runs on this device; some scientific modules need extra packages.</p>
+      <ol class="trail">${trail}</ol>
+      <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${tried.size || codeIds.size || projects ? "Continue Python Workspace →" : "Open Python Workspace →"}</button></div>
+    </div>
+    <aside class="stack">
+      <div class="card soft stack"><h3>In this lab</h3><ul class="small"><li>Real Python, run on this device</li><li>NumPy, pandas, SciPy and Matplotlib where installed</li><li>Multi-file projects</li></ul></div>
+      <div class="card soft stack"><h3>First time only</h3><p class="small">Python takes a few seconds to load the first time you open an exercise.</p></div>
+    </aside>
+  </div>`;
+}
+function learnAtlasPanel() {
+  const idx = registry.indexOf("atlas");
+  const lab = registry.get("atlas");
+  const modules = lab?.content?.modules?.() ?? [];
+  const activities = lab?.content?.activities?.() ?? [];
+  const summary = todayData.atlas;
+  const loaded = todayData.atlasLoaded;
+  const passed = new Set((summary?.htmlAttempts ?? []).filter((a) => a?.passed && a?.activityId).map((a) => a.activityId));
+  let nowSet = false;
+  const trail = modules.map((m, i) => {
+    const ids = activities.filter((a) => a.moduleId === m.id).map((a) => a.id);
+    const p = ids.filter((id) => passed.has(id)).length;
+    const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
+    const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span><span class="t">${esc(m.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+  }).join("");
+  return `<div class="labpanel">
+    <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
+      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. Only the modules present in this local build are listed; JavaScript is experimental and never credits the durable passport.</p>
+      <ol class="trail">${trail}</ol>
+      <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">Open ATLAS lab →</button></div>
+    </div>
+    <aside class="stack"><div class="callout warn"><div><b>Not publicly available.</b> ATLAS only runs when Academy is started locally with the experiment switched on (<code>?atlas=1</code> on loopback).</div></div></aside>
+  </div>`;
+}
+function learnPlannedPanel() {
+  const planned = registry.planned();
+  return `<div class="stack"><p class="muted">These labs are planned. They have no content yet — they appear here so you know where Academy is going.</p><div class="grid-3">${planned
+    .map((lab) => `<div class="card flat stack planned-card"><b>${esc(lab.name)}</b><span class="small muted">${esc(lab.description)}</span><span class="small muted">Planned</span></div>`)
+    .join("")}</div></div>`;
+}
+function learnPage() {
+  const panel = learnTab === "python" ? learnPythonPanel() : learnTab === "atlas" && atlasUI ? learnAtlasPanel() : learnTab === "planned" ? learnPlannedPanel() : learnFinancePanel();
+  return `<div id="learn">
+    <div class="page-head"><span class="eyebrow">Learn</span><h1>Your labs</h1><p class="intro">Each lab is a workspace where you do the work. Steps are in the suggested order — your path towards <b>Marketing director with web and AI skills</b>.</p><div class="row"><button class="btn small" type="button" data-action="review">Reviews</button><button class="btn small" type="button" data-action="route">Your path →</button></div></div>
+    <p class="notice" id="labNote" role="status" tabindex="-1" hidden></p>
+    ${learnTabsHtml()}
+    <section id="learn-labpanel" role="tabpanel" aria-labelledby="learn-tab-${learnTab}" tabindex="0" class="section">${panel}</section>
+    ${pathSection()}
+    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? "ATLAS stays conditional on its local experimental activation; planned labs have no content or route." : "Planned labs have no content or route yet."}</p></section>
+  </div>`;
+}
+function settingsPage() {
+  const dark = document.body.classList.contains("dark");
+  let editor = false;
+  try {
+    editor = localStorage.getItem("skilltrail.academy.prefs.pyeditor") === "codemirror";
+  } catch {}
+  return `<div id="settings">
+    <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Saved on this device and included in your backup. Only preferences that really exist are shown here.</p></div>
+    <section class="section card stack" aria-labelledby="settings-appearance"><h2 id="settings-appearance">Appearance</h2>
+      <div class="field"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${!dark}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${dark}">Dark</button></div></div>
+      <p class="tiny muted">Stored in the existing theme preference (light or dark) and restored on reload. The moon button in the header switches it from any screen.</p>
+    </section>
+    <section class="section card stack" aria-labelledby="settings-editor"><h2 id="settings-editor">Code editor</h2>
+      <label class="check"><input type="checkbox" id="pyEditorPref"${editor ? " checked" : ""}> Use CodeMirror in Python projects (beta): syntax colours, line numbers, search.</label>
+      <p class="tiny muted">Existing preference, shared with the Python projects page and included in backups.</p>
+    </section>
+    <section class="section card stack" aria-labelledby="settings-keys"><h2 id="settings-keys">Keyboard shortcuts</h2>
+      <div class="tablewrap"><table class="table"><caption class="sr">Shortcuts</caption><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></td><td>Run code in the Python / JavaScript editor</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Indent / unindent in the editor</td></tr>
+        <tr><td><kbd>Esc</kbd> then <kbd>Tab</kbd></td><td>Leave the editor</td></tr>
+        <tr><td>Arrow keys</td><td>Move between spreadsheet cells</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd></td><td>Search in the optional CodeMirror editor</td></tr>
+      </tbody></table></div>
+    </section>
+  </div>`;
+}
+function morePage() {
+  const due = lessonsUI.dueReviewCount();
+  return `<div id="more">
+    <div class="page-head"><span class="eyebrow">More</span><h1>More</h1><p class="intro">Every other destination: reviews, library, backup and settings.</p></div>
+    <div class="stack">
+      <button class="card row tile" type="button" data-action="review"><b>Reviews</b><span class="spacer"></span><span class="small muted">${due ? `${due} to review` : "Nothing due yet"}</span><span aria-hidden="true">›</span></button>
+      <button class="card row tile" type="button" data-action="book"><b>Library</b><span class="spacer"></span><span class="small muted">formulas and words</span><span aria-hidden="true">›</span></button>
+      <button class="card row tile" type="button" data-action="backup"><b>Backup</b><span class="spacer"></span><span class="small muted">export and import</span><span aria-hidden="true">›</span></button>
+      <button class="card row tile" type="button" data-action="settings"><b>Settings</b><span class="spacer"></span><span class="small muted">theme and editor</span><span aria-hidden="true">›</span></button>
+    </div>
+  </div>`;
 }
 function workspace() {
   const learn = mode === "learn",
@@ -149,13 +823,17 @@ function workspace() {
   );
 }
 function library() {
+  const tab = libraryTab === "words" ? "words" : "formulas";
   return (
     heading(
-      "REFERENCE",
-      "Formula library",
-      "Find the definition, formula, worked example and professional limitations of a metric.",
+      "LIBRARY",
+      "Formulas and words",
+      "Every formula used in the labs and every Academy word, in one place.",
     ) +
-    `${resume()}<input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div>`
+    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button></div>` +
+    (tab === "words"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><div class="tablewrap"><table class="table"><caption class="sr">Academy words</caption><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${ACADEMY_WORDS.map(([w, d]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`
+      : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
   );
 }
 // Lesson formulas, after the acquisition formulas. Opening one records a
@@ -179,37 +857,9 @@ function formulaItems(q) {
         .join("")
     : "<p>No matching formula.</p>";
 }
+// Legacy Career path destination: merged visually into Learn's "Your path".
 function career() {
-  return (
-    heading(
-      "YOUR CAREER",
-      "Marketing director",
-      "A progressive pathway from foundational knowledge to real-world decisions and projects.",
-    ) +
-    `<div class="section rows">${[
-      [
-        "01",
-        "Financial fundamentals",
-        "Learn how revenue, costs and acquisition interact.",
-      ],
-      ["02", "Acquisition & measurement", "Evaluate channels and experiments."],
-      [
-        "03",
-        "Strategy & leadership",
-        "Allocate resources and defend decisions.",
-      ],
-      [
-        "04",
-        "Web development & AI",
-        "Build and evaluate useful digital systems.",
-      ],
-    ]
-      .map(
-        (r, i) =>
-          `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${i === 0 ? btn("Explore", "start") : '<span class="status">Planned</span>'}</div>`,
-      )
-      .join("")}</div>`
-  );
+  return learnPage();
 }
 function missions() {
   return (
@@ -236,26 +886,60 @@ function labCatalogPage() {
     '</div><div class="notice" id="labNote">' + esc(note) + "</div>"
   );
 }
+const PAGE_LABELS = { today: "Today", learn: "Learn", missions: "Missions", passport: "Passport", library: "Library", backup: "Backup", settings: "Settings", more: "More" };
 function render() {
   const owned = registry.page(page);
-  const active = owned ? owned.activeNav : page;
-  $("nav").innerHTML = navHtml(nav, active);
-  $("crumb").textContent = owned ? owned.crumb : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
-  $("main").innerHTML = owned
-    ? owned.html
-    : page === "home"
-      ? home()
-      : page === "book"
-        ? library()
-        : page === "skill"
-          ? passport()
-          : page === "backup"
-            ? backupPage()
-            : page === "route"
-              ? career()
-              : page === "mission"
-                ? missions()
-                : labCatalogPage();
+  const reviewsPage = page === "review" || page.startsWith("review-item:");
+  let html;
+  let crumb;
+  let activeKey;
+  if (owned) {
+    html = owned.html;
+    crumb = owned.crumb;
+    activeKey = reviewsPage ? "today" : "learn";
+  } else if (page === "today") {
+    html = todayPage();
+    crumb = "Today";
+    activeKey = "today";
+  } else if (page === "learn") {
+    html = learnPage();
+    crumb = "Learn";
+    activeKey = "learn";
+  } else if (page === "missions") {
+    html = missions();
+    crumb = "Missions";
+    activeKey = "missions";
+  } else if (page === "passport") {
+    html = passport();
+    crumb = "Passport";
+    activeKey = "passport";
+  } else if (page === "library") {
+    html = library();
+    crumb = "Library";
+    activeKey = "library";
+  } else if (page === "backup") {
+    html = backupPage();
+    crumb = "Backup";
+    activeKey = "backup";
+  } else if (page === "settings") {
+    html = settingsPage();
+    crumb = "Settings";
+    activeKey = "settings";
+  } else if (page === "more") {
+    html = morePage();
+    crumb = "More";
+    activeKey = "more";
+  } else {
+    html = todayPage();
+    crumb = "Today";
+    activeKey = "today";
+  }
+  const sidebarActive = ["today", "learn", "missions", "passport", "library", "backup", "settings"].includes(activeKey) ? activeKey : "today";
+  const mobileActive = reviewsPage || ["library", "backup", "settings", "more"].includes(activeKey) ? "more" : activeKey;
+  $("nav").innerHTML = navHtml(NAV_ALL, sidebarActive);
+  $("tabbar").innerHTML = tabbarHtml(TABBAR, mobileActive);
+  $("crumb").textContent = crumb;
+  $("main").innerHTML = html;
 }
 const definitions = [
   "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
@@ -423,9 +1107,31 @@ const lessonsUI = createLessonsUI({
     setMode(m);
   },
 });
+const PAGE_ALIASES = { home: "today", skill: "passport", book: "library", mission: "missions", route: "learn", lab: "learn" };
 function go(target, focus = "h1") {
+  const from = page;
+  target = PAGE_ALIASES[target] ?? target;
+  // Leaving a workspace screen flushes its bounded pending draft first, so
+  // changing screen never drops typed work and Today reads the latest facts.
+  const pendingFlush = [];
+  if (from && from !== target) {
+    if (from.startsWith("atlas") && atlasUI?.flushPendingForGlobal) {
+      try {
+        pendingFlush.push(Promise.resolve(atlasUI.flushPendingForGlobal()).catch(() => {}));
+      } catch {}
+    }
+    if (from.startsWith("python") && pythonUI?.flushPending) {
+      try {
+        pendingFlush.push(Promise.resolve(pythonUI.flushPending()).catch(() => {}));
+      } catch {}
+    }
+  }
   page = target;
   render();
+  if (target === "today" || target === "learn") {
+    if (pendingFlush.length) Promise.allSettled(pendingFlush).then(() => refreshTodayData(true));
+    else refreshTodayData(true);
+  }
   const el = document.querySelector(focus);
   if (el) {
     if (!el.matches("button,input")) el.tabIndex = -1;
@@ -914,12 +1620,41 @@ document.addEventListener("change", async (e) => {
   $("importPreview").querySelector("button")?.focus();
 });
 document.addEventListener("keydown", (e) => registry.dispatchKeydown(e));
+// Escape closes an open disclosure/menu in the page content and returns focus
+// to its trigger. Editors keep their own Escape handling.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && t.closest?.("input, textarea, select, [contenteditable='true'], .cm-editor")) return;
+  const open = [...document.querySelectorAll("main details[open]")];
+  if (!open.length) return;
+  const last = open[open.length - 1];
+  const summary = last.querySelector("summary");
+  last.open = false;
+  summary?.focus();
+});
+// Arrow-key navigation inside the Sentier tab lists (Learn labs, Library).
+document.addEventListener("keydown", (e) => {
+  const tab = e.target?.closest?.('.labtabs [role="tab"], .libtabs [role="tab"]');
+  if (!tab) return;
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(tab);
+  if (i < 0 || tabs.length < 2) return;
+  let j = i;
+  if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+  else if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+  else if (e.key === "Home") j = 0;
+  else j = tabs.length - 1;
+  e.preventDefault();
+  tabs[j].click();
+});
 document.addEventListener("change", (e) => registry.dispatchChange(e.target));
 document.addEventListener("focusin", (e) => registry.dispatchFocusin(e.target));
 document.addEventListener("input", (e) => {
   registry.dispatchInput(e.target);
   const t = e.target;
-  if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
+  if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
   if (t.id === "decision") drafts.pro.note = t.value;
 });
@@ -992,23 +1727,75 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
   if (registry.click(a)) return;
-  if (nav.some(([k]) => k === a)) return go(a);
+  if (a.startsWith("learn-tab-")) {
+    const next = a.slice("learn-tab-".length);
+    learnTab = ["finance", "python", "planned"].includes(next) || (next === "atlas" && atlasUI) ? next : "finance";
+    render();
+    document.getElementById("learn-tab-" + learnTab)?.focus();
+    return;
+  }
+  if (a.startsWith("library-tab-")) {
+    libraryTab = a.slice("library-tab-".length) === "words" ? "words" : "formulas";
+    render();
+    document.getElementById("lib-tab-" + libraryTab)?.focus();
+    return;
+  }
+  if (a === "settings-theme-light" || a === "settings-theme-dark") {
+    setTheme(a === "settings-theme-dark", true);
+    if (page === "settings") {
+      render();
+      document.getElementById(a)?.focus();
+    }
+    return;
+  }
+  const NAV_ROUTES = {
+    today: "today",
+    home: "today",
+    learn: "learn",
+    lab: "learn",
+    route: "learn",
+    missions: "missions",
+    mission: "missions",
+    passport: "passport",
+    skill: "passport",
+    library: "library",
+    book: "library",
+    backup: "backup",
+    settings: "settings",
+    more: "more",
+    review: "review",
+  };
+  if (Object.prototype.hasOwnProperty.call(NAV_ROUTES, a)) {
+    return go(NAV_ROUTES[a], a === "route" ? "#path" : "h1");
+  }
   if (a.startsWith("session-")) {
     session = Number(a.slice(8));
-    return go("home", ".selected");
+    return go("today", ".selected");
   }
   if (a.startsWith("mode-")) return setMode(a.slice(5));
   if (a.startsWith("lab-")) {
     const lab = registry.at(Number(a.slice(4)));
     if (!lab) return;
     if (lab.status === "available") return go(lab.navigation.homePage);
-    go("lab", "#labNote");
-    $("labNote").textContent = lab.name + " is planned.";
+    if (page !== "learn") {
+      page = "learn";
+      render();
+    }
+    const note = $("labNote");
+    if (note) {
+      note.hidden = false;
+      note.textContent = lab.name + " is planned. It has no content yet.";
+      note.focus?.();
+    }
     return;
   }
   switch (a) {
     case "theme":
       setTheme(!document.body.classList.contains("dark"), true);
+      if (page === "settings") {
+        render();
+        document.getElementById("theme")?.focus();
+      }
       break;
     case "start":
       setMode(["learn", "train", "pro"][session]);
@@ -1186,6 +1973,11 @@ function setTheme(dark, remember) {
   // <body> are kept in lockstep; the saved preference format is unchanged.
   document.body.classList.toggle("dark", dark);
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  const btnTheme = $("theme");
+  if (btnTheme) {
+    btnTheme.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    btnTheme.setAttribute("title", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
   if (remember)
     try {
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
@@ -1261,6 +2053,7 @@ function start(writable) {
   render();
   pythonUI.prepare();
   atlasUI?.prepare();
+  refreshTodayData(true);
 }
 // QA-002: a read-only tab waits for the lock. When the other tab closes,
 // this tab gets the lock (so no third tab can take it) and offers to resume

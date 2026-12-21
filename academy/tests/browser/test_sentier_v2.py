@@ -343,9 +343,12 @@ def test_sentier_keyboard_focus_ring_contrast_and_syntax_colours(spage):
     def check_screens(theme):
         origin = "/".join(page.url.split("/")[:3])
         for name, nav in (
-            ("home", lambda: act(page, "home")),
+            ("today", lambda: act(page, "home")),
+            ("learn", lambda: act(page, "lab")),
             ("missions", lambda: act(page, "mission")),
+            ("library", lambda: act(page, "book")),
             ("backup", lambda: open_backup(page)),
+            ("settings", lambda: act(page, "settings")),
             ("finance_workspace", lambda: open_finance_workspace(page)),
             ("python_overview", lambda: open_python_overview(page)),
             ("atlas_html", lambda: (page.goto(origin + "/?atlas=1&atlas-js=1"), page.wait_for_selector("#nav button"), page.wait_for_timeout(200), open_atlas_html(page))),
@@ -466,6 +469,412 @@ def test_sentier_codemirror_real_syntax_tokens_light_and_dark(sentier_browser, s
     assert all(r >= 4.5 for r in dark["ratios"].values())
     assert errors == []
     context.close()
+
+
+def _lot2_open(sentier_browser, sentier_origins, width=1440, height=900, query=""):
+    ctx = sentier_browser.new_context(viewport={"width": width, "height": height}, accept_downloads=True)
+    page = ctx.new_page()
+    page.set_default_timeout(15000)
+    page.errors = []
+    page.on("pageerror", lambda e: page.errors.append(str(e)))
+    page.goto(sentier_origins["academy"] + "/" + query)
+    page.wait_for_selector("#nav button" if width > 767 else "#tabbar button")
+    page.wait_for_timeout(150)
+    return ctx, page
+
+
+def test_lot2_desktop_navigation_learn_merge_aliases_and_reviews(sentier_browser, sentier_origins):
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        keys = page.locator("#nav [data-nav]").evaluate_all("els => els.map(e => e.dataset.nav)")
+        assert keys == ["today", "learn", "missions", "passport", "library", "backup", "settings"]
+        labels = page.locator("#nav [data-nav]").evaluate_all("els => els.map(e => e.innerText.split('\\n')[0].trim())")
+        assert labels == ["Today", "Learn", "Missions", "Passport", "Library", "Backup", "Settings"]
+        assert "Reviews" not in page.inner_text("#nav")
+        for key, crumb in (("today", "Today"), ("learn", "Learn"), ("missions", "Missions"), ("passport", "Passport"), ("library", "Library"), ("backup", "Backup"), ("settings", "Settings")):
+            page.locator(f'#nav [data-nav="{key}"]').click()
+            page.wait_for_timeout(120)
+            assert page.inner_text("#crumb") == crumb
+            assert page.locator(f'#nav [data-nav="{key}"]').get_attribute("aria-current") == "page"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        # Learn normal mode: real labs + planned separated, no ATLAS exposure, tabs and path merged.
+        page.locator('#nav [data-nav="learn"]').click()
+        page.wait_for_selector("#learn")
+        text = page.inner_text("main")
+        assert "Your labs" in text and "Web Development" in text and "Planned" in text
+        assert "ATLAS" not in text
+        assert page.locator('[data-action^="atlas-open-"]').count() == 0
+        tab_labels = page.locator(".labtabs [role=tab]").all_inner_texts()
+        assert any("Finance" in t for t in tab_labels) and any("Python" in t for t in tab_labels) and any("Coming later" in t for t in tab_labels)
+        assert not any("ATLAS" in t for t in tab_labels)
+        page.locator('[data-action^="lab-"]', has_text="Web Development").first.click()
+        page.wait_for_selector("#labNote:not([hidden])")
+        assert "Web Development is planned." in page.inner_text("#labNote")
+        page.locator("#learn-tab-python").click()
+        page.wait_for_timeout(120)
+        assert page.get_attribute("#learn-tab-python", "aria-selected") == "true"
+        assert "Python Workspace" in page.inner_text("#learn-labpanel")
+        page.locator("#learn-tab-python").focus()
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(120)
+        assert "Coming later" in page.locator(".labtabs [role=tab][aria-selected='true']").inner_text()
+        assert "Web Development" in page.inner_text("#learn-labpanel") and "Planned" in page.inner_text("#learn-labpanel")
+        assert "your path" in page.inner_text("main").lower() and "Marketing director" in page.inner_text("main")
+        # Reviews are reached from Learn and from Today; the sidebar keeps Today active (Sentier).
+        page.locator('[data-action="review"]:visible').first.click()
+        page.wait_for_timeout(120)
+        assert page.inner_text("#crumb") == "Reviews"
+        assert page.locator('#nav [data-nav="today"]').get_attribute("aria-current") == "page"
+        act(page, "home")
+        assert page.inner_text("#crumb") == "Today"
+        assert page.locator('#main [data-action="review"]:visible').count() >= 1
+        # Legacy aliases stay compatible.
+        act(page, "route")
+        assert page.inner_text("#crumb") == "Learn" and page.locator("#path").count() == 1
+        act(page, "lab")
+        assert page.inner_text("#crumb") == "Learn"
+        act(page, "mission")
+        assert page.inner_text("#crumb") == "Missions"
+        act(page, "book")
+        assert page.inner_text("#crumb") == "Library"
+        act(page, "skill")
+        assert page.inner_text("#crumb") == "Passport"
+        act(page, "backup")
+        assert page.inner_text("#crumb") == "Backup"
+        # No fake search, global save indicator or invented dialog in this lot.
+        for sel in ("#searchBtn", "#saveBtn", "#searchDlg", "#restoreDlg"):
+            assert page.locator(sel).count() == 0
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_lot2_mobile_tabbar_more_breakpoints_and_keyboard(sentier_browser, sentier_origins):
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 320, 700, "")
+    try:
+        assert not page.locator(".sidebar").is_visible()
+        assert page.locator("#tabbar").is_visible()
+        tabs = page.locator("#tabbar [data-nav]").evaluate_all("els => els.map(e => [e.dataset.nav, e.innerText.trim(), e.dataset.action])")
+        assert [t[0] for t in tabs] == ["today", "learn", "missions", "passport", "more"]
+        assert [t[1] for t in tabs] == ["Today", "Learn", "Missions", "Passport", "More"]
+        assert page.locator("#theme").is_visible()
+        top = page.evaluate("(() => { const t = document.querySelector('.top'); const r = t.getBoundingClientRect(); return { h: r.height, sw: t.scrollWidth, cw: t.clientWidth }; })()")
+        assert top["h"] <= 64 and top["sw"] <= top["cw"] + 1
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for key, crumb in (("today", "Today"), ("learn", "Learn"), ("missions", "Missions"), ("passport", "Passport")):
+            page.locator(f'#tabbar [data-nav="{key}"]').click()
+            page.wait_for_timeout(120)
+            assert page.inner_text("#crumb") == crumb
+            assert page.locator(f'#tabbar [data-nav="{key}"]').get_attribute("aria-current") == "page"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('#tabbar [data-nav="more"]').click()
+        page.wait_for_selector("#more")
+        assert page.inner_text("#crumb") == "More"
+        assert page.locator('#tabbar [data-nav="more"]').get_attribute("aria-current") == "page"
+        more_buttons = page.locator("#more [data-action]").evaluate_all("els => els.map(e => e.dataset.action)")
+        assert more_buttons == ["review", "book", "backup", "settings"]
+        for action, crumb in (("review", "Reviews"), ("book", "Library"), ("backup", "Backup"), ("settings", "Settings")):
+            page.locator('#tabbar [data-nav="more"]').click()
+            page.wait_for_selector("#more")
+            page.locator(f'#more [data-action="{action}"]').click()
+            page.wait_for_timeout(120)
+            assert page.inner_text("#crumb") == crumb
+            assert page.locator('#tabbar [data-nav="more"]').get_attribute("aria-current") == "page"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        # Mobile logo carries the legacy home alias.
+        page.locator(".mlogo").click()
+        page.wait_for_timeout(120)
+        assert page.inner_text("#crumb") == "Today"
+        # Sentier breakpoints: mobile ≤767, icon rail 768–1100, full sidebar >1100.
+        for width, height, sidebar_w in ((390, 844, None), (768, 900, 76), (900, 800, 76), (1100, 800, 76), (1440, 900, 236)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.wait_for_timeout(120)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+            if sidebar_w is None:
+                assert not page.locator(".sidebar").is_visible()
+                assert page.locator("#tabbar").is_visible()
+            else:
+                assert page.locator(".sidebar").is_visible()
+                assert not page.locator("#tabbar").is_visible()
+                sw = page.evaluate("document.querySelector('.sidebar').getBoundingClientRect().width")
+                assert abs(sw - sidebar_w) <= 1.5, (width, sw)
+                assert page.locator('#nav [data-nav="learn"]').is_visible()
+        # 200% zoom emulation (CSS viewport divided by two on 1440 and 768 screens).
+        for width, height in ((720, 450), (384, 400)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.wait_for_timeout(120)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"zoom200 {width}"
+            assert page.locator("#tabbar").is_visible()
+            assert page.locator("#theme").is_visible()
+        # Keyboard: Skip to content is the first focus stop and moves focus to main; focus ring visible.
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.reload()
+        page.wait_for_selector("#nav button")
+        # WebKit's default Tab order skips links (platform setting); the skip link
+        # is focused directly there, while Chromium and Firefox reach it with Tab.
+        if sentier_browser.sentier_kind == "webkit":
+            page.locator(".skip").focus()
+        else:
+            page.keyboard.press("Tab")
+        skip = page.evaluate("(() => { const el = document.activeElement; const s = getComputedStyle(el); return { cls: el.className, top: s.top, outline: s.outlineWidth }; })()")
+        assert skip["cls"] == "skip" and skip["top"] == "8px" and skip["outline"] == "3px"
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(100)
+        assert page.evaluate("location.hash") == "#main"
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_lot2_library_glossary_and_settings_existing_preferences(sentier_browser, sentier_origins):
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        page.locator('#nav [data-nav="library"]').click()
+        page.wait_for_selector("#library, #main h1")
+        assert page.locator("#search").count() == 1 and page.locator("#formulaList").count() == 1
+        page.fill("#search", "cac")
+        assert "Paid-media CAC" in page.inner_text("#formulaList")
+        page.locator("#lib-tab-words").click()
+        page.wait_for_selector("#libpanel table")
+        words = page.inner_text("#libpanel")
+        for word in ("Practice history", "On your own", "With help", "Evidence", "Experimental lab"):
+            assert word in words
+        assert page.locator("#search").count() == 0
+        page.locator("#lib-tab-formulas").click()
+        page.fill("#search", "markup")
+        assert "Gross Margin Rate" in page.inner_text("#formulaList") or "Markup" in page.inner_text("#formulaList")
+        page.locator("#formulaList details summary").first.click()
+        assert page.locator("#formulaList details[open]").count() >= 1
+        page.keyboard.press("Escape")
+        assert page.locator("#formulaList details[open]").count() == 0
+        assert page.evaluate("document.activeElement?.tagName") == "SUMMARY"
+        # Settings only exposes real persisted preferences (theme + existing CodeMirror preference).
+        before = set(page.evaluate("Object.keys(localStorage)"))
+        page.locator('#nav [data-nav="settings"]').click()
+        page.wait_for_selector("#settings")
+        assert page.locator("#settings select").count() == 0
+        page.locator("#settings-theme-dark").click()
+        page.wait_for_timeout(120)
+        assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+        assert page.evaluate("document.body.classList.contains('dark')") is True
+        assert page.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "dark"
+        assert page.get_attribute("#settings-theme-dark", "aria-pressed") == "true"
+        page.reload()
+        page.wait_for_selector("#nav button")
+        assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+        page.locator('#nav [data-nav="settings"]').click()
+        page.wait_for_selector("#settings")
+        assert page.get_attribute("#settings-theme-dark", "aria-pressed") == "true"
+        page.locator("#settings-theme-light").click()
+        page.wait_for_timeout(100)
+        assert page.evaluate("localStorage.getItem('skilltrail.academy.prefs.theme')") == "light"
+        # Existing Python CodeMirror preference key is controlled from Settings too.
+        page.locator("#pyEditorPref").check()
+        page.wait_for_timeout(80)
+        assert page.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") == "codemirror"
+        page.locator("#pyEditorPref").uncheck()
+        page.wait_for_timeout(80)
+        assert page.evaluate("localStorage.getItem('skilltrail.academy.prefs.pyeditor')") is None
+        after = set(page.evaluate("Object.keys(localStorage)"))
+        allowed_pref = {"skilltrail.academy.prefs.theme", "skilltrail.academy.prefs.pyeditor"}
+        assert (after - before) <= allowed_pref
+        assert not any(k.startswith("skilltrail.academy.prefs.") and k not in allowed_pref for k in after)
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_lot2_today_first_visit_draft_and_failed_attempt_resume(sentier_browser, sentier_origins):
+    # 1) First visit: real empty stores only, no invented stats or backup reminder.
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        page.wait_for_selector('#today[data-today-loaded="true"]')
+        assert page.get_attribute("#today", "data-today-state") == "first"
+        text = page.inner_text("#main")
+        assert "Practise real work, one step at a time." in text and "How Academy works" in text
+        assert "Last backup" not in text and "days ago" not in text
+        assert [b["text"] for b in visible_orange_buttons(page)] == ["Start: Fractions and ratios →"]
+        assert page.locator(".sessions .session").count() == 3
+        assert page.locator('#main [data-action="review"]:visible').count() >= 1
+    finally:
+        ctx.close()
+
+    # 2) Open Training draft without any attempt -> returning; Resume reopens it.
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        page.wait_for_selector('#today[data-today-loaded="true"]')
+        page.locator('[data-action="session-1"]').click()
+        page.locator('[data-action="start"]:visible').first.click()
+        page.wait_for_selector("#answers")
+        act(page, "home")
+        page.wait_for_selector('#today[data-resume-kind="pending"]')
+        assert page.get_attribute("#today", "data-today-state") == "returning"
+        resume = page.inner_text("#today-resume")
+        assert "Continue: Customer acquisition cost · Training" in resume
+        assert "Open practice case in progress" in resume
+        assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "mode-train"
+        page.locator("#today-resume .btn.primary").click()
+        page.wait_for_selector("#answers")
+        assert page.locator('[data-action="mode-train"].active').count() == 1
+        # Failed attempt (0) is a real fact, never shown as a success; Today keeps it resumable.
+        page.fill('[name="paidMediaCAC"]', "0")
+        page.click("#answers button.primary")
+        page.wait_for_selector("#review")
+        act(page, "home")
+        page.wait_for_selector('#today[data-resume-kind="attempt"]')
+        resume = page.inner_text("#today-resume")
+        assert "Continue: Customer acquisition cost · Training" in resume
+        assert "Last checked attempt" in resume and "0/1 correct" in resume
+        assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "mode-train"
+        page.reload()
+        page.wait_for_selector("#nav button")
+        page.wait_for_selector('#today[data-resume-kind="attempt"]')
+        assert page.get_attribute("#today", "data-today-state") == "returning"
+        assert "Last checked attempt" in page.inner_text("#today-resume")
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+    # 3) Successful attempt -> returning, Resume opens the same identifiable activity.
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        page.wait_for_selector('#today[data-today-loaded="true"]')
+        page.locator('[data-action="session-1"]').click()
+        page.locator('[data-action="start"]:visible').first.click()
+        page.wait_for_selector("#answers")
+        data = json.loads(page.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))["pending"]["train"]["snapshot"]
+        answer = f'{data["adSpend"] / data["newCustomers"]:.2f}'
+        page.fill('[name="paidMediaCAC"]', answer)
+        page.click("#answers button.primary")
+        page.wait_for_selector("#review")
+        assert "1/1 correct" in page.inner_text("#review")
+        act(page, "home")
+        page.wait_for_selector('#today[data-resume-kind="attempt"]')
+        resume = page.inner_text("#today-resume")
+        assert "Continue: Customer acquisition cost · Training" in resume
+        assert "Last checked attempt" in resume and "1/1 correct" in resume
+        assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "mode-train"
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_lot2_today_python_project_priority_and_legacy_progress(sentier_browser, sentier_origins):
+    # Multi-file Python project: resume points to the project, not only to successes.
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        page.wait_for_selector('#today[data-today-loaded="true"]')
+        act(page, "lab")
+        page.wait_for_selector('[data-action^="lab-"]')
+        page.locator('[data-action^="lab-"]', has_text="Python Workspace").first.click()
+        page.wait_for_selector('[data-action="py-projects"]')
+        act(page, "py-projects")
+        page.wait_for_selector("#pyNewName")
+        page.fill("#pyNewName", "my-project")
+        page.locator('[data-action="py-pjnew"]').click()
+        page.wait_for_selector('[data-action="py-pjfile-main.py"]')
+        act(page, "home")
+        page.wait_for_selector('#today[data-resume-kind="pyp"]', timeout=15000)
+        resume = page.inner_text("#today-resume")
+        assert "Continue: Project: my-project" in resume
+        assert "Multi-file project" in resume
+        assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "py-pjopen-my-project"
+        page.locator("#today-resume .btn.primary").click()
+        page.wait_for_selector('[data-action="py-pjfile-main.py"]')
+        assert "my-project" in page.inner_text("#main")
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+    # Old QA6-era Finance v1 progression still counts as returning progress and can be resumed.
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "")
+    try:
+        v1 = {
+            "version": 1,
+            "seed": 7,
+            "attempts": [{"caseId": "finance-v1-3", "kind": "independent", "score": 4,
+                          "correctKeys": ["grossProfit", "roas", "grossMarginRate", "paidMediaCAC"], "answers": {},
+                          "at": "2026-12-12T10:00:00Z"}],
+            "recommendations": {"finance-v1-3": "Keep budget"},
+        }
+        page.evaluate("v => localStorage.setItem('skilltrail.academy.finance.v1', v)", json.dumps(v1))
+        page.reload()
+        page.wait_for_selector("#nav button")
+        page.wait_for_selector('#today[data-today-loaded="true"]')
+        page.wait_for_selector('#today[data-today-state="returning"]')
+        assert "Continue:" in page.inner_text("#main")
+        assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "mode-pro"
+        page.locator("#today-resume .btn.primary").click()
+        page.wait_for_selector("#answers")
+        assert "Customer acquisition cost" in page.inner_text("#main")
+        assert json.loads(page.evaluate("localStorage.getItem('skilltrail.academy.finance.v1')")) == v1
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_lot2_atlas_optin_learn_content_and_js_no_durable_credit(sentier_browser, sentier_origins):
+    ctx, page = _lot2_open(sentier_browser, sentier_origins, 1440, 900, "?atlas=1&atlas-js=1")
+    try:
+        page.locator('#nav [data-nav="learn"]').click()
+        page.wait_for_selector("#learn")
+        text = page.inner_text("main")
+        assert "ATLAS" in text and "Available" in text and "Web Development" not in text
+        tab_labels = page.locator(".labtabs [role=tab]").all_inner_texts()
+        assert any("ATLAS" in t and "Experimental" in t for t in tab_labels)
+        page.locator("#learn-tab-atlas").click()
+        page.wait_for_timeout(150)
+        panel = page.inner_text("#learn-labpanel")
+        assert "ATLAS" in panel and "Experimental" in panel
+        assert page.locator('#learn-labpanel [data-action^="lab-"]').count() >= 1
+        # Passport keeps real durable ATLAS HTML/CSS section when enabled; JavaScript is never credited.
+        act(page, "skill")
+        page.wait_for_selector("#atlasPassport")
+        passport = page.inner_text("#main")
+        assert "ATLAS · Web development" in passport
+        assert "JavaScript" not in page.inner_text("#atlasPassport")
+        # Missions still list the historical mission rows and the deep-work entry.
+        act(page, "mission")
+        assert page.locator('[data-action^="l-lesson-mission."]').count() >= 3
+        assert [b["text"] for b in visible_orange_buttons(page)] == ["Open mission"]
+        assert page.errors == []
+    finally:
+        ctx.close()
+
+
+def test_lot2_today_resumes_atlas_html_and_js_activated_drafts(spage):
+    page = spage
+    open_atlas_html(page)
+    page.fill("#atlasCss", "body { color: #20282b; }\n.card { padding: 24px; }\n")
+    page.wait_for_timeout(300)
+    act(page, "home")
+    page.wait_for_selector('#today[data-today-loaded="true"]')
+    page.wait_for_selector('#today[data-resume-kind="atlas"]', timeout=15000)
+    resume = page.inner_text("#today-resume")
+    assert "Continue: CSS box model and spacing" in resume
+    assert "Saved HTML/CSS draft" in resume
+    assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "atlas-open-atlas.css-box-model"
+    page.locator("#today-resume .btn.primary").click()
+    page.wait_for_selector("#atlasHtml")
+    assert "padding: 24px" in page.input_value("#atlasCss")
+    act(page, "home")
+    open_atlas_js(page)
+    page.click("#atlasJsLoadActivityStarter")
+    wait_until(page, "document.getElementById('atlasJsCode')?.value.includes('productPriceLabel')")
+    page.fill("#atlasJsCode", "const lot2Marker = 7;\n")
+    wait_until(page, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    act(page, "home")
+    page.wait_for_selector('#today[data-today-loaded="true"]')
+    page.wait_for_selector('#today[data-resume-kind="atlas-js"]', timeout=15000)
+    resume = page.inner_text("#today-resume")
+    assert "Continue: Variables, constants and types" in resume
+    assert "Module 2 JavaScript draft" in resume
+    action = page.locator("#today-resume .btn.primary").get_attribute("data-action")
+    assert action == "atlas-js-open-activity:atlas.js-variables-types"
+    page.locator("#today-resume .btn.primary").click()
+    page.wait_for_selector("#atlasJsCode")
+    assert "lot2Marker" in page.input_value("#atlasJsCode")
+    assert page.errors == []
 
 
 def test_sentier_learner_preview_isolated_from_academy_theme(spage):

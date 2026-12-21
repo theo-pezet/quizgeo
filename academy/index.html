@@ -9,24 +9,17 @@
     <link rel="stylesheet" href="academy.css" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="shell">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="mark">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
+      <nav class="sidebar" aria-label="Academy">
+        <button class="brand" type="button" data-action="home" aria-label="Skilltrail Academy — Today">
+          <span class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 19V5h5v9h5V9h6v10M4 19h16" />
             </svg>
-          </div>
-          <div><strong>Skilltrail</strong><small>Academy</small></div>
-        </div>
-        <button class="link compact" data-action="theme">Switch theme</button>
+          </span>
+          <span class="brandtext"><strong>Skilltrail</strong><small>Academy</small></span>
+        </button>
         <div class="navs" id="nav"></div>
         <div class="bottom">
           Practice · 0.2<br />
@@ -37,27 +30,36 @@
             aria-live="polite"
             title="Build local ou fichier version.json absent : aucune version packagée vérifiée."
             >Version locale non packagée</span
-          ><br />Local, fictional data<br /><button
-            class="link"
-            id="theme"
-          >
-            Switch theme
-          </button>
+          ><br />Local, fictional data
         </div>
-      </aside>
-      <div>
+      </nav>
+      <div class="maincol">
         <header class="top">
+          <button class="iconbtn mlogo" type="button" data-action="home" aria-label="Skilltrail Academy — Today">
+            <span class="mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19V5h5v9h5V9h6v10M4 19h16" />
+              </svg>
+            </span>
+          </button>
           <div class="trail">
-            Academy <span aria-hidden="true"> / </span>
-            <b id="crumb">Overview</b>
+            <span class="hide-s">Academy <span aria-hidden="true">/ </span></span>
+            <b id="crumb">Today</b>
           </div>
-          <span class="pill">Local practice</span>
+          <span class="spacer"></span>
+          <span class="pill hide-s">Local practice</span>
+          <button class="iconbtn" id="theme" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" />
+            </svg>
+          </button>
         </header>
         <div role="alert" id="warning"></div>
         <div id="recovery"></div>
-        <main class="content" id="main"></main>
+        <main class="content" id="main" tabindex="-1"></main>
       </div>
     </div>
+    <nav class="tabbar" id="tabbar" aria-label="Academy (mobile)"></nav>
     <script type="module" src="academy.mjs"></script>
   </body>
 </html>

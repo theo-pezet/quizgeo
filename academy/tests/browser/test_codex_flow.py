@@ -76,9 +76,17 @@ def test_codex_full_flow(page, context, base_url):
     q.close()
     p.set_viewport_size(dict(width=320, height=740))
     act(p, "theme")
-    for s in ["home", "route", "lab", "mission", "professional", "book", "skill"]:
+    # Sentier V2 mobile: bottom tab bar + More for Library/Backup/Settings;
+    # historical aliases remain reachable (home/route on Today, book in More).
+    for s in ["home", "route", "lab", "mission", "professional"]:
         act(p, s)
         width()
+    p.locator('#tabbar [data-nav="more"]:visible').click()
+    width()
+    act(p, "book")
+    width()
+    act(p, "skill")
+    width()
     act(p, "mission")
     act(p, "professional")
     p.locator("#calc").locator("..").locator("summary").click()

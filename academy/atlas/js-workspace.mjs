@@ -1468,6 +1468,34 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
 
   function click(action) {
     if (!action.startsWith("atlas-js-")) return false;
+    if (action.startsWith("atlas-js-open-activity:")) {
+      if (!configReady()) return true;
+      const item = getAtlasJsCurriculumItem(action.slice("atlas-js-open-activity:".length));
+      if (!item) return true;
+      if (!persistence?.ready?.()) {
+        go("atlas:js", "#atlasJsCode");
+        return true;
+      }
+      if (state.editorScope === "module2") void persistence.flushPendingDraft("autosave");
+      state.activityId = item.id;
+      state.editorScope = "module2";
+      state.hydrated = true;
+      const draft = persistence.getDraft?.(item.id) ?? null;
+      state.code = draft && typeof draft.code === "string" ? draft.code : item.starterCode;
+      state.inputRevision += 1;
+      state.session = null;
+      state.evaluation = null;
+      state.evaluationNotice = "";
+      state.evalPreview = null;
+      clearCurriculumDisplay();
+      state.curriculumEvaluationNotice = `Module 2 item selected: ${item.title}. ${draft ? "Saved code draft restored." : "Starter code loaded."} No tests were executed; the displayed Module 2 result was cleared. Hints and reference-solution consultations already recorded remain counted. Click Load activity starter or edit the code, then Run tests. Run remains free execution.`;
+      state.discardNotice = "";
+      state.error = "";
+      state.notice = "";
+      void persistence.setPreference(item.id);
+      go("atlas:js", "#atlasJsCode");
+      return true;
+    }
     if (action === "atlas-js-open") {
       if (!configReady()) return true;
       go("atlas:js", "#atlasJsCode");

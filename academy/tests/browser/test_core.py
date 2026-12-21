@@ -96,10 +96,32 @@ def test_v1_history_visible_in_passport(page):
 
 
 def test_no_horizontal_overflow_at_320px(page):
+    """Sentier V2 Lot 2: every destination stays reachable and fits at 320 px.
+
+    Mobile uses the bottom tab bar (Today · Learn · Missions · Passport · More);
+    More exposes Reviews, Library, Backup and Settings. Legacy action aliases
+    (home, route, lab, mission, book, skill) remain reachable.
+    """
     page.set_viewport_size({"width": 320, "height": 700})
-    for name in ["home", "route", "lab", "mission", "book", "skill"]:
-        act(page, name)
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for tab in ["today", "learn", "missions", "passport", "more"]:
+        page.locator(f'#tabbar [data-nav="{tab}"]:visible').click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), tab
+    for action in ["review", "book", "backup", "settings"]:
+        page.locator('#tabbar [data-nav="more"]:visible').click()
+        page.locator(f'#main [data-action="{action}"]:visible').first.click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), action
+    # Historical aliases: home/route from Today, lab via Learn, mission, skill, book.
+    act(page, "home")
+    act(page, "route")
+    act(page, "lab")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "learn"
+    act(page, "mission")
+    act(page, "skill")
+    act(page, "home")
+    page.locator('#tabbar [data-nav="more"]:visible').click()
+    act(page, "book")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "library-alias"
 
 
 def test_contrast_meets_wcag_aa_in_both_themes(page):

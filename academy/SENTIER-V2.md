@@ -264,3 +264,48 @@ syntaxe, isolation aperçu) et `academy/tests/browser/test_sentier_v2.py`
 (thème persistant/legacy/bootstrap précoce, polices locales, action primaire
 unique, focus clavier, contrastes calculés multi-écrans, largeurs 320/390/900/
 1440 px, CodeMirror réel, isolation de l'aperçu apprenant).
+---
+
+## 9. Lot 2 — navigation et structure (SENTIER V2 INTEGRATION 02)
+
+**Base approuvée :** `4edcc641243d59113cf4d94372792f3c44d6a14b` (Lot 1 accepté).
+**Branche :** `academy/sentier-v2`, PR brouillon #55 vers `academy/atlas-js-integration`.
+**Périmètre :** structure et navigation Sentier V2 uniquement (pas de refonte des
+éditeurs/workspaces, pas de recherche globale, pas de date d'export, pas de
+nouvelle préférence persistée, aucun changement de moteurs, référentiels,
+Runners, stockages, sauvegardes, sécurité, contenus pédagogiques, packaging,
+workflows, mobile natif, Cloudflare, QA6 ou Personal Alpha).
+
+### 9.1 Navigation (matrice complète : `SENTIER-V2-INTEGRATION-02-logs/navigation-matrix.md`)
+
+- **Sidebar desktop (> 1100 px) :** Today · Learn · Missions · Passport (principal) ; Library · Backup · Settings (secondaire, en bas). Reviews n'est plus dans la barre principale et reste accessible depuis **Today**, **Learn** et **More** (mobile).
+- **Rail d'icônes (768–1100 px) :** sidebar 76 px, libellés masqués visuellement mais `aria-label` complets sur chaque bouton.
+- **Mobile (≤ 767 px) :** sidebar masquée, barre d'onglets fixe en bas **Today · Learn · Missions · Passport · More** (48 px de haut, icône + mot, `aria-current="page"`). **More** est un écran listant Reviews, Library, Backup, Settings ; l'onglet More reste actif sur ces quatre écrans. Logo mobile et logo sidebar portent l'alias `home` vers Today.
+- **Alias conservés :** les boutons visibles gardent les actions historiques `home` (logos), `lab` (Learn), `mission`, `skill`, `book`, `backup` ; les routes/actions `today`, `learn`, `missions`, `passport`, `library`, `settings`, `more` sont acceptées comme alias de navigation ; `route` reste présent sur Today/Learn (« Your path ») et mène à Learn `#path`. `go()` normalise aussi `home→today`, `skill→passport`, `book→library`, `mission→missions`, `route/lab→learn`.
+- **Pages et actions inchangées :** `finance`, `workspace`, `review`, `review-item:*`, `chapter:*`, `lesson:*`, `python`, `python:*`, `atlas`, `atlas:*`, `backup` ; actions `l-*`, `py-*`, `atlas-*`, `global-*`, `import-*`, `export`, `start`, `session-*`, `mode-*`, `professional`, `theme`, etc. `lab-<n>` ouvre toujours la page d'accueil du laboratoire correspondant ; cliquer un laboratoire planifié affiche `#labNote` sans navigation ni activation.
+- **ATLAS :** conditionné aux gates existants (`?atlas=1`, éventuellement `?atlas-js=1`, loopback uniquement). En mode normal, aucune entrée, aucun onglet, aucune route et aucune action ATLAS ; « Web Development » reste dans les laboratoires planifiés.
+
+### 9.2 Today — deux états réels
+
+- **Sources réelles lues sans écriture :** Finance (localStorage, synchrone), Python (IndexedDB via `pythonUI.dataSnapshot()` + brouillon d'onglet `sessionStorage`), ATLAS (IndexedDB via `atlasUI.todaySummary()` sur le snapshot confirmé). Les drapeaux `pythonLoaded/atlasLoaded` distinguent « pas encore lu », « lu et vide » et « erreur de lecture » : `#today[data-today-state]` vaut `first`, `returning`, `loading` ou `attention` ; `data-today-loaded` indique la fin des lectures. Un stockage en échec ou illisible n'est jamais présenté comme un premier passage.
+- **Première visite (`first`) :** accueil « Practise real work, one step at a time. », carte « Start here » (action `l-lesson-math.ratios`, unique action orange), « How Academy works » (3 étapes), note honnête sur l'absence de synchronisation mobile, accès Reviews / Your path / Browse labs, sélecteur des trois rythmes pédagogiques et carte d'entraînement CAC existante (`start`).
+- **Retour (`returning`) :** carte « Continue: … » construite depuis le candidat réel, tuiles Reviews (nombre réel de révisions dues), Mission (titre et statut réels de la première mission Finance) et Passport (lien sans chiffre inventé). Aucune statistique fictive, aucune recommandation présentée comme personnalisée, aucune date de dernier export ni rappel à sept jours (Lot 4).
+- **Priorité de reprise déterministe :** rang 0 = travail ouvert (pending/brouillon Finance, brouillon Python, projet Python, brouillon d'onglet Python, brouillon ATLAS HTML/CSS ou JavaScript Module 2) ; rang 1 = dernier essai vérifié ou note de recommandation (date `at` réelle) ; rang 2 = dernière leçon Finance ouverte sans horodatage (`prefs.last.lessonId`). À rang égal : date réelle la plus récente, puis ordre fixe Finance → Python → ATLAS, puis clé stable. Chaque bouton Resume ouvre l'activité réellement identifiée : `mode-train/pro`, `l-item-*`, `l-lesson-*`, `py-open-*`, `py-pjopen-*`, `atlas-open-*`, `atlas-js-open-activity:<id>` (nouvelle action UI qui sélectionne l'activité Module 2 et restaure son code sans exécuter ni créditer). Les données ne sont jamais modifiées par la lecture.
+
+### 9.3 Learn, Missions, Passport, Library, Settings, More
+
+- **Learn** fusionne Career path et Laboratories : en-tête « Your labs » avec « Your goal : Marketing director with web and AI skills », boutons Reviews et Your path, onglets `.labtabs` (Finance & Analytics, Python Workspace, ATLAS + chip Experimental si activé, Coming later) avec navigation clavier fléchée, panneaux `.labpanel` (sentiers `ol.trail` avec chapitres réels Finance, 9 modules Python réels avec essais/réussites réels, modules/activités ATLAS réels avec essais confirmés, laboratoires planifiés séparés en cartes pointillées sans action). La liste historique « Laboratories » (`lab-0..n`) est conservée en bas de Learn, ainsi que la section « Your path » (`#path`) qui reprend les quatre étapes du Career path.
+- **Missions** conserve intégralement les lignes de missions Finance (`l-lesson-mission.*`), leurs statuts réels et la carte « Should we scale paid acquisition? » (`Open mission`, unique action orange) ; la mention des missions futures reste planifiée.
+- **Passport** est inchangé : seules les politiques réelles produisent les preuves et compétences ; la section ATLAS HTML/CSS reste affichée lorsque ATLAS est activé ; JavaScript n'est jamais crédité ; aucun référentiel n'a été modifié.
+- **Library** conserve toutes les formules existantes (recherche `#search`, `#formulaList`, détails/leçons) dans l'onglet Formulas et ajoute l'onglet statique **Academy words** (`ACADEMY_WORDS`, 18 termes : Lab, Your path, Mission, Review, Passport, Light, Training, Deep work, On your own, With help, Practice history, Evidence, Know · Do · Explain, Foundations, Version, Experimental lab, Check my answer, Saved on this device). Aucune recherche globale.
+- **Settings** n'expose que les préférences réellement fonctionnelles existantes : thème Light/Dark (clé `skilltrail.academy.prefs.theme`, même contrat light/dark, pas de valeur « system » persistée) et case CodeMirror (clé `skilltrail.academy.prefs.pyeditor`, partagée avec la page Projects), plus un tableau statique des raccourcis clavier réels. Aucune préférence animations/taille du code/retour à la ligne inventée.
+- **More** (mobile) : cartes Reviews (compte réel dû), Library, Backup, Settings.
+- **Accessibilité :** lien « Skip to content » hors écran visible au focus, `main` focusable, anneau `--focus` 3 px, onglets avec `role="tab"`, `aria-selected`, flèches/Home/End, Échap ferme les `<details>` ouverts de `main` et rend le focus à leur `summary` sans intercepter les éditeurs, libellés accessibles sur les boutons icônes, contrastes AA sur Today, Learn, Missions, Library, Backup, Settings, Finance, Python et ATLAS (clair/sombre), 200 % de zoom émulé par viewport CSS divisé par deux (720×450 et 384×400) sans débordement.
+
+### 9.4 Écarts et fonctionnalités différées (Lot 2)
+
+- Pas de refonte 3 zones / panneaux à onglets des espaces de travail, pas de fusion Run/Check, pas de bande de résultat « Next exercise » : Lot 3.
+- Pas de recherche globale Ctrl+K, pas de date de dernier export, pas de nouvelles préférences persistées (animations, taille du code, retour à la ligne) : Lot 4.
+- Pas de nouveau panneau d'aide par écran ni de glossaire interactif « ? » dans les écrans existants ; le glossaire statique est dans Library. Les libellés historiques des écrans (Overview du passport, Backup & restore, etc.) restent inchangés pour ne pas casser les parcours/tests ; la navigation porte les noms Sentier.
+- La barre du haut reste non sticky et sans indicateur global de sauvegarde (pas de faux contrôle) ; le bouton lune existant (`#theme`) garde son rôle et la page Settings expose les deux choix.
+- Le rendu mobile utilise le viewport réduit mais pas les appareils physiques ; WebKit Playwright n'est pas Safari. Le lien d'évitement est un lien standard : dans WebKit, l'ordre Tab par défaut de la plateforme saute les liens (test dédié par focus direct), comportement navigateur documenté.

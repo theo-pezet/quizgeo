@@ -1180,8 +1180,20 @@ export function createLessonsUI(ctx) {
       .join("");
   }
 
+  // Read-only summaries for Today/Learn (real stored facts, no invented score).
+  function missionSummaries() {
+    return CHAPTERS.flatMap((c) => c.missions ?? [])
+      .filter((id) => lessonById[id])
+      .map((mid) => {
+        const m = lessonById[mid];
+        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m) };
+      });
+  }
+
   return {
     missionRows,
+    missionSummaries,
+    dueReviewCount: () => dueReviews(st()).length,
     render(page) {
       currentPage = page;
       if (page === "finance") return overview();

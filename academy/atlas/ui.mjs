@@ -1659,6 +1659,59 @@ export function createAtlasUI(ctx) {
     return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS evidence is stored on this device in its dedicated IndexedDB database and shown here when ATLAS is enabled. A skill is credited only after a recorded deterministic check: the integrity gates and every check mapped to that skill in its frozen referential must pass. A partially successful project credits only the skills actually demonstrated, never all skills automatically. Drafts, previews and plain runs are not evidence. Local records are practice facts, not a certificate or tamper-proof proof.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><h3>Professional project results</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Attempt history</h3>${historyHtml}<p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>`;
   }
 
+  // Read-only summary for Today/Learn: counts and identifiers from the last
+  // confirmed snapshot (no write, no policy verdict recomputation).
+  async function todaySummary() {
+    await prepare();
+    const info = statusInfo();
+    const doc = store?.confirmedSnapshot?.() ?? null;
+    const drafts = doc?.drafts && typeof doc.drafts === "object" ? doc.drafts : {};
+    const attempts = Array.isArray(doc?.attempts) ? doc.attempts : [];
+    const helpEvents = Array.isArray(doc?.helpEvents) ? doc.helpEvents : [];
+    const revisions = doc?.revisions && typeof doc.revisions === "object" ? doc.revisions : {};
+    const js = doc?.javascript && typeof doc.javascript === "object" ? doc.javascript : null;
+    const jsDrafts = js?.drafts && typeof js.drafts === "object" ? js.drafts : {};
+    const jsAttempts = Array.isArray(js?.attempts) ? js.attempts : [];
+    const jsAssistance = Array.isArray(js?.assistanceEvents) ? js.assistanceEvents : [];
+    const jsRevisions = js?.revisions && typeof js.revisions === "object" ? js.revisions : {};
+    const countRevisions = (map) => Object.values(map).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0);
+    const unsavedCount = collectUnsavedCandidates().size + collectUnsavedJsCandidates().size;
+    return {
+      ready: Boolean(store),
+      state: info.state,
+      readOnly: Boolean(store?.readOnly?.()),
+      error: store?.error?.()?.message ?? lastWriteError?.message ?? null,
+      problem: store?.problem?.() ?? null,
+      hasData: Boolean(
+        Object.keys(drafts).length ||
+          attempts.length ||
+          helpEvents.length ||
+          countRevisions(revisions) ||
+          Object.keys(jsDrafts).length ||
+          jsAttempts.length ||
+          jsAssistance.length ||
+          countRevisions(jsRevisions) ||
+          unsavedCount,
+      ),
+      htmlDrafts: Object.entries(drafts).map(([id, draft]) => ({ id, updatedAt: typeof draft?.updatedAt === "string" ? draft.updatedAt : null })),
+      htmlAttempts: attempts.map((attempt) => ({
+        activityId: typeof attempt?.activityId === "string" ? attempt.activityId : null,
+        at: typeof attempt?.at === "string" ? attempt.at : null,
+        passed: Boolean(attempt?.passed),
+        outcome: typeof attempt?.outcome === "string" ? attempt.outcome : null,
+      })),
+      jsDrafts: Object.entries(jsDrafts).map(([id, draft]) => ({ id, updatedAt: typeof draft?.updatedAt === "string" ? draft.updatedAt : null })),
+      jsAttempts: jsAttempts.map((attempt) => ({
+        activityId: typeof attempt?.activityId === "string" ? attempt.activityId : null,
+        at: typeof attempt?.at === "string" ? attempt.at : null,
+        outcome: typeof attempt?.outcome === "string" ? attempt.outcome : null,
+      })),
+      jsLastActivityId: typeof js?.preferences?.lastActivityId === "string" ? js.preferences.lastActivityId : null,
+      jsAssistanceCount: jsAssistance.length,
+      unsavedCount,
+    };
+  }
+
   if (typeof globalThis.addEventListener === "function") {
     const flushOnLeave = () => {
       try {
@@ -1685,6 +1738,7 @@ export function createAtlasUI(ctx) {
     backupSnapshot,
     flushPendingForGlobal,
     applyNativeBackup,
+    todaySummary,
     storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null, unsavedDrafts: collectUnsavedCandidates().size, uncoveredDrafts: uncoveredUnsavedDrafts().length, unsavedJsDrafts: collectUnsavedJsCandidates().size, uncoveredJsDrafts: uncoveredUnsavedJsDrafts().length, pendingJsAssistance: pendingJsAssistanceEvents().length, unconfirmedJsAssistance: pendingJsAssistanceEvents().filter((event) => !confirmedJsAssistanceIds().has(event.id)).length } : null),
     resumeGuard: () => (jsPersistence?.resumeGuard ? jsPersistence.resumeGuard() : { ok: true }),
     render,

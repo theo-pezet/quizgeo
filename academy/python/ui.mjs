@@ -1189,5 +1189,17 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
   const crumb = (page) =>
     page === "python" ? "Python workspace" : page === "python:projects" ? "Python workspace · Projects" : page === "python:reviews" ? "Python workspace · Reviews" : page.startsWith("python:project:") ? "Python workspace · " + page.slice(15) : "Python workspace · " + (exerciseById[page.slice(7)]?.title ?? "");
-  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, applyBackupText, keepDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  // Read-only existence check for Today: an unsaved tab draft (read-only tab)
+  // is real work even before it reaches IndexedDB. The text itself stays in
+  // sessionStorage and is not copied into the shell.
+  function pendingSessionDraft() {
+    try {
+      const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+      if (!d || typeof d.text !== "string") return null;
+      if (d.exercise) return { exercise: String(d.exercise) };
+      if (d.project) return { project: String(d.project), path: typeof d.path === "string" ? d.path : null };
+    } catch {}
+    return null;
+  }
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
