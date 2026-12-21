@@ -16,7 +16,7 @@ import {
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
-import { simOf } from "./games.mjs";
+import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
@@ -465,10 +465,18 @@ function financeCandidates() {
   // Run a quarter simulator games. An in-progress game or a played quarter
   // waiting for its debrief is open work; an unsupported historical model is
   // offered for read-only consultation only, never as a destructive resume.
-  for (const g of Array.isArray(s.games) ? s.games : []) {
-    if (!g || typeof g !== "object" || typeof g.id !== "string") continue;
-    const mission = lessonById[g.mission];
-    if (!mission || mission.game !== g.mission) continue;
+  const allGames = Array.isArray(s.games) ? s.games : [];
+  const seenGameMissions = new Set();
+  for (const sample of allGames) {
+    if (!sample || typeof sample !== "object" || typeof sample.mission !== "string") continue;
+    const mission = lessonById[sample.mission];
+    if (!mission || mission.game !== sample.mission || seenGameMissions.has(sample.mission)) continue;
+    seenGameMissions.add(sample.mission);
+    // Match exactly the game quarter(m) opens: the existing simulator policy
+    // picks the last open game in storage order, else the last game.
+    const missionGames = allGames.filter((x) => x && x.mission === sample.mission);
+    const g = openGame(s, sample.mission) ?? missionGames.at(-1);
+    if (!g || typeof g.id !== "string") continue;
     const sim = simOf(g);
     const months = Array.isArray(g.months) ? g.months : [];
     const lastMonthAt = isoDate(months.at(-1)?.at);
@@ -481,6 +489,7 @@ function financeCandidates() {
         at,
         labOrder: 0,
         key: "game:" + g.id,
+        gameId: g.id,
         lab: "Finance & Analytics",
         title,
         detail: `Saved with simulator version ${g.model?.version ?? "unknown"} — this version cannot replay it; kept for consultation only.`,
@@ -494,6 +503,7 @@ function financeCandidates() {
         at,
         labOrder: 0,
         key: "game:" + g.id,
+        gameId: g.id,
         lab: "Finance & Analytics",
         title,
         detail: debriefReady ? "Quarter played — debrief still to do." : `Quarter in progress — month ${Math.min(months.length + 1, sim.MONTHS)} of ${sim.MONTHS}.`,
@@ -506,6 +516,7 @@ function financeCandidates() {
         at,
         labOrder: 0,
         key: "game:" + g.id,
+        gameId: g.id,
         lab: "Finance & Analytics",
         title,
         detail: "Quarter debriefed — review available.",
@@ -768,7 +779,7 @@ function resumeCandidate() {
 }
 
 function todayResumeCard(c) {
-  return `<section class="card hero" id="today-resume" aria-labelledby="today-resume-title">
+  return `<section class="card hero" id="today-resume" data-game-id="${esc(c.gameId ?? "")}" aria-labelledby="today-resume-title">
     <div class="stack">
       <span class="eyebrow">Continue where you left off</span>
       <h1 id="today-resume-title">Continue: ${esc(c.title)}</h1>

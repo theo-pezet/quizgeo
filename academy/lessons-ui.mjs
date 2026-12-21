@@ -235,7 +235,7 @@ export function createLessonsUI(ctx) {
     if (!game)
       return `<div class="lesson">${msg}<h2>Run the quarter</h2><p>Three months, one budget decision each. Your decisions are saved when you validate them and cannot be changed afterwards. Each game has its own market luck; the preparation steps are graded separately, so your calculations count whatever happens in the game.</p><div class="actions">${btn("Start the quarter", "l-gstart-" + m.id, true)}</div></div>`;
     if (!simOf(game))
-      return `<div class="lesson">${msg}<h2>A quarter from another version</h2><p class="muted">This game was played with simulator version ${esc(String(game.model.version))}, which this version of the Academy does not have. It is kept unchanged (and in backups) but cannot be replayed here.</p><pre class="tiny">${esc(JSON.stringify(game.months.map((x) => x.budgets)))}</pre><div class="actions">${btn("Start a new quarter", "l-gnew-" + m.id)}</div></div>`;
+      return `<div class="lesson" data-game-id="${esc(game.id)}">${msg}<h2>A quarter from another version</h2><p class="muted">This game was played with simulator version ${esc(String(game.model.version))}, which this version of the Academy does not have. It is kept unchanged (and in backups) but cannot be replayed here.</p><pre class="tiny">${esc(JSON.stringify(game.months.map((x) => x.budgets)))}</pre><div class="actions">${btn("Start a new quarter", "l-gnew-" + m.id)}</div></div>`;
     const state = replayGame(game);
     const view = Q.observe(state);
     const decided = game.months
@@ -246,7 +246,7 @@ export function createLessonsUI(ctx) {
       const mo = state.month + 1;
       const last = game.months.at(-1)?.budgets ?? Q.world(game.seed).reference;
       const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
-      return `<div class="lesson quarter">${head}<h2>Month ${mo} of ${Q.MONTHS}</h2>
+      return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}<h2>Month ${mo} of ${Q.MONTHS}</h2>
  <div class="kpis"><div><small>Cash now</small><strong>${eur0(view.cash)}</strong></div><div><small>Suppliers due this month</small><strong>${eur0(view.payable)}</strong></div><div><small>New customers so far</small><strong>${int0(state.results.reduce((t, r) => t + r.newCustomers, 0))} <span class="tiny muted">/ last Q ${int0(lastQ)}</span></strong></div></div>
  <p class="muted tiny">Facts you know: first order €${view.firstAov} on average · contribution rate ${Math.round(view.contributionRate * 100)}% · fixed costs ${eur0(view.fixed)} a month · objectives +${view.objectives.newCustomersGrowth}% new customers, cash ≥ ${eur0(view.objectives.cashFloor)}. You do not know the channels' response curves: estimate them from the figures.</p>
  ${monthsTable(view, state.results)}
@@ -260,7 +260,7 @@ export function createLessonsUI(ctx) {
  <p class="tiny muted">Validating is final for this month: the decision is saved, then the month's results appear.</p>
  <button class="btn primary">Validate month ${mo}</button></form>`}</div>`;
     }
-    return `<div class="lesson quarter">${head}${debrief(m, game, state, view)}</div>`;
+    return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}${debrief(m, game, state, view)}</div>`;
   }
   function debrief(m, game, state, view) {
     const sum = Q.summary(state);

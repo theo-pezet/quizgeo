@@ -551,3 +551,56 @@ def test_review_snt_nav_005_partial_errors_unreadable_and_unconfirmed_are_explic
         other.close()
     finally:
         ctx.close()
+
+
+def test_review_snt_nav_006_today_matches_opened_simulator_game_after_merge(review_browser, review_origins):
+    """Today must describe the same open game that quarter(m) really opens.
+
+    Real product policy: openGame(state, mission) returns the last open game in
+    storage order. mergeGames appends a distinct imported open game after the
+    recent local game, so the imported game is the one quarter(m) opens.
+    """
+    ctx, page = _page(review_browser, review_origins, "?atlas=1")
+    try:
+        _wait_today(page)
+        setup = page.evaluate(
+            """async () => {
+              const prog = await import('/progress.mjs');
+              const games = await import('/games.mjs');
+              const q = await import('/sim/quarter.mjs');
+              const s = prog.initial();
+              games.startGame(s, 'mission.quarter', { id: 'game-recent', seed: 101, at: '2026-12-20T10:00:00.000Z' });
+              games.playMonth(s, 'game-recent', 1, q.world(101).reference, 'recent month 1', '2026-12-20T11:00:00.000Z');
+              const older = { games: [] };
+              games.startGame(older, 'mission.quarter', { id: 'game-imported', seed: 202, at: '2026-12-18T10:00:00.000Z' });
+              const report = { added: 0, duplicates: 0, extended: 0, conflicts: [] };
+              games.mergeGames(s, older.games, report);
+              localStorage.clear();
+              localStorage.setItem('skilltrail.academy.finance.v3', JSON.stringify(s));
+              return { order: s.games.map((g) => g.id), report, open: games.openGame(s, 'mission.quarter').id };
+            }"""
+        )
+        assert setup["order"] == ["game-recent", "game-imported"]
+        assert setup["report"]["added"] == 1
+        assert setup["open"] == "game-imported"
+        _reload_today(page)
+        page.wait_for_selector('#today[data-resume-kind="game"]')
+        resume = page.inner_text("#today-resume")
+        assert "Run a quarter" in resume and "month 1 of 3" in resume.lower()
+        assert "month 2 of 3" not in resume.lower()
+        card = page.locator("#today-resume")
+        assert card.get_attribute("data-game-id") == "game-imported"
+        assert page.locator("#today-resume .btn.primary").get_attribute("data-action") == "l-item-mission.quarter|quarter"
+        page.locator("#today-resume .btn.primary").click()
+        page.wait_for_selector("#quarterMonth")
+        quarter = page.locator(".lesson.quarter")
+        assert quarter.get_attribute("data-game-id") == "game-imported"
+        assert "Month 1 of 3" in quarter.inner_text()
+        assert "Month 2 of 3" not in quarter.inner_text()
+        stored = json.loads(page.evaluate("localStorage.getItem('skilltrail.academy.finance.v3')"))
+        assert [g["id"] for g in stored["games"]] == ["game-recent", "game-imported"]
+        assert [len(g["months"]) for g in stored["games"]] == [1, 0]
+        assert stored["games"][0]["id"] == "game-recent" and len(stored["games"][0]["months"]) == 1
+        assert page.errors == []
+    finally:
+        ctx.close()
