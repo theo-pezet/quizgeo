@@ -662,8 +662,14 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const activityHintsTotal = selectedActivityItem.hints?.length ?? 0;
     const showHintLabel = activityShown >= activityHintsTotal ? "All hints shown" : `Show hint ${activityShown + 1} of ${activityHintsTotal}`;
     return (
-      heading("ATLAS · EXPERIMENTAL JAVASCRIPT", "JavaScript laboratory — Module 2 Fundamentals and diagnostic pilots", "Local-only experimental integration of the isolated QuickJS-WASM Runner. Module 2 offers six progressive activities and an order-engine mini-project in the Harbour & Pine universe; the three diagnostic pilots remain separate tools. Run is free execution; Run tests evaluates the selected item with the trusted host corrector. Saved code, revisions, evaluated attempts and assistance stay on this device in the ATLAS database and its backups. No durable JavaScript skill credit and no passport entry.") +
-      `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
+      `<div class="js-workspace" id="atlasJsWorkspace">
+      <header class="ws-head">
+       <button class="btn small" type="button" data-action="atlas-home">← ATLAS module</button>
+       <div class="pos"><span class="eyebrow">ATLAS · EXPERIMENTAL JAVASCRIPT</span></div>
+       <h1>JavaScript laboratory — Module 2 Fundamentals and diagnostic pilots</h1>
+       <span class="spacer"></span><span class="chip exp">Experimental</span>
+      </header>
+      <div class="exp-banner" role="status"><strong>Experimental · local opt-in only.</strong> QuickJS-WASM runs in an isolated local Runner. Run is free execution and never evidence; Run tests evaluates the selected item with the trusted host corrector. Module 2 activities and diagnostic pilots stay separate. No durable JavaScript skill credit and no passport entry.</div>` +
       (persistence ? persistence.statusHtml() + persistence.storageNoticeHtml() : "") +
       `<div class="notice" id="atlasJsContractNotice" role="status"><strong>Execution contract 01 (<code>atlas-js-execution-contract@1</code>).</strong> Evaluated scope: synchronous JavaScript features, virtual DOM <code>querySelector/textContent/classList</code>, typed <code>console.log</code> and one controlled <code>click</code> on <code>#add-item</code>. Promise / async / await are experimental and outside the first-module evaluated competencies; a technical <code>ok</code> is not a pedagogical proof. No JavaScript skill is credited and no passport evidence is written. Runner origin: <code>${esc(state.runnerOrigin ?? "")}</code>${state.servedSha ? ` · served commit <code>${esc(state.servedSha)}</code>` : ""} · protocol <code>${esc(ATLAS_JS_PROTOCOL)}</code> · engine <code>${esc(ATLAS_JS_ENGINE)}</code>.</div>` +
       `<div class="atlas-work">` +
@@ -703,6 +709,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       `<p class="tiny muted" id="atlasJsDemoInfo">Built-in demo document (fixed, read-only, ATLAS allowlist): a fictional Harbor &amp; Pine mini-cart with <code>#add-item</code>, <code>#qty</code>, <code>#cart-status</code>, <code>#cart-total</code>, <code>#cart-note</code> and <code>#cart</code>. The default script adds one chair per click, increments quantity, recalculates the total and toggles CSS classes.</p>` +
       `</div>` +
       `<div class="atlas-side" id="atlasJsDynamic">${dynamicHtml()}</div>` +
+      `</div>` +
       `</div>`
     );
   }

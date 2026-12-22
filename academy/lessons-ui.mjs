@@ -747,20 +747,21 @@ export function createLessonsUI(ctx) {
         if (answer.has(name)) {
           const f = fields.find((x) => x.key === name);
           const err = errors[slot]?.[name];
-          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
+          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Type here" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
         } else {
           const v = sheet.cells[name];
-          html += `<td class="${typeof v === "number" ? "num" : "label"}">${esc(cellText(v, sheet.formats?.[name]))}</td>`;
+          html += `<td class="${typeof v === "number" ? "num" : "label"}"><button type="button" class="sheetref" data-action="l-ref-${name}" aria-label="Insert cell reference ${name}" title="Insert ${name} at the cursor">${esc(cellText(v, sheet.formats?.[name]))}</button></td>`;
         }
       }
       html += "</tr>";
     }
     html += `</tbody></table></div>`;
+    html += `<p class="sheetrule"><strong>Formulas only.</strong> A typed number — even the right one — does not pass. Use cell references; click a data cell to insert its reference at the cursor. Checks also run on hidden variants of the figures.</p>`;
     html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>`;
     // Inside the answer form: type="button" so they never submit it.
     const tool = (label, action) => btn(label, action).replace("<button", '<button type="button"');
     html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Fill right", "l-fillright")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
-    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
+    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Absolute references such as $B$2 stay fixed. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
   }
   // Fill down: from `from` into the answer cells directly below it, in the
   // same column, while they are answer cells. Returns the cells filled.
@@ -783,6 +784,12 @@ export function createLessonsUI(ctx) {
     return filled;
   }
   let lastCell = null;
+  let lastCaret = null;
+  function rememberSheetCaret(el) {
+    if (!el?.classList?.contains("sheetcell")) return;
+    lastCell = el.dataset.cell;
+    lastCaret = { cell: el.dataset.cell, start: el.selectionStart ?? el.value.length, end: el.selectionEnd ?? el.value.length };
+  }
   function sheetTool(kind) {
     const form = document.getElementById("item");
     const note = document.getElementById("sheetToolNote");
@@ -831,7 +838,7 @@ export function createLessonsUI(ctx) {
     const shown = p.snapshot;
     const support = helpOf(st(), p.id).map((e) => e.label);
     const hints = isCheck ? [] : (exercise(p)?.hints ?? []);
-    return `<div class="item" id="item-${esc(itemId)}">
+    return `<div class="item${shown.sheet ? " item-sheet" : ""}" id="item-${esc(itemId)}">
  ${isCheck ? "" : `<p class="tag">Counts as: ${pendingLabel(st(), p, p.skills)}${support.length ? " · " + esc(support.join(", ")) : ""}</p>`}
  ${shown.context ? `<p>${esc(shown.context)}</p>` : ""}
  ${shown.simulated ? '<p class="tag">Simulated data</p>' : ""}
@@ -1012,6 +1019,27 @@ export function createLessonsUI(ctx) {
       case "model":
         shownModel.add(arg);
         return ctx.go("lesson:" + arg, ".explain");
+      case "ref": {
+        const form = document.getElementById("item");
+        if (!form || form.dataset.sheet === undefined) return;
+        const active = document.activeElement;
+        const target =
+          (active?.classList?.contains("sheetcell") ? active : null) ??
+          (lastCell ? form.querySelector(`.sheetcell[data-cell="${lastCell}"]`) : null) ??
+          form.querySelector(".sheetcell");
+        if (!target) return;
+        const known = lastCaret?.cell === target.dataset.cell ? lastCaret : null;
+        const start = known ? known.start : target.selectionStart ?? target.value.length;
+        const end = known ? known.end : target.selectionEnd ?? start;
+        const insert = target.value === "" ? "=" + arg : arg;
+        target.focus();
+        target.setRangeText(insert, start, end, "end");
+        target.selectionStart = target.selectionEnd = start + insert.length;
+        input(target);
+        const note = document.getElementById("sheetToolNote");
+        if (note) note.textContent = `Inserted ${arg} into ${target.dataset.cell}.`;
+        return;
+      }
       case "filldown":
         return sheetTool("filldown");
       case "fillright":
@@ -1075,7 +1103,7 @@ export function createLessonsUI(ctx) {
       return;
     }
     if (form?.id === "quarterMonth" && el.dataset.budget !== undefined) return quarterTotal(form);
-    if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
+    if (el.classList?.contains("sheetcell")) rememberSheetCaret(el);
     if (form?.id === "demo") {
       const v = demoValues[form.dataset.lesson];
       const d = DEMOS[lessonById[form.dataset.lesson]?.demo?.type];
@@ -1103,7 +1131,7 @@ export function createLessonsUI(ctx) {
   function keydown(e) {
     const el = e.target;
     if (!el.classList?.contains("sheetcell")) return;
-    lastCell = el.dataset.cell;
+    rememberSheetCaret(el);
     // Ctrl+D / Ctrl+R (Cmd on Mac): fill this cell from the answer cell above
     // or on the left, as in spreadsheets.
     if ((e.ctrlKey || e.metaKey) && ["d", "r"].includes(e.key.toLowerCase())) {
@@ -1213,7 +1241,7 @@ export function createLessonsUI(ctx) {
     click,
     keydown,
     focusin: (el) => {
-    if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
+    if (el.classList?.contains("sheetcell")) rememberSheetCaret(el);
     },
     resume: () => st().prefs?.last?.lessonId && lessonById[st().prefs.last.lessonId],
     submit,

@@ -1096,31 +1096,45 @@ export function createAtlasUI(ctx) {
     const hintButton = shown < hints.length && shown < ATLAS_LIMITS.hintsPerActivity ? btn(`Show hint ${shown + 1} of ${hints.length}`, "atlas-hint") : "";
     const noteHtml = ui.note ? `<p class="notice" id="atlasNote" role="status">${esc(ui.note)}</p>` : "";
     const revisionCount = store.revisionsOf(id).length;
+    const latestBand = latestAttempt(id);
+    const draftBand = store.getDraft(id);
+    const staleBand = Boolean(latestBand && draftBand && (ui.stale[id] || Date.parse(draftBand.updatedAt) > Date.parse(latestBand.at)));
+    const bandOutcome = !latestBand ? "none" : staleBand ? "stale" : latestBand.outcome || (latestBand.passed ? "passed" : "failed");
     return (
-      `<div class="actions back">${btn("← ATLAS module", "atlas-home")}</div>` +
-      heading(
-        `ATLAS · ${module.title.toUpperCase()} · ${item.kind === "project" ? "PROJECT" : "ACTIVITY"}`,
-        item.title,
-        item.summary,
-      ) +
-      saveStatusHtml() +
-      storageNoticeHtml() +
-      conceptHtml +
-      `<div class="section panel"><p class="muted">${esc(item.brief)}</p><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — included in the complete global version 2 backup (not in the version 1 compatibility export) and shown in the Skill passport.</strong></p></div>` +
-      `<div class="atlas-work">` +
-      `<div class="atlas-main">` +
-      `<div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>` +
-      `<label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>` +
-      `<label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>` +
-      `<p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS (including a bounded flex/grid and single-condition min-width/max-width media subset) are rendered; scripts, events, external URLs, forms, images, embedded content, CSS url()/@import, unsupported functions such as repeat()/calc() and unsupported media conditions are refused.</p>` +
-      `<p class="tiny muted" id="atlasRevisionSummary">Revision history: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"} for this work item.</p>` +
-      `<div class="actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}${hintButton}${btn("← Back to module", "atlas-home")}</div></div>` +
-      `<div class="panel" id="atlasHints" tabindex="-1"><h2>Hints (help)</h2>${hintItems || '<p class="tiny muted">No hint opened yet. Hints are help: opening one before a check marks the next successful attempt as solved with guidance, not independent success.</p>'}<p class="tiny muted">Hints used before a successful check: ${helpEventsFor(id, item.version).length}.</p></div>` +
-      `</div>` +
-      `<div class="atlas-side">` +
-      `<div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Safe preview</h2><span class="tag">Sandboxed iframe</span></div><p class="tiny muted" id="atlasPreviewStatus">Rendered from sanitized HTML and CSS in a sandboxed iframe: no scripts, network, storage, cookies, forms, popups or downloads.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Preview viewport: ${previewStatus}. The preview buttons and static checks share the same reference widths (${ATLAS_STATIC_VIEWPORTS.mobile}px mobile, ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop); media queries respond to the actual iframe width. Layout checks are a deterministic static subset of those two reference points, not a full responsive rendering audit, and they do not certify every intermediate width.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div><p class="tiny muted">Sanitized allowlist only. The Academy page, its storage and its DOM are never exposed to learner content.</p></div>` +
-      `<div class="panel" id="atlasFeedbackPanel"><div class="sectionhead"><h2>Check results</h2><span class="tag">Deterministic</span></div>${noteHtml}<div id="atlasFeedback" tabindex="-1" aria-live="polite">${feedbackHtml(item, id)}</div><div class="actions">${nextButton}</div></div>` +
-      `</div></div>`
+      `<div class="ws atlas-ws" id="atlasWorkspace" data-pane="main">
+       <header class="ws-head">
+        <button class="btn small" type="button" data-action="atlas-home">← ATLAS module</button>
+        <div class="pos"><span class="eyebrow">ATLAS · ${esc(module.title.toUpperCase())} · ${item.kind === "project" ? "PROJECT" : "ACTIVITY"}</span></div>
+        <h1>${esc(item.title)}</h1>
+        <span class="spacer"></span>
+        <div class="acts ws-acts" role="group" aria-label="Workspace actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}${hintButton}</div>
+       </header>
+       <div class="exp-banner" role="status"><strong>Experimental · local opt-in.</strong> ATLAS HTML/CSS activities are available only on a local loopback Academy with <code>?atlas=1</code>; checks use the frozen deterministic corrector. Only confirmed checks are saved as evidence on this device, never as a certificate.</div>
+       <section class="ws-brief atlas-brief" aria-label="Brief, help and solution">
+        <div class="sectionhead"><h2>Brief</h2><span class="tag">${esc(item.kind)} · version ${item.version}</span></div>
+        <p class="muted">${esc(item.summary)}</p>
+        ${saveStatusHtml()}
+        ${storageNoticeHtml()}
+        ${conceptHtml}
+        <div class="panel"><h2>Your tasks</h2><ul class="tiny">${tasks}</ul><p class="tiny muted">Skills: ${skillIds.map((s) => `<code>${esc(s)}</code>`).join(", ")} · Version ${item.version} · <strong>Saved on this device only — included in the complete global version 2 backup (not in the version 1 compatibility export) and shown in the Skill passport.</strong></p></div>
+        <div class="panel" id="atlasHints" tabindex="-1"><h2>Hints and solution</h2>${hintItems || '<p class="tiny muted">No hint opened yet. Hints are help: opening one before a check marks the next successful attempt as solved with guidance, not independent success.</p>'}<p class="tiny muted">Hints used before a successful check: ${helpEventsFor(id, item.version).length}.</p></div>
+       </section>
+       <div class="ws-main atlas-maincol">
+        <div class="atlas-work">
+         <div class="atlas-main">
+          <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your page</h2><span class="tag">Saved on this device</span></div>
+           <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
+           <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
+           <p class="tiny muted" id="atlasEditorHelp">Edit with the keyboard; Tab moves between controls. HTML and CSS are saved on this device in your browser's ATLAS database. Only supported semantic HTML and safe CSS (including a bounded flex/grid and single-condition min-width/max-width media subset) are rendered; scripts, events, external URLs, forms, images, embedded content, CSS url()/@import, unsupported functions such as repeat()/calc() and unsupported media conditions are refused.</p>
+           <p class="tiny muted" id="atlasRevisionSummary">Revision history: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"} for this work item.</p></div>
+         </div>
+         <div class="atlas-side">
+          <div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Safe preview</h2><span class="tag">Sandboxed iframe</span></div><p class="tiny muted" id="atlasPreviewStatus">Rendered from sanitized HTML and CSS in a sandboxed iframe: no scripts, network, storage, cookies, forms, popups or downloads.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Preview viewport: ${previewStatus}. The preview buttons and static checks share the same reference widths (${ATLAS_STATIC_VIEWPORTS.mobile}px mobile, ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop); media queries respond to the actual iframe width. Layout checks are a deterministic static subset of those two reference points, not a full responsive rendering audit, and they do not certify every intermediate width.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div><p class="tiny muted">Sanitized allowlist only. The Academy page, its storage and its DOM are never exposed to learner content.</p></div>
+          <div class="panel atlas-panel-result" id="atlasFeedbackPanel" data-outcome="${esc(bandOutcome)}"><div class="sectionhead"><h2>Check results</h2><span class="tag">Deterministic · individual checks</span></div>${noteHtml}<div id="atlasFeedback" class="ws-result-band" tabindex="-1" aria-live="polite">${feedbackHtml(item, id)}</div><div class="actions">${nextButton}</div></div>
+         </div>
+        </div>
+       </div>
+      </div>`
     );
   }
 
@@ -1496,6 +1510,8 @@ export function createAtlasUI(ctx) {
     if (hadAttempt) {
       const feedback = document.getElementById("atlasFeedback");
       if (feedback) feedback.innerHTML = `<p class="notice" id="atlasStaleResult" role="status">Edited since the last check. Run <strong>Check my work</strong> to evaluate the current text.</p>`;
+      const panel = document.getElementById("atlasFeedbackPanel");
+      if (panel) panel.dataset.outcome = "stale";
     }
     const previewStatus = document.getElementById("atlasPreviewStatus");
     if (previewStatus) previewStatus.textContent = "Preview may show the previous version. Click Update preview or Check my work to render the current text.";

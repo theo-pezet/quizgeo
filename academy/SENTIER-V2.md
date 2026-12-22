@@ -340,3 +340,36 @@ workflows, mobile natif, Cloudflare, QA6 ou Personal Alpha).
 - Python dispose d'un résumé lecture seule `todaySummary()` exposant `data`, `readOnly`, `problem`, `error` et `storageNotice` (stockage illisible, erreur de persistance ou repli localStorage après échec d'ouverture IndexedDB) ; Today ne traite plus un stockage Python non chargé/illisible comme vide.
 - Les brouillons non confirmés sont exposés : `#todayUnconfirmed` liste le brouillon Python d'onglet (`sessionStorage`, exercice/projet) et les brouillons ATLAS HTML/CSS/JavaScript non confirmés (`unsavedHtmlDrafts`/`unsavedJsDrafts`, session/onglet) sans les déclarer enregistrés ; ils restent dans leur stockage d'onglet et comptent comme données réelles (état `returning`, jamais `first`). Aucune donnée n'est supprimée ni écrasée.
 - Les contrôles du correctif Firefox `pointerdown`/`click` (nœuds inchangés non remplacés, rendu différé pendant un clic) sont conservés ; `test_sentier_v2.py` (15 tests) reste vert.
+---
+
+## 11. Lot 3 — espaces de travail, honnêteté des résultats et accessibilité (SENTIER V2 INTEGRATION 03)
+
+**Base :** `02461c659aa6b55b583819c619556fac55d5cb71` (Review 01), préambule SNT-NAV-006 dans le commit distinct `957abaefe5960a01dc4af7bf2597e1c393582c43`. **Branche :** `academy/sentier-v2`, PR brouillon #55. **Périmètre :** intégration visuelle/ergonomique des espaces de travail Python, Finance/tableur, ATLAS HTML/CSS et JavaScript, sans changement de moteur, référentiel, politique d'attribution, format/clé de stockage, sauvegarde, Runner, gate, packaging ou workflow.
+
+### 11.1 SNT-NAV-006 — choix Today = partie réellement ouverte
+
+`financeCandidates()` sélectionne désormais pour chaque mission simulateur la partie que `quarter(m)` ouvre réellement selon la politique existante `openGame(state, mission)` (dernière partie ouverte dans l'ordre du stockage, sinon dernière partie). La partie récente mois 2 n'est plus annoncée si la partie importée plus ancienne au mois 1 est celle que l'action ouvre. Aucune partie supprimée, aucun changement de `games.mjs`/`mergeGames`; `data-game-id` expose l'identifiant réel de la partie dans Today et l'écran quarter. Test permanent `test_review_snt_nav_006_today_matches_opened_simulator_game_after_merge` (échec avant, vert après sur Chromium/Firefox/WebKit).
+
+### 11.2 Python Workspace
+
+- Disposition Sentier `.ws.pyws` : en-tête `.ws-head` (titre, position n/N, actions), panneaux à onglets `ws-panes` (Task/Code/Console) ≤ 900 px, consignes/indices à gauche, éditeur au centre, résultats/checks à droite-bas ; responsive 320/375/390/768/900/1440, basses fenêtres et zoom 200 % émulé.
+- Actions réelles dans `.ws-acts` : **Run** libre (`py-run-<id>`, secondaire), **Stop** (`py-stop`, danger) qui remplace Run dans le même emplacement pendant une opération interruptible (y compris mobile et check), **Check my answer** (`py-test-<id>`, primaire). Ctrl/⌘+Entrée lance ou arrête. Pendant l'attente du Runner, Stop annule l'opération demandée.
+- Run libre : exécution réelle, `#pyConsole` réel, bande `#pyResult[data-result="neutral"]` « Run finished — not evaluated… nothing added to your practice history », aucune tentative. Check : tests réels du Runner, tentative réelle seulement si le stockage est accessible, bande pass/partial/failed selon le résultat et le statut d'aide réel (autonome / avec aide / solution consultée). Timeout, erreur, stop, opération non évaluée, sauvegarde en cours/confirmée/échouée/lecture seule et brouillon modifié après check sont distingués ; toute édition post-check invalide immédiatement l'ancien résultat (`stale`) et un résultat arrivant après édition est ignoré. Un check en lecture seule ou dont l'écriture échoue affiche « attempt was not saved » et ne présente pas de preuve confirmée.
+- Projets multi-fichiers, CodeMirror, historique, fichiers supprimés/restaurés, ZIP/import, indices, solution, reset, tests et sauvegardes conservés ; `#pySaved[data-state]` reflète saving/saved/notsaved/readonly. `#pyResult` neutre pour les runs/tests de projet (jamais une note).
+
+### 11.3 Finance et tableur
+
+- Tableur réel inchangé (`gradeSheet`, `formula.mjs`, référentiels) mais cellules réponses orange avec placeholder « Type here », cellules de données cliquables (`button.sheetref`, action `l-ref-<cellule>`) insérant la référence au curseur (cellule vide → `=B2`, après `=` → `B2`), encadré de règle « Formules uniquement » et note sur les variantes cachées, sans révéler les valeurs attendues avant soumission.
+- Les règles du moteur réel restent seules juges : nombre tapé refusé comme formule, formule uniquement numérique refusée, solution codée en dur refusée par les variantes, **constantes mathématiques légitimes autorisées** lorsqu'une formule référence les cellules d'entrée (ex. `=(B2-C2)*100/B2` accepté). Aucune règle simplifiée de la maquette interdisant tous les nombres n'a été reprise.
+- Clavier (flèches, Entrée, Tab), `$` absolus, Fill down/right (Ctrl+D/R), CSV valeurs/formules, missions, recommandations, grille/modèle, simulateur Run a quarter et aides conservés ; défilement horizontal interne `.sheetwrap`, aucun débordement global.
+
+### 11.4 ATLAS HTML/CSS et JavaScript
+
+- HTML/CSS : `.ws.atlas-ws` avec en-tête, bandeau expérimental pleine largeur, brief/concept/tâches/indices à gauche, éditeur + aperçu réel 375/900 côte à côte, résultats individuels par check et preuves/passeport réels, `#atlasFeedbackPanel[data-outcome]` (independent/with-help/not-yet/partial/stale/none), `#atlasStaleResult` après édition, états de sauvegarde/erreur existants. Gate `?atlas=1` loopback, sandbox `sandbox=""`, CSP et correcteur inchangés.
+- JavaScript : `.js-workspace` avec en-tête et bandeau expérimental, Module 2 et pilotes diagnostiques toujours distincts, Run libre / Run tests (pilote et Module 2) / Stop, timeout, résultats individuels, persistance et reprise existantes ; gates `?atlas=1&atlas-js=1` et configuration Runner inchangées, aucun crédit durable JavaScript, QuickJS/sous-ensemble/correcteur non modifiés.
+
+### 11.5 Résultats honnêtes et accessibilité
+
+- Messages dérivés de l'état réel : réussite autonome/avec aide/solution consultée, partielle, échec, non évalué, brouillon modifié, sauvegarde en cours/confirmée/échec, lecture seule ; jamais de tentative non enregistrée présentée comme preuve confirmée ni d'ancien résultat comme validation d'un code modifié. Les règles d'assistance restent propres à chaque lab.
+- Accessibilité : contrastes AA clair/sombre sur les nouveaux composants, focus visible, labels, rôles/statuts et annonces dynamiques (`role="status"`, `aria-live`, `aria-selected`), Stop accessible sur mobile, tableurs/éditeurs/aperçus à défilement interne maîtrisé, onglets clavier, aucun débordement global à 320/375/390/768/900/1100/1440, fenêtres basses et zoom 200 % émulé. Lecteur d'écran réel non testé (CP-006, non revendiqué).
+- Écarts avec la maquette gelée et reports Lot 4 (recherche globale, date d'export, nouveaux réglages, refonte globale Backup/Passport/Leçon Light, menus Help/Tools) : `SENTIER-V2-INTEGRATION-03-logs/mockup-gap-inventory.md` ; matrice des états réellement testés : `SENTIER-V2-INTEGRATION-03-logs/functional-state-matrix.md`.
