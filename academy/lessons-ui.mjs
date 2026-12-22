@@ -31,6 +31,26 @@ export function createLessonsUI(ctx) {
   const results = {}; // slot -> graded result shown once
   const errors = {}; // slot -> { field: message }
   const drafts = {}; // slot -> { field: value }
+  const missionDrafts = {}; // missionId -> unsaved text kept in this tab's memory
+  const dirtyForms = new Set(); // in-memory mission/quarter drafts not yet saved
+  const markFormDraft = (form) => {
+    if (form) dirtyForms.add(form);
+  };
+  const clearFormDraft = (form) => {
+    if (form) dirtyForms.delete(form);
+  };
+  const hasUnsavedDrafts = () => {
+    for (const [id, text] of Object.entries(missionDrafts)) {
+      const l = lessonById[id];
+      const saved = l ? recommendation(st(), noteKey(l)) ?? "" : "";
+      if (text !== saved) return true;
+    }
+    for (const form of [...dirtyForms]) {
+      if (!form?.isConnected) dirtyForms.delete(form);
+      else return true;
+    }
+    return Object.values(drafts).some((d) => d && Object.values(d).some((v) => String(v ?? "").trim() !== ""));
+  };
   let tab = "learn";
   let currentLesson = null;
   let currentPage = "finance";
@@ -175,13 +195,15 @@ export function createLessonsUI(ctx) {
   }
   function recommend(m) {
     const rec = m.recommendation;
-    const text = recommendation(st(), noteKey(m)) ?? "";
+    const savedText = recommendation(st(), noteKey(m)) ?? "";
+    const text = missionDrafts[m.id] ?? savedText;
     const checked = new Set((recommendation(st(), selfKey(m)) ?? "").split(",").filter(Boolean));
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     const open = shownModel.has(m.id);
     return `<div class="lesson">
  <h2>Your recommendation</h2>
- <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. It is saved on this device (and in backups), with its previous versions.</p>
+ <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. Only clicking <strong>Save my recommendation</strong> stores it on this device (and in backups), with its previous versions.</p>
+ <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits are kept only in this tab while you navigate; reloading or closing the tab discards them. Save my recommendation stores them on this device and in backups.</p>
  <ul>${rec.prompt.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
  <form id="missionNote" data-mission="${esc(m.id)}"><label for="missionText"><strong>Recommendation</strong> <span class="muted tiny" id="wordCount">${words} words · aim for about ${rec.limit}</span></label>
  <textarea id="missionText" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
@@ -235,7 +257,7 @@ export function createLessonsUI(ctx) {
     if (!game)
       return `<div class="lesson">${msg}<h2>Run the quarter</h2><p>Three months, one budget decision each. Your decisions are saved when you validate them and cannot be changed afterwards. Each game has its own market luck; the preparation steps are graded separately, so your calculations count whatever happens in the game.</p><div class="actions">${btn("Start the quarter", "l-gstart-" + m.id, true)}</div></div>`;
     if (!simOf(game))
-      return `<div class="lesson">${msg}<h2>A quarter from another version</h2><p class="muted">This game was played with simulator version ${esc(String(game.model.version))}, which this version of the Academy does not have. It is kept unchanged (and in backups) but cannot be replayed here.</p><pre class="tiny">${esc(JSON.stringify(game.months.map((x) => x.budgets)))}</pre><div class="actions">${btn("Start a new quarter", "l-gnew-" + m.id)}</div></div>`;
+      return `<div class="lesson" data-game-id="${esc(game.id)}">${msg}<h2>A quarter from another version</h2><p class="muted">This game was played with simulator version ${esc(String(game.model.version))}, which this version of the Academy does not have. It is kept unchanged (and in backups) but cannot be replayed here.</p><pre class="tiny">${esc(JSON.stringify(game.months.map((x) => x.budgets)))}</pre><div class="actions">${btn("Start a new quarter", "l-gnew-" + m.id)}</div></div>`;
     const state = replayGame(game);
     const view = Q.observe(state);
     const decided = game.months
@@ -246,7 +268,7 @@ export function createLessonsUI(ctx) {
       const mo = state.month + 1;
       const last = game.months.at(-1)?.budgets ?? Q.world(game.seed).reference;
       const lastQ = view.history.reduce((t, h) => t + h.newCustomers, 0);
-      return `<div class="lesson quarter">${head}<h2>Month ${mo} of ${Q.MONTHS}</h2>
+      return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}<h2>Month ${mo} of ${Q.MONTHS}</h2>
  <div class="kpis"><div><small>Cash now</small><strong>${eur0(view.cash)}</strong></div><div><small>Suppliers due this month</small><strong>${eur0(view.payable)}</strong></div><div><small>New customers so far</small><strong>${int0(state.results.reduce((t, r) => t + r.newCustomers, 0))} <span class="tiny muted">/ last Q ${int0(lastQ)}</span></strong></div></div>
  <p class="muted tiny">Facts you know: first order €${view.firstAov} on average · contribution rate ${Math.round(view.contributionRate * 100)}% · fixed costs ${eur0(view.fixed)} a month · objectives +${view.objectives.newCustomersGrowth}% new customers, cash ≥ ${eur0(view.objectives.cashFloor)}. You do not know the channels' response curves: estimate them from the figures.</p>
  ${monthsTable(view, state.results)}
@@ -260,7 +282,7 @@ export function createLessonsUI(ctx) {
  <p class="tiny muted">Validating is final for this month: the decision is saved, then the month's results appear.</p>
  <button class="btn primary">Validate month ${mo}</button></form>`}</div>`;
     }
-    return `<div class="lesson quarter">${head}${debrief(m, game, state, view)}</div>`;
+    return `<div class="lesson quarter" data-game-id="${esc(game.id)}">${head}${debrief(m, game, state, view)}</div>`;
   }
   function debrief(m, game, state, view) {
     const sum = Q.summary(state);
@@ -312,6 +334,7 @@ export function createLessonsUI(ctx) {
       const before = structuredClone(game);
       closeGame(st(), game.id, Object.fromEntries(RATINGS.filter((k) => v[k]).map((k) => [k, Number(v[k])])), String(v.learnt ?? ""), at);
       if (!ctx.save()) Object.assign(game, before);
+      else clearFormDraft(form);
       ctx.go("lesson:" + m.id, "#quarterSaved");
       const el = document.getElementById("quarterSaved");
       if (el) el.textContent = ctx.blocked?.() ? "Not saved." : "Saved.";
@@ -328,7 +351,10 @@ export function createLessonsUI(ctx) {
       if (r.played && !ctx.save()) {
         game.months.pop(); // not saved: not played
         quarterMsg[m.id] = "Could not save, so the month was not played.";
-      } else if (r.played) quarterMsg[m.id] = `Month ${form.dataset.month} played. Read the results before deciding the next one.`;
+      } else if (r.played) {
+        clearFormDraft(form);
+        quarterMsg[m.id] = `Month ${form.dataset.month} played. Read the results before deciding the next one.`;
+      }
     } catch (e) {
       quarterMsg[m.id] = e.message.replace(/^\w/, (c) => c.toUpperCase()) + ". Nothing was simulated.";
     }
@@ -747,20 +773,21 @@ export function createLessonsUI(ctx) {
         if (answer.has(name)) {
           const f = fields.find((x) => x.key === name);
           const err = errors[slot]?.[name];
-          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
+          html += `<td class="answer"><input class="sheetcell" size="7" name="${name}" data-cell="${name}" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Type here" aria-label="Cell ${name}: ${esc(f.label)}" value="${esc(drafts[slot]?.[name] ?? "")}"${err ? ` aria-invalid="true" aria-describedby="err-${name}"` : ""}><span class="live" data-live="${name}">${cellText(values[name], sheet.formats?.[name])}</span></td>`;
         } else {
           const v = sheet.cells[name];
-          html += `<td class="${typeof v === "number" ? "num" : "label"}">${esc(cellText(v, sheet.formats?.[name]))}</td>`;
+          html += `<td class="${typeof v === "number" ? "num" : "label"}"><button type="button" class="sheetref" data-action="l-ref-${name}" aria-label="Insert cell reference ${name}" title="Insert ${name} at the cursor">${esc(cellText(v, sheet.formats?.[name]))}</button></td>`;
         }
       }
       html += "</tr>";
     }
     html += `</tbody></table></div>`;
+    html += `<p class="sheetrule"><strong>Formulas only.</strong> A typed number — even the right one — does not pass. Use cell references; click a data cell to insert its reference at the cursor. Checks also run on hidden variants of the figures.</p>`;
     html += `<ul class="tiny muted sheethelp">${fields.map((f) => `<li><strong>${f.key}</strong>: ${esc(f.label.replace(/^[A-Z]\d+ · /, ""))}${errors[slot]?.[f.key] ? ` <span class="fielderror" id="err-${f.key}">${esc(errors[slot][f.key])}</span>` : ""}</li>`).join("")}</ul>`;
     // Inside the answer form: type="button" so they never submit it.
     const tool = (label, action) => btn(label, action).replace("<button", '<button type="button"');
     html += `<div class="actions sheettools">${tool("Fill down", "l-filldown")}${tool("Fill right", "l-fillright")}${tool("Download values (CSV)", "l-csv-values")}${tool("Download formulas (CSV)", "l-csv-formulas")}</div><p class="tiny muted" id="sheetToolNote" role="status"></p>`;
-    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
+    return html + `<p class="tiny muted">Live results update as you type (a calculation tool, never counted as help). Arrow keys and Enter move between answer cells. Fill down (Ctrl+D) and Fill right (Ctrl+R) copy the formula of the selected cell into the answer cells below it or to its right, moving references that have no $. Absolute references such as $B$2 stay fixed. Downloads open in any spreadsheet; work done there is not recorded.</p>`;
   }
   // Fill down: from `from` into the answer cells directly below it, in the
   // same column, while they are answer cells. Returns the cells filled.
@@ -783,6 +810,32 @@ export function createLessonsUI(ctx) {
     return filled;
   }
   let lastCell = null;
+  let lastCaret = null;
+  function rememberSheetCaret(el) {
+    if (!el?.classList?.contains("sheetcell")) return;
+    lastCell = el.dataset.cell;
+    lastCaret = { cell: el.dataset.cell, start: el.selectionStart ?? el.value.length, end: el.selectionEnd ?? el.value.length };
+  }
+  // SNT-WS-004: the caret/selection also moves through native pointer, arrow,
+  // Home/End, Shift+selection and focus transfer without an input event.
+  // Snapshot it before focus leaves the cell, and refresh after real changes.
+  if (typeof document !== "undefined") {
+    const rememberActiveCell = () => {
+      const active = document.activeElement;
+      if (active?.classList?.contains("sheetcell")) rememberSheetCaret(active);
+    };
+    document.addEventListener("pointerdown", rememberActiveCell, true);
+    document.addEventListener("mousedown", rememberActiveCell, true);
+    document.addEventListener("focusout", (e) => {
+      if (e.target?.classList?.contains("sheetcell")) rememberSheetCaret(e.target);
+    }, true);
+    for (const type of ["pointerup", "mouseup", "keyup", "click", "select"]) {
+      document.addEventListener(type, (e) => {
+        if (e.target?.classList?.contains("sheetcell")) rememberSheetCaret(e.target);
+      }, true);
+    }
+    document.addEventListener("selectionchange", rememberActiveCell, true);
+  }
   function sheetTool(kind) {
     const form = document.getElementById("item");
     const note = document.getElementById("sheetToolNote");
@@ -831,7 +884,7 @@ export function createLessonsUI(ctx) {
     const shown = p.snapshot;
     const support = helpOf(st(), p.id).map((e) => e.label);
     const hints = isCheck ? [] : (exercise(p)?.hints ?? []);
-    return `<div class="item" id="item-${esc(itemId)}">
+    return `<div class="item${shown.sheet ? " item-sheet" : ""}" id="item-${esc(itemId)}">
  ${isCheck ? "" : `<p class="tag">Counts as: ${pendingLabel(st(), p, p.skills)}${support.length ? " · " + esc(support.join(", ")) : ""}</p>`}
  ${shown.context ? `<p>${esc(shown.context)}</p>` : ""}
  ${shown.simulated ? '<p class="tag">Simulated data</p>' : ""}
@@ -1012,6 +1065,32 @@ export function createLessonsUI(ctx) {
       case "model":
         shownModel.add(arg);
         return ctx.go("lesson:" + arg, ".explain");
+      case "ref": {
+        const form = document.getElementById("item");
+        if (!form || form.dataset.sheet === undefined) return;
+        const active = document.activeElement;
+        const activeCell = active?.classList?.contains("sheetcell") ? active : null;
+        const target = activeCell ?? (lastCell ? form.querySelector(`.sheetcell[data-cell="${lastCell}"]`) : null) ?? form.querySelector(".sheetcell");
+        if (!target) return;
+        // Use the live selection when the cell still has focus; when a
+        // reference button has taken focus, use the snapshot taken just
+        // before that focus transfer (pointerdown/mousedown/focusout/keyup/
+        // selectionchange/select). Never rely on a previous edit position.
+        const known = lastCaret?.cell === target.dataset.cell ? lastCaret : null;
+        const live = activeCell === target && Number.isInteger(target.selectionStart) ? { start: target.selectionStart, end: target.selectionEnd ?? target.selectionStart } : null;
+        const fallback = Number.isInteger(target.selectionStart) ? target.selectionStart : target.value.length;
+        const start = live ? live.start : known ? known.start : fallback;
+        const end = live ? live.end : known ? known.end : Number.isInteger(target.selectionEnd) ? target.selectionEnd : start;
+        const insert = target.value === "" ? "=" + arg : arg;
+        target.focus();
+        target.setRangeText(insert, start, end, "end");
+        target.selectionStart = target.selectionEnd = start + insert.length;
+        input(target);
+        rememberSheetCaret(target);
+        const note = document.getElementById("sheetToolNote");
+        if (note) note.textContent = `Inserted ${arg} into ${target.dataset.cell}.`;
+        return;
+      }
       case "filldown":
         return sheetTool("filldown");
       case "fillright":
@@ -1038,8 +1117,12 @@ export function createLessonsUI(ctx) {
     if (form.id === "missionNote") {
       const m = lessonById[form.dataset.mission];
       const changed = note(st(), noteKey(m), form.elements.text.value);
-      ctx.save();
-      document.getElementById("missionSaved").textContent = changed ? "Saved." : "No change to save.";
+      const saved = ctx.save();
+      if (saved) {
+        delete missionDrafts[m.id];
+        clearFormDraft(form);
+      }
+      document.getElementById("missionSaved").textContent = saved ? (changed ? "Saved." : "No change to save.") : "Not saved.";
       return;
     }
     const slot = form.dataset.slot;
@@ -1062,6 +1145,8 @@ export function createLessonsUI(ctx) {
   function input(el) {
     const form = el.form;
     if (form?.id === "missionNote") {
+      missionDrafts[form.dataset.mission] = el.value;
+      markFormDraft(form);
       const t = el.value.trim();
       document.getElementById("wordCount").textContent = `${t ? t.split(/\s+/).length : 0} words · aim for about ${lessonById[form.dataset.mission].recommendation.limit}`;
       return;
@@ -1074,8 +1159,16 @@ export function createLessonsUI(ctx) {
       document.getElementById("gridScore").textContent = `${ticked.length}/${m.recommendation.criteria.length} criteria met`;
       return;
     }
-    if (form?.id === "quarterMonth" && el.dataset.budget !== undefined) return quarterTotal(form);
-    if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
+    if (form?.id === "quarterMonth") {
+      markFormDraft(form);
+      if (el.dataset.budget !== undefined) quarterTotal(form);
+      return;
+    }
+    if (form?.id === "quarterDebrief") {
+      markFormDraft(form);
+      return;
+    }
+    if (el.classList?.contains("sheetcell")) rememberSheetCaret(el);
     if (form?.id === "demo") {
       const v = demoValues[form.dataset.lesson];
       const d = DEMOS[lessonById[form.dataset.lesson]?.demo?.type];
@@ -1103,7 +1196,7 @@ export function createLessonsUI(ctx) {
   function keydown(e) {
     const el = e.target;
     if (!el.classList?.contains("sheetcell")) return;
-    lastCell = el.dataset.cell;
+    rememberSheetCaret(el);
     // Ctrl+D / Ctrl+R (Cmd on Mac): fill this cell from the answer cell above
     // or on the left, as in spreadsheets.
     if ((e.ctrlKey || e.metaKey) && ["d", "r"].includes(e.key.toLowerCase())) {
@@ -1180,8 +1273,21 @@ export function createLessonsUI(ctx) {
       .join("");
   }
 
+  // Read-only summaries for Today/Learn (real stored facts, no invented score).
+  function missionSummaries() {
+    return CHAPTERS.flatMap((c) => c.missions ?? [])
+      .filter((id) => lessonById[id])
+      .map((mid) => {
+        const m = lessonById[mid];
+        return { id: mid, title: m.title, summary: m.summary, minutes: m.minutes, status: missionStatus(m) };
+      });
+  }
+
   return {
     missionRows,
+    missionSummaries,
+    hasUnsavedDrafts,
+    dueReviewCount: () => dueReviews(st()).length,
     render(page) {
       currentPage = page;
       if (page === "finance") return overview();
@@ -1201,7 +1307,7 @@ export function createLessonsUI(ctx) {
     click,
     keydown,
     focusin: (el) => {
-    if (el.classList?.contains("sheetcell")) lastCell = el.dataset.cell;
+    if (el.classList?.contains("sheetcell")) rememberSheetCaret(el);
     },
     resume: () => st().prefs?.last?.lessonId && lessonById[st().prefs.last.lessonId],
     submit,
