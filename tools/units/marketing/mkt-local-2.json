@@ -1,0 +1,737 @@
+{
+ "unit": {
+  "id": "mkt-local-2",
+  "subjectId": "marketing",
+  "topic": "local",
+  "world": "marketing-w2",
+  "title": "Local SEO: site and tricky cases",
+  "description": "Local pages, doorway pages, LocalBusiness markup, NAP, citations, local links, Apple Maps, chains, practitioners, duplicates, suspension, performance, rank grids"
+ },
+ "cards": [
+  {
+   "slug": "nap-citations",
+   "level": "debutant",
+   "term": "NAP consistency",
+   "definition": "Keeping the same name, address and phone on the website, the Google listing and directories. It avoids lost customers and doubts about the right details. It is a trade practice, not a ranking rule published by Google.",
+   "example": "“12 Pasteur Street” on the site but an old phone number in a directory: customers call the wrong place.",
+   "alts": [
+    "The same three contact details everywhere online, so that nobody ends up at the wrong place."
+   ],
+   "source": "https://whitespark.ca/local-search-ranking-factors/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "doorway-pages",
+   "level": "intermediaire",
+   "term": "Doorway pages",
+   "definition": "Near-identical pages made to rank for similar searches, for example one per city, that all lead to the same place. Google treats this as spam and can demote or remove them.",
+   "example": "Forty pages “plumber in X” where only the name of the town changes.",
+   "alts": [
+    "Copies of one page made for many towns or searches only to catch traffic, which Google treats as spam."
+   ],
+   "source": "https://developers.google.com/search/docs/essentials/spam-policies",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "pages-locales",
+   "level": "debutant",
+   "term": "Local landing pages and geo-modified keywords",
+   "definition": "One page per branch or city really served, targeting searches such as “gym Toulouse”. Each needs its own useful content: address, hours, team, photos, access and local reviews.",
+   "example": "A chain of 40 gyms gives each club a page with its coaches, timetable and access.",
+   "alts": [
+    "A page for each real branch, with content that is true only for that place."
+   ],
+   "source": "https://developers.google.com/search/docs/essentials/spam-policies",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "localbusiness-markup",
+   "level": "intermediaire",
+   "term": "LocalBusiness structured data",
+   "definition": "Code added to a web page to describe a company to Google. The name and address are required; opening hours, phone and coordinates are recommended.",
+   "example": "The contact page of a pharmacy declares its address, phone and Sunday hours in JSON-LD.",
+   "alts": [
+    "Code on a page that tells Google a company’s name, address, hours and phone."
+   ],
+   "source": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "self-serving-reviews",
+   "level": "avance",
+   "term": "Self-serving reviews",
+   "definition": "Opinions about a company published and marked up on its own website. Google does not show stars in search for them, even when they come from an embedded third-party widget.",
+   "example": "A plumber marks up his 4.9 average on his home page: no stars will show in Google.",
+   "alts": [
+    "Marked-up opinions about yourself on your own site, which bring no stars in search."
+   ],
+   "source": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-citation",
+   "level": "debutant",
+   "term": "Local citation",
+   "definition": "A mention of a business with its contact details on another site: directory, chamber of commerce, association, local media. According to experts it weighs less than before in the map results, but more in AI answers.",
+   "example": "The town’s tourist office lists the hotel with its address and phone number.",
+   "alts": [
+    "A mention of a business and its contact details on another website, such as a directory."
+   ],
+   "source": "https://whitespark.ca/local-search-ranking-factors/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-backlink",
+   "level": "intermediaire",
+   "term": "Local link",
+   "definition": "A link to your site from another website rooted in the same area: sports club, newspaper, supplier, school. It helps people find you and adds to how well known you are.",
+   "example": "The bakery sponsors the football club, whose partners page links to its site.",
+   "alts": [
+    "A link from a club, newspaper or partner of the same area to your website."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "apple-business",
+   "level": "intermediaire",
+   "term": "Apple Business",
+   "definition": "Apple’s free platform for companies. Since April 2026 it replaces Business Connect to manage how a place appears in Apple Maps: photos, hours, offers and actions.",
+   "example": "A hairdresser claims the salon and adds a “Book” action seen by iPhone users.",
+   "alts": [
+    "The free tool that companies use to manage their place on Apple Maps."
+   ],
+   "source": "https://www.apple.com/newsroom/2026/03/introducing-apple-business-a-new-all-in-one-platform-for-businesses-of-all-sizes/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "multi-location-brand",
+   "level": "intermediaire",
+   "term": "Multi-location brand",
+   "definition": "A company with several branches. Each has one profile, with the same name within a country and the same main category. The city goes in the address, not in the name.",
+   "example": "All the shops are called “Nova Optics”, not “Nova Optics Lille” and “Nova Optics Center”.",
+   "alts": [
+    "A chain with one profile per branch, all under the same name and main category."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "practitioner-profile",
+   "level": "avance",
+   "term": "Practitioner profile",
+   "definition": "A listing for a professional who deals with the public, such as a doctor or lawyer, separate from that of the practice. Where several work together, it carries only the person’s name.",
+   "example": "“Dr. Anna Keller” has a profile, and “Keller & Roy Dental Practice” has another.",
+   "alts": [
+    "A listing in the name of one doctor or lawyer, apart from the one of the office."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "duplicate-profile",
+   "level": "intermediaire",
+   "term": "Duplicate profile",
+   "definition": "A second listing for the same business at the same place. Google allows only one per location, as several cause display problems and split the information.",
+   "example": "A new manager creates a second listing because the password of the first one was lost.",
+   "alts": [
+    "A second listing for the same business and place, although only one is allowed."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "profile-suspension",
+   "level": "avance",
+   "term": "Profile suspension",
+   "definition": "Google’s removal of a listing that does not follow its guidelines. The owner corrects the problem, gathers proof, then sends an appeal, which can only be submitted once.",
+   "example": "After adding keywords to its name, a locksmith disappears from Maps overnight.",
+   "alts": [
+    "A listing taken down for breaking the guidelines, with a single appeal possible."
+   ],
+   "source": "https://support.google.com/business/answer/4569145",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "profile-performance",
+   "level": "intermediaire",
+   "term": "Business Profile performance report",
+   "definition": "Figures for a verified listing: views, searches, calls, directions and website clicks. A person is counted as a viewer once a day at most, and searches are updated monthly.",
+   "example": "Calls rise from 40 to 65 a month after the hours and photos were completed.",
+   "alts": [
+    "Views, searches, calls and directions generated by a verified Google listing."
+   ],
+   "source": "https://support.google.com/business/answer/9918094",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-rank-grid",
+   "level": "avance",
+   "term": "Local rank grid",
+   "definition": "A map of points where a tool repeats the same search and notes the position each time. It shows how far a business is visible, which a single check cannot reveal.",
+   "example": "First around the shop, 4th at one kilometer, absent at five: the picture is clear at once.",
+   "alts": [
+    "A map that shows a business’s position for one search from many different places."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "ask-maps",
+   "level": "avance",
+   "term": "Ask Maps",
+   "definition": "Google’s AI feature that answers questions about places in natural language. It relies on listings, reviews and websites, so complete and accurate information matters.",
+   "example": "“Is there a quiet cafe with a terrace near me?” gets an answer drawn from reviews and profiles.",
+   "alts": [
+    "An AI from Google that answers questions about places using listings, reviews and sites."
+   ],
+   "source": "https://www.brightlocal.com/learn/google-business-profile/optimization/google-q-and-a",
+   "checked": "2026-12-22"
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "What does the acronym NAP stand for in local SEO?",
+   "choices": [
+    "Name, Address, Phone: the business's contact details",
+    "Network, Authority, Popularity: the site's reputation",
+    "Note, Appraisal, Pictures: the Google listing content",
+    "Nearby, Active, Popular: the local pack criteria"
+   ],
+   "explain": "NAP covers the name, address and phone number. Keep them consistent on the website, the Google listing and directories, so that customers and search engines find the right details.",
+   "variants": [
+    {
+     "prompt": "A shop has a different phone number on its site and on its Google listing. Which local SEO principle is broken?",
+     "choices": [
+      "NAP consistency",
+      "Keyword density",
+      "Mobile-first indexing",
+      "Crawl budget"
+     ],
+     "explain": "NAP means name, address and phone. When they differ from one place to another, some customers call or visit the wrong place."
+    },
+    {
+     "prompt": "Why keep the same name, address and phone everywhere online?",
+     "choices": [
+      "Customers and engines find the right details",
+      "It lowers the cost of all your local ad campaigns",
+      "It is required to open a bank account",
+      "It hides the business from its rivals"
+     ],
+     "explain": "Consistent details avoid lost calls and doubts about the business. It is good practice in local SEO, even though Google does not list it as an official ranking factor."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A roofer has one office and serves 15 towns. Which page plan is the healthiest?",
+   "choices": [
+    "A few pages with real projects by town",
+    "15 pages where only the town’s name changes",
+    "One page with the names of 200 towns",
+    "15 websites, one for each town"
+   ],
+   "explain": "A page is worth creating if it brings something specific: projects, prices, access, local constraints.",
+   "variants": [
+    {
+     "prompt": "Your page “gym Toulouse” and your page “gym Bordeaux” share 95% of their text. What should you do?",
+     "choices": [
+      "Add content specific to each club",
+      "Translate one of the two pages",
+      "Hide one from the visitors’ menu",
+      "Change the order of the paragraphs"
+     ],
+     "explain": "Team, timetable, photos, access and reviews differ from one club to another. That is what makes the page useful."
+    },
+    {
+     "prompt": "Which element belongs on the page of a branch?",
+     "choices": [
+      "Its own hours, access and team",
+      "The history of the brand in ten chapters",
+      "The list of all the jobs in the company",
+      "The terms and conditions in full"
+     ],
+     "explain": "A visitor wants to know if this place suits them and how to get there."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An agency offers you 300 AI-written pages “plumber + town” in one day. What is the main risk?",
+   "choices": [
+    "Google treats them as spam",
+    "Google charges for each page",
+    "The pages load too slowly",
+    "The towns ask for a fee"
+   ],
+   "explain": "Pages made in bulk to catch searches, without value for people, fall under doorway or scaled content abuse.",
+   "variants": [
+    {
+     "prompt": "Which sign gives away a doorway page?",
+     "choices": [
+      "It exists only to send you to another page",
+      "It shows the address of a real shop",
+      "It is shorter than the home page",
+      "It contains a map, a phone number and hours"
+     ],
+     "explain": "A doorway page is a detour made for search engines. A real branch page answers the visitor’s need."
+    },
+    {
+     "prompt": "Is having one page per city always spam?",
+     "choices": [
+      "No: it depends on what each page brings",
+      "Yes: Google allows a single page for each site",
+      "No: Google never checks local pages",
+      "Yes, unless the pages contain ads"
+     ],
+     "explain": "Real branches with their own information deserve their pages. Copies that funnel people elsewhere do not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which two properties are required in LocalBusiness markup?",
+   "choices": [
+    "Name and address",
+    "Phone and email",
+    "Hours and prices",
+    "Logo and reviews"
+   ],
+   "explain": "The name and address are required. Hours, phone, coordinates and prices are recommended.",
+   "variants": [
+    {
+     "prompt": "You add LocalBusiness markup to your contact page. What can you expect?",
+     "choices": [
+      "Google understands your details better",
+      "You go straight to first place on Maps",
+      "Your reviews double within a month",
+      "Your profile is verified automatically"
+     ],
+     "explain": "Structured data describes, it does not guarantee a position or a special display."
+    },
+    {
+     "prompt": "Your markup says “open on Sundays”, your page says “closed on Sundays”. What do you do?",
+     "choices": [
+      "Correct it: the code must match the page",
+      "Keep it: only Google reads the code",
+      "Remove the hours visible on the page",
+      "Add a third version of the hours on the profile"
+     ],
+     "explain": "Markup must describe what visitors see. Contradictory details mislead people and search engines."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A restaurant embeds its Google reviews on its site with star markup, hoping for stars in search results. What happens?",
+   "choices": [
+    "No stars: these reviews are about itself",
+    "The stars appear within 24 hours",
+    "The stars appear if the score is above 4",
+    "The reviews disappear from Maps"
+   ],
+   "explain": "When a company controls the pages where it is reviewed, Google does not display stars, even with a third-party widget.",
+   "variants": [
+    {
+     "prompt": "Which site can get review stars for a local business?",
+     "choices": [
+      "An independent guide that reviews restaurants",
+      "The restaurant’s own home page",
+      "The reservation page of the restaurant itself",
+      "The site of the restaurant’s owner"
+     ],
+     "explain": "The review must come from a site that is not controlled by the business reviewed."
+    },
+    {
+     "prompt": "Should you remove customer opinions from your own site, since they bring no stars?",
+     "choices": [
+      "No: they still reassure your visitors",
+      "Yes: they lead to a suspension",
+      "No: they bring you stars on Google Maps instead",
+      "Yes: Google forbids publishing them"
+     ],
+     "explain": "They are useful to people. It is only the display of stars in search that Google rules out."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have one day to clean up your presence in directories. Where do you start?",
+   "choices": [
+    "The most visited ones, with wrong details",
+    "The 500 smallest, in alphabetical order",
+    "Those that sell a guaranteed first place on Google",
+    "Those in countries where you do not sell"
+   ],
+   "explain": "An error matters when real customers see it. Correct the places they use first.",
+   "variants": [
+    {
+     "prompt": "How do experts see the role of citations in 2026, according to the Whitespark survey?",
+     "choices": [
+      "Weaker in map results, stronger in AI answers",
+      "The first factor in Google’s official list",
+      "Useless everywhere, including in AI answers",
+      "Reserved for businesses without a website"
+     ],
+     "explain": "It is the opinion of 47 experts, not a rule from Google. Being mentioned on trusted sites helps AI tools find and describe you."
+    },
+    {
+     "prompt": "Which of these is a local citation?",
+     "choices": [
+      "Your hotel listed on the tourist office’s site",
+      "A post about your rooms on your own Facebook page",
+      "An ad for your hotel on the radio",
+      "A thank-you email from a guest"
+     ],
+     "explain": "A citation is a mention of the business and its details on another website."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which link is the most useful for a florist in Lille?",
+   "choices": [
+    "The local paper’s article about her workshop",
+    "A link bought on a foreign casino site",
+    "A comment she left on ten blogs",
+    "A link from the second website that she created"
+   ],
+   "explain": "It comes from a known local source and speaks about her work. Bought or self-made links can be treated as spam.",
+   "variants": [
+    {
+     "prompt": "A physiotherapist sponsors a running club. How can this help local SEO?",
+     "choices": [
+      "The club’s site can link to the practice",
+      "The members of the club count as reviews",
+      "The practice gets the club’s address",
+      "Google lowers the price of its ads"
+     ],
+     "explain": "Google cites links to a business among the information used for prominence. The partnership also brings real visitors."
+    },
+    {
+     "prompt": "How do you get a natural link from the local press?",
+     "choices": [
+      "Offer a real story or a useful figure",
+      "Send the same press release every day",
+      "Ask for a link in exchange for a review",
+      "Copy one of their articles on your site"
+     ],
+     "explain": "Journalists publish what interests their readers: an event, a figure, an unusual project."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A salon is well managed on Google, but iPhone users see old hours in Apple Maps. What should it do?",
+   "choices": [
+    "Claim its place in Apple Business",
+    "Change its Google hours once more",
+    "Ask customers to delete Apple Maps",
+    "Wait for Google to send the data"
+   ],
+   "explain": "Apple Maps has its own data. Since April 2026 it is managed in Apple Business, which replaced Business Connect.",
+   "variants": [
+    {
+     "prompt": "You used Apple Business Connect in 2025. What became of your data in April 2026?",
+     "choices": [
+      "It moved to Apple Business",
+      "It was deleted, everything must be redone",
+      "It was transferred to Google",
+      "It became a paid subscription"
+     ],
+     "explain": "Apple announced an automatic migration of locations, photos and details to the new free platform."
+    },
+    {
+     "prompt": "Why look beyond Google in local SEO?",
+     "choices": [
+      "Some customers use other maps by default",
+      "Google removes every profile after one year",
+      "Other maps do not need any address",
+      "Google Maps is closed on weekends"
+     ],
+     "explain": "Many people open the map already installed on their phone or in their car. Wrong details there cost visits."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A chain names its shops “Nova Optics Lille Center” and “Nova Optics Lyon 2”. What does Google ask for?",
+   "choices": [
+    "The same name, “Nova Optics”, for all",
+    "A different name for each branch",
+    "The name of the manager in each title",
+    "The postal code at the start of the name"
+   ],
+   "explain": "Within a country, the name stays the same. The address already tells the branches apart.",
+   "variants": [
+    {
+     "prompt": "Two brands share the same premises and run separately. Which solution is correct?",
+     "choices": [
+      "One profile for each brand",
+      "One profile named “Brand A / Brand B”",
+      "One profile that changes every month",
+      "No profile, as the place is shared"
+     ],
+     "explain": "Brand names must not be combined. Independent brands can each have their own profile."
+    },
+    {
+     "prompt": "A branch adds “Hearing aid store” because it also sells hearing aids. Can the chain accept it?",
+     "choices": [
+      "Yes, if the main category stays the same",
+      "No: extra categories are banned for chains",
+      "Yes, by replacing the main category",
+      "No, unless all branches close"
+     ],
+     "explain": "All branches share the category that best represents the brand. Some can have additional ones."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three dentists work in the same practice. Which setup follows the guidelines?",
+   "choices": [
+    "One for the practice, one per dentist",
+    "One for the practice, none for dentists",
+    "One per dentist, all with the practice’s name",
+    "One per treatment offered by the practice"
+   ],
+   "explain": "The practice has its own profile. Each practitioner who deals with the public can have one with only their name.",
+   "variants": [
+    {
+     "prompt": "A lawyer handles divorce, property and labor law. How many personal profiles can she have?",
+     "choices": [
+      "One",
+      "Three, one per specialty",
+      "One per court",
+      "As many as she has clients"
+     ],
+     "explain": "A practitioner must not multiply profiles to cover several specialties."
+    },
+    {
+     "prompt": "A hospital’s eye department has its own entrance, hours and phone. Can it have a profile?",
+     "choices": [
+      "Yes, with a distinct name and category",
+      "No: a hospital can only have one",
+      "Yes, with the same name as the hospital",
+      "No, unless it moves to another street"
+     ],
+     "explain": "Departments that work as distinct entities can have their own. A simple shelf in a shop cannot."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You find two Google listings for your shop at the same address. What do you do?",
+   "choices": [
+    "Keep one and have the other one removed",
+    "Keep both to appear twice",
+    "Change the phone number of one of them",
+    "Use one for summer and one for winter"
+   ],
+   "explain": "One location, one profile. Two listings create confusion for customers and for Google.",
+   "variants": [
+    {
+     "prompt": "“Martin Plumbing” becomes “AquaPro Heating” with a new activity. What do the guidelines ask for?",
+     "choices": [
+      "Close the old profile and create a new one",
+      "Edit the name and keep everything else",
+      "Keep the old name for ten more years",
+      "Create a second one and keep the first open"
+     ],
+     "explain": "When the proper name and the activity both change, Google sees a new business. A minor change can be made on the existing profile."
+    },
+    {
+     "prompt": "You buy a cafe that keeps the same name. How do you get its profile?",
+     "choices": [
+      "Ask the former owner to transfer it",
+      "Create a second profile at the address",
+      "Report the profile as closed",
+      "Wait six months for it to be deleted"
+     ],
+     "explain": "The former owner adds you, then transfers ownership. Reviews and history are kept."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your profile has just been suspended because of keywords in the name. What is the right order?",
+   "choices": [
+    "Correct the name, gather proof, then appeal",
+    "Appeal at once, then look for the cause",
+    "Create a new profile, then delete the old one",
+    "Ask customers to complain, then wait"
+   ],
+   "explain": "An appeal can be submitted only once; after a refusal you can only ask for an additional review. Fix the problem and prepare your documents first.",
+   "variants": [
+    {
+     "prompt": "Which document supports an appeal best?",
+     "choices": [
+      "A bill with the same name and address as the profile",
+      "A letter from a very satisfied customer",
+      "A screenshot of your position before the suspension",
+      "The logo in high resolution with its colors"
+     ],
+     "explain": "Google asks for documents whose name and address match those of the profile."
+    },
+    {
+     "prompt": "Which of these practices can lead to a suspension?",
+     "choices": [
+      "Using the address of a virtual office",
+      "Answering a negative review",
+      "Closing for two weeks in August",
+      "Having fewer photos than a direct competitor"
+     ],
+     "explain": "An address where the business does not work is contrary to the guidelines. The others are normal."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The same customer opens your profile three times today. How many people does the “views” figure count?",
+   "choices": [
+    "One",
+    "Three",
+    "None",
+    "Six"
+   ],
+   "explain": "A person is counted once a day at most, so this figure can be lower than the one in email notifications.",
+   "variants": [
+    {
+     "prompt": "Profile views fall by 20%, but calls and directions rise by 15%. How do you read this?",
+     "choices": [
+      "Fewer viewers, but more take action",
+      "The profile is about to be suspended",
+      "The figures are wrong and must be ignored",
+      "The shop has moved further away"
+     ],
+     "explain": "Actions are closer to sales than views. Look at which searches changed before worrying."
+    },
+    {
+     "prompt": "You want to know how many visits to your site come from your Google profile. What helps?",
+     "choices": [
+      "A link with UTM tags in the profile",
+      "A second phone number on the site",
+      "A larger photo of the shop front",
+      "A post that repeats the site’s address"
+     ],
+     "explain": "UTM tags added to the link let your analytics tool separate these visits from the other ones."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A tool shows you 1st near your shop, 5th at 1 km and absent at 4 km. What do you learn?",
+   "choices": [
+    "How far your visibility reaches",
+    "How many customers live nearby",
+    "Which rival has the best prices",
+    "How many reviews you should buy"
+   ],
+   "explain": "Local ranking varies with the place of the search. A grid shows where you fade out.",
+   "variants": [
+    {
+     "prompt": "A provider sends a report with one single position: “You are 2nd”. What is missing?",
+     "choices": [
+      "The place where the search was made",
+      "The color of the business’s icon",
+      "The name of the person who searched",
+      "The number of pages on your site"
+     ],
+     "explain": "Without a place, a local position means very little: it changes from one district to another."
+    },
+    {
+     "prompt": "Before and after your work, how do you compare two rank grids fairly?",
+     "choices": [
+      "Same search, same points, same spacing",
+      "Different searches, to vary the results",
+      "More points after, to be more precise",
+      "Only the points where you improved"
+     ],
+     "explain": "Keep everything the same except your work. Otherwise the difference comes from the measurement."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An AI answer about your restaurant says “no terrace”, although you have one. What do you do first?",
+   "choices": [
+    "Add it to your profile, site and photos",
+    "Buy an ad with the word “terrace”",
+    "Write to customers to correct the AI",
+    "Open a second profile called “Terrace”"
+   ],
+   "explain": "AI answers draw on public information: listing, reviews, website. Make the fact easy to find and consistent.",
+   "variants": [
+    {
+     "prompt": "A 2023 guide advises you to turn on the chat in your Google profile. Why can’t you find it?",
+     "choices": [
+      "Google closed it in July 2024",
+      "It is reserved for restaurants",
+      "It appears after 100 reviews",
+      "It is hidden on computers"
+     ],
+     "explain": "The chat and call history ended on July 31, 2024. Always check the date of a local SEO guide."
+    },
+    {
+     "prompt": "A tool can no longer publish questions and answers on your profile. Why?",
+     "choices": [
+      "Google closed its Q&A API in November 2025",
+      "Your profile has received too many reviews this year",
+      "The tool needs a new QR code",
+      "Google now charges for each question"
+     ],
+     "explain": "The Q&A API was discontinued on November 3, 2025. Put the useful answers in your profile and on your site."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Six clinics and one suspension",
+   "scenario": "VetNova runs six animal clinics. Two have been renamed “VetNova Emergency Vet Lyon Cheap”, and one of those has just been suspended. The site has 80 town pages with the same text, and nobody knows which profiles bring calls.",
+   "steps": [
+    {
+     "prompt": "What do you do about the suspended clinic first?",
+     "choices": [
+      "Restore the real name, then appeal with proof",
+      "Create a new profile at the same address",
+      "Appeal today, then correct the name later on",
+      "Transfer its reviews to another clinic"
+     ],
+     "feedback": "There is only one appeal. It must come after the correction, with documents that match the profile."
+    },
+    {
+     "prompt": "What about the 80 town pages?",
+     "choices": [
+      "Keep six real pages, one for each clinic",
+      "Publish 80 more to cover the region",
+      "Rewrite the 80 pages with a few synonyms",
+      "Hide the pages from visitors only"
+     ],
+     "feedback": "Six clinics exist, so six pages can say something true and useful: team, hours, access, emergencies."
+    },
+    {
+     "prompt": "How should the six profiles be named?",
+     "choices": [
+      "All “VetNova”, each with its own address",
+      "“VetNova” followed by the name of each city",
+      "“VetNova 1” to “VetNova 6”",
+      "One different brand for each clinic"
+     ],
+     "feedback": "The same name for all locations in the country. The address does the rest."
+    },
+    {
+     "prompt": "How do you find out what each profile brings?",
+     "choices": [
+      "Actions per profile and tagged links",
+      "The number of photos on each profile",
+      "One position checked from the head office",
+      "The total number of reviews of the brand"
+     ],
+     "feedback": "Calls, directions and tagged clicks show what each clinic gains, unlike a single position."
+    }
+   ],
+   "explain": "Follow the rules first, give each real place its own useful page, then measure the actions for each location."
+  }
+ ]
+}

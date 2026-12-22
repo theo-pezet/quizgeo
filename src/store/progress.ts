@@ -47,7 +47,8 @@ export const useProgress = create<ProgressStore>()(
       // héritent du niveau de leur unité (voir grandfatherNewExercises).
       // v4 (1.5) : de même pour les exercices ajoutés en 1.4.3 et 1.5.
       // v5 (1.7) : objectif par défaut ramené à 1 h (voir migratePersistedProgress).
-      version: 5,
+      // v6 (1.8) : « Local SEO and ASO » découpé en quatre chapitres.
+      version: 6,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ progress: state.progress }),
       // Appelé par zustand seulement quand la version stockée diffère : les

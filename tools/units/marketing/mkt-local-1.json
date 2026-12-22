@@ -1,0 +1,927 @@
+{
+ "unit": {
+  "id": "mkt-local-1",
+  "subjectId": "marketing",
+  "topic": "local",
+  "world": "marketing-w2",
+  "title": "Local SEO: profile and reviews",
+  "description": "Local pack, relevance, distance, prominence, Google Business Profile, name, categories, address, service areas, hours, posts, reviews"
+ },
+ "cards": [
+  {
+   "slug": "google-business-profile",
+   "level": "debutant",
+   "term": "Google Business Profile",
+   "definition": "Free listing that shows a business on Google Maps and in local results: category, address, hours, photos, reviews. The owner must verify it, and it is only for businesses that meet customers in person.",
+   "example": "A florist completes the category, 20 photos and holiday hours, then the listing starts to show up for “florist” nearby.",
+   "alts": [
+    "Free listing on Maps and Search for a business that meets its customers in person."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-pack",
+   "level": "debutant",
+   "term": "Local Pack (Map Pack)",
+   "definition": "Block of listings with a map, shown near the top of results for a nearby need such as “plumber”. Its order rests on relevance, distance and prominence, not on the classic ranking of websites.",
+   "example": "For “plumber” searched from Nantes, three nearby and well-rated plumbers appear with a map; the others are behind “More places”.",
+   "alts": [
+    "The map and its few listings that appear when someone looks for a nearby business."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-relevance",
+   "level": "debutant",
+   "term": "Relevance (local ranking)",
+   "definition": "How well a Business Profile matches what the person is looking for. Complete and detailed information, starting with a precise category, helps Google make the link.",
+   "example": "A profile set as “Nail salon” matches “manicure” better than one set as “Salon”.",
+   "alts": [
+    "How closely a business listing fits what the person is searching for."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-distance",
+   "level": "debutant",
+   "term": "Distance (local ranking)",
+   "definition": "How far each business is from the person who searches or from the place they name. If they do not share a position, Google uses what it knows about where they are.",
+   "example": "The same search for “bakery” gives a different first result two streets away.",
+   "alts": [
+    "The gap in space between the searcher and each business, which changes the results from street to street."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "local-prominence",
+   "level": "intermediaire",
+   "term": "Prominence (local ranking)",
+   "definition": "How well known a business is. Google looks at information such as the number of websites that link to it, the number of reviews and how positive they are.",
+   "example": "A famous museum shows up from far away, while an unknown gallery next door does not.",
+   "alts": [
+    "How well known a place is, judged from links, the number of reviews and their score."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "avis-google",
+   "level": "debutant",
+   "term": "Google reviews and review responses",
+   "definition": "Stars and comments left by customers on a business listing. They support prominence and help people choose. The owner can answer them all but cannot delete one, only report it if it breaks the rules.",
+   "example": "A restaurant goes from 4.1 to 4.5 in a year by asking each table with a QR code on the bill and answering complaints within two days.",
+   "alts": [
+    "Stars and comments from customers on a business listing, with a public answer from the owner."
+   ],
+   "source": "https://support.google.com/business/answer/3474122",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "paid-rank-promise",
+   "level": "intermediaire",
+   "term": "Guaranteed ranking offer",
+   "definition": "A sales pitch that promises the first local position for a fee. Google states that nobody can request or pay for a better local ranking; only ads, marked as such, can be bought.",
+   "example": "“Number 1 on Google Maps in 7 days for 300 euros”: the seller cannot deliver what is promised.",
+   "alts": [
+    "A promise to sell the first place on Maps, which Google says nobody can buy."
+   ],
+   "source": "https://support.google.com/business/answer/7091",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "business-name-policy",
+   "level": "intermediaire",
+   "term": "Business name rules",
+   "definition": "On a Business Profile, use the real-world name, as on the shopfront. No slogan, city, phone number or list of services: extra words can lead to a suspension.",
+   "example": "The sign says “Martin Plumbing”, so the profile must not say “Martin Plumbing Lyon 24/7 Cheap”.",
+   "alts": [
+    "Use exactly what the shopfront says, without a city, slogan or list of services."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "primary-gbp-category",
+   "level": "debutant",
+   "term": "Primary business category",
+   "definition": "The one that best describes the business as a whole on its profile. It affects local ranking and unlocks features such as menus or booking buttons. Choose the most specific one in Google’s list.",
+   "example": "A pizza place picks “Pizza restaurant” rather than “Restaurant”.",
+   "alts": [
+    "The most specific label for the whole business, which affects ranking and unlocks features."
+   ],
+   "source": "https://support.google.com/business/answer/7249669",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "additional-gbp-categories",
+   "level": "intermediaire",
+   "term": "Additional categories",
+   "definition": "Extra labels for real departments or services of a business. Use as few as possible, and choose those that complete “this business IS a”, not “this business HAS a”.",
+   "example": "A supermarket with its own bakery adds “Bakery”. A hotel with a pool does not add “Swimming pool”.",
+   "alts": [
+    "A few extra labels for what the business truly is, not for everything it has."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "eligible-address",
+   "level": "intermediaire",
+   "term": "Eligible business address",
+   "definition": "A real place where the business operates. P.O. boxes and unstaffed virtual offices are refused. A coworking space counts only with clear signage, its own staff and customers received there.",
+   "example": "Renting a mailbox in the city center does not give the right to a profile there.",
+   "alts": [
+    "A real, staffed place where the business works, which excludes mailboxes and virtual offices."
+   ],
+   "source": "https://support.google.com/business/answer/3038177",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "service-area-business",
+   "level": "intermediaire",
+   "term": "Service-area business",
+   "definition": "A company that goes to its customers and does not receive them, such as a plumber. It hides its address and lists up to 20 areas by city or postal code, within about two hours of driving.",
+   "example": "A cleaner who works from home lists six towns and shows no address.",
+   "alts": [
+    "A company that travels to its customers, hides its address and lists the towns it covers."
+   ],
+   "source": "https://support.google.com/business/answer/9157481",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "special-hours",
+   "level": "debutant",
+   "term": "Special hours",
+   "definition": "Opening times set for particular dates, such as holidays or an event, without touching the regular ones. They can also show a closure of up to six days in a row.",
+   "example": "The bakery shows “open until 1 pm” for December 25 and avoids angry visitors.",
+   "alts": [
+    "Opening times for particular dates that leave the usual schedule unchanged."
+   ],
+   "source": "https://support.google.com/business/answer/6303076",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "gbp-description",
+   "level": "debutant",
+   "term": "Business description",
+   "definition": "A text of up to 750 characters on a Business Profile that presents the services, story and mission. Links and content focused on promotions or prices are not allowed.",
+   "example": "“Family bakery since 1987, sourdough bread baked on site every morning” is fine; “-50% this week!” is not.",
+   "alts": [
+    "Up to 750 characters on the services and story of the company, without links or promotions."
+   ],
+   "source": "https://support.google.com/business/answer/3039617",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "gbp-posts",
+   "level": "debutant",
+   "term": "Business Profile posts",
+   "definition": "Short publications on a Google listing: update, offer or event. They show fresh news to people who are already looking. They are archived after six months unless a date range is set.",
+   "example": "A garden center announces its rose workshop with a date, a photo and a button.",
+   "alts": [
+    "News, offers or events published on a Google listing and archived after six months."
+   ],
+   "source": "https://support.google.com/business/answer/7342169",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "review-request-link",
+   "level": "debutant",
+   "term": "Review request link",
+   "definition": "A link or QR code created from a Business Profile that opens the form to leave an opinion. It is offered to all customers, without a reward or pressure on what they write.",
+   "example": "The dentist’s follow-up message ends with “Your opinion helps us” and the link.",
+   "alts": [
+    "A link or QR code that takes any customer straight to the form to share an opinion."
+   ],
+   "source": "https://support.google.com/business/answer/3474122",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "review-gating",
+   "level": "intermediaire",
+   "term": "Review gating",
+   "definition": "Sorting customers before asking for an opinion: the happy ones are sent to Google, the others to a private form. Google forbids asking only for positive reviews or discouraging negative ones.",
+   "example": "A text asks “Were you satisfied?” and only shows the Google link to those who say yes.",
+   "alts": [
+    "Sending only the happy customers to Google and keeping the others away, which is forbidden."
+   ],
+   "source": "https://support.google.com/contributionpolicy/answer/7400114",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "owner-reply",
+   "level": "debutant",
+   "term": "Owner reply to a review",
+   "definition": "A public message that answers a customer on the listing. Good practice: prompt, polite, short, personal and honest, without private information or promotion. Future customers read it too.",
+   "example": "“Sorry about the wait on Saturday, Paul. We now have a second person at the counter at noon.”",
+   "alts": [
+    "A short, polite and personal public answer to a customer, without promotion."
+   ],
+   "source": "https://support.google.com/business/answer/3474122",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "review-report",
+   "level": "intermediaire",
+   "term": "Review report",
+   "definition": "A request to Google to remove an opinion that breaks its content rules, such as spam, insults or a conflict of interest. A review that is merely negative stays online.",
+   "example": "An ex-employee posts a one-star comment: it can be flagged as a conflict of interest.",
+   "alts": [
+    "Asking Google to take down an opinion that breaks its rules, not one that is just unpleasant."
+   ],
+   "source": "https://support.google.com/business/answer/4596773",
+   "checked": "2026-12-22"
+  }
+ ],
+ "exercises": [
+  {
+   "n": 1,
+   "kind": "qcm",
+   "prompt": "What are Google's three official ranking factors for the local pack?",
+   "choices": [
+    "Relevance, distance and prominence",
+    "Number of photos, domain age and Google Ads budget",
+    "Backlinks, site speed and HTTPS",
+    "Number of posts, message replies and online menu"
+   ],
+   "explain": "Google documents three factors: how relevant the listing is to the query, its distance from the searcher and its prominence (reputation, reviews, links). Ads budget has no effect on organic local ranking.",
+   "variants": [
+    {
+     "prompt": "A bakery ranks high in the local pack partly because it is close to the searcher. Which factor is this?",
+     "choices": [
+      "Distance",
+      "Relevance",
+      "Prominence",
+      "Budget"
+     ],
+     "explain": "Google ranks local results on relevance, distance and prominence. Being close to the searcher is the distance factor."
+    },
+    {
+     "prompt": "Reviews, press mentions and links feed which local ranking factor?",
+     "choices": [
+      "Prominence",
+      "Distance",
+      "Relevance",
+      "Freshness"
+     ],
+     "explain": "Prominence is how well known the business is: reviews, mentions in the press and links all add to it."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "kind": "qcm",
+   "prompt": "A bakery’s website ranks first for “sourdough recipe”, but the bakery is missing from the map block for “bakery”. Is it possible?",
+   "choices": [
+    "Yes: the two rankings follow different criteria",
+    "No: a well-ranked site is always in the map block",
+    "Yes, if the site has no phone number",
+    "No, unless the bakery buys local ads"
+   ],
+   "explain": "The map block relies on relevance, distance and prominence of the business, not only on the ranking of its pages.",
+   "variants": [
+    {
+     "prompt": "Someone clicks “More places” under the map block. What do they see?",
+     "choices": [
+      "A longer list of nearby businesses",
+      "The ads bought by the nearest businesses",
+      "The oldest websites in the city",
+      "Their own search history"
+     ],
+     "explain": "The block shows only a few listings. The full list opens in the local results."
+    },
+    {
+     "prompt": "Which search is the most likely to show a map block?",
+     "choices": [
+      "emergency dentist",
+      "how teeth are made",
+      "history of dentistry",
+      "dentist salary study"
+     ],
+     "explain": "The person needs a nearby professional. The other searches ask for information."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "qcm",
+   "prompt": "Your bike repair shop is set as “Store”. Which change helps relevance the most?",
+   "choices": [
+    "Choose “Bicycle repair shop” as the category",
+    "Add ten photos of the street",
+    "Ask friends for 5-star reviews",
+    "Move the pin on the map closer to the city center"
+   ],
+   "explain": "A precise category tells Google which searches the business matches. Distance and prominence are other matters.",
+   "variants": [
+    {
+     "prompt": "A profile has no hours, no services and a vague category. Which factor suffers first?",
+     "choices": [
+      "Relevance",
+      "Distance",
+      "Prominence",
+      "None of them"
+     ],
+     "explain": "Google asks for complete and detailed information to match a profile with the right searches."
+    },
+    {
+     "prompt": "A search for “vegan pizza” shows a place that sells it, further away than another pizza place. Which factor explains it?",
+     "choices": [
+      "Relevance",
+      "Distance",
+      "Seniority",
+      "Ads budget"
+     ],
+     "explain": "The match with the need can outweigh a slightly longer trip."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "qcm",
+   "prompt": "You check your restaurant’s rank from your office and see it first. A customer across town sees it tenth. Why?",
+   "choices": [
+    "Distance is measured from each searcher",
+    "Google favors the owner of the profile",
+    "The customer’s phone is too old",
+    "The restaurant is closed on that day"
+   ],
+   "explain": "Local results change with the place of the search. Checking from a single point gives a false idea.",
+   "variants": [
+    {
+     "prompt": "Your shop is at the edge of town. Can you improve the distance factor for people in the center?",
+     "choices": [
+      "No, not without a real location there",
+      "Yes, by adding the center’s name to the business name",
+      "Yes, by moving the pin on the map",
+      "Yes, with a virtual office in the center"
+     ],
+     "explain": "Distance depends on real places. Work on relevance and prominence instead of cheating on the address."
+    },
+    {
+     "prompt": "A person searches without sharing their position. What does Google do?",
+     "choices": [
+      "It uses what it knows about their location",
+      "It shows no local result at all",
+      "It ranks businesses in strict alphabetical order",
+      "It shows only businesses in the capital"
+     ],
+     "explain": "Google relies on the information it has. The person can also name a place in the search."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "kind": "qcm",
+   "prompt": "Two pharmacies are equally close and equally relevant. Which one is favored by prominence?",
+   "choices": [
+    "The one with more positive reviews and links",
+    "The one that opened its Google profile this week",
+    "The one with the longest business name",
+    "The one that spends more on ads"
+   ],
+   "explain": "Prominence reflects how well known a business is, notably through links and reviews.",
+   "variants": [
+    {
+     "prompt": "Which action works directly on prominence?",
+     "choices": [
+      "Getting an article with a link from the local paper",
+      "Changing the opening hours for the summer holidays",
+      "Adding a second phone number to the profile",
+      "Moving the shop one street away"
+     ],
+     "explain": "Links from other sites show that the place is known. The other actions concern other information."
+    },
+    {
+     "prompt": "A famous castle appears in results 30 km away from the searcher. Which factor explains it?",
+     "choices": [
+      "Prominence",
+      "Distance",
+      "Posts",
+      "Special hours"
+     ],
+     "explain": "A very well-known place can show up despite the distance."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "qcm",
+   "prompt": "A salesperson promises you first place on Google Maps for 300 euros a month. What does Google say?",
+   "choices": [
+    "Nobody can pay for a better local ranking",
+    "It is possible, but only with an approved partner",
+    "It works, but only for restaurants",
+    "It is reserved for verified profiles"
+   ],
+   "explain": "Google states that there is no way to request or pay for a better local ranking.",
+   "variants": [
+    {
+     "prompt": "What can you buy to appear above the local results?",
+     "choices": [
+      "An ad, displayed as an ad",
+      "A better distance score",
+      "A pack of verified reviews",
+      "A “premium” profile"
+     ],
+     "explain": "Ads are a separate, marked space. They do not improve the organic position."
+    },
+    {
+     "prompt": "An agency “guarantees” a position in the map block. What is the best question to ask?",
+     "choices": [
+      "What will you do on the profile, reviews and site?",
+      "Which person at Google do you work with for this?",
+      "Can you guarantee two positions instead?",
+      "How much for the same result in one day?"
+     ],
+     "explain": "Serious work can be described: information, reviews, content, links. A guaranteed position cannot be promised."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "kind": "qcm",
+   "prompt": "Who is allowed to have a Business Profile?",
+   "choices": [
+    "A plumber who visits customers at home",
+    "An online-only shop with no visits",
+    "A house for sale put online by its owner",
+    "A blog about restaurants in Lyon"
+   ],
+   "explain": "The business must meet its customers in person, at its address or at theirs.",
+   "variants": [
+    {
+     "prompt": "You have just created your profile. What must you do before you can manage it fully?",
+     "choices": [
+      "Verify that you represent the business",
+      "Publish at least ten posts",
+      "Get five reviews from regular customers",
+      "Buy a first local ad"
+     ],
+     "explain": "Verification shows Google that you are authorized to represent the business. The method, often a video, is chosen by Google."
+    },
+    {
+     "prompt": "Google offers only video verification for your workshop. What can you do?",
+     "choices": [
+      "Film the place, sign and tools as requested",
+      "Choose a postcard in the settings",
+      "Pay to receive a code by phone",
+      "Create a second profile to get another method"
+     ],
+     "explain": "The available methods are determined by Google and cannot be changed by the owner."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "kind": "qcm",
+   "prompt": "The sign of a shop says “Rosa Flowers”. Which name is correct on its profile?",
+   "choices": [
+    "Rosa Flowers",
+    "Rosa Flowers Lille Delivery 7/7",
+    "ROSA FLOWERS | Best Florist",
+    "Florist Lille: Rosa Flowers"
+   ],
+   "explain": "Use the real name. The city, services and opening days have their own fields.",
+   "variants": [
+    {
+     "prompt": "A rival adds “cheap locksmith Paris” to its name and climbs in the results. What do you do?",
+     "choices": [
+      "Suggest an edit or report the name",
+      "Add the same words to your name",
+      "Create a second profile with these words",
+      "Leave it a one-star review"
+     ],
+     "explain": "Copying the practice exposes you to a suspension. A false name can be reported to Google."
+    },
+    {
+     "prompt": "Your company is registered as “Martin SARL”, but the sign says “Chez Martin”. Which name do you use?",
+     "choices": [
+      "Chez Martin",
+      "Martin SARL",
+      "Chez Martin SARL Restaurant",
+      "Martin SARL (Chez Martin)"
+     ],
+     "explain": "Customers know the name on the sign. Legal terms are left out unless they are really part of the displayed name."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "kind": "qcm",
+   "prompt": "A shop does manicures and nothing else. Which primary category is right?",
+   "choices": [
+    "Nail salon",
+    "Salon",
+    "Beauty",
+    "Manicure, pedicure and care"
+   ],
+   "explain": "Choose the most specific one that exists in Google’s list. You cannot create your own.",
+   "variants": [
+    {
+     "prompt": "A restaurant cannot find the “Menu” option in its profile. What should it check first?",
+     "choices": [
+      "Its primary category",
+      "Its number of reviews",
+      "The size of its photos",
+      "Its distance from the center"
+     ],
+     "explain": "Some features depend on the category: menus for restaurants, booking for beauty salons."
+    },
+    {
+     "prompt": "The exact category for your trade does not exist. What do you do?",
+     "choices": [
+      "Choose a more general one that is true",
+      "Create it by typing it in the field",
+      "Choose the most searched one in the city",
+      "Leave the field empty and wait"
+     ],
+     "explain": "Google asks for a more general category from the list when the precise one is missing."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "kind": "qcm",
+   "prompt": "A hotel has a pool, a car park and free Wi-Fi. Which category should it add?",
+   "choices": [
+    "None of these: they are amenities",
+    "Swimming pool",
+    "Parking lot",
+    "All three, so as to appear in more searches"
+   ],
+   "explain": "A hotel HAS a pool, it IS not a pool. Amenities go in the attributes.",
+   "variants": [
+    {
+     "prompt": "A supermarket runs its own bakery and deli counters. What is correct?",
+     "choices": [
+      "Supermarket first, Bakery and Deli as extras",
+      "Bakery first, since it attracts far more people",
+      "One profile for each shelf of the shop",
+      "Supermarket only: extras are forbidden"
+     ],
+     "explain": "Departments run by the business can be additional categories."
+    },
+    {
+     "prompt": "A gym rents a corner to an independent cafe. How should they appear on Google?",
+     "choices": [
+      "Two profiles, one for each business",
+      "One profile with “Gym” and “Cafe”",
+      "One profile named “Gym + Cafe”",
+      "Only the gym, as it owns the lease"
+     ],
+     "explain": "The cafe is a separate business, so it needs its own profile and category."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "kind": "qcm",
+   "prompt": "You rent a virtual office in Paris only to receive mail. Can you create a profile there?",
+   "choices": [
+    "No: nobody from your team works there",
+    "Yes, as soon as the contract is signed",
+    "Yes, if you hide the phone number",
+    "No, unless you get ten reviews first"
+   ],
+   "explain": "An address where the business does not operate is not eligible.",
+   "variants": [
+    {
+     "prompt": "Under which conditions can an office in a coworking space be listed?",
+     "choices": [
+      "Clear signage, your staff, customers received there",
+      "A lease of at least three years with the landlord",
+      "A photo of the building and a paid subscription",
+      "A different phone number for each day of the week"
+     ],
+     "explain": "The three conditions go together: signage, customers received and your own staff during opening hours."
+    },
+    {
+     "prompt": "To appear in five cities, a company opens five mailboxes. What is the risk?",
+     "choices": [
+      "A suspension of its profiles",
+      "A tax on each additional city",
+      "A drop in the price of its ads",
+      "No risk if the names differ"
+     ],
+     "explain": "Mailboxes are not real locations. False addresses go against the guidelines."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "kind": "qcm",
+   "prompt": "A plumber works from home and visits customers up to 40 minutes away. What is the right setup?",
+   "choices": [
+    "Hide the address and list the towns served",
+    "Show the home address with a radius of 40 km",
+    "Create one profile for each town served",
+    "Rent a virtual office in the city center"
+   ],
+   "explain": "The address is hidden when customers are not received there. Areas are set by town or postal code, never as a radius.",
+   "variants": [
+    {
+     "prompt": "A garage repairs cars on site and also tows them. What can it show?",
+     "choices": [
+      "Its address and a service area",
+      "Only its service area, not its address",
+      "Two profiles: garage and towing",
+      "Only its address, not the areas"
+     ],
+     "explain": "It is a hybrid business: it receives customers and also goes to them."
+    },
+    {
+     "prompt": "How many service areas can one profile have?",
+     "choices": [
+      "20",
+      "5",
+      "50",
+      "No limit"
+     ],
+     "explain": "Up to 20, and the whole should stay within about two hours of driving from the base."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "kind": "qcm",
+   "prompt": "Your shop is usually open on Mondays but closes this Monday for a holiday. What do you change?",
+   "choices": [
+    "The special hours for that date",
+    "The regular Monday hours",
+    "The business name, by adding “closed”",
+    "Nothing: customers will guess"
+   ],
+   "explain": "Special hours cover one date and leave the regular schedule as it is.",
+   "variants": [
+    {
+     "prompt": "A local SEO survey of 47 experts ranks “open at the time of search” among the top factors. What should you conclude?",
+     "choices": [
+      "Keep hours accurate, as expert opinion suggests",
+      "Declare 24/7 opening to rank at any time",
+      "Ignore it: hours are only decorative",
+      "Treat it as an official rule published by Google"
+     ],
+     "explain": "It is the opinion of experts, not an official rule. False hours would mislead customers and break the guidelines."
+    },
+    {
+     "prompt": "Your hours stay the same on a public holiday. Why confirm them anyway?",
+     "choices": [
+      "Customers see that the hours are reliable",
+      "Google closes profiles that do not",
+      "It adds one star to the average score",
+      "It removes the need to show a phone number"
+     ],
+     "explain": "Google advises confirming holiday hours even when they do not change, so that people can trust them."
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "kind": "qcm",
+   "prompt": "Which sentence can stay in a business description?",
+   "choices": [
+    "Family bakery since 1987, bread baked on site",
+    "Everything at -50% in the shop until Sunday night",
+    "Order on our website: www.example.com",
+    "Best bread in town for only 1 euro"
+   ],
+   "explain": "The description presents the business. Links and content focused on prices or promotions are not allowed.",
+   "variants": [
+    {
+     "prompt": "You want to announce a 20% offer on your profile. Where does it belong?",
+     "choices": [
+      "In an “Offer” post",
+      "In the description",
+      "In the business name",
+      "In the opening hours"
+     ],
+     "explain": "Offer posts are made for this: dates, conditions, code and link."
+    },
+    {
+     "prompt": "Which photos help a customer choose your restaurant?",
+     "choices": [
+      "Your real dishes, room and entrance",
+      "Images of dishes bought from a photo bank",
+      "A logo repeated in ten colors",
+      "Screenshots of your best reviews"
+     ],
+     "explain": "Photos and videos show what you offer and help people recognize the place."
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "kind": "qcm",
+   "prompt": "A post about your new range was published eight months ago with no date range. What happened to it?",
+   "choices": [
+    "It was archived after six months",
+    "It is still first on the profile",
+    "It was turned into a review",
+    "It was deleted after seven days"
+   ],
+   "explain": "Posts older than 6 months are archived unless a date range is set.",
+   "variants": [
+    {
+     "prompt": "You organize an open day on May 12. Which type of post do you choose?",
+     "choices": [
+      "Event",
+      "Offer",
+      "Update",
+      "Product"
+     ],
+     "explain": "An event has a title, dates and times, so people see at once when to come."
+    },
+    {
+     "prompt": "Your post was rejected because of a phone number in the text. What is the best fix?",
+     "choices": [
+      "Remove it and use the profile’s phone field",
+      "Write the number in words instead of figures",
+      "Put the number in a photo",
+      "Publish the same post ten times"
+     ],
+     "explain": "A number that Google cannot link to the business can lead to a rejection. The profile already has a field for it."
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "kind": "qcm",
+   "prompt": "Which way of asking for reviews respects Google’s rules?",
+   "choices": [
+    "A QR code offered to every customer",
+    "10% off for each review posted",
+    "A free coffee for each 5-star review",
+    "A tablet at the counter with staff watching"
+   ],
+   "explain": "Asking is allowed. Rewards, pressure on site and a choice of customers are not.",
+   "variants": [
+    {
+     "prompt": "A waiter must bring back 20 reviews a month that mention his first name. What is the problem?",
+     "choices": [
+      "Quotas and imposed content are forbidden",
+      "Twenty reviews is too low for a restaurant",
+      "Only the owner may ask for reviews",
+      "First names are hidden by Google"
+     ],
+     "explain": "Google cites among manipulations asking staff for a number of reviews or for content that names an employee."
+    },
+    {
+     "prompt": "When is the best moment for a garage to send its review link?",
+     "choices": [
+      "Just after the car is returned",
+      "Before the first appointment",
+      "While the customer waits at the desk",
+      "One year after the repair"
+     ],
+     "explain": "The experience is complete and fresh, and the customer answers freely, away from the counter."
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "kind": "qcm",
+   "prompt": "A tool asks customers for a private score, then shows the Google link only to those who give 9 or 10. What is it?",
+   "choices": [
+    "Review gating, which Google forbids",
+    "A satisfaction survey that Google advises",
+    "A legal way to avoid fake reviews",
+    "A feature of verified profiles"
+   ],
+   "explain": "Selectively asking for positive reviews is a manipulation of ratings.",
+   "variants": [
+    {
+     "prompt": "How do you turn a filtered review request into an acceptable one?",
+     "choices": [
+      "Give the same link to everyone",
+      "Lower the limit from 9 to 7",
+      "Hide the filter in the conditions",
+      "Ask the unhappy ones to wait a month"
+     ],
+     "explain": "As soon as customers are sorted by opinion, the request is biased. The same link for all solves it."
+    },
+    {
+     "prompt": "A profile has 200 reviews, all with 5 stars. What does Google say about mixed opinions?",
+     "choices": [
+      "A mix often feels more trustworthy",
+      "Negative reviews close the profile",
+      "Only 5-star reviews are displayed",
+      "A mix cancels the average score"
+     ],
+     "explain": "Honest and balanced opinions help people decide. A few criticisms, well answered, are not a disaster."
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "kind": "qcm",
+   "prompt": "A customer writes: “45 minutes of waiting, never again.” Which reply is best?",
+   "choices": [
+    "Sorry, Léa. We have added staff on Saturdays",
+    "You came at noon, what did you expect?",
+    "Thank you for your message and see you very soon!",
+    "Sorry! Here is a code for 20% off"
+   ],
+   "explain": "It is personal, admits the problem and says what has changed. No attack, no copy-paste, no promotion.",
+   "variants": [
+    {
+     "prompt": "A patient describes their treatment in a bad review. How should the dentist reply?",
+     "choices": [
+      "Stay general and offer a private contact",
+      "Correct the details given about the treatment",
+      "Publish the date of the appointment",
+      "Ask the patient’s family to reply"
+     ],
+     "explain": "Private information must never be shared in public. A complex case is settled by phone or email."
+    },
+    {
+     "prompt": "Is it useful to post “Thank you!” under all 300 positive reviews?",
+     "choices": [
+      "Not much: reply where you can add something",
+      "Yes: each reply adds a star",
+      "No: replies are reserved for complaints",
+      "Yes: Google removes reviews without a reply"
+     ],
+     "explain": "Google advises focusing on reviews where you can share something helpful, rather than sending everyone the same words."
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "kind": "qcm",
+   "prompt": "Which review can Google remove after a report?",
+   "choices": [
+    "One posted by a direct competitor",
+    "One that finds your prices too high",
+    "One that gives 2 stars without a text",
+    "One that you consider unfair"
+   ],
+   "explain": "A conflict of interest breaks the rules. Disagreeing with an opinion is not a reason for removal.",
+   "variants": [
+    {
+     "prompt": "A stranger threatens to post 50 bad reviews if you do not pay. What do you do?",
+     "choices": [
+      "Do not pay, keep proof and report it to Google",
+      "Pay once, then delete your profile",
+      "Buy 50 good reviews to compensate",
+      "Publish the name and address of the stranger in a reply"
+     ],
+     "explain": "It is extortion. Google has a dedicated procedure to report it."
+    },
+    {
+     "prompt": "Google refuses to remove a harsh but honest review. What is the best next step?",
+     "choices": [
+      "Reply calmly and fix the problem",
+      "Report it again every day",
+      "Ask staff to post good reviews",
+      "Close the profile and open a new one"
+     ],
+     "explain": "Future customers will also judge your answer. Reviews from staff are a conflict of interest."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "kind": "case",
+   "title": "The bakery nobody finds on Google Maps",
+   "scenario": "Nadia opened the bakery \"Au Levain\" in Rennes 8 months ago. For \"bakery Rennes\" she appears nowhere, and even on her own name her listing shows up behind competitors in Maps. That listing, auto-created by Google, is unclaimed, shows wrong hours and has 3 unanswered reviews. Her website and Yellow Pages show a differently written address and an old phone number.",
+   "steps": [
+    {
+     "prompt": "What should she do first?",
+     "choices": [
+      "Claim the listing, get it verified, choose \"Bakery\" and complete it",
+      "Launch a local Google Ads campaign at 500 euros a month to compensate",
+      "Create a brand-new second listing to start from scratch",
+      "Rename the listing \"Au Levain, best artisan bakery in Rennes\""
+     ],
+     "feedback": "An unclaimed, incomplete listing cannot look relevant to Google. A duplicate creates a conflict, Ads do not fix organic ranking, and stuffing keywords into the name breaks the rules and risks a suspension."
+    },
+    {
+     "prompt": "The website, Yellow Pages and Facebook show differently written addresses and an old phone number. What now?",
+     "choices": [
+      "Align the NAP identically everywhere (website, Google listing, directories, social) and fix every wrong citation",
+      "Ask every directory to remove its listing, so that only the Google one remains and there is no conflict left",
+      "Do nothing: Google will figure out it is the same business",
+      "Change the address on the Google listing to copy the Yellow Pages version, even if wrong"
+     ],
+     "feedback": "Consistent details prevent missed calls and doubts about the business. This is good practice rather than a ranking rule published by Google. Removing the directory listings would cost visits."
+    },
+    {
+     "prompt": "The listing has only 3 reviews, including an unanswered 2-star one. What strategy?",
+     "choices": [
+      "Reply to all 3 reviews, then a QR code at the counter, no incentive",
+      "Buy 50 five-star reviews from a platform to catch up with competitors",
+      "Give a free croissant to every customer who leaves a 5-star review",
+      "Ignore reviews: only hours and address matter for Maps"
+     ],
+     "feedback": "Reviews feed prominence and click-through rate. Buying reviews or rewarding a specific rating violates Google's policies (and consumer protection law); asking for an honest review is allowed."
+    }
+   ],
+   "explain": "To escape local invisibility: a claimed, complete, well-categorized listing (relevance), the same details everywhere (no lost customers), then steady reviews and replies (prominence). Ads and forbidden shortcuts replace none of these three building blocks."
+  }
+ ]
+}

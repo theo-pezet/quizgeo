@@ -1,5 +1,7 @@
 import { unitTraits } from '../mastery';
-import { ADDED_KEYS_V1_5, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress } from '../migrations';
+import {
+  ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_V1_8,
+} from '../migrations';
 import { emptyProgress, emptyQuestionProgress, emptyUnitProgress, type Progress } from '../types';
 import { makeExercise } from './fixtures';
 
@@ -175,5 +177,28 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     const migrated = migratePersistedProgress(old, 4);
     expect(migrated.guided).toEqual(emptyProgress().guided);
     expect(migrated.confusions).toEqual({});
+  });
+
+  it('v6 : le chapitre local SEO garde ses couronnes, et les questions ASO partent avec leur progression', () => {
+    const [from, to] = Object.entries(MOVED_KEYS_V1_8)[0];
+    const kept = 'mkt-local-1:x:1';
+    const question = (key: string, streak: number) => ({ ...emptyQuestionProgress(key), seen: 5, correct: 5, streak, lastAnswerCorrect: true });
+    const raw = {
+      ...emptyProgress(),
+      units: { 'mkt-local-1': { ...emptyUnitProgress('mkt-local-1'), firstTraitEarned: true } },
+      questions: { [kept]: question(kept, 3), [from]: question(from, 5) },
+    };
+    const after = migratePersistedProgress(raw, 5);
+    expect(after.questions[from]).toBeUndefined();
+    expect(after.questions[to]).toEqual(question(to, 5));
+    const exercises = [kept, ...ADDED_KEYS_V1_8['mkt-local-1']].map((key) => makeExercise(key, 'mkt-local-1'));
+    expect(unitTraits(after, 'mkt-local-1', exercises)).toBe(4);
+    expect(migratePersistedProgress(after, 5)).toEqual(after);
+    expect(migratePersistedProgress(raw, 6).questions[from]).toBeDefined();
+  });
+
+  it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {
+    const p = { ...emptyProgress(), questions: { a: emptyQuestionProgress('a'), b: { ...emptyQuestionProgress('b'), seen: 3 } } };
+    expect(moveQuestionKeys(p, { a: 'b' }).questions).toEqual({ b: p.questions.b });
   });
 });

@@ -78,7 +78,8 @@ def convert(doc: dict) -> dict:
         raise ValueError(f"{unit_id} : au moins 6 cartes")
     exercises = []
     for i, e in enumerate(doc["exercises"], start=1):
-        key = f"{unit_id}:x:{i}"
+        # « n » fige le numéro d'un exercice quand d'autres ont quitté l'unité (moved-keys-v1.8.json).
+        key = f"{unit_id}:x:{e.get('n', i)}"
         kind = e["kind"]
         base = {"key": key, "unitId": unit_id}
         if kind == "qcm":
@@ -131,6 +132,8 @@ def convert(doc: dict) -> dict:
         else:
             raise ValueError(f"{key} : kind inconnu {kind}")
         exercises.append(out)
+    if len({e["key"] for e in exercises}) != len(exercises):
+        raise ValueError(f"{unit_id} : numéros d'exercice en double")
     if len(exercises) < 5:
         raise ValueError(f"{unit_id} : au moins 5 exercices")
     return {

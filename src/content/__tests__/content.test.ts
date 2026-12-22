@@ -6,6 +6,8 @@
 
 import { CATALOG, WORLDS, WORLD_BY_UNIT, contentFor, type Content } from '..';
 import { isAmbiguous, resolveUnitCards, shortDefinition, shownDefinition } from '../generate';
+import { MOVED_KEYS_V1_8 } from '@/game/migrations';
+
 import keysV12 from './keys-v1.2.json';
 
 const MIN_EXERCISES_PER_UNIT = 5;
@@ -24,12 +26,13 @@ describe('le contenu', () => {
     for (const card of c.CARDS) expect(known.has(card.subject)).toBe(true);
   });
 
-  // Depuis la 1.4.3, une unité peut gagner des exercices ; elle ne doit jamais en perdre.
+  // Depuis la 1.4.3, une unité peut gagner des exercices ; elle ne doit jamais en perdre,
+  // sauf s'ils changent de chapitre avec leur progression (moveQuestionKeys).
   it('garde, unité par unité, toutes les clés d’exercice de la 1.2 (la progression et les couronnes y sont rattachées)', () => {
     const frozen = keysV12 as Record<string, string[]>;
     for (const [unitId, keys] of Object.entries(frozen)) {
       const now = new Set(c.exercisesOfUnit(unitId).map((e) => e.key));
-      expect({ unitId, missing: keys.filter((k) => !now.has(k)) }).toEqual({ unitId, missing: [] });
+      expect({ unitId, missing: keys.filter((k) => !now.has(k) && !c.EXERCISE_BY_KEY.has(MOVED_KEYS_V1_8[k])) }).toEqual({ unitId, missing: [] });
     }
   });
 

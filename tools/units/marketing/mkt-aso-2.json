@@ -1,0 +1,755 @@
+{
+ "unit": {
+  "id": "mkt-aso-2",
+  "subjectId": "marketing",
+  "topic": "aso",
+  "world": "marketing-w2",
+  "title": "ASO: convince and measure",
+  "description": "Icon, screenshots, preview video, description, localization, custom pages, A/B tests, conversion rate, in-app events, Apple Ads"
+ },
+ "cards": [
+  {
+   "slug": "store-conversion-rate",
+   "level": "intermediaire",
+   "term": "Store listing conversion rate",
+   "definition": "The share of people who download after seeing an app in a store. Apple divides total downloads by unique impressions; Google Play now shows the share of listing visitors who click the main button.",
+   "example": "40,000 unique impressions and 1,200 downloads on the App Store make 3%.",
+   "alts": [
+    "The share of people who saw an app in a store and went on to download it."
+   ],
+   "source": "https://developer.apple.com/app-store-connect/analytics/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "app-icon",
+   "level": "debutant",
+   "term": "App icon",
+   "definition": "The small image that represents an app everywhere: search results, charts and home screen. It must stay simple, recognizable and readable at any size, without useless detail.",
+   "example": "A white moon on a deep blue square stays clear at 60 pixels; a full bedroom scene does not.",
+   "alts": [
+    "The small square picture that stands for the app everywhere and must be readable at tiny sizes."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "store-screenshots",
+   "level": "debutant",
+   "term": "Store screenshots",
+   "definition": "Images of the interface shown on a listing: up to 10 on the App Store, 2 to 8 for phones on Google Play. The first one to three can appear directly in Apple’s search results.",
+   "example": "The first image shows the main benefit with a short caption, not the login page.",
+   "alts": [
+    "Pictures of the interface on a listing, the first of which can already show in search results."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "app-preview",
+   "level": "debutant",
+   "term": "App preview video",
+   "definition": "A clip of up to 30 seconds filmed in the app itself, three at most per App Store page. It plays automatically without sound, so the first seconds must speak for themselves.",
+   "example": "The clip opens on the sleep timer in action, with a short text on screen, not on an animated logo.",
+   "alts": [
+    "A clip of 30 seconds at most, filmed in the app and played without sound on the App Store page."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "store-description",
+   "level": "debutant",
+   "term": "App Store description",
+   "definition": "The long text of an Apple listing. Its first sentence matters most, as it is what people read without tapping “more”. Advised form: one short paragraph, then a list of the main features.",
+   "example": "“Fall asleep faster with 200 natural sounds” comes first; awards come last.",
+   "alts": [
+    "The long text on Apple’s listing, whose first sentence is the only one most people read."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "store-localization",
+   "level": "intermediaire",
+   "term": "Store listing localization",
+   "definition": "Adapting texts, keywords, images and videos to each market, beyond plain translation. Words people search for differ between countries, even in the same language.",
+   "example": "The app targets “holiday” in the United Kingdom and “vacation” in the United States.",
+   "alts": [
+    "Adapting the words, images and keywords of a listing to what each country really searches for."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "custom-product-pages",
+   "level": "avance",
+   "term": "Custom product pages",
+   "definition": "Extra versions of an App Store listing, up to 70, each with its own screenshots, previews, promotional text and link. Keywords can be assigned so that one replaces the default in search.",
+   "example": "A sports app sends its tennis ads to a version that shows only tennis.",
+   "alts": [
+    "Up to 70 extra versions of an App Store listing, each with its own link and images."
+   ],
+   "source": "https://developer.apple.com/app-store/custom-product-pages/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "custom-store-listings",
+   "level": "avance",
+   "term": "Custom store listings",
+   "definition": "Google Play’s way to show a different page to a chosen audience: by country, search keyword, link, Google Ads campaign, pre-registered or inactive users. Up to 50 per app.",
+   "example": "Lapsed users of a game see a page about the new season; new visitors see the default one.",
+   "alts": [
+    "Up to 50 versions of a Google Play page aimed at a country, a search, a link or inactive users."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9867158",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "product-page-optimization",
+   "level": "intermediaire",
+   "term": "Product page optimization",
+   "definition": "Apple’s built-in A/B test. It compares the original App Store page with up to three treatments (icon, screenshots, previews), one test at a time, for 90 days at most.",
+   "example": "With 40% of traffic and two treatments, each treatment gets 20% and the original keeps 60%.",
+   "alts": [
+    "Apple’s test of an original page against up to three treatments, for 90 days at most."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page-optimization/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "store-listing-experiments",
+   "level": "intermediaire",
+   "term": "Store listing experiments",
+   "definition": "A/B tests in the Play Console: up to 2 variants against the current page. One default graphics test, or up to five localized ones, which can also compare descriptions.",
+   "example": "A caption “Book in 10 seconds” is tested against “Travel made simple” on half of the visitors.",
+   "alts": [
+    "The Play Console’s A/B tests, with up to two variants against the current page."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/12053285",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "minimum-detectable-effect",
+   "level": "avance",
+   "term": "Minimum detectable effect",
+   "definition": "The smallest difference a test is set to notice. If the gap between two versions is smaller, the result is a draw. A small value needs far more visitors and time.",
+   "example": "Set at 1%, the test would last four months; set at 5%, it ends in three weeks.",
+   "alts": [
+    "The smallest gap between two versions that a test is designed to detect."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/12053285",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "in-app-events",
+   "level": "intermediaire",
+   "term": "In-app events",
+   "definition": "Timely moments inside an app, such as a challenge or a live show, displayed as cards on the App Store. They last up to 31 days and can be promoted up to 14 days before they start.",
+   "example": "A running app promotes its “June 10K Challenge” with a card that links straight to the sign-up screen.",
+   "alts": [
+    "Cards on the App Store for a challenge, launch or live show that lasts up to 31 days."
+   ],
+   "source": "https://developer.apple.com/app-store/in-app-events/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "install-clicks",
+   "level": "avance",
+   "term": "Unique user install clicks",
+   "definition": "A Google Play measure: how many different people clicked Install on the listing. Since summer 2026 the listing reports focus on it, while completed installs are counted elsewhere.",
+   "example": "900 people click, 820 finish the download: the listing report shows 900.",
+   "alts": [
+    "The number of different people who tapped Install on a Google Play listing, finished or not."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9859173",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "apple-ads",
+   "level": "intermediaire",
+   "term": "Apple Ads",
+   "definition": "Apple’s paid placements in the App Store: Today tab, Search tab, search results and product pages. You bid on keywords in search results and pay per tap.",
+   "example": "An app bids on “white noise”, pays when someone taps, and sends them to a page about white noise.",
+   "alts": [
+    "Paid spots in the App Store, billed when someone taps, with keyword bids in search results."
+   ],
+   "source": "https://ads.apple.com/app-store",
+   "checked": "2026-12-22"
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "An App Store listing gets 20,000 product page views and 5,000 downloads. What is its product page conversion rate?",
+   "choices": [
+    "25%",
+    "20%",
+    "4%",
+    "40%"
+   ],
+   "explain": "5,000 / 20,000 = 0.25, so 25%. This product page views to downloads ratio is the one you improve with the icon, screenshots and reviews.",
+   "variants": [
+    {
+     "prompt": "An app page gets 40,000 views and 6,000 downloads. What is its product page conversion rate?",
+     "choices": [
+      "15 percent",
+      "6 percent",
+      "40 percent",
+      "67 percent"
+     ],
+     "explain": "6,000 / 40,000 = 0.15, so 15 percent. This product page views to downloads ratio is the one you improve with the icon, screenshots and reviews."
+    },
+    {
+     "prompt": "How is the product page conversion rate of an app calculated?",
+     "choices": [
+      "Downloads divided by page views",
+      "Page views divided by downloads",
+      "Ratings divided by downloads",
+      "Downloads divided by searches"
+     ],
+     "explain": "Product page conversion rate = downloads from the page / product page views. It is the ratio you improve with the icon, screenshots and reviews."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In App Store Connect, an app has 50,000 unique impressions, 10,000 product page views and 1,500 downloads. What is the “conversion rate” shown by Apple?",
+   "choices": [
+    "3%",
+    "15%",
+    "20%",
+    "30%"
+   ],
+   "explain": "Apple divides downloads by unique impressions: 1,500 / 50,000 = 3%. Dividing by product page views (15%) is another, more precise step.",
+   "variants": [
+    {
+     "prompt": "Impressions double after a feature on the Today tab, downloads rise by 20%. What happens to Apple’s conversion rate?",
+     "choices": [
+      "It falls, although downloads grow",
+      "It doubles, like the impressions",
+      "It rises by exactly 20%",
+      "It cannot change in one week"
+     ],
+     "explain": "The base grows faster than the downloads. A lower rate is not always bad news: look at the volumes and at the source."
+    },
+    {
+     "prompt": "Many people see the app in search, few open its page. Those who open it often download. Where is the problem?",
+     "choices": [
+      "In what search shows: icon, name, screenshots",
+      "In the long description of the app’s product page",
+      "In the size of the file to download",
+      "In the reviews at the bottom of the page"
+     ],
+     "explain": "The loss happens before the page is opened. Work on what people see in the results."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which icon idea is the safest for a new banking app?",
+   "choices": [
+    "One simple shape with strong contrast",
+    "The full name written in small letters",
+    "A photo of a happy family at the bank",
+    "A copy of the leader’s icon in blue"
+   ],
+   "explain": "An icon is mostly seen very small. A simple, distinctive shape stays readable and recognizable.",
+   "variants": [
+    {
+     "prompt": "How do you check that an icon works before launch?",
+     "choices": [
+      "Look at it at small size, next to its rivals",
+      "Look at it full screen, on its own",
+      "Count the number of colors it contains",
+      "Ask the designer if it follows the initial brief"
+     ],
+     "explain": "Its real context is a small square among others. This is where it must be recognized."
+    },
+    {
+     "prompt": "You want proof that a new icon brings more downloads. What do you do?",
+     "choices": [
+      "Test it against the current one in the store",
+      "Ask your team to vote for the prettier one",
+      "Change it on Monday and compare with Sunday",
+      "Publish both icons in the same listing"
+     ],
+     "explain": "A store test shows both versions at the same time to comparable visitors, so the difference comes from the icon."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What should the first screenshot of a recipe app show?",
+   "choices": [
+    "A finished dish with “Dinner in 20 minutes”",
+    "The login page with the logo",
+    "The settings page of the app in dark mode",
+    "The splash screen with the slogan"
+   ],
+   "explain": "The first images can appear in search results. They must show the main benefit with the app in use.",
+   "variants": [
+    {
+     "prompt": "Apple refuses screenshots that show only the splash screen. Why?",
+     "choices": [
+      "Screenshots must show the app in use",
+      "Splash screens are too heavy to load",
+      "Only videos can show a logo",
+      "They must contain a customer review"
+     ],
+     "explain": "The review guidelines ask for the app in use, not merely the title art, login page or splash screen."
+    },
+    {
+     "prompt": "You can prepare only three excellent images this week. Where do you put them on the App Store?",
+     "choices": [
+      "In the first three positions",
+      "At the end, to finish on a high note",
+      "One in each language",
+      "In the description, after the text"
+     ],
+     "explain": "Up to three can show directly in search results, before anyone opens the page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A preview video starts with a voice explaining the product over a logo. What is the main weakness?",
+   "choices": [
+    "It plays without sound, so nothing is understood",
+    "Voices are forbidden in preview videos",
+    "The logo must stay on screen for at least 30 seconds",
+    "Videos must be filmed with an actor"
+   ],
+   "explain": "App previews start automatically with the sound off. Show the product at once and put key words on screen.",
+   "variants": [
+    {
+     "prompt": "How long can an App Store preview last?",
+     "choices": [
+      "30 seconds",
+      "15 seconds",
+      "60 seconds",
+      "2 minutes"
+     ],
+     "explain": "Thirty seconds, with up to three previews per page. The first seconds matter most."
+    },
+    {
+     "prompt": "A music app added a video and its conversion went down in the test. What do you conclude?",
+     "choices": [
+      "A video is not always better: keep the original",
+      "The test is wrong: a video always beats an image",
+      "The video must be made longer",
+      "The icon should be removed as well"
+     ],
+     "explain": "Apple itself presents a case where the page without the video did better. Only a test on your own audience can tell."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which opening sentence is best for the description of a running app?",
+   "choices": [
+    "Run your first 5K in eight weeks, one plan a day",
+    "Welcome to our app, created in 2019 by a team of fans",
+    "Winner of three awards and loved by the press",
+    "Running, run, runner, jogging, jog, marathon app"
+   ],
+   "explain": "People read the first sentence without tapping “more”. It must carry the main benefit.",
+   "variants": [
+    {
+     "prompt": "Your App Store description mentions “only 4.99 euros”. Why does Apple advise against it?",
+     "choices": [
+      "The price may be wrong in other countries",
+      "Prices are visible only to people who subscribe",
+      "It makes the description too short",
+      "It lowers the commission of the store"
+     ],
+     "explain": "The price is already displayed on the page, and a figure in the text may not be right in every region."
+    },
+    {
+     "prompt": "Where does Apple recommend mentioning an award?",
+     "choices": [
+      "At the end of the description",
+      "In the app name",
+      "In the keyword field",
+      "In the first sentence of the text"
+     ],
+     "explain": "The start must explain what the app does. An award supports it afterwards, or goes in the promotional text."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A French app translates its keywords word for word for Germany and gets no visits. What was missing?",
+   "choices": [
+    "Research into what Germans really type",
+    "A much lower price for the German market",
+    "A German flag on the icon",
+    "A longer list of French words"
+   ],
+   "explain": "Localizing means starting again from local searches. A correct translation can be a word nobody types.",
+   "variants": [
+    {
+     "prompt": "Your listing is in English only. A visitor in Italy opens it on Google Play. What can Google display?",
+     "choices": [
+      "An automatic translation, with a note saying so",
+      "An error page until you add Italian",
+      "The listing of an Italian competitor in your category",
+      "Nothing but the icon and the price"
+     ],
+     "explain": "Google can translate automatically, but your own translation gives a better experience."
+    },
+    {
+     "prompt": "Budget is short: which elements do you localize first for a new market?",
+     "choices": [
+      "Keywords, title and first screenshots",
+      "The release notes of older versions",
+      "The privacy policy and the invoices",
+      "The replies to reviews from last year"
+     ],
+     "explain": "They decide whether people find the app and want it. The rest can follow."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A travel app advertises its train tickets and its hotels separately. How can custom product pages help?",
+   "choices": [
+    "Each ad leads to a page about its own offer",
+    "They let the app exist under two names",
+    "They replace the review by Apple",
+    "They publish the same app on Google Play too"
+   ],
+   "explain": "The page continues the promise of the ad. Visitors find at once what made them tap.",
+   "variants": [
+    {
+     "prompt": "What can you change in a custom product page?",
+     "choices": [
+      "Screenshots, previews and promotional text",
+      "The app name and the developer name",
+      "The price and the age rating",
+      "The written reviews and the average score"
+     ],
+     "explain": "The rest of the listing stays shared. Each page also has its own link."
+    },
+    {
+     "prompt": "You give the keyword “tennis” to a custom page about tennis. What happens when it matches a search?",
+     "choices": [
+      "That page can appear instead of the default one",
+      "The app appears twice in the same results",
+      "The word is removed from all other apps",
+      "The search shows an ad you must pay for"
+     ],
+     "explain": "Assigned keywords let the most relevant page show up in search. Each keyword combination must belong to one page only."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You want players who have stopped playing to see your new season on Google Play. Which tool fits?",
+   "choices": [
+    "A custom store listing for inactive users",
+    "A new app published with a different package name",
+    "A higher number of tags on the listing",
+    "A reply to each of their old reviews"
+   ],
+   "explain": "Custom store listings can target inactive users with their own images and texts.",
+   "variants": [
+    {
+     "prompt": "How many custom store listings can an app have on Google Play?",
+     "choices": [
+      "Up to 50",
+      "Up to 3",
+      "Up to 10",
+      "No limit"
+     ],
+     "explain": "Up to 50, while Apple allows up to 70 custom product pages."
+    },
+    {
+     "prompt": "Visitors come from your blog article about invoices. How do you show them the right Google Play page?",
+     "choices": [
+      "Use the custom listing’s own link in the article",
+      "Change the main listing each time you publish an article",
+      "Ask them to search for the word “invoice”",
+      "Add the article’s text to the description"
+     ],
+     "explain": "Each custom listing can have its own address. The link in the article opens the matching page."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "With Product Page Optimization, Apple lets you test up to 3 treatments of the product page on top of the original.",
+   "isTrue": true,
+   "explain": "Product Page Optimization compares the original against up to 3 treatments (icon, screenshots, app previews). Google Play is stricter: a store listing experiment tests up to 2 variants against the current listing.",
+   "variants": [
+    {
+     "prompt": "Product Page Optimization lets an app test alternative icons, screenshots and videos against its original page.",
+     "isTrue": true,
+     "explain": "True. Apple allows up to three treatments next to the original."
+    },
+    {
+     "prompt": "With Product Page Optimization, Apple lets you test up to ten treatments at the same time.",
+     "isTrue": false,
+     "explain": "False. The limit is three treatments on top of the original page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You give 40% of your App Store traffic to a test with two treatments. What share of all visitors sees each one?",
+   "choices": [
+    "20%",
+    "40%",
+    "50%",
+    "13%"
+   ],
+   "explain": "The 40% is split between the two treatments. The original page keeps the other 60%.",
+   "variants": [
+    {
+     "prompt": "After 100 days, your Apple test still has no winner. What happened?",
+     "choices": [
+      "It stopped at 90 days, the maximum",
+      "It keeps running for up to six months",
+      "It applied the best treatment by itself",
+      "It restarted with a new treatment"
+     ],
+     "explain": "An Apple test lasts 90 days at most. With little traffic, plan fewer treatments or give the test a larger share."
+    },
+    {
+     "prompt": "You want to test a new icon with Apple’s tool. What must you prepare?",
+     "choices": [
+      "Include the icon in the published app version",
+      "Pay for an ad that shows the new icon",
+      "Remove all the screenshots from the page",
+      "Create a second app that carries the other icon"
+     ],
+     "explain": "Alternate icons must be in the published version. Tests without a new icon can be reviewed on their own."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On Google Play you want to compare three new icons with the current one in a single experiment. Is it possible?",
+   "choices": [
+    "No: two variants at most, plus the current one",
+    "Yes: up to three variants per experiment",
+    "Yes: up to five, with one for each language tested",
+    "No: icons cannot be tested on Google Play"
+   ],
+   "explain": "The Play Console allows up to 2 variants. Test the two best ideas first, then the third against the winner.",
+   "variants": [
+    {
+     "prompt": "You want to test two short descriptions on Google Play. Which experiment do you choose?",
+     "choices": [
+      "A localized experiment",
+      "A default graphics experiment",
+      "An Apple treatment",
+      "An Android vitals report"
+     ],
+     "explain": "Texts can only be tested in a localized experiment. The default one covers the icon, feature graphic and screenshots."
+    },
+    {
+     "prompt": "An experiment on Google Play has no result after six months. What does Google do?",
+     "choices": [
+      "It stops the test and keeps the current page",
+      "It applies the variant with the most clicks",
+      "It runs for another six months",
+      "It removes the page from the store"
+     ],
+     "explain": "Experiments end automatically after 6 months. No variant is applied."
+    }
+   ]
+  },
+  {
+   "kind": "order",
+   "prompt": "Put the steps of a Google Play store listing experiment in order.",
+   "steps": [
+    "Pick a single element to test (icon, screenshots…) and write a hypothesis",
+    "Create the variant in the Play Console and set the share of traffic exposed",
+    "Let it run for at least 7 days until the result is statistically reliable",
+    "Apply the winning variant to 100% of traffic",
+    "Track the conversion rate over the following weeks to confirm the gain"
+   ],
+   "explain": "You test one element at a time to know what made the difference, wait for a reliable result before deciding, then check the gain holds outside the test."
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After two days, variant B is ahead by 12%, but the test says “More data needed”. What do you do?",
+   "choices": [
+    "Wait: the gap may be due to chance",
+    "Apply B at once to save some time",
+    "Stop and declare a draw",
+    "Change B to increase the gap"
+   ],
+   "explain": "An early lead often disappears. Apple advises waiting for at least 90% confidence before applying a treatment.",
+   "variants": [
+    {
+     "prompt": "A variant changes the icon, the first image and the text all at once, and it wins. What can you not know?",
+     "choices": [
+      "Which change made the difference",
+      "Whether the variant did better",
+      "How many visitors saw the variant",
+      "How long the test lasted"
+     ],
+     "explain": "Change one element at a time if you want to learn something you can use again."
+    },
+    {
+     "prompt": "Why let a store test run for at least a full week?",
+     "choices": [
+      "Weekday and weekend visitors behave differently",
+      "The stores refuse any shorter test",
+      "The reviews need seven days to load",
+      "The new icon takes a full week to be displayed"
+     ],
+     "explain": "A test from Monday to Wednesday ignores weekend behavior. Google advises at least one week."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which idea makes a valid in-app event on the App Store?",
+   "choices": [
+    "A 10-day reading challenge",
+    "A permanent dark mode",
+    "A general discount on the app",
+    "A daily login bonus all year long"
+   ],
+   "explain": "An event is timely, takes place in the app and brings something new for a limited period.",
+   "variants": [
+    {
+     "prompt": "Your event starts on June 15. From which date can the App Store promote it?",
+     "choices": [
+      "June 1",
+      "May 1",
+      "June 14",
+      "June 15 only"
+     ],
+     "explain": "Promotion can start up to 14 days before the event: June 15 minus 14 days is June 1."
+    },
+    {
+     "prompt": "Someone who has already downloaded your app searches for it. What can they see in the results thanks to an event?",
+     "choices": [
+      "The event card",
+      "A refund offer",
+      "The first version of the app",
+      "The email of the developer"
+     ],
+     "explain": "People who already know the app see the event card. Others see the screenshots or previews."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In autumn 2026, your Google Play listing report shows 900 but only 820 people installed the app. Why?",
+   "choices": [
+    "The report counts clicks on Install, not installs",
+    "The report adds 80 people from the App Store",
+    "80 people installed the app on more than one phone",
+    "Google adds 10% to protect privacy"
+   ],
+   "explain": "Since summer 2026 the listing reports focus on clicks. Completed acquisitions are on the Grow users page.",
+   "variants": [
+    {
+     "prompt": "Your report changes from “acquisitions” to “clicks” in 2026 and the figure jumps. What should you do before celebrating?",
+     "choices": [
+      "Check that both periods use the same metric",
+      "Double the ad budget on the same day",
+      "Tell the whole team that the new icon has worked",
+      "Delete the data from before the change"
+     ],
+     "explain": "A change of definition can look like growth. Compare the same metric over both periods."
+    },
+    {
+     "prompt": "A person visits your Google Play listing twice in one day from the same link. How many visitors are counted?",
+     "choices": [
+      "One",
+      "Two",
+      "None",
+      "It depends on the country"
+     ],
+     "explain": "The same person is counted once per day and per source. A visit through search and another through a link would count as two."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In Apple Ads search results, when do you pay?",
+   "choices": [
+    "When someone taps the ad",
+    "Each time the ad is displayed",
+    "When a user leaves a review",
+    "Once a month, whatever happens"
+   ],
+   "explain": "The model is cost per tap: you set what a tap is worth to you.",
+   "variants": [
+    {
+     "prompt": "An ad gets 200 taps at 1.50 euros each and brings 120 downloads. What does one download cost?",
+     "choices": [
+      "2.50 euros",
+      "1.50 euros",
+      "0.90 euro",
+      "3.60 euros"
+     ],
+     "explain": "200 x 1.50 = 300 euros. 300 / 120 = 2.50 euros per download."
+    },
+    {
+     "prompt": "Downloads rise by 30% the week you launch Apple Ads. How do you know what your ASO work brought?",
+     "choices": [
+      "Look at each source of downloads separately",
+      "Count the whole rise as the result of your ASO",
+      "Stop measuring until the ads are over",
+      "Compare the number of keywords used"
+     ],
+     "explain": "Ads bring their own downloads. Separate paid and unpaid sources before you credit your ASO work."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Many visits, few downloads",
+   "scenario": "Karim’s budgeting app gets 60,000 unique impressions a month on the App Store, 15,000 page views and 900 downloads. The first screenshot is a login page, the video opens with ten seconds of logo, and the page is the same for students and for freelancers.",
+   "steps": [
+    {
+     "prompt": "Which conversion rate will Apple display?",
+     "choices": [
+      "1.5%",
+      "6%",
+      "25%",
+      "15%"
+     ],
+     "feedback": "900 / 60,000 = 1.5%. The 6% is the share of page views that end in a download, another useful step to follow."
+    },
+    {
+     "prompt": "What does he fix first?",
+     "choices": [
+      "The first images: show the benefit in use",
+      "The end of the long description",
+      "The release notes of the last two versions",
+      "The number of tags on Google Play"
+     ],
+     "feedback": "The first images are seen in search and at the top of the page. A login page shows no benefit."
+    },
+    {
+     "prompt": "He has a new idea for the first image. How does he check that it works?",
+     "choices": [
+      "One test, one change, until 90% confidence",
+      "He replaces it and looks at the next day",
+      "He asks ten friends which one they prefer",
+      "He changes the icon and text as well to go faster"
+     ],
+     "feedback": "One change at a time and enough data: that is how a result can be trusted and used again."
+    },
+    {
+     "prompt": "His ads target students and freelancers. What is the next step?",
+     "choices": [
+      "One custom product page for each audience",
+      "One app for students and one for freelancers",
+      "A longer default page that covers everything",
+      "The same page with twice the ad budget"
+     ],
+     "feedback": "Each audience arrives on images that match the ad it tapped, without a second app to maintain."
+    }
+   ],
+   "explain": "Measure each step, fix the one that loses the most people, prove it with a clean test, then adapt the page to each audience."
+  }
+ ]
+}

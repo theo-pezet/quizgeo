@@ -1,0 +1,814 @@
+{
+ "unit": {
+  "id": "mkt-aso-1",
+  "subjectId": "marketing",
+  "topic": "aso",
+  "world": "marketing-w2",
+  "title": "ASO: get found",
+  "description": "App Store and Google Play ranking signals, app name, subtitle, keyword field, categories, tags, metadata rules, Android vitals, ratings and reviews"
+ },
+ "cards": [
+  {
+   "slug": "app-store-ranking",
+   "level": "intermediaire",
+   "term": "App Store search ranking",
+   "definition": "The order of results in Apple’s store. It rests on text relevance (app name, subtitle, keywords, primary category) and on user behavior such as downloads, ratings and reviews.",
+   "example": "An app with the right words but few downloads can still sit below a popular rival for the same query.",
+   "alts": [
+    "A mix of matching text and user behavior, such as downloads and ratings, that decides which apps come first in Apple’s results."
+   ],
+   "source": "https://developer.apple.com/app-store/search/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "aso",
+   "level": "debutant",
+   "term": "ASO (App Store Optimization)",
+   "definition": "Improving an app’s presence in the stores so that it gets found, then downloaded. Main levers: name, subtitle or short description, keywords, icon, screenshots, video, ratings and reviews.",
+   "example": "A meditation app renames itself “Calmo: Sleep Sounds”, redoes its first three screenshots and gains organic installs without buying ads.",
+   "alts": [
+    "Work on an app’s store presence to win more visibility and more downloads without paying for ads."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "play-store-vs-app-store",
+   "level": "intermediaire",
+   "term": "Play Store vs App Store listing",
+   "definition": "Apple’s search reads the name (30 characters), the subtitle (30), a hidden keyword field (100) and the category. Google relies on the title (30), the short description (80), the full description (4,000) and the category.",
+   "example": "A useful word placed in the full description can help on Google Play. On Apple’s side it belongs in the name, subtitle or keyword field.",
+   "alts": [
+    "One side has a hidden 100-character keyword field, the other relies on its public short and full descriptions."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9859152",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "app-name",
+   "level": "debutant",
+   "term": "App name",
+   "definition": "The most visible text of a listing, limited to 30 characters on both stores. It should be simple, memorable, easy to spell and hint at what the product does.",
+   "example": "“Calmo: Sleep Sounds” gives the brand and the use in 19 characters.",
+   "alts": [
+    "The 30-character label people see first: memorable, easy to spell and giving a hint of the use."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "app-subtitle",
+   "level": "debutant",
+   "term": "App subtitle",
+   "definition": "A line of up to 30 characters shown below the name on the App Store. It explains the value or typical use in concrete words and can be changed with each new version.",
+   "example": "“Fall asleep in ten minutes” says far more than “The world’s best sleep tool”.",
+   "alts": [
+    "A 30-character line under the name on the App Store that states a concrete benefit."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "keyword-field",
+   "level": "intermediaire",
+   "term": "Keyword field",
+   "definition": "A hidden App Store setting of 100 characters. Terms are separated by commas without spaces, and words already used in the name, subtitle or category are left out.",
+   "example": "meditation,relax,nap,insomnia,white noise",
+   "alts": [
+    "A hidden list of 100 characters, split by commas without spaces, that only Apple’s search reads."
+   ],
+   "source": "https://developer.apple.com/app-store/search/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "keyword-tradeoff",
+   "level": "intermediaire",
+   "term": "Keyword trade-off",
+   "definition": "The choice between popular search terms, which bring traffic but are very competitive, and rarer terms, which bring fewer searches but let a small app rank near the top.",
+   "example": "A new app leaves “sleep” to the giants and goes after “rain sounds for babies”.",
+   "alts": [
+    "Choosing between a crowded high-traffic term and a rarer one where a small app can rank well."
+   ],
+   "source": "https://developer.apple.com/app-store/search/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "forbidden-keywords",
+   "level": "intermediaire",
+   "term": "Forbidden keywords",
+   "definition": "Terms that can get an app rejected: competitors’ names, trademarks used without permission, celebrity names, and words that are irrelevant or offensive.",
+   "example": "Adding a rival’s brand to the hidden list to catch its searches can lead to a rejection by App Review.",
+   "alts": [
+    "Rival names, protected brands, celebrities and irrelevant words: using them can get the app rejected."
+   ],
+   "source": "https://developer.apple.com/app-store/search/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "store-category",
+   "level": "debutant",
+   "term": "Primary category",
+   "definition": "The main theme chosen for an app. On the App Store it decides in which tab the app appears, helps people who browse, and is read by search along with the optional secondary one.",
+   "example": "A sleep app picks Health & Fitness first and Lifestyle second.",
+   "alts": [
+    "The main theme of the app, which decides its App Store tab and also counts in search."
+   ],
+   "source": "https://developer.apple.com/app-store/search/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "promotional-text",
+   "level": "debutant",
+   "term": "Promotional text",
+   "definition": "Up to 170 characters shown at the top of the App Store description. It can change at any time without a new version, and it has no effect on search ranking.",
+   "example": "“New this week: 20 ocean sounds” goes live the same day, with no app update.",
+   "alts": [
+    "170 characters above the App Store description, editable at any time, with no effect on ranking."
+   ],
+   "source": "https://developer.apple.com/app-store/product-page/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "play-ranking",
+   "level": "intermediaire",
+   "term": "Google Play ranking factors",
+   "definition": "User relevance, quality of the app experience, editorial value, ads and overall user experience. Their weight changes with the place: popularity rules the charts, relevance rules search.",
+   "example": "An app can be high in Top Charts and still absent from a search that does not match its purpose.",
+   "alts": [
+    "Relevance, quality, editors’ choices and ads, with a weight that changes between search and charts."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9958766",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "play-metadata-policy",
+   "level": "intermediaire",
+   "term": "Google Play metadata policy",
+   "definition": "Rules for listing texts and images: no ranking claims, prices, emojis or repeated symbols in the title, icon or developer name, and no blocks of keywords in the description.",
+   "example": "“#1 SLEEP APP 🔥 50% OFF” breaks at least four rules at once.",
+   "alts": [
+    "Rules that ban ranking claims, price offers, emojis and word lists in what a listing displays."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9898842",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "play-tags",
+   "level": "debutant",
+   "term": "Google Play tags",
+   "definition": "Labels chosen from a list in the Play Console, five at most, that tell the store what the app is. They should be obvious even to someone who has never used the app.",
+   "example": "A racing game with vintage cars takes “Racing”, not “Stunt driving” because one stunt exists.",
+   "alts": [
+    "Up to five labels picked in the Play Console to say clearly what the app is."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9859673",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "android-vitals",
+   "level": "avance",
+   "term": "Android vitals",
+   "definition": "Technical health measures of an Android app, such as crash rate and freezes. Above the bad behavior threshold (1.09% of daily users with a crash), Google Play can show the app less.",
+   "example": "A buggy release pushes crashes to 2%: visibility falls although the listing has not changed.",
+   "alts": [
+    "Google’s stability measures: too many crashes or freezes and the store shows the app less."
+   ],
+   "source": "https://developer.android.com/topic/performance/vitals",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "rating-prompt",
+   "level": "intermediaire",
+   "term": "In-app rating prompt",
+   "definition": "The official window that lets users rate without leaving the app. Apple shows it up to three times in 365 days; Google applies a quota it does not publish. Best moment: just after a success.",
+   "example": "The window opens after the user finishes a seventh night of good sleep, not at first launch.",
+   "alts": [
+    "The store’s own window to rate from inside the app, limited in number and best shown after a success."
+   ],
+   "source": "https://developer.apple.com/app-store/ratings-and-reviews/",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "store-ratings",
+   "level": "debutant",
+   "term": "Store ratings and reviews",
+   "definition": "Stars and comments left on an app’s listing. They influence ranking and the decision to install. On both stores the score depends on the country, and Google gives more weight to recent opinions.",
+   "example": "An app can show 4.6 in France and 4.1 in Brazil on the same day.",
+   "alts": [
+    "Stars and comments on an app’s listing, which weigh on ranking and on the decision to install."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/138230",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "incentivized-ratings",
+   "level": "debutant",
+   "term": "Incentivized ratings",
+   "definition": "Stars or comments obtained in exchange for a reward such as coins, a discount or premium access. Both stores treat them as manipulation, and the app can be punished.",
+   "example": "“Give us 5 stars and get 100 free coins” breaks the rules of both stores.",
+   "alts": [
+    "Opinions gained in exchange for a gift or discount, which the stores treat as cheating."
+   ],
+   "source": "https://support.google.com/googleplay/android-developer/answer/9898684",
+   "checked": "2026-12-22"
+  },
+  {
+   "slug": "app-review-reply",
+   "level": "intermediaire",
+   "term": "Developer response to a review",
+   "definition": "A public answer written from App Store Connect or the Play Console. The author is notified and can update their opinion. Start with low scores and current technical problems.",
+   "example": "“The crash on login is fixed in version 3.2. Could you try again?” often earns a better score.",
+   "alts": [
+    "A public answer from the app’s team to a comment, which can lead its author to change the score."
+   ],
+   "source": "https://developer.apple.com/app-store/ratings-and-reviews/",
+   "checked": "2026-12-22"
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Two sleep apps match a query equally well on the App Store. What can still place one above the other?",
+   "choices": [
+    "Its downloads, ratings and reviews",
+    "The length of its description",
+    "Its price in the other countries",
+    "The number of words in its release notes"
+   ],
+   "explain": "Apple cites two families of signals: text relevance and user behavior, such as downloads, ratings and reviews.",
+   "variants": [
+    {
+     "prompt": "Which element does Apple list among the texts matched by App Store search?",
+     "choices": [
+      "The primary category",
+      "The promotional text",
+      "The privacy policy page",
+      "The release notes of the last version"
+     ],
+     "explain": "Apple cites the title, subtitle, keywords and primary category. Promotional text has no effect on ranking."
+    },
+    {
+     "prompt": "An app has perfect keywords but almost no downloads and poor ratings. What should you expect in App Store search?",
+     "choices": [
+      "Rivals with better user signals may rank above it",
+      "It ranks first, because the text match is perfect",
+      "It is removed from the results after 30 days",
+      "Its keywords are given to a competitor"
+     ],
+     "explain": "Text relevance opens the door, but user behavior also counts in the order of results."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On Apple's App Store, which listing element is NOT indexed by search?",
+   "choices": [
+    "The description",
+    "The subtitle",
+    "The 100-character keyword field",
+    "The title"
+   ],
+   "explain": "Apple’s search matches the title, subtitle, keywords and primary category, not the description: it only serves to persuade. Google Play, by contrast, also uses the short and full descriptions.",
+   "variants": [
+    {
+     "prompt": "On the App Store, which field is indexed by search?",
+     "choices": [
+      "The 100-character keyword field",
+      "The full description of the app",
+      "The promotional text",
+      "The release notes"
+     ],
+     "explain": "Apple indexes the title, the subtitle and the hidden 100-character keyword field. The description is not indexed."
+    },
+    {
+     "prompt": "Why should you not repeat words from the title in the keyword field of the App Store?",
+     "choices": [
+      "They are already indexed, so it wastes characters",
+      "Apple counts a repeated word as two separate apps",
+      "Repeats lower the rating of the app",
+      "The keyword field is shown to users"
+     ],
+     "explain": "Words already in the title or subtitle are indexed. Repeating them in the 100-character keyword field wastes room you could use for new terms."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which app name follows Apple’s advice best?",
+   "choices": [
+    "Calmo: Sleep Sounds",
+    "Best Free Sleep App No. 1",
+    "Sleep",
+    "SleepSoundsMeditationRelaxNap"
+   ],
+   "explain": "It is distinctive, easy to spell and hints at the use. A generic word or a pile of keywords is neither memorable nor clear.",
+   "variants": [
+    {
+     "prompt": "How long can an app’s name be on the App Store and on Google Play?",
+     "choices": [
+      "30 characters on both",
+      "50 on Apple, 30 on Google",
+      "30 on Apple, 80 on Google",
+      "100 characters on both"
+     ],
+     "explain": "Both stores stop at 30 characters, so the brand and one clear use must fit in that space."
+    },
+    {
+     "prompt": "Your brand is “Noctia”, unknown to the public. What is the most useful way to fill the 30 characters?",
+     "choices": [
+      "Noctia: Baby Sleep Tracker",
+      "Noctia",
+      "Noctia, the best app ever made",
+      "Noctia Sleep Sleeping Sleeper"
+     ],
+     "explain": "An unknown brand alone says nothing. Adding one clear use helps people and search understand it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which subtitle is the strongest for a budgeting app?",
+   "choices": [
+    "Track spending in 10 seconds",
+    "The world’s best money app",
+    "Money finance budget cash",
+    "Version 4 is now available"
+   ],
+   "explain": "Apple advises highlighting a feature or typical use and avoiding claims such as “world’s best app”.",
+   "variants": [
+    {
+     "prompt": "You want to change the App Store subtitle. When can you do it?",
+     "choices": [
+      "When you submit a new version of the app",
+      "At any moment, without any review by Apple",
+      "Once a year, on the anniversary date",
+      "Never: it is fixed at the first launch"
+     ],
+     "explain": "The subtitle changes with a new version. Only promotional text can be edited at any time."
+    },
+    {
+     "prompt": "Your name is “Fino: Budget Planner”. Which subtitle adds the most for people and for search?",
+     "choices": [
+      "Split bills, track savings",
+      "Budget planner by Fino",
+      "Fino budget planner app",
+      "Plan your budget with Fino"
+     ],
+     "explain": "Repeating the words of the name wastes the 30 characters. New, concrete uses bring new searches."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your app is called “Calmo: Sleep Sounds”. Which keyword field is built best?",
+   "choices": [
+    "meditation,relax,nap,insomnia",
+    "sleep,sounds,meditation,relax",
+    "meditation, relax, nap, insomnia",
+    "meditation,meditations,app,relax"
+   ],
+   "explain": "No word from the name, no space after the commas, no plural of a word already there and no “app”: every character brings something new.",
+   "variants": [
+    {
+     "prompt": "Your keyword field contains “recipe,recipes,cook”. What should you change?",
+     "choices": [
+      "Remove “recipes”: the plural counts as a duplicate",
+      "Add a space after each comma to help the search",
+      "Write “RECIPE” in capitals to give it more weight",
+      "Repeat “recipe” to show that it matters most"
+     ],
+     "explain": "Apple treats a plural of a word already listed as a duplicate. Use the characters for a new word."
+    },
+    {
+     "prompt": "You want to target the phrase “real estate”. How do you write it in the keyword field?",
+     "choices": [
+      "house,real estate,property",
+      "house,real-estate-property",
+      "house, real estate , property",
+      "#house #realestate #property"
+     ],
+     "explain": "Spaces are allowed inside a phrase, never after commas. Symbols such as # carry no extra weight."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A brand-new fitness app has no downloads yet. Which keyword strategy is the most realistic?",
+   "choices": [
+    "Target precise terms such as “back pain stretches”",
+    "Target only “fitness”, since it has the most searches",
+    "Target the names of the three leading fitness apps",
+    "Target “free”, “best” and “new” to reach everyone"
+   ],
+   "explain": "Popular terms are very competitive for a small app. Precise terms bring fewer searches, but you can reach the top.",
+   "variants": [
+    {
+     "prompt": "Term A: 10,000 searches, you would rank 80th. Term B: 600 searches, you would rank 2nd. Which one do you pick first?",
+     "choices": [
+      "Term B: almost nobody scrolls to the 80th result",
+      "Term A: more searches always means more installs",
+      "Neither: below 1,000 searches a term is useless",
+      "Term A: the rank does not affect the installs"
+     ],
+     "explain": "A large volume is worth nothing if nobody sees you. A small volume near the top brings real visits."
+    },
+    {
+     "prompt": "In November, a small photo app adds “Christmas” to its keywords. What does Apple warn about?",
+     "choices": [
+      "Seasonal terms draw traffic but are very competitive",
+      "Seasonal terms are banned in the keyword field",
+      "Seasonal terms only work for games",
+      "Seasonal terms stay locked in the field for twelve months"
+     ],
+     "explain": "Trending and seasonal terms can bring many searches, but the fight is hard, especially for a newer or smaller app."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You find that many people search for your main competitor by name. Can you add that name to your keyword field?",
+   "choices": [
+    "No: competing app names can get the app rejected",
+    "Yes, as long as the field stays hidden from users",
+    "Yes, if you write it without a capital letter",
+    "No, except during the first month after launch"
+   ],
+   "explain": "Apple cites competing app names and trademarks among the improper uses of keywords, a common reason for rejection.",
+   "variants": [
+    {
+     "prompt": "Which keyword is acceptable for a running app?",
+     "choices": [
+      "marathon",
+      "A famous sprinter’s name",
+      "A rival app’s brand",
+      "A sports brand you do not own"
+     ],
+     "explain": "“Marathon” describes a real use of the app. Protected names and competing apps are not allowed."
+    },
+    {
+     "prompt": "An agency offers to add 20 trending words that have nothing to do with your app. What is the main risk?",
+     "choices": [
+      "A rejection for terms irrelevant to the app",
+      "A higher commission on all in-app purchases",
+      "A price increase of the yearly account",
+      "A change of category made by the users"
+     ],
+     "explain": "Terms that are not relevant to the app are an improper use of keywords and can lead to a rejection."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does the primary category decide on the App Store?",
+   "choices": [
+    "The tab where the app appears",
+    "The price range of the app",
+    "The minimum age of the users",
+    "The countries where it is sold"
+   ],
+   "explain": "The primary category places the app in a tab, helps people who browse and is also read by search.",
+   "variants": [
+    {
+     "prompt": "A meditation app chooses “Games” because it hopes for more traffic. What can happen?",
+     "choices": [
+      "App Review can reject it for a wrong category",
+      "It ranks first in both categories at the same time",
+      "Nothing: the category is only decorative",
+      "It receives twice as many keywords"
+     ],
+     "explain": "Choosing a category that is not relevant is grounds for rejection."
+    },
+    {
+     "prompt": "Your sleep app fits Health & Fitness, and a little Lifestyle. How do you set it?",
+     "choices": [
+      "Health & Fitness first, Lifestyle second",
+      "Lifestyle first, since it is less crowded",
+      "Both as primary, one for each country",
+      "No category, to appear everywhere"
+     ],
+     "explain": "The primary category must be the most relevant one. The secondary category is optional and is also indexed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You launch a weekend discount and want to announce it on the App Store today, without a new version. Which field do you use?",
+   "choices": [
+    "Promotional text",
+    "Subtitle",
+    "App name",
+    "Keyword field"
+   ],
+   "explain": "Promotional text is the only one of these that can change at any time without submitting a version.",
+   "variants": [
+    {
+     "prompt": "A colleague fills the promotional text with keywords to rank better. What do you tell them?",
+     "choices": [
+      "It has no effect on search ranking",
+      "It works only if the words are in capitals",
+      "It works, but only on Google Play",
+      "It doubles the weight of the subtitle"
+     ],
+     "explain": "Apple states that promotional text does not affect search ranking. Use it to talk to people."
+    },
+    {
+     "prompt": "ASO tools say that Apple reads the text inside screenshots to rank apps. How should you treat this claim?",
+     "choices": [
+      "As a hypothesis: Apple has not confirmed it",
+      "As a fact published in Apple’s official guidelines",
+      "As false: Apple has officially denied it",
+      "As a rule that only applies to games"
+     ],
+     "explain": "It comes from observations by ASO companies. Write captions for people first, and treat any ranking gain as a bonus."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your app is well placed in Google Play’s Top Charts but invisible for the search “invoice scanner”. What is the likely reason?",
+   "choices": [
+    "Search depends mostly on relevance to the query",
+    "Top Charts apps are excluded from search",
+    "Search shows only apps that buy ads",
+    "Google hides apps that already have many downloads"
+   ],
+   "explain": "Google weights the factors by place: popularity counts a lot in charts, relevance to the query counts a lot in search.",
+   "variants": [
+    {
+     "prompt": "According to Google Play, what is the best thing a developer can do to be discovered?",
+     "choices": [
+      "Build an app people enjoy and recommend",
+      "Publish a new version every single day",
+      "Repeat the main keyword in every sentence",
+      "Buy ads before the first release"
+     ],
+     "explain": "Google says so directly: it favors high-quality apps that people enjoy and recommend to others."
+    },
+    {
+     "prompt": "Which of these is NOT a ranking factor described by Google Play?",
+     "choices": [
+      "The age of the developer account",
+      "The relevance of the app to the user",
+      "The quality of the app experience",
+      "The editorial value of the content"
+     ],
+     "explain": "Google cites relevance, quality, editorial value, ads and user experience. It does not mention account age."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which Google Play title respects the metadata policy?",
+   "choices": [
+    "Calmo: Sleep Sounds",
+    "Calmo 😴 Sleep Sounds",
+    "Calmo: #1 Sleep App",
+    "Calmo: Sleep, 50% OFF"
+   ],
+   "explain": "Emojis, ranking claims and price offers are banned from the title, the icon and the developer name.",
+   "variants": [
+    {
+     "prompt": "Your Google Play description ends with a list of 60 keywords. What is the problem?",
+     "choices": [
+      "Blocks of words break the policy",
+      "Only 40 keywords are allowed",
+      "The list must be in alphabetical order",
+      "Keywords go at the top of the page"
+     ],
+     "explain": "Google cites word blocks and vertical or horizontal word lists as violations. Use the useful terms in real sentences."
+    },
+    {
+     "prompt": "A designer adds a red “1” badge to the icon to attract attention. Is it allowed on Google Play?",
+     "choices": [
+      "No: a fake notification symbol is misleading",
+      "Yes, if the badge is small enough",
+      "Yes, but this is reserved for messaging apps",
+      "No: red is banned from every icon"
+     ],
+     "explain": "Google bans misleading symbols in icons, such as a new message dot when there is no message."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How many tags can an app have on Google Play?",
+   "choices": [
+    "Five at most",
+    "One per country",
+    "Ten at least",
+    "As many as you want"
+   ],
+   "explain": "Five is the limit. If more seem to fit, keep those most strongly tied to the app.",
+   "variants": [
+    {
+     "prompt": "A recipe app also has a small step counter. Which tag should it avoid?",
+     "choices": [
+      "Fitness tracker",
+      "Recipes",
+      "Cooking",
+      "Food and drink"
+     ],
+     "explain": "A tag must be obvious to someone who does not know the app. A minor feature does not justify one."
+    },
+    {
+     "prompt": "When does Google recommend changing your tags?",
+     "choices": [
+      "After a significant change in the app",
+      "Every week, to test new audiences",
+      "Each time a competitor changes theirs",
+      "Never, even if the app changes"
+     ],
+     "explain": "Tags describe what the app is. Review them when its content or functions change significantly."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your Android app’s installs from Google Play drop after a release, but the listing has not changed. What do you check first?",
+   "choices": [
+    "The crash rate in Android vitals",
+    "The color of the icon",
+    "The length of the title",
+    "The date of the last article on your blog"
+   ],
+   "explain": "Core vitals affect visibility. A release that crashes more can lower your exposure without any change to the listing.",
+   "variants": [
+    {
+     "prompt": "10,000 people use your Android app today and 150 of them see it crash. Google’s threshold is 1.09%. Where do you stand?",
+     "choices": [
+      "At 1.5%: above the threshold",
+      "At 0.15%: far below the threshold",
+      "At 1.5%: below the threshold",
+      "At 15%: the app is removed"
+     ],
+     "explain": "150 / 10,000 = 1.5%, above 1.09%. Fixing the crash comes before any work on keywords."
+    },
+    {
+     "prompt": "What is an ANR, measured by Android vitals next to crashes?",
+     "choices": [
+      "A freeze: the app no longer responds",
+      "An ad that fails to load on a phone",
+      "A user who deletes the app at once",
+      "A review left without any comment"
+     ],
+     "explain": "ANR means “Application Not Responding”. The threshold for user-perceived ANR is 0.47% of daily users."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "When is the best time to show the rating prompt in a language app?",
+   "choices": [
+    "Just after the user completes a level",
+    "At the very first launch",
+    "In the middle of an exercise",
+    "Right after a payment error or a crash"
+   ],
+   "explain": "Ask when the user has just had a success, without interrupting an activity.",
+   "variants": [
+    {
+     "prompt": "How often can Apple’s rating prompt be shown to the same user?",
+     "choices": [
+      "Up to 3 times in 365 days",
+      "Once a week",
+      "After each session",
+      "Up to 10 times a month"
+     ],
+     "explain": "With such a small quota, each display must be placed at the right moment."
+    },
+    {
+     "prompt": "You add a “Rate us” button that opens Google’s in-app review window. Why is it a bad idea?",
+     "choices": [
+      "The quota may block the window, so nothing happens",
+      "The window deletes the older reviews",
+      "Google charges the developer for each window displayed",
+      "Buttons are banned from Android apps"
+     ],
+     "explain": "Google advises against a button for this API: once the quota is reached, the user taps and sees nothing."
+    }
+   ]
+  },
+  {
+   "kind": "vf",
+   "prompt": "On Google Play, the average rating shown for an app is the same in every country.",
+   "isTrue": false,
+   "explain": "Google Play computes and displays the rating per country (or region) and weights recent reviews more heavily. An app can be at 4.6 in France and 4.1 in Brazil.",
+   "variants": [
+    {
+     "prompt": "On Google Play, the rating of an app can differ from one country to another.",
+     "isTrue": true,
+     "explain": "True. Google Play shows ratings tailored to the country and device of the user."
+    },
+    {
+     "prompt": "Google Play shows one single global rating for an app everywhere in the world.",
+     "isTrue": false,
+     "explain": "False. Ratings are shown per country, so a bad release in one market shows there first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Before the review window, an Android app asks “Do you like the app?” and only sends the happy users to the store. What is wrong?",
+   "choices": [
+    "Google forbids asking an opinion before the prompt",
+    "Nothing: it is exactly the method Google recommends",
+    "It is allowed only for paid apps",
+    "The question should come after the purchase"
+   ],
+   "explain": "Google’s guidelines say the app should not ask questions before or during the review prompt, including about the user’s opinion.",
+   "variants": [
+    {
+     "prompt": "Which request respects the rules of both stores?",
+     "choices": [
+      "Your opinion helps us: rate the app if you wish",
+      "Rate us 5 stars and get one month free",
+      "Leave a good review to unlock level 10",
+      "Send us your 5-star screenshot and win a prize"
+     ],
+     "explain": "Asking is allowed. Tying the request to a reward or to a good score is manipulation."
+    },
+    {
+     "prompt": "A provider sells 500 reviews “from real people”. What do you risk?",
+     "choices": [
+      "A penalty for manipulating ratings",
+      "A higher price per download",
+      "A shorter app description",
+      "Nothing, since the people are real"
+     ],
+     "explain": "Paid or incentivized reviews are manipulation, whoever writes them."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have time to answer only five reviews today. Which ones does Apple advise you to put first?",
+   "choices": [
+    "Low scores and current technical problems",
+    "The five longest comments",
+    "The oldest reviews that never got a reply",
+    "The 5-star reviews without any text"
+   ],
+   "explain": "This is where a reply can help the user, show others that you act and lead to a better score.",
+   "variants": [
+    {
+     "prompt": "A user leaves 2 stars because of a bug that you have just fixed. What is the best reply?",
+     "choices": [
+      "Thank them, say which version fixes it",
+      "Ask them to change the 2 stars to 5",
+      "Explain that the phone is the problem",
+      "Paste the same text that you use for everyone"
+     ],
+     "explain": "Be concise, personal and useful. The author is notified and can decide to update the review."
+    },
+    {
+     "prompt": "You reset your summary rating on the App Store with a new version. What happens to the written reviews?",
+     "choices": [
+      "They stay visible on the page",
+      "They are erased with the stars",
+      "They are hidden for 90 days",
+      "They move to the older version"
+     ],
+     "explain": "Only the summary rating restarts. Apple advises using this rarely, as having few ratings can put people off."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The sleep app nobody finds",
+   "scenario": "Ines launched “Dormi” three months ago on both stores. On the App Store the name is only “Dormi”, the subtitle says “The best app of the year” and the keyword field is “dormi, app, sleep, sleeps”. It gets 12 downloads a day, all from people who type its exact name.",
+   "steps": [
+    {
+     "prompt": "What should she change first on the App Store?",
+     "choices": [
+      "Name “Dormi: Sleep Sounds”, subtitle about one clear use",
+      "A longer description with “sleep” in every sentence",
+      "A promotional text filled with sleep keywords",
+      "A lower price to climb in the search results"
+     ],
+     "feedback": "The name and subtitle are read by search and by people. The description and the promotional text do not play that role on the App Store."
+    },
+    {
+     "prompt": "Her name is now “Dormi: Sleep Sounds”. How does she rebuild the keyword field?",
+     "choices": [
+      "insomnia,nap,relax,white noise,baby",
+      "sleep,sounds,dormi,insomnia,nap",
+      "insomnia, nap, relax, white noise, baby",
+      "insomnia,nap,and the leading rival’s name"
+     ],
+     "feedback": "No repeated word, no wasted space and no competing app name."
+    },
+    {
+     "prompt": "Searches now bring visitors, but the score is 3.1 with reviews about a crash. What comes next?",
+     "choices": [
+      "Fix the crash, reply, then ask for ratings after a success",
+      "Reset the rating every week until it climbs",
+      "Offer a free month of premium access for each 5-star rating",
+      "Ask for a rating at the first launch to get volume"
+     ],
+     "feedback": "Ratings influence ranking and installs. Fix the cause first, then ask at the right time, without any reward."
+    }
+   ],
+   "explain": "Being found is a chain: words that match real searches, a listing that respects the rules, then user signals that confirm the quality."
+  }
+ ]
+}

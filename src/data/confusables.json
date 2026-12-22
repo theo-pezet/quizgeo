@@ -1633,6 +1633,9 @@
 "marketing-ad-load": [
 "marketing-cognitive-load"
 ],
+"marketing-ad-rank": [
+"marketing-x-local-rank-grid"
+],
 "marketing-advocacy": [
 "marketing-brand-advocacy",
 "marketing-customer-advocacy",
@@ -1878,6 +1881,7 @@
 "marketing-network-effect",
 "marketing-network-effects",
 "marketing-social-proof",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-bayesian-experiments": [
@@ -1937,7 +1941,9 @@
 "marketing-internal-link-equity",
 "marketing-link-building",
 "marketing-nofollow-link",
-"marketing-white-hat-seo"
+"marketing-white-hat-seo",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-black-hat-seo": [
 "marketing-black-hat-link-farm",
@@ -2002,6 +2008,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2024,6 +2031,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-notoriete-assistee-spontanee",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
@@ -2047,6 +2055,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2070,6 +2079,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2095,6 +2105,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2126,6 +2137,7 @@
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
 "marketing-x-mmm-modern",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2148,6 +2160,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2170,6 +2183,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2194,6 +2208,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2217,6 +2232,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2239,6 +2255,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-positioning-statement",
 "marketing-x-promesse-de-marque",
@@ -2262,6 +2279,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-notoriete-assistee-spontanee",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
@@ -2285,6 +2303,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -2313,6 +2332,7 @@
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-esov-excess-share-of-voice",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe",
@@ -2335,6 +2355,7 @@
 "marketing-direct-traffic",
 "marketing-emotional-branding",
 "marketing-programmatic-direct",
+"marketing-x-app-review-reply",
 "marketing-x-avis-google"
 ],
 "marketing-break-even-point": [
@@ -2354,7 +2375,9 @@
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-link-building",
-"marketing-nofollow-link"
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-bumper-ad": [
 "marketing-pre-roll-ad"
@@ -2431,7 +2454,9 @@
 "marketing-pain-point",
 "marketing-saturation-point",
 "marketing-x-category-management",
-"marketing-x-grp"
+"marketing-x-grp",
+"marketing-x-primary-gbp-category",
+"marketing-x-store-category"
 ],
 "marketing-causal-impact-analysis": [
 "ia-survival-analysis",
@@ -2604,6 +2629,7 @@
 "marketing-click-rate": [
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
+"marketing-x-install-clicks",
 "marketing-zero-click-search"
 ],
 "marketing-closed-loop-attribution": [
@@ -2771,7 +2797,8 @@
 ],
 "marketing-commitment-and-consistency": [
 "marketing-x-brand-consistency",
-"marketing-x-coherence-omnicanale-marque"
+"marketing-x-coherence-omnicanale-marque",
+"marketing-x-nap-citations"
 ],
 "marketing-community-led-growth": [
 "marketing-community-management",
@@ -2896,6 +2923,9 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-targeting",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales",
 "marketing-x-targeting-strategies"
 ],
@@ -3005,7 +3035,8 @@
 "marketing-core-web-vitals"
 ],
 "marketing-core-web-vitals": [
-"marketing-core-competency"
+"marketing-core-competency",
+"marketing-x-android-vitals"
 ],
 "marketing-cost-per-mille-cpm": [
 "marketing-cpm",
@@ -3085,19 +3116,25 @@
 "marketing-lookalike-audience",
 "marketing-negative-audience",
 "marketing-protected-audience-api",
-"marketing-target-audience"
+"marketing-target-audience",
+"marketing-x-custom-product-pages",
+"marketing-x-custom-store-listings"
 ],
 "marketing-custom-dimension": [
 "marketing-custom-audience",
 "marketing-custom-metric",
-"marketing-dimension-reduction"
+"marketing-dimension-reduction",
+"marketing-x-custom-product-pages",
+"marketing-x-custom-store-listings"
 ],
 "marketing-custom-metric": [
 "marketing-actionable-metrics",
 "marketing-custom-audience",
 "marketing-custom-dimension",
 "marketing-north-star-metric",
-"marketing-vanity-metrics"
+"marketing-vanity-metrics",
+"marketing-x-custom-product-pages",
+"marketing-x-custom-store-listings"
 ],
 "marketing-customer-advocacy": [
 "marketing-advocacy",
@@ -3276,6 +3313,7 @@
 "marketing-halo-effect",
 "marketing-network-effect",
 "marketing-network-effects",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-demand-capture": [
@@ -3359,6 +3397,7 @@
 "marketing-direct-to-consumer-dtc",
 "marketing-direct-traffic",
 "marketing-programmatic-direct",
+"marketing-x-app-review-reply",
 "marketing-x-avis-google"
 ],
 "marketing-direct-response-marketing": [
@@ -3370,6 +3409,7 @@
 "marketing-direct-to-consumer-dtc",
 "marketing-direct-traffic",
 "marketing-programmatic-direct",
+"marketing-x-app-review-reply",
 "marketing-x-avis-google"
 ],
 "marketing-direct-to-consumer-d2c-advanced": [
@@ -3434,6 +3474,7 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -3448,7 +3489,9 @@
 ],
 "marketing-dns-domain-name-system": [
 "marketing-domain-authority",
-"marketing-domain-rating-dr"
+"marketing-domain-rating-dr",
+"marketing-x-app-name",
+"marketing-x-business-name-policy"
 ],
 "marketing-dofollow": [
 "marketing-dofollow-link"
@@ -3464,7 +3507,9 @@
 "marketing-internal-link-equity",
 "marketing-link-building",
 "marketing-nofollow",
-"marketing-nofollow-link"
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-domain-authority": [
 "marketing-authority",
@@ -3476,6 +3521,8 @@
 "marketing-dns-domain-name-system",
 "marketing-domain-authority",
 "marketing-x-grp",
+"marketing-x-incentivized-ratings",
+"marketing-x-rating-prompt",
 "marketing-x-store-ratings"
 ],
 "marketing-drip-campaign": [
@@ -3525,7 +3572,8 @@
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
 "marketing-x-aso",
-"marketing-x-liste-dynamique"
+"marketing-x-liste-dynamique",
+"marketing-x-product-page-optimization"
 ],
 "marketing-dynamic-pricing": [
 "marketing-charm-pricing",
@@ -3577,7 +3625,8 @@
 "marketing-editorial-policy": [
 "marketing-governance-policy",
 "marketing-privacy-policy",
-"marketing-style-guide"
+"marketing-style-guide",
+"marketing-x-play-metadata-policy"
 ],
 "marketing-email-deliverability": [
 "marketing-amp-for-email",
@@ -3676,7 +3725,8 @@
 "marketing-deterministic-tracking",
 "marketing-eye-tracking",
 "marketing-probabilistic-tracking",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-in-app-events"
 ],
 "marketing-evergreen-content": [
 "marketing-evergreen-content-strategy",
@@ -3732,7 +3782,9 @@
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-link-building",
-"marketing-nofollow-link"
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-external-linking": [
 "marketing-backlink",
@@ -3799,6 +3851,7 @@
 "marketing-omnichannel-attribution",
 "marketing-shapley-value-attribution",
 "marketing-time-decay-attribution",
+"marketing-x-install-clicks",
 "marketing-x-product-lever",
 "marketing-zero-click-search"
 ],
@@ -3918,6 +3971,7 @@
 "marketing-halo-effect",
 "marketing-network-effect",
 "marketing-network-effects",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-flywheel-model": [
@@ -3933,6 +3987,7 @@
 "marketing-halo-effect",
 "marketing-network-effect",
 "marketing-network-effects",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-freemium": [
@@ -4017,7 +4072,8 @@
 "marketing-ai-governance",
 "marketing-data-governance",
 "marketing-editorial-policy",
-"marketing-privacy-policy"
+"marketing-privacy-policy",
+"marketing-x-play-metadata-policy"
 ],
 "marketing-gross-margin": [
 "marketing-contribution-margin",
@@ -4105,6 +4161,7 @@
 "marketing-framing-effect",
 "marketing-network-effect",
 "marketing-network-effects",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-hard-bounce": [
@@ -4190,7 +4247,8 @@
 "marketing-title-tag"
 ],
 "marketing-hreflang-tags": [
-"marketing-hreflang-tag"
+"marketing-hreflang-tag",
+"marketing-x-play-tags"
 ],
 "marketing-hyper-personalization": [
 "marketing-edge-personalization",
@@ -4336,7 +4394,9 @@
 "marketing-internal-link-equity",
 "marketing-internal-linking",
 "marketing-link-building",
-"marketing-nofollow-link"
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-internal-link-equity": [
 "marketing-black-hat-link-farm",
@@ -4349,7 +4409,9 @@
 "marketing-internal-link",
 "marketing-internal-linking",
 "marketing-link-building",
-"marketing-nofollow-link"
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-internal-linking": [
 "marketing-external-linking",
@@ -4372,7 +4434,8 @@
 ],
 "marketing-k-factor": [
 "marketing-aarrr-referral-viral-coefficient",
-"marketing-viral-growth"
+"marketing-viral-growth",
+"marketing-x-play-ranking"
 ],
 "marketing-keyword": [
 "marketing-contextual-keyword-targeting",
@@ -4385,6 +4448,9 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-density": [
@@ -4398,6 +4464,9 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-difficulty": [
@@ -4411,6 +4480,9 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-gap-analysis": [
@@ -4442,6 +4514,9 @@
 "marketing-s-w-o-t-analysis",
 "marketing-sentiment-analysis",
 "marketing-swot-analysis",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-keyword-ranking": [
@@ -4456,7 +4531,16 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-organic-traffic",
-"marketing-x-pages-locales"
+"marketing-x-app-store-ranking",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-pages-locales",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking"
 ],
 "marketing-keyword-stuffing": [
 "marketing-contextual-keyword-targeting",
@@ -4469,6 +4553,9 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-knowledge-graph": [
@@ -4489,6 +4576,7 @@
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
 "marketing-x-aso",
+"marketing-x-product-page-optimization",
 "marketing-zero-knowledge-proofs"
 ],
 "marketing-knowledge-panel": [
@@ -4521,6 +4609,7 @@
 "marketing-omnichannel-attribution",
 "marketing-shapley-value-attribution",
 "marketing-time-decay-attribution",
+"marketing-x-install-clicks",
 "marketing-zero-click-search"
 ],
 "marketing-latent-class-analysis": [
@@ -4737,7 +4826,9 @@
 "marketing-external-link",
 "marketing-internal-link",
 "marketing-internal-link-equity",
-"marketing-nofollow-link"
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-list-segmentation-behavioral": [
 "marketing-behavioral-targeting",
@@ -4761,7 +4852,13 @@
 "marketing-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
 "marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance",
 "marketing-x-pages-locales",
 "marketing-x-youtube-seo"
 ],
@@ -4815,6 +4912,9 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-long-and-short",
 "marketing-x-pages-locales"
 ],
@@ -4871,6 +4971,9 @@
 "marketing-long-tail-keyword",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-ltv": [
@@ -5138,7 +5241,9 @@
 "marketing-preference-center"
 ],
 "marketing-meta-description": [
-"marketing-serp"
+"marketing-serp",
+"marketing-x-gbp-description",
+"marketing-x-store-description"
 ],
 "marketing-micro-conversion": [
 "marketing-assisted-conversion",
@@ -5237,7 +5342,8 @@
 ],
 "marketing-multi-armed-bandit": [
 "marketing-multi-armed-bandit-testing",
-"marketing-multi-touch-attribution"
+"marketing-multi-touch-attribution",
+"marketing-x-multi-location-brand"
 ],
 "marketing-multi-armed-bandit-testing": [
 "marketing-a-b-testing",
@@ -5246,7 +5352,8 @@
 "marketing-multi-touch-attribution",
 "marketing-multivariate-testing-mvt",
 "marketing-mvt-multivariate-testing",
-"marketing-server-side-a-b-testing"
+"marketing-server-side-a-b-testing",
+"marketing-x-multi-location-brand"
 ],
 "marketing-multi-touch-attribution": [
 "marketing-attribution-bias",
@@ -5263,7 +5370,8 @@
 "marketing-multi-armed-bandit-testing",
 "marketing-omnichannel-attribution",
 "marketing-shapley-value-attribution",
-"marketing-time-decay-attribution"
+"marketing-time-decay-attribution",
+"marketing-x-multi-location-brand"
 ],
 "marketing-multivariate-testing-mvt": [
 "marketing-a-b-testing",
@@ -5331,6 +5439,9 @@
 "marketing-negative-churn",
 "marketing-negative-keywords",
 "marketing-negative-seo",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-negative-keywords": [
@@ -5347,6 +5458,9 @@
 "marketing-negative-churn",
 "marketing-negative-keyword",
 "marketing-negative-seo",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
 "marketing-negative-seo": [
@@ -5409,6 +5523,7 @@
 "marketing-framing-effect",
 "marketing-halo-effect",
 "marketing-network-effects",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-network-effects": [
@@ -5418,6 +5533,7 @@
 "marketing-framing-effect",
 "marketing-halo-effect",
 "marketing-network-effect",
+"marketing-x-minimum-detectable-effect",
 "marketing-zeigarnik-effect"
 ],
 "marketing-next-best-action": [
@@ -5456,7 +5572,9 @@
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-link-building",
-"marketing-nofollow"
+"marketing-nofollow",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link"
 ],
 "marketing-north-star-metric": [
 "marketing-actionable-metrics",
@@ -5678,6 +5796,7 @@
 "marketing-peak-end-rule": [
 "marketing-rule-of-40",
 "marketing-x-bulk-sender-rules",
+"marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-end-cap",
 "marketing-x-price-reduction-30-days"
@@ -5691,6 +5810,9 @@
 "marketing-tiered-pricing",
 "marketing-value-based-pricing",
 "marketing-x-cost-plus-pricing"
+],
+"marketing-performance-max-pmax": [
+"marketing-x-profile-performance"
 ],
 "marketing-persona": [
 "marketing-buyer-persona",
@@ -5724,7 +5846,8 @@
 ],
 "marketing-post-roll-ad": [
 "marketing-mid-roll-ad",
-"marketing-pre-roll-ad"
+"marketing-pre-roll-ad",
+"marketing-x-gbp-posts"
 ],
 "marketing-ppc": [
 "marketing-cpc"
@@ -5791,13 +5914,18 @@
 "marketing-x-price-lever",
 "marketing-x-price-reduction-30-days"
 ],
+"marketing-primary-data": [
+"marketing-x-primary-gbp-category",
+"marketing-x-store-category"
+],
 "marketing-privacy-policy": [
 "marketing-data-privacy-vault",
 "marketing-differential-privacy",
 "marketing-editorial-policy",
 "marketing-governance-policy",
 "marketing-privacy-sandbox",
-"marketing-privacy-sandbox-topics"
+"marketing-privacy-sandbox-topics",
+"marketing-x-play-metadata-policy"
 ],
 "marketing-privacy-sandbox": [
 "marketing-data-privacy-vault",
@@ -5911,7 +6039,8 @@
 "marketing-private-marketplace-pmp",
 "marketing-programmatic-advertising",
 "marketing-programmatic-creative",
-"marketing-programmatic-direct"
+"marketing-programmatic-direct",
+"marketing-x-paid-rank-promise"
 ],
 "marketing-progressive-profiling": [
 "marketing-customer-profiling",
@@ -5920,8 +6049,19 @@
 "marketing-progressive-web-app-pwa": [
 "marketing-progressive-profiling",
 "marketing-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
 "marketing-x-aso",
-"marketing-x-play-store-vs-app-store"
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-prompt-engineering": [
+"marketing-x-rating-prompt"
 ],
 "marketing-propensity-modeling": [
 "marketing-bayesian-media-mix-modeling",
@@ -6130,7 +6270,8 @@
 "marketing-retail-media-network",
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
-"marketing-x-aso"
+"marketing-x-aso",
+"marketing-x-product-page-optimization"
 ],
 "marketing-retargeting": [
 "marketing-retargeting-pixel",
@@ -6234,6 +6375,7 @@
 "marketing-rule-of-40": [
 "marketing-peak-end-rule",
 "marketing-x-bulk-sender-rules",
+"marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-price-reduction-30-days"
 ],
@@ -6608,7 +6750,8 @@
 "marketing-knowledge-graph-optimization",
 "marketing-retail-media-optimization",
 "marketing-voice-search-optimization",
-"marketing-x-aso"
+"marketing-x-aso",
+"marketing-x-product-page-optimization"
 ],
 "marketing-sql": [
 "marketing-mql",
@@ -6626,7 +6769,8 @@
 "marketing-sql",
 "marketing-sql-joins",
 "marketing-x-customer-language",
-"marketing-x-donnees-structurees-product"
+"marketing-x-donnees-structurees-product",
+"marketing-x-localbusiness-markup"
 ],
 "marketing-stakeholder": [
 "marketing-stakeholder-management"
@@ -6997,6 +7141,7 @@
 "marketing-voice-search",
 "marketing-x-aso",
 "marketing-x-esov-excess-share-of-voice",
+"marketing-x-product-page-optimization",
 "marketing-x-tone-of-voice"
 ],
 "marketing-webhook": [
@@ -7054,8 +7199,114 @@
 "marketing-x-eaa",
 "marketing-x-phone-prospecting-2026"
 ],
+"marketing-x-android-vitals": [
+"marketing-core-web-vitals"
+],
 "marketing-x-ansoff-matrix": [
 "marketing-x-bcg-matrix"
+],
+"marketing-x-app-icon": [
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-x-app-name": [
+"marketing-dns-domain-name-system",
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-business-name-policy",
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-x-app-preview": [
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-x-app-review-reply": [
+"marketing-branding-vs-direct-response",
+"marketing-direct-response",
+"marketing-direct-response-marketing",
+"marketing-x-avis-clients-verifies",
+"marketing-x-avis-google",
+"marketing-x-owner-reply",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-self-serving-reviews",
+"marketing-x-store-ratings"
+],
+"marketing-x-app-store-ranking": [
+"marketing-keyword-ranking",
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-custom-store-listings",
+"marketing-x-in-app-events",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-retail-media-types",
+"marketing-x-store-conversion-rate",
+"marketing-x-store-description",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
+],
+"marketing-x-app-subtitle": [
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-aso",
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-x-apple-ads": [
+"marketing-x-apple-business"
+],
+"marketing-x-apple-business": [
+"marketing-x-apple-ads",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-service-area-business"
 ],
 "marketing-x-aso": [
 "marketing-dynamic-creative-optimization-dco",
@@ -7064,21 +7315,45 @@
 "marketing-retail-media-optimization",
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-custom-store-listings",
+"marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
+"marketing-x-product-page-optimization",
+"marketing-x-rating-prompt",
 "marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
+"marketing-x-store-description",
 "marketing-x-store-listing-experiments",
-"marketing-x-store-ratings"
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
 ],
 "marketing-x-avis-clients-verifies": [
+"marketing-x-app-review-reply",
 "marketing-x-avis-google",
+"marketing-x-owner-reply",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-self-serving-reviews",
 "marketing-x-store-ratings"
 ],
 "marketing-x-avis-google": [
 "marketing-branding-vs-direct-response",
 "marketing-direct-response",
 "marketing-direct-response-marketing",
+"marketing-x-app-review-reply",
 "marketing-x-avis-clients-verifies",
+"marketing-x-owner-reply",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-self-serving-reviews",
 "marketing-x-store-ratings"
 ],
 "marketing-x-bcg-matrix": [
@@ -7086,7 +7361,8 @@
 ],
 "marketing-x-brand-consistency": [
 "marketing-commitment-and-consistency",
-"marketing-x-coherence-omnicanale-marque"
+"marketing-x-coherence-omnicanale-marque",
+"marketing-x-nap-citations"
 ],
 "marketing-x-brief-d-influence": [
 "marketing-influencer",
@@ -7108,11 +7384,38 @@
 "marketing-peak-end-rule",
 "marketing-rule-of-40",
 "marketing-sender-reputation",
+"marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-price-reduction-30-days"
 ],
 "marketing-x-business-case": [
-"marketing-x-google-business-profile"
+"marketing-x-apple-business",
+"marketing-x-business-name-policy",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-service-area-business"
+],
+"marketing-x-business-name-policy": [
+"marketing-dns-domain-name-system",
+"marketing-peak-end-rule",
+"marketing-rule-of-40",
+"marketing-x-app-name",
+"marketing-x-apple-business",
+"marketing-x-bulk-sender-rules",
+"marketing-x-business-case",
+"marketing-x-cookie-consent-france",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-price-reduction-30-days",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-service-area-business"
 ],
 "marketing-x-cash-vs-profit": [
 "marketing-net-profit",
@@ -7124,7 +7427,9 @@
 "marketing-change-management",
 "marketing-community-management",
 "marketing-p-l-management",
-"marketing-stakeholder-management"
+"marketing-stakeholder-management",
+"marketing-x-primary-gbp-category",
+"marketing-x-store-category"
 ],
 "marketing-x-cdp-vs-crm": [
 "marketing-cdp",
@@ -7158,6 +7463,7 @@
 "marketing-x-charte-de-moderation",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -7198,6 +7504,8 @@
 "marketing-x-brand-consistency",
 "marketing-x-charte-graphique",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
+"marketing-x-nap-citations",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
@@ -7222,6 +7530,7 @@
 "marketing-rule-of-40",
 "marketing-third-party-cookies-deprecation",
 "marketing-x-bulk-sender-rules",
+"marketing-x-business-name-policy",
 "marketing-x-consentement-dans-le-crm",
 "marketing-x-price-reduction-30-days"
 ],
@@ -7262,6 +7571,28 @@
 "marketing-hard-sell",
 "marketing-soft-sell"
 ],
+"marketing-x-custom-product-pages": [
+"marketing-custom-audience",
+"marketing-custom-dimension",
+"marketing-custom-metric",
+"marketing-x-custom-store-listings"
+],
+"marketing-x-custom-store-listings": [
+"marketing-custom-audience",
+"marketing-custom-dimension",
+"marketing-custom-metric",
+"marketing-x-app-store-ranking",
+"marketing-x-aso",
+"marketing-x-custom-product-pages",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-retail-media-types",
+"marketing-x-store-conversion-rate",
+"marketing-x-store-description",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
+],
 "marketing-x-customer-language": [
 "marketing-nlp-natural-language-processing",
 "marketing-sql-structured-query-language"
@@ -7285,7 +7616,16 @@
 "marketing-x-channel-conflict"
 ],
 "marketing-x-donnees-structurees-product": [
-"marketing-sql-structured-query-language"
+"marketing-sql-structured-query-language",
+"marketing-x-localbusiness-markup"
+],
+"marketing-x-duplicate-profile": [
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-icp",
+"marketing-x-practitioner-profile",
+"marketing-x-profile-performance",
+"marketing-x-profile-suspension"
 ],
 "marketing-x-eaa": [
 "marketing-accessibility-a11y",
@@ -7317,6 +7657,17 @@
 "marketing-frequency-capping",
 "marketing-purchase-frequency",
 "marketing-reach-frequency"
+],
+"marketing-x-eligible-address": [
+"marketing-x-apple-business",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-service-area-business"
 ],
 "marketing-x-email-b2b": [
 "marketing-amp-for-email",
@@ -7379,6 +7730,22 @@
 "marketing-product-feed",
 "marketing-x-live-shopping"
 ],
+"marketing-x-forbidden-keywords": [
+"marketing-contextual-keyword-targeting",
+"marketing-keyword",
+"marketing-keyword-density",
+"marketing-keyword-difficulty",
+"marketing-keyword-gap-analysis",
+"marketing-keyword-ranking",
+"marketing-keyword-stuffing",
+"marketing-long-tail-keyword",
+"marketing-lsi-keywords",
+"marketing-negative-keyword",
+"marketing-negative-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
+"marketing-x-pages-locales"
+],
 "marketing-x-four-cs": [
 "marketing-page-view",
 "marketing-view-through-conversion"
@@ -7394,6 +7761,35 @@
 ],
 "marketing-x-free-shipping-threshold": [
 "marketing-x-frais-de-port-et-livraison"
+],
+"marketing-x-gbp-description": [
+"marketing-meta-description",
+"marketing-x-apple-business",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-eligible-address",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-service-area-business",
+"marketing-x-store-description"
+],
+"marketing-x-gbp-posts": [
+"marketing-post-roll-ad",
+"marketing-x-apple-business",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-duplicate-profile",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-google-business-profile",
+"marketing-x-icp",
+"marketing-x-practitioner-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-profile-suspension",
+"marketing-x-service-area-business"
 ],
 "marketing-x-good-better-best": [
 "marketing-abm-tiers",
@@ -7411,8 +7807,19 @@
 "marketing-x-stp"
 ],
 "marketing-x-google-business-profile": [
+"marketing-x-apple-business",
 "marketing-x-business-case",
-"marketing-x-icp"
+"marketing-x-business-name-policy",
+"marketing-x-duplicate-profile",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-icp",
+"marketing-x-practitioner-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance",
+"marketing-x-profile-suspension",
+"marketing-x-service-area-business"
 ],
 "marketing-x-grp": [
 "marketing-break-even-point",
@@ -7422,6 +7829,8 @@
 "marketing-gross-revenue-retention-grr",
 "marketing-pain-point",
 "marketing-saturation-point",
+"marketing-x-incentivized-ratings",
+"marketing-x-rating-prompt",
 "marketing-x-store-ratings"
 ],
 "marketing-x-holding-statement": [
@@ -7450,12 +7859,37 @@
 "marketing-distinctive-brand-assets",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
 ],
 "marketing-x-icp": [
-"marketing-x-google-business-profile"
+"marketing-x-duplicate-profile",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-practitioner-profile",
+"marketing-x-profile-performance",
+"marketing-x-profile-suspension"
+],
+"marketing-x-in-app-events": [
+"marketing-event-tracking",
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-x-incentivized-ratings": [
+"marketing-domain-rating-dr",
+"marketing-x-grp",
+"marketing-x-rating-prompt",
+"marketing-x-store-ratings"
 ],
 "marketing-x-influencer-law": [
 "marketing-fitts-law",
@@ -7467,6 +7901,45 @@
 "marketing-micro-influencer",
 "marketing-x-brief-d-influence",
 "marketing-x-nano-influenceur"
+],
+"marketing-x-install-clicks": [
+"marketing-click-rate",
+"marketing-first-click-attribution",
+"marketing-last-click-attribution",
+"marketing-zero-click-search"
+],
+"marketing-x-keyword-field": [
+"marketing-contextual-keyword-targeting",
+"marketing-keyword",
+"marketing-keyword-density",
+"marketing-keyword-difficulty",
+"marketing-keyword-gap-analysis",
+"marketing-keyword-ranking",
+"marketing-keyword-stuffing",
+"marketing-long-tail-keyword",
+"marketing-lsi-keywords",
+"marketing-negative-keyword",
+"marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-tradeoff",
+"marketing-x-pages-locales"
+],
+"marketing-x-keyword-tradeoff": [
+"marketing-contextual-keyword-targeting",
+"marketing-keyword",
+"marketing-keyword-density",
+"marketing-keyword-difficulty",
+"marketing-keyword-gap-analysis",
+"marketing-keyword-ranking",
+"marketing-keyword-stuffing",
+"marketing-long-tail-keyword",
+"marketing-lsi-keywords",
+"marketing-negative-keyword",
+"marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-pages-locales",
+"marketing-x-trade-marketing"
 ],
 "marketing-x-launch-tiers": [
 "marketing-abm-tiers",
@@ -7495,12 +7968,104 @@
 "marketing-x-live-shopping": [
 "marketing-x-flux-google-shopping"
 ],
+"marketing-x-local-backlink": [
+"marketing-black-hat-link-farm",
+"marketing-broken-link",
+"marketing-dofollow-link",
+"marketing-external-link",
+"marketing-internal-link",
+"marketing-internal-link-equity",
+"marketing-link-building",
+"marketing-local-seo",
+"marketing-nofollow-link",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
+"marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance",
+"marketing-x-pages-locales",
+"marketing-x-review-request-link"
+],
+"marketing-x-local-citation": [
+"marketing-local-seo",
+"marketing-x-local-backlink",
+"marketing-x-local-distance",
+"marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance",
+"marketing-x-pages-locales"
+],
+"marketing-x-local-distance": [
+"marketing-keyword-ranking",
+"marketing-local-seo",
+"marketing-x-app-store-ranking",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance",
+"marketing-x-pages-locales",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking"
+],
 "marketing-x-local-pack": [
 "marketing-local-seo",
 "marketing-marketing-automation-platform-map",
 "marketing-site-map",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance",
 "marketing-x-pages-locales",
 "marketing-x-perceptual-map"
+],
+"marketing-x-local-prominence": [
+"marketing-keyword-ranking",
+"marketing-local-seo",
+"marketing-x-app-store-ranking",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
+"marketing-x-local-pack",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance",
+"marketing-x-pages-locales",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking"
+],
+"marketing-x-local-rank-grid": [
+"marketing-ad-rank",
+"marketing-local-seo",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
+"marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-pages-locales"
+],
+"marketing-x-local-relevance": [
+"marketing-keyword-ranking",
+"marketing-local-seo",
+"marketing-x-app-store-ranking",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
+"marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-pages-locales",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking"
+],
+"marketing-x-localbusiness-markup": [
+"marketing-sql-structured-query-language",
+"marketing-x-donnees-structurees-product"
 ],
 "marketing-x-loi-evin": [
 "marketing-x-loi-sapin",
@@ -7529,6 +8094,16 @@
 "marketing-x-marketplace": [
 "marketing-private-marketplace-pmp"
 ],
+"marketing-x-minimum-detectable-effect": [
+"marketing-bandwagon-effect",
+"marketing-decoy-effect",
+"marketing-flywheel-effect",
+"marketing-framing-effect",
+"marketing-halo-effect",
+"marketing-network-effect",
+"marketing-network-effects",
+"marketing-zeigarnik-effect"
+],
 "marketing-x-mix-coherence": [
 "marketing-bayesian-media-mix-modeling",
 "marketing-marketing-mix",
@@ -7550,6 +8125,32 @@
 "marketing-x-mix-coherence",
 "marketing-x-seven-ps"
 ],
+"marketing-x-multi-location-brand": [
+"marketing-brand-advocacy",
+"marketing-brand-awareness",
+"marketing-brand-dilution",
+"marketing-brand-equity",
+"marketing-brand-equity-components",
+"marketing-brand-equity-modeling",
+"marketing-brand-essence",
+"marketing-brand-hijacking",
+"marketing-brand-identity",
+"marketing-brand-lift-study",
+"marketing-brand-positioning",
+"marketing-brand-salience",
+"marketing-brand-suitability",
+"marketing-brand-voice",
+"marketing-distinctive-brand-assets",
+"marketing-multi-armed-bandit",
+"marketing-multi-armed-bandit-testing",
+"marketing-multi-touch-attribution",
+"marketing-x-charte-graphique",
+"marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
+"marketing-x-plateforme-de-marque",
+"marketing-x-promesse-de-marque",
+"marketing-x-pyramide-de-keller-cbbe"
+],
 "marketing-x-nano-influenceur": [
 "marketing-influencer",
 "marketing-influencer-marketing",
@@ -7558,6 +8159,11 @@
 "marketing-micro-influencer",
 "marketing-x-brief-d-influence",
 "marketing-x-influencer-law"
+],
+"marketing-x-nap-citations": [
+"marketing-commitment-and-consistency",
+"marketing-x-brand-consistency",
+"marketing-x-coherence-omnicanale-marque"
 ],
 "marketing-x-needs-wants-demand": [
 "marketing-demand-capture",
@@ -7588,6 +8194,17 @@
 "marketing-deal-size",
 "marketing-opportunity-cost"
 ],
+"marketing-x-owner-reply": [
+"marketing-x-app-review-reply",
+"marketing-x-avis-clients-verifies",
+"marketing-x-avis-google",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-right-of-reply",
+"marketing-x-self-serving-reviews",
+"marketing-x-store-ratings"
+],
 "marketing-x-p-and-l": [
 "marketing-x-holding-statement",
 "marketing-x-positioning-statement"
@@ -7607,7 +8224,25 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
-"marketing-x-local-pack"
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
+"marketing-x-local-backlink",
+"marketing-x-local-citation",
+"marketing-x-local-distance",
+"marketing-x-local-pack",
+"marketing-x-local-prominence",
+"marketing-x-local-rank-grid",
+"marketing-x-local-relevance"
+],
+"marketing-x-paid-rank-promise": [
+"marketing-keyword-ranking",
+"marketing-programmatic-guaranteed",
+"marketing-x-app-store-ranking",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-play-ranking"
 ],
 "marketing-x-perceptual-map": [
 "marketing-marketing-automation-platform-map",
@@ -7649,22 +8284,71 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-crm",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
 ],
+"marketing-x-play-metadata-policy": [
+"marketing-editorial-policy",
+"marketing-governance-policy",
+"marketing-privacy-policy",
+"marketing-x-play-ranking",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-play-tags"
+],
+"marketing-x-play-ranking": [
+"marketing-k-factor",
+"marketing-keyword-ranking",
+"marketing-x-app-store-ranking",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-metadata-policy",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-play-tags"
+],
 "marketing-x-play-store-vs-app-store": [
 "marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
 "marketing-x-aso",
+"marketing-x-custom-store-listings",
+"marketing-x-in-app-events",
+"marketing-x-play-metadata-policy",
+"marketing-x-play-ranking",
+"marketing-x-play-tags",
+"marketing-x-rating-prompt",
 "marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
+"marketing-x-store-description",
 "marketing-x-store-listing-experiments",
-"marketing-x-store-ratings"
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
+],
+"marketing-x-play-tags": [
+"marketing-hreflang-tags",
+"marketing-x-play-metadata-policy",
+"marketing-x-play-ranking",
+"marketing-x-play-store-vs-app-store"
 ],
 "marketing-x-positioning-statement": [
 "marketing-brand-positioning",
 "marketing-x-holding-statement",
 "marketing-x-p-and-l"
+],
+"marketing-x-practitioner-profile": [
+"marketing-x-duplicate-profile",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-icp",
+"marketing-x-profile-performance",
+"marketing-x-profile-suspension"
 ],
 "marketing-x-press-release": [
 "marketing-press-kit"
@@ -7690,8 +8374,24 @@
 "marketing-rule-of-40",
 "marketing-second-price-auction",
 "marketing-x-bulk-sender-rules",
+"marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-price-lever"
+],
+"marketing-x-primary-gbp-category": [
+"marketing-category-entry-points",
+"marketing-primary-data",
+"marketing-x-apple-business",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-category-management",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-profile-performance",
+"marketing-x-service-area-business",
+"marketing-x-store-category"
 ],
 "marketing-x-private-label": [
 "marketing-private-marketplace-pmp",
@@ -7716,6 +8416,39 @@
 "marketing-x-product-life-cycle": [
 "marketing-sales-cycle"
 ],
+"marketing-x-product-page-optimization": [
+"marketing-dynamic-creative-optimization-dco",
+"marketing-knowledge-graph-optimization",
+"marketing-retail-media-optimization",
+"marketing-spo-supply-path-optimization",
+"marketing-voice-search-optimization",
+"marketing-x-aso"
+],
+"marketing-x-profile-performance": [
+"marketing-performance-max-pmax",
+"marketing-x-apple-business",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-duplicate-profile",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-icp",
+"marketing-x-practitioner-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-suspension",
+"marketing-x-review-report",
+"marketing-x-service-area-business"
+],
+"marketing-x-profile-suspension": [
+"marketing-x-duplicate-profile",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-icp",
+"marketing-x-practitioner-profile",
+"marketing-x-profile-performance"
+],
 "marketing-x-promesse-de-marque": [
 "marketing-brand-advocacy",
 "marketing-brand-awareness",
@@ -7736,6 +8469,7 @@
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-frais-de-port-et-livraison",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
 ],
@@ -7767,8 +8501,26 @@
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque"
+],
+"marketing-x-rating-prompt": [
+"marketing-domain-rating-dr",
+"marketing-progressive-web-app-pwa",
+"marketing-prompt-engineering",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-grp",
+"marketing-x-in-app-events",
+"marketing-x-incentivized-ratings",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-store-description",
+"marketing-x-store-ratings"
 ],
 "marketing-x-re-engagement": [
 "marketing-engagement",
@@ -7782,14 +8534,64 @@
 "marketing-cart-abandonment-rate"
 ],
 "marketing-x-retail-media-types": [
+"marketing-x-app-store-ranking",
 "marketing-x-aso",
+"marketing-x-custom-store-listings",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-store-conversion-rate",
+"marketing-x-store-description",
 "marketing-x-store-listing-experiments",
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
+],
+"marketing-x-review-gating": [
+"marketing-x-app-review-reply",
+"marketing-x-avis-clients-verifies",
+"marketing-x-avis-google",
+"marketing-x-owner-reply",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-self-serving-reviews",
 "marketing-x-store-ratings"
+],
+"marketing-x-review-report": [
+"marketing-x-app-review-reply",
+"marketing-x-avis-clients-verifies",
+"marketing-x-avis-google",
+"marketing-x-owner-reply",
+"marketing-x-profile-performance",
+"marketing-x-review-gating",
+"marketing-x-review-request-link",
+"marketing-x-self-serving-reviews",
+"marketing-x-store-ratings"
+],
+"marketing-x-review-request-link": [
+"marketing-black-hat-link-farm",
+"marketing-broken-link",
+"marketing-dofollow-link",
+"marketing-external-link",
+"marketing-internal-link",
+"marketing-internal-link-equity",
+"marketing-link-building",
+"marketing-nofollow-link",
+"marketing-x-app-review-reply",
+"marketing-x-avis-clients-verifies",
+"marketing-x-avis-google",
+"marketing-x-local-backlink",
+"marketing-x-owner-reply",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-rfp",
+"marketing-x-self-serving-reviews",
+"marketing-x-store-ratings"
+],
+"marketing-x-rfp": [
+"marketing-x-review-request-link"
 ],
 "marketing-x-right-of-reply": [
 "marketing-x-data-rights",
+"marketing-x-owner-reply",
 "marketing-x-usage-rights"
 ],
 "marketing-x-sample": [
@@ -7848,10 +8650,31 @@
 "marketing-psychographic-segmentation",
 "marketing-segmentation"
 ],
+"marketing-x-self-serving-reviews": [
+"marketing-x-app-review-reply",
+"marketing-x-avis-clients-verifies",
+"marketing-x-avis-google",
+"marketing-x-owner-reply",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-store-ratings"
+],
 "marketing-x-sequence-de-nurturing": [
 "marketing-drip-sequence",
 "marketing-lead-nurturing",
 "marketing-x-welcome-sequence"
+],
+"marketing-x-service-area-business": [
+"marketing-x-apple-business",
+"marketing-x-business-case",
+"marketing-x-business-name-policy",
+"marketing-x-eligible-address",
+"marketing-x-gbp-description",
+"marketing-x-gbp-posts",
+"marketing-x-google-business-profile",
+"marketing-x-primary-gbp-category",
+"marketing-x-profile-performance"
 ],
 "marketing-x-seven-ps": [
 "marketing-bayesian-media-mix-modeling",
@@ -7875,6 +8698,12 @@
 "marketing-sales-enablement",
 "marketing-sla"
 ],
+"marketing-x-store-category": [
+"marketing-category-entry-points",
+"marketing-primary-data",
+"marketing-x-category-management",
+"marketing-x-primary-gbp-category"
+],
 "marketing-x-store-conversion-rate": [
 "marketing-assisted-conversion",
 "marketing-assisted-conversions",
@@ -7888,31 +8717,99 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-app-store-ranking",
 "marketing-x-aso",
+"marketing-x-custom-store-listings",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-retail-media-types",
+"marketing-x-store-description",
 "marketing-x-store-listing-experiments",
-"marketing-x-store-ratings"
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
+],
+"marketing-x-store-description": [
+"marketing-meta-description",
+"marketing-progressive-web-app-pwa",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
+"marketing-x-aso",
+"marketing-x-custom-store-listings",
+"marketing-x-gbp-description",
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-retail-media-types",
+"marketing-x-store-conversion-rate",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
 ],
 "marketing-x-store-listing-experiments": [
 "marketing-bayesian-experiments",
 "marketing-quasi-experiments",
+"marketing-x-app-store-ranking",
 "marketing-x-aso",
+"marketing-x-custom-store-listings",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
-"marketing-x-store-ratings"
+"marketing-x-store-description",
+"marketing-x-store-localization",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
+],
+"marketing-x-store-localization": [
+"marketing-x-app-store-ranking",
+"marketing-x-aso",
+"marketing-x-custom-store-listings",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-retail-media-types",
+"marketing-x-store-conversion-rate",
+"marketing-x-store-description",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-ratings",
+"marketing-x-store-screenshots"
 ],
 "marketing-x-store-ratings": [
 "marketing-domain-rating-dr",
+"marketing-x-app-review-reply",
+"marketing-x-app-store-ranking",
 "marketing-x-aso",
 "marketing-x-avis-clients-verifies",
 "marketing-x-avis-google",
+"marketing-x-custom-store-listings",
 "marketing-x-grp",
+"marketing-x-incentivized-ratings",
+"marketing-x-owner-reply",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-retail-media-types",
+"marketing-x-review-gating",
+"marketing-x-review-report",
+"marketing-x-review-request-link",
+"marketing-x-self-serving-reviews",
+"marketing-x-store-conversion-rate",
+"marketing-x-store-description",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-localization",
+"marketing-x-store-screenshots"
+],
+"marketing-x-store-screenshots": [
+"marketing-x-app-store-ranking",
+"marketing-x-aso",
+"marketing-x-custom-store-listings",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
-"marketing-x-store-listing-experiments"
+"marketing-x-store-description",
+"marketing-x-store-listing-experiments",
+"marketing-x-store-localization",
+"marketing-x-store-ratings"
 ],
 "marketing-x-stp": [
 "marketing-clv-cac-ratio-target",
@@ -7953,6 +8850,9 @@
 "marketing-voice-search-optimization",
 "marketing-x-esov-excess-share-of-voice"
 ],
+"marketing-x-trade-marketing": [
+"marketing-x-keyword-tradeoff"
+],
 "marketing-x-ugc-content": [
 "marketing-ugc",
 "marketing-x-createur-ugc"
@@ -7992,12 +8892,14 @@
 "marketing-framing-effect",
 "marketing-halo-effect",
 "marketing-network-effect",
-"marketing-network-effects"
+"marketing-network-effects",
+"marketing-x-minimum-detectable-effect"
 ],
 "marketing-zero-click-search": [
 "marketing-click-rate",
 "marketing-first-click-attribution",
-"marketing-last-click-attribution"
+"marketing-last-click-attribution",
+"marketing-x-install-clicks"
 ],
 "marketing-zero-knowledge-proofs": [
 "marketing-knowledge-graph",

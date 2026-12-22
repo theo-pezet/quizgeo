@@ -1,0 +1,15 @@
+{
+ "mkt-local-1:x:3": "mkt-local-2:x:1",
+ "mkt-local-1:def:marketing-x-nap-citations": "mkt-local-2:def:marketing-x-nap-citations",
+ "mkt-local-1:def:marketing-x-pages-locales": "mkt-local-2:def:marketing-x-pages-locales",
+ "mkt-local-1:x:2": "mkt-aso-1:x:2",
+ "mkt-local-1:x:5": "mkt-aso-1:x:15",
+ "mkt-local-1:term:marketing-x-aso": "mkt-aso-1:term:marketing-x-aso",
+ "mkt-local-1:def:marketing-x-play-store-vs-app-store": "mkt-aso-1:def:marketing-x-play-store-vs-app-store",
+ "mkt-local-1:term:marketing-x-store-ratings": "mkt-aso-1:term:marketing-x-store-ratings",
+ "mkt-local-1:x:4": "mkt-aso-2:x:1",
+ "mkt-local-1:x:6": "mkt-aso-2:x:10",
+ "mkt-local-1:x:7": "mkt-aso-2:x:13",
+ "mkt-local-1:def:marketing-x-store-conversion-rate": "mkt-aso-2:def:marketing-x-store-conversion-rate",
+ "mkt-local-1:term:marketing-x-store-listing-experiments": "mkt-aso-2:term:marketing-x-store-listing-experiments"
+}

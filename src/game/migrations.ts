@@ -6,7 +6,9 @@
  */
 
 import addedKeysV1_5 from './data/added-keys-v1.5.json';
+import addedKeysV1_8 from './data/added-keys-v1.8.json';
 import codeKeysV1_1 from './data/code-keys-v1.1.json';
+import movedKeysV1_8 from './data/moved-keys-v1.8.json';
 import { emptyProgress, emptyQuestionProgress, type Progress } from './types';
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -51,6 +53,28 @@ export const CODE_KEYS_V1_1: Readonly<Record<string, readonly string[]>> = codeK
  * une unité acquise garde ses couronnes.
  */
 export const ADDED_KEYS_V1_5: Readonly<Record<string, readonly string[]>> = addedKeysV1_5;
+
+/** v6 (1.8) : les exercices ajoutés au chapitre local SEO (liste FIGÉE à la sortie). */
+export const ADDED_KEYS_V1_8: Readonly<Record<string, readonly string[]>> = addedKeysV1_8;
+
+/**
+ * v6 (1.8) : « Local SEO and ASO » devient quatre chapitres. Les exercices
+ * partis dans un autre chapitre, ancienne clé → nouvelle clé (liste FIGÉE).
+ */
+export const MOVED_KEYS_V1_8: Readonly<Record<string, string>> = movedKeysV1_8;
+
+/** Ce que l'apprenant sait d'un exercice suit l'exercice quand il change de chapitre. */
+export function moveQuestionKeys(progress: Progress, moved: Readonly<Record<string, string>>): Progress {
+  const from = Object.keys(moved).filter((key) => progress.questions[key] !== undefined);
+  if (from.length === 0) return progress;
+  const questions = { ...progress.questions };
+  for (const key of from) {
+    const to = moved[key];
+    questions[to] ??= { ...questions[key], key: to };
+    delete questions[key];
+  }
+  return { ...progress, questions };
+}
 
 /**
  * Hérite le niveau d'une unité sur les exercices qui lui ont été ajoutés.
@@ -107,5 +131,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 4) progress = grandfatherNewExercises(progress, ADDED_KEYS_V1_5);
   // v5 (1.7) : l'objectif par défaut passe de 1 h 30 à 1 h ; un objectif choisi autrement est gardé.
   if (fromVersion < 5 && progress.study.goalMinutes === 90) progress = { ...progress, study: { ...progress.study, goalMinutes: 60 } };
+  if (fromVersion < 6) progress = grandfatherNewExercises(moveQuestionKeys(progress, MOVED_KEYS_V1_8), ADDED_KEYS_V1_8);
   return progress;
 }
