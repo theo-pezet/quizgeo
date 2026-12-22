@@ -488,15 +488,34 @@ export function createPythonUI(ctx) {
   // Output is written once per frame, as text only (never HTML).
   let pending = [];
   let frameQueued = false;
+  let frameId = 0;
+  // SNT-WS-006: output and status messages are accepted only while the
+  // launched operation is still active AND its workspace/activity/code is the
+  // one currently displayed. Queued animation-frame batches re-check it too.
+  let outputGuard = null;
+  function resetOutputQueue() {
+    if (frameId) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
+    pending = [];
+    frameQueued = false;
+  }
   function out(kind, text) {
+    if (outputGuard && !outputGuard()) return;
     if (kind === "status") return setStatus(text);
     pending.push([kind, text]);
     if (frameQueued) return;
     frameQueued = true;
-    requestAnimationFrame(flushOut);
+    frameId = requestAnimationFrame(flushOut);
   }
   function flushOut() {
     frameQueued = false;
+    frameId = 0;
+    if (outputGuard && !outputGuard()) {
+      pending = [];
+      return;
+    }
     const c = document.getElementById("pyConsole");
     const items = pending;
     pending = [];
@@ -530,6 +549,8 @@ export function createPythonUI(ctx) {
     // Capture the code, revision and activity together BEFORE any await
     // (runner startup, data files, execution, storage confirmation).
     const launch = captureExerciseLaunch(ex);
+    resetOutputQueue();
+    outputGuard = () => activeOp === token && launchStillCurrent(launch);
     const code = launch.code;
     saveNow(ex.id, code, withTests ? "test" : "run");
     syncRunUi();
@@ -1279,6 +1300,8 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     const save = saveProjectForRun(withTests ? "test" : "run");
     const p = st().project(pj.id);
     const launch = captureProjectLaunch(pj.id, pj.path);
+    resetOutputQueue();
+    outputGuard = () => activeOp === token && launchStillCurrent(launch);
     const runRevision = launch.revision;
     const done = () => { finishRuns(); syncRunUi(); };
     syncRunUi();
