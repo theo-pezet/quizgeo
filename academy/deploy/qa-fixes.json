@@ -1,4 +1,4 @@
 {
-  "comment": "QA6 packaging: the approved product P6 pinned by build-qa.py and verify-qa.py is the deployed QA5 product P5 plus the FORGE final review fixes QA-005 (stale Runner guidance), QA-006 (real persistence state, unsaved-work protection and review 03 temporal validity) and UX-005 (ZIP help lists .html). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly.",
+  "comment": "QA7 packaging: the approved product P7 pinned by build-qa.py and verify-qa.py is the accepted Sentier V2 Integration 05 candidate 2c0485a9c939d772fee549236d3d8edc46cb5a4a (all approved work of PR #52, #53/#54 and #55; #53 is already included in #54). No additional fix is allowed on top of this product; the empty list is intentional and any future entry must be reviewed explicitly. Experimental ATLAS HTML/CSS and JavaScript stay behind their product loopback/opt-in gates; no JavaScript Runner/QuickJS asset or development artifact is packaged and no hosted JavaScript Runner origin is configured.",
   "fixes": []
 }

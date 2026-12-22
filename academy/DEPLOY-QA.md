@@ -25,7 +25,8 @@ Personal Alpha (`skilltrail.theo-pezet.fr`) is in no configuration here.
    unless `tools/verify-qa.py` passes (manifests, separation, origins, CSPs,
    and **no product difference from the pinned approved product commit**:
    audited Forge 8841fca for QA3, CONSOLIDATION P4 011d770 for QA4,
-   consolidation QA5 P5 08452ac for QA5, FORGE review P6 855d41b for QA6);
+   consolidation QA5 P5 08452ac for QA5, FORGE review P6 855d41b for QA6,
+   Sentier V2 Integration 05 P7 2c0485a for QA7 on the packaging branch only);
    the build also generates
    `academy/version.json` from `release.json` and verify checks its exact
    correspondence (UX-003);
@@ -144,6 +145,13 @@ The first run was also stuck in "queued" with no runner assigned for 50 minutes;
 - Independent Chrome recette by the technical direction on hosted QA6: Python start in 2.1 s, CTR 2.72 %, reading HTML files in a SEO project, persistence after reload, write isolation between tabs, examined historical evidence preserved — **QA6 operational with reservations**.
 - **Reservations:** the old cached Runner scenario was not reproduced on hosted QA6; Firefox, Safari and physical mobile devices were not retested on this hosted version; CP-006, CP-014, UX-002 and UX-004 remain monitored under their documented statuses. QA5/QA4 historical entries above are unchanged.
 - **ATLAS foundation (branch `academy/atlas-foundation`):** local Module 0 prototype only — not merged, not packaged, not deployed; public activation stays blocked pending approval of its recovery/native storage contract and public packaging decision.
+
+## QA7 packaging candidate (not deployed)
+
+- **Status:** branch `academy/qa7-packaging-candidate` created from the accepted product P7 `2c0485a9c939d772fee549236d3d8edc46cb5a4a` (Sentier V2 Integration 05, all approved work of PR #52, #53/#54 and #55; #53 is already included in #54). The branch adds packaging tooling only (`release: qa7`, pinned product P7, `qa-fixes.json` empty); no merge, tag, deployment, workflow change, Cloudflare change, mobile change or Personal Alpha change.
+- **Preserved controls:** `build-qa.py` / `verify-qa.py` keep the product SHA pin, clean tracked-tree guard, untracked-file exclusion, ancestry check, independent Git diff recomputation, empty QA fixes, independent inventory reconstruction from pinned product blobs and local integrity references, byte-exact CSP templates, Academy/Runner separation and Cloudflare Workers Free limits (20,000 files, 25 MiB each). Unauthorized `QA_PRODUCT_COMMIT` overrides and old QA5/QA6 product pins are refused; QA6 remains reproducible from its historical source `e96fda55d79c4b41de68b8067cc2713c630588b5` and product P6 `855d41b5b82263d1eaf2f795fadee6c4d7813ae5`.
+- **Experimental components:** the hosted Academy bundle keeps `atlas/js-runner-origin.json` exactly `{"runnerOrigin": null}`, retains only the Python Runner in its `frame-src`, and contains no JavaScript Runner, QuickJS, prototype or development artifact; the Runner likewise contains only the Python Runner sources, Pyodide runtime and verified wheels. ATLAS HTML/CSS and experimental JavaScript modules remain in the product behind their existing loopback and explicit opt-in gates (products unchanged); no hosted ATLAS/JavaScript access or new public endpoint is added. JavaScript durable credit remains zero (product unchanged; targeted tests).
+- **QA6 history:** the QA6 deployment section above and the historical tools on `academy/checkpoint-qa` (`e96fda55…`) are unchanged; QA7 packaging does not alter them.
 
 ## Known anomalies
 
