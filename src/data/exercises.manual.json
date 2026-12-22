@@ -7574,6 +7574,4307 @@
      "explain": "Anthropic introduced Constitutional AI in 2022 and uses it to train its Claude models."
     }
    ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:1",
+   "unitId": "mkt-seo-1",
+   "prompt": "Your article was visited by Googlebot last week but never appears in Google. What is the most accurate explanation?",
+   "choices": [
+    "It was crawled, but perhaps not indexed",
+    "It must be banned, as crawling means ranking",
+    "It will appear exactly 30 days after the visit",
+    "It needs a paid ad before it can be displayed"
+   ],
+   "answer": 0,
+   "explain": "Being visited is only the first stage. Google may decide not to store the page, and even a stored page is not always shown.",
+   "variants": [
+    {
+     "prompt": "How does Google discover most new pages?",
+     "choices": [
+      "By following links from known pages",
+      "By receiving a paid request from the owner",
+      "By reading the business cards of companies",
+      "By testing every possible web address"
+     ],
+     "answer": 0,
+     "explain": "Google finds pages mainly through links and also through sitemaps. There is no central register of the web."
+    },
+    {
+     "prompt": "A page is stored in Google’s index. What does this guarantee?",
+     "choices": [
+      "Nothing about its position or display",
+      "A place in the first ten results for a week",
+      "At least one visit every day",
+      "A display for one year at least"
+     ],
+     "answer": 0,
+     "explain": "Serving is a separate stage: Google shows what it finds most relevant and useful for each query."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:2",
+   "unitId": "mkt-seo-1",
+   "prompt": "Which of these visits is organic?",
+   "choices": [
+    "Someone clicks a free result for “oak table”",
+    "Someone clicks a sponsored result for “oak table”",
+    "Someone types your address in the browser",
+    "Someone taps the link in your newsletter"
+   ],
+   "answer": 0,
+   "explain": "Organic search traffic comes from unpaid results. Ads, direct visits and email are other sources.",
+   "variants": [
+    {
+     "prompt": "You pause all your Google Ads campaigns. What happens to your organic results?",
+     "choices": [
+      "Nothing: ads and free results are separate",
+      "They disappear on the same day",
+      "They take the place of the paused ads",
+      "They move up by one position per campaign"
+     ],
+     "answer": 0,
+     "explain": "Buying ads has no effect on organic rankings, and stopping them does not lower those rankings."
+    },
+    {
+     "prompt": "Total visits grew by 40% after a TV report. How do you know if SEO played a part?",
+     "choices": [
+      "Look at the organic search visits alone",
+      "Look at the total number of page views",
+      "Look at how many pages the site contains",
+      "Look at the number of ads displayed"
+     ],
+     "answer": 0,
+     "explain": "A total mixes every source. Isolate organic search before drawing conclusions about SEO."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:3",
+   "unitId": "mkt-seo-1",
+   "prompt": "A page respects every rule of Google’s Search Essentials. What can you tell your client?",
+   "choices": [
+    "It is eligible, but nothing is guaranteed",
+    "It will be on page one within a single month",
+    "It will always rank above older pages",
+    "It no longer needs any useful content"
+   ],
+   "answer": 0,
+   "explain": "Google states that even a page that follows the rules may not be crawled, indexed or served.",
+   "variants": [
+    {
+     "prompt": "Which of these belongs to the technical requirements of Google Search?",
+     "choices": [
+      "Googlebot can open the page",
+      "The page has at least 800 words",
+      "The site has been online for a year",
+      "The owner has a Google Ads account"
+     ],
+     "answer": 0,
+     "explain": "The page must not be blocked, must work and must have indexable content. Length and age are not requirements."
+    },
+    {
+     "prompt": "Which part of the Search Essentials covers hidden text and bought links?",
+     "choices": [
+      "The spam policies",
+      "The technical requirements",
+      "The Core Web Vitals",
+      "The advertising rules"
+     ],
+     "answer": 0,
+     "explain": "These practices try to manipulate results. They can lower a site or remove it from Google."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:4",
+   "unitId": "mkt-seo-1",
+   "prompt": "A consultant says: “I will raise your E-E-A-T score from 42 to 80.” What is wrong?",
+   "choices": [
+    "Google has no E-E-A-T score",
+    "The highest possible score is 50",
+    "Only news sites have such a score",
+    "The score can only go down"
+   ],
+   "answer": 0,
+   "explain": "Google says E-E-A-T is not a ranking factor. It is a set of criteria to think about quality, with trust at the center.",
+   "variants": [
+    {
+     "prompt": "Which element best shows first-hand experience in a tent review?",
+     "choices": [
+      "Photos and notes from three nights in the rain",
+      "A list of features copied from the brand’s own site",
+      "A star rating without any explanation",
+      "The word “expert” repeated in the title"
+     ],
+     "answer": 0,
+     "explain": "Experience means having really used the product or lived the situation. It must be visible in the content."
+    },
+    {
+     "prompt": "For which topic does trust matter the most?",
+     "choices": [
+      "The dosage of a medicine for a child",
+      "The color of a wall in an old video game",
+      "The best name for a pet goldfish",
+      "The story of a fictional dragon"
+     ],
+     "answer": 0,
+     "explain": "Topics that can affect health, money or safety call for much stronger proof of reliability."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:5",
+   "unitId": "mkt-seo-1",
+   "prompt": "You search for a film released this morning and see only recent reviews. What explains this?",
+   "choices": [
+    "A system that favors fresh content for such queries",
+    "A rule that hides every page older than a week",
+    "An ad campaign paid for by the film studio",
+    "A setting activated by each of the review sites"
+   ],
+   "answer": 0,
+   "explain": "Google has freshness systems for queries where recent content is expected. For “how to tie a knot”, an old page may do very well.",
+   "variants": [
+    {
+     "prompt": "Your site has five good pages on one query, but only two show in the top results. Why?",
+     "choices": [
+      "Google limits how often one site appears",
+      "Google allows two pages per site in its index",
+      "The three others were removed for spam",
+      "The three others are read as adverts"
+     ],
+     "answer": 0,
+     "explain": "The site diversity system generally shows no more than two listings from the same site in the top results, with exceptions."
+    },
+    {
+     "prompt": "A blogger blames “the Panda filter” for a drop in 2026. What do you answer?",
+     "choices": [
+      "Panda joined the core systems long ago",
+      "Panda is launched each year in January",
+      "Panda only checks photos of animals",
+      "Panda now applies only to paid ads"
+     ],
+     "answer": 0,
+     "explain": "Panda became part of the core ranking systems in 2015, and Penguin in 2016. They are no longer separate filters."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:6",
+   "unitId": "mkt-seo-1",
+   "prompt": "Which of these tasks is a waste of time for Google rankings?",
+   "choices": [
+    "Filling in the keywords meta tag",
+    "Writing descriptive page titles",
+    "Linking to a new page from an old one",
+    "Fixing a page that returns an error"
+   ],
+   "answer": 0,
+   "explain": "Google does not use the keywords meta tag. The other three help people and Google.",
+   "variants": [
+    {
+     "prompt": "An editor adds 600 words of filler to reach “the 1,500 words Google wants”. What do you say?",
+     "choices": [
+      "Google has no target length",
+      "Google wants 2,000 words since 2026",
+      "The filler must be placed at the top",
+      "It works if the words are in bold"
+     ],
+     "answer": 0,
+     "explain": "Length alone does not matter for ranking. Write what the reader needs, then stop."
+    },
+    {
+     "prompt": "A page uses an H3 title before its H2. What is the effect on Google rankings?",
+     "choices": [
+      "None, though order helps screen readers",
+      "The page leaves the index at once",
+      "The page loses exactly one position per title",
+      "The H3 title is treated as spam"
+     ],
+     "answer": 0,
+     "explain": "Google says the order of headings does not matter for Search. It is still worth fixing for accessibility."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:7",
+   "unitId": "mkt-seo-1",
+   "prompt": "Three agencies answer your request. Which sentence should worry you the most?",
+   "choices": [
+    "“We guarantee you the first position”",
+    "“Results may take several months”",
+    "“We need read access to Search Console”",
+    "“Some of our advice may have no effect”"
+   ],
+   "answer": 0,
+   "explain": "Nobody can guarantee first place. Google advises finding someone else in that case.",
+   "variants": [
+    {
+     "prompt": "An agency wants to start with an audit. Which access does Google advise giving at this stage?",
+     "choices": [
+      "Read access to Search Console",
+      "Your personal Google password",
+      "Full control of your domain name",
+      "Your bank details for the ads"
+     ],
+     "answer": 0,
+     "explain": "Read access is enough to analyze. Write access can come later, when you trust the provider."
+    },
+    {
+     "prompt": "You receive an email from a stranger: “Your site is missing from search engines.” What is the best reaction?",
+     "choices": [
+      "Check for yourself and stay skeptical",
+      "Pay quickly before the site disappears",
+      "Send your password so they can check",
+      "Delete the site and start a new one"
+     ],
+     "answer": 0,
+     "explain": "Google itself receives such emails. Treat unsolicited SEO offers like any other spam."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:8",
+   "unitId": "mkt-seo-1",
+   "prompt": "Your page title is “Home”, and Google displays another headline. Why?",
+   "choices": [
+    "The title was too vague, so Google replaced it",
+    "Google always picks a headline at random",
+    "The page has been reported by a competitor",
+    "The title must contain at least 60 characters to show"
+   ],
+   "answer": 0,
+   "explain": "Google may use the main heading or other text when the title element is empty, vague, outdated or repeated everywhere.",
+   "variants": [
+    {
+     "prompt": "Which title element is the best for a product page?",
+     "choices": [
+      "Oak dining table, 6 seats | Maison Verte",
+      "Table, tables, oak table, cheap table, buy table",
+      "Product page number 4587 | Maison Verte",
+      "Welcome to the website of Maison Verte"
+     ],
+     "answer": 0,
+     "explain": "It describes this page precisely and stays easy to read. Lists of keywords and generic titles help nobody."
+    },
+    {
+     "prompt": "A page title still says “Best phones of 2023”, but the content covers 2026. What can happen?",
+     "choices": [
+      "Google may show the date from the content",
+      "Google removes the page from the index for a year",
+      "Google shows the title in gray",
+      "Google adds an “old” label to the page"
+     ],
+     "answer": 0,
+     "explain": "An outdated title is one of the cases where Google can build the headline from the visible content."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:9",
+   "unitId": "mkt-seo-1",
+   "prompt": "A tool shows a red warning: “Meta description is 175 characters, limit 160.” What does Google say?",
+   "choices": [
+    "There is no limit, but the display may be cut",
+    "The limit is 160 and the page is penalized",
+    "The limit is 300 since the last update",
+    "Descriptions are no longer displayed at all by Google"
+   ],
+   "answer": 0,
+   "explain": "The text is cut as needed, usually to fit the width of the screen. Put the useful information first.",
+   "variants": [
+    {
+     "prompt": "You wrote a good description, but Google shows a sentence from the page instead. Why?",
+     "choices": [
+      "That sentence answers the query better",
+      "Your description was never read by Google",
+      "The page contains too many sentences",
+      "Google charges for custom descriptions"
+     ],
+     "answer": 0,
+     "explain": "Snippets come mainly from the page itself. Google uses the description when it describes the page better."
+    },
+    {
+     "prompt": "A shop has 8,000 product pages and no time to write each description. What is acceptable?",
+     "choices": [
+      "Generate them from each product’s real data",
+      "Copy the same sentence on all the pages",
+      "Fill them with the most searched keywords of the week",
+      "Hide them in white text under the photos"
+     ],
+     "answer": 0,
+     "explain": "Google accepts descriptions produced by a program if they are varied, readable and based on specific data."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:10",
+   "unitId": "mkt-seo-1",
+   "prompt": "A client asks you to “activate the featured snippet” for a page. What do you answer?",
+   "choices": [
+    "It cannot be requested: Google chooses",
+    "It costs 50 euros per page and per month",
+    "It is a box to tick in Search Console",
+    "It is reserved for government websites"
+   ],
+   "answer": 0,
+   "explain": "Google’s systems decide whether a page makes a good answer. You can only write a clear one, or opt out.",
+   "variants": [
+    {
+     "prompt": "You do not want any text extract of a page to appear in Google. Which rule do you use?",
+     "choices": [
+      "nosnippet",
+      "nofollow",
+      "noarchive-text",
+      "noindex-text"
+     ],
+     "answer": 0,
+     "explain": "The nosnippet rule blocks both featured and regular snippets for the page."
+    },
+    {
+     "prompt": "Which page has the best chance of answering “how long to boil an egg”?",
+     "choices": [
+      "One that states the times clearly for each result",
+      "One that tells the history of eggs for ten paragraphs",
+      "One that hides the answer behind a sign-up form",
+      "One that repeats “boil an egg” in every sentence"
+     ],
+     "answer": 0,
+     "explain": "A clear, visible answer is useful for people, so it is also easier for Google to pick."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:11",
+   "unitId": "mkt-seo-1",
+   "prompt": "Google shows “maisonverte-shop-online.com” instead of your brand “Maison Verte”. What do you do first?",
+   "choices": [
+    "Add WebSite structured data on the home page",
+    "Buy a shorter domain name on the same day",
+    "Write the brand in capitals in every title",
+    "Ask customers to search for the brand name"
+   ],
+   "answer": 0,
+   "explain": "Google chooses the name automatically, but this markup is the most important way to state your preference.",
+   "variants": [
+    {
+     "prompt": "Where does Google look for clues about the name of a site?",
+     "choices": [
+      "Mostly on its home page",
+      "Mostly on its legal page",
+      "Only in the domain name",
+      "Only in its social networks"
+     ],
+     "answer": 0,
+     "explain": "It considers the markup, the title and headings of the home page, plus references to the site elsewhere."
+    },
+    {
+     "prompt": "What do breadcrumbs, such as “Home > Shoes > Running”, tell people?",
+     "choices": [
+      "Where the page sits in the site",
+      "How many visitors the page has",
+      "When the page was last updated",
+      "Which pages they saw before"
+     ],
+     "answer": 0,
+     "explain": "They show the place of the page in the hierarchy. Markup helps Google understand that path."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:12",
+   "unitId": "mkt-seo-1",
+   "prompt": "For “pasta carbonara”, the page shows photos, videos and questions before the links. What does this mean for your recipe site?",
+   "choices": [
+    "Work on images and video, not only text",
+    "Give up, since links are never clicked",
+    "Repeat “carbonara” more often in the text",
+    "Ask Google to remove these blocks"
+   ],
+   "answer": 0,
+   "explain": "Each query has its own mix of results. Look at the real page to choose the right format.",
+   "variants": [
+    {
+     "prompt": "How do you find out which formats Google shows for a query?",
+     "choices": [
+      "Search for it and look at the page",
+      "Ask your hosting company",
+      "Count the words in your latest article",
+      "Look at the age of your domain"
+     ],
+     "answer": 0,
+     "explain": "Nothing replaces a look at the actual results, on a phone and on a computer."
+    },
+    {
+     "prompt": "Your result is 2nd among the links, but sits below ads, a map and a video. What do you expect?",
+     "choices": [
+      "Fewer clicks than a 2nd place alone suggests",
+      "Exactly the same clicks as for any 2nd place",
+      "More clicks, thanks to the map above it",
+      "No impression at all for this query"
+     ],
+     "answer": 0,
+     "explain": "Position does not tell how low the link really appears on the screen. The other blocks attract clicks too."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:13",
+   "unitId": "mkt-seo-1",
+   "prompt": "A page gets 12,000 impressions and 360 clicks in Google. What is its CTR?",
+   "choices": [
+    "3%",
+    "30%",
+    "0.3%",
+    "33%"
+   ],
+   "answer": 0,
+   "explain": "360 / 12,000 = 0.03, so 3%.",
+   "variants": [
+    {
+     "prompt": "Page A: 4th position, CTR 9%. Page B: 1st position, CTR 4%. Which one deserves your attention first?",
+     "choices": [
+      "Page B: few clicks for a first place",
+      "Page A: a fourth place is always bad",
+      "Neither: a CTR cannot be improved",
+      "Page A: 9% is too high to be true"
+     ],
+     "answer": 0,
+     "explain": "A first place usually earns many more clicks. Look at the title, the snippet and what surrounds the result."
+    },
+    {
+     "prompt": "Impressions double after you rank for new, broader queries. Clicks rise by 20%. What happens to the CTR?",
+     "choices": [
+      "It falls, but you still gain clicks",
+      "It doubles, exactly like the impressions",
+      "It rises by exactly 20%",
+      "It stays the same by definition"
+     ],
+     "answer": 0,
+     "explain": "The rate drops because the base grows faster. Judge the clicks gained, not the rate alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:14",
+   "unitId": "mkt-seo-1",
+   "prompt": "Your page “What time is it in Tokyo?” gets many impressions and almost no clicks. Why?",
+   "choices": [
+    "Google answers directly on the results page",
+    "The title must be written in Japanese",
+    "The page was removed from the index",
+    "Google only shows it to people who live in Japan"
+   ],
+   "answer": 0,
+   "explain": "The search ends without a click. Simple facts are poor targets if you need visits.",
+   "variants": [
+    {
+     "prompt": "Which query is the least likely to end without a click?",
+     "choices": [
+      "compare family insurance plans",
+      "weather in Madrid tomorrow",
+      "25 dollars in euros",
+      "how old is the Eiffel Tower"
+     ],
+     "answer": 0,
+     "explain": "Comparing calls for details and choices. The other answers fit in one line on the results page."
+    },
+    {
+     "prompt": "A result is seen a lot but rarely clicked. When can this still be useful?",
+     "choices": [
+      "When the brand is seen and remembered",
+      "When the page has no title at all",
+      "When the visitor pays for each page view",
+      "Never: only clicks have any value"
+     ],
+     "answer": 0,
+     "explain": "Being the visible source of an answer can build awareness, even though it is hard to measure."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-1:x:15",
+   "unitId": "mkt-seo-1",
+   "prompt": "A provider sells a “voice search pack” with secret tags. What do you say?",
+   "choices": [
+    "Clear answers in natural language are enough",
+    "The tags work only if they are read aloud twice a day",
+    "The pack is required by Google since 2024",
+    "Voice needs a separate copy of the site"
+   ],
+   "answer": 0,
+   "explain": "Google’s starter guide describes no such tag. Answer real questions clearly and keep your business details up to date.",
+   "variants": [
+    {
+     "prompt": "How do people usually phrase a spoken search?",
+     "choices": [
+      "As a full question",
+      "As a single keyword",
+      "As a list of synonyms",
+      "As a web address"
+     ],
+     "answer": 0,
+     "explain": "“Where can I repair my bike near here?” is more natural aloud than “bike repair”."
+    },
+    {
+     "prompt": "Which business is most likely to benefit from spoken searches?",
+     "choices": [
+      "A pharmacy with accurate opening hours",
+      "A site that hides its address and phone",
+      "A shop whose hours are three years old",
+      "A page that contains only one image"
+     ],
+     "answer": 0,
+     "explain": "Many spoken requests are local and urgent. Accurate hours, address and phone are what the assistant reads."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-seo-1:x:16",
+   "unitId": "mkt-seo-1",
+   "title": "The bakery that blames Google",
+   "scenario": "Sam opens an online bakery. After three weeks the site gets no visits from Google. The home page is titled “Home”, no other site links to it, and an agency offers “first place guaranteed in 10 days”.",
+   "steps": [
+    {
+     "prompt": "What does Sam check first?",
+     "choices": [
+      "Whether the pages are in Google’s index",
+      "Whether the logo is large enough",
+      "Whether rivals pay for their ads",
+      "Whether the articles reach 1,500 words"
+     ],
+     "answer": 0,
+     "feedback": "No indexing means no display. It is the first stage to verify, before any work on ranking."
+    },
+    {
+     "prompt": "The pages are indexed. What should the home page title become?",
+     "choices": [
+      "Sourdough bread delivered in Lille | Pain & Co",
+      "Bread bread bakery best bread cheap bread Lille",
+      "Home of the best bakery website in the world",
+      "Pain & Co, the official home page, version 2"
+     ],
+     "answer": 0,
+     "feedback": "It says what the page offers and where. It helps people choose and gives Google clear words."
+    },
+    {
+     "prompt": "What does Sam answer to the agency?",
+     "choices": [
+      "No: nobody can guarantee a first place",
+      "Yes, but only if they do it in 5 days",
+      "Yes, if they accept payment in two parts",
+      "No: the first place costs more than that"
+     ],
+     "answer": 0,
+     "feedback": "Google advises walking away from such a promise."
+    }
+   ],
+   "explain": "Check the stages in order: found, stored, then shown. Only then work on what makes people choose your result."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:1",
+   "unitId": "mkt-seo-2",
+   "prompt": "Someone searches for “best budget laptop for students”. Which page fits this intent?",
+   "choices": [
+    "A comparison with prices and advice",
+    "A page that sells one single laptop model",
+    "A history of portable computers",
+    "The login page of a laptop brand"
+   ],
+   "answer": 0,
+   "explain": "“Best” shows that the person is comparing. They want options and criteria before buying.",
+   "variants": [
+    {
+     "prompt": "A page “buy running shoes” is a 3,000-word history of sport. It ranks badly. What is the first problem?",
+     "choices": [
+      "The content does not match the need",
+      "The text is not yet long enough for Google",
+      "The title contains three words",
+      "The page has too few images"
+     ],
+     "answer": 0,
+     "explain": "The person wants to see products, prices and sizes. No amount of text makes up for the wrong type of page."
+    },
+    {
+     "prompt": "How do you check the intent behind a query?",
+     "choices": [
+      "Look at the types of pages that rank",
+      "Count the letters and spaces in the query",
+      "Ask how old the keyword is",
+      "Look at your own favorite page"
+     ],
+     "answer": 0,
+     "explain": "If the results are all guides, a sales page has little chance. The current results show what people expect."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:2",
+   "unitId": "mkt-seo-2",
+   "prompt": "A small shop sells handmade leashes. Which target is the most realistic to start with?",
+   "choices": [
+    "handmade leather leash for a large dog",
+    "dog",
+    "pets",
+    "leash or lead or collar for any pet"
+   ],
+   "answer": 0,
+   "explain": "The phrase is precise, less disputed, and describes exactly what the shop sells.",
+   "variants": [
+    {
+     "prompt": "40 precise phrases bring 15 visits each per month. One broad word brings 300. Which brings more visits?",
+     "choices": [
+      "The precise phrases: 600 visits",
+      "The broad word: 300 visits",
+      "They bring the same number of visits",
+      "The precise phrases: 55 visits"
+     ],
+     "answer": 0,
+     "explain": "40 x 15 = 600. Many small needs can weigh more than one big word, often with clearer intentions."
+    },
+    {
+     "prompt": "Must you create one page for every variation, such as “red leash dog” and “dog leash red”?",
+     "choices": [
+      "No: one good page can cover them all",
+      "Yes: Google reads only exact matches",
+      "Yes, but only for words in the plural",
+      "No, unless the words are in capitals"
+     ],
+     "answer": 0,
+     "explain": "Google understands close meanings. Creating pages for each variation can even become scaled content abuse."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:3",
+   "unitId": "mkt-seo-2",
+   "prompt": "Two tools give 500 and 2,000 monthly searches for the same phrase. What do you do?",
+   "choices": [
+    "Use them to compare phrases, not as facts",
+    "Take the average and call it exact",
+    "Drop the phrase, as all of the data is false",
+    "Choose the tool with the nicer chart"
+   ],
+   "answer": 0,
+   "explain": "These are estimates based on different samples. Within one tool, they help rank ideas by size.",
+   "variants": [
+    {
+     "prompt": "Phrase A: 5,000 searches, no link with your offer. Phrase B: 200 searches, exactly your offer. Which first?",
+     "choices": [
+      "Phrase B: these visitors may become customers",
+      "Phrase A: the volume is always the first priority",
+      "Neither: aim above 10,000 searches only",
+      "Both on the same page, one after the other"
+     ],
+     "answer": 0,
+     "explain": "Volume is worth nothing without relevance to what you offer."
+    },
+    {
+     "prompt": "A tool rates a phrase “difficulty 12 out of 100”. Who calculates this score?",
+     "choices": [
+      "The tool, with its own method",
+      "Google, for every phrase",
+      "The sites already ranked",
+      "A public office for statistics"
+     ],
+     "answer": 0,
+     "explain": "Google does not publish a difficulty score. Look at the actual results to confirm the estimate."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:4",
+   "unitId": "mkt-seo-2",
+   "prompt": "Your rival gets visits for “clean suede shoes”, a topic you never covered. What is the right next step?",
+   "choices": [
+    "Check that it fits your audience, then write",
+    "Copy the rival’s article and change the title",
+    "Report the rival for using your topic",
+    "Add the phrase to all your existing pages"
+   ],
+   "answer": 0,
+   "explain": "The gap gives you an idea, not an order. The topic must serve your readers, and the page must be your own.",
+   "variants": [
+    {
+     "prompt": "Your rival ranks for 900 phrases that you do not cover. How do you sort them?",
+     "choices": [
+      "By fit with your offer, then by effort",
+      "By alphabetical order, from A to Z",
+      "By length, from the shortest phrase",
+      "By color in the export of the tool"
+     ],
+     "answer": 0,
+     "explain": "Many of these phrases will not concern you. Keep those your customers could really type."
+    },
+    {
+     "prompt": "Search Console shows impressions for “suede brush”, with no page about it. What is this?",
+     "choices": [
+      "A sign of a need you could answer",
+      "A technical error that must be hidden",
+      "A penalty for an irrelevant phrase",
+      "A proof that the page already exists"
+     ],
+     "answer": 0,
+     "explain": "Google is already testing your site on this need. A dedicated page may answer it better."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:5",
+   "unitId": "mkt-seo-2",
+   "prompt": "You plan a cluster about coffee. Which structure is right?",
+   "choices": [
+    "One main guide linked to detailed pages",
+    "Twenty isolated pages without any links",
+    "Twenty copies of the main coffee guide",
+    "One page that contains only a list of links"
+   ],
+   "answer": 0,
+   "explain": "The main page covers the broad subject, the others go into detail, and links connect them in both directions.",
+   "variants": [
+    {
+     "prompt": "A detailed page of the cluster has no link pointing to it. What is the risk?",
+     "choices": [
+      "Readers and Google may never find it",
+      "It will always rank above the main page",
+      "The main page will be deleted",
+      "It will load twice as slowly"
+     ],
+     "answer": 0,
+     "explain": "Google mainly finds pages through links. Every important page needs at least one link from another page."
+    },
+    {
+     "prompt": "When is a new page in the cluster justified?",
+     "choices": [
+      "When it answers a distinct question",
+      "When the calendar shows a Monday",
+      "When a synonym has not been used",
+      "When the cluster has an odd number of pages"
+     ],
+     "answer": 0,
+     "explain": "A page without its own purpose creates overlap. A few complete pages are better than many similar ones."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:6",
+   "unitId": "mkt-seo-2",
+   "prompt": "Two of your pages rank 9th and 14th for the same need, with very similar content. What is the best fix?",
+   "choices": [
+    "Merge them and redirect the weaker one",
+    "Write a third page on the same subject",
+    "Delete both pages and wait for a month",
+    "Add the keyword ten times to each one"
+   ],
+   "answer": 0,
+   "explain": "A single, more complete page serves the reader better. The redirect sends visitors and signals to it.",
+   "variants": [
+    {
+     "prompt": "One page explains “how to choose a tent”, another sells tents. Both mention “tent”. Is it a problem?",
+     "choices": [
+      "No: they answer two different needs",
+      "Yes: a word may appear on one page only",
+      "Yes: the shop page must be removed",
+      "No, provided the word is misspelled once"
+     ],
+     "answer": 0,
+     "explain": "Sharing a word is normal. The problem appears when two pages answer the same need."
+    },
+    {
+     "prompt": "Your two pages for one query are 1st and 2nd. What do you do?",
+     "choices": [
+      "Leave them: both do well",
+      "Delete the second page today",
+      "Merge them as fast as possible",
+      "Block the first page in robots.txt"
+     ],
+     "answer": 0,
+     "explain": "There is nothing to repair. Do not break what works for the sake of a rule."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:7",
+   "unitId": "mkt-seo-2",
+   "prompt": "An SEO tool asks you to “add 15 LSI keywords”. What is the useful idea behind this advice?",
+   "choices": [
+    "Cover the subject fully, in natural words",
+    "Reach exactly 15 words from the tool’s own list",
+    "Repeat the main keyword 15 times",
+    "Hide the words in the page footer"
+   ],
+   "answer": 0,
+   "explain": "Google does not use LSI. But a page about apples that never mentions varieties, taste or cooking may be incomplete.",
+   "variants": [
+    {
+     "prompt": "A page uses “sneakers” but never “running shoes”. Can Google understand the link between them?",
+     "choices": [
+      "Yes: it understands close meanings",
+      "No: only exact words are matched",
+      "Only if both words are in the title",
+      "Only after a manual request"
+     ],
+     "answer": 0,
+     "explain": "Google’s systems connect related words. Still, use the words your readers use."
+    },
+    {
+     "prompt": "A TF-IDF tool says you must write “engine” 7 more times. What do you do?",
+     "choices": [
+      "Add it only if a reader would benefit",
+      "Add it 7 times at the end of the page",
+      "Add it 14 times to be on the safe side",
+      "Replace every other noun with “engine”"
+     ],
+     "answer": 0,
+     "explain": "This measure compares word frequency between texts. It describes, but it does not say what makes a page useful."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:8",
+   "unitId": "mkt-seo-2",
+   "prompt": "Which question best tests whether a page is people-first?",
+   "choices": [
+    "Will readers leave with what they needed?",
+    "Does the main keyword appear in each heading?",
+    "Is the text longer than the rival page?",
+    "Was it published before nine o’clock?"
+   ],
+   "answer": 0,
+   "explain": "Google suggests asking whether readers learn enough to reach their goal and leave satisfied.",
+   "variants": [
+    {
+     "prompt": "A site about gardening suddenly publishes 200 articles on crypto because it is trending. What is the warning sign?",
+     "choices": [
+      "Writing for traffic, not for its audience",
+      "Writing about money on a site with a green logo",
+      "Publishing more than one article a day",
+      "Using the same author for two subjects"
+     ],
+     "answer": 0,
+     "explain": "Covering a subject only because it seems popular is one of the signs of search-first content."
+    },
+    {
+     "prompt": "Is doing SEO on useful content against Google’s advice?",
+     "choices": [
+      "No: SEO helps people find good content",
+      "Yes: any optimization is forbidden",
+      "Yes, except for the very large companies",
+      "No, if the page has no title at all"
+     ],
+     "answer": 0,
+     "explain": "Google considers SEO helpful when applied to people-first content, not when it replaces it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:9",
+   "unitId": "mkt-seo-2",
+   "prompt": "Which article would be the hardest to copy?",
+   "choices": [
+    "We wore 8 raincoats for 30 days: our results",
+    "7 tips for choosing a good raincoat this year",
+    "What is a raincoat? Definition and synonyms",
+    "The complete list of raincoat brands from A to Z"
+   ],
+   "answer": 0,
+   "explain": "It contains tests that nobody else has. General tips can be produced by anyone, including an AI.",
+   "variants": [
+    {
+     "prompt": "You have no budget for a study. What original material can you still use?",
+     "choices": [
+      "Questions and cases from your customers",
+      "The first paragraph of three rival sites",
+      "A summary of the most popular article",
+      "A stock photo with a new caption"
+     ],
+     "answer": 0,
+     "explain": "Your daily experience is unique: common mistakes, real repairs, before and after, measured times."
+    },
+    {
+     "prompt": "Why does common knowledge bring few visits today?",
+     "choices": [
+      "An answer can be given without your page",
+      "Google bans all pages with simple advice",
+      "Readers no longer look for any advice",
+      "Short texts are never stored by Google"
+     ],
+     "answer": 0,
+     "explain": "Simple, widespread information is easy to summarize. A distinctive page gives a reason to visit."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:10",
+   "unitId": "mkt-seo-2",
+   "prompt": "A mattress review does not say who tested it or how. Which of Google’s questions does it fail?",
+   "choices": [
+    "Who and How",
+    "Where and When",
+    "Why and Where",
+    "None of these"
+   ],
+   "answer": 0,
+   "explain": "Readers need to know the author and the method to judge the conclusions.",
+   "variants": [
+    {
+     "prompt": "A site invents a “Dr. Lee” with an AI-generated portrait to sign its articles. What is the problem?",
+     "choices": [
+      "It deceives readers about the author",
+      "The portrait must be in black and white",
+      "Doctors are not allowed to have a website",
+      "The name should be longer to be credible"
+     ],
+     "answer": 0,
+     "explain": "Google cites fabricated creator profiles as a bad practice. Trust starts with true information."
+    },
+    {
+     "prompt": "Which “why” matches Google’s advice?",
+     "choices": [
+      "To help people who come to us directly",
+      "To rank for as many phrases as we can",
+      "To fill the site before the next update",
+      "To reach one hundred pages by Friday"
+     ],
+     "answer": 0,
+     "explain": "The reason for the page matters the most. Helping an existing audience is the right starting point."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:11",
+   "unitId": "mkt-seo-2",
+   "prompt": "An AI tool writes a draft about tax rates. What must you do before publishing?",
+   "choices": [
+    "Check every fact by hand",
+    "Add three more keywords",
+    "Translate it and back again",
+    "Publish it, then wait for comments"
+   ],
+   "answer": 0,
+   "explain": "Generative tools predict likely words and can be wrong. Google asks for a manual review for accuracy.",
+   "variants": [
+    {
+     "prompt": "Does Google ban content written with AI?",
+     "choices": [
+      "No: it judges usefulness, not the tool",
+      "Yes: it removes every page of this kind",
+      "Yes, except for texts under 300 words",
+      "No, provided the tool belongs to Google"
+     ],
+     "answer": 0,
+     "explain": "What is forbidden is producing many pages without value in order to manipulate rankings, whatever the method."
+    },
+    {
+     "prompt": "Which parts of an AI-assisted page need a human check?",
+     "choices": [
+      "Text, titles, descriptions and markup",
+      "The first paragraph and nothing else",
+      "The images only, as text is reliable",
+      "None if the tool is a recent one"
+     ],
+     "answer": 0,
+     "explain": "Google’s advice also covers metadata, structured data and image descriptions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:12",
+   "unitId": "mkt-seo-2",
+   "prompt": "A page “Plumber in Lyon” has two generic sentences and a form. How do you improve it?",
+   "choices": [
+    "Add services, prices, photos and real cases",
+    "Repeat “plumber in Lyon” twenty more times",
+    "Copy the text of the page “Plumber in Paris”",
+    "Add a second form at the bottom of the page"
+   ],
+   "answer": 0,
+   "explain": "The page needs information that helps someone choose: what you do, where, for how much, with proof.",
+   "variants": [
+    {
+     "prompt": "Is a page with 80 words always thin?",
+     "choices": [
+      "No: a short answer can be complete",
+      "Yes: the minimum is 300 words",
+      "Yes: Google counts every word",
+      "No, if the font is large enough"
+     ],
+     "answer": 0,
+     "explain": "Value counts, not length. Opening hours need only a few words."
+    },
+    {
+     "prompt": "A site has 400 tag pages, each listing a single article. What is the most sensible action?",
+     "choices": [
+      "Keep useful ones and noindex or merge others",
+      "Create 400 more to balance the existing ones",
+      "Add the same introduction to all 400 pages",
+      "Link to all 400 pages from the home page"
+     ],
+     "answer": 0,
+     "explain": "These pages add almost nothing. Keep those that really help visitors browse."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:13",
+   "unitId": "mkt-seo-2",
+   "prompt": "Which sentence shows keyword stuffing?",
+   "choices": [
+    "Cheap shoes: buy cheap shoes in our cheap shoes shop",
+    "Our shoes cost between 20 and 45 euros, delivery included",
+    "These shoes suit wide feet and dry in about two hours",
+    "Compare our three models of shoes for walking in winter"
+   ],
+   "answer": 0,
+   "explain": "The repetition is unnatural and gives no information. It is contrary to Google’s spam policies.",
+   "variants": [
+    {
+     "prompt": "Is there an ideal keyword density to respect?",
+     "choices": [
+      "No: write naturally for the reader",
+      "Yes: 3% of the words of the page",
+      "Yes: one keyword in every sentence",
+      "No, but it must be above 10%"
+     ],
+     "answer": 0,
+     "explain": "Google gives no percentage. Varied, natural writing also gives you more chances to match searches."
+    },
+    {
+     "prompt": "A page ends with a block listing 80 cities. What is it for Google?",
+     "choices": [
+      "Keyword stuffing",
+      "A useful sitemap",
+      "Local markup",
+      "A breadcrumb trail"
+     ],
+     "answer": 0,
+     "explain": "Blocks of cities or regions a page tries to rank for are one of Google’s examples of stuffing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:14",
+   "unitId": "mkt-seo-2",
+   "prompt": "You find an article with many links, “10 ideas for small kitchens”. What is a good way to beat it?",
+   "choices": [
+    "Show 10 real kitchens with costs and plans",
+    "Publish “50 ideas” by adding 40 weak ones",
+    "Copy the ten ideas with longer sentences",
+    "Send 1,000 automatic messages asking for links"
+   ],
+   "answer": 0,
+   "explain": "Better means more useful, not only longer. Original material gives other sites a reason to mention you.",
+   "variants": [
+    {
+     "prompt": "What comes after publishing the improved article in this method?",
+     "choices": [
+      "Contacting relevant sites one by one",
+      "Buying links on a list of 500 sites",
+      "Deleting the older articles of your site",
+      "Changing its address every week"
+     ],
+     "answer": 0,
+     "explain": "The last step is to tell people who may find it useful. Buying links would break the spam policies."
+    },
+    {
+     "prompt": "Why does this method often fail?",
+     "choices": [
+      "A longer list is not a better answer",
+      "Google blocks articles with a number",
+      "Good articles must never be contacted",
+      "It works only for websites about towers"
+     ],
+     "answer": 0,
+     "explain": "If nothing new is offered, nobody has a reason to change the page they already recommend."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:15",
+   "unitId": "mkt-seo-2",
+   "prompt": "An editor changes the date of 50 articles without touching the text. What does Google think of it?",
+   "choices": [
+    "It brings nothing: the content is the same",
+    "It is the best way to look much more relevant",
+    "It is required at least once every year",
+    "It works if all the dates are identical"
+   ],
+   "answer": 0,
+   "explain": "Google lists changing dates to seem fresh among the warning signs. Update what readers need.",
+   "variants": [
+    {
+     "prompt": "Which page should be updated first?",
+     "choices": [
+      "A guide with visits and outdated prices",
+      "A page without visits on a closed shop",
+      "A legal page that is still correct",
+      "An article that ranks first and is exact"
+     ],
+     "answer": 0,
+     "explain": "It is read and it is wrong: correcting it helps people immediately and protects the traffic."
+    },
+    {
+     "prompt": "“Let us delete all our articles older than two years to look fresh.” What do you answer?",
+     "choices": [
+      "Age is no reason: judge usefulness",
+      "Yes: Google counts the age of pages",
+      "Yes, but keep those with images",
+      "No: deletion is technically impossible"
+     ],
+     "answer": 0,
+     "explain": "Google says removing old content to make a site seem fresh does not help rankings."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:16",
+   "unitId": "mkt-seo-2",
+   "prompt": "Which alt text is best for the photo of a product?",
+   "choices": [
+    "Red ceramic teapot with a bamboo handle",
+    "teapot teapots buy teapot cheap teapot",
+    "image_2045_final.jpg",
+    "Photo"
+   ],
+   "answer": 0,
+   "explain": "It describes what the image shows, in a few natural words. It helps blind people and image search.",
+   "variants": [
+    {
+     "prompt": "An image is purely decorative, such as a wavy line. Which alt text is right?",
+     "choices": [
+      "An empty alt attribute",
+      "“Decorative wavy line image”",
+      "The main keyword of the page",
+      "The name of the designer"
+     ],
+     "answer": 0,
+     "explain": "Screen readers then skip the image. A description would only disturb the reading."
+    },
+    {
+     "prompt": "An image is used as a link to the cart. What does its alt text also do?",
+     "choices": [
+      "It acts as the text of the link",
+      "It sets the price of the product",
+      "It hides the image on phones",
+      "It makes the image load faster"
+     ],
+     "answer": 0,
+     "explain": "For image links, Google uses the alt attribute as anchor text. Without it, the link says nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:17",
+   "unitId": "mkt-seo-2",
+   "prompt": "Your product photos are set as CSS backgrounds and never appear in Google Images. Why?",
+   "choices": [
+    "Google does not index CSS backgrounds",
+    "The photos have too many colors",
+    "Google Images shows only drawings and maps",
+    "Product photos are not accepted"
+   ],
+   "answer": 0,
+   "explain": "Use a real img element with a source. Google finds images there, not in style sheets.",
+   "variants": [
+    {
+     "prompt": "Which file name helps the most?",
+     "choices": [
+      "blue-wool-scarf.jpg",
+      "IMG00023.jpg",
+      "photo-final-2.jpg",
+      "scarf-scarf-scarf-buy-scarf.jpg"
+     ],
+     "answer": 0,
+     "explain": "A short, descriptive name gives a light clue about the subject. Repeating a keyword adds nothing."
+    },
+    {
+     "prompt": "Where should you place an image of a repair step?",
+     "choices": [
+      "Next to the text explaining that step",
+      "At the bottom, with all the others",
+      "On a separate page without any text at all",
+      "Only in the site’s footer"
+     ],
+     "answer": 0,
+     "explain": "Google uses nearby text and captions to understand an image, and readers need it at that point."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-2:x:18",
+   "unitId": "mkt-seo-2",
+   "prompt": "A training site puts 20 videos on one page and none shows up in Google’s video results. What do you change?",
+   "choices": [
+    "One page per video, with the video in front",
+    "One page with 40 videos instead of 20",
+    "The same page with smaller thumbnails",
+    "The color of the play button on each video"
+   ],
+   "answer": 0,
+   "explain": "To be eligible, a video needs an indexed page where watching it is the main purpose.",
+   "variants": [
+    {
+     "prompt": "The thumbnail address of your videos changes every hour. What is the risk?",
+     "choices": [
+      "Google may fail to index the videos",
+      "The videos are shown twice as often",
+      "The videos are converted into images",
+      "The page loses its title in the results"
+     ],
+     "answer": 0,
+     "explain": "Google asks for a unique and stable thumbnail address for each video."
+    },
+    {
+     "prompt": "Your page with a video is not indexed. Can the video still appear in video results?",
+     "choices": [
+      "No: the page must be indexed first",
+      "Yes: videos are always indexed alone",
+      "Yes, if it is longer than ten minutes",
+      "No, unless the video has no sound"
+     ],
+     "answer": 0,
+     "explain": "The page hosting the video must be in the index and perform well before the video is considered."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-seo-2:x:19",
+   "unitId": "mkt-seo-2",
+   "title": "Sixty articles, no visits",
+   "scenario": "Nora’s hiking shop has published 60 AI-written articles in a month. “Best hiking boots”, “Top hiking boots” and “Good hiking boots” say the same thing. One article gives a wrong first-aid tip. The shop repairs boots every day, but no page mentions it.",
+   "steps": [
+    {
+     "prompt": "What is the most urgent task?",
+     "choices": [
+      "Correct the first-aid mistake",
+      "Write 60 more articles",
+      "Change all publication dates",
+      "Add keywords to the titles"
+     ],
+     "answer": 0,
+     "feedback": "Wrong advice can hurt people. Facts must be checked by hand before publishing."
+    },
+    {
+     "prompt": "What does she do with the three articles about boots?",
+     "choices": [
+      "Merge them into one tested guide",
+      "Keep them and add a fourth one",
+      "Swap their titles every week",
+      "Put the three texts on the home page"
+     ],
+     "answer": 0,
+     "feedback": "They answer the same need. One page with real tests will serve readers better."
+    },
+    {
+     "prompt": "Which new topic is the most promising?",
+     "choices": [
+      "Repairing a sole, with photos of real cases",
+      "The definition of the word “hiking”",
+      "A list of all the highest mountains in the world",
+      "A summary of a rival’s article on socks"
+     ],
+     "answer": 0,
+     "feedback": "The shop has unique experience here, and it matches a service it sells."
+    }
+   ],
+   "explain": "Fewer pages, checked facts and your own experience: that is what makes content worth finding."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:1",
+   "unitId": "mkt-seo-3",
+   "prompt": "A page has no link from any other page and is not in the sitemap. What is the likely result?",
+   "choices": [
+    "Google may never discover it",
+    "Google finds it within one hour",
+    "Google ranks it as a new page",
+    "Google reports it as spam"
+   ],
+   "answer": 0,
+   "explain": "Google discovers pages through links and sitemaps. A page outside both is almost invisible.",
+   "variants": [
+    {
+     "prompt": "Which problem prevents Google from reading a page?",
+     "choices": [
+      "A login is required to open it",
+      "Its text contains 200 words",
+      "Its title is written in lowercase",
+      "Its photos are in black and white"
+     ],
+     "answer": 0,
+     "explain": "Googlebot browses without an account. Anything behind a login cannot be read."
+    },
+    {
+     "prompt": "In which order do these stages happen?",
+     "choices": [
+      "The page is crawled, then indexed",
+      "The page is indexed, then crawled",
+      "Both stages happen at the same time",
+      "Only one of the two stages is needed"
+     ],
+     "answer": 0,
+     "explain": "Google must first access the content before it can analyze and store it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:2",
+   "unitId": "mkt-seo-3",
+   "prompt": "A confidential PDF is blocked in robots.txt, yet its address appears in Google. Why?",
+   "choices": [
+    "Blocking access does not block indexing",
+    "The file must be written in capitals",
+    "Google never reads the robots.txt file of a site",
+    "PDF files are exempt from every rule"
+   ],
+   "answer": 0,
+   "explain": "If other pages link to it, Google can list the address without reading it. Use a password for confidential files.",
+   "variants": [
+    {
+     "prompt": "What is robots.txt a good tool for?",
+     "choices": [
+      "Avoiding the crawl of endless useless URLs",
+      "Protecting the private data of customers",
+      "Removing an old page from Google results",
+      "Choosing the title displayed in the results"
+     ],
+     "answer": 0,
+     "explain": "It manages crawling. It does not protect anything: anyone can read the file and open the addresses."
+    },
+    {
+     "prompt": "The file contains “Disallow: /” for every bot after a redesign. What does it mean?",
+     "choices": [
+      "The whole site is closed to crawling",
+      "Only the home page may still be crawled",
+      "Every page is open to crawling",
+      "The site moves to another address"
+     ],
+     "answer": 0,
+     "explain": "The slash stands for everything. This line, often used on a test site, must be removed at launch."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:3",
+   "unitId": "mkt-seo-3",
+   "prompt": "A page has been crawled but declares another URL as canonical. Is it likely to be indexed on its own?",
+   "choices": [
+    "No: Google will tend to keep the other URL",
+    "Yes: the canonical tag forces its indexing",
+    "Yes: all crawled pages are always indexed",
+    "No: this tag blocks access to the page"
+   ],
+   "answer": 0,
+   "explain": "The page itself says that another version is the reference, so Google usually keeps that one.",
+   "variants": [
+    {
+     "prompt": "Which situation prevents a page from being indexed?",
+     "choices": [
+      "A noindex rule on the page",
+      "A photo without a caption",
+      "A title of only 20 characters",
+      "A link to another website"
+     ],
+     "answer": 0,
+     "explain": "It is an explicit request to stay out of the results. The others can be improved but block nothing."
+    },
+    {
+     "prompt": "Out of 500 pages crawled, 380 are indexed. What do you conclude?",
+     "choices": [
+      "Check whether the missing 120 matter",
+      "The site has been penalized by 24%",
+      "All 500 should be submitted each day",
+      "The 380 pages must be deleted first"
+     ],
+     "answer": 0,
+     "explain": "It is normal for some pages to stay out: duplicates, redirects, filters. Look at which ones are missing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:4",
+   "unitId": "mkt-seo-3",
+   "prompt": "You add noindex to a page and also block it in robots.txt. It stays in Google. Why?",
+   "choices": [
+    "Google can no longer see the noindex rule",
+    "The two rules must be on the same line",
+    "The noindex rule takes effect after a year",
+    "Google needs a third rule to confirm it"
+   ],
+   "answer": 0,
+   "explain": "To obey the rule, the bot must open the page. Remove the block and let Google come back.",
+   "variants": [
+    {
+     "prompt": "Which page is a good candidate for noindex?",
+     "choices": [
+      "The thank-you page after an order",
+      "The best-selling product page",
+      "The page that explains your services",
+      "The guide that brings the most visits"
+     ],
+     "answer": 0,
+     "explain": "It has no use in search results but must remain accessible to buyers."
+    },
+    {
+     "prompt": "Is noindex a good way to save crawling on a huge site?",
+     "choices": [
+      "No: the page is still crawled",
+      "Yes: the page is never visited again",
+      "Yes, but only for image files",
+      "No: it doubles the crawling"
+     ],
+     "answer": 0,
+     "explain": "Google must keep visiting the page to see the rule. To limit crawling, robots.txt is the right tool."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:5",
+   "unitId": "mkt-seo-3",
+   "prompt": "A lawyer wants a page to appear in Google but without one sensitive paragraph in the extract. What do you use?",
+   "choices": [
+    "data-nosnippet on that paragraph",
+    "noindex on the whole of the page",
+    "Disallow in robots.txt",
+    "A password on the page"
+   ],
+   "answer": 0,
+   "explain": "This attribute excludes a passage from extracts while the rest of the page stays usable.",
+   "variants": [
+    {
+     "prompt": "A page has both max-snippet:50 and nosnippet. What happens?",
+     "choices": [
+      "No extract is shown: the stricter wins",
+      "50 characters are shown in the results",
+      "The two rules cancel each other out",
+      "The page is removed from the index"
+     ],
+     "answer": 0,
+     "explain": "When rules conflict, Google applies the more restrictive one."
+    },
+    {
+     "prompt": "A publisher wants to limit the text of its articles used in AI Overviews. Which rule also acts there?",
+     "choices": [
+      "max-snippet",
+      "hreflang",
+      "lastmod",
+      "changefreq"
+     ],
+     "answer": 0,
+     "explain": "Google states that this limit applies to all forms of results, including AI Overviews."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:6",
+   "unitId": "mkt-seo-3",
+   "prompt": "Does a well-linked site with 40 pages need a sitemap?",
+   "choices": [
+    "Not necessarily: Google can follow the links",
+    "Yes: no page is indexed without one",
+    "Yes: it must have at least 100 pages in it first",
+    "No: it is forbidden below 500 pages"
+   ],
+   "answer": 0,
+   "explain": "Google says a site of about 500 pages or fewer with good internal links may not need one. It does no harm.",
+   "variants": [
+    {
+     "prompt": "Which site benefits most from a sitemap?",
+     "choices": [
+      "A new site with 9,000 products and few links",
+      "A one-page site for a wedding photographer",
+      "A blog with 12 articles linked to each other",
+      "A site that must remain private to a family"
+     ],
+     "answer": 0,
+     "explain": "Large sites, new sites and those with few external links are the cases where it helps the most."
+    },
+    {
+     "prompt": "You submit a sitemap with 300 URLs. What does Google commit to?",
+     "choices": [
+      "Nothing: it is a hint, not an order",
+      "Indexing all 300 URLs within a day",
+      "Ranking these 300 URLs before others",
+      "Reading only these 300 URLs of the site"
+     ],
+     "answer": 0,
+     "explain": "Submitting a list helps discovery. Google does not promise to crawl or index each address."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:7",
+   "unitId": "mkt-seo-3",
+   "prompt": "A site has 130,000 URLs to declare. How many sitemap files are needed at minimum?",
+   "choices": [
+    "3",
+    "1",
+    "2",
+    "13"
+   ],
+   "answer": 0,
+   "explain": "The limit is 50,000 URLs per file: 130,000 / 50,000 = 2.6, so 3 files.",
+   "variants": [
+    {
+     "prompt": "Every night, a tool sets today’s date on every URL of the sitemap. What is the effect?",
+     "choices": [
+      "Google stops trusting these dates",
+      "Google crawls the entire site each night",
+      "Google ranks the pages as brand-new ones",
+      "Google removes the pages without a date"
+     ],
+     "answer": 0,
+     "explain": "The date is used only when it is consistently accurate. It must reflect a real change."
+    },
+    {
+     "prompt": "An audit asks you to fill in “priority: 1.0” in the sitemap. What does Google do with it?",
+     "choices": [
+      "It ignores this value",
+      "It crawls the page first",
+      "It gives the page a bonus",
+      "It rejects the whole file"
+     ],
+     "answer": 0,
+     "explain": "Google ignores priority and changefreq. Spend your time on correct addresses and true dates."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:8",
+   "unitId": "mkt-seo-3",
+   "prompt": "Which address does Google’s advice favor?",
+   "choices": [
+    "/garden/wooden-bench",
+    "/garden/wooden_bench",
+    "/garden/woodenbench",
+    "/g/p?id=93&s=7f3a"
+   ],
+   "answer": 0,
+   "explain": "Hyphens separate the words clearly. Google recommends them over underscores.",
+   "variants": [
+    {
+     "prompt": "An old page works well but its address is not perfect. Should you change it?",
+     "choices": [
+      "No: moving it has a cost for little gain",
+      "Yes: a perfect address is a top factor",
+      "Yes: every address must change each year",
+      "No, except to add more keywords to it"
+     ],
+     "answer": 0,
+     "explain": "Words in the address have hardly any effect on rankings. A change requires a redirect and brings fluctuations."
+    },
+    {
+     "prompt": "Your site gives each visitor a session number in the URL. What is the problem?",
+     "choices": [
+      "The same page gets countless addresses",
+      "The visitor can no longer read the page",
+      "The page is limited to a single visitor",
+      "The number replaces the title in Google"
+     ],
+     "answer": 0,
+     "explain": "The bot can meet the same content under thousands of addresses. Keep the session in a cookie."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:9",
+   "unitId": "mkt-seo-3",
+   "prompt": "The owner of a 300-page site worries about crawl budget. What do you say?",
+   "choices": [
+    "It is not a concern at this size",
+    "Buy more budget from Google",
+    "Delete half of the site’s pages today",
+    "Hide the site from other bots"
+   ],
+   "answer": 0,
+   "explain": "Google addresses this advice to sites with more than a million pages, or over 10,000 pages that change daily.",
+   "variants": [
+    {
+     "prompt": "A site with 3 million URLs has new products discovered three weeks late. Where do you start?",
+     "choices": [
+      "Block useless URLs and speed up the server",
+      "Send each product page by email to Google",
+      "Write longer descriptions for old products",
+      "Change the color of the category pages"
+     ],
+     "answer": 0,
+     "explain": "Fewer useless addresses and faster answers leave more room for the pages that matter."
+    },
+    {
+     "prompt": "What do the two halves of crawl budget cover?",
+     "choices": [
+      "What the server can take, what Google wants",
+      "What you pay per month and what you pay per page",
+      "The number of words and of images",
+      "The visits by phone and by computer"
+     ],
+     "answer": 0,
+     "explain": "Google speaks of crawl capacity and crawl demand. Raising one without the other changes little."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:10",
+   "unitId": "mkt-seo-3",
+   "prompt": "A product is discontinued with no equivalent. What should its page return?",
+   "choices": [
+    "A 404 or a 410 code",
+    "A redirect to the home page",
+    "A 200 code with an empty page",
+    "A 500 code until the next season"
+   ],
+   "answer": 0,
+   "explain": "It is an honest answer. Sending everyone to the home page confuses visitors and can be read as a soft 404.",
+   "variants": [
+    {
+     "prompt": "A consultant asks for 410 instead of 404 “because it is much stronger”. What does Google say?",
+     "choices": [
+      "It treats both the same way",
+      "410 is reserved for images",
+      "404 brings a manual action",
+      "410 keeps the page in the index"
+     ],
+     "answer": 0,
+     "explain": "All 4xx codes except 429 are handled alike: the content is not indexed."
+    },
+    {
+     "prompt": "Search Console lists 60 deleted pages as “not found”. Is it serious?",
+     "choices": [
+      "No, if those pages were meant to go",
+      "Yes: each error lowers the whole site",
+      "Yes: the limit is 50 errors per site",
+      "No, because Google ignores all errors"
+     ],
+     "answer": 0,
+     "explain": "It is normal for deleted pages. Only fix the ones that should exist or that have an equivalent."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:11",
+   "unitId": "mkt-seo-3",
+   "prompt": "A site must close for four hours of maintenance. Which answer is right?",
+   "choices": [
+    "503: temporarily unavailable",
+    "404: page not found",
+    "200 with “back soon” on every page",
+    "301 to a competitor’s site"
+   ],
+   "answer": 0,
+   "explain": "This code says that the problem is on the server and temporary. Indexed pages are kept in the meantime.",
+   "variants": [
+    {
+     "prompt": "The server returns 500 to a third of requests for a month. What do you expect?",
+     "choices": [
+      "Less crawling, then pages leaving the index",
+      "No effect: Google waits for as long as it is needed",
+      "A better ranking for the pages that work",
+      "A manual action for bad hosting"
+     ],
+     "answer": 0,
+     "explain": "Google slows down in proportion to the errors, and addresses that keep failing are eventually dropped."
+    },
+    {
+     "prompt": "Google crawls much less since Monday, and the log is full of 429 codes. What do they mean?",
+     "choices": [
+      "The server says it gets too many requests",
+      "The pages have moved to a new address",
+      "The visitors must pay in order to read the page",
+      "The language of the page is unknown"
+     ],
+     "answer": 0,
+     "explain": "Google treats 429 as a sign of overload and slows down. Check your protection or server limits."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:12",
+   "unitId": "mkt-seo-3",
+   "prompt": "A page shows “Product not found” but returns code 200. What do you fix?",
+   "choices": [
+    "The status code: it should be 404",
+    "The message: it should be longer",
+    "The color of the message text",
+    "The number of links in the menu"
+   ],
+   "answer": 0,
+   "explain": "The server says “success” while the reader sees an error. Both must tell the same story.",
+   "variants": [
+    {
+     "prompt": "All deleted products redirect to the home page. How can Google see this?",
+     "choices": [
+      "As soft 404s",
+      "As featured snippets",
+      "As a sitemap",
+      "As new products"
+     ],
+     "answer": 0,
+     "explain": "The home page does not replace a product. Redirect to a true equivalent, or return 404."
+    },
+    {
+     "prompt": "Which page risks being classified as a soft 404?",
+     "choices": [
+      "A category with no products or text",
+      "A short page with only opening hours",
+      "A long guide with ten photos",
+      "A contact form with an address"
+     ],
+     "answer": 0,
+     "explain": "An empty page has nothing to offer. A short but useful page is not concerned."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:13",
+   "unitId": "mkt-seo-3",
+   "prompt": "Your most linked guide moved, and old internal links now lead to a 404. What do you do?",
+   "choices": [
+    "Redirect it and update your links",
+    "Delete the links and the new guide",
+    "Wait until readers find the new page",
+    "Add the old address to robots.txt"
+   ],
+   "answer": 0,
+   "explain": "The redirect saves visitors coming from elsewhere. Your own links should point straight to the new address.",
+   "variants": [
+    {
+     "prompt": "Another site links to one of your pages with a typo in the address. What is the simplest fix on your side?",
+     "choices": [
+      "Redirect the wrong address to the right page",
+      "Copy the page under the wrong address too",
+      "Rename your page to match the typing error",
+      "Ask Google to correct the other website"
+     ],
+     "answer": 0,
+     "explain": "You recover visitors and the value of the link without depending on the other site."
+    },
+    {
+     "prompt": "A broken link goes to a site that has closed. What helps the reader most?",
+     "choices": [
+      "A link to another reliable source",
+      "The same link in a smaller font",
+      "A link to your own home page",
+      "A warning at the very top of the page"
+     ],
+     "answer": 0,
+     "explain": "The reader wanted the information. Replace the source, or remove the link if nothing is equivalent."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:14",
+   "unitId": "mkt-seo-3",
+   "prompt": "Your prices appear only after JavaScript has run. What is the main risk with Google?",
+   "choices": [
+    "A delay, or missing content if it fails",
+    "A ban, as scripts are not allowed at all",
+    "A higher crawl limit for the entire site",
+    "A translation of the prices into dollars"
+   ],
+   "answer": 0,
+   "explain": "Google can run scripts, but later, and an error can leave the page empty. Key content in the HTML is safer.",
+   "variants": [
+    {
+     "prompt": "Your scripts are blocked in robots.txt. What does Google see?",
+     "choices": [
+      "The page without what these scripts add",
+      "The full page, as in any browser",
+      "A copy of the page from last year",
+      "The source code in place of the whole page"
+     ],
+     "answer": 0,
+     "explain": "Google does not run blocked files. Allow the resources needed to display the page."
+    },
+    {
+     "prompt": "How do you check what Google sees on a page built with JavaScript?",
+     "choices": [
+      "Inspect the URL and view the rendered page",
+      "Print the page and measure the margins",
+      "Count the scripts that are loaded by the browser",
+      "Disconnect from the internet and reload"
+     ],
+     "answer": 0,
+     "explain": "URL Inspection shows the HTML after rendering and a screenshot. Look for your main text there."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:15",
+   "unitId": "mkt-seo-3",
+   "prompt": "Your phone version hides half of the text found on the computer version. What does Google index?",
+   "choices": [
+    "Only what the mobile version contains",
+    "Only what the computer version contains",
+    "Both versions added to each other",
+    "The longer of the two versions"
+   ],
+   "answer": 0,
+   "explain": "Google uses the mobile version for indexing. Text missing there does not count.",
+   "variants": [
+    {
+     "prompt": "To save space on mobile, you place details in tabs that open. Is it acceptable?",
+     "choices": [
+      "Yes, if the content is in the page",
+      "No: every tab is seen as hidden text",
+      "No: tabs are forbidden on phones",
+      "Yes, but only for legal notices"
+     ],
+     "answer": 0,
+     "explain": "Google accepts accordions and tabs, as long as the content is loaded and equivalent to the computer version."
+    },
+    {
+     "prompt": "Which difference between mobile and computer versions is dangerous?",
+     "choices": [
+      "A noindex rule left on the mobile version",
+      "A menu displayed as a small icon on the phone",
+      "A smaller margin around the phone text",
+      "A single column instead of three on it"
+     ],
+     "answer": 0,
+     "explain": "Google reads the rules of the mobile version. This mistake can remove the pages from the results."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:16",
+   "unitId": "mkt-seo-3",
+   "prompt": "Customer reviews load only after a click on “Show reviews”. What does Google do?",
+   "choices": [
+    "It does not click, so it misses them",
+    "It clicks on every button of the page",
+    "It asks the owner to open them",
+    "It counts them twice in the page"
+   ],
+   "answer": 0,
+   "explain": "Google does not trigger actions such as clicking or swiping. Load important content without waiting for one.",
+   "variants": [
+    {
+     "prompt": "Which image should not be loaded late?",
+     "choices": [
+      "The large photo at the top of the page",
+      "The tenth photo of a long gallery",
+      "The small logo of a partner in the footer",
+      "The portrait below the comments"
+     ],
+     "answer": 0,
+     "explain": "It is visible at once. Delaying it slows the display that the reader is waiting for."
+    },
+    {
+     "prompt": "Why delay images far down the page?",
+     "choices": [
+      "The visible part loads faster",
+      "Google gives a bonus per image",
+      "The images gain in sharpness",
+      "The page needs fewer words"
+     ],
+     "answer": 0,
+     "explain": "The browser first spends the connection on what the reader sees."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:17",
+   "unitId": "mkt-seo-3",
+   "prompt": "A shoe category offers 10 sizes, 8 colors and 5 brands. How many three-filter combinations?",
+   "choices": [
+    "400",
+    "23",
+    "80",
+    "4,000"
+   ],
+   "answer": 0,
+   "explain": "10 x 8 x 5 = 400, for one category. Adding sorting or prices multiplies this again.",
+   "variants": [
+    {
+     "prompt": "These filter pages are useless in Google. What does Google recommend to save crawling?",
+     "choices": [
+      "Block their addresses in robots.txt",
+      "Submit them all in the sitemap",
+      "Link to all of them from the home page",
+      "Give them all the same title"
+     ],
+     "answer": 0,
+     "explain": "If you do not need them in results, preventing their crawl is the most effective choice."
+    },
+    {
+     "prompt": "Many people search for “red running shoes”. What do you do with this filter?",
+     "choices": [
+      "Make it a real page, linked and unique",
+      "Block it like all of the other filters",
+      "Create it in 30 slightly different forms",
+      "Hide it at the bottom of the site map"
+     ],
+     "answer": 0,
+     "explain": "Some combinations meet a real need. Choose a few and treat them as true category pages."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-3:x:18",
+   "unitId": "mkt-seo-3",
+   "prompt": "A page removed with the tool in January comes back in July. Why?",
+   "choices": [
+    "The removal lasts about six months",
+    "Google restores pages each summer",
+    "The page was too popular to be hidden",
+    "The tool works only for new websites"
+   ],
+   "answer": 0,
+   "explain": "The tool hides quickly but temporarily. The page itself had to be deleted, protected or set to noindex.",
+   "variants": [
+    {
+     "prompt": "A customer’s personal data appears on one of your pages in Google. What is the right order?",
+     "choices": [
+      "Remove the data, then ask for removal",
+      "Wait for Google’s next natural visit",
+      "Ask for removal and leave the page as is",
+      "Add the page to robots.txt and stop there"
+     ],
+     "answer": 0,
+     "explain": "First fix the source, which protects the person everywhere. The tool then speeds up the effect in Google."
+    },
+    {
+     "prompt": "Can this tool hide a rival’s page?",
+     "choices": [
+      "No: only pages of a site you own",
+      "Yes, if you rank just below it",
+      "Yes, but for one week at most",
+      "No, unless the rival has no logo"
+     ],
+     "answer": 0,
+     "explain": "It works on properties you have verified. There are other forms for legal or personal data requests."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-seo-3:x:19",
+   "unitId": "mkt-seo-3",
+   "title": "A launch that goes silent",
+   "scenario": "A furniture store launches its new site. Two weeks later, no page appears in Google. The robots.txt file still says “Disallow: /”. Filters have created 60,000 addresses. Discontinued products show “Oops” with a code 200.",
+   "steps": [
+    {
+     "prompt": "What is the first thing to fix?",
+     "choices": [
+      "Remove the line that blocks the whole site",
+      "Write new texts for the discontinued products",
+      "Submit the 60,000 filter addresses to Google",
+      "Shorten the titles of the category pages"
+     ],
+     "answer": 0,
+     "feedback": "As long as the site is closed to crawling, no other fix can be seen by Google."
+    },
+    {
+     "prompt": "How do you handle the filter addresses?",
+     "choices": [
+      "Block the useless ones, keep a few real pages",
+      "Redirect all of them to the contact page",
+      "Put a noindex in the robots.txt file itself",
+      "Let Google crawl everything twice a week"
+     ],
+     "answer": 0,
+     "feedback": "You save crawling for products and categories, and keep the few combinations that people search for."
+    },
+    {
+     "prompt": "What should the discontinued product pages return?",
+     "choices": [
+      "404, or a redirect to a true equivalent",
+      "200 with a longer apology message",
+      "503 until the product returns to the shop one day",
+      "403 for visitors who have no account"
+     ],
+     "answer": 0,
+     "feedback": "The code must match reality. A close replacement deserves a redirect, otherwise “not found” is right."
+    }
+   ],
+   "explain": "Open the door first, then clean the corridors: access, useful addresses, honest codes."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:1",
+   "unitId": "mkt-seo-4",
+   "prompt": "Your product exists at three addresses. Your links go to A, the sitemap lists B, the tag names C. What is the risk?",
+   "choices": [
+    "Google may choose a version you do not want",
+    "Google shows the three versions one after another",
+    "Google applies a penalty for each version",
+    "Google deletes the product from its index"
+   ],
+   "answer": 0,
+   "explain": "Conflicting signals leave Google to decide alone. Redirects, tags, links and sitemap must agree.",
+   "variants": [
+    {
+     "prompt": "Which signal is the weakest for choosing the reference version?",
+     "choices": [
+      "Being listed in the sitemap",
+      "A permanent redirect",
+      "A rel=\"canonical\" tag",
+      "They all have equal weight"
+     ],
+     "answer": 0,
+     "explain": "Google calls redirects and canonical tags strong signals, and the sitemap a weak one. They add up."
+    },
+    {
+     "prompt": "Google chose another address than your canonical tag. Is this a malfunction?",
+     "choices": [
+      "No: the tag is a signal, not an order",
+      "Yes: the tag must always be strictly obeyed",
+      "Yes: the site was probably hacked",
+      "No: Google picks one at random"
+     ],
+     "answer": 0,
+     "explain": "Google weighs all the signals. Check your links, redirects and the similarity of the two pages."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:2",
+   "unitId": "mkt-seo-4",
+   "prompt": "Page /shoes?sort=price shows the same products as /shoes. What do you put in its head?",
+   "choices": [
+    "A canonical tag toward /shoes",
+    "A canonical tag toward the home page",
+    "A noindex on the page /shoes",
+    "A hreflang tag toward /shoes"
+   ],
+   "answer": 0,
+   "explain": "It tells search engines that the sorted version is a variant of the main page.",
+   "variants": [
+    {
+     "prompt": "All the pages of a site declare the home page as canonical. What may happen?",
+     "choices": [
+      "Pages disappear in favor of the home page",
+      "Every page gains the strength of the home page",
+      "The home page loads more slowly on phones",
+      "Nothing at all: this is the usual setting"
+     ],
+     "answer": 0,
+     "explain": "The site says that each page is a copy of the home page. Each page should usually name itself."
+    },
+    {
+     "prompt": "How should the address in this tag be written?",
+     "choices": [
+      "In full, starting with https://",
+      "As a short path, such as /shoes",
+      "In capitals, with no hyphens",
+      "With the word “canonical” in it"
+     ],
+     "answer": 0,
+     "explain": "Google recommends absolute addresses, which avoid errors when the page is served from several places."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:3",
+   "unitId": "mkt-seo-4",
+   "prompt": "A client panics: “Our site has duplicate content, Google will punish us!” What do you answer?",
+   "choices": [
+    "No penalty, but choose one main version",
+    "Yes: remove the whole site for thirty days",
+    "Yes, unless both texts are in bold",
+    "No, and there is nothing to improve"
+   ],
+   "answer": 0,
+   "explain": "Google says this will not cause a manual action. It is inefficient, so consolidating is still useful.",
+   "variants": [
+    {
+     "prompt": "Which case can really be a problem under the spam policies?",
+     "choices": [
+      "Copying other sites’ articles in bulk",
+      "A print version of your own page",
+      "A product placed in two categories",
+      "A site reachable with and without www"
+     ],
+     "answer": 0,
+     "explain": "Taking content from others without adding value is scraping. The three others are ordinary technical duplicates."
+    },
+    {
+     "prompt": "Two of your pages are nearly identical, but only one is indexed. What do you conclude?",
+     "choices": [
+      "Google grouped them and kept one",
+      "The missing page has been penalized",
+      "The index has no space left for you",
+      "The two pages were indexed as one ad"
+     ],
+     "answer": 0,
+     "explain": "This is the normal treatment of duplicates. Make sure the version kept is the one you prefer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:4",
+   "unitId": "mkt-seo-4",
+   "prompt": "Your page /offer-2025 is replaced for good by /offers. Which redirect do you use?",
+   "choices": [
+    "301",
+    "302",
+    "404",
+    "200"
+   ],
+   "answer": 0,
+   "explain": "The move is final, so the redirect is permanent. Google then favors the new address.",
+   "variants": [
+    {
+     "prompt": "You remove the redirects one month after changing your domain. What do you risk?",
+     "choices": [
+      "Losing visitors and value from old links",
+      "Nothing: one month is the official limit",
+      "A faster site and much better rankings",
+      "A second indexing of the old domain name"
+     ],
+     "answer": 0,
+     "explain": "Google advises keeping them as long as possible, and for at least one year."
+    },
+    {
+     "prompt": "An old page has excellent links. Where do you redirect it?",
+     "choices": [
+      "To the page that covers the same need",
+      "To the home page in each and every situation",
+      "To the page with the fewest visits",
+      "To a page about any other subject"
+     ],
+     "answer": 0,
+     "explain": "The redirect makes sense for the visitor and for Google if the new page truly replaces the old one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:5",
+   "unitId": "mkt-seo-4",
+   "prompt": "A page is under construction for five days, and visitors go elsewhere in the meantime. Which code?",
+   "choices": [
+    "302: temporary",
+    "301: permanent",
+    "410: gone",
+    "500: error"
+   ],
+   "answer": 0,
+   "explain": "The original will return. This code indicates that its address should stay the reference.",
+   "variants": [
+    {
+     "prompt": "A 302 has been in place for two years on a page that will never return. What do you do?",
+     "choices": [
+      "Turn it into a permanent redirect",
+      "Add a second 302 in front of it",
+      "Leave it: age makes it permanent",
+      "Delete the new page and start again"
+     ],
+     "answer": 0,
+     "explain": "The signal should match reality. A permanent move calls for a permanent code."
+    },
+    {
+     "prompt": "For an A/B test, half of the visitors go to version B for two weeks. Which redirect fits?",
+     "choices": [
+      "A temporary one",
+      "A permanent one",
+      "None: return a 404",
+      "A chain of three"
+     ],
+     "answer": 0,
+     "explain": "The test will end and the original address must stay in the results."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:6",
+   "unitId": "mkt-seo-4",
+   "prompt": "A redirects to B, B to C, C to D. What is the best repair?",
+   "choices": [
+    "Redirect A, B and C straight to D",
+    "Add E to complete the series",
+    "Delete D and return to page A",
+    "Turn the three redirects into 404s"
+   ],
+   "answer": 0,
+   "explain": "One hop is enough for everybody. Each extra step slows the visitor down.",
+   "variants": [
+    {
+     "prompt": "How many hops can Googlebot follow in a chain?",
+     "choices": [
+      "Up to 10, but aim for one",
+      "Only one, then it stops",
+      "Up to 100 if they are fast",
+      "As many as there are pages"
+     ],
+     "answer": 0,
+     "explain": "Google gives 10 as the maximum, and advises going directly, or keeping three hops at most, and always fewer than five."
+    },
+    {
+     "prompt": "A redirects to B and B redirects to A. What does the visitor see?",
+     "choices": [
+      "An error: the page never opens",
+      "Page A, then page B every second",
+      "The home page of the website",
+      "Both pages side by side"
+     ],
+     "answer": 0,
+     "explain": "It is a loop. The browser gives up after several attempts, and Google cannot index either page."
+    }
+   ]
+  },
+  {
+   "kind": "order",
+   "key": "mkt-seo-4:x:7",
+   "unitId": "mkt-seo-4",
+   "prompt": "Put the steps of a site move in the right order.",
+   "steps": [
+    "List the old addresses and match each with a new one",
+    "Test the new site before opening it",
+    "Switch on the permanent redirects",
+    "Submit the new sitemap and watch both sites"
+   ],
+   "explain": "The map comes first: without it, redirects are improvised and pages are lost."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:8",
+   "unitId": "mkt-seo-4",
+   "prompt": "A shop changes its domain, and traffic falls by 12% in the first two weeks. What do you do?",
+   "choices": [
+    "Check redirects and errors, then keep watching",
+    "Return to the old domain on the same evening",
+    "Change the domain a second time right away",
+    "Remove all redirects to speed up the process"
+   ],
+   "answer": 0,
+   "explain": "Google announces temporary fluctuation. The point is to check that nothing is broken, not to undo the move.",
+   "variants": [
+    {
+     "prompt": "You plan to change the domain, the design and all the texts on the same day. What is the danger?",
+     "choices": [
+      "You will not know what caused a drop",
+      "Google refuses three changes in a day",
+      "The new design hides the redirects",
+      "The texts must be older than the domain"
+     ],
+     "answer": 0,
+     "explain": "With everything changed at once, diagnosis becomes very hard. Separate the steps when you can."
+    },
+    {
+     "prompt": "After the move, your own menus still use the old addresses. Is it a problem?",
+     "choices": [
+      "Yes: link directly to the new addresses",
+      "No: the redirects make links useless",
+      "Yes: menus must never contain any links",
+      "No: Google reads only the old addresses"
+     ],
+     "answer": 0,
+     "explain": "Each click goes through a redirect for nothing. Update what you control."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:9",
+   "unitId": "mkt-seo-4",
+   "prompt": "Your site is reachable in both HTTP and HTTPS. What is the right setup?",
+   "choices": [
+    "Redirect every HTTP address to HTTPS",
+    "Keep both versions and wait",
+    "Redirect every HTTPS address to HTTP",
+    "Use HTTPS on the home page only"
+   ],
+   "answer": 0,
+   "explain": "One secure version remains, for visitors and for search engines.",
+   "variants": [
+    {
+     "prompt": "The site’s certificate expired last night. What do visitors see?",
+     "choices": [
+      "A security warning before the page",
+      "The page, with its images in gray",
+      "A search page from their browser",
+      "A smaller version of the same page"
+     ],
+     "answer": 0,
+     "explain": "Most people leave at this warning. An invalid certificate can also lead Google to prefer another version."
+    },
+    {
+     "prompt": "Does the secure protocol guarantee that a shop is honest?",
+     "choices": [
+      "No: it protects the exchange, not the intention",
+      "Yes: only honest shops can get a certificate",
+      "Yes: Google checks each of the shop’s orders",
+      "No: it only makes the images load in color"
+     ],
+     "answer": 0,
+     "explain": "A fraudulent site can also have a certificate. The padlock speaks about the connection alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:10",
+   "unitId": "mkt-seo-4",
+   "prompt": "The French page points to the English one, but the English page does not point back. What happens?",
+   "choices": [
+    "Google may ignore the annotation",
+    "Google translates the English page",
+    "Google shows both pages together",
+    "Google removes the French page"
+   ],
+   "answer": 0,
+   "explain": "Links between versions must be mutual, so that nobody can declare themselves a version of your page.",
+   "variants": [
+    {
+     "prompt": "What does each page of a group of five languages list?",
+     "choices": [
+      "The five versions, itself included",
+      "The four other versions only",
+      "The English version and nothing else",
+      "The version of the nearest country"
+     ],
+     "answer": 0,
+     "explain": "Each version lists the full set. This is the condition for Google to take the group into account."
+    },
+    {
+     "prompt": "A site sends each visitor to a language based on their IP address, with no choice. What is the risk?",
+     "choices": [
+      "Google may miss the other versions",
+      "Visitors receive two pages at once",
+      "The site can no longer be translated",
+      "The address of the site becomes private"
+     ],
+     "answer": 0,
+     "explain": "Google advises against automatic redirection: it can prevent people and bots from reaching all versions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:11",
+   "unitId": "mkt-seo-4",
+   "prompt": "Your site exists in Spanish and Italian. A visitor uses a phone set to Polish. Which page does x-default give?",
+   "choices": [
+    "The one you named for everyone else",
+    "The Spanish one, first in the alphabet",
+    "A Polish page translated by Google",
+    "No page: the visitor is blocked"
+   ],
+   "answer": 0,
+   "explain": "This value plays the role of a fallback. You choose the page, often a language selector.",
+   "variants": [
+    {
+     "prompt": "Which page is the best target for x-default?",
+     "choices": [
+      "A page to choose a country or language",
+      "The legal notice in the oldest language",
+      "The page with the fewest translations",
+      "A 404 page written in every language"
+     ],
+     "answer": 0,
+     "explain": "It lets the visitors decide. The international version of the home page can also be used."
+    },
+    {
+     "prompt": "Is x-default compulsory to use hreflang?",
+     "choices": [
+      "No, but it is recommended",
+      "Yes, or all the tags are refused",
+      "Yes, for sites in one language",
+      "No, it was removed in 2024"
+     ],
+     "answer": 0,
+     "explain": "It is an optional value, useful as soon as visitors speak a language that you do not cover."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:12",
+   "unitId": "mkt-seo-4",
+   "prompt": "A page is fast but a window covers all the text on arrival. What do you conclude?",
+   "choices": [
+    "Speed is only one part of the experience",
+    "Speed is enough: the rest has no effect",
+    "The window counts as unique content",
+    "The page earns points for the window"
+   ],
+   "answer": 0,
+   "explain": "Google advises looking at the whole, including intrusive windows, security and display on mobile.",
+   "variants": [
+    {
+     "prompt": "Your page is slow but gives by far the best answer. Can it still rank well?",
+     "choices": [
+      "Yes: relevance comes first",
+      "No: a slow page is excluded",
+      "Yes, but only in image results",
+      "No, unless its text is shorter"
+     ],
+     "answer": 0,
+     "explain": "Google can show the most relevant content even with a poor experience. A good one helps when many pages are helpful."
+    },
+    {
+     "prompt": "A tool promises “the official Google page experience score”. What do you think?",
+     "choices": [
+      "There is no single signal of this kind",
+      "The official score is out of 10",
+      "It is shown only to large companies",
+      "It is printed in the page’s source code"
+     ],
+     "answer": 0,
+     "explain": "Google explains that its systems use various signals. A tool’s score belongs to the tool."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:13",
+   "unitId": "mkt-seo-4",
+   "prompt": "A page has LCP 2.1 s, INP 180 ms and CLS 0.24. Which one needs work?",
+   "choices": [
+    "CLS",
+    "LCP",
+    "INP",
+    "None of them"
+   ],
+   "answer": 0,
+   "explain": "The targets are 2.5 s, 200 ms and 0.1. Only visual stability is off target.",
+   "variants": [
+    {
+     "prompt": "A page is good for 60% of its visits. Does it pass the assessment?",
+     "choices": [
+      "No: at least 75% of visits must be good",
+      "Yes: more than half of visits is enough",
+      "Yes: only the best visit is counted",
+      "No: 100% of visits must be good"
+     ],
+     "answer": 0,
+     "explain": "The assessment is made at the 75th percentile, separately for mobile and computers."
+    },
+    {
+     "prompt": "Your lab test is excellent, but real visitors have poor results. Which do you trust to judge?",
+     "choices": [
+      "The data from real visits",
+      "The test on your own computer",
+      "The average of the two results",
+      "Neither: wait for a third tool"
+     ],
+     "answer": 0,
+     "explain": "Real visitors have slower phones and networks. The lab is useful to find and test a fix."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:14",
+   "unitId": "mkt-seo-4",
+   "prompt": "The large photo at the top appears after 4.8 seconds. What do you try first?",
+   "choices": [
+    "Compress it and load it as a priority",
+    "Delay it until the visitor scrolls down",
+    "Add a second photo of the same size",
+    "Move the text below the photo"
+   ],
+   "answer": 0,
+   "explain": "It is often the largest element on screen. A lighter file, requested early, brings the measure down.",
+   "variants": [
+    {
+     "prompt": "What does LCP measure, exactly?",
+     "choices": [
+      "The display of the largest visible element",
+      "The complete loading of all the files",
+      "The time spent reading the first paragraph",
+      "The number of images above the menu"
+     ],
+     "answer": 0,
+     "explain": "It is a good clue to when the main content appears, even if other files are still loading."
+    },
+    {
+     "prompt": "The server takes 2 seconds to answer. Can the LCP be good?",
+     "choices": [
+      "It is very hard: only 0.5 s remains",
+      "Yes: the server time is not included",
+      "Yes: the target is 5 seconds",
+      "No: it would automatically be zero"
+     ],
+     "answer": 0,
+     "explain": "The clock starts when the visitor opens the page. With a target of 2.5 s, almost everything is used up by waiting."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:15",
+   "unitId": "mkt-seo-4",
+   "prompt": "A visitor taps “Filter” and nothing moves for 600 ms. Which measure is affected?",
+   "choices": [
+    "INP",
+    "LCP",
+    "CLS",
+    "CTR"
+   ],
+   "answer": 0,
+   "explain": "It measures the delay before a visible reaction. Above 500 ms, it is considered poor.",
+   "variants": [
+    {
+     "prompt": "What often causes a bad INP?",
+     "choices": [
+      "Long scripts that keep the browser busy",
+      "A title that is too long for the screen",
+      "Photos that have no alternative text",
+      "A page with very few internal links"
+     ],
+     "answer": 0,
+     "explain": "While a script is running, the browser cannot react. Cut long tasks and remove useless scripts."
+    },
+    {
+     "prompt": "The first click is quick, but every following one is slow. Can the INP be bad?",
+     "choices": [
+      "Yes: it covers the whole visit",
+      "No: only the first click counts",
+      "No: clicks are never measured",
+      "Yes, but on computers only"
+     ],
+     "answer": 0,
+     "explain": "That is the difference with the former FID, which looked at the first interaction alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:16",
+   "unitId": "mkt-seo-4",
+   "prompt": "You are about to tap “Cancel” when a banner pushes the page down, and you tap “Buy”. What is to blame?",
+   "choices": [
+    "A layout shift, measured by CLS",
+    "A slow server, measured by LCP",
+    "A slow response, measured by INP",
+    "A bad title, measured by CTR"
+   ],
+   "answer": 0,
+   "explain": "The content moved without any action from you. It is exactly what this measure tracks.",
+   "variants": [
+    {
+     "prompt": "How do you prevent images from pushing the text while loading?",
+     "choices": [
+      "Give their width and height in the code",
+      "Load them all at the end of the visit",
+      "Convert them to black and white",
+      "Place them inside a table of links"
+     ],
+     "answer": 0,
+     "explain": "The browser reserves the space in advance, so nothing moves when the image arrives."
+    },
+    {
+     "prompt": "A menu opens and moves the content just after the visitor taps it. Does this count as a bad shift?",
+     "choices": [
+      "No: the visitor expected it",
+      "Yes: any movement is counted",
+      "Yes, if the menu has 5 entries",
+      "No, unless the page is long"
+     ],
+     "answer": 0,
+     "explain": "Shifts that quickly follow an action are excluded. The unexpected ones are the problem."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:17",
+   "unitId": "mkt-seo-4",
+   "prompt": "An audit dated 2026 recommends “improving your FID”. What does it reveal?",
+   "choices": [
+    "The audit relies on a retired metric",
+    "The site is ahead of its rivals",
+    "The FID was made compulsory again",
+    "The audit concerns images only"
+   ],
+   "answer": 0,
+   "explain": "INP replaced it in March 2024. Ask for an analysis based on current measures.",
+   "variants": [
+    {
+     "prompt": "Why was FID replaced?",
+     "choices": [
+      "It looked only at the first reaction delay",
+      "It was too difficult to pronounce aloud",
+      "It measured the size of the images",
+      "It worked only on very old phones"
+     ],
+     "answer": 0,
+     "explain": "A page could have a good score and still be slow afterward. INP looks at interactions over the whole visit."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:18",
+   "unitId": "mkt-seo-4",
+   "prompt": "A page displays a price of 49 euros, but its markup says 29. What is the problem?",
+   "choices": [
+    "The markup must match what readers see",
+    "The markup must always show a lower price",
+    "Prices are not allowed in structured data",
+    "The page must display the price twice"
+   ],
+   "answer": 0,
+   "explain": "Google requires markup to describe visible, accurate content. Misleading data can lead to a manual action.",
+   "variants": [
+    {
+     "prompt": "Does adding structured data raise a page in the rankings by itself?",
+     "choices": [
+      "No: it helps understanding and display",
+      "Yes: by one position per type of data added",
+      "Yes: it replaces the need for links",
+      "No: it makes the page rank lower"
+     ],
+     "answer": 0,
+     "explain": "Its purpose is to describe the content and make the page eligible for special displays."
+    },
+    {
+     "prompt": "Which format does Google recommend?",
+     "choices": [
+      "JSON-LD",
+      "PDF file",
+      "CSV file",
+      "CSS file"
+     ],
+     "answer": 0,
+     "explain": "It is a block of code separate from the visible text, so it is easier to add and maintain."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:19",
+   "unitId": "mkt-seo-4",
+   "prompt": "Your recipe markup is valid, but no stars appear in Google. Why?",
+   "choices": [
+    "Google never guarantees this display",
+    "Stars are reserved for paying sites",
+    "The recipe needs at least 50 ratings",
+    "Valid markup takes 12 months to work"
+   ],
+   "answer": 0,
+   "explain": "Being eligible is not being chosen. The display depends on the query, the device and many other elements.",
+   "variants": [
+    {
+     "prompt": "How do you check that a page is eligible?",
+     "choices": [
+      "With Google’s Rich Results Test",
+      "With the browser’s spell checker",
+      "With the volume of its main keyword",
+      "With the date of its last visit"
+     ],
+     "answer": 0,
+     "explain": "The tool reads the markup, and reports errors and the types of display that are possible."
+    },
+    {
+     "prompt": "A shop adds five-star reviews that nobody wrote. What does it risk?",
+     "choices": [
+      "A manual action and lost rich results",
+      "A better display for one more year",
+      "A free ad at the top of the results",
+      "Nothing: ratings are never checked"
+     ],
+     "answer": 0,
+     "explain": "Markup must represent real reviews. Deception harms customers and breaks the rules."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-4:x:20",
+   "unitId": "mkt-seo-4",
+   "prompt": "An agency sells “FAQ markup to double your space in Google” in late 2026. What do you say?",
+   "choices": [
+    "This display ended in May 2026",
+    "It works, but only on Sundays",
+    "It doubles the clicks, not the space",
+    "It requires at least 20 questions"
+   ],
+   "answer": 0,
+   "explain": "Google no longer shows this result. The offer relies on outdated information.",
+   "variants": [
+    {
+     "prompt": "Should you delete your page of frequent questions now?",
+     "choices": [
+      "No: keep it if it helps readers",
+      "Yes: it has become a violation",
+      "Yes: it slows down all the others",
+      "No, but hide it from the visitors"
+     ],
+     "answer": 0,
+     "explain": "The disappearance concerns the special display. Clear answers are still useful to visitors."
+    },
+    {
+     "prompt": "What does this change teach about structured data?",
+     "choices": [
+      "Special displays can change at any time",
+      "Markup must be rewritten every month",
+      "All types of rich results have vanished",
+      "Only paid results can contain markup"
+     ],
+     "answer": 0,
+     "explain": "Do not build a strategy on one display. Useful content remains, whatever its presentation."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-seo-4:x:21",
+   "unitId": "mkt-seo-4",
+   "title": "A brand changes its name",
+   "scenario": "Casa Lino sells linen in France and Spain. It changes its domain in a week. The project says: send all old addresses to the home page with 302 redirects. The Spanish pages do not link back to the French ones. The new banner pushes the text down on arrival.",
+   "steps": [
+    {
+     "prompt": "What do you change in the redirects?",
+     "choices": [
+      "Permanent ones, page by page",
+      "Temporary ones, page by page",
+      "Permanent ones, all to the home page",
+      "None: the old site is simply closed"
+     ],
+     "answer": 0,
+     "feedback": "The move is final, and each page has its equivalent. Visitors arrive at what they were looking for."
+    },
+    {
+     "prompt": "What is missing between the French and Spanish pages?",
+     "choices": [
+      "Mutual hreflang annotations",
+      "A single text in two languages",
+      "A redirect based on the IP address",
+      "A canonical from one to the other"
+     ],
+     "answer": 0,
+     "feedback": "Each version must list itself and the other. A canonical between two languages would wrongly call them copies."
+    },
+    {
+     "prompt": "How do you fix the banner?",
+     "choices": [
+      "Reserve its space in advance",
+      "Make it appear a little later",
+      "Show it twice, top and bottom",
+      "Make its text more colorful"
+     ],
+     "answer": 0,
+     "feedback": "If the space is planned from the start, nothing moves. The CLS stays low."
+    }
+   ],
+   "explain": "A move succeeds when every old address leads to its exact equivalent, in the right language, on a stable page."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:1",
+   "unitId": "mkt-seo-5",
+   "prompt": "Which of these links has the most value for a hiking shop?",
+   "choices": [
+    "A mountain guide’s article citing its boot test",
+    "A list of 3,000 other sites on every possible topic",
+    "A comment left on 200 cooking blogs",
+    "A link bought in the footer of a casino site"
+   ],
+   "answer": 0,
+   "explain": "It comes from a relevant page and was given because the content deserves it.",
+   "variants": [
+    {
+     "prompt": "You receive 400 links in a night from sites in an unknown language. What do you do?",
+     "choices": [
+      "Watch: Google can assess most links alone",
+      "Buy 400 other links to balance the number",
+      "Close the site until all the links are gone",
+      "Reply with a link to each of these sites"
+     ],
+     "answer": 0,
+     "explain": "Google says that in most cases it can tell which links to trust without additional help."
+    },
+    {
+     "prompt": "How does a small bakery earn honest links?",
+     "choices": [
+      "By being cited by local press and partners",
+      "By exchanging links with 100 other sites",
+      "By paying bloggers without saying so",
+      "By posting its address on every forum"
+     ],
+     "answer": 0,
+     "explain": "Real relationships and useful content bring natural mentions. The other methods are link spam."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:2",
+   "unitId": "mkt-seo-5",
+   "prompt": "Which statement about PageRank is true today?",
+   "choices": [
+    "It is one signal among many others",
+    "It was removed from Google in 2016",
+    "It decides the rankings on its own",
+    "It measures the loading time of pages"
+   ],
+   "answer": 0,
+   "explain": "Google confirms that it is still part of its core systems, in an evolved form, alongside many other signals.",
+   "variants": [
+    {
+     "prompt": "Page A has one link from a major reference page. Page B has 30 links from empty pages. Which can count more?",
+     "choices": [
+      "Page A: the source matters, not just the count",
+      "Page B: the number of links always decides",
+      "Neither: links are no longer used by Google at all",
+      "Both exactly the same, by definition"
+     ],
+     "answer": 0,
+     "explain": "The idea is that an important page passes on more. The count alone says little."
+    },
+    {
+     "prompt": "A salesperson quotes “your official PageRank: 6 out of 10”. What do you think?",
+     "choices": [
+      "Google no longer publishes this score",
+      "It is good: the average is 5 out of 10",
+      "It must be displayed on the home page",
+      "It is updated by Google every morning"
+     ],
+     "answer": 0,
+     "explain": "The public score disappeared years ago. Google keeps its internal measures to itself."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:3",
+   "unitId": "mkt-seo-5",
+   "prompt": "Your best guide gets many visits, but your new service page gets none. What do you do today?",
+   "choices": [
+    "Link to the service from the guide, in context",
+    "Remove the guide to free some visitors",
+    "Copy the guide onto the service page",
+    "Wait until the service page is at least a year old"
+   ],
+   "answer": 0,
+   "explain": "A link from a visited page helps both readers and Google discover the new one.",
+   "variants": [
+    {
+     "prompt": "How many links should a page contain?",
+     "choices": [
+      "As many as are useful to the reader",
+      "Exactly 3 for every 300 words",
+      "100, the official maximum",
+      "None, to keep the visitor in place"
+     ],
+     "answer": 0,
+     "explain": "Google says there is no magical number. If it feels like too many, it probably is."
+    },
+    {
+     "prompt": "Which page of your site should have at least one internal link?",
+     "choices": [
+      "Every page you care about",
+      "The home page and no other",
+      "The pages older than one year",
+      "The pages with more than 5 images"
+     ],
+     "answer": 0,
+     "explain": "Google advises that every page that matters to you be linked from at least one other page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:4",
+   "unitId": "mkt-seo-5",
+   "prompt": "An editor refuses to link to other sites “so as not to lose strength”. What do you answer?",
+   "choices": [
+    "Citing good sources helps the reader",
+    "External links are penalized above two",
+    "Links must always point to one’s own site",
+    "Only links in the footer are allowed"
+   ],
+   "answer": 0,
+   "explain": "Google writes that linking to other sites is nothing to be afraid of, and that sources can strengthen trust.",
+   "variants": [
+    {
+     "prompt": "You quote a figure from a public study. What is the best practice?",
+     "choices": [
+      "Link to the study near the figure",
+      "Quote the figure with no source",
+      "Link to a rival’s article about it",
+      "Put all the sources on another site"
+     ],
+     "answer": 0,
+     "explain": "The reader can check at once. Going to the original source avoids passing on errors."
+    },
+    {
+     "prompt": "An external source you cited has become an advertising site. What do you do?",
+     "choices": [
+      "Replace or remove the link",
+      "Leave it for old readers",
+      "Double the size of the link",
+      "Add the word “ad” to your title"
+     ],
+     "answer": 0,
+     "explain": "You recommend what you link to. Check your important links from time to time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:5",
+   "unitId": "mkt-seo-5",
+   "prompt": "Your menu uses clickable blocks with a script and no address in the code. What is the risk?",
+   "choices": [
+    "Google may not find the pages behind them",
+    "Visitors can no longer read the menu text",
+    "Google opens each page of the menu twice",
+    "The menu becomes invisible on computers"
+   ],
+   "answer": 0,
+   "explain": "Google reliably follows “a” elements with an href. Without an address, there may be nothing to follow.",
+   "variants": [
+    {
+     "prompt": "Which code can Google follow with confidence?",
+     "choices": [
+      "<a href=\"/contact\">Contact</a>",
+      "<a onclick=\"open()\">Contact</a>",
+      "<span href=\"/contact\">Contact</span>",
+      "<div class=\"link\">Contact</div>"
+     ],
+     "answer": 0,
+     "explain": "It has the right element and an address. The other three lack one or the other."
+    },
+    {
+     "prompt": "A “Load more” button displays products 21 to 200 with no other links. What do you add?",
+     "choices": [
+      "Links to numbered pages of products",
+      "A second button at the top of the page",
+      "A message asking people to click",
+      "A sound when products are loaded"
+     ],
+     "answer": 0,
+     "explain": "Google does not click on buttons. Real links give it access to the rest of the list."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:6",
+   "unitId": "mkt-seo-5",
+   "prompt": "Which link text is best for a page about pickling cucumbers?",
+   "choices": [
+    "our recipe for pickled cucumbers",
+    "click here",
+    "read this page on our website now",
+    "cucumber cucumbers pickle recipe cheap best"
+   ],
+   "answer": 0,
+   "explain": "It says what the reader will find, without being vague or stuffed.",
+   "variants": [
+    {
+     "prompt": "How do you test the quality of a link’s text?",
+     "choices": [
+      "Read it alone: does it make sense?",
+      "Count its letters: are there 60?",
+      "Translate it: does it get longer?",
+      "Say it aloud: does it rhyme?"
+     ],
+     "answer": 0,
+     "explain": "This is Google’s own tip. If the words alone do not tell you where you are going, be more specific."
+    },
+    {
+     "prompt": "200 sites link to a shop with exactly “cheap leather sofa Paris”. What does this suggest?",
+     "choices": [
+      "Artificial links made for rankings",
+      "A very natural success with readers",
+      "A perfect internal linking structure",
+      "A translation error in the titles"
+     ],
+     "answer": 0,
+     "explain": "People naturally use varied words: the brand, the address, a sentence. Identical wording suggests manipulation."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:7",
+   "unitId": "mkt-seo-5",
+   "prompt": "You must mention a site that you do not trust. Which label do you put on the link?",
+   "choices": [
+    "nofollow",
+    "sponsored",
+    "canonical",
+    "noindex"
+   ],
+   "answer": 0,
+   "explain": "It tells Google that you do not wish to be associated with the page or have it crawled from yours.",
+   "variants": [
+    {
+     "prompt": "Should you put nofollow on all your external links?",
+     "choices": [
+      "No: keep it for links you do not vouch for",
+      "Yes: otherwise your site loses its rankings",
+      "Yes: Google requires it on every website",
+      "No: this label was removed in 2019"
+     ],
+     "answer": 0,
+     "explain": "Ordinary links to good sources need no label. Using it everywhere is of no benefit."
+    },
+    {
+     "prompt": "Does nofollow guarantee that Google will never crawl the target?",
+     "choices": [
+      "No: it may find it by other routes",
+      "Yes: the page becomes unreachable",
+      "Yes, for a period of 90 days",
+      "No: it asks for a faster crawl"
+     ],
+     "answer": 0,
+     "explain": "It is a hint, and other links or a sitemap can lead to the page. To keep it out of results, use noindex."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:8",
+   "unitId": "mkt-seo-5",
+   "prompt": "A brand pays 300 euros for an article with a link to its shop. How should the link be labeled?",
+   "choices": [
+    "sponsored",
+    "ugc",
+    "x-default",
+    "No label is needed"
+   ],
+   "answer": 0,
+   "explain": "An exchange of money calls for this label. Google also accepts nofollow here.",
+   "variants": [
+    {
+     "prompt": "A forum lets members post links. Which label fits these links?",
+     "choices": [
+      "ugc",
+      "sponsored",
+      "hreflang",
+      "canonical"
+     ],
+     "answer": 0,
+     "explain": "It stands for user-generated content: the site did not choose these links itself."
+    },
+    {
+     "prompt": "A restaurant offers a free meal in return for a review with a link. Is a label needed?",
+     "choices": [
+      "Yes: a gift counts as payment",
+      "No: only money must be declared",
+      "No: meals are not digital goods",
+      "Yes, but only above 100 euros"
+     ],
+     "answer": 0,
+     "explain": "Google includes goods and services in exchange. The reader must also be told about the gift."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:9",
+   "unitId": "mkt-seo-5",
+   "prompt": "A supplier sells “20 real links with the dofollow attribute”. What two things are wrong?",
+   "choices": [
+    "The attribute does not exist, and buying is spam",
+    "The number is too low, and the price is missing",
+    "The links are too real, and they arrive too late",
+    "The attribute is outdated, and 30 are required"
+   ],
+   "answer": 0,
+   "explain": "A link without a label is simply a normal link. Paying to influence rankings breaks the rules.",
+   "variants": [
+    {
+     "prompt": "A partner recommends you freely in an article. Which label should they add?",
+     "choices": [
+      "None: a normal link is right",
+      "sponsored: all links need it",
+      "ugc: the partner is a user",
+      "noindex: to protect the page"
+     ],
+     "answer": 0,
+     "explain": "It is an honest, unpaid recommendation. That is what an ordinary link is for."
+    },
+    {
+     "prompt": "How do you recognize an ordinary link in the code?",
+     "choices": [
+      "Nothing in rel limits it",
+      "It contains rel=\"dofollow\"",
+      "It is written in capitals",
+      "It ends with a question mark"
+     ],
+     "answer": 0,
+     "explain": "The absence of nofollow, sponsored and ugc is what defines it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:10",
+   "unitId": "mkt-seo-5",
+   "prompt": "Your DA drops from 34 to 30, but your Google visits rise by 25%. What do you do?",
+   "choices": [
+    "Follow the visits: Google does not use this score",
+    "Remove pages one by one until the score returns to 34",
+    "Buy links to regain the four lost points",
+    "Alert Google about the fall in the score"
+   ],
+   "answer": 0,
+   "explain": "It is an estimate made by Moz. Your real results come first.",
+   "variants": [
+    {
+     "prompt": "What is DA useful for?",
+     "choices": [
+      "Comparing sites within one tool",
+      "Knowing your exact rank on Google",
+      "Measuring the speed of your site",
+      "Counting the readers of a page"
+     ],
+     "answer": 0,
+     "explain": "It gives a relative idea of link strength among rivals. An isolated figure means little."
+    },
+    {
+     "prompt": "A client sets the goal “DA 50 by June”. What better goal do you suggest?",
+     "choices": [
+      "More quote requests from Google",
+      "DA 60 by June to be on the safe side",
+      "DA 50, but by December instead",
+      "An average of three other scores"
+     ],
+     "answer": 0,
+     "explain": "A business goal measures what matters to the client. A tool’s score can rise without any benefit."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:11",
+   "unitId": "mkt-seo-5",
+   "prompt": "A site has DR 22 on Ahrefs and DA 35 on Moz. Which one is right?",
+   "choices": [
+    "Both: each uses its own method",
+    "DR: it is the lower of the two",
+    "DA: it is the higher of the two",
+    "Neither: the average, 28.5, is"
+   ],
+   "answer": 0,
+   "explain": "They are two different calculations on different data. Never compare one with the other.",
+   "variants": [
+    {
+     "prompt": "A DR 70 site offers you a paid link. Why is the score not enough to accept?",
+     "choices": [
+      "Paid links for rankings break the rules",
+      "The score must be at least 90 to be of use",
+      "A high score slows down the linked pages",
+      "Links from strong sites are never read"
+     ],
+     "answer": 0,
+     "explain": "The score says nothing about legality or relevance. If you buy advertising, label the link."
+    },
+    {
+     "prompt": "What does DR describe?",
+     "choices": [
+      "The strength of a site’s link profile",
+      "The quality of the writing on a site",
+      "The number of visits in a month",
+      "The share of satisfied customers"
+     ],
+     "answer": 0,
+     "explain": "Ahrefs bases it on links alone. It ignores content, speed and intent."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:12",
+   "unitId": "mkt-seo-5",
+   "prompt": "Which plan is white hat?",
+   "choices": [
+    "Publish a repair guide and tell relevant sites",
+    "Buy an old domain and fill it with ads",
+    "Hide a list of cities in white on white",
+    "Create ten blogs that all link to each other in a loop"
+   ],
+   "answer": 0,
+   "explain": "It helps readers and follows the rules. The other three try to deceive search engines.",
+   "variants": [
+    {
+     "prompt": "What is the main advantage of this approach?",
+     "choices": [
+      "Its results are not at the mercy of a penalty",
+      "It brings first place within a week",
+      "It needs neither time nor any content",
+      "It is reserved for sites that are over ten years old"
+     ],
+     "answer": 0,
+     "explain": "Results take time, but they rest on something solid."
+    },
+    {
+     "prompt": "Which question helps you stay on the right side?",
+     "choices": [
+      "Would I do it if search engines did not exist?",
+      "Has a rival already done it without any real trouble?",
+      "Can I hide it well enough from everyone?",
+      "Does it work before the end of the month?"
+     ],
+     "answer": 0,
+     "explain": "What is useful for visitors in any case rarely causes trouble. Hiding is a bad sign."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:13",
+   "unitId": "mkt-seo-5",
+   "prompt": "A freelancer places 300 keywords in white text on a white background. What is this called?",
+   "choices": [
+    "Hidden text, a black hat technique",
+    "Semantic coverage, a good practice",
+    "Lazy loading, a speed technique",
+    "A data table for screen readers"
+   ],
+   "answer": 0,
+   "explain": "Text made for robots and invisible to people is on Google’s list of spam practices.",
+   "variants": [
+    {
+     "prompt": "A black hat method works for your rival this month. Do you copy it?",
+     "choices": [
+      "No: the site can be demoted or removed",
+      "Yes: what works must be allowed",
+      "Yes, but on half of the pages only",
+      "No, unless your rival gives its consent"
+     ],
+     "answer": 0,
+     "explain": "Google’s systems and manual checks can act at any time. The cost of recovery often exceeds the gain."
+    },
+    {
+     "prompt": "Who is responsible if your SEO agency uses forbidden methods on your site?",
+     "choices": [
+      "Your site suffers the consequences",
+      "The agency’s site is demoted instead",
+      "Google fines the agency directly",
+      "Nobody, if the contract is signed"
+     ],
+     "answer": 0,
+     "explain": "The action applies to the site. Ask what will be done and check it regularly."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:14",
+   "unitId": "mkt-seo-5",
+   "prompt": "A seller offers links from 150 sites with similar designs, no readers and random topics. What is it?",
+   "choices": [
+    "A network made to sell links",
+    "A press agency for small towns",
+    "An official Google partner program",
+    "A set of translated news sites"
+   ],
+   "answer": 0,
+   "explain": "The absence of real readers is the best clue: these sites exist only to give links.",
+   "variants": [
+    {
+     "prompt": "Two florists in different cities recommend each other on their pages. Is it a link farm?",
+     "choices": [
+      "No: a genuine recommendation is fine",
+      "Yes: two sites may never link together",
+      "Yes: florists are a sensitive topic",
+      "No, provided the links are hidden"
+     ],
+     "answer": 0,
+     "explain": "Google targets excessive exchanges made only for rankings. A sincere, isolated link is normal."
+    },
+    {
+     "prompt": "What is a likely consequence of buying links in bulk?",
+     "choices": [
+      "They are ignored or cause a manual action",
+      "They are converted into advertising credit",
+      "They raise the site for ten years at least",
+      "They are reimbursed by Google on request"
+     ],
+     "answer": 0,
+     "explain": "You pay for links that may count for nothing, or that you must then have removed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:15",
+   "unitId": "mkt-seo-5",
+   "prompt": "A travel site generates 8,000 “Things to do in…” pages with the same sentences. An expert says “no risk, humans wrote them”. Who is right?",
+   "choices": [
+    "Google: value counts, not who writes",
+    "The expert: only AI texts are a problem",
+    "The expert: 8,000 is below the limit",
+    "Google: all travel pages are banned"
+   ],
+   "answer": 0,
+   "explain": "The rule applies to mass production without value, whatever the method.",
+   "variants": [
+    {
+     "prompt": "Which large set of pages is legitimate?",
+     "choices": [
+      "4,000 products with real specs and stock",
+      "4,000 towns with only the name changed",
+      "4,000 articles copied and reworded by a tool",
+      "4,000 questions answered in the same way"
+     ],
+     "answer": 0,
+     "explain": "Each page serves a real need with its own data. Volume alone is not the fault."
+    },
+    {
+     "prompt": "You create one page for each possible AI rewording of a question. What does Google think?",
+     "choices": [
+      "It can be scaled content abuse",
+      "It is the recommended method",
+      "It is required for AI answers",
+      "It improves the crawl budget"
+     ],
+     "answer": 0,
+     "explain": "Google advises against making pages for every variation in order to influence results or AI answers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:16",
+   "unitId": "mkt-seo-5",
+   "prompt": "A news site rents a folder to a coupon company to use its ranking strength. What is the problem?",
+   "choices": [
+    "The site reputation policy targets this use",
+    "Coupons are strictly forbidden on all news sites",
+    "A folder cannot hold outside content",
+    "News sites must not have any partners"
+   ],
+   "answer": 0,
+   "explain": "The content is placed there mainly for the strength of the host, not for its readers.",
+   "variants": [
+    {
+     "prompt": "Which outside content raises no problem?",
+     "choices": [
+      "A column by a guest expert for the readers",
+      "Payday loan reviews on a school website",
+      "A rented casino section on a health site",
+      "Diet pill pages on a football club’s site"
+     ],
+     "answer": 0,
+     "explain": "It is produced for the site’s usual audience. The policy targets the exploitation of ranking signals."
+    },
+    {
+     "prompt": "A freelance journalist writes for a magazine. Does this break the policy?",
+     "choices": [
+      "No: outside authors are not the problem",
+      "Yes: only employees may publish",
+      "Yes, unless the article is left unsigned",
+      "No, if the article has no title"
+     ],
+     "answer": 0,
+     "explain": "Google specifies that outside content alone is not a violation. The purpose makes the difference."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:17",
+   "unitId": "mkt-seo-5",
+   "prompt": "Someone buys the domain of a closed charity to publish online casino pages. What is it?",
+   "choices": [
+    "Expired domain abuse",
+    "A normal site migration",
+    "A canonical redirect",
+    "An x-default version"
+   ],
+   "answer": 0,
+   "explain": "The new content has nothing to do with the past site and aims to benefit from its reputation.",
+   "variants": [
+    {
+     "prompt": "You buy an old domain, “lakeside-bakery.com”, to open a real bakery. Is it allowed?",
+     "choices": [
+      "Yes: you create a useful, honest site",
+      "No: an old domain can never be reused",
+      "No: the first owner must return first",
+      "Yes, but without mentioning bread"
+     ],
+     "answer": 0,
+     "explain": "The policy targets poor content created to manipulate rankings, not the reuse of a name."
+    },
+    {
+     "prompt": "Before buying a domain name, what do you check?",
+     "choices": [
+      "Its past content and possible penalties",
+      "The number of vowels in the name",
+      "The favorite color of its old owner",
+      "The weather in its country of origin that year"
+     ],
+     "answer": 0,
+     "explain": "A site’s history can follow the domain. After purchase, Search Console shows any manual action."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:18",
+   "unitId": "mkt-seo-5",
+   "prompt": "A page shows keywords to Googlebot, but visitors never see them. What is it?",
+   "choices": [
+    "Cloaking",
+    "Lazy loading",
+    "Mobile-first indexing",
+    "A featured snippet"
+   ],
+   "answer": 0,
+   "explain": "The content differs according to who is asking, with the aim of manipulating rankings.",
+   "variants": [
+    {
+     "prompt": "A magazine shows Google the full article and readers a paid preview. How is it kept within the rules?",
+     "choices": [
+      "By declaring the paid section in the markup",
+      "By hiding the price of the subscription",
+      "By changing the text of the article every single day",
+      "By blocking readers who ask questions"
+     ],
+     "answer": 0,
+     "explain": "Structured data for paid content tells Google about the restriction, so it is not mistaken for deception."
+    },
+    {
+     "prompt": "A shop displays prices in euros or dollars depending on the visitor’s country. Is it cloaking?",
+     "choices": [
+      "No: nobody is being deceived",
+      "Yes: a page must never adapt",
+      "Yes: Google reads only dollars",
+      "No, if the page has no price"
+     ],
+     "answer": 0,
+     "explain": "Adapting a page to a visitor is common. The fault is to deceive by treating the bot differently."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:19",
+   "unitId": "mkt-seo-5",
+   "prompt": "A visitor from Google presses Back three times and stays stuck on your site. What must you do?",
+   "choices": [
+    "Remove the script that blocks the return",
+    "Add an arrow that points to the menu",
+    "Display a message thanking the visitor",
+    "Shorten the page so that it loads faster"
+   ],
+   "answer": 0,
+   "explain": "It is a practice listed by Google as malicious. It also ruins trust.",
+   "variants": [
+    {
+     "prompt": "The behavior comes from an ad script you installed. Are you concerned?",
+     "choices": [
+      "Yes: you answer for what your page runs",
+      "No: the advertiser alone is responsible",
+      "No: ads are exempt from Google’s rules",
+      "Yes, but only if the ad is in color"
+     ],
+     "answer": 0,
+     "explain": "Check third-party scripts, and remove the one that interferes with navigation."
+    },
+    {
+     "prompt": "Which behavior is normal and accepted?",
+     "choices": [
+      "Back closes the photo opened in the page",
+      "Back opens a page of ads never requested",
+      "Back reloads the same page without end",
+      "Back leads to a survey before the exit"
+     ],
+     "answer": 0,
+     "explain": "The visitor returns to the state just before. The others stop them from leaving."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:20",
+   "unitId": "mkt-seo-5",
+   "prompt": "Traffic falls, and the owner immediately accuses a rival of an attack by links. What do you check first?",
+   "choices": [
+    "Technical errors, updates and manual actions",
+    "The private emails of the accused rival",
+    "The number of employees of the rival",
+    "The color of the links on the rival’s site"
+   ],
+   "answer": 0,
+   "explain": "These causes are far more common. Google also tries to prevent others’ actions from harming a site.",
+   "variants": [
+    {
+     "prompt": "What is a sensible protection against sabotage?",
+     "choices": [
+      "Strong passwords and regular updates",
+      "A public threat on the home page",
+      "The same attack on all your rivals",
+      "A daily change of domain name"
+     ],
+     "answer": 0,
+     "explain": "A hacked site does much more damage than bad links. Search Console also warns you about security problems."
+    },
+    {
+     "prompt": "A rival has written 40 fake reviews about your shop. What is the right response?",
+     "choices": [
+      "Report them and answer calmly",
+      "Publish 40 fake reviews in return",
+      "Buy links to hide the reviews",
+      "Delete your business listing"
+     ],
+     "answer": 0,
+     "explain": "Use the reporting tools of the platform. Imitating them would put you at fault as well."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-5:x:21",
+   "unitId": "mkt-seo-5",
+   "prompt": "A tool labels 90 of your links as “toxic”. There is no manual action. What do you do?",
+   "choices": [
+    "Nothing urgent: Google can ignore them",
+    "Disavow all 90 links before tonight",
+    "Disavow all the links of the website",
+    "Ask the tool to contact Google for you"
+   ],
+   "answer": 0,
+   "explain": "“Toxic” is the tool’s word. Google reserves disavowal for cases with a manual action, or a real risk of one.",
+   "variants": [
+    {
+     "prompt": "Your former agency bought 600 links, and you now have a manual action. What is the right order?",
+     "choices": [
+      "Have them removed, then disavow the rest",
+      "Disavow everything, then buy better links",
+      "Change the site’s name and do nothing else",
+      "Wait two years for the links to disappear"
+     ],
+     "answer": 0,
+     "explain": "Google expects a real effort to remove them. Disavowing covers those you could not get removed."
+    },
+    {
+     "prompt": "What is the danger of a careless disavow file?",
+     "choices": [
+      "Losing the benefit of good links",
+      "Deleting your own web pages",
+      "Showing your passwords to rivals",
+      "Doubling the loading time of the site"
+     ],
+     "answer": 0,
+     "explain": "It can harm your performance in Google. It is an advanced tool, to be handled with care."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-seo-5:x:22",
+   "unitId": "mkt-seo-5",
+   "title": "The new manager finds the files",
+   "scenario": "Maya takes over the SEO of a garden center. The old provider bought 500 links and created 2,000 town pages with identical text. Search Console shows a manual action for unnatural links. An internal tool also proposes “100 dofollow links for 90 euros”.",
+   "steps": [
+    {
+     "prompt": "What does Maya do about the bought links?",
+     "choices": [
+      "Has them removed, then disavows the rest",
+      "Buys 500 more to dilute the first ones",
+      "Hides the manual action from her boss",
+      "Changes the text of the links to “garden”"
+     ],
+     "answer": 0,
+     "feedback": "It is the cause of the manual action. Removal comes first, disavowal completes it."
+    },
+    {
+     "prompt": "What does she do with the 2,000 town pages?",
+     "choices": [
+      "Keeps those with real local value, removes the rest",
+      "Translates them into Spanish to reach 4,000 pages in total",
+      "Changes one word per page to make them unique",
+      "Hides them from visitors but not from Google"
+     ],
+     "answer": 0,
+     "feedback": "Pages without value put the site at risk. A few true pages, with address, team and photos, are enough."
+    },
+    {
+     "prompt": "What does she answer to the 90-euro offer?",
+     "choices": [
+      "No: it is the same mistake again",
+      "Yes, because the price is low",
+      "Yes, but only with 50 links",
+      "No: she wants 200 for that price"
+     ],
+     "answer": 0,
+     "feedback": "Buying links to rank better breaks the rules, whatever the price or the quantity."
+    }
+   ],
+   "explain": "Good links are earned; forbidden ones are paid for twice, on purchase and on cleaning up."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:1",
+   "unitId": "mkt-seo-6",
+   "prompt": "You want to know which searches bring people to your bakery site. Where do you look?",
+   "choices": [
+    "In the Queries tab of the Performance report",
+    "In the source code of your site’s own home page",
+    "In the statistics of your newsletter",
+    "In the list of files on your server"
+   ],
+   "answer": 0,
+   "explain": "It lists the searches that displayed your site, with clicks and impressions.",
+   "variants": [
+    {
+     "prompt": "A page shows 6,000 impressions, 40 clicks and position 3. What do you do first?",
+     "choices": [
+      "Improve its title and check the results page",
+      "Remove it: a page seen too often gets tired",
+      "Buy an ad for each of its impressions",
+      "Write a second page on the same subject"
+     ],
+     "answer": 0,
+     "explain": "The rate is 0.7% for a good position. Either the title does not appeal, or something above takes the clicks."
+    },
+    {
+     "prompt": "Two of your pages appear in the same Google search. How many impressions does the site chart count?",
+     "choices": [
+      "1",
+      "2",
+      "0",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "In the total for the site, the display counts once. The page table counts each page separately."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:2",
+   "unitId": "mkt-seo-6",
+   "prompt": "Your average position goes from 8 to 14, but clicks rise by 30%. How is it possible?",
+   "choices": [
+    "You now appear for many new queries, lower down",
+    "The report has swapped the two columns by mistake",
+    "Google counts positions from the bottom up",
+    "Clicks are always the opposite of positions"
+   ],
+   "answer": 0,
+   "explain": "New searches where you rank 20th or 30th lower the mean without taking anything away from you.",
+   "variants": [
+    {
+     "prompt": "For one search, your site is 3rd and 7th. Which position is kept for the site?",
+     "choices": [
+      "3",
+      "5",
+      "7",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "The topmost result of the site is used."
+    },
+    {
+     "prompt": "A boss wants “an average position of 1”. What do you suggest?",
+     "choices": [
+      "Follow it query by query, on useful ones",
+      "Remove all the pages that are not first",
+      "Change the unit to show a smaller figure",
+      "Look at the report only once a year"
+     ],
+     "answer": 0,
+     "explain": "A global mean hides everything. Following a group of important queries tells you far more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:3",
+   "unitId": "mkt-seo-6",
+   "prompt": "You want to know if ChatGPT mentions your brand. Does Google’s Generative AI report say so?",
+   "choices": [
+    "No: it covers only Google’s AI answers",
+    "Yes: it covers all the AI tools in the world",
+    "Yes, but only for questions in English",
+    "No: it covers only the paid ads of Google"
+   ],
+   "answer": 0,
+   "explain": "It concerns AI Overviews and AI Mode. Each other engine has its own data, or none.",
+   "variants": [
+    {
+     "prompt": "A page has 9,000 impressions and 45 clicks in AI answers. What is its click rate?",
+     "choices": [
+      "0.5%",
+      "5%",
+      "2%",
+      "0.05%"
+     ],
+     "answer": 0,
+     "explain": "45 / 9,000 = 0.005, so 0.5%."
+    },
+    {
+     "prompt": "What must a page have to appear in Google’s AI answers?",
+     "choices": [
+      "Be indexed and allowed to show an extract",
+      "Have a special llms.txt file at its root",
+      "Contain a block of FAQ structured data",
+      "Be cut into passages of 40 words each"
+     ],
+     "answer": 0,
+     "explain": "Google asks for no special file or markup. The usual SEO conditions apply."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:4",
+   "unitId": "mkt-seo-6",
+   "prompt": "You compare December (31 days, sales) with November (30 days). Visits: +35%. What is the flaw?",
+   "choices": [
+    "The sales alone could explain the rise",
+    "December can never be measured",
+    "A comparison requires twelve full months",
+    "Visits must be counted in hours"
+   ],
+   "answer": 0,
+   "explain": "The two periods are not alike. Also compare with last December.",
+   "variants": [
+    {
+     "prompt": "Which comparison is the fairest for a restaurant?",
+     "choices": [
+      "Four weeks against the four before",
+      "One Saturday against the Monday after",
+      "A month against a week",
+      "August against yesterday"
+     ],
+     "answer": 0,
+     "explain": "The two periods have the same length and the same days of the week."
+    },
+    {
+     "prompt": "Visits went from 800 to 1,000. What is the change?",
+     "choices": [
+      "+25%",
+      "+20%",
+      "+200%",
+      "+80%"
+     ],
+     "answer": 0,
+     "explain": "(1,000 minus 800) / 800 = 0.25. Divide by the starting value, not the final one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:5",
+   "unitId": "mkt-seo-6",
+   "prompt": "A ski shop loses 70% of its search visits in April. Rankings are stable. What do you conclude?",
+   "choices": [
+    "Demand is falling, as it does each spring",
+    "The site has received a manual action this week",
+    "The site must change its domain name",
+    "Google no longer shows any ski shops"
+   ],
+   "answer": 0,
+   "explain": "Stable positions and fewer impressions point to demand. Last year’s curve should confirm it.",
+   "variants": [
+    {
+     "prompt": "Which tool shows the seasonal interest in a search?",
+     "choices": [
+      "Google Trends",
+      "robots.txt",
+      "The Rich Results Test",
+      "The Disavow tool"
+     ],
+     "answer": 0,
+     "explain": "It displays how interest changes over time, which lets you compare it with your curve."
+    },
+    {
+     "prompt": "When do you publish a guide to Christmas gifts?",
+     "choices": [
+      "Several weeks before the peak",
+      "On December 24 at midnight",
+      "On December 26 in the morning",
+      "At any time: it has no effect"
+     ],
+     "answer": 0,
+     "explain": "Google needs time to discover and assess the page, and people look ahead."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:6",
+   "unitId": "mkt-seo-6",
+   "prompt": "SEO experts speak of “pogo-sticking” for your recipe page. What does the reader tell you by leaving at once?",
+   "choices": [
+    "The page did not meet the need quickly",
+    "The page loaded too fast for the reader",
+    "The page contains too few links to ads",
+    "The page was indexed under two names"
+   ],
+   "answer": 0,
+   "explain": "The term comes from the profession, not from Google. The lesson is simple: put the expected answer in plain sight.",
+   "variants": [
+    {
+     "prompt": "How do you reduce these immediate returns?",
+     "choices": [
+      "Put the promised answer at the top",
+      "Block the browser’s Back button",
+      "Hide the answer behind three clicks",
+      "Promise something else in the title"
+     ],
+     "answer": 0,
+     "explain": "Keep the promise of the title. Preventing people from leaving is a violation, not a solution."
+    },
+    {
+     "prompt": "A visitor opens a page, reads the phone number and leaves in 8 seconds. Is it a failure?",
+     "choices": [
+      "No: they got what they wanted",
+      "Yes: under 10 seconds is a failure",
+      "Yes: they must read all the text",
+      "No, but the number must be removed"
+     ],
+     "answer": 0,
+     "explain": "A short visit can be a success. Judge according to the need, not only the time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:7",
+   "unitId": "mkt-seo-6",
+   "prompt": "In SEO jargon, dwell time runs from the click on a result until…",
+   "choices": [
+    "the return to the results page",
+    "the first click on an advert",
+    "the end of the calendar day",
+    "the closing of the computer"
+   ],
+   "answer": 0,
+   "explain": "It is a notion from the profession. Google does not provide it in Search Console.",
+   "variants": [
+    {
+     "prompt": "An agency offers to “raise your dwell time to climb in Google”. What do you ask for?",
+     "choices": [
+      "An official source for this link",
+      "A discount for the first month",
+      "A guarantee of ten minutes",
+      "A list of its longest articles"
+     ],
+     "answer": 0,
+     "explain": "Google does not present it as a direct factor. Ask for evidence before paying."
+    },
+    {
+     "prompt": "A video keeps visitors for six minutes, but nobody buys. What do you learn?",
+     "choices": [
+      "Time spent is not a result in itself",
+      "Six minutes is always a great success",
+      "The video should last twelve minutes",
+      "The buyers are hidden by the video"
+     ],
+     "answer": 0,
+     "explain": "Link each measure to your goal: a sale, a call, a sign-up."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:8",
+   "unitId": "mkt-seo-6",
+   "prompt": "All sites in your sector go up and down for a week. What is the wisest reaction?",
+   "choices": [
+    "Wait for calm before judging",
+    "Rewrite all your titles each day",
+    "Delete the pages that moved",
+    "Change your hosting provider"
+   ],
+   "answer": 0,
+   "explain": "In the middle of a storm, you cannot tell cause from noise. Note the dates and compare afterward.",
+   "variants": [
+    {
+     "prompt": "Your page moves between 4th and 6th place from one day to the next. What do you do?",
+     "choices": [
+      "Nothing: small moves are normal",
+      "A complete rewrite of the whole page",
+      "A manual request to Google",
+      "A new page on the same subject"
+     ],
+     "answer": 0,
+     "explain": "Google advises against drastic changes for small shifts. Watch the trend over several weeks."
+    },
+    {
+     "prompt": "Tracking tools announce a “storm”, but your visits are stable. What do you do?",
+     "choices": [
+      "Carry on: your own data comes first",
+      "Change everything as a precaution",
+      "Turn off the site for as long as the storm lasts",
+      "Buy a second tool to be certain"
+     ],
+     "answer": 0,
+     "explain": "These tools measure samples of queries. They do not necessarily include yours."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:9",
+   "unitId": "mkt-seo-6",
+   "prompt": "An audit lists 214 problems. How do you use it?",
+   "choices": [
+    "Sort them by impact and by effort",
+    "Fix them all in alphabetical order",
+    "Fix the first 14 and stop there",
+    "Order a second audit with fewer problems"
+   ],
+   "answer": 0,
+   "explain": "A closed site and a missing caption do not carry the same weight. Start with what blocks important pages.",
+   "variants": [
+    {
+     "prompt": "What do you check first in a technical audit?",
+     "choices": [
+      "That key pages can be crawled and indexed",
+      "That each page has the same number of words",
+      "That the logo is present in three formats",
+      "That the menus are listed alphabetically"
+     ],
+     "answer": 0,
+     "explain": "Without access or indexing, the rest is of no use."
+    },
+    {
+     "prompt": "An audit tool demands “at least 300 words per page”. What do you do?",
+     "choices": [
+      "Check it against Google’s documentation",
+      "Add some filler to every page of the site",
+      "Delete the pages below 300 words",
+      "Split each page into two halves"
+     ],
+     "answer": 0,
+     "explain": "Google has no such minimum. It recommends comparing tool advice with its official guidance."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:10",
+   "unitId": "mkt-seo-6",
+   "prompt": "The report shows 90 pages “Not indexed: Page with redirect”. What do you do?",
+   "choices": [
+    "Nothing: this is how redirects should work",
+    "Remove all of the redirects straight away",
+    "Request indexing for all 90 of the pages",
+    "Write new content for each of the 90"
+   ],
+   "answer": 0,
+   "explain": "The old address leaves the index in favor of the new one. That is the expected result.",
+   "variants": [
+    {
+     "prompt": "Which line deserves a quick check?",
+     "choices": [
+      "Your best product page: “Excluded by noindex”",
+      "An old promotion: “Not found (404)”",
+      "A sorted list: “Alternate page with canonical”",
+      "An old address: “Page with redirect”"
+     ],
+     "answer": 0,
+     "explain": "An important page excludes itself from Google. The other three states are normal."
+    },
+    {
+     "prompt": "“Crawled, currently not indexed” appears on a useful page. What can you do?",
+     "choices": [
+      "Improve it, link to it, and be patient",
+      "Submit it again one hundred times a day",
+      "Copy it to five other addresses",
+      "Block it in the robots.txt file"
+     ],
+     "answer": 0,
+     "explain": "Google has seen it but not kept it for now. More value and links help; repeated requests do not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:11",
+   "unitId": "mkt-seo-6",
+   "prompt": "You fixed a page this morning, but the tool still shows the old version. Why?",
+   "choices": [
+    "It shows the last version Google stored",
+    "Your correction was refused by Google",
+    "The tool works only once a year",
+    "The page must first change its address"
+   ],
+   "answer": 0,
+   "explain": "The default result is not live. Launch the live test to check the current page.",
+   "variants": [
+    {
+     "prompt": "The live test says “URL is available to Google”. Is the page indexed?",
+     "choices": [
+      "Not necessarily: it only can be",
+      "Yes: it is already in the results",
+      "Yes, and it ranks on page one",
+      "No: it will never be indexed"
+     ],
+     "answer": 0,
+     "explain": "The test checks for obstacles. Indexing also depends on quality, duplicates and Google’s choice."
+    },
+    {
+     "prompt": "You have 3,000 new pages. Do you request indexing for each one by hand?",
+     "choices": [
+      "No: submit a sitemap instead",
+      "Yes: it is the only method",
+      "Yes, in alphabetical order",
+      "No: Google bans new pages"
+     ],
+     "answer": 0,
+     "explain": "The tool has a daily limit and suits a few pages. A sitemap is made for large numbers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:12",
+   "unitId": "mkt-seo-6",
+   "prompt": "Visits plunge overnight, on every page at once. What do you suspect first?",
+   "choices": [
+    "A technical problem or a block",
+    "A slow change in readers’ tastes",
+    "A natural end of the high season",
+    "A word missing in one article"
+   ],
+   "answer": 0,
+   "explain": "A sudden, total fall suggests an accident: server, robots.txt, noindex or a tracking tag removed.",
+   "variants": [
+    {
+     "prompt": "Clicks in Search Console are stable, but your analytics tool shows -60%. What do you check?",
+     "choices": [
+      "The tracking tag of your analytics tool",
+      "The quality of all your latest articles",
+      "The rankings of your main rivals",
+      "The age of your domain name"
+     ],
+     "answer": 0,
+     "explain": "Google is sending just as many visitors. It is the measurement that is broken."
+    },
+    {
+     "prompt": "Impressions are stable, but clicks fall by 30%. Where do you look?",
+     "choices": [
+      "At what now appears around your result",
+      "At the robots.txt file of the website",
+      "At the number of pages in the sitemap",
+      "At the speed of the hosting company"
+     ],
+     "answer": 0,
+     "explain": "You are still displayed, but less clicked: new blocks, an AI answer, a different title."
+    }
+   ]
+  },
+  {
+   "kind": "order",
+   "key": "mkt-seo-6:x:13",
+   "unitId": "mkt-seo-6",
+   "prompt": "Put the steps of a traffic drop diagnosis in the right order.",
+   "steps": [
+    "Check that the measurement itself works",
+    "Find the date and the shape of the drop",
+    "Isolate the pages, queries and devices affected",
+    "Form a hypothesis, then fix and measure"
+   ],
+   "explain": "First make sure that the drop is real, then narrow it down. Acting before you know the cause hides the traces."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:14",
+   "unitId": "mkt-seo-6",
+   "prompt": "A core update finished yesterday, and you went from 2nd to 4th. What do you do?",
+   "choices": [
+    "Wait a full week, and avoid drastic changes",
+    "Rewrite the entire site before this evening",
+    "Delete the page, then publish it once more",
+    "Send a reconsideration request to Google"
+   ],
+   "answer": 0,
+   "explain": "Google recommends waiting at least a week after the end, and not overreacting to a small drop.",
+   "variants": [
+    {
+     "prompt": "After an update, your whole site falls from 4th to 29th on average. What is the right approach?",
+     "choices": [
+      "Assess the content of the whole site honestly",
+      "Look for the one technical trick to reverse it",
+      "Change the publication dates of every page",
+      "Remove a third of the pages at random"
+     ],
+     "answer": 0,
+     "explain": "For a large and lasting drop, Google advises checking whether the content is helpful, reliable and people-first."
+    },
+    {
+     "prompt": "Which dates do you compare after an update?",
+     "choices": [
+      "A week after it ended and a week before it began",
+      "The very first day and the very last day of the update",
+      "The day of the announcement and the next day",
+      "The current year and the year of creation"
+     ],
+     "answer": 0,
+     "explain": "You then compare two calm periods, without the movements that happen during the rollout."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:15",
+   "unitId": "mkt-seo-6",
+   "prompt": "Your site has a manual action for hidden text. What is the right order?",
+   "choices": [
+    "Remove it everywhere, then request a review",
+    "Request a review, then remove it if refused",
+    "Remove it on one page, then wait for a year",
+    "Change the domain name, then keep the text"
+   ],
+   "answer": 0,
+   "explain": "The review succeeds only if everything is corrected. Explain what was wrong and what you did.",
+   "variants": [
+    {
+     "prompt": "How do you know whether you have a manual action?",
+     "choices": [
+      "Search Console displays it",
+      "Your browser displays a red icon",
+      "The hosting company sends a letter",
+      "A rival receives a notification"
+     ],
+     "answer": 0,
+     "explain": "A dedicated report lists the actions and the pages concerned. If it is empty, look for another cause."
+    },
+    {
+     "prompt": "Your traffic falls after a core update, and no manual action is displayed. Can you request a review?",
+     "choices": [
+      "No: there is nothing to lift",
+      "Yes: it is the usual procedure",
+      "Yes, up to three times a day",
+      "No, except for sites under a year"
+     ],
+     "answer": 0,
+     "explain": "A review request is only for manual actions. After an update, the way forward is improving the content."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-seo-6:x:16",
+   "unitId": "mkt-seo-6",
+   "prompt": "A tool shows that you have lost 40% of your “visibility”, but Search Console shows stable clicks. Which do you believe?",
+   "choices": [
+    "Search Console: these are your real clicks",
+    "The tool: it is the more expensive one",
+    "The tool: it has Google’s internal data",
+    "Neither: only the ranking of rivals counts"
+   ],
+   "answer": 0,
+   "explain": "The tool’s index is an estimate on a sample of queries. It can change without your visitors changing.",
+   "variants": [
+    {
+     "prompt": "A tool claims to be “approved by Google for ranking”. What does Google say?",
+     "choices": [
+      "It does not endorse any such tool",
+      "It approves one tool per country",
+      "It approves tools that are free",
+      "It sells this approval to agencies"
+     ],
+     "answer": 0,
+     "explain": "Google advises being wary of tools that claim to be accepted or approved."
+    },
+    {
+     "prompt": "What is such a tool genuinely good for?",
+     "choices": [
+      "Exploring ideas and watching rivals",
+      "Knowing Google’s exact calculation",
+      "Reading the private data of a rival",
+      "Guaranteeing first place on a query"
+     ],
+     "answer": 0,
+     "explain": "It covers what Search Console does not show: other sites. Treat its figures as estimates."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-seo-6:x:17",
+   "unitId": "mkt-seo-6",
+   "title": "Monday morning: visits have collapsed",
+   "scenario": "A travel agency discovers on Monday that search visits fell by 65% since Friday. A new version of the site went live on Friday evening. A core update ended ten days ago. The report shows no manual action. The boss wants to rewrite everything.",
+   "steps": [
+    {
+     "prompt": "Which lead do you follow first?",
+     "choices": [
+      "The launch on Friday evening",
+      "The update from ten days ago",
+      "The holidays in other countries",
+      "The length of the old articles"
+     ],
+     "answer": 0,
+     "feedback": "The date matches exactly, and the fall is sudden. It is the most likely cause."
+    },
+    {
+     "prompt": "How do you check this lead?",
+     "choices": [
+      "Inspect a key page and test it live",
+      "Ask your followers on social media",
+      "Compare the logo with a rival’s one",
+      "Wait three months for more data"
+     ],
+     "answer": 0,
+     "feedback": "You see at once whether Google can open it and whether a noindex or a block has remained."
+    },
+    {
+     "prompt": "A noindex was left on all pages. It is now removed. What comes next?",
+     "choices": [
+      "Request a visit for key pages and monitor",
+      "Rewrite all of the texts as the boss asked",
+      "File a reconsideration request with Google",
+      "Change the domain name to start afresh"
+     ],
+     "answer": 0,
+     "feedback": "The cause is fixed. Google must come back to the pages, which can take some time."
+    }
+   ],
+   "explain": "Date, scope, cause, repair: a calm method avoids rewriting a site that only had one wrong line."
   }
  ]
 }

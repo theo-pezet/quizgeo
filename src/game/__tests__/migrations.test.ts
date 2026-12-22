@@ -1,6 +1,6 @@
 import { unitTraits } from '../mastery';
 import {
-  ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_V1_8,
+  ADDED_KEYS_SEO, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_SEO, MOVED_KEYS_V1_8,
 } from '../migrations';
 import { emptyProgress, emptyQuestionProgress, emptyUnitProgress, type Progress } from '../types';
 import { makeExercise } from './fixtures';
@@ -195,6 +195,27 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(unitTraits(after, 'mkt-local-1', exercises)).toBe(4);
     expect(migratePersistedProgress(after, 5)).toEqual(after);
     expect(migratePersistedProgress(raw, 6).questions[from]).toBeDefined();
+  });
+
+  it('v7 : chaque chapitre SEO acquis garde ses couronnes, même quand il reçoit une question d’un chapitre jamais joué', () => {
+    const question = (key: string, streak: number) => ({ ...emptyQuestionProgress(key), seen: 5, correct: 5, streak, lastAnswerCorrect: true });
+    const oldKeys = (unitId: string) => [...Object.keys(MOVED_KEYS_SEO).filter((k) => k.startsWith(`${unitId}:`)), `${unitId}:match:0`];
+    const raw = {
+      ...emptyProgress(),
+      units: { 'mkt-seo-1': { ...emptyUnitProgress('mkt-seo-1'), firstTraitEarned: true } },
+      questions: Object.fromEntries([
+        ...oldKeys('mkt-seo-1').map((k) => [k, question(k, 3)]),
+        ...oldKeys('mkt-seo-3').map((k) => [k, question(k, 0)]),
+      ]),
+    };
+    const after = migratePersistedProgress(raw, 6);
+    const exercises = ['mkt-seo-1:match:0', ...ADDED_KEYS_SEO['mkt-seo-1']].map((key) => makeExercise(key, 'mkt-seo-1'));
+    expect(unitTraits(after, 'mkt-seo-1', exercises)).toBe(4);
+    for (const [from, to] of Object.entries(MOVED_KEYS_SEO)) {
+      expect(after.questions[from]).toBeUndefined();
+      if (raw.questions[from]) expect(after.questions[to]).toBeDefined();
+    }
+    expect(migratePersistedProgress(after, 7)).toEqual(after);
   });
 
   it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {

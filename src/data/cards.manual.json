@@ -2792,6 +2792,801 @@
    "alts": [
     "A media query that applies styles when the user system uses a dark theme."
    ]
+  },
+  {
+   "id": "marketing-x-three-search-stages",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Crawling, indexing, serving",
+   "definition": "The path of a page in Google: a robot downloads it, its content is analyzed and stored, then it is shown for a relevant query. A page can stop at any stage, and nothing is guaranteed.",
+   "example": "A new recipe is downloaded on Monday, stored on Wednesday and shown for “lemon tart” on Friday.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The steps a page goes through: downloaded by a robot, stored after analysis, then shown to searchers."
+   ]
+  },
+  {
+   "id": "marketing-x-search-essentials",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Search Essentials",
+   "definition": "Google’s basic rulebook for appearing in its results: technical requirements, spam policies and key best practices. Following it makes a page eligible, never certain to appear.",
+   "example": "Before a redesign, the team checks that pages load without a login, respect the spam rules and use the words people search for.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Google’s own rules in three parts: technical needs, spam policies and good habits."
+   ]
+  },
+  {
+   "id": "marketing-x-ranking-systems",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Google ranking systems",
+   "definition": "The set of automated programs that order results. Each has a role: understanding meaning, reading links, favoring fresh pages when needed, or limiting how often one site appears.",
+   "example": "For a film released yesterday, one of them pushes recent reviews above articles from last year.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Many programs that work together to order results: meaning, links, freshness, variety of sites."
+   ]
+  },
+  {
+   "id": "marketing-x-seo-myths",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "SEO myth",
+   "definition": "A popular belief about rankings that Google denies, such as an ideal number of words, a required order of headings or a role for the keywords meta tag.",
+   "example": "“Every article needs 1,500 words”: Google says there is no target length.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A tip repeated everywhere but denied by Google, such as a magic number of words per page."
+   ]
+  },
+  {
+   "id": "marketing-x-ranking-guarantee",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Ranking guarantee",
+   "definition": "A promise to put a site in first place. Google advises finding someone else when a provider makes it, since nobody controls the order of results.",
+   "example": "“Page one in 30 days or your money back” is a warning sign, not a selling point.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A provider’s promise of first place, which Google describes as a reason to look elsewhere."
+   ]
+  },
+  {
+   "id": "marketing-x-title-link",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Title link",
+   "definition": "The clickable headline of a search result. Google builds it automatically, mostly from the title element and the main heading, and may rewrite it if it is vague, outdated or stuffed with keywords.",
+   "example": "A page titled “Home” may appear under its main heading, “Emergency plumber in Lyon”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The clickable headline of a result, chosen by Google and sometimes different from the one you wrote."
+   ]
+  },
+  {
+   "id": "marketing-x-site-name",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Site name",
+   "definition": "The name of the website shown with each result, above the headline. Google chooses it automatically; WebSite structured data on the home page is the best way to state a preference.",
+   "example": "The result shows “Maison Verte” rather than “maisonverte-shop-online.com”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The label of the whole website displayed with a result, best suggested through home page markup."
+   ]
+  },
+  {
+   "id": "marketing-x-keyword-metrics",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Search volume and difficulty",
+   "definition": "Two estimates given by SEO tools: how often a phrase is searched, and how hard it seems to rank for it. They help compare ideas but are never exact, and each tool has its own method.",
+   "example": "One tool says 900 searches a month, another says 1,600: keep the order of size, not the figure.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Estimates from tools on how often a phrase is typed and how hard it is to rank for it."
+   ]
+  },
+  {
+   "id": "marketing-x-keyword-cannibalization",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Keyword cannibalization",
+   "definition": "A situation where several pages of one site answer the same need and compete with each other. The fix is to merge them, give each a clear role, or leave them if both do well.",
+   "example": "“Best running shoes” and “Top running shoes” swap places every week: one stronger page would do better.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When two of your own pages chase the same need and get in each other’s way."
+   ]
+  },
+  {
+   "id": "marketing-x-helpful-content",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "People-first content",
+   "definition": "Pages made to help an audience, not to attract search visits. A good test: would your readers find it useful if they came to you directly, and do they leave satisfied?",
+   "example": "A cycling shop explains how to choose a frame size because its customers ask about it every day.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Content written for real readers first, which leaves them satisfied without another search."
+   ]
+  },
+  {
+   "id": "marketing-x-non-commodity-content",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Non-commodity content",
+   "definition": "Work that brings something others cannot easily copy: a real test, original figures, an expert view or a lived experience. Google recommends it for both classic results and AI answers.",
+   "example": "“Why we refused the house inspection and what it cost us” rather than “7 tips for buying a home”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A page with a unique angle, such as a real test or original data, instead of common knowledge."
+   ]
+  },
+  {
+   "id": "marketing-x-who-how-why",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Who, How and Why",
+   "definition": "Three questions Google suggests asking about a page: is the author clear, is the method explained, and was it made to help people rather than to attract search visits?",
+   "example": "A review names its author, explains that 12 mixers were tested, and exists to help people choose.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A check in three questions: the author, the method and the reason the page exists."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-content-review",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "AI-assisted content",
+   "definition": "Text or images produced with a generative tool. Google allows it if it helps people, but asks for a manual check of facts before publishing, including titles and descriptions.",
+   "example": "A draft says a law dates from 2019; the editor checks the official text and corrects it to 2021.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Pages written with a generative tool, allowed if useful and checked by hand before going live."
+   ]
+  },
+  {
+   "id": "marketing-x-content-refresh",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Content update",
+   "definition": "Revising an existing page when facts, prices or needs have changed. Changing only the date, or deleting old pages to look “fresh”, does not improve rankings according to Google.",
+   "example": "The guide gets the new 2026 rates, two new photos and one outdated section removed.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Improving a published page with new facts, which is more than giving it a new date."
+   ]
+  },
+  {
+   "id": "marketing-x-image-seo",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Image SEO",
+   "definition": "Making pictures easy to find in search: a real img element, a supported format, a descriptive file name and a place near the text it illustrates.",
+   "example": "“oak-table-6-seats.webp” sits next to the paragraph about the table, not in the page background.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Helping pictures show up in results through file names, formats and nearby text."
+   ]
+  },
+  {
+   "id": "marketing-x-video-seo",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Video SEO",
+   "definition": "Helping a video appear in search: a dedicated page where it is the main content, a stable thumbnail and a file or player that Google can access.",
+   "example": "Each lesson has its own page with the video at the top, instead of twenty videos on one page.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Giving each clip its own indexed page and a stable thumbnail so that it can appear in results."
+   ]
+  },
+  {
+   "id": "marketing-x-noindex",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Noindex",
+   "definition": "A rule, in a meta tag or an HTTP header, that asks search engines to keep a page out of their results. Bots must be able to open the page to see it, so robots.txt must not block it.",
+   "example": "A thank-you page shown after an order stays online for buyers but never appears in Google.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The rule that keeps an accessible page out of search results."
+   ]
+  },
+  {
+   "id": "marketing-x-snippet-controls",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Snippet controls",
+   "definition": "Rules that limit what Google shows from a page: nosnippet for no extract at all, max-snippet for a number of characters, data-nosnippet for one passage only.",
+   "example": "A paid magazine allows 100 characters of each article to be displayed, no more.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Settings such as nosnippet or max-snippet that limit the extract displayed under a result."
+   ]
+  },
+  {
+   "id": "marketing-x-url-structure",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "URL structure",
+   "definition": "The way page addresses are written. Good ones use readable words separated by hyphens, and avoid useless parameters or session numbers.",
+   "example": "/shoes/trail-running/ is clearer than /cat.php?id=7&sess=88x2.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How page addresses are built: real words, hyphens and no useless parameters."
+   ]
+  },
+  {
+   "id": "marketing-x-404-410",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "404 and 410 status codes",
+   "definition": "Two answers from a server that say a page does not exist: not found, or gone for good. Google treats both the same way and drops the page from its index over time.",
+   "example": "A discontinued product without any replacement returns “not found”. That is normal, and it does not harm the other pages.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Two server answers meaning that the page does not exist or is gone."
+   ]
+  },
+  {
+   "id": "marketing-x-server-errors",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Server error (5xx)",
+   "definition": "An answer that says the site failed to deliver a page: crash, overload or maintenance. Google slows its crawling, and pages that keep failing end up leaving the index.",
+   "example": "During the sales, the site returns 503 for an hour: no drama. For two weeks, pages start to disappear from Google.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A failure on the site’s side, such as 500 or 503, that slows down crawling if it lasts."
+   ]
+  },
+  {
+   "id": "marketing-x-soft-404",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Soft 404",
+   "definition": "A page that says “not found” or is empty for the reader, while the server answers that all is well (code 200). Google may leave it out of the index.",
+   "example": "An empty category displays “No products” but returns a success code.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "An empty or error page that wrongly returns a success code."
+   ]
+  },
+  {
+   "id": "marketing-x-js-rendering",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "JavaScript rendering",
+   "definition": "The step where Google runs the scripts of a page, like a browser, to see the content they add. It happens after the first download, once resources are available.",
+   "example": "The HTML holds only an empty box; the product list appears after the script has run.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The moment when a search bot runs scripts to see content missing from the initial HTML."
+   ]
+  },
+  {
+   "id": "marketing-x-lazy-loading",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Lazy loading",
+   "definition": "Loading images or content only when they are about to enter the screen. Done well, it speeds up a page. Content that waits for a click or a swipe is not seen by Google.",
+   "example": "Photos at the bottom load as the reader approaches them; the main photo loads right away.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Delaying images until they are about to be visible, in order to speed up the page."
+   ]
+  },
+  {
+   "id": "marketing-x-faceted-navigation",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Faceted navigation",
+   "definition": "Filters by size, color, price and so on that create a new URL for each combination. They can produce a near-infinite number of pages that absorb crawling.",
+   "example": "12 sizes, 15 colors and 10 brands already give 1,800 combinations for one category.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Product filters whose combinations can create a huge number of addresses."
+   ]
+  },
+  {
+   "id": "marketing-x-removals-tool",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Removals tool",
+   "definition": "A Search Console feature that hides a page of your site from Google results for about six months. To make it permanent, delete the page, protect it with a password or add noindex.",
+   "example": "A price list published by mistake is hidden within the day, then deleted from the server.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A fast but temporary way to hide one of your pages from Google."
+   ]
+  },
+  {
+   "id": "marketing-x-duplicate-content",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Duplicate content",
+   "definition": "The same or nearly the same content available at several addresses. It is not a violation and brings no penalty: search engines pick one version to show. Copying other sites is another matter.",
+   "example": "One T-shirt can be reached at /tshirt, /tshirt?color=blue and /sale/tshirt.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Identical content available at several addresses, which is common and not punished."
+   ]
+  },
+  {
+   "id": "marketing-x-302-redirect",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "302 Redirect",
+   "definition": "A temporary forward from one address to another. It tells search engines that the original page will return, so the original usually stays in the results.",
+   "example": "During a two-week event, the shop page sends visitors to the event page, then returns to normal.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A forward to another address for a limited time, with the original kept in results."
+   ]
+  },
+  {
+   "id": "marketing-x-site-move",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Site migration",
+   "definition": "Moving a site to new addresses, such as a new domain or a new structure. It needs a map of old and new URLs, permanent redirects and close monitoring, with some fluctuation at first.",
+   "example": "Before changing its name, a store lists its 1,200 addresses and matches each with its new one.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Changing a site’s addresses while keeping visitors and rankings, thanks to a full URL map."
+   ]
+  },
+  {
+   "id": "marketing-x-https",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "HTTPS",
+   "definition": "The encrypted version of the web protocol. What travels between the visitor and the site cannot be read on the way. Google prefers it when choosing between two versions of a page.",
+   "example": "The certificate is valid, and every old address in “http://” forwards to its secure version.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The secure version of the web protocol, based on a certificate and encryption."
+   ]
+  },
+  {
+   "id": "marketing-x-x-default",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "x-default",
+   "definition": "A special hreflang value that names the page to show when no listed language or country matches the visitor. It often points to a page with a language selector.",
+   "example": "A site in French and German sends a visitor from Japan to its page “Choose your language”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The fallback page for visitors whose language is not among your versions."
+   ]
+  },
+  {
+   "id": "marketing-x-page-experience",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Page experience",
+   "definition": "How pleasant a page is to use: speed, stability, security, mobile display, no intrusive windows. Google looks at many signals here; there is no single score for it.",
+   "example": "A fast, secure page on mobile without a window covering the text on arrival.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How pleasant a page is to use, judged through several signals instead of a single score."
+   ]
+  },
+  {
+   "id": "marketing-x-inp",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "INP",
+   "definition": "Interaction to Next Paint: how quickly a page visibly reacts to clicks, taps and keys during the whole visit. Good: 200 milliseconds or less. It replaced FID in March 2024.",
+   "example": "You tap “Add to cart” and the button changes at once, in 120 milliseconds.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The Core Web Vital that measures how quickly a page reacts throughout the visit."
+   ]
+  },
+  {
+   "id": "marketing-x-faq-rich-result",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "FAQ rich result",
+   "definition": "The list of questions that used to unfold under a Google result. Google stopped showing it on May 7, 2026. A page of real questions remains useful to readers.",
+   "example": "A site removes the “guaranteed FAQ display” from its SEO offers but keeps its answers page.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The unfolding questions under a result, no longer shown by Google since May 2026."
+   ]
+  },
+  {
+   "id": "marketing-x-pagerank",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "PageRank",
+   "definition": "Google’s original method for judging a page through the links it receives and the importance of the pages that give them. It has evolved and remains one signal among many.",
+   "example": "One link from a respected medical journal can count more than fifty links from unknown pages.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Google’s historic way of using links to estimate the importance of a page."
+   ]
+  },
+  {
+   "id": "marketing-x-crawlable-link",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Crawlable link",
+   "definition": "A link that a bot can follow: an “a” element with an address in its href attribute. A button that opens a page only through a script may lead nowhere for Google.",
+   "example": "<a href=\"/prices\">Prices</a> can be followed; <span onclick=\"go()\">Prices</span> cannot be, reliably.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A link built so that bots can follow it, with a real address in the code."
+   ]
+  },
+  {
+   "id": "marketing-x-sponsored-ugc",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Sponsored and UGC links",
+   "definition": "Two labels for outgoing links: “sponsored” marks a link obtained in exchange for money or a gift, “ugc” marks a link left by users, for example in comments or a forum.",
+   "example": "A blogger receives a free tent and labels the link to the brand before publishing the test.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Labels that identify paid links and links added by users."
+   ]
+  },
+  {
+   "id": "marketing-x-scaled-content-abuse",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Scaled content abuse",
+   "definition": "Producing many pages mainly to manipulate rankings, with little value for people. The method does not matter: AI, copying, automatic translation or human writers.",
+   "example": "A site publishes 5,000 city pages in a week by changing only the name of the town.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Mass production of pages without value in order to capture rankings, whatever the tool."
+   ]
+  },
+  {
+   "id": "marketing-x-site-reputation-policy",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Site reputation policy",
+   "definition": "A Google rule against outside content published on a well-ranked site mainly to benefit from its strength. Hosting outside content is not a problem in itself.",
+   "example": "A newspaper rents a folder to a casino comparison site that has no link with its readers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The rule against renting out the strength of a known site to outside content."
+   ]
+  },
+  {
+   "id": "marketing-x-expired-domain-abuse",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Expired domain abuse",
+   "definition": "Buying an abandoned web address and filling it with low-value content to benefit from its past reputation. Reusing an old domain for an honest, useful project is allowed.",
+   "example": "The former site of a school becomes a list of online casinos.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Reviving an old web address with poor content just to profit from its history."
+   ]
+  },
+  {
+   "id": "marketing-x-cloaking",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Cloaking",
+   "definition": "Showing search engines something different from what people see, in order to manipulate rankings and mislead visitors.",
+   "example": "The bot receives an article about travel, while visitors land on a page selling pills.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Giving bots one version and visitors another in order to deceive."
+   ]
+  },
+  {
+   "id": "marketing-x-back-button-hijacking",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Back button hijacking",
+   "definition": "Interfering with the browser so that “Back” does not return to the previous page. Google has listed it as a malicious practice since April 2026.",
+   "example": "You press Back and get a page of ads instead of your search results.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Preventing a visitor from returning to the page they came from."
+   ]
+  },
+  {
+   "id": "marketing-x-search-console-performance",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Search Console Performance report",
+   "definition": "Google’s free report on your presence in its results: clicks, impressions, click rate and average position, by query, page, country or device.",
+   "example": "It shows that “repair bike brake” brought 340 clicks and 9,000 displays in three months.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Google’s own free figures on how your site is seen and clicked in search."
+   ]
+  },
+  {
+   "id": "marketing-x-average-position",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Average position",
+   "definition": "The mean rank of your highest result for the searches where you appeared. 1 is the top. It mixes many queries, so it can worsen while your traffic grows.",
+   "example": "Ranked 2nd for one search and 8th for another, seen once each: the figure shown is 5.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The mean rank of your best-placed result, where a smaller number is better."
+   ]
+  },
+  {
+   "id": "marketing-x-generative-ai-report",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Generative AI report",
+   "definition": "The Search Console report on your presence in Google’s AI answers: clicks and impressions in AI Overviews and AI Mode. It says nothing about ChatGPT or Perplexity.",
+   "example": "Your guide was displayed 4,000 times and clicked 90 times in Google’s AI answers this month.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Google’s figures on how often your pages appear and get clicks in its AI answers."
+   ]
+  },
+  {
+   "id": "marketing-x-period-comparison",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Period comparison",
+   "definition": "Putting two similar spans of time side by side to see a change. They must have the same length and the same kind of days, or the gap means nothing.",
+   "example": "March 2026 against March 2025, rather than a week with a public holiday against a normal one.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Setting two equivalent spans of time side by side to spot a real change."
+   ]
+  },
+  {
+   "id": "marketing-x-seasonality",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Seasonality",
+   "definition": "Changes in demand that return at the same time each year. A drop may simply mean that fewer people are searching, with rankings unchanged.",
+   "example": "“Swimsuit” peaks in early summer and falls in autumn, whatever the quality of the site.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Demand that rises and falls at the same periods every year."
+   ]
+  },
+  {
+   "id": "marketing-x-page-indexing-report",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Page indexing report",
+   "definition": "The Search Console page that counts which URLs Google has stored and gives the reasons for the others. “Not indexed” is often normal: duplicates, redirects or deleted pages.",
+   "example": "420 pages are stored; 180 are not, including 150 redirects that need no action.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The list of stored and missing pages, with the reason for each absence."
+   ]
+  },
+  {
+   "id": "marketing-x-url-inspection",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "URL Inspection tool",
+   "definition": "A Search Console tool that shows what Google knows about one page: the stored version, the chosen canonical and any obstacle. It can also test the live page and request a new visit.",
+   "example": "After removing a noindex left by mistake, you test the live page, then ask Google to come back.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A check of a single page: what Google stored, what blocks it, and a request for a new visit."
+   ]
+  },
+  {
+   "id": "marketing-x-traffic-drop-diagnosis",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Traffic drop diagnosis",
+   "definition": "A method for finding out why search visits fall: look at the shape and date of the curve, then isolate the pages, queries, countries and devices affected before acting.",
+   "example": "The fall concerns only mobile phones since the 3rd, the day the new menu went live.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Finding the cause of lost visits by isolating when, where and on what they fell."
+   ]
+  },
+  {
+   "id": "marketing-x-core-update",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Core update",
+   "definition": "A broad change to Google’s ranking systems, made several times a year and announced. It does not target a site: it reassesses content as a whole.",
+   "example": "An announced change ends on the 12th; you wait until the 19th before analyzing.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A broad, announced change in how Google assesses content, several times a year."
+   ]
+  },
+  {
+   "id": "marketing-x-manual-action",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Manual action",
+   "definition": "A penalty decided by a person at Google when a site breaks the spam policies. It appears in Search Console and is lifted after the correction and a review request.",
+   "example": "“Unnatural links to your site” is displayed, with the pages concerned.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A penalty applied by a human reviewer and displayed in Search Console."
+   ]
+  },
+  {
+   "id": "marketing-x-third-party-seo-tools",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Third-party SEO tool",
+   "definition": "Software from a company other than Google that estimates rankings, links or volumes. It is useful to explore and compare, but has no access to Google’s internal ranking data.",
+   "example": "One shows a “health score of 71%”, calculated with its own list of 140 checks.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Software outside Google that estimates links and rankings with its own data."
+   ]
   }
  ]
 }

@@ -7,8 +7,10 @@
 
 import addedKeysV1_5 from './data/added-keys-v1.5.json';
 import addedKeysV1_8 from './data/added-keys-v1.8.json';
+import addedKeysSeo from './data/added-keys-seo.json';
 import codeKeysV1_1 from './data/code-keys-v1.1.json';
 import movedKeysV1_8 from './data/moved-keys-v1.8.json';
+import movedKeysSeo from './data/moved-keys-seo.json';
 import { emptyProgress, emptyQuestionProgress, type Progress } from './types';
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -62,6 +64,14 @@ export const ADDED_KEYS_V1_8: Readonly<Record<string, readonly string[]>> = adde
  * partis dans un autre chapitre, ancienne clé → nouvelle clé (liste FIGÉE).
  */
 export const MOVED_KEYS_V1_8: Readonly<Record<string, string>> = movedKeysV1_8;
+
+/**
+ * v7 : les six chapitres SEO sont réécrits, leurs cartes changent de chapitre
+ * ou de sens de question. Listes FIGÉES. Les clés ajoutées comprennent les
+ * clés d'arrivée des questions déplacées.
+ */
+export const ADDED_KEYS_SEO: Readonly<Record<string, readonly string[]>> = addedKeysSeo;
+export const MOVED_KEYS_SEO: Readonly<Record<string, string>> = movedKeysSeo;
 
 /** Ce que l'apprenant sait d'un exercice suit l'exercice quand il change de chapitre. */
 export function moveQuestionKeys(progress: Progress, moved: Readonly<Record<string, string>>): Progress {
@@ -132,5 +142,7 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   // v5 (1.7) : l'objectif par défaut passe de 1 h 30 à 1 h ; un objectif choisi autrement est gardé.
   if (fromVersion < 5 && progress.study.goalMinutes === 90) progress = { ...progress, study: { ...progress.study, goalMinutes: 60 } };
   if (fromVersion < 6) progress = grandfatherNewExercises(moveQuestionKeys(progress, MOVED_KEYS_V1_8), ADDED_KEYS_V1_8);
+  // Dans cet ordre : le niveau d'un chapitre acquis se lit sur ses anciennes questions, avant qu'elles partent.
+  if (fromVersion < 7) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_SEO), MOVED_KEYS_SEO);
   return progress;
 }

@@ -511,8 +511,8 @@
    "topic": "seo",
    "level": null,
    "term": "Meta Description",
-   "definition": "An HTML element that provides a brief summary of a web page for search engines and users.",
-   "example": "The 160-character snippet under the title in Google search results.",
+   "definition": "An HTML element that summarizes a web page. Google may show it under the title when it describes the page better than an extract would. There is no length limit: the text is cut to fit the screen.",
+   "example": "“Compare 12 running shoes tested over 300 km, with prices and sizes” makes people want to click more than “Welcome to our site”.",
    "tags": [
     "#SEO"
    ],
@@ -1084,7 +1084,7 @@
    "topic": "seo",
    "level": null,
    "term": "Long-Tail Keyword",
-   "definition": "A more specific (and often longer) search phrase that has lower search volume but higher conversion value.",
+   "definition": "A longer, more specific search phrase. Each one is searched less often, but the need is clearer, so visitors are often closer to a decision.",
    "example": "\"Best red badminton racket for beginners\" instead of just \"Racket\".",
    "tags": [
     "#SEO"
@@ -2142,13 +2142,13 @@
    "topic": "seo",
    "level": null,
    "term": "Crawl Budget",
-   "definition": "The number of pages on a website that Googlebot will crawl in a given timeframe.",
-   "example": "Ensuring your site loads fast so Google can crawl more of your important pages daily.",
+   "definition": "The set of URLs Google can and wants to crawl on a site. It depends on what the server can handle and on how much interest Google has in the pages. It mainly concerns very large or fast-changing sites.",
+   "example": "A store with 2 million URLs blocks its useless filter pages so that Google spends time on real products. A site with 200 pages can ignore the subject.",
    "tags": [
     "#SEO_Technical"
    ],
    "alts": [
-    "How many pages of a site a search bot is willing to visit over a given period."
+    "What a search bot can and wants to visit on a site, a concern for huge sites."
    ]
   },
   {
@@ -2172,13 +2172,13 @@
    "topic": "seo",
    "level": null,
    "term": "301 Redirect",
-   "definition": "A permanent redirect (HTTP status 301) from one URL to another: it tells search engines the page has moved for good and passes most of its SEO value to the new address.",
+   "definition": "A permanent redirect (HTTP status 301) from one URL to another: it tells search engines the page has moved for good, so that the new address takes over from the old one.",
    "example": "Moving your blog from /old-blog to /new-blog and sending all traffic to the new address.",
    "tags": [
     "#SEO_Technical"
    ],
    "alts": [
-    "A permanent move from an old URL to a new one that passes most of its ranking value along."
+    "A permanent move from an old URL to a new one, which then takes its place in search results."
    ]
   },
   {
@@ -2187,8 +2187,8 @@
    "topic": "seo",
    "level": null,
    "term": "Robots.txt",
-   "definition": "A text file created by webmasters to tell search engine bots how to crawl pages on their website.",
-   "example": "Using the file to tell Google NOT to crawl your \"Admin\" login page.",
+   "definition": "A text file at the root of a site that tells search engine bots which URLs they may crawl. It controls access, not indexing: a blocked page can still appear in results if other pages link to it.",
+   "example": "The file asks bots not to visit the endless pages of the internal search. To hide a page from results, use noindex or a password instead.",
    "tags": [
     "#SEO_Technical"
    ],
@@ -2208,7 +2208,7 @@
     "#SEO_Technical"
    ],
    "alts": [
-    "Structured data, often in JSON-LD, that describes page content so results can show stars, prices or FAQs."
+    "Structured data, often in JSON-LD, that describes page content so results can show stars or prices."
    ]
   },
   {
@@ -2217,7 +2217,7 @@
    "topic": "seo",
    "level": null,
    "term": "E-E-A-T",
-   "definition": "Experience, Expertise, Authoritativeness, and Trustworthiness: The criteria in Google's Search Quality Rater Guidelines for judging content quality. An evaluation framework, not a direct ranking score.",
+   "definition": "Experience, Expertise, Authoritativeness, and Trustworthiness: the criteria Google’s human quality raters use to judge content. It is a way to think about quality, not a ranking factor or a score.",
    "example": "Showing the credentials of the coach who wrote a fitness article to prove expertise.",
    "tags": [
     "#SEO"
@@ -2247,7 +2247,7 @@
    "topic": "seo",
    "level": null,
    "term": "Voice Search Optimization",
-   "definition": "The process of optimizing your pages to appear in searches made through voice assistants like Siri or Alexa.",
+   "definition": "Adapting pages so that they answer questions asked aloud to assistants such as Siri or Alexa. In practice, clear content in natural language does the job; Google’s starter guide lists no special setting for it.",
    "example": "Using natural, conversational phrases and long-tail keywords like \"Where is the best badminton court?\".",
    "tags": [
     "#SEO"
@@ -3558,7 +3558,7 @@
    "level": null,
    "term": "Skyscraper Technique",
    "definition": "An SEO strategy where you find high-ranking content, create something better, and then reach out to the right people to link to it.",
-   "example": "Seeing a \"Top 10\" list and creating a \"Top 50\" list that is more detailed.",
+   "example": "The popular article lists ten small kitchens; yours shows ten real ones with plans and costs, then you tell the sites that cite the first.",
    "tags": [
     "#SEO"
    ],
@@ -3573,7 +3573,7 @@
    "level": null,
    "term": "LSI Keywords",
    "definition": "Latent Semantic Indexing: SEO jargon for words and phrases semantically related to the primary keyword. The name is a misnomer, Google does not use LSI; the useful idea is covering the topic's semantic field.",
-   "example": "If you write about \"Apple,\" LSI keywords like \"iPhone,\" \"Fruit,\" or \"Steve Jobs\" help Google understand the context.",
+   "example": "An article about apples naturally mentions varieties, orchards and juice: readers and search engines see that it is about the fruit, not the brand.",
    "tags": [
     "#SEO"
    ],
@@ -3617,7 +3617,7 @@
    "topic": "seo",
    "level": null,
    "term": "LCP",
-   "definition": "Largest Contentful Paint: Measures how long it takes for the largest element on the screen to load (Ideal: <2.5s).",
+   "definition": "Largest Contentful Paint: the time needed to display the largest image or text block visible on the screen. Good: 2.5 seconds or less for at least 75% of visits.",
    "example": "Optimizing the main hero image so it appears instantly for the user.",
    "tags": [
     "#SEO_Technical"
@@ -3647,7 +3647,7 @@
    "topic": "seo",
    "level": null,
    "term": "CLS",
-   "definition": "Cumulative Layout Shift: Measures how much the visual layout of the page shifts during loading.",
+   "definition": "Cumulative Layout Shift: measures unexpected movements of the content during a visit. Good: a score of 0.1 or less. Images without dimensions and late banners are common causes.",
    "example": "Avoiding annoying \"jumps\" where text moves down because an ad finally loaded.",
    "tags": [
     "#SEO_Technical"
@@ -3737,8 +3737,8 @@
    "topic": "seo",
    "level": null,
    "term": "Organic CTR",
-   "definition": "The percentage of searchers who click on an organic search result.",
-   "example": "Improving your Title Tag to get more clicks than the result above you.",
+   "definition": "The share of people who click an unpaid result after seeing it: clicks divided by impressions. It depends on the position, the query and what else is on the page.",
+   "example": "200 clicks for 5,000 impressions make 4%.",
    "tags": [
     "#SEO"
    ],
@@ -3797,8 +3797,8 @@
    "topic": "seo",
    "level": null,
    "term": "Disavow Tool",
-   "definition": "A Google Search Console tool to ask Google to ignore specific backlinks. Google says it is rarely needed: mainly after paid or manipulative links, or a manual action.",
-   "example": "Using the disavow tool to clean up a site after a negative SEO attack.",
+   "definition": "A Google tool to ask that certain links to your site be ignored. To be used only if you have many artificial links and they have caused, or are likely to cause, a manual action.",
+   "example": "After a manual action for bought links, you list those that you could not get removed.",
    "tags": [
     "#SEO"
    ],
@@ -3827,7 +3827,7 @@
    "topic": "seo",
    "level": null,
    "term": "Hreflang Tag",
-   "definition": "An HTML attribute used to specify the language and geographical targeting of a webpage.",
+   "definition": "An annotation that links the language or country versions of a page to each other, so that Google can show the right one. Each version must list itself and all the others, or it may be ignored.",
    "example": "Telling Google that one page is for French speakers and another is for English speakers.",
    "tags": [
     "#SEO_Technical"
@@ -4509,7 +4509,7 @@
    "topic": "seo",
    "level": null,
    "term": "XML Sitemap",
-   "definition": "XML Sitemap: The XML-format file (often sitemap.xml) listing a site's important URLs with their last update date, submitted to Google Search Console to make crawling easier.",
+   "definition": "A file written for search engines that lists a site’s important URLs, up to 50,000 per file. Its update dates are used when they are reliable; its priority values are ignored by Google.",
    "example": "Submitting https://site.com/sitemap.xml in Google Search Console and regenerating it every time you publish a new post.",
    "tags": [
     "#SEO_Technical"
@@ -8636,7 +8636,7 @@
    "topic": "general",
    "level": null,
    "term": "Title Tag",
-   "definition": "The HTML <title> tag, placed in the page's <head>: its text does not appear in the page body but in the browser tab and as the clickable headline in search results.",
+   "definition": "The HTML <title> tag, placed in the page's <head>: its text appears in the browser tab and is the main source Google uses for the headline of a result.",
    "example": "Setting \"Best Protein Powders 2026 | YourStoreName\" as the <title> so it shows up in Google and attracts shoppers.",
    "tags": []
   },
@@ -9635,12 +9635,15 @@
   {
    "id": "marketing-featured-snippet",
    "subject": "marketing",
-   "topic": "general",
+   "topic": "seo",
    "level": null,
-   "term": "Featured Snippet",
-   "definition": "An excerpt from a web page (paragraph, list, or table) that Google shows above the regular results, with a link to the page, to answer the query directly. Also called \"position zero.\"",
-   "example": "Searching \"How to play badminton\" and seeing a boxed paragraph at the top that explains the rules instantly.",
-   "tags": []
+   "term": "Featured snippet",
+   "definition": "A special box that shows an extract of a page before its link, often to answer a question. Google picks it automatically: a site cannot request it, only opt out.",
+   "example": "For “how long to boil an egg”, a box shows “6 minutes for a soft yolk” taken from a cooking site.",
+   "tags": [],
+   "alts": [
+    "An extract displayed in a box above its link, which a site can refuse but never request."
+   ]
   },
   {
    "id": "marketing-knowledge-panel",
@@ -10450,12 +10453,15 @@
   {
    "id": "marketing-rich-snippets",
    "subject": "marketing",
-   "topic": "general",
+   "topic": "seo",
    "level": null,
-   "term": "Rich Snippets",
-   "definition": "Enhanced search results in Google that show extra information like ratings, prices, or images.",
-   "example": "Seeing \"4.8 stars\" and \"In stock\" directly on the Google search page for a pair of shoes.",
-   "tags": []
+   "term": "Rich result",
+   "definition": "A search result with extra elements, such as stars, price or an image, made possible by structured data. Valid markup makes a page eligible, but Google never guarantees the display.",
+   "example": "A cake recipe appears with its photo, its rating of 4.7 and its cooking time.",
+   "tags": [],
+   "alts": [
+    "A result enhanced with stars, prices or photos thanks to structured data."
+   ]
   },
   {
    "id": "marketing-technical-audit",

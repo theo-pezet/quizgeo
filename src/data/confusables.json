@@ -364,7 +364,9 @@
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-helpful-content",
 "marketing-x-product-lever",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -618,6 +620,7 @@
 "marketing-first-party-data-strategy",
 "marketing-third-party-cookies-deprecation",
 "marketing-x-place-lever",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -1263,6 +1266,7 @@
 "marketing-first-party-cookies",
 "marketing-first-party-data-strategy",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -1539,7 +1543,16 @@
 ],
 "marketing-301-redirect": [
 "marketing-redirect-301",
-"marketing-redirect-chain"
+"marketing-redirect-chain",
+"marketing-x-302-redirect"
+],
+"marketing-404-error": [
+"marketing-x-404-410",
+"marketing-x-server-errors",
+"marketing-x-soft-404"
+],
+"marketing-410-gone": [
+"marketing-x-404-410"
 ],
 "marketing-a-b-testing": [
 "marketing-incrementality-testing",
@@ -1724,6 +1737,7 @@
 "marketing-headless-cms-architecture",
 "marketing-information-architecture",
 "marketing-mobile-first-indexing",
+"marketing-x-helpful-content",
 "marketing-x-product-lever"
 ],
 "marketing-api-first-strategy": [
@@ -1740,6 +1754,7 @@
 "marketing-first-principles-thinking",
 "marketing-microservices",
 "marketing-mobile-first-indexing",
+"marketing-x-helpful-content",
 "marketing-x-product-lever"
 ],
 "marketing-arppu": [
@@ -1770,6 +1785,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-ai-content-review",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-assisted-conversions": [
@@ -1784,6 +1800,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-ai-content-review",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-attribution-bias": [
@@ -1942,8 +1959,11 @@
 "marketing-link-building",
 "marketing-nofollow-link",
 "marketing-white-hat-seo",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-black-hat-seo": [
 "marketing-black-hat-link-farm",
@@ -1954,6 +1974,10 @@
 "marketing-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-blended-cac": [
@@ -2180,6 +2204,7 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-back-button-hijacking",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2376,8 +2401,11 @@
 "marketing-internal-link-equity",
 "marketing-link-building",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-bumper-ad": [
 "marketing-pre-roll-ad"
@@ -2924,6 +2952,7 @@
 "marketing-negative-keywords",
 "marketing-targeting",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales",
@@ -3032,11 +3061,13 @@
 "marketing-server-side-tracking"
 ],
 "marketing-core-competency": [
-"marketing-core-web-vitals"
+"marketing-core-web-vitals",
+"marketing-x-core-update"
 ],
 "marketing-core-web-vitals": [
 "marketing-core-competency",
-"marketing-x-android-vitals"
+"marketing-x-android-vitals",
+"marketing-x-core-update"
 ],
 "marketing-cost-per-mille-cpm": [
 "marketing-cpm",
@@ -3175,7 +3206,8 @@
 "marketing-x-score-rfm"
 ],
 "marketing-customer-experience-cx": [
-"marketing-search-generative-experience-sge"
+"marketing-search-generative-experience-sge",
+"marketing-x-page-experience"
 ],
 "marketing-customer-feedback": [
 "marketing-customer-feedback-loop"
@@ -3225,7 +3257,8 @@
 ],
 "marketing-customer-win-back-campaign": [
 "marketing-churn-prevention-workflow",
-"marketing-win-rate"
+"marketing-win-rate",
+"marketing-x-back-button-hijacking"
 ],
 "marketing-cx-architecture": [
 "marketing-api-first-architecture",
@@ -3330,7 +3363,8 @@
 "marketing-mobile-traffic",
 "marketing-organic-traffic",
 "marketing-paid-traffic",
-"marketing-referral-traffic"
+"marketing-referral-traffic",
+"marketing-x-traffic-drop-diagnosis"
 ],
 "marketing-deterministic-matching": [
 "marketing-deterministic-tracking",
@@ -3450,7 +3484,8 @@
 "marketing-organic-traffic",
 "marketing-paid-traffic",
 "marketing-programmatic-direct",
-"marketing-referral-traffic"
+"marketing-referral-traffic",
+"marketing-x-traffic-drop-diagnosis"
 ],
 "marketing-disruption-marketing": [
 "marketing-guerrilla-marketing"
@@ -3491,7 +3526,10 @@
 "marketing-domain-authority",
 "marketing-domain-rating-dr",
 "marketing-x-app-name",
-"marketing-x-business-name-policy"
+"marketing-x-business-name-policy",
+"marketing-x-expired-domain-abuse",
+"marketing-x-ranking-systems",
+"marketing-x-site-name"
 ],
 "marketing-dofollow": [
 "marketing-dofollow-link"
@@ -3508,18 +3546,23 @@
 "marketing-link-building",
 "marketing-nofollow",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-domain-authority": [
 "marketing-authority",
 "marketing-authority-bias",
 "marketing-dns-domain-name-system",
-"marketing-domain-rating-dr"
+"marketing-domain-rating-dr",
+"marketing-x-expired-domain-abuse"
 ],
 "marketing-domain-rating-dr": [
 "marketing-dns-domain-name-system",
 "marketing-domain-authority",
+"marketing-x-expired-domain-abuse",
 "marketing-x-grp",
 "marketing-x-incentivized-ratings",
 "marketing-x-rating-prompt",
@@ -3626,7 +3669,8 @@
 "marketing-governance-policy",
 "marketing-privacy-policy",
 "marketing-style-guide",
-"marketing-x-play-metadata-policy"
+"marketing-x-play-metadata-policy",
+"marketing-x-site-reputation-policy"
 ],
 "marketing-email-deliverability": [
 "marketing-amp-for-email",
@@ -3783,8 +3827,11 @@
 "marketing-internal-link-equity",
 "marketing-link-building",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-external-linking": [
 "marketing-backlink",
@@ -3809,7 +3856,7 @@
 "marketing-x-feature-advantage-benefit"
 ],
 "marketing-featured-snippet": [
-"marketing-rich-snippets"
+"marketing-x-snippet-controls"
 ],
 "marketing-federated-learning": [
 "marketing-continuous-learning",
@@ -3851,6 +3898,7 @@
 "marketing-omnichannel-attribution",
 "marketing-shapley-value-attribution",
 "marketing-time-decay-attribution",
+"marketing-x-helpful-content",
 "marketing-x-install-clicks",
 "marketing-x-product-lever",
 "marketing-zero-click-search"
@@ -3867,6 +3915,7 @@
 "marketing-first-principles-thinking",
 "marketing-inp-interaction-to-next-paint",
 "marketing-mobile-first-indexing",
+"marketing-x-helpful-content",
 "marketing-x-product-lever"
 ],
 "marketing-first-mover-advantage": [
@@ -3882,6 +3931,7 @@
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
 "marketing-x-feature-advantage-benefit",
+"marketing-x-helpful-content",
 "marketing-x-product-lever"
 ],
 "marketing-first-party-cookies": [
@@ -3901,7 +3951,9 @@
 "marketing-mobile-first-indexing",
 "marketing-third-party-cookies-deprecation",
 "marketing-x-cookie-consent-france",
+"marketing-x-helpful-content",
 "marketing-x-product-lever",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -3920,7 +3972,9 @@
 "marketing-first-principles-thinking",
 "marketing-mobile-first-indexing",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-helpful-content",
 "marketing-x-product-lever",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -3939,6 +3993,7 @@
 "marketing-price-elasticity",
 "marketing-price-skimming",
 "marketing-second-price-auction",
+"marketing-x-helpful-content",
 "marketing-x-price-lever",
 "marketing-x-price-reduction-30-days",
 "marketing-x-product-lever"
@@ -3957,6 +4012,7 @@
 "marketing-scarcity-principle",
 "marketing-x-cialdini-principles",
 "marketing-x-crisis-principles",
+"marketing-x-helpful-content",
 "marketing-x-product-lever"
 ],
 "marketing-fitts-law": [
@@ -4047,7 +4103,8 @@
 "marketing-generative-ai": [
 "marketing-llm",
 "marketing-nlp",
-"marketing-search-generative-experience-sge"
+"marketing-search-generative-experience-sge",
+"marketing-x-generative-ai-report"
 ],
 "marketing-geo-targeting": [
 "marketing-behavioral-targeting",
@@ -4073,7 +4130,8 @@
 "marketing-data-governance",
 "marketing-editorial-policy",
 "marketing-privacy-policy",
-"marketing-x-play-metadata-policy"
+"marketing-x-play-metadata-policy",
+"marketing-x-site-reputation-policy"
 ],
 "marketing-gross-margin": [
 "marketing-contribution-margin",
@@ -4181,7 +4239,8 @@
 "marketing-soft-bounce",
 "marketing-soft-launch",
 "marketing-soft-sell",
-"marketing-soft-skills"
+"marketing-soft-skills",
+"marketing-x-soft-404"
 ],
 "marketing-hard-sell": [
 "marketing-hard-bounce",
@@ -4375,7 +4434,8 @@
 ],
 "marketing-inp-interaction-to-next-paint": [
 "marketing-first-contentful-paint",
-"marketing-next-best-action"
+"marketing-next-best-action",
+"marketing-x-inp"
 ],
 "marketing-interest-targeting": [
 "marketing-behavioral-targeting",
@@ -4395,8 +4455,11 @@
 "marketing-internal-linking",
 "marketing-link-building",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-internal-link-equity": [
 "marketing-black-hat-link-farm",
@@ -4410,8 +4473,11 @@
 "marketing-internal-linking",
 "marketing-link-building",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-internal-linking": [
 "marketing-external-linking",
@@ -4449,6 +4515,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -4465,6 +4532,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -4481,7 +4549,9 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
+"marketing-x-keyword-metrics",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
 ],
@@ -4515,6 +4585,7 @@
 "marketing-sentiment-analysis",
 "marketing-swot-analysis",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -4533,6 +4604,7 @@
 "marketing-organic-traffic",
 "marketing-x-app-store-ranking",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-local-distance",
@@ -4540,7 +4612,9 @@
 "marketing-x-local-relevance",
 "marketing-x-pages-locales",
 "marketing-x-paid-rank-promise",
-"marketing-x-play-ranking"
+"marketing-x-play-ranking",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems"
 ],
 "marketing-keyword-stuffing": [
 "marketing-contextual-keyword-targeting",
@@ -4554,6 +4628,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -4636,7 +4711,9 @@
 "marketing-latent-class-analysis",
 "marketing-mobile-first-indexing",
 "marketing-semantic-seo",
-"marketing-semantic-triplets"
+"marketing-semantic-triplets",
+"marketing-x-page-indexing-report",
+"marketing-x-three-search-stages"
 ],
 "marketing-lead": [
 "marketing-lead-decay",
@@ -4827,8 +4904,11 @@
 "marketing-internal-link",
 "marketing-internal-link-equity",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-list-segmentation-behavioral": [
 "marketing-behavioral-targeting",
@@ -4852,6 +4932,7 @@
 "marketing-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
 "marketing-x-local-backlink",
 "marketing-x-local-citation",
 "marketing-x-local-distance",
@@ -4860,6 +4941,9 @@
 "marketing-x-local-rank-grid",
 "marketing-x-local-relevance",
 "marketing-x-pages-locales",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-log-file-analysis": [
@@ -4913,6 +4997,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-long-and-short",
@@ -4972,6 +5057,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -5100,7 +5186,8 @@
 "marketing-market-share",
 "marketing-niche-market",
 "marketing-product-market-fit-pmf",
-"marketing-product-market-fit-score"
+"marketing-product-market-fit-score",
+"marketing-x-keyword-cannibalization"
 ],
 "marketing-market-maturity": [
 "marketing-market-basket-analysis",
@@ -5241,7 +5328,6 @@
 "marketing-preference-center"
 ],
 "marketing-meta-description": [
-"marketing-serp",
 "marketing-x-gbp-description",
 "marketing-x-store-description"
 ],
@@ -5322,7 +5408,10 @@
 "marketing-first-principles-thinking",
 "marketing-latent-semantic-indexing",
 "marketing-mobile-traffic",
-"marketing-x-product-lever"
+"marketing-x-helpful-content",
+"marketing-x-page-indexing-report",
+"marketing-x-product-lever",
+"marketing-x-three-search-stages"
 ],
 "marketing-mobile-traffic": [
 "marketing-conversion",
@@ -5331,7 +5420,8 @@
 "marketing-mobile-first-indexing",
 "marketing-organic-traffic",
 "marketing-paid-traffic",
-"marketing-referral-traffic"
+"marketing-referral-traffic",
+"marketing-x-traffic-drop-diagnosis"
 ],
 "marketing-mom": [
 "marketing-yoy"
@@ -5440,6 +5530,7 @@
 "marketing-negative-keywords",
 "marketing-negative-seo",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -5459,6 +5550,7 @@
 "marketing-negative-keyword",
 "marketing-negative-seo",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -5475,6 +5567,10 @@
 "marketing-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-net-churn": [
@@ -5573,8 +5669,11 @@
 "marketing-internal-link-equity",
 "marketing-link-building",
 "marketing-nofollow",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-north-star-metric": [
 "marketing-actionable-metrics",
@@ -5691,7 +5790,9 @@
 "marketing-organic-result": [
 "marketing-organic-ctr",
 "marketing-organic-reach",
-"marketing-organic-traffic"
+"marketing-organic-traffic",
+"marketing-rich-snippets",
+"marketing-x-faq-rich-result"
 ],
 "marketing-organic-traffic": [
 "marketing-desktop-traffic",
@@ -5702,7 +5803,8 @@
 "marketing-organic-reach",
 "marketing-organic-result",
 "marketing-paid-traffic",
-"marketing-referral-traffic"
+"marketing-referral-traffic",
+"marketing-x-traffic-drop-diagnosis"
 ],
 "marketing-outreach": [
 "marketing-influencer-outreach"
@@ -5746,7 +5848,8 @@
 "marketing-mobile-traffic",
 "marketing-organic-traffic",
 "marketing-referral-traffic",
-"marketing-x-earned-media"
+"marketing-x-earned-media",
+"marketing-x-traffic-drop-diagnosis"
 ],
 "marketing-pain-point": [
 "marketing-break-even-point",
@@ -5761,7 +5864,8 @@
 ],
 "marketing-payback-period": [
 "marketing-cac-payback-formula",
-"marketing-payback-period-formula"
+"marketing-payback-period-formula",
+"marketing-x-period-comparison"
 ],
 "marketing-payback-period-formula": [
 "marketing-cac-payback-formula",
@@ -5769,7 +5873,8 @@
 "marketing-engagement-rate-formula",
 "marketing-headline-formula",
 "marketing-ltv-formula-simple",
-"marketing-payback-period"
+"marketing-payback-period",
+"marketing-x-period-comparison"
 ],
 "marketing-pca-principal-component-analysis": [
 "ia-survival-analysis",
@@ -5812,7 +5917,8 @@
 "marketing-x-cost-plus-pricing"
 ],
 "marketing-performance-max-pmax": [
-"marketing-x-profile-performance"
+"marketing-x-profile-performance",
+"marketing-x-search-console-performance"
 ],
 "marketing-persona": [
 "marketing-buyer-persona",
@@ -5925,7 +6031,8 @@
 "marketing-governance-policy",
 "marketing-privacy-sandbox",
 "marketing-privacy-sandbox-topics",
-"marketing-x-play-metadata-policy"
+"marketing-x-play-metadata-policy",
+"marketing-x-site-reputation-policy"
 ],
 "marketing-privacy-sandbox": [
 "marketing-data-privacy-vault",
@@ -6221,13 +6328,15 @@
 ],
 "marketing-redirect-301": [
 "marketing-301-redirect",
-"marketing-redirect-chain"
+"marketing-redirect-chain",
+"marketing-x-302-redirect"
 ],
 "marketing-redirect-chain": [
 "marketing-301-redirect",
 "marketing-chain-of-thought",
 "marketing-markov-chain-attribution",
-"marketing-redirect-301"
+"marketing-redirect-301",
+"marketing-x-302-redirect"
 ],
 "marketing-referral": [
 "marketing-aarrr-referral-viral-coefficient",
@@ -6248,7 +6357,8 @@
 "marketing-organic-traffic",
 "marketing-paid-traffic",
 "marketing-referral",
-"marketing-referral-program-mechanics"
+"marketing-referral-program-mechanics",
+"marketing-x-traffic-drop-diagnosis"
 ],
 "marketing-remarketing": [
 "marketing-dynamic-remarketing",
@@ -6340,6 +6450,10 @@
 "marketing-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-rfm-analysis": [
@@ -6363,7 +6477,8 @@
 "marketing-x-score-rfm"
 ],
 "marketing-rich-snippets": [
-"marketing-featured-snippet"
+"marketing-organic-result",
+"marketing-x-faq-rich-result"
 ],
 "marketing-roas": [
 "marketing-incremental-roas",
@@ -6450,10 +6565,15 @@
 "marketing-search-generative-experience-sge": [
 "marketing-customer-experience-cx",
 "marketing-generative-ai",
-"marketing-sge"
+"marketing-sge",
+"marketing-x-generative-ai-report",
+"marketing-x-page-experience"
 ],
 "marketing-search-query-mining": [
 "marketing-sql-structured-query-language"
+],
+"marketing-search-volume": [
+"marketing-x-keyword-metrics"
 ],
 "marketing-second-price-auction": [
 "marketing-first-price-auction",
@@ -6498,6 +6618,10 @@
 "marketing-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-semantic-triplets": [
@@ -6506,7 +6630,8 @@
 "marketing-semantic-seo"
 ],
 "marketing-sender-reputation": [
-"marketing-x-bulk-sender-rules"
+"marketing-x-bulk-sender-rules",
+"marketing-x-site-reputation-policy"
 ],
 "marketing-sentiment-analysis": [
 "ia-survival-analysis",
@@ -6535,6 +6660,10 @@
 "marketing-semantic-seo",
 "marketing-technical-seo-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-sequential-messaging": [
@@ -6548,7 +6677,6 @@
 "marketing-sequential-messaging"
 ],
 "marketing-serp": [
-"marketing-meta-description",
 "marketing-serp-features",
 "marketing-serp-volatility",
 "marketing-user-intent"
@@ -6571,7 +6699,8 @@
 "marketing-mvt-multivariate-testing",
 "marketing-server-side-gtm",
 "marketing-server-side-tagging",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-server-errors"
 ],
 "marketing-server-side-gtm": [
 "marketing-conversions-api-capi",
@@ -6579,13 +6708,15 @@
 "marketing-gtm-strategy",
 "marketing-server-side-a-b-testing",
 "marketing-server-side-tagging",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-server-errors"
 ],
 "marketing-server-side-tagging": [
 "marketing-server-side-a-b-testing",
 "marketing-server-side-gtm",
 "marketing-server-side-tracking",
-"marketing-tagging"
+"marketing-tagging",
+"marketing-x-server-errors"
 ],
 "marketing-server-side-tracking": [
 "marketing-cookieless-tracking",
@@ -6596,7 +6727,8 @@
 "marketing-probabilistic-tracking",
 "marketing-server-side-a-b-testing",
 "marketing-server-side-gtm",
-"marketing-server-side-tagging"
+"marketing-server-side-tagging",
+"marketing-x-server-errors"
 ],
 "marketing-sge": [
 "marketing-search-generative-experience-sge"
@@ -6716,14 +6848,16 @@
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-soft-launch",
 "marketing-soft-sell",
-"marketing-soft-skills"
+"marketing-soft-skills",
+"marketing-x-soft-404"
 ],
 "marketing-soft-launch": [
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-soft-bounce",
 "marketing-soft-sell",
 "marketing-soft-skills",
-"marketing-x-launch-tiers"
+"marketing-x-launch-tiers",
+"marketing-x-soft-404"
 ],
 "marketing-soft-sell": [
 "marketing-hard-bounce-vs-soft-bounce",
@@ -6731,14 +6865,16 @@
 "marketing-soft-bounce",
 "marketing-soft-launch",
 "marketing-soft-skills",
-"marketing-x-cross-sell-upsell"
+"marketing-x-cross-sell-upsell",
+"marketing-x-soft-404"
 ],
 "marketing-soft-skills": [
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-hard-skills",
 "marketing-soft-bounce",
 "marketing-soft-launch",
-"marketing-soft-sell"
+"marketing-soft-sell",
+"marketing-x-soft-404"
 ],
 "marketing-spf": [
 "marketing-dkim",
@@ -6830,7 +6966,8 @@
 ],
 "marketing-synthetic-control": [
 "marketing-causal-impact-model",
-"marketing-x-a11y-enforcement"
+"marketing-x-a11y-enforcement",
+"marketing-x-snippet-controls"
 ],
 "marketing-t-shaped-marketer": [
 "marketing-full-stack-marketer"
@@ -6879,6 +7016,10 @@
 "marketing-tech-stack-audit",
 "marketing-technical-audit",
 "marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-third-party-cookies-deprecation": [
@@ -6891,6 +7032,7 @@
 "marketing-first-party-data-strategy",
 "marketing-x-cookie-consent-france",
 "marketing-x-place-lever",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
@@ -6932,7 +7074,8 @@
 "marketing-canonical-tag",
 "marketing-h1-tag",
 "marketing-h2-tag",
-"marketing-hreflang-tag"
+"marketing-hreflang-tag",
+"marketing-x-title-link"
 ],
 "marketing-topic-cluster": [
 "marketing-privacy-sandbox-topics",
@@ -6954,6 +7097,7 @@
 ],
 "marketing-ugc": [
 "marketing-x-createur-ugc",
+"marketing-x-sponsored-ugc",
 "marketing-x-ugc-content"
 ],
 "marketing-unit-economics": [
@@ -6981,6 +7125,10 @@
 "marketing-behavioral-trigger",
 "marketing-scarcity-principle",
 "marketing-x-declencheur-condition-action"
+],
+"marketing-url": [
+"marketing-x-url-inspection",
+"marketing-x-url-structure"
 ],
 "marketing-user-intent": [
 "marketing-buyer-intent",
@@ -7158,6 +7306,10 @@
 "marketing-technical-seo-audit",
 "marketing-white-label",
 "marketing-white-labeling",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
 "marketing-white-label": [
@@ -7172,8 +7324,19 @@
 "marketing-win-rate": [
 "marketing-customer-win-back-campaign"
 ],
+"marketing-x-302-redirect": [
+"marketing-301-redirect",
+"marketing-redirect-301",
+"marketing-redirect-chain"
+],
+"marketing-x-404-410": [
+"marketing-404-error",
+"marketing-410-gone",
+"marketing-x-soft-404"
+],
 "marketing-x-a11y-enforcement": [
-"marketing-synthetic-control"
+"marketing-synthetic-control",
+"marketing-x-snippet-controls"
 ],
 "marketing-x-affiliate-creators": [
 "marketing-affiliate-commission",
@@ -7198,6 +7361,10 @@
 "marketing-x-ai-act-labels": [
 "marketing-x-eaa",
 "marketing-x-phone-prospecting-2026"
+],
+"marketing-x-ai-content-review": [
+"marketing-assisted-conversion",
+"marketing-assisted-conversions"
 ],
 "marketing-x-android-vitals": [
 "marketing-core-web-vitals"
@@ -7229,6 +7396,7 @@
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-rating-prompt",
+"marketing-x-site-name",
 "marketing-x-store-description"
 ],
 "marketing-x-app-preview": [
@@ -7241,7 +7409,8 @@
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-rating-prompt",
-"marketing-x-store-description"
+"marketing-x-store-description",
+"marketing-x-video-seo"
 ],
 "marketing-x-app-review-reply": [
 "marketing-branding-vs-direct-response",
@@ -7272,6 +7441,8 @@
 "marketing-x-paid-rank-promise",
 "marketing-x-play-ranking",
 "marketing-x-play-store-vs-app-store",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems",
 "marketing-x-rating-prompt",
 "marketing-x-retail-media-types",
 "marketing-x-store-conversion-rate",
@@ -7333,6 +7504,9 @@
 "marketing-x-store-ratings",
 "marketing-x-store-screenshots"
 ],
+"marketing-x-average-position": [
+"marketing-x-stp"
+],
 "marketing-x-avis-clients-verifies": [
 "marketing-x-app-review-reply",
 "marketing-x-avis-google",
@@ -7355,6 +7529,10 @@
 "marketing-x-review-request-link",
 "marketing-x-self-serving-reviews",
 "marketing-x-store-ratings"
+],
+"marketing-x-back-button-hijacking": [
+"marketing-brand-hijacking",
+"marketing-customer-win-back-campaign"
 ],
 "marketing-x-bcg-matrix": [
 "marketing-x-ansoff-matrix"
@@ -7415,7 +7593,8 @@
 "marketing-x-price-reduction-30-days",
 "marketing-x-primary-gbp-category",
 "marketing-x-profile-performance",
-"marketing-x-service-area-business"
+"marketing-x-service-area-business",
+"marketing-x-site-name"
 ],
 "marketing-x-cash-vs-profit": [
 "marketing-net-profit",
@@ -7521,6 +7700,9 @@
 "marketing-x-cookie-consent-france",
 "marketing-x-legal-bases"
 ],
+"marketing-x-content-refresh": [
+"marketing-x-core-update"
+],
 "marketing-x-cookie-consent-france": [
 "marketing-consent-mode-v2",
 "marketing-cookie",
@@ -7533,6 +7715,11 @@
 "marketing-x-business-name-policy",
 "marketing-x-consentement-dans-le-crm",
 "marketing-x-price-reduction-30-days"
+],
+"marketing-x-core-update": [
+"marketing-core-competency",
+"marketing-core-web-vitals",
+"marketing-x-content-refresh"
 ],
 "marketing-x-cost-plus-pricing": [
 "marketing-charm-pricing",
@@ -7547,10 +7734,25 @@
 "marketing-value-based-pricing",
 "marketing-x-frais-de-port-et-livraison"
 ],
+"marketing-x-crawlable-link": [
+"marketing-black-hat-link-farm",
+"marketing-broken-link",
+"marketing-dofollow-link",
+"marketing-external-link",
+"marketing-internal-link",
+"marketing-internal-link-equity",
+"marketing-link-building",
+"marketing-nofollow-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
+],
 "marketing-x-createur-ugc": [
 "marketing-ugc",
 "marketing-x-affiliate-creators",
 "marketing-x-creator-fit",
+"marketing-x-sponsored-ugc",
 "marketing-x-ugc-content"
 ],
 "marketing-x-creator-fit": [
@@ -7604,6 +7806,7 @@
 "marketing-z-pattern"
 ],
 "marketing-x-data-rights": [
+"marketing-x-helpful-content",
 "marketing-x-right-of-reply",
 "marketing-x-similar-social-proof",
 "marketing-x-usage-rights"
@@ -7619,7 +7822,11 @@
 "marketing-sql-structured-query-language",
 "marketing-x-localbusiness-markup"
 ],
+"marketing-x-duplicate-content": [
+"marketing-x-duplicate-profile"
+],
 "marketing-x-duplicate-profile": [
+"marketing-x-duplicate-content",
 "marketing-x-gbp-posts",
 "marketing-x-google-business-profile",
 "marketing-x-icp",
@@ -7708,6 +7915,16 @@
 "marketing-x-etapes-du-cycle-de-vie": [
 "marketing-lifecycle-marketing"
 ],
+"marketing-x-expired-domain-abuse": [
+"marketing-dns-domain-name-system",
+"marketing-domain-authority",
+"marketing-domain-rating-dr",
+"marketing-x-scaled-content-abuse"
+],
+"marketing-x-faq-rich-result": [
+"marketing-organic-result",
+"marketing-rich-snippets"
+],
 "marketing-x-feature-advantage-benefit": [
 "marketing-benefit-driven-copy",
 "marketing-competitive-advantage",
@@ -7742,6 +7959,7 @@
 "marketing-lsi-keywords",
 "marketing-negative-keyword",
 "marketing-negative-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
@@ -7791,6 +8009,14 @@
 "marketing-x-profile-suspension",
 "marketing-x-service-area-business"
 ],
+"marketing-x-generative-ai-report": [
+"marketing-generative-ai",
+"marketing-search-generative-experience-sge",
+"marketing-x-page-indexing-report",
+"marketing-x-profile-performance",
+"marketing-x-review-report",
+"marketing-x-search-console-performance"
+],
 "marketing-x-good-better-best": [
 "marketing-abm-tiers",
 "marketing-influencer-tiers",
@@ -7833,6 +8059,22 @@
 "marketing-x-rating-prompt",
 "marketing-x-store-ratings"
 ],
+"marketing-x-helpful-content": [
+"ia-first-party-data",
+"marketing-api-first-architecture",
+"marketing-api-first-strategy",
+"marketing-first-click-attribution",
+"marketing-first-contentful-paint",
+"marketing-first-mover-advantage",
+"marketing-first-party-cookies",
+"marketing-first-party-data-strategy",
+"marketing-first-price-auction",
+"marketing-first-principles-thinking",
+"marketing-mobile-first-indexing",
+"marketing-x-data-rights",
+"marketing-x-product-lever",
+"marketing-x-similar-social-proof"
+],
 "marketing-x-holding-statement": [
 "marketing-x-p-and-l",
 "marketing-x-positioning-statement"
@@ -7862,7 +8104,8 @@
 "marketing-x-multi-location-brand",
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
-"marketing-x-pyramide-de-keller-cbbe"
+"marketing-x-pyramide-de-keller-cbbe",
+"marketing-x-who-how-why"
 ],
 "marketing-x-icp": [
 "marketing-x-duplicate-profile",
@@ -7871,6 +8114,21 @@
 "marketing-x-practitioner-profile",
 "marketing-x-profile-performance",
 "marketing-x-profile-suspension"
+],
+"marketing-x-image-seo": [
+"marketing-black-hat-seo",
+"marketing-local-seo",
+"marketing-negative-seo",
+"marketing-reverse-proxy-for-seo",
+"marketing-semantic-seo",
+"marketing-seo",
+"marketing-technical-seo-audit",
+"marketing-white-hat-seo",
+"marketing-x-retouched-images",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
+"marketing-x-youtube-seo"
 ],
 "marketing-x-in-app-events": [
 "marketing-event-tracking",
@@ -7902,11 +8160,32 @@
 "marketing-x-brief-d-influence",
 "marketing-x-nano-influenceur"
 ],
+"marketing-x-inp": [
+"marketing-inp-interaction-to-next-paint"
+],
 "marketing-x-install-clicks": [
 "marketing-click-rate",
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-zero-click-search"
+],
+"marketing-x-keyword-cannibalization": [
+"marketing-contextual-keyword-targeting",
+"marketing-keyword",
+"marketing-keyword-density",
+"marketing-keyword-difficulty",
+"marketing-keyword-gap-analysis",
+"marketing-keyword-ranking",
+"marketing-keyword-stuffing",
+"marketing-long-tail-keyword",
+"marketing-lsi-keywords",
+"marketing-market-cannibalization",
+"marketing-negative-keyword",
+"marketing-negative-keywords",
+"marketing-x-forbidden-keywords",
+"marketing-x-keyword-field",
+"marketing-x-keyword-tradeoff",
+"marketing-x-pages-locales"
 ],
 "marketing-x-keyword-field": [
 "marketing-contextual-keyword-targeting",
@@ -7921,8 +8200,13 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-tradeoff",
 "marketing-x-pages-locales"
+],
+"marketing-x-keyword-metrics": [
+"marketing-keyword-difficulty",
+"marketing-search-volume"
 ],
 "marketing-x-keyword-tradeoff": [
 "marketing-contextual-keyword-targeting",
@@ -7937,6 +8221,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-pages-locales",
 "marketing-x-trade-marketing"
@@ -7978,6 +8263,7 @@
 "marketing-link-building",
 "marketing-local-seo",
 "marketing-nofollow-link",
+"marketing-x-crawlable-link",
 "marketing-x-local-citation",
 "marketing-x-local-distance",
 "marketing-x-local-pack",
@@ -7985,7 +8271,9 @@
 "marketing-x-local-rank-grid",
 "marketing-x-local-relevance",
 "marketing-x-pages-locales",
-"marketing-x-review-request-link"
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc",
+"marketing-x-title-link"
 ],
 "marketing-x-local-citation": [
 "marketing-local-seo",
@@ -8009,7 +8297,9 @@
 "marketing-x-local-relevance",
 "marketing-x-pages-locales",
 "marketing-x-paid-rank-promise",
-"marketing-x-play-ranking"
+"marketing-x-play-ranking",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems"
 ],
 "marketing-x-local-pack": [
 "marketing-local-seo",
@@ -8036,7 +8326,9 @@
 "marketing-x-local-relevance",
 "marketing-x-pages-locales",
 "marketing-x-paid-rank-promise",
-"marketing-x-play-ranking"
+"marketing-x-play-ranking",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems"
 ],
 "marketing-x-local-rank-grid": [
 "marketing-ad-rank",
@@ -8061,7 +8353,9 @@
 "marketing-x-local-rank-grid",
 "marketing-x-pages-locales",
 "marketing-x-paid-rank-promise",
-"marketing-x-play-ranking"
+"marketing-x-play-ranking",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems"
 ],
 "marketing-x-localbusiness-markup": [
 "marketing-sql-structured-query-language",
@@ -8209,6 +8503,19 @@
 "marketing-x-holding-statement",
 "marketing-x-positioning-statement"
 ],
+"marketing-x-page-experience": [
+"marketing-customer-experience-cx",
+"marketing-search-generative-experience-sge"
+],
+"marketing-x-page-indexing-report": [
+"marketing-latent-semantic-indexing",
+"marketing-mobile-first-indexing",
+"marketing-x-generative-ai-report",
+"marketing-x-profile-performance",
+"marketing-x-review-report",
+"marketing-x-search-console-performance",
+"marketing-x-three-search-stages"
+],
 "marketing-x-pages-locales": [
 "marketing-contextual-keyword-targeting",
 "marketing-geo-targeting",
@@ -8225,6 +8532,7 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-x-forbidden-keywords",
+"marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
 "marketing-x-keyword-tradeoff",
 "marketing-x-local-backlink",
@@ -8242,12 +8550,18 @@
 "marketing-x-local-distance",
 "marketing-x-local-prominence",
 "marketing-x-local-relevance",
-"marketing-x-play-ranking"
+"marketing-x-play-ranking",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems"
 ],
 "marketing-x-perceptual-map": [
 "marketing-marketing-automation-platform-map",
 "marketing-site-map",
 "marketing-x-local-pack"
+],
+"marketing-x-period-comparison": [
+"marketing-payback-period",
+"marketing-payback-period-formula"
 ],
 "marketing-x-phone-prospecting-2026": [
 "marketing-x-ai-act-labels",
@@ -8256,7 +8570,8 @@
 ],
 "marketing-x-place-lever": [
 "ia-third-party-data",
-"marketing-third-party-cookies-deprecation"
+"marketing-third-party-cookies-deprecation",
+"marketing-x-third-party-seo-tools"
 ],
 "marketing-x-plateforme-crm": [
 "marketing-crm",
@@ -8295,7 +8610,8 @@
 "marketing-privacy-policy",
 "marketing-x-play-ranking",
 "marketing-x-play-store-vs-app-store",
-"marketing-x-play-tags"
+"marketing-x-play-tags",
+"marketing-x-site-reputation-policy"
 ],
 "marketing-x-play-ranking": [
 "marketing-k-factor",
@@ -8307,7 +8623,9 @@
 "marketing-x-paid-rank-promise",
 "marketing-x-play-metadata-policy",
 "marketing-x-play-store-vs-app-store",
-"marketing-x-play-tags"
+"marketing-x-play-tags",
+"marketing-x-ranking-guarantee",
+"marketing-x-ranking-systems"
 ],
 "marketing-x-play-store-vs-app-store": [
 "marketing-progressive-web-app-pwa",
@@ -8411,7 +8729,8 @@
 "marketing-first-party-data-strategy",
 "marketing-first-price-auction",
 "marketing-first-principles-thinking",
-"marketing-mobile-first-indexing"
+"marketing-mobile-first-indexing",
+"marketing-x-helpful-content"
 ],
 "marketing-x-product-life-cycle": [
 "marketing-sales-cycle"
@@ -8433,12 +8752,15 @@
 "marketing-x-eligible-address",
 "marketing-x-gbp-description",
 "marketing-x-gbp-posts",
+"marketing-x-generative-ai-report",
 "marketing-x-google-business-profile",
 "marketing-x-icp",
+"marketing-x-page-indexing-report",
 "marketing-x-practitioner-profile",
 "marketing-x-primary-gbp-category",
 "marketing-x-profile-suspension",
 "marketing-x-review-report",
+"marketing-x-search-console-performance",
 "marketing-x-service-area-business"
 ],
 "marketing-x-profile-suspension": [
@@ -8505,6 +8827,27 @@
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque"
 ],
+"marketing-x-ranking-guarantee": [
+"marketing-keyword-ranking",
+"marketing-x-app-store-ranking",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking",
+"marketing-x-ranking-systems"
+],
+"marketing-x-ranking-systems": [
+"marketing-dns-domain-name-system",
+"marketing-keyword-ranking",
+"marketing-x-app-store-ranking",
+"marketing-x-local-distance",
+"marketing-x-local-prominence",
+"marketing-x-local-relevance",
+"marketing-x-paid-rank-promise",
+"marketing-x-play-ranking",
+"marketing-x-ranking-guarantee"
+],
 "marketing-x-rating-prompt": [
 "marketing-domain-rating-dr",
 "marketing-progressive-web-app-pwa",
@@ -8545,6 +8888,9 @@
 "marketing-x-store-ratings",
 "marketing-x-store-screenshots"
 ],
+"marketing-x-retouched-images": [
+"marketing-x-image-seo"
+],
 "marketing-x-review-gating": [
 "marketing-x-app-review-reply",
 "marketing-x-avis-clients-verifies",
@@ -8559,10 +8905,13 @@
 "marketing-x-app-review-reply",
 "marketing-x-avis-clients-verifies",
 "marketing-x-avis-google",
+"marketing-x-generative-ai-report",
 "marketing-x-owner-reply",
+"marketing-x-page-indexing-report",
 "marketing-x-profile-performance",
 "marketing-x-review-gating",
 "marketing-x-review-request-link",
+"marketing-x-search-console-performance",
 "marketing-x-self-serving-reviews",
 "marketing-x-store-ratings"
 ],
@@ -8578,13 +8927,16 @@
 "marketing-x-app-review-reply",
 "marketing-x-avis-clients-verifies",
 "marketing-x-avis-google",
+"marketing-x-crawlable-link",
 "marketing-x-local-backlink",
 "marketing-x-owner-reply",
 "marketing-x-review-gating",
 "marketing-x-review-report",
 "marketing-x-rfp",
 "marketing-x-self-serving-reviews",
-"marketing-x-store-ratings"
+"marketing-x-sponsored-ugc",
+"marketing-x-store-ratings",
+"marketing-x-title-link"
 ],
 "marketing-x-rfp": [
 "marketing-x-review-request-link"
@@ -8596,6 +8948,9 @@
 ],
 "marketing-x-sample": [
 "marketing-sample-size"
+],
+"marketing-x-scaled-content-abuse": [
+"marketing-x-expired-domain-abuse"
 ],
 "marketing-x-score-de-churn": [
 "marketing-anti-churn-campaign",
@@ -8643,6 +8998,13 @@
 "marketing-lead-velocity-rate-lvr",
 "marketing-x-fit-intent-scoring"
 ],
+"marketing-x-search-console-performance": [
+"marketing-performance-max-pmax",
+"marketing-x-generative-ai-report",
+"marketing-x-page-indexing-report",
+"marketing-x-profile-performance",
+"marketing-x-review-report"
+],
 "marketing-x-segmentation-criteria": [
 "marketing-customer-segmentation",
 "marketing-list-segmentation-behavioral",
@@ -8658,12 +9020,34 @@
 "marketing-x-review-gating",
 "marketing-x-review-report",
 "marketing-x-review-request-link",
-"marketing-x-store-ratings"
+"marketing-x-store-ratings",
+"marketing-x-three-search-stages"
+],
+"marketing-x-seo-myths": [
+"marketing-black-hat-seo",
+"marketing-local-seo",
+"marketing-negative-seo",
+"marketing-reverse-proxy-for-seo",
+"marketing-semantic-seo",
+"marketing-seo",
+"marketing-technical-seo-audit",
+"marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo",
+"marketing-x-youtube-seo"
 ],
 "marketing-x-sequence-de-nurturing": [
 "marketing-drip-sequence",
 "marketing-lead-nurturing",
 "marketing-x-welcome-sequence"
+],
+"marketing-x-server-errors": [
+"marketing-404-error",
+"marketing-server-side-a-b-testing",
+"marketing-server-side-gtm",
+"marketing-server-side-tagging",
+"marketing-server-side-tracking"
 ],
 "marketing-x-service-area-business": [
 "marketing-x-apple-business",
@@ -8691,12 +9075,60 @@
 "marketing-social-proof-testimonials",
 "marketing-social-proof-widget",
 "marketing-x-data-rights",
+"marketing-x-helpful-content",
 "marketing-zero-knowledge-proofs"
+],
+"marketing-x-site-name": [
+"marketing-dns-domain-name-system",
+"marketing-x-app-name",
+"marketing-x-business-name-policy"
+],
+"marketing-x-site-reputation-policy": [
+"marketing-editorial-policy",
+"marketing-governance-policy",
+"marketing-privacy-policy",
+"marketing-sender-reputation",
+"marketing-x-play-metadata-policy"
 ],
 "marketing-x-sla-marketing-sales": [
 "marketing-sales-cycle",
 "marketing-sales-enablement",
 "marketing-sla"
+],
+"marketing-x-snippet-controls": [
+"marketing-featured-snippet",
+"marketing-synthetic-control",
+"marketing-x-a11y-enforcement"
+],
+"marketing-x-soft-404": [
+"marketing-404-error",
+"marketing-hard-bounce-vs-soft-bounce",
+"marketing-soft-bounce",
+"marketing-soft-launch",
+"marketing-soft-sell",
+"marketing-soft-skills",
+"marketing-x-404-410"
+],
+"marketing-x-sponsored-products": [
+"marketing-x-sponsored-ugc"
+],
+"marketing-x-sponsored-ugc": [
+"marketing-black-hat-link-farm",
+"marketing-broken-link",
+"marketing-dofollow-link",
+"marketing-external-link",
+"marketing-internal-link",
+"marketing-internal-link-equity",
+"marketing-link-building",
+"marketing-nofollow-link",
+"marketing-ugc",
+"marketing-x-crawlable-link",
+"marketing-x-createur-ugc",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link",
+"marketing-x-sponsored-products",
+"marketing-x-title-link",
+"marketing-x-ugc-content"
 ],
 "marketing-x-store-category": [
 "marketing-category-entry-points",
@@ -8815,6 +9247,7 @@
 "marketing-clv-cac-ratio-target",
 "marketing-segment",
 "marketing-target-audience",
+"marketing-x-average-position",
 "marketing-x-good-segment",
 "marketing-x-liste-dynamique"
 ],
@@ -8841,6 +9274,51 @@
 "marketing-interest-targeting",
 "marketing-targeting"
 ],
+"marketing-x-third-party-seo-tools": [
+"ia-first-party-data",
+"ia-third-party-data",
+"ia-zero-party-data",
+"marketing-black-hat-seo",
+"marketing-first-party-cookies",
+"marketing-first-party-data-strategy",
+"marketing-local-seo",
+"marketing-negative-seo",
+"marketing-reverse-proxy-for-seo",
+"marketing-semantic-seo",
+"marketing-seo",
+"marketing-technical-seo-audit",
+"marketing-third-party-cookies-deprecation",
+"marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-place-lever",
+"marketing-x-seo-myths",
+"marketing-x-video-seo",
+"marketing-x-youtube-seo",
+"marketing-zero-party-data-enrichment",
+"marketing-zero-party-data-strategy",
+"marketing-zero-party-strategy"
+],
+"marketing-x-three-search-stages": [
+"marketing-latent-semantic-indexing",
+"marketing-mobile-first-indexing",
+"marketing-x-page-indexing-report",
+"marketing-x-self-serving-reviews"
+],
+"marketing-x-title-link": [
+"marketing-black-hat-link-farm",
+"marketing-broken-link",
+"marketing-dofollow-link",
+"marketing-external-link",
+"marketing-internal-link",
+"marketing-internal-link-equity",
+"marketing-link-building",
+"marketing-nofollow-link",
+"marketing-title-tag",
+"marketing-x-crawlable-link",
+"marketing-x-local-backlink",
+"marketing-x-review-request-link",
+"marketing-x-sponsored-ugc"
+],
 "marketing-x-tone-of-voice": [
 "marketing-brand-voice",
 "marketing-share-of-voice-sov",
@@ -8853,17 +9331,52 @@
 "marketing-x-trade-marketing": [
 "marketing-x-keyword-tradeoff"
 ],
+"marketing-x-traffic-drop-diagnosis": [
+"marketing-desktop-traffic",
+"marketing-direct-traffic",
+"marketing-mobile-traffic",
+"marketing-organic-traffic",
+"marketing-paid-traffic",
+"marketing-referral-traffic"
+],
 "marketing-x-ugc-content": [
 "marketing-ugc",
-"marketing-x-createur-ugc"
+"marketing-x-createur-ugc",
+"marketing-x-sponsored-ugc"
+],
+"marketing-x-url-inspection": [
+"marketing-url",
+"marketing-x-url-structure"
+],
+"marketing-x-url-structure": [
+"marketing-url",
+"marketing-x-url-inspection"
 ],
 "marketing-x-usage-rights": [
 "marketing-x-data-rights",
 "marketing-x-right-of-reply"
 ],
+"marketing-x-video-seo": [
+"marketing-black-hat-seo",
+"marketing-local-seo",
+"marketing-negative-seo",
+"marketing-reverse-proxy-for-seo",
+"marketing-semantic-seo",
+"marketing-seo",
+"marketing-technical-seo-audit",
+"marketing-white-hat-seo",
+"marketing-x-app-preview",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-youtube-seo"
+],
 "marketing-x-welcome-sequence": [
 "marketing-drip-sequence",
 "marketing-x-sequence-de-nurturing"
+],
+"marketing-x-who-how-why": [
+"marketing-x-how-brands-grow"
 ],
 "marketing-x-youtube-seo": [
 "marketing-black-hat-seo",
@@ -8873,7 +9386,11 @@
 "marketing-semantic-seo",
 "marketing-seo",
 "marketing-technical-seo-audit",
-"marketing-white-hat-seo"
+"marketing-white-hat-seo",
+"marketing-x-image-seo",
+"marketing-x-seo-myths",
+"marketing-x-third-party-seo-tools",
+"marketing-x-video-seo"
 ],
 "marketing-xml-sitemap": [
 "marketing-sitemap"
@@ -8920,6 +9437,7 @@
 "marketing-first-party-cookies",
 "marketing-first-party-data-strategy",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-strategy",
 "marketing-zero-party-strategy"
 ],
@@ -8930,6 +9448,7 @@
 "marketing-first-party-cookies",
 "marketing-first-party-data-strategy",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-strategy"
 ],
@@ -8940,6 +9459,7 @@
 "marketing-first-party-cookies",
 "marketing-first-party-data-strategy",
 "marketing-third-party-cookies-deprecation",
+"marketing-x-third-party-seo-tools",
 "marketing-zero-party-data-enrichment",
 "marketing-zero-party-data-strategy"
 ],
