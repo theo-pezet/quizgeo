@@ -31,6 +31,20 @@ export function createLessonsUI(ctx) {
   const results = {}; // slot -> graded result shown once
   const errors = {}; // slot -> { field: message }
   const drafts = {}; // slot -> { field: value }
+  const dirtyForms = new Set(); // in-memory mission/quarter drafts not yet saved
+  const markFormDraft = (form) => {
+    if (form) dirtyForms.add(form);
+  };
+  const clearFormDraft = (form) => {
+    if (form) dirtyForms.delete(form);
+  };
+  const hasUnsavedDrafts = () => {
+    for (const form of [...dirtyForms]) {
+      if (!form?.isConnected) dirtyForms.delete(form);
+      else return true;
+    }
+    return Object.values(drafts).some((d) => d && Object.values(d).some((v) => String(v ?? "").trim() !== ""));
+  };
   let tab = "learn";
   let currentLesson = null;
   let currentPage = "finance";
@@ -312,6 +326,7 @@ export function createLessonsUI(ctx) {
       const before = structuredClone(game);
       closeGame(st(), game.id, Object.fromEntries(RATINGS.filter((k) => v[k]).map((k) => [k, Number(v[k])])), String(v.learnt ?? ""), at);
       if (!ctx.save()) Object.assign(game, before);
+      else clearFormDraft(form);
       ctx.go("lesson:" + m.id, "#quarterSaved");
       const el = document.getElementById("quarterSaved");
       if (el) el.textContent = ctx.blocked?.() ? "Not saved." : "Saved.";
@@ -328,7 +343,10 @@ export function createLessonsUI(ctx) {
       if (r.played && !ctx.save()) {
         game.months.pop(); // not saved: not played
         quarterMsg[m.id] = "Could not save, so the month was not played.";
-      } else if (r.played) quarterMsg[m.id] = `Month ${form.dataset.month} played. Read the results before deciding the next one.`;
+      } else if (r.played) {
+        clearFormDraft(form);
+        quarterMsg[m.id] = `Month ${form.dataset.month} played. Read the results before deciding the next one.`;
+      }
     } catch (e) {
       quarterMsg[m.id] = e.message.replace(/^\w/, (c) => c.toUpperCase()) + ". Nothing was simulated.";
     }
@@ -1091,8 +1109,9 @@ export function createLessonsUI(ctx) {
     if (form.id === "missionNote") {
       const m = lessonById[form.dataset.mission];
       const changed = note(st(), noteKey(m), form.elements.text.value);
-      ctx.save();
-      document.getElementById("missionSaved").textContent = changed ? "Saved." : "No change to save.";
+      const saved = ctx.save();
+      if (saved) clearFormDraft(form);
+      document.getElementById("missionSaved").textContent = saved ? (changed ? "Saved." : "No change to save.") : "Not saved.";
       return;
     }
     const slot = form.dataset.slot;
@@ -1115,6 +1134,7 @@ export function createLessonsUI(ctx) {
   function input(el) {
     const form = el.form;
     if (form?.id === "missionNote") {
+      markFormDraft(form);
       const t = el.value.trim();
       document.getElementById("wordCount").textContent = `${t ? t.split(/\s+/).length : 0} words · aim for about ${lessonById[form.dataset.mission].recommendation.limit}`;
       return;
@@ -1127,7 +1147,15 @@ export function createLessonsUI(ctx) {
       document.getElementById("gridScore").textContent = `${ticked.length}/${m.recommendation.criteria.length} criteria met`;
       return;
     }
-    if (form?.id === "quarterMonth" && el.dataset.budget !== undefined) return quarterTotal(form);
+    if (form?.id === "quarterMonth") {
+      markFormDraft(form);
+      if (el.dataset.budget !== undefined) quarterTotal(form);
+      return;
+    }
+    if (form?.id === "quarterDebrief") {
+      markFormDraft(form);
+      return;
+    }
     if (el.classList?.contains("sheetcell")) rememberSheetCaret(el);
     if (form?.id === "demo") {
       const v = demoValues[form.dataset.lesson];
@@ -1246,6 +1274,7 @@ export function createLessonsUI(ctx) {
   return {
     missionRows,
     missionSummaries,
+    hasUnsavedDrafts,
     dueReviewCount: () => dueReviews(st()).length,
     render(page) {
       currentPage = page;

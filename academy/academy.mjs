@@ -1464,7 +1464,13 @@ async function activateSearchResult(index) {
     const list = $("formulaList");
     const target = entry.lessonId ? list?.querySelector(`details[data-lesson="${entry.lessonId}"]`) : list?.querySelector(`details[data-index="${entry.formulaIndex}"]`);
     if (target) {
-      target.open = true;
+      if (!target.open) {
+        // Reuse the historical summary activation so the existing reference
+        // help policy records this consultation exactly like a Library click.
+        const summary = target.querySelector("summary");
+        if (summary) summary.click();
+        else target.open = true;
+      }
       target.setAttribute("tabindex", "-1");
       target.focus();
       target.scrollIntoView?.({ block: "nearest" });
@@ -1885,17 +1891,17 @@ function readExportMetadata() {
   try {
     raw = localStorage.getItem(DEVICE_KEYS.lastExport);
   } catch {
-    return { readable: false, schemaOk: false, scopes: {}, invalidScopes: {}, problem: "Browser storage is unavailable; last backup download dates cannot be read or saved on this device." };
+    return { readable: false, schemaOk: false, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "Browser storage is unavailable; last backup download dates cannot be read or saved on this device." };
   }
-  if (!raw) return { readable: true, schemaOk: true, scopes: {}, invalidScopes: {}, problem: "" };
+  if (!raw) return { readable: true, schemaOk: true, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "" };
   let parsed;
   try {
     parsed = JSON.parse(raw);
   } catch {
-    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, problem: "The stored last backup download date is unreadable; no date is shown." };
+    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "The stored last backup download date is unreadable; no date is shown." };
   }
   if (!parsed || parsed.schema !== LAST_EXPORT_SCHEMA || parsed.version !== LAST_EXPORT_VERSION || !parsed.downloads || typeof parsed.downloads !== "object" || Array.isArray(parsed.downloads)) {
-    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, problem: "The stored last backup download date has an unexpected format; no date is shown." };
+    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "The stored last backup download date has an unexpected format; no date is shown." };
   }
   const now = Date.now();
   const scopes = {};
@@ -1908,18 +1914,79 @@ function readExportMetadata() {
     else if (ms > now + 5 * 60 * 1000) invalidScopes[scope] = "future";
     else scopes[scope] = new Date(ms).toISOString();
   }
+  const quality = {};
+  if (parsed.quality && typeof parsed.quality === "object" && !Array.isArray(parsed.quality)) {
+    for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+      const q = parsed.quality[scope];
+      if (!q || typeof q !== "object" || Array.isArray(q)) continue;
+      quality[scope] = {
+        complete: q.complete === true,
+        caveats: Array.isArray(q.caveats) ? q.caveats.filter((x) => typeof x === "string").map((x) => x.slice(0, 500)).slice(0, 20) : [],
+      };
+    }
+  }
+  const confirmed = {};
+  if (parsed.confirmed && typeof parsed.confirmed === "object" && !Array.isArray(parsed.confirmed)) {
+    for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+      const ms = parseValidDate(parsed.confirmed[scope]);
+      if (ms != null && ms <= now + 5 * 60 * 1000) confirmed[scope] = new Date(ms).toISOString();
+    }
+  }
+  const completeScopes = {};
+  for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+    if (confirmed[scope]) completeScopes[scope] = confirmed[scope];
+    else if (scopes[scope] && !quality[scope]) completeScopes[scope] = scopes[scope]; // older metadata had dates only
+    else if (scopes[scope] && quality[scope]?.complete) completeScopes[scope] = scopes[scope];
+  }
   const problem = Object.keys(invalidScopes).length ? "A stored backup-download date is invalid or in the future; it is ignored and never used for a reminder." : "";
-  return { readable: true, schemaOk: true, scopes, invalidScopes, problem };
+  return { readable: true, schemaOk: true, scopes, invalidScopes, quality, confirmed, completeScopes, problem };
 }
-function recordExportDownload(scope) {
+function exportScopeCaveats(scope) {
+  const caveats = [];
+  const hasFinance = ["globalV1", "globalV2", "financeNative"].includes(scope);
+  const hasPython = ["globalV1", "globalV2", "pythonNative"].includes(scope);
+  const hasAtlas = ["globalV2", "atlasNative"].includes(scope);
+  if (hasFinance) {
+    if (!store) caveats.push("Finance storage is not open, so current Finance work is not confirmed.");
+    else {
+      if (!tabWritable) caveats.push("Finance is read-only in this tab (another tab is active or browser locks are unavailable); unsaved Finance changes are not in the file.");
+      else if (store.blocked()) caveats.push("Finance saving is disabled (" + (financeBlockedMessage || "storage error") + "); unconfirmed Finance changes are not in the file.");
+      if (store.unreadable().length) caveats.push("Finance has unreadable saved parts; only the raw saved data is included.");
+    }
+    if (financeHasUnsavedDrafts()) caveats.push("Finance has unsaved answers, notes or drafts kept only in this tab's memory; they are not in the file.");
+  }
+  if (hasPython) {
+    const ps = pythonSaveStatus();
+    if (ps.state !== "saved") caveats.push("Python workspace is not confirmed saved (" + ps.text + "); current unconfirmed Python changes may not be in the file.");
+  }
+  if (hasAtlas) {
+    const as = atlasSaveStatus();
+    if (as.state !== "saved") caveats.push("ATLAS is not confirmed saved (" + as.text + "); current unconfirmed ATLAS changes may not be in the file.");
+  }
+  return caveats;
+}
+function assessExportScope(scope) {
+  const caveats = exportScopeCaveats(scope);
+  return { complete: caveats.length === 0, caveats };
+}
+function recordExportDownload(scope, assessment = null) {
   if (!Object.prototype.hasOwnProperty.call(EXPORT_SCOPE_LABELS, scope)) return false;
   const at = new Date().toISOString();
   const parsed = readExportMetadata();
   const downloads = { ...(parsed.readable && parsed.schemaOk ? parsed.scopes : {}), [scope]: at };
+  const quality = { ...(parsed.readable && parsed.schemaOk ? parsed.quality : {}) };
+  const confirmed = { ...(parsed.readable && parsed.schemaOk ? parsed.confirmed : {}) };
+  if (parsed.readable && parsed.schemaOk) {
+    // Earlier metadata recorded only dates: keep those as legacy confirmation.
+    for (const [s, oldAt] of Object.entries(parsed.scopes)) if (!quality[s] && oldAt && !confirmed[s]) confirmed[s] = oldAt;
+  }
+  const verdict = assessment || assessExportScope(scope);
+  quality[scope] = { complete: verdict?.complete === true, caveats: Array.isArray(verdict?.caveats) ? verdict.caveats.filter((x) => typeof x === "string").map((x) => x.slice(0, 500)).slice(0, 20) : [] };
+  if (quality[scope].complete) confirmed[scope] = at;
   exportMetaWriteError = "";
   let ok = false;
   try {
-    localStorage.setItem(DEVICE_KEYS.lastExport, JSON.stringify({ schema: LAST_EXPORT_SCHEMA, version: LAST_EXPORT_VERSION, downloads }));
+    localStorage.setItem(DEVICE_KEYS.lastExport, JSON.stringify({ schema: LAST_EXPORT_SCHEMA, version: LAST_EXPORT_VERSION, downloads, quality, confirmed }));
     ok = true;
   } catch {
     exportMetaWriteError = "The download started, but its last-download date could not be saved on this device.";
@@ -1948,7 +2015,7 @@ function formatExportDate(at) {
 function globalCompleteExportEntry(info = readExportMetadata()) {
   if (!info.readable || !info.schemaOk) return null;
   const atlasAvailable = backupSectionPresence().atlas;
-  return latestExportEntry(info.scopes, atlasAvailable ? ["globalV2"] : ["globalV1", "globalV2"]);
+  return latestExportEntry(info.completeScopes, atlasAvailable ? ["globalV2"] : ["globalV1", "globalV2"]);
 }
 function backupReminderInfo() {
   const info = readExportMetadata();
@@ -1990,19 +2057,33 @@ function lastExportPanelHtml() {
       if (info.invalidScopes[scope]) {
         rows.push(`<li data-export-scope="${scope}" data-export-invalid="${esc(info.invalidScopes[scope])}"><strong>${esc(label)}:</strong> stored date is ${info.invalidScopes[scope] === "future" ? "in the future" : "invalid"} — not used.</li>`);
       } else if (info.scopes[scope]) {
-        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> ${esc(formatExportDate(info.scopes[scope]))} (initiated ${exportAgeDays(info.scopes[scope])} day${exportAgeDays(info.scopes[scope]) === 1 ? "" : "s"} ago)</li>`);
+        const q = info.quality?.[scope];
+        let qualityText = "";
+        if (q) {
+          qualityText = q.complete
+            ? ' <span data-export-quality="complete">Confirmed complete in its announced scope.</span>'
+            : ` <span data-export-quality="incomplete">Not a confirmed complete backup of current work${q.caveats.length ? ": " + esc(q.caveats.join(" ")) : ""}.</span>`;
+          const oldComplete = info.completeScopes?.[scope];
+          if (!q.complete && oldComplete && oldComplete !== info.scopes[scope]) qualityText += ` Last confirmed complete in this scope: ${esc(formatExportDate(oldComplete))}.`;
+        }
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> ${esc(formatExportDate(info.scopes[scope]))} (initiated ${exportAgeDays(info.scopes[scope])} day${exportAgeDays(info.scopes[scope]) === 1 ? "" : "s"} ago)${qualityText}</li>`);
       } else {
         rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> not recorded on this device.</li>`);
       }
     }
   }
+  const latestGlobal = latestExportEntry(info.scopes, ["globalV1", "globalV2"]);
+  const latestGlobalQuality = latestGlobal ? info.quality?.[latestGlobal.scope] : null;
+  const incompleteLatest = Boolean(latestGlobal && latestGlobalQuality && !latestGlobalQuality.complete);
   const summary = !info.readable || !info.schemaOk
     ? ""
     : complete
       ? `Last complete global backup download initiated: ${esc(formatExportDate(complete.at))} (${complete.scope === "globalV2" ? "global version 2" : "global version 1 compatibility"}). Later changes are not in that file.`
-      : atlasAvailable && info.scopes.globalV1
+      : atlasAvailable && info.scopes.globalV1 && !incompleteLatest
         ? `Last global download was a version 1 compatibility backup (${esc(formatExportDate(info.scopes.globalV1))}), which excludes ATLAS. No complete backup including ATLAS is recorded on this device.`
-        : "No complete global backup download is recorded on this device yet.";
+        : incompleteLatest
+          ? `No complete global backup download is confirmed on this device yet. The latest global download (${esc(formatExportDate(latestGlobal.at))}) was initiated, but it was not a confirmed complete backup of current work.`
+          : "No complete global backup download is recorded on this device yet.";
   return `<div class="section panel card" id="lastBackupPanel" data-export-meta-state="${info.readable && info.schemaOk ? "ok" : "problem"}">
     <h2>Last backup download initiated</h2>
     <p class="tiny muted">This is the date the browser download was started for each scope — not proof that a file was written to disk, where it was saved, or that it is still present. Changes made after that download are not in that file. These dates are stored only on this device in a separate local preference and are not part of any backup format.</p>
@@ -2188,9 +2269,14 @@ async function exportGlobal({ version = null } = {}) {
       const text = serializeGlobalBackup(envelope);
       if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global version 2 backup is larger than the supported UTF-8 byte limit.");
       downloadText(`skilltrail-academy-global-backup-v2-${at.slice(0, 10)}.json`, text);
-      recordExportDownload("globalV2");
+      const assessment = assessExportScope("globalV2");
+      recordExportDownload("globalV2", assessment);
       backupStatusKind = "success";
-      backupStatusText = `Global backup complete and download started: global version 2 — Finance & Analytics, Python workspace, ATLAS (including saved JavaScript Module 2 work) and supported preferences (${at.slice(0, 10)}).` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      if (assessment.complete) {
+        backupStatusText = `Global backup complete and download started: global version 2 — Finance & Analytics, Python workspace, ATLAS (including saved JavaScript Module 2 work) and supported preferences (${at.slice(0, 10)}).` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      } else {
+        backupStatusText = `Global version 2 backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file is still a valid global version 2 download for the confirmed data it contains.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      }
     } else {
       const python = await pythonUI.exportNativeBackup(at);
       const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
@@ -2198,9 +2284,14 @@ async function exportGlobal({ version = null } = {}) {
       const text = serializeGlobalBackup(envelope);
       if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported UTF-8 byte limit.");
       downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
-      recordExportDownload("globalV1");
+      const assessment = assessExportScope("globalV1");
+      recordExportDownload("globalV1", assessment);
       backupStatusKind = "success";
-      backupStatusText = `Global backup complete and download started: global version 1 compatibility backup — Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}). ATLAS is not included in this version 1 export.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      if (assessment.complete) {
+        backupStatusText = `Global backup complete and download started: global version 1 compatibility backup — Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}). ATLAS is not included in this version 1 export.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      } else {
+        backupStatusText = `Global version 1 compatibility backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file remains a valid QA6-compatible download and excludes ATLAS.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      }
     }
   } catch (e) {
     backupStatusKind = "error";
@@ -2220,9 +2311,12 @@ async function exportPythonOnly() {
   try {
     const b = await pythonUI.exportNativeBackup();
     downloadText(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, JSON.stringify(b, null, 1));
-    recordExportDownload("pythonNative");
+    const assessment = assessExportScope("pythonNative");
+    recordExportDownload("pythonNative", assessment);
     backupStatusKind = "success";
-    backupStatusText = `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+    backupStatusText = (assessment.complete
+      ? `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.`
+      : `Python-only backup download started (${b.exportedAt.slice(0, 10)}), but it was not a confirmed complete backup of current Python work: ${assessment.caveats.join(" ")} It does not include Finance data.`) + (exportMetaWriteError ? " " + exportMetaWriteError : "");
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Python export failed: " + (e?.message ?? e) + " No Python backup was produced.";
@@ -2241,9 +2335,12 @@ async function exportAtlasOnly() {
   try {
     const { backup, text } = await atlasUI.exportNativeBackup();
     downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
-    recordExportDownload("atlasNative");
+    const assessment = assessExportScope("atlasNative");
+    recordExportDownload("atlasNative", assessment);
     backupStatusKind = "success";
-    backupStatusText = `ATLAS-only backup complete and download started (${backup.exportedAt.slice(0, 10)}). It does not include Finance, Python or preferences.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+    backupStatusText = (assessment.complete
+      ? `ATLAS-only backup complete and download started (${backup.exportedAt.slice(0, 10)}). It does not include Finance, Python or preferences.`
+      : `ATLAS-only backup download started (${backup.exportedAt.slice(0, 10)}), but it was not a confirmed complete backup of current ATLAS work: ${assessment.caveats.join(" ")} It does not include Finance, Python or preferences.`) + (exportMetaWriteError ? " " + exportMetaWriteError : "");
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "ATLAS export failed: " + (e?.message ?? e) + " No ATLAS backup was produced.";
@@ -2364,7 +2461,7 @@ async function confirmGlobalImport() {
   const applyPreferencesSection = (p) => {
     if (!tabWritable) throw Error("Preferences saving is disabled in this tab (read-only or another tab active).");
     const r = applyPreferences(prefStorage(), p.preferences);
-    if (r.applied.includes("theme")) setTheme(p.preferences.theme === "dark", true);
+    if (r.applied.includes("theme")) applyImportedThemePreference(p.preferences.theme === "dark");
     return { ok: true, added: r.added.length, applied: r.applied, duplicates: r.duplicates.length, conflicts: r.conflicts.length };
   };
   let result;
@@ -2530,8 +2627,8 @@ document.addEventListener("submit", (e) => {
     return;
   }
   results[mode] = submit(state, mode, values);
-  if (mode === "pro" && drafts.pro.note !== undefined) note();
-  else store.save();
+  const saved = mode === "pro" && drafts.pro.note !== undefined ? note() : store.save();
+  if (saved) drafts[mode] = {};
   go("workspace", "#review");
 });
 document.addEventListener("click", (e) => {
@@ -2691,15 +2788,16 @@ document.addEventListener("click", (e) => {
       setMode(mode);
       break;
     }
-    case "note":
-      $("saved").textContent = note()
-        ? "Saved locally."
-        : "In memory only. Export before leaving.";
+    case "note": {
+      const ok = note();
+      if (ok) delete drafts.pro.note;
+      $("saved").textContent = ok ? "Saved locally." : "In memory only. Export before leaving.";
       break;
+    }
     case "export":
       try {
         download();
-        recordExportDownload("financeNative");
+        recordExportDownload("financeNative", assessExportScope("financeNative"));
       } catch (e) {
         backupStatusKind = "error";
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
@@ -2722,10 +2820,13 @@ document.addEventListener("click", (e) => {
       if (globalBusy) break;
       try {
         const b = download();
-        recordExportDownload("financeNative");
+        const assessment = assessExportScope("financeNative");
+        recordExportDownload("financeNative", assessment);
         globalOutcome = null;
         backupStatusKind = "success";
-        backupStatusText = `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+        backupStatusText = (assessment.complete
+          ? `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.`
+          : `Finance-only backup download started (${b.exportedAt.slice(0, 10)}), but it was not a confirmed complete backup of current Finance work: ${assessment.caveats.join(" ")} It does not include Python work.`) + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       } catch (e) {
         backupStatusKind = "error";
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
@@ -2794,7 +2895,7 @@ document.addEventListener("click", (e) => {
       if ($("restoreSession")?.checked) {
         const r = restoreSession(state, importing.parsed.session);
         for (const [k, v] of Object.entries(importing.parsed.prefs))
-          if (k === THEME_KEY) setTheme(v === "dark", true);
+          if (k === THEME_KEY) applyImportedThemePreference(v === "dark");
         restored =
           " Case numbers restored." +
           (r.restored.length ? ` Open exercise restored: ${registry.describeSessionSlots(r.restored).join(", ")}.` : "") +
@@ -2863,6 +2964,18 @@ function setTheme(dark, remember) {
     } catch {}
   }
   applyThemeVisual(dark);
+}
+// Imported historical Light/Dark preferences are recorded in their old key,
+// but a local explicit System mode stays in force and is never erased.
+function applyImportedThemePreference(dark) {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") {
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    } catch {}
+    applyThemeVisual(effectiveThemeDark());
+    return;
+  }
+  setTheme(dark, true);
 }
 function setThemeMode(mode) {
   if (mode === "system") {
@@ -2984,26 +3097,57 @@ function normalizeSaveState(state) {
   if (["saved", "saving", "notsaved", "readonly", "storage-error", "loading"].includes(state)) return state;
   return "";
 }
+const ENGINE_SAVE_TEXT = Object.freeze({
+  saved: "Saved on this device",
+  saving: "Saving…",
+  notsaved: "Not saved",
+  readonly: "Read-only",
+  "storage-error": "Storage error",
+  loading: "Loading…",
+});
+// Missing or unknown engine states must never be read as a save confirmation.
+export function interpretEngineSaveStatus(status, label = "Engine") {
+  const state = normalizeSaveState(status?.state);
+  if (!state) return { state: "notsaved", text: `Not saved — ${label} saving status could not be confirmed.` };
+  const text = typeof status?.text === "string" && status.text ? status.text : ENGINE_SAVE_TEXT[state];
+  return { state, text };
+}
+function financeHasUnsavedDrafts() {
+  if (!state) return false;
+  try {
+    if (Object.values(drafts).some((d) => d && Object.values(d).some((v) => String(v ?? "").trim() !== ""))) return true;
+    if (drafts.pro.note !== undefined) {
+      const currentCaseId = scenario(state, "pro").id;
+      const savedNote = recommendation(state, currentCaseId) ?? "";
+      if (drafts.pro.note !== savedNote) return true;
+    }
+    if (lessonsUI?.hasUnsavedDrafts?.()) return true;
+  } catch {}
+  return false;
+}
 function financeSaveStatus() {
   if (!store) return { state: "loading", text: "Opening your saved Finance work…" };
   if (!tabWritable) return { state: "readonly", text: "Read-only — another tab is active or browser locks are unavailable." };
   if (store.unreadable().length || store.blocked()) {
     return { state: "storage-error", text: "Storage error — " + (financeBlockedMessage || "local Finance saving is disabled.") };
   }
+  if (financeHasUnsavedDrafts()) {
+    return { state: "notsaved", text: "Not saved — Finance answers or drafts are kept only in this tab's memory until you submit or save them." };
+  }
   return { state: "saved", text: "Saved on this device" };
 }
 function pythonSaveStatus() {
   try {
-    const s = pythonUI?.saveStatus?.();
-    return { state: normalizeSaveState(s?.state) || "saved", text: s?.text || "Saved on this device" };
+    if (typeof pythonUI?.saveStatus !== "function") return interpretEngineSaveStatus(null, "Python workspace");
+    return interpretEngineSaveStatus(pythonUI.saveStatus(), "Python workspace");
   } catch {
     return { state: "storage-error", text: "Storage error — Python status unavailable." };
   }
 }
 function atlasSaveStatus() {
   try {
-    const s = atlasUI?.saveStatus?.();
-    return { state: normalizeSaveState(s?.state) || "saved", text: s?.text || "Saved on this device" };
+    if (typeof atlasUI?.saveStatus !== "function") return interpretEngineSaveStatus(null, "ATLAS");
+    return interpretEngineSaveStatus(atlasUI.saveStatus(), "ATLAS");
   } catch {
     return { state: "storage-error", text: "Storage error — ATLAS status unavailable." };
   }
@@ -3017,10 +3161,10 @@ function globalSaveStatus() {
   else engines.push({ key: "atlas", label: "ATLAS", state: "not-enabled", text: "Not enabled in this mode (outside this URL's active scope)." });
   const active = engines.filter((e) => e.state !== "not-enabled");
   const pick = ["storage-error", "notsaved", "readonly", "loading", "saving"].map((s) => active.find((e) => e.state === s)).find(Boolean);
-  const state = pick?.state ?? "saved";
+  const state = pick?.state ?? (active.length && active.every((e) => e.state === "saved") ? "saved" : "notsaved");
   const labels = { saved: "Saved on this device", saving: "Saving…", notsaved: "Not saved", readonly: "Read-only", "storage-error": "Storage error", loading: "Loading…" };
   const shortLabels = { saved: "Saved", saving: "Saving…", notsaved: "Not saved", readonly: "Read-only", "storage-error": "Storage error", loading: "Loading…" };
-  return { state, label: labels[state], shortLabel: shortLabels[state], engines, detail: pick ? `${pick.label}: ${pick.text}` : "All active workspaces are saved on this device." };
+  return { state, label: labels[state], shortLabel: shortLabels[state], engines, detail: pick ? `${pick.label}: ${pick.text}` : state === "saved" ? "All active workspaces are saved on this device." : "Saving status for an active workspace could not be confirmed." };
 }
 function lastBackupPanelSummaryText() {
   const info = readExportMetadata();
@@ -3031,9 +3175,19 @@ function lastBackupPanelSummaryText() {
     const complete = globalCompleteExportEntry(info);
     if (complete) parts.push(`${formatExportDate(complete.at)} — ${complete.scope === "globalV2" ? "global version 2 complete backup" : "global version 1 compatibility backup"} (initiated ${exportAgeDays(complete.at)} day${exportAgeDays(complete.at) === 1 ? "" : "s"} ago). Changes after it are not in that file.`);
     else parts.push("no complete global backup download recorded on this device yet.");
+    const latestGlobal = latestExportEntry(info.scopes, ["globalV1", "globalV2"]);
+    if (latestGlobal && info.quality?.[latestGlobal.scope] && !info.quality[latestGlobal.scope].complete) {
+      const q = info.quality[latestGlobal.scope];
+      parts.push(`Latest global download (${formatExportDate(latestGlobal.at)}) was initiated, but it was not a confirmed complete backup of current work${q.caveats.length ? ": " + q.caveats.join(" ") : "."}`);
+    }
     if (atlasAvailable && !complete && info.scopes.globalV1) parts.push(`A global version 1 compatibility download was initiated ${formatExportDate(info.scopes.globalV1)}; it excludes ATLAS and is not a complete backup here.`);
     const partial = ["financeNative", "pythonNative", "atlasNative"].map((k) => ({ k, at: info.scopes[k] })).filter((x) => x.at).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
-    if (partial) parts.push(`Latest native/partial download: ${EXPORT_SCOPE_LABELS[partial.k]} — ${formatExportDate(partial.at)}.`);
+    if (partial) {
+      let line = `Latest native/partial download: ${EXPORT_SCOPE_LABELS[partial.k]} — ${formatExportDate(partial.at)}.`;
+      const pq = info.quality?.[partial.k];
+      if (pq && !pq.complete) line += " It was not a confirmed complete backup of current work in that scope.";
+      parts.push(line);
+    }
     if (info.problem) parts.push(info.problem);
   }
   if (exportMetaWriteError) parts.push(exportMetaWriteError);
