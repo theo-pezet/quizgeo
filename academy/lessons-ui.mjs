@@ -31,6 +31,7 @@ export function createLessonsUI(ctx) {
   const results = {}; // slot -> graded result shown once
   const errors = {}; // slot -> { field: message }
   const drafts = {}; // slot -> { field: value }
+  const missionDrafts = {}; // missionId -> unsaved text kept in this tab's memory
   const dirtyForms = new Set(); // in-memory mission/quarter drafts not yet saved
   const markFormDraft = (form) => {
     if (form) dirtyForms.add(form);
@@ -39,6 +40,11 @@ export function createLessonsUI(ctx) {
     if (form) dirtyForms.delete(form);
   };
   const hasUnsavedDrafts = () => {
+    for (const [id, text] of Object.entries(missionDrafts)) {
+      const l = lessonById[id];
+      const saved = l ? recommendation(st(), noteKey(l)) ?? "" : "";
+      if (text !== saved) return true;
+    }
     for (const form of [...dirtyForms]) {
       if (!form?.isConnected) dirtyForms.delete(form);
       else return true;
@@ -189,13 +195,15 @@ export function createLessonsUI(ctx) {
   }
   function recommend(m) {
     const rec = m.recommendation;
-    const text = recommendation(st(), noteKey(m)) ?? "";
+    const savedText = recommendation(st(), noteKey(m)) ?? "";
+    const text = missionDrafts[m.id] ?? savedText;
     const checked = new Set((recommendation(st(), selfKey(m)) ?? "").split(",").filter(Boolean));
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     const open = shownModel.has(m.id);
     return `<div class="lesson">
  <h2>Your recommendation</h2>
- <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. It is saved on this device (and in backups), with its previous versions.</p>
+ <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. Only clicking <strong>Save my recommendation</strong> stores it on this device (and in backups), with its previous versions.</p>
+ <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits are kept only in this tab while you navigate; reloading or closing the tab discards them. Save my recommendation stores them on this device and in backups.</p>
  <ul>${rec.prompt.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
  <form id="missionNote" data-mission="${esc(m.id)}"><label for="missionText"><strong>Recommendation</strong> <span class="muted tiny" id="wordCount">${words} words · aim for about ${rec.limit}</span></label>
  <textarea id="missionText" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
@@ -1110,7 +1118,10 @@ export function createLessonsUI(ctx) {
       const m = lessonById[form.dataset.mission];
       const changed = note(st(), noteKey(m), form.elements.text.value);
       const saved = ctx.save();
-      if (saved) clearFormDraft(form);
+      if (saved) {
+        delete missionDrafts[m.id];
+        clearFormDraft(form);
+      }
       document.getElementById("missionSaved").textContent = saved ? (changed ? "Saved." : "No change to save.") : "Not saved.";
       return;
     }
@@ -1134,6 +1145,7 @@ export function createLessonsUI(ctx) {
   function input(el) {
     const form = el.form;
     if (form?.id === "missionNote") {
+      missionDrafts[form.dataset.mission] = el.value;
       markFormDraft(form);
       const t = el.value.trim();
       document.getElementById("wordCount").textContent = `${t ? t.split(/\s+/).length : 0} words · aim for about ${lessonById[form.dataset.mission].recommendation.limit}`;

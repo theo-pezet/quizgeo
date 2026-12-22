@@ -212,8 +212,13 @@ LAST_EXPORT_SCHEMA = "skilltrail.academy.device-export-dates"
 THEME_KEY = "skilltrail.academy.prefs.theme"
 
 
-def _meta(downloads):
-    return json.dumps({"schema": LAST_EXPORT_SCHEMA, "version": 1, "downloads": downloads})
+def _meta(downloads, confirmed=None, quality=None):
+    payload = {"schema": LAST_EXPORT_SCHEMA, "version": 1, "downloads": downloads}
+    if confirmed is not None:
+        payload["confirmed"] = confirmed
+    if quality is not None:
+        payload["quality"] = quality
+    return json.dumps(payload)
 
 
 def _parse_iso(value):
@@ -706,7 +711,10 @@ def test_lot4_export_metadata_scope_reminder_invalid_future_unreadable(lot4_brow
     try:
         _open_backup(page)
         old_v1 = _iso_days_ago(8)
-        page.evaluate("([k, v]) => localStorage.setItem(k, v)", [LAST_EXPORT_KEY, _meta({"globalV1": old_v1})])
+        page.evaluate(
+            "([k, v]) => localStorage.setItem(k, v)",
+            [LAST_EXPORT_KEY, _meta({"globalV1": old_v1}, confirmed={"globalV1": old_v1}, quality={"globalV1": {"complete": True, "caveats": []}})],
+        )
         page.reload()
         page.wait_for_selector("#nav button")
         _open_backup(page)
@@ -756,7 +764,18 @@ def test_lot4_export_metadata_scope_reminder_invalid_future_unreadable(lot4_brow
         page.on("pageerror", lambda e: page.errors.append(str(e)))
         page.goto(lot4_origins["academy"] + "/")
         old = _iso_days_ago(9)
-        page.evaluate("([k, v]) => localStorage.setItem(k, v)", [LAST_EXPORT_KEY, _meta({"globalV1": old, "pythonNative": _iso_days_ago(0)})])
+        fresh_native = _iso_days_ago(0)
+        page.evaluate(
+            "([k, v]) => localStorage.setItem(k, v)",
+            [
+                LAST_EXPORT_KEY,
+                _meta(
+                    {"globalV1": old, "pythonNative": fresh_native},
+                    confirmed={"globalV1": old, "pythonNative": fresh_native},
+                    quality={"globalV1": {"complete": True, "caveats": []}, "pythonNative": {"complete": True, "caveats": []}},
+                ),
+            ],
+        )
         page.reload()
         page.wait_for_selector("#nav button")
         _make_returning(page)

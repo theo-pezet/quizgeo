@@ -1729,6 +1729,7 @@ function practice(train) {
      : `<h2>Budget decision</h2><p>Would you double ad spend? Cite two KPIs, explain one limitation and propose a test. Your recommendation is for human review only.</p>
  <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? recommendation(state, d.id) ?? "")}</textarea></label>
  ${btn("Save recommendation", "note")}<p role="status" id="saved"></p>
+ <p class="tiny muted" id="recommendationDraftNotice" role="note">Unsaved recommendation edits stay only in this tab while you navigate; reloading or closing the tab discards them. Click Save recommendation to store them on this device and in backups.</p>
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
 }
@@ -1935,8 +1936,9 @@ function readExportMetadata() {
   const completeScopes = {};
   for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
     if (confirmed[scope]) completeScopes[scope] = confirmed[scope];
-    else if (scopes[scope] && !quality[scope]) completeScopes[scope] = scopes[scope]; // older metadata had dates only
-    else if (scopes[scope] && quality[scope]?.complete) completeScopes[scope] = scopes[scope];
+    else if (scopes[scope] && quality[scope]?.complete === true) completeScopes[scope] = scopes[scope];
+    // Older metadata with a date only has unknown completeness: keep the date
+    // visible but never promote it to a confirmed complete backup.
   }
   const problem = Object.keys(invalidScopes).length ? "A stored backup-download date is invalid or in the future; it is ignored and never used for a reminder." : "";
   return { readable: true, schemaOk: true, scopes, invalidScopes, quality, confirmed, completeScopes, problem };
@@ -1976,10 +1978,8 @@ function recordExportDownload(scope, assessment = null) {
   const downloads = { ...(parsed.readable && parsed.schemaOk ? parsed.scopes : {}), [scope]: at };
   const quality = { ...(parsed.readable && parsed.schemaOk ? parsed.quality : {}) };
   const confirmed = { ...(parsed.readable && parsed.schemaOk ? parsed.confirmed : {}) };
-  if (parsed.readable && parsed.schemaOk) {
-    // Earlier metadata recorded only dates: keep those as legacy confirmation.
-    for (const [s, oldAt] of Object.entries(parsed.scopes)) if (!quality[s] && oldAt && !confirmed[s]) confirmed[s] = oldAt;
-  }
+  // Legacy dates without quality/confirmed remain legacy dates in downloads;
+  // they are never seeded into confirmed by a later unrelated export.
   const verdict = assessment || assessExportScope(scope);
   quality[scope] = { complete: verdict?.complete === true, caveats: Array.isArray(verdict?.caveats) ? verdict.caveats.filter((x) => typeof x === "string").map((x) => x.slice(0, 500)).slice(0, 20) : [] };
   if (quality[scope].complete) confirmed[scope] = at;
@@ -2030,10 +2030,10 @@ function backupReminderInfo() {
         : "global version 1 compatibility backup" + (atlasAvailable ? "" : "; ATLAS is unavailable in this mode and is not included");
       return { due: true, days, scope: complete.scope, at: complete.at, text: `Last backup download initiated ${days} days ago (${scopeText}). Later changes are not in that file.` };
     }
-  } else if (atlasAvailable && info.scopes.globalV1) {
-    const days = exportAgeDays(info.scopes.globalV1);
+  } else if (atlasAvailable && info.completeScopes.globalV1) {
+    const days = exportAgeDays(info.completeScopes.globalV1);
     if (days != null && days >= 7) {
-      return { due: true, days, scope: "globalV1", at: info.scopes.globalV1, incompleteOnly: true, text: `Only a global version 1 compatibility backup download was initiated ${days} days ago: it excludes ATLAS. No complete backup including ATLAS is recorded on this device. Later changes are not in that file.` };
+      return { due: true, days, scope: "globalV1", at: info.completeScopes.globalV1, incompleteOnly: true, text: `Only a global version 1 compatibility backup download was initiated ${days} days ago: it excludes ATLAS. No complete backup including ATLAS is recorded on this device. Later changes are not in that file.` };
     }
   }
   return null;
@@ -2065,6 +2065,8 @@ function lastExportPanelHtml() {
             : ` <span data-export-quality="incomplete">Not a confirmed complete backup of current work${q.caveats.length ? ": " + esc(q.caveats.join(" ")) : ""}.</span>`;
           const oldComplete = info.completeScopes?.[scope];
           if (!q.complete && oldComplete && oldComplete !== info.scopes[scope]) qualityText += ` Last confirmed complete in this scope: ${esc(formatExportDate(oldComplete))}.`;
+        } else {
+          qualityText = ' <span data-export-quality="unknown">Completeness unknown — this older date is kept but it is not counted as a confirmed complete backup.</span>';
         }
         rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> ${esc(formatExportDate(info.scopes[scope]))} (initiated ${exportAgeDays(info.scopes[scope])} day${exportAgeDays(info.scopes[scope]) === 1 ? "" : "s"} ago)${qualityText}</li>`);
       } else {
@@ -2075,15 +2077,18 @@ function lastExportPanelHtml() {
   const latestGlobal = latestExportEntry(info.scopes, ["globalV1", "globalV2"]);
   const latestGlobalQuality = latestGlobal ? info.quality?.[latestGlobal.scope] : null;
   const incompleteLatest = Boolean(latestGlobal && latestGlobalQuality && !latestGlobalQuality.complete);
+  const legacyLatest = Boolean(latestGlobal && !latestGlobalQuality);
   const summary = !info.readable || !info.schemaOk
     ? ""
     : complete
       ? `Last complete global backup download initiated: ${esc(formatExportDate(complete.at))} (${complete.scope === "globalV2" ? "global version 2" : "global version 1 compatibility"}). Later changes are not in that file.`
-      : atlasAvailable && info.scopes.globalV1 && !incompleteLatest
-        ? `Last global download was a version 1 compatibility backup (${esc(formatExportDate(info.scopes.globalV1))}), which excludes ATLAS. No complete backup including ATLAS is recorded on this device.`
+      : atlasAvailable && info.completeScopes?.globalV1 && !incompleteLatest && !legacyLatest
+        ? `Last global download was a version 1 compatibility backup (${esc(formatExportDate(info.completeScopes.globalV1))}), which excludes ATLAS. No complete backup including ATLAS is recorded on this device.`
         : incompleteLatest
           ? `No complete global backup download is confirmed on this device yet. The latest global download (${esc(formatExportDate(latestGlobal.at))}) was initiated, but it was not a confirmed complete backup of current work.`
-          : "No complete global backup download is recorded on this device yet.";
+          : legacyLatest
+            ? "No complete global backup download is recorded on this device yet. The latest global download date is from older metadata with unknown completeness and is not counted as a confirmed complete backup."
+            : "No complete global backup download is recorded on this device yet.";
   return `<div class="section panel card" id="lastBackupPanel" data-export-meta-state="${info.readable && info.schemaOk ? "ok" : "problem"}">
     <h2>Last backup download initiated</h2>
     <p class="tiny muted">This is the date the browser download was started for each scope — not proof that a file was written to disk, where it was saved, or that it is still present. Changes made after that download are not in that file. These dates are stored only on this device in a separate local preference and are not part of any backup format.</p>
@@ -3176,11 +3181,13 @@ function lastBackupPanelSummaryText() {
     if (complete) parts.push(`${formatExportDate(complete.at)} — ${complete.scope === "globalV2" ? "global version 2 complete backup" : "global version 1 compatibility backup"} (initiated ${exportAgeDays(complete.at)} day${exportAgeDays(complete.at) === 1 ? "" : "s"} ago). Changes after it are not in that file.`);
     else parts.push("no complete global backup download recorded on this device yet.");
     const latestGlobal = latestExportEntry(info.scopes, ["globalV1", "globalV2"]);
-    if (latestGlobal && info.quality?.[latestGlobal.scope] && !info.quality[latestGlobal.scope].complete) {
+    if (latestGlobal && !info.quality?.[latestGlobal.scope]) {
+      parts.push(`Latest global download (${formatExportDate(latestGlobal.at)}) is from older metadata with unknown completeness; it is not counted as a confirmed complete backup.`);
+    } else if (latestGlobal && info.quality?.[latestGlobal.scope] && !info.quality[latestGlobal.scope].complete) {
       const q = info.quality[latestGlobal.scope];
       parts.push(`Latest global download (${formatExportDate(latestGlobal.at)}) was initiated, but it was not a confirmed complete backup of current work${q.caveats.length ? ": " + q.caveats.join(" ") : "."}`);
     }
-    if (atlasAvailable && !complete && info.scopes.globalV1) parts.push(`A global version 1 compatibility download was initiated ${formatExportDate(info.scopes.globalV1)}; it excludes ATLAS and is not a complete backup here.`);
+    if (atlasAvailable && !complete && info.completeScopes?.globalV1) parts.push(`A global version 1 compatibility download was initiated ${formatExportDate(info.completeScopes.globalV1)}; it excludes ATLAS and is not a complete backup here.`);
     const partial = ["financeNative", "pythonNative", "atlasNative"].map((k) => ({ k, at: info.scopes[k] })).filter((x) => x.at).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
     if (partial) {
       let line = `Latest native/partial download: ${EXPORT_SCOPE_LABELS[partial.k]} — ${formatExportDate(partial.at)}.`;
