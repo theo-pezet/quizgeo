@@ -87,7 +87,7 @@
     "Old, noisy history fills the context: compact or restart",
     "The model gets tired after a few hours",
     "The API key expires after three hours",
-    "The temperature rises on its own over time"
+    "The model has learned your bad habits: retrain it from scratch"
    ],
    "explain": "Long, cluttered contexts degrade answers (context rot). Summarize what matters, then continue in a fresh session from that summary.",
    "variants": [
@@ -96,7 +96,7 @@
      "choices": [
       "Compact the history or start a fresh session",
       "Raise the temperature a lot",
-      "Paste the whole history twice",
+      "Repeat every instruction in each new message",
       "Use a longer API key"
      ],
      "explain": "A long, cluttered context makes answers worse (context rot). Summarize what matters, then continue in a fresh session from that summary."
@@ -107,7 +107,7 @@
       "Quality loss as the context grows long and noisy",
       "A virus that corrupts project files",
       "An API key that expires over time",
-      "A model that forgets its training"
+      "Knowledge of the model that is out of date by now"
      ]
     }
    ]
@@ -118,7 +118,7 @@
    "choices": [
     "Build and test commands, conventions, folders not to edit",
     "The full source code of the project",
-    "The API keys, so the agent can deploy",
+    "The API keys and passwords the agent needs to deploy the app",
     "The history of every past chat session"
    ],
    "explain": "It is a short brief read at the start of every session. Keep it concrete: commands, rules, traps. Never put secrets in it.",
@@ -139,7 +139,7 @@
       "At the start of its work in the repository",
       "Only after the code is deployed",
       "Never: it is meant for humans only",
-      "Only when a test fails"
+      "Only when you paste its content into the chat"
      ],
      "explain": "The agent reads CLAUDE.md or AGENTS.md when it starts working in the repository, as a short brief of commands, rules and traps."
     }
@@ -170,7 +170,7 @@
     "Only its short conclusion comes back, so the main context stays clean",
     "Subagents never make mistakes",
     "It is the only way to read files",
-    "It lets the model skip reading the files at all"
+    "Subagents use a bigger model than the main agent, so they read better"
    ],
    "explain": "The subagent burns its own context on the search and returns a summary. The main agent keeps room for the actual work.",
    "variants": [
@@ -188,7 +188,7 @@
      "prompt": "Which task is a good fit for a subagent?",
      "choices": [
       "Searching many files to find where a bug starts",
-      "Saying hello to the user politely",
+      "Making a one-word fix in a file already open",
       "Choosing the right temperature",
       "Storing the API key in memory"
      ],
@@ -232,7 +232,7 @@
      "prompt": "What is an agent skill?",
      "choices": [
       "A folder of instructions loaded when a task needs it",
-      "A paid upgrade to a much bigger model",
+      "A tool that is always loaded, whatever the task is",
       "A badge earned by the agent over time",
       "A setting that controls the temperature"
      ],
@@ -273,7 +273,7 @@
      "prompt": "How can you limit what compaction loses?",
      "choices": [
       "Keep key decisions in notes or files outside the chat",
-      "Compact every single message at once",
+      "Compact after each message, so less is lost every time",
       "Never write anything down anywhere",
       "Raise the temperature before compacting"
      ],
@@ -296,7 +296,7 @@
    "choices": [
     "The tool: return only the useful fields, in short form",
     "Nothing: more data is always better",
-    "Raise max_tokens",
+    "The model: pick one with a much larger context window",
     "Ask the model to read faster"
    ],
    "explain": "Tool results also fill the context. Lean tools (filtered, paginated, summarized) give cheaper and better runs.",
@@ -305,7 +305,7 @@
      "prompt": "A search tool returns whole web pages when the agent needs one paragraph. What do you change?",
      "choices": [
       "Make the tool return short, relevant extracts",
-      "Give the agent a bigger budget",
+      "Give the agent a model with a larger context",
       "Lower max_tokens on the answer",
       "Add more tools of the same kind"
      ],
@@ -315,7 +315,7 @@
      "prompt": "Why keep tool results short and focused?",
      "choices": [
       "Every token of result fills the context and costs",
-      "Long results crash the API",
+      "Long tool results are refused by most model APIs",
       "Short results are always correct",
       "Models cannot read JSON"
      ],

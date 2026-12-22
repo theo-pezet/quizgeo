@@ -128,7 +128,7 @@
    "prompt": "A visitor lands on your site and scrolls without clicking the banner. Can you set advertising cookies?",
    "choices": [
     "No: continuing to browse is not consent",
-    "Yes: scrolling counts as accepting",
+    "Yes: scrolling counts as a form of consent",
     "Yes, if the banner says so clearly",
     "Yes, but only for 13 months"
    ],
@@ -211,7 +211,7 @@
      "prompt": "Why can a login session cookie be set without consent?",
      "choices": [
       "It is strictly needed for the service",
-      "All cookies are exempt in France",
+      "All first-party cookies are exempt by law",
       "It is used for ads only",
       "Users never refuse it"
      ],
@@ -268,7 +268,7 @@
      "choices": [
       "Their prior consent to receive them",
       "A bigger sending server",
-      "A better subject line",
+      "A sender name that shows your brand",
       "A logo in the email header"
      ]
     },
@@ -300,7 +300,7 @@
       "Products similar to what they bought",
       "Any product from any partner",
       "Products from a sister company",
-      "Only products they never bought"
+      "All your products, for up to three years"
      ],
      "explain": "Soft opt-in only covers products similar to what the customer bought from you. Partners and sister companies need consent."
     },
@@ -308,7 +308,7 @@
      "prompt": "What must hold for soft opt-in to apply?",
      "choices": [
       "They were told and could object when they gave the address",
-      "They opened at least one email",
+      "They had opened at least one of your emails in the past year",
       "They bought within the past week",
       "They follow the brand on social media"
      ],
@@ -321,7 +321,7 @@
    "prompt": "You email the HR director of a company, at her work address, about HR software. Is prior consent required?",
    "choices": [
     "No, if it relates to her job and she can object",
-    "Yes, always, as for private individuals",
+    "Yes, always, exactly as for private individuals",
     "No, any message can be sent to a pro",
     "Yes, unless you call her first"
    ],
@@ -331,7 +331,7 @@
      "prompt": "You email a marketing director at her work address about a marketing tool. What is required?",
      "choices": [
       "A link to the job, prior notice and an easy way to object",
-      "A signed paper consent form sent by post",
+      "Her written consent, signed before the first email is sent",
       "A phone call to her before every email",
       "Nothing at all, since any content is fine"
      ],
@@ -341,7 +341,7 @@
      "prompt": "Can you email a pro address about a product unrelated to their job without consent?",
      "choices": [
       "No, the message must relate to their job",
-      "Yes, pro addresses have no rules",
+      "Yes, a work address is never personal data",
       "Yes, if you add a logo",
       "Yes, if it is sent at night"
      ],
@@ -373,7 +373,7 @@
    "choices": [
     "An unticked box the person ticks, naming the company and topic",
     "A pre-ticked box at the bottom of a form",
-    "Accepting the general terms of a contest",
+    "Accepting the general terms of a contest that mention partner calls",
     "Not being registered on a do not call list"
    ],
    "explain": "Consent must be specific, informed and given by a positive act. Pre-ticked boxes and bundled terms do not count.",
@@ -382,7 +382,7 @@
      "prompt": "Which form gives valid consent for sales calls?",
      "choices": [
       "An empty box the user ticks, naming caller and purpose",
-      "A box ticked in advance by the site for the user",
+      "A box already ticked, which the user is free to untick",
       "A consent hidden in the terms of a contest",
       "No objection from the user to any calls"
      ],
@@ -441,7 +441,7 @@
      "prompt": "What must the form include for the calls?",
      "choices": [
       "A separate unticked box for calls naming the company",
-      "Nothing more: leaving a number means agreeing",
+      "Nothing more: leaving a number means agreeing to calls",
       "A pre-ticked box to save visitors time",
       "A link to Bloctel so people can opt out"
      ],
@@ -451,7 +451,7 @@
      "prompt": "The partner wants to resell the leads to three other installers. Can it?",
      "choices": [
       "Only if each recipient was named and accepted by the person",
-      "Yes, leads belong to whoever collects them",
+      "Yes, once a person has given consent it covers any company",
       "Yes, if the price of each lead is low",
       "Yes, if the leads are older than a month"
      ],
@@ -462,7 +462,7 @@
      "choices": [
       "Yes: it must wait for consent on the banner",
       "No: ad pixels are exempt trackers",
-      "No, if the pixel is from a big platform",
+      "No, as long as the pixel comes from a big platform",
       "Only if the visitor is under 18"
      ],
      "feedback": "Advertising trackers need consent first. Tie the pixel to the CMP, with Consent Mode or server-side setups that respect the choice."

@@ -86,7 +86,7 @@
    "choices": [
     "Optimized files ready for production in a folder like dist",
     "A new Git branch called build",
-    "A copy of node_modules for the server",
+    "A copy of the source code and node_modules for the server",
     "The test report of the project"
    ],
    "explain": "The build compiles, bundles and minifies. The host serves or runs that output.",
@@ -95,7 +95,7 @@
      "prompt": "What does npm run dev usually start?",
      "choices": [
       "A local development server",
-      "A production build",
+      "A production build in dist",
       "A deployment",
       "The tests in CI"
      ]
@@ -150,7 +150,7 @@
    "choices": [
     "Testing each change on a real URL before it reaches users",
     "Making the production site load faster",
-    "Avoiding writing any automated test",
+    "Replacing the automated tests with a check by the reviewers",
     "Hiding the code from the rest of the team"
    ],
    "explain": "Product, marketing and QA can click through the change before merge. Bugs found there cost nothing.",
@@ -159,7 +159,7 @@
      "prompt": "What is a staging environment for?",
      "choices": [
       "Testing a release in conditions close to production",
-      "Storing old backups of the database",
+      "Showing new features to the first real customers",
       "Hosting the company blog for readers",
       "Running the code editor of the team"
      ],
@@ -169,7 +169,7 @@
      "prompt": "Who usually checks a preview deployment?",
      "choices": [
       "The team and reviewers, before merging",
-      "Every customer, all at once",
+      "The customers, once it is in production",
       "Only the Google crawler",
       "Nobody ever looks at it"
      ],
@@ -182,7 +182,7 @@
    "prompt": "What does this GitHub Actions job do on every pull request?",
    "choices": [
     "Installs exact dependencies, runs tests, then builds",
-    "Deploys the code to production at once",
+    "Builds the code, then deploys it to production at once",
     "Deletes the branch after merging",
     "Sends the code to npm as a package"
    ],
@@ -210,7 +210,7 @@
      "prompt": "If npm test fails in this job, what happens to npm run build?",
      "choices": [
       "It does not run: the job stops",
-      "It runs anyway",
+      "It runs anyway, with a warning",
       "It runs twice",
       "It deploys to production"
      ],
@@ -237,7 +237,7 @@
      "prompt": "An app needs a long-running background worker and a database. Which hosting fits?",
      "choices": [
       "Containers or a managed platform with a database",
-      "Static hosting on a CDN only",
+      "Static hosting on a CDN, with a small cache",
       "A shared folder on a laptop",
       "An email server with a large inbox"
      ]
@@ -260,7 +260,7 @@
    "choices": [
     "The image is the recipe built once; a container is a running copy",
     "They are two names for the very same thing",
-    "The container is built first, then the image",
+    "The container is built first; the image is a saved copy of it",
     "Images only work on Windows machines"
    ],
    "explain": "Same image, same behaviour everywhere: no more it works on my machine.",
@@ -280,7 +280,7 @@
       "The app runs the same on every machine",
       "They make code private",
       "They replace Git",
-      "They remove the need for tests"
+      "The app no longer needs an operating system"
      ],
      "explain": "A container packs the app with everything it needs, so it runs the same on a laptop, in CI and in production."
     }

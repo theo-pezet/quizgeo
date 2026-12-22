@@ -65,7 +65,7 @@
      "prompt": "Which growth plan fits How Brands Grow?",
      "choices": [
       "Reach all category buyers, including light ones",
-      "Focus only on your most loyal customers",
+      "Sell more often to your most loyal customers",
       "Target a tiny niche of experts",
       "Cut ads and rely on word of mouth"
      ]
@@ -77,7 +77,7 @@
    "prompt": "What is mental availability?",
    "choices": [
     "The chance your brand comes to mind in a buying situation",
-    "The number of shops that stock your products",
+    "The number of shops and websites where your brand is sold",
     "The hours your customer service is open",
     "The size of your email list"
    ],
@@ -161,7 +161,7 @@
      "choices": [
       "It comes to mind in more buying situations",
       "It lowers the cost of each product",
-      "It removes the need for distribution",
+      "It makes the brand look more expensive",
       "It makes the logo easier to draw"
      ]
     }
@@ -184,7 +184,7 @@
       "Thinking of the brand when you need to buy",
       "Recognizing the logo on a poster",
       "Knowing the name of the CEO",
-      "Remembering an ad from last year"
+      "Remembering the brand once you see its last ad"
      ],
      "explain": "Salience is coming to mind when people are about to buy. Recognizing a logo is only awareness."
     },
@@ -193,7 +193,7 @@
      "choices": [
       "Coming to mind unprompted when buying",
       "Being the most expensive brand",
-      "Being liked by the press",
+      "Being recognized from the logo alone",
       "Owning the biggest shop"
      ]
     }
@@ -256,7 +256,7 @@
     "Keep the platform: customers have barely noticed it",
     "Change the logo and the slogan right away",
     "Stop all brand ads for a while",
-    "Run a totally new concept every month"
+    "Launch a totally new concept before buyers get bored"
    ],
    "explain": "Consistency builds memory. Refresh executions, keep the assets and the core idea.",
    "variants": [
@@ -286,7 +286,7 @@
    "prompt": "What does share of search compare?",
    "choices": [
     "Your brand searches with the brand searches of your category",
-    "Your ad spend with the ad spend of rivals",
+    "Your share of ad spend with your share of the market in sales",
     "Your SEO traffic with your paid traffic",
     "Your followers with the followers of rivals"
    ],
@@ -319,7 +319,7 @@
     "Customers pay more for your brand than for an equal product",
     "Your logo was designed by a famous agency",
     "Your company has existed for 100 years",
-    "You run more ads than all your competitors"
+    "You spend more on advertising than all your competitors do"
    ],
    "explain": "Brand equity is the value the name adds: price premium, preference, loyalty. A generic product with the same features sells for less.",
    "variants": [
@@ -336,7 +336,7 @@
      "prompt": "What is brand equity?",
      "choices": [
       "The extra value a brand name adds to a product",
-      "The money a brand spent on its logo",
+      "The total a company has invested in advertising",
       "The shares owned by the founders",
       "The number of shops selling the brand"
      ]

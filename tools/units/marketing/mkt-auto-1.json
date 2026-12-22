@@ -141,7 +141,7 @@
    "prompt": "You move to a new dedicated IP for your emails. What do you do?",
    "choices": [
     "Warm it up: raise volumes gradually over a few weeks",
-    "Send to the whole list on day one",
+    "Send to the whole list on day one to build a history fast",
     "Send only to inactive subscribers first",
     "Turn off authentication during the move"
    ],
@@ -153,7 +153,7 @@
       "Mailbox providers trust it only after a clean history",
       "Large volumes are illegal for new IPs",
       "Small volumes cost more and look premium",
-      "New IPs can only send ten emails a day"
+      "New IPs can only be used for transactional emails"
      ]
     },
     {
@@ -202,7 +202,7 @@
      "choices": [
       "Low engagement and spam traps damage deliverability",
       "Inactive people always unsubscribe at once",
-      "Email tools refuse lists over 1,000 names",
+      "Email tools charge a penalty for each unopened email",
       "Inactive addresses cannot receive images"
      ]
     },
@@ -210,7 +210,7 @@
      "prompt": "What usually comes before removing inactive subscribers?",
      "choices": [
       "A short re-engagement sequence to win them back",
-      "A sudden doubling of the sending frequency",
+      "A sudden doubling of the number of emails sent",
       "Selling the list to another company",
       "Moving them to a new sending domain"
      ],
@@ -223,7 +223,7 @@
    "prompt": "What is a preference center for?",
    "choices": [
     "Letting subscribers choose topics and frequency",
-    "Storing the passwords of your subscribers",
+    "Letting sales choose who gets which campaign",
     "Ranking subscribers by their purchases",
     "Hiding the unsubscribe link from users"
    ],
@@ -233,7 +233,7 @@
      "prompt": "A subscriber wants fewer emails but not to leave. What should you offer?",
      "choices": [
       "A preference center to pick topics and frequency",
-      "Nothing: the only choice is to unsubscribe",
+      "A second address, so the emails are split in two",
       "A survey on their household income",
       "A phone call from a salesperson"
      ]
@@ -243,7 +243,7 @@
      "choices": [
       "Unsubscribes from people who only wanted fewer emails",
       "The cost of the email platform licence",
-      "The time it takes to design a template",
+      "The number of emails that need a legal unsubscribe link",
       "The number of products in the catalogue"
      ]
     }
@@ -306,7 +306,7 @@
      "choices": [
       "Short forms convert better and data builds over time",
       "Long forms are illegal in Europe",
-      "It hides the privacy policy from users",
+      "It removes the need to ask for consent to store data",
       "It avoids storing any data at all"
      ],
      "explain": "Short forms get filled in more often, and each new visit adds a little more data about the contact."

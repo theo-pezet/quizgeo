@@ -17,8 +17,10 @@
 
 import confusablesJson from '@/data/confusables.json';
 import vetoesJson from '@/data/gen-vetoes.json';
+import pairReviewJson from '@/data/pair-review.json';
 import type { Exercise, MatchExercise, QcmExercise, QcmVariant } from '@/game';
 import { hashString, mulberry32 } from '@/lib/random';
+import { answerMatches } from '@/lib/text';
 
 import {
   MASK,
@@ -258,14 +260,29 @@ function planned(kind: 'term' | 'cloze', card: Card, subjectCards: readonly Card
 // Distracteurs.
 
 /**
- * Cartes qu'on ne propose jamais comme distracteur d'une carte donnée, parce
- * qu'un apprenant pourrait légitimement les confondre (« Domain Authority »
- * et « Domain Rating »…). Construit par tools/build_confusables.py.
+ * Cartes proches, qu'un apprenant pourrait confondre (« Domain Authority » et
+ * « Domain Rating »…) : matière des duels. Construit par tools/build_confusables.py.
  */
 const CONFUSABLES: Record<string, readonly string[]> = confusablesJson as Record<string, string[]>;
 
 export function isConfusable(a: string, b: string): boolean {
   return CONFUSABLES[a]?.includes(b) ?? false;
+}
+
+const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+const PAIR_REVIEW = pairReviewJson as { distinct: string[][]; ambiguous: string[][] };
+const DISTINCT = new Set(PAIR_REVIEW.distinct.map(([a, b]) => pairKey(a, b)));
+const AMBIGUOUS = new Set(PAIR_REVIEW.ambiguous.map(([a, b]) => pairKey(a, b)));
+
+/**
+ * Les deux cartes ont-elles le même sens, au point que l'une serait une
+ * réponse défendable pour l'autre ? « Confondable » ne suffit pas : TCPA et
+ * TROAS se confondent, donc font le MEILLEUR piège. Une paire confondable non
+ * relue (src/data/pair-review.json) reste exclue par prudence.
+ */
+export function isAmbiguous(a: string, b: string): boolean {
+  const key = pairKey(a, b);
+  return AMBIGUOUS.has(key) || (isConfusable(a, b) && !DISTINCT.has(key));
 }
 
 /** Les cartes qu'on pourrait confondre avec celle-ci (duel du deck). */
@@ -303,7 +320,7 @@ function byTopic(subjectCards: readonly Card[]): Map<string, Card[]> {
 
 /**
  * Le même sous-thème s'il a assez de cartes, sinon les sous-thèmes de
- * l'unité, puis le reste de la matière. Les cartes confondables sont exclues.
+ * l'unité, puis le reste de la matière. Les cartes de même sens sont exclues.
  */
 /**
  * Les pièges d'abord parmi les autres cartes de la même unité : une unité
@@ -312,7 +329,7 @@ function byTopic(subjectCards: readonly Card[]): Map<string, Card[]> {
  * Ensuite seulement le même sous-thème, les sous-thèmes de l'unité, le reste.
  */
 function distractorTiers(card: Card, unitCards: readonly Card[], unitTopics: ReadonlySet<string>, subjectCards: readonly Card[]): Tier[] {
-  const ok = (c: Card) => c.id !== card.id && !isConfusable(card.id, c.id);
+  const ok = (c: Card) => c.id !== card.id && !isAmbiguous(card.id, c.id);
   const siblings = unitCards.filter(ok);
   if (siblings.length < 3) return topicTiers(card, unitTopics, subjectCards, ok);
   const ids = new Set(siblings.map((c) => c.id));
@@ -555,7 +572,9 @@ export function generateExercises(
           wrong[wrong.indexOf(shortest)] = long;
         }
       }
-      const typed = typedFor(card, lang, shown.trailing);
+      // Un piège à une faute de frappe près (« Quantitative » pour « Qualitative ») serait accepté au clavier.
+      const typedForm = typedFor(card, lang, shown.trailing);
+      const typed = typedForm && wrong.some((c) => answerMatches(c.term, typedForm.answer, typedForm.accept)) ? undefined : typedForm;
       const qcm: QcmExercise = {
         kind: 'qcm',
         key: `${unit.id}:term:${card.id}`,

@@ -79,7 +79,7 @@
      "prompt": "What access does the agent get to orders?",
      "choices": [
       "Read-only, for the customer of the current email only",
-      "Full read and write on the whole database",
+      "Read and write on all orders, so that it can fix mistakes",
       "The admin password of the shop",
       "No access at all, it answers from memory"
      ],
@@ -89,7 +89,7 @@
      "prompt": "How do you handle refunds?",
      "choices": [
       "The agent proposes, a human approves above a set amount",
-      "The agent refunds any amount on its own",
+      "The agent refunds on its own, and a human checks once a month",
       "Refunds are refused for every customer",
       "The customer chooses the amount in the email"
      ],
@@ -100,7 +100,7 @@
      "choices": [
       "It passes an eval of 100 real emails, cost measured",
       "It answered your three test emails well",
-      "The model has a high public benchmark score",
+      "The model has the highest score on public benchmarks",
       "The demo deeply impressed the boss"
      ],
      "feedback": "Real cases, scored, with a baseline: that is the only proof that holds."
@@ -118,7 +118,7 @@
      "choices": [
       "An AGENTS.md with build and test commands and the rules",
       "Nothing: the agent will figure it out",
-      "Admin access to their production server",
+      "Admin access to production, so the agent can test for real",
       "A copy of the client database on your laptop"
      ],
      "feedback": "A short project brief saves every session from rediscovering the basics, and keeps the agent inside the rules."
@@ -129,7 +129,7 @@
       "Through a branch and a reviewed pull request with green CI",
       "Direct pushes to main",
       "A zip file sent by email",
-      "The agent deploys straight to production"
+      "The agent deploys to production once its own tests have passed"
      ],
      "feedback": "The pull request is where the diff is reviewed and the tests are proven, by you and by the client."
     },
@@ -137,7 +137,7 @@
      "prompt": "The agent wants to install a package you have never heard of. What do you do?",
      "choices": [
       "Check that it exists, is maintained and is really needed",
-      "Accept: the agent knows best",
+      "Accept: an agent only suggests packages that it has checked",
       "Install it globally on your machine",
       "Copy its code into the project unread"
      ],
@@ -156,7 +156,7 @@
      "choices": [
       "The traces of today's most expensive runs",
       "The price page of the provider",
-      "The number of users this month",
+      "The number of users who signed up this month",
       "The code style of the project"
      ],
      "feedback": "The traces show what the agent did. Here they reveal a loop: a tool fails and the agent retries it hundreds of times."
@@ -165,7 +165,7 @@
      "prompt": "What prevents this from happening again?",
      "choices": [
       "A step limit and a cost budget per run, enforced in code",
-      "A sentence asking the model to be careful",
+      "A sentence in the prompt asking the agent to stop in time",
       "A bigger model that loops less",
       "Checking the bill once a month"
      ],
@@ -176,7 +176,7 @@
      "choices": [
       "An alert when the daily cost or tool error rate jumps",
       "Wait for users to complain",
-      "Read every log by hand each morning",
+      "Read all the logs by hand at the end of each month",
       "Turn logging off to save money"
      ],
      "feedback": "Observability turns a silent failure into an alert within the hour."
@@ -191,7 +191,7 @@
     "The export test passes, CI is green, the file opens",
     "Make it work well for everybody",
     "Do it nicely and as quickly as you can",
-    "Let the agent decide when it is finished"
+    "The agent says it is finished and the code looks clean"
    ],
    "explain": "A definition of done is checkable by anyone. Vague goals produce vague results, especially with agents.",
    "variants": [
@@ -200,7 +200,7 @@
      "choices": [
       "The test sends the email, the link works, CI is green",
       "Users will surely be happy with it",
-      "It looks good enough on my screen",
+      "The agent says it is done and the page looks right to me",
       "The agent says that it is all done"
      ]
     },
@@ -210,7 +210,7 @@
       "So it can verify its work against clear checks",
       "So it can skip writing any tests",
       "So it works without any spec",
-      "So it never needs a human review"
+      "So that nobody needs to review the work afterwards"
      ]
     }
    ]
@@ -239,7 +239,7 @@
    "choices": [
     "Specifying clearly and verifying the result",
     "Typing code faster than the agent",
-    "Memorizing every library by heart",
+    "Knowing the syntax of many languages by heart",
     "Avoiding git and tests to go faster"
    ],
    "explain": "Clear specs, decomposition, tests, reviews and evals: the engineer directs the work and proves that it is right.",

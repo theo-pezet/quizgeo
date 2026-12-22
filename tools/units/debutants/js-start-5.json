@@ -333,7 +333,7 @@
    "choices": [
     "red, then blue",
     "red only",
-    "0, then 1",
+    "0, then 1 (positions)",
     "colors"
    ],
    "explain": "for...of hands each item of the list to the block in turn: first \"red\", then \"blue\".",

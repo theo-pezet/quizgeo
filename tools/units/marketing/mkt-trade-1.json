@@ -96,7 +96,7 @@
    "choices": [
     "Winning the retailer and the shopper at the point of sale",
     "Buying TV ads to build the brand over years",
-    "Writing posts for the social accounts of the brand",
+    "Advertising the brand to consumers on TV and social media",
     "Setting the salaries of the sales team"
    ],
    "explain": "Brand marketing creates demand; trade marketing makes sure the product is listed, visible and chosen in store.",
@@ -105,7 +105,7 @@
      "prompt": "Which task belongs to trade marketing?",
      "choices": [
       "Negotiating a display with a supermarket chain",
-      "Shooting a brand film for cinema",
+      "Shooting a brand film for national television",
       "Writing the annual report",
       "Recruiting software engineers"
      ]
@@ -115,7 +115,7 @@
      "choices": [
       "The retailer and the shopper in store",
       "Investors and journalists",
-      "Employees and suppliers",
+      "The manufacturer and its sales team",
       "Bloggers and podcasters"
      ],
      "explain": "Trade marketing works with the retailer (listing, shelf space, promotions) and on the shopper in store, at the moment of choice."
@@ -127,7 +127,7 @@
    "prompt": "A brand goes from 2 to 4 facings at eye level. What changes?",
    "choices": [
     "Its visible shelf space, often a strong lever on sales",
-    "Its price, which rises automatically",
+    "Its shelf price, which the store has to raise in return",
     "Its legal status as a national brand",
     "Nothing, shoppers ignore the shelf"
    ],
@@ -137,7 +137,7 @@
      "prompt": "On a planogram, what is a facing?",
      "choices": [
       "One visible product front on the shelf",
-      "The price label of a product",
+      "The space between two shelves in a store",
       "The back of the store",
       "The legal name of the brand"
      ]
@@ -160,7 +160,7 @@
    "choices": [
     "The display at the end of an aisle, the most visible spot",
     "The cheapest shelf, down at floor level",
-    "The checkout area at the front of the store",
+    "The area near the checkout, reserved for small impulse items",
     "The back room where the stock is kept"
    ],
    "explain": "End caps (tetes de gondole) are paid for and usually come with a promotion. They can multiply weekly sales.",
@@ -178,7 +178,7 @@
      "prompt": "What are POS materials?",
      "choices": [
       "Signs, stands and stickers near products",
-      "The contracts signed with retailers",
+      "The sales contracts signed with stores",
       "The cash registers of the store",
       "The trucks that deliver goods"
      ]
@@ -200,7 +200,7 @@
      "prompt": "Who owns a private label brand?",
      "choices": [
       "The retailer that sells it",
-      "A national food group",
+      "The factory that makes it",
       "A farming cooperative",
       "The state"
      ],
@@ -211,7 +211,7 @@
      "choices": [
       "Many makers produce them for retailers",
       "They are always more expensive",
-      "They are sold only abroad",
+      "Private labels are sold by manufacturers",
       "They are banned in supermarkets"
      ]
     }
@@ -243,7 +243,7 @@
      "choices": [
       "The general terms of sale of the supplier",
       "The annual report of the retailer",
-      "The brand guidelines of the supplier",
+      "The purchase forecast sent by the retailer",
       "The planogram of each store"
      ],
      "explain": "In France, the supplier's general terms of sale (CGV) are the legal starting point of the yearly negotiation. The retailer negotiates from them toward the signed agreement."
@@ -275,7 +275,7 @@
      "choices": [
       "Reselling at least 10 percent above the purchase price",
       "Selling 10 percent below the price of rivals",
-      "Adding 10 products to each shelf",
+      "Selling national brands 10 percent above private labels",
       "Discounting 10 percent every month"
      ]
     }
@@ -336,7 +336,7 @@
    "prompt": "In category management, what does the category captain do?",
    "choices": [
     "Proposes the layout and range of the whole category to the retailer",
-    "Decides the retail prices of all its competitors",
+    "Decides the retail prices of all the brands sold in the category",
     "Removes every rival brand from the shelves",
     "Buys and manages the stock for each store"
    ],
@@ -355,7 +355,7 @@
      "prompt": "What is the goal of category management?",
      "choices": [
       "Growing the whole category, not one brand only",
-      "Removing rival brands from the shelf",
+      "Giving the leading brand more shelf space each year",
       "Setting prices for all rivals",
       "Cutting the number of stores"
      ],
@@ -374,7 +374,7 @@
       "Listing, shelf position and the joint promotion calendar",
       "The colour of the shelf labels in each store",
       "A ban on private labels in the category",
-      "The right to set the retail price yourself"
+      "The final retail price, which must be written in the contract"
      ],
      "feedback": "Listing alone is not enough: position, facings and a launch plan decide whether the product sells. The retailer sets its retail prices."
     },
@@ -383,7 +383,7 @@
      "choices": [
       "Not allowed: cap at 34 percent, for example the third free",
       "Fine, launches are exempt from the caps",
-      "Fine, if the promotion lasts only one week",
+      "Fine, as long as the promotion lasts only a week or two",
       "Fine, if the price is shown before VAT"
      ],
      "feedback": "Promotion caps apply to launches too. A sampling operation or a coupon within the cap works better."
@@ -394,7 +394,7 @@
       "Shelf execution: position, facings, stock and signs",
       "The number of likes on your Instagram posts",
       "The font used on the website",
-      "The price of competitors abroad"
+      "The advertising budget compared with other brands"
      ],
      "feedback": "Many launches fail at the shelf: out of stock, wrong spot, no signs. Field checks come before new ads."
     }

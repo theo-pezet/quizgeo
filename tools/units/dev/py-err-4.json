@@ -179,7 +179,7 @@
    },
    "choices": [
     "invalid literal for int() with base 10: 'abc'",
-    "ValueError('abc') as a raw object",
+    "ValueError: could not convert string 'abc'",
     "e, the name of the variable",
     "abc, the value that failed"
    ],
@@ -315,7 +315,7 @@
    "choices": [
     "negative price",
     "-5",
-    "ValueError",
+    "ValueError: -5",
     "None"
    ],
    "explain": "raise stops set_price with a ValueError carrying the message. The caller catches it and prints the message.",
@@ -387,7 +387,7 @@
      },
      "choices": [
       "class BudgetError(Exception): pass",
-      "def BudgetError(): raise",
+      "def BudgetError(): raise Exception",
       "BudgetError = Exception()",
       "exception BudgetError: pass"
      ],
@@ -404,7 +404,7 @@
    },
    "choices": [
     "It hides every error, even the typo",
-    "It runs compute_totl twice",
+    "It runs compute_totl a second time",
     "pass stops the whole program",
     "except needs a message"
    ],
@@ -463,7 +463,7 @@
      },
      "choices": [
       "bad: x then caller handled it",
-      "bad: x",
+      "bad: x, then a traceback",
       "caller handled it",
       "A ValueError traceback"
      ],

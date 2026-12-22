@@ -101,7 +101,7 @@
       "You write code once and call it many times",
       "They make variables constant",
       "They replace CSS",
-      "They store data on the server"
+      "They make the browser run the code much faster"
      ]
     }
    ]
@@ -265,7 +265,7 @@
    "prompt": "In function greet(name), what is name?",
    "choices": [
     "A parameter: it receives a value at each call",
-    "The value sent back by the function",
+    "The value that the function sends back at the end",
     "The text shown on the screen",
     "A reserved word of JavaScript"
    ],
@@ -280,7 +280,7 @@
      "prompt": "In greet(\"Mia\"), what is \"Mia\"?",
      "choices": [
       "An argument: the value passed to the call",
-      "A parameter name of the function",
+      "A parameter: the name used in the function",
       "The value the function returns",
       "A reserved word of JavaScript"
      ]
@@ -339,7 +339,7 @@
       "Hi undefined",
       "Hi",
       "Hi name",
-      "An error"
+      "An error message"
      ],
      "code": {
       "lang": "js",

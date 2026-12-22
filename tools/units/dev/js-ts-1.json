@@ -216,7 +216,7 @@
      "prompt": "Which line fixes the error?",
      "choices": [
       "if (typeof id === \"string\") return id.toUpperCase();",
-      "return id.toUpperCase()!; with a bang",
+      "return (id as string | number).toUpperCase();",
       "return (id as any).length; instead",
       "Nothing can fix this error at all"
      ],
@@ -247,7 +247,7 @@
    "prompt": "What does the question mark mean in phone?: string?",
    "choices": [
     "The property may be missing, so its type is string or undefined",
-    "The phone number must be checked by a regex",
+    "The property may be null, but it must always be written in the object",
     "The value is private and hidden from logs",
     "The field is computed by the database"
    ],
@@ -298,7 +298,7 @@
      "prompt": "What does the type any do?",
      "choices": [
       "Turns type checking off for that value",
-      "Forces a check before use",
+      "Forces you to check the value before use",
       "Allows only strings",
       "Means no value at all"
      ],
@@ -347,7 +347,7 @@
      "prompt": "What is T for in first<T>?",
      "choices": [
       "A type parameter filled in at each call",
-      "A variable that holds text",
+      "A variable that holds the first item",
       "The name of the file",
       "A test helper"
      ],
@@ -427,7 +427,7 @@
    "choices": [
     "A compiler rewritten in Go, about ten times faster",
     "A new syntax that replaces JavaScript",
-    "Types now checked by browsers at runtime",
+    "Types that browsers now check while the page is running",
     "The end of support for interfaces"
    ],
    "explain": "Same language, much faster tooling. Large projects gain the most.",
@@ -447,7 +447,7 @@
      "choices": [
       "Much faster builds and editor checks",
       "A new syntax for types",
-      "Types checked by browsers",
+      "Types that browsers check at runtime",
       "No more JavaScript output"
      ]
     }

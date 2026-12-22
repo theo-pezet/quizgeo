@@ -148,7 +148,7 @@
    "choices": [
     "Lyon start-up raises 5 million euros to cut canteen food waste",
     "A great new step in our wonderful history",
-    "Innovation and passion at the heart of our project",
+    "Innovation, passion and people at the heart of our ambitious project",
     "We are proud to share some exciting news"
    ],
    "explain": "Factual, specific, newsworthy. Adjectives and pride do not make news.",
@@ -157,7 +157,7 @@
      "prompt": "Which press release headline will interest journalists?",
      "choices": [
       "Bordeaux bakery chain opens 10 shops and hires 120 people",
-      "An exciting new chapter in our story",
+      "An exciting new chapter opens in the story of our bakeries",
       "Our values and passion drive us forward",
       "Big news from our amazing team today"
      ]
@@ -179,7 +179,7 @@
    "choices": [
     "Journalists can prepare the story but publish only from Tuesday 8 am",
     "The news is cancelled after Tuesday morning",
-    "Only media that pay may publish the story",
+    "Only the media chosen by the company may publish the story until Tuesday",
     "The release must stay secret forever"
    ],
    "explain": "Embargoes let media prepare quality coverage. Breaking one damages the relationship.",
@@ -190,7 +190,7 @@
       "They broke the agreed publication time",
       "They respected the embargo",
       "They used a holding statement",
-      "They exercised a right of reply"
+      "They used their right to inform early"
      ],
      "explain": "An embargo is an agreed publication time. Publishing before it breaks the agreement and damages the relationship with the source."
     },
@@ -200,7 +200,7 @@
       "To give journalists time to prepare quality stories",
       "To stop journalists from ever publishing",
       "To charge media for publishing the news",
-      "To hide the news from competitors forever"
+      "To give one single newspaper the exclusive story"
      ]
     }
    ]
@@ -210,7 +210,7 @@
    "prompt": "How do you pitch a journalist?",
    "choices": [
     "A short personal email with an angle for their readers",
-    "The same release sent to 2,000 addresses",
+    "The same detailed press release, sent to 2,000 addresses",
     "Several calls a day until they answer",
     "A gift with no news attached"
    ],
@@ -229,7 +229,7 @@
      "prompt": "Before pitching a journalist, what should you check?",
      "choices": [
       "That they cover the topic you pitch",
-      "Their home address",
+      "That they have many followers online",
       "Their salary",
       "How many children they have"
      ]
@@ -292,7 +292,7 @@
    "prompt": "What should a holding statement do?",
    "choices": [
     "Acknowledge, show concern, say what is done, set the next update",
-    "Explain in detail which employee is to blame",
+    "Explain the causes in detail, even before the facts are confirmed",
     "Deny everything until it is proven otherwise",
     "Promote a big discount to change the subject"
    ],
@@ -302,7 +302,7 @@
      "prompt": "Which sentence fits a holding statement?",
      "choices": [
       "We are aware of the issue, we are acting, next update at 4 pm",
-      "It is entirely the fault of one junior employee",
+      "After a first look, the fault lies with one of our junior employees",
       "Nothing happened, the rumour is fake news",
       "Enjoy 30 percent off everything today"
      ]
@@ -323,7 +323,7 @@
    "prompt": "A newspaper names your company in an inaccurate article. What French legal tool exists?",
    "choices": [
     "The right of reply under the 1881 press law",
-    "Asking the CNIL to delete the article",
+    "A complaint to the CNIL under the GDPR rules",
     "A cookie banner complaint",
     "Nothing, the press is free"
    ],

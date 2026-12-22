@@ -126,7 +126,7 @@
    "prompt": "The API answers 401. What does it mean?",
    "choices": [
     "You are not authenticated: missing or invalid credentials",
-    "The resource does not exist on the server",
+    "You are authenticated, but this action is not allowed",
     "The server crashed while handling it",
     "The request worked and returned nothing"
    ],
@@ -136,7 +136,7 @@
      "prompt": "The API answers 403. What does it mean?",
      "choices": [
       "You are logged in but not allowed to do this",
-      "You are not logged in at all",
+      "You are not logged in: send your credentials",
       "The resource does not exist",
       "The server crashed"
      ],
@@ -305,7 +305,7 @@
      "choices": [
       "Anyone can read it in the network tab",
       "Browsers cannot send headers",
-      "It makes requests slower",
+      "CORS removes the key from the request",
       "APIs block browsers"
      ],
      "explain": "Every request the browser sends, headers included, can be read in the developer tools' network tab. A secret key must stay on a server."
@@ -338,7 +338,7 @@
      "choices": [
       "No: CORS is enforced only by browsers",
       "Yes, always and everywhere",
-      "Only for POST requests",
+      "Yes, unless the script runs on HTTPS",
       "Only when HTTPS is used"
      ]
     }
@@ -359,7 +359,7 @@
      "prompt": "The API answers 429 with no Retry-After header. What should your script do?",
      "choices": [
       "Wait longer and longer between retries",
-      "Retry instantly forever",
+      "Retry at once, up to a hundred times",
       "Give up and lose the data",
       "Use a new key each time"
      ]
@@ -370,7 +370,7 @@
       "Too many requests in a given time",
       "Resource not found",
       "Not authenticated",
-      "Internal server error"
+      "The server took too long to answer"
      ],
      "explain": "429 Too Many Requests means you hit a rate limit. Wait, respecting Retry-After if given, before trying again."
     }
@@ -381,7 +381,7 @@
    "prompt": "What is a webhook?",
    "choices": [
     "A URL of yours that a service calls when an event happens",
-    "A library that hooks into the browser fetch",
+    "A URL of the service that your code calls every minute",
     "A cookie used to track API calls",
     "A paid plan with more API calls"
    ],
@@ -401,7 +401,7 @@
      "choices": [
       "To be sure they really come from the service",
       "To make each webhook faster",
-      "To compress the webhook body",
+      "To decrypt the data stored in their body",
       "To store them in browser cookies"
      ]
     }

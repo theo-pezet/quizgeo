@@ -74,7 +74,7 @@
      "prompt": "What does a brand gain by selling direct?",
      "choices": [
       "Its full margin and the data of its customers",
-      "A huge reach with no effort at all",
+      "A wider reach than any retailer could offer",
       "Free delivery paid by retailers",
       "Shelf space in every supermarket"
      ],
@@ -138,7 +138,7 @@
      "prompt": "Why choose exclusive distribution?",
      "choices": [
       "To protect the image and the level of service",
-      "To reach the largest number of buyers",
+      "To be present in as many stores as possible",
       "To lower the price paid by customers",
       "To avoid paying any retailer margin"
      ]
@@ -150,7 +150,7 @@
    "prompt": "What is the main downside of selling through a marketplace like Amazon?",
    "choices": [
     "The platform owns the customer relationship and data",
-    "It is impossible to reach many buyers there",
+    "The brand must sell every product at the lowest price",
     "The platform never takes a commission",
     "Products cannot be delivered quickly"
    ],
@@ -170,7 +170,7 @@
      "prompt": "What does a marketplace offer a new brand?",
      "choices": [
       "Fast access to many buyers, against a commission",
-      "Full control of its customer data",
+      "Full control of its customer data and its prices",
       "Free advertising with no commission",
       "A physical shop in every city"
      ],
@@ -193,7 +193,7 @@
      "prompt": "A brand runs a website, shops and an app that share neither stock nor customer history. What is it?",
      "choices": [
       "Multichannel, not omnichannel",
-      "Omnichannel",
+      "Omnichannel, with three channels",
       "Exclusive distribution",
       "Direct mail"
      ]
@@ -215,7 +215,7 @@
    "prompt": "A brand sells on its website 20 percent cheaper than its retailers. What risk does it create?",
    "choices": [
     "Channel conflict: retailers stop pushing the brand",
-    "Better relations with all its retail partners",
+    "A fall in the quality perceived by online buyers",
     "A rise of its prices in the shops",
     "No risk: customers never compare prices"
    ],
@@ -225,7 +225,7 @@
      "prompt": "How can a brand sell online without upsetting its retailers?",
      "choices": [
       "Keep price parity or offer exclusive products online",
-      "Sell everything online 30 percent cheaper",
+      "Sell the same range online at a much lower price",
       "Stop delivering its retailers",
       "Hide its website from search engines"
      ]
@@ -265,7 +265,7 @@
    "choices": [
     "To find where people drop out and fix those moments",
     "To credit the whole sale to the last click",
-    "To remove every channel except the shop",
+    "To keep only the channel where the order was placed",
     "To prove that ads have no effect at all"
    ],
    "explain": "Mapping the journey shows friction and missing information. It also reminds you that the last click is rarely the whole story.",
@@ -274,7 +274,7 @@
      "prompt": "The journey map shows many buyers quit when delivery fees appear. What do you do?",
      "choices": [
       "Show fees earlier or set a free shipping threshold",
-      "Buy more ads to bring more visitors",
+      "Buy more ads to replace the visitors who leave",
       "Remove all the product photos",
       "Add two more steps to the checkout"
      ],
@@ -286,7 +286,7 @@
       "The steps, touchpoints and feelings of the customer",
       "Only the ad budget spent per channel",
       "The salaries of the whole sales team",
-      "The legal terms and conditions of the site"
+      "The sales, margin and stock of each product sold"
      ],
      "explain": "A journey map lists each step the customer goes through, the touchpoints they use and how they feel, to find friction."
     }
@@ -297,7 +297,7 @@
    "prompt": "What does physical availability mean for Byron Sharp?",
    "choices": [
     "Being easy to find and buy, everywhere buyers look",
-    "Having a big warehouse full of stock",
+    "Having enough stock in the warehouse to meet demand",
     "Opening a flagship store in Paris",
     "Always selling at the lowest price"
    ],
@@ -316,7 +316,7 @@
      "prompt": "Byron Sharp names two drivers of brand growth. Which ones?",
      "choices": [
       "Mental and physical availability",
-      "Loyalty and discounts",
+      "Loyalty and customer retention",
       "Price and packaging",
       "Followers and likes"
      ]

@@ -100,7 +100,7 @@
      "prompt": "Where does <!DOCTYPE html> go?",
      "choices": [
       "On the very first line of the page",
-      "Inside the body, at the end",
+      "Inside the head, just before the title",
       "Inside the title",
       "In the CSS file"
      ],
@@ -199,7 +199,7 @@
    "prompt": "What does the browser display for the first line?",
    "choices": [
     "Nothing: it is a comment",
-    "The text Main menu",
+    "The text Main menu, in gray",
     "An error message",
     "An empty box"
    ],
@@ -273,7 +273,7 @@
      "prompt": "What is the difference between <strong> and <b>?",
      "choices": [
       "<strong> says the text is important; <b> is only visual",
-      "They are exactly the same tag in every way",
+      "<b> says the text is important; <strong> is only visual",
       "<b> is reserved for headings only",
       "<strong> is reserved for links and buttons"
      ],
@@ -324,7 +324,7 @@
      "choices": [
       "Two lines: Line one, then Line two",
       "One line: Line one Line two",
-      "The text <br> visible",
+      "One line, with <br> visible as text",
       "Three lines"
      ],
      "code": {

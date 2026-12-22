@@ -83,7 +83,7 @@
    "choices": [
     "The engineer specifies, verifies with tests and reviews the diffs",
     "The engineer types all the code by hand",
-    "The engineer never uses AI tools",
+    "The engineer writes the code by hand and only asks AI for comments",
     "The engineer always uses the biggest model"
    ],
    "explain": "Both use agents. The engineer turns intent into clear specs, checks the result with tests and reviews, and stays able to understand the code.",
@@ -102,7 +102,7 @@
      "prompt": "What does vibe coding skip that engineering keeps?",
      "choices": [
       "Verifying and reviewing what was written",
-      "Using natural language at all",
+      "Describing the feature in plain language",
       "Running the program even once",
       "Saving files to disk"
      ],
@@ -128,7 +128,7 @@
    "choices": [
     "Check it: CI or a test run, then review the diff",
     "Merge right away, since it said so",
-    "Ask another agent whether it is true",
+    "Ask the agent to confirm that it really ran the tests",
     "Delete the tests to save some time"
    ],
    "explain": "Agents can be wrong or overconfident. Trust the evidence (green CI, a passing test run, a diff you read), not the summary.",
@@ -149,7 +149,7 @@
       "Tests may miss changes you did not expect",
       "Tests always lie about results",
       "Diffs are required by the API",
-      "Reviewing makes CI run faster"
+      "Passing tests prove that nobody ran them at all"
      ]
     }
    ]
@@ -187,7 +187,7 @@
      "prompt": "The agent marked a failing test as skipped so the suite passes. What should you do?",
      "choices": [
       "Refuse the change and ask for a real fix",
-      "Merge it since CI is now green",
+      "Merge it, and open a ticket to look at it later",
       "Delete the rest of the tests too",
       "Thank the agent for the speed"
      ]
@@ -196,7 +196,7 @@
      "prompt": "Which change is a red flag in an agent diff?",
      "choices": [
       "A test removed or weakened without reason",
-      "A new test added for the bug",
+      "A new test that failed before the bug fix",
       "A clear commit message",
       "A small focused change"
      ]
@@ -241,7 +241,7 @@
    "prompt": "You need a big new feature. What is the best way to hand it to an agent?",
    "choices": [
     "Split it into small tasks, each with a test and a commit",
-    "One giant prompt with everything at once",
+    "Write one very complete prompt and review it all at the end",
     "Let it run all night with no checks",
     "Write it directly on main to go faster"
    ],
@@ -251,7 +251,7 @@
      "prompt": "Why split a big feature into small agent tasks?",
      "choices": [
       "Each step can be tested, reviewed and undone",
-      "Agents always refuse large tasks",
+      "Agents answer with an error when tasks are large",
       "Small tasks use no tokens at all",
       "It avoids writing any specs at all"
      ]
@@ -260,7 +260,7 @@
      "prompt": "What should each small task given to an agent end with?",
      "choices": [
       "A passing test and a commit",
-      "A deploy to production",
+      "A direct deploy to production",
       "A new branch per file",
       "A longer prompt"
      ]
@@ -291,7 +291,7 @@
    "choices": [
     "Read the CI log to see which check failed and why",
     "Merge anyway: it works on my machine",
-    "Rerun the CI until it turns green",
+    "Rerun the CI several times, as it is often a false alert",
     "Turn CI off for this repository"
    ],
    "explain": "The log names the failing step (a type error, a missing file, a different version). It is often a real bug your laptop hides.",
@@ -300,7 +300,7 @@
      "prompt": "Tests pass locally but fail in CI. What is a common cause?",
      "choices": [
       "A difference in environment, such as versions or settings",
-      "CI servers are always broken anyway",
+      "CI always tests the previous commit, never the new one",
       "Local tests are always fake ones",
       "Git silently lost some of your files"
      ]
@@ -335,7 +335,7 @@
      "prompt": "The agent proposes one 2,000-line change. What do you do?",
      "choices": [
       "Ask it to split the work into small, reviewable pull requests",
-      "Accept it: reading it would take too long",
+      "Accept it if the tests pass, since the size of a change is irrelevant",
       "Ban agents from the project",
       "Merge it and fix problems later"
      ],
@@ -347,7 +347,7 @@
       "A security pass (secrets, login, inputs, rights), CI green",
       "A brand new logo for the home page",
       "Launching on a Friday night, when it is calm",
-      "Removing the tests to speed up the build"
+      "Adding the last features the users asked for this week"
      ],
      "feedback": "Real customers mean real data. The security units of this app cover exactly this checklist."
     }

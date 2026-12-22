@@ -5,7 +5,7 @@
  */
 
 import { CATALOG, WORLDS, WORLD_BY_UNIT, contentFor, type Content } from '..';
-import { isConfusable, resolveUnitCards, shortDefinition, shownDefinition } from '../generate';
+import { isAmbiguous, resolveUnitCards, shortDefinition, shownDefinition } from '../generate';
 import keysV12 from './keys-v1.2.json';
 
 const MIN_EXERCISES_PER_UNIT = 5;
@@ -168,24 +168,20 @@ describe('les exercices', () => {
     }
   });
 
-  it('QCM générés : aucun distracteur confondable avec la bonne réponse, aucun choix en double', () => {
+  it('QCM générés : aucun distracteur de même sens que la bonne réponse, aucun choix en double', () => {
     {
       const lang = 'en' as const;
       const c = EN;
       const byId = new Map(c.CARDS.map((card) => [card.id, card]));
-      const defToId = new Map<string, string>();
-      for (const card of c.CARDS) defToId.set(shownDefinition(card, lang, 'choice').text, card.id);
-      const termToId = new Map<string, string>();
-      for (const card of c.CARDS) termToId.set(card.term.toLowerCase(), card.id);
       for (const ex of c.EXERCISES) {
         if (ex.kind !== 'qcm' || !ex.cardId) continue;
         expect(new Set(ex.choices.map((x) => x.trim().toLowerCase())).size).toBe(ex.choices.length);
-        const isDef = ex.key.includes(':def:');
         for (let i = 0; i < ex.choices.length; i++) {
           if (i === ex.answer) continue;
-          const other = isDef ? defToId.get(ex.choices[i]) : termToId.get(ex.choices[i].toLowerCase());
+          // Deux cartes peuvent porter le même terme : seul choiceCards dit laquelle est affichée.
+          const other = ex.choiceCards?.[i];
           if (!other || other === ex.cardId) continue;
-          expect({ key: ex.key, other, confusable: isConfusable(ex.cardId, other) }).toEqual({ key: ex.key, other, confusable: false });
+          expect({ key: ex.key, other, ambiguous: isAmbiguous(ex.cardId, other) }).toEqual({ key: ex.key, other, ambiguous: false });
         }
       }
       expect(byId.size).toBe(c.CARDS.length);

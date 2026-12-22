@@ -185,7 +185,7 @@
      "prompt": "Why is git revert safe on a shared branch?",
      "choices": [
       "It adds a new commit instead of rewriting history",
-      "It deletes the bad commit everywhere",
+      "It removes the bad commit from every computer",
       "It works only offline",
       "It skips code review"
      ],
@@ -199,7 +199,7 @@
    "choices": [
     "A merge conflict to resolve by hand",
     "A comment syntax used by Git",
-    "A file that Git ignores",
+    "A file that Git was told to ignore",
     "A tag marking a release"
    ],
    "explain": "Keep the right version (or a mix), remove the markers, then git add the file and finish the merge.",
@@ -253,7 +253,7 @@
      "choices": [
       "Replays them on top of the target branch",
       "Deletes them all",
-      "Merges them into one file",
+      "Merges them all into a single new commit",
       "Sends them to production"
      ]
     },
@@ -261,7 +261,7 @@
      "prompt": "Which is a good use of rebase?",
      "choices": [
       "Updating your local feature branch before a pull request",
-      "Rewriting main after everyone pulled",
+      "Rewriting main after the whole team has pulled it",
       "Deleting a shared branch",
       "Undoing a pushed release"
      ]
@@ -273,7 +273,7 @@
    "prompt": "You must fix a bug on main but your feature branch has unfinished changes. What is the quickest clean move?",
    "choices": [
     "git stash, switch to main, fix, come back, git stash pop",
-    "Commit the broken work directly on main",
+    "Commit the unfinished work on main, then fix the bug there",
     "Delete your changes and rewrite them later",
     "Copy the files to the desktop as a backup"
    ],
@@ -284,7 +284,7 @@
      "choices": [
       "Brings back the changes you set aside",
       "Deletes the stash forever",
-      "Pushes the stash to GitHub",
+      "Sends the stashed changes to GitHub",
       "Creates a new branch"
      ],
      "code": {
@@ -329,7 +329,7 @@
      "prompt": "Why keep each commit small and focused?",
      "choices": [
       "It is easier to review and to undo",
-      "Git refuses large commits",
+      "Git refuses commits above 100 lines",
       "It makes the repo smaller",
       "It speeds up the internet"
      ]
@@ -380,7 +380,7 @@
      "choices": [
       "The last three commits, one line each",
       "Three random commits",
-      "The three oldest commits",
+      "The three oldest commits of the branch",
       "Three branches"
      ],
      "explain": "--oneline prints each commit on one line (short id and message), and -3 limits the list to the three most recent."
@@ -394,7 +394,7 @@
     "Gives a permanent name to the current commit, for a release",
     "Creates a new branch called v1.5.0",
     "Uploads the code to the app store",
-    "Changes the version number in package.json"
+    "Changes the version number written in the package.json file"
    ],
    "explain": "Tags mark releases. Push them with git push origin v1.5.0; CI pipelines often build on tags.",
    "variants": [

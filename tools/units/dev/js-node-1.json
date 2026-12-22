@@ -108,7 +108,7 @@
    "choices": [
     "import { readFile } from \"node:fs/promises\";",
     "const fs = require(\"fs\");",
-    "module.exports = { readFile };",
+    "const { readFile } = require(\"node:fs/promises\");",
     "exports.readFile = readFile;"
    ],
    "explain": "import and export are the standard. require and module.exports are CommonJS, still found in older code.",
@@ -228,7 +228,7 @@
    "prompt": "A request handler runs a CPU-heavy loop for 3 seconds. What happens to other users?",
    "choices": [
     "They all wait: the single JavaScript thread is busy",
-    "Nothing: each request has its own thread",
+    "Nothing changes: each request gets its own thread",
     "Node restarts the server automatically",
     "The loop is moved to the browser"
    ],
@@ -238,7 +238,7 @@
      "prompt": "How should a CPU-heavy task be handled in a Node server?",
      "choices": [
       "Move it to a worker thread or a background job",
-      "Run it in every request handler",
+      "Wrap it in an async function in the handler",
       "Add more console.log lines",
       "Restart Node after each request"
      ]
@@ -247,7 +247,7 @@
      "prompt": "Why can one Node process serve thousands of slow network requests?",
      "choices": [
       "Waiting on I/O does not block the event loop",
-      "Each request gets its own CPU",
+      "Each request gets its own thread and its own CPU",
       "Node runs in the browser",
       "Requests are processed one by one"
      ],
@@ -320,7 +320,7 @@
      "prompt": "What does this route return to POST /api/leads?",
      "choices": [
       "Status 201 and the JSON of the lead",
-      "Status 200 with no body",
+      "Status 200 and an empty JSON object",
       "A 404 error",
       "An HTML page"
      ],
@@ -364,7 +364,7 @@
      "prompt": "What is a middleware in Express?",
      "choices": [
       "A function that runs on requests before the route handler",
-      "A small database that is built into Express",
+      "A small database that sits between the app and the server",
       "A CSS framework used for Express pages",
       "A special kind of HTTP status code for routes"
      ],

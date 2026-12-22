@@ -117,7 +117,7 @@
    "prompt": "Which online shop is exempt for its services?",
    "choices": [
     "One with 6 employees and 1.5 million euros of turnover",
-    "One with 40 employees and 8 million euros",
+    "One with 40 employees and 8 million euros of turnover",
     "Any shop founded before 2025",
     "Any shop selling only clothes"
    ],
@@ -150,7 +150,7 @@
    "choices": [
     "The French accessibility reference framework based on WCAG",
     "A French law about cookie banners on sites",
-    "A label given to low-carbon websites",
+    "The European law that makes online shops accessible to all",
     "The French rules for prices shown online"
    ],
    "explain": "The RGAA turns WCAG into testable criteria used in French audits.",
@@ -181,7 +181,7 @@
    "prompt": "Which alt text is best for a product photo?",
    "choices": [
     "Navy wool coat, knee length, with a hood",
-    "image1.jpg, the original file name",
+    "image1.jpg, the name of the original file",
     "Photo of a product",
     "Best coat ever, buy it now"
    ],
@@ -192,7 +192,7 @@
      "choices": [
       "White leather sneakers with green laces",
       "IMG_2034.jpg, the file name",
-      "Picture of a product",
+      "Picture of a product from our new range",
       "Amazing shoes, buy them now"
      ]
     },
@@ -200,7 +200,7 @@
      "prompt": "Who reads the alt text of an image?",
      "choices": [
       "Screen readers, for blind and low vision users",
-      "Only the web designer of the site",
+      "Search engines only, since visitors never see it",
       "Only the payment system",
       "Nobody, it stays hidden forever"
      ],
@@ -223,7 +223,7 @@
      "prompt": "A decorative swirl image adds no information. How should it be marked?",
      "choices": [
       "With an empty alt so screen readers skip it",
-      "With a long alt describing each swirl",
+      "With a long alt text that describes each swirl",
       "With the alt text decoration image",
       "With the company name as alt"
      ]
@@ -233,7 +233,7 @@
      "choices": [
       "So screen readers do not read useless noise",
       "So the page loads faster",
-      "So search engines rank it higher",
+      "So search engines ignore the whole page then",
       "So the image becomes invisible"
      ]
     }
@@ -304,7 +304,7 @@
      "prompt": "A keyboard user cannot see where the focus is on the page. Which requirement fails?",
      "choices": [
       "A visible focus indicator",
-      "Alt text on images",
+      "A text alternative on images",
       "Captions on videos",
       "Colour of the logo"
      ]
@@ -314,7 +314,7 @@
      "choices": [
       "Many users of assistive tools",
       "Only web developers",
-      "Only mobile users",
+      "Only users of old computers",
       "Nobody uses it anymore"
      ]
     }
@@ -335,7 +335,7 @@
      "prompt": "Which practice helps blind users follow a video?",
      "choices": [
       "Audio description of key visual content",
-      "Autoplay with no sound",
+      "Captions that show what is being said",
       "A smaller player on mobile",
       "Bright flashing colours"
      ],
@@ -345,7 +345,7 @@
      "prompt": "Captions on a product video mainly help which users?",
      "choices": [
       "Deaf and hard of hearing users",
-      "Blind users",
+      "Blind and low vision users",
       "Colour blind users",
       "Users without a mouse"
      ],
@@ -362,7 +362,7 @@
      "prompt": "Is it covered by the European Accessibility Act?",
      "choices": [
       "Yes: consumer e-commerce, and it is not a micro-enterprise",
-      "No: only public websites are covered",
+      "No: only public websites and very large companies are covered",
       "No: fashion is exempt from the rules",
       "Only for its physical shops, not online"
      ],
@@ -372,7 +372,7 @@
      "prompt": "Where do you start?",
      "choices": [
       "An audit against RGAA criteria on key journeys: search, cart, payment",
-      "Installing an overlay widget that promises compliance",
+      "Installing an overlay widget that promises instant and full compliance",
       "Rewriting the brand guidelines",
       "Waiting for a control to see what fails"
      ],
@@ -382,7 +382,7 @@
      "prompt": "Which fixes usually bring the biggest gains fast?",
      "choices": [
       "Form labels, alt texts, contrast and keyboard access",
-      "New product photos in higher resolution",
+      "A darker theme and larger product photos everywhere",
       "A faster homepage carousel",
       "More pop-ups with offers"
      ],

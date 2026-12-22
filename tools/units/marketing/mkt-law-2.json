@@ -105,7 +105,7 @@
    "prompt": "A creator is paid to present your product in a TikTok video. What must appear?",
    "choices": [
     "Publicité or Collaboration commerciale, clearly, during the whole video",
-    "Only the hashtag #ad at the end of the caption",
+    "The hashtag #ad, in English, at the very end of the video caption text",
     "Nothing, if the product is genuinely good",
     "The price of the collaboration in euros"
    ],
@@ -116,7 +116,7 @@
      "choices": [
       "Publicité or Collaboration commerciale, clearly visible throughout",
       "A small heart emoji at the end of the text",
-      "No label if the creator likes the product",
+      "Nothing, as long as the opinion given in the post is really sincere",
       "The word partner in the comment section"
      ],
      "explain": "Free products and money make it a commercial collaboration: the post must say Publicité or Collaboration commerciale, clearly visible throughout."
@@ -221,7 +221,7 @@
    "choices": [
     "The reference must be 80 euros, the lowest price of the last 30 days",
     "Nothing: the shop can choose any reference price",
-    "Black Friday discounts cannot exceed 30 percent",
+    "Nothing: 120 euros was the price just before the sale, so it is valid",
     "Prices cannot change in the month before a sale"
    ],
    "explain": "Article L112-1-1: the reference price is the lowest of the 30 previous days, and the percentage is computed from it.",
@@ -230,7 +230,7 @@
      "prompt": "A TV was sold 400 euros for the past 30 days, with a short dip to 350 euros. What reference price must a sale show?",
      "choices": [
       "350 euros, the lowest price of the last 30 days",
-      "400 euros, the usual price",
+      "400 euros, the price charged on most of the days",
       "500 euros, the price at launch",
       "Any price the shop chooses"
      ]
@@ -241,7 +241,7 @@
       "The lowest price in the 30 days before the sale",
       "The highest price ever charged",
       "The price suggested by the maker",
-      "The average price of rival shops"
+      "The average price over the 30 days before the sale"
      ],
      "explain": "The reference price is the lowest price charged in the 30 days before the discount, and the percentage is computed from it."
     }
@@ -296,7 +296,7 @@
      "choices": [
       "Bottle made of 50 percent recycled plastic",
       "Our whole brand is green",
-      "A fully eco-friendly product",
+      "A fully eco-friendly and natural product line",
       "Good for the planet and you"
      ]
     },
@@ -304,7 +304,7 @@
      "prompt": "Why is a claim like eco-friendly risky from September 2026?",
      "choices": [
       "Generic green claims need proof of excellent performance",
-      "All environmental claims are banned",
+      "Every environmental claim is banned, even with evidence",
       "Only the state may use green words",
       "It must be written in English"
      ]
@@ -316,7 +316,7 @@
    "prompt": "A wine brand wants a social media ad. What does the Loi Evin allow?",
    "choices": [
     "Objective information: origin, grapes, taste, degree",
-    "Young people partying thanks to the wine",
+    "Young adults who share a bottle at a beach party",
     "A promise that wine helps you relax",
     "A TV spot during the evening news"
    ],
@@ -326,7 +326,7 @@
      "prompt": "Which alcohol ad content fits the Loi Evin?",
      "choices": [
       "The region, grape variety and alcohol degree of the wine",
-      "Friends having fun at a party with the wine",
+      "Friends who laugh and dance at a party with the wine",
       "A claim that the wine boosts your mood",
       "A sports star drinking it after a match"
      ],
@@ -369,7 +369,7 @@
      "prompt": "A French ad uses an English slogan. What makes it lawful?",
      "choices": [
       "A French translation just as visible",
-      "A very short slogan",
+      "A slogan of fewer than five words",
       "A target of young people",
       "A footnote in tiny print"
      ]
@@ -382,7 +382,7 @@
    "choices": [
     "Our basket is 12 percent cheaper than Brand X, dated survey online",
     "Brand X products are bad and even dangerous for you",
-    "We are better than every competitor, just trust us",
+    "We are better than Brand X on every point, as all our clients know",
     "Brand X is about to go bankrupt, so buy from us"
    ],
    "explain": "Comparisons must be objective, verifiable and fair. Denigration and unproven claims are not allowed.",
@@ -392,7 +392,7 @@
      "choices": [
       "Our phone battery lasts 2 hours more than Brand Y, lab test available",
       "Brand Y phones are junk made by crooks, avoid them",
-      "We beat all our rivals, and need no proof for it",
+      "We beat Brand Y and all our other rivals, just ask any of our customers",
       "Brand Y will soon stop making phones, buy ours"
      ]
     },
@@ -401,7 +401,7 @@
      "choices": [
       "Objective, verifiable features of products meeting the same need",
       "The private lives of the leaders of the rival",
-      "Any feature, even one that cannot be verified",
+      "Any feature that favors your brand, even one nobody can verify",
       "Products that meet entirely different needs"
      ]
     }
@@ -435,7 +435,7 @@
      "choices": [
       "Use 39 euros as reference and recompute the discount",
       "Keep 79 euros: it is the official list price",
-      "Remove the old price and show only the new one",
+      "Keep 79 euros crossed out, but add a date to the offer",
       "Raise prices a month earlier to be safe"
      ],
      "feedback": "The reference is the lowest price of the last 30 days. Inflating it beforehand is exactly what the rule targets."
@@ -454,7 +454,7 @@
      "prompt": "Marketing wants to keep Shop green this Friday. What do you advise?",
      "choices": [
       "Drop it or replace it with a precise, proven claim",
-      "Keep it: it is only a play on words",
+      "Keep it: a slogan is a play on words, not a claim",
       "Add a small leaf logo to make it credible",
       "Use it only in the influencer posts"
      ],

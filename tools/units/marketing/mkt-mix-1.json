@@ -218,7 +218,7 @@
      "choices": [
       "Price is the lever that brings money in directly",
       "Ads are forbidden for most products",
-      "Price does not influence what customers buy",
+      "A higher price always brings in more new customers",
       "Ads always cost more than they bring"
      ],
      "explain": "Price is the only P that brings money in: a small increase adds straight to profit, while ads cost money first."
@@ -230,7 +230,7 @@
    "prompt": "For services, which three Ps are added to make the 7Ps?",
    "choices": [
     "People, Process, Physical evidence",
-    "Profit, Partners, Positioning",
+    "Positioning, Partners, Profitability",
     "Packaging, Planning, Press",
     "Pricing, Placement, Publicity"
    ],
@@ -240,7 +240,7 @@
      "prompt": "A hotel works on its staff, its check-in flow and its rooms. Which extra Ps of the services mix are these?",
      "choices": [
       "People, Process, Physical evidence",
-      "Profit, Partners, Positioning",
+      "Positioning, Partners, Profitability",
       "Packaging, Planning, Press",
       "Pricing, Placement, Publicity"
      ]
@@ -312,7 +312,7 @@
    "prompt": "In the 4Cs, why is Cost wider than Price?",
    "choices": [
     "It adds delivery, time, effort and risk for the buyer",
-    "It only counts what the product costs to make",
+    "It only counts what the product costs the company to make",
     "It is simply the price before VAT is added",
     "It means the advertising cost per customer"
    ],
@@ -324,7 +324,7 @@
       "Delivery fees, time, effort and the risk of a bad choice",
       "Only the margin the seller keeps on each sale",
       "The VAT rate that applies to the product",
-      "The budget the brand spends on its ads"
+      "The production cost, the margin of the seller and the VAT rate"
      ],
      "explain": "Cost in the 4Cs is everything the customer gives up: the price, but also delivery fees, time, effort and the risk of a bad choice."
     },
@@ -332,7 +332,7 @@
      "prompt": "Two online shops sell the same jacket at the same price. Why can one cost the customer more?",
      "choices": [
       "Slower delivery and paid returns add time and money",
-      "The law fixes a higher price for some shops",
+      "One of the two shops makes a higher margin on it",
       "Customers never compare delivery conditions",
       "The jacket has a different VAT rate there"
      ],
@@ -345,7 +345,7 @@
    "prompt": "A premium skincare brand sells a 90 euro cream. Which move breaks the coherence of its mix?",
    "choices": [
     "Selling it in discount stores with permanent minus 50 percent stickers",
-    "Opening a counter in a high-end department store",
+    "Opening a counter in a high-end department store with trained advisors",
     "Adding a free sample to every online order",
     "Training beauty advisors on its ingredients"
    ],
@@ -357,7 +357,7 @@
       "Listing its rooms at minus 60 percent all year on a flash-sale site",
       "Training its staff to welcome guests by name",
       "Adding a spa reserved for its guests",
-      "Partnering with a premium travel agency"
+      "Partnering with a premium travel agency that only serves rich clients"
      ],
      "explain": "Permanent deep discounts on a flash-sale site say cheap, which clashes with a luxury positioning. Customers believe the cheapest signal."
     },
@@ -379,7 +379,7 @@
    "choices": [
     "Book a doctor in two clicks, day or night, without calling",
     "Innovation at the heart of your health since 2013",
-    "A cloud platform with 99.9 percent uptime and APIs",
+    "A cloud platform with 99.9 percent uptime and open APIs",
     "The number one choice of French patients"
    ],
    "explain": "A value proposition names a target, a concrete benefit and an edge over the alternative (calling the practice). The others are a slogan, a feature list and an unproven claim.",
@@ -390,7 +390,7 @@
       "Learn Spanish 10 minutes a day on your phone, with a native coach",
       "The passion for languages, every day since 1990",
       "Number one in language learning, all over Europe",
-      "Innovation and quality for each and every learner"
+      "Innovation, passion and quality for each and every language learner"
      ],
      "explain": "A value proposition names a target, a concrete benefit and an edge: here, a short daily habit on the phone with a native coach. The others are slogans."
     },
@@ -399,7 +399,7 @@
      "choices": [
       "Who it is for, the benefit, and why you over alternatives",
       "The founding date, the logo and the slogan",
-      "The price, the VAT and the delivery delay",
+      "The price, the delivery delay and the conditions for a refund",
       "The list of all features and the team names"
      ],
      "explain": "A value proposition says who it is for, what they gain, and why choose you over the alternatives."
@@ -421,7 +421,7 @@
      "prompt": "A family needs a car, wants an SUV and can pay for one. What does this describe?",
      "choices": [
       "Demand: a want backed by the ability to pay",
-      "A need only, with no want yet",
+      "A need: the family cannot live without a car",
       "A want only, with no means to pay",
       "Brand awareness, not demand"
      ]
@@ -448,7 +448,7 @@
       "The whole mix: range, prices, locations and opening hours",
       "How often the competitors post on Instagram",
       "The colour of the logo and the shop signs",
-      "The budget for an influencer campaign"
+      "The advertising budget and the results of the last campaign"
      ],
      "feedback": "Promotion is one lever out of four. Posts will not save a weak product, a bad location or the wrong opening hours."
     },
@@ -466,7 +466,7 @@
      "prompt": "You open at 6:30 and launch a coffee plus pastry formula at 3.50 euros. How do you announce it?",
      "choices": [
       "Local ads and Google Business Profile posts within 1 km",
-      "A national TV spot during the evening news",
+      "A regional radio campaign during the evening programmes",
       "A press release to business newspapers",
       "Nothing at all: a good offer sells itself"
      ],

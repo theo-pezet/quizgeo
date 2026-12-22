@@ -1,95 +1,52 @@
-# Relecture du contenu (cartes et exercices), consignes pour le relecteur
+# Écrire et corriger le contenu
 
-Tu es un expert du domaine du lot (marketing digital et SEO/SEA/analytics, IA
-et LLM, Python et data, ou HTML/CSS/JavaScript) ET un pédagogue exigeant. Tu
-relis un lot JSON de cartes ou d'exercices dans les trois langues (fr, en, es)
-et tu produis UN fichier JSON de corrections. Le français est la langue du
-public principal ; l'anglais est la langue d'origine du deck Excel.
+But de l'app : **quelqu'un qui finit un chapitre est expert de la théorie de ce
+sujet.** Vingt questions ne suffisent pas si elles tournent autour de cinq
+notions. La pratique se fait ailleurs (le SaaS Skill Trail).
 
-## Comment le contenu est utilisé (pour comprendre ce qui pose problème)
+## Avant d'écrire : la liste des notions
 
-Chaque carte (terme + définition + exemple) sert à générer des QCM :
+1. Lister ce qu'un expert du sujet sait, sans regarder les questions
+   existantes : vocabulaire, mécanismes, chiffres et seuils, règles des
+   plateformes, erreurs fréquentes, cas limites, choix et compromis.
+2. Vérifier chaque fait sur la source officielle, et noter l'adresse et la
+   date de lecture dans la proposition de chapitre.
+3. Une notion = une question au moins. Dix formulations de la même notion
+   comptent pour une.
 
-- « Que signifie « Terme » ? » : 4 définitions, dont celle de la carte et 3
-  définitions d'AUTRES cartes du même sous-thème comme distracteurs.
-- « Quel terme correspond à cette définition ? » : 4 termes.
-- des textes à trous et des associations terme ↔ définition.
+## Écrire la question
 
-Donc une question est FAUSSE ou AMBIGUË quand :
+- Tout en anglais, tutoiement implicite (« you »), une seule bonne réponse
+  défendable.
+- Au moins la moitié des nouvelles questions sont des situations, des calculs,
+  des erreurs à repérer, pas des définitions.
+- Un piège est une **vraie idée reçue** ou une notion voisine, du même sujet.
+  Jamais une absurdité (« Browsers ignore regex ») : elle s'élimine sans savoir.
+- La bonne réponse n'est pas la plus longue ni la plus détaillée. Elle est
+  parfois la plus longue, comme les autres : ne pas créer l'indice inverse.
+- Chaque variante a sa propre explication, qui dit pourquoi, pas seulement quoi.
+- Pas de tiret cadratin, pas de backticks, pas de « ... » (écrire « … »).
+- Ne jamais renommer une clé ni un identifiant : la progression y est rattachée.
 
-1. la définition est factuellement inexacte ou datée (ex. « Domain Authority »
-   est une métrique de Moz ; « Domain Rating » est celle d'Ahrefs : les
-   confondre est une erreur) ;
-2. deux cartes ont des définitions interchangeables : un apprenant qui sait
-   peut hésiter entre deux choix (ex. « Autorité de domaine » et « Domain
-   Rating », « CTR » et « CTR organique », « Lead » et « Prospect ») ;
-3. la traduction dit autre chose que l'original, ou sent la traduction
-   automatique (français lourd, anglicismes inutiles, faux sens) ;
-4. l'exemple contredit ou n'illustre pas la définition ;
-5. pour un exercice écrit : la bonne réponse n'est pas la SEULE juste, un
-   distracteur est défendable, l'explication est fausse, l'énoncé vrai/faux est
-   discutable, le code affiché ne produit pas ce qu'affirme la réponse.
+## Corriger des choix de réponse
 
-## Ce que tu dois faire, carte par carte (ou exercice par exercice)
+    python3 tools/review/apply_fixes.py corrections.txt
 
-- Vérifier le fond (état de l'art 2026). Corriger dans les TROIS langues quand
-  c'est une erreur de fond ; dans une seule langue quand seule la traduction
-  est mauvaise.
-- Rendre chaque définition DISTINCTIVE : elle doit permettre de choisir ce
-  terme et pas son voisin. Si deux cartes du lot se ressemblent, réécris pour
-  faire ressortir ce qui les distingue (l'éditeur, l'échelle, le moment, le
-  canal…) ET liste-les dans `confusable`.
-- Lister dans `confusable` tout groupe de cartes qui restent proches malgré
-  tout (synonymes, variantes, même notion à deux niveaux). Elles ne seront
-  plus jamais proposées l'une comme distracteur de l'autre.
-- Style : 1 à 2 phrases, 60 à 260 caractères, aucun tiret cadratin (—), pas
-  de « ... » (utiliser « … » ou une phrase complète). Garder le motif
-  « Sigle : développé » quand la carte l'a (« CTR : Click-Through Rate. Le
-  pourcentage… »). Tutoiement dans les exemples et exercices, comme le reste.
-- Ne JAMAIS changer un `id` ou une `key`, ne rien supprimer, ne pas réordonner
-  les `choices` (la bonne réponse est à l'indice `answer`, souvent 0), ne pas
-  changer le nombre de choix ni d'étapes.
-- Si une carte a un champ `cloze` (définition avec {{c1::réponse}}) et que tu
-  changes sa définition, fournis aussi le `cloze` mis à jour dans la même
-  langue, avec un seul trou {{c1::…}} sur le mot clé.
-- Ne corrige pas pour le style seul : seulement ce qui est faux, ambigu,
-  incompréhensible ou mal traduit. Mais sois intransigeant sur ces quatre
-  points : mieux vaut réécrire 20 % du lot que laisser une erreur.
+Une ligne par correction, format décrit en tête du script. Si le choix corrigé a
+une explication `whyWrong`, elle doit rester vraie.
 
-## Format de sortie (STRICT)
+## Cartes proches
 
-Un seul fichier JSON, rien d'autre (pas de commentaire, pas de markdown) :
+`src/data/confusables.json` liste les cartes qu'on confond (matière des duels).
+Pour chaque paire proche d'un même chapitre, décider dans
+`src/data/pair-review.json` :
 
-```json
-{
-  "cards": [
-    {
-      "id": "marketing-domain-authority",
-      "reason": "DA est la métrique de Moz ; la définition ne le disait pas et se confondait avec Domain Rating",
-      "fr": { "definition": "Score de Moz, de 0 à 100, qui estime la capacité d'un domaine à se classer dans Google d'après son profil de liens. Une prédiction comparative, pas un facteur utilisé par Google." },
-      "en": { "definition": "Moz's 0 to 100 score estimating how well a domain can rank on Google based on its link profile. A comparative prediction, not a signal Google uses." },
-      "es": { "definition": "Puntuación de Moz, de 0 a 100, que estima la capacidad de un dominio para posicionarse en Google según su perfil de enlaces. Una predicción comparativa, no un factor que use Google." }
-    }
-  ],
-  "confusable": [
-    ["marketing-domain-authority", "marketing-domain-rating-dr"]
-  ],
-  "exercises": [
-    {
-      "key": "mkt-geo-1:x:4",
-      "reason": "le 2e choix était aussi défendable",
-      "fr": { "choices": ["…", "…", "…", "…"] },
-      "en": { "choices": ["…", "…", "…", "…"] },
-      "es": { "choices": ["…", "…", "…", "…"] }
-    }
-  ]
-}
-```
+- `distinct` : proches mais différentes (TCPA et TROAS). Excellents pièges.
+- `ambiguous` : même sens, l'une répondrait à la question de l'autre. Jamais
+  proposées ensemble.
 
-Champs autorisés par langue : pour une carte `term`, `definition`, `example`,
-`cloze` ; pour un exercice `prompt`, `choices` (tableau complet, même ordre),
-`explain`, `steps` (tableau complet : pour `order` des chaînes, pour `case`
-des objets {prompt, choices, answer, feedback}), `title`, `scenario`.
-N'inclure que les cartes ou exercices qui changent, et que les champs qui
-changent. `reason` en français, une ligne. Les listes `cards`, `confusable`
-et `exercises` sont toujours présentes (éventuellement vides).
+## Contrôler
+
+    npm run content:check
+
+Rien n'entre dans l'app tant que cette commande échoue.

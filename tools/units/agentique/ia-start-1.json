@@ -158,7 +158,7 @@
      "choices": [
       "The system learns patterns from examples, not hand-written rules",
       "A programmer writes a rule for every possible case",
-      "The computer copies answers from the internet",
+      "The computer looks up each answer in a database written by experts",
       "The system only works with images"
      ],
      "explain": "In machine learning, the program finds the rules itself from many examples, instead of a programmer writing them one by one."
@@ -186,7 +186,7 @@
      "choices": [
       "It generates token by token from learned patterns",
       "It stores every sentence ever written",
-      "It searches the web for each new sentence",
+      "It searches the web for a similar sentence to copy",
       "A team writes the answers in real time"
      ]
     },
@@ -226,7 +226,7 @@
    "choices": [
     "ChatGPT is an app; GPT is the family of models inside it",
     "They are two competing companies",
-    "GPT is the app; ChatGPT is the model inside it",
+    "GPT is the app you open; ChatGPT is the model running inside it",
     "They are two names for exactly the same thing"
    ],
    "explain": "The app adds the interface, memory, files and tools; the model is the engine. The same split exists for Claude (app) and the Claude models.",
@@ -235,7 +235,7 @@
      "prompt": "ChatGPT is the app. What is GPT?",
      "choices": [
       "The family of models running inside it",
-      "A rival company of OpenAI",
+      "The paid version of the same application",
       "A browser extension for ChatGPT",
       "The name of the OpenAI chip"
      ]
@@ -276,7 +276,7 @@
      "prompt": "What does generative AI do that a classifier does not?",
      "choices": [
       "It produces new content: text, images, sound",
-      "It sorts items into fixed categories",
+      "It sorts items into categories without any training",
       "It only predicts numbers",
       "It only works offline"
      ],
@@ -309,7 +309,7 @@
     "3 subject lines under 50 characters for our spring sale, playful",
     "Write something about our product, please",
     "Email ideas for us?",
-    "Be very creative and do your best work"
+    "Write the best possible subject lines, and be as creative as you can"
    ],
    "explain": "A good prompt says the task, the context, the audience or tone, and the format. The model cannot guess what you did not write.",
    "variants": [
@@ -319,14 +319,14 @@
       "Summarize this report in 5 bullets for our sales team",
       "Summarize this",
       "Make it shorter, please",
-      "Do something useful with this text"
+      "Read this report carefully and tell me what you think about it"
      ]
     },
     {
      "prompt": "What makes a prompt effective?",
      "choices": [
       "A clear task, context, format and constraints",
-      "Being as short as possible",
+      "Being as short as possible, with no background",
       "Lots of compliments for the model",
       "Writing it all in capital letters"
      ]
@@ -340,7 +340,7 @@
     "Its training data ends at a cutoff date, unless it can search",
     "News is forbidden by law for every AI model",
     "It forgets everything it learned every night",
-    "News articles are far too long for it to read"
+    "It only reads news that are several years old, to avoid any mistakes"
    ],
    "explain": "A model only knows what was in its training data, which ends at a cutoff date. Recent facts must come from a tool, such as web search or your documents.",
    "variants": [
@@ -349,7 +349,7 @@
      "choices": [
       "The law came after its training cutoff",
       "No AI model can read laws",
-      "It refuses every legal question",
+      "It is not allowed to answer legal questions",
       "It forgets laws every week"
      ],
      "explain": "A model only knows its training data, which stops at a cutoff date. A law from last week came after it, so without search it cannot know about it."
@@ -359,7 +359,7 @@
      "choices": [
       "By using web search or documents you give it",
       "By raising its temperature",
-      "By asking it the question twice",
+      "By asking it to update its knowledge first",
       "By writing the prompt in English"
      ],
      "explain": "Recent facts are not in the training data: the assistant needs a tool such as web search, or the documents you give it."

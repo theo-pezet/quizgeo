@@ -230,7 +230,7 @@
     "Nothing: it is a comment",
     "It prints Say hello",
     "It causes an error",
-    "It names the script"
+    "It names the script for Python"
    ],
    "explain": "A # starts a comment: Python ignores the rest of the line. Comments explain the code to humans.",
    "whyWrong": [
@@ -320,7 +320,7 @@
    "prompt": "Python prints this message. What is the problem?",
    "choices": [
     "prnt is a typo: Python does not know that name",
-    "The text Hello is missing a quote",
+    "The text Hello is missing one of its quotes",
     "Python cannot print text",
     "The file name is wrong"
    ],
@@ -339,7 +339,7 @@
      "prompt": "Python prints this message. What is the problem?",
      "choices": [
       "Print needs a lowercase p: Python is case-sensitive",
-      "The text Total is missing a quote",
+      "Print needs single quotes, not double quotes",
       "Python cannot print text",
       "The file name is wrong"
      ],

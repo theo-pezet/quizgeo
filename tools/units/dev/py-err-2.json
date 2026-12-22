@@ -129,7 +129,7 @@
      },
      "choices": [
       "A string is accepted, but this one is no number",
-      "int() does not accept strings at all",
+      "int() only accepts numbers, never strings",
       "abc is not a defined variable",
       "The quotes are not valid Python"
      ],
@@ -281,7 +281,7 @@
    },
    "choices": [
     "AttributeError",
-    "TypeError",
+    "UnboundLocalError",
     "NameError",
     "KeyError"
    ],
@@ -295,7 +295,7 @@
      },
      "choices": [
       "AttributeError",
-      "TypeError",
+      "UnboundLocalError",
       "NameError",
       "ValueError"
      ],
@@ -309,7 +309,7 @@
      },
      "choices": [
       "AttributeError",
-      "TypeError",
+      "ModuleNotFoundError",
       "IndexError",
       "NameError"
      ],

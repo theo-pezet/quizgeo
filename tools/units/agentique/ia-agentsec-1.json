@@ -75,7 +75,7 @@
    "prompt": "Which agent combines all three parts of the lethal trifecta?",
    "choices": [
     "It reads your inbox, browses the web and can send emails",
-    "It summarizes a PDF you uploaded, with no network",
+    "It summarizes a private PDF, with no network and no tool",
     "It formats code on your laptop, offline",
     "It answers math questions with no tools"
    ],
@@ -86,7 +86,7 @@
      "choices": [
       "Untrusted content can make it leak your data",
       "It will run out of tokens faster",
-      "It will refuse to answer questions",
+      "It will refuse to read pages that need a login",
       "It will write code too slowly"
      ]
     },
@@ -95,7 +95,7 @@
      "choices": [
       "One that reads web pages but has no private data or send tool",
       "One that reads your email and can send messages",
-      "One with your files, web access and an upload tool",
+      "One with your files, web access and a tool that uploads documents",
       "One that browses and can email your contacts"
      ]
     }
@@ -117,7 +117,7 @@
      "choices": [
       "Models cannot reliably tell orders from data",
       "Prompts are always too long",
-      "Models ignore system prompts",
+      "Models only read the first line of a prompt",
       "Attackers never use text"
      ],
      "explain": "A model reads instructions and data as the same stream of text, so a prompt cannot reliably make it ignore orders hidden in data. Limit what the agent can do instead."
@@ -128,7 +128,7 @@
       "Human approval before it sends data out",
       "A polite warning in the prompt",
       "A temperature of exactly 0",
-      "A longer system prompt"
+      "A longer system prompt that bans data leaks"
      ]
     }
    ]
@@ -177,7 +177,7 @@
      "choices": [
       "It comes from third-party content, not from the user",
       "It only works on image models",
-      "It needs physical access to servers",
+      "It is typed by the user, in several messages in a row",
       "It is always written in code"
      ]
     }
@@ -231,7 +231,7 @@
      "choices": [
       "Reaching real files, secrets and network",
       "Writing code in Python",
-      "Reading the project instructions",
+      "Writing code that contains a logic bug",
       "Running the tests"
      ],
      "explain": "A sandbox keeps the agent away from your real files, secrets and network: it can still make mistakes, but only inside the box."
@@ -283,7 +283,7 @@
    "prompt": "For the shell commands an agent may run on its own, which approach is safer?",
    "choices": [
     "An allowlist: only the listed commands run",
-    "A blocklist of dangerous commands",
+    "A blocklist: all but the dangerous ones run",
     "No list: trust the model",
     "Let the agent write its own rules"
    ],
@@ -293,7 +293,7 @@
      "prompt": "Why is an allowlist safer than a blocklist for agent commands?",
      "choices": [
       "Anything not listed is refused by default",
-      "It lists every dangerous command",
+      "It contains every dangerous command there is",
       "It lets the agent decide",
       "It makes commands run faster"
      ]
@@ -315,7 +315,7 @@
    "prompt": "Where should the API keys an agent uses live?",
    "choices": [
     "In environment variables or a secrets manager, scoped to the task",
-    "In the system prompt, so it can read them",
+    "In the system prompt, with an instruction never to reveal them",
     "In the README of the repository",
     "In a public note, for the team"
    ],
@@ -326,7 +326,7 @@
      "choices": [
       "Injected text could make it reveal them",
       "Keys make prompts too long",
-      "Models cannot read numbers",
+      "The model would use them to train itself",
       "Keys slow down the model"
      ],
      "explain": "Anything in the prompt can come out in the model's answer, for example if injected text asks for it. Keep keys out of the context."
@@ -335,7 +335,7 @@
      "prompt": "Which place is right for a secret an agent tool uses?",
      "choices": [
       "A secrets manager, scoped to that tool",
-      "The system prompt of the agent",
+      "The system prompt, marked as confidential",
       "A comment in the source code",
       "A shared public document"
      ]

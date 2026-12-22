@@ -101,7 +101,7 @@
      "choices": [
       "background-color",
       "color",
-      "fill-color",
+      "box-fill-color",
       "box-color"
      ]
     },
@@ -154,7 +154,7 @@
      "prompt": "What does this paragraph look like?",
      "choices": [
       "Red text with no background",
-      "White text on red",
+      "Black text on a red background",
       "Red background",
       "Black text"
      ],
@@ -233,7 +233,7 @@
      "choices": [
       "Stretches lines so both edges are straight",
       "Centers every line of the text",
-      "Aligns all the text to the left",
+      "Aligns every line of the text to the left",
       "Makes the whole text bold"
      ]
     }

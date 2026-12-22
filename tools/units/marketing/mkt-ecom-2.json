@@ -109,7 +109,7 @@
    "prompt": "Your AOV is 45 euros. Where do you set the free shipping threshold?",
    "choices": [
     "Slightly above, around 55 euros",
-    "Far below, at 20 euros",
+    "Just below, at around 40 euros",
     "Exactly at 45 euros",
     "Very high, at 200 euros"
    ],
@@ -197,7 +197,7 @@
       "Carts not turned into orders divided by carts created",
       "Orders divided by sessions on the site",
       "Returns divided by orders shipped",
-      "Visitors who never add anything"
+      "Sessions that never add a product divided by all sessions"
      ],
      "explain": "Cart abandonment rate = carts not turned into orders / carts created. Typical causes: surprise shipping costs, forced account creation, slow checkout."
     }
@@ -227,7 +227,7 @@
      "prompt": "In RFM, what does Recency measure?",
      "choices": [
       "How long since the last purchase",
-      "How many purchases in total",
+      "How long the customer has been one",
       "How much money was spent",
       "How far the customer lives"
      ]
@@ -258,7 +258,7 @@
      "prompt": "What is a product feed?",
      "choices": [
       "A file listing products with price, stock and image",
-      "A blog post about new arrivals",
+      "A page of the site that lists every new product",
       "A list of customer reviews",
       "A social media post with products"
      ],
@@ -310,7 +310,7 @@
      "choices": [
       "GMV counts all goods sold; revenue is what it keeps",
       "They are always exactly the same number",
-      "GMV counts only refunds and returns",
+      "GMV is measured before VAT; revenue is measured after",
       "Revenue counts goods sold by rivals"
      ],
      "explain": "GMV counts everything buyers pay sellers; the marketplace's revenue is only the share it keeps, its commission."
@@ -327,7 +327,7 @@
      "choices": [
       "After product cost, shipping, returns and fees, little margin is left",
       "A ROAS of 4 always means a strong profit",
-      "The conversion rate of 3 percent is too high",
+      "The conversion rate is too high, so the shop attracts small baskets only",
       "Ads never influence clothing purchases"
      ],
      "feedback": "With a 50 percent gross margin, 4 euros of revenue per euro of ads leaves 2 euros, before shipping, returns and fees. Check the break-even ROAS."
@@ -336,7 +336,7 @@
      "prompt": "Which move raises profit without buying more traffic?",
      "choices": [
       "Free shipping from 50 euros plus outfit bundles",
-      "A permanent minus 40 percent on everything",
+      "A permanent discount of 40 percent on everything",
       "Doubling the ad budget at the same ROAS",
       "Removing all product photos to load faster"
      ],
@@ -346,7 +346,7 @@
      "prompt": "Returns are at 35 percent. What do you try first?",
      "choices": [
       "Better size guides, fit reviews and real photos on models",
-      "Charging every customer 20 euros per return",
+      "Making customers pay 20 euros for each item they send back",
       "Hiding the returns policy deep in the site",
       "Stopping all sales of trousers and dresses"
      ],

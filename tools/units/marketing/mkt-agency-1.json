@@ -110,7 +110,7 @@
     "A clear business goal and how success will be measured",
     "The logo files and the brand colours",
     "The names of all the agency staff",
-    "A long history of the brand since 1950"
+    "A detailed history of the brand and of all its campaigns"
    ],
    "explain": "Agencies can only aim at a target they can see. Goal, target, message and KPIs come first.",
    "variants": [
@@ -172,7 +172,7 @@
    "prompt": "What does the Loi Sapin require for media buying in France?",
    "choices": [
     "The agency acts as agent; media invoice the advertiser directly",
-    "Agencies must buy space in their own name",
+    "The agency buys space in its own name, then resells it with a margin",
     "Media must give every agency the same price",
     "Advertisers cannot use an agency"
    ],
@@ -192,7 +192,7 @@
      "choices": [
       "Get paid by media without the advertiser knowing",
       "Advise the advertiser on media choices",
-      "Buy space as an agent of the advertiser",
+      "Buy media space in the name of the advertiser itself",
       "Send reports on media results"
      ]
     }
@@ -222,7 +222,7 @@
    "choices": [
     "The same written brief and a scoring grid for all agencies",
     "A promise of the contract to the first agency met",
-    "A request for free full campaigns from ten agencies",
+    "A request for full campaigns, free of charge, from ten agencies",
     "Nothing: agencies will define the goal"
    ],
    "explain": "Comparing proposals requires the same brief and clear criteria. Limit the shortlist: pitching costs agencies a lot.",
@@ -252,7 +252,7 @@
    "prompt": "Your agency results are disappointing. What do you do first?",
    "choices": [
     "Review KPIs, briefs and feedback together, both ways",
-    "End the contract by email the same day",
+    "End the contract at once and launch a new pitch",
     "Stop answering their questions",
     "Cut the budget without telling them"
    ],
@@ -272,7 +272,7 @@
      "prompt": "What should a regular agency review cover?",
      "choices": [
       "Results on agreed KPIs and the working relationship",
-      "Only the price paid to it each month",
+      "Only the invoices, compared with the agreed budget",
       "Only the personal opinion of the CEO",
       "The holiday plans of the agency team"
      ],
@@ -322,7 +322,7 @@
       "Same brief, case studies in your sector, a clear test plan",
       "Pick the one with the nicest office",
       "Pick the cheapest fee, nothing else",
-      "Pick the agency that promises the highest ROAS"
+      "Past clients only: pick the agency with the most famous logos"
      ],
      "feedback": "Promises are easy. Comparable proposals, references and a concrete plan are not."
     },
@@ -330,7 +330,7 @@
      "prompt": "Who should own the ad accounts?",
      "choices": [
       "Your company, with access given to the agency",
-      "The agency, to keep things simple",
+      "The agency, which returns them when the contract ends",
       "Nobody, accounts are shared freely",
       "The platform account manager"
      ],

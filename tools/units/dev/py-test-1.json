@@ -116,7 +116,7 @@
    "prompt": "This test fails. What does pytest show?",
    "choices": [
     "The assert line with both values: 119.99 == 120",
-    "Only the word FAILED, with no details",
+    "Only the word FAILED and the name of the test",
     "Nothing: failing tests are skipped",
     "A crash of the Python interpreter"
    ],
@@ -247,7 +247,7 @@
       "with pytest.raises(ZeroDivisionError): 1 / 0",
       "assert 1 / 0 == ZeroDivisionError",
       "try 1 / 0 and print the error",
-      "assert ZeroDivisionError in 1 / 0"
+      "assert ZeroDivisionError in (1 / 0).errors"
      ]
     },
     {
@@ -266,7 +266,7 @@
    "prompt": "Your function calls a paid weather API. How do you test it?",
    "choices": [
     "Replace the API call with a mock returning fixed data",
-    "Call the real API in every test run",
+    "Call the real API, but only on small test cities",
     "Skip testing that function entirely",
     "Test it only once in production"
    ],
@@ -276,7 +276,7 @@
      "prompt": "A function sends a real email through a provider. How should a unit test handle it?",
      "choices": [
       "Mock the sending call and check it was called",
-      "Send a real email on every test run",
+      "Send a real email to your own address each time",
       "Leave that function untested forever",
       "Test it by hand only in production"
      ]
@@ -317,7 +317,7 @@
     "To isolate package versions between projects",
     "To make Python run twice as fast",
     "To hide the code from other users",
-    "Because pytest only runs inside one"
+    "To keep the code hidden from other projects"
    ],
    "explain": "Project A can use pandas 2 while project B still needs pandas 1, without conflicts.",
    "variants": [

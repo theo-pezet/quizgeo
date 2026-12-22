@@ -137,7 +137,7 @@
      "choices": [
       "Clean the whole flat in one go",
       "A battery of 90 minutes",
-      "A lithium-ion battery",
+      "A powerful lithium-ion battery",
       "A charger in the box"
      ]
     }
@@ -148,7 +148,7 @@
    "prompt": "Which headline is most specific?",
    "choices": [
     "How a 12-room hotel filled 30 percent more rooms in winter",
-    "Boost your hotel business with our solution",
+    "Boost your hotel business today with our all-in-one solution",
     "The best tool for hotels on the market",
     "Hotels love our innovative platform"
    ],
@@ -159,7 +159,7 @@
      "choices": [
       "How Lea cut her ad cost by 22 percent in 6 weeks",
       "Tips to improve your ads today",
-      "The secret to better marketing",
+      "The secret top marketers use to get far better results",
       "You will love these ideas"
      ]
     },
@@ -168,7 +168,7 @@
      "choices": [
       "Numbers and details make them believable",
       "Vague claims are banned by law",
-      "Specific claims are always shorter",
+      "They contain more keywords for search engines",
       "Readers skip anything with numbers"
      ]
     }
@@ -199,7 +199,7 @@
      "prompt": "Why does Get my free guide beat Submit on a button?",
      "choices": [
       "It says what the reader gets",
-      "It is shorter to read",
+      "It is a more polite way to ask",
       "It uses fewer letters",
       "It hides the action"
      ],
@@ -212,7 +212,7 @@
    "prompt": "Where should you look for the words of your next landing page?",
    "choices": [
     "Customer interviews, reviews and support tickets",
-    "The internal glossary of the product team",
+    "The product glossary and the brand guidelines",
     "The homepage of the market leader",
     "A list of trendy marketing buzzwords"
    ],
@@ -261,7 +261,7 @@
    "prompt": "Your offer is expensive and visitors hesitate. Which block do you add near the call to action?",
    "choices": [
     "Answers to objections: price, risk, results, time",
-    "A longer history of the company since 1998",
+    "A longer history of the company and of its founders",
     "A list of every feature of the product",
     "Links to the social profiles of the brand"
    ],
@@ -271,7 +271,7 @@
      "prompt": "Visitors fear the product will not work for them. What do you place near the button?",
      "choices": [
       "A guarantee and answers to common doubts",
-      "The full biography of the founder",
+      "A longer list of the technical features",
       "A list of every technical setting",
       "A gallery of office photos"
      ]
@@ -293,7 +293,7 @@
    "choices": [
     "At the very beginning",
     "At the very end",
-    "In the middle",
+    "In the second paragraph",
     "In a footnote"
    ],
    "explain": "Readers skim. Lead with the key point, then details. It also helps search engines and AI answers quote you.",

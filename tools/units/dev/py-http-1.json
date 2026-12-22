@@ -75,7 +75,7 @@
    "prompt": "Which call sends a JSON body to create a lead?",
    "choices": [
     "requests.post(url, json={\"email\": \"ana@shop.com\"}, timeout=10)",
-    "requests.get(url, body=\"ana@shop.com\")",
+    "requests.get(url, params={\"email\": \"ana@shop.com\"}, timeout=10)",
     "requests.send(url, \"ana@shop.com\")",
     "requests.post(url, email=\"ana@shop.com\")"
    ],
@@ -126,7 +126,7 @@
      "prompt": "Your script stored an HTML error page as if it were data. Which line would have stopped it?",
      "choices": [
       "r.raise_for_status() after the call",
-      "print(r.url) before the call",
+      "r.encoding = \"utf-8\" before r.text",
       "r.encoding = \"utf-8\"",
       "time.sleep(1) after the call"
      ]
@@ -138,7 +138,7 @@
    "prompt": "What is the risk of requests.get(url) with no timeout?",
    "choices": [
     "The script can hang forever if the server never answers",
-    "The request is sent twice",
+    "The request is sent again and again until it is answered",
     "The response is never decoded as JSON",
     "Python refuses to run the line"
    ],
@@ -150,7 +150,7 @@
       "3 s to connect, 10 s to read the reply",
       "3 retries spaced by 10 s",
       "3 calls every 10 s",
-      "10 s to connect, 3 s to read"
+      "10 s to connect, 3 s to read the reply"
      ]
     },
     {
@@ -245,7 +245,7 @@
    "choices": [
     "429, 502 and 503",
     "400 and 422",
-    "401 and 403",
+    "401, 403 and 404",
     "404 only"
    ],
    "explain": "Temporary overload or gateway errors may pass. A bad request or bad credentials will fail again the same way.",
@@ -305,7 +305,7 @@
      "prompt": "What stops this loop?",
      "choices": [
       "The next field becoming null on the last page",
-      "The timeout of 10 seconds",
+      "The timeout, once 10 seconds have passed",
       "The save function returning False",
       "raise_for_status() at the end"
      ],

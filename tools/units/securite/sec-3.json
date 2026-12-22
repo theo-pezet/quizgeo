@@ -147,7 +147,7 @@
     "Same passwords get different hashes, so tables fail",
     "It makes passwords shorter to store",
     "It speeds up the check at each login",
-    "It encrypts the connection to the site"
+    "It encrypts the hash, so it can be reversed later"
    ],
    "explain": "Without a salt, one cracked hash reveals every user with the same password, and huge precomputed tables work.",
    "variants": [
@@ -165,7 +165,7 @@
      "prompt": "What attack does a salt defeat?",
      "choices": [
       "Precomputed tables of hashes",
-      "Phishing emails to users",
+      "Phishing emails sent to users",
       "XSS in user comments",
       "A DDoS on the server"
      ],
@@ -178,7 +178,7 @@
    "prompt": "Why is a single SHA-256 not enough to store passwords?",
    "choices": [
     "It is too fast: billions of guesses a second",
-    "It can be reversed with a little effort",
+    "It can be reversed by anyone who knows the algorithm",
     "Its output is far too long to store",
     "Browsers are not able to compute it"
    ],
@@ -189,7 +189,7 @@
      "choices": [
       "To make billions of guesses too costly",
       "To save disk space",
-      "To be reversible later",
+      "To let the server decrypt them later",
       "To work in every browser"
      ],
      "explain": "Password hashes are slow on purpose: one check takes a fraction of a second for a user, but billions of guesses become far too costly for an attacker."
@@ -230,7 +230,7 @@
      "prompt": "Why does credential stuffing work so often?",
      "choices": [
       "Reuse the same password on several sites",
-      "Use very long and random passwords",
+      "Choose passwords with only lowercase words",
       "Log in with passkeys everywhere",
       "Change their passwords very often"
      ]
@@ -242,7 +242,7 @@
    "prompt": "Which set of measures works best against credential stuffing?",
    "choices": [
     "Two-factor login, rate limits, leaked-password checks",
-    "Forcing a new password every month",
+    "Longer passwords, renewed every month by every user",
     "Longer usernames for every account",
     "A CAPTCHA on the home page only"
    ],
@@ -262,7 +262,7 @@
      "prompt": "Why check new passwords against lists of leaked ones?",
      "choices": [
       "Leaked passwords are tried first by attackers",
-      "Leaked passwords are always shorter",
+      "Leaked passwords can no longer be hashed safely",
       "It speeds up every login a lot",
       "It replaces the need for hashing"
      ],
@@ -310,7 +310,7 @@
    "choices": [
     "Limiting the attempts per account or address per minute",
     "Limiting how long a password can be",
-    "Limiting the number of users of the site",
+    "Limiting how many users can be logged in at the same time",
     "Limiting how fast HTTPS can go"
    ],
    "explain": "Without a limit, a bot can try thousands of passwords per minute. With one, brute force becomes too slow to work.",
@@ -361,7 +361,7 @@
       "They only work on the real site they belong to",
       "They are very long passwords",
       "They are sent by email",
-      "They change every minute by SMS"
+      "They change every minute, like a code sent by SMS"
      ]
     }
    ]

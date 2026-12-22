@@ -5655,7 +5655,7 @@
    "topic": "paid",
    "level": null,
    "term": "Contextual Keyword Targeting",
-   "definition": "A targeting setting (on the Google Display Network, for instance) where you supply a list of keywords and your ads only show on pages whose text contains those words.",
+   "definition": "A targeting setting where you supply a list of keywords and your ads only show on pages whose text contains those words.",
    "example": "Showing ads for \"Badminton coaching\" only on websites that mention the word \"Badminton\".",
    "tags": [
     "#Paid_Ads"

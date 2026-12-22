@@ -75,7 +75,7 @@
    "prompt": "What is the OWASP Top 10?",
    "choices": [
     "A list of the most critical risk categories for web apps",
-    "A European law on cybersecurity",
+    "A certification that a web app must pass before launch",
     "A firewall to install on the server",
     "An antivirus for websites"
    ],
@@ -96,7 +96,7 @@
       "Prioritising the main web security risks",
       "Ranking the fastest websites",
       "Certifying antivirus software",
-      "Listing banned programming languages"
+      "Certifying that a web app is fully secure"
      ]
     }
    ]
@@ -139,7 +139,7 @@
     "Software supply chain failures",
     "Injection",
     "Broken access control",
-    "Cryptographic failures"
+    "Injection of untrusted input data"
    ],
    "explain": "It grew out of the old vulnerable components category, after many attacks through packages and build tools. Mishandling of exceptional conditions is the other newcomer.",
    "variants": [
@@ -149,7 +149,7 @@
       "Software supply chain failures",
       "Broken access control",
       "Injection",
-      "Security misconfiguration"
+      "Security logging and alerting failures"
      ]
     },
     {
@@ -158,7 +158,7 @@
       "Mishandling of exceptional conditions",
       "Injection of user input",
       "Broken access control",
-      "Cryptographic failures in storage"
+      "Security logging and alerting failures"
      ]
     }
    ]
@@ -179,7 +179,7 @@
      "choices": [
       "Security misconfiguration",
       "Injection",
-      "Supply chain failures",
+      "Software supply chain failures",
       "Broken access control"
      ],
      "explain": "Debug mode in production is a setting that should have been off: a security misconfiguration. It exposes internal details to attackers."
@@ -201,7 +201,7 @@
    "prompt": "The fraud check times out, and the code lets the payment through anyway. Which category is this?",
    "choices": [
     "Mishandling of exceptional conditions",
-    "XSS",
+    "Security logging and alerting failures",
     "Security misconfiguration",
     "Logging and alerting failures"
    ],
@@ -222,7 +222,7 @@
      "choices": [
       "Mishandling of exceptional conditions",
       "Injection of user input",
-      "Software supply chain failures",
+      "Security logging and alerting failures",
       "Broken access control"
      ],
      "explain": "Showing a stack trace to visitors is mishandling an exceptional condition: show a generic error page and log the details privately."
@@ -254,7 +254,7 @@
     "Content-Security-Policy",
     "X-Powered-By",
     "Cache-Control",
-    "Accept-Language"
+    "Strict-Transport-Security"
    ],
    "explain": "CSP declares allowed sources. X-Powered-By even reveals your stack; it is better removed.",
    "variants": [
@@ -273,9 +273,10 @@
      "choices": [
       "X-Content-Type-Options",
       "X-Powered-By",
-      "Accept-Language",
+      "Content-Security-Policy",
       "Cache-Control"
-     ]
+     ],
+     "explain": "X-Content-Type-Options: nosniff tells the browser to trust the declared content type instead of guessing, so an uploaded text file cannot be run as a script."
     }
    ]
   },
@@ -303,7 +304,7 @@
      "prompt": "Which measure limits damage from prompt injection in an LLM app?",
      "choices": [
       "Least privilege on tools and human approval for risky actions",
-      "A much longer and stricter system prompt",
+      "A longer system prompt that forbids following any injected order",
       "A higher temperature for more varied answers",
       "A bigger model that understands rules better"
      ]

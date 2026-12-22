@@ -146,7 +146,7 @@
      "prompt": "What does the P&L show for a period?",
      "choices": [
       "Revenue, costs and whether the business makes money",
-      "The list of all customers and their addresses",
+      "What the company owns and what it owes on that day",
       "The value of each employee",
       "The prices of competitors"
      ],
@@ -201,7 +201,7 @@
      "prompt": "Why can fast growth drain cash?",
      "choices": [
       "Stock and costs are paid before customers pay",
-      "Growth always reduces revenue",
+      "Growth always lowers the profit made on each sale",
       "Profitable firms never need cash",
       "Customers always pay in advance"
      ]
@@ -223,7 +223,7 @@
    "prompt": "Which is capex rather than opex?",
    "choices": [
     "Building a custom e-commerce platform used for years",
-    "The monthly Google Ads budget",
+    "The Google Ads budget spent over the whole past year",
     "Freelance copywriting paid this month",
     "A yearly software subscription fee"
    ],
@@ -233,7 +233,7 @@
      "prompt": "Which expense is opex?",
      "choices": [
       "A monthly social media tool subscription",
-      "A new warehouse bought for 10 years",
+      "A warehouse bought to be used for 10 years",
       "A custom app built to last years",
       "A delivery truck bought outright"
      ],
@@ -244,7 +244,7 @@
      "choices": [
       "The asset is used over several years",
       "It is cheaper that way",
-      "The law bans paying it at once",
+      "The supplier is paid over several years",
       "It is a marketing expense"
      ],
      "explain": "Capex buys an asset that serves for several years, so its cost is spread over those years through depreciation."
@@ -278,7 +278,7 @@
       "The time to earn back the money invested",
       "The time to pay suppliers",
       "The duration of a campaign",
-      "The time a customer stays"
+      "The time a customer stays before leaving"
      ],
      "explain": "The payback period is the time needed for the gains to cover the money invested: investment divided by monthly margin."
     }
@@ -309,7 +309,7 @@
      "prompt": "Why compute marketing ROI on margin rather than revenue?",
      "choices": [
       "Revenue ignores the cost of the goods sold",
-      "Revenue is always lower than margin",
+      "Revenue is not known until the year ends",
       "Margin includes the ad spend",
       "The law requires it"
      ],
@@ -340,7 +340,7 @@
    "prompt": "Ads are 15 percent over budget this month. What does finance expect from you?",
    "choices": [
     "An explanation of the gap and a decision on the next months",
-    "Nothing, budgets are only indications",
+    "Nothing, as long as the yearly budget has not been exceeded",
     "A new budget twice as large",
     "Hiding the gap in another line"
    ],
@@ -350,7 +350,7 @@
      "prompt": "Your events spend is 20 percent under budget. What should you do?",
      "choices": [
       "Explain the gap and decide whether to reallocate",
-      "Spend it all in the last week",
+      "Spend the rest quickly, or lose it for next year",
       "Say nothing and keep it",
       "Delete the line from the budget"
      ]
@@ -360,7 +360,7 @@
      "choices": [
       "Planned figures with real spend and income",
       "Two rival brands budgets",
-      "This year price with last year price",
+      "The spend of this year with the spend of last year",
       "Sales with number of employees"
      ]
     }
@@ -375,7 +375,7 @@
      "prompt": "What do you bring to the meeting first?",
      "choices": [
       "Results per channel in margin, with incrementality where measured",
-      "The number of followers gained this year",
+      "Impressions, clicks and followers gained on each of the channels",
       "The awards won by the last brand campaign",
       "A list of every tool the marketing team uses"
      ],
@@ -386,7 +386,7 @@
      "choices": [
       "Cut it yourself and move part of it to proven channels",
       "Defend every euro equally",
-      "Ask for more budget on those lines",
+      "Ask for more budget on those lines until an effect appears",
       "Hide those lines in a single total"
      ],
      "feedback": "Proposing your own cuts earns credibility and protects what works."
@@ -395,7 +395,7 @@
      "prompt": "How do you present the brand spend that is hard to measure?",
      "choices": [
       "As a test plan: geo holdouts and MMM over the year",
-      "As a matter of faith in creativity",
+      "As a fixed cost that no company should ever discuss",
       "As free advertising from the media",
       "You do not present it at all"
      ],

@@ -99,7 +99,7 @@
      "prompt": "Which job belongs to CSS rather than HTML?",
      "choices": [
       "Setting the space between two paragraphs",
-      "Writing the text of a heading",
+      "Choosing which text is a main heading",
       "Adding a link to a page",
       "Listing items in a list"
      ]
@@ -391,7 +391,7 @@
    "prompt": "Where is the CSS of a whole website usually written?",
    "choices": [
     "In a separate .css file linked from each page",
-    "Inside the text of each paragraph",
+    "Inside the text of each paragraph of the site",
     "In the title of the page",
     "Inside the image files"
    ],
@@ -406,7 +406,7 @@
      "prompt": "Why keep CSS in a separate file?",
      "choices": [
       "One file styles every page and is easy to update",
-      "Browsers cannot read CSS inside HTML",
+      "Browsers ignore CSS that is written inside HTML",
       "It makes the HTML files bigger",
       "It hides the CSS from visitors"
      ],

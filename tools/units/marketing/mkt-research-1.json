@@ -66,7 +66,7 @@
    "choices": [
     "Qualitative interviews with people who cancelled",
     "A survey of 5,000 random French adults",
-    "Counting cancellations per month in a chart",
+    "A survey that counts the cancellations per month",
     "Reading the annual report of a competitor"
    ],
    "explain": "Why questions need qualitative research. Once you know the reasons, a quantitative survey can measure how common each one is.",
@@ -76,7 +76,7 @@
      "choices": [
       "A quantitative survey of a large sample",
       "Three interviews with friends",
-      "A single focus group of 8 people",
+      "Two focus groups with former customers",
       "Reading one online review"
      ],
      "explain": "\"What share\" asks for a number: a quantitative survey on a large sample measures how common each reason is."
@@ -129,7 +129,7 @@
    "prompt": "Which survey question is biased?",
    "choices": [
     "Do you agree that our great new app is easier?",
-    "How often did you use the app last week?",
+    "How many times did you use the app last week?",
     "Which feature did you use most recently?",
     "What did you do before using the app?"
    ],
@@ -189,7 +189,7 @@
      "choices": [
       "Exploring perceptions and the words people use",
       "Measuring the market share of a brand",
-      "Predicting the exact sales of a launch",
+      "Predicting how many people will buy at a launch",
       "Replacing all other research"
      ]
     },
@@ -199,7 +199,7 @@
       "Too few people, swayed by the loudest ones",
       "It is illegal to count the answers",
       "People are paid to lie in them",
-      "It only works in B2B markets"
+      "Participants already know the brand too well"
      ]
     }
    ]
@@ -308,7 +308,7 @@
     "Tell me about the last time you bought running shoes",
     "Would you pay 150 euros for smart shoes?",
     "Do you like our new shoe design?",
-    "What features should the perfect shoe have?"
+    "Would you buy a running shoe with a better sole?"
    ],
    "explain": "Past behaviour is fact; predictions and opinions are guesses. The Mom Test principle: ask about their life, not your idea.",
    "variants": [
@@ -316,7 +316,7 @@
      "prompt": "Which interview question follows the Mom Test?",
      "choices": [
       "What did you do the last time this happened?",
-      "Would you use an app that solves this?",
+      "Would you pay for an app that solves this?",
       "Do you think our idea is good?",
       "How much would you pay for it?"
      ],
@@ -327,7 +327,7 @@
      "choices": [
       "Past behaviour is fact; predictions are guesses",
       "People remember the future better",
-      "The law forbids questions about the future",
+      "Questions about the future take people longer to answer",
       "Past questions are quicker to ask"
      ]
     }
@@ -339,7 +339,7 @@
    "choices": [
     "A representative sample mirrors the population structure",
     "Every French adult answered in the past",
-    "The law requires polls to be accurate",
+    "A sample above 1,000 people is always accurate by law",
     "People in big cities speak for the rest"
    ],
    "explain": "Representativeness matters more than size. A biased sample of 100,000 can be wrong where 1,000 quota-based answers are right.",
@@ -350,7 +350,7 @@
       "The sample is big but not representative",
       "100,000 answers is far too few",
       "The answers were never counted",
-      "Elections cannot be studied at all"
+      "100,000 answers are still far too few"
      ],
      "explain": "Readers of one magazine are not the voting population, however many there are. Representativeness matters more than size."
     },

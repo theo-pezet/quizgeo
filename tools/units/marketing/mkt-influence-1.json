@@ -76,7 +76,7 @@
    "prompt": "How do you choose between two creators for a French cosmetics launch?",
    "choices": [
     "Audience in France, engagement quality, brand fit",
-    "Only the total number of followers they have",
+    "Number of followers and average likes on each post",
     "The price per post: the cheapest one wins",
     "Whoever answers the first email the fastest"
    ],
@@ -86,7 +86,7 @@
      "prompt": "Two creators: one has 300,000 followers mostly abroad, the other 30,000 in your target country. Who fits a local launch?",
      "choices": [
       "The one with 30,000 in your target country",
-      "The one with 300,000 followers abroad",
+      "The one with 300,000 followers worldwide",
       "Neither: only celebrities sell",
       "Both equally, follower count is all"
      ],
@@ -128,7 +128,7 @@
      "prompt": "How is engagement rate per reach calculated?",
      "choices": [
       "Interactions divided by people reached",
-      "Followers divided by interactions",
+      "Followers divided by total interactions",
       "Likes divided by number of posts",
       "Reach divided by followers"
      ],
@@ -141,7 +141,7 @@
    "prompt": "What should an influencer brief always include?",
    "choices": [
     "Goal, key message, mandatory mentions, deliverables, rights",
-    "The exact script, word for word, to read",
+    "The exact script to read, word for word, and the creator's outfit",
     "Only the date and the price of the post",
     "The password of the brand account"
    ],
@@ -162,7 +162,7 @@
      "choices": [
       "Creators know how to speak to their audience",
       "Scripts are forbidden in contracts",
-      "Audiences prefer reading scripts",
+      "A script makes the commercial label mandatory",
       "Brands never know their message"
      ],
      "explain": "Creators know how their audience talks. A brief frames the message and the musts, but leaves room for their own voice."
@@ -174,7 +174,7 @@
    "prompt": "What is social listening?",
    "choices": [
     "Monitoring what people say about you and your market online",
-    "Reading only the comments under your own posts",
+    "Answering the comments people leave under your own posts daily",
     "Buying followers to look more popular",
     "Listening to podcasts about social media"
    ],
@@ -193,7 +193,7 @@
      "prompt": "What can social listening reveal?",
      "choices": [
       "Complaints, trends and words customers use",
-      "The passwords of competitor accounts",
+      "The exact ad budget that each competitor spends",
       "The salaries of rival employees",
       "Private messages of other users"
      ]
@@ -224,7 +224,7 @@
    "choices": [
     "A brand lift study with exposed and control groups",
     "Counting the likes on the video",
-    "The number of comments in one day",
+    "A count of likes and comments before and after it",
     "The cost per thousand impressions"
    ],
    "explain": "Brand lift compares awareness or consideration between people who saw the ads and a control group.",
@@ -235,7 +235,7 @@
       "A brand lift study with a control group",
       "A count of the comments on posts",
       "A tally of the shares in a week",
-      "A check of the CPM paid per post"
+      "A comparison of CPM between two posts"
      ]
     },
     {
@@ -244,7 +244,7 @@
       "People not exposed to the campaign",
       "People who clicked the ad",
       "The team that made the ad",
-      "Customers who already bought"
+      "People who already bought the product"
      ]
     }
    ]
@@ -255,7 +255,7 @@
    "choices": [
     "Answer quickly and publicly, then solve it in private",
     "Delete the comment and block the person",
-    "Ignore it so it is buried by new posts",
+    "Wait a few days, so that new posts push the comment down",
     "Reply with a joke to lighten things up"
    ],
    "explain": "Others read your answer. A fast, human, public reply plus a private fix often turns a critic into a fan.",
@@ -275,7 +275,7 @@
      "choices": [
       "Others see that the brand cares and acts",
       "Public answers are required by law",
-      "Private messages are always ignored",
+      "Private messages are never read by customers",
       "It hides the complaint from others"
      ],
      "explain": "Other people read the reply: a quick, human public answer shows the brand cares. The details are then solved in private."
@@ -307,7 +307,7 @@
      "prompt": "What is UGC in advertising?",
      "choices": [
       "Content made by customers or creators in a customer style",
-      "Polished ads made only by large agencies",
+      "Polished ads that an agency films with professional actors",
       "Content written by search engines",
       "Videos made and posted by the CEO of the brand"
      ],

@@ -124,7 +124,7 @@
     "A request for a demo from a target company",
     "A like on a post on LinkedIn",
     "Opening one newsletter",
-    "Reading a single blog article"
+    "Reading three blog articles in the same week"
    ],
    "explain": "A demo request shows buying intent; light engagement shows interest at most. Scoring weighs intent and fit.",
    "variants": [
@@ -155,7 +155,7 @@
    "prompt": "Marketing says sales ignores its leads; sales says the leads are bad. What fixes it first?",
    "choices": [
     "A shared lead definition and a marketing and sales SLA",
-    "More leads, whatever their quality",
+    "More leads every month, so that sales always has a choice",
     "Removing the CRM to talk face to face",
     "Paying sales only on the number of calls"
    ],
@@ -166,7 +166,7 @@
      "choices": [
       "A common lead definition and a follow-up deadline",
       "A bigger ad budget to send more leads",
-      "A rule that sales picks leads it likes",
+      "A rule that lets sales pick only the leads it likes",
       "A ban on scoring leads at all"
      ]
     },
@@ -174,7 +174,7 @@
      "prompt": "What does a marketing and sales SLA usually set?",
      "choices": [
       "Lead volume and quality on one side, follow-up time on the other",
-      "The salaries of both teams for the coming year",
+      "The sales target of each rep, and the bonus paid when it is reached",
       "The colours used in sales presentations",
       "The number of posts marketing publishes"
      ]
@@ -230,7 +230,7 @@
      "choices": [
       "Send it to a low-touch path, not to enterprise sales",
       "Send it to the CEO for a personal call",
-      "Give it top priority over every other lead",
+      "Give it priority, since startups always decide faster",
       "Assign it to every salesperson at once"
      ]
     },
@@ -239,7 +239,7 @@
      "choices": [
       "Sending each lead to the right person or team, quickly",
       "Buying lists of leads from data brokers",
-      "Ranking salespeople by revenue",
+      "Giving each lead a score based on its profile and actions",
       "Removing leads that lack a phone number"
      ]
     }
@@ -269,7 +269,7 @@
    "choices": [
     "Cheap leads that never buy cost more than they bring",
     "Leads are always worth the same amount",
-    "Sales prefers to receive fewer leads",
+    "Sales teams are only able to call a few leads each week",
     "Revenue cannot be measured in a CRM"
    ],
    "explain": "A campaign with 500 leads and no deals loses to one with 50 leads and 5 deals. Track pipeline and revenue by source.",
@@ -288,7 +288,7 @@
      "prompt": "Which metric best links marketing spend to business results?",
      "choices": [
       "Pipeline and revenue generated",
-      "Number of form fills",
+      "Number of leads and cost per lead",
       "Number of page views",
       "Number of followers"
      ],
@@ -307,7 +307,7 @@
       "Lead quality by source and the speed of follow-up",
       "The colour of the call to action buttons",
       "The number of posts on Instagram per week",
-      "The price of the cheapest plan"
+      "The price of the plan compared with competitors"
      ],
      "feedback": "Two suspects: bad leads (fit) and late calls. Both are in the CRM data, by source and by delay."
     },
@@ -315,7 +315,7 @@
      "prompt": "Leads called within 1 hour convert 4 times better. What do you set up?",
      "choices": [
       "Instant routing plus a 1 hour follow-up rule for hot leads",
-      "A weekly meeting to share the lead list",
+      "A weekly meeting where both teams share out the new leads",
       "A rule to call every lead on Fridays",
       "Extra forms fields to slow down sign-ups"
      ],
@@ -325,7 +325,7 @@
      "prompt": "Leads from a cheap giveaway campaign never buy. What do you do?",
      "choices": [
       "Cut it or score those leads low, and fund the sources that sell",
-      "Keep it: it brings the most leads of all",
+      "Keep it: it brings the most leads, and some will buy in the end",
       "Send all those leads straight to sales",
       "Ask sales to call each of them twice"
      ],

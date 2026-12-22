@@ -196,7 +196,7 @@
      },
      "choices": [
       "open(\"exports/report.txt\", \"w\")",
-      "open(\"exports\", \"x\")",
+      "open(\"exports\", mode=\"x\")",
       "open(\"exports/\")",
       "os.open(\"exports\")"
      ],
@@ -229,7 +229,7 @@
     "ModuleNotFoundError",
     "NameError",
     "SyntaxError",
-    "AttributeError"
+    "FileNotFoundError"
    ],
    "explain": "pandsa is a typo: no module has that name. The same error appears when a module is not installed.",
    "variants": [
@@ -480,7 +480,7 @@
      },
      "choices": [
       "except (requests.ConnectionError, requests.Timeout):",
-      "except requests.HTTPError as error:",
+      "except (requests.HTTPError, requests.Timeout):",
       "except (ValueError, TypeError, KeyError):",
       "except (KeyError, IndexError, NameError):"
      ],

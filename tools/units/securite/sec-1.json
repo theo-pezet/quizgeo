@@ -137,7 +137,7 @@
      "choices": [
       "Changed only by the right people",
       "Seen only by the right people",
-      "Reachable when needed",
+      "Seen only by the people who have the right",
       "Stored on several servers"
      ]
     }
@@ -240,14 +240,14 @@
       "An author account limited to the blog",
       "Admin access to the whole site",
       "The password of the founder",
-      "Access to the customer database"
+      "An editor account, in case they need more"
      ]
     },
     {
      "prompt": "What does least privilege mean?",
      "choices": [
       "Each account gets only the rights its job needs",
-      "Every account gets the same admin rights",
+      "New accounts start with no rights for the first month",
       "Only the CEO has an account",
       "Passwords are as short as possible"
      ]
@@ -259,7 +259,7 @@
    "prompt": "Passwords are already hashed. Why add two-factor login on top?",
    "choices": [
     "If one layer fails, another still stops the attacker",
-    "Hashing is useless without it",
+    "Hashing only works on accounts with two-factor login",
     "It makes the site load faster",
     "The law requires two-factor login only"
    ],
@@ -270,7 +270,7 @@
      "choices": [
       "Updated software, two-factor login and backups together",
       "One very strong password and nothing else",
-      "A firewall instead of updates",
+      "A strong firewall, so that updates can safely be skipped",
       "Hiding the admin URL only"
      ],
      "explain": "Defense in depth stacks several protections: if one fails (a stolen password, a missed patch), the others still hold."
@@ -281,7 +281,7 @@
       "If one fails, another still stops the attacker",
       "Each one makes the site load faster",
       "One protection is illegal on its own",
-      "It replaces the need for backups"
+      "Together they make backups and updates needless"
      ]
     }
    ]
@@ -293,7 +293,7 @@
     "Removing an unused admin page and old plugins",
     "Opening more ports on the server",
     "Publishing a debug page for the team",
-    "Keeping the default admin password"
+    "Hiding the admin page behind a less obvious URL"
    ],
    "explain": "Less code and fewer entry points online means fewer places to attack.",
    "variants": [
@@ -303,7 +303,7 @@
       "Adding a public file upload form",
       "Removing an unused plugin",
       "Closing an unused port",
-      "Deleting an old test page"
+      "Merging two admin accounts into one"
      ]
     },
     {
@@ -312,7 +312,7 @@
       "Everything an attacker can reach and try",
       "The number of users of the site",
       "The size of the database",
-      "The list of past attacks"
+      "The list of attacks the site has already faced"
      ]
     }
    ]
@@ -352,7 +352,7 @@
       "Attackers study the fix and scan for unpatched sites",
       "Patches expire after one week if not used",
       "Old versions stop loading for visitors",
-      "Google requires it for its ranking signals"
+      "Old versions stop working a few days after the patch"
      ]
     },
     {
@@ -361,7 +361,7 @@
       "A quick test on a copy, then install",
       "Wait six months for reviews",
       "Delete the backups first",
-      "Turn off HTTPS during the update"
+      "Turn off the backups while the update runs"
      ]
     }
    ]

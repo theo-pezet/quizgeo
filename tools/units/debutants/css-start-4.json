@@ -324,7 +324,7 @@
      "choices": [
       "text-align: center;",
       "margin: 0 auto;",
-      "align: center;",
+      "align-text: center;",
       "padding: auto;"
      ],
      "code": {
@@ -336,7 +336,7 @@
      "prompt": "Why does margin: 0 auto; not center this box?",
      "choices": [
       "It has no set width and already takes the full width",
-      "auto is not a valid value for margin",
+      "The 0 cancels the auto value on the left and right",
       "margin only works on images and video",
       "The box must be inline to be centred"
      ],

@@ -85,7 +85,7 @@
    "prompt": "What is retail media?",
    "choices": [
     "Advertising sold by retailers using their shopper data",
-    "Ads for retailers on national TV only",
+    "Advertising bought by retailers to bring people into stores",
     "The newsletter a shop sends to its staff",
     "The price tags printed on the shelves"
    ],
@@ -106,7 +106,7 @@
      "choices": [
       "Retailers know what shoppers actually buy",
       "Retailers own every TV channel",
-      "Ads on retail sites are always free",
+      "Ads on retail sites cost less than on Google",
       "Shoppers never compare prices"
      ],
      "explain": "Retailers know what their shoppers actually buy, and reach them right before purchase: precise targeting and measurable sales."
@@ -149,7 +149,7 @@
    "prompt": "What is the main promise of retail media for brands?",
    "choices": [
     "Measuring real sales linked to the ads (closed loop)",
-    "Reaching people who never shop anywhere",
+    "Reaching people who have never bought in the category",
     "Avoiding any need for creative work",
     "Free ads in exchange for stock"
    ],
@@ -159,7 +159,7 @@
      "prompt": "Why is closed-loop measurement possible in retail media?",
      "choices": [
       "The retailer sees the purchases linked to the ads",
-      "Every shopper fills in a survey",
+      "Shoppers say in a survey which ads they remember",
       "Ads are shown only to employees",
       "Sales are estimated from likes"
      ]
@@ -181,7 +181,7 @@
    "choices": [
     "Carrefour and Publicis",
     "Amazon and Google",
-    "Leclerc and TF1",
+    "Leclerc and Groupe TF1",
     "TikTok and Meta"
    ],
    "explain": "A joint venture from 2023 combining Carrefour Links and Publicis technology, with partner retailers.",
@@ -255,7 +255,7 @@
      "prompt": "On TikTok Shop, where can a viewer buy a product?",
      "choices": [
       "Inside the app, from videos, lives or the shop tab",
-      "Only in a partner store in town",
+      "Only on the website of the brand, after clicking a link",
       "Only by calling the brand",
       "Only on the website of the brand"
      ],
@@ -295,7 +295,7 @@
    "prompt": "Which product suits live shopping best?",
    "choices": [
     "A beauty product that needs to be shown and explained",
-    "A tax return service with long forms",
+    "A tax return service with long forms to fill in at home",
     "Industrial pipes sold to engineers",
     "A funeral insurance contract"
    ],
@@ -315,7 +315,7 @@
      "prompt": "Which product fits a live shopping session best?",
      "choices": [
       "A kitchen gadget easy to demonstrate",
-      "A complex life insurance policy",
+      "A life insurance policy with options",
       "A long-term pension plan",
       "A legal document review"
      ]
@@ -328,7 +328,7 @@
    "choices": [
     "Incremental sales versus a control group, and margin",
     "The number of impressions it bought",
-    "The ROAS shown, with no comparison",
+    "The ROAS shown by the retailer, compared with its target",
     "How much the retailer liked it"
    ],
    "explain": "Retail media ROAS can credit sales that would have happened anyway. Ask for incrementality and look at margin.",
@@ -337,7 +337,7 @@
      "prompt": "A retailer reports a ROAS of 12 on your campaign. What should you ask?",
      "choices": [
       "How many sales were incremental versus a control group",
-      "Whether the ads were shown in colour",
+      "How many shoppers saw the ads more than once in a week",
       "How many staff saw the campaign",
       "Nothing, a ROAS of 12 is enough"
      ],
@@ -348,7 +348,7 @@
      "choices": [
       "Many buyers would have bought the product anyway",
       "ROAS can never be above one",
-      "Retailers do not report any sales",
+      "Retailers count the sales of rival brands as well",
       "ROAS measures only TV ads"
      ]
     }
@@ -363,7 +363,7 @@
      "prompt": "How do you start?",
      "choices": [
       "Recruit affiliate creators on commission and test products",
-      "Spend everything on one celebrity post",
+      "Spend the whole budget on one post by a very famous creator",
       "List all 120 products at once with no content",
       "Wait for buyers to find the shop by themselves"
      ],
@@ -375,7 +375,7 @@
       "A stock and logistics plan for spikes",
       "More hashtags in the caption",
       "A longer video description",
-      "A higher price on the product"
+      "A higher price as soon as demand rose"
      ],
      "feedback": "Viral sales are spiky. Out of stock wastes the moment and annoys buyers."
     },
@@ -383,7 +383,7 @@
      "prompt": "Some creators retouch their skin with filters. What do you require?",
      "choices": [
       "The commercial mention plus the retouched image mention",
-      "Nothing, filters are normal on TikTok",
+      "Nothing more: the commercial mention covers everything",
       "Only a link to your website",
       "A ban on any comment under the video"
      ],

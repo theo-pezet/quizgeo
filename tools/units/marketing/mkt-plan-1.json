@@ -118,7 +118,7 @@
      "prompt": "What does reach measure in a media plan?",
      "choices": [
       "The share of the target exposed at least once",
-      "The number of times the ad was clicked",
+      "The average number of times each person saw it",
       "The number of ads in the plan",
       "The total budget of the plan"
      ]
@@ -140,7 +140,7 @@
      "prompt": "Each viewer saw your YouTube ad 30 times this week and complaints rise. What is the fix?",
      "choices": [
       "Set a frequency cap and reach new people",
-      "Double the budget to show it more",
+      "Change the bid, keep the same audience",
       "Keep going since views are high",
       "Switch off all targeting"
      ]
@@ -149,7 +149,7 @@
      "prompt": "What is effective frequency?",
      "choices": [
       "The number of exposures needed to notice and remember",
-      "The number of ads a brand runs per year",
+      "The number of ads a brand can run in one single year",
       "The speed at which a page loads",
       "The number of channels in a plan"
      ],
@@ -162,7 +162,7 @@
    "prompt": "A toy brand spends 70 percent of its budget in November and December. Which scheduling is it?",
    "choices": [
     "Flighting around the season",
-    "Continuous presence",
+    "Continuous, all year round",
     "Zero-base budgeting",
     "Dayparting"
    ],
@@ -214,7 +214,7 @@
      "prompt": "How is MER calculated?",
      "choices": [
       "Total revenue divided by total marketing spend",
-      "Ad clicks divided by ad impressions",
+      "Revenue tracked by one platform divided by its spend",
       "Profit divided by number of customers",
       "Spend divided by number of channels"
      ]
@@ -260,7 +260,7 @@
    "choices": [
     "An incrementality test with a holdout group",
     "Reading the ROAS in the ad platform",
-    "Counting conversions after a click",
+    "Counting the conversions that follow a click",
     "Asking the platform account manager"
    ],
    "explain": "Retargeting shows ads to people who often buy anyway. Only a test with a group that sees no ads measures the true lift.",
@@ -269,7 +269,7 @@
      "prompt": "Half of the audience is kept out of a retargeting campaign. What is this group for?",
      "choices": [
       "Measuring the sales the ads truly added",
-      "Saving money with no other purpose",
+      "Saving half of the budget for later on",
       "Testing a new logo design",
       "Collecting more cookies"
      ]
@@ -278,7 +278,7 @@
      "prompt": "Why is platform ROAS not proof that ads caused the sales?",
      "choices": [
       "It counts buyers who would have bought anyway",
-      "It never counts any sales at all",
+      "It ignores the sales that follow a click on an ad",
       "It is always below one",
       "It only counts offline sales"
      ],
@@ -309,7 +309,7 @@
    "prompt": "With zero-base budgeting, how is next year budget built?",
    "choices": [
     "Every line restarts at zero and must be justified",
-    "Last year budget plus 5 percent",
+    "Each line keeps last year amount, adjusted for inflation",
     "Half of what the CEO asks for",
     "The same amount as the main competitor"
    ],
@@ -328,7 +328,7 @@
      "prompt": "What is the main benefit of zero-base budgeting?",
      "choices": [
       "Old spending habits are questioned",
-      "It takes no time to prepare",
+      "It is the fastest method to prepare",
       "It always raises the budget",
       "It copies the competitors"
      ]
@@ -356,7 +356,7 @@
      "prompt": "What is the flaw in comparing these two ROAS?",
      "choices": [
       "Search captures demand partly created by the brand ads",
-      "YouTube ROAS is always computed correctly",
+      "YouTube is sold per view, so its ROAS cannot be computed",
       "Search ads have no effect on sales",
       "Posters bring the most clicks of all"
      ],
@@ -368,7 +368,7 @@
       "A geo test: pause YouTube in some regions and compare sales",
       "Ask the YouTube rep for a better report",
       "Survey 10 employees about the ads",
-      "Look at the likes on the YouTube videos"
+      "Compare the conversions each ad platform reports for the month"
      ],
      "feedback": "Geo holdout tests measure incrementality across channels, without cookies."
     },
@@ -376,7 +376,7 @@
      "prompt": "Sales drop 9 percent in regions without YouTube, and branded search falls too. Decision?",
      "choices": [
       "Keep brand spend and optimise it, with MMM to set the mix",
-      "Cut YouTube anyway, the ROAS is too low",
+      "Cut YouTube anyway: a ROAS this low cannot be justified",
       "Move all budget to posters",
       "Stop search ads completely"
      ],

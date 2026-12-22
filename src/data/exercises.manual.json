@@ -19,7 +19,7 @@
      "choices": [
       "GEO: Generative Engine Optimization",
       "Local SEO for Google Maps",
-      "Programmatic advertising",
+      "Semantic SEO for featured snippets",
       "Conversion rate optimization"
      ],
      "answer": 0,
@@ -31,7 +31,7 @@
       "Being cited as a source in AI-generated answers",
       "Ranking first in the map pack of a city",
       "Producing every page of a site with AI",
-      "Lowering the cost per click of search ads"
+      "Paying to appear first in AI-generated answers"
      ],
      "answer": 0
     }
@@ -44,7 +44,7 @@
    "prompt": "What is the main difference between SEO and GEO?",
    "choices": [
     "SEO aims for a rank among links; GEO, for a citation in an answer",
-    "GEO only covers AI-powered image and video search results",
+    "SEO targets text results; GEO only targets image and video search",
     "SEO is paid per click, while GEO remains entirely free",
     "None: GEO is just the new marketing name for SEO"
    ],
@@ -67,7 +67,7 @@
       "They share foundations, but GEO is measured in citations, not rankings",
       "GEO replaces SEO entirely, so classic SEO is now useless",
       "GEO concerns only paid placements inside AI assistants",
-      "SEO and GEO are measured with exactly the same rank tracker"
+      "SEO and GEO are measured with the same rank tracker and the same metric"
      ],
      "answer": 0
     }
@@ -93,7 +93,7 @@
       "A clear heading, then a direct 2 or 3 sentence answer",
       "A long story about the brand before the answer",
       "The keyword running shoes in every single line",
-      "One huge paragraph covering all possible topics"
+      "One long paragraph that covers every possible question"
      ],
      "answer": 0,
      "explain": "AI engines lift passages. A clear heading followed by a short, direct answer can be quoted as is; a long brand story or keyword stuffing gives them nothing clean to cite."
@@ -102,7 +102,7 @@
      "prompt": "Why do short, self-contained passages get cited more by AI engines?",
      "choices": [
       "They can be lifted as an answer without extra context",
-      "AI engines cannot read more than 50 words",
+      "AI engines only index the first two sentences of a page",
       "Short passages always rank first on Google",
       "They contain more keywords per sentence"
      ],
@@ -140,7 +140,7 @@
      "prompt": "Why does information gain matter for AI citations?",
      "choices": [
       "An answer engine needs something it cannot find elsewhere",
-      "Longer pages are always preferred by AI engines",
+      "AI engines prefer longer pages, whatever they contain inside",
       "AI engines only read pages published this week",
       "It raises the number of backlinks automatically"
      ],
@@ -158,7 +158,7 @@
     "AI-generated answers at the top of the results, with their sources",
     "A paid Google tool for analyzing a website's audience",
     "A new video ad format shown at the top of the results",
-    "The name of the bot that crawls and indexes pages for Google"
+    "Paid ads that Google writes with AI and shows above the results"
    ],
    "answer": 0,
    "explain": "AI Overviews (formerly SGE) synthesize an answer above the classic links. Being cited there captures a share of the traffic that organic results lose (zero-click).",
@@ -205,7 +205,7 @@
      "prompt": "Your brand is named in many articles and forums without links. How can it help in GEO?",
      "choices": [
       "AI models link the brand to the topic from these mentions",
-      "Google converts the mentions into dofollow links",
+      "Google converts each mention into a dofollow link by itself",
       "Mentions pass PageRank exactly like links",
       "It cannot help, since only links count"
      ],
@@ -356,7 +356,7 @@
      "prompt": "Where is the most likely problem?",
      "choices": [
       "After the click: the homepage doesn't keep the ad's promise",
-      "Before the click: the ads don't attract enough clicks",
+      "Before the click: the ads are not attractive enough for the target",
       "The keywords aren't generating enough impressions",
       "The budget is too small for the algorithm to learn"
      ],
@@ -421,7 +421,7 @@
      "prompt": "Three months later, the pillar page is in position 4. Which lever gets it into the top 3?",
      "choices": [
       "Earning a few relevant backlinks and adding a client case study",
-      "Repeating the keyword 30 more times on the page",
+      "Repeating the keyword 30 more times and lengthening every paragraph",
       "Buying 500 links on directories to speed things up",
       "Changing the domain name so it contains the keyword"
      ],
@@ -450,7 +450,7 @@
      "choices": [
       "Authentication and sender reputation, which affect inbox placement",
       "The design of the footer in the email template",
-      "The length of the subject lines used last month",
+      "The subject lines, since a weak subject line is what lowers opens",
       "The number of images in each email body"
      ],
      "answer": 0
@@ -497,7 +497,7 @@
      "prompt": "Why does a mismatch between ad and landing page raise bounces?",
      "choices": [
       "Visitors do not find what they clicked for",
-      "Ad platforms block mismatched pages",
+      "Ad platforms hide pages that do not match",
       "Search engines lower the CPC",
       "It makes the page load more slowly"
      ],
@@ -527,7 +527,7 @@
      "prompt": "The content is ready. How do you get the brand mentions that do the rest?",
      "choices": [
       "Local press, trusted directories, customer reviews, even without a link",
-      "Posting comments on many forums, each with a link to the site",
+      "Posting comments on dozens of forums, each with a link back to the site",
       "Paid links on foreign sites with high domain authority",
       "Nothing: good content always ends up cited on its own"
      ],
@@ -624,7 +624,7 @@
      "prompt": "How do you speed up the indexing of new articles?",
      "choices": [
       "Link them from the homepage and pillars, with an up-to-date sitemap",
-      "Submit them manually one by one every day in Search Console",
+      "Submit each of them by hand in Search Console, every day, for a month",
       "Publish less so Google has time to read everything",
       "Block old articles in robots.txt to free up crawl budget"
      ],
@@ -689,7 +689,7 @@
      "prompt": "A client asks for the top spot in ChatGPT answers. What is the honest reply?",
      "choices": [
       "There is no fixed rank: aim for frequent citations and track them",
-      "A payment to OpenAI secures the first place in answers",
+      "A paid plan with OpenAI secures the first place in the answers",
       "Nothing can be done, as AI answers are pure chance",
       "An llms.txt file at the root guarantees the result"
      ],
@@ -761,7 +761,7 @@
      "prompt": "What do you put in place?",
      "choices": [
       "Exclude the brand from PMax, isolate it and measure incrementality",
-      "Move the whole budget to PMax so the algorithm can optimize",
+      "Move the whole budget to PMax, so that the algorithm can optimize it",
       "Bid higher on brand terms to win back the top ad position",
       "Remove the Shopping campaigns to concentrate the budget"
      ],
@@ -793,7 +793,7 @@
      "prompt": "Why does GA4 undercount?",
      "choices": [
       "Cookie refusals and blockers: GA4 only sees part of the visits",
-      "GA4 is broken: you need to go back to Universal Analytics",
+      "GA4 is broken: the site has to go back to Universal Analytics",
       "The 90 extra purchases are fraudulent or test orders",
       "The store is wrong: GA4 is the most reliable source"
      ],
@@ -805,7 +805,7 @@
      "choices": [
       "Each platform claims the purchases it touched, even by a view",
       "The platforms inflate their figures to sell more ads",
-      "A site bug sends each conversion to the pixel twice",
+      "Both pixels fire twice because the consent banner reloads the page",
       "Many customers end up buying the same product twice"
      ],
      "answer": 0,
@@ -848,7 +848,7 @@
      "choices": [
       "Calculate the sample size, then run until you reach it",
       "Check every day and stop as soon as B pulls ahead",
-      "One week, always, whatever the traffic on the page",
+      "Always one full week, whatever the traffic on the page is",
       "Until the CEO is convinced by the numbers"
      ],
      "answer": 0,
@@ -858,7 +858,7 @@
      "prompt": "The test concludes: B wins, p = 0.03. What is left to check?",
      "choices": [
       "That the gain holds per segment, without hurting order value or churn",
-      "Nothing: p = 0.03, you can roll it out without further checks",
+      "Nothing: p = 0.03, so version B can be rolled out with no more checks",
       "That the CEO approves the variant before it goes live",
       "That the product team also likes the design of B"
      ],
@@ -896,7 +896,7 @@
      "prompt": "What is the usual fix for ad fatigue?",
      "choices": [
       "Refresh the creatives and widen the audience",
-      "Raise the bid on the same creative",
+      "Raise the bid so the same creative wins more auctions",
       "Cut the budget to zero for a month",
       "Switch off all conversion tracking"
      ],
@@ -924,7 +924,7 @@
      "choices": [
       "Aim for a few qualified leads, not direct sales",
       "Promise at least ten sales this month",
-      "Run PMax and expect it to sell on its own",
+      "Run PMax and expect ten direct sales a month",
       "Spend it all on a single day of display"
      ],
      "answer": 0,
@@ -988,7 +988,7 @@
       "Deliverability and list quality (SPF, DKIM, inactive addresses)",
       "The color and position of the newsletter's main button",
       "The sending day, to be moved from Tuesday to Thursday",
-      "The length of the article titles in the newsletter"
+      "The article titles, which must be shorter to raise the open rate"
      ],
      "answer": 0,
      "feedback": "A slow, steady decline with a stable unsubscribe rate points to an aging list and emails ending up in spam or in dead inboxes."
@@ -997,7 +997,7 @@
      "prompt": "The list contains 4,000 addresses with no opens in a year. What do you do?",
      "choices": [
       "A re-engagement campaign, then remove those still inactive",
-      "Keep them all: one more send costs almost nothing",
+      "Keep them all: one more send costs almost nothing in the end",
       "Email them twice as often to try to wake them up",
       "Sell them to a partner to make the list pay off"
      ],
@@ -1010,7 +1010,7 @@
       "Test subject lines, segment by interest, keep a clear promise",
       "Put \"URGENT\" in every subject line to create urgency",
       "Switch to sending every day to stay top of mind",
-      "Add more images and GIFs to every newsletter"
+      "Send every newsletter again two days later to those who did not open"
      ],
      "answer": 0,
      "feedback": "Opens are earned over time: a recognized sender, a clear promise, content that delivers on it."
@@ -1197,7 +1197,7 @@
       "The GPUs most models are trained on",
       "The most used chatbot app",
       "The Llama family of models",
-      "Writing the Transformer paper"
+      "Writing the first Transformer paper"
      ],
      "answer": 0
     }
@@ -1210,7 +1210,7 @@
    "prompt": "Hugging Face is best described as…",
    "choices": [
     "A platform to share and download models and datasets",
-    "A lab that only builds closed models",
+    "A lab that trains closed models and sells access to them",
     "A maker of AI chips",
     "A search engine powered by AI"
    ],
@@ -1270,7 +1270,7 @@
      "prompt": "A hospital must keep patient data on its own servers. Which option fits?",
      "choices": [
       "An open-weights model hosted on its own servers",
-      "A free consumer chatbot in the browser",
+      "A paid chatbot with a strict privacy policy online",
       "Any model through a browser plugin",
       "None: no AI can run on site"
      ],
@@ -1383,7 +1383,7 @@
      "choices": [
       "A business AI plan whose data is not used for training",
       "A free consumer chatbot in private browsing",
-      "A free chatbot after deleting the history",
+      "A free chatbot, once the history has been switched off",
       "Any chatbot, if the file is renamed"
      ],
      "answer": 0
@@ -1393,7 +1393,7 @@
      "choices": [
       "They contractually exclude using your data for training",
       "They always produce longer summaries",
-      "They can read every file format",
+      "They run entirely on your computer, with no server involved",
       "They never make any mistakes"
      ],
      "answer": 0
@@ -1445,7 +1445,7 @@
    "prompt": "You want a model to always produce valid JSON with the same fields. The most reliable option?",
    "choices": [
     "An enforced output schema (structured outputs), validated in code",
-    "Ask politely, in capital letters, at the end of the prompt",
+    "Ask politely, in capital letters, at the very end of each prompt",
     "Raise the temperature so the model can adapt",
     "Ask the model to check for itself that its JSON is valid"
    ],
@@ -1574,7 +1574,7 @@
      "prompt": "Why did AlexNet matter in 2012?",
      "choices": [
       "It showed deep networks trained on GPUs beat older methods",
-      "It was the first chatbot open to the public",
+      "It showed that hand-written rules could beat neural networks",
       "It coined the term artificial intelligence",
       "It beat the world champion of Go"
      ],
@@ -1651,7 +1651,7 @@
       "Summarize or trim the history before it is resent",
       "Raise the temperature of the model",
       "Write every message in capital letters",
-      "Ask the model to answer faster"
+      "Ask for shorter answers but keep the entire history"
      ],
      "answer": 0,
      "explain": "The model has no memory: the whole history is sent again with each message. Summarizing or trimming it reduces the tokens paid on every call; prompt caching also helps."
@@ -1686,7 +1686,7 @@
      "prompt": "You need answers from a 5,000-page knowledge base. What is the usual approach?",
      "choices": [
       "Retrieve the relevant passages and send only those (RAG)",
-      "Paste all 5,000 pages into one prompt",
+      "Paste all 5,000 pages at the start of each new conversation",
       "Fine-tune the model again every morning",
       "Ask the model to guess the answers"
      ],
@@ -1697,7 +1697,7 @@
      "prompt": "What does RAG add to a model?",
      "choices": [
       "Relevant passages from your documents, at question time",
-      "New weights trained on your data",
+      "New weights, trained on your documents during the night",
       "A higher temperature for creativity",
       "A bigger context window"
      ],
@@ -1840,7 +1840,7 @@
      "prompt": "Why does chain of thought help on logic and math problems?",
      "choices": [
       "Intermediate steps give the model room to work it out",
-      "It makes the model download a calculator",
+      "The model checks each step against a built-in calculator",
       "It removes the need for any context",
       "It lowers the cost of the API call"
      ],
@@ -1878,7 +1878,7 @@
      "choices": [
       "Limited tools and approval before risky actions",
       "A higher temperature",
-      "A system prompt in capital letters",
+      "A system prompt that forbids obeying injected text",
       "Access to every tool it may need"
      ],
      "answer": 0,
@@ -1986,7 +1986,7 @@
      "prompt": "A shop must keep customers, orders and payments consistent when money moves. Which database?",
      "choices": [
       "A relational SQL database with transactions",
-      "A vector database of embeddings",
+      "A vector database that compares embeddings",
       "A folder of plain text files",
       "A cache that expires every hour"
      ],
@@ -2013,7 +2013,7 @@
      "prompt": "A search filtered on email is slow on a huge table. What usually fixes it fastest?",
      "choices": [
       "An index on the email column",
-      "A new database engine",
+      "A copy of the table on a server",
       "Deleting old customers",
       "A bigger company laptop"
      ],
@@ -2024,7 +2024,7 @@
      "prompt": "What does an index cost in return for faster reads?",
      "choices": [
       "Extra storage and slightly slower writes",
-      "The loss of all old data",
+      "Less precise results on very large tables",
       "A ban on using SQL queries",
       "Nothing at all, ever"
      ],
@@ -2125,7 +2125,7 @@
    "prompt": "What do scaling laws say?",
    "choices": [
     "That performance grows predictably with size, data and compute",
-    "That a bigger model is always better, whatever the data",
+    "That a bigger model is always better, whatever data it learns from",
     "That training cost goes down as the model gets bigger",
     "That beyond 100 billion parameters, nothing improves"
    ],
@@ -2146,7 +2146,7 @@
      "prompt": "A team doubles model size but keeps the same small dataset. What do scaling laws suggest?",
      "choices": [
       "Gains will be limited without more data",
-      "Gains are guaranteed to double",
+      "Gains will double, since size is what counts",
       "The model will become smaller",
       "Training cost will go down"
      ],
@@ -2183,7 +2183,7 @@
      "prompt": "Which goal suits a LoRA fine-tuning best?",
      "choices": [
       "Adopting a consistent style or output format",
-      "Learning facts that change every day",
+      "Memorizing a product catalog that changes daily",
       "Adding a much larger context window",
       "Making the model forget its training"
      ],
@@ -2278,7 +2278,7 @@
      "prompt": "The model returned the JSON shown. Who actually fetches the GA4 report?",
      "choices": [
       "Your code, which runs the function and returns the result",
-      "The model itself, by logging into GA4 directly",
+      "The model itself, by connecting to GA4 with its own account",
       "Google, which reads the chat automatically",
       "Nobody: the JSON is only a suggestion text"
      ],
@@ -2289,7 +2289,7 @@
      "choices": [
       "The result is sent back to the model in a new message",
       "The model is retrained on the GA4 data",
-      "The conversation ends without an answer",
+      "The function result is shown to the user as the final answer",
       "The user must copy the result by hand"
      ],
      "answer": 0
@@ -2305,7 +2305,7 @@
     "Connecting any model to tools and data via a common standard",
     "Compressing prompts to cut the cost of API calls",
     "Training models faster by spreading the compute",
-    "Measuring a model's hallucination rate in production"
+    "Letting several models vote on the best answer in production"
    ],
    "answer": 0,
    "explain": "An MCP server written once (for Google Analytics, for example) can be used by every compatible assistant.",
@@ -2324,7 +2324,7 @@
      "prompt": "Why does a common protocol like MCP help?",
      "choices": [
       "One connector works with many models and apps",
-      "It makes every model run twice as fast",
+      "It makes the answers of every model more accurate",
       "It removes the need for any API key",
       "It trains models on your own data"
      ],
@@ -2425,7 +2425,7 @@
      "prompt": "Under the AI Act, which use is banned outright?",
      "choices": [
       "Social scoring of citizens by public authorities",
-      "A chatbot answering customer questions",
+      "A chatbot that says it is an AI when customers ask",
       "A spam filter for company email",
       "A tool that writes product descriptions"
      ],
@@ -2454,7 +2454,7 @@
     "GDPR: personal data sent to a third party with no legal basis",
     "The chatbot will be too slow to handle that many rows",
     "The file may exceed the maximum size of a prompt",
-    "None, as long as the columns are renamed before pasting"
+    "None, as long as the names of the columns are changed before pasting"
    ],
    "answer": 0,
    "explain": "You need a business or enterprise plan with a data processing agreement, or anonymize first.",
@@ -2463,7 +2463,7 @@
      "prompt": "A marketer wants to upload customer emails and purchase history to a free AI tool. What should come first?",
      "choices": [
       "Check the legal basis and use an approved business tool",
-      "Rename the columns so the data looks anonymous",
+      "Rename the columns so that nobody can tell what the data is",
       "Split the file into several smaller uploads",
       "Nothing, the tool deletes data after use"
      ],
@@ -2606,7 +2606,7 @@
      "prompt": "What should never be concluded from synthetic personas alone?",
      "choices": [
       "That a launch will succeed with real customers",
-      "That an idea deserves a real test",
+      "That an idea is worth testing on real customers",
       "That a message needs rewording",
       "That some objections may exist"
      ],
@@ -2617,7 +2617,7 @@
      "prompt": "What is a good use of a synthetic persona?",
      "choices": [
       "Stress-testing a message before real interviews",
-      "Writing fake reviews for the product page",
+      "Replacing customer interviews to save some time",
       "Replacing all real customer research",
       "Forecasting exact sales numbers"
      ],
@@ -3059,7 +3059,7 @@
       "new = \"S\" + word[1:]",
       "word[0] = \"S\"",
       "word.0 = \"S\"",
-      "word[1:] = \"eo\""
+      "word.replace(0, \"S\")"
      ],
      "answer": 0,
      "code": {
@@ -3156,7 +3156,7 @@
      "prompt": "What is the assert line used for here?",
      "choices": [
       "Checking an assumption that must hold before going on",
-      "Catching errors so the program never stops",
+      "Catching any error so that the program never stops",
       "Printing a debug message to the user",
       "Converting the value to the right type"
      ],
@@ -3306,7 +3306,7 @@
       "An environment variable or a secrets manager",
       "A string constant in the script",
       "A comment at the top of the file",
-      "A settings file pushed to GitHub"
+      "A settings file pushed to a private repo"
      ],
      "answer": 0,
      "explain": "A password written in code ends up in git history and in every copy of the script. Read it from an environment variable or a secrets manager."
@@ -3571,7 +3571,7 @@
      "prompt": "You want the number of rows per channel. Which line?",
      "choices": [
       "df.groupby(\"channel\").size()",
-      "df[\"channel\"].sum()",
+      "df[\"channel\"].count(\"rows\")",
       "df.size(\"channel\")",
       "df.count(channel)"
      ],
@@ -3633,7 +3633,7 @@
      "prompt": "What does items contain after this code?",
      "choices": [
       "A Python list of 2 dicts",
-      "A JSON string",
+      "A JSON string to decode",
       "A dict with one key",
       "An error"
      ],
@@ -3647,7 +3647,7 @@
      "prompt": "After this code, what is data[\"active\"]?",
      "choices": [
       "True, the Python boolean",
-      "the string true",
+      "\"true\", as a plain string",
       "the number 1",
       "None"
      ],
@@ -3684,7 +3684,7 @@
       "A check of the status code, like raise_for_status()",
       "A print of the full HTML page",
       "A second call to confirm the first",
-      "A comment explaining the URL"
+      "A second request, to confirm the first response"
      ],
      "answer": 0,
      "code": {
@@ -3697,7 +3697,7 @@
      "choices": [
       "So the script stops waiting after 10 seconds",
       "So the request is retried 10 times",
-      "So the API answers within 10 rows",
+      "So the request waits 10 seconds before it starts",
       "So the result is cached 10 minutes"
      ],
      "answer": 0,
@@ -3731,7 +3731,7 @@
      "prompt": "What does this line return?",
      "choices": [
       "The first <h1> element, or None if there is none",
-      "A list of every h1 on the page",
+      "A list of every <h1> element found on the page",
       "The text of all headings",
       "An error: find needs a class"
      ],
@@ -3746,7 +3746,7 @@
      "prompt": "What does this line return?",
      "choices": [
       "Every <a> element inside a div with class menu",
-      "Only the first link of the page",
+      "Only the first <a> element inside div.menu",
       "The URL of the menu div",
       "The text of the menu as one string"
      ],
@@ -3845,7 +3845,7 @@
       "Assert the columns, try/except, logging, and review emails early on",
       "Schedule it as is: if it worked once, it will work again",
       "Hide the error messages so as not to alarm the team",
-      "Run it every hour so that problems show up quickly"
+      "Run it every hour, so that any problem will show up quickly anyway"
      ],
      "answer": 0,
      "feedback": "A scheduled script fails silently: assert, try/except and logging make it speak up at the right time. And keep a human on the sending at first."
@@ -3865,7 +3865,7 @@
      "choices": [
       "df[\"email\"].str.strip().str.lower(), then drop_duplicates(subset=\"email\")",
       "df[\"email\"].upper().strip(), then drop_duplicates()",
-      "df[\"email\"].str.strip(), then drop_duplicates(subset=\"name\")",
+      "df[\"email\"].str.strip(), then drop_duplicates(subset=[\"name\", \"email\"])",
       "Fix them by hand in Excel, row by row"
      ],
      "answer": 0,
@@ -3877,7 +3877,7 @@
       "Remove the space and € with str.replace, then astype(float)",
       "astype(float) directly: pandas ignores the € symbol",
       "Leave it as text: Excel will convert it on opening",
-      "pd.to_numeric(df[\"revenue\"]) with no cleaning first"
+      "pd.to_numeric(df[\"revenue\"]) with no cleaning of the text"
      ],
      "answer": 0,
      "feedback": "astype(float) on \"1 200 €\" raises an error: you have to clean the text first."
@@ -3991,7 +3991,7 @@
      "choices": [
       "Impressions or clicks lost in a join or a fillna",
       "A real CTR of zero despite the clicks",
-      "Excel always rounds CTR to zero",
+      "A column width that rounds the CTR in Excel",
       "CTR cannot be computed in pandas"
      ],
      "answer": 0
@@ -4000,7 +4000,7 @@
      "prompt": "Why check NaN handling before dividing cost by conversions?",
      "choices": [
       "Filling NaN with 0 can create fake zeros or divisions by zero",
-      "NaN values always make Python stop at once",
+      "NaN values always make Python stop with a ZeroDivisionError",
       "pandas never handles any missing values",
       "Division is simply not allowed in pandas"
      ],
@@ -4038,7 +4038,7 @@
      "choices": [
       "Tags that label each piece of content",
       "Price increases on products",
-      "Comments left by a reviewer",
+      "Comments that a reviewer leaves on the page",
       "A programming loop"
      ],
      "answer": 0
@@ -4169,7 +4169,7 @@
      "prompt": "What does this code produce?",
      "choices": [
       "A table with one row of two cells",
-      "A list with two bullets",
+      "A table with two rows of one cell",
       "Two paragraphs",
       "Two headings"
      ],
@@ -4212,7 +4212,7 @@
       "A short description of what the image shows",
       "The file name, such as IMG_204.jpg",
       "The words image of image",
-      "A list of keywords"
+      "A list of the keywords the page should rank for"
      ],
      "answer": 0
     }
@@ -4349,7 +4349,7 @@
      "prompt": "Which part of a website is mainly done in CSS?",
      "choices": [
       "The look: colours, fonts, layout",
-      "The text of the headings",
+      "The text and the order of headings",
       "The click behaviour",
       "The database"
      ],
@@ -4389,7 +4389,7 @@
      "prompt": "What does this rule do?",
      "choices": [
       "Gives every paragraph a light gray background",
-      "Makes all the text of the page gray",
+      "Turns the text of every paragraph light gray",
       "Creates a new gray paragraph",
       "Nothing, the color code is invalid"
      ],
@@ -4517,7 +4517,7 @@
      "prompt": "Which property spaces flex items along the main axis?",
      "choices": [
       "justify-content",
-      "align-items",
+      "align-items-main",
       "flex-wrap",
       "order"
      ],
@@ -4732,7 +4732,7 @@
      "prompt": "What happens with this code?",
      "choices": [
       "TypeError: assignment to a constant",
-      "max simply becomes 20",
+      "max simply becomes 20, with a warning",
       "max becomes 1020 as text",
       "Nothing, the line is skipped"
      ],
@@ -4854,7 +4854,7 @@
       "Logs the typed text each time the field changes",
       "Logs once, when the page has loaded",
       "Clears the field after each key",
-      "Nothing until the form is sent"
+      "Logs the typed text once, when the form is sent"
      ],
      "answer": 0,
      "code": {
@@ -4867,7 +4867,7 @@
      "prompt": "When does the message appear?",
      "choices": [
       "When the form is submitted",
-      "When the page loads",
+      "When the button is hovered",
       "When the mouse moves",
       "Never"
      ],
@@ -5033,7 +5033,7 @@
      "prompt": "What does this tag do?",
      "choices": [
       "Keeps the page in results, but its links pass no signal",
-      "Removes the page from all search results",
+      "Removes the page from results, but its links still count",
       "Blocks every visitor from the page",
       "Speeds up the loading of the page"
      ],
@@ -5067,7 +5067,7 @@
    "prompt": "Your site shows up tiny on mobile, as a shrunken desktop version. Likely cause?",
    "choices": [
     "The viewport meta is missing",
-    "The images are too big",
+    "The images are far too wide",
     "The CSS is too long",
     "The server is slow"
    ],
@@ -5114,7 +5114,7 @@
      "prompt": "A product is reachable at /p/42 and /shoes/trail-x with the same content. What helps Google pick one?",
      "choices": [
       "A canonical tag pointing to the preferred URL",
-      "Blocking both URLs in robots.txt",
+      "Blocking one of the two URLs in robots.txt",
       "Changing the title of the page",
       "Adding more keywords to the text"
      ],
@@ -5494,7 +5494,7 @@
      "prompt": "What happens without e.preventDefault()?",
      "choices": [
       "The browser submits the form and loads a new page",
-      "Nothing at all is sent to the server",
+      "Nothing is sent until the page is reloaded by hand",
       "The email field is cleared and deleted",
       "The script crashes with an error"
      ],
@@ -5510,7 +5510,7 @@
      "choices": [
       "Stops the link from opening, then logs Clicked",
       "Opens the link twice in a row",
-      "Opens the link, then logs Clicked",
+      "Logs Clicked, then opens the link in a new tab",
       "Nothing happens at all"
      ],
      "answer": 0,
@@ -5588,7 +5588,7 @@
      "prompt": "What does defer do on a script tag?",
      "choices": [
       "Runs it after the HTML has been read, in order",
-      "Runs it before anything else",
+      "Runs it as soon as it arrives, in any order",
       "Blocks rendering until it loads",
       "Never runs it"
      ],
@@ -5630,7 +5630,7 @@
      "prompt": "What does this code send to the dataLayer?",
      "choices": [
       "An add_to_cart event with the item id",
-      "A purchase confirmation email",
+      "A purchase event with the item price",
       "A cookie with the cart",
       "A message on screen"
      ],
@@ -5644,7 +5644,7 @@
      "prompt": "Why write window.dataLayer = window.dataLayer || [] first?",
      "choices": [
       "To keep an existing dataLayer instead of erasing it",
-      "To delete the old events in the list",
+      "To empty the dataLayer before each new page view",
       "To load the Google Tag Manager script",
       "To send the data to GA4 directly"
      ],
@@ -5715,7 +5715,7 @@
      "prompt": "What does this block describe for Google?",
      "choices": [
       "A local business with its address",
-      "A product with its price",
+      "A product with its price and stock",
       "A blog article",
       "A job offer"
      ],
@@ -5772,7 +5772,7 @@
       "The og:title tag of the page",
       "The alt of the images",
       "The XML sitemap",
-      "The robots.txt file"
+      "The <h1> heading of the page"
      ],
      "answer": 0,
      "explain": "Facebook and LinkedIn take the title of the preview from og:title. Check it, then refresh the preview with the platform's debugger."
@@ -5823,7 +5823,7 @@
      "choices": [
       "Open GTM Preview and check whether the submit is detected",
       "Delete the tag and recreate it identically in GTM",
-      "Switch CMP, which is probably causing the block",
+      "Switch CMP, since it is probably what blocks the event",
       "Wait 48 h for GA4 to process the delayed data"
      ],
      "answer": 0,
@@ -5867,7 +5867,7 @@
       "The hero image: WebP/AVIF, right size, no lazy loading",
       "Rewrite the whole site in a more modern framework",
       "Move to a host with a more powerful server",
-      "Add a CDN so that the fonts load faster"
+      "A CDN, so that the fonts and scripts load a bit faster"
      ],
      "answer": 0,
      "feedback": "LCP is almost always the biggest visible element. 3 MB lazy-loaded is the worst of both worlds."
@@ -5955,7 +5955,7 @@
       "Google treats it like a 404 and users get lost",
       "It is illegal in most countries",
       "It breaks HTTPS on the whole site",
-      "It deletes the homepage from Google"
+      "Google then removes the homepage from its index"
      ],
      "answer": 0,
      "explain": "Google treats a mass redirect to the homepage like a 404 (a soft 404): the old pages lose their authority and visitors land far from what they wanted. Map each old URL to its closest new page."
@@ -6082,16 +6082,16 @@
    "unitId": "py-3",
    "prompt": "What does this code print?",
    "choices": [
-    "0 1 2",
-    "1 2 3",
-    "0 1 2 3",
-    "3"
+    "0 1 2 3 4",
+    "1 2 3 4 5",
+    "0 1 2 3 4 5",
+    "5"
    ],
    "answer": 0,
-   "explain": "range(3) produces 0, 1, 2: the end bound is excluded.",
+   "explain": "range(5) produces 0, 1, 2, 3, 4: the end bound is excluded.",
    "code": {
     "lang": "python",
-    "src": "for i in range(3):\n    print(i, end=\" \")"
+    "src": "for i in range(5):\n    print(i, end=\" \")"
    },
    "variants": [
     {
@@ -6107,7 +6107,8 @@
       "lang": "python",
       "src": "for i in range(1, 4):\n    print(i, end=\" \")"
      },
-     "output": "1 2 3"
+     "output": "1 2 3",
+     "explain": "range(1, 4) starts at 1 and stops before 4, so the loop prints 1, 2 and 3."
     }
    ]
   },
@@ -6445,7 +6446,7 @@
      "choices": [
       "A hallucination",
       "Fine-tuning",
-      "Overfitting",
+      "An overfitting",
       "A jailbreak"
      ],
      "answer": 0
@@ -6455,7 +6456,7 @@
      "choices": [
       "Check facts and sources, or ground the model in your documents",
       "Raise the temperature to 1",
-      "Ask the model to sound more confident",
+      "Ask the model how confident it is and keep the answers above 90%",
       "Use a longer prompt with more adjectives"
      ],
      "answer": 0
@@ -6539,7 +6540,7 @@
    "prompt": "A model with many more parameters…",
    "choices": [
     "Has more capacity, but costs more and is not always better",
-    "Is always more accurate on every task",
+    "Is more accurate on every task, whatever data it was trained on",
     "Needs less memory to run",
     "Needs no training data"
    ],
@@ -6550,7 +6551,7 @@
      "prompt": "Does a bigger model always give better answers on your task?",
      "choices": [
       "No: more capacity, but more cost; test it on your task",
-      "Yes: more parameters always means better",
+      "Yes: more parameters always means more accurate answers",
       "Yes, and it is also cheaper to run",
       "No: bigger models cannot write text"
      ],
@@ -6561,7 +6562,7 @@
      "prompt": "What do the parameters of a model store?",
      "choices": [
       "The values learned during training",
-      "The questions users asked it",
+      "The texts it read during training",
       "The web pages it can visit",
       "The price of each token"
      ],
@@ -6599,7 +6600,7 @@
      "choices": [
       "Describe the diversity you want and review the outputs",
       "Raise the temperature to the maximum",
-      "Remove people from every single image",
+      "Generate more images and keep the ones that look the best",
       "Use the shortest prompt possible"
      ],
      "answer": 0,
@@ -6670,7 +6671,7 @@
       "Calling tools in a loop toward a goal",
       "Writing in a friendlier tone",
       "Answering in several languages",
-      "Being trained on more data"
+      "Remembering all of its past conversations"
      ],
      "answer": 0
     }
@@ -6683,7 +6684,7 @@
    "prompt": "Before publishing an AI-generated ad image showing people, which check matters most?",
    "choices": [
     "Bias, likeness of real people, rights on logos",
-    "The size of the file, for fast loading",
+    "The size and format of the file, for each network",
     "The temperature used to generate it",
     "The number of tokens in the prompt"
    ],
@@ -6694,7 +6695,7 @@
      "prompt": "An AI image for an ad shows someone who looks like a famous actor. What is the main risk?",
      "choices": [
       "Using the likeness of a real person without consent",
-      "The file is too large for social media",
+      "Breaching the copyright that the AI tool owns on the image",
       "The colours are too saturated",
       "The prompt was written in English"
      ],
@@ -6706,7 +6707,7 @@
      "choices": [
       "That the product is shown truthfully and rights are clear",
       "That the image has the highest resolution",
-      "That the prompt was very long",
+      "That the same prompt gives the same image if you run it again",
       "That the seed was random"
      ],
      "answer": 0,
@@ -6721,7 +6722,7 @@
    "prompt": "At temperature 0, an LLM…",
    "choices": [
     "Picks the likeliest token: stable answers",
-    "Stops making any factual errors",
+    "Stops making factual errors in its answers",
     "Reads the prompt twice as fast",
     "Uses fewer tokens in every answer"
    ],
@@ -6783,7 +6784,7 @@
       "The early messages no longer fit in its context window",
       "The model gets tired after many messages",
       "The temperature drops over time",
-      "Its training data expired"
+      "The model was retrained on newer data during the chat"
      ],
      "answer": 0,
      "explain": "Once a chat exceeds the context window, the earliest messages are dropped or cut, so the model no longer sees them."
@@ -6829,7 +6830,7 @@
    "prompt": "What did the Transformer change compared with older networks?",
    "choices": [
     "Attention relates all the tokens at once, in parallel",
-    "It stopped using neural networks",
+    "It reads the words one after the other, from left to right",
     "It stores the whole internet inside it",
     "It only works on images"
    ],
@@ -6891,7 +6892,7 @@
       "To show the exact style and format you expect",
       "To retrain the model for good",
       "To lower the cost of the call",
-      "To hide the instructions from the model"
+      "To teach the model new facts for good, for free"
      ],
      "answer": 0
     }
@@ -7048,7 +7049,7 @@
    "prompt": "Searching \"cheap flights\" also finds a page titled \"budget airfare deals\". This works thanks to…",
    "choices": [
     "Semantic search with embeddings",
-    "Exact keyword matching",
+    "Exact matching on each keyword",
     "Top-p sampling",
     "An API key"
    ],
@@ -7059,7 +7060,7 @@
      "prompt": "A search for car finds a page about automobiles that never uses the word car. What makes this possible?",
      "choices": [
       "Semantic search with embeddings",
-      "Exact keyword matching",
+      "Exact matching on each keyword",
       "A larger context window",
       "A lower temperature"
      ],
@@ -7118,7 +7119,7 @@
    "choices": [
     "It samples among the likeliest tokens up to 90%",
     "It gets 90% of its answers right",
-    "It uses 90% of its context window",
+    "It only uses the first 90% of its context window",
     "It writes answers that are 90% shorter"
    ],
    "answer": 0,
@@ -7128,7 +7129,7 @@
      "prompt": "With top-p set to 0.5 instead of 0.95, what happens to the answers?",
      "choices": [
       "They become less varied: fewer tokens are candidates",
-      "They become longer on average",
+      "They become shorter, since half of the tokens are cut off",
       "They use half of the context window",
       "They are always correct"
      ],
@@ -7139,7 +7140,7 @@
      "choices": [
       "How random the choice of the next token is",
       "How long the context window is",
-      "How many tools the model can call",
+      "How many tokens the model can write in one answer",
       "How much the API call costs"
      ],
      "answer": 0
@@ -7191,7 +7192,7 @@
     "Shrinks memory and speeds it up, losing little",
     "Makes it smarter at reasoning tasks",
     "Adds new knowledge to its weights",
-    "Enlarges the size of its context window"
+    "Improves accuracy, since the numbers are simpler"
    ],
    "answer": 0,
    "explain": "Fewer bits per weight: a model that needed a big GPU can run on a laptop.",
@@ -7278,7 +7279,7 @@
      "prompt": "Which stage comes right after pre-training to turn a model into an assistant?",
      "choices": [
       "Supervised fine-tuning on instructions",
-      "A second pre-training on the web",
+      "A second pre-training on more web pages",
       "Quantization to 4 bits",
       "Tokenizer training"
      ],
@@ -7294,7 +7295,7 @@
    "choices": [
     "Each token activates only a few experts",
     "Its experts run on smaller GPUs",
-    "It skips part of the context",
+    "It skips the layers that are not needed",
     "It is always quantized"
    ],
    "answer": 0,
@@ -7305,7 +7306,7 @@
      "choices": [
       "A router activates only a few experts per token",
       "Its experts are trained on less data",
-      "It ignores the second half of the prompt",
+      "It ignores the words that seem least important",
       "It always runs at 2-bit precision"
      ],
      "answer": 0,
@@ -7331,7 +7332,7 @@
    "prompt": "Which kind of model fits a note app that must work offline on a phone?",
    "choices": [
     "A small language model, quantized",
-    "The largest frontier model",
+    "A frontier model, called by API",
     "A diffusion model",
     "A reward model"
    ],
@@ -7401,7 +7402,7 @@
    "prompt": "What is debated about the emergent abilities of large models?",
    "choices": [
     "Whether the jumps are real or due to how they are measured",
-    "Whether models that large really exist at all",
+    "Whether large models can really be trained without any human data",
     "Whether GPUs are needed to train such models",
     "Whether text is really split into tokens"
    ],
@@ -7414,7 +7415,7 @@
       "Metrics that score answers as all or nothing",
       "Bugs in the GPU drivers used",
       "Users who write prompts in English",
-      "Models that are quantized too much"
+      "Models that saw the test questions in training"
      ],
      "answer": 0,
      "explain": "Scored as all or nothing (an exact match, say), progress looks like a sudden jump. With smoother metrics, the same progress often looks gradual."
@@ -7423,7 +7424,7 @@
      "prompt": "What is meant by an emergent ability of a large model?",
      "choices": [
       "A skill that seems to appear suddenly with scale",
-      "A skill added by hand by engineers",
+      "A skill added on purpose by fine-tuning the model",
       "A skill that only works offline",
       "A skill bought from another company"
      ],
@@ -7460,7 +7461,7 @@
      "prompt": "Why run red teaming before a launch?",
      "choices": [
       "To find failures before real users do",
-      "To make the model answer faster",
+      "To measure how fast the model answers",
       "To lower the cost per token",
       "To train the tokenizer"
      ],
@@ -7497,7 +7498,7 @@
      "choices": [
       "People affected must get reasons for decisions",
       "It makes the model run faster",
-      "It removes the need for data",
+      "It guarantees that the model has no bias left",
       "It doubles the approval rate"
      ],
      "answer": 0
@@ -7545,7 +7546,7 @@
     "Written principles, applied through AI feedback",
     "Human labels on every single answer",
     "Raw internet text, with no filtering",
-    "No training at all, only output filters"
+    "Conversations rated one by one by human workers"
    ],
    "answer": 0,
    "explain": "The model critiques its own drafts against a written constitution, which needs far fewer human labels than classic RLHF.",

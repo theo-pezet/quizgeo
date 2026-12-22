@@ -217,7 +217,7 @@
    "choices": [
     "An error: Python cannot add text and a number",
     "It prints Age: 30 on one line",
-    "It prints Age: 3 and then 0",
+    "It prints Age: 3, and then 0 on a new line",
     "It prints nothing and moves on"
    ],
    "explain": "Python never mixes text and numbers with +. Turn the number into text first: \"Age: \" + str(30). The error is a TypeError.",
@@ -236,7 +236,7 @@
      "choices": [
       "An error: Python cannot add text and a number",
       "It prints Items: 3",
-      "It prints Items: and then 3",
+      "It prints Items: and then 3 on a new line",
       "It prints nothing and moves on"
      ],
      "code": {

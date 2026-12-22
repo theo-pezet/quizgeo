@@ -82,7 +82,7 @@
    "prompt": "You declared this tool. A user asks \"Is it raining in Lyon?\". What does the model produce?",
    "choices": [
     "A request to call get_weather with city set to Lyon",
-    "It goes online and reads the weather itself",
+    "The current weather, which it finds by going online",
     "A new JSON schema for another tool",
     "Nothing: tools only work in weather apps"
    ],
@@ -161,7 +161,7 @@
    "prompt": "The model keeps calling search_docs when users ask about their order status. What should you fix first?",
    "choices": [
     "The tool descriptions: say clearly when to use each tool",
-    "Raise the temperature so it tries other tools",
+    "The temperature: raise it so the model tries the other tools",
     "Remove every tool except one",
     "Pay for a larger context window"
    ],
@@ -183,7 +183,7 @@
       "Look up the status of one order by its order id",
       "Does various stuff with the orders",
       "Tool for anything about orders",
-      "Use this tool whenever it is needed"
+      "Handles orders, customers, refunds and other requests"
      ],
      "explain": "A good description says exactly what the tool does and what it needs: the status of one order, by its id. Vague wording leaves the model guessing."
     }
@@ -229,7 +229,7 @@
    "choices": [
     "send_invoice_email",
     "read_calendar",
-    "search_docs",
+    "search_help_center",
     "get_weather"
    ],
    "explain": "Actions that are visible to others, cost money or cannot be undone go through a human checkpoint. Reading data does not need one.",
@@ -247,7 +247,7 @@
      "prompt": "Why should a payment tool wait for human approval?",
      "choices": [
       "Its effect is costly and hard to undo",
-      "It is slower than other tools",
+      "It takes longer to run than the other tools",
       "It needs a bigger model",
       "Payments cannot be logged"
      ]
@@ -259,7 +259,7 @@
    "prompt": "A tool fails because the city does not exist. What should your code send back to the model?",
    "choices": [
     "A clear error message as the tool result, so it can recover",
-    "Nothing: stop the program without a word",
+    "An empty result, so that the model decides on its own what to do",
     "Made-up weather, so the answer looks complete",
     "The full Python traceback, shown to the user"
    ],
@@ -270,7 +270,7 @@
      "choices": [
       "A short error saying it timed out, so the model can adapt",
       "An invented answer so the user sees something",
-      "Nothing at all, and end the program",
+      "An empty result, so the model does not mention the problem",
       "The full stack trace pasted to the user"
      ],
      "explain": "Return a short, readable error such as \"timed out, try again later\": the model can then retry or tell the user. A made-up answer would mislead them."
@@ -279,7 +279,7 @@
      "prompt": "Why return errors to the model as tool results?",
      "choices": [
       "So it can retry, choose another way or explain",
-      "So it learns to never call tools again",
+      "So it learns from the error and never makes it again",
       "So the user never sees any message",
       "So the API key gets refreshed"
      ],
@@ -310,7 +310,7 @@
    "prompt": "The network failed right after send_email was called. Is it safe to retry automatically?",
    "choices": [
     "Not blindly: check first, or use an idempotency key",
-    "Yes, retrying a call is always safe",
+    "Yes: if the network failed, the email was never sent",
     "No, no action can ever be retried",
     "Only if the temperature is set to 0"
    ],
@@ -331,7 +331,7 @@
      "choices": [
       "The same action running twice by mistake",
       "Users reading the API key",
-      "The model choosing a wrong tool",
+      "The model calling a tool with a wrong argument",
       "Long answers being cut off"
      ],
      "explain": "An idempotency key gives each action a unique id: if the same request arrives twice, the service carries it out only once."

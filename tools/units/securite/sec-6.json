@@ -76,7 +76,7 @@
    "choices": [
     "Who you are vs what you are allowed to do",
     "Two names for the same check",
-    "The password vs the username",
+    "What you know vs what device you are using",
     "The server vs the browser"
    ],
    "explain": "Most access control bugs come from checking the first and forgetting the second.",
@@ -107,7 +107,7 @@
    "choices": [
     "IDOR, a case of broken access control",
     "XSS, through the invoice number",
-    "SQL injection in the address bar",
+    "SQL injection through the address bar",
     "CSRF from another website"
    ],
    "explain": "The server finds the invoice by ID but never checks that it belongs to the logged-in user.",
@@ -117,7 +117,7 @@
      "choices": [
       "IDOR, a case of broken access control",
       "XSS, through the user id",
-      "SQL injection in the URL",
+      "SQL injection through the URL parameter",
       "CSRF from another site"
      ],
      "explain": "The API returns any user's profile when you change the id, without checking that it is yours: an IDOR, a form of broken access control."
@@ -126,7 +126,7 @@
      "prompt": "What makes an IDOR possible?",
      "choices": [
       "The server does not check who owns the object",
-      "The IDs in the URL are numbers",
+      "The IDs in the URL are numbers that follow each other",
       "The site is served over HTTPS",
       "The page has no style sheet at all"
      ],
@@ -140,7 +140,7 @@
    "choices": [
     "Check on the server that the invoice is the user's",
     "Hide the invoice number in the page",
-    "Use invoice numbers that look random",
+    "Replace the invoice numbers with long random ones",
     "Block the right click in the browser"
    ],
    "explain": "Random IDs only make guessing harder. The real fix is an ownership check on the server, every time.",
@@ -149,7 +149,7 @@
      "prompt": "Why are random-looking IDs not a real fix for IDOR?",
      "choices": [
       "IDs can still leak; ownership must be checked",
-      "Random IDs slow the database down",
+      "Random IDs can be decrypted by the browser",
       "Random IDs are illegal in Europe",
       "Browsers reject random-looking IDs"
      ],
@@ -159,7 +159,7 @@
      "prompt": "Where must the ownership check happen?",
      "choices": [
       "On the server, for every request",
-      "In the page, by hiding links",
+      "In the page, by hiding the link",
       "In the URL, by encoding it",
       "In the user email"
      ],
@@ -190,7 +190,7 @@
    "prompt": "What is CSRF?",
    "choices": [
     "Another site makes your browser send a request to this site",
-    "A script that reads the cookies of the page",
+    "A script injected in a page reads the cookies of its visitors",
     "A query that reads your whole database",
     "A bot that guesses passwords one by one"
    ],
@@ -211,7 +211,7 @@
      "choices": [
       "The browser attaches the cookie to the forged request",
       "The attacker guesses the password",
-      "The server sends the cookie to the attacker",
+      "The victim typed the password on the attacker's site",
       "The attacker reads the database"
      ],
      "explain": "The browser adds the bank's cookies to any request to the bank, even one launched from another site. The attacker never needs to see them."
@@ -223,7 +223,7 @@
    "prompt": "Which pair of defenses protects best against CSRF?",
    "choices": [
     "Anti-CSRF tokens and SameSite cookies",
-    "CORS open to every origin",
+    "HTTPS on all pages and long passwords",
     "Longer passwords",
     "A bigger server"
    ],
@@ -234,7 +234,7 @@
      "choices": [
       "Other sites cannot know its random value",
       "It encrypts the whole page",
-      "It blocks every POST request",
+      "It hides the session cookie from scripts",
       "It logs the user out"
      ],
      "explain": "The anti-CSRF token is a random value placed in your own pages: a forged request from another site cannot include it, so the server refuses it."
@@ -243,7 +243,7 @@
      "prompt": "Which change reduces CSRF risk on a modern site?",
      "choices": [
       "Session cookies with SameSite=Lax or Strict",
-      "A wildcard CORS policy for all",
+      "Session cookies that expire after one hour each",
       "Longer usernames for every user",
       "Disabling HTTPS on the forms"
      ]
@@ -256,7 +256,7 @@
    "choices": [
     "Which origins may read your API responses in a browser",
     "Who is allowed to log in to your site",
-    "Whether the connection is encrypted",
+    "Which visitors may log in to your site from another country",
     "Which bots may crawl your pages"
    ],
    "explain": "CORS is about the browser reading responses across origins. It is not authentication and does not stop requests made by servers or scripts outside a browser.",
@@ -276,7 +276,7 @@
      "choices": [
       "No: CORS is enforced by browsers only",
       "Yes: it blocks every caller",
-      "Yes, if the API uses HTTPS",
+      "Yes, as long as the API uses HTTPS",
       "Only for GET requests"
      ],
      "explain": "CORS rules are applied by browsers. A script or server outside a browser ignores them: protect the API with authentication."

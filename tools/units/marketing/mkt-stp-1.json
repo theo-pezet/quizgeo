@@ -188,7 +188,7 @@
      "prompt": "A segment must be measurable, large enough and reachable. What else?",
      "choices": [
       "React differently from other segments to your offer",
-      "Have members who all live in the same city",
+      "Contain people of the same age, income and city",
       "Include only people over 30",
       "Be chosen by the competitors first"
      ]
@@ -197,7 +197,7 @@
      "prompt": "Left-handed golfers form a good segment. Why?",
      "choices": [
       "They are measurable, reachable and need different gear",
-      "They all have the same age and income",
+      "They are rich, loyal and easy to convince with an ad",
       "They are the biggest group of golfers",
       "They never compare prices before buying"
      ]
@@ -292,7 +292,7 @@
    "choices": [
     "The alternative and the proof that make it credible",
     "The founding date of the company",
-    "The list of all the recipes on offer",
+    "The price of the kit and the number of recipes offered",
     "The colours of the brand logo"
    ],
    "explain": "A full positioning statement says unlike what, and why we can be believed. Without them, any competitor could write the same sentence.",
@@ -302,7 +302,7 @@
      "choices": [
       "The alternative and the proof that make it credible",
       "The founding date of the company",
-      "The list of all the shoe sizes",
+      "The price of the shoe and the list of its sizes",
       "The colours of the brand logo"
      ]
     },
@@ -310,7 +310,7 @@
      "prompt": "Which part of a positioning statement answers: why should they believe it?",
      "choices": [
       "The proof (the reason to believe)",
-      "The target (who it is for)",
+      "The need (what problem it solves)",
       "The category (what it is)",
       "The price (what it costs)"
      ]
@@ -324,7 +324,7 @@
     "It may be empty because no real demand exists there",
     "It is always a goldmine to occupy at once",
     "The map was drawn the wrong way round",
-    "Competitors are hiding products in that zone"
+    "It must be the best zone, since no rival is there yet"
    ],
    "explain": "A gap is a question, not an answer. Check that buyers actually want that combination before launching into it.",
    "variants": [
@@ -332,7 +332,7 @@
      "prompt": "A perceptual map shows no brand in the zone very cheap and very eco-friendly. What do you do first?",
      "choices": [
       "Check that buyers want it and that it can pay off",
-      "Launch a product there at once",
+      "Launch a product there before a competitor does it",
       "Redraw the map until the gap disappears",
       "Copy the leader of the closest zone"
      ]
@@ -341,7 +341,7 @@
      "prompt": "What does a perceptual map show?",
      "choices": [
       "How buyers see brands on two axes that matter to them",
-      "The sales of each brand by region",
+      "How much each brand sells in every region and channel",
       "The prices brands paid for their ads",
       "The legal status of each competitor"
      ]
@@ -353,7 +353,7 @@
    "prompt": "Jobs to be done says people buy a morning milkshake to survive a boring commute. What does it change for the marketer?",
    "choices": [
     "The real competitors become bananas, bagels and coffee",
-    "The target must be redefined by age and income",
+    "The real target becomes commuters aged 25 to 45 with a car",
     "The price must be cut to match other drinks",
     "Nothing: it only applies to software products"
    ],
@@ -363,7 +363,7 @@
      "prompt": "People hire a power drill to get a hole in the wall. What does jobs to be done suggest?",
      "choices": [
       "Compete on the result people want, not only on drills",
-      "Lower the price of the drill below all rivals",
+      "Lower the price of the drill to beat all other drills",
       "Target only professional builders",
       "Add more features to the drill"
      ],
@@ -374,7 +374,7 @@
      "choices": [
       "The job the customer wants done in a situation",
       "The age and income of the customer",
-      "The colour preferences of the customer",
+      "The age, income and city of the typical customer",
       "The advertising budget of the brand"
      ],
      "explain": "Jobs to be done explains choices by the job the customer wants done in a given situation, rather than by their age or income."

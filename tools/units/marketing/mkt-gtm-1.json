@@ -47,7 +47,7 @@
     "The ICP describes target companies, the persona describes people",
     "They are two names for the very same thing",
     "The persona is used only in B2B marketing",
-    "The ICP lists your current customers only"
+    "The ICP lists your current customers, the persona your prospects"
    ],
    "explain": "In B2B you first choose accounts (ICP), then the people inside them (personas of the buying committee).",
    "variants": [
@@ -88,7 +88,7 @@
      "prompt": "Which company grows mainly through product-led growth?",
      "choices": [
       "A design tool with a free plan that teams adopt and then pay for",
-      "A defence supplier selling through year-long tenders",
+      "A defence supplier that wins year-long tenders with a team of experts",
       "A consulting firm winning clients through partners",
       "A bank selling loans in branches"
      ]
@@ -120,7 +120,7 @@
      "choices": [
       "Complex, expensive deals with many decision makers",
       "A cheap app anyone can try alone",
-      "A free game sold through app stores",
+      "A cheap app that anyone can try alone in two minutes",
       "A newsletter with a free plan"
      ],
      "explain": "Expensive, complex deals with many decision makers need people to guide them: that is sales-led growth. A cheap self-serve app suits product-led growth."
@@ -161,7 +161,7 @@
      "prompt": "Which situation fits account-based marketing best?",
      "choices": [
       "Few target companies, each worth a large deal",
-      "Millions of small buyers with low prices",
+      "Many small buyers who each pay a low price",
       "A cheap app downloaded by consumers",
       "A one-day sale on a consumer shop"
      ]
@@ -183,7 +183,7 @@
      "prompt": "Which action is demand capture rather than demand generation?",
      "choices": [
       "A search ad on your product category",
-      "A podcast teaching your market",
+      "A podcast that teaches your market a method",
       "A free industry report",
       "A talk at a conference"
      ]
@@ -192,7 +192,7 @@
      "prompt": "What does demand generation aim for?",
      "choices": [
       "Making future buyers aware of a problem and of you",
-      "Catching only people searching right now",
+      "Reaching only the people who are ready to buy today",
       "Scoring leads in the CRM",
       "Reducing prices at the end of a quarter"
      ],
@@ -225,7 +225,7 @@
     "Number of meals delivered and cooked per week",
     "Number of followers on Instagram",
     "Number of visits to the homepage",
-    "Number of people in the marketing team"
+    "Number of visitors who see the menu every week"
    ],
    "explain": "A north star reflects the value customers get and predicts revenue. Vanity metrics do neither.",
    "variants": [
@@ -234,7 +234,7 @@
      "choices": [
       "Time spent listening per week",
       "Number of office plants",
-      "Number of press releases",
+      "Number of songs in the catalog",
       "Number of job openings"
      ]
     },
@@ -242,7 +242,7 @@
      "prompt": "What should a north star metric capture?",
      "choices": [
       "The value customers get, which leads to revenue",
-      "The size of the marketing team",
+      "The total number of sign-ups since the launch",
       "The number of slides in the plan",
       "The price of the cheapest plan"
      ]
@@ -255,7 +255,7 @@
    "choices": [
     "Trial to paid conversion from 8 to 12 percent by June",
     "Do a lot more marketing during this quarter",
-    "Launch many campaigns on every channel",
+    "Launch many more campaigns on every channel by June",
     "Become the best brand in our whole market"
    ],
    "explain": "A key result is measurable, with a baseline, a target and a date. The objective can be inspiring; the KR must be checkable.",
@@ -265,7 +265,7 @@
      "choices": [
       "Raise onboarding completion from 40 to 60 percent by Q3",
       "Make onboarding much better very soon",
-      "Work hard on onboarding all this year",
+      "Work much harder on onboarding with the whole team in Q3",
       "Be famous for a really great onboarding"
      ]
     },
@@ -274,7 +274,7 @@
      "choices": [
       "A number, a starting point, a target and a date",
       "An inspiring sentence with no number",
-      "A list of tasks to complete",
+      "A list of tasks to complete before the deadline",
       "The name of the person in charge"
      ]
     }
@@ -304,7 +304,7 @@
      "prompt": "How do companies usually cross the chasm?",
      "choices": [
       "By winning one niche of mainstream buyers fully first",
-      "By lowering prices for everyone at once",
+      "By widening the target to every type of buyer at once",
       "By targeting only early adopters again",
       "By stopping all marketing for a year"
      ]
@@ -328,7 +328,7 @@
       "A total cost and payback calculation",
       "A video on the product colours",
       "A tutorial for end users",
-      "A list of security certificates"
+      "A list of all the security certificates"
      ]
     },
     {
@@ -362,7 +362,7 @@
      "choices": [
       "Self-serve trial for small ones, sales-assisted for large ones",
       "Only cold calls to every agency in France",
-      "Only a free plan, with no sales team",
+      "One sales team that gives the same demo to every agency, small or large",
       "Only trade fairs, twice a year"
      ],
      "feedback": "A hybrid motion matches the buying process of each segment."
@@ -371,7 +371,7 @@
      "prompt": "How do you set the yearly objective?",
      "choices": [
       "One OKR: 120 paying agencies, with activation and churn as KRs",
-      "As many leads as possible, whatever the source",
+      "Five OKRs, one per channel, each with its own number of leads",
       "One million impressions on social media",
       "A new feature shipped every week"
      ],

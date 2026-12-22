@@ -986,5 +986,8 @@
  "mkt-a11y-1:x:3#1": "Level AA is the usual target, required by most laws and by the RGAA. AAA is stricter and rarely required for a whole site.",
  "mkt-a11y-1:x:4#1": "Screen readers read the alt text aloud to blind and low-vision users, so they know what the image shows.",
  "mkt-a11y-1:x:9#0": "Audio description narrates the important visual content, so blind users can follow what happens on screen.",
- "mkt-a11y-1:x:9#1": "Captions put dialogue and key sounds into text: they serve deaf and hard of hearing users, and everyone watching without sound."
+ "mkt-a11y-1:x:9#1": "Captions put dialogue and key sounds into text: they serve deaf and hard of hearing users, and everyone watching without sound.",
+ "sec-8:x:7#1": "X-Content-Type-Options: nosniff tells the browser to trust the declared content type instead of guessing, so an uploaded text file cannot be run as a script.",
+ "py-ia-1:c:14#1": "A loss that barely moves means each step is too small: raise the learning rate, for example by a factor of 3 to 10. A rate that is too high does the opposite: the loss jumps around or explodes.",
+ "py-3:x:101#0": "range(1, 4) starts at 1 and stops before 4, so the loop prints 1, 2 and 3."
 }

@@ -96,7 +96,7 @@
    "choices": [
     "No: revoke and replace the key now, it stays in the history",
     "Yes, the key is gone now",
-    "Making the repository private is enough",
+    "Yes, as long as the repository is made private the same day",
     "Renaming the file is enough"
    ],
    "explain": "Bots scan public repositories within minutes, and the old commit still holds the key. A leaked key is burned: rotate it.",
@@ -139,7 +139,7 @@
      "choices": [
       "Anyone can read the code sent to the browser",
       "Browsers delete secrets",
-      "Minifying makes it public",
+      "Only because the code has not been minified yet",
       "Secrets are too long for JavaScript"
      ],
      "explain": "Everything sent to the browser can be read by the user, even minified. A secret in frontend code is public."
@@ -148,7 +148,7 @@
      "prompt": "A frontend needs to call a paid API with a secret key. What is the safe design?",
      "choices": [
       "Call your own server, which holds the key",
-      "Put the key in the minified bundle",
+      "Put the key in the bundle, but minify the code",
       "Store the key in localStorage",
       "Ask users to type the key"
      ],
@@ -179,7 +179,7 @@
    "prompt": "What is a software supply chain attack?",
    "choices": [
     "Malicious code arriving through a trusted dependency",
-    "A fake email asking for a password",
+    "An attacker flooding the servers of your hosting company",
     "A flood of requests on the server",
     "A query injected into the database"
    ],
@@ -189,7 +189,7 @@
      "prompt": "Malicious code is added to a popular package that thousands of apps install. What is this?",
      "choices": [
       "A supply chain attack",
-      "A phishing attack",
+      "A credential stuffing",
       "A DDoS attack",
       "An IDOR"
      ],
@@ -199,7 +199,7 @@
      "prompt": "Which practice limits supply chain risk?",
      "choices": [
       "Few, well-maintained dependencies, with a lockfile",
-      "Installing every package you find",
+      "Always installing the newest version on release day",
       "Never updating anything",
       "Copying code from random gists"
      ],
@@ -212,7 +212,7 @@
    "prompt": "You typed npm install reqeusts by mistake, and it installed. What is the risk?",
    "choices": [
     "A look-alike package that may contain malware",
-    "None: npm fixes typos itself",
+    "None: npm only lists packages it has checked",
     "Only a slower install",
     "Only a duplicate of the real package"
    ],
@@ -231,7 +231,7 @@
      "prompt": "Why do attackers publish packages with names close to popular ones?",
      "choices": [
       "To catch developers who mistype",
-      "To help beginners",
+      "To offer a lighter copy of them",
       "To speed up installs",
       "To test npm servers"
      ]
@@ -243,7 +243,7 @@
    "prompt": "What is a lockfile for?",
    "choices": [
     "Pinning exact versions, so every install gets the same code",
-    "Locking the repository against pushes",
+    "Listing which developers are allowed to change the dependencies",
     "Encrypting the dependencies",
     "Making the build use less memory"
    ],
@@ -253,9 +253,9 @@
      "prompt": "Which file pins the exact versions of npm dependencies?",
      "choices": [
       "package-lock.json",
-      "README.md",
+      "dependencies.yml",
       ".gitignore",
-      "tsconfig.json"
+      "npm-debug.log"
      ],
      "explain": "package-lock.json records the exact version of every installed package, so each install gets the same, reviewed versions."
     },
@@ -264,7 +264,7 @@
      "choices": [
       "So every install gets the same reviewed code",
       "So the repository looks bigger",
-      "So npm can always run offline",
+      "So dependencies never need any security update",
       "So the tests can be skipped"
      ]
     }
@@ -276,7 +276,7 @@
    "choices": [
     "Let CI run, read the changelog, merge soon",
     "Ignore it while nothing is broken",
-    "Remove the library without checking",
+    "Wait for the next major version of the app",
     "Turn the alerts off"
    ],
    "explain": "Security fixes are the updates attackers watch most. Tests plus a quick look make merging them low-risk.",
@@ -295,7 +295,7 @@
      "prompt": "A security update breaks one test. Best move?",
      "choices": [
       "Fix the test or code, then merge the update",
-      "Close the update and forget it",
+      "Close the update, since the tests come first",
       "Turn off all security alerts",
       "Delete the failing test"
      ]
@@ -339,7 +339,7 @@
    "prompt": "What does key rotation mean?",
    "choices": [
     "Replacing a secret with a new one and revoking the old",
-    "Making a backup copy of the key",
+    "Storing the same key in several places in case one fails",
     "Sharing the key with the whole team",
     "Making the key longer"
    ],
@@ -358,7 +358,7 @@
      "prompt": "After rotating a key, what happens to the old one?",
      "choices": [
       "It is revoked and no longer works",
-      "It keeps working as a backup",
+      "It keeps working for old versions",
       "It becomes public",
       "It is given to the team"
      ],

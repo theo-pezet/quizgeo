@@ -212,7 +212,7 @@
      "prompt": "Which elements turn red?",
      "choices": [
       "The paragraph and the span",
-      "Only the paragraph",
+      "Only the first one, the <p>",
       "Only the span",
       "Neither"
      ],
@@ -422,7 +422,7 @@
      "choices": [
       "They must be repeated on every element",
       "Browsers ignore them",
-      "They only work on images",
+      "External files always override them",
       "They slow down the server"
      ]
     }

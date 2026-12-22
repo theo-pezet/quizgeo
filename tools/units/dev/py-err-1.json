@@ -215,7 +215,7 @@
    "choices": [
     "Only a SyntaxError, nothing is printed",
     "start, then a SyntaxError",
-    "start and end, then a warning",
+    "start, then end, then a SyntaxError",
     "end, then a SyntaxError"
    ],
    "explain": "Python reads the whole file before running it. A SyntaxError anywhere stops everything, even the lines before it.",
@@ -242,7 +242,7 @@
      },
      "choices": [
       "Only a SyntaxError, nothing is printed",
-      "Loading, then a SyntaxError",
+      "Loading, then a SyntaxError on line 2",
       "Loading, then 10",
       "Loading, then an empty line"
      ],
@@ -275,7 +275,7 @@
       "IndentationError",
       "NameError",
       "ValueError",
-      "IndexError"
+      "UnboundLocalError"
      ],
      "explain": "The line under for must be indented to belong to the loop. It is not, so Python raises IndentationError."
     },
@@ -394,7 +394,7 @@
    },
    "choices": [
     "3: the module, main, then load",
-    "1: only load",
+    "1: only load, the last one",
     "2: main and load",
     "4: one per line shown"
    ],

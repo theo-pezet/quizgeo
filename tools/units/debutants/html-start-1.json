@@ -85,7 +85,7 @@
    "prompt": "What is HTML used for?",
    "choices": [
     "Describing the content and structure of a page",
-    "Choosing the colors and the spacing",
+    "Choosing the colors, fonts and spacing of a page",
     "Making the page react to clicks",
     "Storing the data on a server"
    ],
@@ -123,7 +123,7 @@
    "prompt": "What does the browser show for this line?",
    "choices": [
     "The text Hello, as a paragraph",
-    "The text <p>Hello</p>",
+    "The text <p>Hello</p>, tags included",
     "Only the letter p",
     "Nothing: it is an error"
    ],
@@ -142,7 +142,7 @@
      "prompt": "What does the browser show?",
      "choices": [
       "The text Welcome, as a big heading",
-      "The text <h1>Welcome</h1>",
+      "The text <h1>Welcome</h1>, tags included",
       "Only the letters h1",
       "Nothing: it is an error"
      ],
@@ -196,7 +196,7 @@
      "prompt": "What marks a closing tag?",
      "choices": [
       "A slash right after the <",
-      "A slash before the >",
+      "A slash right before the >",
       "An exclamation mark",
       "A dot after the name"
      ],

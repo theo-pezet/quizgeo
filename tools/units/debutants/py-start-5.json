@@ -186,7 +186,7 @@
    "prompt": "In def greet(name):, what is name?",
    "choices": [
     "A parameter: it receives a value at each call",
-    "The value sent back by the function",
+    "The value that the function sends back at the end",
     "The text shown on the screen",
     "A reserved word of Python"
    ],

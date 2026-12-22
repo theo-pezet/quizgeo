@@ -140,7 +140,7 @@
      "choices": [
       "The bargaining power of suppliers",
       "The quality of your logo",
-      "The number of your employees",
+      "The advertising budget of the leader",
       "The age of your CEO"
      ],
      "explain": "The supplier's bargaining power is one of Porter's five forces, with rivalry, new entrants, substitutes and buyer power. Your own logo or staff are internal."
@@ -150,7 +150,7 @@
      "choices": [
       "How attractive and profitable an industry is",
       "The internal culture of one company",
-      "The steps of a sales funnel",
+      "How a customer moves from awareness to purchase",
       "The seven Ps of the services mix"
      ],
      "explain": "The five forces describe the industry's structure: how much profit it leaves to the companies in it."
@@ -299,7 +299,7 @@
      "prompt": "A category is at the introduction stage: few people know the product. What is the usual priority?",
      "choices": [
       "Explaining what it does and building awareness",
-      "Cutting costs to fight on price",
+      "Cutting prices and costs to defend the margin",
       "Stopping all marketing investment",
       "Defending share against many rivals"
      ],
@@ -387,7 +387,7 @@
      "prompt": "A Porter analysis shows three giants own 80 percent of pet food and pet shops ask for big margins. Which forces are strong?",
      "choices": [
       "Rivalry and the power of distributors",
-      "Substitutes and new entrants",
+      "New entrants and substitute products",
       "Supplier power and substitutes",
       "None: the market is attractive"
      ],
@@ -399,7 +399,7 @@
       "First test a small range online to measure demand",
       "Launch 40 products in all pet shops at once",
       "Drop baby food to fund the new range",
-      "Copy the price and packs of the market leader"
+      "Copy the price and the packs of the market leader"
      ],
      "feedback": "A cheap test reduces the risk of a diversification. The decision comes after data, not before."
     }

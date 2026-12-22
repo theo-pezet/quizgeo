@@ -75,7 +75,7 @@
    "prompt": "What does XSS let an attacker do?",
    "choices": [
     "Run their JavaScript in other users' browsers",
-    "Read the database through a crafted query",
+    "Read the whole database through a crafted query",
     "Flood the server with fake requests",
     "Guess the passwords one by one"
    ],
@@ -94,7 +94,7 @@
      "prompt": "What can an attacker do with XSS on your site?",
      "choices": [
       "Act as the victim in their browser session",
-      "Read the server hard disk directly",
+      "Read any file stored on the hard disk of the server",
       "Shut down the server",
       "Change DNS records"
      ]
@@ -120,7 +120,7 @@
      "prompt": "A link sets ?q=<script>alert(1)</script>. What does this page do?",
      "choices": [
       "It shows the text as typed, no code runs",
-      "It runs the script: XSS",
+      "It runs the script and shows an alert: XSS",
       "It crashes the browser",
       "It redirects to another site"
      ],
@@ -134,7 +134,7 @@
      "prompt": "What is dangerous in this line?",
      "choices": [
       "innerHTML parses the comment as HTML",
-      "querySelector is too slow",
+      "The selector may match several elements",
       "Comments cannot be strings",
       "Nothing, it is safe"
      ],
@@ -171,7 +171,7 @@
      "prompt": "Why is textContent safe for user data?",
      "choices": [
       "It inserts plain text, never markup",
-      "It removes every letter",
+      "It deletes script tags, keeps the rest",
       "It encrypts the text",
       "It shortens the text"
      ],
@@ -199,7 +199,7 @@
    "prompt": "Why is stored XSS usually worse than XSS in a crafted link?",
    "choices": [
     "It hits every visitor of the page, with no link to click",
-    "It only works on the server",
+    "It gives the attacker direct access to the server files",
     "It is easier to see on the page",
     "It needs the password of the victim"
    ],
@@ -231,7 +231,7 @@
    "prompt": "What does a Content Security Policy do?",
    "choices": [
     "It tells the browser which script sources are allowed",
-    "It encrypts the content of the page",
+    "It escapes user input before the page is displayed",
     "It blocks bots from crawling the site",
     "It compresses images and scripts"
    ],
@@ -241,7 +241,7 @@
      "prompt": "Which header can stop injected inline scripts from running?",
      "choices": [
       "Content-Security-Policy",
-      "Cache-Control",
+      "Strict-Transport-Security",
       "Accept-Language",
       "X-Powered-By"
      ],
@@ -251,7 +251,7 @@
      "prompt": "Where does a CSP with script-src 'self' allow scripts from?",
      "choices": [
       "Your own domain only",
-      "Any domain",
+      "Any domain that uses HTTPS",
       "No source at all",
       "Only Google"
      ],
@@ -282,7 +282,7 @@
    "prompt": "Your forum must display rich comments (bold, links) written by users. Safest approach?",
    "choices": [
     "Clean the HTML with a vetted sanitizer and an allowlist of tags",
-    "Remove script tags with a regular expression",
+    "Remove the script tags with a carefully written regular expression",
     "Trust users who are logged in",
     "Encode the comments in base64"
    ],
@@ -292,7 +292,7 @@
      "prompt": "Why is a regular expression a poor way to remove scripts from HTML?",
      "choices": [
       "Attackers find endless variations that slip through",
-      "Regular expressions are too slow",
+      "It also deletes bold text and links from comments",
       "Browsers ignore regex",
       "HTML has no tags"
      ],
@@ -334,7 +334,7 @@
    "choices": [
     "At output, for where it lands (HTML, attribute, URL)",
     "Only once, at the moment it is received",
-    "Never, as long as the database is secure",
+    "At input, once, so the database only holds clean text",
     "Only on the pages of the admin area"
    ],
    "explain": "The right escaping depends on where the data lands. Templates and frameworks do it automatically, as long as you do not bypass them.",
@@ -344,7 +344,7 @@
      "choices": [
       "Escape it for an attribute context",
       "Escape it for SQL",
-      "Nothing, attributes are safe",
+      "Nothing, scripts cannot run in attributes",
       "Encode it in base64"
      ],
      "explain": "Each context needs its own escaping: an attribute needs quotes and special characters escaped for that context. SQL escaping or base64 do not protect HTML."
@@ -355,7 +355,7 @@
       "The right escaping depends on where data lands",
       "Input escaping is illegal",
       "Output escaping is faster",
-      "Databases reject escaped data"
+      "Databases cannot store text that was escaped"
      ],
      "explain": "The same data may end up in HTML, an attribute, JavaScript or a URL, and each needs different escaping. Only at output do you know which one applies."
     }

@@ -147,7 +147,7 @@
      "prompt": "What is the main risk of penetration pricing?",
      "choices": [
       "Customers may leave when the price goes up",
-      "The product sells too slowly at first",
+      "The first buyers may think that the price is too high",
       "Margins are too high to stay credible",
       "Competitors cannot follow such prices"
      ],
@@ -161,7 +161,7 @@
    "choices": [
     "Buyers read the first digit and feel it is in the tens",
     "The law forbids round prices in shops",
-    "It lowers the VAT paid by the shop",
+    "It leaves the shop enough margin to run promotions later",
     "Card terminals process it faster"
    ],
    "explain": "Charm pricing plays on left-digit reading. Luxury brands do the opposite: round prices signal quality.",
@@ -180,7 +180,7 @@
      "prompt": "Why do luxury brands often prefer round prices like 500 euros?",
      "choices": [
       "Round prices signal quality and confidence",
-      "The law forces luxury brands to round",
+      "Round prices are easier to convert abroad",
       "Round prices are cheaper to print",
       "Buyers cannot read prices ending in 9"
      ]
@@ -202,7 +202,7 @@
      "prompt": "You cut a price by 10 percent and sales rise by only 2 percent. What happens to revenue?",
      "choices": [
       "It falls: demand is not very price sensitive",
-      "It rises: any price cut grows revenue",
+      "It rises: a lower price always sells more",
       "It stays exactly the same",
       "It doubles thanks to the promotion"
      ],
@@ -225,7 +225,7 @@
    "prompt": "Popcorn: small 5 euros, medium 7.50 euros, large 8 euros. What is the medium for?",
    "choices": [
     "It is a decoy that makes the large look like a bargain",
-    "It is the most profitable option for the cinema",
+    "It is the option with the best margin for the cinema",
     "The law requires three sizes in a cinema",
     "It is there for people who cannot choose"
    ],
@@ -235,7 +235,7 @@
      "prompt": "A magazine offers web only 59 euros, print only 125 euros, print plus web 125 euros. Why the print only offer?",
      "choices": [
       "It is a decoy that pushes buyers to print plus web",
-      "It is the most popular offer by far",
+      "It is the best seller, so the publisher has to keep it",
       "The law requires a print only option",
       "It lowers the average price paid"
      ],
@@ -258,7 +258,7 @@
    "prompt": "A software sells three plans: 9, 29 and 99 euros. What is the main role of the 99 euro plan?",
    "choices": [
     "Serve big accounts and make 29 euros look reasonable",
-    "Be the plan most customers choose in the end",
+    "Be the plan that most of the customers choose in the end",
     "Lower the average price paid per customer",
     "Replace the need for a free trial"
    ],
@@ -269,7 +269,7 @@
      "choices": [
       "Each buyer picks the level that fits what they will pay",
       "The law requires at least three plans",
-      "Three plans always lower the average price",
+      "Three plans cost less to manage than a single one for all",
       "One plan cannot be shown on a website"
      ],
      "explain": "Several plans let each buyer choose the level they are willing to pay for, and the top plan makes the middle one look reasonable."
@@ -423,7 +423,7 @@
       "Three tiers: course only, course plus group calls, course plus 1 to 1 review",
       "One single price for everyone, to keep things simple",
       "A free course and paid ads inside the videos",
-      "The course only, with a permanent 50 percent discount"
+      "The course only, with a permanent discount of 50 percent to reach more people"
      ],
      "feedback": "Good, better, best tiers let each buyer pick the level of help they value; the coaching tiers carry most of the margin."
     },
@@ -431,7 +431,7 @@
      "prompt": "Launch week: how do you use a promotion without damaging the price?",
      "choices": [
       "A launch price for 7 days, clearly dated, then the normal price",
-      "A discount that renews every Monday with a timer",
+      "A 50 percent discount that comes back every Monday with a timer",
       "A fake crossed-out price that never existed",
       "No price shown at all: contact us for a quote"
      ],

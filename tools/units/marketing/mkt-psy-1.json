@@ -64,7 +64,7 @@
      "prompt": "Which tactic relies on reciprocity?",
      "choices": [
       "Giving a useful free guide before asking for a meeting",
-      "Showing a badge that says 10,000 happy customers",
+      "Showing a badge that says 10,000 customers are happy",
       "Displaying the diploma of the founder",
       "Saying only five units remain in stock"
      ]
@@ -76,7 +76,7 @@
    "prompt": "Stop losing 200 euros a month works better than Save 200 euros a month. Why?",
    "choices": [
     "Loss aversion: losses weigh more than equal gains",
-    "The anchoring effect of the 200 euro figure",
+    "Anchoring: 200 euros becomes the reference price",
     "The decoy effect between two offers",
     "People prefer negative words in general"
    ],
@@ -86,7 +86,7 @@
      "prompt": "Which message uses loss aversion?",
      "choices": [
       "Your free trial ends tomorrow: you will lose your saved projects",
-      "Join now and get a bonus pack of fifty templates",
+      "Join now and get a bonus pack of fifty ready-made project templates",
       "Our tool is rated 4.8 out of 5 by its users",
       "A new version of the tool is available this week"
      ],
@@ -129,7 +129,7 @@
      "prompt": "What does anchoring mean in pricing?",
      "choices": [
       "The first number seen shapes how later prices are judged",
-      "Prices ending in 9 always sell more",
+      "Prices that end in 9 are judged lower than they really are",
       "Buyers ignore any price they see first",
       "Customers prefer round prices"
      ],
@@ -163,7 +163,7 @@
       "How the same fact is presented",
       "The fact itself",
       "The price of the product",
-      "The target audience"
+      "How many people see the message"
      ]
     }
    ]
@@ -173,7 +173,7 @@
    "prompt": "Showing 3 plans instead of 12 often raises sales. Why?",
    "choices": [
     "Choice overload makes people delay or give up",
-    "Fewer plans always lower the price paid",
+    "Fewer plans always lower the average price paid",
     "The law caps the number of plans",
     "Customers only read the first three"
    ],
@@ -185,7 +185,7 @@
       "Too many options make people put off deciding",
       "Bigger stands always sell less",
       "People dislike jam with many flavours",
-      "The small stand had lower prices"
+      "People assume that a big range means low quality"
      ]
     },
     {
@@ -194,7 +194,7 @@
       "Showing three plans and highlighting one",
       "Adding five more options per plan",
       "Hiding all prices until sign-up",
-      "Listing every feature in one table"
+      "Listing every feature of the twelve plans"
      ]
     }
    ]
@@ -235,7 +235,7 @@
    "prompt": "Which testimonial convinces small bakery owners best?",
    "choices": [
     "A bakery owner from a similar town with real numbers",
-    "A famous chef who never ran a small shop",
+    "A famous chef who says that he loves the product",
     "An anonymous quote with no name or photo",
     "The founder praising their own product"
    ],
@@ -245,7 +245,7 @@
      "prompt": "You sell software to dentists. Which proof works best on your page?",
      "choices": [
       "A dentist from a similar practice with concrete results",
-      "A sports star who has never used the tool",
+      "A famous sports star who smiles and recommends the tool",
       "A quote from your head of sales",
       "A stock photo of smiling people"
      ]
@@ -254,7 +254,7 @@
      "prompt": "Why does social proof from similar people work better?",
      "choices": [
       "Buyers trust people who face the same situation",
-      "Similar people always write longer reviews",
+      "Similar people write longer and more detailed reviews",
       "Famous people are banned from testimonials",
       "Similar people are cheaper to film"
      ],
@@ -297,7 +297,7 @@
       "Commitment and consistency",
       "Scarcity of the offer",
       "Authority",
-      "Liking and similarity"
+      "Reciprocity and gratitude"
      ],
      "explain": "People like to act in line with what they already did: after signing the petition, giving feels consistent. That is commitment and consistency."
     },
@@ -305,7 +305,7 @@
      "prompt": "Why does a small first yes make a bigger yes more likely?",
      "choices": [
       "People like to act in line with what they did before",
-      "People forget the first request at once",
+      "People feel they owe something after receiving a gift",
       "The second request is always cheaper",
       "Small requests are banned by the law"
      ]
@@ -317,7 +317,7 @@
    "prompt": "Which use of scarcity is honest?",
    "choices": [
     "Only 20 seats because the workshop is run live by one trainer",
-    "Only 3 left shown on every product, whatever the stock",
+    "Only 3 left in stock, shown on every product, whatever the real stock",
     "A price that ends tonight, every night of the year",
     "Limited edition on a product made in endless runs"
    ],
@@ -327,7 +327,7 @@
      "prompt": "Which scarcity message is honest?",
      "choices": [
       "Only 50 bottles, because the vineyard produced 50",
-      "Sale ends tonight, shown again every night",
+      "Sale ends tonight, a banner shown again every night",
       "Only 2 left, shown whatever the real stock",
       "Last chance, on an item restocked weekly"
      ]
@@ -336,7 +336,7 @@
      "prompt": "A shop shows Only 1 left on every product, whatever the stock. What is this?",
      "choices": [
       "A fake scarcity dark pattern",
-      "A fair use of scarcity",
+      "A legal use of social proof",
       "An anchoring technique",
       "A loyalty programme"
      ]

@@ -111,7 +111,7 @@
       "The text of the first block of the reply",
       "The value of the API key",
       "The list of available models",
-      "The number of tokens used"
+      "The number of tokens used by the request"
      ],
      "explain": "The script prints the text of the first content block of the reply, that is, the model's answer, not the key or the token count."
     }
@@ -173,7 +173,7 @@
    "prompt": "Your script receives an HTTP 429 error. What does it mean, and what should the code do?",
    "choices": [
     "Too many requests: wait, then retry with a growing delay",
-    "The key is wrong: create a new account right away",
+    "The API key is wrong: create a new one, then send the call again",
     "The prompt contains a syntax error to fix",
     "The model is offline for good: switch provider"
    ],
@@ -261,7 +261,7 @@
    "prompt": "The answer stops in the middle of a sentence, and the response says the model stopped because of max_tokens. What do you do?",
    "choices": [
     "Raise max_tokens, or ask for a shorter answer",
-    "Raise the temperature",
+    "Raise the temperature, then send it again",
     "Generate a new API key",
     "Send the same request twice at once"
    ],
@@ -280,7 +280,7 @@
      "prompt": "Which fix suits an answer cut off by the token cap?",
      "choices": [
       "Allow more tokens or ask for a shorter reply",
-      "Lower the temperature to zero",
+      "Lower the temperature so it writes less at random",
       "Switch to a new API key",
       "Send the request twice at once"
      ],
@@ -312,7 +312,7 @@
    "choices": [
     "Stream the tokens and display them as they arrive",
     "Raise max_tokens",
-    "Retry the call as soon as it starts",
+    "Send the same request twice and show the first reply",
     "Set the temperature to 0"
    ],
    "explain": "Streaming does not make the model faster, but the first words appear within a second or two, so the wait feels much shorter.",
@@ -321,7 +321,7 @@
      "prompt": "What does streaming change for the user of a chat app?",
      "choices": [
       "Text appears word by word instead of all at the end",
-      "Answers become shorter on average",
+      "The full answer is ready sooner than without streaming",
       "Each answer costs half as much",
       "The model makes fewer mistakes"
      ]

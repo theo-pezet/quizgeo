@@ -132,7 +132,7 @@
      "prompt": "In this link, which part is the text people click?",
      "choices": [
       "Read the guide",
-      "guide.html",
+      "href=\"guide.html\"",
       "href",
       "a"
      ],
@@ -145,7 +145,7 @@
      "prompt": "Where does this link lead?",
      "choices": [
       "https://shop.example/sale",
-      "Big sale",
+      "https://shop.example/Big-sale",
       "href",
       "The current page"
      ],
@@ -176,7 +176,7 @@
      "prompt": "Who uses the alt text of an image?",
      "choices": [
       "Screen readers and search engines",
-      "Only the web designer",
+      "Only visitors on a mobile phone",
       "Only the server",
       "Nobody, it is hidden"
      ],

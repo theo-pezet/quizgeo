@@ -95,7 +95,7 @@
    "prompt": "What does HTTPS protect?",
    "choices": [
     "The data traveling between the browser and the server",
-    "The server against every possible attack",
+    "The data stored in the database once it has arrived",
     "The source code of the site",
     "The honesty of the company behind the site"
    ],
@@ -106,7 +106,7 @@
      "choices": [
       "Someone on the network reading or changing traffic",
       "A bug hidden in the code of the site",
-      "A weak password on the admin account",
+      "Someone guessing a weak password on the login page",
       "A scam run by the owner of the site"
      ]
     },
@@ -145,7 +145,7 @@
    "prompt": "Your login page uses plain HTTP and a customer logs in on a cafe Wi-Fi. What is the risk?",
    "choices": [
     "Someone on the same network can read the password",
-    "None, Wi-Fi is always encrypted",
+    "None, the Wi-Fi password encrypts the whole trip to the site",
     "Only a slightly slower page",
     "Only a lower Google ranking"
    ],
@@ -156,7 +156,7 @@
      "choices": [
       "Anyone on the network path, like a public Wi-Fi",
       "Only the owner of the site",
-      "Nobody: forms are always encrypted",
+      "Nobody: browsers encrypt form fields before sending",
       "Only Google"
      ],
      "explain": "Over plain HTTP, form data travels in clear text: anyone on the network path, on a public Wi-Fi for example, can read or change it."
@@ -167,7 +167,7 @@
       "Traffic could be read or changed on the way",
       "HTTP pages cannot show images",
       "HTTPS pages need no server",
-      "HTTP is forbidden by law"
+      "Browsers refuse to open any page served over HTTP"
      ],
      "explain": "Without HTTPS, anyone on the path can read the traffic or change it, for example by injecting ads or malware into a harmless page."
     }
@@ -198,7 +198,7 @@
      "prompt": "A session cookie lacks HttpOnly and the site has an XSS flaw. What can happen?",
      "choices": [
       "The script reads and sends the cookie to the attacker",
-      "Nothing, cookies are always hidden",
+      "Nothing, a script can never read cookies of a login page",
       "The cookie expires at once",
       "The browser blocks all scripts"
      ],
@@ -232,7 +232,7 @@
       "Plain HTTP, where it can be read",
       "Bluetooth links only",
       "Email attachments only",
-      "HTTPS connections only"
+      "HTTPS only, since cookies are always encrypted"
      ]
     }
    ]
@@ -242,7 +242,7 @@
    "prompt": "SameSite=Lax on the session cookie mainly protects against…",
    "choices": [
     "CSRF: requests forged by another site",
-    "SQL injection",
+    "SQL injection through the login form",
     "A flood of requests (DDoS)",
     "Weak passwords"
    ],
@@ -253,7 +253,7 @@
      "choices": [
       "CSRF: requests forged by another site",
       "SQL injection in forms",
-      "A flood of fake requests",
+      "XSS: a script injected into a page",
       "Weak passwords on accounts"
      ]
     },
@@ -262,7 +262,7 @@
      "choices": [
       "Only for requests started from the same site",
       "For every request, from any site",
-      "Only over plain HTTP",
+      "Only when the user has typed their password again",
       "Never"
      ]
     }
@@ -290,7 +290,7 @@
    "prompt": "What is a session?",
    "choices": [
     "A server record of a user, found by a cookie ID",
-    "The password saved in the browser",
+    "The password, saved in the browser for next time",
     "The HTTPS certificate of the site",
     "A tab that stays open in the browser"
    ],
@@ -301,7 +301,7 @@
      "choices": [
       "A long random ID pointing to a server record",
       "The password of the user",
-      "The full name and address of the user",
+      "The name and password of the user, encrypted",
       "The credit card number"
      ],
      "explain": "The session cookie holds only a long random ID; the real data (who you are, your rights) stays on the server."
@@ -312,7 +312,7 @@
       "So nobody can guess it and take over the session",
       "So the page loads a little faster",
       "So it fits nicely inside a URL",
-      "So users can remember it easily"
+      "So the server can store the password inside it"
      ],
      "explain": "Whoever has the session ID is logged in as you. A long, random ID cannot be guessed."
     }
@@ -342,7 +342,7 @@
    "choices": [
     "Always use HTTPS for this site, even from an http link",
     "Store the passwords of this site",
-    "Accept requests from every other site",
+    "Encrypt the cookies this site stores on the computer",
     "Keep this page in cache forever"
    ],
    "explain": "HSTS closes the gap of the first http request, which an attacker on the network could otherwise intercept.",
@@ -362,7 +362,7 @@
      "choices": [
       "A first request over HTTP being intercepted",
       "Weak passwords chosen by users",
-      "SQL injection in forms",
+      "A script injected into a page of the site",
       "Slow image loading"
      ]
     }

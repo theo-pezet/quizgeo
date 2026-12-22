@@ -89,7 +89,7 @@
      "prompt": "How do you handle customer passwords?",
      "choices": [
       "A proven auth library or provider, with Argon2 or bcrypt",
-      "Your own homemade hashing function",
+      "Your own hashing function, whose code stays secret from all",
       "Passwords stored in clear text for support",
       "One shared password for all customers"
      ],
@@ -100,7 +100,7 @@
      "choices": [
       "Two-factor login and a unique, long password",
       "A secret admin URL only",
-      "The password admin123, easy to remember",
+      "A strong password, shared by the whole team only",
       "Sharing the account with the whole team"
      ],
      "feedback": "A hidden URL is found sooner or later. Two-factor login stops stolen or guessed passwords."
@@ -118,7 +118,7 @@
      "choices": [
       "Row-level security is off: any user reads any row",
       "The user hacked the database servers",
-      "HTTPS is not enabled on the site",
+      "HTTPS is not enabled, so the data can be intercepted",
       "The browser cache is broken for this user"
      ],
      "feedback": "When the browser talks to the database, the database rules are the only barrier. Without row-level security, everything is readable."
@@ -128,7 +128,7 @@
      "choices": [
       "Turn on row-level rules, test them, rotate keys",
       "Ask the user to keep it a secret",
-      "Hide the network tab with JavaScript",
+      "Hide the other rows in the page with JavaScript",
       "Wait for the next planned release"
      ],
      "feedback": "Stop the leak now, then verify with a second account that each user only sees their own rows."
@@ -137,7 +137,7 @@
      "prompt": "Personal data of customers was exposed. What else is required?",
      "choices": [
       "Assess it; notify the authority within 72 hours",
-      "Nothing more, since it is fixed now",
+      "Nothing more, since the flaw is fixed and logged",
       "Delete the logs to avoid any questions",
       "Only post an apology on social media"
      ],
@@ -156,7 +156,7 @@
      "choices": [
       "Credential stuffing with leaked email and password pairs",
       "A normal night of user mistakes",
-      "An SQL injection on the search page",
+      "An SQL injection that reads the table of user accounts",
       "A broken HTTPS certificate"
      ],
      "feedback": "Many emails, one try each, from many addresses: the signature of leaked credentials being replayed."
@@ -166,7 +166,7 @@
      "choices": [
       "Rate limits and a check against known leaked passwords",
       "A longer minimum password for new users only",
-      "A message asking bots to stop",
+      "A block on the one IP address with the most failed logins",
       "Nothing: the failures prove it works"
      ],
      "feedback": "Rate limits slow the bots; leaked-password checks protect the users who reused passwords."
@@ -175,7 +175,7 @@
      "prompt": "Some logins succeeded. What do you do for those accounts?",
      "choices": [
       "Reset their sessions and passwords, and warn the users",
-      "Nothing, the passwords were correct",
+      "Nothing, since the right passwords were typed at login",
       "Delete the accounts",
       "Publish the list of accounts"
      ],
@@ -190,7 +190,7 @@
    "choices": [
     "That one user cannot see or change another user's data",
     "That the logo looks good on mobile",
-    "That the site loads in under one second",
+    "That the login page still works with a very long password",
     "That the code has comments"
    ],
    "explain": "Create two accounts and try to reach the data of one from the other: it catches the most common serious flaw.",
@@ -200,7 +200,7 @@
      "choices": [
       "Users cannot access each other's data",
       "The colours match the brand",
-      "Each page has a footer",
+      "New users get their welcome email on time",
       "The favicon is sharp"
      ],
      "explain": "Making sure users cannot reach each other's data catches the most common serious flaw, broken access control. Looks can wait."
@@ -209,7 +209,7 @@
      "prompt": "How do you test access control before launch?",
      "choices": [
       "Log in as user A and try to open user B items",
-      "Check the page speed score of each page",
+      "Check that the login page asks for a password",
       "Read the main CSS file line by line",
       "Count the lines of code in the project"
      ],
