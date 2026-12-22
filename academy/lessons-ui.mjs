@@ -790,6 +790,26 @@ export function createLessonsUI(ctx) {
     lastCell = el.dataset.cell;
     lastCaret = { cell: el.dataset.cell, start: el.selectionStart ?? el.value.length, end: el.selectionEnd ?? el.value.length };
   }
+  // SNT-WS-004: the caret/selection also moves through native pointer, arrow,
+  // Home/End, Shift+selection and focus transfer without an input event.
+  // Snapshot it before focus leaves the cell, and refresh after real changes.
+  if (typeof document !== "undefined") {
+    const rememberActiveCell = () => {
+      const active = document.activeElement;
+      if (active?.classList?.contains("sheetcell")) rememberSheetCaret(active);
+    };
+    document.addEventListener("pointerdown", rememberActiveCell, true);
+    document.addEventListener("mousedown", rememberActiveCell, true);
+    document.addEventListener("focusout", (e) => {
+      if (e.target?.classList?.contains("sheetcell")) rememberSheetCaret(e.target);
+    }, true);
+    for (const type of ["pointerup", "mouseup", "keyup", "click", "select"]) {
+      document.addEventListener(type, (e) => {
+        if (e.target?.classList?.contains("sheetcell")) rememberSheetCaret(e.target);
+      }, true);
+    }
+    document.addEventListener("selectionchange", rememberActiveCell, true);
+  }
   function sheetTool(kind) {
     const form = document.getElementById("item");
     const note = document.getElementById("sheetToolNote");
@@ -1023,19 +1043,24 @@ export function createLessonsUI(ctx) {
         const form = document.getElementById("item");
         if (!form || form.dataset.sheet === undefined) return;
         const active = document.activeElement;
-        const target =
-          (active?.classList?.contains("sheetcell") ? active : null) ??
-          (lastCell ? form.querySelector(`.sheetcell[data-cell="${lastCell}"]`) : null) ??
-          form.querySelector(".sheetcell");
+        const activeCell = active?.classList?.contains("sheetcell") ? active : null;
+        const target = activeCell ?? (lastCell ? form.querySelector(`.sheetcell[data-cell="${lastCell}"]`) : null) ?? form.querySelector(".sheetcell");
         if (!target) return;
+        // Use the live selection when the cell still has focus; when a
+        // reference button has taken focus, use the snapshot taken just
+        // before that focus transfer (pointerdown/mousedown/focusout/keyup/
+        // selectionchange/select). Never rely on a previous edit position.
         const known = lastCaret?.cell === target.dataset.cell ? lastCaret : null;
-        const start = known ? known.start : target.selectionStart ?? target.value.length;
-        const end = known ? known.end : target.selectionEnd ?? start;
+        const live = activeCell === target && Number.isInteger(target.selectionStart) ? { start: target.selectionStart, end: target.selectionEnd ?? target.selectionStart } : null;
+        const fallback = Number.isInteger(target.selectionStart) ? target.selectionStart : target.value.length;
+        const start = live ? live.start : known ? known.start : fallback;
+        const end = live ? live.end : known ? known.end : Number.isInteger(target.selectionEnd) ? target.selectionEnd : start;
         const insert = target.value === "" ? "=" + arg : arg;
         target.focus();
         target.setRangeText(insert, start, end, "end");
         target.selectionStart = target.selectionEnd = start + insert.length;
         input(target);
+        rememberSheetCaret(target);
         const note = document.getElementById("sheetToolNote");
         if (note) note.textContent = `Inserted ${arg} into ${target.dataset.cell}.`;
         return;

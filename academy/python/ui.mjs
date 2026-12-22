@@ -38,6 +38,9 @@ export function createPythonUI(ctx) {
   let operationKind = null; // "run" | "check" (tests)
   let operationPending = false;
   let operationCancelled = false;
+  let activeOp = 0;
+  let opSeq = 0;
+  let clientRunActive = false;
   let pyPane = "brief";
   let pyRenderKey = null;
   // Storage: IndexedDB (format 2, python/idb.mjs), opened once per page
@@ -262,6 +265,60 @@ export function createPythonUI(ctx) {
     // Only replace real test verdicts; a refusal/not-run notice (li.muted) already says to run again.
     if (tests && tests.querySelector("li.pass, li.fail")) tests.innerHTML = '<li class="muted">Draft changed since the last check. Check my answer again for this code.</li>';
   }
+
+  // ---------- Operation identity (SNT-WS-002/003) ----------
+  function editorIdentity() {
+    const el = document.getElementById("pyCode");
+    if (!el) return null;
+    if (el.dataset.project) return { kind: "project", project: el.dataset.project, path: el.dataset.path ?? "" };
+    if (el.dataset.exercise) return { kind: "exercise", exercise: el.dataset.exercise };
+    return null;
+  }
+  function projectStamp(projectId) {
+    const p = st().project(projectId);
+    if (!p) return "";
+    return JSON.stringify({ entry: p.entry, files: Object.keys(p.files).sort().map((path) => [path, p.files[path].head]) });
+  }
+  function captureExerciseLaunch(ex) {
+    const el = document.getElementById("pyCode");
+    return { kind: "exercise", exerciseId: ex.id, code: el?.value ?? "", revision: editRevision };
+  }
+  function captureProjectLaunch(projectId, path) {
+    const el = document.getElementById("pyCode");
+    return { kind: "project", projectId, path, code: el?.value ?? "", revision: editRevision, stamp: projectStamp(projectId) };
+  }
+  function launchActivityMatches(launch) {
+    const ed = editorIdentity();
+    if (!ed) return false;
+    if (launch.kind === "exercise") return ed.kind === "exercise" && ed.exercise === launch.exerciseId;
+    return ed.kind === "project" && ed.project === launch.projectId && ed.path === launch.path;
+  }
+  function launchStillCurrent(launch) {
+    if (!launchActivityMatches(launch)) return false;
+    if (editRevision !== launch.revision) return false;
+    const el = document.getElementById("pyCode");
+    if (!el || el.value !== launch.code) return false;
+    if (launch.kind === "project" && projectStamp(launch.projectId) !== launch.stamp) return false;
+    return true;
+  }
+  function discardStaleResult(launch, withTests) {
+    // Only touch a screen that still belongs to the launched activity; a new
+    // activity's page must stay untouched by the old operation.
+    if (!launchActivityMatches(launch)) return;
+    pending = [];
+    const c = document.getElementById("pyConsole");
+    if (c) c.textContent = "";
+    const explain = document.getElementById("pyExplain");
+    if (explain) explain.textContent = "";
+    const figures = document.getElementById("pyFigures");
+    if (figures) figures.textContent = "";
+    if (withTests) {
+      const tests = document.getElementById("pyTests");
+      if (tests) tests.innerHTML = '<li class="muted">Draft or activity changed since this check started. No result is shown for the current text; check again when ready.</li>';
+    }
+    setStatus("Draft or activity changed — result discarded.");
+    showResult("stale", "Result discarded — the draft changed", "The result belongs to an earlier version. Nothing was recorded for the current text; run again when ready.");
+  }
   function wsPanesHtml() {
     return `<div class="ws-panes" role="tablist" aria-label="Workspace panels">${[["brief", "Task"], ["main", "Code"], ["out", "Console"]]
       .map(([k, label]) => `<button type="button" role="tab" data-action="py-pane-${k}" data-pane-key="${k}" aria-selected="${pyPane === k}" tabindex="${pyPane === k ? 0 : -1}">${label}</button>`)
@@ -362,7 +419,10 @@ export function createPythonUI(ctx) {
     rerender(ex, "#pyQuestions .tiny");
     setStatus(`${a.passed} / ${a.total} right`);
     const el = document.getElementById("pyTests");
-    if (el) el.innerHTML = `<li class="muted tiny">${a.passed} / ${a.total} right. ${esc(status(st(), ex.id).label)}.</li>`;
+    if (el) {
+      const label = a.ok ? attemptOutcome(st(), ex.id, a).label : status(st(), ex.id).label;
+      el.innerHTML = `<li class="muted tiny">${a.passed} / ${a.total} right. ${esc(label)}.</li>`;
+    }
   }
 
   // Open project: self-assessed with a grid and reviewed, never auto-graded.
@@ -459,31 +519,51 @@ export function createPythonUI(ctx) {
 
   async function execute(ex, withTests) {
     if (running || operationPending) return;
+    const token = ++opSeq;
+    activeOp = token;
     operationKind = withTests ? "check" : "run";
     operationPending = true;
     operationCancelled = false;
+    clientRunActive = false;
     runPhase = "loading";
     resetResult();
-    const code = document.getElementById("pyCode")?.value ?? "";
+    // Capture the code, revision and activity together BEFORE any await
+    // (runner startup, data files, execution, storage confirmation).
+    const launch = captureExerciseLaunch(ex);
+    const code = launch.code;
     saveNow(ex.id, code, withTests ? "test" : "run");
     syncRunUi();
     if (!(await ensureRunner())) {
+      if (activeOp !== token) return;
       operationPending = false;
       operationKind = null;
+      activeOp = 0;
       runPhase = runnerState === "failed" ? "error" : "unavailable";
       syncRunUi();
       finishRuns();
       return;
     }
+    if (activeOp !== token) return;
     if (operationCancelled) {
       operationPending = false;
       operationKind = null;
       running = false;
+      activeOp = 0;
       runPhase = "stopped";
       setStatus("Stopped — that is not a failure. Your code is kept.");
       showResult("neutral", "Stopped by you — not evaluated", "Nothing was recorded; your draft is kept.");
       syncRunUi();
       finishRuns();
+      return;
+    }
+    if (!launchStillCurrent(launch)) {
+      operationPending = false;
+      operationKind = null;
+      activeOp = 0;
+      runPhase = "stale";
+      discardStaleResult(launch, withTests);
+      syncRunUi();
+      if (launchActivityMatches(launch)) finishRuns();
       return;
     }
     running = true;
@@ -497,13 +577,14 @@ export function createPythonUI(ctx) {
     document.getElementById("pyFigures").textContent = "";
     setStatus(withTests ? "Running your code, then the tests…" : "Running…");
     lastSeed = 1 + Math.floor(Math.random() * 2_000_000_000);
-    const runRevision = editRevision;
     let extra = {};
     try {
       extra = await loadDataFiles(ex.dataFiles);
     } catch (e) {
+      if (activeOp !== token) return;
       running = false;
       operationKind = null;
+      activeOp = 0;
       runPhase = "error";
       setStatus("The data files of this activity could not be loaded: " + e.message);
       showResult("neutral", "Not evaluated — data files unavailable", "Nothing was run or recorded. " + e.message);
@@ -511,13 +592,56 @@ export function createPythonUI(ctx) {
       finishRuns();
       return;
     }
+    if (activeOp !== token) return;
+    if (operationCancelled) {
+      running = false;
+      operationKind = null;
+      activeOp = 0;
+      runPhase = "stopped";
+      setStatus("Stopped — that is not a failure. Your code is kept.");
+      showResult("neutral", "Stopped by you — not evaluated", "Nothing was recorded; your draft is kept.");
+      syncRunUi();
+      finishRuns();
+      return;
+    }
+    if (!launchStillCurrent(launch)) {
+      running = false;
+      operationKind = null;
+      activeOp = 0;
+      runPhase = "stale";
+      discardStaleResult(launch, withTests);
+      syncRunUi();
+      if (launchActivityMatches(launch)) finishRuns();
+      return;
+    }
     const files = Object.entries({ ...(ex.files ?? {}), ...extra }).map(([name, text]) => ({ name, bytes: new TextEncoder().encode(text).buffer }));
     pending = [];
-    const r = await client.run(code, { files, tests: withTests ? { code: ex.tests, seed: lastSeed } : null, timeoutMs: ex.timeoutMs ?? 8000, argv: ex.argv ?? [], onOutput: out });
+    clientRunActive = true;
+    const r = await client.run(code, { files, tests: withTests ? { code: ex.tests, seed: lastSeed } : null, timeoutMs: ex.timeoutMs ?? 8000, argv: ex.argv ?? [], onOutput: (kind, text) => { if (activeOp === token) out(kind, text); } });
+    clientRunActive = false;
     running = false;
     operationKind = null;
+    if (activeOp !== token) return;
+    if (!launchStillCurrent(launch)) {
+      activeOp = 0;
+      runPhase = "stale";
+      discardStaleResult(launch, withTests);
+      syncRunUi();
+      if (launchActivityMatches(launch)) finishRuns();
+      return;
+    }
+    if (operationCancelled && r.type !== "stopped") {
+      activeOp = 0;
+      runPhase = "stopped";
+      setStatus("Stopped — that is not a failure. Your code is kept.");
+      showResult("neutral", "Stopped by you — not evaluated", "Nothing was recorded; your draft is kept.");
+      syncRunUi();
+      finishRuns();
+      return;
+    }
     flushOut();
     if (r.type === "rejected") {
+      activeOp = 0;
       runPhase = "error";
       setStatus(r.message === "busy" ? "Python is still busy: wait or press Stop." : "The runner refused this run (" + r.message + ").");
       if (withTests) {
@@ -525,14 +649,6 @@ export function createPythonUI(ctx) {
         if (testsEl) testsEl.innerHTML = `<li class="fail">The tests did not run: the runner refused this run.</li>`;
       }
       showResult("neutral", "Not evaluated — runner refused this run", "Nothing was checked or recorded. Your code is kept.");
-      syncRunUi();
-      finishRuns();
-      return;
-    }
-    if (withTests && editRevision !== runRevision) {
-      runPhase = "stale";
-      setStatus("Editor changed while the check was running — result discarded.");
-      showResult("stale", "Result discarded — draft changed while running", "The checks finished after the code was edited. Nothing was recorded for the current text; run Check my answer again.");
       syncRunUi();
       finishRuns();
       return;
@@ -568,9 +684,11 @@ export function createPythonUI(ctx) {
       img.src = "data:image/png;base64," + png;
       document.getElementById("pyFigures").append(img);
     }
-    if (withTests) await showTests(ex, r);
+    if (withTests) await showTests(ex, r, { token, launch });
+    if (activeOp !== token) return;
+    activeOp = 0;
     syncRunUi();
-    finishRuns();
+    if (launchActivityMatches(launch)) finishRuns();
   }
 
   function showExplain(x) {
@@ -579,7 +697,27 @@ export function createPythonUI(ctx) {
     el.innerHTML = `<div class="pyexplain"><p><strong>${esc(x.type)}${x.line ? ` · line ${x.line}` : ""}</strong> — ${esc(x.what)}</p><p>${esc(x.fix)}</p>${x.mobile.length ? `<p class="tiny muted">On mobile: ${x.mobile.map((u) => esc(MOBILE_TITLES[u] ?? u)).join(", ")}</p>` : ""}</div>`;
   }
 
-  async function showTests(ex, r) {
+  // SNT-WS-001: assistance of a SPECIFIC attempt, using the same policy
+  // python@2 rule as evidence.mjs (a hint expires only after a later reset
+  // AND helpWindowDays; a seen solution never expires).
+  function applicableHelpForAttempt(s, exerciseId, at) {
+    const resets = s
+      .revisions(exerciseId)
+      .filter((r) => r.kind === "reset")
+      .map((r) => r.at);
+    const lineage = resets.filter((t) => t <= at).sort().at(-1) ?? "";
+    const windowMs = PY_POLICY.helpWindowDays * 86_400_000;
+    const expired = (h) => (h.type !== "solution" || PY_POLICY.solutionExpires) && lineage > h.at && Date.parse(at) - Date.parse(h.at) >= windowMs;
+    return s.helpOf(exerciseId).filter((h) => h.at <= at && !expired(h));
+  }
+  function attemptOutcome(s, exerciseId, attempt) {
+    const help = applicableHelpForAttempt(s, exerciseId, attempt.at);
+    if (help.some((h) => h.type === "solution")) return { level: "solution", outcome: "solution", label: "Passed after seeing the solution" };
+    if (help.length) return { level: "hints", outcome: "with-help", label: `Passed with ${help.length} hint${help.length > 1 ? "s" : ""}` };
+    return { level: "independent", outcome: "independent", label: "Passed on your own" };
+  }
+
+  async function showTests(ex, r, opCtx = {}) {
     const el = document.getElementById("pyTests");
     if (!el) return;
     if (!r.tests) {
@@ -614,8 +752,14 @@ export function createPythonUI(ctx) {
         why = err?.message ?? s.problem() ?? "Storage failed.";
       }
     }
+    if (opCtx.token !== undefined && activeOp !== opCtx.token) return;
+    if (opCtx.launch && !launchStillCurrent(opCtx.launch)) {
+      discardStaleResult(opCtx.launch, true);
+      return;
+    }
+    const currentOutcome = persisted && a.ok ? attemptOutcome(s, ex.id, a) : null;
     const summary = persisted
-      ? `${a.passed} / ${a.total} passed. ${a.ok ? esc(status(s, ex.id).label) + "." : "Fix one test at a time, starting with the first."}`
+      ? `${a.passed} / ${a.total} passed. ${a.ok ? esc(currentOutcome.label) + "." : "Fix one test at a time, starting with the first."}`
       : `${a.passed} / ${a.total} test details shown. Not saved — not confirmed as evidence: ${esc(why)}`;
     el.innerHTML =
       r.tests.map((t) => `<li class="${t.ok ? "pass" : "fail"}"><span>${esc(t.doc)}</span>${t.ok ? "" : `<br><span class="tiny">${esc(t.message)}</span>`}</li>`).join("") +
@@ -627,10 +771,9 @@ export function createPythonUI(ctx) {
     }
     if (a.ok) {
       setStatus("All tests passed on these cases");
-      const label = status(s, ex.id).label;
-      const solutionSeen = /solution/i.test(label);
-      const withHints = /hint|with help/i.test(label);
-      const outcome = solutionSeen ? "solution" : withHints ? "with-help" : "independent";
+      const { level, outcome } = currentOutcome;
+      const solutionSeen = level === "solution";
+      const withHints = level === "hints";
       const heading = solutionSeen ? "Passed after seeing the solution" : withHints ? "Passed with help" : "Passed on your own";
       const detail = solutionSeen
         ? "All checks passed, but the solution was consulted: saved as with help, not as independent evidence. Your passport shows the real policy result."
@@ -671,6 +814,25 @@ export function createPythonUI(ctx) {
       el.textContent = "Saved on this device";
     }
   }
+  function showInputSaveState(el) {
+    if (!el) return;
+    const s = st();
+    const err = backing?.error?.();
+    if (s.readOnly()) {
+      el.dataset.state = "readonly";
+      const msg = s.problem();
+      el.textContent = msg ? (/^Not saved\b/i.test(msg) ? msg : "Not saved: " + msg) : "Not saved in this tab";
+      return;
+    }
+    const problem = err?.message ?? s.problem();
+    if (problem) {
+      el.dataset.state = "notsaved";
+      el.textContent = /^Not saved\b/i.test(problem) ? problem : "Not saved: " + problem;
+      return;
+    }
+    el.dataset.state = "saving";
+    el.textContent = "Saving…";
+  }
   function saveNow(id, code, kind = "autosave") {
     const s = st();
     const ok = s.save(id, code, kind);
@@ -678,8 +840,8 @@ export function createPythonUI(ctx) {
     if (!el) return ok;
     if (s.readOnly() || (!ok && s.problem())) {
       el.dataset.state = s.readOnly() ? "readonly" : "notsaved";
-      const msg = s.problem() ?? "Not saved";
-      el.textContent = s.readOnly() || /^Not saved\b/i.test(msg) ? msg : "Not saved: " + msg;
+      const msg = s.problem() ?? (s.readOnly() ? "Not saved in this tab" : "Not saved");
+      el.textContent = /^Not saved\b/i.test(msg) ? msg : "Not saved: " + msg;
     } else showSaved(el);
     return ok;
   }
@@ -841,7 +1003,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     // Never reuse the saved program: start from the starting code (the old
     // code stays in the history, as for any reset).
     const s = st();
-    if (ex.kind !== "questions" && s.code(exId) !== undefined && s.code(exId) !== ex.starter) s.save(exId, ex.starter, "reset");
+    if (ex.kind !== "questions" && s.code(exId) !== undefined && s.code(exId) !== ex.starter) {
+      s.save(exId, ex.starter, "reset");
+      editRevision++;
+    }
     if (view[exId]) view[exId].confirmReset = false;
     return ctx.go("python:" + exId, "#pyTitle");
   }
@@ -1092,9 +1257,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
 
   async function runProject(withTests) {
     if (running || operationPending || !pj.id) return;
+    const token = ++opSeq;
+    activeOp = token;
     operationKind = withTests ? "check" : "run";
     operationPending = true;
     operationCancelled = false;
+    clientRunActive = false;
     runPhase = "loading";
     resetResult();
     if (timer) {
@@ -1102,7 +1270,6 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       timer = null;
     }
     pendingEdit = null;
-    const runRevision = editRevision;
     const statusEl = document.getElementById("pyStatus");
     if (statusEl) {
       delete statusEl.dataset.rejectionToken;
@@ -1111,23 +1278,39 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     }
     const save = saveProjectForRun(withTests ? "test" : "run");
     const p = st().project(pj.id);
+    const launch = captureProjectLaunch(pj.id, pj.path);
+    const runRevision = launch.revision;
     const done = () => { finishRuns(); syncRunUi(); };
     syncRunUi();
     if (!(await ensureRunner())) {
+      if (activeOp !== token) return;
       operationPending = false;
       operationKind = null;
+      activeOp = 0;
       runPhase = runnerState === "failed" ? "error" : "unavailable";
       done();
       return;
     }
+    if (activeOp !== token) return;
     if (operationCancelled) {
       operationPending = false;
       operationKind = null;
       running = false;
+      activeOp = 0;
       runPhase = "stopped";
       setStatus("Stopped — your files are kept.");
       showResult("neutral", "Stopped by you — not evaluated", "Nothing ran; your project files are kept.");
       done();
+      return;
+    }
+    if (!launchStillCurrent(launch)) {
+      operationPending = false;
+      operationKind = null;
+      activeOp = 0;
+      runPhase = "stale";
+      discardStaleResult(launch, withTests);
+      syncRunUi();
+      if (launchActivityMatches(launch)) finishRuns();
       return;
     }
     running = true;
@@ -1141,12 +1324,32 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     setStatus(withTests ? "Running your tests…" : `Running ${p.entry}…`);
     pending = [];
     const files = runFiles(p);
-    const r = await client.run(files.find((x) => x.path === p.entry).text, { timeoutMs: 20000, project: { entry: p.entry, files, ...(withTests ? { runTests: true } : {}) }, onOutput: out });
+    clientRunActive = true;
+    const r = await client.run(files.find((x) => x.path === p.entry).text, { timeoutMs: 20000, project: { entry: p.entry, files, ...(withTests ? { runTests: true } : {}) }, onOutput: (kind, text) => { if (activeOp === token) out(kind, text); } });
+    clientRunActive = false;
     running = false;
     operationKind = null;
+    if (activeOp !== token) return;
+    if (!launchStillCurrent(launch)) {
+      activeOp = 0;
+      runPhase = "stale";
+      discardStaleResult(launch, withTests);
+      syncRunUi();
+      if (launchActivityMatches(launch)) finishRuns();
+      return;
+    }
+    if (operationCancelled && r.type !== "stopped") {
+      activeOp = 0;
+      runPhase = "stopped";
+      setStatus("Stopped — your files are kept.");
+      showResult("neutral", "Stopped by you — not evaluated", "Nothing was recorded as evidence; your project files are kept.");
+      done();
+      return;
+    }
     flushOut();
     const secs = ((r.wallMs ?? 0) / 1000).toFixed(2);
     if (r.type === "rejected") {
+      activeOp = 0;
       // A "bad project file" rejection of an inert .html project can come
       // from an older cached Runner just after an update, but not always:
       // keep the cache explanation provisional (QA-005) and never promise a
@@ -1230,6 +1433,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         showResult("neutral", t.length ? `Own tests finished — ${passed} / ${t.length} passed` : "No test file found — nothing evaluated", "These are your own tests: they show what you chose to check, not a grade or passport evidence.");
       }
     }
+    activeOp = 0;
     done();
   }
 
@@ -1264,6 +1468,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       }
       case "pjfile":
         saveProjectNow();
+        editRevision++;
         Object.assign(pj, { path: arg, confirmDelete: null, message: "" });
         return projectRerender();
       case "pjadd": {
@@ -1272,7 +1477,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         const bad = checkPath(path);
         if (bad) return (pj.message = `“${path}”: ${bad}.`), projectRerender("#pyNewFile");
         const r = s.saveProjectFile(pj.id, path, "", "start");
-        if (r.ok) pj.path = path;
+        if (r.ok) {
+          pj.path = path;
+          editRevision++;
+        }
         return show(r, `${path} added.`);
       }
       case "pjdel":
@@ -1281,16 +1489,28 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       case "pjdelno":
         pj.confirmDelete = null;
         return projectRerender();
-      case "pjdelyes":
+      case "pjdelyes": {
         pj.confirmDelete = null;
         saveProjectNow();
-        return show(s.deleteProjectFile(pj.id, arg), `${arg} moved to “Deleted files”.`);
-      case "pjrestore":
-        return show(s.restoreProjectFile(pj.id, Number(arg)), "File restored.");
-      case "pjentry":
-        return show(s.setProjectEntry(pj.id, arg), `${arg} is now the entry point.`);
-      case "pjrev":
-        return show(s.restoreProjectRevision(pj.id, pj.path, arg), "That version is back on top.");
+        const r = s.deleteProjectFile(pj.id, arg);
+        if (r.ok) editRevision++;
+        return show(r, `${arg} moved to “Deleted files”.`);
+      }
+      case "pjrestore": {
+        const r = s.restoreProjectFile(pj.id, Number(arg));
+        if (r.ok) editRevision++;
+        return show(r, "File restored.");
+      }
+      case "pjentry": {
+        const r = s.setProjectEntry(pj.id, arg);
+        if (r.ok) editRevision++;
+        return show(r, `${arg} is now the entry point.`);
+      }
+      case "pjrev": {
+        const r = s.restoreProjectRevision(pj.id, pj.path, arg);
+        if (r.ok) editRevision++;
+        return show(r, "That version is back on top.");
+      }
       case "pjrun":
         return runProject(false);
       case "pjtest":
@@ -1357,6 +1577,21 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
           setStatus("Stopped — that is not a failure. Your code is kept.");
           showResult("neutral", "Stopped by you — not evaluated", "Nothing was recorded; your draft is kept.");
           syncRunUi();
+        } else if (running && !clientRunActive) {
+          // Preparation before client.run() (e.g. loadDataFiles): there is no
+          // Runner request to interrupt yet, so cancel immediately and make
+          // any late resolution of the preparation inert.
+          operationCancelled = true;
+          running = false;
+          operationKind = null;
+          activeOp = 0;
+          runPhase = "stopped";
+          setStatus("Stopped — that is not a failure. Your code is kept.");
+          showResult("neutral", "Stopped by you — not evaluated", "Nothing was recorded; your draft is kept.");
+          syncRunUi();
+          finishRuns();
+        } else if (running && clientRunActive) {
+          operationCancelled = true;
         }
         client.stop();
         return;
@@ -1383,11 +1618,23 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       case "resetno":
         view[arg].confirmReset = false;
         return rerender(ex, '[data-action^="py-reset-"]');
-      case "resetyes":
+      case "resetyes": {
         view[arg].confirmReset = false;
-        saveNow(ex.id, document.getElementById("pyCode").value, "autosave");
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        pendingEdit = null;
+        const current = document.getElementById("pyCode").value;
+        saveNow(ex.id, current, "autosave");
         st().save(ex.id, ex.starter, "reset");
-        return rerender(ex, "#pyCode", true);
+        editRevision++;
+        if (!running && !operationPending) runPhase = "idle";
+        rerender(ex, "#pyCode", true);
+        const testsEl = document.getElementById("pyTests");
+        if (testsEl) testsEl.innerHTML = '<li class="muted">Starting code restored. Run the tests to check this version.</li>';
+        return;
+      }
       case "export":
         return ex && download("main.py", new Blob([document.getElementById("pyCode").value], { type: "text/x-python" }));
       case "zip": {
@@ -1414,14 +1661,16 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
   }
   function rerender(ex, focus, codeFromStore = false) {
     const code = document.getElementById("pyCode")?.value;
-    const consoleNodes = document.getElementById("pyConsole")?.cloneNode(true);
-    const resultNode = document.getElementById("pyResult")?.cloneNode(true);
-    const keep = ["pyExplain", "pyTests", "pyFigures"].map((id) => document.getElementById(id)?.innerHTML);
+    const consoleNodes = codeFromStore ? null : document.getElementById("pyConsole")?.cloneNode(true);
+    const resultNode = codeFromStore ? null : document.getElementById("pyResult")?.cloneNode(true);
+    const keep = codeFromStore ? [] : ["pyExplain", "pyTests", "pyFigures"].map((id) => document.getElementById(id)?.innerHTML);
     ctx.go("python:" + ex.id, focus);
     if (!codeFromStore && code !== undefined) document.getElementById("pyCode").value = code;
     if (consoleNodes) document.getElementById("pyConsole").replaceWith(consoleNodes);
-    ["pyExplain", "pyTests", "pyFigures"].forEach((id, i) => keep[i] !== undefined && (document.getElementById(id).innerHTML = keep[i]));
-    if (resultNode) document.getElementById("pyResult")?.replaceWith(resultNode);
+    if (!codeFromStore) {
+      ["pyExplain", "pyTests", "pyFigures"].forEach((id, i) => keep[i] !== undefined && (document.getElementById(id).innerHTML = keep[i]));
+      if (resultNode) document.getElementById("pyResult")?.replaceWith(resultNode);
+    }
     syncRunUi();
   }
 
@@ -1444,8 +1693,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       pendingEdit = { exerciseId: el.dataset.exercise, value: el.value };
     }
     markResultStale();
-    const savedEl = document.getElementById("pySaved");
-    if (savedEl) savedEl.dataset.state = st().readOnly() ? "readonly" : "saving";
+    showInputSaveState(document.getElementById("pySaved"));
     timer = setTimeout(() => {
       timer = null;
       try {
