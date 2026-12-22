@@ -237,7 +237,7 @@ input[type="file"]::file-selector-button:hover {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-[data-motion="reduced"] *, [data-motion="reduced"] *::before { transition: none !important; animation: none !important; }
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after { transition: none !important; animation: none !important; }
 
 /* ---------- Shell & navigation (structure unchanged; identity only) ---------- */
 .shell {
@@ -3026,4 +3026,263 @@ button.sheetref:focus-visible {
   font: 800 var(--text-l)/1.25 var(--font-head);
   color: var(--ink);
   margin: 0 0 6px;
+}
+/* ---------- SENTIER V2 INTEGRATION 04 — global search, save indicator, settings ---------- */
+.top .search-trigger {
+  width: auto;
+  padding: 0 10px;
+  gap: 6px;
+}
+.search-trigger-label {
+  font: 700 var(--text-xs) var(--font-body);
+}
+.search-kbd {
+  font: 600 11px var(--font-mono);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 5px;
+  background: var(--surface-2);
+}
+.save-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 var(--text-xs) var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 230px;
+}
+.save-chip:hover {
+  background: var(--surface-2);
+}
+.save-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.save-chip .save-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--success);
+  flex: none;
+}
+.save-chip[data-save-state="saving"] .save-dot,
+.save-chip[data-save-state="loading"] .save-dot {
+  background: var(--warning);
+}
+.save-chip[data-save-state="notsaved"] .save-dot,
+.save-chip[data-save-state="storage-error"] .save-dot {
+  background: var(--danger);
+}
+.save-chip[data-save-state="readonly"] .save-dot {
+  background: var(--info);
+}
+.save-chip .save-short {
+  display: none;
+}
+.save-chip .save-full {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.save-panel {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  right: 16px;
+  width: min(430px, calc(100vw - 24px));
+  max-height: min(72vh, 620px);
+  overflow: auto;
+  z-index: 60;
+  padding: var(--space-4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-pop);
+}
+.save-panel[hidden] {
+  display: none;
+}
+.save-panel .sectionhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.save-panel .sectionhead h2 {
+  margin: 0;
+  font: 800 var(--text-l)/1.25 var(--font-head);
+}
+.save-engine-list {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+.save-panel .actions {
+  flex-wrap: wrap;
+}
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(9vh, 84px) 16px 24px;
+  background: rgba(15, 14, 20, 0.58);
+}
+.search-overlay[hidden] {
+  display: none;
+}
+.search-dialog {
+  width: min(680px, 100%);
+  max-height: min(80vh, 720px);
+  overflow: auto;
+  padding: var(--space-5);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-pop);
+}
+.search-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.search-dialog-head h2 {
+  margin: 0;
+  font: 800 var(--text-l)/1.25 var(--font-head);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.search-input {
+  width: 100%;
+  margin: 8px 0 6px;
+  font-size: var(--text-l);
+}
+#globalSearchResults {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.search-result {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 10px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.search-result:hover,
+.search-result.active,
+.search-result[aria-selected="true"] {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+.search-result:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.search-result-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.search-result-main strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.search-empty {
+  padding: 8px 2px;
+}
+.search-empty p {
+  margin: 4px 0;
+}
+tr.search-hit td {
+  background: var(--brand-soft);
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.range-row input[type="range"] {
+  width: min(280px, 100%);
+  accent-color: var(--action);
+}
+.range-row output {
+  font: 700 var(--text-s) var(--font-mono);
+  color: var(--ink);
+}
+[data-code-wrap="on"] #pyCode,
+[data-code-wrap="on"] .atlas-code,
+[data-code-wrap="on"] #atlasJsCode {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[data-code-wrap="on"] .cm-host .cm-content,
+[data-code-wrap="on"] .cm-host .cm-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .top .search-trigger {
+    width: 38px;
+    padding: 0;
+  }
+  .search-trigger-label,
+  .search-kbd {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .save-chip {
+    padding: 0 8px;
+    gap: 4px;
+    max-width: 140px;
+  }
+  .save-chip .save-full {
+    display: none;
+  }
+  .save-chip .save-short {
+    display: inline;
+  }
+  .search-overlay {
+    padding: 12px 8px 24px;
+  }
+  .search-dialog {
+    padding: var(--space-4);
+    max-height: 86vh;
+  }
+  .save-panel {
+    top: 64px;
+    right: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .save-chip {
+    max-width: 118px;
+    font-size: 11px;
+  }
+  .top {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
 }

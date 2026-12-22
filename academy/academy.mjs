@@ -23,8 +23,8 @@ import { createAtlasUI } from "./atlas/ui.mjs";
 import { isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
-import { atlasWorkItem } from "./atlas/content.mjs";
-import { getAtlasJsCurriculumItem } from "./atlas/js-curriculum-content.mjs";
+import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
+import { getAtlasJsCurriculumItem, ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
@@ -140,6 +140,44 @@ const todayData = { python: null, pythonLoaded: false, pythonError: null, atlas:
 let todayRefresh = null;
 let todayRefreshSeq = 0;
 const $ = (id) => document.getElementById(id);
+// Additive device-local preferences and export metadata (never part of any
+// backup format, never passed to labs as pedagogical data).
+const DEVICE_KEYS = Object.freeze({
+  themeMode: "skilltrail.academy.device.themeMode",
+  motion: "skilltrail.academy.device.reduceMotion",
+  codeSize: "skilltrail.academy.device.codeSize",
+  codeWrap: "skilltrail.academy.device.codeWrap",
+  lastExport: "skilltrail.academy.device.lastExport",
+});
+const LAST_EXPORT_SCHEMA = "skilltrail.academy.device-export-dates";
+const LAST_EXPORT_VERSION = 1;
+const EXPORT_SCOPE_LABELS = Object.freeze({
+  globalV2: "Global version 2 complete backup (Finance, Python, ATLAS and preferences)",
+  globalV1: "Global version 1 compatibility backup (Finance, Python and preferences; excludes ATLAS)",
+  financeNative: "Finance & Analytics native backup",
+  pythonNative: "Python workspace native backup",
+  atlasNative: "ATLAS native backup",
+});
+function readDeviceValue(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeDeviceValue(key, value) {
+  try {
+    if (value == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function sanitizeCodeSize(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 12 && n <= 20 ? n : null;
+}
 function labrows(all = false) {
   return labRows(registry.all(), all);
 }
@@ -834,6 +872,8 @@ function todayPage() {
         <ul>${info.unconfirmed.map((i) => `<li data-today-unconfirmed="${esc(i.key)}"><strong>${esc(i.section)}</strong> — ${esc(i.text)}</li>`).join("")}</ul>
       </div>`
     : "";
+  const reminder = returning ? backupReminderInfo() : null;
+  const reminderHtml = reminder ? `<p class="notice tiny" id="todayBackupReminder" role="status">${esc(reminder.text)} ${btn("Open Backup", "backup")}</p>` : "";
   const atlas = todayData.atlas;
   const jsUnavailable = Boolean(atlasUI && atlas && atlas.jsAvailable === false && atlas.jsHasData);
   let jsUnavailableHtml = "";
@@ -869,6 +909,7 @@ function todayPage() {
     ${issuesHtml}
     ${jsUnavailableHtml}
     ${unconfirmedHtml}
+    ${reminderHtml}
     ${info.state === "first" ? `<section class="welcome"><div class="stack"><span class="eyebrow">Welcome to Skilltrail Academy</span><h1>Practise real work, one step at a time.</h1><p class="muted lead">Spreadsheets, Python, web pages: here you do the work, and you get feedback on every attempt. Your work stays on this device.</p></div></section>` : ""}
     ${mainCard}
     ${info.state === "first" ? `<section class="stack" aria-labelledby="how-title"><h2 id="how-title">How Academy works</h2><ol class="how clean"><li><div><b>Learn</b> — pick a lab and follow its steps. Each step says how long it takes.</div></li><li><div><b>Missions</b> — when you are ready, solve a full professional business case.</div></li><li><div><b>Passport</b> — every skill you show is recorded, on your own or with help, under each lab's policy.</div></li></ol></section><div class="callout"><div>Already use the Skilltrail mobile app? It teaches the ideas; Academy is where you apply them. Progress is <b>not shared</b> between the two yet.</div></div>` : ""}
@@ -1006,28 +1047,41 @@ function learnPage() {
   </div>`;
 }
 function settingsPage() {
-  const dark = document.body.classList.contains("dark");
+  const themeMode = readThemeMode();
   let editor = false;
   try {
     editor = localStorage.getItem("skilltrail.academy.prefs.pyeditor") === "codemirror";
   } catch {}
+  const reduceMotion = readDeviceValue(DEVICE_KEYS.motion) === "reduced";
+  const codeSize = currentCodeSize();
+  const wrap = readDeviceValue(DEVICE_KEYS.codeWrap) === "on";
   return `<div id="settings">
-    <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Saved on this device and included in your backup. Only preferences that really exist are shown here.</p></div>
+    <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Preferences on this device. Historical theme and CodeMirror preferences keep their existing keys and backup behavior; new device preferences stay local and are never added to backup formats.</p></div>
     <section class="section card stack" aria-labelledby="settings-appearance"><h2 id="settings-appearance">Appearance</h2>
-      <div class="field"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${!dark}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${dark}">Dark</button></div></div>
-      <p class="tiny muted">Stored in the existing theme preference (light or dark) and restored on reload. The moon button in the header switches it from any screen.</p>
+      <div class="field"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${themeMode === "light"}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${themeMode === "dark"}">Dark</button><button type="button" id="settings-theme-system" data-action="settings-theme-system" aria-pressed="${themeMode === "system"}">System</button></div></div>
+      <p class="tiny muted">Light and dark use the existing theme preference (<code>skilltrail.academy.prefs.theme</code>, values light/dark) and restore on reload. System follows this device's appearance live without reloading and is stored in a separate device preference; it never overwrites or deletes the saved light/dark choice. The moon button in the header still switches light/dark.</p>
+      <label class="check"><input type="checkbox" id="settings-reduce-motion"${reduceMotion ? " checked" : ""}> Reduce animations</label>
+      <p class="tiny muted">Turns off transitions and animations in Academy on this device. Your system reduced-motion setting is always respected too. Stored as a device preference, not in backups.</p>
     </section>
     <section class="section card stack" aria-labelledby="settings-editor"><h2 id="settings-editor">Code editor</h2>
       <label class="check"><input type="checkbox" id="pyEditorPref"${editor ? " checked" : ""}> Use CodeMirror in Python projects (beta): syntax colours, line numbers, search.</label>
       <p class="tiny muted">Existing preference, shared with the Python projects page and included in backups.</p>
+      <div class="field"><label class="lbl" for="settings-code-size">Code size</label><div class="range-row"><input type="range" id="settings-code-size" min="12" max="20" step="1" value="${codeSize}" aria-describedby="settings-code-size-note"><output id="settings-code-size-value" for="settings-code-size">${codeSize}px</output></div></div>
+      <p class="tiny muted" id="settings-code-size-note">Between 12 and 20 pixels. Applies to the Python, ATLAS HTML/CSS and experimental JavaScript code editors on this device; stored as a device preference, not in backups.</p>
+      <label class="check"><input type="checkbox" id="settings-code-wrap"${wrap ? " checked" : ""}> Wrap long lines in code editors</label>
+      <p class="tiny muted">Display only: wrapping never changes your code or what a backup contains. Stored as a device preference, not in backups.</p>
+      <p class="tiny" id="settings-pref-status" role="status" aria-live="polite"></p>
     </section>
     <section class="section card stack" aria-labelledby="settings-keys"><h2 id="settings-keys">Keyboard shortcuts</h2>
       <div class="tablewrap"><table class="table"><caption class="sr">Shortcuts</caption><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
-        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></td><td>Run code in the Python / JavaScript editor</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd></td><td>Open global search (Ctrl/⌘+K stays with the optional CodeMirror editor when it has focus)</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></td><td>Run code in the Python / JavaScript editor (in Python, starts or stops the run/check)</td></tr>
         <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Indent / unindent in the editor</td></tr>
         <tr><td><kbd>Esc</kbd> then <kbd>Tab</kbd></td><td>Leave the editor</td></tr>
-        <tr><td>Arrow keys</td><td>Move between spreadsheet cells</td></tr>
+        <tr><td>Arrow keys, <kbd>Tab</kbd>, <kbd>Enter</kbd></td><td>Move between spreadsheet answer cells; Enter on the last cell checks the answer</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>D</kbd> / <kbd>R</kbd></td><td>Fill down / fill right a spreadsheet formula (or use the Fill down/right buttons)</td></tr>
         <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd></td><td>Search in the optional CodeMirror editor</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close search, the save-status panel, menus or open disclosures and return focus</td></tr>
       </tbody></table></div>
     </section>
   </div>`;
@@ -1083,7 +1137,7 @@ function library() {
     ) +
     `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button></div>` +
     (tab === "words"
-      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><div class="tablewrap"><table class="table"><caption class="sr">Academy words</caption><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${ACADEMY_WORDS.map(([w, d]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><div class="tablewrap"><table class="table"><caption class="sr">Academy words</caption><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`
       : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
   );
 }
@@ -1108,6 +1162,346 @@ function formulaItems(q) {
         .join("")
     : "<p>No matching formula.</p>";
 }
+
+// ---------- Lot 4 — Global local search (published content only) ----------
+const SEARCH_PAGES = Object.freeze([
+  { title: "Today", route: "today", subtitle: "What to do now: resume, reviews and practice", keywords: "today home overview resume what to do now saved work" },
+  { title: "Learn", route: "learn", subtitle: "Labs, chapters, lessons and your path", keywords: "learn labs finance python atlas path chapters lessons coming later" },
+  { title: "Missions", route: "missions", subtitle: "Professional finance missions and recommendations", keywords: "missions professional cases deep work recommendations" },
+  { title: "Passport", route: "passport", subtitle: "Skills, evidence and practice history", keywords: "passport skills evidence practice history levels" },
+  { title: "Library", route: "library", subtitle: "Formulas and Academy glossary", keywords: "library formulas glossary words definitions" },
+  { title: "Backup", route: "backup", subtitle: "Export or merge a backup file", keywords: "backup export import restore merge save download file" },
+  { title: "Settings", route: "settings", subtitle: "Theme, animations, code size, line wrap and shortcuts", keywords: "settings preferences theme dark light system motion code size wrap shortcuts" },
+  { title: "Reviews", route: "review", subtitle: "Optional reviews of earlier skills", keywords: "reviews review practice retention" },
+]);
+let searchOpen = false;
+let searchReturnFocus = null;
+let searchEntries = [];
+let searchResults = [];
+let searchActive = -1;
+let searchIndexReady = false;
+let searchBuildPromise = null;
+
+function searchNormalize(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/œ/gi, "oe")
+    .replace(/æ/gi, "ae")
+    .toLowerCase()
+    .replace(/[‐‑‒–—−]/g, "-")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+function searchCompact(value) {
+  return searchNormalize(value).replace(/ /g, "");
+}
+
+function buildSearchIndex() {
+  const entries = [];
+  const add = (entry) => {
+    const title = String(entry.title ?? "").trim();
+    if (!title) return;
+    const subtitle = String(entry.subtitle ?? "").trim();
+    const keywords = String(entry.keywords ?? "");
+    const blob = [title, subtitle, keywords, entry.category ?? ""].join(" ");
+    entries.push({
+      ...entry,
+      title,
+      subtitle,
+      titleN: searchNormalize(title),
+      titleC: searchCompact(title),
+      hayN: searchNormalize(blob),
+      hayC: searchCompact(blob),
+    });
+  };
+
+  for (const pageEntry of SEARCH_PAGES) add({ kind: "page", category: "Page", ...pageEntry });
+
+  for (const lesson of LESSONS) {
+    if (!lesson?.id || !lesson?.title) continue;
+    const chapter = CHAPTERS.find((c) => c.id === lesson.chapter)?.title ?? "";
+    const isMission = lesson.kind === "mission";
+    const formulaBits = lesson.formula ? [lesson.formula.name, lesson.formula.text, lesson.formula.note].filter(Boolean).join(" ") : "";
+    add({
+      kind: isMission ? "mission" : "lesson",
+      category: isMission ? "Mission" : "Finance lesson",
+      title: lesson.title,
+      subtitle: lesson.summary || chapter,
+      keywords: [chapter, lesson.summary ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
+      action: `l-lesson-${lesson.id}`,
+    });
+  }
+
+  formulas.forEach((f, fi) => {
+    add({
+      kind: "formula",
+      category: "Formula",
+      title: f[0],
+      subtitle: f[3],
+      keywords: [f[1], f[3], definitions[fi] ?? "", keys[fi] ?? "", "formula finance"].join(" "),
+      formulaIndex: fi,
+      query: f[0],
+    });
+  });
+  for (const lesson of LESSONS) {
+    if (!lesson?.formula?.text) continue;
+    const name = lesson.formula.name || "Formula";
+    add({
+      kind: "formula",
+      category: "Formula",
+      title: name,
+      subtitle: lesson.title,
+      keywords: [lesson.title, lesson.summary ?? "", lesson.formula.text, lesson.formula.note ?? "", "lesson formula"].join(" "),
+      lessonId: lesson.id,
+      query: lesson.title,
+    });
+  }
+
+  for (const [word, definition] of ACADEMY_WORDS) {
+    add({
+      kind: "word",
+      category: "Glossary",
+      title: word,
+      subtitle: definition,
+      keywords: definition + " academy word glossary",
+      word,
+    });
+  }
+
+  for (const exercise of Object.values(pyExerciseById ?? {})) {
+    if (!exercise?.id || !exercise?.title) continue;
+    const module = PY_MODULES.find((m) => m.id === exercise.module);
+    add({
+      kind: "python",
+      category: "Python exercise",
+      title: exercise.title,
+      subtitle: exercise.goal || module?.title || "Python workspace exercise",
+      keywords: [exercise.goal ?? "", module?.title ?? "", module?.summary ?? "", exercise.kind ?? "", "python code exercise workspace"].join(" "),
+      action: `py-open-${exercise.id}`,
+    });
+  }
+
+  if (atlasUI) {
+    for (const item of ATLAS_WORK_ITEMS) {
+      if (!item?.id || !item?.title) continue;
+      const module = ATLAS_MODULES.find((m) => m.id === item.moduleId);
+      add({
+        kind: "atlas",
+        category: item.kind === "project" ? "ATLAS project" : "ATLAS activity",
+        title: item.title,
+        subtitle: item.summary || module?.title || "ATLAS HTML/CSS workspace",
+        keywords: [item.summary ?? "", item.brief ?? "", module?.title ?? "", module?.summary ?? "", "atlas html css web page layout"].join(" "),
+        action: `atlas-open-${item.id}`,
+      });
+    }
+    if (todayData.atlas?.jsAvailable === true) {
+      for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
+        if (!item?.id || !item?.title) continue;
+        add({
+          kind: "atlas-js",
+          category: "Experimental JavaScript",
+          title: item.title,
+          subtitle: item.summary || "ATLAS experimental JavaScript Module 2",
+          keywords: [item.summary ?? "", item.brief ?? "", item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), "atlas javascript module 2 experimental"].join(" "),
+          action: `atlas-js-open-activity:${item.id}`,
+        });
+      }
+    }
+  }
+  return entries;
+}
+
+async function ensureSearchIndex() {
+  if (searchIndexReady) return;
+  if (!searchBuildPromise) {
+    searchBuildPromise = (async () => {
+      if (atlasUI && !todayData.atlasLoaded) {
+        try {
+          await refreshTodayData();
+        } catch {}
+      }
+      searchEntries = buildSearchIndex();
+      searchIndexReady = true;
+      searchBuildPromise = null;
+    })();
+  }
+  return searchBuildPromise;
+}
+
+function filterSearchEntries(query) {
+  const qn = searchNormalize(query);
+  const qc = searchCompact(query);
+  if (!qc) return [];
+  const scored = [];
+  for (const entry of searchEntries) {
+    let score = 0;
+    if (entry.titleC === qc) score = 1000;
+    else if (entry.titleC.startsWith(qc)) score = 800;
+    else if (entry.titleC.includes(qc)) score = 600;
+    else if (entry.hayC.includes(qc)) score = 300;
+    else {
+      const tokens = qn.split(" ").filter(Boolean);
+      if (tokens.length > 1 && tokens.every((tok) => entry.hayN.includes(tok))) score = 200;
+      else continue;
+    }
+    if (entry.titleN === qn) score += 120;
+    else if (entry.titleN.includes(qn)) score += 60;
+    const pos = entry.hayC.indexOf(qc);
+    if (pos >= 0) score += Math.max(0, 40 - Math.min(40, Math.floor(pos / 8)));
+    const kindWeight = { lesson: 8, formula: 7, python: 6, atlas: 5, "atlas-js": 4, mission: 3, word: 2, page: 1 };
+    score += kindWeight[entry.kind] ?? 0;
+    scored.push({ entry, score });
+  }
+  scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
+  return scored.map((x) => x.entry);
+}
+
+function searchResultHtml(entry, index, active) {
+  return `<button type="button" class="search-result" role="option" id="search-result-${index}" data-action="search-result" data-search-index="${index}" aria-selected="${active}" tabindex="-1"><span class="tag">${esc(entry.category)}</span><span class="search-result-main"><strong>${esc(entry.title)}</strong><span class="tiny muted">${esc(entry.subtitle)}</span></span></button>`;
+}
+
+function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
+  const results = $("globalSearchResults");
+  const status = $("globalSearchStatus");
+  const input = $("globalSearchInput");
+  if (!results || !status) return;
+  searchResults = [];
+  searchActive = -1;
+  if (input) input.removeAttribute("aria-activedescendant");
+  if (!searchIndexReady) {
+    status.textContent = "Preparing the local index…";
+    results.innerHTML = '<p class="search-empty tiny muted" role="status">Reading the published lessons, exercises, formulas and glossary on this device…</p>';
+    return;
+  }
+  const q = String(query ?? "").trim();
+  const qn = searchNormalize(q);
+  if (!qn) {
+    status.textContent = "Type to search published Academy content.";
+    results.innerHTML = `<div class="search-empty"><p><strong>Search published lessons, exercises, formulas, glossary words and pages.</strong></p><p class="tiny muted">Try <button type="button" class="linkish" data-action="search-example" data-query="CAC">CAC</button>, <button type="button" class="linkish" data-action="search-example" data-query="break-even">break-even</button>, <button type="button" class="linkish" data-action="search-example" data-query="percentages">percentages</button>, <button type="button" class="linkish" data-action="search-example" data-query="Python variables">Python variables</button> or <button type="button" class="linkish" data-action="search-example" data-query="Evidence">Evidence</button>.</p><p class="tiny muted">Local only. Your drafts, code, answers, notes, recommendations, histories and backups are never indexed or searched.</p></div>`;
+    return;
+  }
+  const all = filterSearchEntries(q);
+  const limit = 30;
+  searchResults = all.slice(0, limit);
+  if (!all.length) {
+    status.textContent = `No results for “${q}”.`;
+    results.innerHTML = `<div class="search-empty" role="status"><p><strong>No matching content.</strong></p><p class="tiny muted">Nothing in the published lessons, exercises, formulas, glossary or pages matches “${esc(q)}”. Try a shorter word, check the spelling, or browse <button type="button" class="linkish" data-action="learn-tab-finance">Learn</button>, <button type="button" class="linkish" data-action="book">Library</button> or <button type="button" class="linkish" data-action="mission">Missions</button>.</p></div>`;
+    return;
+  }
+  status.textContent = `${all.length} result${all.length === 1 ? "" : "s"} for “${q}”${all.length > limit ? ` (showing the first ${limit} ranked matches)` : ""}.`;
+  results.innerHTML = searchResults.map((entry, i) => searchResultHtml(entry, i, false)).join("");
+  updateSearchActive(-1);
+}
+
+function updateSearchActive(index) {
+  const input = $("globalSearchInput");
+  const results = $("globalSearchResults");
+  if (!results) return;
+  const buttons = [...results.querySelectorAll(".search-result")];
+  searchActive = index >= 0 && index < buttons.length ? index : -1;
+  buttons.forEach((b, i) => {
+    const selected = i === searchActive;
+    b.classList.toggle("active", selected);
+    b.setAttribute("aria-selected", String(selected));
+  });
+  if (input) {
+    if (searchActive >= 0) input.setAttribute("aria-activedescendant", `search-result-${searchActive}`);
+    else input.removeAttribute("aria-activedescendant");
+  }
+  if (searchActive >= 0) buttons[searchActive].scrollIntoView?.({ block: "nearest" });
+}
+
+async function openGlobalSearch() {
+  if (searchOpen) {
+    $("globalSearchInput")?.focus();
+    return;
+  }
+  setSavePanelOpen(false);
+  searchOpen = true;
+  const active = document.activeElement;
+  searchReturnFocus = active instanceof HTMLElement && active !== document.body ? active : $("globalSearchBtn");
+  const overlay = $("globalSearch");
+  const input = $("globalSearchInput");
+  if (!overlay || !input) return;
+  overlay.hidden = false;
+  input.value = "";
+  searchEntries = [];
+  searchResults = [];
+  searchIndexReady = false;
+  searchBuildPromise = null;
+  renderSearchResults("");
+  input.focus();
+  await ensureSearchIndex();
+  if (!searchOpen) return;
+  renderSearchResults(input.value);
+}
+
+function closeGlobalSearch(restoreFocus = true) {
+  if (!searchOpen) return;
+  searchOpen = false;
+  const overlay = $("globalSearch");
+  if (overlay) overlay.hidden = true;
+  $("globalSearchResults") && ($("globalSearchResults").innerHTML = "");
+  if (restoreFocus) {
+    const target = searchReturnFocus instanceof HTMLElement && searchReturnFocus.isConnected ? searchReturnFocus : $("globalSearchBtn");
+    target?.focus?.();
+  }
+}
+
+async function activateSearchResult(index) {
+  const entry = searchResults[index];
+  if (!entry) return;
+  closeGlobalSearch(false);
+  if (entry.kind === "formula") {
+    libraryTab = "formulas";
+    go("library", "#search");
+    const input = $("search");
+    if (input) {
+      input.value = entry.query ?? entry.title;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const list = $("formulaList");
+    const target = entry.lessonId ? list?.querySelector(`details[data-lesson="${entry.lessonId}"]`) : list?.querySelector(`details[data-index="${entry.formulaIndex}"]`);
+    if (target) {
+      target.open = true;
+      target.setAttribute("tabindex", "-1");
+      target.focus();
+      target.scrollIntoView?.({ block: "nearest" });
+    } else input?.focus();
+    return;
+  }
+  if (entry.kind === "word") {
+    libraryTab = "words";
+    go("library", "h1");
+    const rows = [...document.querySelectorAll("#libpanel tr[data-academy-word]")];
+    const row = rows.find((r) => r.dataset.academyWord === entry.word);
+    if (row) {
+      rows.forEach((r) => r.classList.remove("search-hit"));
+      row.classList.add("search-hit");
+      row.tabIndex = -1;
+      row.focus();
+      row.scrollIntoView?.({ block: "nearest" });
+    }
+    return;
+  }
+  if (entry.kind === "page") return go(entry.route, "h1");
+  if (entry.kind === "atlas" || entry.kind === "atlas-js") {
+    try {
+      await atlasUI?.whenReady?.();
+    } catch {}
+  }
+  if (entry.action) registry.click(entry.action);
+}
+
+function openSearchExample(query) {
+  const input = $("globalSearchInput");
+  if (!input) return;
+  input.value = query;
+  renderSearchResults(query);
+  input.focus();
+}
+
 // Legacy Career path destination: merged visually into Learn's "Your path".
 function career() {
   return learnPage();
@@ -1207,6 +1601,8 @@ function render() {
     main.innerHTML = html;
     main._html = html;
   }
+  if (page === "backup") restoreGlobalImportFileInput();
+  scheduleSaveIndicatorUpdate();
 }
 const definitions = [
   "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
@@ -1226,6 +1622,8 @@ const units = ["€", "€", "%", "×", "€"];
 const drafts = { train: {}, pro: {} },
   results = {};
 let store, state, returnMode;
+let financeBlockedMessage = null;
+let exportMetaWriteError = "";
 const pending = () => Object.keys(state.pending).length > 0;
 const fmtPlain = (n) => String(n);
 const fmt = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
@@ -1378,6 +1776,7 @@ const PAGE_ALIASES = { home: "today", skill: "passport", book: "library", missio
 function go(target, focus = "h1") {
   const from = page;
   target = PAGE_ALIASES[target] ?? target;
+  if (savePanelOpen) setSavePanelOpen(false);
   // Leaving a workspace screen flushes its bounded pending draft first, so
   // changing screen never drops typed work and Today reads the latest facts.
   const pendingFlush = [];
@@ -1471,6 +1870,150 @@ function download(at = new Date().toISOString()) {
   return bundle;
 }
 
+
+// ---------- Lot 4 — last backup download dates (additive device metadata) ----------
+// Stored separately from pedagogical data and never embedded in any backup
+// format. A date means "the browser download was initiated", nothing about
+// disk persistence.
+function parseValidDate(value) {
+  if (typeof value !== "string") return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+function readExportMetadata() {
+  let raw;
+  try {
+    raw = localStorage.getItem(DEVICE_KEYS.lastExport);
+  } catch {
+    return { readable: false, schemaOk: false, scopes: {}, invalidScopes: {}, problem: "Browser storage is unavailable; last backup download dates cannot be read or saved on this device." };
+  }
+  if (!raw) return { readable: true, schemaOk: true, scopes: {}, invalidScopes: {}, problem: "" };
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, problem: "The stored last backup download date is unreadable; no date is shown." };
+  }
+  if (!parsed || parsed.schema !== LAST_EXPORT_SCHEMA || parsed.version !== LAST_EXPORT_VERSION || !parsed.downloads || typeof parsed.downloads !== "object" || Array.isArray(parsed.downloads)) {
+    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, problem: "The stored last backup download date has an unexpected format; no date is shown." };
+  }
+  const now = Date.now();
+  const scopes = {};
+  const invalidScopes = {};
+  for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+    const value = parsed.downloads[scope];
+    if (value == null) continue;
+    const ms = parseValidDate(value);
+    if (ms == null) invalidScopes[scope] = "invalid";
+    else if (ms > now + 5 * 60 * 1000) invalidScopes[scope] = "future";
+    else scopes[scope] = new Date(ms).toISOString();
+  }
+  const problem = Object.keys(invalidScopes).length ? "A stored backup-download date is invalid or in the future; it is ignored and never used for a reminder." : "";
+  return { readable: true, schemaOk: true, scopes, invalidScopes, problem };
+}
+function recordExportDownload(scope) {
+  if (!Object.prototype.hasOwnProperty.call(EXPORT_SCOPE_LABELS, scope)) return false;
+  const at = new Date().toISOString();
+  const parsed = readExportMetadata();
+  const downloads = { ...(parsed.readable && parsed.schemaOk ? parsed.scopes : {}), [scope]: at };
+  exportMetaWriteError = "";
+  let ok = false;
+  try {
+    localStorage.setItem(DEVICE_KEYS.lastExport, JSON.stringify({ schema: LAST_EXPORT_SCHEMA, version: LAST_EXPORT_VERSION, downloads }));
+    ok = true;
+  } catch {
+    exportMetaWriteError = "The download started, but its last-download date could not be saved on this device.";
+  }
+  scheduleSaveIndicatorUpdate();
+  return ok;
+}
+function latestExportEntry(scopes, keys) {
+  let best = null;
+  for (const key of keys) {
+    const at = scopes?.[key];
+    const ms = parseValidDate(at);
+    if (at && ms != null && (!best || ms > best.ms)) best = { scope: key, at, ms };
+  }
+  return best;
+}
+function exportAgeDays(at) {
+  const ms = parseValidDate(at);
+  return ms == null ? null : Math.max(0, Math.floor((Date.now() - ms) / 86_400_000));
+}
+function formatExportDate(at) {
+  const ms = parseValidDate(at);
+  if (ms == null) return "";
+  return new Date(ms).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+}
+function globalCompleteExportEntry(info = readExportMetadata()) {
+  if (!info.readable || !info.schemaOk) return null;
+  const atlasAvailable = backupSectionPresence().atlas;
+  return latestExportEntry(info.scopes, atlasAvailable ? ["globalV2"] : ["globalV1", "globalV2"]);
+}
+function backupReminderInfo() {
+  const info = readExportMetadata();
+  if (!info.readable || !info.schemaOk) return null;
+  const atlasAvailable = backupSectionPresence().atlas;
+  const complete = globalCompleteExportEntry(info);
+  if (complete) {
+    const days = exportAgeDays(complete.at);
+    if (days != null && days >= 7) {
+      const scopeText = complete.scope === "globalV2"
+        ? "global version 2 complete backup" + (atlasAvailable ? ", including ATLAS" : "")
+        : "global version 1 compatibility backup" + (atlasAvailable ? "" : "; ATLAS is unavailable in this mode and is not included");
+      return { due: true, days, scope: complete.scope, at: complete.at, text: `Last backup download initiated ${days} days ago (${scopeText}). Later changes are not in that file.` };
+    }
+  } else if (atlasAvailable && info.scopes.globalV1) {
+    const days = exportAgeDays(info.scopes.globalV1);
+    if (days != null && days >= 7) {
+      return { due: true, days, scope: "globalV1", at: info.scopes.globalV1, incompleteOnly: true, text: `Only a global version 1 compatibility backup download was initiated ${days} days ago: it excludes ATLAS. No complete backup including ATLAS is recorded on this device. Later changes are not in that file.` };
+    }
+  }
+  return null;
+}
+function lastExportPanelHtml() {
+  const info = readExportMetadata();
+  const atlasAvailable = backupSectionPresence().atlas;
+  const complete = globalCompleteExportEntry(info);
+  const reminder = backupReminderInfo();
+  const rows = [];
+  if (info.readable && info.schemaOk) {
+    for (const [scope, label] of Object.entries(EXPORT_SCOPE_LABELS)) {
+      if (scope === "globalV2" && !atlasAvailable) {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> cannot be produced in this mode because ATLAS is unavailable. ${info.scopes[scope] ? "A previous download was initiated " + esc(formatExportDate(info.scopes[scope])) + "." : "Not recorded on this device."}</li>`);
+        continue;
+      }
+      if (scope === "atlasNative" && !atlasAvailable) {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> unavailable in this mode (ATLAS gate not enabled).</li>`);
+        continue;
+      }
+      if (info.invalidScopes[scope]) {
+        rows.push(`<li data-export-scope="${scope}" data-export-invalid="${esc(info.invalidScopes[scope])}"><strong>${esc(label)}:</strong> stored date is ${info.invalidScopes[scope] === "future" ? "in the future" : "invalid"} — not used.</li>`);
+      } else if (info.scopes[scope]) {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> ${esc(formatExportDate(info.scopes[scope]))} (initiated ${exportAgeDays(info.scopes[scope])} day${exportAgeDays(info.scopes[scope]) === 1 ? "" : "s"} ago)</li>`);
+      } else {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> not recorded on this device.</li>`);
+      }
+    }
+  }
+  const summary = !info.readable || !info.schemaOk
+    ? ""
+    : complete
+      ? `Last complete global backup download initiated: ${esc(formatExportDate(complete.at))} (${complete.scope === "globalV2" ? "global version 2" : "global version 1 compatibility"}). Later changes are not in that file.`
+      : atlasAvailable && info.scopes.globalV1
+        ? `Last global download was a version 1 compatibility backup (${esc(formatExportDate(info.scopes.globalV1))}), which excludes ATLAS. No complete backup including ATLAS is recorded on this device.`
+        : "No complete global backup download is recorded on this device yet.";
+  return `<div class="section panel card" id="lastBackupPanel" data-export-meta-state="${info.readable && info.schemaOk ? "ok" : "problem"}">
+    <h2>Last backup download initiated</h2>
+    <p class="tiny muted">This is the date the browser download was started for each scope — not proof that a file was written to disk, where it was saved, or that it is still present. Changes made after that download are not in that file. These dates are stored only on this device in a separate local preference and are not part of any backup format.</p>
+    ${exportMetaWriteError ? `<p class="notice" id="exportMetaWriteError" role="status">${esc(exportMetaWriteError)}</p>` : ""}
+    ${!info.readable || !info.schemaOk || info.problem ? `<p class="notice" id="lastBackupMetaProblem" role="status">${esc(info.problem)}</p>` : ""}
+    ${info.readable && info.schemaOk ? `<ul class="tiny" id="lastBackupScopes">${rows.join("")}</ul>` : ""}
+    <p class="tiny" id="lastBackupSummary">${summary}</p>
+    ${reminder ? `<p class="notice" id="backupAgeReminder" role="status">${esc(reminder.text)}</p>` : ""}
+  </div>`;
+}
+
 // ---------- Central Backup page (DR-001 + global backup v2) ----------
 // Availability comes from the common laboratory registry: labs register their
 // native backup adapters; preferences are owned by the shell. ATLAS stays
@@ -1512,7 +2055,10 @@ function globalJournalHtml() {
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
   const lines = (globalOutcome.lines ?? []).map((l) => `<p class="tiny">${esc(l)}</p>`).join("");
-  return `<div class="notice" id="globalOutcome" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(globalOutcome.title)}</strong></p>${lines}</div>`;
+  const title = globalOutcome.title ?? "";
+  const state = /incomplete/i.test(title) ? "incomplete" : /import complete/i.test(title) ? "complete" : /abandon|recovery notice/i.test(title) ? "neutral" : "failed";
+  const stateLabel = state === "complete" ? "Complete" : state === "incomplete" ? "Incomplete" : state === "failed" ? "Failed" : "Notice";
+  return `<div class="notice" id="globalOutcome" data-outcome-state="${state}" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(title)}</strong> <span class="tag">${stateLabel}</span></p>${lines}</div>`;
 }
 function journalConflictHtml() {
   if (!journalConflict) return "";
@@ -1526,7 +2072,7 @@ function journalConflictHtml() {
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
-  if (globalPreviewError) return `<p class="notice" role="alert" id="globalPreviewError"><strong>Nothing imported:</strong> ${esc(globalPreviewError)}</p>`;
+  if (globalPreviewError) return `<p class="notice" role="alert" id="globalPreviewError" data-preview-state="invalid"><span class="tag">Invalid file</span> <strong>Nothing imported:</strong> ${esc(globalPreviewError)}</p>`;
   if (!globalImport) return "";
   const { parsed, preview, fileName, size, resuming } = globalImport;
   const f = preview.finance,
@@ -1547,9 +2093,11 @@ function globalPreviewHtml() {
     parsed.version === VERSION_V2
       ? "Sections present: Finance &amp; Analytics, Python workspace, ATLAS, Preferences."
       : "Sections present: Finance &amp; Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section).";
-  return `<div id="globalPreviewBox" role="status">
+  const duplicatesTotal = f.duplicates + py.duplicates + pr.duplicates + (at ? at.duplicates : 0);
+  return `<div id="globalPreviewBox" role="status" data-preview-state="confirm">
   <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
   <p class="tiny">${sectionScope}</p>
+  <p class="tiny"><strong>To add:</strong> ${preview.totals.added} item${preview.totals.added === 1 ? "" : "s"} · <strong>Already here (skipped):</strong> ${duplicatesTotal} duplicate${duplicatesTotal === 1 ? "" : "s"} · <strong>Conflicts (your current version is kept):</strong> ${preview.conflicts.length}. <strong>Nothing has been written yet.</strong></p>
   ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
   <p><strong>Finance &amp; Analytics:</strong> ${f.added} new record${f.added === 1 ? "" : "s"}${f.extended ? ` (${f.extended} game${f.extended === 1 ? "" : "s"} continued further)` : ""}; ${f.duplicates} already present; ${f.conflicts} conflict${f.conflicts === 1 ? "" : "s"} (current kept).${sessionNote}${unreadableNote}</p>
   <p><strong>Python workspace:</strong> ${py.revisions} code/file revision${py.revisions === 1 ? "" : "s"}, ${py.attempts} attempt${py.attempts === 1 ? "" : "s"} and ${py.help} help record${py.help === 1 ? "" : "s"} to add; ${py.duplicates} already present; ${py.conflicts} conflict${py.conflicts === 1 ? "" : "s"} (current kept). Historical evaluation references and multi-file project histories are kept.${py.dropped ? ` ${py.dropped} old record${py.dropped === 1 ? "" : "s"} would be dropped by native caps.` : ""}</p>
@@ -1561,7 +2109,7 @@ function globalPreviewHtml() {
       ? '<span class="tiny">This tab is read-only (another tab is active). Reload it before importing.</span>'
       : globalBusy
         ? '<span class="tag">Importing…</span>'
-        : btn("Import " + preview.totals.added + " item" + (preview.totals.added === 1 ? "" : "s"), "global-import-confirm", true) + btn("Cancel", "global-import-cancel")
+        : btn("Back up my current work first", "backup-export-before-import") + btn("Import " + preview.totals.added + " item" + (preview.totals.added === 1 ? "" : "s"), "global-import-confirm", true) + btn("Cancel", "global-import-cancel")
   }</div></div>`;
 }
 function backupPage() {
@@ -1576,22 +2124,23 @@ function backupPage() {
   <li><strong>Preferences</strong> — available (localStorage): supported theme and Python editor preferences.</li>
   </ul>`;
   const primaryButtons = atlasAvailable
-    ? btn("Export all my Skilltrail data (global v2)", "global-export", true) + btn("Export global v1 compatibility (QA6 — no ATLAS)", "global-export-v1")
-    : btn("Export all my Skilltrail data (global v1 compatibility — ATLAS unavailable)", "global-export", true) + btn("Export global v1 compatibility (QA6 — no ATLAS)", "global-export-v1");
+    ? btn("Export all my Skilltrail data (global v2)", "global-export", true)
+    : btn("Export all my Skilltrail data (global v1 compatibility — ATLAS unavailable)", "global-export", true);
   return (
     heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
     globalOutcomeHtml() +
     globalJournalHtml() +
     status +
-    `<div class="section panel" id="exportPanel"><h2>Export</h2>
+    `<div class="section panel card" id="exportPanel"><h2>Export</h2>
   <p class="muted tiny"><strong>Export all my Skilltrail data</strong> with a global backup. ${atlasAvailable ? "Global version 2 includes Finance &amp; Analytics, the Python workspace, ATLAS (including saved JavaScript Module 2 work, preserved even when the JavaScript editor is disabled) and supported preferences; a separate version 1 compatibility export remains available for QA6 and does not contain ATLAS." : "In this normal mode ATLAS is disabled and its section is unavailable, so a complete global version 2 backup cannot be produced here. The export button creates an explicit global version 1 compatibility backup for Finance &amp; Analytics, the Python workspace and supported preferences; ATLAS is not included."}</p>
   ${sectionSummary}
   <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
   <p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private. Version 1 compatibility exports stay readable and importable; version 2 adds the ATLAS section additively.</p>
   <h2 style="margin-top:18px">Advanced exports</h2>
-  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python") + (atlasAvailable ? btn("Export ATLAS work only", "global-export-atlas") : "")}</div>
-  <p class="tiny muted">Finance-only, Python-only and ATLAS-only native backups remain available. Their dedicated restore controls are in the Skill passport (Finance), the Python workspace and the ATLAS module. Raw draft recovery for an unsaved ATLAS draft remains on the ATLAS page and is never presented as a validated native backup.</p></div>` +
-    `<div class="section panel" id="importPanel"><h2>Restore or merge a backup</h2>
+  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python") + (atlasAvailable ? btn("Export ATLAS work only", "global-export-atlas") : "") + btn("Export global v1 compatibility (QA6 — no ATLAS)", "global-export-v1")}</div>
+  <p class="tiny muted">Finance-only, Python-only and ATLAS-only native backups remain available. Their dedicated restore controls are in the Skill passport (Finance), the Python workspace and the ATLAS module. Raw draft recovery for an unsaved ATLAS draft remains on the ATLAS page and is never presented as a validated native backup. Version 1 compatibility exports always exclude ATLAS.</p></div>` +
+    lastExportPanelHtml() +
+    `<div class="section panel card" id="importPanel"><h2>Restore or merge a backup</h2>
   <p class="muted tiny">Select a Skilltrail global backup (version 1 or version 2). All sections are validated and previewed before anything changes. Existing records and preferences are kept when they conflict; nothing is overwritten silently. Imports are idempotent, and old Finance-only, Python-only or ATLAS-only exports still use their dedicated restore controls. A version 2 backup containing ATLAS is refused before any write when the ATLAS adapter is unavailable in this normal mode.</p>
   <label class="tiny">Restore or merge a backup <input type="file" id="globalImportFile" accept=".json,application/json"${globalBusy ? " disabled" : ""}></label>
   <div id="globalImportPreview" role="status" aria-live="polite">${globalPreviewHtml()}</div></div>` +
@@ -1639,8 +2188,9 @@ async function exportGlobal({ version = null } = {}) {
       const text = serializeGlobalBackup(envelope);
       if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global version 2 backup is larger than the supported UTF-8 byte limit.");
       downloadText(`skilltrail-academy-global-backup-v2-${at.slice(0, 10)}.json`, text);
+      recordExportDownload("globalV2");
       backupStatusKind = "success";
-      backupStatusText = `Global backup complete and download started: global version 2 — Finance & Analytics, Python workspace, ATLAS (including saved JavaScript Module 2 work) and supported preferences (${at.slice(0, 10)}).`;
+      backupStatusText = `Global backup complete and download started: global version 2 — Finance & Analytics, Python workspace, ATLAS (including saved JavaScript Module 2 work) and supported preferences (${at.slice(0, 10)}).` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
     } else {
       const python = await pythonUI.exportNativeBackup(at);
       const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
@@ -1648,8 +2198,9 @@ async function exportGlobal({ version = null } = {}) {
       const text = serializeGlobalBackup(envelope);
       if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported UTF-8 byte limit.");
       downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
+      recordExportDownload("globalV1");
       backupStatusKind = "success";
-      backupStatusText = `Global backup complete and download started: global version 1 compatibility backup — Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}). ATLAS is not included in this version 1 export.`;
+      backupStatusText = `Global backup complete and download started: global version 1 compatibility backup — Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}). ATLAS is not included in this version 1 export.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
     }
   } catch (e) {
     backupStatusKind = "error";
@@ -1669,8 +2220,9 @@ async function exportPythonOnly() {
   try {
     const b = await pythonUI.exportNativeBackup();
     downloadText(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, JSON.stringify(b, null, 1));
+    recordExportDownload("pythonNative");
     backupStatusKind = "success";
-    backupStatusText = `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.`;
+    backupStatusText = `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Python export failed: " + (e?.message ?? e) + " No Python backup was produced.";
@@ -1689,8 +2241,9 @@ async function exportAtlasOnly() {
   try {
     const { backup, text } = await atlasUI.exportNativeBackup();
     downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
+    recordExportDownload("atlasNative");
     backupStatusKind = "success";
-    backupStatusText = `ATLAS-only backup complete and download started (${backup.exportedAt.slice(0, 10)}). It does not include Finance, Python or preferences.`;
+    backupStatusText = `ATLAS-only backup complete and download started (${backup.exportedAt.slice(0, 10)}). It does not include Finance, Python or preferences.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "ATLAS export failed: " + (e?.message ?? e) + " No ATLAS backup was produced.";
@@ -1752,7 +2305,7 @@ async function handleGlobalFile(input) {
       ...(parsed.version === VERSION_V2 ? { atlasState: await atlasUI.backupSnapshot() } : {}),
     };
     const preview = previewGlobalImport(parsed, current);
-    globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing) };
+    globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing), file };
     backupStatusText = "";
   } catch (e) {
     globalPreviewError = e?.message ?? String(e);
@@ -1873,6 +2426,24 @@ document.addEventListener("change", async (e) => {
     await handleGlobalFile(e.target);
     return;
   }
+  if (e.target.id === "settings-reduce-motion") {
+    const ok = writeDeviceValue(DEVICE_KEYS.motion, e.target.checked ? "reduced" : null);
+    if (!ok) e.target.checked = !e.target.checked;
+    applyMotionPref();
+    settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
+    return;
+  }
+  if (e.target.id === "settings-code-wrap") {
+    const ok = writeDeviceValue(DEVICE_KEYS.codeWrap, e.target.checked ? "on" : null);
+    if (!ok) e.target.checked = !e.target.checked;
+    applyWrapPref();
+    settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
+    return;
+  }
+  if (e.target.id === "settings-code-size") {
+    applyCodeSizeControl(e.target.value);
+    return;
+  }
   if (e.target.id !== "importFile" || !e.target.files[0]) return;
   const file = e.target.files[0];
   try {
@@ -1921,6 +2492,8 @@ document.addEventListener("focusin", (e) => registry.dispatchFocusin(e.target));
 document.addEventListener("input", (e) => {
   registry.dispatchInput(e.target);
   const t = e.target;
+  if (t.id === "settings-code-size") applyCodeSizeControl(t.value);
+  if (t.id === "globalSearchInput") renderSearchResults(t.value);
   if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
   if (t.id === "decision") drafts.pro.note = t.value;
@@ -2007,8 +2580,9 @@ document.addEventListener("click", (e) => {
     document.getElementById("lib-tab-" + libraryTab)?.focus();
     return;
   }
-  if (a === "settings-theme-light" || a === "settings-theme-dark") {
-    setTheme(a === "settings-theme-dark", true);
+  if (a === "settings-theme-light" || a === "settings-theme-dark" || a === "settings-theme-system") {
+    if (a === "settings-theme-system") setThemeMode("system");
+    else setTheme(a === "settings-theme-dark", true);
     if (page === "settings") {
       render();
       document.getElementById(a)?.focus();
@@ -2123,12 +2697,23 @@ document.addEventListener("click", (e) => {
         : "In memory only. Export before leaving.";
       break;
     case "export":
-      download();
+      try {
+        download();
+        recordExportDownload("financeNative");
+      } catch (e) {
+        backupStatusKind = "error";
+        backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
+      }
       break;
     case "global-export":
       return void exportGlobal();
     case "global-export-v1":
       return void exportGlobal({ version: VERSION_V1 });
+    case "backup-export-before-import": {
+      if (globalBusy) break;
+      const presence = backupSectionPresence();
+      return void exportGlobal({ version: presence.atlas ? VERSION_V2 : VERSION_V1 });
+    }
     case "global-export-v2":
       return void exportGlobal({ version: VERSION_V2 });
     case "global-export-atlas":
@@ -2137,9 +2722,10 @@ document.addEventListener("click", (e) => {
       if (globalBusy) break;
       try {
         const b = download();
+        recordExportDownload("financeNative");
         globalOutcome = null;
         backupStatusKind = "success";
-        backupStatusText = `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.`;
+        backupStatusText = `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       } catch (e) {
         backupStatusKind = "error";
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
@@ -2233,9 +2819,32 @@ document.addEventListener("click", (e) => {
 });
 $("theme").dataset.action = "theme";
 // Display preference only: kept apart from progress so read-only tabs can
-// still remember it. Defaults to the system setting.
+// still remember it. Defaults to the system setting. The historical key still
+// only accepts light/dark; explicit System is an additive device preference.
 const THEME_KEY = "skilltrail.academy.prefs.theme";
-function setTheme(dark, remember) {
+const SYSTEM_THEME_MEDIA = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
+function systemPrefersDark() {
+  return Boolean(SYSTEM_THEME_MEDIA?.matches);
+}
+function readThemeMode() {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") return "system";
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark") return "dark";
+    if (saved === "light") return "light";
+  } catch {}
+  return "system";
+}
+function effectiveThemeDark() {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") return systemPrefersDark();
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark") return true;
+    if (saved === "light") return false;
+  } catch {}
+  return systemPrefersDark();
+}
+function applyThemeVisual(dark) {
   // Sentier V2 (data-theme on <html>) and the historical `.dark` class on
   // <body> are kept in lockstep; the saved preference format is unchanged.
   document.body.classList.toggle("dark", dark);
@@ -2245,15 +2854,68 @@ function setTheme(dark, remember) {
     btnTheme.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
     btnTheme.setAttribute("title", dark ? "Switch to light theme" : "Switch to dark theme");
   }
-  if (remember)
+}
+function setTheme(dark, remember) {
+  if (remember) {
+    writeDeviceValue(DEVICE_KEYS.themeMode, null);
     try {
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
     } catch {}
+  }
+  applyThemeVisual(dark);
+}
+function setThemeMode(mode) {
+  if (mode === "system") {
+    writeDeviceValue(DEVICE_KEYS.themeMode, "system");
+  } else {
+    writeDeviceValue(DEVICE_KEYS.themeMode, null);
+    try {
+      localStorage.setItem(THEME_KEY, mode === "dark" ? "dark" : "light");
+    } catch {}
+  }
+  applyThemeVisual(effectiveThemeDark());
+}
+function onSystemThemeChange() {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") applyThemeVisual(systemPrefersDark());
+}
+if (SYSTEM_THEME_MEDIA?.addEventListener) SYSTEM_THEME_MEDIA.addEventListener("change", onSystemThemeChange);
+else if (SYSTEM_THEME_MEDIA?.addListener) SYSTEM_THEME_MEDIA.addListener(onSystemThemeChange);
+function currentCodeSize() {
+  return sanitizeCodeSize(readDeviceValue(DEVICE_KEYS.codeSize)) ?? 14;
+}
+function applyCodeSize() {
+  document.documentElement.style.setProperty("--code-size", currentCodeSize() + "px");
+}
+function applyMotionPref() {
+  if (readDeviceValue(DEVICE_KEYS.motion) === "reduced") document.documentElement.dataset.motion = "reduced";
+  else delete document.documentElement.dataset.motion;
+}
+function applyWrapPref() {
+  if (readDeviceValue(DEVICE_KEYS.codeWrap) === "on") document.documentElement.dataset.codeWrap = "on";
+  else delete document.documentElement.dataset.codeWrap;
+}
+function applyDevicePreferences() {
+  applyCodeSize();
+  applyMotionPref();
+  applyWrapPref();
 }
 try {
-  const saved = localStorage.getItem(THEME_KEY);
-  setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, false);
+  applyThemeVisual(effectiveThemeDark());
+  applyDevicePreferences();
 } catch {}
+function settingsPrefStatus(text) {
+  const el = $("settings-pref-status");
+  if (el) el.textContent = text;
+}
+function applyCodeSizeControl(value) {
+  const v = sanitizeCodeSize(value);
+  if (v == null) return;
+  const ok = writeDeviceValue(DEVICE_KEYS.codeSize, String(v));
+  applyCodeSize();
+  const out = $("settings-code-size-value");
+  if (out) out.textContent = v + "px";
+  if (page === "settings") settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
+}
 let tabWritable = false;
 // The Python workspace keeps its own storage (python/store.mjs); it shares
 // only this tab's lock, so two tabs never write at the same time.
@@ -2271,6 +2933,7 @@ const pythonUI = createPythonUI({
   },
   writable: () => tabWritable,
   rerender: () => render(),
+  onNativeExportInitiated: (scope) => recordExportDownload(scope),
 });
 // ATLAS stays a local development prototype: disabled by default, enabled
 // only on a localhost/loopback origin with the explicit ?atlas=1 opt-in.
@@ -2285,6 +2948,7 @@ const atlasUI = atlasPreviewEnabled
       go: (t, f) => go(t, f),
       writable: () => tabWritable,
       rerender: () => render(),
+      onNativeExportInitiated: (scope) => recordExportDownload(scope),
       isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
     })
   : null;
@@ -2297,16 +2961,291 @@ const registry = createLabRegistry([
 // UX-003: optional, same-origin static metadata generated by packaging; local
 // files or standalone builds fall back honestly without inventing a version.
 loadVersion().then((loaded) => showVersion(document.getElementById("versionBadge"), loaded));
+
+// ---------- Lot 4 — import file preservation, global save indicator ----------
+function restoreGlobalImportFileInput() {
+  const file = globalImport?.file;
+  const input = $("globalImportFile");
+  if (!file || !input) return;
+  try {
+    if (input.files?.length === 1 && input.files[0] === file) return;
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+  } catch {}
+}
+
+let savePanelOpen = false;
+let saveIndicatorScheduled = false;
+let saveLastAnnounced = "";
+function normalizeSaveState(state) {
+  if (state === "read-only") return "readonly";
+  if (state === "failed" || state === "not-saved" || state === "error") return "notsaved";
+  if (["saved", "saving", "notsaved", "readonly", "storage-error", "loading"].includes(state)) return state;
+  return "";
+}
+function financeSaveStatus() {
+  if (!store) return { state: "loading", text: "Opening your saved Finance work…" };
+  if (!tabWritable) return { state: "readonly", text: "Read-only — another tab is active or browser locks are unavailable." };
+  if (store.unreadable().length || store.blocked()) {
+    return { state: "storage-error", text: "Storage error — " + (financeBlockedMessage || "local Finance saving is disabled.") };
+  }
+  return { state: "saved", text: "Saved on this device" };
+}
+function pythonSaveStatus() {
+  try {
+    const s = pythonUI?.saveStatus?.();
+    return { state: normalizeSaveState(s?.state) || "saved", text: s?.text || "Saved on this device" };
+  } catch {
+    return { state: "storage-error", text: "Storage error — Python status unavailable." };
+  }
+}
+function atlasSaveStatus() {
+  try {
+    const s = atlasUI?.saveStatus?.();
+    return { state: normalizeSaveState(s?.state) || "saved", text: s?.text || "Saved on this device" };
+  } catch {
+    return { state: "storage-error", text: "Storage error — ATLAS status unavailable." };
+  }
+}
+function globalSaveStatus() {
+  const engines = [
+    { key: "finance", label: "Finance & Analytics", ...financeSaveStatus() },
+    { key: "python", label: "Python workspace", ...pythonSaveStatus() },
+  ];
+  if (atlasUI) engines.push({ key: "atlas", label: "ATLAS", ...atlasSaveStatus() });
+  else engines.push({ key: "atlas", label: "ATLAS", state: "not-enabled", text: "Not enabled in this mode (outside this URL's active scope)." });
+  const active = engines.filter((e) => e.state !== "not-enabled");
+  const pick = ["storage-error", "notsaved", "readonly", "loading", "saving"].map((s) => active.find((e) => e.state === s)).find(Boolean);
+  const state = pick?.state ?? "saved";
+  const labels = { saved: "Saved on this device", saving: "Saving…", notsaved: "Not saved", readonly: "Read-only", "storage-error": "Storage error", loading: "Loading…" };
+  const shortLabels = { saved: "Saved", saving: "Saving…", notsaved: "Not saved", readonly: "Read-only", "storage-error": "Storage error", loading: "Loading…" };
+  return { state, label: labels[state], shortLabel: shortLabels[state], engines, detail: pick ? `${pick.label}: ${pick.text}` : "All active workspaces are saved on this device." };
+}
+function lastBackupPanelSummaryText() {
+  const info = readExportMetadata();
+  const parts = [];
+  if (!info.readable || !info.schemaOk) parts.push(info.problem || "Last backup download date unavailable.");
+  else {
+    const atlasAvailable = backupSectionPresence().atlas;
+    const complete = globalCompleteExportEntry(info);
+    if (complete) parts.push(`${formatExportDate(complete.at)} — ${complete.scope === "globalV2" ? "global version 2 complete backup" : "global version 1 compatibility backup"} (initiated ${exportAgeDays(complete.at)} day${exportAgeDays(complete.at) === 1 ? "" : "s"} ago). Changes after it are not in that file.`);
+    else parts.push("no complete global backup download recorded on this device yet.");
+    if (atlasAvailable && !complete && info.scopes.globalV1) parts.push(`A global version 1 compatibility download was initiated ${formatExportDate(info.scopes.globalV1)}; it excludes ATLAS and is not a complete backup here.`);
+    const partial = ["financeNative", "pythonNative", "atlasNative"].map((k) => ({ k, at: info.scopes[k] })).filter((x) => x.at).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    if (partial) parts.push(`Latest native/partial download: ${EXPORT_SCOPE_LABELS[partial.k]} — ${formatExportDate(partial.at)}.`);
+    if (info.problem) parts.push(info.problem);
+  }
+  if (exportMetaWriteError) parts.push(exportMetaWriteError);
+  return parts.join(" ");
+}
+function renderSavePanel(summary = globalSaveStatus()) {
+  const panel = $("saveIndicatorPanel");
+  if (!panel) return;
+  const rows = summary.engines
+    .map((e) => `<li data-save-engine="${esc(e.key)}" data-state="${esc(e.state)}"><strong>${esc(e.label)}</strong> — ${esc(e.state === "saved" ? "Saved on this device" : e.text)}</li>`)
+    .join("");
+  const resume = document.querySelector('#warning [data-action="resume-writing"]');
+  panel.innerHTML = `<div class="sectionhead"><h2>Save status</h2><button type="button" class="btn small" data-action="save-indicator-close" aria-label="Close save status">Close</button></div>
+    <p class="tiny" role="status"><strong>${esc(summary.label)}</strong>${summary.state === "saved" ? "" : " — " + esc(summary.detail)}</p>
+    <ul class="tiny save-engine-list">${rows}</ul>
+    <p class="tiny muted">Saving keeps your work in this browser. A backup download is a separate file copied at one moment; later changes are not in that file and Academy cannot confirm that a downloaded file was written to disk.</p>
+    <p class="tiny" id="savePanelBackupSummary"><strong>Last backup download initiated:</strong> ${esc(lastBackupPanelSummaryText())}</p>
+    <div class="actions">${btn("Open Backup", "backup")}${btn("Export Finance now", "global-export-finance")}${btn("Export Python now", "global-export-python")}${atlasUI ? btn("Export ATLAS now", "global-export-atlas") : ""}${resume ? btn("Resume saving here", "resume-writing") : ""}</div>`;
+}
+function updateSaveIndicator() {
+  const btn = $("saveIndicator");
+  if (!btn) return;
+  const summary = globalSaveStatus();
+  if (btn.dataset.saveState !== summary.state) btn.dataset.saveState = summary.state;
+  const full = btn.querySelector(".save-full");
+  const short = btn.querySelector(".save-short");
+  if (full && full.textContent !== summary.label) full.textContent = summary.label;
+  if (short && short.textContent !== summary.shortLabel) short.textContent = summary.shortLabel;
+  const aria = `Save status: ${summary.label}. Open save status details`;
+  if (btn.getAttribute("aria-label") !== aria) btn.setAttribute("aria-label", aria);
+  const title = `${summary.label} — open save status details`;
+  if (btn.getAttribute("title") !== title) btn.setAttribute("title", title);
+  const live = $("saveIndicatorLive");
+  if (live && summary.label !== saveLastAnnounced) {
+    saveLastAnnounced = summary.label;
+    const concerned = summary.engines.find((e) => e.state !== "saved" && e.state !== "not-enabled" && e.state !== "saving" && e.state !== "loading");
+    live.textContent = summary.state === "saved"
+      ? `Save status: ${summary.label}.`
+      : `Save status: ${summary.label}${concerned ? ` — ${concerned.label}` : ""}. Open save status for details.`;
+  }
+  if (savePanelOpen) renderSavePanel(summary);
+}
+function scheduleSaveIndicatorUpdate() {
+  if (saveIndicatorScheduled) return;
+  saveIndicatorScheduled = true;
+  const run = () => {
+    saveIndicatorScheduled = false;
+    try {
+      updateSaveIndicator();
+    } catch {}
+  };
+  if (typeof queueMicrotask === "function") queueMicrotask(run);
+  else setTimeout(run, 0);
+}
+function setSavePanelOpen(open, restoreFocus = false) {
+  const panel = $("saveIndicatorPanel");
+  const btn = $("saveIndicator");
+  savePanelOpen = Boolean(open);
+  if (panel) panel.hidden = !savePanelOpen;
+  if (btn) btn.setAttribute("aria-expanded", String(savePanelOpen));
+  if (savePanelOpen) {
+    if (searchOpen) closeGlobalSearch(false);
+    renderSavePanel(globalSaveStatus());
+  } else if (restoreFocus) btn?.focus();
+}
+
+// Search and save-panel keyboard handling (registered once, capture phase).
+document.addEventListener("keydown", (e) => {
+  if (searchOpen) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      closeGlobalSearch();
+      return;
+    }
+    if (e.key === "Tab") {
+      const dialog = document.querySelector("#globalSearch .search-dialog");
+      const focusables = dialog ? [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')].filter((el) => el.getClientRects().length > 0) : [];
+      if (focusables.length) {
+        const idx = focusables.indexOf(document.activeElement);
+        const next = e.shiftKey ? (idx <= 0 ? focusables.length - 1 : idx - 1) : (idx < 0 || idx === focusables.length - 1 ? 0 : idx + 1);
+        e.preventDefault();
+        focusables[next].focus();
+      }
+      return;
+    }
+    const input = $("globalSearchInput");
+    if (e.target === input) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (searchResults.length) updateSearchActive((searchActive + 1) % searchResults.length);
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (searchResults.length) updateSearchActive(searchActive <= 0 ? searchResults.length - 1 : searchActive - 1);
+        return;
+      }
+      if (e.key === "Enter" && searchActive >= 0) {
+        e.preventDefault();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        activateSearchResult(searchActive);
+        return;
+      }
+    } else if (e.target?.closest?.("#globalSearchResults")) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const buttons = [...document.querySelectorAll("#globalSearchResults .search-result")];
+        const idx = buttons.indexOf(e.target.closest(".search-result"));
+        const next = e.key === "ArrowDown" ? Math.min(buttons.length - 1, idx + 1) : Math.max(0, idx - 1);
+        if (buttons[next]) {
+          updateSearchActive(next);
+          buttons[next].focus();
+        }
+        return;
+      }
+    }
+    return;
+  }
+  if (savePanelOpen && e.key === "Escape") {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    setSavePanelOpen(false, true);
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+    if (e.defaultPrevented) return;
+    const target = e.target instanceof Element ? e.target : null;
+    // CodeMirror has its own Ctrl-K command: never intercept it inside that editor.
+    if (target?.closest?.(".cm-editor")) return;
+    e.preventDefault();
+    openGlobalSearch();
+  }
+}, true);
+
+// Search / save-panel click actions and outside-click handling.
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target : null;
+  const action = target?.closest?.("[data-action]")?.dataset.action;
+  if (action === "global-search-open") {
+    e.preventDefault();
+    openGlobalSearch();
+    return;
+  }
+  if (action === "global-search-close") {
+    e.preventDefault();
+    closeGlobalSearch();
+    return;
+  }
+  if (action === "search-result") {
+    e.preventDefault();
+    const idx = Number(target.closest("[data-search-index]")?.dataset.searchIndex);
+    activateSearchResult(idx);
+    return;
+  }
+  if (action === "search-example") {
+    e.preventDefault();
+    openSearchExample(target.closest("[data-query]")?.dataset.query ?? "");
+    return;
+  }
+  if (action === "save-indicator") {
+    e.preventDefault();
+    setSavePanelOpen(!savePanelOpen);
+    return;
+  }
+  if (action === "save-indicator-close") {
+    e.preventDefault();
+    setSavePanelOpen(false, true);
+    return;
+  }
+  if (searchOpen && target?.id === "globalSearch") closeGlobalSearch();
+  if (savePanelOpen && !target?.closest?.("#saveIndicatorPanel") && !target?.closest?.("#saveIndicator")) setSavePanelOpen(false);
+});
+
+document.addEventListener("input", () => scheduleSaveIndicatorUpdate());
+document.addEventListener("change", () => scheduleSaveIndicatorUpdate());
+document.addEventListener("submit", () => queueMicrotask(scheduleSaveIndicatorUpdate));
+document.addEventListener("click", () => queueMicrotask(scheduleSaveIndicatorUpdate));
+window.addEventListener("pageshow", () => scheduleSaveIndicatorUpdate());
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) scheduleSaveIndicatorUpdate();
+});
+const saveStateObserver = new MutationObserver(() => scheduleSaveIndicatorUpdate());
+for (const id of ["main", "warning", "recovery"]) {
+  const el = $(id);
+  if (el)
+    saveStateObserver.observe(el, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-state", "data-save-state", "data-result", "data-save-engine", "class"],
+    });
+}
+
+scheduleSaveIndicatorUpdate();
 function start(writable) {
   tabWritable = writable;
   let storage;
   try {
     storage = window.localStorage;
   } catch {}
+  financeBlockedMessage = null;
   store = openStore(
     storage,
     writable,
-    (message) => ($("warning").textContent = message),
+    (message) => {
+      financeBlockedMessage = message;
+      $("warning").textContent = message;
+      scheduleSaveIndicatorUpdate();
+    },
   );
   state = store.state;
   $("recovery").innerHTML = recovery();

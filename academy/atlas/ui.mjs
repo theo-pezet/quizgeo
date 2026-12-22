@@ -1415,6 +1415,7 @@ export function createAtlasUI(ctx) {
         try {
           const { backup, text } = await exportNativeBackup();
           downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
+          ctx.onNativeExportInitiated?.("atlasNative");
           exporting = false;
           ui.backupStatusKind = "success";
           const unconfirmed = Boolean(store.error() || store.readOnly() || collectUnsavedCandidates().size);
@@ -1771,6 +1772,7 @@ export function createAtlasUI(ctx) {
     flushPendingForGlobal,
     applyNativeBackup,
     todaySummary,
+    saveStatus: () => statusInfo(),
     storageReport: () => (store ? { ...store.storageInfo(), readOnly: store.readOnly(), problem: store.problem(), error: store.error()?.message ?? null, unsavedDrafts: collectUnsavedCandidates().size, uncoveredDrafts: uncoveredUnsavedDrafts().length, unsavedJsDrafts: collectUnsavedJsCandidates().size, uncoveredJsDrafts: uncoveredUnsavedJsDrafts().length, pendingJsAssistance: pendingJsAssistanceEvents().length, unconfirmedJsAssistance: pendingJsAssistanceEvents().filter((event) => !confirmedJsAssistanceIds().has(event.id)).length } : null),
     resumeGuard: () => (jsPersistence?.resumeGuard ? jsPersistence.resumeGuard() : { ok: true }),
     render,

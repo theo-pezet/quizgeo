@@ -818,13 +818,16 @@ export function createPythonUI(ctx) {
   // writes finish later); until then "Saving…", and the error if it failed.
   let saveSeq = 0;
   let editRevision = 0;
+  let savingWrites = 0;
   async function showSaved(el) {
     const n = ++saveSeq;
+    savingWrites++;
     el.dataset.state = "saving";
     el.textContent = "Saving…";
     try {
       await backing?.flush?.();
     } catch {}
+    savingWrites = Math.max(0, savingWrites - 1);
     if (n !== saveSeq || !el.isConnected) return;
     const e = backing?.error?.();
     if (e) {
@@ -1210,10 +1213,12 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       savedEl.textContent = "Saving…";
     }
     const record = { state: "pending" };
+    savingWrites++;
     record.done = Promise.resolve()
       .then(() => backing?.flush?.())
       .catch(() => {})
       .then(() => {
+        savingWrites = Math.max(0, savingWrites - 1);
         const e = backing?.error?.();
         let state;
         if (e) {
@@ -1675,7 +1680,10 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
       }
       case "backup":
         return exportNativeBackup()
-          .then((b) => download(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, new Blob([JSON.stringify(b, null, 1)], { type: "application/json" })))
+          .then((b) => {
+            download(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, new Blob([JSON.stringify(b, null, 1)], { type: "application/json" }));
+            ctx.onNativeExportInitiated?.("pythonNative");
+          })
           .catch((e) => {
             storageNotice = "Python backup was not exported: " + (e?.message ?? e);
             ctx.rerender?.();
@@ -1866,5 +1874,24 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     } catch {}
     return null;
   }
-  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
+  // Lightweight synchronous status for the global save indicator (no I/O).
+  function saveStatus() {
+    if (!backing) return { state: "loading", text: "Opening your saved Python work…" };
+    const s = st();
+    const err = backing.error?.();
+    if (err) return { state: "notsaved", text: "Not saved: " + (err.message ?? err) };
+    if (s.readOnly()) {
+      const problem = s.problem();
+      if (problem && /could not be read/i.test(problem)) return { state: "storage-error", text: "Storage error: " + problem };
+      return { state: "readonly", text: problem ?? "Read-only — saving is paused in this tab." };
+    }
+    if (s.problem()) return { state: "notsaved", text: "Not saved: " + s.problem() };
+    const el = document.getElementById("pySaved");
+    const domState = el?.dataset.state;
+    if (domState === "saving" || timer || pendingEdit || savingWrites > 0) return { state: "saving", text: "Saving…" };
+    if (domState === "notsaved") return { state: "notsaved", text: el.textContent || "Not saved" };
+    if (domState === "readonly") return { state: "readonly", text: el.textContent || "Read-only" };
+    return { state: "saved", text: "Saved on this device" };
+  }
+  return { prepare, whenReady: () => prepare(), flushPending, exportNativeBackup, exportCompleteBackup, dataSnapshot, todaySummary, applyBackupText, keepDraft, pendingSessionDraft, storageReport: () => backing?.report ?? null, saveStatus, render, crumb, click, input, change, keydown, passport, statusOf: (id) => status(st(), id), exercises: EXERCISES };
 }
