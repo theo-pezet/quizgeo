@@ -1622,7 +1622,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     clearDomDisplay();
     state.discardNotice = "";
     state.error = "";
-    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution, pilot evaluation, Module 2 activity results and Module 3 experimental results were cleared. Saved Module 2 drafts, code revisions, evaluated attempts and assistance remain saved on this device; hints and solution consultations remain counted and are never reset silently. In-tab Module 3 hints and solution consultations also remain counted in memory only.";
+    state.notice = "Execution session reset. The isolated Runner page and Worker were torn down; the next Run starts a fresh Worker and virtual DOM. Displayed execution, pilot evaluation, Module 2 activity results and Module 3 experimental results were cleared. Saved JavaScript drafts, code revisions, evaluated attempts and assistance remain saved on this device; hints and solution consultations remain counted and are never reset silently. In-tab Module 3 hints and solution consultations also remain counted in memory only.";
     state.staleCleared = false;
     try {
       client.reset();
