@@ -1,6 +1,8 @@
 import { unitTraits } from '../mastery';
 import {
-  ADDED_KEYS_GEO, ADDED_KEYS_IA, ADDED_KEYS_MARKETING, ADDED_KEYS_SEO, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_IA, MOVED_KEYS_MARKETING, MOVED_KEYS_SEO, MOVED_KEYS_V1_8,
+  ADDED_KEYS_GEO, ADDED_KEYS_IA, ADDED_KEYS_MARKETING,
+  ADDED_KEYS_PYTHON, ADDED_KEYS_SEO, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_IA, MOVED_KEYS_MARKETING,
+  MOVED_KEYS_PYTHON, MOVED_KEYS_SEO, MOVED_KEYS_V1_8,
 } from '../migrations';
 import { emptyProgress, emptyQuestionProgress, emptyUnitProgress, type Progress } from '../types';
 import { makeExercise } from './fixtures';
@@ -257,6 +259,21 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(unitTraits(after, 'ia-6', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_IA[k]]).toBeDefined();
     expect(migratePersistedProgress(after, 10)).toEqual(after);
+  });
+
+  it('v11 : un chapitre de Python réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
+    const old = [...Object.keys(MOVED_KEYS_PYTHON).filter((k) => k.startsWith('py-2:')), 'py-2:match:0'];
+    const raw = {
+      ...emptyProgress(),
+      units: { 'py-2': { ...emptyUnitProgress('py-2'), firstTraitEarned: true } },
+      questions: Object.fromEntries(old.map((k) => [k, { ...emptyQuestionProgress(k), seen: 5, correct: 5, streak: 3, lastAnswerCorrect: true }])),
+    };
+    const after = migratePersistedProgress(raw, 10);
+    const exercises = ['py-2:match:0', ...ADDED_KEYS_PYTHON['py-2']].map((key) => makeExercise(key, 'py-2'));
+    expect(old.length).toBeGreaterThan(1);
+    expect(unitTraits(after, 'py-2', exercises)).toBe(4);
+    for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_PYTHON[k]]).toBeDefined();
+    expect(migratePersistedProgress(after, 11)).toEqual(after);
   });
 
   it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {

@@ -10,11 +10,13 @@ import addedKeysV1_8 from './data/added-keys-v1.8.json';
 import addedKeysGeo from './data/added-keys-geo.json';
 import addedKeysIa from './data/added-keys-ia.json';
 import addedKeysMarketing from './data/added-keys-marketing.json';
+import addedKeysPython from './data/added-keys-python.json';
 import addedKeysSeo from './data/added-keys-seo.json';
 import codeKeysV1_1 from './data/code-keys-v1.1.json';
 import movedKeysV1_8 from './data/moved-keys-v1.8.json';
 import movedKeysIa from './data/moved-keys-ia.json';
 import movedKeysMarketing from './data/moved-keys-marketing.json';
+import movedKeysPython from './data/moved-keys-python.json';
 import movedKeysSeo from './data/moved-keys-seo.json';
 import { emptyProgress, emptyQuestionProgress, type Progress } from './types';
 
@@ -88,6 +90,10 @@ export const MOVED_KEYS_MARKETING: Readonly<Record<string, string>> = movedKeysM
 /** v10 : les chapitres d'IA, réécrits (mêmes règles que la v7 ; listes FIGÉES à la sortie). */
 export const ADDED_KEYS_IA: Readonly<Record<string, readonly string[]>> = addedKeysIa;
 export const MOVED_KEYS_IA: Readonly<Record<string, string>> = movedKeysIa;
+
+/** v11 : les chapitres de Python, réécrits (mêmes règles que la v7 ; listes FIGÉES à la sortie). */
+export const ADDED_KEYS_PYTHON: Readonly<Record<string, readonly string[]>> = addedKeysPython;
+export const MOVED_KEYS_PYTHON: Readonly<Record<string, string>> = movedKeysPython;
 
 /** Ce que l'apprenant sait d'un exercice suit l'exercice quand il change de chapitre. */
 export function moveQuestionKeys(progress: Progress, moved: Readonly<Record<string, string>>): Progress {
@@ -163,5 +169,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 8) progress = grandfatherNewExercises(progress, ADDED_KEYS_GEO);
   if (fromVersion < 9) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_MARKETING), MOVED_KEYS_MARKETING);
   if (fromVersion < 10) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_IA), MOVED_KEYS_IA);
+  if (fromVersion < 11) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_PYTHON), MOVED_KEYS_PYTHON);
   return progress;
 }

@@ -15,8 +15,8 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 const { EXERCISES } = contentFor('en');
 const NEW_KEYS = new Set(Object.values(CODE_KEYS_V1_1).flat());
-/** Unités de code qui existaient en 1.0 (py-audit-1 et py-ia-1 n'ont que des exercices 1.1). */
-const CODE_UNITS = Object.keys(CODE_KEYS_V1_1).filter((u) => EXERCISES.some((e) => e.unitId === u && !NEW_KEYS.has(e.key)));
+/** Unités de code qui existaient en 1.0 (py-audit-1 et py-ia-1 sont arrivées en 1.1). */
+const CODE_UNITS = Object.keys(CODE_KEYS_V1_1).filter((u) => u !== 'py-audit-1' && u !== 'py-ia-1');
 const SEEN_AT = '2026-09-01T10:00:00.000Z';
 
 /** Une progression 1.0 : les unités de code terminées à 4 couronnes (streak 3), sans les exercices de la 1.1. */
@@ -54,9 +54,9 @@ describe('migration v3 sur le vrai contenu', () => {
     const traits = allUnitTraits(progress, EXERCISES, CATALOG, '2026-09-10');
     expect(CODE_UNITS.filter((u) => traits[u] !== 4)).toEqual([]);
     expect(currentUnit('python', traits, CATALOG)).not.toBe('py-1');
-    // La version stockée est passée à 10 : la migration ne se rejouera pas.
+    // La version stockée est passée à 11 : la migration ne se rejouera pas.
     const stored = JSON.parse((await AsyncStorage.getItem('progress.v1')) as string);
-    expect(stored.version).toBe(10);
+    expect(stored.version).toBe(11);
   });
 
   it('ne change rien de ce qu’un joueur de la 1.1 a vraiment répondu', async () => {

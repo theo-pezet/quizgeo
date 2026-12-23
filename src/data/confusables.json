@@ -16382,12 +16382,17 @@
 "marketing-zero-shot-prompting": [
 "marketing-few-shot-prompting"
 ],
+"python-append": [
+"python-x-extend-append"
+],
 "python-capitalize": [
 "python-title",
 "python-upper"
 ],
 "python-count": [
-"python-df-value-counts"
+"python-df-value-counts",
+"python-x-count-star",
+"python-x-size-vs-count"
 ],
 "python-df-astype": [
 "python-df-info",
@@ -16395,11 +16400,24 @@
 ],
 "python-df-column-name": [
 "python-df-drop",
-"python-x-if-name-main"
+"python-x-count-star",
+"python-x-df-columns",
+"python-x-double-brackets",
+"python-x-if-name-main",
+"python-x-import-vs-package",
+"python-x-meaningful-names",
+"python-x-name-label",
+"python-x-private-convention",
+"python-x-valid-names"
 ],
 "python-df-drop": [
 "python-df-column-name",
-"python-df-sort-values"
+"python-df-sort-values",
+"python-x-drop-duplicates",
+"python-x-matrix-py"
+],
+"python-df-groupby": [
+"python-x-groupby-transform"
 ],
 "python-df-iloc": [
 "python-df-loc"
@@ -16409,13 +16427,16 @@
 "python-type"
 ],
 "python-df-loc": [
-"python-df-iloc"
+"python-df-iloc",
+"python-x-assign-loc"
 ],
 "python-df-mean": [
-"python-df-sum"
+"python-df-sum",
+"python-x-did-you-mean"
 ],
 "python-df-sort-values": [
-"python-df-drop"
+"python-df-drop",
+"python-x-sort-vs-sorted"
 ],
 "python-df-sum": [
 "python-df-mean",
@@ -16425,41 +16446,90 @@
 "python-pd-read-csv",
 "python-x-csv-dictreader-dictwriter"
 ],
+"python-df-unique": [
+"python-x-dict-unique-keys"
+],
 "python-df-value-counts": [
-"python-count"
+"python-count",
+"python-x-count-star",
+"python-x-size-vs-count"
+],
+"python-dict": [
+"python-x-dict-items"
 ],
 "python-endswith": [
 "python-startswith",
 "python-x-in-op"
 ],
 "python-f-strings-f": [
-"python-x-string-py"
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
+],
+"python-find": [
+"python-x-index-vs-find"
 ],
 "python-float": [
+"python-x-float-imprecision",
 "python-x-number-py"
 ],
 "python-for-loop": [
 "python-while-loop",
-"python-x-loop-var"
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
+],
+"python-format": [
+"python-x-format-2f",
+"python-x-format-percent"
 ],
 "python-headers": [
 "python-x-cle-d-api",
 "python-x-py-api-token"
 ],
 "python-if-else": [
+"python-x-for-else",
 "python-x-try-else"
 ],
 "python-import": [
-"python-import-pandas-as-pd"
+"python-import-pandas-as-pd",
+"python-x-circular-import",
+"python-x-from-import",
+"python-x-import-alias",
+"python-x-import-vs-package",
+"python-x-lazy-import"
 ],
 "python-import-pandas-as-pd": [
-"python-import"
+"python-import",
+"python-x-circular-import",
+"python-x-from-import",
+"python-x-import-alias",
+"python-x-import-vs-package",
+"python-x-lazy-import"
 ],
 "python-indexerror": [
 "python-nameerror"
 ],
+"python-input": [
+"python-x-clean-input",
+"python-x-separate-io"
+],
 "python-int": [
 "python-str",
+"python-x-int-truncates",
+"python-x-invalid-literal",
 "python-x-number-py"
 ],
 "python-isalpha": [
@@ -16472,19 +16542,23 @@
 "python-join-2",
 "python-len",
 "python-x-join-inner-left",
-"python-x-jointure-merge"
+"python-x-jointure-merge",
+"python-x-many-to-many"
 ],
 "python-join-2": [
 "python-join",
 "python-x-join-inner-left",
-"python-x-jointure-merge"
+"python-x-jointure-merge",
+"python-x-many-to-many"
 ],
 "python-len": [
 "python-join",
 "python-max",
 "python-min",
 "python-sorted",
-"python-type"
+"python-type",
+"python-x-hashable",
+"python-x-unhashable-type"
 ],
 "python-lower": [
 "python-title",
@@ -16505,6 +16579,9 @@
 "python-sorted",
 "python-type"
 ],
+"python-mkdir": [
+"python-x-path-mkdir"
+],
 "python-nameerror": [
 "python-indexerror"
 ],
@@ -16512,54 +16589,99 @@
 "python-with-open-as-f"
 ],
 "python-pd-merge": [
-"python-x-jointure-merge"
+"python-x-jointure-merge",
+"python-x-merge-indicator",
+"python-x-merge-validate"
 ],
 "python-pd-read-csv": [
 "python-df-to-csv",
 "python-pd-read-excel",
+"python-x-connect-read-timeout",
 "python-x-csv-dictreader-dictwriter",
-"python-x-pandas-read-sql"
+"python-x-file-read",
+"python-x-pandas-read-sql",
+"python-x-read-bottom"
 ],
 "python-pd-read-excel": [
 "python-pd-read-csv",
-"python-x-pandas-read-sql"
+"python-x-connect-read-timeout",
+"python-x-file-read",
+"python-x-pandas-read-sql",
+"python-x-read-bottom"
 ],
 "python-pip-install": [
 "python-x-pip-et-pypi"
 ],
 "python-print": [
+"python-x-print-debugging",
+"python-x-print-sep-end",
 "python-x-print-vs-return"
 ],
 "python-range": [
+"python-x-range-start-stop",
+"python-x-range-step",
 "python-x-range-stop"
+],
+"python-replace": [
+"python-x-df-replace"
 ],
 "python-requests-get": [
 "python-requests-post",
 "python-x-api-rest",
 "python-x-connectionerror",
+"python-x-dict-get",
 "python-x-endpoint",
-"python-x-requests-lib"
+"python-x-etag-conditional",
+"python-x-get-vs-post",
+"python-x-http-req-res",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout"
 ],
 "python-requests-post": [
 "python-requests-get",
 "python-x-connectionerror",
-"python-x-requests-lib"
+"python-x-etag-conditional",
+"python-x-get-vs-post",
+"python-x-http-req-res",
+"python-x-post-mortem",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout"
 ],
 "python-response-json": [
 "python-response-status-code",
+"python-x-http-422",
+"python-x-http-req-res",
 "python-x-json",
-"python-x-json-loads-dumps"
+"python-x-json-is-html",
+"python-x-json-loads-dumps",
+"python-x-json-vs-data",
+"python-x-response-model",
+"python-x-response-text"
 ],
 "python-response-status-code": [
 "python-response-json",
+"python-x-http-422",
+"python-x-http-req-res",
 "python-x-raise-for-status",
+"python-x-response-model",
+"python-x-response-text",
+"python-x-status-families",
 "python-x-timeout-et-erreurs-http"
 ],
 "python-return": [
-"python-x-print-vs-return"
+"python-x-after-return",
+"python-x-early-return",
+"python-x-print-vs-return",
+"python-x-return-in-finally",
+"python-x-return-in-if"
 ],
 "python-round": [
-"python-x-number-py"
+"python-x-big-integers",
+"python-x-int-truncates",
+"python-x-number-py",
+"python-x-range-stop"
 ],
 "python-rstrip": [
 "python-lstrip"
@@ -16567,13 +16689,16 @@
 "python-sorted": [
 "python-len",
 "python-max",
-"python-min"
+"python-min",
+"python-x-sort-vs-sorted"
 ],
 "python-split": [
-"python-split-2"
+"python-split-2",
+"python-x-split-no-arg"
 ],
 "python-split-2": [
-"python-split"
+"python-split",
+"python-x-split-no-arg"
 ],
 "python-startswith": [
 "python-endswith",
@@ -16581,6 +16706,8 @@
 ],
 "python-str": [
 "python-int",
+"python-x-str-accessor",
+"python-x-str-dtype",
 "python-x-str-et-repr",
 "python-x-string-py"
 ],
@@ -16591,6 +16718,8 @@
 "python-x-indentationerror"
 ],
 "python-time-sleep": [
+"python-x-one-change",
+"python-x-one-time-iterator",
 "python-x-rate-limiting",
 "python-x-runtime-error",
 "python-x-scraping-responsable"
@@ -16603,6 +16732,8 @@
 "python-try-except": [
 "python-x-bare-except",
 "python-x-except-as",
+"python-x-except-order",
+"python-x-small-try",
 "python-x-try-else"
 ],
 "python-type": [
@@ -16619,137 +16750,917 @@
 ],
 "python-while-loop": [
 "python-for-loop",
-"python-x-loop-var"
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-remove-while-looping",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
 ],
 "python-with-open-as-f": [
 "python-open"
 ],
 "python-write": [
+"python-x-copy-on-write",
 "python-x-quand-creer-une-classe"
 ],
+"python-x-abs-rel-path": [
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-abstract-class": [
+"python-x-class-attribute",
+"python-x-classe-et-instance",
+"python-x-quand-creer-une-classe"
+],
+"python-x-advanced-typing": [
+"python-x-duck-typing",
+"python-x-dynamic-typing"
+],
 "python-x-affectation-multiple": [
-"python-x-assign-py"
+"python-x-assign-py",
+"python-x-augmented-assign"
+],
+"python-x-after-return": [
+"python-return",
+"python-x-early-return",
+"python-x-print-vs-return",
+"python-x-retry-after",
+"python-x-return-in-finally",
+"python-x-return-in-if",
+"python-x-try-else"
+],
+"python-x-agg-several": [
+"python-x-catch-several",
+"python-x-double-brackets",
+"python-x-return-several",
+"python-x-several-ifs"
+],
+"python-x-alphabetical-order": [
+"python-x-arg-order",
+"python-x-except-order",
+"python-x-order-conditions",
+"python-x-select-where-order-limit"
+],
+"python-x-always-true-condition": [
+"python-x-negate-condition",
+"python-x-order-conditions",
+"python-x-true-false",
+"python-x-unreachable-branch"
 ],
 "python-x-api-rest": [
 "python-requests-get",
 "python-x-endpoint"
 ],
-"python-x-arg-py": [
+"python-x-arg-order": [
+"python-x-alphabetical-order",
+"python-x-arg-py",
 "python-x-argument-par-defaut",
+"python-x-cli-args",
+"python-x-except-order",
+"python-x-keyword-arg",
+"python-x-missing-arg",
 "python-x-mutable-default-trap",
-"python-x-param-py"
+"python-x-order-conditions",
+"python-x-select-where-order-limit",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
+],
+"python-x-arg-py": [
+"python-x-arg-order",
+"python-x-argument-par-defaut",
+"python-x-cli-args",
+"python-x-keyword-arg",
+"python-x-missing-arg",
+"python-x-mutable-default-trap",
+"python-x-param-py",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
 ],
 "python-x-argument-par-defaut": [
+"python-x-arg-order",
 "python-x-arg-py",
-"python-x-mutable-default-trap"
+"python-x-cli-args",
+"python-x-default-factory",
+"python-x-keyword-arg",
+"python-x-missing-arg",
+"python-x-mutable-default-trap",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
+],
+"python-x-arrange-act-assert": [
+"python-x-assert"
+],
+"python-x-array-shape": [
+"python-x-df-shape"
+],
+"python-x-ask-ai-error": [
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-assert": [
+"python-x-arrange-act-assert"
+],
+"python-x-assign-loc": [
+"python-df-loc"
 ],
 "python-x-assign-py": [
-"python-x-affectation-multiple"
+"python-x-affectation-multiple",
+"python-x-augmented-assign"
+],
+"python-x-assign-result": [
+"python-x-none-return",
+"python-x-store-result"
+],
+"python-x-attributs-et-methodes": [
+"python-x-class-attribute"
+],
+"python-x-augmented-assign": [
+"python-x-affectation-multiple",
+"python-x-assign-py"
 ],
 "python-x-bare-except": [
 "python-try-except",
-"python-x-except-as"
+"python-x-except-as",
+"python-x-except-order"
+],
+"python-x-big-integers": [
+"python-round",
+"python-x-number-py"
+],
+"python-x-boolean-mask": [
+"python-x-booleen",
+"python-x-combine-masks",
+"python-x-sum-booleans"
+],
+"python-x-booleen": [
+"python-x-boolean-mask",
+"python-x-sum-booleans",
+"python-x-truthy-falsy"
+],
+"python-x-boundary-tests": [
+"python-x-boundary-value",
+"python-x-word-boundary"
+],
+"python-x-boundary-value": [
+"python-x-boundary-tests",
+"python-x-word-boundary"
+],
+"python-x-branch-coverage": [
+"python-x-coverage",
+"python-x-unreachable-branch"
+],
+"python-x-break-py": [
+"python-x-newline"
+],
+"python-x-breakpoint": [
+"python-x-conditional-breakpoint"
+],
+"python-x-bug": [
+"python-x-data-vs-code-bug",
+"python-x-intermittent-bug",
+"python-x-regression-test-bug",
+"python-x-reproduce-bug"
+],
+"python-x-build-list-loop": [
+"python-for-loop",
+"python-while-loop",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-slug-py",
+"python-x-underscore-loop"
 ],
 "python-x-call-py": [
-"python-x-call-stack"
+"python-x-call-stack",
+"python-x-define-vs-call",
+"python-x-forgotten-parens",
+"python-x-nested-calls"
 ],
 "python-x-call-stack": [
-"python-x-call-py"
+"python-x-call-py",
+"python-x-nested-calls"
+],
+"python-x-case-sensitivity": [
+"python-x-match-case",
+"python-x-snake-case"
+],
+"python-x-catch-several": [
+"python-x-agg-several",
+"python-x-double-brackets",
+"python-x-return-several",
+"python-x-several-ifs"
+],
+"python-x-category-dtype": [
+"python-x-dtype",
+"python-x-str-dtype"
+],
+"python-x-chained-comparison": [
+"python-x-chained-traceback",
+"python-x-comparison-py",
+"python-x-sql-null"
+],
+"python-x-chained-traceback": [
+"python-x-chained-comparison",
+"python-x-traceback"
+],
+"python-x-check-assumptions": [
+"python-x-your-vs-library-code"
+],
+"python-x-circular-import": [
+"python-import",
+"python-import-pandas-as-pd",
+"python-x-from-import",
+"python-x-import-alias",
+"python-x-import-vs-package",
+"python-x-lazy-import"
+],
+"python-x-class-attribute": [
+"python-x-abstract-class",
+"python-x-attributs-et-methodes",
+"python-x-classe-et-instance",
+"python-x-quand-creer-une-classe"
 ],
 "python-x-classe-et-instance": [
+"python-x-abstract-class",
+"python-x-class-attribute",
 "python-x-quand-creer-une-classe"
+],
+"python-x-classes-quantificateurs": [
+"python-x-escape-char",
+"python-x-repr-hidden"
 ],
 "python-x-cle-d-api": [
 "python-headers",
 "python-x-cle-primaire-etrangere",
-"python-x-py-api-token"
+"python-x-idempotency-key",
+"python-x-py-api-token",
+"python-x-sort-key"
 ],
 "python-x-cle-primaire-etrangere": [
-"python-x-cle-d-api"
+"python-x-cle-d-api",
+"python-x-idempotency-key",
+"python-x-sort-key"
+],
+"python-x-clean-input": [
+"python-input",
+"python-x-separate-io"
+],
+"python-x-cli-args": [
+"python-x-arg-order",
+"python-x-arg-py",
+"python-x-argument-par-defaut",
+"python-x-command-options",
+"python-x-keyword-arg",
+"python-x-missing-arg",
+"python-x-mutable-default-trap",
+"python-x-pdb-commands",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
+],
+"python-x-code-vs-output": [
+"python-x-separate-io"
+],
+"python-x-colon-block": [
+"python-x-except-order",
+"python-x-missing-colon",
+"python-x-small-try"
+],
+"python-x-combine-masks": [
+"python-x-boolean-mask"
+],
+"python-x-command-options": [
+"python-x-cli-args",
+"python-x-pdb-commands"
 ],
 "python-x-commentaire": [
-"python-x-hash-comment"
+"python-x-hash-comment",
+"python-x-why-comments"
 ],
 "python-x-commit-git": [
+"python-x-commit-rollback",
+"python-x-git-bisect",
 "python-x-sqlite3-connect-cursor"
+],
+"python-x-commit-rollback": [
+"python-x-commit-git",
+"python-x-sqlite3-connect-cursor"
+],
+"python-x-comp-filter": [
+"python-x-comprehension-de-liste",
+"python-x-dict-comp",
+"python-x-set-comp"
+],
+"python-x-compare-text": [
+"python-x-compare-types",
+"python-x-compare-working"
+],
+"python-x-compare-types": [
+"python-x-compare-text",
+"python-x-compare-working"
+],
+"python-x-compare-working": [
+"python-x-compare-text",
+"python-x-compare-types",
+"python-x-python-support",
+"python-x-python-version"
+],
+"python-x-comparison-py": [
+"python-x-chained-comparison",
+"python-x-not-equal",
+"python-x-op-precedence",
+"python-x-sql-null"
 ],
 "python-x-composition-vs-heritage": [
 "python-x-heritage-et-super"
 ],
+"python-x-comprehension-de-liste": [
+"python-x-comp-filter",
+"python-x-dict-comp",
+"python-x-set-comp"
+],
+"python-x-concat-py": [
+"python-x-path-join"
+],
+"python-x-conditional-breakpoint": [
+"python-x-breakpoint",
+"python-x-etag-conditional",
+"python-x-ternary"
+],
+"python-x-connect-read-timeout": [
+"python-pd-read-csv",
+"python-pd-read-excel",
+"python-x-file-read",
+"python-x-pandas-read-sql",
+"python-x-read-bottom",
+"python-x-requests-timeout",
+"python-x-sqlite3-connect-cursor",
+"python-x-timeout",
+"python-x-timeout-et-erreurs-http"
+],
 "python-x-connectionerror": [
 "python-requests-get",
 "python-requests-post",
-"python-x-requests-lib"
+"python-x-etag-conditional",
+"python-x-http-req-res",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout"
+],
+"python-x-copy-on-write": [
+"python-write",
+"python-x-deep-copy",
+"python-x-quand-creer-une-classe",
+"python-x-shallow-copy"
+],
+"python-x-count-star": [
+"python-count",
+"python-df-column-name",
+"python-df-value-counts",
+"python-x-df-columns",
+"python-x-double-brackets",
+"python-x-size-vs-count"
+],
+"python-x-counter-class": [
+"python-x-counter-py",
+"python-x-reset-in-loop"
+],
+"python-x-counter-py": [
+"python-x-counter-class",
+"python-x-reset-in-loop"
+],
+"python-x-coverage": [
+"python-x-branch-coverage"
+],
+"python-x-css-selector": [
+"python-x-fragile-selector"
 ],
 "python-x-csv-dictreader-dictwriter": [
 "python-df-to-csv",
 "python-pd-read-csv"
 ],
+"python-x-cursor-pagination": [
+"python-x-pagination-py",
+"python-x-sqlite3-connect-cursor"
+],
 "python-x-custom-exception": [
 "python-x-exception",
-"python-x-exception-hierarchy"
+"python-x-exception-hierarchy",
+"python-x-log-exception"
+],
+"python-x-data-vs-code-bug": [
+"python-x-bug",
+"python-x-intermittent-bug",
+"python-x-regression-test-bug",
+"python-x-reproduce-bug"
 ],
 "python-x-datetime": [
-"python-x-datetime-now-strftime"
+"python-x-datetime-now-strftime",
+"python-x-naive-aware"
 ],
 "python-x-datetime-now-strftime": [
-"python-x-datetime"
+"python-x-datetime",
+"python-x-naive-aware"
+],
+"python-x-debug-fstring": [
+"python-f-strings-f",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
+],
+"python-x-decimal-type": [
+"python-x-format-2f",
+"python-x-read-decimal"
+],
+"python-x-deep-copy": [
+"python-x-copy-on-write",
+"python-x-shallow-copy"
+],
+"python-x-default-factory": [
+"python-x-argument-par-defaut",
+"python-x-mutable-default-trap"
+],
+"python-x-define-vs-call": [
+"python-x-call-py",
+"python-x-function-calls-function"
+],
+"python-x-df-columns": [
+"python-df-column-name",
+"python-x-count-star",
+"python-x-double-brackets"
+],
+"python-x-df-query": [
+"python-x-explain-plan",
+"python-x-n-plus-one",
+"python-x-query-param",
+"python-x-requete-parametree-injection"
+],
+"python-x-df-replace": [
+"python-replace"
+],
+"python-x-df-shape": [
+"python-x-array-shape",
+"python-x-matrix-py"
+],
+"python-x-dict-comp": [
+"python-x-comp-filter",
+"python-x-comprehension-de-liste",
+"python-x-dict-counting",
+"python-x-dict-get",
+"python-x-dict-update",
+"python-x-set-comp"
+],
+"python-x-dict-counting": [
+"python-x-dict-comp",
+"python-x-dict-get",
+"python-x-dict-update",
+"python-x-sum-booleans"
+],
+"python-x-dict-get": [
+"python-requests-get",
+"python-x-dict-comp",
+"python-x-dict-counting",
+"python-x-dict-update",
+"python-x-get-vs-post"
+],
+"python-x-dict-items": [
+"python-dict",
+"python-x-replace-item"
+],
+"python-x-dict-unique-keys": [
+"python-df-unique"
+],
+"python-x-dict-update": [
+"python-x-dict-comp",
+"python-x-dict-counting",
+"python-x-dict-get",
+"python-x-update-variable"
+],
+"python-x-did-you-mean": [
+"python-df-mean",
+"python-x-type-hints"
+],
+"python-x-double-brackets": [
+"python-df-column-name",
+"python-x-agg-several",
+"python-x-catch-several",
+"python-x-count-star",
+"python-x-df-columns",
+"python-x-return-several",
+"python-x-several-ifs",
+"python-x-single-double-equals",
+"python-x-unclosed-bracket"
+],
+"python-x-drop-duplicates": [
+"python-df-drop"
+],
+"python-x-dtype": [
+"python-x-category-dtype",
+"python-x-str-dtype"
+],
+"python-x-duck-typing": [
+"python-x-advanced-typing",
+"python-x-dynamic-typing"
+],
+"python-x-dynamic-typing": [
+"python-x-advanced-typing",
+"python-x-duck-typing"
+],
+"python-x-early-return": [
+"python-return",
+"python-x-after-return",
+"python-x-print-vs-return",
+"python-x-return-in-finally",
+"python-x-return-in-if"
+],
+"python-x-elif": [
+"python-x-several-ifs"
+],
+"python-x-empty-list": [
+"python-x-empty-string"
+],
+"python-x-empty-string": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-list",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
+],
+"python-x-encoding-param": [
+"python-x-utf8-py"
 ],
 "python-x-endpoint": [
 "python-requests-get",
 "python-x-api-rest"
 ],
 "python-x-environnement-virtuel": [
-"python-x-variables-d-environnement-et-env"
+"python-x-variables-d-environnement-et-env",
+"python-x-wrong-env"
 ],
 "python-x-equality-py": [
-"python-x-in-op"
+"python-x-in-op",
+"python-x-not-equal"
 ],
 "python-x-error-message": [
+"python-x-ask-ai-error",
+"python-x-error-wrong-line",
 "python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
 "python-x-runtime-error",
+"python-x-swallowed-error",
 "python-x-timeout-et-erreurs-http",
-"python-x-traceback"
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-error-wrong-line": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message",
+"python-x-wrong-arg-count",
+"python-x-wrong-cwd",
+"python-x-wrong-env"
+],
+"python-x-escape-char": [
+"python-x-classes-quantificateurs",
+"python-x-newline",
+"python-x-repr-hidden"
+],
+"python-x-etag-conditional": [
+"python-requests-get",
+"python-requests-post",
+"python-x-conditional-breakpoint",
+"python-x-connectionerror",
+"python-x-http-req-res",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout",
+"python-x-ternary"
 ],
 "python-x-except-as": [
 "python-try-except",
-"python-x-bare-except"
+"python-x-bare-except",
+"python-x-except-order"
+],
+"python-x-except-order": [
+"python-try-except",
+"python-x-alphabetical-order",
+"python-x-arg-order",
+"python-x-bare-except",
+"python-x-colon-block",
+"python-x-except-as",
+"python-x-order-conditions",
+"python-x-select-where-order-limit",
+"python-x-small-try"
 ],
 "python-x-exception": [
 "python-x-custom-exception",
 "python-x-exception-hierarchy",
+"python-x-log-exception",
 "python-x-runtime-error"
 ],
 "python-x-exception-hierarchy": [
 "python-x-custom-exception",
-"python-x-exception"
+"python-x-exception",
+"python-x-log-exception"
+],
+"python-x-explain-plan": [
+"python-x-df-query",
+"python-x-n-plus-one",
+"python-x-query-param",
+"python-x-requete-parametree-injection",
+"python-x-why-comments"
+],
+"python-x-extend-append": [
+"python-append"
+],
+"python-x-fastapi": [
+"python-x-query-param"
+],
+"python-x-file-read": [
+"python-pd-read-csv",
+"python-pd-read-excel",
+"python-x-connect-read-timeout",
+"python-x-pandas-read-sql",
+"python-x-read-bottom"
+],
+"python-x-finally": [
+"python-x-return-in-finally"
+],
+"python-x-fixture": [
+"python-x-fixture-scope"
+],
+"python-x-fixture-scope": [
+"python-x-fixture",
+"python-x-portee-scope"
+],
+"python-x-flag-variable": [
+"python-x-local-variable",
+"python-x-loop-var",
+"python-x-regex-flags",
+"python-x-undefined-var",
+"python-x-underscore-loop",
+"python-x-update-variable",
+"python-x-variable",
+"python-x-variables-d-environnement-et-env"
+],
+"python-x-float-imprecision": [
+"python-float",
+"python-x-number-py"
+],
+"python-x-for-else": [
+"python-for-loop",
+"python-if-else",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-try-else",
+"python-x-underscore-loop"
+],
+"python-x-forgotten-parens": [
+"python-x-call-py"
+],
+"python-x-format-2f": [
+"python-format",
+"python-x-decimal-type",
+"python-x-format-percent",
+"python-x-read-decimal"
+],
+"python-x-format-comma": [
+"python-x-read-sep"
+],
+"python-x-format-percent": [
+"python-format",
+"python-x-format-2f"
+],
+"python-x-forward-pass": [
+"python-x-pass-py"
+],
+"python-x-fragile-selector": [
+"python-x-css-selector"
+],
+"python-x-from-import": [
+"python-import",
+"python-import-pandas-as-pd",
+"python-x-circular-import",
+"python-x-import-alias",
+"python-x-import-vs-package",
+"python-x-lazy-import"
+],
+"python-x-fstring-align": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-index-alignment",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
 ],
 "python-x-func-body": [
+"python-x-loop-body",
 "python-x-param-py"
 ],
+"python-x-function-calls-function": [
+"python-x-define-vs-call"
+],
+"python-x-generator-expression": [
+"python-x-generator-yield",
+"python-x-ternary"
+],
 "python-x-generator-yield": [
+"python-x-generator-expression",
 "python-x-iterator-itertools"
 ],
 "python-x-gestion-d-erreurs": [
+"python-x-ask-ai-error",
 "python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
 "python-x-runtime-error",
+"python-x-swallowed-error",
 "python-x-timeout-et-erreurs-http",
-"python-x-traceback"
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-get-vs-post": [
+"python-requests-get",
+"python-requests-post",
+"python-x-dict-get",
+"python-x-post-mortem"
+],
+"python-x-git-bisect": [
+"python-x-commit-git"
+],
+"python-x-greedy-lazy": [
+"python-x-lazy-import"
 ],
 "python-x-group-by-agregats": [
-"python-x-groupes-capture"
+"python-x-groupes-capture",
+"python-x-named-group"
+],
+"python-x-groupby-transform": [
+"python-df-groupby"
 ],
 "python-x-groupes-capture": [
-"python-x-group-by-agregats"
+"python-x-group-by-agregats",
+"python-x-named-group"
 ],
 "python-x-hash-comment": [
-"python-x-commentaire"
+"python-x-commentaire",
+"python-x-why-comments"
+],
+"python-x-hashable": [
+"python-len"
+],
+"python-x-having-where": [
+"python-x-patch-where-used",
+"python-x-select-where-order-limit",
+"python-x-update-no-where"
 ],
 "python-x-heritage-et-super": [
 "python-x-composition-vs-heritage"
 ],
+"python-x-hidden-files": [
+"python-x-repr-hidden"
+],
+"python-x-home-folder": [
+"python-x-parent-folder"
+],
+"python-x-http-422": [
+"python-response-json",
+"python-response-status-code",
+"python-x-http-req-res",
+"python-x-response-model",
+"python-x-response-text"
+],
+"python-x-http-req-res": [
+"python-requests-get",
+"python-requests-post",
+"python-response-json",
+"python-response-status-code",
+"python-x-connectionerror",
+"python-x-etag-conditional",
+"python-x-http-422",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout",
+"python-x-response-model",
+"python-x-response-text",
+"python-x-timeout-et-erreurs-http"
+],
+"python-x-idempotency-key": [
+"python-x-cle-d-api",
+"python-x-cle-primaire-etrangere",
+"python-x-sort-key"
+],
+"python-x-idempotent-job": [
+"python-x-modify-arg-list",
+"python-x-one-job",
+"python-x-runtime-error"
+],
+"python-x-if-in-loop": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-infinite-loop",
+"python-x-local-variable",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-return-in-finally",
+"python-x-return-in-if",
+"python-x-underscore-loop"
+],
 "python-x-if-name-main": [
-"python-df-column-name"
+"python-df-column-name",
+"python-x-import-vs-package",
+"python-x-meaningful-names",
+"python-x-name-label",
+"python-x-private-convention",
+"python-x-valid-names"
+],
+"python-x-import-alias": [
+"python-import",
+"python-import-pandas-as-pd",
+"python-x-circular-import",
+"python-x-from-import",
+"python-x-import-vs-package",
+"python-x-lazy-import"
+],
+"python-x-import-vs-package": [
+"python-df-column-name",
+"python-import",
+"python-import-pandas-as-pd",
+"python-x-circular-import",
+"python-x-from-import",
+"python-x-if-name-main",
+"python-x-import-alias",
+"python-x-lazy-import",
+"python-x-meaningful-names",
+"python-x-name-label",
+"python-x-package",
+"python-x-private-convention",
+"python-x-valid-names"
 ],
 "python-x-importerror": [
 "python-x-modulenotfounderror"
@@ -16757,226 +17668,1595 @@
 "python-x-in-op": [
 "python-endswith",
 "python-startswith",
-"python-x-equality-py"
+"python-x-equality-py",
+"python-x-in-text",
+"python-x-isinstance-py",
+"python-x-not-equal"
+],
+"python-x-in-text": [
+"python-x-in-op"
 ],
 "python-x-indentationerror": [
 "python-syntaxerror"
 ],
 "python-x-index": [
+"python-x-index-alignment",
 "python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-last-index",
 "python-x-list-index",
-"python-x-neg-index"
+"python-x-neg-index",
+"python-x-reset-index"
+],
+"python-x-index-alignment": [
+"python-x-fstring-align",
+"python-x-index",
+"python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-neg-index",
+"python-x-reset-index"
 ],
 "python-x-index-sql": [
 "python-x-index",
+"python-x-index-alignment",
+"python-x-index-vs-find",
+"python-x-last-index",
 "python-x-list-index",
-"python-x-neg-index"
+"python-x-neg-index",
+"python-x-reset-index"
+],
+"python-x-index-vs-find": [
+"python-find",
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-neg-index",
+"python-x-reset-index"
+],
+"python-x-inf-nan": [
+"python-x-nan"
+],
+"python-x-infinite-loop": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
+],
+"python-x-insert-py": [
+"python-x-insert-update-delete"
+],
+"python-x-insert-update-delete": [
+"python-x-insert-py",
+"python-x-put-patch-delete",
+"python-x-update-no-where"
+],
+"python-x-int-truncates": [
+"python-int",
+"python-round",
+"python-x-invalid-literal",
+"python-x-number-py"
+],
+"python-x-intermittent-bug": [
+"python-x-bug",
+"python-x-data-vs-code-bug",
+"python-x-regression-test-bug",
+"python-x-reproduce-bug"
+],
+"python-x-invalid-literal": [
+"python-int",
+"python-x-int-truncates"
+],
+"python-x-is-none": [
+"python-x-none",
+"python-x-none-return"
+],
+"python-x-isinstance-py": [
+"python-x-in-op"
 ],
 "python-x-iterator-itertools": [
-"python-x-generator-yield"
+"python-x-generator-yield",
+"python-x-one-time-iterator"
 ],
 "python-x-join-inner-left": [
 "python-join",
 "python-join-2",
-"python-x-jointure-merge"
+"python-x-jointure-merge",
+"python-x-many-to-many"
 ],
 "python-x-jointure-merge": [
 "python-join",
 "python-join-2",
 "python-pd-merge",
-"python-x-join-inner-left"
+"python-x-join-inner-left",
+"python-x-many-to-many",
+"python-x-merge-indicator",
+"python-x-merge-validate"
+],
+"python-x-js-page": [
+"python-x-shadow-builtin"
 ],
 "python-x-json": [
 "python-response-json",
-"python-x-json-loads-dumps"
+"python-x-json-is-html",
+"python-x-json-loads-dumps",
+"python-x-json-vs-data"
+],
+"python-x-json-is-html": [
+"python-response-json",
+"python-x-json",
+"python-x-json-loads-dumps",
+"python-x-json-vs-data"
 ],
 "python-x-json-loads-dumps": [
 "python-response-json",
-"python-x-json"
+"python-x-json",
+"python-x-json-is-html",
+"python-x-json-vs-data"
+],
+"python-x-json-vs-data": [
+"python-response-json",
+"python-x-json",
+"python-x-json-is-html",
+"python-x-json-loads-dumps"
+],
+"python-x-keyword-arg": [
+"python-x-arg-order",
+"python-x-arg-py",
+"python-x-argument-par-defaut",
+"python-x-cli-args",
+"python-x-keyword-only",
+"python-x-missing-arg",
+"python-x-mutable-default-trap",
+"python-x-reserved-word",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
+],
+"python-x-keyword-only": [
+"python-x-keyword-arg",
+"python-x-param-py",
+"python-x-path-param",
+"python-x-query-param",
+"python-x-reserved-word",
+"python-x-too-many-params"
+],
+"python-x-last-index": [
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-list-index",
+"python-x-neg-index",
+"python-x-reset-index",
+"python-x-valid-names"
+],
+"python-x-lazy-import": [
+"python-import",
+"python-import-pandas-as-pd",
+"python-x-circular-import",
+"python-x-from-import",
+"python-x-greedy-lazy",
+"python-x-import-alias",
+"python-x-import-vs-package"
+],
+"python-x-library": [
+"python-x-stdlib",
+"python-x-your-vs-library-code"
 ],
 "python-x-list-index": [
 "python-x-index",
+"python-x-index-alignment",
 "python-x-index-sql",
-"python-x-neg-index"
+"python-x-index-vs-find",
+"python-x-last-index",
+"python-x-neg-index",
+"python-x-reset-index"
+],
+"python-x-local-variable": [
+"python-x-flag-variable",
+"python-x-if-in-loop",
+"python-x-loop-var",
+"python-x-reset-in-loop",
+"python-x-return-in-finally",
+"python-x-return-in-if",
+"python-x-undefined-var",
+"python-x-underscore-loop",
+"python-x-update-variable",
+"python-x-variable",
+"python-x-variables-d-environnement-et-env"
+],
+"python-x-log-exception": [
+"python-x-custom-exception",
+"python-x-exception",
+"python-x-exception-hierarchy",
+"python-x-logging"
+],
+"python-x-logging": [
+"python-x-log-exception"
+],
+"python-x-logic-error": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-separate-io",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-loop-body": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-func-body",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
+],
+"python-x-loop-text": [
+"python-x-remove-while-looping"
 ],
 "python-x-loop-var": [
 "python-for-loop",
 "python-while-loop",
+"python-x-build-list-loop",
+"python-x-flag-variable",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-local-variable",
+"python-x-loop-body",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-undefined-var",
+"python-x-underscore-loop",
+"python-x-update-variable",
 "python-x-variable",
 "python-x-variables-d-environnement-et-env"
 ],
+"python-x-many-to-many": [
+"python-join",
+"python-join-2",
+"python-x-join-inner-left",
+"python-x-jointure-merge",
+"python-x-too-many-params"
+],
+"python-x-match-case": [
+"python-x-case-sensitivity",
+"python-x-snake-case"
+],
+"python-x-math-isclose": [
+"python-x-math-module"
+],
+"python-x-math-module": [
+"python-x-math-isclose",
+"python-x-module",
+"python-x-re-search-findall-sub",
+"python-x-shadow-module"
+],
+"python-x-matmul": [
+"python-x-matrix-py"
+],
+"python-x-matrix-py": [
+"python-df-drop",
+"python-x-df-shape",
+"python-x-matmul",
+"python-x-reset-index"
+],
+"python-x-max-by-hand": [
+"python-x-tracing"
+],
+"python-x-meaningful-names": [
+"python-df-column-name",
+"python-x-if-name-main",
+"python-x-import-vs-package",
+"python-x-name-label",
+"python-x-private-convention",
+"python-x-valid-names"
+],
+"python-x-merge-indicator": [
+"python-pd-merge",
+"python-x-jointure-merge",
+"python-x-merge-validate"
+],
+"python-x-merge-validate": [
+"python-pd-merge",
+"python-x-jointure-merge",
+"python-x-merge-indicator"
+],
+"python-x-missing-arg": [
+"python-x-arg-order",
+"python-x-arg-py",
+"python-x-argument-par-defaut",
+"python-x-cli-args",
+"python-x-keyword-arg",
+"python-x-missing-colon",
+"python-x-mutable-default-trap",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
+],
+"python-x-missing-colon": [
+"python-x-colon-block",
+"python-x-missing-arg"
+],
+"python-x-modify-arg-list": [
+"python-x-idempotent-job"
+],
 "python-x-module": [
+"python-x-math-module",
 "python-x-package",
-"python-x-re-search-findall-sub"
+"python-x-re-search-findall-sub",
+"python-x-shadow-module"
 ],
 "python-x-modulenotfounderror": [
 "python-x-importerror"
 ],
 "python-x-mutable-default-trap": [
+"python-x-arg-order",
 "python-x-arg-py",
 "python-x-argument-par-defaut",
-"python-x-mutable-immuable"
+"python-x-cli-args",
+"python-x-default-factory",
+"python-x-keyword-arg",
+"python-x-missing-arg",
+"python-x-mutable-immuable",
+"python-x-split-no-arg",
+"python-x-wrong-arg-count"
 ],
 "python-x-mutable-immuable": [
 "python-x-mutable-default-trap"
 ],
+"python-x-n-plus-one": [
+"python-x-df-query",
+"python-x-explain-plan",
+"python-x-query-param",
+"python-x-requete-parametree-injection"
+],
+"python-x-naive-aware": [
+"python-x-datetime",
+"python-x-datetime-now-strftime"
+],
+"python-x-name-label": [
+"python-df-column-name",
+"python-x-if-name-main",
+"python-x-import-vs-package",
+"python-x-meaningful-names",
+"python-x-private-convention",
+"python-x-valid-names"
+],
+"python-x-named-group": [
+"python-x-group-by-agregats",
+"python-x-groupes-capture",
+"python-x-shadow-module"
+],
+"python-x-nan": [
+"python-x-inf-nan"
+],
+"python-x-neg-floor-div": [
+"python-x-neg-index"
+],
 "python-x-neg-index": [
 "python-x-index",
+"python-x-index-alignment",
 "python-x-index-sql",
-"python-x-list-index"
+"python-x-index-vs-find",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-neg-floor-div",
+"python-x-pop-py",
+"python-x-reset-index"
+],
+"python-x-negate-condition": [
+"python-x-always-true-condition",
+"python-x-order-conditions"
+],
+"python-x-nested-access": [
+"python-x-nested-calls",
+"python-x-nested-if",
+"python-x-nested-loops",
+"python-x-oauth-token"
+],
+"python-x-nested-calls": [
+"python-x-call-py",
+"python-x-call-stack",
+"python-x-nested-access",
+"python-x-nested-if",
+"python-x-nested-loops"
+],
+"python-x-nested-if": [
+"python-x-nested-access",
+"python-x-nested-calls",
+"python-x-nested-loops"
+],
+"python-x-nested-loops": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-access",
+"python-x-nested-calls",
+"python-x-nested-if",
+"python-x-reset-in-loop",
+"python-x-underscore-loop"
+],
+"python-x-newline": [
+"python-x-break-py",
+"python-x-escape-char"
+],
+"python-x-no-regex": [
+"python-x-quand-creer-une-classe",
+"python-x-regex-flags"
+],
+"python-x-nommage": [
+"python-x-private-convention"
 ],
 "python-x-none": [
+"python-x-is-none",
 "python-x-none-return"
 ],
 "python-x-none-return": [
-"python-x-none"
+"python-x-assign-result",
+"python-x-is-none",
+"python-x-none",
+"python-x-store-result"
+],
+"python-x-nonetype-error": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-not-callable": [
+"python-x-not-iterable",
+"python-x-not-subscriptable"
+],
+"python-x-not-equal": [
+"python-x-comparison-py",
+"python-x-equality-py",
+"python-x-in-op",
+"python-x-single-double-equals"
+],
+"python-x-not-iterable": [
+"python-x-not-callable",
+"python-x-not-subscriptable"
+],
+"python-x-not-subscriptable": [
+"python-x-not-callable",
+"python-x-not-iterable"
 ],
 "python-x-notebook-jupyter": [
-"python-x-script-vs-notebook"
+"python-x-script-vs-notebook",
+"python-x-stale-notebook"
 ],
 "python-x-number-py": [
 "python-float",
 "python-int",
-"python-round"
+"python-round",
+"python-x-big-integers",
+"python-x-float-imprecision",
+"python-x-int-truncates"
+],
+"python-x-oauth-token": [
+"python-x-nested-access",
+"python-x-py-api-token"
+],
+"python-x-off-by-one": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-one-change",
+"python-x-one-job",
+"python-x-one-time-iterator",
+"python-x-run-one-test",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-one-change": [
+"python-time-sleep",
+"python-x-off-by-one",
+"python-x-one-job",
+"python-x-one-time-iterator",
+"python-x-run-one-test",
+"python-x-runtime-error",
+"python-x-str-immutable"
+],
+"python-x-one-job": [
+"python-x-idempotent-job",
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-time-iterator",
+"python-x-run-one-test"
+],
+"python-x-one-time-iterator": [
+"python-time-sleep",
+"python-x-iterator-itertools",
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-job",
+"python-x-run-one-test",
+"python-x-runtime-error"
+],
+"python-x-op-precedence": [
+"python-x-comparison-py"
+],
+"python-x-optimizer-step": [
+"python-x-range-step"
+],
+"python-x-order-conditions": [
+"python-x-alphabetical-order",
+"python-x-always-true-condition",
+"python-x-arg-order",
+"python-x-except-order",
+"python-x-negate-condition",
+"python-x-select-where-order-limit"
 ],
 "python-x-package": [
+"python-x-import-vs-package",
 "python-x-module",
 "python-x-pip-et-pypi"
+],
+"python-x-pagination-py": [
+"python-x-cursor-pagination"
 ],
 "python-x-pandas-read-sql": [
 "python-pd-read-csv",
 "python-pd-read-excel",
+"python-x-connect-read-timeout",
+"python-x-file-read",
+"python-x-read-bottom",
 "python-x-requete-parametree-injection"
 ],
 "python-x-param-py": [
 "python-x-arg-py",
-"python-x-func-body"
+"python-x-func-body",
+"python-x-keyword-only",
+"python-x-path-param",
+"python-x-query-param",
+"python-x-too-many-params"
+],
+"python-x-parent-folder": [
+"python-x-home-folder"
+],
+"python-x-parse-dates": [
+"python-x-store-utc"
+],
+"python-x-pass-py": [
+"python-x-forward-pass"
+],
+"python-x-patch-where-used": [
+"python-x-having-where",
+"python-x-put-patch-delete",
+"python-x-python-uses",
+"python-x-select-where-order-limit",
+"python-x-update-no-where"
+],
+"python-x-path-exists": [
+"python-x-abs-rel-path",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-path-from-script": [
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-script",
+"python-x-script-vs-notebook",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-path-glob": [
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-path-join": [
+"python-x-abs-rel-path",
+"python-x-concat-py",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-path-mkdir": [
+"python-mkdir",
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-path-param": [
+"python-x-abs-rel-path",
+"python-x-keyword-only",
+"python-x-param-py",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-query-param",
+"python-x-tmp-path",
+"python-x-too-many-params",
+"python-x-windows-backslash"
+],
+"python-x-path-unlink": [
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-pathlib-path",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-pathlib-path": [
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-tmp-path",
+"python-x-windows-backslash"
+],
+"python-x-pdb-commands": [
+"python-x-cli-args",
+"python-x-command-options"
+],
+"python-x-personal-data-scraping": [
+"python-x-scraping-responsable"
 ],
 "python-x-pip-et-pypi": [
 "python-pip-install",
 "python-x-package"
 ],
+"python-x-pop-py": [
+"python-x-neg-index"
+],
+"python-x-portee-scope": [
+"python-x-fixture-scope"
+],
+"python-x-post-mortem": [
+"python-requests-post",
+"python-x-get-vs-post",
+"python-x-print-debugging"
+],
+"python-x-print-debugging": [
+"python-print",
+"python-x-post-mortem",
+"python-x-print-sep-end",
+"python-x-print-vs-return"
+],
+"python-x-print-sep-end": [
+"python-print",
+"python-x-print-debugging",
+"python-x-print-vs-return",
+"python-x-read-sep"
+],
 "python-x-print-vs-return": [
 "python-print",
-"python-return"
+"python-return",
+"python-x-after-return",
+"python-x-early-return",
+"python-x-print-debugging",
+"python-x-print-sep-end",
+"python-x-return-in-finally",
+"python-x-return-in-if"
+],
+"python-x-private-convention": [
+"python-df-column-name",
+"python-x-if-name-main",
+"python-x-import-vs-package",
+"python-x-meaningful-names",
+"python-x-name-label",
+"python-x-nommage",
+"python-x-valid-names"
+],
+"python-x-put-patch-delete": [
+"python-x-insert-update-delete",
+"python-x-patch-where-used"
 ],
 "python-x-py-api-token": [
 "python-headers",
-"python-x-cle-d-api"
+"python-x-cle-d-api",
+"python-x-oauth-token"
 ],
 "python-x-pytest": [
+"python-x-pytest-approx",
+"python-x-pytest-raises"
+],
+"python-x-pytest-approx": [
+"python-x-pytest",
 "python-x-pytest-raises"
 ],
 "python-x-pytest-raises": [
 "python-x-pytest",
+"python-x-pytest-approx",
 "python-x-raise",
 "python-x-raise-for-status",
+"python-x-raise-from",
 "python-x-reraise"
+],
+"python-x-python-support": [
+"python-x-compare-working",
+"python-x-python-version"
+],
+"python-x-python-uses": [
+"python-x-patch-where-used"
+],
+"python-x-python-version": [
+"python-x-compare-working",
+"python-x-python-support"
 ],
 "python-x-quand-creer-une-classe": [
 "python-write",
-"python-x-classe-et-instance"
+"python-x-abstract-class",
+"python-x-class-attribute",
+"python-x-classe-et-instance",
+"python-x-copy-on-write",
+"python-x-no-regex"
+],
+"python-x-query-param": [
+"python-x-df-query",
+"python-x-explain-plan",
+"python-x-fastapi",
+"python-x-keyword-only",
+"python-x-n-plus-one",
+"python-x-param-py",
+"python-x-path-param",
+"python-x-requete-parametree-injection",
+"python-x-too-many-params"
 ],
 "python-x-raise": [
 "python-x-pytest-raises",
 "python-x-raise-for-status",
+"python-x-raise-from",
 "python-x-reraise"
 ],
 "python-x-raise-for-status": [
 "python-response-status-code",
 "python-x-pytest-raises",
 "python-x-raise",
+"python-x-raise-from",
+"python-x-reraise",
+"python-x-status-families"
+],
+"python-x-raise-from": [
+"python-x-pytest-raises",
+"python-x-raise",
+"python-x-raise-for-status",
 "python-x-reraise"
 ],
+"python-x-range-start-stop": [
+"python-range",
+"python-x-range-step",
+"python-x-range-stop"
+],
+"python-x-range-step": [
+"python-range",
+"python-x-optimizer-step",
+"python-x-range-start-stop",
+"python-x-range-stop"
+],
 "python-x-range-stop": [
-"python-range"
+"python-range",
+"python-round",
+"python-x-range-start-stop",
+"python-x-range-step",
+"python-x-unicode-py"
 ],
 "python-x-rate-limiting": [
 "python-time-sleep",
 "python-x-scraping-responsable"
 ],
+"python-x-raw-string": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
+],
 "python-x-re-search-findall-sub": [
-"python-x-module"
+"python-x-math-module",
+"python-x-module",
+"python-x-shadow-module"
+],
+"python-x-read-bottom": [
+"python-pd-read-csv",
+"python-pd-read-excel",
+"python-x-connect-read-timeout",
+"python-x-file-read",
+"python-x-pandas-read-sql",
+"python-x-top-to-bottom"
+],
+"python-x-read-decimal": [
+"python-x-decimal-type",
+"python-x-format-2f"
+],
+"python-x-read-sep": [
+"python-x-format-comma",
+"python-x-print-sep-end"
+],
+"python-x-regex-flags": [
+"python-x-flag-variable",
+"python-x-no-regex"
+],
+"python-x-regression-test-bug": [
+"python-x-bug",
+"python-x-data-vs-code-bug",
+"python-x-intermittent-bug",
+"python-x-reproduce-bug"
+],
+"python-x-remove-while-looping": [
+"python-while-loop",
+"python-x-loop-text"
+],
+"python-x-replace-item": [
+"python-x-dict-items"
+],
+"python-x-repr-hidden": [
+"python-x-classes-quantificateurs",
+"python-x-escape-char",
+"python-x-hidden-files",
+"python-x-str-et-repr"
+],
+"python-x-reproduce-bug": [
+"python-x-bug",
+"python-x-data-vs-code-bug",
+"python-x-intermittent-bug",
+"python-x-regression-test-bug"
 ],
 "python-x-requests-lib": [
 "python-requests-get",
 "python-requests-post",
-"python-x-connectionerror"
+"python-x-connectionerror",
+"python-x-etag-conditional",
+"python-x-http-req-res",
+"python-x-requests-session",
+"python-x-requests-timeout"
+],
+"python-x-requests-session": [
+"python-requests-get",
+"python-requests-post",
+"python-x-connectionerror",
+"python-x-etag-conditional",
+"python-x-http-req-res",
+"python-x-requests-lib",
+"python-x-requests-timeout"
+],
+"python-x-requests-timeout": [
+"python-requests-get",
+"python-requests-post",
+"python-x-connect-read-timeout",
+"python-x-connectionerror",
+"python-x-etag-conditional",
+"python-x-http-req-res",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-timeout",
+"python-x-timeout-et-erreurs-http"
 ],
 "python-x-requete-parametree-injection": [
-"python-x-pandas-read-sql"
+"python-x-df-query",
+"python-x-explain-plan",
+"python-x-n-plus-one",
+"python-x-pandas-read-sql",
+"python-x-query-param"
+],
+"python-x-requirements-txt": [
+"python-x-robots-txt"
 ],
 "python-x-reraise": [
 "python-x-pytest-raises",
 "python-x-raise",
-"python-x-raise-for-status"
+"python-x-raise-for-status",
+"python-x-raise-from"
+],
+"python-x-reserved-word": [
+"python-x-keyword-arg",
+"python-x-keyword-only"
+],
+"python-x-reset-in-loop": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-counter-class",
+"python-x-counter-py",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-local-variable",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-index",
+"python-x-return-in-finally",
+"python-x-return-in-if",
+"python-x-underscore-loop"
+],
+"python-x-reset-index": [
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-matrix-py",
+"python-x-neg-index",
+"python-x-reset-in-loop"
+],
+"python-x-response-model": [
+"python-response-json",
+"python-response-status-code",
+"python-x-http-422",
+"python-x-http-req-res",
+"python-x-response-text"
+],
+"python-x-response-text": [
+"python-response-json",
+"python-response-status-code",
+"python-x-http-422",
+"python-x-http-req-res",
+"python-x-response-model"
+],
+"python-x-retry-after": [
+"python-x-after-return",
+"python-x-try-else"
+],
+"python-x-return-in-finally": [
+"python-return",
+"python-x-after-return",
+"python-x-early-return",
+"python-x-finally",
+"python-x-if-in-loop",
+"python-x-local-variable",
+"python-x-print-vs-return",
+"python-x-reset-in-loop",
+"python-x-return-in-if"
+],
+"python-x-return-in-if": [
+"python-return",
+"python-x-after-return",
+"python-x-early-return",
+"python-x-if-in-loop",
+"python-x-local-variable",
+"python-x-print-vs-return",
+"python-x-reset-in-loop",
+"python-x-return-in-finally"
+],
+"python-x-return-several": [
+"python-x-agg-several",
+"python-x-catch-several",
+"python-x-double-brackets",
+"python-x-several-ifs"
+],
+"python-x-robots-txt": [
+"python-x-requirements-txt"
+],
+"python-x-run-one-test": [
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-job",
+"python-x-one-time-iterator"
 ],
 "python-x-runtime-error": [
 "python-time-sleep",
+"python-x-ask-ai-error",
 "python-x-error-message",
+"python-x-error-wrong-line",
 "python-x-exception",
 "python-x-gestion-d-erreurs",
+"python-x-idempotent-job",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-time-iterator",
+"python-x-swallowed-error",
 "python-x-timeout-et-erreurs-http",
-"python-x-traceback"
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
 ],
 "python-x-scraping-responsable": [
 "python-time-sleep",
+"python-x-personal-data-scraping",
 "python-x-rate-limiting"
 ],
 "python-x-script": [
+"python-x-path-from-script",
 "python-x-script-vs-notebook"
 ],
 "python-x-script-vs-notebook": [
 "python-x-notebook-jupyter",
-"python-x-script"
+"python-x-path-from-script",
+"python-x-script",
+"python-x-stale-notebook"
+],
+"python-x-select-where-order-limit": [
+"python-x-alphabetical-order",
+"python-x-arg-order",
+"python-x-except-order",
+"python-x-having-where",
+"python-x-order-conditions",
+"python-x-patch-where-used",
+"python-x-update-no-where"
+],
+"python-x-separate-io": [
+"python-input",
+"python-x-clean-input",
+"python-x-code-vs-output",
+"python-x-logic-error"
+],
+"python-x-set-comp": [
+"python-x-comp-filter",
+"python-x-comprehension-de-liste",
+"python-x-dict-comp",
+"python-x-set-ensemble",
+"python-x-set-ops"
+],
+"python-x-set-ensemble": [
+"python-x-set-comp",
+"python-x-set-ops"
+],
+"python-x-set-ops": [
+"python-x-set-comp",
+"python-x-set-ensemble",
+"python-x-vectorized"
+],
+"python-x-several-ifs": [
+"python-x-agg-several",
+"python-x-catch-several",
+"python-x-double-brackets",
+"python-x-elif",
+"python-x-return-several"
+],
+"python-x-shadow-builtin": [
+"python-x-js-page"
+],
+"python-x-shadow-module": [
+"python-x-math-module",
+"python-x-module",
+"python-x-named-group",
+"python-x-re-search-findall-sub"
+],
+"python-x-shallow-copy": [
+"python-x-copy-on-write",
+"python-x-deep-copy"
+],
+"python-x-single-double-equals": [
+"python-x-double-brackets",
+"python-x-not-equal"
+],
+"python-x-size-vs-count": [
+"python-count",
+"python-df-value-counts",
+"python-x-count-star"
+],
+"python-x-slicing": [
+"python-x-slicing-text"
+],
+"python-x-slicing-text": [
+"python-x-slicing"
+],
+"python-x-slug-py": [
+"python-x-build-list-loop"
+],
+"python-x-small-try": [
+"python-try-except",
+"python-x-colon-block",
+"python-x-except-order",
+"python-x-try-else"
+],
+"python-x-snake-case": [
+"python-x-case-sensitivity",
+"python-x-match-case"
+],
+"python-x-sort-key": [
+"python-x-cle-d-api",
+"python-x-cle-primaire-etrangere",
+"python-x-idempotency-key"
+],
+"python-x-sort-vs-sorted": [
+"python-df-sort-values",
+"python-sorted"
+],
+"python-x-split-no-arg": [
+"python-split",
+"python-split-2",
+"python-x-arg-order",
+"python-x-arg-py",
+"python-x-argument-par-defaut",
+"python-x-cli-args",
+"python-x-keyword-arg",
+"python-x-missing-arg",
+"python-x-mutable-default-trap",
+"python-x-update-no-where",
+"python-x-wrong-arg-count"
+],
+"python-x-sql-null": [
+"python-x-chained-comparison",
+"python-x-comparison-py"
+],
+"python-x-sql-window": [
+"python-x-windows-backslash"
 ],
 "python-x-sqlite3-connect-cursor": [
-"python-x-commit-git"
+"python-x-commit-git",
+"python-x-commit-rollback",
+"python-x-connect-read-timeout",
+"python-x-cursor-pagination"
+],
+"python-x-stale-notebook": [
+"python-x-notebook-jupyter",
+"python-x-script-vs-notebook"
+],
+"python-x-star-unpacking": [
+"python-x-unpacking-mismatch"
+],
+"python-x-startswith-tuple": [
+"python-x-tuple"
+],
+"python-x-status-families": [
+"python-response-status-code",
+"python-x-raise-for-status"
+],
+"python-x-stdlib": [
+"python-x-library",
+"python-x-your-vs-library-code"
+],
+"python-x-store-result": [
+"python-x-assign-result",
+"python-x-none-return"
+],
+"python-x-store-utc": [
+"python-x-parse-dates"
+],
+"python-x-str-accessor": [
+"python-str",
+"python-x-str-dtype",
+"python-x-str-et-repr",
+"python-x-string-py"
+],
+"python-x-str-dtype": [
+"python-str",
+"python-x-category-dtype",
+"python-x-dtype",
+"python-x-str-accessor",
+"python-x-str-et-repr",
+"python-x-string-py"
 ],
 "python-x-str-et-repr": [
 "python-str",
+"python-x-repr-hidden",
+"python-x-str-accessor",
+"python-x-str-dtype",
 "python-x-string-py"
+],
+"python-x-str-immutable": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-one-change",
+"python-x-raw-string",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
 ],
 "python-x-string-py": [
 "python-f-strings-f",
 "python-str",
-"python-x-str-et-repr"
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-accessor",
+"python-x-str-dtype",
+"python-x-str-et-repr",
+"python-x-str-immutable",
+"python-x-triple-quotes",
+"python-x-tstring",
+"python-x-unterminated-string"
+],
+"python-x-sum-booleans": [
+"python-x-boolean-mask",
+"python-x-booleen",
+"python-x-dict-counting"
+],
+"python-x-swallowed-error": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-ternary": [
+"python-x-conditional-breakpoint",
+"python-x-etag-conditional",
+"python-x-generator-expression"
 ],
 "python-x-timeout": [
+"python-x-connect-read-timeout",
+"python-x-requests-timeout",
 "python-x-timeout-et-erreurs-http"
 ],
 "python-x-timeout-et-erreurs-http": [
 "python-response-status-code",
+"python-x-ask-ai-error",
+"python-x-connect-read-timeout",
 "python-x-error-message",
+"python-x-error-wrong-line",
 "python-x-gestion-d-erreurs",
+"python-x-http-req-res",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-requests-timeout",
 "python-x-runtime-error",
+"python-x-swallowed-error",
 "python-x-timeout",
-"python-x-traceback"
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-tmp-path": [
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-windows-backslash"
+],
+"python-x-too-many-params": [
+"python-x-keyword-only",
+"python-x-many-to-many",
+"python-x-param-py",
+"python-x-path-param",
+"python-x-query-param"
+],
+"python-x-top-to-bottom": [
+"python-x-read-bottom"
 ],
 "python-x-traceback": [
+"python-x-ask-ai-error",
+"python-x-chained-traceback",
 "python-x-error-message",
+"python-x-error-wrong-line",
 "python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
 "python-x-runtime-error",
-"python-x-timeout-et-erreurs-http"
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
+"python-x-tracing": [
+"python-x-max-by-hand"
+],
+"python-x-transient-error": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-useful-error-message"
+],
+"python-x-triple-quotes": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-tstring",
+"python-x-unterminated-string"
+],
+"python-x-true-false": [
+"python-x-always-true-condition"
+],
+"python-x-truthy-falsy": [
+"python-x-booleen"
 ],
 "python-x-try-else": [
 "python-if-else",
-"python-try-except"
+"python-try-except",
+"python-x-after-return",
+"python-x-for-else",
+"python-x-retry-after",
+"python-x-small-try"
+],
+"python-x-tstring": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-unterminated-string"
+],
+"python-x-tuple": [
+"python-x-startswith-tuple"
+],
+"python-x-type-hints": [
+"python-x-did-you-mean"
+],
+"python-x-unclosed-bracket": [
+"python-x-double-brackets"
+],
+"python-x-undefined-var": [
+"python-x-flag-variable",
+"python-x-local-variable",
+"python-x-loop-var",
+"python-x-underscore-loop",
+"python-x-update-variable",
+"python-x-variable",
+"python-x-variables-d-environnement-et-env"
+],
+"python-x-underscore-loop": [
+"python-for-loop",
+"python-while-loop",
+"python-x-build-list-loop",
+"python-x-flag-variable",
+"python-x-for-else",
+"python-x-if-in-loop",
+"python-x-infinite-loop",
+"python-x-local-variable",
+"python-x-loop-body",
+"python-x-loop-var",
+"python-x-nested-loops",
+"python-x-reset-in-loop",
+"python-x-undefined-var",
+"python-x-update-variable",
+"python-x-variable",
+"python-x-variables-d-environnement-et-env"
+],
+"python-x-unhashable-type": [
+"python-len"
+],
+"python-x-unicode-py": [
+"python-x-range-stop"
+],
+"python-x-unpacking-mismatch": [
+"python-x-star-unpacking"
+],
+"python-x-unreachable-branch": [
+"python-x-always-true-condition",
+"python-x-branch-coverage"
+],
+"python-x-unterminated-string": [
+"python-f-strings-f",
+"python-x-debug-fstring",
+"python-x-empty-string",
+"python-x-fstring-align",
+"python-x-raw-string",
+"python-x-str-immutable",
+"python-x-string-py",
+"python-x-triple-quotes",
+"python-x-tstring"
+],
+"python-x-update-no-where": [
+"python-x-having-where",
+"python-x-insert-update-delete",
+"python-x-patch-where-used",
+"python-x-select-where-order-limit",
+"python-x-split-no-arg"
+],
+"python-x-update-variable": [
+"python-x-dict-update",
+"python-x-flag-variable",
+"python-x-local-variable",
+"python-x-loop-var",
+"python-x-undefined-var",
+"python-x-underscore-loop",
+"python-x-variable",
+"python-x-variables-d-environnement-et-env"
+],
+"python-x-useful-error-message": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error"
+],
+"python-x-utf8-py": [
+"python-x-encoding-param"
+],
+"python-x-valid-names": [
+"python-df-column-name",
+"python-x-if-name-main",
+"python-x-import-vs-package",
+"python-x-last-index",
+"python-x-meaningful-names",
+"python-x-name-label",
+"python-x-private-convention"
 ],
 "python-x-variable": [
+"python-x-flag-variable",
+"python-x-local-variable",
 "python-x-loop-var",
+"python-x-undefined-var",
+"python-x-underscore-loop",
+"python-x-update-variable",
 "python-x-variables-d-environnement-et-env"
 ],
 "python-x-variables-d-environnement-et-env": [
 "python-x-environnement-virtuel",
+"python-x-flag-variable",
+"python-x-local-variable",
 "python-x-loop-var",
-"python-x-variable"
+"python-x-undefined-var",
+"python-x-underscore-loop",
+"python-x-update-variable",
+"python-x-variable",
+"python-x-wrong-env"
+],
+"python-x-vectorized": [
+"python-x-set-ops"
+],
+"python-x-why-comments": [
+"python-x-commentaire",
+"python-x-explain-plan",
+"python-x-hash-comment"
+],
+"python-x-windows-backslash": [
+"python-x-abs-rel-path",
+"python-x-path-exists",
+"python-x-path-from-script",
+"python-x-path-glob",
+"python-x-path-join",
+"python-x-path-mkdir",
+"python-x-path-param",
+"python-x-path-unlink",
+"python-x-pathlib-path",
+"python-x-sql-window",
+"python-x-tmp-path"
+],
+"python-x-word-boundary": [
+"python-x-boundary-tests",
+"python-x-boundary-value"
+],
+"python-x-wrong-arg-count": [
+"python-x-arg-order",
+"python-x-arg-py",
+"python-x-argument-par-defaut",
+"python-x-cli-args",
+"python-x-error-wrong-line",
+"python-x-keyword-arg",
+"python-x-missing-arg",
+"python-x-mutable-default-trap",
+"python-x-split-no-arg",
+"python-x-wrong-cwd",
+"python-x-wrong-env"
+],
+"python-x-wrong-cwd": [
+"python-x-error-wrong-line",
+"python-x-wrong-arg-count",
+"python-x-wrong-env"
+],
+"python-x-wrong-env": [
+"python-x-environnement-virtuel",
+"python-x-error-wrong-line",
+"python-x-variables-d-environnement-et-env",
+"python-x-wrong-arg-count",
+"python-x-wrong-cwd"
 ],
 "python-x-y-2": [
 "python-x-y-4"
 ],
 "python-x-y-4": [
 "python-x-y-2"
+],
+"python-x-your-vs-library-code": [
+"python-x-check-assumptions",
+"python-x-library",
+"python-x-stdlib"
 ],
 "secu-x-command-injection": [
 "secu-x-injection",

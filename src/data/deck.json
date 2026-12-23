@@ -12776,7 +12776,10 @@
    "term": "mkdir",
    "definition": "Make Directory. Creates a new folder.",
    "example": "Creating a folder named \"campaign_backups_2026\" to organize your data exports.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Creates a new, empty folder at the place you give."
+   ]
   },
   {
    "id": "python-touch",
@@ -12876,9 +12879,12 @@
    "topic": "terminal",
    "level": null,
    "term": "cat",
-   "definition": "Concatenate. Displays the entire content of a file directly in the terminal.",
+   "definition": "Prints the whole content of a file in the terminal, without opening an editor. Best kept for short files.",
    "example": "Quickly reading a \"config.txt\" file to check if your API settings are correct.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Shows what a text file contains, straight on the screen."
+   ]
   },
   {
    "id": "python-grep",
@@ -12886,9 +12892,12 @@
    "topic": "terminal",
    "level": null,
    "term": "grep",
-   "definition": "Global Regular Expression Print. Searches for specific text patterns within files or outputs.",
-   "example": "Searching through thousands of lines of logs to find every instance where an email failed to send.",
-   "tags": []
+   "definition": "Searches for a word or pattern in files, and prints only the lines that contain it.",
+   "example": "grep \"ERROR\" app.log shows the error lines of a log.",
+   "tags": [],
+   "alts": [
+    "Filters a file or an output to keep only the lines matching a pattern."
+   ]
   },
   {
    "id": "python-history",
@@ -13728,7 +13737,10 @@
    "term": ".lower()",
    "definition": "Makes all letters small (lowercase).",
    "example": "\"NAME@MAIL.COM\".lower() returns \"name@mail.com\"",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "Gives the same text with no capital letters, handy before comparing two entries."
+   ]
   },
   {
    "id": "python-strip",
@@ -13990,9 +14002,12 @@
    "topic": "bases",
    "level": null,
    "term": "round()",
-   "definition": "Rounds a number to the nearest whole number or decimal.",
+   "definition": "Gives the nearest whole number, or keeps the number of decimals you ask for.",
    "example": "round(3.14159, 2) returns 3.14.",
-   "tags": []
+   "tags": [],
+   "alts": [
+    "round(value, 2) keeps two decimals."
+   ]
   },
   {
    "id": "python-sorted",
