@@ -5,27 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Skilltrail Academy</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%231f2a2e%27/%3E%3Cpath d=%27M5 18V6h4v8h4V10h5v8M5 18h14%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E" />
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="academy.css" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="shell">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="mark">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
+      <nav class="sidebar" aria-label="Academy">
+        <button class="brand" type="button" data-action="home" aria-label="Skilltrail Academy — Today">
+          <span class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 19V5h5v9h5V9h6v10M4 19h16" />
             </svg>
-          </div>
-          <div><strong>Skilltrail</strong><small>Academy</small></div>
-        </div>
-        <button class="link compact" data-action="theme">Switch theme</button>
+          </span>
+          <span class="brandtext"><strong>Skilltrail</strong><small>Academy</small></span>
+        </button>
         <div class="navs" id="nav"></div>
         <div class="bottom">
           Practice · 0.2<br />
@@ -36,27 +30,62 @@
             aria-live="polite"
             title="Build local ou fichier version.json absent : aucune version packagée vérifiée."
             >Version locale non packagée</span
-          ><br />Local, fictional data<br /><button
-            class="link"
-            id="theme"
-          >
-            Switch theme
-          </button>
+          ><br />Local, fictional data
         </div>
-      </aside>
-      <div>
+      </nav>
+      <div class="maincol">
         <header class="top">
+          <button class="iconbtn mlogo" type="button" data-action="home" aria-label="Skilltrail Academy — Today">
+            <span class="mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19V5h5v9h5V9h6v10M4 19h16" />
+              </svg>
+            </span>
+          </button>
           <div class="trail">
-            Academy <span aria-hidden="true"> / </span>
-            <b id="crumb">Overview</b>
+            <span class="hide-s">Academy <span aria-hidden="true">/ </span></span>
+            <b id="crumb">Today</b>
           </div>
-          <span class="pill">Local practice</span>
+          <span class="spacer"></span>
+          <span class="pill hide-s">Local practice</span>
+          <button class="iconbtn search-trigger" id="globalSearchBtn" type="button" data-action="global-search-open" aria-label="Search lessons, exercises, formulas, glossary and pages (Ctrl+K)" title="Search (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l4.5 4.5"></path>
+            </svg>
+            <span class="search-trigger-label">Search</span><kbd class="search-kbd">Ctrl K</kbd>
+          </button>
+          <button class="save-chip" id="saveIndicator" type="button" data-action="save-indicator" aria-haspopup="true" aria-expanded="false" aria-controls="saveIndicatorPanel" data-save-state="loading" aria-label="Save status: Loading">
+            <span class="save-dot" aria-hidden="true"></span>
+            <span class="save-full">Loading…</span><span class="save-short" aria-hidden="true">Loading…</span>
+          </button>
+          <span class="sr" id="saveIndicatorLive" role="status" aria-live="polite"></span>
+          <button class="iconbtn" id="theme" type="button" data-action="theme" aria-label="Switch to dark theme" title="Switch theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" />
+            </svg>
+          </button>
         </header>
+        <section class="save-panel card" id="saveIndicatorPanel" aria-label="Save status details" hidden></section>
         <div role="alert" id="warning"></div>
         <div id="recovery"></div>
-        <main class="content" id="main"></main>
+        <main class="content" id="main" tabindex="-1"></main>
       </div>
     </div>
+    <div class="search-overlay" id="globalSearch" hidden>
+      <div class="search-dialog card" role="dialog" aria-modal="true" aria-labelledby="globalSearchTitle">
+        <div class="search-dialog-head">
+          <h2 id="globalSearchTitle">Search Academy</h2>
+          <button type="button" class="btn small" id="globalSearchClose" data-action="global-search-close">Close <kbd>Esc</kbd></button>
+        </div>
+        <label class="sr" for="globalSearchInput">Search lessons, exercises, formulas, glossary and pages</label>
+        <input class="field search-input" id="globalSearchInput" type="search" role="combobox" aria-expanded="true" aria-controls="globalSearchResults" aria-autocomplete="list" aria-describedby="globalSearchHelp" autocomplete="off" spellcheck="false" placeholder="Search lessons, exercises, formulas, glossary, pages…">
+        <p class="tiny muted" id="globalSearchHelp">Local search only. Published labels and summaries are searched — never your drafts, answers, notes, recommendations or backups.</p>
+        <p class="tiny" id="globalSearchStatus" role="status" aria-live="polite"></p>
+        <div id="globalSearchResults" role="listbox" aria-label="Search results"></div>
+      </div>
+    </div>
+    <nav class="tabbar" id="tabbar" aria-label="Academy (mobile)"></nav>
     <script type="module" src="academy.mjs"></script>
   </body>
 </html>

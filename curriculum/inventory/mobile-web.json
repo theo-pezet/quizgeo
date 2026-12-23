@@ -1,0 +1,2956 @@
+{
+ "generatedBy": "academy/tools/mobile-web-inventory.mjs",
+ "readOnlyFrom": [
+  "src/content/units.ts",
+  "src/content/worlds.ts",
+  "src/data/deck.json",
+  "src/data/cards.manual.json",
+  "src/data/units.extra.json"
+ ],
+ "subjects": [
+  "html",
+  "css",
+  "js",
+  "secu"
+ ],
+ "totals": {
+  "units": 48,
+  "cards": 344,
+  "perSubject": {
+   "html": 9,
+   "css": 9,
+   "js": 21,
+   "secu": 9
+  }
+ },
+ "units": [
+  {
+   "id": "web-1",
+   "subjectId": "html",
+   "title": "The web, client and server side",
+   "description": "Front-end, back-end, browser, deployment, bug.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-javascript",
+     "term": "JavaScript",
+     "subject": "html",
+     "topic": "code"
+    },
+    {
+     "id": "web-front-end",
+     "term": "Front-end",
+     "subject": "html",
+     "topic": "code"
+    },
+    {
+     "id": "web-back-end",
+     "term": "Back-end",
+     "subject": "html",
+     "topic": "code"
+    },
+    {
+     "id": "web-source-code",
+     "term": "Source Code",
+     "subject": "html",
+     "topic": "code"
+    },
+    {
+     "id": "web-bug",
+     "term": "Bug",
+     "subject": "html",
+     "topic": "code"
+    },
+    {
+     "id": "web-deployment",
+     "term": "Deployment",
+     "subject": "html",
+     "topic": "code"
+    },
+    {
+     "id": "web-browser",
+     "term": "Browser",
+     "subject": "html",
+     "topic": "code"
+    }
+   ],
+   "cardIds": [
+    "web-javascript",
+    "web-front-end",
+    "web-back-end",
+    "web-source-code",
+    "web-bug",
+    "web-deployment",
+    "web-browser"
+   ]
+  },
+  {
+   "id": "web-2",
+   "subjectId": "html",
+   "title": "HTML: the basics",
+   "description": "Tags, page structure, headings, links, images.",
+   "source": "src/content/units.ts",
+   "cards": [],
+   "cardIds": []
+  },
+  {
+   "id": "web-html-2",
+   "subjectId": "html",
+   "title": "HTML: semantics and SEO",
+   "description": "Semantic tags, headings, title, meta, canonical, robots, forms.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-x-balise-semantique",
+     "term": "Semantic HTML tags",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-hierarchie-de-titres",
+     "term": "Heading hierarchy",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-balise-title",
+     "term": "<title> tag",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-meta-description",
+     "term": "Meta description",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-meta-viewport",
+     "term": "Meta viewport",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-attribut-alt",
+     "term": "alt attribute",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-lien-canonique",
+     "term": "Canonical link",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-meta-robots",
+     "term": "Meta robots",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-formulaire",
+     "term": "Form",
+     "subject": "html",
+     "topic": "html"
+    },
+    {
+     "id": "web-x-attributs-data",
+     "term": "data-* attributes",
+     "subject": "html",
+     "topic": "html"
+    }
+   ],
+   "cardIds": [
+    "web-x-balise-semantique",
+    "web-x-hierarchie-de-titres",
+    "web-x-balise-title",
+    "web-x-meta-description",
+    "web-x-meta-viewport",
+    "web-x-attribut-alt",
+    "web-x-lien-canonique",
+    "web-x-meta-robots",
+    "web-x-formulaire",
+    "web-x-attributs-data"
+   ]
+  },
+  {
+   "id": "web-mkt-1",
+   "subjectId": "html",
+   "title": "The marketer’s web",
+   "description": "GTM, dataLayer, pixels, consent, JSON-LD, Open Graph, LCP.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-x-google-tag-manager",
+     "term": "Google Tag Manager",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-datalayer",
+     "term": "dataLayer",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-tag-declencheur-variable",
+     "term": "Tag, trigger, variable",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-pixel-de-suivi",
+     "term": "Tracking pixel",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-consentement-cmp",
+     "term": "Consent Management Platform (CMP)",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-json-ld",
+     "term": "JSON-LD",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-hreflang",
+     "term": "Hreflang",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-open-graph",
+     "term": "Open Graph",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-lazy-loading",
+     "term": "Lazy loading",
+     "subject": "html",
+     "topic": "web-mkt"
+    },
+    {
+     "id": "web-x-lcp",
+     "term": "LCP",
+     "subject": "html",
+     "topic": "web-mkt"
+    }
+   ],
+   "cardIds": [
+    "web-x-google-tag-manager",
+    "web-x-datalayer",
+    "web-x-tag-declencheur-variable",
+    "web-x-pixel-de-suivi",
+    "web-x-consentement-cmp",
+    "web-x-json-ld",
+    "web-x-hreflang",
+    "web-x-open-graph",
+    "web-x-lazy-loading",
+    "web-x-lcp"
+   ]
+  },
+  {
+   "id": "web-3",
+   "subjectId": "css",
+   "title": "CSS: the basics",
+   "description": "Selectors, properties, box model, flexbox.",
+   "source": "src/content/units.ts",
+   "cards": [],
+   "cardIds": []
+  },
+  {
+   "id": "web-css-2",
+   "subjectId": "css",
+   "title": "CSS: responsive layout",
+   "description": "Specificity, flexbox, grid, media queries, units, variables, CLS.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-x-selecteur",
+     "term": "Selector",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-specificite",
+     "term": "Specificity",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-box-model",
+     "term": "Box model",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-flexbox",
+     "term": "Flexbox",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-css-grid",
+     "term": "CSS Grid",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-media-query",
+     "term": "Media query",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-unites-relatives",
+     "term": "Relative units",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-variables-css",
+     "term": "CSS variables",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-transition",
+     "term": "Transition",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-cls-et-css",
+     "term": "CLS and CSS",
+     "subject": "css",
+     "topic": "css"
+    }
+   ],
+   "cardIds": [
+    "web-x-selecteur",
+    "web-x-specificite",
+    "web-x-box-model",
+    "web-x-flexbox",
+    "web-x-css-grid",
+    "web-x-media-query",
+    "web-x-unites-relatives",
+    "web-x-variables-css",
+    "web-x-transition",
+    "web-x-cls-et-css"
+   ]
+  },
+  {
+   "id": "web-css-3",
+   "subjectId": "css",
+   "title": "CSS: colors, fonts and animations",
+   "description": "hsl, rem, font-family, transitions, @keyframes, :hover, shadows, dark mode.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-x-couleurs-css",
+     "term": "CSS colors",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-unites-rem-et-em",
+     "term": "rem and em units",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-pile-de-polices",
+     "term": "Font stack",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-position-et-z-index",
+     "term": "Position and z-index",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-animation-et-keyframes",
+     "term": "Animation and @keyframes",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-pseudo-classes-hover-et-focus",
+     "term": ":hover and :focus pseudo-classes",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-ombre-et-arrondi",
+     "term": "box-shadow and border-radius",
+     "subject": "css",
+     "topic": "css"
+    },
+    {
+     "id": "web-x-mode-sombre-prefers-color-scheme",
+     "term": "Dark mode (prefers-color-scheme)",
+     "subject": "css",
+     "topic": "css"
+    }
+   ],
+   "cardIds": [
+    "web-x-couleurs-css",
+    "web-x-unites-rem-et-em",
+    "web-x-pile-de-polices",
+    "web-x-position-et-z-index",
+    "web-x-animation-et-keyframes",
+    "web-x-pseudo-classes-hover-et-focus",
+    "web-x-ombre-et-arrondi",
+    "web-x-mode-sombre-prefers-color-scheme"
+   ]
+  },
+  {
+   "id": "web-4",
+   "subjectId": "js",
+   "title": "JavaScript: the basics",
+   "description": "Variables, functions, arrays, DOM, events.",
+   "source": "src/content/units.ts",
+   "cards": [],
+   "cardIds": []
+  },
+  {
+   "id": "web-js-2",
+   "subjectId": "js",
+   "title": "JavaScript: the browser",
+   "description": "DOM, events, arrays, JSON, async / await, fetch, console.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-x-dom",
+     "term": "DOM",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-evenement",
+     "term": "Event",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-fonction-flechee",
+     "term": "Arrow function",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-methodes-de-tableau",
+     "term": "Array methods",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-objet-et-json",
+     "term": "Object and JSON",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-asynchrone-async-await",
+     "term": "Asynchronous (async / await)",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-fetch",
+     "term": "fetch",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-console-du-navigateur",
+     "term": "Browser console",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-localstorage",
+     "term": "localStorage",
+     "subject": "js",
+     "topic": "js"
+    },
+    {
+     "id": "web-x-script-async-defer",
+     "term": "Script async / defer",
+     "subject": "js",
+     "topic": "js"
+    }
+   ],
+   "cardIds": [
+    "web-x-dom",
+    "web-x-evenement",
+    "web-x-fonction-flechee",
+    "web-x-methodes-de-tableau",
+    "web-x-objet-et-json",
+    "web-x-asynchrone-async-await",
+    "web-x-fetch",
+    "web-x-console-du-navigateur",
+    "web-x-localstorage",
+    "web-x-script-async-defer"
+   ]
+  },
+  {
+   "id": "web-5",
+   "subjectId": "js",
+   "title": "Developer tools",
+   "description": "Git, GitHub, variables, functions, frameworks, SDK.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-git",
+     "term": "Git",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-github",
+     "term": "GitHub",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-stack-overflow",
+     "term": "Stack Overflow",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-variable",
+     "term": "Variable",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-function",
+     "term": "Function",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-database",
+     "term": "Database",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-framework",
+     "term": "Framework",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-library",
+     "term": "Library",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-sdk",
+     "term": "SDK",
+     "subject": "js",
+     "topic": "code"
+    }
+   ],
+   "cardIds": [
+    "web-git",
+    "web-github",
+    "web-stack-overflow",
+    "web-variable",
+    "web-function",
+    "web-database",
+    "web-framework",
+    "web-library",
+    "web-sdk"
+   ]
+  },
+  {
+   "id": "web-6",
+   "subjectId": "js",
+   "title": "Performance and security",
+   "description": "Minification, cache, SSL, DevTools, cookies, data layer.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-iframe",
+     "term": "Iframe",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-minification",
+     "term": "Minification",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-cache",
+     "term": "Cache",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-ssl-certificate",
+     "term": "SSL Certificate",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-open-source",
+     "term": "Open Source",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-devtools",
+     "term": "DevTools",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-sitemap-xml",
+     "term": "Sitemap.xml",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-cookie-technical",
+     "term": "Cookie (Technical)",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-data-layer",
+     "term": "Data Layer",
+     "subject": "js",
+     "topic": "code"
+    }
+   ],
+   "cardIds": [
+    "web-iframe",
+    "web-minification",
+    "web-cache",
+    "web-ssl-certificate",
+    "web-open-source",
+    "web-devtools",
+    "web-sitemap-xml",
+    "web-cookie-technical",
+    "web-data-layer"
+   ]
+  },
+  {
+   "id": "web-7",
+   "subjectId": "js",
+   "title": "Rendering and architecture",
+   "description": "AJAX, SSR / CSR, headless, DNS, CDN, lazy loading.",
+   "source": "src/content/units.ts",
+   "cards": [
+    {
+     "id": "web-ajax",
+     "term": "AJAX",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-server-side-rendering-ssr",
+     "term": "Server-Side Rendering (SSR)",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-client-side-rendering-csr",
+     "term": "Client-Side Rendering (CSR)",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-headless-architecture",
+     "term": "Headless Architecture",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-dns",
+     "term": "DNS",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-cdn",
+     "term": "CDN",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-encryption",
+     "term": "Encryption",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-query-string",
+     "term": "Query String",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-regex",
+     "term": "Regex",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-slug",
+     "term": "Slug",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-lazy-loading",
+     "term": "Lazy Loading",
+     "subject": "js",
+     "topic": "code"
+    },
+    {
+     "id": "web-404-vs-301",
+     "term": "404 vs 301",
+     "subject": "js",
+     "topic": "code"
+    }
+   ],
+   "cardIds": [
+    "web-ajax",
+    "web-server-side-rendering-ssr",
+    "web-client-side-rendering-csr",
+    "web-headless-architecture",
+    "web-dns",
+    "web-cdn",
+    "web-encryption",
+    "web-query-string",
+    "web-regex",
+    "web-slug",
+    "web-lazy-loading",
+    "web-404-vs-301"
+   ]
+  },
+  {
+   "id": "web-case-1",
+   "subjectId": "js",
+   "title": "Case studies",
+   "description": "Tracking that doesn’t fire, a slow page, an ugly share preview.",
+   "source": "src/content/units.ts",
+   "cards": [],
+   "cardIds": []
+  },
+  {
+   "id": "web-css-4",
+   "subjectId": "css",
+   "title": "CSS: typography and transforms",
+   "description": "clamp(), line-height, letter-spacing, type scale, margin, gap, max-width in ch, transform, overflow, object-fit, aspect-ratio",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "css-x-font-size-fluide-clamp",
+     "term": "Fluid font size (clamp())",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-line-height-rythme-vertical",
+     "term": "line-height and vertical rhythm",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-letter-spacing-text-transform",
+     "term": "letter-spacing and text-transform",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-echelle-typographique",
+     "term": "Type scale (ratio)",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-margin-padding-gap",
+     "term": "Margin, padding and gap",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-largeur-de-lecture-ch",
+     "term": "Measure (max-width in ch)",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-transform-translate-scale-rotate",
+     "term": "transform (translate, scale, rotate)",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-overflow-text-overflow",
+     "term": "overflow and text-overflow",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-object-fit",
+     "term": "object-fit",
+     "subject": "css",
+     "topic": "typo"
+    },
+    {
+     "id": "css-x-aspect-ratio",
+     "term": "aspect-ratio",
+     "subject": "css",
+     "topic": "typo"
+    }
+   ],
+   "cardIds": [
+    "css-x-font-size-fluide-clamp",
+    "css-x-line-height-rythme-vertical",
+    "css-x-letter-spacing-text-transform",
+    "css-x-echelle-typographique",
+    "css-x-margin-padding-gap",
+    "css-x-largeur-de-lecture-ch",
+    "css-x-transform-translate-scale-rotate",
+    "css-x-overflow-text-overflow",
+    "css-x-object-fit",
+    "css-x-aspect-ratio"
+   ]
+  },
+  {
+   "id": "web-css-5",
+   "subjectId": "css",
+   "title": "CSS: organize and scale",
+   "description": "BEM, @layer, container queries, :has(), nesting, Tailwind, Sass, reset, critical CSS, DevTools",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "css-x-convention-bem",
+     "term": "BEM convention",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-cascade-layers",
+     "term": "Cascade layers (@layer)",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-container-queries",
+     "term": "Container queries (@container)",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-has-is-where",
+     "term": ":has(), :is() and :where() selectors",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-nesting-css-natif",
+     "term": "Native CSS nesting",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-tailwind-utility-first",
+     "term": "Tailwind CSS (utility-first)",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-sass-vs-custom-properties",
+     "term": "Sass: variables vs custom properties",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-reset-normalize",
+     "term": "Reset and normalize",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-css-critique-render-blocking",
+     "term": "Critical CSS and render-blocking",
+     "subject": "css",
+     "topic": "css-pro"
+    },
+    {
+     "id": "css-x-devtools-computed-lighthouse",
+     "term": "DevTools, Computed tab and Lighthouse",
+     "subject": "css",
+     "topic": "css-pro"
+    }
+   ],
+   "cardIds": [
+    "css-x-convention-bem",
+    "css-x-cascade-layers",
+    "css-x-container-queries",
+    "css-x-has-is-where",
+    "css-x-nesting-css-natif",
+    "css-x-tailwind-utility-first",
+    "css-x-sass-vs-custom-properties",
+    "css-x-reset-normalize",
+    "css-x-css-critique-render-blocking",
+    "css-x-devtools-computed-lighthouse"
+   ]
+  },
+  {
+   "id": "web-html-3",
+   "subjectId": "html",
+   "title": "HTML: forms, tables, links",
+   "description": "form and method, input types, label, select and textarea, native validation, button, table, links, lists, global attributes",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "html-x-form-action-method",
+     "term": "action and method attributes",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-input-types",
+     "term": "<input> types",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-label-for",
+     "term": "<label> tag and for attribute",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-select-option-textarea",
+     "term": "<select>, <option> and <textarea>",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-native-validation",
+     "term": "Native form validation",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-button-submit",
+     "term": "<button> tag and submit",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-table-structure",
+     "term": "<table> element",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-link-target-rel",
+     "term": "Link target and rel attributes",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-lists-ul-ol-dl",
+     "term": "<ul>, <ol> and <dl> lists",
+     "subject": "html",
+     "topic": "html-forms"
+    },
+    {
+     "id": "html-x-global-attributes-id-class",
+     "term": "Global attributes id and class",
+     "subject": "html",
+     "topic": "html-forms"
+    }
+   ],
+   "cardIds": [
+    "html-x-form-action-method",
+    "html-x-input-types",
+    "html-x-label-for",
+    "html-x-select-option-textarea",
+    "html-x-native-validation",
+    "html-x-button-submit",
+    "html-x-table-structure",
+    "html-x-link-target-rel",
+    "html-x-lists-ul-ol-dl",
+    "html-x-global-attributes-id-class"
+   ]
+  },
+  {
+   "id": "web-html-4",
+   "subjectId": "html",
+   "title": "HTML: accessibility and media",
+   "description": "empty alt, WCAG contrast, keyboard, ARIA, lang, srcset, picture, captions, iframes, screen readers",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "html-x-image-decorative-alt-vide",
+     "term": "Decorative image (empty alt)",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-contraste-wcag-aa",
+     "term": "WCAG AA contrast",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-ordre-de-tabulation",
+     "term": "Tab order",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-aria-label-role",
+     "term": "ARIA (aria-label, role)",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-attributs-lang-dir",
+     "term": "lang and dir attributes",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-srcset-sizes-formats",
+     "term": "srcset and sizes",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-balise-picture",
+     "term": "<picture> element",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-video-audio-track",
+     "term": "<video>, <audio> and <track>",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-iframe-et-embeds",
+     "term": "<iframe> and embeds",
+     "subject": "html",
+     "topic": "a11y"
+    },
+    {
+     "id": "html-x-lecteur-ecran-audit-rapide",
+     "term": "Screen reader and quick audit",
+     "subject": "html",
+     "topic": "a11y"
+    }
+   ],
+   "cardIds": [
+    "html-x-image-decorative-alt-vide",
+    "html-x-contraste-wcag-aa",
+    "html-x-ordre-de-tabulation",
+    "html-x-aria-label-role",
+    "html-x-attributs-lang-dir",
+    "html-x-srcset-sizes-formats",
+    "html-x-balise-picture",
+    "html-x-video-audio-track",
+    "html-x-iframe-et-embeds",
+    "html-x-lecteur-ecran-audit-rapide"
+   ]
+  },
+  {
+   "id": "web-js-3",
+   "subjectId": "js",
+   "title": "Objects, classes and modules",
+   "description": "Properties, destructuring, spread, classes, this, ES modules, scope, copying, template literals, ?. and ??",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-acces-aux-proprietes",
+     "term": "Object literal and property access",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-destructuring-et-spread",
+     "term": "Destructuring and spread",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-tableau-d-objets",
+     "term": "Array of objects",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-classe-et-heritage",
+     "term": "Class (class, constructor, extends)",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-this-et-contexte",
+     "term": "this and call context",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-modules-es",
+     "term": "ES modules (import / export)",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-const-let-portee-de-bloc",
+     "term": "const vs let and block scope",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-reference-vs-valeur",
+     "term": "Reference vs value and structuredClone",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-template-literals",
+     "term": "Template literals",
+     "subject": "js",
+     "topic": "js-objects"
+    },
+    {
+     "id": "js-x-optional-chaining-et-nullish",
+     "term": "Optional chaining (?.) and ??",
+     "subject": "js",
+     "topic": "js-objects"
+    }
+   ],
+   "cardIds": [
+    "js-x-acces-aux-proprietes",
+    "js-x-destructuring-et-spread",
+    "js-x-tableau-d-objets",
+    "js-x-classe-et-heritage",
+    "js-x-this-et-contexte",
+    "js-x-modules-es",
+    "js-x-const-let-portee-de-bloc",
+    "js-x-reference-vs-valeur",
+    "js-x-template-literals",
+    "js-x-optional-chaining-et-nullish"
+   ]
+  },
+  {
+   "id": "web-js-4",
+   "subjectId": "js",
+   "title": "Arrays and advanced functions",
+   "description": "map, reduce, find, sort, chaining, pure functions, closures, Set and Map, debounce",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-map",
+     "term": "map()",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-reduce",
+     "term": "reduce()",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-find-some-every",
+     "term": "find(), some() and every()",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-sort",
+     "term": "sort() and the default sort trap",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-chainage-methodes",
+     "term": "Method chaining",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-fonction-pure-immutabilite",
+     "term": "Pure function and immutability",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-fonction-ordre-superieur",
+     "term": "Callback and higher-order function",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-closure",
+     "term": "Closure",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-set-et-map",
+     "term": "Set and Map",
+     "subject": "js",
+     "topic": "js-arrays"
+    },
+    {
+     "id": "js-x-debounce-throttle",
+     "term": "Debounce and throttle",
+     "subject": "js",
+     "topic": "js-arrays"
+    }
+   ],
+   "cardIds": [
+    "js-x-map",
+    "js-x-reduce",
+    "js-x-find-some-every",
+    "js-x-sort",
+    "js-x-chainage-methodes",
+    "js-x-fonction-pure-immutabilite",
+    "js-x-fonction-ordre-superieur",
+    "js-x-closure",
+    "js-x-set-et-map",
+    "js-x-debounce-throttle"
+   ]
+  },
+  {
+   "id": "web-js-5",
+   "subjectId": "js",
+   "title": "JavaScript: the browser, level 2",
+   "description": "try / catch, sessionStorage, cookies and HttpOnly, timers, Promise, async / await, advanced fetch, URLSearchParams, custom events, debugger",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-try-catch-finally-throw",
+     "term": "try / catch / finally and throw",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-sessionstorage-vs-localstorage",
+     "term": "sessionStorage vs localStorage",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-document-cookie-httponly",
+     "term": "document.cookie and HttpOnly",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-settimeout-setinterval-raf",
+     "term": "setTimeout, setInterval, requestAnimationFrame",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-promise-then-catch-all",
+     "term": "Promise: then, catch, Promise.all",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-async-await-gestion-erreur",
+     "term": "Error handling with async / await",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-fetch-avance-post-abort",
+     "term": "Advanced fetch (POST JSON, status, AbortController)",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-url-urlsearchparams-utm",
+     "term": "URL and URLSearchParams",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-customevent-delegation",
+     "term": "Custom event and event delegation",
+     "subject": "js",
+     "topic": "js-browser2"
+    },
+    {
+     "id": "js-x-debugger-points-arret-network",
+     "term": "debugger, breakpoints and Network tab",
+     "subject": "js",
+     "topic": "js-browser2"
+    }
+   ],
+   "cardIds": [
+    "js-x-try-catch-finally-throw",
+    "js-x-sessionstorage-vs-localstorage",
+    "js-x-document-cookie-httponly",
+    "js-x-settimeout-setinterval-raf",
+    "js-x-promise-then-catch-all",
+    "js-x-async-await-gestion-erreur",
+    "js-x-fetch-avance-post-abort",
+    "js-x-url-urlsearchparams-utm",
+    "js-x-customevent-delegation",
+    "js-x-debugger-points-arret-network"
+   ]
+  },
+  {
+   "id": "web-js-6",
+   "subjectId": "js",
+   "title": "Node, npm, TypeScript and React",
+   "description": "Node.js, npm and package.json, semver, scripts and Vite, TypeScript, React components, hooks, Next.js, ESLint and Prettier, Vitest and Playwright, Vercel deployment and environment variables",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-nodejs-runtime",
+     "term": "Node.js",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-npm-package-json-semver",
+     "term": "npm, package.json and semver",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-npm-scripts-vite",
+     "term": "npm scripts and Vite",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-typescript-types-interfaces",
+     "term": "TypeScript: types and interfaces",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-react-components-jsx",
+     "term": "React: components, props and JSX",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-hooks-usestate-useeffect",
+     "term": "Hooks: useState and useEffect",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-nextjs-ssr-ssg",
+     "term": "Next.js",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-eslint-prettier",
+     "term": "ESLint and Prettier",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-tests-vitest-playwright",
+     "term": "Tests: Vitest and Playwright",
+     "subject": "js",
+     "topic": "js-eco"
+    },
+    {
+     "id": "js-x-deploy-vercel-env",
+     "term": "Deployment and environment variables",
+     "subject": "js",
+     "topic": "js-eco"
+    }
+   ],
+   "cardIds": [
+    "js-x-nodejs-runtime",
+    "js-x-npm-package-json-semver",
+    "js-x-npm-scripts-vite",
+    "js-x-typescript-types-interfaces",
+    "js-x-react-components-jsx",
+    "js-x-hooks-usestate-useeffect",
+    "js-x-nextjs-ssr-ssg",
+    "js-x-eslint-prettier",
+    "js-x-tests-vitest-playwright",
+    "js-x-deploy-vercel-env"
+   ]
+  },
+  {
+   "id": "css-start-1",
+   "subjectId": "css",
+   "title": "CSS: your first rule",
+   "description": "What CSS does, and how a rule is written: selector, braces, property, colon, value, semicolon",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "css-x-css-rule",
+     "term": "CSS rule",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-css-property",
+     "term": "CSS property",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-css-value",
+     "term": "CSS value",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-declaration",
+     "term": "Declaration",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-type-selector",
+     "term": "Type selector",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-stylesheet",
+     "term": "Stylesheet",
+     "subject": "css",
+     "topic": "css-start"
+    }
+   ],
+   "cardIds": [
+    "css-x-css-rule",
+    "css-x-css-property",
+    "css-x-css-value",
+    "css-x-declaration",
+    "css-x-type-selector",
+    "css-x-stylesheet"
+   ]
+  },
+  {
+   "id": "css-start-2",
+   "subjectId": "css",
+   "title": "CSS: text and colors",
+   "description": "Text color, background color, font size and weight, alignment, hex color codes, comments",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "css-x-text-color",
+     "term": "Text color (color)",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-background-color",
+     "term": "background-color",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-font-size",
+     "term": "font-size",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-font-weight",
+     "term": "font-weight",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-text-align",
+     "term": "text-align",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-hex-color",
+     "term": "Hex color code",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-css-comment",
+     "term": "CSS comment",
+     "subject": "css",
+     "topic": "css-start"
+    }
+   ],
+   "cardIds": [
+    "css-x-text-color",
+    "css-x-background-color",
+    "css-x-font-size",
+    "css-x-font-weight",
+    "css-x-text-align",
+    "css-x-hex-color",
+    "css-x-css-comment"
+   ]
+  },
+  {
+   "id": "css-start-3",
+   "subjectId": "css",
+   "title": "CSS: classes, ids and links",
+   "description": "Linking a stylesheet, class and id selectors, inline styles, grouping selectors, which rule wins",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "css-x-class-selector",
+     "term": "Class selector",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-id-selector",
+     "term": "Id selector",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-link-tag",
+     "term": "Stylesheet <link>",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-style-tag",
+     "term": "<style> tag",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-inline-style",
+     "term": "Inline style",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-selector-list",
+     "term": "Selector list",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-source-order",
+     "term": "Source order",
+     "subject": "css",
+     "topic": "css-start"
+    }
+   ],
+   "cardIds": [
+    "css-x-class-selector",
+    "css-x-id-selector",
+    "css-x-link-tag",
+    "css-x-style-tag",
+    "css-x-inline-style",
+    "css-x-selector-list",
+    "css-x-source-order"
+   ]
+  },
+  {
+   "id": "css-start-4",
+   "subjectId": "css",
+   "title": "CSS: boxes and spacing",
+   "description": "width and height, padding, border, margin, block and inline elements, centering a box",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "css-x-width-height",
+     "term": "width and height",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-padding",
+     "term": "Padding",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-margin",
+     "term": "Margin",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-border",
+     "term": "Border",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-block-inline",
+     "term": "Block vs inline",
+     "subject": "css",
+     "topic": "css-start"
+    },
+    {
+     "id": "css-x-auto-margins",
+     "term": "Centering with auto margins",
+     "subject": "css",
+     "topic": "css-start"
+    }
+   ],
+   "cardIds": [
+    "css-x-width-height",
+    "css-x-padding",
+    "css-x-margin",
+    "css-x-border",
+    "css-x-block-inline",
+    "css-x-auto-margins"
+   ]
+  },
+  {
+   "id": "js-start-1",
+   "subjectId": "js",
+   "title": "JavaScript: first lines",
+   "description": "What JavaScript does, printing with console.log, text in quotes, numbers, comments",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-console-log",
+     "term": "console.log()",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-string",
+     "term": "String",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-number",
+     "term": "Number",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-js-comment",
+     "term": "JavaScript comment",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-statement",
+     "term": "Statement",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-case-sensitivity",
+     "term": "Case sensitivity",
+     "subject": "js",
+     "topic": "js-start"
+    }
+   ],
+   "cardIds": [
+    "js-x-console-log",
+    "js-x-string",
+    "js-x-number",
+    "js-x-js-comment",
+    "js-x-statement",
+    "js-x-case-sensitivity"
+   ]
+  },
+  {
+   "id": "js-start-2",
+   "subjectId": "js",
+   "title": "JavaScript: variables",
+   "description": "let and const, giving a name to a value, changing it, naming rules, undefined",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-let",
+     "term": "let",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-const",
+     "term": "const",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-assignment",
+     "term": "Assignment operator (=)",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-camelcase",
+     "term": "camelCase",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-undefined",
+     "term": "undefined",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-reserved-word",
+     "term": "Reserved word",
+     "subject": "js",
+     "topic": "js-start"
+    }
+   ],
+   "cardIds": [
+    "js-x-let",
+    "js-x-const",
+    "js-x-assignment",
+    "js-x-camelcase",
+    "js-x-undefined",
+    "js-x-reserved-word"
+   ]
+  },
+  {
+   "id": "js-start-3",
+   "subjectId": "js",
+   "title": "JavaScript: numbers and text",
+   "description": "Calculating with + - * / and %, joining text, mixing text and numbers, length, capital letters",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-arithmetic",
+     "term": "Arithmetic operators",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-concatenation",
+     "term": "Concatenation",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-remainder",
+     "term": "Remainder (%)",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-length",
+     "term": ".length",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-touppercase",
+     "term": "toUpperCase()",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-number-fn",
+     "term": "Number()",
+     "subject": "js",
+     "topic": "js-start"
+    }
+   ],
+   "cardIds": [
+    "js-x-arithmetic",
+    "js-x-concatenation",
+    "js-x-remainder",
+    "js-x-length",
+    "js-x-touppercase",
+    "js-x-number-fn"
+   ]
+  },
+  {
+   "id": "js-start-4",
+   "subjectId": "js",
+   "title": "JavaScript: making decisions",
+   "description": "true and false, comparing values, if, else if and else, combining conditions",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-boolean",
+     "term": "Boolean",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-comparison",
+     "term": "Comparison operators",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-strict-equality",
+     "term": "Strict equality (===)",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-if-else",
+     "term": "if / else",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-logical",
+     "term": "Logical operators (&&, ||)",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-not-equal",
+     "term": "Not equal (!==)",
+     "subject": "js",
+     "topic": "js-start"
+    }
+   ],
+   "cardIds": [
+    "js-x-boolean",
+    "js-x-comparison",
+    "js-x-strict-equality",
+    "js-x-if-else",
+    "js-x-logical",
+    "js-x-not-equal"
+   ]
+  },
+  {
+   "id": "js-start-5",
+   "subjectId": "js",
+   "title": "JavaScript: lists and loops",
+   "description": "Arrays, positions counted from 0, length, push, repeating code with for and for...of",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-array",
+     "term": "Array",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-index",
+     "term": "Index",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-push",
+     "term": "push()",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-for-loop",
+     "term": "for loop",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-for-of",
+     "term": "for...of loop",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-increment",
+     "term": "Increment (++)",
+     "subject": "js",
+     "topic": "js-start"
+    }
+   ],
+   "cardIds": [
+    "js-x-array",
+    "js-x-index",
+    "js-x-push",
+    "js-x-for-loop",
+    "js-x-for-of",
+    "js-x-increment"
+   ]
+  },
+  {
+   "id": "js-start-6",
+   "subjectId": "js",
+   "title": "JavaScript: functions",
+   "description": "Writing a function, calling it, parameters and arguments, return",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-function-declaration",
+     "term": "Function declaration",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-function-call",
+     "term": "Function call",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-parameter",
+     "term": "Parameter",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-argument",
+     "term": "Argument",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-return",
+     "term": "return",
+     "subject": "js",
+     "topic": "js-start"
+    },
+    {
+     "id": "js-x-dry",
+     "term": "DRY (Don't Repeat Yourself)",
+     "subject": "js",
+     "topic": "js-start"
+    }
+   ],
+   "cardIds": [
+    "js-x-function-declaration",
+    "js-x-function-call",
+    "js-x-parameter",
+    "js-x-argument",
+    "js-x-return",
+    "js-x-dry"
+   ]
+  },
+  {
+   "id": "html-start-1",
+   "subjectId": "html",
+   "title": "HTML: your first tags",
+   "description": "What HTML does, tags that open and close, paragraphs, headings, nesting, the .html file",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "html-x-html-tag",
+     "term": "HTML tag",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-open-close",
+     "term": "Opening and closing tags",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-html-element",
+     "term": "HTML element",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-paragraph",
+     "term": "Paragraph <p>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-headings",
+     "term": "Headings <h1> to <h6>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-nesting",
+     "term": "Nesting",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-html-file",
+     "term": ".html file",
+     "subject": "html",
+     "topic": "html-start"
+    }
+   ],
+   "cardIds": [
+    "html-x-html-tag",
+    "html-x-open-close",
+    "html-x-html-element",
+    "html-x-paragraph",
+    "html-x-headings",
+    "html-x-nesting",
+    "html-x-html-file"
+   ]
+  },
+  {
+   "id": "html-start-2",
+   "subjectId": "html",
+   "title": "HTML: links, images and lists",
+   "description": "Attributes, links with href, images with src and alt, empty elements, bullet and numbered lists",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "html-x-attribute",
+     "term": "HTML attribute",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-link-a",
+     "term": "Link <a> and href",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-img",
+     "term": "Image <img> and src",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-void",
+     "term": "Empty element",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-li",
+     "term": "List item <li>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-relative-path",
+     "term": "Relative path",
+     "subject": "html",
+     "topic": "html-start"
+    }
+   ],
+   "cardIds": [
+    "html-x-attribute",
+    "html-x-link-a",
+    "html-x-img",
+    "html-x-void",
+    "html-x-li",
+    "html-x-relative-path"
+   ]
+  },
+  {
+   "id": "html-start-3",
+   "subjectId": "html",
+   "title": "HTML: the page skeleton",
+   "description": "DOCTYPE, html, head and body, title, comments, bold and italic, div and span",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "html-x-doctype",
+     "term": "<!DOCTYPE html>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-head-body",
+     "term": "<head> and <body>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-html-comment",
+     "term": "HTML comment",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-strong-em",
+     "term": "<strong> and <em>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-div-span",
+     "term": "<div> and <span>",
+     "subject": "html",
+     "topic": "html-start"
+    },
+    {
+     "id": "html-x-br",
+     "term": "Line break <br>",
+     "subject": "html",
+     "topic": "html-start"
+    }
+   ],
+   "cardIds": [
+    "html-x-doctype",
+    "html-x-head-body",
+    "html-x-html-comment",
+    "html-x-strong-em",
+    "html-x-div-span",
+    "html-x-br"
+   ]
+  },
+  {
+   "id": "sec-1",
+   "subjectId": "secu",
+   "title": "Security: the basics",
+   "description": "Vulnerabilities, attack surface, confidentiality, integrity, availability, least privilege, defense in depth, updates",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-vulnerability",
+     "term": "Vulnerability",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-attack-surface",
+     "term": "Attack surface",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-cia-triad",
+     "term": "Confidentiality, integrity, availability",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-least-privilege",
+     "term": "Least privilege",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-defense-in-depth",
+     "term": "Defense in depth",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-never-trust-client",
+     "term": "Never trust the client",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-security-update",
+     "term": "Security update (patch)",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-vulnerability",
+    "secu-x-attack-surface",
+    "secu-x-cia-triad",
+    "secu-x-least-privilege",
+    "secu-x-defense-in-depth",
+    "secu-x-never-trust-client",
+    "secu-x-security-update"
+   ]
+  },
+  {
+   "id": "sec-2",
+   "subjectId": "secu",
+   "title": "HTTPS and cookies",
+   "description": "HTTP vs HTTPS, TLS certificates, HSTS, cookies, sessions, the HttpOnly, Secure and SameSite flags",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-https",
+     "term": "HTTPS",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-tls-certificate",
+     "term": "TLS certificate",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-hsts",
+     "term": "HSTS",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-cookie",
+     "term": "Cookie",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-session",
+     "term": "Session",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-httponly",
+     "term": "HttpOnly flag",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-secure-flag",
+     "term": "Secure flag",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-samesite",
+     "term": "SameSite flag",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-https",
+    "secu-x-tls-certificate",
+    "secu-x-hsts",
+    "secu-x-cookie",
+    "secu-x-session",
+    "secu-x-httponly",
+    "secu-x-secure-flag",
+    "secu-x-samesite"
+   ]
+  },
+  {
+   "id": "sec-3",
+   "subjectId": "secu",
+   "title": "Passwords and login",
+   "description": "Hashing, salts, bcrypt and Argon2, brute force, credential stuffing, rate limiting, two-factor login, passkeys",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-password-hashing",
+     "term": "Password hashing",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-salt",
+     "term": "Salt",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-slow-hash",
+     "term": "Slow hash (Argon2, bcrypt)",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-brute-force",
+     "term": "Brute force",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-credential-stuffing",
+     "term": "Credential stuffing",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-rate-limiting",
+     "term": "Rate limiting",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-mfa",
+     "term": "Two-factor login (MFA)",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-passkey",
+     "term": "Passkey",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-password-hashing",
+    "secu-x-salt",
+    "secu-x-slow-hash",
+    "secu-x-brute-force",
+    "secu-x-credential-stuffing",
+    "secu-x-rate-limiting",
+    "secu-x-mfa",
+    "secu-x-passkey"
+   ]
+  },
+  {
+   "id": "sec-4",
+   "subjectId": "secu",
+   "title": "Injection: SQL and commands",
+   "description": "SQL injection, parameterized queries, ORMs, untrusted input, command injection, database rights",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-injection",
+     "term": "Injection",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-sql-injection",
+     "term": "SQL injection",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-parameterized-query",
+     "term": "Parameterized query",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-untrusted-input",
+     "term": "Untrusted input",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-orm",
+     "term": "ORM",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-command-injection",
+     "term": "Command injection",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-injection",
+    "secu-x-sql-injection",
+    "secu-x-parameterized-query",
+    "secu-x-untrusted-input",
+    "secu-x-orm",
+    "secu-x-command-injection"
+   ]
+  },
+  {
+   "id": "sec-5",
+   "subjectId": "secu",
+   "title": "XSS and Content Security Policy",
+   "description": "Cross-site scripting, stored XSS, escaping, innerHTML vs textContent, sanitizing, CSP",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-xss",
+     "term": "XSS (cross-site scripting)",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-stored-xss",
+     "term": "Stored XSS",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-output-escaping",
+     "term": "Output escaping",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-innerhtml-textcontent",
+     "term": "innerHTML vs textContent",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-html-sanitizer",
+     "term": "HTML sanitizer",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-csp",
+     "term": "Content Security Policy (CSP)",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-xss",
+    "secu-x-stored-xss",
+    "secu-x-output-escaping",
+    "secu-x-innerhtml-textcontent",
+    "secu-x-html-sanitizer",
+    "secu-x-csp"
+   ]
+  },
+  {
+   "id": "sec-6",
+   "subjectId": "secu",
+   "title": "Access control, CSRF and CORS",
+   "description": "Authentication vs authorization, IDOR, server-side checks, CSRF and its tokens, what CORS really does",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-authn-authz",
+     "term": "Authentication vs authorization",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-broken-access-control",
+     "term": "Broken access control",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-idor",
+     "term": "IDOR",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-csrf",
+     "term": "CSRF",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-csrf-token",
+     "term": "Anti-CSRF token",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-cors",
+     "term": "CORS",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-authn-authz",
+    "secu-x-broken-access-control",
+    "secu-x-idor",
+    "secu-x-csrf",
+    "secu-x-csrf-token",
+    "secu-x-cors"
+   ]
+  },
+  {
+   "id": "sec-7",
+   "subjectId": "secu",
+   "title": "Secrets and dependencies",
+   "description": "API keys, .env files, secret scanning, key rotation, supply chain, lockfiles, automated updates, typosquatting",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-secret",
+     "term": "Secret",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-env-file",
+     "term": ".env file",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-secret-scanning",
+     "term": "Secret scanning",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-key-rotation",
+     "term": "Key rotation",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-supply-chain",
+     "term": "Software supply chain",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-lockfile",
+     "term": "Lockfile",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-dependency-updates",
+     "term": "Automated dependency updates",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-typosquatting",
+     "term": "Typosquatting and slopsquatting",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-secret",
+    "secu-x-env-file",
+    "secu-x-secret-scanning",
+    "secu-x-key-rotation",
+    "secu-x-supply-chain",
+    "secu-x-lockfile",
+    "secu-x-dependency-updates",
+    "secu-x-typosquatting"
+   ]
+  },
+  {
+   "id": "sec-8",
+   "subjectId": "secu",
+   "title": "OWASP Top 10 and AI apps",
+   "description": "The OWASP Top 10 2025, security misconfiguration, logging and alerting, exceptional conditions, security headers, LLM app risks",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-owasp-top10",
+     "term": "OWASP Top 10",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-security-misconfiguration",
+     "term": "Security misconfiguration",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-logging-alerting",
+     "term": "Logging and alerting",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-exceptional-conditions",
+     "term": "Mishandling of exceptional conditions",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-security-headers",
+     "term": "Security headers",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-llm-app-risks",
+     "term": "OWASP Top 10 for LLM applications",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-owasp-top10",
+    "secu-x-security-misconfiguration",
+    "secu-x-logging-alerting",
+    "secu-x-exceptional-conditions",
+    "secu-x-security-headers",
+    "secu-x-llm-app-risks"
+   ]
+  },
+  {
+   "id": "sec-case-1",
+   "subjectId": "secu",
+   "title": "Case studies: securing a site",
+   "description": "Launching a small shop, a vibe-coded app that leaks, strange traffic on the login page",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "secu-x-threat-model",
+     "term": "Threat model",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-security-checklist",
+     "term": "Security checklist",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-pentest",
+     "term": "Penetration test",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-bug-bounty",
+     "term": "Bug bounty",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-backup",
+     "term": "Backup",
+     "subject": "secu",
+     "topic": "secu"
+    },
+    {
+     "id": "secu-x-row-level-security",
+     "term": "Row-level security",
+     "subject": "secu",
+     "topic": "secu"
+    }
+   ],
+   "cardIds": [
+    "secu-x-threat-model",
+    "secu-x-security-checklist",
+    "secu-x-pentest",
+    "secu-x-bug-bounty",
+    "secu-x-backup",
+    "secu-x-row-level-security"
+   ]
+  },
+  {
+   "id": "js-deploy-1",
+   "subjectId": "js",
+   "title": "Deploying an app",
+   "description": "Build, environments, environment variables and secrets, CI with GitHub Actions, preview deployments, static, serverless and containers, Docker, domains and HTTPS, logs, rollback",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-build-step",
+     "term": "Build step",
+     "subject": "js",
+     "topic": "deploiement"
+    },
+    {
+     "id": "js-x-environments",
+     "term": "Environments",
+     "subject": "js",
+     "topic": "deploiement"
+    },
+    {
+     "id": "js-x-ci-cd",
+     "term": "CI/CD",
+     "subject": "js",
+     "topic": "deploiement"
+    },
+    {
+     "id": "js-x-hosting-types",
+     "term": "Static, serverless, containers",
+     "subject": "js",
+     "topic": "deploiement"
+    },
+    {
+     "id": "js-x-docker",
+     "term": "Docker image and container",
+     "subject": "js",
+     "topic": "deploiement"
+    },
+    {
+     "id": "js-x-domain-https",
+     "term": "Domain, DNS and HTTPS",
+     "subject": "js",
+     "topic": "deploiement"
+    },
+    {
+     "id": "js-x-rollback",
+     "term": "Logs, monitoring and rollback",
+     "subject": "js",
+     "topic": "deploiement"
+    }
+   ],
+   "cardIds": [
+    "js-x-build-step",
+    "js-x-environments",
+    "js-x-ci-cd",
+    "js-x-hosting-types",
+    "js-x-docker",
+    "js-x-domain-https",
+    "js-x-rollback"
+   ]
+  },
+  {
+   "id": "js-git-1",
+   "subjectId": "js",
+   "title": "Git in depth",
+   "description": "Commits and the staging area, branches, merge and rebase, conflicts, pull requests and review, revert versus reset, stash, tags, good commit messages, history",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-git-three-areas",
+     "term": "Working tree, staging area, repository",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-git-branch",
+     "term": "Branch",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-git-merge-rebase",
+     "term": "Merge and rebase",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-git-conflict",
+     "term": "Merge conflict",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-pull-request",
+     "term": "Pull request",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-revert-reset",
+     "term": "revert versus reset",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-git-stash",
+     "term": "git stash",
+     "subject": "js",
+     "topic": "git"
+    },
+    {
+     "id": "js-x-commit-message",
+     "term": "Good commit messages",
+     "subject": "js",
+     "topic": "git"
+    }
+   ],
+   "cardIds": [
+    "js-x-git-three-areas",
+    "js-x-git-branch",
+    "js-x-git-merge-rebase",
+    "js-x-git-conflict",
+    "js-x-pull-request",
+    "js-x-revert-reset",
+    "js-x-git-stash",
+    "js-x-commit-message"
+   ]
+  },
+  {
+   "id": "js-http-1",
+   "subjectId": "js",
+   "title": "HTTP and REST APIs",
+   "description": "Requests and responses, methods, status codes, headers, JSON bodies, REST resources, idempotency, API keys and bearer tokens, CORS, 429, pagination, webhooks",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-http-request",
+     "term": "HTTP request and response",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-http-methods",
+     "term": "HTTP methods",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-status-codes",
+     "term": "Status codes",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-rest",
+     "term": "REST",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-idempotent",
+     "term": "Idempotent",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-api-auth",
+     "term": "API keys and bearer tokens",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-cors",
+     "term": "CORS",
+     "subject": "js",
+     "topic": "http"
+    },
+    {
+     "id": "js-x-pagination-rate-limit",
+     "term": "Pagination and rate limits",
+     "subject": "js",
+     "topic": "http"
+    }
+   ],
+   "cardIds": [
+    "js-x-http-request",
+    "js-x-http-methods",
+    "js-x-status-codes",
+    "js-x-rest",
+    "js-x-idempotent",
+    "js-x-api-auth",
+    "js-x-cors",
+    "js-x-pagination-rate-limit"
+   ]
+  },
+  {
+   "id": "js-node-1",
+   "subjectId": "js",
+   "title": "Node.js: scripts and servers",
+   "description": "The Node runtime, ES modules and CommonJS, fs/promises, process.env and --env-file, the event loop, a minimal HTTP server, Express, built-in fetch",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-esm-cjs",
+     "term": "ES modules and CommonJS",
+     "subject": "js",
+     "topic": "node"
+    },
+    {
+     "id": "js-x-fs-promises",
+     "term": "fs/promises",
+     "subject": "js",
+     "topic": "node"
+    },
+    {
+     "id": "js-x-env-file",
+     "term": "process.env and --env-file",
+     "subject": "js",
+     "topic": "node"
+    },
+    {
+     "id": "js-x-event-loop",
+     "term": "Event loop and non-blocking I/O",
+     "subject": "js",
+     "topic": "node"
+    },
+    {
+     "id": "js-x-express",
+     "term": "Express",
+     "subject": "js",
+     "topic": "node"
+    },
+    {
+     "id": "js-x-node-fetch",
+     "term": "Built-in fetch",
+     "subject": "js",
+     "topic": "node"
+    }
+   ],
+   "cardIds": [
+    "js-x-esm-cjs",
+    "js-x-fs-promises",
+    "js-x-env-file",
+    "js-x-event-loop",
+    "js-x-express",
+    "js-x-node-fetch"
+   ]
+  },
+  {
+   "id": "js-ts-1",
+   "subjectId": "js",
+   "title": "TypeScript in practice",
+   "description": "Type annotations, interfaces and type aliases, unions and narrowing, optional fields, any versus unknown, generics, strict mode, tsconfig, the TypeScript 7 compiler",
+   "source": "src/data/units.extra.json",
+   "cards": [
+    {
+     "id": "js-x-ts-what",
+     "term": "TypeScript",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-interface-type",
+     "term": "Interface and type alias",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-union-narrowing",
+     "term": "Union types and narrowing",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-optional",
+     "term": "Optional properties",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-any-unknown",
+     "term": "any versus unknown",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-generics",
+     "term": "Generics",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-strict",
+     "term": "Strict mode and tsconfig",
+     "subject": "js",
+     "topic": "typescript"
+    },
+    {
+     "id": "js-x-ts-7",
+     "term": "Go compiler (tsgo)",
+     "subject": "js",
+     "topic": "typescript"
+    }
+   ],
+   "cardIds": [
+    "js-x-ts-what",
+    "js-x-ts-interface-type",
+    "js-x-ts-union-narrowing",
+    "js-x-ts-optional",
+    "js-x-ts-any-unknown",
+    "js-x-ts-generics",
+    "js-x-ts-strict",
+    "js-x-ts-7"
+   ]
+  }
+ ]
+}

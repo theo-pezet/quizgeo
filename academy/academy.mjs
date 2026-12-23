@@ -16,15 +16,24 @@ import {
 } from "./progress.mjs";
 import { metricSkill } from "./skills.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
+import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
-import { lessonById, LESSONS, lessonSkills } from "./content/index.mjs";
+import { createAtlasUI } from "./atlas/ui.mjs";
+import { isAtlasPreviewEnabled } from "./atlas/activation.mjs";
+import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
+import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
+import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
+import { getAtlasJsCurriculumItem, ATLAS_JS_MODULE2_WORK_ITEMS } from "./atlas/js-curriculum-content.mjs";
 import { exportBundle, parseBackup, previewImport, applyImport, restoreSession } from "./backup.mjs";
 import {
   MAX_GLOBAL_BACKUP_BYTES,
+  VERSION_V1,
+  VERSION_V2,
   buildGlobalBackup,
   parseGlobalBackup,
   previewGlobalImport,
+  serializeGlobalBackup,
   readPreferences,
   readPreferenceRaw,
   applyPreferences,
@@ -36,21 +45,56 @@ import {
   abandonImportJournal,
 } from "./global-backup.mjs";
 import { calculate, round2, parseAnswer } from "./finance-engine.mjs";
-import { btn, esc, heading, labRows, navHtml } from "./ui-kit.mjs";
+import { btn, esc, heading, labRows, navHtml, tabbarHtml } from "./ui-kit.mjs";
 import { createLabRegistry, PLANNED_LABS } from "./labs.mjs";
 import { createFinanceLabDefinition } from "./labs-finance.mjs";
 import { createPythonLabDefinition } from "./labs-python.mjs";
+import { createAtlasLabDefinition } from "./labs-atlas.mjs";
 import { loadVersion, showVersion } from "./version.mjs";
 
-const nav = [
-  ["home", "Overview"],
-  ["route", "Career path"],
-  ["lab", "Laboratories"],
-  ["review", "Reviews"],
-  ["mission", "Missions"],
-  ["book", "Formula library"],
-  ["skill", "Skill passport"],
-  ["backup", "Backup"],
+// Sentier V2 navigation (Lot 2). Visible buttons keep the historical action
+// names where existing journeys/tests rely on them (lab, mission, skill, book,
+// backup, home); the click handler also accepts the canonical new names
+// (today, learn, missions, passport, library) as navigation aliases.
+const NAV_MAIN = [
+  { key: "today", label: "Today", action: "today", icon: "home", sub: "What to do now", group: "primary", groupLabel: "Workspace" },
+  { key: "learn", label: "Learn", action: "lab", icon: "route", sub: "Labs and your path", group: "primary" },
+  { key: "missions", label: "Missions", action: "mission", icon: "mission", sub: "Real business cases", group: "primary" },
+  { key: "passport", label: "Passport", action: "skill", icon: "passport", sub: "What you can prove", group: "primary" },
+];
+const NAV_SECONDARY = [
+  { key: "library", label: "Library", action: "book", icon: "book", sub: "Formulas and words", group: "secondary" },
+  { key: "backup", label: "Backup", action: "backup", icon: "backup", sub: "Keep your work safe", group: "secondary" },
+  { key: "settings", label: "Settings", action: "settings", icon: "settings", sub: "Preferences on this device", group: "secondary" },
+];
+const NAV_ALL = [...NAV_MAIN, ...NAV_SECONDARY];
+const TABBAR = [
+  { key: "today", label: "Today", action: "today", icon: "home" },
+  { key: "learn", label: "Learn", action: "lab", icon: "route" },
+  { key: "missions", label: "Missions", action: "mission", icon: "mission" },
+  { key: "passport", label: "Passport", action: "skill", icon: "passport" },
+  { key: "more", label: "More", action: "more", icon: "more" },
+];
+// Static glossary for Library > Academy words (no user data, no network).
+const ACADEMY_WORDS = [
+  ["Lab", "A workspace where you practise one field for real: spreadsheets and finance, Python, or web pages."],
+  ["Your path", "The suggested order across labs towards your goal. Prerequisites are recommendations, not locks."],
+  ["Mission", "A long, realistic professional case: you analyse, decide and justify, like at work."],
+  ["Review", "A short check of something practised earlier, brought back later as a new case with no lesson shown first."],
+  ["Passport", "The record of the skills you have shown, with your best evidence for each one and the policy that decides it."],
+  ["Light", "5–10 minutes. Read a worked example; nothing is graded."],
+  ["Training", "15–25 minutes. Exercises with hints and solutions available when you need them; help is recorded."],
+  ["Deep work", "30–60 minutes. A professional case, on your own."],
+  ["On your own", "You passed without using anything the exercise counts as help."],
+  ["With help", "You used something the exercise counts as help: a hint, the worked solution, or in some labs the documentation. It is recorded as practice history, not as independent evidence."],
+  ["Practice history", "Every checked attempt kept on this device. A success is not the same as a skill level in the Passport."],
+  ["Evidence", "A checked success linked to a skill. The Passport level comes from the lab's rules and all the evidence for that skill."],
+  ["Know · Do · Explain", "Know: remember it. Do: compute or build it. Explain: say what it means for a business (Finance uses recall, apply and interpret)."],
+  ["Foundations", "The first module of a lab. No prerequisites."],
+  ["Version", "Your work and revisions are kept on this device; history is bounded and older revisions are never rewritten."],
+  ["Experimental lab", "Still being built. It only works when Academy runs locally with the experimental flag on, and may change."],
+  ["Check my answer", "Runs the checks and records an attempt according to the lab's policy. Run only tries code: your draft is saved, but a run is never evidence."],
+  ["Saved on this device", "Academy has no account: your work lives in this browser. A backup file is a copy made at one moment; later changes are not in the file."],
 ];
 const formulas = [
   [
@@ -84,11 +128,56 @@ const formulas = [
     "Not net profit; other costs are excluded.",
   ],
 ];
-let page = "home",
+let page = "today",
   session = 0,
   mode = "learn",
-  step = 0;
+  step = 0,
+  learnTab = "finance",
+  libraryTab = "formulas";
+// Read-only Today/Learn data loaded asynchronously from the existing stores.
+// `*Loaded` distinguishes "not read yet" from "read and empty".
+const todayData = { python: null, pythonLoaded: false, pythonError: null, atlas: null, atlasLoaded: false, atlasError: null };
+let todayRefresh = null;
+let todayRefreshSeq = 0;
 const $ = (id) => document.getElementById(id);
+// Additive device-local preferences and export metadata (never part of any
+// backup format, never passed to labs as pedagogical data).
+const DEVICE_KEYS = Object.freeze({
+  themeMode: "skilltrail.academy.device.themeMode",
+  motion: "skilltrail.academy.device.reduceMotion",
+  codeSize: "skilltrail.academy.device.codeSize",
+  codeWrap: "skilltrail.academy.device.codeWrap",
+  lastExport: "skilltrail.academy.device.lastExport",
+});
+const LAST_EXPORT_SCHEMA = "skilltrail.academy.device-export-dates";
+const LAST_EXPORT_VERSION = 1;
+const EXPORT_SCOPE_LABELS = Object.freeze({
+  globalV2: "Global version 2 complete backup (Finance, Python, ATLAS and preferences)",
+  globalV1: "Global version 1 compatibility backup (Finance, Python and preferences; excludes ATLAS)",
+  financeNative: "Finance & Analytics native backup",
+  pythonNative: "Python workspace native backup",
+  atlasNative: "ATLAS native backup",
+});
+function readDeviceValue(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeDeviceValue(key, value) {
+  try {
+    if (value == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function sanitizeCodeSize(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 12 && n <= 20 ? n : null;
+}
 function labrows(all = false) {
   return labRows(registry.all(), all);
 }
@@ -97,21 +186,917 @@ const sessions = [
   ["Training", "15–25 min", "Practice with help when you need it."],
   ["Deep work", "30–60 min", "Work through a professional case."],
 ];
-function programmeCard() {
-  const last = lessonsUI.resume();
-  return `<div class="section panel"><span class="eyebrow">FINANCE & MARKETING ANALYTICS</span><h2>${last ? "Continue: " + esc(last.title) : "Start with the foundations"}</h2><p class="muted">${last ? "Pick up the lesson you opened last, or browse the programme." : "Ratios, percentages, margins and break-even: short lessons you can read without calculating, then practise step by step."}</p><div class="actions">${last ? btn("Resume →", "l-lesson-" + last.id, true) : btn("Start: Fractions and ratios →", "l-lesson-math.ratios", true)}${btn("Open the programme", "l-overview")}</div></div>`;
+const isoDate = (v) => (typeof v === "string" && Number.isFinite(Date.parse(v)) ? v : null);
+// Async Today/Learn refreshes must never swap the DOM between pointerdown and
+// click, which can swallow a navigation click on a slow device.
+let pointerHeld = false;
+let deferredRefreshRender = null;
+function flushDeferredRefreshRender() {
+  if (pointerHeld || !deferredRefreshRender) return;
+  const fn = deferredRefreshRender;
+  deferredRefreshRender = null;
+  fn();
 }
-function home() {
-  return (
-    heading(
-      "YOUR WORKSPACE",
-      "Build skills that transfer.",
-      "Your path toward becoming a marketing director with expertise in web development and AI.",
-    ) +
-    programmeCard() +
-    registry.reviewBanners().map((entry) => entry.html).join("") +
-    `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div><div class="section grid2"><div><div class="sectionhead"><h2>Laboratories</h2><button class="link" data-action="lab">View all →</button></div>${labrows()}</div><div><div class="sectionhead"><h2>Career path</h2><button class="link" data-action="route">Explore →</button></div><div class="panel"><span class="eyebrow">CAREER OBJECTIVE</span><h3 style="font-size:19px;margin-top:8px">Marketing director</h3><p class="muted tiny">Marketing · Web · AI</p><div class="progressrow"><div class="between"><strong>Financial fundamentals</strong><span class="tag">Start here</span></div><p class="tiny muted">First practical learning track</p></div><div class="progressrow"><strong>Marketing strategy</strong><p class="tiny muted">Planned track</p></div><p class="tiny muted" style="margin-top:12px">Review your practice history in the Skill passport.</p></div></div></div>`
+document.addEventListener("pointerdown", () => { pointerHeld = true; }, true);
+const releasePointer = () => {
+  pointerHeld = false;
+  if (deferredRefreshRender) setTimeout(flushDeferredRefreshRender, 0);
+};
+document.addEventListener("pointerup", releasePointer, true);
+document.addEventListener("pointercancel", releasePointer, true);
+
+// Load real data for Today/Learn from the existing stores (read only). Until a
+// source has been read, its `*Loaded` flag is false: an unread store is never
+// presented as "no data" or "first visit".
+function refreshTodayData(force = false) {
+  if (todayRefresh && !force) return todayRefresh;
+  const seq = ++todayRefreshSeq;
+  const before = JSON.stringify(todayData);
+  if (!atlasUI) {
+    todayData.atlas = null;
+    todayData.atlasLoaded = true;
+    todayData.atlasError = null;
+  }
+  todayRefresh = (async () => {
+    const jobs = [
+      Promise.resolve()
+        .then(() => pythonUI.todaySummary())
+        .then((summary) => {
+          if (seq !== todayRefreshSeq) return;
+          todayData.python = summary.data;
+          todayData.pythonLoaded = true;
+          todayData.pythonError = summary.error ?? null;
+        })
+        .catch((e) => {
+          if (seq !== todayRefreshSeq) return;
+          todayData.python = null;
+          todayData.pythonLoaded = true;
+          todayData.pythonError = e?.message ?? String(e);
+        }),
+    ];
+    if (atlasUI) {
+      jobs.push(
+        Promise.resolve()
+          .then(() => atlasUI.todaySummary())
+          .then((summary) => {
+            if (seq !== todayRefreshSeq) return;
+            todayData.atlas = summary;
+            todayData.atlasLoaded = true;
+            todayData.atlasError = summary?.error ?? summary?.problem ?? null;
+          })
+          .catch((e) => {
+            if (seq !== todayRefreshSeq) return;
+            todayData.atlas = null;
+            todayData.atlasLoaded = true;
+            todayData.atlasError = e?.message ?? String(e);
+          }),
+      );
+    }
+    await Promise.allSettled(jobs);
+    if (seq === todayRefreshSeq) {
+      todayRefresh = null;
+      const changed = JSON.stringify(todayData) !== before;
+      if (changed && (page === "today" || page === "learn")) {
+        const apply = () => {
+          if (page !== "today" && page !== "learn") return;
+          const activeId = typeof document !== "undefined" ? document.activeElement?.id || null : null;
+          const hadFocus = typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body;
+          render();
+          if (activeId && document.getElementById(activeId)) document.getElementById(activeId).focus();
+          else if (hadFocus) {
+            const h = document.querySelector("#main h1");
+            if (h) {
+              h.tabIndex = -1;
+              h.focus();
+            }
+          }
+        };
+        if (pointerHeld) deferredRefreshRender = apply;
+        else apply();
+      }
+    }
+  })();
+  return todayRefresh;
+}
+
+function financeHasData() {
+  const s = state || {};
+  return Boolean(
+    (s.attempts?.length ?? 0) ||
+      Object.keys(s.pending ?? {}).length ||
+      (s.notes?.length ?? 0) ||
+      (s.games?.length ?? 0) ||
+      (s.helpEvents?.length ?? 0) ||
+      s.prefs?.last?.lessonId ||
+      (store?.unreadable?.().length ?? 0),
   );
+}
+function pythonHasData() {
+  let pending = null;
+  try {
+    pending = pythonUI.pendingSessionDraft?.() ?? null;
+  } catch {}
+  if (pending) return true;
+  const d = todayData.python;
+  if (!d) return false;
+  return Boolean((d.attempts?.length ?? 0) || (d.help?.length ?? 0) || Object.keys(d.exercises ?? {}).length || Object.keys(d.projects ?? {}).length);
+}
+function atlasHasData() {
+  return Boolean(todayData.atlas?.hasData);
+}
+function todayIssues() {
+  const issues = [];
+  const unreadable = store?.unreadable?.() ?? [];
+  if (unreadable.length) {
+    issues.push({
+      key: "finance",
+      kind: "error",
+      section: "Finance & Analytics",
+      text: "A saved Finance file could not be read. It is kept untouched and remains available in backups; only the readable data is shown.",
+    });
+  }
+  if (!todayData.pythonLoaded) {
+    issues.push({ key: "python", kind: "loading", section: "Python Workspace", text: "Saved Python work is still being checked." });
+  } else if (todayData.pythonError) {
+    issues.push({
+      key: "python",
+      kind: "error",
+      section: "Python Workspace",
+      text: `${todayData.pythonError} Existing Python data is left untouched; it was not treated as empty.`,
+    });
+  }
+  if (atlasUI) {
+    if (!todayData.atlasLoaded) {
+      issues.push({ key: "atlas", kind: "loading", section: "ATLAS", text: "Saved ATLAS work is still being checked." });
+    } else if (todayData.atlasError) {
+      issues.push({
+        key: "atlas",
+        kind: "error",
+        section: "ATLAS",
+        text: `${todayData.atlasError} Existing ATLAS data is left untouched; it was not treated as empty.`,
+      });
+    }
+  }
+  return issues;
+}
+function todayUnconfirmed() {
+  const items = [];
+  let pending = null;
+  try {
+    pending = pythonUI.pendingSessionDraft?.() ?? null;
+  } catch {}
+  if (pending) {
+    items.push({
+      key: "python",
+      section: "Python Workspace",
+      text: pending.project
+        ? `Project ${pending.project} has a draft kept in this tab only; it has not been saved to storage yet and is not confirmed saved.`
+        : `Exercise ${pending.exercise} has code kept in this tab only; it has not been saved to storage yet and is not confirmed saved.`,
+    });
+  }
+  const html = todayData.atlas?.unsavedHtmlDrafts ?? [];
+  const js = todayData.atlas?.unsavedJsDrafts ?? [];
+  if (html.length) {
+    items.push({ key: "atlas", section: "ATLAS", text: `${html.length} HTML/CSS on-screen draft${html.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
+  }
+  if (js.length) {
+    items.push({ key: "atlas-js", section: "ATLAS JavaScript", text: `${js.length} JavaScript on-screen draft${js.length === 1 ? "" : "s"} not confirmed saved to storage yet; kept in this tab.` });
+  }
+  return items;
+}
+function todayStateInfo() {
+  const finance = financeHasData();
+  const python = pythonHasData();
+  const atlas = atlasUI ? atlasHasData() : false;
+  const loaded = todayData.pythonLoaded && todayData.atlasLoaded;
+  const unreadable = store?.unreadable?.() ?? [];
+  const financeError = unreadable.length ? "A saved Finance file could not be read." : null;
+  const errors = Boolean(financeError || todayData.pythonError || todayData.atlasError);
+  const hasData = finance || python || atlas;
+  const stateName = hasData ? "returning" : !loaded ? "loading" : errors ? "attention" : "first";
+  return { state: stateName, loaded, hasData, errors, finance, python, atlas, financeError, pythonError: todayData.pythonError ?? null, atlasError: todayData.atlasError ?? null, unreadable, issues: todayIssues(), unconfirmed: todayUnconfirmed() };
+}
+
+// Resume priority (documented in SENTIER-V2.md):
+//   rank 0 = open unfinished work: pending case/exercise/game, project, or a
+//            current draft modified after its last saved check,
+//   rank 1 = most recent checked attempt/note/game whose current text was not
+//            edited after that check,
+//   rank 2 = last opened Finance lesson (no stored timestamp).
+// Inside a rank: most recent real timestamp first, then fixed lab order
+// Finance, Python, ATLAS, then a stable key. Nothing is invented: entries
+// come only from stored records, and an old attempt never validates a newer draft.
+function financeCandidates() {
+  const out = [];
+  const s = state || {};
+  for (const [slot, p] of Object.entries(s.pending ?? {})) {
+    if (!p) continue;
+    const at = isoDate(p.startedAt);
+    if (slot === "train" || slot === "pro") {
+      out.push({
+        rank: 0,
+        at,
+        labOrder: 0,
+        key: "pending:" + slot,
+        lab: "Finance & Analytics",
+        title: "Customer acquisition cost · " + (slot === "train" ? "Training" : "Deep work"),
+        detail: "Open practice case in progress — not checked yet.",
+        action: "mode-" + slot,
+        cta: "Resume case →",
+      });
+    } else if (slot.startsWith("ex:")) {
+      const [lessonId, itemId] = slot.slice(3).split("/");
+      const l = lessonById[lessonId];
+      if (!l) continue;
+      const it = [...(l.exercises ?? []), ...(l.checks ?? [])].find((x) => x.id === itemId);
+      out.push({
+        rank: 0,
+        at,
+        labOrder: 0,
+        key: "pending:" + slot,
+        lab: "Finance & Analytics",
+        title: l.title + (it?.title ? " · " + it.title : ""),
+        detail: "Open exercise draft — not checked yet.",
+        action: `l-item-${lessonId}|${itemId}`,
+        lessonAction: "l-lesson-" + lessonId,
+        cta: "Resume exercise →",
+      });
+    } else if (slot.startsWith("rv:")) {
+      const m = /^rv:([^/]+)\/([^@]+)@(.+)$/.exec(slot);
+      const l = m ? lessonById[m[1]] : null;
+      if (l) {
+        out.push({
+          rank: 0,
+          at,
+          labOrder: 0,
+          key: "pending:" + slot,
+          lab: "Finance & Analytics",
+          title: "Review · " + l.title,
+          detail: "Review in progress.",
+          action: m ? `l-review-${m[1]}|${m[2]}|${m[3]}` : "review",
+          cta: "Resume review →",
+        });
+      }
+    }
+  }
+  const attempts = Array.isArray(s.attempts) ? s.attempts.filter((a) => a && isoDate(a.at)) : [];
+  if (attempts.length) {
+    const last = [...attempts].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    if (last.lessonId && lessonById[last.lessonId]) {
+      out.push({
+        rank: 1,
+        at: last.at,
+        labOrder: 0,
+        key: "attempt:" + last.id,
+        lab: "Finance & Analytics",
+        title: lessonById[last.lessonId].title,
+        detail: `Last checked attempt · ${score(last)}/${last.skills?.length ?? 0} correct · ${attemptLabel(state, last)}`,
+        action: "l-lesson-" + last.lessonId,
+        cta: "Resume →",
+      });
+    } else if (last.mode) {
+      const m = last.mode === "train" ? "train" : "pro";
+      out.push({
+        rank: 1,
+        at: last.at,
+        labOrder: 0,
+        key: "attempt:" + last.id,
+        lab: "Finance & Analytics",
+        title: "Customer acquisition cost · " + (m === "train" ? "Training" : "Deep work"),
+        detail: `Last checked attempt · ${score(last)}/${last.skills?.length ?? 0} correct · ${attemptLabel(state, last)}`,
+        action: "mode-" + m,
+        cta: "Resume →",
+      });
+    }
+  }
+  const notes = Array.isArray(s.notes) ? s.notes.filter((n) => n && (n.at === null || isoDate(n.at))) : [];
+  if (notes.length) {
+    const noteTime = (n) => (isoDate(n.at) ? Date.parse(n.at) : -Infinity);
+    const lastNote = [...notes].sort((a, b) => noteTime(b) - noteTime(a))[0];
+    const info = resolveFinanceNote(lastNote);
+    out.push({
+      rank: 1,
+      at: lastNote.at,
+      labOrder: 0,
+      key: "note:" + lastNote.id,
+      lab: "Finance & Analytics",
+      title: info.title,
+      detail: info.detail,
+      action: info.action,
+      cta: info.cta,
+    });
+  }
+  const lessonId = s.prefs?.last?.lessonId;
+  if (lessonId && lessonById[lessonId]) {
+    out.push({
+      rank: 2,
+      at: null,
+      labOrder: 0,
+      key: "last:" + lessonId,
+      lab: "Finance & Analytics",
+      title: lessonById[lessonId].title,
+      detail: "Last lesson opened on this device.",
+      action: "l-lesson-" + lessonId,
+      cta: "Resume →",
+    });
+  }
+  // Run a quarter simulator games. An in-progress game or a played quarter
+  // waiting for its debrief is open work; an unsupported historical model is
+  // offered for read-only consultation only, never as a destructive resume.
+  const allGames = Array.isArray(s.games) ? s.games : [];
+  const seenGameMissions = new Set();
+  for (const sample of allGames) {
+    if (!sample || typeof sample !== "object" || typeof sample.mission !== "string") continue;
+    const mission = lessonById[sample.mission];
+    if (!mission || mission.game !== sample.mission || seenGameMissions.has(sample.mission)) continue;
+    seenGameMissions.add(sample.mission);
+    // Match exactly the game quarter(m) opens: the existing simulator policy
+    // picks the last open game in storage order, else the last game.
+    const missionGames = allGames.filter((x) => x && x.mission === sample.mission);
+    const g = openGame(s, sample.mission) ?? missionGames.at(-1);
+    if (!g || typeof g.id !== "string") continue;
+    const sim = simOf(g);
+    const months = Array.isArray(g.months) ? g.months : [];
+    const lastMonthAt = isoDate(months.at(-1)?.at);
+    const at = [lastMonthAt, isoDate(g.closedAt), isoDate(g.startedAt)].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+    const title = mission.title.replace(/^Mission: /, "");
+    const action = `l-item-${mission.id}|quarter`;
+    if (!sim) {
+      out.push({
+        rank: 1,
+        at,
+        labOrder: 0,
+        key: "game:" + g.id,
+        gameId: g.id,
+        lab: "Finance & Analytics",
+        title,
+        detail: `Saved with simulator version ${g.model?.version ?? "unknown"} — this version cannot replay it; kept for consultation only.`,
+        action,
+        cta: "View saved quarter →",
+      });
+    } else if (!g.closedAt) {
+      const debriefReady = months.length >= sim.MONTHS;
+      out.push({
+        rank: 0,
+        at,
+        labOrder: 0,
+        key: "game:" + g.id,
+        gameId: g.id,
+        lab: "Finance & Analytics",
+        title,
+        detail: debriefReady ? "Quarter played — debrief still to do." : `Quarter in progress — month ${Math.min(months.length + 1, sim.MONTHS)} of ${sim.MONTHS}.`,
+        action,
+        cta: debriefReady ? "Resume debrief →" : "Resume quarter →",
+      });
+    } else {
+      out.push({
+        rank: 1,
+        at,
+        labOrder: 0,
+        key: "game:" + g.id,
+        gameId: g.id,
+        lab: "Finance & Analytics",
+        title,
+        detail: "Quarter debriefed — review available.",
+        action,
+        cta: "Review quarter →",
+      });
+    }
+  }
+  return out;
+}
+
+// Resolve a saved note to its real activity: mission recommendations and
+// self-assessments stay on their mission; old CAC notes stay on the CAC case.
+function resolveFinanceNote(n) {
+  const caseId = typeof n?.caseId === "string" ? n.caseId : "";
+  const self = caseId.endsWith("#self-assessment");
+  const base = self ? caseId.slice(0, -"#self-assessment".length) : caseId;
+  const m = /^(.+)@1$/.exec(base);
+  const mission = m ? lessonById[m[1]] : null;
+  if (mission?.recommendation && typeof mission.id === "string" && mission.id.startsWith("mission.")) {
+    return {
+      title: mission.title.replace(/^Mission: /, ""),
+      detail: self ? "Self-assessment saved on this device." : "Recommendation saved on this device.",
+      action: `l-item-${mission.id}|recommend`,
+      cta: "Resume →",
+    };
+  }
+  if (caseId.startsWith("finance-v1-") || caseId.startsWith("finance-v2-")) {
+    return { title: "Customer acquisition cost · Deep work", detail: "Recommendation saved on this device.", action: "mode-pro", cta: "Resume →" };
+  }
+  return { title: "Saved note", detail: "Note saved on this device; its original activity could not be identified.", action: "l-overview", cta: "Open Finance overview →" };
+}
+
+function pythonCandidates() {
+  const out = [];
+  const d = todayData.python;
+  const attempts = Array.isArray(d?.attempts) ? d.attempts : [];
+  const latestAttempt = (exId) => {
+    let best = null;
+    for (const a of attempts) if (a && a.exerciseId === exId && isoDate(a.at) && (!best || Date.parse(a.at) > Date.parse(best.at))) best = a;
+    return best;
+  };
+  const attemptDetail = (att) => `Last test run · ${att.passed}/${att.total} tests passed${att.ok ? " (all passed)" : ""}.`;
+  const savedExercises = d?.exercises && typeof d.exercises === "object" ? d.exercises : {};
+  if (d) {
+    for (const [exId, entry] of Object.entries(savedExercises)) {
+      const ex = pyExerciseById[exId];
+      if (!ex) continue;
+      const revs = Array.isArray(entry?.revisions) ? entry.revisions : [];
+      const lastRev = revs.filter((r) => isoDate(r?.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] ?? null;
+      const lastRevAt = isoDate(lastRev?.at);
+      const att = latestAttempt(exId);
+      const attAt = isoDate(att?.at);
+      const editedSinceAttempt = Boolean(lastRevAt && attAt && Date.parse(lastRevAt) > Date.parse(attAt));
+      const testedCurrent = Boolean(lastRevAt && attAt && Date.parse(lastRevAt) <= Date.parse(attAt));
+      const at = [lastRevAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+      out.push({
+        rank: testedCurrent ? 1 : 0,
+        at,
+        labOrder: 1,
+        key: "py:" + exId,
+        lab: "Python Workspace",
+        title: ex.title,
+        detail: testedCurrent
+          ? attemptDetail(att)
+          : editedSinceAttempt
+            ? "Draft saved on this device — edited since the last test run, not tested yet."
+            : "Draft saved on this device — not tested yet.",
+        action: "py-open-" + exId,
+        cta: "Resume exercise →",
+      });
+    }
+    const attByEx = new Map();
+    for (const a of attempts) {
+      if (!a || !a.exerciseId || savedExercises[a.exerciseId] || !isoDate(a.at)) continue;
+      const ex = pyExerciseById[a.exerciseId];
+      if (!ex) continue;
+      const prev = attByEx.get(a.exerciseId);
+      if (!prev || Date.parse(a.at) > Date.parse(prev.at)) attByEx.set(a.exerciseId, a);
+    }
+    for (const [exId, att] of attByEx) {
+      const ex = pyExerciseById[exId];
+      out.push({
+        rank: 1,
+        at: att.at,
+        labOrder: 1,
+        key: "py:" + exId,
+        lab: "Python Workspace",
+        title: ex.title,
+        detail: attemptDetail(att),
+        action: "py-open-" + exId,
+        cta: "Resume exercise →",
+      });
+    }
+    for (const [pid, project] of Object.entries(d.projects ?? {})) {
+      const files = project?.files && typeof project.files === "object" ? Object.keys(project.files).length : 0;
+      out.push({
+        rank: 0,
+        at: isoDate(project?.updatedAt),
+        labOrder: 1,
+        key: "pyp:" + pid,
+        lab: "Python Workspace",
+        title: "Project: " + pid,
+        detail: `Multi-file project · ${files} file${files === 1 ? "" : "s"} saved on this device.`,
+        action: "py-pjopen-" + pid,
+        cta: "Resume project →",
+      });
+    }
+  }
+  const pending = pythonUI.pendingSessionDraft?.();
+  if (pending?.project) {
+    out.push({
+      rank: 0,
+      at: null,
+      labOrder: 1,
+      key: "pyp-draft:" + pending.project,
+      lab: "Python Workspace",
+      title: "Project: " + pending.project,
+      detail: "Code typed in this tab has not been saved yet.",
+      action: "py-pjopen-" + pending.project,
+      cta: "Resume project →",
+    });
+  } else if (pending?.exercise) {
+    const ex = pyExerciseById[pending.exercise];
+    if (ex) {
+      out.push({
+        rank: 0,
+        at: null,
+        labOrder: 1,
+        key: "py-draft:" + pending.exercise,
+        lab: "Python Workspace",
+        title: ex.title,
+        detail: "Code typed in this tab has not been saved yet.",
+        action: "py-open-" + pending.exercise,
+        cta: "Resume exercise →",
+      });
+    }
+  }
+  return out;
+}
+
+function atlasCandidates() {
+  const out = [];
+  const s = todayData.atlas;
+  if (!s) return out;
+  const htmlLatest = new Map();
+  for (const a of s.htmlAttempts ?? []) {
+    if (!a?.activityId || !isoDate(a.at)) continue;
+    const prev = htmlLatest.get(a.activityId);
+    if (!prev || Date.parse(a.at) > Date.parse(prev.at)) htmlLatest.set(a.activityId, a);
+  }
+  for (const d of s.htmlDrafts ?? []) {
+    if (!d?.id) continue;
+    const item = atlasWorkItem(d.id);
+    const att = htmlLatest.get(d.id);
+    const draftAt = isoDate(d.updatedAt);
+    const attAt = isoDate(att?.at);
+    const testedCurrent = Boolean(attAt && draftAt && Date.parse(draftAt) <= Date.parse(attAt));
+    const editedSinceCheck = Boolean(attAt && draftAt && Date.parse(draftAt) > Date.parse(attAt));
+    const at = [draftAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+    out.push({
+      rank: testedCurrent ? 1 : 0,
+      at,
+      labOrder: 2,
+      key: "atlas:" + d.id,
+      lab: "ATLAS · Web development",
+      title: item?.title ?? d.id,
+      detail: testedCurrent
+        ? `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.`
+        : editedSinceCheck
+          ? "Saved HTML/CSS draft on this device — edited since the last check, not checked yet."
+          : "Saved HTML/CSS draft on this device — not checked yet.",
+      action: "atlas-open-" + d.id,
+      cta: "Resume activity →",
+    });
+  }
+  for (const [id, att] of htmlLatest) {
+    if ((s.htmlDrafts ?? []).some((d) => d.id === id)) continue;
+    const item = atlasWorkItem(id);
+    if (!item) continue;
+    out.push({
+      rank: 1,
+      at: isoDate(att.at),
+      labOrder: 2,
+      key: "atlas:" + id,
+      lab: "ATLAS · Web development",
+      title: item.title,
+      detail: `Last check saved on this device · ${att.passed ? "passed" : "not yet complete"}.`,
+      action: "atlas-open-" + id,
+      cta: "Resume activity →",
+    });
+  }
+  // JavaScript candidates exist only when the experimental workspace is truly
+  // available (requested gate AND ready Runner configuration). Preserved JS
+  // records stay in storage/backups and are reported honestly by todayPage.
+  if (s.jsAvailable === true) {
+    const jsLatest = new Map();
+    for (const a of s.jsAttempts ?? []) {
+      if (!a?.activityId || !isoDate(a.at)) continue;
+      const prev = jsLatest.get(a.activityId);
+      if (!prev || Date.parse(a.at) > Date.parse(prev.at)) jsLatest.set(a.activityId, a);
+    }
+    for (const d of s.jsDrafts ?? []) {
+      if (!d?.id) continue;
+      const item = getAtlasJsCurriculumItem(d.id);
+      if (!item) continue;
+      const att = jsLatest.get(d.id);
+      const draftAt = isoDate(d.updatedAt);
+      const attAt = isoDate(att?.at);
+      const testedCurrent = Boolean(attAt && draftAt && Date.parse(draftAt) <= Date.parse(attAt));
+      const editedSinceTests = Boolean(attAt && draftAt && Date.parse(draftAt) > Date.parse(attAt));
+      const at = [draftAt, attAt].filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+      out.push({
+        rank: testedCurrent ? 1 : 0,
+        at,
+        labOrder: 2,
+        key: "atlas-js:" + d.id,
+        lab: "ATLAS · JavaScript experimental",
+        title: item.title,
+        detail: testedCurrent
+          ? `Saved Module 2 JavaScript draft (experimental, no passport credit).${att?.outcome ? " Last result: " + att.outcome + "." : ""}`
+          : editedSinceTests
+            ? "Saved Module 2 JavaScript draft (experimental, no passport credit) — edited since the last tests, not tested yet."
+            : "Saved Module 2 JavaScript draft (experimental, no passport credit) — not tested yet.",
+        action: "atlas-js-open-activity:" + d.id,
+        cta: "Resume →",
+      });
+    }
+    for (const [id, att] of jsLatest) {
+      if ((s.jsDrafts ?? []).some((d) => d.id === id)) continue;
+      const item = getAtlasJsCurriculumItem(id);
+      if (!item) continue;
+      out.push({
+        rank: 1,
+        at: isoDate(att.at),
+        labOrder: 2,
+        key: "atlas-js:" + id,
+        lab: "ATLAS · JavaScript experimental",
+        title: item.title,
+        detail: "Last JavaScript tests saved (experimental, no passport credit).",
+        action: "atlas-js-open-activity:" + id,
+        cta: "Resume →",
+      });
+    }
+  }
+  return out;
+}
+
+function resumeCandidate() {
+  const all = [...financeCandidates(), ...pythonCandidates(), ...atlasCandidates()];
+  if (!all.length) return null;
+  return all.slice().sort((a, b) => {
+    if (a.rank !== b.rank) return a.rank - b.rank;
+    const ta = a.at ? Date.parse(a.at) : -Infinity;
+    const tb = b.at ? Date.parse(b.at) : -Infinity;
+    if (ta !== tb) return tb - ta;
+    if (a.labOrder !== b.labOrder) return a.labOrder - b.labOrder;
+    return String(a.key).localeCompare(String(b.key));
+  })[0];
+}
+
+function todayResumeCard(c) {
+  return `<section class="card hero" id="today-resume" data-game-id="${esc(c.gameId ?? "")}" aria-labelledby="today-resume-title">
+    <div class="stack">
+      <span class="eyebrow">Continue where you left off</span>
+      <h1 id="today-resume-title">Continue: ${esc(c.title)}</h1>
+      <p class="muted">${esc(c.lab)}</p>
+      <p>${esc(c.detail)}</p>
+      <div class="row"><button class="btn primary" type="button" data-action="${esc(c.action)}">${esc(c.cta)}</button>${c.lessonAction ? `<button class="btn" type="button" data-action="${esc(c.lessonAction)}">Open the lesson</button>` : ""}<button class="btn" type="button" data-action="lab">Browse labs</button></div>
+    </div>
+  </section>`;
+}
+function todayStartCard(tag = "h1") {
+  const t = tag === "h2" ? "h2" : "h1";
+  const last = lessonsUI.resume();
+  if (last) {
+    return `<section class="card hero" id="today-start" aria-labelledby="today-start-title">
+      <div class="stack"><span class="eyebrow">Continue where you left off</span><${t} id="today-start-title">Continue: ${esc(last.title)}</${t}>
+      <p class="muted">Finance &amp; Analytics</p><p>Last lesson opened on this device.</p>
+      <div class="row"><button class="btn primary" type="button" data-action="l-lesson-${esc(last.id)}">Resume →</button><button class="btn" type="button" data-action="l-overview">Open the programme</button></div></div>
+    </section>`;
+  }
+  return `<section class="card hero" id="today-start" aria-labelledby="today-start-title">
+    <div class="stack"><span class="eyebrow">Start here</span><${t} id="today-start-title">Start with the foundations</${t}>
+    <p class="muted">Ratios, percentages, margins and break-even: short lessons you can read without calculating, then practise step by step.</p>
+    <div class="row"><button class="btn primary" type="button" data-action="l-lesson-math.ratios">Start: Fractions and ratios →</button><button class="btn" type="button" data-action="l-overview">Open the programme</button></div></div>
+  </section>`;
+}
+function todayTiles() {
+  const due = lessonsUI.dueReviewCount();
+  const mission = lessonsUI.missionSummaries()[0];
+  return `<div class="grid-3 today-tiles section">
+    <button class="card tile" type="button" data-action="review"><span class="small muted">Reviews</span><b>${due ? `${due} to review` : "Nothing due yet"}</b><span class="small muted">Quick checks of past lessons</span><span class="go">Open reviews →</span></button>
+    <button class="card tile" type="button" data-action="mission"><span class="small muted">Mission</span><b>${esc(mission ? mission.title.replace(/^Mission: /, "") : "Missions")}</b><span class="small muted">${esc(mission ? mission.status : "Professional cases")}</span><span class="go">Open missions →</span></button>
+    <button class="card tile" type="button" data-action="skill"><span class="small muted">Passport</span><b>What you can prove</b><span class="small muted">Skills and evidence from your checked work, under each lab's policy</span><span class="go">Open passport →</span></button>
+  </div>`;
+}
+function sessionPacesHtml() {
+  return `<div class="section"><div class="sectionhead"><h2>Choose your pace</h2><span class="muted tiny">No penalties for taking a lighter session</span></div><div class="sessions">${sessions.map((s, i) => `<button class="session ${session === i ? "selected" : ""}" aria-pressed="${session === i}" data-action="session-${i}"><span class="num">${s[1]}</span><strong>${s[0]}</strong><span>${s[2]}</span></button>`).join("")}</div></div><div class="section feature"><div class="featurecopy"><div class="eyebrow">${["GUIDED LESSON", "PRACTICE SESSION", "PROFESSIONAL CASE"][session]} · FINANCE & ANALYTICS</div><h2>${["Understand customer acquisition cost", "Practice customer acquisition cost", "Review a campaign investment"][session]}</h2><p class="muted">${["Follow a solved example, understand the formula and discover what the number means for a real business.", "Try a calculation on your own, with progressive hints available whenever you get stuck.", "Interpret the economics of a fictional campaign and decide what evidence you need before scaling."][session]}</p>${btn(["Explore lesson →", "Start training →", "Open case →"][session], "start", true)}</div><div class="featurevisual"><span class="visual-label">Today’s concept</span>${btn("Reveal CAC formula", "reveal")}<p class="tiny muted">How much does paid media cost per new customer?</p>${btn("Open formula library", "book")}</div></div>`;
+}
+function todayPage() {
+  const info = todayStateInfo();
+  const candidate = resumeCandidate();
+  const returning = info.state === "returning";
+  const errorIssues = info.issues.filter((i) => i.kind === "error");
+  const issuesHtml = info.issues.length
+    ? `<div class="notice stack" id="todayIssues" role="status" aria-live="polite">
+        <p id="todayAttention"><strong>${errorIssues.length ? "Some saved work could not be opened yet." : "Checking your saved work on this device."}</strong>${errorIssues.length ? " Existing files are untouched; you can still open the workspace concerned." : ""}</p>
+        <ul>${info.issues.map((i) => `<li data-today-issue="${esc(i.key)}:${esc(i.kind)}"><strong>${esc(i.section)}</strong> — ${esc(i.text)}</li>`).join("")}</ul>
+      </div>`
+    : "";
+  const unconfirmedHtml = info.unconfirmed.length
+    ? `<div class="notice stack" id="todayUnconfirmed" role="status" aria-live="polite">
+        <strong>Work kept in this tab is not confirmed saved yet.</strong>
+        <ul>${info.unconfirmed.map((i) => `<li data-today-unconfirmed="${esc(i.key)}"><strong>${esc(i.section)}</strong> — ${esc(i.text)}</li>`).join("")}</ul>
+      </div>`
+    : "";
+  const reminder = returning ? backupReminderInfo() : null;
+  const reminderHtml = reminder ? `<p class="notice tiny" id="todayBackupReminder" role="status">${esc(reminder.text)} ${btn("Open Backup", "backup")}</p>` : "";
+  const atlas = todayData.atlas;
+  const jsUnavailable = Boolean(atlasUI && atlas && atlas.jsAvailable === false && atlas.jsHasData);
+  let jsUnavailableHtml = "";
+  if (jsUnavailable) {
+    const drafts = atlas.jsDrafts?.length ?? 0;
+    const attempts = atlas.jsAttempts?.length ?? 0;
+    const reason = atlas.jsReason || "The experimental JavaScript workspace is not available in this mode.";
+    const disabledHint = !atlas.jsRequested ? " Open ?atlas=1&atlas-js=1 on loopback to reopen the JavaScript editor." : "";
+    jsUnavailableHtml = `<div class="notice stack" id="todayJsUnavailable" role="status" aria-live="polite">
+      <strong>Saved JavaScript Module 2 work is preserved, but the JavaScript workspace is currently unavailable.</strong>
+      <p>${drafts} JavaScript draft${drafts === 1 ? "" : "s"} and ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} are kept in ATLAS storage and included in native ATLAS v2 and global version 2 backups. No resume action is offered while the workspace is unavailable.${disabledHint}</p>
+      <p>${esc(reason)} JavaScript attempts never credit durable passport skills.</p>
+    </div>`;
+  }
+  const unavailableCard = `<section class="card hero" id="todayUnavailable" aria-labelledby="today-unavailable-title">
+    <div class="stack"><span class="eyebrow">Saved work unavailable</span><h1 id="today-unavailable-title">Some saved work could not be opened</h1>
+    <p class="muted">Nothing was deleted or overwritten. The sections listed above are kept untouched and your backups remain available. You can open the workspace concerned, export a backup, or browse the available labs.</p>
+    <div class="row"><button class="btn" type="button" data-action="backup">Open backup</button><button class="btn" type="button" data-action="lab">Browse labs</button></div></div>
+  </section>`;
+  const loadingCard = `<section class="card hero" id="today-loading-card" aria-labelledby="today-loading-title">
+    <div class="stack"><span class="eyebrow">Opening saved work</span><h1 id="today-loading-title">Checking your saved work on this device</h1>
+    <p class="muted">Your existing work is being read; it is not treated as empty before every storage has answered.</p></div>
+  </section>`;
+  const mainCard = candidate
+    ? todayResumeCard(candidate)
+    : errorIssues.length
+      ? unavailableCard
+      : !info.loaded && info.state === "loading"
+        ? loadingCard
+        : todayStartCard(info.state === "first" ? "h2" : "h1");
+  return `<div id="today" data-today-state="${info.state}" data-today-loaded="${info.loaded ? "true" : "false"}" data-resume-kind="${candidate ? esc(candidate.key.split(":")[0]) : ""}">
+    ${info.state === "loading" && !issuesHtml ? '<p class="notice" id="todayLoading" role="status">Checking your saved work on this device…</p>' : ""}
+    ${issuesHtml}
+    ${jsUnavailableHtml}
+    ${unconfirmedHtml}
+    ${reminderHtml}
+    ${info.state === "first" ? `<section class="welcome"><div class="stack"><span class="eyebrow">Welcome to Skilltrail Academy</span><h1>Practise real work, one step at a time.</h1><p class="muted lead">Spreadsheets, Python, web pages: here you do the work, and you get feedback on every attempt. Your work stays on this device.</p></div></section>` : ""}
+    ${mainCard}
+    ${info.state === "first" ? `<section class="stack" aria-labelledby="how-title"><h2 id="how-title">How Academy works</h2><ol class="how clean"><li><div><b>Learn</b> — pick a lab and follow its steps. Each step says how long it takes.</div></li><li><div><b>Missions</b> — when you are ready, solve a full professional business case.</div></li><li><div><b>Passport</b> — every skill you show is recorded, on your own or with help, under each lab's policy.</div></li></ol></section><div class="callout"><div>Already use the Skilltrail mobile app? It teaches the ideas; Academy is where you apply them. Progress is <b>not shared</b> between the two yet.</div></div>` : ""}
+    <div class="section quicklinks"><span class="eyebrow">Explore</span><div class="row"><button class="btn small" type="button" data-action="review">Reviews</button><button class="btn small" type="button" data-action="route">Your path →</button><button class="btn small" type="button" data-action="lab">Browse labs →</button></div></div>
+    ${returning && !info.errors ? todayTiles() : ""}
+    ${registry.reviewBanners().map((entry) => entry.html).join("")}
+    ${sessionPacesHtml()}
+  </div>`;
+}
+
+function pathSection() {
+  return `<section class="section" id="path" tabindex="-1" aria-labelledby="path-title">
+    <div class="page-head"><span class="eyebrow">Your path</span><h2 id="path-title">Marketing director</h2><p class="muted">A progressive pathway from foundational knowledge to real-world decisions and projects.</p></div>
+    <div class="rows">${[
+      ["01", "Financial fundamentals", "Learn how revenue, costs and acquisition interact."],
+      ["02", "Acquisition & measurement", "Evaluate channels and experiments."],
+      ["03", "Strategy & leadership", "Allocate resources and defend decisions."],
+      ["04", "Web development & AI", "Build and evaluate useful digital systems."],
+    ]
+      .map((r, i) => `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${i === 0 ? btn("Explore", "start") : '<span class="status">Planned</span>'}</div>`)
+      .join("")}</div>
+  </section>`;
+}
+
+function learnTabsHtml() {
+  const tabs = [
+    { key: "finance", label: "Finance & Analytics", action: "learn-tab-finance" },
+    { key: "python", label: "Python Workspace", action: "learn-tab-python" },
+    ...(atlasUI ? [{ key: "atlas", label: "ATLAS", action: "learn-tab-atlas", exp: true }] : []),
+    { key: "planned", label: "Coming later", action: "learn-tab-planned" },
+  ];
+  if (!tabs.some((t) => t.key === learnTab)) learnTab = "finance";
+  return `<div class="labtabs" role="tablist" aria-label="Labs">${tabs
+    .map(
+      (t) =>
+        `<button type="button" role="tab" id="learn-tab-${t.key}" aria-selected="${learnTab === t.key}" aria-controls="learn-labpanel" tabindex="${learnTab === t.key ? 0 : -1}" data-action="${t.action}" data-lab-key="${t.key}">${esc(t.label)}${t.exp ? ' <span class="chip exp">Experimental</span>' : ""}</button>`,
+    )
+    .join("")}</div>`;
+}
+function learnFinancePanel() {
+  const idx = registry.indexOf("finance");
+  const attempts = Array.isArray(state?.attempts) ? state.attempts : [];
+  const practised = new Set(attempts.filter((a) => a?.lessonId).map((a) => a.lessonId));
+  const lessonsTotal = CHAPTERS.reduce((n, c) => n + c.lessons.length, 0);
+  let nowSet = false;
+  const trail = CHAPTERS.map((c, i) => {
+    const done = c.lessons.filter((lid) => practised.has(lid)).length;
+    const cls = !c.lessons.length ? "goal" : done === c.lessons.length && c.lessons.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
+    const meta = c.lessons.length ? `${done}/${c.lessons.length} practised` : "Planned";
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i + 1}</span><span class="t">${esc(c.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : cls === "goal" ? " (goal)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+  }).join("");
+  return `<div class="labpanel">
+    <div class="card stack"><div class="row"><h2>Finance &amp; Analytics</h2><span class="spacer"></span><span class="small muted">${practised.size ? `${practised.size} lesson${practised.size === 1 ? "" : "s"} practised` : "Not started"}</span></div>
+      <p class="small muted">Nine chapters, ${lessonsTotal} lessons, spreadsheet exercises, decision simulators and professional missions, on the numbers of fictional shops.</p>
+      <ol class="trail">${trail}</ol>
+      <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${practised.size || lessonsUI.resume() ? "Continue Finance & Analytics →" : "Start Finance & Analytics →"}</button></div>
+    </div>
+    <aside class="stack">
+      <div class="card soft stack"><h3>In this lab</h3><ul class="small"><li>Short lessons with worked examples</li><li>Spreadsheet exercises with checks</li><li>Decision simulators and professional missions</li></ul></div>
+      <button class="card tile" type="button" data-action="review"><b>${lessonsUI.dueReviewCount() ? `${lessonsUI.dueReviewCount()} to review` : "Reviews"}</b><span class="small muted">${lessonsUI.dueReviewCount() ? "Quick checks ready now" : "Nothing due yet"}</span><span class="go">Open reviews →</span></button>
+      <div class="card soft stack"><h3>Session length</h3><p class="small">Every step shows its pace: Light, Training or Deep work.</p></div>
+    </aside>
+  </div>`;
+}
+function learnPythonPanel() {
+  const idx = registry.indexOf("python");
+  const data = todayData.python;
+  const loaded = todayData.pythonLoaded;
+  const attempts = Array.isArray(data?.attempts) ? data.attempts : [];
+  const passed = new Set(attempts.filter((a) => a?.ok && a.exerciseId).map((a) => a.exerciseId));
+  const tried = new Set(attempts.filter((a) => a?.exerciseId).map((a) => a.exerciseId));
+  const codeIds = new Set(Object.keys(data?.exercises ?? {}));
+  const projects = Object.keys(data?.projects ?? {}).length;
+  let nowSet = false;
+  const trail = PY_MODULES.map((m, i) => {
+    const ids = m.exercises.map((e) => e.id);
+    const p = ids.filter((id) => passed.has(id)).length;
+    const t = ids.filter((id) => tried.has(id) || codeIds.has(id)).length;
+    const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet && (t > 0 || i === 0) ? ((nowSet = true), "now") : "";
+    const meta = !loaded ? (todayData.pythonError ? "Could not be read" : "Opening saved work…") : `${t}/${ids.length} tried · ${p} passed`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span><span class="t">${esc(m.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+  }).join("");
+  return `<div class="labpanel">
+    <div class="card stack"><div class="row"><h2>Python Workspace</h2><span class="spacer"></span><span class="small muted">${loaded ? (tried.size || projects || codeIds.size ? `${passed.size} passed · ${projects} project${projects === 1 ? "" : "s"}` : "Not started") : todayData.pythonError ? "Could not be read" : "Opening saved work…"}</span></div>
+      <p class="small muted">Write and run real Python in your browser, on marketing and finance tasks. Real Python runs on this device; some scientific modules need extra packages.</p>
+      <ol class="trail">${trail}</ol>
+      <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">${tried.size || codeIds.size || projects ? "Continue Python Workspace →" : "Open Python Workspace →"}</button></div>
+    </div>
+    <aside class="stack">
+      <div class="card soft stack"><h3>In this lab</h3><ul class="small"><li>Real Python, run on this device</li><li>NumPy, pandas, SciPy and Matplotlib where installed</li><li>Multi-file projects</li></ul></div>
+      <div class="card soft stack"><h3>First time only</h3><p class="small">Python takes a few seconds to load the first time you open an exercise.</p></div>
+    </aside>
+  </div>`;
+}
+function learnAtlasPanel() {
+  const idx = registry.indexOf("atlas");
+  const lab = registry.get("atlas");
+  const modules = lab?.content?.modules?.() ?? [];
+  const activities = lab?.content?.activities?.() ?? [];
+  const summary = todayData.atlas;
+  const loaded = todayData.atlasLoaded;
+  const passed = new Set((summary?.htmlAttempts ?? []).filter((a) => a?.passed && a?.activityId).map((a) => a.activityId));
+  let nowSet = false;
+  const trail = modules.map((m, i) => {
+    const ids = activities.filter((a) => a.moduleId === m.id).map((a) => a.id);
+    const p = ids.filter((id) => passed.has(id)).length;
+    const cls = !loaded ? "" : p === ids.length && ids.length ? "done" : !nowSet ? ((nowSet = true), "now") : "";
+    const meta = !loaded ? (todayData.atlasError ? "Could not be read" : "Opening saved work…") : `${p}/${ids.length} activities passed`;
+    return `<li class="${cls}"><span class="dot" aria-hidden="true">${cls === "done" ? "✓" : i}</span><span class="t">${esc(m.title)}<span class="sr">${cls === "done" ? " (done)" : cls === "now" ? " (current)" : ""}</span></span><span class="small muted">${esc(meta)}</span></li>`;
+  }).join("");
+  return `<div class="labpanel">
+    <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
+      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. Only the modules present in this local build are listed; JavaScript is experimental and never credits the durable passport.</p>
+      <ol class="trail">${trail}</ol>
+      <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">Open ATLAS lab →</button></div>
+    </div>
+    <aside class="stack"><div class="callout warn"><div><b>Not publicly available.</b> ATLAS only runs when Academy is started locally with the experiment switched on (<code>?atlas=1</code> on loopback).</div></div></aside>
+  </div>`;
+}
+function learnPlannedPanel() {
+  const planned = registry.planned();
+  return `<div class="stack"><p class="muted">These labs are planned. They have no content yet — they appear here so you know where Academy is going.</p><div class="grid-3">${planned
+    .map((lab) => `<div class="card flat stack planned-card"><b>${esc(lab.name)}</b><span class="small muted">${esc(lab.description)}</span><span class="small muted">Planned</span></div>`)
+    .join("")}</div></div>`;
+}
+function learnPage() {
+  const panel = learnTab === "python" ? learnPythonPanel() : learnTab === "atlas" && atlasUI ? learnAtlasPanel() : learnTab === "planned" ? learnPlannedPanel() : learnFinancePanel();
+  return `<div id="learn">
+    <div class="page-head"><span class="eyebrow">Learn</span><h1>Your labs</h1><p class="intro">Each lab is a workspace where you do the work. Steps are in the suggested order — your path towards <b>Marketing director with web and AI skills</b>.</p><div class="row"><button class="btn small" type="button" data-action="review">Reviews</button><button class="btn small" type="button" data-action="route">Your path →</button></div></div>
+    <p class="notice" id="labNote" role="status" tabindex="-1" hidden></p>
+    ${learnTabsHtml()}
+    <section id="learn-labpanel" role="tabpanel" aria-labelledby="learn-tab-${learnTab}" tabindex="0" class="section">${panel}</section>
+    ${pathSection()}
+    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? "ATLAS stays conditional on its local experimental activation; planned labs have no content or route." : "Planned labs have no content or route yet."}</p></section>
+  </div>`;
+}
+function settingsPage() {
+  const themeMode = readThemeMode();
+  let editor = false;
+  try {
+    editor = localStorage.getItem("skilltrail.academy.prefs.pyeditor") === "codemirror";
+  } catch {}
+  const reduceMotion = readDeviceValue(DEVICE_KEYS.motion) === "reduced";
+  const codeSize = currentCodeSize();
+  const wrap = readDeviceValue(DEVICE_KEYS.codeWrap) === "on";
+  return `<div id="settings">
+    <div class="page-head"><span class="eyebrow">Settings</span><h1>Settings</h1><p class="intro">Preferences on this device. Historical theme and CodeMirror preferences keep their existing keys and backup behavior; new device preferences stay local and are never added to backup formats.</p></div>
+    <section class="section card stack" aria-labelledby="settings-appearance"><h2 id="settings-appearance">Appearance</h2>
+      <div class="field"><span class="lbl" id="settings-theme-label">Theme</span><div class="seg" role="group" aria-labelledby="settings-theme-label"><button type="button" id="settings-theme-light" data-action="settings-theme-light" aria-pressed="${themeMode === "light"}">Light</button><button type="button" id="settings-theme-dark" data-action="settings-theme-dark" aria-pressed="${themeMode === "dark"}">Dark</button><button type="button" id="settings-theme-system" data-action="settings-theme-system" aria-pressed="${themeMode === "system"}">System</button></div></div>
+      <p class="tiny muted">Light and dark use the existing theme preference (<code>skilltrail.academy.prefs.theme</code>, values light/dark) and restore on reload. System follows this device's appearance live without reloading and is stored in a separate device preference; it never overwrites or deletes the saved light/dark choice. The moon button in the header still switches light/dark.</p>
+      <label class="check"><input type="checkbox" id="settings-reduce-motion"${reduceMotion ? " checked" : ""}> Reduce animations</label>
+      <p class="tiny muted">Turns off transitions and animations in Academy on this device. Your system reduced-motion setting is always respected too. Stored as a device preference, not in backups.</p>
+    </section>
+    <section class="section card stack" aria-labelledby="settings-editor"><h2 id="settings-editor">Code editor</h2>
+      <label class="check"><input type="checkbox" id="pyEditorPref"${editor ? " checked" : ""}> Use CodeMirror in Python projects (beta): syntax colours, line numbers, search.</label>
+      <p class="tiny muted">Existing preference, shared with the Python projects page and included in backups.</p>
+      <div class="field"><label class="lbl" for="settings-code-size">Code size</label><div class="range-row"><input type="range" id="settings-code-size" min="12" max="20" step="1" value="${codeSize}" aria-describedby="settings-code-size-note"><output id="settings-code-size-value" for="settings-code-size">${codeSize}px</output></div></div>
+      <p class="tiny muted" id="settings-code-size-note">Between 12 and 20 pixels. Applies to the Python, ATLAS HTML/CSS and experimental JavaScript code editors on this device; stored as a device preference, not in backups.</p>
+      <label class="check"><input type="checkbox" id="settings-code-wrap"${wrap ? " checked" : ""}> Wrap long lines in code editors</label>
+      <p class="tiny muted">Display only: wrapping never changes your code or what a backup contains. Stored as a device preference, not in backups.</p>
+      <p class="tiny" id="settings-pref-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="section card stack" aria-labelledby="settings-keys"><h2 id="settings-keys">Keyboard shortcuts</h2>
+      <div class="tablewrap"><table class="table"><caption class="sr">Shortcuts</caption><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd></td><td>Open global search (Ctrl/⌘+K stays with the optional CodeMirror editor when it has focus)</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></td><td>Run code in the Python / JavaScript editor (in Python, starts or stops the run/check)</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Indent / unindent in the editor</td></tr>
+        <tr><td><kbd>Esc</kbd> then <kbd>Tab</kbd></td><td>Leave the editor</td></tr>
+        <tr><td>Arrow keys, <kbd>Tab</kbd>, <kbd>Enter</kbd></td><td>Move between spreadsheet answer cells; Enter on the last cell checks the answer</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>D</kbd> / <kbd>R</kbd></td><td>Fill down / fill right a spreadsheet formula (or use the Fill down/right buttons)</td></tr>
+        <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd></td><td>Search in the optional CodeMirror editor</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close search, the save-status panel, menus or open disclosures and return focus</td></tr>
+      </tbody></table></div>
+    </section>
+  </div>`;
+}
+function morePage() {
+  const due = lessonsUI.dueReviewCount();
+  return `<div id="more">
+    <div class="page-head"><span class="eyebrow">More</span><h1>More</h1><p class="intro">Every other destination: reviews, library, backup and settings.</p></div>
+    <div class="stack">
+      <button class="card row tile" type="button" data-action="review"><b>Reviews</b><span class="spacer"></span><span class="small muted">${due ? `${due} to review` : "Nothing due yet"}</span><span aria-hidden="true">›</span></button>
+      <button class="card row tile" type="button" data-action="book"><b>Library</b><span class="spacer"></span><span class="small muted">formulas and words</span><span aria-hidden="true">›</span></button>
+      <button class="card row tile" type="button" data-action="backup"><b>Backup</b><span class="spacer"></span><span class="small muted">export and import</span><span aria-hidden="true">›</span></button>
+      <button class="card row tile" type="button" data-action="settings"><b>Settings</b><span class="spacer"></span><span class="small muted">theme and editor</span><span aria-hidden="true">›</span></button>
+    </div>
+  </div>`;
 }
 function workspace() {
   const learn = mode === "learn",
@@ -143,13 +1128,17 @@ function workspace() {
   );
 }
 function library() {
+  const tab = libraryTab === "words" ? "words" : "formulas";
   return (
     heading(
-      "REFERENCE",
-      "Formula library",
-      "Find the definition, formula, worked example and professional limitations of a metric.",
+      "LIBRARY",
+      "Formulas and words",
+      "Every formula used in the labs and every Academy word, in one place.",
     ) +
-    `${resume()}<input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div>`
+    `${resume()}<div class="seg libtabs" role="tablist" aria-label="Library sections"><button type="button" role="tab" id="lib-tab-formulas" aria-selected="${tab === "formulas"}" aria-controls="libpanel" tabindex="${tab === "formulas" ? 0 : -1}" data-action="library-tab-formulas">Formulas</button><button type="button" role="tab" id="lib-tab-words" aria-selected="${tab === "words"}" aria-controls="libpanel" tabindex="${tab === "words" ? 0 : -1}" data-action="library-tab-words">Academy words</button></div>` +
+    (tab === "words"
+      ? `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-words" class="section"><div class="tablewrap"><table class="table"><caption class="sr">Academy words</caption><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${ACADEMY_WORDS.map(([w, d], wi) => `<tr data-academy-word="${esc(w)}" data-word-index="${wi}"><td><b>${esc(w)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`
+      : `<div id="libpanel" role="tabpanel" aria-labelledby="lib-tab-formulas" class="section"><input class="field filter" id="search" type="search" aria-label="Search formulas" placeholder="Search CAC, margin, markup, break-even…"><div class="panel" id="formulaList">${formulaItems("")}</div></div>`)
   );
 }
 // Lesson formulas, after the acquisition formulas. Opening one records a
@@ -173,37 +1162,355 @@ function formulaItems(q) {
         .join("")
     : "<p>No matching formula.</p>";
 }
+
+// ---------- Lot 4 — Global local search (published content only) ----------
+const SEARCH_PAGES = Object.freeze([
+  { title: "Today", route: "today", subtitle: "What to do now: resume, reviews and practice", keywords: "today home overview resume what to do now saved work" },
+  { title: "Learn", route: "learn", subtitle: "Labs, chapters, lessons and your path", keywords: "learn labs finance python atlas path chapters lessons coming later" },
+  { title: "Missions", route: "missions", subtitle: "Professional finance missions and recommendations", keywords: "missions professional cases deep work recommendations" },
+  { title: "Passport", route: "passport", subtitle: "Skills, evidence and practice history", keywords: "passport skills evidence practice history levels" },
+  { title: "Library", route: "library", subtitle: "Formulas and Academy glossary", keywords: "library formulas glossary words definitions" },
+  { title: "Backup", route: "backup", subtitle: "Export or merge a backup file", keywords: "backup export import restore merge save download file" },
+  { title: "Settings", route: "settings", subtitle: "Theme, animations, code size, line wrap and shortcuts", keywords: "settings preferences theme dark light system motion code size wrap shortcuts" },
+  { title: "Reviews", route: "review", subtitle: "Optional reviews of earlier skills", keywords: "reviews review practice retention" },
+]);
+let searchOpen = false;
+let searchReturnFocus = null;
+let searchEntries = [];
+let searchResults = [];
+let searchActive = -1;
+let searchIndexReady = false;
+let searchBuildPromise = null;
+
+function searchNormalize(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/œ/gi, "oe")
+    .replace(/æ/gi, "ae")
+    .toLowerCase()
+    .replace(/[‐‑‒–—−]/g, "-")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+function searchCompact(value) {
+  return searchNormalize(value).replace(/ /g, "");
+}
+
+function buildSearchIndex() {
+  const entries = [];
+  const add = (entry) => {
+    const title = String(entry.title ?? "").trim();
+    if (!title) return;
+    const subtitle = String(entry.subtitle ?? "").trim();
+    const keywords = String(entry.keywords ?? "");
+    const blob = [title, subtitle, keywords, entry.category ?? ""].join(" ");
+    entries.push({
+      ...entry,
+      title,
+      subtitle,
+      titleN: searchNormalize(title),
+      titleC: searchCompact(title),
+      hayN: searchNormalize(blob),
+      hayC: searchCompact(blob),
+    });
+  };
+
+  for (const pageEntry of SEARCH_PAGES) add({ kind: "page", category: "Page", ...pageEntry });
+
+  for (const lesson of LESSONS) {
+    if (!lesson?.id || !lesson?.title) continue;
+    const chapter = CHAPTERS.find((c) => c.id === lesson.chapter)?.title ?? "";
+    const isMission = lesson.kind === "mission";
+    const formulaBits = lesson.formula ? [lesson.formula.name, lesson.formula.text, lesson.formula.note].filter(Boolean).join(" ") : "";
+    add({
+      kind: isMission ? "mission" : "lesson",
+      category: isMission ? "Mission" : "Finance lesson",
+      title: lesson.title,
+      subtitle: lesson.summary || chapter,
+      keywords: [chapter, lesson.summary ?? "", formulaBits, isMission ? "professional mission case recommendation" : "finance lesson concept"].join(" "),
+      action: `l-lesson-${lesson.id}`,
+    });
+  }
+
+  formulas.forEach((f, fi) => {
+    add({
+      kind: "formula",
+      category: "Formula",
+      title: f[0],
+      subtitle: f[3],
+      keywords: [f[1], f[3], definitions[fi] ?? "", keys[fi] ?? "", "formula finance"].join(" "),
+      formulaIndex: fi,
+      query: f[0],
+    });
+  });
+  for (const lesson of LESSONS) {
+    if (!lesson?.formula?.text) continue;
+    const name = lesson.formula.name || "Formula";
+    add({
+      kind: "formula",
+      category: "Formula",
+      title: name,
+      subtitle: lesson.title,
+      keywords: [lesson.title, lesson.summary ?? "", lesson.formula.text, lesson.formula.note ?? "", "lesson formula"].join(" "),
+      lessonId: lesson.id,
+      query: lesson.title,
+    });
+  }
+
+  for (const [word, definition] of ACADEMY_WORDS) {
+    add({
+      kind: "word",
+      category: "Glossary",
+      title: word,
+      subtitle: definition,
+      keywords: definition + " academy word glossary",
+      word,
+    });
+  }
+
+  for (const exercise of Object.values(pyExerciseById ?? {})) {
+    if (!exercise?.id || !exercise?.title) continue;
+    const module = PY_MODULES.find((m) => m.id === exercise.module);
+    add({
+      kind: "python",
+      category: "Python exercise",
+      title: exercise.title,
+      subtitle: exercise.goal || module?.title || "Python workspace exercise",
+      keywords: [exercise.goal ?? "", module?.title ?? "", module?.summary ?? "", exercise.kind ?? "", "python code exercise workspace"].join(" "),
+      action: `py-open-${exercise.id}`,
+    });
+  }
+
+  if (atlasUI) {
+    for (const item of ATLAS_WORK_ITEMS) {
+      if (!item?.id || !item?.title) continue;
+      const module = ATLAS_MODULES.find((m) => m.id === item.moduleId);
+      add({
+        kind: "atlas",
+        category: item.kind === "project" ? "ATLAS project" : "ATLAS activity",
+        title: item.title,
+        subtitle: item.summary || module?.title || "ATLAS HTML/CSS workspace",
+        keywords: [item.summary ?? "", item.brief ?? "", module?.title ?? "", module?.summary ?? "", "atlas html css web page layout"].join(" "),
+        action: `atlas-open-${item.id}`,
+      });
+    }
+    if (todayData.atlas?.jsAvailable === true) {
+      for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
+        if (!item?.id || !item?.title) continue;
+        add({
+          kind: "atlas-js",
+          category: "Experimental JavaScript",
+          title: item.title,
+          subtitle: item.summary || "ATLAS experimental JavaScript Module 2",
+          keywords: [item.summary ?? "", item.brief ?? "", item.kind === "project" ? "mini-project project" : "activity", (item.objectives ?? []).join(" "), "atlas javascript module 2 experimental"].join(" "),
+          action: `atlas-js-open-activity:${item.id}`,
+        });
+      }
+    }
+  }
+  return entries;
+}
+
+async function ensureSearchIndex() {
+  if (searchIndexReady) return;
+  if (!searchBuildPromise) {
+    searchBuildPromise = (async () => {
+      if (atlasUI && !todayData.atlasLoaded) {
+        try {
+          await refreshTodayData();
+        } catch {}
+      }
+      searchEntries = buildSearchIndex();
+      searchIndexReady = true;
+      searchBuildPromise = null;
+    })();
+  }
+  return searchBuildPromise;
+}
+
+function filterSearchEntries(query) {
+  const qn = searchNormalize(query);
+  const qc = searchCompact(query);
+  if (!qc) return [];
+  const scored = [];
+  for (const entry of searchEntries) {
+    let score = 0;
+    if (entry.titleC === qc) score = 1000;
+    else if (entry.titleC.startsWith(qc)) score = 800;
+    else if (entry.titleC.includes(qc)) score = 600;
+    else if (entry.hayC.includes(qc)) score = 300;
+    else {
+      const tokens = qn.split(" ").filter(Boolean);
+      if (tokens.length > 1 && tokens.every((tok) => entry.hayN.includes(tok))) score = 200;
+      else continue;
+    }
+    if (entry.titleN === qn) score += 120;
+    else if (entry.titleN.includes(qn)) score += 60;
+    const pos = entry.hayC.indexOf(qc);
+    if (pos >= 0) score += Math.max(0, 40 - Math.min(40, Math.floor(pos / 8)));
+    const kindWeight = { lesson: 8, formula: 7, python: 6, atlas: 5, "atlas-js": 4, mission: 3, word: 2, page: 1 };
+    score += kindWeight[entry.kind] ?? 0;
+    scored.push({ entry, score });
+  }
+  scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
+  return scored.map((x) => x.entry);
+}
+
+function searchResultHtml(entry, index, active) {
+  return `<button type="button" class="search-result" role="option" id="search-result-${index}" data-action="search-result" data-search-index="${index}" aria-selected="${active}" tabindex="-1"><span class="tag">${esc(entry.category)}</span><span class="search-result-main"><strong>${esc(entry.title)}</strong><span class="tiny muted">${esc(entry.subtitle)}</span></span></button>`;
+}
+
+function renderSearchResults(query = $("globalSearchInput")?.value ?? "") {
+  const results = $("globalSearchResults");
+  const status = $("globalSearchStatus");
+  const input = $("globalSearchInput");
+  if (!results || !status) return;
+  searchResults = [];
+  searchActive = -1;
+  if (input) input.removeAttribute("aria-activedescendant");
+  if (!searchIndexReady) {
+    status.textContent = "Preparing the local index…";
+    results.innerHTML = '<p class="search-empty tiny muted" role="status">Reading the published lessons, exercises, formulas and glossary on this device…</p>';
+    return;
+  }
+  const q = String(query ?? "").trim();
+  const qn = searchNormalize(q);
+  if (!qn) {
+    status.textContent = "Type to search published Academy content.";
+    results.innerHTML = `<div class="search-empty"><p><strong>Search published lessons, exercises, formulas, glossary words and pages.</strong></p><p class="tiny muted">Try <button type="button" class="linkish" data-action="search-example" data-query="CAC">CAC</button>, <button type="button" class="linkish" data-action="search-example" data-query="break-even">break-even</button>, <button type="button" class="linkish" data-action="search-example" data-query="percentages">percentages</button>, <button type="button" class="linkish" data-action="search-example" data-query="Python variables">Python variables</button> or <button type="button" class="linkish" data-action="search-example" data-query="Evidence">Evidence</button>.</p><p class="tiny muted">Local only. Your drafts, code, answers, notes, recommendations, histories and backups are never indexed or searched.</p></div>`;
+    return;
+  }
+  const all = filterSearchEntries(q);
+  const limit = 30;
+  searchResults = all.slice(0, limit);
+  if (!all.length) {
+    status.textContent = `No results for “${q}”.`;
+    results.innerHTML = `<div class="search-empty" role="status"><p><strong>No matching content.</strong></p><p class="tiny muted">Nothing in the published lessons, exercises, formulas, glossary or pages matches “${esc(q)}”. Try a shorter word, check the spelling, or browse <button type="button" class="linkish" data-action="learn-tab-finance">Learn</button>, <button type="button" class="linkish" data-action="book">Library</button> or <button type="button" class="linkish" data-action="mission">Missions</button>.</p></div>`;
+    return;
+  }
+  status.textContent = `${all.length} result${all.length === 1 ? "" : "s"} for “${q}”${all.length > limit ? ` (showing the first ${limit} ranked matches)` : ""}.`;
+  results.innerHTML = searchResults.map((entry, i) => searchResultHtml(entry, i, false)).join("");
+  updateSearchActive(-1);
+}
+
+function updateSearchActive(index) {
+  const input = $("globalSearchInput");
+  const results = $("globalSearchResults");
+  if (!results) return;
+  const buttons = [...results.querySelectorAll(".search-result")];
+  searchActive = index >= 0 && index < buttons.length ? index : -1;
+  buttons.forEach((b, i) => {
+    const selected = i === searchActive;
+    b.classList.toggle("active", selected);
+    b.setAttribute("aria-selected", String(selected));
+  });
+  if (input) {
+    if (searchActive >= 0) input.setAttribute("aria-activedescendant", `search-result-${searchActive}`);
+    else input.removeAttribute("aria-activedescendant");
+  }
+  if (searchActive >= 0) buttons[searchActive].scrollIntoView?.({ block: "nearest" });
+}
+
+async function openGlobalSearch() {
+  if (searchOpen) {
+    $("globalSearchInput")?.focus();
+    return;
+  }
+  setSavePanelOpen(false);
+  searchOpen = true;
+  const active = document.activeElement;
+  searchReturnFocus = active instanceof HTMLElement && active !== document.body ? active : $("globalSearchBtn");
+  const overlay = $("globalSearch");
+  const input = $("globalSearchInput");
+  if (!overlay || !input) return;
+  overlay.hidden = false;
+  input.value = "";
+  searchEntries = [];
+  searchResults = [];
+  searchIndexReady = false;
+  searchBuildPromise = null;
+  renderSearchResults("");
+  input.focus();
+  await ensureSearchIndex();
+  if (!searchOpen) return;
+  renderSearchResults(input.value);
+}
+
+function closeGlobalSearch(restoreFocus = true) {
+  if (!searchOpen) return;
+  searchOpen = false;
+  const overlay = $("globalSearch");
+  if (overlay) overlay.hidden = true;
+  $("globalSearchResults") && ($("globalSearchResults").innerHTML = "");
+  if (restoreFocus) {
+    const target = searchReturnFocus instanceof HTMLElement && searchReturnFocus.isConnected ? searchReturnFocus : $("globalSearchBtn");
+    target?.focus?.();
+  }
+}
+
+async function activateSearchResult(index) {
+  const entry = searchResults[index];
+  if (!entry) return;
+  closeGlobalSearch(false);
+  if (entry.kind === "formula") {
+    libraryTab = "formulas";
+    go("library", "#search");
+    const input = $("search");
+    if (input) {
+      input.value = entry.query ?? entry.title;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const list = $("formulaList");
+    const target = entry.lessonId ? list?.querySelector(`details[data-lesson="${entry.lessonId}"]`) : list?.querySelector(`details[data-index="${entry.formulaIndex}"]`);
+    if (target) {
+      if (!target.open) {
+        // Reuse the historical summary activation so the existing reference
+        // help policy records this consultation exactly like a Library click.
+        const summary = target.querySelector("summary");
+        if (summary) summary.click();
+        else target.open = true;
+      }
+      target.setAttribute("tabindex", "-1");
+      target.focus();
+      target.scrollIntoView?.({ block: "nearest" });
+    } else input?.focus();
+    return;
+  }
+  if (entry.kind === "word") {
+    libraryTab = "words";
+    go("library", "h1");
+    const rows = [...document.querySelectorAll("#libpanel tr[data-academy-word]")];
+    const row = rows.find((r) => r.dataset.academyWord === entry.word);
+    if (row) {
+      rows.forEach((r) => r.classList.remove("search-hit"));
+      row.classList.add("search-hit");
+      row.tabIndex = -1;
+      row.focus();
+      row.scrollIntoView?.({ block: "nearest" });
+    }
+    return;
+  }
+  if (entry.kind === "page") return go(entry.route, "h1");
+  if (entry.kind === "atlas" || entry.kind === "atlas-js") {
+    try {
+      await atlasUI?.whenReady?.();
+    } catch {}
+  }
+  if (entry.action) registry.click(entry.action);
+}
+
+function openSearchExample(query) {
+  const input = $("globalSearchInput");
+  if (!input) return;
+  input.value = query;
+  renderSearchResults(query);
+  input.focus();
+}
+
+// Legacy Career path destination: merged visually into Learn's "Your path".
 function career() {
-  return (
-    heading(
-      "YOUR CAREER",
-      "Marketing director",
-      "A progressive pathway from foundational knowledge to real-world decisions and projects.",
-    ) +
-    `<div class="section rows">${[
-      [
-        "01",
-        "Financial fundamentals",
-        "Learn how revenue, costs and acquisition interact.",
-      ],
-      ["02", "Acquisition & measurement", "Evaluate channels and experiments."],
-      [
-        "03",
-        "Strategy & leadership",
-        "Allocate resources and defend decisions.",
-      ],
-      [
-        "04",
-        "Web development & AI",
-        "Build and evaluate useful digital systems.",
-      ],
-    ]
-      .map(
-        (r, i) =>
-          `<div class="listrow"><span class="labicon">${r[0]}</span><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${i === 0 ? btn("Explore", "start") : '<span class="status">Planned</span>'}</div>`,
-      )
-      .join("")}</div>`
-  );
+  return learnPage();
 }
 function missions() {
   return (
@@ -230,26 +1537,78 @@ function labCatalogPage() {
     '</div><div class="notice" id="labNote">' + esc(note) + "</div>"
   );
 }
+const PAGE_LABELS = { today: "Today", learn: "Learn", missions: "Missions", passport: "Passport", library: "Library", backup: "Backup", settings: "Settings", more: "More" };
 function render() {
   const owned = registry.page(page);
-  const active = owned ? owned.activeNav : page;
-  $("nav").innerHTML = navHtml(nav, active);
-  $("crumb").textContent = owned ? owned.crumb : nav.find((n) => n[0] === page)?.[1] || "Laboratories";
-  $("main").innerHTML = owned
-    ? owned.html
-    : page === "home"
-      ? home()
-      : page === "book"
-        ? library()
-        : page === "skill"
-          ? passport()
-          : page === "backup"
-            ? backupPage()
-            : page === "route"
-              ? career()
-              : page === "mission"
-                ? missions()
-                : labCatalogPage();
+  const reviewsPage = page === "review" || page.startsWith("review-item:");
+  let html;
+  let crumb;
+  let activeKey;
+  if (owned) {
+    html = owned.html;
+    crumb = owned.crumb;
+    activeKey = reviewsPage ? "today" : "learn";
+  } else if (page === "today") {
+    html = todayPage();
+    crumb = "Today";
+    activeKey = "today";
+  } else if (page === "learn") {
+    html = learnPage();
+    crumb = "Learn";
+    activeKey = "learn";
+  } else if (page === "missions") {
+    html = missions();
+    crumb = "Missions";
+    activeKey = "missions";
+  } else if (page === "passport") {
+    html = passport();
+    crumb = "Passport";
+    activeKey = "passport";
+  } else if (page === "library") {
+    html = library();
+    crumb = "Library";
+    activeKey = "library";
+  } else if (page === "backup") {
+    html = backupPage();
+    crumb = "Backup";
+    activeKey = "backup";
+  } else if (page === "settings") {
+    html = settingsPage();
+    crumb = "Settings";
+    activeKey = "settings";
+  } else if (page === "more") {
+    html = morePage();
+    crumb = "More";
+    activeKey = "more";
+  } else {
+    html = todayPage();
+    crumb = "Today";
+    activeKey = "today";
+  }
+  const sidebarActive = ["today", "learn", "missions", "passport", "library", "backup", "settings"].includes(activeKey) ? activeKey : "today";
+  const mobileActive = reviewsPage || ["library", "backup", "settings", "more"].includes(activeKey) ? "more" : activeKey;
+  const navMarkup = navHtml(NAV_ALL, sidebarActive);
+  const tabMarkup = tabbarHtml(TABBAR, mobileActive);
+  const nav = $("nav");
+  const tabbar = $("tabbar");
+  const main = $("main");
+  // Keep nodes that did not change: an identical refresh leaves focus and an
+  // in-progress click targets untouched.
+  if (nav._html !== navMarkup) {
+    nav.innerHTML = navMarkup;
+    nav._html = navMarkup;
+  }
+  if (tabbar._html !== tabMarkup) {
+    tabbar.innerHTML = tabMarkup;
+    tabbar._html = tabMarkup;
+  }
+  $("crumb").textContent = crumb;
+  if (main._html !== html) {
+    main.innerHTML = html;
+    main._html = html;
+  }
+  if (page === "backup") restoreGlobalImportFileInput();
+  scheduleSaveIndicatorUpdate();
 }
 const definitions = [
   "Average advertising cost per first-time buyer credited to the campaign. Full CAC also includes non-media costs such as salaries and agency fees.",
@@ -269,6 +1628,8 @@ const units = ["€", "€", "%", "×", "€"];
 const drafts = { train: {}, pro: {} },
   results = {};
 let store, state, returnMode;
+let financeBlockedMessage = null;
+let exportMetaWriteError = "";
 const pending = () => Object.keys(state.pending).length > 0;
 const fmtPlain = (n) => String(n);
 const fmt = (n) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
@@ -368,6 +1729,7 @@ function practice(train) {
      : `<h2>Budget decision</h2><p>Would you double ad spend? Cite two KPIs, explain one limitation and propose a test. Your recommendation is for human review only.</p>
  <label>Your recommendation<textarea class="field" id="decision" rows="5" maxlength="4000">${esc(drafts.pro.note ?? recommendation(state, d.id) ?? "")}</textarea></label>
  ${btn("Save recommendation", "note")}<p role="status" id="saved"></p>
+ <p class="tiny muted" id="recommendationDraftNotice" role="note">Unsaved recommendation edits stay only in this tab while you navigate; reloading or closing the tab discards them. Click Save recommendation to store them on this device and in backups.</p>
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
 }
@@ -417,9 +1779,32 @@ const lessonsUI = createLessonsUI({
     setMode(m);
   },
 });
+const PAGE_ALIASES = { home: "today", skill: "passport", book: "library", mission: "missions", route: "learn", lab: "learn" };
 function go(target, focus = "h1") {
+  const from = page;
+  target = PAGE_ALIASES[target] ?? target;
+  if (savePanelOpen) setSavePanelOpen(false);
+  // Leaving a workspace screen flushes its bounded pending draft first, so
+  // changing screen never drops typed work and Today reads the latest facts.
+  const pendingFlush = [];
+  if (from && from !== target) {
+    if (from.startsWith("atlas") && atlasUI?.flushPendingForGlobal) {
+      try {
+        pendingFlush.push(Promise.resolve(atlasUI.flushPendingForGlobal()).catch(() => {}));
+      } catch {}
+    }
+    if (from.startsWith("python") && pythonUI?.flushPending) {
+      try {
+        pendingFlush.push(Promise.resolve(pythonUI.flushPending()).catch(() => {}));
+      } catch {}
+    }
+  }
   page = target;
   render();
+  if (target === "today" || target === "learn") {
+    if (pendingFlush.length) Promise.allSettled(pendingFlush).then(() => refreshTodayData(true));
+    else refreshTodayData(true);
+  }
   const el = document.querySelector(focus);
   if (el) {
     if (!el.matches("button,input")) el.tabIndex = -1;
@@ -492,14 +1877,257 @@ function download(at = new Date().toISOString()) {
   return bundle;
 }
 
-// ---------- Central Backup page (DR-001) ----------
+
+// ---------- Lot 4 — last backup download dates (additive device metadata) ----------
+// Stored separately from pedagogical data and never embedded in any backup
+// format. A date means "the browser download was initiated", nothing about
+// disk persistence.
+function parseValidDate(value) {
+  if (typeof value !== "string") return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+function readExportMetadata() {
+  let raw;
+  try {
+    raw = localStorage.getItem(DEVICE_KEYS.lastExport);
+  } catch {
+    return { readable: false, schemaOk: false, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "Browser storage is unavailable; last backup download dates cannot be read or saved on this device." };
+  }
+  if (!raw) return { readable: true, schemaOk: true, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "" };
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "The stored last backup download date is unreadable; no date is shown." };
+  }
+  if (!parsed || parsed.schema !== LAST_EXPORT_SCHEMA || parsed.version !== LAST_EXPORT_VERSION || !parsed.downloads || typeof parsed.downloads !== "object" || Array.isArray(parsed.downloads)) {
+    return { readable: true, schemaOk: false, scopes: {}, invalidScopes: {}, quality: {}, confirmed: {}, completeScopes: {}, problem: "The stored last backup download date has an unexpected format; no date is shown." };
+  }
+  const now = Date.now();
+  const scopes = {};
+  const invalidScopes = {};
+  for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+    const value = parsed.downloads[scope];
+    if (value == null) continue;
+    const ms = parseValidDate(value);
+    if (ms == null) invalidScopes[scope] = "invalid";
+    else if (ms > now + 5 * 60 * 1000) invalidScopes[scope] = "future";
+    else scopes[scope] = new Date(ms).toISOString();
+  }
+  const quality = {};
+  if (parsed.quality && typeof parsed.quality === "object" && !Array.isArray(parsed.quality)) {
+    for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+      const q = parsed.quality[scope];
+      if (!q || typeof q !== "object" || Array.isArray(q)) continue;
+      quality[scope] = {
+        complete: q.complete === true,
+        caveats: Array.isArray(q.caveats) ? q.caveats.filter((x) => typeof x === "string").map((x) => x.slice(0, 500)).slice(0, 20) : [],
+      };
+    }
+  }
+  const confirmed = {};
+  if (parsed.confirmed && typeof parsed.confirmed === "object" && !Array.isArray(parsed.confirmed)) {
+    for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+      const ms = parseValidDate(parsed.confirmed[scope]);
+      if (ms != null && ms <= now + 5 * 60 * 1000) confirmed[scope] = new Date(ms).toISOString();
+    }
+  }
+  const completeScopes = {};
+  for (const scope of Object.keys(EXPORT_SCOPE_LABELS)) {
+    if (confirmed[scope]) completeScopes[scope] = confirmed[scope];
+    else if (scopes[scope] && quality[scope]?.complete === true) completeScopes[scope] = scopes[scope];
+    // Older metadata with a date only has unknown completeness: keep the date
+    // visible but never promote it to a confirmed complete backup.
+  }
+  const problem = Object.keys(invalidScopes).length ? "A stored backup-download date is invalid or in the future; it is ignored and never used for a reminder." : "";
+  return { readable: true, schemaOk: true, scopes, invalidScopes, quality, confirmed, completeScopes, problem };
+}
+function exportScopeCaveats(scope) {
+  const caveats = [];
+  const hasFinance = ["globalV1", "globalV2", "financeNative"].includes(scope);
+  const hasPython = ["globalV1", "globalV2", "pythonNative"].includes(scope);
+  const hasAtlas = ["globalV2", "atlasNative"].includes(scope);
+  if (hasFinance) {
+    if (!store) caveats.push("Finance storage is not open, so current Finance work is not confirmed.");
+    else {
+      if (!tabWritable) caveats.push("Finance is read-only in this tab (another tab is active or browser locks are unavailable); unsaved Finance changes are not in the file.");
+      else if (store.blocked()) caveats.push("Finance saving is disabled (" + (financeBlockedMessage || "storage error") + "); unconfirmed Finance changes are not in the file.");
+      if (store.unreadable().length) caveats.push("Finance has unreadable saved parts; only the raw saved data is included.");
+    }
+    if (financeHasUnsavedDrafts()) caveats.push("Finance has unsaved answers, notes or drafts kept only in this tab's memory; they are not in the file.");
+  }
+  if (hasPython) {
+    const ps = pythonSaveStatus();
+    if (ps.state !== "saved") caveats.push("Python workspace is not confirmed saved (" + ps.text + "); current unconfirmed Python changes may not be in the file.");
+  }
+  if (hasAtlas) {
+    const as = atlasSaveStatus();
+    if (as.state !== "saved") caveats.push("ATLAS is not confirmed saved (" + as.text + "); current unconfirmed ATLAS changes may not be in the file.");
+  }
+  return caveats;
+}
+function assessExportScope(scope) {
+  const caveats = exportScopeCaveats(scope);
+  return { complete: caveats.length === 0, caveats };
+}
+function recordExportDownload(scope, assessment = null) {
+  if (!Object.prototype.hasOwnProperty.call(EXPORT_SCOPE_LABELS, scope)) return false;
+  const at = new Date().toISOString();
+  const parsed = readExportMetadata();
+  const downloads = { ...(parsed.readable && parsed.schemaOk ? parsed.scopes : {}), [scope]: at };
+  const quality = { ...(parsed.readable && parsed.schemaOk ? parsed.quality : {}) };
+  const confirmed = { ...(parsed.readable && parsed.schemaOk ? parsed.confirmed : {}) };
+  // Legacy dates without quality/confirmed remain legacy dates in downloads;
+  // they are never seeded into confirmed by a later unrelated export.
+  const verdict = assessment || assessExportScope(scope);
+  quality[scope] = { complete: verdict?.complete === true, caveats: Array.isArray(verdict?.caveats) ? verdict.caveats.filter((x) => typeof x === "string").map((x) => x.slice(0, 500)).slice(0, 20) : [] };
+  if (quality[scope].complete) confirmed[scope] = at;
+  exportMetaWriteError = "";
+  let ok = false;
+  try {
+    localStorage.setItem(DEVICE_KEYS.lastExport, JSON.stringify({ schema: LAST_EXPORT_SCHEMA, version: LAST_EXPORT_VERSION, downloads, quality, confirmed }));
+    ok = true;
+  } catch {
+    exportMetaWriteError = "The download started, but its last-download date could not be saved on this device.";
+  }
+  scheduleSaveIndicatorUpdate();
+  return ok;
+}
+function latestExportEntry(scopes, keys) {
+  let best = null;
+  for (const key of keys) {
+    const at = scopes?.[key];
+    const ms = parseValidDate(at);
+    if (at && ms != null && (!best || ms > best.ms)) best = { scope: key, at, ms };
+  }
+  return best;
+}
+function exportAgeDays(at) {
+  const ms = parseValidDate(at);
+  return ms == null ? null : Math.max(0, Math.floor((Date.now() - ms) / 86_400_000));
+}
+function formatExportDate(at) {
+  const ms = parseValidDate(at);
+  if (ms == null) return "";
+  return new Date(ms).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+}
+function globalCompleteExportEntry(info = readExportMetadata()) {
+  if (!info.readable || !info.schemaOk) return null;
+  const atlasAvailable = backupSectionPresence().atlas;
+  return latestExportEntry(info.completeScopes, atlasAvailable ? ["globalV2"] : ["globalV1", "globalV2"]);
+}
+function backupReminderInfo() {
+  const info = readExportMetadata();
+  if (!info.readable || !info.schemaOk) return null;
+  const atlasAvailable = backupSectionPresence().atlas;
+  const complete = globalCompleteExportEntry(info);
+  if (complete) {
+    const days = exportAgeDays(complete.at);
+    if (days != null && days >= 7) {
+      const scopeText = complete.scope === "globalV2"
+        ? "global version 2 complete backup" + (atlasAvailable ? ", including ATLAS" : "")
+        : "global version 1 compatibility backup" + (atlasAvailable ? "" : "; ATLAS is unavailable in this mode and is not included");
+      return { due: true, days, scope: complete.scope, at: complete.at, text: `Last backup download initiated ${days} days ago (${scopeText}). Later changes are not in that file.` };
+    }
+  } else if (atlasAvailable && info.completeScopes.globalV1) {
+    const days = exportAgeDays(info.completeScopes.globalV1);
+    if (days != null && days >= 7) {
+      return { due: true, days, scope: "globalV1", at: info.completeScopes.globalV1, incompleteOnly: true, text: `Only a global version 1 compatibility backup download was initiated ${days} days ago: it excludes ATLAS. No complete backup including ATLAS is recorded on this device. Later changes are not in that file.` };
+    }
+  }
+  return null;
+}
+function lastExportPanelHtml() {
+  const info = readExportMetadata();
+  const atlasAvailable = backupSectionPresence().atlas;
+  const complete = globalCompleteExportEntry(info);
+  const reminder = backupReminderInfo();
+  const rows = [];
+  if (info.readable && info.schemaOk) {
+    for (const [scope, label] of Object.entries(EXPORT_SCOPE_LABELS)) {
+      if (scope === "globalV2" && !atlasAvailable) {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> cannot be produced in this mode because ATLAS is unavailable. ${info.scopes[scope] ? "A previous download was initiated " + esc(formatExportDate(info.scopes[scope])) + "." : "Not recorded on this device."}</li>`);
+        continue;
+      }
+      if (scope === "atlasNative" && !atlasAvailable) {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> unavailable in this mode (ATLAS gate not enabled).</li>`);
+        continue;
+      }
+      if (info.invalidScopes[scope]) {
+        rows.push(`<li data-export-scope="${scope}" data-export-invalid="${esc(info.invalidScopes[scope])}"><strong>${esc(label)}:</strong> stored date is ${info.invalidScopes[scope] === "future" ? "in the future" : "invalid"} — not used.</li>`);
+      } else if (info.scopes[scope]) {
+        const q = info.quality?.[scope];
+        let qualityText = "";
+        if (q) {
+          qualityText = q.complete
+            ? ' <span data-export-quality="complete">Confirmed complete in its announced scope.</span>'
+            : ` <span data-export-quality="incomplete">Not a confirmed complete backup of current work${q.caveats.length ? ": " + esc(q.caveats.join(" ")) : ""}.</span>`;
+          const oldComplete = info.completeScopes?.[scope];
+          if (!q.complete && oldComplete && oldComplete !== info.scopes[scope]) qualityText += ` Last confirmed complete in this scope: ${esc(formatExportDate(oldComplete))}.`;
+        } else {
+          qualityText = ' <span data-export-quality="unknown">Completeness unknown — this older date is kept but it is not counted as a confirmed complete backup.</span>';
+        }
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> ${esc(formatExportDate(info.scopes[scope]))} (initiated ${exportAgeDays(info.scopes[scope])} day${exportAgeDays(info.scopes[scope]) === 1 ? "" : "s"} ago)${qualityText}</li>`);
+      } else {
+        rows.push(`<li data-export-scope="${scope}"><strong>${esc(label)}:</strong> not recorded on this device.</li>`);
+      }
+    }
+  }
+  const latestGlobal = latestExportEntry(info.scopes, ["globalV1", "globalV2"]);
+  const latestGlobalQuality = latestGlobal ? info.quality?.[latestGlobal.scope] : null;
+  const incompleteLatest = Boolean(latestGlobal && latestGlobalQuality && !latestGlobalQuality.complete);
+  const legacyLatest = Boolean(latestGlobal && !latestGlobalQuality);
+  const summary = !info.readable || !info.schemaOk
+    ? ""
+    : complete
+      ? `Last complete global backup download initiated: ${esc(formatExportDate(complete.at))} (${complete.scope === "globalV2" ? "global version 2" : "global version 1 compatibility"}). Later changes are not in that file.`
+      : atlasAvailable && info.completeScopes?.globalV1 && !incompleteLatest && !legacyLatest
+        ? `Last global download was a version 1 compatibility backup (${esc(formatExportDate(info.completeScopes.globalV1))}), which excludes ATLAS. No complete backup including ATLAS is recorded on this device.`
+        : incompleteLatest
+          ? `No complete global backup download is confirmed on this device yet. The latest global download (${esc(formatExportDate(latestGlobal.at))}) was initiated, but it was not a confirmed complete backup of current work.`
+          : legacyLatest
+            ? "No complete global backup download is recorded on this device yet. The latest global download date is from older metadata with unknown completeness and is not counted as a confirmed complete backup."
+            : "No complete global backup download is recorded on this device yet.";
+  return `<div class="section panel card" id="lastBackupPanel" data-export-meta-state="${info.readable && info.schemaOk ? "ok" : "problem"}">
+    <h2>Last backup download initiated</h2>
+    <p class="tiny muted">This is the date the browser download was started for each scope — not proof that a file was written to disk, where it was saved, or that it is still present. Changes made after that download are not in that file. These dates are stored only on this device in a separate local preference and are not part of any backup format.</p>
+    ${exportMetaWriteError ? `<p class="notice" id="exportMetaWriteError" role="status">${esc(exportMetaWriteError)}</p>` : ""}
+    ${!info.readable || !info.schemaOk || info.problem ? `<p class="notice" id="lastBackupMetaProblem" role="status">${esc(info.problem)}</p>` : ""}
+    ${info.readable && info.schemaOk ? `<ul class="tiny" id="lastBackupScopes">${rows.join("")}</ul>` : ""}
+    <p class="tiny" id="lastBackupSummary">${summary}</p>
+    ${reminder ? `<p class="notice" id="backupAgeReminder" role="status">${esc(reminder.text)}</p>` : ""}
+  </div>`;
+}
+
+// ---------- Central Backup page (DR-001 + global backup v2) ----------
+// Availability comes from the common laboratory registry: labs register their
+// native backup adapters; preferences are owned by the shell. ATLAS stays
+// disabled in normal mode, so its section is explicitly shown as unavailable
+// instead of being silently omitted from a "complete" version 2 export.
+function backupSectionPresence() {
+  const adapters = registry.backupAdapters();
+  const sections = new Set(adapters.map((adapter) => adapter.section));
+  return {
+    finance: sections.has("finance"),
+    python: sections.has("python"),
+    atlas: sections.has("atlas") && Boolean(atlasUI),
+    preferences: true,
+  };
+}
+function backupAvailableSections() {
+  const presence = backupSectionPresence();
+  return ["finance", "python", "atlas", "preferences"].filter((section) => presence[section]);
+}
 function globalJournalHtml() {
   let journal = null;
   try {
     journal = readImportJournal(window.localStorage);
   } catch {}
   if (!journal) return "";
-  const sections = ["finance", "python", "preferences"].map((s) => `${s}: ${journal.sections[s]}`).join(", ");
+  const names = journal.version === 2 ? ["finance", "python", "atlas", "preferences"] : ["finance", "python", "preferences"];
+  const sections = names.map((s) => `${s}: ${journal.sections[s]}`).join(", ");
+  const versionLabel = journal.version === 2 ? ` Global backup version ${journal.backupVersion ?? 2};` : "";
   const fingerprint = journal.backupSha256
     ? `Linked backup fingerprint (SHA-256, identity check only — not proof of authenticity): <code>${esc(journal.backupSha256.slice(0, 12))}…</code>. Only the same backup file can resume this recovery; another file is refused until you abandon this notice.`
     : "This older recovery notice has no backup fingerprint, so another selected file cannot be verified as the same one. You can explicitly abandon this notice to continue; already imported data are kept.";
@@ -508,12 +2136,15 @@ function globalJournalHtml() {
     : tabWritable
       ? `<div class="actions">${btn("Abandon recovery notice (imported data is kept)", "global-journal-abandon")}</div>`
       : '<p class="tiny">This tab is read-only (another tab is active): the recovery notice cannot be abandoned here. Reload this tab after the active tab closes.</p>';
-  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong> Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
+  return `<div class="notice" id="globalJournalNotice" role="status"><strong>An earlier global import did not finish.</strong>${esc(versionLabel)} Started ${esc(String(journal.startedAt ?? "").slice(0, 16).replace("T", " "))}; ${esc(sections)}. Select the same backup file again to finish: records already imported are skipped as duplicates and existing data is never overwritten. <span class="tiny">${fingerprint} The journal contains no backup data.</span>${actions}</div>`;
 }
 function globalOutcomeHtml() {
   if (!globalOutcome) return "";
   const lines = (globalOutcome.lines ?? []).map((l) => `<p class="tiny">${esc(l)}</p>`).join("");
-  return `<div class="notice" id="globalOutcome" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(globalOutcome.title)}</strong></p>${lines}</div>`;
+  const title = globalOutcome.title ?? "";
+  const state = /incomplete/i.test(title) ? "incomplete" : /import complete/i.test(title) ? "complete" : /abandon|recovery notice/i.test(title) ? "neutral" : "failed";
+  const stateLabel = state === "complete" ? "Complete" : state === "incomplete" ? "Incomplete" : state === "failed" ? "Failed" : "Notice";
+  return `<div class="notice" id="globalOutcome" data-outcome-state="${state}" role="${globalOutcome.kind === "success" ? "status" : "alert"}"><p><strong>${esc(title)}</strong> <span class="tag">${stateLabel}</span></p>${lines}</div>`;
 }
 function journalConflictHtml() {
   if (!journalConflict) return "";
@@ -527,11 +2158,12 @@ function journalConflictHtml() {
 }
 function globalPreviewHtml() {
   if (journalConflict) return journalConflictHtml();
-  if (globalPreviewError) return `<p class="notice" role="alert" id="globalPreviewError"><strong>Nothing imported:</strong> ${esc(globalPreviewError)}</p>`;
+  if (globalPreviewError) return `<p class="notice" role="alert" id="globalPreviewError" data-preview-state="invalid"><span class="tag">Invalid file</span> <strong>Nothing imported:</strong> ${esc(globalPreviewError)}</p>`;
   if (!globalImport) return "";
   const { parsed, preview, fileName, size, resuming } = globalImport;
   const f = preview.finance,
     py = preview.python,
+    at = preview.atlas,
     pr = preview.preferences;
   const conflictText = preview.conflicts
     .slice(0, 8)
@@ -539,11 +2171,23 @@ function globalPreviewHtml() {
     .join("; ");
   const sessionNote = f.session ? " Case numbers move forward; an unfinished Finance exercise is restored only where none is open here (the current open exercise is kept)." : "";
   const unreadableNote = f.unreadable ? ` ${f.unreadable} unreadable Finance part${f.unreadable === 1 ? "" : "s"} in the file will not be imported.` : "";
-  return `<div id="globalPreviewBox" role="status">
+  const atlasLine =
+    parsed.version === VERSION_V2 && at
+      ? `<p><strong>ATLAS:</strong> ${at.added} new record${at.added === 1 ? "" : "s"} to add (${at.drafts.added} HTML/CSS draft${at.drafts.added === 1 ? "" : "s"}, ${at.revisions.added} HTML/CSS revision${at.revisions.added === 1 ? "" : "s"}, ${at.attempts.added} HTML/CSS attempt${at.attempts.added === 1 ? "" : "s"}, ${at.helpEvents.added} HTML/CSS help event${at.helpEvents.added === 1 ? "" : "s"}${at.javascript ? `, ${at.javascript.added} JavaScript record${at.javascript.added === 1 ? "" : "s"} to add (${at.javascript.drafts.added} draft${at.javascript.drafts.added === 1 ? "" : "s"}, ${at.javascript.revisions.added} code revision${at.javascript.revisions.added === 1 ? "" : "s"}, ${at.javascript.attempts.added} evaluated attempt${at.javascript.attempts.added === 1 ? "" : "s"}, ${at.javascript.assistanceEvents.added} assistance event${at.javascript.assistanceEvents.added === 1 ? "" : "s"})` : ""}); ${at.duplicates} already present; ${at.conflicts} conflict${at.conflicts === 1 ? "" : "s"} (current kept).${at.dropped ? ` ${at.dropped} old revision${at.dropped === 1 ? "" : "s"} would exceed the native history cap.` : ""}</p>`
+      : "";
+  const sectionScope =
+    parsed.version === VERSION_V2
+      ? "Sections present: Finance &amp; Analytics, Python workspace, ATLAS, Preferences."
+      : "Sections present: Finance &amp; Analytics, Python workspace, Preferences (version 1 compatibility; no ATLAS section).";
+  const duplicatesTotal = f.duplicates + py.duplicates + pr.duplicates + (at ? at.duplicates : 0);
+  return `<div id="globalPreviewBox" role="status" data-preview-state="confirm">
   <p class="tiny"><strong>${esc(fileName)}</strong> · global backup v${parsed.version} · exported ${esc(String(parsed.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
+  <p class="tiny">${sectionScope}</p>
+  <p class="tiny"><strong>To add:</strong> ${preview.totals.added} item${preview.totals.added === 1 ? "" : "s"} · <strong>Already here (skipped):</strong> ${duplicatesTotal} duplicate${duplicatesTotal === 1 ? "" : "s"} · <strong>Conflicts (your current version is kept):</strong> ${preview.conflicts.length}. <strong>Nothing has been written yet.</strong></p>
   ${resuming ? '<p class="tiny"><strong>Resuming the interrupted import:</strong> this is the same backup file (SHA-256 fingerprint matches). Records already imported are skipped as duplicates.</p>' : ""}
   <p><strong>Finance &amp; Analytics:</strong> ${f.added} new record${f.added === 1 ? "" : "s"}${f.extended ? ` (${f.extended} game${f.extended === 1 ? "" : "s"} continued further)` : ""}; ${f.duplicates} already present; ${f.conflicts} conflict${f.conflicts === 1 ? "" : "s"} (current kept).${sessionNote}${unreadableNote}</p>
   <p><strong>Python workspace:</strong> ${py.revisions} code/file revision${py.revisions === 1 ? "" : "s"}, ${py.attempts} attempt${py.attempts === 1 ? "" : "s"} and ${py.help} help record${py.help === 1 ? "" : "s"} to add; ${py.duplicates} already present; ${py.conflicts} conflict${py.conflicts === 1 ? "" : "s"} (current kept). Historical evaluation references and multi-file project histories are kept.${py.dropped ? ` ${py.dropped} old record${py.dropped === 1 ? "" : "s"} would be dropped by native caps.` : ""}</p>
+  ${atlasLine}
   <p><strong>Preferences:</strong> ${pr.added.length ? "will add " + esc(pr.added.join(", ")) : "nothing to add"}; ${pr.duplicates.length} already present; ${pr.conflicts} conflict${pr.conflicts === 1 ? "" : "s"} (current kept).</p>
   ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}
   <div class="actions">${
@@ -551,49 +2195,109 @@ function globalPreviewHtml() {
       ? '<span class="tiny">This tab is read-only (another tab is active). Reload it before importing.</span>'
       : globalBusy
         ? '<span class="tag">Importing…</span>'
-        : btn("Import " + preview.totals.added + " item" + (preview.totals.added === 1 ? "" : "s"), "global-import-confirm", true) + btn("Cancel", "global-import-cancel")
+        : btn("Back up my current work first", "backup-export-before-import") + btn("Import " + preview.totals.added + " item" + (preview.totals.added === 1 ? "" : "s"), "global-import-confirm", true) + btn("Cancel", "global-import-cancel")
   }</div></div>`;
 }
 function backupPage() {
   let status = `<p class="tiny muted" id="backupStatus" role="status"></p>`;
   if (backupStatusText) status = `<p class="notice" id="backupStatus" role="${backupStatusKind === "error" ? "alert" : "status"}">${esc(backupStatusText)}</p>`;
+  const presence = backupSectionPresence();
+  const atlasAvailable = Boolean(presence.atlas);
+  const sectionSummary = `<ul class="tiny" id="backupSectionList">
+  <li><strong>Finance &amp; Analytics</strong> — available (localStorage): progress, attempts, help events, notes, simulator games and unreadable raw parts kept for recovery.</li>
+  <li><strong>Python workspace</strong> — available (IndexedDB): code and project revision history, attempts, hints, evaluation references and multi-file projects.</li>
+  <li><strong>ATLAS</strong> — ${atlasAvailable ? "available (dedicated IndexedDB, local development opt-in <code>?atlas=1</code>): HTML/CSS drafts, revision history, attempts, help events, evaluation references and project, plus saved JavaScript Module 2 drafts, code revisions, evaluated attempts and assistance history. Saved JavaScript data is preserved and included in native ATLAS v2 and global version 2 backups even when the JavaScript editor is disabled in this URL." : "<strong>unavailable in this normal mode</strong>: ATLAS is disabled and exposed only with the local development opt-in <code>?atlas=1</code> on loopback. A complete global version 2 backup cannot be produced here; the version 1 compatibility export excludes ATLAS explicitly."}</li>
+  <li><strong>Preferences</strong> — available (localStorage): supported theme and Python editor preferences.</li>
+  </ul>`;
+  const primaryButtons = atlasAvailable
+    ? btn("Export all my Skilltrail data (global v2)", "global-export", true)
+    : btn("Export all my Skilltrail data (global v1 compatibility — ATLAS unavailable)", "global-export", true);
   return (
     heading("DATA & RECOVERY", "Backup & restore", "Save or restore all of your Skilltrail Academy data stored in this browser.") +
     globalOutcomeHtml() +
     globalJournalHtml() +
     status +
-    `<div class="section panel" id="exportPanel"><h2>Export</h2>
-  <p class="muted tiny"><strong>Export all my Skilltrail data</strong> includes Finance &amp; Analytics (progress, attempts, help, notes and simulator games), the Python workspace (code history, attempts, hints, evaluation references and multi-file projects) and supported preferences (theme, Python editor). It does not include another browser or data outside Academy.</p>
-  <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : btn("Export all my Skilltrail data", "global-export", true)}</div>
-  <p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private.</p>
+    `<div class="section panel card" id="exportPanel"><h2>Export</h2>
+  <p class="muted tiny"><strong>Export all my Skilltrail data</strong> with a global backup. ${atlasAvailable ? "Global version 2 includes Finance &amp; Analytics, the Python workspace, ATLAS (including saved JavaScript Module 2 work, preserved even when the JavaScript editor is disabled) and supported preferences; a separate version 1 compatibility export remains available for QA6 and does not contain ATLAS." : "In this normal mode ATLAS is disabled and its section is unavailable, so a complete global version 2 backup cannot be produced here. The export button creates an explicit global version 1 compatibility backup for Finance &amp; Analytics, the Python workspace and supported preferences; ATLAS is not included."}</p>
+  ${sectionSummary}
+  <div class="actions">${globalBusy ? '<span class="tag">Working…</span>' : primaryButtons}</div>
+  <p class="tiny muted">A local backup is a practice record, not a certificate and not tamper-proof. Keep it private. Version 1 compatibility exports stay readable and importable; version 2 adds the ATLAS section additively.</p>
   <h2 style="margin-top:18px">Advanced exports</h2>
-  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python")}</div>
-  <p class="tiny muted">Finance-only and Python-only backups remain available. Their dedicated restore controls are in the Skill passport (Finance) and the Python workspace.</p></div>` +
-    `<div class="section panel" id="importPanel"><h2>Restore or merge a backup</h2>
-  <p class="muted tiny">Select a Skilltrail global backup (version 1). All sections are validated and previewed before anything changes. Existing records and preferences are kept when they conflict; nothing is overwritten silently. Imports are idempotent, and old Finance-only or Python-only exports still use their dedicated restore controls.</p>
+  <div class="actions">${globalBusy ? "" : btn("Export Finance data only", "global-export-finance") + btn("Export Python work only", "global-export-python") + (atlasAvailable ? btn("Export ATLAS work only", "global-export-atlas") : "") + btn("Export global v1 compatibility (QA6 — no ATLAS)", "global-export-v1")}</div>
+  <p class="tiny muted">Finance-only, Python-only and ATLAS-only native backups remain available. Their dedicated restore controls are in the Skill passport (Finance), the Python workspace and the ATLAS module. Raw draft recovery for an unsaved ATLAS draft remains on the ATLAS page and is never presented as a validated native backup. Version 1 compatibility exports always exclude ATLAS.</p></div>` +
+    lastExportPanelHtml() +
+    `<div class="section panel card" id="importPanel"><h2>Restore or merge a backup</h2>
+  <p class="muted tiny">Select a Skilltrail global backup (version 1 or version 2). All sections are validated and previewed before anything changes. Existing records and preferences are kept when they conflict; nothing is overwritten silently. Imports are idempotent, and old Finance-only, Python-only or ATLAS-only exports still use their dedicated restore controls. A version 2 backup containing ATLAS is refused before any write when the ATLAS adapter is unavailable in this normal mode.</p>
   <label class="tiny">Restore or merge a backup <input type="file" id="globalImportFile" accept=".json,application/json"${globalBusy ? " disabled" : ""}></label>
   <div id="globalImportPreview" role="status" aria-live="polite">${globalPreviewHtml()}</div></div>` +
     `<div class="section panel"><h2>Limits and recovery</h2>
-  <p class="tiny muted">Global backup limit: ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} bytes; Finance section 5,000,000 characters; Python section 5,000,000 characters. Finance (localStorage) and Python (IndexedDB) are separate browser stores: an import is applied section by section with a small recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped.</p></div>`
+  <p class="tiny muted" id="globalLimitsNote"><strong>Global version 1 compatibility (QA6) limits:</strong> Finance and Python sections are limited to 5,000,000 JavaScript characters each (historical character count, not UTF-8 bytes) and the global file to ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} UTF-8 bytes; no per-section UTF-8 limit is applied to version 1. A valid QA6 version 1 backup with a Unicode section over 5,000,000 UTF-8 bytes but under 5,000,000 JavaScript characters remains readable, importable and re-exportable without truncation. Version 1 never includes ATLAS.</p>
+  <p class="tiny muted" id="globalV2LimitsNote"><strong>Global version 2 (complete) limits:</strong> the global file is limited to ${MAX_GLOBAL_BACKUP_BYTES.toLocaleString("en-GB")} UTF-8 bytes of the final indented JSON; Finance, Python and ATLAS sections each have a strict limit of 5,000,000 UTF-8 bytes (ATLAS measured on its canonical indented native backup). If a section exceeds a version 2 limit, no data is truncated: the version 2 export is refused with an explicit message, and the global version 1 compatibility export and native Finance, Python and ATLAS exports remain available.</p>
+  <p class="tiny muted">Finance (localStorage), Python (IndexedDB), ATLAS (dedicated IndexedDB) and preferences are separate browser stores and engines: an import is applied section by section with a small SHA-256-bound recovery journal, not as one cross-engine transaction. If an import fails or the page closes early, select the same backup again to finish; already imported records are skipped. Global version 1 backups and journals remain readable and importable.</p></div>`
   );
 }
-async function exportGlobal() {
+async function exportGlobal({ version = null } = {}) {
   if (globalBusy) return;
+  const presence = backupSectionPresence();
+  const targetVersion = version ?? (presence.atlas && presence.finance && presence.python ? VERSION_V2 : VERSION_V1);
+  if (targetVersion === VERSION_V2 && !presence.atlas) {
+    globalOutcome = null;
+    backupStatusKind = "error";
+    backupStatusText =
+      "Global export failed: ATLAS is disabled in this normal mode, so its section is unavailable. No complete global version 2 backup was produced. Use the explicit global version 1 compatibility export (Finance & Analytics, Python workspace and supported preferences; ATLAS is not included).";
+    if (page === "backup") render();
+    return;
+  }
   globalBusy = true;
   globalOutcome = null;
   backupStatusKind = "status";
-  backupStatusText = "Preparing global backup: waiting for Python saves to finish…";
+  backupStatusText =
+    targetVersion === VERSION_V2
+      ? "Preparing global version 2 backup: waiting for Finance, Python and ATLAS saves to finish…"
+      : "Preparing global version 1 compatibility backup: waiting for Python saves to finish…";
   if (page === "backup") render();
   try {
     const at = new Date().toISOString();
-    const python = await pythonUI.exportNativeBackup(at);
-    const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
-    const envelope = buildGlobalBackup({ finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
-    const text = JSON.stringify(envelope, null, 1);
-    if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported limit.");
-    downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
-    backupStatusKind = "success";
-    backupStatusText = `Global backup complete and download started: Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}).`;
+    if (targetVersion === VERSION_V2) {
+      // Wait for confirmed writes in each lab before reading its section. No
+      // section is read from an unconfirmed/error/read-only state for a file
+      // presented as a complete global version 2 backup.
+      if (!tabWritable || store.blocked()) {
+        throw Error("Finance saving is disabled in this tab (another tab active, storage failure or unreadable saved data). A complete global version 2 backup requires the active writable tab; no complete backup was produced.");
+      }
+      if (!store.save()) throw Error("Finance data could not be saved and confirmed in browser storage. No complete global version 2 backup was produced.");
+      const finance = exportBundle(store.raw(), state, at);
+      const python = await pythonUI.exportCompleteBackup(at);
+      const atlas = await atlasUI.exportCompleteBackup(at);
+      const preferences = readPreferences(prefStorage());
+      const envelope = buildGlobalBackup({ version: VERSION_V2, finance, python, atlas: atlas.backup, preferences, exportedAt: at });
+      const text = serializeGlobalBackup(envelope);
+      if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global version 2 backup is larger than the supported UTF-8 byte limit.");
+      downloadText(`skilltrail-academy-global-backup-v2-${at.slice(0, 10)}.json`, text);
+      const assessment = assessExportScope("globalV2");
+      recordExportDownload("globalV2", assessment);
+      backupStatusKind = "success";
+      if (assessment.complete) {
+        backupStatusText = `Global backup complete and download started: global version 2 — Finance & Analytics, Python workspace, ATLAS (including saved JavaScript Module 2 work) and supported preferences (${at.slice(0, 10)}).` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      } else {
+        backupStatusText = `Global version 2 backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file is still a valid global version 2 download for the confirmed data it contains.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      }
+    } else {
+      const python = await pythonUI.exportNativeBackup(at);
+      const finance = exportBundle(store.raw(), store.unreadable().length ? null : state, at);
+      const envelope = buildGlobalBackup({ version: VERSION_V1, finance, python, preferences: readPreferences(prefStorage()), exportedAt: at });
+      const text = serializeGlobalBackup(envelope);
+      if (new TextEncoder().encode(text).length > MAX_GLOBAL_BACKUP_BYTES) throw Error("Global backup is larger than the supported UTF-8 byte limit.");
+      downloadText(`skilltrail-academy-global-backup-${at.slice(0, 10)}.json`, text);
+      const assessment = assessExportScope("globalV1");
+      recordExportDownload("globalV1", assessment);
+      backupStatusKind = "success";
+      if (assessment.complete) {
+        backupStatusText = `Global backup complete and download started: global version 1 compatibility backup — Finance & Analytics, Python workspace and supported preferences (${at.slice(0, 10)}). ATLAS is not included in this version 1 export.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      } else {
+        backupStatusText = `Global version 1 compatibility backup download started (${at.slice(0, 10)}), but it was not a confirmed complete backup of current work: ${assessment.caveats.join(" ")} The file remains a valid QA6-compatible download and excludes ATLAS.` + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+      }
+    }
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Global export failed: " + (e?.message ?? e) + " No complete global backup was produced.";
@@ -612,11 +2316,39 @@ async function exportPythonOnly() {
   try {
     const b = await pythonUI.exportNativeBackup();
     downloadText(`skilltrail-python-${b.exportedAt.slice(0, 10)}.json`, JSON.stringify(b, null, 1));
+    const assessment = assessExportScope("pythonNative");
+    recordExportDownload("pythonNative", assessment);
     backupStatusKind = "success";
-    backupStatusText = `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.`;
+    backupStatusText = (assessment.complete
+      ? `Python-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Finance data.`
+      : `Python-only backup download started (${b.exportedAt.slice(0, 10)}), but it was not a confirmed complete backup of current Python work: ${assessment.caveats.join(" ")} It does not include Finance data.`) + (exportMetaWriteError ? " " + exportMetaWriteError : "");
   } catch (e) {
     backupStatusKind = "error";
     backupStatusText = "Python export failed: " + (e?.message ?? e) + " No Python backup was produced.";
+  } finally {
+    globalBusy = false;
+    if (page === "backup") render();
+  }
+}
+async function exportAtlasOnly() {
+  if (globalBusy || !atlasUI) return;
+  globalBusy = true;
+  globalOutcome = null;
+  backupStatusKind = "status";
+  backupStatusText = "Preparing ATLAS backup: waiting for ATLAS saves to finish…";
+  if (page === "backup") render();
+  try {
+    const { backup, text } = await atlasUI.exportNativeBackup();
+    downloadText(`skilltrail-atlas-${backup.exportedAt.slice(0, 10)}.json`, text);
+    const assessment = assessExportScope("atlasNative");
+    recordExportDownload("atlasNative", assessment);
+    backupStatusKind = "success";
+    backupStatusText = (assessment.complete
+      ? `ATLAS-only backup complete and download started (${backup.exportedAt.slice(0, 10)}). It does not include Finance, Python or preferences.`
+      : `ATLAS-only backup download started (${backup.exportedAt.slice(0, 10)}), but it was not a confirmed complete backup of current ATLAS work: ${assessment.caveats.join(" ")} It does not include Finance, Python or preferences.`) + (exportMetaWriteError ? " " + exportMetaWriteError : "");
+  } catch (e) {
+    backupStatusKind = "error";
+    backupStatusText = "ATLAS export failed: " + (e?.message ?? e) + " No ATLAS backup was produced.";
   } finally {
     globalBusy = false;
     if (page === "backup") render();
@@ -644,7 +2376,6 @@ async function handleGlobalFile(input) {
   if (page === "backup") render();
   try {
     const text = await file.text();
-    await pythonUI.flushPending();
     const sha = await sha256Text(text);
     let existing = null;
     try {
@@ -659,10 +2390,24 @@ async function handleGlobalFile(input) {
       } catch {}
       return;
     }
-    const parsed = parseGlobalBackup(text);
-    const current = { financeState: state, pythonData: await pythonUI.dataSnapshot(), preferenceRaw: readPreferenceRaw(prefStorage()) };
+    // Validate the whole file and adapter availability BEFORE writing anything:
+    // a v2 backup containing ATLAS is refused here when ATLAS is unavailable.
+    const parsed = parseGlobalBackup(text, { availableSections: backupAvailableSections() });
+    if (parsed.version === VERSION_V2 && !atlasUI) {
+      throw Error("This global version 2 backup contains an ATLAS section, but the ATLAS adapter is not available in this mode. Nothing was imported and no section was written.");
+    }
+    // Only after full validation do pending lab drafts get flushed so the
+    // preview reflects confirmed native state.
+    await pythonUI.flushPending();
+    if (parsed.version === VERSION_V2) await atlasUI.flushPendingForGlobal();
+    const current = {
+      financeState: state,
+      pythonData: await pythonUI.dataSnapshot(),
+      preferenceRaw: readPreferenceRaw(prefStorage()),
+      ...(parsed.version === VERSION_V2 ? { atlasState: await atlasUI.backupSnapshot() } : {}),
+    };
     const preview = previewGlobalImport(parsed, current);
-    globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing) };
+    globalImport = { parsed, preview, fileName: file.name, size: file.size, sha256: sha, resuming: Boolean(existing), file };
     backupStatusText = "";
   } catch (e) {
     globalPreviewError = e?.message ?? String(e);
@@ -712,14 +2457,29 @@ async function confirmGlobalImport() {
     const report = await pythonUI.applyBackupText(p.python.text);
     return { ok: true, revisions: report.revisions, attempts: report.attempts, help: report.help, duplicates: report.duplicates, conflicts: report.conflicts.length, updated: report.updated ?? 0, dropped: report.dropped ?? 0 };
   };
+  const applyAtlasSection = async (p) => {
+    if (!atlasUI) throw Error("The ATLAS adapter is not available in this mode. Existing saved ATLAS work is unchanged.");
+    if (!tabWritable) throw Error("ATLAS saving is disabled in this tab (read-only or another tab active). Existing saved ATLAS work is unchanged.");
+    const report = await atlasUI.applyNativeBackup(p.atlas.backup);
+    return { ok: true, ...report };
+  };
   const applyPreferencesSection = (p) => {
+    if (!tabWritable) throw Error("Preferences saving is disabled in this tab (read-only or another tab active).");
     const r = applyPreferences(prefStorage(), p.preferences);
-    if (r.applied.includes("theme")) setTheme(p.preferences.theme === "dark", true);
-    return { ok: true, added: r.added, applied: r.applied, duplicates: r.duplicates, conflicts: r.conflicts.length };
+    if (r.applied.includes("theme")) applyImportedThemePreference(p.preferences.theme === "dark");
+    return { ok: true, added: r.added.length, applied: r.applied, duplicates: r.duplicates.length, conflicts: r.conflicts.length };
   };
   let result;
   try {
-    result = await applyGlobalImport({ parsed, backupSha256: sha256, journalStorage: prefStorage(), applyFinance: applyFinanceSection, applyPython: applyPythonSection, applyPreferences: applyPreferencesSection });
+    result = await applyGlobalImport({
+      parsed,
+      backupSha256: sha256,
+      journalStorage: prefStorage(),
+      applyFinance: applyFinanceSection,
+      applyPython: applyPythonSection,
+      ...(parsed.version === VERSION_V2 ? { applyAtlas: applyAtlasSection } : {}),
+      applyPreferences: applyPreferencesSection,
+    });
   } catch (e) {
     result = { ok: false, partial: false, results: {}, error: e?.message ?? String(e), journal: null, journalError: null };
   }
@@ -740,6 +2500,12 @@ async function confirmGlobalImport() {
       r.python.ok
         ? `Python workspace: imported ${r.python.revisions} code/file revision${r.python.revisions === 1 ? "" : "s"}, ${r.python.attempts} attempt${r.python.attempts === 1 ? "" : "s"}, ${r.python.help} help record${r.python.help === 1 ? "" : "s"}; ${r.python.duplicates} already present; ${r.python.conflicts} conflict${r.python.conflicts === 1 ? "" : "s"} kept current.`
         : `Python workspace: failed — ${r.python.error || "not saved"}. Existing saved Python work is unchanged.`,
+    );
+  if (r.atlas)
+    lines.push(
+      r.atlas.ok
+        ? `ATLAS: imported ${r.atlas.added} new record${r.atlas.added === 1 ? "" : "s"} (${r.atlas.drafts?.added ?? 0} HTML/CSS draft${(r.atlas.drafts?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.revisions?.added ?? 0} HTML/CSS revision${(r.atlas.revisions?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.attempts?.added ?? 0} HTML/CSS attempt${(r.atlas.attempts?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.helpEvents?.added ?? 0} HTML/CSS help event${(r.atlas.helpEvents?.added ?? 0) === 1 ? "" : "s"}${r.atlas.javascript ? `, ${r.atlas.javascript.added} JavaScript record${r.atlas.javascript.added === 1 ? "" : "s"} (${r.atlas.javascript.drafts?.added ?? 0} draft${(r.atlas.javascript.drafts?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.javascript.revisions?.added ?? 0} code revision${(r.atlas.javascript.revisions?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.javascript.attempts?.added ?? 0} evaluated attempt${(r.atlas.javascript.attempts?.added ?? 0) === 1 ? "" : "s"}, ${r.atlas.javascript.assistanceEvents?.added ?? 0} assistance event${(r.atlas.javascript.assistanceEvents?.added ?? 0) === 1 ? "" : "s"})` : ""}); ${r.atlas.duplicates} already present; ${r.atlas.conflicts} conflict${r.atlas.conflicts === 1 ? "" : "s"} kept current.${r.atlas.dropped ? ` ${r.atlas.dropped} old revision${r.atlas.dropped === 1 ? "" : "s"} exceeded the native history cap.` : ""}`
+        : `ATLAS: failed — ${r.atlas.error || "not saved"}. Existing saved ATLAS work is unchanged.`,
     );
   if (r.preferences)
     lines.push(
@@ -762,6 +2528,24 @@ document.addEventListener("change", async (e) => {
     await handleGlobalFile(e.target);
     return;
   }
+  if (e.target.id === "settings-reduce-motion") {
+    const ok = writeDeviceValue(DEVICE_KEYS.motion, e.target.checked ? "reduced" : null);
+    if (!ok) e.target.checked = !e.target.checked;
+    applyMotionPref();
+    settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
+    return;
+  }
+  if (e.target.id === "settings-code-wrap") {
+    const ok = writeDeviceValue(DEVICE_KEYS.codeWrap, e.target.checked ? "on" : null);
+    if (!ok) e.target.checked = !e.target.checked;
+    applyWrapPref();
+    settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
+    return;
+  }
+  if (e.target.id === "settings-code-size") {
+    applyCodeSizeControl(e.target.value);
+    return;
+  }
   if (e.target.id !== "importFile" || !e.target.files[0]) return;
   const file = e.target.files[0];
   try {
@@ -776,12 +2560,43 @@ document.addEventListener("change", async (e) => {
   $("importPreview").querySelector("button")?.focus();
 });
 document.addEventListener("keydown", (e) => registry.dispatchKeydown(e));
+// Escape closes an open disclosure/menu in the page content and returns focus
+// to its trigger. Editors keep their own Escape handling.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && t.closest?.("input, textarea, select, [contenteditable='true'], .cm-editor")) return;
+  const open = [...document.querySelectorAll("main details[open]")];
+  if (!open.length) return;
+  const last = open[open.length - 1];
+  const summary = last.querySelector("summary");
+  last.open = false;
+  summary?.focus();
+});
+// Arrow-key navigation inside the Sentier tab lists (Learn labs, Library).
+document.addEventListener("keydown", (e) => {
+  const tab = e.target?.closest?.('.labtabs [role="tab"], .libtabs [role="tab"]');
+  if (!tab) return;
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(tab);
+  if (i < 0 || tabs.length < 2) return;
+  let j = i;
+  if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+  else if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+  else if (e.key === "Home") j = 0;
+  else j = tabs.length - 1;
+  e.preventDefault();
+  tabs[j].click();
+});
 document.addEventListener("change", (e) => registry.dispatchChange(e.target));
 document.addEventListener("focusin", (e) => registry.dispatchFocusin(e.target));
 document.addEventListener("input", (e) => {
   registry.dispatchInput(e.target);
   const t = e.target;
-  if (t.id === "search") $("formulaList").innerHTML = formulaItems(t.value);
+  if (t.id === "settings-code-size") applyCodeSizeControl(t.value);
+  if (t.id === "globalSearchInput") renderSearchResults(t.value);
+  if (t.id === "search" && $("formulaList")) $("formulaList").innerHTML = formulaItems(t.value);
   if (t.form?.id === "answers") drafts[mode][t.name] = t.value;
   if (t.id === "decision") drafts.pro.note = t.value;
 });
@@ -817,8 +2632,8 @@ document.addEventListener("submit", (e) => {
     return;
   }
   results[mode] = submit(state, mode, values);
-  if (mode === "pro" && drafts.pro.note !== undefined) note();
-  else store.save();
+  const saved = mode === "pro" && drafts.pro.note !== undefined ? note() : store.save();
+  if (saved) drafts[mode] = {};
   go("workspace", "#review");
 });
 document.addEventListener("click", (e) => {
@@ -854,23 +2669,76 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
   if (registry.click(a)) return;
-  if (nav.some(([k]) => k === a)) return go(a);
+  if (a.startsWith("learn-tab-")) {
+    const next = a.slice("learn-tab-".length);
+    learnTab = ["finance", "python", "planned"].includes(next) || (next === "atlas" && atlasUI) ? next : "finance";
+    render();
+    document.getElementById("learn-tab-" + learnTab)?.focus();
+    return;
+  }
+  if (a.startsWith("library-tab-")) {
+    libraryTab = a.slice("library-tab-".length) === "words" ? "words" : "formulas";
+    render();
+    document.getElementById("lib-tab-" + libraryTab)?.focus();
+    return;
+  }
+  if (a === "settings-theme-light" || a === "settings-theme-dark" || a === "settings-theme-system") {
+    if (a === "settings-theme-system") setThemeMode("system");
+    else setTheme(a === "settings-theme-dark", true);
+    if (page === "settings") {
+      render();
+      document.getElementById(a)?.focus();
+    }
+    return;
+  }
+  const NAV_ROUTES = {
+    today: "today",
+    home: "today",
+    learn: "learn",
+    lab: "learn",
+    route: "learn",
+    missions: "missions",
+    mission: "missions",
+    passport: "passport",
+    skill: "passport",
+    library: "library",
+    book: "library",
+    backup: "backup",
+    settings: "settings",
+    more: "more",
+    review: "review",
+  };
+  if (Object.prototype.hasOwnProperty.call(NAV_ROUTES, a)) {
+    return go(NAV_ROUTES[a], a === "route" ? "#path" : "h1");
+  }
   if (a.startsWith("session-")) {
     session = Number(a.slice(8));
-    return go("home", ".selected");
+    return go("today", ".selected");
   }
   if (a.startsWith("mode-")) return setMode(a.slice(5));
   if (a.startsWith("lab-")) {
     const lab = registry.at(Number(a.slice(4)));
     if (!lab) return;
     if (lab.status === "available") return go(lab.navigation.homePage);
-    go("lab", "#labNote");
-    $("labNote").textContent = lab.name + " is planned.";
+    if (page !== "learn") {
+      page = "learn";
+      render();
+    }
+    const note = $("labNote");
+    if (note) {
+      note.hidden = false;
+      note.textContent = lab.name + " is planned. It has no content yet.";
+      note.focus?.();
+    }
     return;
   }
   switch (a) {
     case "theme":
       setTheme(!document.body.classList.contains("dark"), true);
+      if (page === "settings") {
+        render();
+        document.getElementById("theme")?.focus();
+      }
       break;
     case "start":
       setMode(["learn", "train", "pro"][session]);
@@ -925,23 +2793,45 @@ document.addEventListener("click", (e) => {
       setMode(mode);
       break;
     }
-    case "note":
-      $("saved").textContent = note()
-        ? "Saved locally."
-        : "In memory only. Export before leaving.";
+    case "note": {
+      const ok = note();
+      if (ok) delete drafts.pro.note;
+      $("saved").textContent = ok ? "Saved locally." : "In memory only. Export before leaving.";
       break;
+    }
     case "export":
-      download();
+      try {
+        download();
+        recordExportDownload("financeNative", assessExportScope("financeNative"));
+      } catch (e) {
+        backupStatusKind = "error";
+        backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
+      }
       break;
     case "global-export":
       return void exportGlobal();
+    case "global-export-v1":
+      return void exportGlobal({ version: VERSION_V1 });
+    case "backup-export-before-import": {
+      if (globalBusy) break;
+      const presence = backupSectionPresence();
+      return void exportGlobal({ version: presence.atlas ? VERSION_V2 : VERSION_V1 });
+    }
+    case "global-export-v2":
+      return void exportGlobal({ version: VERSION_V2 });
+    case "global-export-atlas":
+      return void exportAtlasOnly();
     case "global-export-finance": {
       if (globalBusy) break;
       try {
         const b = download();
+        const assessment = assessExportScope("financeNative");
+        recordExportDownload("financeNative", assessment);
         globalOutcome = null;
         backupStatusKind = "success";
-        backupStatusText = `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.`;
+        backupStatusText = (assessment.complete
+          ? `Finance-only backup complete and download started (${b.exportedAt.slice(0, 10)}). It does not include Python work.`
+          : `Finance-only backup download started (${b.exportedAt.slice(0, 10)}), but it was not a confirmed complete backup of current Finance work: ${assessment.caveats.join(" ")} It does not include Python work.`) + (exportMetaWriteError ? " " + exportMetaWriteError : "");
       } catch (e) {
         backupStatusKind = "error";
         backupStatusText = "Finance export failed: " + (e?.message ?? e) + " No Finance backup was produced.";
@@ -985,10 +2875,18 @@ document.addEventListener("click", (e) => {
     case "global-import-confirm":
       return void confirmGlobalImport();
     case "resume-writing":
-      // QA-002: this tab now holds the lock (the other tab closed). Code
-      // typed here while read-only is kept for the reloaded page, which
-      // saves it as a new revision (history keeps every earlier one).
+      // QA-002: this tab now holds the lock (the other tab closed). Drafts
+      // typed here while read-only are kept for the reloaded page, which
+      // saves them as new revisions (history keeps every earlier one).
       pythonUI.keepDraft();
+      atlasUI?.keepDraft?.();
+      {
+        const guard = atlasUI?.resumeGuard?.();
+        if (guard && !guard.ok) {
+          $("warning").innerHTML = `<strong>Resume paused.</strong> ${esc(guard.reason ?? "A pending assistance event could not be kept for the reload.")} ${btn("Resume saving here", "resume-writing")}`;
+          break;
+        }
+      }
       location.reload();
       break;
     case "import-cancel":
@@ -1002,7 +2900,7 @@ document.addEventListener("click", (e) => {
       if ($("restoreSession")?.checked) {
         const r = restoreSession(state, importing.parsed.session);
         for (const [k, v] of Object.entries(importing.parsed.prefs))
-          if (k === THEME_KEY) setTheme(v === "dark", true);
+          if (k === THEME_KEY) applyImportedThemePreference(v === "dark");
         restored =
           " Case numbers restored." +
           (r.restored.length ? ` Open exercise restored: ${registry.describeSessionSlots(r.restored).join(", ")}.` : "") +
@@ -1027,19 +2925,115 @@ document.addEventListener("click", (e) => {
 });
 $("theme").dataset.action = "theme";
 // Display preference only: kept apart from progress so read-only tabs can
-// still remember it. Defaults to the system setting.
+// still remember it. Defaults to the system setting. The historical key still
+// only accepts light/dark; explicit System is an additive device preference.
 const THEME_KEY = "skilltrail.academy.prefs.theme";
-function setTheme(dark, remember) {
+const SYSTEM_THEME_MEDIA = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
+function systemPrefersDark() {
+  return Boolean(SYSTEM_THEME_MEDIA?.matches);
+}
+function readThemeMode() {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") return "system";
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark") return "dark";
+    if (saved === "light") return "light";
+  } catch {}
+  return "system";
+}
+function effectiveThemeDark() {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") return systemPrefersDark();
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark") return true;
+    if (saved === "light") return false;
+  } catch {}
+  return systemPrefersDark();
+}
+function applyThemeVisual(dark) {
+  // Sentier V2 (data-theme on <html>) and the historical `.dark` class on
+  // <body> are kept in lockstep; the saved preference format is unchanged.
   document.body.classList.toggle("dark", dark);
-  if (remember)
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  const btnTheme = $("theme");
+  if (btnTheme) {
+    btnTheme.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    btnTheme.setAttribute("title", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+}
+function setTheme(dark, remember) {
+  if (remember) {
+    writeDeviceValue(DEVICE_KEYS.themeMode, null);
     try {
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
     } catch {}
+  }
+  applyThemeVisual(dark);
+}
+// Imported historical Light/Dark preferences are recorded in their old key,
+// but a local explicit System mode stays in force and is never erased.
+function applyImportedThemePreference(dark) {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") {
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    } catch {}
+    applyThemeVisual(effectiveThemeDark());
+    return;
+  }
+  setTheme(dark, true);
+}
+function setThemeMode(mode) {
+  if (mode === "system") {
+    writeDeviceValue(DEVICE_KEYS.themeMode, "system");
+  } else {
+    writeDeviceValue(DEVICE_KEYS.themeMode, null);
+    try {
+      localStorage.setItem(THEME_KEY, mode === "dark" ? "dark" : "light");
+    } catch {}
+  }
+  applyThemeVisual(effectiveThemeDark());
+}
+function onSystemThemeChange() {
+  if (readDeviceValue(DEVICE_KEYS.themeMode) === "system") applyThemeVisual(systemPrefersDark());
+}
+if (SYSTEM_THEME_MEDIA?.addEventListener) SYSTEM_THEME_MEDIA.addEventListener("change", onSystemThemeChange);
+else if (SYSTEM_THEME_MEDIA?.addListener) SYSTEM_THEME_MEDIA.addListener(onSystemThemeChange);
+function currentCodeSize() {
+  return sanitizeCodeSize(readDeviceValue(DEVICE_KEYS.codeSize)) ?? 14;
+}
+function applyCodeSize() {
+  document.documentElement.style.setProperty("--code-size", currentCodeSize() + "px");
+}
+function applyMotionPref() {
+  if (readDeviceValue(DEVICE_KEYS.motion) === "reduced") document.documentElement.dataset.motion = "reduced";
+  else delete document.documentElement.dataset.motion;
+}
+function applyWrapPref() {
+  if (readDeviceValue(DEVICE_KEYS.codeWrap) === "on") document.documentElement.dataset.codeWrap = "on";
+  else delete document.documentElement.dataset.codeWrap;
+}
+function applyDevicePreferences() {
+  applyCodeSize();
+  applyMotionPref();
+  applyWrapPref();
 }
 try {
-  const saved = localStorage.getItem(THEME_KEY);
-  setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, false);
+  applyThemeVisual(effectiveThemeDark());
+  applyDevicePreferences();
 } catch {}
+function settingsPrefStatus(text) {
+  const el = $("settings-pref-status");
+  if (el) el.textContent = text;
+}
+function applyCodeSizeControl(value) {
+  const v = sanitizeCodeSize(value);
+  if (v == null) return;
+  const ok = writeDeviceValue(DEVICE_KEYS.codeSize, String(v));
+  applyCodeSize();
+  const out = $("settings-code-size-value");
+  if (out) out.textContent = v + "px";
+  if (page === "settings") settingsPrefStatus(ok ? "" : "This device preference could not be saved in browser storage.");
+}
 let tabWritable = false;
 // The Python workspace keeps its own storage (python/store.mjs); it shares
 // only this tab's lock, so two tabs never write at the same time.
@@ -1057,25 +3051,362 @@ const pythonUI = createPythonUI({
   },
   writable: () => tabWritable,
   rerender: () => render(),
+  onNativeExportInitiated: (scope) => recordExportDownload(scope),
 });
+// ATLAS stays a local development prototype: disabled by default, enabled
+// only on a localhost/loopback origin with the explicit ?atlas=1 opt-in.
+// A normal hosted build keeps Web Development announced as planned and exposes
+// no ATLAS page, action, passport section or evidence. See atlas/activation.mjs.
+const atlasPreviewEnabled = isAtlasPreviewEnabled(globalThis.location);
+const atlasUI = atlasPreviewEnabled
+  ? createAtlasUI({
+      esc: (x) => esc(x),
+      btn: (...a) => btn(...a),
+      heading: (...a) => heading(...a),
+      go: (t, f) => go(t, f),
+      writable: () => tabWritable,
+      rerender: () => render(),
+      onNativeExportInitiated: (scope) => recordExportDownload(scope),
+      isAtlasPage: () => typeof page === "string" && (page === "atlas" || page.startsWith("atlas:")),
+    })
+  : null;
 const registry = createLabRegistry([
   createFinanceLabDefinition({ lessonsUI, renderWorkspace: () => workspace() }),
   createPythonLabDefinition({ pythonUI }),
-  ...PLANNED_LABS,
+  ...(atlasUI ? [createAtlasLabDefinition({ atlasUI })] : []),
+  ...PLANNED_LABS.filter((lab) => !(atlasUI && lab.id === "web-development")),
 ]);
 // UX-003: optional, same-origin static metadata generated by packaging; local
 // files or standalone builds fall back honestly without inventing a version.
 loadVersion().then((loaded) => showVersion(document.getElementById("versionBadge"), loaded));
+
+// ---------- Lot 4 — import file preservation, global save indicator ----------
+function restoreGlobalImportFileInput() {
+  const file = globalImport?.file;
+  const input = $("globalImportFile");
+  if (!file || !input) return;
+  try {
+    if (input.files?.length === 1 && input.files[0] === file) return;
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+  } catch {}
+}
+
+let savePanelOpen = false;
+let saveIndicatorScheduled = false;
+let saveLastAnnounced = "";
+function normalizeSaveState(state) {
+  if (state === "read-only") return "readonly";
+  if (state === "failed" || state === "not-saved" || state === "error") return "notsaved";
+  if (["saved", "saving", "notsaved", "readonly", "storage-error", "loading"].includes(state)) return state;
+  return "";
+}
+const ENGINE_SAVE_TEXT = Object.freeze({
+  saved: "Saved on this device",
+  saving: "Saving…",
+  notsaved: "Not saved",
+  readonly: "Read-only",
+  "storage-error": "Storage error",
+  loading: "Loading…",
+});
+// Missing or unknown engine states must never be read as a save confirmation.
+export function interpretEngineSaveStatus(status, label = "Engine") {
+  const state = normalizeSaveState(status?.state);
+  if (!state) return { state: "notsaved", text: `Not saved — ${label} saving status could not be confirmed.` };
+  const text = typeof status?.text === "string" && status.text ? status.text : ENGINE_SAVE_TEXT[state];
+  return { state, text };
+}
+function financeHasUnsavedDrafts() {
+  if (!state) return false;
+  try {
+    if (Object.values(drafts).some((d) => d && Object.values(d).some((v) => String(v ?? "").trim() !== ""))) return true;
+    if (drafts.pro.note !== undefined) {
+      const currentCaseId = scenario(state, "pro").id;
+      const savedNote = recommendation(state, currentCaseId) ?? "";
+      if (drafts.pro.note !== savedNote) return true;
+    }
+    if (lessonsUI?.hasUnsavedDrafts?.()) return true;
+  } catch {}
+  return false;
+}
+function financeSaveStatus() {
+  if (!store) return { state: "loading", text: "Opening your saved Finance work…" };
+  if (!tabWritable) return { state: "readonly", text: "Read-only — another tab is active or browser locks are unavailable." };
+  if (store.unreadable().length || store.blocked()) {
+    return { state: "storage-error", text: "Storage error — " + (financeBlockedMessage || "local Finance saving is disabled.") };
+  }
+  if (financeHasUnsavedDrafts()) {
+    return { state: "notsaved", text: "Not saved — Finance answers or drafts are kept only in this tab's memory until you submit or save them." };
+  }
+  return { state: "saved", text: "Saved on this device" };
+}
+function pythonSaveStatus() {
+  try {
+    if (typeof pythonUI?.saveStatus !== "function") return interpretEngineSaveStatus(null, "Python workspace");
+    return interpretEngineSaveStatus(pythonUI.saveStatus(), "Python workspace");
+  } catch {
+    return { state: "storage-error", text: "Storage error — Python status unavailable." };
+  }
+}
+function atlasSaveStatus() {
+  try {
+    if (typeof atlasUI?.saveStatus !== "function") return interpretEngineSaveStatus(null, "ATLAS");
+    return interpretEngineSaveStatus(atlasUI.saveStatus(), "ATLAS");
+  } catch {
+    return { state: "storage-error", text: "Storage error — ATLAS status unavailable." };
+  }
+}
+function globalSaveStatus() {
+  const engines = [
+    { key: "finance", label: "Finance & Analytics", ...financeSaveStatus() },
+    { key: "python", label: "Python workspace", ...pythonSaveStatus() },
+  ];
+  if (atlasUI) engines.push({ key: "atlas", label: "ATLAS", ...atlasSaveStatus() });
+  else engines.push({ key: "atlas", label: "ATLAS", state: "not-enabled", text: "Not enabled in this mode (outside this URL's active scope)." });
+  const active = engines.filter((e) => e.state !== "not-enabled");
+  const pick = ["storage-error", "notsaved", "readonly", "loading", "saving"].map((s) => active.find((e) => e.state === s)).find(Boolean);
+  const state = pick?.state ?? (active.length && active.every((e) => e.state === "saved") ? "saved" : "notsaved");
+  const labels = { saved: "Saved on this device", saving: "Saving…", notsaved: "Not saved", readonly: "Read-only", "storage-error": "Storage error", loading: "Loading…" };
+  const shortLabels = { saved: "Saved", saving: "Saving…", notsaved: "Not saved", readonly: "Read-only", "storage-error": "Storage error", loading: "Loading…" };
+  return { state, label: labels[state], shortLabel: shortLabels[state], engines, detail: pick ? `${pick.label}: ${pick.text}` : state === "saved" ? "All active workspaces are saved on this device." : "Saving status for an active workspace could not be confirmed." };
+}
+function lastBackupPanelSummaryText() {
+  const info = readExportMetadata();
+  const parts = [];
+  if (!info.readable || !info.schemaOk) parts.push(info.problem || "Last backup download date unavailable.");
+  else {
+    const atlasAvailable = backupSectionPresence().atlas;
+    const complete = globalCompleteExportEntry(info);
+    if (complete) parts.push(`${formatExportDate(complete.at)} — ${complete.scope === "globalV2" ? "global version 2 complete backup" : "global version 1 compatibility backup"} (initiated ${exportAgeDays(complete.at)} day${exportAgeDays(complete.at) === 1 ? "" : "s"} ago). Changes after it are not in that file.`);
+    else parts.push("no complete global backup download recorded on this device yet.");
+    const latestGlobal = latestExportEntry(info.scopes, ["globalV1", "globalV2"]);
+    if (latestGlobal && !info.quality?.[latestGlobal.scope]) {
+      parts.push(`Latest global download (${formatExportDate(latestGlobal.at)}) is from older metadata with unknown completeness; it is not counted as a confirmed complete backup.`);
+    } else if (latestGlobal && info.quality?.[latestGlobal.scope] && !info.quality[latestGlobal.scope].complete) {
+      const q = info.quality[latestGlobal.scope];
+      parts.push(`Latest global download (${formatExportDate(latestGlobal.at)}) was initiated, but it was not a confirmed complete backup of current work${q.caveats.length ? ": " + q.caveats.join(" ") : "."}`);
+    }
+    if (atlasAvailable && !complete && info.completeScopes?.globalV1) parts.push(`A global version 1 compatibility download was initiated ${formatExportDate(info.completeScopes.globalV1)}; it excludes ATLAS and is not a complete backup here.`);
+    const partial = ["financeNative", "pythonNative", "atlasNative"].map((k) => ({ k, at: info.scopes[k] })).filter((x) => x.at).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    if (partial) {
+      let line = `Latest native/partial download: ${EXPORT_SCOPE_LABELS[partial.k]} — ${formatExportDate(partial.at)}.`;
+      const pq = info.quality?.[partial.k];
+      if (pq && !pq.complete) line += " It was not a confirmed complete backup of current work in that scope.";
+      parts.push(line);
+    }
+    if (info.problem) parts.push(info.problem);
+  }
+  if (exportMetaWriteError) parts.push(exportMetaWriteError);
+  return parts.join(" ");
+}
+function renderSavePanel(summary = globalSaveStatus()) {
+  const panel = $("saveIndicatorPanel");
+  if (!panel) return;
+  const rows = summary.engines
+    .map((e) => `<li data-save-engine="${esc(e.key)}" data-state="${esc(e.state)}"><strong>${esc(e.label)}</strong> — ${esc(e.state === "saved" ? "Saved on this device" : e.text)}</li>`)
+    .join("");
+  const resume = document.querySelector('#warning [data-action="resume-writing"]');
+  panel.innerHTML = `<div class="sectionhead"><h2>Save status</h2><button type="button" class="btn small" data-action="save-indicator-close" aria-label="Close save status">Close</button></div>
+    <p class="tiny" role="status"><strong>${esc(summary.label)}</strong>${summary.state === "saved" ? "" : " — " + esc(summary.detail)}</p>
+    <ul class="tiny save-engine-list">${rows}</ul>
+    <p class="tiny muted">Saving keeps your work in this browser. A backup download is a separate file copied at one moment; later changes are not in that file and Academy cannot confirm that a downloaded file was written to disk.</p>
+    <p class="tiny" id="savePanelBackupSummary"><strong>Last backup download initiated:</strong> ${esc(lastBackupPanelSummaryText())}</p>
+    <div class="actions">${btn("Open Backup", "backup")}${btn("Export Finance now", "global-export-finance")}${btn("Export Python now", "global-export-python")}${atlasUI ? btn("Export ATLAS now", "global-export-atlas") : ""}${resume ? btn("Resume saving here", "resume-writing") : ""}</div>`;
+}
+function updateSaveIndicator() {
+  const btn = $("saveIndicator");
+  if (!btn) return;
+  const summary = globalSaveStatus();
+  if (btn.dataset.saveState !== summary.state) btn.dataset.saveState = summary.state;
+  const full = btn.querySelector(".save-full");
+  const short = btn.querySelector(".save-short");
+  if (full && full.textContent !== summary.label) full.textContent = summary.label;
+  if (short && short.textContent !== summary.shortLabel) short.textContent = summary.shortLabel;
+  const aria = `Save status: ${summary.label}. Open save status details`;
+  if (btn.getAttribute("aria-label") !== aria) btn.setAttribute("aria-label", aria);
+  const title = `${summary.label} — open save status details`;
+  if (btn.getAttribute("title") !== title) btn.setAttribute("title", title);
+  const live = $("saveIndicatorLive");
+  if (live && summary.label !== saveLastAnnounced) {
+    saveLastAnnounced = summary.label;
+    const concerned = summary.engines.find((e) => e.state !== "saved" && e.state !== "not-enabled" && e.state !== "saving" && e.state !== "loading");
+    live.textContent = summary.state === "saved"
+      ? `Save status: ${summary.label}.`
+      : `Save status: ${summary.label}${concerned ? ` — ${concerned.label}` : ""}. Open save status for details.`;
+  }
+  if (savePanelOpen) renderSavePanel(summary);
+}
+function scheduleSaveIndicatorUpdate() {
+  if (saveIndicatorScheduled) return;
+  saveIndicatorScheduled = true;
+  const run = () => {
+    saveIndicatorScheduled = false;
+    try {
+      updateSaveIndicator();
+    } catch {}
+  };
+  if (typeof queueMicrotask === "function") queueMicrotask(run);
+  else setTimeout(run, 0);
+}
+function setSavePanelOpen(open, restoreFocus = false) {
+  const panel = $("saveIndicatorPanel");
+  const btn = $("saveIndicator");
+  savePanelOpen = Boolean(open);
+  if (panel) panel.hidden = !savePanelOpen;
+  if (btn) btn.setAttribute("aria-expanded", String(savePanelOpen));
+  if (savePanelOpen) {
+    if (searchOpen) closeGlobalSearch(false);
+    renderSavePanel(globalSaveStatus());
+  } else if (restoreFocus) btn?.focus();
+}
+
+// Search and save-panel keyboard handling (registered once, capture phase).
+document.addEventListener("keydown", (e) => {
+  if (searchOpen) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      closeGlobalSearch();
+      return;
+    }
+    if (e.key === "Tab") {
+      const dialog = document.querySelector("#globalSearch .search-dialog");
+      const focusables = dialog ? [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')].filter((el) => el.getClientRects().length > 0) : [];
+      if (focusables.length) {
+        const idx = focusables.indexOf(document.activeElement);
+        const next = e.shiftKey ? (idx <= 0 ? focusables.length - 1 : idx - 1) : (idx < 0 || idx === focusables.length - 1 ? 0 : idx + 1);
+        e.preventDefault();
+        focusables[next].focus();
+      }
+      return;
+    }
+    const input = $("globalSearchInput");
+    if (e.target === input) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (searchResults.length) updateSearchActive((searchActive + 1) % searchResults.length);
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (searchResults.length) updateSearchActive(searchActive <= 0 ? searchResults.length - 1 : searchActive - 1);
+        return;
+      }
+      if (e.key === "Enter" && searchActive >= 0) {
+        e.preventDefault();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        activateSearchResult(searchActive);
+        return;
+      }
+    } else if (e.target?.closest?.("#globalSearchResults")) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const buttons = [...document.querySelectorAll("#globalSearchResults .search-result")];
+        const idx = buttons.indexOf(e.target.closest(".search-result"));
+        const next = e.key === "ArrowDown" ? Math.min(buttons.length - 1, idx + 1) : Math.max(0, idx - 1);
+        if (buttons[next]) {
+          updateSearchActive(next);
+          buttons[next].focus();
+        }
+        return;
+      }
+    }
+    return;
+  }
+  if (savePanelOpen && e.key === "Escape") {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    setSavePanelOpen(false, true);
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+    if (e.defaultPrevented) return;
+    const target = e.target instanceof Element ? e.target : null;
+    // CodeMirror has its own Ctrl-K command: never intercept it inside that editor.
+    if (target?.closest?.(".cm-editor")) return;
+    e.preventDefault();
+    openGlobalSearch();
+  }
+}, true);
+
+// Search / save-panel click actions and outside-click handling.
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target : null;
+  const action = target?.closest?.("[data-action]")?.dataset.action;
+  if (action === "global-search-open") {
+    e.preventDefault();
+    openGlobalSearch();
+    return;
+  }
+  if (action === "global-search-close") {
+    e.preventDefault();
+    closeGlobalSearch();
+    return;
+  }
+  if (action === "search-result") {
+    e.preventDefault();
+    const idx = Number(target.closest("[data-search-index]")?.dataset.searchIndex);
+    activateSearchResult(idx);
+    return;
+  }
+  if (action === "search-example") {
+    e.preventDefault();
+    openSearchExample(target.closest("[data-query]")?.dataset.query ?? "");
+    return;
+  }
+  if (action === "save-indicator") {
+    e.preventDefault();
+    setSavePanelOpen(!savePanelOpen);
+    return;
+  }
+  if (action === "save-indicator-close") {
+    e.preventDefault();
+    setSavePanelOpen(false, true);
+    return;
+  }
+  if (searchOpen && target?.id === "globalSearch") closeGlobalSearch();
+  if (savePanelOpen && !target?.closest?.("#saveIndicatorPanel") && !target?.closest?.("#saveIndicator")) setSavePanelOpen(false);
+});
+
+document.addEventListener("input", () => scheduleSaveIndicatorUpdate());
+document.addEventListener("change", () => scheduleSaveIndicatorUpdate());
+document.addEventListener("submit", () => queueMicrotask(scheduleSaveIndicatorUpdate));
+document.addEventListener("click", () => queueMicrotask(scheduleSaveIndicatorUpdate));
+window.addEventListener("pageshow", () => scheduleSaveIndicatorUpdate());
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) scheduleSaveIndicatorUpdate();
+});
+const saveStateObserver = new MutationObserver(() => scheduleSaveIndicatorUpdate());
+for (const id of ["main", "warning", "recovery"]) {
+  const el = $(id);
+  if (el)
+    saveStateObserver.observe(el, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-state", "data-save-state", "data-result", "data-save-engine", "class"],
+    });
+}
+
+scheduleSaveIndicatorUpdate();
 function start(writable) {
   tabWritable = writable;
   let storage;
   try {
     storage = window.localStorage;
   } catch {}
+  financeBlockedMessage = null;
   store = openStore(
     storage,
     writable,
-    (message) => ($("warning").textContent = message),
+    (message) => {
+      financeBlockedMessage = message;
+      $("warning").textContent = message;
+      scheduleSaveIndicatorUpdate();
+    },
   );
   state = store.state;
   $("recovery").innerHTML = recovery();
@@ -1088,6 +3419,8 @@ function start(writable) {
   returnMode = Object.keys(state.pending).at(-1);
   render();
   pythonUI.prepare();
+  atlasUI?.prepare();
+  refreshTodayData(true);
 }
 // QA-002: a read-only tab waits for the lock. When the other tab closes,
 // this tab gets the lock (so no third tab can take it) and offers to resume
@@ -1099,7 +3432,7 @@ function waitForLock() {
   navigator.locks
     .request(LOCK, () => {
       $("warning").innerHTML =
-        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code on screen is kept. Finance Lab answers given in this tab since it became read-only are not.</span>`;
+        `The other Skilltrail tab was closed. This tab can save again once it is reloaded from what is saved. ${btn("Resume saving here", "resume-writing")}<span class="tiny"> Python code and ATLAS drafts on screen are kept. Finance Lab answers and new ATLAS checks/help given in this tab since it became read-only are not.</span>`;
       return holdUntilLeaving();
     })
     .catch(() => {});

@@ -17,6 +17,10 @@ export const icons = {
   search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
   ai: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
   backup: '<path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v3h14v-3"/>',
+  passport: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17h7"/>',
+  settings:
+    '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
 };
 
 export const icon = (k) =>
@@ -47,10 +51,37 @@ export const labRows = (labs, all = false) =>
     )
     .join("")}</div>`;
 
-export const navHtml = (items, active) =>
+// Sidebar navigation (Sentier V2): main destinations first, then secondary
+// entries. Buttons keep legacy action names where tests/deep links depend on
+// them and expose a stable `data-nav` key for the Sentier screen.
+export const navHtml = (items, active) => {
+  let html = "";
+  let lastGroup = null;
+  let openSec = false;
+  for (const item of items) {
+    if (item.group && item.group !== lastGroup) {
+      if (openSec) {
+        html += "</div>";
+        openSec = false;
+      }
+      lastGroup = item.group;
+      if (item.group === "secondary") {
+        html += '<div class="nav-sec">';
+        openSec = true;
+      } else {
+        html += `<div class="navlabel">${esc(item.groupLabel ?? item.group)}</div>`;
+      }
+    }
+    html += `<button class="nav ${active === item.key ? "active" : ""}" type="button" ${active === item.key ? 'aria-current="page"' : ""} data-action="${esc(item.action)}" data-nav="${esc(item.key)}" aria-label="${esc(item.label)}${item.sub ? " — " + esc(item.sub) : ""}"${item.tip ? ` title="${esc(item.tip)}"` : ""}>${icon(item.icon)}<span>${esc(item.label)}${item.sub ? `<small>${esc(item.sub)}</small>` : ""}</span></button>`;
+  }
+  if (openSec) html += "</div>";
+  return html;
+};
+
+export const tabbarHtml = (items, active) =>
   items
     .map(
-      ([k, l], i) =>
-        `${i === 0 ? '<div class="navlabel">Workspace</div>' : i === 5 ? '<div class="navlabel">Knowledge</div>' : ""}<button class="nav ${active === k ? "active" : ""}" ${active === k ? 'aria-current="page"' : ""} data-action="${k}">${icon(k)}${esc(l)}</button>`,
+      (item) =>
+        `<button class="tab ${active === item.key ? "active" : ""}" type="button" ${active === item.key ? 'aria-current="page"' : ""} data-action="${esc(item.action)}" data-nav="${esc(item.key)}" aria-label="${esc(item.label)}">${icon(item.icon)}<span>${esc(item.label)}</span></button>`,
     )
     .join("");

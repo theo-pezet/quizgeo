@@ -1,4 +1,4 @@
-"""Build two static QA bundles. No network, credentials or deployment here."""
+"""Build two static QA7 bundles. No network, credentials or deployment here."""
 import hashlib
 import json
 import os
@@ -11,21 +11,24 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ACADEMY = ROOT / "academy"
 OUT = ROOT / "qa-dist"
-RELEASE = "qa6"
+RELEASE = "qa7"
 HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
-# QA6 approved product (P6: deployed QA5 product P5 plus FORGE final review
-# fixes QA-005, QA-006 including review 03 temporal validity, and UX-005).
+# QA7-PKG-001: include exactly these three approved OFL font licences, never all TXT files.
+FONT_LICENSES = {"fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/NunitoSans-OFL.txt"}
+# QA7 approved product (P7: Sentier V2 Integration 05 accepted candidate).
 # The bundle must equal this commit, apart from the deployment tooling listed
 # below; verify-qa.py independently pins the same product and refuses any
-# difference outside the reviewed QA fixes list (empty for QA6: the QA fixes
-# belong to the pinned product itself).
-PRODUCT = "855d41b5b82263d1eaf2f795fadee6c4d7813ae5"
+# difference outside the reviewed QA fixes list (empty for QA7: the QA fixes
+# belong to the pinned product itself). Experimental ATLAS HTML/CSS and
+# JavaScript modules stay in the product behind their loopback/opt-in gates;
+# no JavaScript Runner or QuickJS asset may enter either hosted bundle.
+PRODUCT = "2c0485a9c939d772fee549236d3d8edc46cb5a4a"
 requested = os.environ.get("QA_PRODUCT_COMMIT")
 if requested and requested != PRODUCT:
-    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA6 product is pinned to " + PRODUCT)
+    raise SystemExit("QA_PRODUCT_COMMIT override refused: QA7 product is pinned to " + PRODUCT)
 TOOLING = [":(exclude)academy/tools/build-qa.py", ":(exclude)academy/tools/verify-qa.py", ":(exclude)academy/tools/check-qa-live.py", ":(exclude)academy/deploy", ":(exclude)academy/DEPLOY-QA.md"]
 
 
@@ -100,6 +103,43 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def require_experimental_hosted_boundaries(app, runner):
+    """Keep experimental JavaScript Runner/prototype assets out of hosted bundles."""
+    config_path = app / "atlas" / "js-runner-origin.json"
+    if not config_path.is_file():
+        raise SystemExit("QA7 packaging: academy/atlas/js-runner-origin.json missing from the hosted Academy bundle")
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"QA7 packaging: academy/atlas/js-runner-origin.json unreadable: {exc}")
+    if config != {"runnerOrigin": None}:
+        raise SystemExit(
+            "QA7 packaging: hosted Academy bundle must keep academy/atlas/js-runner-origin.json at runnerOrigin null "
+            "(the experimental JavaScript Runner cannot be configured in hosted packaging)."
+        )
+    for root, label in ((app, "academy"), (runner, "runner")):
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(root).as_posix()
+            lower = rel.lower()
+            parts = pathlib.PurePosixPath(lower).parts
+            forbidden = (
+                "quickjs" in lower
+                or "prototype" in lower
+                or "atlas-js-isolation" in lower
+                or lower.endswith(".test.mjs")
+                or any(part in {"tests", "tools", "deploy"} for part in parts)
+                or lower in {"runner.js", "worker.js", "serve-atlas-js.py"}
+            )
+            if label == "academy" and (lower.endswith(".wasm") or "pyodide" in parts):
+                forbidden = True
+            if label == "runner" and lower.endswith(".wasm") and rel != "pyodide/pyodide.asm.wasm":
+                forbidden = True
+            if forbidden:
+                raise SystemExit(f"QA7 packaging: development/experimental-runner artifact refused in {label} bundle: {rel}")
+
+
 def main():
     require_clean_tracked_academy()
     if OUT.exists():
@@ -116,7 +156,7 @@ def main():
             continue
         if rel.parts[0] == "vendor" and rel.as_posix() not in {"vendor/codemirror/codemirror.bundle.mjs", "vendor/codemirror/LICENSES.txt"}:
             continue
-        if rel.suffix in {".html", ".css", ".mjs", ".js", ".json", ".csv", ".svg", ".png", ".webp", ".woff2"} or rel.name == "LICENSES.txt":
+        if rel.suffix in {".html", ".css", ".mjs", ".js", ".json", ".csv", ".svg", ".png", ".webp", ".woff2"} or rel.name == "LICENSES.txt" or rel.as_posix() in FONT_LICENSES:
             copy_committed(name, app / rel)
     for name in ("index.html", "runner.mjs", "worker.mjs", "sw.js", "harness.py"):
         copy_committed("academy/python-runner/" + name, runner / name)
@@ -155,6 +195,7 @@ def main():
     })
     (app / "_headers").write_bytes(committed_text("academy/_headers.example").replace("RUNNER_ORIGIN", RUNNER).encode("utf-8"))
     (runner / "_headers").write_bytes(committed_text("academy/python-runner/_headers").replace("https://academy.example.org", HOST).encode("utf-8"))
+    require_experimental_hosted_boundaries(app, runner)
     for root in (app, runner):
         files = sorted(p for p in root.rglob("*") if p.is_file())
         if len(files) > 20000 or any(p.stat().st_size > 25 * 1024**2 for p in files):
