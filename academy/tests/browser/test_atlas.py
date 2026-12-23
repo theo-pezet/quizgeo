@@ -498,7 +498,7 @@ def test_atlas_passport_rejected_validation_attempt_not_credited_and_warns(apage
       state.drafts['atlas.bulk-last'] = { html: '', css: '', updatedAt: now };
       const emptyBytes = enc.encode(JSON.stringify(state)).length;
       if (emptyBytes >= 4000000) throw Error('seed already at limit');
-      const chars = Math.min(20000, Math.floor((4000000 - emptyBytes - 350) / 3));
+      const chars = Math.min(20000, Math.floor((4000000 - emptyBytes - 700) / 3));
       state.drafts['atlas.bulk-last'].html = cjk.repeat(chars);
       const text = JSON.stringify(state);
       const bytes = enc.encode(text).length;
@@ -826,7 +826,7 @@ def test_atlas_persists_drafts_history_attempts_help_and_progress_after_reload(a
     assert state["meta"]["schema"] == "skilltrail.atlas" and state["meta"]["version"] == 2
     doc = state["state"]["doc"]
     assert doc["schema"] == "skilltrail.atlas" and doc["version"] == 2
-    assert doc["javascript"]["schema"] == "skilltrail.atlas.javascript" and doc["javascript"]["version"] == 1
+    assert doc["javascript"]["schema"] == "skilltrail.atlas.javascript" and doc["javascript"]["version"] == 2
     assert "persisted marker plus edit." in doc["drafts"]["atlas.css-box-model"]["html"]
     assert doc["drafts"]["atlas.company-page"]["html"] and doc["drafts"]["atlas.company-page"]["css"]
     revisions = doc["revisions"]["atlas.css-box-model"]
@@ -1199,7 +1199,7 @@ def test_atlas_native_backup_export_restore_blank_profile_and_double_import(apag
     assert backup["format"] == "skilltrail.atlas.backup" and backup["version"] == 2
     data = backup["data"]
     assert data["schema"] == "skilltrail.atlas" and data["version"] == 2
-    assert data["javascript"]["schema"] == "skilltrail.atlas.javascript" and data["javascript"]["version"] == 1
+    assert data["javascript"]["schema"] == "skilltrail.atlas.javascript" and data["javascript"]["version"] == 2
     sol = solution(p, "atlas.html-document")
     assert data["drafts"]["atlas.html-document"]["html"] == sol["html"]
     assert len(data["revisions"]["atlas.html-document"]) >= 1

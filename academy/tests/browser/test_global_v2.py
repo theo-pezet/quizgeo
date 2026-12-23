@@ -80,12 +80,21 @@ def expected_atlas_doc(state=None):
         "version": 2,
         "javascript": {
             "schema": "skilltrail.atlas.javascript",
-            "version": 1,
+            "version": 2,
             "drafts": {},
             "revisions": {},
             "attempts": [],
             "assistanceEvents": [],
-            "preferences": {"lastActivityId": None},
+            "preferences": {"lastActivityId": None, "lastScope": "module2"},
+            "module3": {
+                "schema": "skilltrail.atlas.javascript.module3",
+                "version": 1,
+                "drafts": {},
+                "revisions": {},
+                "attempts": [],
+                "assistanceEvents": [],
+                "preferences": {"lastActivityId": None},
+            },
         },
     }
 
@@ -296,7 +305,7 @@ def test_global_v2_complete_export_blank_origin_restore_unicode_and_double_impor
         assert inv["python"]["counts"]["projects"] == 1 and inv["python"]["counts"]["attempts"] == 4
         assert inv["atlas"]["counts"] == {
             "attempts": 1, "helpEvents": 1, "drafts": 1, "revisions": 2,
-            "javascript": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0},
+            "javascript": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0, "module3": {"drafts": 0, "revisions": 0, "attempts": 0, "assistanceEvents": 0}},
         }
         assert inv["preferences"]["counts"]["keys"] == 2
         assert "é 漢 😀" in raw

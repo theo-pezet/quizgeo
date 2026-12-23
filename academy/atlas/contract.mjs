@@ -20,11 +20,13 @@ import {
   ATLAS_JS_STATE_VERSION as JS_STATE_VERSION,
   ATLAS_JS_STORAGE_CONTRACT,
   createAtlasJsData,
+  migrateAtlasJsData,
   validateAtlasJsData,
   atlasJsRecordIds,
   previewAtlasJsMerge,
   mergeAtlasJsData,
 } from "./js-storage.mjs";
+import { getAtlasJsDomItem, getAtlasJsDomReferential } from "./js-dom-curriculum.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -71,7 +73,7 @@ export const ATLAS_EVIDENCE_POLICY = Object.freeze({
   rule: "For a whole work item, an attempt is independent only when every deterministic check passes and no hint was opened for that activity before the attempt. Any hint makes the attempt solved with guidance, never independent. Skill credit follows creditRule: only the checks mapped to that skill and the integrity gates decide which skills a partial project demonstrates.",
   creditRule: "A skill is credited only from a recorded deterministic check attempt when every integrity gate passes and every check mapped to that skill in its frozen referential passes. A partially successful project credits only the skills whose mapped checks passed, never all of its skills automatically. A failed gate credits no skill.",
   executionRule: "Typing in the editor, saving a draft, updating the preview or running the page is not evidence: only a recorded check attempt can credit a skill.",
-  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental referentials @1/@2 are kept in history and never credit retroactively. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
+  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental Module 2 referentials @1/@2 and every Module 3 experimental referential @1/@2/@3 are kept in local history and never credit the passport or any durable skill retroactively; Module 3 attempts are saved as experimental local practice only. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
   retentionClaim: false,
   retentionLabel: "Retention not assessed yet",
   retentionRule: "Retention is not claimed: Modules 0, 1 and 2 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
@@ -407,10 +409,12 @@ export function serializeAtlasBackup(backup) {
 }
 
 // Document migrations. Version 1 (HTML/CSS only) migrates non-destructively to
-// version 2 by adding an empty, versioned `javascript` persistence section and
-// preserving every HTML/CSS record as-is. A newer saved version is refused
-// (left untouched) rather than misread; older unknown versions are never
-// guessed.
+// version 2 by adding the current versioned `javascript` persistence section
+// and preserving every HTML/CSS record as-is. A v2 state whose nested
+// `javascript` section is still schema v1 is upgraded in memory by adding the
+// isolated Module 3 subsection (`javascript` v1 -> v2). A newer saved version
+// (state or nested section) is refused (left untouched) rather than misread;
+// older unknown versions are never guessed.
 export function migrateAtlasStateDocument(doc) {
   if (!isRecord(doc)) throw Error("ATLAS state: expected an object.");
   if (doc.schema !== ATLAS_STATE_SCHEMA) throw Error("ATLAS state: schema must be " + ATLAS_STATE_SCHEMA);
@@ -418,7 +422,15 @@ export function migrateAtlasStateDocument(doc) {
   if (doc.version > ATLAS_STATE_VERSION) {
     throw Object.assign(Error("ATLAS state: unsupported version " + doc.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
   }
-  if (doc.version === ATLAS_STATE_VERSION) return doc;
+  if (doc.version === ATLAS_STATE_VERSION) {
+    if (!isRecord(doc.javascript)) return doc;
+    if (doc.javascript.version === JS_STATE_VERSION) return doc;
+    const js = migrateAtlasJsData(doc.javascript);
+    if (js === doc.javascript) return doc;
+    const upgraded = cloneAtlasState(doc);
+    upgraded.javascript = js;
+    return upgraded;
+  }
   if (doc.version === ATLAS_STATE_VERSION_V1) {
     const migrated = cloneAtlasState(doc);
     migrated.version = ATLAS_STATE_VERSION;
@@ -602,9 +614,10 @@ export function validateAtlasStateStructure(doc) {
 }
 
 export function exportAtlasBackup(state, exportedAt = new Date().toISOString(), { allowUnknownReferences = true } = {}) {
-  validateAtlasState(state, { allowUnknownReferences });
+  const normalized = migrateAtlasStateDocument(cloneAtlasState(state));
+  validateAtlasState(normalized, { allowUnknownReferences });
   if (!isValidAtlasDate(exportedAt)) throw Error("ATLAS backup: exportedAt must be a real ISO 8601 date-time string.");
-  const backup = { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt, data: cloneAtlasState(state) };
+  const backup = { format: ATLAS_BACKUP_FORMAT, version: ATLAS_BACKUP_VERSION, exportedAt, data: normalized };
   const bytes = utf8ByteLength(serializeAtlasBackup(backup));
   if (bytes > ATLAS_LIMITS.backupBytes) {
     throw Error("ATLAS backup: export is " + bytes.toLocaleString("en-GB") + " UTF-8 bytes after JSON indentation, above the " + ATLAS_LIMITS.backupBytes.toLocaleString("en-GB") + "-byte limit. No backup file was produced.");
@@ -627,15 +640,15 @@ export function parseAtlasBackup(doc) {
     // A raw historical v1 file contains a v1 ATLAS state and is migrated in
     // memory. A v2 state inside a v1 envelope is the normalized output of this
     // same parser, kept parseable so preview/merge compose without a reparse
-    // failure. A future state version is still refused as newer.
+    // failure. A future state version is still refused as newer. A nested
+    // historical `javascript` v1 section is upgraded in memory.
     if (doc.data.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + doc.data.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
-    if (doc.data.version === ATLAS_STATE_VERSION) data = cloneAtlasState(doc.data);
-    else if (doc.data.version === ATLAS_STATE_VERSION_V1) data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
+    if (doc.data.version === ATLAS_STATE_VERSION || doc.data.version === ATLAS_STATE_VERSION_V1) data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
     else throw Error("ATLAS backup: version 1 backup must contain a version 1 ATLAS state.");
   } else {
     if (doc.data.version > ATLAS_STATE_VERSION) throw Object.assign(Error("ATLAS state: unsupported version " + doc.data.version + " (written by a newer version; left untouched)"), { name: "AtlasNewerVersionError" });
     if (doc.data.version !== ATLAS_STATE_VERSION) throw Error("ATLAS backup: version 2 backup must contain a version 2 ATLAS state.");
-    data = cloneAtlasState(doc.data);
+    data = migrateAtlasStateDocument(cloneAtlasState(doc.data));
   }
   // Preserve unknown historical activity references structurally, but never
   // credit them (see creditedSkills) — they remain visible facts without skills.
@@ -648,6 +661,7 @@ export function parseAtlasBackup(doc) {
 const canonical = (x) => JSON.stringify(x);
 
 export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } = {}) {
+  current = migrateAtlasStateDocument(cloneAtlasState(current));
   validateAtlasStateStructure(current);
   let backup;
   if (alreadyParsed) {
@@ -738,6 +752,7 @@ export function previewAtlasMerge(current, backupDoc, { alreadyParsed = false } 
 }
 
 export function mergeAtlasBackup(current, backupDoc) {
+  current = migrateAtlasStateDocument(cloneAtlasState(current));
   validateAtlasStateStructure(current);
   const backup = parseAtlasBackup(backupDoc);
   const report = previewAtlasMerge(current, backupDoc);
@@ -983,9 +998,7 @@ export function atlasEvidence(state) {
     if (index < 0) throw Error("unreachable");
   }
   const jsAttempts = Array.isArray(state.javascript?.attempts) ? state.javascript.attempts : [];
-  for (const attempt of jsAttempts) {
-    const item = getAtlasJsCurriculumItem(attempt.activityId);
-    const ref = jsAttemptReference(attempt);
+  const pushExperimentalJsAttempt = (attempt, item, ref, sourceModule) => {
     const known = Boolean(ref);
     const durable = ref?.durableCredit === true;
     const experimentalRef = known && !durable;
@@ -1009,6 +1022,7 @@ export function atlasEvidence(state) {
       durable,
       experimental: experimentalRef,
       source: "javascript",
+      ...(sourceModule === "module3" ? { module: "module3" } : {}),
       title: item?.title ?? attempt.activityId,
       kind: item?.kind ?? "activity",
       storedPassed: attempt.status === "passed",
@@ -1040,6 +1054,12 @@ export function atlasEvidence(state) {
         source: "javascript",
       });
     }
+  };
+  for (const attempt of jsAttempts) pushExperimentalJsAttempt(attempt, getAtlasJsCurriculumItem(attempt.activityId), jsAttemptReference(attempt), "module2");
+  for (const attempt of state.javascript?.module3?.attempts ?? []) {
+    const item = getAtlasJsDomItem(attempt.activityId);
+    const ref = item ? getAtlasJsDomReferential(item, attempt.version) : null;
+    pushExperimentalJsAttempt(attempt, item, ref, "module3");
   }
   combined.sort((a, b) => (a.time === b.time ? a.seq - b.seq : a.time - b.time));
   const attempts = combined.map((entry) => entry.row);

@@ -31,6 +31,7 @@ import { isAtlasJsWorkspaceRequested } from "./activation.mjs";
 import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 import { newAtlasJsId, createAtlasJsAttemptFromSummary } from "./js-storage.mjs";
 import { getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
+import { getAtlasJsDomItem } from "./js-dom-curriculum.mjs";
 
 let idCounter = 0;
 function newId(prefix) {
@@ -186,6 +187,7 @@ export function createAtlasUI(ctx) {
   }
 
   // --- JavaScript Module 2 persistence helpers (same shell lifecycle) -------
+  const getAnyJsItem = (id) => getAtlasJsCurriculumItem(id) ?? getAtlasJsDomItem(id);
   function readSessionMap(key) {
     try {
       const value = JSON.parse(sessionStorage.getItem(key) ?? "null");
@@ -299,10 +301,11 @@ export function createAtlasUI(ctx) {
     return list;
   }
   function confirmedJsAssistanceIds() {
-    return new Set((store?.confirmedSnapshot?.().javascript?.assistanceEvents ?? []).map((event) => event.id));
+    const js = store?.confirmedSnapshot?.().javascript;
+    return new Set([...(js?.assistanceEvents ?? []), ...(js?.module3?.assistanceEvents ?? [])].map((event) => event.id));
   }
   function validJsDraftEdit(edit) {
-    return Boolean(edit && getAtlasJsCurriculumItem(edit.id) && typeof edit.code === "string" && edit.code.length <= ATLAS_LIMITS.jsCodeChars);
+    return Boolean(edit && getAnyJsItem(edit.id) && typeof edit.code === "string" && edit.code.length <= ATLAS_LIMITS.jsCodeChars);
   }
   function noteUnsavedJs(edit, at = new Date().toISOString()) {
     if (!validJsDraftEdit(edit)) return 0;
@@ -338,11 +341,11 @@ export function createAtlasUI(ctx) {
   function collectUnsavedJsCandidates() {
     const candidates = new Map();
     for (const [id, d] of Object.entries(readSessionMap(JS_DRAFT_KEY))) {
-      if (!getAtlasJsCurriculumItem(id) || typeof d?.code !== "string") continue;
+      if (!getAnyJsItem(id) || typeof d?.code !== "string") continue;
       candidates.set(id, { code: d.code, at: typeof d.at === "string" ? d.at : "", seq: Number(d.seq) || 0 });
     }
     for (const [id, d] of unsavedJsDrafts) {
-      if (!getAtlasJsCurriculumItem(id)) continue;
+      if (!getAnyJsItem(id)) continue;
       candidates.set(id, { ...d });
     }
     if (validJsDraftEdit(pendingJsEdit)) {
@@ -361,7 +364,7 @@ export function createAtlasUI(ctx) {
   }
   function loadSessionJsMaps() {
     for (const [id, d] of Object.entries(readSessionMap(JS_DRAFT_KEY))) {
-      if (!getAtlasJsCurriculumItem(id) || typeof d?.code !== "string" || d.code.length > ATLAS_LIMITS.jsCodeChars) continue;
+      if (!getAnyJsItem(id) || typeof d?.code !== "string" || d.code.length > ATLAS_LIMITS.jsCodeChars) continue;
       const seq = Number(d.seq) || 0;
       if (seq > jsEditSeq) jsEditSeq = seq;
       if (!unsavedJsDrafts.has(id) || (unsavedJsDrafts.get(id).seq ?? 0) < seq) {
@@ -447,7 +450,7 @@ export function createAtlasUI(ctx) {
     let jsFailureError = null;
     for (const id of Object.keys(jsDrafts)) {
       const d = jsDrafts[id];
-      if (!getAtlasJsCurriculumItem(id) || typeof d?.code !== "string" || d.code.length > ATLAS_LIMITS.jsCodeChars) {
+      if (!getAnyJsItem(id) || typeof d?.code !== "string" || d.code.length > ATLAS_LIMITS.jsCodeChars) {
         delete jsDrafts[id];
         continue;
       }
@@ -837,9 +840,10 @@ export function createAtlasUI(ctx) {
     });
   }
 
-  function setJsPreference(lastActivityId) {
+  function setJsPreference(lastActivityId, moduleId = undefined) {
     if (!store) return Promise.resolve({ ok: false, error: Error("ATLAS storage is not ready.") });
-    return trackJsWrite(store.setJsPreference({ lastActivityId }), null, { kind: "preference" });
+    const scope = moduleId ?? (typeof lastActivityId === "string" ? (getAtlasJsCurriculumItem(lastActivityId) ? "module2" : "module3") : undefined);
+    return trackJsWrite(store.setJsPreference({ lastActivityId, scope }), null, { kind: "preference" });
   }
 
   const jsPersistence = {
@@ -857,15 +861,19 @@ export function createAtlasUI(ctx) {
       const snapshot = store?.confirmedSnapshot?.() ?? (store?.doc ? structuredClone(store.doc) : null);
       return snapshot?.javascript ?? null;
     },
-    getAssistanceEvents() {
-      const events = store?.jsAssistanceEvents?.() ?? [];
+    getAssistanceEvents(moduleId = "all") {
+      const events = moduleId === "module2"
+        ? (store?.jsAssistanceEvents?.("module2") ?? [])
+        : moduleId === "module3"
+          ? (store?.jsAssistanceEvents?.("module3") ?? [])
+          : [...(store?.jsAssistanceEvents?.("module2") ?? []), ...(store?.jsAssistanceEvents?.("module3") ?? [])];
       for (const pending of readPendingJsAssistance()) {
         if (!events.some((event) => event.id === pending.id)) events.push(pending);
       }
       return events;
     },
-    getPreferences() {
-      return store?.jsPreferences?.() ?? { lastActivityId: null };
+    getPreferences(moduleId = "module2") {
+      return store?.jsPreferences?.(moduleId) ?? { lastActivityId: null };
     },
     statusHtml: () => saveStatusHtml(),
     storageNoticeHtml: () => storageNoticeHtml(),
@@ -978,7 +986,7 @@ export function createAtlasUI(ctx) {
     return `<div id="atlasImportBox" role="status">
   <p class="tiny"><strong>${esc(fileName)}</strong> · ATLAS backup v${backup.version} · exported ${esc(String(backup.exportedAt).slice(0, 10))} · ${Number(size).toLocaleString("en-GB")} bytes</p>
   <p><strong>${preview.totals.added} new record${preview.totals.added === 1 ? "" : "s"}</strong> to add · ${preview.totals.duplicates} already here · ${preview.totals.conflicts} conflict${preview.totals.conflicts === 1 ? "" : "s"} (your current versions will be kept)${preview.dropped ? ` · ${preview.dropped} old revision${preview.dropped === 1 ? "" : "s"} would exceed the history cap` : ""}.</p>
-  <p class="tiny">Drafts: ${preview.drafts.added} new, ${preview.drafts.duplicates} duplicates, ${preview.drafts.conflicts} conflicts · Revisions: ${preview.revisions.added} new, ${preview.revisions.duplicates} duplicates, ${preview.revisions.conflicts} conflicts · Attempts: ${preview.attempts.added} new, ${preview.attempts.duplicates} duplicates, ${preview.attempts.conflicts} conflicts · Help: ${preview.helpEvents.added} new, ${preview.helpEvents.duplicates} duplicates, ${preview.helpEvents.conflicts} conflicts${preview.javascript ? ` · JavaScript: ${preview.javascript.drafts.added} draft${preview.javascript.drafts.added === 1 ? "" : "s"}, ${preview.javascript.revisions.added} revision${preview.javascript.revisions.added === 1 ? "" : "s"}, ${preview.javascript.attempts.added} attempt${preview.javascript.attempts.added === 1 ? "" : "s"}, ${preview.javascript.assistanceEvents.added} assistance event${preview.javascript.assistanceEvents.added === 1 ? "" : "s"} new; ${preview.javascript.totals.duplicates} duplicate${preview.javascript.totals.duplicates === 1 ? "" : "s"}; ${preview.javascript.totals.conflicts} conflict${preview.javascript.totals.conflicts === 1 ? "" : "s"}` : ""}</p>
+  <p class="tiny">Drafts: ${preview.drafts.added} new, ${preview.drafts.duplicates} duplicates, ${preview.drafts.conflicts} conflicts · Revisions: ${preview.revisions.added} new, ${preview.revisions.duplicates} duplicates, ${preview.revisions.conflicts} conflicts · Attempts: ${preview.attempts.added} new, ${preview.attempts.duplicates} duplicates, ${preview.attempts.conflicts} conflicts · Help: ${preview.helpEvents.added} new, ${preview.helpEvents.duplicates} duplicates, ${preview.helpEvents.conflicts} conflicts${preview.javascript ? ` · JavaScript: ${preview.javascript.drafts.added} draft${preview.javascript.drafts.added === 1 ? "" : "s"}, ${preview.javascript.revisions.added} revision${preview.javascript.revisions.added === 1 ? "" : "s"}, ${preview.javascript.attempts.added} attempt${preview.javascript.attempts.added === 1 ? "" : "s"}, ${preview.javascript.assistanceEvents.added} assistance event${preview.javascript.assistanceEvents.added === 1 ? "" : "s"} new; ${preview.javascript.totals.duplicates} duplicate${preview.javascript.totals.duplicates === 1 ? "" : "s"}; ${preview.javascript.totals.conflicts} conflict${preview.javascript.totals.conflicts === 1 ? "" : "s"}` : ""}${preview.javascript?.module3 && (preview.javascript.module3.totals.added || preview.javascript.module3.totals.duplicates || preview.javascript.module3.totals.conflicts || preview.javascript.module3.dropped) ? ` · Module 3 experimental: ${preview.javascript.module3.drafts.added} draft${preview.javascript.module3.drafts.added === 1 ? "" : "s"}, ${preview.javascript.module3.revisions.added} revision${preview.javascript.module3.revisions.added === 1 ? "" : "s"}, ${preview.javascript.module3.attempts.added} attempt${preview.javascript.module3.attempts.added === 1 ? "" : "s"}, ${preview.javascript.module3.assistanceEvents.added} assistance event${preview.javascript.module3.assistanceEvents.added === 1 ? "" : "s"} new; ${preview.javascript.module3.totals.duplicates} duplicate${preview.javascript.module3.totals.duplicates === 1 ? "" : "s"}; ${preview.javascript.module3.totals.conflicts} conflict${preview.javascript.module3.totals.conflicts === 1 ? "" : "s"} (never credited)` : ""}</p>
   ${preview.conflicts.length ? `<p class="tiny"><strong>Conflicts (your current versions are kept):</strong> ${esc(conflictsText)}${preview.conflicts.length > 8 ? "; …" : ""}</p>` : ""}
   <div class="actions">${actionText}</div>
 </div>`;
@@ -987,11 +995,18 @@ export function createAtlasUI(ctx) {
   function jsPersistedSummaryHtml() {
     const js = store?.doc?.javascript;
     if (!js) return "";
-    const drafts = Object.keys(js.drafts ?? {}).length;
-    const revisions = Object.values(js.revisions ?? {}).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0);
-    const attempts = Array.isArray(js.attempts) ? js.attempts.length : 0;
-    const assistance = Array.isArray(js.assistanceEvents) ? js.assistanceEvents.length : 0;
-    if (!drafts && !revisions && !attempts && !assistance) return "";
+    const countContainer = (container) => {
+      const safe = container && typeof container === "object" ? container : {};
+      return {
+        drafts: Object.keys(safe.drafts ?? {}).length,
+        revisions: Object.values(safe.revisions ?? {}).reduce((n, list) => n + (Array.isArray(list) ? list.length : 0), 0),
+        attempts: Array.isArray(safe.attempts) ? safe.attempts.length : 0,
+        assistance: Array.isArray(safe.assistanceEvents) ? safe.assistanceEvents.length : 0,
+      };
+    };
+    const m2 = countContainer(js);
+    const m3 = countContainer(js.module3);
+    if (!m2.drafts && !m2.revisions && !m2.attempts && !m2.assistance && !m3.drafts && !m3.revisions && !m3.attempts && !m3.assistance) return "";
     const availability = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
     const reloadTarget = "return to a loopback <code>?atlas=1&amp;atlas-js=1</code> page with a valid local Runner configuration to open the editor again.";
     const reopenText = availability.ready
@@ -1001,7 +1016,11 @@ export function createAtlasUI(ctx) {
           ? `Checking the local JavaScript Runner configuration before the experimental JavaScript workspace can open; if it remains unavailable, ${reloadTarget}`
           : `The experimental JavaScript workspace is not available in this tab${availability.reason ? ` (${esc(availability.reason)})` : ""}; ${reloadTarget}`
         : "Open <code>?atlas=1&amp;atlas-js=1</code> on loopback to open the JavaScript editor again.";
-    return `<div class="notice" id="atlasJsPersistenceNotice" role="status"><strong>Saved JavaScript Module 2 work on this device:</strong> ${drafts} draft${drafts === 1 ? "" : "s"}, ${revisions} code revision${revisions === 1 ? "" : "s"}, ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} and ${assistance} assistance event${assistance === 1 ? "" : "s"}. It is kept in the same ATLAS IndexedDB document, preserved even when the JavaScript editor is disabled, and included in native ATLAS v2 and global version 2 backups. ${reopenText} Confirmed @3 Module 2 attempts appear as local practice evidence in the Skill passport; experimental @1/@2 history is never credited and stays local practice data, not a certificate.</div>`;
+    const m2Text = `<strong>Saved JavaScript Module 2 work on this device:</strong> ${m2.drafts} draft${m2.drafts === 1 ? "" : "s"}, ${m2.revisions} code revision${m2.revisions === 1 ? "" : "s"}, ${m2.attempts} evaluated attempt${m2.attempts === 1 ? "" : "s"} and ${m2.assistance} assistance event${m2.assistance === 1 ? "" : "s"}.`;
+    const m3Text = (m3.drafts || m3.revisions || m3.attempts || m3.assistance)
+      ? ` <strong>Saved experimental Module 3 work on this device:</strong> ${m3.drafts} draft${m3.drafts === 1 ? "" : "s"}, ${m3.revisions} code revision${m3.revisions === 1 ? "" : "s"}, ${m3.attempts} evaluated attempt${m3.attempts === 1 ? "" : "s"} and ${m3.assistance} assistance event${m3.assistance === 1 ? "" : "s"}; these Module 3 attempts are saved as experimental local practice only and never credit the Skill passport.`
+      : "";
+    return `<div class="notice" id="atlasJsPersistenceNotice" role="status">${m2Text}${m3Text} It is kept in the same ATLAS IndexedDB document, preserved even when the JavaScript editor is disabled, and included in native ATLAS v2 and global version 2 backups. ${reopenText} Confirmed @3 Module 2 attempts appear as local practice evidence in the Skill passport; experimental @1/@2 history and all Module 3 attempts are never credited and stay local practice data, not a certificate.</div>`;
   }
 
   function renderHome() {
@@ -1309,6 +1328,16 @@ export function createAtlasUI(ctx) {
         revisions: { ...report.javascript.revisions },
         attempts: { ...report.javascript.attempts },
         assistanceEvents: { ...report.javascript.assistanceEvents },
+        module3: report.javascript.module3 ? {
+          added: report.javascript.module3.totals.added,
+          duplicates: report.javascript.module3.totals.duplicates,
+          conflicts: report.javascript.module3.totals.conflicts,
+          dropped: report.javascript.module3.dropped,
+          drafts: { ...report.javascript.module3.drafts },
+          revisions: { ...report.javascript.module3.revisions },
+          attempts: { ...report.javascript.module3.attempts },
+          assistanceEvents: { ...report.javascript.module3.assistanceEvents },
+        } : null,
       } : null,
     };
   }
@@ -1365,8 +1394,10 @@ export function createAtlasUI(ctx) {
         await store.flush();
         if (store.error()) throw Error("ATLAS storage error: " + store.error().message);
       }
+      const m3 = r.javascript?.module3;
+      const m3Text = m3 && (m3.totals.added || m3.totals.conflicts || m3.totals.duplicates) ? `, ${m3.attempts.added} experimental Module 3 attempt${m3.attempts.added === 1 ? "" : "s"}, ${m3.drafts.added} Module 3 draft${m3.drafts.added === 1 ? "" : "s"}, ${m3.revisions.added} Module 3 revision${m3.revisions.added === 1 ? "" : "s"} (saved as experimental history, never credited)` : "";
       ui.backupStatusKind = "success";
-      ui.backupStatus = `Imported: ${r.attempts.added} attempt${r.attempts.added === 1 ? "" : "s"}, ${r.helpEvents.added} help event${r.helpEvents.added === 1 ? "" : "s"}, ${r.drafts.added} draft${r.drafts.added === 1 ? "" : "s"}, ${r.revisions.added} revision${r.revisions.added === 1 ? "" : "s"}${r.javascript ? `, ${r.javascript.attempts.added} JavaScript attempt${r.javascript.attempts.added === 1 ? "" : "s"}, ${r.javascript.drafts.added} JavaScript draft${r.javascript.drafts.added === 1 ? "" : "s"}, ${r.javascript.revisions.added} JavaScript revision${r.javascript.revisions.added === 1 ? "" : "s"}, ${r.javascript.assistanceEvents.added} JavaScript assistance event${r.javascript.assistanceEvents.added === 1 ? "" : "s"}` : ""}; ${r.totals.duplicates} already present; ${r.totals.conflicts} conflict${r.totals.conflicts === 1 ? "" : "s"} kept your current version.`;
+      ui.backupStatus = `Imported: ${r.attempts.added} attempt${r.attempts.added === 1 ? "" : "s"}, ${r.helpEvents.added} help event${r.helpEvents.added === 1 ? "" : "s"}, ${r.drafts.added} draft${r.drafts.added === 1 ? "" : "s"}, ${r.revisions.added} revision${r.revisions.added === 1 ? "" : "s"}${r.javascript ? `, ${r.javascript.attempts.added} JavaScript attempt${r.javascript.attempts.added === 1 ? "" : "s"}, ${r.javascript.drafts.added} JavaScript draft${r.javascript.drafts.added === 1 ? "" : "s"}, ${r.javascript.revisions.added} JavaScript revision${r.javascript.revisions.added === 1 ? "" : "s"}, ${r.javascript.assistanceEvents.added} JavaScript assistance event${r.javascript.assistanceEvents.added === 1 ? "" : "s"}` : ""}${m3Text}; ${r.totals.duplicates} already present; ${r.totals.conflicts} conflict${r.totals.conflicts === 1 ? "" : "s"} kept your current version.`;
       ui.importPreview = null;
       ui.importError = "";
       ui.sessionResults = {};
@@ -1678,18 +1709,21 @@ export function createAtlasUI(ctx) {
       : '<p class="muted tiny" id="atlasPassportNoProject">No project attempt recorded yet.</p>';
     const experimentalRows = evidence.experimental ?? [];
     const experimentalSummary = experimentalRows.length
-      ? `<div class="notice" id="atlasPassportExperimentalHistory" role="status"><strong>Experimental JavaScript history — not credited.</strong> ${experimentalRows.length} saved attempt${experimentalRows.length === 1 ? "" : "s"} under frozen experimental referentials @1/@2 remain in history and never credit durable JavaScript skills retroactively: ${experimentalRows.map((attempt) => `<code>${esc(attempt.evaluationRef)}</code> (${esc(attempt.at.slice(0, 10))})`).join(", ")}.</div>`
-      : '<p class="tiny muted" id="atlasPassportExperimentalHistory">Experimental JavaScript history (referentials @1/@2): no saved attempts. Such history is never credited.</p>';
+      ? `<div class="notice" id="atlasPassportExperimentalHistory" role="status"><strong>Experimental JavaScript history — not credited.</strong> ${experimentalRows.length} saved attempt${experimentalRows.length === 1 ? "" : "s"} under frozen experimental referentials @1/@2/@3 remain in history and never credit durable JavaScript skills retroactively: ${experimentalRows.map((attempt) => `<code>${esc(attempt.evaluationRef)}</code> (${esc(attempt.at.slice(0, 10))})`).join(", ")}. Saved Module 3 attempts are experimental local practice history only and never enter the durable passport.</div>`
+      : '<p class="tiny muted" id="atlasPassportExperimentalHistory">Experimental JavaScript history (referentials @1/@2/@3): no saved attempts. Such history is never credited.</p>';
     const historyRows = evidence.attempts
       .slice()
       .reverse()
       .map((attempt) => {
-        const work = atlasWorkItem(attempt.activityId) ?? getAtlasJsCurriculumItem(attempt.activityId);
+        const work = atlasWorkItem(attempt.activityId) ?? getAtlasJsCurriculumItem(attempt.activityId) ?? getAtlasJsDomItem(attempt.activityId);
         const title = work ? work.title : attempt.activityId;
         const kind = work ? (work.kind === "project" ? "PROJECT" : "ACTIVITY") : "UNKNOWN REFERENCE";
+        const module3Experimental = attempt.module === "module3";
         const creditsText = attempt.known
           ? attempt.experimental
-            ? "Experimental referential — preserved in history, not credited."
+            ? module3Experimental
+              ? "Experimental referential (Module 3) — saved locally as experimental history; preserved in history, not credited in the passport or any durable skill."
+              : "Experimental referential — preserved in history, not credited."
             : attempt.creditedSkills.length
               ? "Skills credited: " + attempt.creditedSkills.map((skill) => `<code>${esc(skill)}</code>`).join(", ")
               : "No skill credited"
@@ -1700,7 +1734,7 @@ export function createAtlasUI(ctx) {
     const historyHtml = evidence.attempts.length
       ? `<ol class="tiny" id="atlasPassportHistory">${historyRows}</ol>`
       : '<p class="muted tiny" id="atlasPassportNoHistory">No ATLAS attempt recorded yet.</p>';
-    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS evidence is stored on this device in its dedicated IndexedDB database and shown here from the last confirmed write. A skill is credited only after a recorded deterministic check: the integrity gates and every check mapped to that skill in its frozen referential must pass. A partially successful project credits only the skills actually demonstrated, never all skills automatically. JavaScript skills can be credited only from confirmed saved @3 Module 2 attempts; experimental @1/@2 history is listed but never credited. Drafts, previews, free runs and diagnostic pilots are not evidence. Local records are pedagogical practice facts persisted locally, never a professional certification or tamper-proof proof; retention is not assessed.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><p class="tiny muted" id="atlasPassportJsPolicy">JavaScript durable policy: <code>atlas-js-module2-durable@3</code> — ${esc(ATLAS_EVIDENCE_POLICY.javascriptRule)}</p><h3>Professional project results</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Experimental JavaScript history (not credited)</h3>${experimentalSummary}<h3>Confirmed attempt history</h3>${historyHtml}<p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>`;
+    return `<div class="section panel" id="atlasPassport"><h2>ATLAS · Web development</h2><p class="muted tiny">ATLAS evidence is stored on this device in its dedicated IndexedDB database and shown here from the last confirmed write. A skill is credited only after a recorded deterministic check: the integrity gates and every check mapped to that skill in its frozen referential must pass. A partially successful project credits only the skills actually demonstrated, never all skills automatically. JavaScript skills can be credited only from confirmed saved @3 Module 2 attempts; experimental Module 2 @1/@2 history and all saved Module 3 attempts are listed but never credited. Drafts, previews, free runs and diagnostic pilots are not evidence. Local records are pedagogical practice facts persisted locally, never a professional certification or tamper-proof proof; retention is not assessed.</p>${storageNotice}${unresolvedNotice}<div class="tablewrap"><table class="table" id="atlasPassportSkills"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">On your own</th><th scope="col">With guidance</th><th scope="col">Not yet complete</th><th scope="col">Retention</th></tr></thead><tbody>${skillRows}</tbody></table></div><p class="tiny muted" id="atlasPassportRetention"><strong>${esc(evidence.retention.label)}.</strong> ${esc(evidence.retention.reason)}</p><p class="tiny muted" id="atlasPassportPolicy">Policy reference: <code>${esc(evidence.policyId)}</code>. ${esc(ATLAS_EVIDENCE_POLICY.executionRule)}</p><p class="tiny muted" id="atlasPassportJsPolicy">JavaScript durable policy: <code>atlas-js-module2-durable@3</code> — ${esc(ATLAS_EVIDENCE_POLICY.javascriptRule)}</p><h3>Professional project results</h3><div id="atlasPassportProjects">${projectHtml}</div><h3>Experimental JavaScript history (not credited)</h3>${experimentalSummary}<h3>Confirmed attempt history</h3>${historyHtml}<p class="muted tiny">ATLAS is included in the complete global version 2 backup (Finance, Python, ATLAS and preferences); it is not part of the version 1 compatibility export. ${btn("Open the ATLAS module", "atlas-home")}</p></div>`;
   }
 
   // Read-only summary for Today/Learn: counts and identifiers from the last

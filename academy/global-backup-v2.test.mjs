@@ -29,6 +29,17 @@ import {
 import { getAtlasJsCurriculumItem, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS } from "./atlas/js-curriculum-content.mjs";
 import { getAtlasJsCurriculumPlan, evaluateAtlasJsCurriculumScenario, summarizeAtlasJsCurriculumEvaluation } from "./atlas/js-curriculum.mjs";
 import {
+  createAtlasJsData,
+  applyAtlasJsDraft,
+  setAtlasJsPreference,
+} from "./atlas/js-storage.mjs";
+import {
+  getAtlasJsDomItem,
+  getAtlasJsDomPlan,
+  evaluateAtlasJsDomScenario,
+  summarizeAtlasJsDomEvaluation,
+} from "./atlas/js-dom-curriculum.mjs";
+import {
   FORMAT,
   VERSION,
   VERSION_V2,
@@ -159,7 +170,7 @@ test("GLOBALV2 envelope: version 2 adds ATLAS additively with inventory, counts,
   assert.deepEqual(Object.keys(inv), ["finance", "python", "atlas", "preferences"]);
   assert.equal(inv.finance.counts.attempts, FINANCE_FIXTURE.state.attempts.length);
   assert.equal(inv.python.counts.projects, 1);
-  assert.deepEqual(inv.atlas.counts, { attempts: 1, helpEvents: 1, drafts: 1, revisions: 2, javascript: { drafts: 0, revisions: 0, attempts: 0, assistanceEvents: 0 } });
+  assert.deepEqual(inv.atlas.counts, { attempts: 1, helpEvents: 1, drafts: 1, revisions: 2, javascript: { drafts: 0, revisions: 0, attempts: 0, assistanceEvents: 0, module3: { drafts: 0, revisions: 0, attempts: 0, assistanceEvents: 0 } } });
   assert.equal(inv.preferences.counts.keys, 2);
   const text = serializeGlobalBackup(env);
   assert.ok(text.includes("\n "), "canonical serialization is indented");
@@ -224,7 +235,16 @@ test("REVIEW01 JSP-PASS-001: global v2 accepts authentic QA7 @2 ATLAS backup and
   assert.ok(text.includes("atlas:atlas.js-order-engine@2"));
   const parsed = parseGlobalBackup(text);
   assert.equal(parsed.atlas.sourceVersion, 2);
-  assert.deepEqual(parsed.atlas.backup.data.javascript, QA7_NATIVE_BACKUP.data.javascript);
+  const parsedJs = parsed.atlas.backup.data.javascript;
+  const rawJs = QA7_NATIVE_BACKUP.data.javascript;
+  assert.equal(parsedJs.schema, rawJs.schema);
+  assert.equal(parsedJs.version, 2, "historical JavaScript v1 is migrated in memory to the current v2 schema");
+  assert.deepEqual(parsedJs.drafts, rawJs.drafts);
+  assert.deepEqual(parsedJs.revisions, rawJs.revisions);
+  assert.deepEqual(parsedJs.attempts, rawJs.attempts);
+  assert.deepEqual(parsedJs.assistanceEvents, rawJs.assistanceEvents);
+  assert.deepEqual(parsedJs.preferences, { lastActivityId: null, lastScope: "module2" });
+  assert.deepEqual(parsedJs.module3, { schema: "skilltrail.atlas.javascript.module3", version: 1, drafts: {}, revisions: {}, attempts: [], assistanceEvents: [], preferences: { lastActivityId: null } });
   assert.equal(parsed.atlas.counts.javascript.attempts, 1);
   assert.equal(parsed.atlas.counts.javascript.revisions, 1);
   assert.equal(parsed.atlas.counts.javascript.drafts, 1);
@@ -599,7 +619,7 @@ test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through p
   assert.equal(parsed.version, 2);
   assert.equal(parsed.atlas.sourceVersion, 2);
   assert.deepEqual(parsed.atlas.backup.data.javascript, state.javascript);
-  assert.deepEqual(parsed.atlas.counts.javascript, { drafts: 1, revisions: 1, attempts: 1, assistanceEvents: 1 });
+  assert.deepEqual(parsed.atlas.counts.javascript, { drafts: 1, revisions: 1, attempts: 1, assistanceEvents: 1, module3: { drafts: 0, revisions: 0, attempts: 0, assistanceEvents: 0 } });
 
   const current = createAtlasState();
   const preview = previewGlobalImport(parsed, {
@@ -654,4 +674,111 @@ test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through p
   const legacyMerged = mergeAtlasBackup(merged.state, parsedLegacy.atlas.backup);
   assert.deepEqual(legacyMerged.state.javascript, merged.state.javascript);
   assert.equal(legacyMerged.report.totals.added, 0);
+});
+
+function domSummaryForGlobalTest(itemId = "atlas.js-dom-updating") {
+  const item = getAtlasJsDomItem(itemId);
+  const plan = getAtlasJsDomPlan(itemId);
+  const envelope = (scenario) => {
+    const snapshotHtml = `<main id="snap">${[...new Set([...scenario.observeIds, ...Object.keys(scenario.expectedClasses)])].map((id) => {
+      const text = scenario.observeIds.includes(id) ? scenario.expectedTexts[id] : "";
+      const cls = scenario.expectedClasses[id]?.join(" ") || "";
+      return `<p id="${id}"${cls ? ` class="${cls}"` : ""}>${String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</p>`;
+    }).join("")}</main>`;
+    return { type: "result", result: {
+      v: 1, type: "result", id: "dom-eval-1", kind: "evaluation", status: "ok",
+      validation: { ok: true, code: "in-scope", message: "ok", line: null, column: null },
+      observation: { type: "undefined", value: null },
+      domReadings: scenario.observeIds.map((id) => ({ id, exists: true, text: scenario.expectedTexts[id] })),
+      console: [], snapshotHtml, elements: [], error: null, timings: { executeMs: 1, totalMs: 2 },
+    } };
+  };
+  const results = plan.scenarios.map((scenario) => evaluateAtlasJsDomScenario(item, scenario, envelope(scenario)));
+  return summarizeAtlasJsDomEvaluation(item, results, {
+    expectedScenarios: plan.scenarios, seed: plan.seed, fixedScenarioCount: plan.fixedScenarioCount,
+    generatedScenarioCount: plan.generatedScenarioCount, hintsUsed: 0,
+  });
+}
+
+test("DOM PERSIST global v2: Module 3 data is exported, counted, previewed, restored idempotently and never credited", () => {
+  const state = atlasState();
+  const data = createAtlasJsData();
+  const domItem = getAtlasJsDomItem("atlas.js-dom-updating");
+  applyAtlasJsDraft(data, { activityId: domItem.id, code: domItem.starterCode, kind: "start", at: T0, id: "dom-global-start" });
+  const domHint = createStoredAtlasJsAssistanceEvent({
+    id: "dom-global-hint", itemId: domItem.id, kind: ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, hintIndex: 1, at: T0, sequence: 0,
+  });
+  appendAtlasJsAssistanceEvent(data, domHint);
+  const domAttempt = createAtlasJsAttemptFromSummary(domSummaryForGlobalTest(domItem.id), {
+    id: "dom-global-attempt", at: T1, codeRevisionId: "dom-global-check", assistanceEventIds: [domHint.id],
+  });
+  applyAtlasJsCheck(data, { activityId: domItem.id, code: domItem.solutionCode, attempt: domAttempt, at: T1 });
+  // Keep an existing Module 2 draft in the same state to prove isolation.
+  applyAtlasJsDraft(data, { activityId: "atlas.js-variables-types", code: "// M2 global draft", kind: "manual", at: T0, id: "m2-global-draft-rev" });
+  setAtlasJsPreference(data, { lastActivityId: domItem.id, scope: "module3" });
+  state.javascript = data;
+
+  const native = exportAtlasBackup(state, AT);
+  assert.equal(native.data.javascript.module3.attempts.length, 1);
+  const env = buildGlobalBackup({
+    version: VERSION_V2,
+    finance: nativeFinance(),
+    python: nativePython(),
+    atlas: native,
+    preferences: { theme: "dark", pythonEditor: "codemirror" },
+    exportedAt: AT,
+  });
+  assert.equal(env.sections.atlas.data.javascript.module3.attempts[0].evaluationRef, "atlas:atlas.js-dom-updating@3");
+  assert.equal(env.sections.atlas.data.javascript.module3.attempts[0].version, 3);
+  const inv = Object.fromEntries(env.inventory.map((item) => [item.section, item]));
+  assert.equal(inv.atlas.counts.javascript.drafts, 1);
+  assert.equal(inv.atlas.counts.javascript.attempts, 0, "Module 2 attempt count stays separate");
+  assert.deepEqual(inv.atlas.counts.javascript.module3, { drafts: 1, revisions: 2, attempts: 1, assistanceEvents: 1 });
+
+  const text = serializeGlobalBackup(env);
+  const parsed = parseGlobalBackup(text, { availableSections: ["finance", "python", "atlas", "preferences"] });
+  assert.equal(parsed.atlas.counts.javascript.module3.attempts, 1);
+  assert.equal(parsed.atlas.counts.javascript.module3.assistanceEvents, 1);
+  assert.deepEqual(parsed.atlas.backup.data.javascript, state.javascript);
+
+  const current = { financeState: emptyFinanceState(), pythonData: emptyPythonData(), atlasState: createAtlasState(), preferenceRaw: { theme: null, pythonEditor: null } };
+  const preview = previewGlobalImport(parsed, current);
+  assert.equal(preview.atlas.javascript.module3.attempts.added, 1);
+  assert.equal(preview.atlas.javascript.module3.drafts.added, 1);
+  assert.equal(preview.atlas.javascript.module3.revisions.added, 2);
+  assert.equal(preview.atlas.javascript.module3.assistanceEvents.added, 1);
+  assert.equal(preview.atlas.javascript.module3.totals.added, 5);
+
+  const restored = mergeAtlasBackup(createAtlasState(), parsed.atlas.backup);
+  assert.equal(restored.state.javascript.module3.attempts.length, 1);
+  assert.equal(restored.state.javascript.module3.attempts[0].activityId, domItem.id);
+  assert.equal(restored.state.javascript.module3.attempts[0].results.length, 6);
+  assert.equal(restored.state.javascript.module3.assistanceEvents[0].id, "dom-global-hint");
+  assert.equal(restored.state.javascript.drafts["atlas.js-variables-types"].code, "// M2 global draft");
+  assert.equal(restored.state.htmlDrafts, undefined);
+  assert.equal(validateAtlasJsData(restored.state.javascript), true);
+  // HTML/CSS durable evidence still credits its skill, Module 3 never does.
+  assert.deepEqual(Object.keys(creditedSkills(restored.state)), ["web.html-structure.apply"]);
+  const evidence = atlasEvidence(restored.state);
+  assert.equal(evidence.totals.skillsCredited, 1);
+  assert.equal(evidence.experimental.length, 1);
+  assert.equal(evidence.experimental[0].module, "module3");
+  assert.equal(evidence.experimental[0].evaluationRef, "atlas:atlas.js-dom-updating@3");
+  assert.equal(evidence.experimental[0].durable, false);
+  assert.deepEqual(evidence.experimental[0].creditedSkills, []);
+  assert.equal(evidence.totals.attempts, 2, "HTML attempt + experimental Module 3 attempt, no extra skill credit");
+
+  // Double global/ATLAS import is idempotent and never doubles experimental history.
+  const again = mergeAtlasBackup(restored.state, parsed.atlas.backup);
+  assert.equal(again.report.totals.added, 0);
+  assert.equal(again.report.javascript.module3.totals.added, 0);
+  assert.deepEqual(again.state, restored.state);
+
+  // Mutated Module 3 history is refused before any write by the global parser.
+  const corrupt = structuredClone(env);
+  corrupt.sections.atlas.data.javascript.module3.attempts[0].results[0].scenarioId = "invented-scenario";
+  assert.throws(() => parseGlobalBackup(JSON.stringify(corrupt), { availableSections: ["finance", "python", "atlas", "preferences"] }), /scenarioId .* does not match expected scenario/i);
+  const corruptHint = structuredClone(env);
+  corruptHint.sections.atlas.data.javascript.module3.assistanceEvents[0].durable = true;
+  assert.throws(() => parseGlobalBackup(JSON.stringify(corruptHint), { availableSections: ["finance", "python", "atlas", "preferences"] }), /not be marked durable/i);
 });
