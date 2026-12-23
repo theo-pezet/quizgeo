@@ -3741,9 +3741,10 @@ def test_atlas_js_skill_passport_durable_credit_partial_project_and_reload(jspag
 
 
 def test_atlas_js_skill_passport_legacy_v1_v2_history_stays_uncredited_after_reload(js_browser, js_origins):
-    """ATLAS JS SKILL PASSPORT 01: frozen @1/@2 experimental attempts stay visible
-    in history and in the explicit experimental section, never retro-credit any
-    JavaScript skill or professional project result, and survive reload."""
+    """ATLAS JS SKILL PASSPORT 01 / REVIEW 01: frozen @1 structural fixture and
+    authentic QA7 @2 attempt stay visible in history and in the explicit
+    experimental section, never retro-credit any JavaScript skill or project
+    result, and survive reload."""
     ctx = js_browser.new_context(accept_downloads=True)
     try:
         page = _make_page(ctx, js_origins["academy"] + "/")
@@ -3752,7 +3753,7 @@ def test_atlas_js_skill_passport_legacy_v1_v2_history_stays_uncredited_after_rel
           const content = await import('/atlas/js-curriculum-content.mjs');
           const data = js.createAtlasJsData();
           const item = content.getAtlasJsCurriculumItem('atlas.js-order-engine');
-          for (const version of [1, 2]) {
+          for (const version of [1]) {
             const ref = content.getAtlasJsCurriculumReferential(item, version);
             const fixed = ref.fixedScenarioCount;
             const total = fixed + ref.generatedScenarioCount;
@@ -3812,6 +3813,14 @@ def test_atlas_js_skill_passport_legacy_v1_v2_history_stays_uncredited_after_rel
           js.validateAtlasJsData(data);
           return data;
         }""")
+        # The @2 attempt is the authentic QA7 backup; @1 remains a structural
+        # historical fixture validated by its frozen counts/check mapping.
+        qa7_fixture = json.loads((ACADEMY / "tests" / "fixtures" / "atlas-js" / "qa7-native-backup-v2.json").read_text(encoding="utf-8"))
+        qa7_js = qa7_fixture["data"]["javascript"]
+        js_data["drafts"].update(qa7_js["drafts"])
+        for work_id, revisions in qa7_js["revisions"].items():
+            js_data["revisions"].setdefault(work_id, []).extend(revisions)
+        js_data["attempts"].extend(qa7_js["attempts"])
         assert len(js_data["attempts"]) == 2 and {a["version"] for a in js_data["attempts"]} == {1, 2}
         seed_atlas_javascript_document(page, js_data)
         page.goto(js_origins["academy"] + "/?atlas=1&atlas-js=1")
@@ -3830,8 +3839,8 @@ def test_atlas_js_skill_passport_legacy_v1_v2_history_stays_uncredited_after_rel
         assert "never credit durable JavaScript skills retroactively" in experimental
         history_rows = page.locator("#atlasPassportHistory li")
         assert history_rows.count() == 2
-        for version in (1, 2):
-            item = page.locator(f'#atlasPassportHistory li[data-atlas-attempt="legacy-v{version}-attempt-project"]')
+        for version, attempt_id in ((1, "legacy-v1-attempt-project"), (2, "qa7-attempt-order-engine-v2")):
+            item = page.locator(f'#atlasPassportHistory li[data-atlas-attempt="{attempt_id}"]')
             assert item.count() == 1
             assert item.get_attribute("data-atlas-known") == "true"
             assert item.get_attribute("data-atlas-attempt-source") == "javascript"
