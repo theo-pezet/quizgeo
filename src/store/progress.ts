@@ -10,13 +10,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { applySetDailyGoal, applyTick, emptyProgress, migratePersistedProgress, migrateProgress, type Progress } from '@/game';
+import { applyTick, emptyProgress, migratePersistedProgress, migrateProgress, setStudyGoal, type Progress } from '@/game';
 
 interface ProgressStore {
   progress: Progress;
   hydrated: boolean;
   setProgress: (progress: Progress) => void;
-  /** Remet l'état au présent (quêtes du jour, ligue, énergie régénérée). */
+  /** Remet l'état au présent (quêtes du jour, temps d'étude). */
   tick: () => void;
   /**
    * « Réinitialiser ma progression » : repart de zéro en gardant l'objectif
@@ -35,7 +35,7 @@ export const useProgress = create<ProgressStore>()(
       tick: () => set((state) => ({ progress: applyTick(state.progress, new Date()) })),
       reset: () => {
         set((state) => ({
-          progress: applyTick(applySetDailyGoal(emptyProgress(), state.progress.daily.goal), new Date()),
+          progress: applyTick(setStudyGoal(emptyProgress(), state.progress.study.goalMinutes), new Date()),
         }));
         useSettings.getState().clearPlacements();
       },
@@ -49,7 +49,8 @@ export const useProgress = create<ProgressStore>()(
       // v5 (1.7) : objectif par défaut ramené à 1 h (voir migratePersistedProgress).
       // v6 (1.8) : « Local SEO and ASO » découpé en quatre chapitres.
       // v7 à v9 : chapitres SEO, GEO puis le reste du marketing réécrits.
-      version: 13,
+      // v14 : couronnes 4 et 5 au rappel espacé (voir keepCrownsV14).
+      version: 14,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ progress: state.progress }),
       // Appelé par zustand seulement quand la version stockée diffère : les
@@ -92,7 +93,7 @@ export interface PlacementRecord {
 interface SettingsStore {
   onboardingDone: boolean;
   haptics: boolean;
-  /** Rappels (série en danger, énergie rechargée). Demande la permission à l'activation. */
+  /** Rappels (série en danger). Demande la permission à l'activation. */
   reminders: boolean;
   reminderHour: number;
   sound: boolean;

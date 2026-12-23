@@ -41,8 +41,13 @@ export const FAST_TRACK_MIN_SCORE = 8;
 export const PATH_TRAITS = 3;
 export const MAX_TRAITS: Traits = 5;
 
-/** Sans révision, un exercice perd un cran de streak tous les 14 jours. */
-export const DECAY_DAYS = 14;
+/** Part des questions à savoir pour la 3e couronne : une seule question ratée ne bloque pas le chemin. */
+export const PATH_SHARE = 0.85;
+/** Et pour les couronnes 4 et 5 : à 100 %, un seul oubli sur 40 questions repoussait la 5e de plusieurs semaines. */
+export const MASTERY_SHARE = 0.95;
+
+/** Sans la revoir, une question perd un cran de streak tous les 60 jours. */
+export const DECAY_DAYS = 60;
 
 /**
  * Streak en dessous duquel l'usure ne descend jamais : 2, soit 3 couronnes
@@ -54,7 +59,7 @@ export const DECAY_FLOOR_STREAK = PATH_TRAITS - 1;
 
 /**
  * Streak effectif d'un exercice à la date `today` : le streak enregistré,
- * moins un cran par période de 14 jours sans le revoir, sans jamais passer
+ * moins un cran par période de DECAY_DAYS sans le revoir, sans jamais passer
  * sous min(streak, 2). Rien n'est écrit ; revenir sur l'unité restaure les
  * couronnes de maîtrise en re-répondant juste.
  */
@@ -91,17 +96,17 @@ export function unitTraits(
 
   const entries = keys.map((key) => progressOf(progress, key));
   const allSeen = entries.every((q) => q !== undefined && q.seen >= 1);
-  // Le streak le plus bas de l'unité fixe les couronnes 2 à 5.
-  let minStreak = Infinity;
-  for (const q of entries) minStreak = Math.min(minStreak, q === undefined ? 0 : effectiveStreak(q, today));
+  const streaks = entries.map((q) => (q === undefined ? 0 : effectiveStreak(q, today)));
+  /** Toutes les questions vues, et cette part d'entre elles à ce streak au moins. */
+  const known = (streak: number, share: number) => allSeen && streaks.filter((s) => s >= streak).length >= keys.length * share;
 
   const latched = progress.units[unitId]?.firstTraitEarned === true;
 
   let traits: Traits = 0;
-  if (minStreak >= 4) traits = 5;
-  else if (minStreak >= 3) traits = 4;
-  else if (minStreak >= 2) traits = 3;
-  else if (minStreak >= 1) traits = 2;
+  if (known(5, MASTERY_SHARE)) traits = 5;
+  else if (known(4, MASTERY_SHARE)) traits = 4;
+  else if (known(DECAY_FLOOR_STREAK, PATH_SHARE)) traits = 3;
+  else if (known(1, 1)) traits = 2;
   else if (allSeen && latched) traits = 1;
 
   // Jamais en dessous de 1 une fois obtenue.

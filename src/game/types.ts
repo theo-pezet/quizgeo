@@ -9,10 +9,6 @@
  * `Exercise` rattachés à une unité. Le contenu vit dans src/content/.
  */
 
-/** Objectif quotidien par défaut, en XP (« Régulier »). */
-export const DEFAULT_DAILY_GOAL = 50;
-export const DAILY_GOALS = [20, 50, 100, 200] as const;
-
 /** Jour local au format "2026-09-09". Jamais un instant, jamais UTC. */
 export type DayKey = string;
 
@@ -276,6 +272,11 @@ export interface QuestionProgress {
    * (voir REVIEW_GAPS dans review.ts). Absent avant la 1.4 : à revoir tout de suite.
    */
   reviewDue?: DayKey;
+  /**
+   * Jour à partir duquel une bonne réponse fait monter le streak (STEP_GAPS
+   * dans review.ts). Absent : calculé depuis `lastSeenAt` (voir nextStepDay).
+   */
+  nextStepOn?: DayKey;
 }
 
 export interface UnitProgress {
@@ -324,13 +325,6 @@ export interface CardState {
 /** Les visages d'une carte du deck (voir faces.ts). */
 export type CardFace = 'term' | 'definition' | 'example' | 'cloze' | 'duel';
 
-/** Énergie : ce qui limite le nombre de leçons d'affilée (voir energy.ts). */
-export interface EnergyState {
-  value: number;
-  /** Instant de la dernière mise à jour ; la régénération se calcule depuis. */
-  updatedAt: IsoDate | null;
-}
-
 export type QuestKind = 'xp' | 'lessons' | 'perfect' | 'combo' | 'cards' | 'recover';
 
 export interface Quest {
@@ -377,14 +371,7 @@ export interface BoostState {
   activeUntil: IsoDate | null;
 }
 
-/** L'objectif quotidien d'XP et son avancement, remis à zéro chaque jour. */
 export interface DailyState {
-  day: DayKey | null;
-  xp: number;
-  /** XP visés par jour ; se règle à l'onboarding et dans le Profil. */
-  goal: number;
-  /** Jour où l'objectif a été atteint pour la dernière fois (récompense une fois par jour). */
-  metOn: DayKey | null;
   /** Dernier jour où une session de deck a rapporté ses gemmes (une fois par jour). */
   deckRewardedOn: DayKey | null;
 }
@@ -424,7 +411,6 @@ export interface Progress {
   badges: Record<string, IsoDate>;
   counters: Counters;
   ads: AdsState;
-  energy: EnergyState;
   gems: number;
   quests: QuestState;
   league: LeagueState;
@@ -570,13 +556,12 @@ export function emptyProgress(): Progress {
       goalDays: 0,
     },
     ads: { sessionsSinceLastAd: 0, lastAdAt: null, adsShown: 0 },
-    energy: { value: 25, updatedAt: null },
     gems: 0,
     quests: { day: null, items: [] },
     league: { tier: 0, weekKey: null, seed: 0, xpThisWeek: 0, pendingOutcome: null, history: [], rivalSeed: 0 },
     boost: { activeUntil: null },
     blitz: {},
-    daily: { day: null, xp: 0, goal: DEFAULT_DAILY_GOAL, metOn: null, deckRewardedOn: null },
+    daily: { deckRewardedOn: null },
     monthly: { month: null, lessons: 0, claimed: false, medals: [] },
     study: emptyStudy(),
     guided: emptyGuided(),

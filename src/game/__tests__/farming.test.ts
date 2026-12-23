@@ -6,14 +6,12 @@
 
 import {
   applyAnswerAction,
-  applyBuyRefill,
   applyCardLapse,
   applyCardReview,
   applySessionEnd,
   type SessionEndAction,
 } from '../apply';
 import { GEMS, SHOP } from '../economy';
-import { MAX_ENERGY } from '../energy';
 import { allUnitTraits, isUnitUnlocked, unitTraits } from '../mastery';
 import type { Grade } from '../srs';
 import type { Progress, Quest } from '../types';
@@ -27,7 +25,7 @@ const CARD_IDS = Array.from({ length: 10 }, (_, i) => `card-${i}`);
 /** Objectif du jour hors de portée, quêtes posées à la main. */
 function base(items: Quest[] = []): Progress {
   const p = progressWith();
-  return { ...p, quests: { day: TODAY, items }, daily: { ...p.daily, day: TODAY, goal: 100000 } };
+  return { ...p, quests: { day: TODAY, items } };
 }
 
 /** Une session de deck complète : chaque carte notée `grade`, puis la fin de session. */
@@ -155,36 +153,6 @@ describe('pont leçon → deck', () => {
     p = applyCardLapse(p, 'c', AT_19H);
     expect(p.cards.c.lastReviewedAt).toBe(new Date(2026, 8, 5, 10, 0).toISOString());
     expect(applyCardReview(p, { cardId: 'c', grade: 'good', now: AT_19H }).xpGained).toBe(5);
-  });
-});
-
-describe('recharge d’énergie', () => {
-  it('refuse l’achat quand l’énergie est déjà pleine', () => {
-    const p = { ...progressWith(), gems: 150 };
-    expect(applyBuyRefill(p, AT_19H)).toBeNull();
-    p.energy = { value: MAX_ENERGY, updatedAt: AT_19H.toISOString() };
-    expect(applyBuyRefill(p, AT_19H)).toBeNull();
-  });
-
-  it('refuse toujours l’achat sans assez de gemmes', () => {
-    const p = { ...progressWith(), gems: SHOP.refill.cost - 1, energy: { value: 0, updatedAt: AT_19H.toISOString() } };
-    expect(applyBuyRefill(p, AT_19H)).toBeNull();
-  });
-
-  it('l’accepte dès qu’il manque un point', () => {
-    const p = { ...progressWith(), gems: 150, energy: { value: MAX_ENERGY - 1, updatedAt: AT_19H.toISOString() } };
-    const r = applyBuyRefill(p, AT_19H);
-    expect(r?.gems).toBe(150 - SHOP.refill.cost);
-    expect(r?.energy.value).toBe(MAX_ENERGY);
-  });
-});
-
-describe('Blitz', () => {
-  it('une erreur en chrono ne coûte pas d’énergie', () => {
-    const q = makeUnit('seo-1', 1)[0];
-    const r = applyAnswerAction(progressWith(), { question: q, correct: false, mode: 'free', chrono: true, now: AT_19H, creditedThisSession: false });
-    expect(r.energySpent).toBe(0);
-    expect(r.progress.energy.value).toBe(MAX_ENERGY);
   });
 });
 

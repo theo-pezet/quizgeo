@@ -19,7 +19,6 @@ import {
   applyCardLapse,
   applySessionEnd,
   applySkipTestPassed,
-  applyStartLesson,
   applyTick,
   GEMS,
   HANDWRITTEN,
@@ -31,7 +30,7 @@ import {
   composeFreeSession,
   composeReviewSession,
   composeUnitSession,
-  effectiveStreak,
+  lessonStrength,
   guidedLeft,
   presentVariant,
   type VariantTexts,
@@ -101,7 +100,7 @@ export interface SessionState {
   steps: Step[];
   index: number;
   /** `empty` : rien à poser (file de révision vide, unité inconnue). Rien n'est prélevé. */
-  phase: 'question' | 'feedback' | 'done' | 'noEnergy' | 'empty';
+  phase: 'question' | 'feedback' | 'done' | 'empty';
   feedback: Feedback | null;
   /**
    * Le verdict de la question précédente, pour la revoir (bouton « question
@@ -147,13 +146,10 @@ function compose(spec: SessionSpec, progress: Progress): Exercise[] {
     case 'unit': {
       // Test de sortie : un examen tiré au hasard, comme avant.
       if (spec.skipTest) return composeUnitSession(exercisesOfUnit(spec.unitId), rng);
-      // Les leçons posent d'abord ce qu'on sait le moins (jamais vu, raté,
-      // puis streak croissant) ; la première suit l'ordre de rédaction.
+      // Les leçons posent d'abord le jamais vu, le raté, puis ce qui est à
+      // échéance ; la première suit l'ordre de rédaction.
       const today = toDayKey(new Date());
-      const strength = (e: Exercise) => {
-        const q = progress.questions[e.key];
-        return q === undefined || q.seen === 0 ? -0.5 : effectiveStreak(q, today);
-      };
+      const strength = (e: Exercise) => lessonStrength(progress.questions[e.key], today);
       return composeUnitSession(exercisesOfUnit(spec.unitId), rng, undefined, { strength, firstTime: !unitStarted(progress, spec.unitId) });
     }
     case 'review': {
@@ -167,18 +163,13 @@ function compose(spec: SessionSpec, progress: Progress): Exercise[] {
   }
 }
 
-/**
- * Compose la file, puis prélève l'énergie de la leçon. Une seule fois par
- * session : le résultat est mémorisé par l'appelant. Une file vide ne coûte
- * rien : on le sait AVANT de prélever.
- */
-function start(spec: SessionSpec): { steps: Step[]; started: boolean; empty: boolean; startProgress: Progress; hard: boolean; pretestCount: number; mainCount: number } {
+/** Compose la file, une seule fois par session : le résultat est mémorisé par l'appelant. */
+function start(spec: SessionSpec): { steps: Step[]; empty: boolean; startProgress: Progress; hard: boolean; pretestCount: number; mainCount: number } {
   const store = useProgress.getState();
   const now = new Date();
   const exercises = compose(spec, applyTick(store.progress, now));
-  if (exercises.length === 0) return { steps: [], started: true, empty: true, startProgress: store.progress, hard: false, pretestCount: 0, mainCount: 0 };
-  const started = applyStartLesson(store.progress, spec.mode, now);
-  if (started === null) return { steps: [], started: false, empty: false, startProgress: store.progress, hard: false, pretestCount: 0, mainCount: 0 };
+  if (exercises.length === 0) return { steps: [], empty: true, startProgress: store.progress, hard: false, pretestCount: 0, mainCount: 0 };
+  const started = applyTick(store.progress, now);
   store.setProgress(started);
   // Rappel plutôt que reconnaissance : dès la 1re couronne, les QCM typables se tapent.
   const hard = spec.mode === 'unit' && unitTraits(started, spec.unitId, content().EXERCISES, toDayKey(now)) >= TYPED_FROM_TRAITS;
@@ -193,7 +184,6 @@ function start(spec: SessionSpec): { steps: Step[]; started: boolean; empty: boo
   const main: Step[] = weaveLearn(cards, exercises).map((x) => ('learn' in x ? { learn: x.learn, retry: false } : { exercise: x.question, retry: false }));
   return {
     steps: [...pretest.map((exercise) => ({ exercise, retry: false, pretest: true })), ...main],
-    started: true,
     empty: false,
     startProgress: started,
     hard,
@@ -221,13 +211,13 @@ export function useSession(spec: SessionSpec) {
   const explainable = useRef(0);
   // Quêtes et objectif du jour bouclés PAR une réponse : annoncés à la fin.
   const answerQuests = useRef<Quest[]>([]);
-  const answerGoal = useRef(false);
+  const answerGems = useRef(0);
   const initialSteps = init.steps;
 
   const [state, setState] = useState<SessionState>({
     steps: initialSteps,
     index: 0,
-    phase: !init.started ? 'noEnergy' : init.empty ? 'empty' : 'question',
+    phase: init.empty ? 'empty' : 'question',
     feedback: null,
     previousFeedback: null,
     correctCount: 0,
@@ -298,7 +288,7 @@ export function useSession(spec: SessionSpec) {
       lastMark.current = now.getTime();
       let progress = r.progress;
       answerQuests.current = answerQuests.current.concat(r.questsCompleted);
-      if (r.goalReached) answerGoal.current = true;
+      answerGems.current += r.study.gems;
       if (correct) credited.current.add(key);
 
       // Pont leçon → deck : une erreur replanifie la carte pour aujourd'hui.
@@ -363,12 +353,10 @@ export function useSession(spec: SessionSpec) {
       // Les quêtes et l'objectif atteints pendant les réponses (gemmes déjà
       // créditées) rejoignent ceux de la fin, pour être annoncés.
       const extraQuests = answerQuests.current.filter((q) => !ended.questsCompleted.some((e) => e.id === q.id));
-      const goalDuringAnswers = answerGoal.current && !ended.goalReached;
       const result: SessionEndResult = {
         ...ended,
         questsCompleted: [...extraQuests, ...ended.questsCompleted],
-        goalReached: ended.goalReached || answerGoal.current,
-        gemsGained: ended.gemsGained + questsReward(extraQuests) + (goalDuringAnswers ? GEMS.dailyGoal : 0),
+        gemsGained: ended.gemsGained + questsReward(extraQuests) + answerGems.current,
       };
       let progress = result.progress;
       let skipTest: SessionState['skipTest'] = null;

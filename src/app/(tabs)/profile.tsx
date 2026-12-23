@@ -5,7 +5,7 @@ import { Alert, Linking, Platform, Share, StyleSheet, Switch, View } from 'react
 import { CATALOG, contentFor } from '@/content';
 import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
-import { BADGES, DAILY_GOALS, MAX_FREEZES, MONTHLY_TARGET, SHOP, STUDY_GOAL_CHOICES, allUnitTraits, applySetDailyGoal, boostMinutesLeft, buyBoost, buyFreeze, deckStats, displayedStreak, lastWeekMinutes, setStudyGoal, isActiveToday, levelProgress, reviewQueueSize, streakIsAtRisk, toDayKey } from '@/game';
+import { BADGES, MAX_FREEZES, MONTHLY_TARGET, SHOP, STUDY_GOAL_CHOICES, allUnitTraits, boostMinutesLeft, buyBoost, buyFreeze, deckStats, displayedStreak, lastWeekMinutes, setStudyGoal, isActiveToday, levelProgress, reviewQueueSize, streakIsAtRisk, toDayKey } from '@/game';
 import { monthLabel, useLang, useT, type Key } from '@/i18n';
 import { confirm } from '@/lib/confirm';
 import { requestReminderPermission } from '@/lib/notifications';
@@ -330,13 +330,6 @@ export default function ProfileScreen() {
         <Text variant="small" secondary>
           {t('profile.study.body')}
         </Text>
-
-        <Text variant="bodyBold">{t('profile.settings.goal')}</Text>
-        <View style={styles.choices}>
-          {DAILY_GOALS.map((g) => (
-            <Button key={g} label={`${g}`} size="sm" tone={g === progress.daily.goal ? 'primary' : 'secondary'} style={styles.choice} onPress={() => setProgress(applySetDailyGoal(progress, g))} />
-          ))}
-        </View>
 
         <View style={styles.row}>
           <Text variant="body">{t('profile.settings.sound')}</Text>

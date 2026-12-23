@@ -20,17 +20,39 @@ import {
   type QuestionProgress,
 } from './types';
 
-/** Cinq couronnes : le streak d'un exercice monte jusqu'à 5. */
-export const STREAK_CAP = 5;
-export const REVIEW_EXIT_STREAK = 2;
 /**
- * Une bonne réponse donnée en se disant « sûr » vaut deux bonnes réponses :
- * la question sort aussitôt de la file « à revoir » et l'unité avance plus
- * vite. Le bouton « I'm sure » n'est jamais proposé quand la réponse est
- * encore fraîche (question ratée le jour même ou dans la séance, voir
- * `sureAllowed` dans learning.ts) : on ne peut pas s'en servir pour tricher.
+ * Rappel espacé : le délai, en jours, avant qu'une bonne réponse fasse de
+ * nouveau monter le streak, selon le streak atteint. Répondre plus tôt
+ * entraîne, mais ne prouve rien. 5 couronnes demandent le streak 5, donc
+ * 1 + 3 + 7 + 21 = 32 jours au moins.
  */
-export const CONFIDENT_STEP = 2;
+export const STEP_GAPS = [0, 1, 3, 7, 21, 60, 120] as const;
+/** Le dernier palier prolonge la maîtrise : 5 couronnes tiennent alors 120 jours au lieu de 60. */
+export const STREAK_CAP = STEP_GAPS.length - 1;
+export const REVIEW_EXIT_STREAK = 2;
+
+/** Jour à partir duquel une bonne réponse fait monter le streak ; null : tout de suite (jamais vue). */
+export function nextStepDay(q: QuestionProgress): DayKey | null {
+  if (q.nextStepOn !== undefined) return q.nextStepOn;
+  // Sauvegarde d'avant la v14, ou streak posé par un test de niveau.
+  return q.lastSeenAt === null ? null : addDays(toDayKey(new Date(q.lastSeenAt)), STEP_GAPS[Math.min(q.streak, STREAK_CAP)]);
+}
+
+/** Une bonne réponse aujourd'hui ferait-elle monter la question ? */
+export function isStepDue(q: QuestionProgress | undefined, today: DayKey): boolean {
+  if (q === undefined) return true;
+  const day = nextStepDay(q);
+  return day === null || day <= today;
+}
+
+/** Ce que rend `lessonStrength`, au minimum, pour une question qui ne peut pas encore monter. */
+export const NOT_READY = 10;
+
+/** L'ordre des questions d'une leçon : jamais vues, ratées, puis celles à échéance ; les autres en dernier. */
+export function lessonStrength(q: QuestionProgress | undefined, today: DayKey): number {
+  if (q === undefined || q.seen === 0) return -0.5;
+  return isStepDue(q, today) ? q.streak : NOT_READY + q.streak;
+}
 
 /** Écarts, en jours, avant de reproposer une question de la file : après une erreur, puis après une bonne réponse. */
 export const REVIEW_GAPS = [1, 3] as const;
@@ -45,13 +67,13 @@ export interface AnswerOutcome {
  * Applique une réponse à la progression d'une question.
  *
  * `confident` : l'apprenant s'est dit « sûr » avant de valider ; une erreur
- * l'est alors aussi (`confidentMiss`), une bonne réponse efface la marque et
- * fait monter le streak de CONFIDENT_STEP au lieu de 1.
+ * l'est alors aussi (`confidentMiss`), une bonne réponse efface la marque.
  *
  * `creditedThisSession` : la question a déjà reçu une bonne réponse dans la
  * session en cours. Une nouvelle bonne réponse est alors comptée (`correct`,
  * `seen`) mais ne fait pas progresser le streak — voir AnswerAction dans
- * apply.ts. Une mauvaise réponse remet toujours le streak à 0.
+ * apply.ts. De même avant l'échéance (STEP_GAPS). Une mauvaise réponse remet
+ * toujours le streak à 0.
  *
  * Fonction pure : elle ne mute pas l'entrée, elle en rend une nouvelle.
  */
@@ -66,8 +88,9 @@ export function applyAnswer(
   const prev = before ?? emptyQuestionProgress(key);
   const wasInQueue = prev.inReview;
 
-  let streak = 0;
-  if (correct) streak = creditedThisSession ? prev.streak : Math.min(prev.streak + (confident ? CONFIDENT_STEP : 1), STREAK_CAP);
+  const today = toDayKey(new Date(now));
+  const steps = correct && !creditedThisSession && isStepDue(prev, today);
+  const streak = correct ? Math.min(prev.streak + (steps ? 1 : 0), STREAK_CAP) : 0;
   const inReview = correct ? wasInQueue && streak < REVIEW_EXIT_STREAK : true;
 
   const progress: QuestionProgress = {
@@ -78,6 +101,8 @@ export function applyAnswer(
     lastAnswerCorrect: correct,
     lastSeenAt: now,
     inReview,
+    // Une réponse donnée trop tôt ne repousse pas l'échéance.
+    nextStepOn: correct && !steps ? (nextStepDay(prev) ?? today) : addDays(today, STEP_GAPS[streak]),
   };
   // Erreur commise en étant sûr : à revoir en premier (voir learning.ts).
   if (!correct && confident) progress.confidentMiss = true;
@@ -86,9 +111,8 @@ export function applyAnswer(
   else if (prev.lastMissAt !== undefined) progress.lastMissAt = prev.lastMissAt;
   // Prochaine date de passage dans la file (voir REVIEW_GAPS).
   if (inReview) {
-    const today = toDayKey(new Date(now));
     if (!correct) progress.reviewDue = addDays(today, REVIEW_GAPS[0]);
-    else if (!creditedThisSession) progress.reviewDue = addDays(today, REVIEW_GAPS[1]);
+    else if (steps) progress.reviewDue = addDays(today, REVIEW_GAPS[1]);
     else if (prev.reviewDue !== undefined) progress.reviewDue = prev.reviewDue;
   }
 

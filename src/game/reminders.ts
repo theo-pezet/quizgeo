@@ -2,17 +2,16 @@
  * Les rappels — la RÈGLE, pas le système de notifications.
  *
  * Ce module décide QUOI rappeler et QUAND, depuis l'état ; src/lib/notifications.ts
- * les programme sur le téléphone (et ne fait rien sur le web). Deux rappels :
- * la série en danger, en fin de journée ; l'énergie revenue à plein.
+ * les programme sur le téléphone (et ne fait rien sur le web) : la série en
+ * danger, en fin de journée, puis les relances après une absence.
  */
 
 import { addDays, toDayKey } from './dates';
-import { currentEnergy, maxEnergyFor, minutesToNextEnergy, ENERGY_REGEN_MINUTES } from './energy';
 import { displayedStreak, isActiveToday } from './streak';
 import type { Progress } from './types';
 
 export interface Reminder {
-  id: 'streak' | 'energy' | 'lapse-3' | 'lapse-7' | 'lapse-14';
+  id: 'streak' | 'lapse-3' | 'lapse-7' | 'lapse-14';
   at: Date;
   title: string;
   body: string;
@@ -20,19 +19,16 @@ export interface Reminder {
 
 export interface ReminderPrefs {
   streak: boolean;
-  energy: boolean;
   /** Heure locale du rappel de série, 0..23. */
   streakHour: number;
 }
 
-export const DEFAULT_REMINDER_PREFS: ReminderPrefs = { streak: true, energy: true, streakHour: 19 };
+export const DEFAULT_REMINDER_PREFS: ReminderPrefs = { streak: true, streakHour: 19 };
 
 /** Les textes des rappels : l'interface les fournit dans la langue de l'utilisateur. */
 export interface ReminderTexts {
   streakTitle: (current: number) => string;
   streakBody: (current: number) => string;
-  energyTitle: string;
-  energyBody: string;
   /** Relance après `days` jours sans session (3, 7, 14). */
   lapseTitle: (days: number) => string;
   lapseBody: (days: number) => string;
@@ -41,8 +37,6 @@ export interface ReminderTexts {
 export const DEFAULT_REMINDER_TEXTS: ReminderTexts = {
   streakTitle: (current) => (current > 0 ? `🔥 Série de ${current} jour${current > 1 ? 's' : ''} en jeu` : '🔥 Une leçon aujourd’hui ?'),
   streakBody: (current) => (current > 0 ? 'Une session de 5 exercices avant minuit et la série continue.' : 'Cinq minutes suffisent pour démarrer une série.'),
-  energyTitle: '⚡ Énergie rechargée',
-  energyBody: 'Tes 25 points sont revenus : cinq leçons t’attendent.',
   lapseTitle: (days) => `Ça fait ${days} jours…`,
   lapseBody: () => 'Cinq minutes suffisent pour reprendre là où tu t’étais arrêté.',
 };
@@ -94,20 +88,6 @@ export function planReminders(progress: Progress, now: Date, prefs: ReminderPref
     }
   }
   out.push(...lapses);
-
-  if (prefs.energy) {
-    const max = maxEnergyFor(progress.league);
-    const value = currentEnergy(progress.energy, now, max);
-    if (value < max) {
-      const minutes = minutesToNextEnergy(progress.energy, now, max) + (max - value - 1) * ENERGY_REGEN_MINUTES;
-      out.push({
-        id: 'energy',
-        at: new Date(now.getTime() + minutes * 60000),
-        title: texts.energyTitle,
-        body: texts.energyBody,
-      });
-    }
-  }
 
   return out;
 }

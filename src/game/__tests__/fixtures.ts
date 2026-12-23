@@ -77,6 +77,12 @@ export function withQuestionState(
   return next;
 }
 
+/** Le délai de rappel est passé : la prochaine bonne réponse fait monter le streak. */
+export function withStepsDue(progress: Progress): Progress {
+  const questions = Object.fromEntries(Object.entries(progress.questions).map(([key, q]) => [key, { ...q, nextStepOn: '2026-01-01' }]));
+  return { ...progress, questions };
+}
+
 /** Pose le verrou de la première couronne sans passer par une session. */
 export function withFirstTrait(progress: Progress, unitId: UnitId): Progress {
   const base = progress.units[unitId] ?? emptyUnitProgress(unitId);

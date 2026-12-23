@@ -6,7 +6,7 @@
 import { applyAnswerAction, applyCardReview, applySessionEnd, applySourceOpened } from '../apply';
 import { reviewQueueSize } from '../review';
 import type { Exercise, Progress, SessionMode, UnitId } from '../types';
-import { CATALOG, makeUnit, progressWith, withFirstTrait, withQuestionState } from './fixtures';
+import { CATALOG, makeUnit, progressWith, withFirstTrait, withQuestionState, withStepsDue } from './fixtures';
 
 const UNIT: UnitId = 'seo-2';
 const questions = makeUnit('seo-2', 4);
@@ -97,10 +97,10 @@ describe('applyAnswerAction', () => {
   });
 
   it('compte la récupération quand la question sort de la file', () => {
-    // Trois sessions distinctes : faux, puis juste, puis juste.
+    // Trois jours distincts : faux, puis juste, puis juste.
     let p = applyAnswerAction(progressWith(), { ...answer, correct: false }).progress;
     p = applyAnswerAction(p, { ...answer, mode: 'review' }).progress;
-    const third = applyAnswerAction(p, { ...answer, mode: 'review' });
+    const third = applyAnswerAction(withStepsDue(p), { ...answer, mode: 'review' });
     expect(third.leftQueue).toBe(true);
     expect(third.progress.counters.reviewRecovered).toBe(1);
     expect(reviewQueueSize(third.progress)).toBe(0);
@@ -201,10 +201,10 @@ describe('applySessionEnd', () => {
   it('mesure le gain de trait depuis le lancement de la session, pour l’animation', () => {
     // Au lancement : 2 traits. Pendant la session, chaque question gagne un
     // cran de streak : 3 traits. Le « avant » doit valoir 2, pas 3.
-    const start = withFirstTrait(
+    const start = withStepsDue(withFirstTrait(
       withQuestionState(progressWith(), questions, { seen: 2, streak: 1 }),
       UNIT,
-    );
+    ));
     const afterAnswers = play(start, tenOf(questions));
     const r = endSession(afterAnswers, { progressAtSessionStart: start });
     expect(r.traitsBefore).toBe(2);
@@ -360,11 +360,14 @@ describe('un parcours complet', () => {
     expect(reviewQueueSize(end.progress)).toBe(0);
   });
 
-  it('une deuxième session sans faute apporte le 3e trait et le badge Trois couronnes', () => {
+  it('une deuxième session sans faute, un autre jour, apporte le 3e trait et le badge Trois couronnes', () => {
     const first = play(progressWith(), tenOf(questions));
     const afterFirst = endSession(first, { progressAtSessionStart: progressWith() }).progress;
 
-    const second = play(afterFirst, tenOf(questions));
+    // Le jour même : de l'entraînement, pas une couronne.
+    expect(endSession(play(afterFirst, tenOf(questions)), { progressAtSessionStart: afterFirst }).traitsAfter).toBe(2);
+
+    const second = play(withStepsDue(afterFirst), tenOf(questions));
     const end = endSession(second, { progressAtSessionStart: afterFirst });
     expect(end.traitsBefore).toBe(2);
     expect(end.traitsAfter).toBe(3);

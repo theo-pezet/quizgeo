@@ -1,4 +1,4 @@
-import { REVIEW_GAPS, applyAnswer, compareByLastSeen, isReviewDue, reviewQueue, reviewQueueSize } from '../review';
+import { NOT_READY, REVIEW_GAPS, STREAK_CAP, applyAnswer, compareByLastSeen, isReviewDue, isStepDue, lessonStrength, nextStepDay, reviewQueue, reviewQueueSize } from '../review';
 import { emptyQuestionProgress, type QuestionProgress } from '../types';
 import { progressWith } from './fixtures';
 
@@ -17,6 +17,7 @@ describe('applyAnswer', () => {
       lastAnswerCorrect: true,
       lastSeenAt: T1,
       inReview: false,
+      nextStepOn: '2026-09-10',
     });
   });
 
@@ -28,11 +29,36 @@ describe('applyAnswer', () => {
     expect(wrong.progress.lastAnswerCorrect).toBe(false);
   });
 
-  it('plafonne le streak à 5', () => {
+  it('monte après 1, 3, 7, 21 puis 60 jours, jamais avant, et plafonne', () => {
+    const at = (day: number) => new Date(2026, 0, 1 + day, 10).toISOString();
     let qp = emptyQuestionProgress('K');
-    for (let i = 0; i < 7; i += 1) qp = applyAnswer(qp, 'K', true, T1).progress;
-    expect(qp.streak).toBe(5);
-    expect(qp.correct).toBe(7);
+    const steps: number[] = [];
+    for (let day = 0; day <= 300; day += 1) {
+      const next = applyAnswer(qp, 'K', true, at(day)).progress;
+      if (next.streak > qp.streak) steps.push(day);
+      qp = next;
+    }
+    // Répondre juste tous les jours ne va pas plus vite, et ne repousse rien.
+    expect(steps).toEqual([0, 1, 4, 11, 32, 92]);
+    expect(qp.streak).toBe(STREAK_CAP);
+  });
+
+  it('calcule l’échéance d’une ancienne sauvegarde depuis la dernière réponse', () => {
+    const old: QuestionProgress = { ...emptyQuestionProgress('K'), seen: 3, streak: 3, lastSeenAt: new Date(2026, 0, 1, 10).toISOString() };
+    expect(nextStepDay(old)).toBe('2026-01-08');
+    expect(isStepDue(old, '2026-01-07')).toBe(false);
+    expect(isStepDue(old, '2026-01-08')).toBe(true);
+    expect(isStepDue(undefined, '2026-01-01')).toBe(true);
+    expect(isStepDue(emptyQuestionProgress('K'), '2026-01-01')).toBe(true);
+  });
+
+  it('classe une leçon : jamais vue, ratée, à échéance, puis ce qui doit attendre', () => {
+    const q = (streak: number, nextStepOn: string): QuestionProgress => ({ ...emptyQuestionProgress('K'), seen: 1, streak, nextStepOn });
+    const day = '2026-01-10';
+    const order = [undefined, q(0, day), q(3, day), q(1, '2026-01-11')].map((x) => lessonStrength(x, day));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order[2]).toBeLessThan(NOT_READY);
+    expect(order[3]).toBeGreaterThanOrEqual(NOT_READY);
   });
 
   it('remet le streak à 0 sur une mauvaise réponse', () => {
@@ -81,7 +107,7 @@ describe('applyAnswer', () => {
   it('laisse rentrer à nouveau une question déjà récupérée', () => {
     let qp = applyAnswer(emptyQuestionProgress('K'), 'K', false, T1).progress;
     qp = applyAnswer(qp, 'K', true, T2).progress;
-    const recovered = applyAnswer(qp, 'K', true, T3);
+    const recovered = applyAnswer(qp, 'K', true, '2026-09-10T11:00:00.000Z');
     expect(recovered.leftQueue).toBe(true);
 
     const relapse = applyAnswer(recovered.progress, 'K', false, T3);

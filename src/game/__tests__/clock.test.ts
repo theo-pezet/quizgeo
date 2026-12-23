@@ -3,8 +3,8 @@
  * être rejugé ni payé deux fois.
  */
 
+import { creditStudy, setStudyGoal } from '../study';
 import { applyTick } from '../apply';
-import { creditDailyXp, dailyRatio, ensureDaily, isGoalMet } from '../daily';
 import { GEMS } from '../economy';
 import { addLeagueXp, ensureLeague } from '../league';
 import { MONTHLY_TARGET, emptyMonthly, ensureMonthly, recordMonthlyLesson } from '../monthly';
@@ -67,34 +67,24 @@ describe('quêtes et objectif du jour', () => {
     expect(ensureQuests(done, '2026-09-10')).toBe(done);
   });
 
-  it('ne rejoue pas l’objectif quand le jour recule puis revient', () => {
-    let p = progressWith();
-    let gems = 0;
+  it('ne rejoue pas l’objectif d’étude quand le jour recule puis revient', () => {
+    let p = setStudyGoal(progressWith(), 10);
+    let reached = 0;
     for (const day of ['2026-09-10', '2026-09-09', '2026-09-10']) {
-      const r = creditDailyXp(p, p.daily.goal, day);
-      p = r.progress;
-      if (r.goalReached) gems += GEMS.dailyGoal;
+      for (let i = 0; i < 4; i += 1) {
+        const r = creditStudy(p, 'ia', 180, day);
+        p = r.progress;
+        if (r.goalReached) reached += 1;
+      }
     }
-    expect(gems).toBe(GEMS.dailyGoal);
+    expect(reached).toBe(1);
     expect(p.counters.goalDays).toBe(1);
-    expect(p.daily.day).toBe('2026-09-10');
-    expect(p.daily.metOn).toBe('2026-09-10');
-  });
-
-  it('ensureDaily, dailyRatio et isGoalMet suivent le jour le plus récent', () => {
-    const d = { day: '2026-09-10', xp: 60, goal: 50, metOn: '2026-09-10', deckRewardedOn: null };
-    expect(ensureDaily(d, '2026-09-09')).toBe(d);
-    expect(dailyRatio(d, '2026-09-09')).toBe(1);
-    expect(isGoalMet(d, '2026-09-09')).toBe(true);
-    expect(isGoalMet(d, '2026-09-11')).toBe(false);
-    expect(isGoalMet({ ...d, metOn: null }, '2026-09-10')).toBe(false);
   });
 
   it('applyTick ne remet rien à zéro quand l’horloge recule', () => {
     const later = applyTick(progressWith(), new Date(2026, 9, 1, 0, 30));
     const back = applyTick(later, new Date(2026, 8, 30, 23, 30));
     expect(back.quests).toBe(later.quests);
-    expect(back.daily).toBe(later.daily);
     expect(back.monthly).toBe(later.monthly);
   });
 });

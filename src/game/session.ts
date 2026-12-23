@@ -7,7 +7,7 @@
  */
 
 import { interleaveBy } from './learning';
-import { compareReview } from './review';
+import { NOT_READY, compareReview } from './review';
 import { FULL_SESSION_LENGTH } from './xp';
 import type { Exercise, QcmExercise, QuestionProgress, Rng, SessionMode } from './types';
 
@@ -102,8 +102,11 @@ export function composeUnitSession(
     out.push(...ordered);
     pool = ordered;
   } else if (options.strength) {
-    const pick = weakestFirst(options.strength);
-    pool = mixPriority(questions, rng, length, pick);
+    const { strength } = options;
+    const pick = weakestFirst(strength);
+    // Assez de questions prêtes à monter : la part de code ne ramène pas celles qui doivent attendre.
+    const ready = questions.filter((q) => strength(q) < NOT_READY);
+    pool = mixPriority(ready.length >= length ? ready : questions, rng, length, pick);
     if (pool.length > length) pool = pick(pool, rng).slice(0, length);
   } else {
     pool = mixPriority(questions, rng, length);

@@ -18,6 +18,7 @@ import {
   guidedLeft,
   guidedToday,
   guidedUnit,
+  unitReadiness,
   nextGuidedBlock,
   pickLessonSubject,
   reviewQueueSize,
@@ -85,9 +86,10 @@ export default function DailyRoute() {
     const ids = subjects.flatMap((s) => cardIdsOf(s.id));
     const deckAvailable = composeDeckSession(progress.cards, ids, today, Math.random, { limit: left.deck, newLimit: Math.min(DAILY_NEW_CARDS, left.deck) }).length;
     const traits = allUnitTraits(progress, EXERCISES, CATALOG, today);
+    const { ready } = unitReadiness(progress, EXERCISES, today);
     const unitOf = new Map<string, string>();
     for (const s of subjects) {
-      const unit = guidedUnit(s.id, traits, CATALOG, g.units ?? []);
+      const unit = guidedUnit(s.id, traits, CATALOG, g.units ?? [], ready, g.lessonCounts[s.id] ?? 0);
       if (unit && UNIT_BY_ID.has(unit)) unitOf.set(s.id, unit);
     }
     const lessonSubject = pickLessonSubject(g.lessonCounts, [...unitOf.keys()], STUDY_PLAN_WEIGHTS);

@@ -21,7 +21,7 @@ import type { DayKey, Progress, StudyReport, StudyState } from './types';
 
 /** Doit rester égal à la valeur d'emptyStudy (types.ts). */
 export const DEFAULT_STUDY_MINUTES = 60;
-export const STUDY_GOAL_CHOICES = [30, 45, 60, 90, 120] as const;
+export const STUDY_GOAL_CHOICES = [10, 20, 30, 45, 60, 90, 120] as const;
 /** Temps crédité au plus par réponse : au-delà, l'apprenant n'était plus là. */
 export const MAX_SECONDS_PER_ANSWER = 180;
 /** Dette maximale reportée sur la journée, en minutes. */
@@ -57,6 +57,11 @@ export const STUDY_PLAN_WEIGHTS: Readonly<Record<string, number>> = {
 /** Minutes à faire aujourd'hui : l'objectif plus la dette. */
 export function studyTarget(state: StudyState): number {
   return state.goalMinutes + state.debtMinutes;
+}
+
+/** Avancement de l'objectif du jour, 0..1. */
+export function studyRatio(state: StudyState): number {
+  return state.metOn !== null && state.metOn === state.day ? 1 : Math.min(1, state.seconds / (studyTarget(state) * 60));
 }
 
 function prune(history: Record<DayKey, number>, today: DayKey): Record<DayKey, number> {
@@ -154,7 +159,8 @@ export function creditStudy(progress: Progress, subjectId: string, seconds: numb
     // L'objectif tenu efface la dette : le reste de la journée compte contre l'objectif seul.
     debtMinutes,
   };
-  return { progress: { ...settled, gems: addGems(settled.gems, gems), study }, halfReached, goalReached, gems };
+  const counters = goalReached ? { ...settled.counters, goalDays: settled.counters.goalDays + 1 } : settled.counters;
+  return { progress: { ...settled, gems: addGems(settled.gems, gems), counters, study }, halfReached, goalReached, gems };
 }
 
 /** Change l'objectif quotidien (en minutes) ; la dette reste. */

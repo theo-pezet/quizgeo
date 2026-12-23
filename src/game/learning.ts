@@ -57,8 +57,8 @@ export function pickPretest(session: readonly Exercise[], started: boolean, size
  * encore fraîche, ce qui rendrait le « sûr » trop facile :
  * - rattrapage, ou question déjà ratée ou dévoilée (prétest) dans la séance ;
  * - question ratée le jour même (dernière erreur datée d'aujourd'hui).
- * Le lendemain, le bouton revient : une bonne réponse sûre fait alors sortir
- * la question de la file « à revoir » d'un coup (CONFIDENT_STEP, review.ts).
+ * Le lendemain, le bouton revient. Il ne fait pas monter plus vite : il sert à
+ * repérer les fausses certitudes (`confidentMiss`, review.ts).
  */
 export function sureAllowed(params: {
   question: QuestionProgress | undefined;

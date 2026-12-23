@@ -14,7 +14,9 @@
  */
 
 import { PATH_TRAITS, currentUnit, isUnitUnlocked } from './mastery';
-import type { Catalog, DayKey, GuidedState, Progress, Traits, UnitId } from './types';
+import { isStepDue, nextStepDay } from './review';
+import { FULL_SESSION_LENGTH } from './xp';
+import type { Catalog, DayKey, Exercise, GuidedState, Progress, Traits, UnitId } from './types';
 import { emptyGuided, subjectUnits } from './types';
 
 export const DAILY_DECK_CAP = 20;
@@ -63,14 +65,42 @@ export function countLesson(progress: Progress, subjectId: string, unitId: UnitI
  * c'est répondre de mémoire immédiate : on prend alors l'unité ouverte
  * suivante pas encore acquise, ou rien (la matière attend demain).
  */
-export function guidedUnit(subjectId: string, traits: Record<string, Traits>, catalog: Catalog, doneToday: readonly string[]): UnitId | null {
+export function guidedUnit(
+  subjectId: string,
+  traits: Record<string, Traits>,
+  catalog: Catalog,
+  doneToday: readonly string[],
+  ready: Readonly<Record<string, number>> = {},
+  lessonsDone = 0,
+): UnitId | null {
+  // Une leçon sur deux consolide : l'unité acquise qui a le plus de questions à échéance, assez pour une leçon.
+  const toConsolidate =
+    subjectUnits(catalog, subjectId)
+      .filter((u) => !doneToday.includes(u.id) && (traits[u.id] ?? 0) >= PATH_TRAITS && (ready[u.id] ?? 0) >= FULL_SESSION_LENGTH)
+      .sort((a, b) => ready[b.id] - ready[a.id])[0]?.id ?? null;
+  if (toConsolidate !== null && lessonsDone % 2 === 1) return toConsolidate;
   const current = currentUnit(subjectId, traits, catalog);
   if (current !== null && !doneToday.includes(current)) return current;
   for (const unit of subjectUnits(catalog, subjectId)) {
     if (doneToday.includes(unit.id)) continue;
     if ((traits[unit.id] ?? 0) < PATH_TRAITS && isUnitUnlocked(unit.id, traits, catalog)) return unit.id;
   }
-  return null;
+  return toConsolidate;
+}
+
+/** Par unité : les questions qu'une bonne réponse ferait monter aujourd'hui, et le prochain jour où il y en aura. */
+export function unitReadiness(progress: Progress, exercises: readonly Exercise[], today: DayKey): { ready: Record<string, number>; nextOn: Record<string, DayKey> } {
+  const ready: Record<string, number> = {};
+  const nextOn: Record<string, DayKey> = {};
+  for (const e of exercises) {
+    const q = progress.questions[e.key];
+    if (isStepDue(q, today)) ready[e.unitId] = (ready[e.unitId] ?? 0) + 1;
+    else {
+      const day = nextStepDay(q) as DayKey;
+      if (nextOn[e.unitId] === undefined || day < nextOn[e.unitId]) nextOn[e.unitId] = day;
+    }
+  }
+  return { ready, nextOn };
 }
 
 export interface GuidedLeft {

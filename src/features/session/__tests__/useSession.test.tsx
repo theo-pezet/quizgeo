@@ -6,7 +6,7 @@
 import { act, create } from 'react-test-renderer';
 
 import { content } from '@/content/useContent';
-import { PRETEST_SIZE, RELEARN_MAX, currentEnergy } from '@/game';
+import { PRETEST_SIZE, RELEARN_MAX } from '@/game';
 import { useProgress } from '@/store/progress';
 
 import { useSession, type SessionSpec } from '../useSession';
@@ -48,11 +48,9 @@ beforeEach(() => {
 });
 
 describe('useSession', () => {
-  it('file vide : écran « rien à réviser », sans prélever d’énergie', () => {
-    const before = currentEnergy(useProgress.getState().progress.energy, new Date());
+  it('file vide : écran « rien à réviser », rien d’autre', () => {
     const s = mount({ mode: 'unit', unitId: 'unite-inconnue' });
     expect(s.get().state.phase).toBe('empty');
-    expect(currentEnergy(useProgress.getState().progress.energy, new Date())).toBe(before);
 
     const r = mount({ mode: 'review' });
     expect(r.get().state.phase).toBe('empty');

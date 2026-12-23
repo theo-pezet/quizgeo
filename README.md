@@ -27,9 +27,8 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
 - **Cinq couronnes par unité** : la 1re ouvre l'unité suivante (dès une leçon
   réussie à 8/10, ou 6/10 une fois toutes les questions vues), le chemin
   avance à 3, la maîtrise va à 5, et sans révision une couronne se fissure
-  tous les 14 jours.
-- **Énergie** (30, une leçon en coûte 5, une erreur 1, un sans-faute en
-  rembourse 2, +1 toutes les 12 min) — les révisions restent gratuites.
+  tous les 60 jours. Une question ne monte qu'après un délai croissant (1, 3,
+  7, 21 jours) : 5 couronnes prouvent 32 jours de mémoire au moins.
 - **Une carte, plusieurs visages** (deck) : après deux révisions, une carte
   se présente tantôt par son terme, tantôt par sa définition, un exemple ou
   un texte à trou (terme masqué), jamais deux fois de suite pareil. Une carte
@@ -38,11 +37,11 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
 - **Science de l'apprentissage** (`src/game/learning.ts`) : **prétest**
   (une unité jamais commencée s'ouvre sur deux questions à deviner, sans
   conséquence, reposées en fin de leçon), **« I'm sure »** avant de valider
-  (juste et sûr : la réponse compte double et sort de la file « à revoir » ;
+  (juste et sûr : rien de plus, la progression reste espacée ;
   faux et sûr : en tête de la file, effet d'hypercorrection ; jamais proposé
   quand la réponse est encore fraîche : rattrapage, prétest, erreur du jour),
   **leçons ciblées** (la première leçon d'une unité suit l'ordre de rédaction,
-  les suivantes posent d'abord le jamais vu et les erreurs),
+  les suivantes posent d'abord le jamais vu, les erreurs, puis ce qui est à échéance),
   **révisions entrelacées** par matière (file d'erreurs et deck), et
   **réapprentissage jusqu'au critère** (une erreur revient dans la même séance,
   jusqu'à deux fois, en leçon comme au deck).
@@ -71,8 +70,8 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
   quêtes, badges, série) tiennent sur l'écran de résumé : seules la couronne
   (avec ce qui est maîtrisé) et le monde terminé ont leur page.
 - **Blitz** (60 s, XP ×2), **test de sortie** (8/10 sur une unité verrouillée
-  valide les précédentes), **rappels locaux** (série en danger, énergie
-  rechargée, Android uniquement).
+  valide les précédentes), **rappels locaux** (série en danger,
+  relances, Android uniquement).
 - **Anglais uniquement (1.3).** Le marketing, l'IA et le code se pratiquent en
   anglais : l'app n'a plus de français ni d'espagnol. Contenu : `deck.json`
   (classeur Excel), `cards.manual.json` et `exercises.manual.json` (cartes et
@@ -91,7 +90,7 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
   dans les premiers 70 % du chemin, une auto-évaluation sur 10, et un
   placement qui valide les premières unités à 3 couronnes. Un score faible ne
   saute rien ; un sans-faute ne dépasse jamais 70 % du chemin.
-- **Mini-tuto** en quatre cartes au premier parcours (parcours, énergie,
+- **Mini-tuto** en trois cartes au premier parcours (parcours,
   objectif et quêtes, couronnes).
 
 ## Architecture

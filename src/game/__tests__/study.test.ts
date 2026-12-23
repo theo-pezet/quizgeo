@@ -10,6 +10,7 @@ import {
   lastWeekMinutes,
   nextPlannedSubject,
   setStudyGoal,
+  studyRatio,
   settleStudy,
   studyPlan,
   studyTarget,
@@ -126,6 +127,10 @@ describe('creditStudy', () => {
     expect(goal.goalReached).toBe(true);
     expect(goal.gems).toBe(STUDY_GEMS.goal);
     expect(goal.progress.study.goalStreak).toBe(1);
+    expect(goal.progress.counters.goalDays).toBe(1);
+    expect(studyRatio(half.progress.study)).toBeCloseTo(0.5);
+    expect(studyRatio(goal.progress.study)).toBe(1);
+    expect(studyRatio(emptyStudy())).toBe(0);
     const again = creditStudy(goal.progress, 'ia', 120, D1);
     expect(again.goalReached || again.halfReached).toBe(false);
     expect(again.progress.study.bySubject.ia).toBe(60 + 120 + 120);

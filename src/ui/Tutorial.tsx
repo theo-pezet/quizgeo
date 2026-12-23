@@ -11,14 +11,13 @@ import { radius, space, tint, useColors } from './tokens';
 
 const STEPS: { icon: IconName; color: (c: ReturnType<typeof useColors>) => string }[] = [
   { icon: 'map', color: (c) => c.primary },
-  { icon: 'flash', color: (c) => c.energy },
   { icon: 'flag', color: (c) => c.success },
   { icon: 'trophy', color: (c) => c.gold },
 ];
 
 /**
- * Le mini-tuto du parcours : quatre cartes en surimpression, une idée par
- * carte (parcours, énergie, objectif et quêtes, couronnes). Se joue une fois.
+ * Le mini-tuto du parcours : trois cartes en surimpression, une idée par
+ * carte (parcours, objectif et quêtes, couronnes). Se joue une fois.
  * Un voile couvre l'écran : on ne peut pas toucher le parcours derrière (ce
  * qui démontait le tuto et le faisait repartir à l'étape 1). « Passer » le
  * termine d'un coup.

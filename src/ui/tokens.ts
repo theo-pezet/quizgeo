@@ -27,7 +27,6 @@ export interface Colors {
   goldSoft: string;
   locked: string;
   streak: string;
-  energy: string;
   gem: string;
 }
 
@@ -50,7 +49,6 @@ export const palette: Record<'light' | 'dark', Colors> = {
     goldSoft: '#FFF3C4',
     locked: '#CFC8BC',
     streak: '#FF7A1A',
-    energy: '#F2B705',
     gem: '#2AA9E0',
   },
   dark: {
@@ -71,7 +69,6 @@ export const palette: Record<'light' | 'dark', Colors> = {
     goldSoft: '#3E3410',
     locked: '#3B3A4E',
     streak: '#FF8C3A',
-    energy: '#FFC933',
     gem: '#5CC2F0',
   },
 };

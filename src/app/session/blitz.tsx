@@ -8,7 +8,7 @@ import {
   applyAnswerAction,
   applyBlitzResult,
   applySessionEnd,
-  applyStartLesson,
+  applyTick,
   composeFreeSession,
   presentQcm,
   type Progress,
@@ -21,16 +21,14 @@ import { confirm } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { sounds } from '@/lib/sounds';
 import { useProgress } from '@/store/progress';
-import { Button, Card, Icon, NoEnergySheet, ProgressBar, Screen, Text, radius, space, useColors } from '@/ui';
+import { Button, Card, Icon, ProgressBar, Screen, Text, radius, space, useColors } from '@/ui';
 
 const BLITZ_SECONDS = 60;
 const POOL = 60;
 
 /**
  * Blitz : 60 secondes, des QCM sans explication, XP doublés (chrono).
- * Compte comme une session libre : coûte 5 ⚡ au lancement et rien de plus
- * (les erreurs ne coûtent pas d'énergie), nourrit la série à partir de
- * 5 réponses.
+ * Compte comme une session libre : nourrit la série à partir de 5 réponses.
  */
 export default function BlitzRoute() {
   const colors = useColors();
@@ -42,14 +40,12 @@ export default function BlitzRoute() {
 
   const init = useMemo(() => {
     const store = useProgress.getState();
-    // La file d'abord : sans questions, rien n'est prélevé.
     const pool = exercisesOfSubject(subjectId ?? '').filter((e): e is QcmExercise => e.kind === 'qcm' && e.choices.length > 2);
     const queue = composeFreeSession(pool, Math.random, POOL) as QcmExercise[];
-    if (queue.length === 0) return { started: true, queue, startProgress: store.progress };
-    const started = applyStartLesson(store.progress, 'free', new Date());
-    if (started === null) return { started: false, queue: [] as QcmExercise[], startProgress: store.progress };
+    if (queue.length === 0) return { queue, startProgress: store.progress };
+    const started = applyTick(store.progress, new Date());
     store.setProgress(started);
-    return { started: true, queue, startProgress: started };
+    return { queue, startProgress: started };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -60,7 +56,7 @@ export default function BlitzRoute() {
   const [left, setLeft] = useState(BLITZ_SECONDS);
   const [flash, setFlash] = useState<'ok' | 'ko' | null>(null);
   const [ended, setEnded] = useState<{ xp: number; isBest: boolean; best: number; answered: number } | null>(null);
-  const [running, setRunning] = useState(init.started && init.queue.length > 0);
+  const [running, setRunning] = useState(init.queue.length > 0);
   // Comptes synchrones : une réponse donnée juste avant la fin compte
   // pareil pour le score, le nombre de questions et la série.
   const answeredRef = useRef(0);
@@ -178,14 +174,6 @@ export default function BlitzRoute() {
       setIndex((x) => x + 1);
     }, 250);
   };
-
-  if (!init.started) {
-    return (
-      <Screen>
-        <NoEnergySheet onClose={exitSession} />
-      </Screen>
-    );
-  }
 
   if (ended) {
     return (

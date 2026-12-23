@@ -70,29 +70,41 @@ describe('unitTraits', () => {
     expect(unitTraits(p, UNIT, bank)).toBe(3);
   });
 
-  it('rend 4 puis 5 quand le streak minimal atteint 3 puis 4', () => {
-    const p4 = withQuestionState(progressWith(), questions, { seen: 4, streak: 3 });
+  it('rend 3 à 85 % de questions sues et 5 à 95 %, si toutes ont été vues', () => {
+    const twenty = makeUnit('seo-2', 20);
+    const know = (n: number) => withQuestionState(withQuestionState(progressWith(), twenty, { seen: 1, streak: 0 }), twenty.slice(0, n), { streak: 2 });
+    expect(unitTraits(know(17), UNIT, twenty)).toBe(3);
+    expect(unitTraits(know(16), UNIT, twenty)).toBe(0);
+    const master = (n: number) => withQuestionState(know(20), twenty.slice(0, n), { streak: 5 });
+    expect(unitTraits(master(19), UNIT, twenty)).toBe(5);
+    expect(unitTraits(master(18), UNIT, twenty)).toBe(3);
+    const unseen = know(17);
+    delete unseen.questions[twenty[19].key];
+    expect(unitTraits(unseen, UNIT, twenty)).toBe(0);
+  });
+
+  it('rend 4 puis 5 quand le streak minimal atteint 4 puis 5', () => {
+    const p4 = withQuestionState(progressWith(), questions, { seen: 4, streak: 4 });
     expect(unitTraits(p4, UNIT, bank)).toBe(4);
-    const p5 = withQuestionState(progressWith(), questions, { seen: 5, streak: 4 });
+    const p5 = withQuestionState(progressWith(), questions, { seen: 5, streak: 5 });
     expect(unitTraits(p5, UNIT, bank)).toBe(5);
     // Le streak le plus BAS décide.
-    expect(unitTraits(withQuestionState(p5, [questions[0]], { streak: 3 }), UNIT, bank)).toBe(4);
+    expect(unitTraits(withQuestionState(p5, [questions[0]], { streak: 4 }), UNIT, bank)).toBe(4);
   });
 
   describe('fissures (decay)', () => {
     // Les fixtures datent lastSeenAt du 2026-09-09.
-    it('ne change rien sans date de référence ni avant 14 jours', () => {
-      const p = withQuestionState(progressWith(), questions, { seen: 5, streak: 4 });
+    it('ne change rien sans date de référence ni avant 60 jours', () => {
+      const p = withQuestionState(progressWith(), questions, { seen: 5, streak: 5 });
       expect(unitTraits(p, UNIT, bank)).toBe(5);
-      expect(unitTraits(p, UNIT, bank, '2026-09-22')).toBe(5);
+      expect(unitTraits(p, UNIT, bank, '2026-11-07')).toBe(5);
     });
 
-    it('retire une couronne de maîtrise par période de 14 jours, jamais sous 3 couronnes', () => {
-      const p = withQuestionState(progressWith(), questions, { seen: 5, streak: 4 });
-      expect(unitTraits(p, UNIT, bank, '2026-09-23')).toBe(4);
-      expect(unitTraits(p, UNIT, bank, '2026-10-07')).toBe(3);
-      expect(unitTraits(p, UNIT, bank, '2026-10-21')).toBe(3);
-      expect(unitTraits(p, UNIT, bank, '2027-01-01')).toBe(3);
+    it('retire une couronne de maîtrise par période de 60 jours, jamais sous 3 couronnes', () => {
+      const p = withQuestionState(progressWith(), questions, { seen: 5, streak: 5 });
+      expect(unitTraits(p, UNIT, bank, '2026-11-08')).toBe(4);
+      expect(unitTraits(p, UNIT, bank, '2027-01-07')).toBe(3);
+      expect(unitTraits(p, UNIT, bank, '2030-01-01')).toBe(3);
     });
 
     it('ne touche jamais aux couronnes 1 à 3, celles du chemin', () => {
@@ -175,8 +187,8 @@ describe('allUnitTraits', () => {
   });
 
   it('applique la date de référence à toutes les unités', () => {
-    const p = withQuestionState(progressWith(), questions, { seen: 5, streak: 4 });
-    expect(allUnitTraits(p, bank, CATALOG, '2026-10-07')[UNIT]).toBe(3);
+    const p = withQuestionState(progressWith(), questions, { seen: 5, streak: 5 });
+    expect(allUnitTraits(p, bank, CATALOG, '2027-01-07')[UNIT]).toBe(3);
   });
 });
 

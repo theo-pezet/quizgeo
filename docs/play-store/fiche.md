@@ -46,7 +46,7 @@ POUR TENIR DANS LA DURÉE
 • Objectif du jour, série quotidienne et gels, quêtes tirées au sort chaque jour.
 • 5 couronnes par unité, qui se fissurent si tu ne reviens pas.
 • Énergie : une leçon coûte 5 points, ils reviennent avec le temps ; réviser est toujours gratuit.
-• Gemmes gagnées en jouant, jamais achetées : recharge d'énergie, gel de série, boost d'XP.
+• Gemmes gagnées en jouant, jamais achetées : gel de série, boost d'XP.
 • Mode Blitz : 60 secondes, XP doublés. Test de sortie pour sauter ce que tu sais déjà.
 • 18 badges, rappels facultatifs, sons et animations.
 

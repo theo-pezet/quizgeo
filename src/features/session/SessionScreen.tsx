@@ -10,7 +10,7 @@ import { confirm } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { sounds } from '@/lib/sounds';
 import { useProgress } from '@/store/progress';
-import { Button, Icon, NoEnergySheet, ProgressBar, Screen, Text, space, useColors } from '@/ui';
+import { Button, Icon, ProgressBar, Screen, Text, space, useColors } from '@/ui';
 
 import { ExerciseView } from './ExerciseView';
 import { exitSession } from './exit';
@@ -64,14 +64,6 @@ export function SessionScreen({ spec, title }: { spec: SessionSpec; title: strin
       return () => sub.remove();
     }, [inSession, quit, peeking]),
   );
-
-  if (state.phase === 'noEnergy') {
-    return (
-      <Screen>
-        <NoEnergySheet onClose={exitSession} />
-      </Screen>
-    );
-  }
 
   if (state.phase === 'done') {
     return <SessionEnd state={state} spec={spec} color={color} />;

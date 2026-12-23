@@ -8,12 +8,14 @@ import {
   guidedLeft,
   guidedToday,
   guidedUnit,
+  unitReadiness,
   nextGuidedBlock,
   pickLessonSubject,
   type GuidedInput,
 } from '../guided';
 import { STUDY_PLAN_WEIGHTS } from '../study';
-import { catalogFrom, emptyGuided, emptyProgress, type Exercise } from '../types';
+import { catalogFrom, emptyGuided, emptyProgress, emptyQuestionProgress, type Exercise } from '../types';
+import { makeUnit } from './fixtures';
 
 const D1 = '2026-11-27';
 const D2 = '2026-11-28';
@@ -106,6 +108,25 @@ describe('unité proposée', () => {
     expect(guidedUnit('python', { p1: 3, p2: 1 }, catalog, ['p2'])).toBe('p3');
     expect(guidedUnit('python', { p1: 3, p2: 3, p3: 3 }, catalog, ['p3'])).toBeNull();
     expect(guidedUnit('vide', {}, catalog, [])).toBeNull();
+  });
+
+  it('consolide une leçon sur deux, l’unité acquise la plus chargée, s’il y a de quoi faire une leçon', () => {
+    const traits = { p1: 3, p2: 4 } as const;
+    expect(guidedUnit('python', traits, catalog, [], { p1: 12, p2: 30 }, 1)).toBe('p2');
+    expect(guidedUnit('python', traits, catalog, ['p2'], { p1: 12, p2: 30 }, 1)).toBe('p1');
+    expect(guidedUnit('python', traits, catalog, [], { p1: 12, p2: 30 }, 2)).toBe('p3');
+    expect(guidedUnit('python', traits, catalog, [], { p1: 9 }, 1)).toBe('p3');
+    // Plus rien de neuf aujourd'hui : on consolide quand même.
+    expect(guidedUnit('python', traits, catalog, ['p3'], { p1: 12 }, 2)).toBe('p1');
+  });
+
+  it('compte les questions prêtes à monter et le prochain jour', () => {
+    const [a, b, c] = makeUnit('p1', 3);
+    const p = emptyProgress();
+    p.questions[a.key] = { ...emptyQuestionProgress(a.key), nextStepOn: '2026-11-22' };
+    p.questions[b.key] = { ...emptyQuestionProgress(b.key), nextStepOn: '2026-11-21' };
+    expect(unitReadiness(p, [a, b, c], '2026-11-20')).toEqual({ ready: { p1: 1 }, nextOn: { p1: '2026-11-21' } });
+    expect(unitReadiness(p, [b, a], '2026-11-20').nextOn).toEqual({ p1: '2026-11-21' });
   });
 });
 

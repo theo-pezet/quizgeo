@@ -3,13 +3,12 @@ import { useEffect, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { useContent } from '@/content/useContent';
-import { DAILY_GOALS, applySetDailyGoal } from '@/game';
+import { STUDY_GOAL_CHOICES, setStudyGoal } from '@/game';
 import { useT } from '@/i18n';
 import { requestReminderPermission } from '@/lib/notifications';
 import { useProgress, useSettings } from '@/store/progress';
 import { Button, FadeUp, Icon, Pop, ProgressBar, Screen, Text, radius, shade, space, tint, useColors, useIsDark } from '@/ui';
 
-const GOAL_MINUTES: Record<number, number> = { 20: 5, 50: 10, 100: 20, 200: 40 };
 const HOURS = [8, 12, 19, 21];
 const STEPS = 5;
 
@@ -37,7 +36,7 @@ export default function OnboardingScreen() {
   const [subjects, setSubjects] = useState<string[]>(previous && previous.length > 0 ? previous : [SUBJECTS[0].id]);
   const [tests, setTests] = useState<string[]>([]);
   // Premier lancement : valeurs conseillées. Relecture : les réglages actuels.
-  const [goal, setGoal] = useState<number>(() => (isReplay ? useProgress.getState().progress.daily.goal : 50));
+  const [goal, setGoal] = useState<number>(() => useProgress.getState().progress.study.goalMinutes);
   const [reminders, setReminders] = useState(() => (isReplay ? useSettings.getState().reminders : true));
   const [hour, setHour] = useState(() => (isReplay ? useSettings.getState().reminderHour : 19));
 
@@ -58,7 +57,7 @@ export default function OnboardingScreen() {
     settings.setSubjects(chosen.length === SUBJECTS.length ? null : chosen);
     const keep = isReplay && settings.favoriteSubject && chosen.includes(settings.favoriteSubject) ? settings.favoriteSubject : null;
     settings.setFavoriteSubject(keep ?? chosen[0] ?? SUBJECTS[0].id);
-    progress.setProgress(applySetDailyGoal(progress.progress, goal));
+    progress.setProgress(setStudyGoal(progress.progress, goal));
     settings.setReminderHour(hour);
     settings.setReminders(reminders ? await requestReminderPermission() : false);
     settings.setOnboardingDone(true);
@@ -186,7 +185,7 @@ export default function OnboardingScreen() {
             {t('onboarding.goal.body')}
           </Text>
           <View style={styles.list}>
-            {DAILY_GOALS.map((g) => {
+            {STUDY_GOAL_CHOICES.map((g) => {
               const active = g === goal;
               return (
                 <Pressable
@@ -197,10 +196,7 @@ export default function OnboardingScreen() {
                     {g}
                   </Text>
                   <View style={styles.cardText}>
-                    <Text variant="bodyBold">{t(`onboarding.goal.${g}` as 'onboarding.goal.20')}</Text>
-                    <Text variant="small" secondary>
-                      {t('onboarding.goal.time', { minutes: GOAL_MINUTES[g], xp: g })}
-                    </Text>
+                    <Text variant="bodyBold">{t('onboarding.goal.time')}</Text>
                   </View>
                 </Pressable>
               );
@@ -230,7 +226,6 @@ export default function OnboardingScreen() {
             </View>
           )}
           <View style={[styles.rules, { backgroundColor: colors.surfaceAlt }]}>
-            <Rule icon="flash" color={colors.energy} text={t('onboarding.rule.energy')} />
             <Rule icon="ribbon" color={colors.gold} text={t('onboarding.rule.crowns')} />
             <Rule icon="diamond" color={colors.gem} text={t('onboarding.rule.gems')} />
           </View>
@@ -240,7 +235,7 @@ export default function OnboardingScreen() {
   );
 }
 
-function Rule({ icon, color, text }: { icon: 'flash' | 'ribbon' | 'diamond'; color: string; text: string }) {
+function Rule({ icon, color, text }: { icon: 'ribbon' | 'diamond'; color: string; text: string }) {
   return (
     <View style={styles.rule}>
       <Icon name={icon} size={18} color={color} />

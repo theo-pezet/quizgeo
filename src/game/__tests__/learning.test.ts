@@ -1,6 +1,6 @@
 import { applyAnswerAction } from '../apply';
 import { LEARN_MAX, PRETEST_SIZE, READ_MAX_MS, READ_MIN_MS, READ_MS_PER_CODE_LINE, READ_MS_PER_WORD, RELEARN_MAX, THINK_EXTRA_MS, TYPED_FROM_TRAITS, choicesDelayMs, interleaveBy, pickPretest, shouldPromptExplain, shouldRelearn, sureAllowed, unitStarted, weaveLearn } from '../learning';
-import { CONFIDENT_STEP, applyAnswer, compareReview, reviewQueue } from '../review';
+import { applyAnswer, compareReview, reviewQueue } from '../review';
 import { composeReviewSession } from '../session';
 import { emptyProgress, emptyQuestionProgress, type Exercise, type QuestionProgress } from '../types';
 
@@ -102,18 +102,15 @@ describe('« I’m sure »', () => {
     expect(sureAllowed({ question: missedToday, revealedThisSession: false, retry: false, today: '2026-11-15' })).toBe(true);
   });
 
-  it('une bonne réponse sûre vaut deux : la question sort aussitôt de la file', () => {
-    expect(CONFIDENT_STEP).toBe(2);
+  it('une bonne réponse sûre ne fait pas monter plus vite', () => {
     const sure = applyAnswer(missed, 'k', true, NOW, false, true);
-    expect(sure.progress.streak).toBe(2);
-    expect(sure.leftQueue).toBe(true);
+    expect(sure.progress.streak).toBe(1);
+    expect(sure.leftQueue).toBe(false);
     const plain = applyAnswer(missed, 'k', true, NOW, false, false);
     expect(plain.progress.streak).toBe(1);
     expect(plain.progress.inReview).toBe(true);
     // Déjà créditée dans la séance : rien de plus, sûr ou pas.
     expect(applyAnswer({ ...missed, streak: 1 }, 'k', true, NOW, true, true).progress.streak).toBe(1);
-    // Plafond respecté.
-    expect(applyAnswer({ ...missed, streak: 4 }, 'k', true, NOW, false, true).progress.streak).toBe(5);
   });
 });
 

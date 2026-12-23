@@ -21,6 +21,7 @@ import movedKeysMarketing from './data/moved-keys-marketing.json';
 import movedKeysPython from './data/moved-keys-python.json';
 import movedKeysSeo from './data/moved-keys-seo.json';
 import movedKeysWeb from './data/moved-keys-web.json';
+import { STREAK_CAP } from './review';
 import { emptyProgress, emptyQuestionProgress, type Progress } from './types';
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -163,6 +164,19 @@ export function grandfatherNewExercises(
 }
 
 /**
+ * v14 : les couronnes 4 et 5 demandent un cran de streak de plus (rappel
+ * espacé). Les questions déjà à ce niveau montent d'un cran : aucune couronne
+ * acquise ne se perd.
+ */
+export function keepCrownsV14(progress: Progress): Progress {
+  const questions = { ...progress.questions };
+  for (const [key, q] of Object.entries(questions)) {
+    if (isObject(q) && q.streak >= 3) questions[key] = { ...q, streak: Math.min(q.streak + 1, STREAK_CAP) };
+  }
+  return { ...progress, questions };
+}
+
+/**
  * Migration d'une progression persistée en version `fromVersion` (celle du
  * store) vers la version courante. Les champs manquants sont toujours
  * complétés ; les transformations datées ne s'appliquent qu'une fois.
@@ -182,5 +196,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 11) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_PYTHON), MOVED_KEYS_PYTHON);
   if (fromVersion < 12) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_WEB), MOVED_KEYS_WEB);
   if (fromVersion < 13) progress = grandfatherNewExercises(progress, ADDED_KEYS_SECU);
+  if (fromVersion < 14) progress = keepCrownsV14(progress);
   return progress;
 }

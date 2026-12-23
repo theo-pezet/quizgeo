@@ -1,4 +1,3 @@
-import { MAX_ENERGY } from '../energy';
 import { DEFAULT_REMINDER_PREFS, planReminders } from '../reminders';
 import { progressWith } from './fixtures';
 
@@ -34,25 +33,6 @@ describe('planReminders — série', () => {
     const p = progressWith();
     p.streak = { current: 1, best: 1, lastActiveDay: '2026-09-08', freezes: 0, freezeUsedOn: [] };
     expect(planReminders(p, MORNING, DEFAULT_REMINDER_PREFS)[0].title).toContain('1 jour ');
-  });
-});
-
-describe('planReminders — énergie', () => {
-  it('ne rappelle rien quand l’énergie est pleine', () => {
-    expect(planReminders(progressWith(), MORNING, DEFAULT_REMINDER_PREFS).some((x) => x.id === 'energy')).toBe(false);
-  });
-
-  it('programme le rappel au moment du plein', () => {
-    const p = progressWith();
-    p.energy = { value: MAX_ENERGY - 2, updatedAt: MORNING.toISOString() };
-    const energy = planReminders(p, MORNING, DEFAULT_REMINDER_PREFS).find((x) => x.id === 'energy');
-    expect(energy?.at).toEqual(new Date(MORNING.getTime() + 24 * 60000));
-  });
-
-  it('se désactive', () => {
-    const p = progressWith();
-    p.energy = { value: 3, updatedAt: MORNING.toISOString() };
-    expect(planReminders(p, MORNING, { ...DEFAULT_REMINDER_PREFS, energy: false }).some((x) => x.id === 'energy')).toBe(false);
   });
 });
 

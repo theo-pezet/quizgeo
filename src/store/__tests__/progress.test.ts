@@ -54,9 +54,9 @@ describe('migration v3 sur le vrai contenu', () => {
     const traits = allUnitTraits(progress, EXERCISES, CATALOG, '2026-09-10');
     expect(CODE_UNITS.filter((u) => traits[u] !== 4)).toEqual([]);
     expect(currentUnit('python', traits, CATALOG)).not.toBe('py-1');
-    // La version stockée est passée à 13 : la migration ne se rejouera pas.
+    // La version stockée est passée à 14 : la migration ne se rejouera pas.
     const stored = JSON.parse((await AsyncStorage.getItem('progress.v1')) as string);
-    expect(stored.version).toBe(13);
+    expect(stored.version).toBe(14);
   });
 
   it('ne change rien de ce qu’un joueur de la 1.1 a vraiment répondu', async () => {
@@ -121,11 +121,11 @@ describe('hydratation robuste', () => {
 
 describe('réinitialiser', () => {
   it('garde l’objectif du jour et efface les tests de niveau', () => {
-    useProgress.setState({ progress: { ...emptyProgress(), xp: 500, daily: { ...emptyProgress().daily, goal: 100 } } });
+    useProgress.setState({ progress: { ...emptyProgress(), xp: 500, study: { ...emptyProgress().study, goalMinutes: 90 } } });
     useSettings.getState().setPlacement('python', { score: 8, total: 10, self: 7, skip: 5, at: SEEN_AT });
     useProgress.getState().reset();
     expect(useProgress.getState().progress.xp).toBe(0);
-    expect(useProgress.getState().progress.daily.goal).toBe(100);
+    expect(useProgress.getState().progress.study.goalMinutes).toBe(90);
     expect(useSettings.getState().placements).toEqual({});
   });
 });

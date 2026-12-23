@@ -26,14 +26,6 @@ export const LEAGUE_TIERS = [
   'Diamond',
 ] as const;
 
-/** Bonus d'énergie maximale de chaque ligue : celui de la ligue actuelle, perdu en cas de relégation. */
-export const LEAGUE_ENERGY_BONUS: readonly number[] = [0, 5, 10, 12, 14, 16, 18, 20, 25, 30];
-
-export function leagueEnergyBonus(tier: number): number {
-  const i = Math.max(0, Math.min(LEAGUE_ENERGY_BONUS.length - 1, Math.floor(tier)));
-  return LEAGUE_ENERGY_BONUS[i];
-}
-
 export const LEAGUE_SIZE = 30;
 export const PROMOTION_ZONE = 7;
 export const DEMOTION_ZONE = 5;

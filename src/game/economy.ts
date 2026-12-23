@@ -2,7 +2,7 @@
  * Les gemmes — la monnaie — et ce qu'on en fait.
  *
  * Gagnées en jouant (leçon, sans-faute, quêtes, paliers de série, deck),
- * dépensées en confort : recharge d'énergie, gel de série, boost d'XP.
+ * dépensées en confort : gel de série, boost d'XP.
  * Plus tard, une pub récompensée pourra en donner ; ce module n'a pas à
  * le savoir.
  */
@@ -14,13 +14,10 @@ export const GEMS = {
   lesson: 10,
   perfect: 20,
   deckSession: 5,
-  /** Objectif quotidien atteint, une fois par jour. */
-  dailyGoal: 15,
   streakMilestones: { 7: 50, 30: 200, 100: 500 } as Record<number, number>,
 } as const;
 
 export const SHOP = {
-  refill: { cost: 150 },
   freeze: { cost: 200 },
   boost: { cost: 100, minutes: 15 },
 } as const;

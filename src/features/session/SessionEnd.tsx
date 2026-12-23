@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { CATALOG, WORLD_BY_UNIT, isWorldComplete } from '@/content';
 import { useContent } from '@/content/useContent';
-import { PATH_TRAITS, allUnitTraits, levelProgress, toDayKey, type Quest, type SessionEndResult } from '@/game';
+import { PATH_TRAITS, STUDY_GEMS, allUnitTraits, levelProgress, studyRatio, studyTarget, toDayKey, type Quest, type SessionEndResult } from '@/game';
 import { formatDay, useLang, useT, type Key } from '@/i18n';
 import { sounds, type SoundName } from '@/lib/sounds';
 import { useProgress } from '@/store/progress';
@@ -154,6 +154,7 @@ function Recap({ state, color, perfect, good }: { state: SessionState; color: st
   const progress = useProgress((s) => s.progress);
   const r = state.result;
   const level = levelProgress(progress.xp);
+  const goalRatio = studyRatio(progress.study);
   const totalXp = r ? r.progress.xp - state.xpAtStart : 0;
   const shownXp = useCountUp(Math.max(0, totalXp), 900, 300);
   const accuracy = state.mainCount > 0 ? Math.round((state.correctCount / state.mainCount) * 100) : 0;
@@ -179,14 +180,14 @@ function Recap({ state, color, perfect, good }: { state: SessionState; color: st
       {r && (
         <FadeUp delay={360} style={styles.fullWidth}>
           <View style={[styles.goalRow, { backgroundColor: colors.surface, borderColor: r.goalReached ? colors.success : colors.border }]}>
-            <Ring ratio={r.dailyRatio} size={56} color={r.dailyRatio >= 1 ? colors.success : color}>
-              {r.dailyRatio >= 1 ? <Icon name="checkmark" size={22} color={colors.success} /> : <Text variant="small">{t('common.percent', { value: Math.round(r.dailyRatio * 100) })}</Text>}
+            <Ring ratio={goalRatio} size={56} color={goalRatio >= 1 ? colors.success : color}>
+              {goalRatio >= 1 ? <Icon name="checkmark" size={22} color={colors.success} /> : <Text variant="small">{t('common.percent', { value: Math.round(goalRatio * 100) })}</Text>}
             </Ring>
             <View style={styles.grow}>
-              <Text variant="bodyBold">{r.dailyRatio >= 1 ? t('end.goal.reached') : t('end.goal.progress')}</Text>
+              <Text variant="bodyBold">{goalRatio >= 1 ? t('end.goal.reached') : t('end.goal.progress')}</Text>
               <Text variant="small" secondary>
-                {t('end.goal.detail', { xp: Math.min(r.progress.daily.xp, r.progress.daily.goal), goal: r.progress.daily.goal })}
-                {r.goalReached ? ` · ${t('end.goal.bonus')}` : ''}
+                {t('guided.goal', { done: Math.floor(progress.study.seconds / 60), target: studyTarget(progress.study) })}
+                {r.goalReached ? ` · ${t('end.goal.bonus', { gems: STUDY_GEMS.goal })}` : ''}
               </Text>
             </View>
           </View>
@@ -194,7 +195,6 @@ function Recap({ state, color, perfect, good }: { state: SessionState; color: st
             <ProgressBar ratio={level.ratio} color={color} />
             <Text variant="small" secondary>
               {t('end.levelLine', { level: level.level, toNext: level.xpToNextLevel })}
-              {r.energyRefunded > 0 ? ` · ${t('end.energyRefund', { count: r.energyRefunded })}` : ''}
             </Text>
           </View>
         </FadeUp>

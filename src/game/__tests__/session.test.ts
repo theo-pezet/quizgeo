@@ -8,11 +8,24 @@ import {
   shuffle,
   xpModeFor,
 } from '../session';
+import { NOT_READY } from '../review';
 import { emptyQuestionProgress, type QcmExercise, type QuestionProgress } from '../types';
 import { makeExercise, makeUnit, mulberry32, rngZero } from './fixtures';
 
 const unit4 = makeUnit('seo-2', 4);
 const unit5 = makeUnit('web-3', 5);
+
+describe('questions à échéance', () => {
+  it('la part de code ne ramène pas une question qui doit attendre', () => {
+    const code = makeUnit('py-1', 10).map((q) => ({ ...q, priority: true }));
+    const words = makeUnit('py-2', 10);
+    const strength = (q: { priority?: boolean }) => (q.priority ? NOT_READY + 1 : 1);
+    const lesson = composeUnitSession([...code, ...words], mulberry32(3), undefined, { strength });
+    expect(lesson.every((q) => q.priority !== true)).toBe(true);
+    // Pas assez de questions prêtes : on complète.
+    expect(composeUnitSession([...code, ...words.slice(0, 3)], mulberry32(3), undefined, { strength })).toHaveLength(SESSION_LENGTH);
+  });
+});
 
 describe('shuffle', () => {
   it('conserve tous les éléments', () => {

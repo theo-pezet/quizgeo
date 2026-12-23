@@ -19,11 +19,12 @@ import {
   levelProgress,
   reviewQueueSize,
   toDayKey,
+  unitReadiness,
   type Traits,
 } from '@/game';
-import { useLang, useT } from '@/i18n';
+import { formatDay, useLang, useT } from '@/i18n';
 import { useProgress, useSettings } from '@/store/progress';
-import { Button, Card, Crowns, Icon, MonthlyCard, NoEnergySheet, Pop, Pulse, QuestsCard, Screen, Stat, StudyReportCard, Text, Tutorial, ink, palette, radius, shade, space, tint, useColors, useIsDark, type IconName } from '@/ui';
+import { Button, Card, Crowns, Icon, MonthlyCard, Pop, Pulse, QuestsCard, Screen, Stat, StudyReportCard, Text, Tutorial, ink, palette, radius, shade, space, tint, useColors, useIsDark, type IconName } from '@/ui';
 
 export default function PathScreen() {
   const colors = useColors();
@@ -54,13 +55,13 @@ export default function PathScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIds]);
   const [picked, setPicked] = useState<Unit | null>(null);
-  const [noEnergy, setNoEnergy] = useState(false);
 
   const now = new Date();
   const today = toDayKey(now);
   // Couronnes du jour (fissures comprises) et couronnes « pleines », pour montrer ce qui s'est perdu.
   const traits = useMemo(() => allUnitTraits(progress, EXERCISES, CATALOG, today), [progress, EXERCISES, today]);
   const traitsFull = useMemo(() => allUnitTraits(progress, EXERCISES, CATALOG), [progress, EXERCISES]);
+  const readiness = useMemo(() => unitReadiness(progress, EXERCISES, today), [progress, EXERCISES, today]);
   const subject = SUBJECTS.find((s) => s.id === subjectId) ?? SUBJECTS[0];
   // Un monde sans unité (contenu pas encore livré) n'est pas affiché.
   const worlds = worldsOf(subject.id).filter((w) => w.unitIds.some((id) => UNIT_BY_ID.has(id)));
@@ -130,7 +131,6 @@ export default function PathScreen() {
     // Retenue pour le prochain démarrage.
     setFavoriteSubject(id);
     setPicked(null);
-    setNoEnergy(false);
   };
 
   const startUnit = (unit: Unit, skipTest = false) => {
@@ -145,16 +145,15 @@ export default function PathScreen() {
   // jamais dans le contenu qui défile (sinon ils s'ouvrent hors de vue).
   // Bouton retour Android : ferme d'abord la feuille ouverte au lieu de quitter l'app.
   useEffect(() => {
-    if (!picked && !noEnergy) return;
+    if (!picked) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setPicked(null);
-      setNoEnergy(false);
       return true;
     });
     return () => sub.remove();
-  }, [picked, noEnergy]);
+  }, [picked]);
 
-  const overlay = noEnergy ? <NoEnergySheet onClose={() => setNoEnergy(false)} /> : picked && !showTutorial ? sheet(picked) : null;
+  const overlay = picked && !showTutorial ? sheet(picked) : null;
 
   function sheet(picked: Unit) {
     return (
@@ -171,6 +170,13 @@ export default function PathScreen() {
       {(traitsFull[picked.id] ?? 0) > pickedTraits && (
         <Text variant="small" style={{ color: colors.danger }}>
           {t('path.unit.cracked')}
+        </Text>
+      )}
+      {pickedTraits > 0 && pickedTraits < 5 && (
+        <Text variant="small" secondary>
+          {readiness.ready[picked.id] > 0
+            ? t('path.unit.ready', { count: readiness.ready[picked.id] })
+            : t('path.unit.wait', { day: formatDay(readiness.nextOn[picked.id], lang) })}
         </Text>
       )}
       {isUnitUnlocked(picked.id, traits, CATALOG) ? (

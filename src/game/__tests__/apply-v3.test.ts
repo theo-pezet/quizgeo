@@ -45,7 +45,7 @@ describe('applySkipTestPassed', () => {
   });
 
   it('ne touche ni aux unités déjà couronnées, ni aux autres matières, ni à l’unité cible', () => {
-    let p = withQuestionState(progressWith(), makeUnit('seo-1', 4), { seen: 5, streak: 4 });
+    let p = withQuestionState(progressWith(), makeUnit('seo-1', 4), { seen: 5, streak: 5 });
     p = applySkipTestPassed(p, 'seo-3', bank, CATALOG, NOW).progress;
     expect(unitTraits(p, 'seo-1', bank)).toBe(5);
     expect(unitTraits(p, 'ia-1', bank)).toBe(0);

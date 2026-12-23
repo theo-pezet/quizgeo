@@ -9,10 +9,8 @@
 
 import { recordAdShown, recordSessionForAds } from './ads';
 import { evaluateBadges, awardBadges, isEarlyHour, isNightHour, type BadgeId } from './badges';
-import { creditDailyXp, dailyRatio, ensureDaily } from './daily';
 import { daysBetween, localHour, toDayKey } from './dates';
 import { GEMS, SHOP, addGems, spendGems, streakMilestoneGems, xpMultiplier } from './economy';
-import { currentEnergy, maxEnergyFor, modeCostsEnergy, refillEnergy, settleEnergy } from './energy';
 import { applyQuestEvent, ensureQuests, questsReward, type QuestEvent } from './quests';
 import { PATH_TRAITS, allUnitTraits, applyUnitSessionResult, newlyUnlocked, unitTraits } from './mastery';
 import { MONTHLY_REWARD, ensureMonthly, recordMonthlyLesson } from './monthly';
@@ -39,9 +37,9 @@ import {
 } from './types';
 
 /**
- * Remet l'état au présent : quêtes du jour, énergie régénérée.
+ * Remet l'état au présent : quêtes, défi du mois, temps d'étude.
  * La ligue est retirée de l'app tant qu'elle n'oppose que des robots : sa
- * division est figée, le bonus d'énergie déjà gagné reste acquis.
+ * division est figée.
  * Appelé au début de chaque action et à chaque retour au premier
  * plan. Idempotent.
  */
@@ -50,8 +48,6 @@ export function applyTick(progress: Progress, now: Date): Progress {
   const ticked: Progress = {
     ...progress,
     quests: ensureQuests(progress.quests, today),
-    energy: settleEnergy(progress.energy, now, maxEnergyFor(progress.league)),
-    daily: ensureDaily(progress.daily, today),
     monthly: ensureMonthly(progress.monthly, today),
   };
   return settleStudy(ticked, today);
@@ -70,15 +66,6 @@ function grantQuests(progress: Progress, event: QuestEvent): { progress: Progres
     },
     completed,
   };
-}
-
-/**
- * Lancement d'une leçon. Depuis la 1.5, l'énergie ne limite plus rien :
- * l'objectif est du TEMPS d'étude (study.ts), qu'une jauge viderait en
- * vingt minutes. Le type garde `null` pour les écrans qui le gèrent encore.
- */
-export function applyStartLesson(progress: Progress, _mode: SessionMode, now: Date): Progress | null {
-  return applyTick(progress, now);
 }
 
 export interface AnswerAction {
@@ -103,7 +90,7 @@ export interface AnswerAction {
   creditedThisSession: boolean;
   /**
    * Réponse d'un test de sortie (« Tester pour sauter ici ») : un examen sur
-   * une unité encore fermée. Les XP et l'énergie comptent, mais la
+   * une unité encore fermée. Les XP comptent, mais la
    * progression des exercices n'est pas touchée : un test raté ou abandonné
    * ne doit pas donner de couronne à l'unité, ni ouvrir la suivante.
    */
@@ -147,11 +134,7 @@ export interface AnswerResult {
   xpGained: number;
   enteredQueue: boolean;
   leftQueue: boolean;
-  /** Toujours 0 depuis la 1.5 (l'énergie ne se dépense plus). */
-  energySpent: number;
   questsCompleted: Quest[];
-  /** L'objectif du jour vient d'être atteint avec cette réponse. */
-  goalReached: boolean;
   study: StudyOutcome;
 }
 
@@ -189,14 +172,10 @@ export function applyAnswerAction(progress: Progress, action: AnswerAction): Ans
   };
 
   let questsCompleted: Quest[] = [];
-  let goalReached = false;
   if (xpGained > 0) {
     const r = grantQuests(next, { kind: 'xp', amount: xpGained });
     next = r.progress;
     questsCompleted = questsCompleted.concat(r.completed);
-    const d = creditDailyXp(next, xpGained, toDayKey(action.now));
-    next = d.progress;
-    goalReached = d.goalReached;
   }
   if (outcome.leftQueue) {
     const r = grantQuests(next, { kind: 'recover', count: 1 });
@@ -217,9 +196,7 @@ export function applyAnswerAction(progress: Progress, action: AnswerAction): Ans
     xpGained,
     enteredQueue: outcome.enteredQueue,
     leftQueue: outcome.leftQueue,
-    energySpent: 0,
     questsCompleted,
-    goalReached,
     study: studied.study,
   };
 }
@@ -273,12 +250,9 @@ export interface SessionEndResult {
   newBadges: BadgeId[];
   newlyUnlockedUnits: UnitId[];
   gemsGained: number;
-  energyRefunded: number;
   questsCompleted: Quest[];
-  /** L'objectif du jour est tombé avec le bonus de fin de session. */
+  /** L'objectif d'étude du jour est tombé pendant la session. */
   goalReached: boolean;
-  /** Avancement de l'objectif du jour après la session, 0..1. */
-  dailyRatio: number;
   /** Le défi du mois vient d'être accompli (20 leçons). */
   monthlyCompleted: boolean;
 }
@@ -321,7 +295,7 @@ export function applySessionEnd(
   const hour = localHour(now);
   const perfect = isPerfectSession(questionCount, correctCount);
   const counted = questionCount >= MIN_SESSION_LENGTH;
-  const lesson = modeCostsEnergy(mode);
+  const lesson = mode === 'unit' || mode === 'free';
 
   // 1. Les XP. Les réponses ont déjà été créditées une à une : on n'ajoute ici
   //    que les bonus de session, jamais doublés par le chrono ni le boost.
@@ -339,8 +313,7 @@ export function applySessionEnd(
   const ticked = applyTick(progress, now);
   let next: Progress = { ...ticked, xp: addXp(ticked.xp, bonusXp) };
 
-  // 1b. Gemmes de la session (l'énergie ne se rembourse plus : elle ne se dépense plus).
-  const energyRefunded = 0;
+  // 1b. Gemmes de la session.
   let gemsGained = 0;
   if (counted) {
     if (lesson) gemsGained += GEMS.lesson + (perfect ? GEMS.perfect : 0);
@@ -414,12 +387,7 @@ export function applySessionEnd(
   }
   gemsGained += questsReward(questsCompleted);
 
-  // 4c. L'objectif du jour, nourri par le bonus de session.
-  const daily = creditDailyXp(next, bonusXp, today);
-  next = daily.progress;
-  if (daily.goalReached) gemsGained += GEMS.dailyGoal;
-
-  // 4c bis. La séance guidée : une leçon de plus pour la rotation des thèmes.
+  // 4c. La séance guidée : une leçon de plus pour la rotation des thèmes.
   if (action.mode === 'unit' && action.skipTest !== true && counted && action.unitId !== null) {
     const subjectId = action.catalog.units.find((u) => u.id === action.unitId)?.subjectId;
     if (subjectId !== undefined) next = countLesson(next, subjectId, action.unitId, today);
@@ -456,10 +424,8 @@ export function applySessionEnd(
     newBadges,
     newlyUnlockedUnits: newlyUnlocked(traitsMapBefore, traitsMapAfter, catalog),
     gemsGained,
-    energyRefunded,
     questsCompleted,
-    goalReached: daily.goalReached,
-    dailyRatio: dailyRatio(next.daily, today),
+    goalReached: next.study.metOn !== progressAtSessionStart.study.metOn,
     monthlyCompleted,
   };
 }
@@ -499,7 +465,6 @@ export interface CardReviewResult {
   xpGained: number;
   correct: boolean;
   questsCompleted: Quest[];
-  goalReached: boolean;
   study: StudyOutcome;
 }
 
@@ -561,17 +526,13 @@ export function applyCardReview(progress: Progress, action: CardReviewAction): C
     next = cards.progress;
     questsCompleted = questsCompleted.concat(cards.completed);
   }
-  let goalReached = false;
   if (xpGained > 0) {
     const xp = grantQuests(next, { kind: 'xp', amount: xpGained });
     next = xp.progress;
     questsCompleted = questsCompleted.concat(xp.completed);
-    const d = creditDailyXp(next, xpGained, toDayKey(action.now));
-    next = d.progress;
-    goalReached = d.goalReached;
   }
   const studied = credit(next, action.subjectId, action.studySeconds, action.now);
-  return { progress: studied.progress, xpGained, correct, questsCompleted, goalReached, study: studied.study };
+  return { progress: studied.progress, xpGained, correct, questsCompleted, study: studied.study };
 }
 
 /**
@@ -589,24 +550,10 @@ export function applyCardLapse(progress: Progress, cardId: string, now: Date): P
   };
 }
 
-/** Changer l'objectif quotidien (onboarding, Profil). */
-export function applySetDailyGoal(progress: Progress, goal: number): Progress {
-  return { ...progress, daily: { ...progress.daily, goal: Math.max(1, Math.round(goal)) } };
-}
-
 /** L'animation de déverrouillage d'une unité a été jouée : une seule fois. */
 export function applyUnlockAnimationPlayed(progress: Progress, unitId: UnitId): Progress {
   const unit = progress.units[unitId] ?? emptyUnitProgress(unitId);
   return { ...progress, units: { ...progress.units, [unitId]: { ...unit, unlockAnimationPlayed: true } } };
-}
-
-/** Recharge complète de l'énergie contre des gemmes. Null si trop pauvre, ou déjà plein. */
-export function applyBuyRefill(progress: Progress, now: Date): Progress | null {
-  const max = maxEnergyFor(progress.league);
-  if (currentEnergy(progress.energy, now, max) >= max) return null;
-  const gems = spendGems(progress.gems, SHOP.refill.cost);
-  if (gems === null) return null;
-  return { ...progress, gems, energy: refillEnergy(now, max) };
 }
 
 /** Fin d'un Blitz : on retient le meilleur score par matière. */
@@ -658,6 +605,7 @@ export function applySkipTestPassed(
         streak: Math.max(PATH_TRAITS - 1, q.streak),
         lastAnswerCorrect: true,
         lastSeenAt: nowIso,
+        nextStepOn: undefined,
       };
     }
   }

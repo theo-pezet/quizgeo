@@ -5,16 +5,13 @@
 
 import {
   applyAnswerAction,
-  applyBuyRefill,
   applyCardReview,
   applySessionEnd,
-  applyStartLesson,
   applyTick,
 } from '../apply';
 import { GEMS, SHOP } from '../economy';
-import { MAX_ENERGY } from '../energy';
 import type { Progress, Quest, QuestKind, SessionMode } from '../types';
-import { CATALOG, makeUnit, progressWith } from './fixtures';
+import { CATALOG, makeUnit, progressWith, withStepsDue } from './fixtures';
 
 const AT_19H = new Date(2026, 8, 9, 19, 30);
 const TODAY = '2026-09-09';
@@ -23,8 +20,7 @@ const questions = makeUnit('seo-1', 4);
 const quest = (kind: QuestKind, target: number, reward = 20): Quest => ({ id: kind, kind, target, progress: 0, reward, done: false });
 
 function withQuests(p: Progress, items: Quest[]): Progress {
-  // Objectif du jour hors de portée : ces tests mesurent les autres gemmes.
-  return { ...p, quests: { day: TODAY, items }, daily: { ...p.daily, goal: 100000 } };
+  return { ...p, quests: { day: TODAY, items } };
 }
 
 const answer = (p: Progress, correct: boolean, mode: SessionMode = 'unit') =>
@@ -49,7 +45,6 @@ describe('applyTick', () => {
     const p = applyTick(progressWith(), AT_19H);
     expect(p.quests.day).toBe(TODAY);
     expect(p.quests.items).toHaveLength(3);
-    expect(p.energy.value).toBe(MAX_ENERGY);
     const again = applyTick(p, AT_19H);
     expect(again.quests).toBe(p.quests);
     // Ligue retirée : figée, quel que soit le temps écoulé.
@@ -57,25 +52,7 @@ describe('applyTick', () => {
   });
 });
 
-describe('applyStartLesson', () => {
-  // 1.5 : l'objectif est du temps d'étude ; l'énergie ne limite plus les leçons.
-  it('ne prélève plus d’énergie et ne refuse jamais une leçon', () => {
-    const lesson = applyStartLesson(progressWith(), 'unit', AT_19H);
-    expect(lesson?.energy.value).toBe(MAX_ENERGY);
-    const p = progressWith();
-    p.energy = { value: 4, updatedAt: AT_19H.toISOString() };
-    expect(applyStartLesson(p, 'free', AT_19H)).not.toBeNull();
-  });
-});
-
-describe('applyAnswerAction — énergie, ligue, boost, quêtes', () => {
-  it('ne fait plus payer les erreurs en énergie', () => {
-    const p = applyStartLesson(progressWith(), 'unit', AT_19H) as Progress;
-    const wrong = answer(p, false);
-    expect(wrong.energySpent).toBe(0);
-    expect(wrong.progress.energy.value).toBe(MAX_ENERGY);
-  });
-
+describe('applyAnswerAction — boost, quêtes', () => {
   it('double les XP de réponse avec un boost actif', () => {
     const p = progressWith();
     p.boost = { activeUntil: new Date(AT_19H.getTime() + 60000).toISOString() };
@@ -94,24 +71,23 @@ describe('applyAnswerAction — énergie, ligue, boost, quêtes', () => {
     let p = withQuests(progressWith(), [quest('recover', 1, 30)]);
     p = answer(p, false).progress;
     p = answer(p, true, 'review').progress;
-    const r = answer(p, true, 'review');
+    expect(answer(p, true, 'review').leftQueue).toBe(false);
+    const r = answer(withStepsDue(p), true, 'review');
     expect(r.leftQueue).toBe(true);
     expect(r.questsCompleted.map((q) => q.kind)).toEqual(['recover']);
     expect(r.progress.gems).toBe(30);
   });
 });
 
-describe('applySessionEnd — gemmes, énergie, quêtes, ligue', () => {
+describe('applySessionEnd — gemmes, quêtes', () => {
   it('paie une leçon comptée, davantage si sans faute', () => {
-    const p = withQuests(applyStartLesson(progressWith(), 'unit', AT_19H) as Progress, []);
+    const p = withQuests(applyTick(progressWith(), AT_19H), []);
     const perfect = end(p);
     expect(perfect.gemsGained).toBe(GEMS.lesson + GEMS.perfect);
     expect(perfect.progress.gems).toBe(GEMS.lesson + GEMS.perfect);
-    expect(perfect.energyRefunded).toBe(0);
 
     const ordinary = end(p, { correctCount: 7 });
     expect(ordinary.gemsGained).toBe(GEMS.lesson);
-    expect(ordinary.energyRefunded).toBe(0);
   });
 
   it('ne paie rien pour une session trop courte, ni pour un deck sans carte révisée ce jour', () => {
@@ -158,27 +134,5 @@ describe('applyCardReview — quêtes et ligue', () => {
     const p = withQuests(progressWith(), [quest('xp', 5, 20)]);
     const r = applyCardReview(p, { cardId: 'c', grade: 'again', now: AT_19H });
     expect(r.questsCompleted).toEqual([]);
-  });
-});
-
-describe('boutique et ligue', () => {
-  it('applyBuyRefill recharge contre des gemmes, ou refuse', () => {
-    const p = progressWith();
-    p.gems = SHOP.refill.cost;
-    p.energy = { value: 2, updatedAt: AT_19H.toISOString() };
-    const r = applyBuyRefill(p, AT_19H);
-    expect(r?.energy.value).toBe(MAX_ENERGY);
-    expect(r?.gems).toBe(0);
-    expect(applyBuyRefill(r as Progress, AT_19H)).toBeNull();
-  });
-});
-
-describe('énergie et ligue', () => {
-  it('une meilleure ligue relève le plafond de la recharge et du remboursement', () => {
-    const p = applyTick(progressWith(), AT_19H);
-    const gold: Progress = { ...p, gems: 1000, league: { ...p.league, tier: 2 }, energy: { value: 10, updatedAt: AT_19H.toISOString() } };
-    const refilled = applyBuyRefill(gold, AT_19H);
-    expect(refilled?.energy.value).toBe(MAX_ENERGY + 10);
-    expect(applyBuyRefill(refilled as Progress, AT_19H)).toBeNull();
   });
 });

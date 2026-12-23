@@ -33,7 +33,7 @@ describe('migrateProgress', () => {
     expect(p.counters.questsCompleted).toBe(0);
     expect(p.questions.k.streak).toBe(2);
     expect(p.gems).toBe(0);
-    expect(p.energy).toEqual(emptyProgress().energy);
+    expect('energy' in p).toBe(false);
     expect(p.quests).toEqual(emptyProgress().quests);
     expect(p.league).toEqual(emptyProgress().league);
     expect(p.boost).toEqual(emptyProgress().boost);
@@ -150,10 +150,10 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
       questions: { 'py-1:def:a': { ...emptyQuestionProgress('py-1:def:a'), seen: 1, streak: 3 } },
     };
     const from2 = migratePersistedProgress(raw, 2);
-    expect(from2.questions['py-1:w:1']?.streak).toBe(3);
-    expect(from2.questions['py-1:w:10']?.streak).toBe(3);
+    expect(from2.questions['py-1:w:1']?.streak).toBe(4);
+    expect(from2.questions['py-1:w:10']?.streak).toBe(4);
     const from0 = migratePersistedProgress(raw, 0);
-    expect(from0.questions['py-1:w:1']?.streak).toBe(3);
+    expect(from0.questions['py-1:w:1']?.streak).toBe(4);
     const from3 = migratePersistedProgress(raw, 3);
     expect(from3.questions['py-1:w:1']).toBeUndefined();
     expect(migratePersistedProgress(undefined, 2)).toEqual(emptyProgress());
@@ -192,10 +192,10 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     };
     const after = migratePersistedProgress(raw, 5);
     expect(after.questions[from]).toBeUndefined();
-    expect(after.questions[to]).toEqual(question(to, 5));
+    expect(after.questions[to]).toEqual(question(to, 6));
     const exercises = [kept, ...ADDED_KEYS_V1_8['mkt-local-1']].map((key) => makeExercise(key, 'mkt-local-1'));
     expect(unitTraits(after, 'mkt-local-1', exercises)).toBe(4);
-    expect(migratePersistedProgress(after, 5)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
     expect(migratePersistedProgress(raw, 6).questions[from]).toBeDefined();
   });
 
@@ -217,7 +217,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
       expect(after.questions[from]).toBeUndefined();
       if (raw.questions[from]) expect(after.questions[to]).toBeDefined();
     }
-    expect(migratePersistedProgress(after, 7)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
   });
 
   it('v8 : le chapitre GEO acquis garde ses couronnes malgré ses nouvelles questions', () => {
@@ -243,7 +243,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     const exercises = ['mkt-paid-2:match:0', ...ADDED_KEYS_MARKETING['mkt-paid-2']].map((key) => makeExercise(key, 'mkt-paid-2'));
     expect(unitTraits(after, 'mkt-paid-2', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_MARKETING[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 9)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
   });
 
   it('v10 : un chapitre d’IA réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
@@ -258,7 +258,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(old.length).toBeGreaterThan(1);
     expect(unitTraits(after, 'ia-6', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_IA[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 10)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
   });
 
   it('v11 : un chapitre de Python réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
@@ -273,7 +273,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(old.length).toBeGreaterThan(1);
     expect(unitTraits(after, 'py-2', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_PYTHON[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 11)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
   });
 
   it('v12 : un chapitre du web réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
@@ -288,7 +288,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(old.length).toBeGreaterThan(1);
     expect(unitTraits(after, 'html-start-1', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_WEB[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 12)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
   });
 
   it('v13 : un chapitre de sécurité complété garde ses couronnes', () => {
@@ -301,7 +301,18 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     const after = migratePersistedProgress(raw, 12);
     const exercises = [...old, ...ADDED_KEYS_SECU['sec-1']].map((key) => makeExercise(key, 'sec-1'));
     expect(unitTraits(after, 'sec-1', exercises)).toBe(4);
-    expect(migratePersistedProgress(after, 13)).toEqual(after);
+    expect(migratePersistedProgress(after, 14)).toEqual(after);
+  });
+
+  it('v14 : aucune couronne ne baisse avec les nouveaux paliers', () => {
+    const exercises = ['u:a', 'u:b'].map((key) => makeExercise(key, 'u'));
+    // L'ancienne règle : le streak minimal, 1 à 4, donnait 2 à 5 couronnes.
+    for (const a of [1, 2, 3, 4, 5]) {
+      for (const b of [1, 2, 3, 4, 5]) {
+        const raw = { ...emptyProgress(), questions: Object.fromEntries([a, b].map((streak, i) => [exercises[i].key, { ...emptyQuestionProgress(exercises[i].key), seen: 5, streak }])) };
+        expect(unitTraits(migratePersistedProgress(raw, 13), 'u', exercises)).toBe(Math.min(4, a, b) + 1);
+      }
+    }
   });
 
   it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {

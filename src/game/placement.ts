@@ -112,6 +112,7 @@ export function applyPlacement(
         streak: Math.max(2, q.streak),
         lastAnswerCorrect: true,
         lastSeenAt: nowIso,
+        nextStepOn: undefined,
       };
     }
   }
