@@ -16,6 +16,8 @@ HOST = "https://skilltrail-qa.theo-pezet.fr"
 RUNNER = "https://skilltrail-qa-runner.fico0012.workers.dev"
 CORE = {"package.json", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"}
 PACKAGES = ["numpy", "pandas", "matplotlib", "scipy", "tzdata"]
+# QA7-PKG-001: include exactly these three approved OFL font licences, never all TXT files.
+FONT_LICENSES = {"fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/NunitoSans-OFL.txt"}
 # QA7 approved product (P7: Sentier V2 Integration 05 accepted candidate).
 # The bundle must equal this commit, apart from the deployment tooling listed
 # below; verify-qa.py independently pins the same product and refuses any
@@ -154,7 +156,7 @@ def main():
             continue
         if rel.parts[0] == "vendor" and rel.as_posix() not in {"vendor/codemirror/codemirror.bundle.mjs", "vendor/codemirror/LICENSES.txt"}:
             continue
-        if rel.suffix in {".html", ".css", ".mjs", ".js", ".json", ".csv", ".svg", ".png", ".webp", ".woff2"} or rel.name == "LICENSES.txt":
+        if rel.suffix in {".html", ".css", ".mjs", ".js", ".json", ".csv", ".svg", ".png", ".webp", ".woff2"} or rel.name == "LICENSES.txt" or rel.as_posix() in FONT_LICENSES:
             copy_committed(name, app / rel)
     for name in ("index.html", "runner.mjs", "worker.mjs", "sw.js", "harness.py"):
         copy_committed("academy/python-runner/" + name, runner / name)

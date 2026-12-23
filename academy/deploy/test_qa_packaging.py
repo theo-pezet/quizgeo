@@ -10,9 +10,12 @@ and exact correspondence with release.json, compatibility with ignored
 generated dependencies, and QA5-PKG-001 (preserved for QA7) bundle integrity attacks with
 recomputed manifests (tampered/deleted/added Academy file, altered CSP,
 altered Runner script, altered wheel, inconsistent generated files, duplicate
-manifest entries, symlink and non-empty qa-fixes.json), and QA7 experimental
+manifest entries, symlink and non-empty qa-fixes.json), QA7 experimental
 boundaries (JS Runner origin kept null, no QuickJS/prototype/dev artifact in
-either hosted bundle), always keeping the authentic bundle accepted.
+either hosted bundle), and QA7-PKG-001 font licences (three approved OFL TXT
+files present with exact Git bytes, refused when deleted/modified even with
+recomputed manifest; other TXT files never copied), always keeping the
+authentic bundle accepted.
 """
 import hashlib
 import json
@@ -120,10 +123,25 @@ try:
         "packages": EXPECTED_PACKAGES,
     }
     assert read_version() == expected_version, read_version()
-    manifest_paths = [f["path"] for f in json.loads((WORK / "qa-dist" / "academy-manifest.json").read_text(encoding="utf-8"))["files"]]
+    app_manifest_doc = json.loads((WORK / "qa-dist" / "academy-manifest.json").read_text(encoding="utf-8"))
+    manifest_paths = [f["path"] for f in app_manifest_doc["files"]]
     runner_manifest_doc = json.loads((WORK / "qa-dist" / "runner-manifest.json").read_text(encoding="utf-8"))
     runner_paths = [f["path"] for f in runner_manifest_doc["files"]]
     assert "version.json" in manifest_paths, "generated version.json missing from Academy manifest"
+    font_licenses = ("fonts/JetBrainsMono-OFL.txt", "fonts/Nunito-OFL.txt", "fonts/NunitoSans-OFL.txt")
+    for license_rel in font_licenses:
+        assert license_rel in manifest_paths, f"approved font licence missing from Academy manifest: {license_rel}"
+        approved = git("show", f"{EXPECTED_PRODUCT}:academy/{license_rel}")
+        assert approved.returncode == 0, output(approved)
+        actual = (WORK / "qa-dist" / "academy" / license_rel).read_bytes()
+        assert actual == approved.stdout, f"font licence bytes differ from approved Git blob: {license_rel}"
+        entry = next(entry for entry in app_manifest_doc["files"] if entry["path"] == license_rel)
+        assert entry == {
+            "path": license_rel,
+            "bytes": len(approved.stdout),
+            "sha256": hashlib.sha256(approved.stdout).hexdigest(),
+        }, entry
+    print("PASS three approved font licences are present in the bundle and manifest with exact Git bytes")
     assert json.loads((WORK / "qa-dist" / "academy" / "atlas" / "js-runner-origin.json").read_text(encoding="utf-8")) == {"runnerOrigin": None}
     all_bundle_paths = [p.lower() for p in manifest_paths + runner_paths]
     for forbidden in ("quickjs", "prototype", "atlas-js-isolation", "serve-atlas-js.py"):
@@ -202,6 +220,21 @@ try:
     write_release(rel)
     check("forged empty productDiff does not bypass independent Git diff", verify(), False, "does not match the independently recomputed Git diff")
     reset_state()
+
+    # 7b. A non-allowlisted TXT file is not copied into the bundle (QA7-PKG-001).
+    extra_txt = WORK / "academy" / "fonts" / "NOT-APPROVED.txt"
+    extra_txt.write_text("not an approved font licence\n", encoding="utf-8")
+    git("add", "academy/fonts/NOT-APPROVED.txt")
+    commit = git("-c", "user.name=QA7 Packaging Test", "-c", "user.email=qa7-test@example.invalid", "commit", "-m", "probe: unapproved TXT file")
+    if commit.returncode != 0:
+        raise AssertionError("could not create temporary TXT probe commit: " + output(commit))
+    clean_dist()
+    check("build succeeds but leaves unapproved TXT out of the Academy bundle", build(), True)
+    assert release()["productDiff"] == ["academy/fonts/NOT-APPROVED.txt"], release()
+    assert not (WORK / "qa-dist" / "academy" / "fonts" / "NOT-APPROVED.txt").exists(), "unapproved TXT leaked into bundle"
+    check("unapproved committed TXT file is refused by verify", verify(), False, "outside the listed QA fixes")
+    reset_state()
+    assert not extra_txt.exists(), "reset_state did not remove the unapproved TXT probe"
 
     # 8. Pin, release, qaFixes and package metadata cannot be forged in release.json.
     clean_dist()
@@ -384,6 +417,19 @@ try:
     check("experimental JS Runner artifact in Runner is refused with valid manifest entry", verify(), False, "forbidden development/experimental-runner artifact")
     runner_experimental.unlink()
     runner_manifest.write_bytes(orig_runner_manifest)
+
+    # 9i3. QA7-PKG-001: a deleted or modified approved font licence is refused even with recomputed manifest.
+    license_rel = "fonts/NunitoSans-OFL.txt"
+    license_path = WORK / "qa-dist" / "academy" / license_rel
+    orig_license = license_path.read_bytes()
+    license_path.unlink()
+    update_manifest("academy", license_rel, remove=True)
+    check("deleted approved font licence is refused with updated manifest", verify(), False, "missing expected file " + license_rel)
+    license_path.write_bytes(orig_license + b"\nQA7-PKG-001 TAMPER\n")
+    update_manifest("academy", license_rel)
+    check("modified approved font licence is refused with recomputed manifest", verify(), False, "differs from the approved expected source/dependency content")
+    license_path.write_bytes(orig_license)
+    academy_manifest.write_bytes(orig_academy_manifest)
 
     # 9j. Symlink (or Windows directory junction fallback) in the bundle is refused.
     link = WORK / "qa-dist" / "academy" / "symlink-probe.mjs"
