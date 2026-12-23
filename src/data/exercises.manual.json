@@ -14111,6 +14111,714 @@
    ],
    "answer": 0,
    "explain": "With App Tracking Transparency, the link between ad and purchase is weaker. Platforms fill some gaps with estimates, so compare with your real sales."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:1",
+   "unitId": "mkt-analytics-1",
+   "prompt": "The conversion rate of a store goes from 2% to 3%. Which sentence is right?",
+   "choices": [
+    "It gained 1 percentage point, a 50% increase",
+    "It gained 1%, which is a small improvement",
+    "It gained 50 percentage points in total",
+    "It gained 33% compared with the start"
+   ],
+   "answer": 0,
+   "explain": "3 - 2 = 1 point. Compared with the starting rate, 1 / 2 = 50%. Both are true, but they do not say the same thing.",
+   "variants": [
+    {
+     "prompt": "A bounce rate falls from 50% to 40%. What is the change?",
+     "choices": [
+      "10 points lower, so a relative drop of 20%",
+      "10% lower, both in points and in relative terms",
+      "20 points lower, so a relative drop of 10%",
+      "25% lower, since 50 divided by 40 is 1.25"
+     ],
+     "answer": 0,
+     "explain": "50 - 40 = 10 points. Relative change: 10 / 50 = 20%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:2",
+   "unitId": "mkt-analytics-1",
+   "prompt": "Five orders: €20, €25, €30, €35 and €900. You want to describe the usual customer. Which figure do you use?",
+   "choices": [
+    "The median, €30",
+    "The average, €202",
+    "The highest order, €900",
+    "The total, €1,010"
+   ],
+   "answer": 0,
+   "explain": "One exceptional order pulls the average up. Nobody here spends about €200.",
+   "variants": [
+    {
+     "prompt": "The average basket jumps from €50 to €65 in one week, but the median stays at €45. What is likely?",
+     "choices": [
+      "A few very large orders raised the average",
+      "All customers started to spend more at once",
+      "The median was calculated on another website",
+      "The number of visitors has gone down a lot"
+     ],
+     "answer": 0,
+     "explain": "The typical basket has not moved. Look at the largest orders before you announce good news."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:3",
+   "unitId": "mkt-analytics-1",
+   "prompt": "An online toy store compares December with November and sees sales up 180%. What comparison would be fairer?",
+   "choices": [
+    "December with December of the previous year",
+    "December with the best day of November",
+    "December with the average of its competitors",
+    "December with the first week of January"
+   ],
+   "answer": 0,
+   "explain": "Christmas explains most of the rise. A year-over-year comparison removes the effect of the season."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:4",
+   "unitId": "mkt-analytics-1",
+   "prompt": "Mobile: conversion up from 1% to 1.2%. Desktop: up from 4% to 4.4%. Total: down. How is this possible?",
+   "choices": [
+    "The share of mobile visits has increased a lot",
+    "One of the two devices was counted twice",
+    "A total can never go down in this situation",
+    "The number of sales is wrong on desktop only"
+   ],
+   "answer": 0,
+   "explain": "Mobile converts less. If it weighs more in the total, the overall rate falls even though both improve. This is Simpson’s paradox."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:5",
+   "unitId": "mkt-analytics-1",
+   "prompt": "You spend €600 on ads. They bring 12,000 impressions, 300 clicks and 15 sales. What are the CTR and the CPA?",
+   "choices": [
+    "2.5% and €40",
+    "5% and €2",
+    "2.5% and €2",
+    "0.1% and €40"
+   ],
+   "answer": 0,
+   "explain": "CTR = 300 / 12,000 = 2.5%. CPA = 600 / 15 = €40. The €2 figure is the cost per click."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:6",
+   "unitId": "mkt-analytics-1",
+   "prompt": "Direct traffic doubles the day you send a newsletter. What is the most likely cause?",
+   "choices": [
+    "The links in the email carry no tracking tags",
+    "Thousands of people typed the address by chance",
+    "A competitor is sending robots to your site",
+    "Google has classified your site as a brand"
+   ],
+   "answer": 0,
+   "explain": "Without tags, a click from an email program often arrives with no source, and is filed as direct.",
+   "variants": [
+    {
+     "prompt": "Which visit is likely to be counted as direct, although it comes from a recommendation?",
+     "choices": [
+      "A link shared in a private WhatsApp message",
+      "A click on a Google search result",
+      "A click on an ad with tracking tags",
+      "A link placed on another public website"
+     ],
+     "answer": 0,
+     "explain": "Private shares usually pass no source. This hidden part of word of mouth is called dark social."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-1:x:7",
+   "unitId": "mkt-analytics-1",
+   "prompt": "The page “Thank you for your order” has an exit rate of 85%. What do you do?",
+   "choices": [
+    "Nothing urgent: leaving after buying is normal",
+    "Remove the page, since it makes people leave",
+    "Add a discount to keep people on the payment page",
+    "Warn the team that 85% of the sales are lost"
+   ],
+   "answer": 0,
+   "explain": "An exit rate is judged with the role of the page. The same rate on the payment page would be alarming."
+  },
+  {
+   "kind": "order",
+   "key": "mkt-analytics-1:x:8",
+   "unitId": "mkt-analytics-1",
+   "prompt": "Put the steps in order to investigate a sudden drop in conversions.",
+   "steps": [
+    "Check that the tracking still works",
+    "Find when the drop started",
+    "Compare devices, channels and pages",
+    "Look for what changed at that moment",
+    "Fix the cause, then watch the figure return"
+   ],
+   "explain": "A sudden drop often comes from broken tracking or from one segment. Check these before you change the offer."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-2:x:1",
+   "unitId": "mkt-analytics-2",
+   "prompt": "You create an exploration in GA4 to compare this month with the same month last year. The past is empty. What is the first suspect?",
+   "choices": [
+    "Data retention left on its default setting",
+    "A tracking code that was removed yesterday",
+    "A key event that was not marked with a star",
+    "A dashboard that is not shared with you"
+   ],
+   "answer": 0,
+   "explain": "The default is 2 months. Set it to 14 months as soon as you create the property: it does not bring back what has been deleted.",
+   "variants": [
+    {
+     "prompt": "For a comparison with last year in the free version of GA4, what works?",
+     "choices": [
+      "The standard reports, which use aggregated data",
+      "An exploration, whatever the retention setting is",
+      "Nothing, since GA4 deletes everything after 2 months",
+      "Only the real-time report, filtered by month"
+     ],
+     "answer": 0,
+     "explain": "The retention setting affects user-level data in explorations. Standard aggregated reports still show the past."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-2:x:2",
+   "unitId": "mkt-analytics-2",
+   "prompt": "A visitor reads one page for 45 seconds, then leaves. How does GA4 count this session?",
+   "choices": [
+    "Engaged, as it lasted more than 10 seconds",
+    "As a bounce, since only one page was viewed",
+    "As a key event, because the page was read",
+    "It is ignored until a second page is viewed"
+   ],
+   "answer": 0,
+   "explain": "One of three conditions is enough: over 10 seconds, a key event, or at least two pages. Other tools count a bounce here.",
+   "variants": [
+    {
+     "prompt": "GA4 shows an engagement rate of 62%. What is its bounce rate?",
+     "choices": [
+      "38%",
+      "62%",
+      "100%",
+      "It cannot be known from this figure"
+     ],
+     "answer": 0,
+     "explain": "In GA4 the two rates are exact opposites and always add up to 100%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-2:x:3",
+   "unitId": "mkt-analytics-2",
+   "prompt": "Among these events, which one do you mark as a key event for a law firm’s website?",
+   "choices": [
+    "Contact form sent",
+    "Page scrolled to the bottom",
+    "First visit to the site",
+    "Click on the menu"
+   ],
+   "answer": 0,
+   "explain": "A key event measures what counts for the business. If everything is key, reports no longer show what matters."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-2:x:4",
+   "unitId": "mkt-analytics-2",
+   "prompt": "You want to know which button color was clicked in a “click_button” event. What do you add?",
+   "choices": [
+    "A parameter to the event",
+    "A second website property",
+    "A new data stream",
+    "A different currency"
+   ],
+   "answer": 0,
+   "explain": "The event says “a button was clicked”. The parameter “color” adds the detail, which you can then use as a custom dimension."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-2:x:5",
+   "unitId": "mkt-analytics-2",
+   "prompt": "In Tag Manager, a purchase tag fires on every page of the site. Which piece is wrong?",
+   "choices": [
+    "The trigger",
+    "The variable",
+    "The data layer",
+    "The container name"
+   ],
+   "answer": 0,
+   "explain": "The trigger decides when the tag fires. Here it should fire only on the confirmation of an order.",
+   "variants": [
+    {
+     "prompt": "A purchase tag fires at the right time, but the amount is always empty. Where do you look first?",
+     "choices": [
+      "The variable that reads the amount",
+      "The trigger that starts the tag",
+      "The color of the purchase button",
+      "The name of the GA4 property"
+     ],
+     "answer": 0,
+     "explain": "The timing is correct, so the trigger works. The missing information comes from the variable or the data layer behind it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-2:x:6",
+   "unitId": "mkt-analytics-2",
+   "prompt": "Why export GA4 data to BigQuery?",
+   "choices": [
+    "To query the raw events, without sampling",
+    "To make the website load much faster",
+    "To avoid asking visitors for their consent",
+    "To replace the tracking code on the website"
+   ],
+   "answer": 0,
+   "explain": "BigQuery receives the detailed events, which you can analyze with SQL and keep longer. Consent rules do not change."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-analytics-2:x:7",
+   "unitId": "mkt-analytics-2",
+   "title": "The report that hides people",
+   "scenario": "A town’s tourist office studies its GA4 visits by village. The total is 1,000 visits, but the villages listed only add up to 930.",
+   "steps": [
+    {
+     "prompt": "What is the most likely reason?",
+     "choices": [
+      "Rows with very few people are hidden",
+      "70 visits were made by the staff",
+      "The villages do not have a website",
+      "70 people refused to give their name"
+     ],
+     "answer": 0,
+     "feedback": "GA4 applies thresholds so that nobody can be identified from very small groups."
+    },
+    {
+     "prompt": "The director asks for the exact figure of a hamlet with three visitors. What do you answer?",
+     "choices": [
+      "The figure is too small to be shown or to be useful",
+      "You will find the names of the three visitors",
+      "You will add the 70 missing visits to this hamlet",
+      "You will buy the figure from another website"
+     ],
+     "answer": 0,
+     "feedback": "The protection is intended. And with three visitors, any percentage would be meaningless."
+    },
+    {
+     "prompt": "How do you make the report useful anyway?",
+     "choices": [
+      "Group the villages into larger areas",
+      "Remove the total from the report",
+      "Shorten the period to a single day",
+      "Show only the villages with no visits"
+     ],
+     "answer": 0,
+     "feedback": "Larger groups pass the threshold and give more stable figures."
+    }
+   ],
+   "explain": "Small numbers are hidden for privacy, and would not be reliable anyway."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:1",
+   "unitId": "mkt-analytics-3",
+   "prompt": "Google Ads reports 60 sales, Meta 70, and the store recorded 90 orders. What is the right reading?",
+   "choices": [
+    "Some orders are claimed by both platforms",
+    "Advertising brought 130 sales in total",
+    "The store has lost 40 of its orders",
+    "One of the two platforms must be broken"
+   ],
+   "answer": 0,
+   "explain": "A customer may see an ad on Meta, then click on Google. Each platform counts the sale. The orders in the store are the reference."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:2",
+   "unitId": "mkt-analytics-3",
+   "prompt": "A customer discovers you in a video, reads your newsletter, then types your name in Google and buys. Which channel does last click reward?",
+   "choices": [
+    "The brand search on Google",
+    "The video that started the journey",
+    "The newsletter in the middle",
+    "The three channels in equal parts"
+   ],
+   "answer": 0,
+   "explain": "Last click gives 100% to the final step, so it undervalues what created the interest.",
+   "variants": [
+    {
+     "prompt": "With last click, which activity will look less useful than it is?",
+     "choices": [
+      "A video that makes people discover the brand",
+      "An ad on the name of your own brand",
+      "A reminder email sent to an open cart",
+      "A search ad on the exact product name"
+     ],
+     "answer": 0,
+     "explain": "Discovery comes early in the journey, and last click ignores everything except the end."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:3",
+   "unitId": "mkt-analytics-3",
+   "prompt": "Which models does GA4 still offer in its attribution reports?",
+   "choices": [
+    "Data-driven and two last-click models",
+    "First click, linear and time decay only",
+    "Linear and position-based models only",
+    "Ten models, including custom ones"
+   ],
+   "answer": 0,
+   "explain": "First click, linear, time decay and position-based were removed in 2023. Data-driven attribution is the default."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:4",
+   "unitId": "mkt-analytics-3",
+   "prompt": "Two equal groups are drawn at random. The one that sees the ads buys 1,200 times, the other 1,000 times. The ads cost €10,000. What does an extra sale cost?",
+   "choices": [
+    "€50",
+    "€8.30",
+    "€10",
+    "€100"
+   ],
+   "answer": 0,
+   "explain": "Only 200 sales are caused by the ads: 10,000 / 200 = €50. Dividing by 1,200 would give a flattering and false figure.",
+   "variants": [
+    {
+     "prompt": "500 sales with ads, 450 in the control group of the same size. What share of the 500 sales was caused by the ads?",
+     "choices": [
+      "10%",
+      "50%",
+      "90%",
+      "100%"
+     ],
+     "answer": 0,
+     "explain": "The lift is 50 sales, and 50 / 500 = 10%. The other 450 would have happened anyway."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:5",
+   "unitId": "mkt-analytics-3",
+   "prompt": "You stop ads on your own brand name in one region for a month, and sales there do not move. What do you conclude?",
+   "choices": [
+    "Most of these buyers would have come anyway",
+    "Ads never have any effect on sales",
+    "The region has too many competitors",
+    "The sales of this region were not recorded"
+   ],
+   "answer": 0,
+   "explain": "The free results took over. This test does not judge your other campaigns, which reach people who do not know you yet."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:6",
+   "unitId": "mkt-analytics-3",
+   "prompt": "A brand uses radio, posters and TV, and has two years of weekly sales. Which method can estimate the effect of each?",
+   "choices": [
+    "Media mix modeling",
+    "A browser cookie",
+    "Last-click attribution",
+    "A tracking link for each listener"
+   ],
+   "answer": 0,
+   "explain": "It studies the relation between spending and sales over time, with seasons and prices, without following individuals."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-analytics-3:x:7",
+   "unitId": "mkt-analytics-3",
+   "title": "Should we stop the podcast?",
+   "scenario": "A company sponsors a podcast for €3,000 a month. Its analytics tool credits it with 4 sales. In the survey after purchase, 60 customers out of 400 name this podcast.",
+   "steps": [
+    {
+     "prompt": "Why such a gap?",
+     "choices": [
+      "People listen, then arrive later by another route",
+      "Customers always lie in this type of survey",
+      "The tool counts each podcast sale four times",
+      "A podcast can only bring clicks, never sales"
+     ],
+     "answer": 0,
+     "feedback": "There is nothing to click while listening. The later search or direct visit gets the credit."
+    },
+    {
+     "prompt": "Is the survey enough to be certain?",
+     "choices": [
+      "No, memories are imperfect: it is one more clue",
+      "Yes, since customers know exactly why they buy",
+      "No, a survey after purchase is always useless",
+      "Yes, if at least one customer names the podcast"
+     ],
+     "answer": 0,
+     "feedback": "It shows what the tool misses, but people forget or simplify. It should be crossed with something else."
+    },
+    {
+     "prompt": "Which check would be the most convincing?",
+     "choices": [
+      "Pause it for a while and compare the sales",
+      "Ask the podcast host for an opinion",
+      "Look at the number of likes of the podcast",
+      "Divide €3,000 by the 4 sales of the tool"
+     ],
+     "answer": 0,
+     "feedback": "A pause, or a test in some regions, shows what really disappears without the podcast."
+    }
+   ],
+   "explain": "One tool sees 4 sales, the customers say 60, and only a test can settle the question."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-3:x:8",
+   "unitId": "mkt-analytics-3",
+   "prompt": "Who chose to click on your ad was already interested. You conclude “people who click buy 5 times more thanks to the ad”. What is the error?",
+   "choices": [
+    "Selection bias: the two groups differ from the start",
+    "A lack of colors in the chart of the results",
+    "A sample that is always too large to be trusted",
+    "An attribution window that is too short"
+   ],
+   "answer": 0,
+   "explain": "People who click differ from people who do not. Only a random split makes the groups comparable."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:1",
+   "unitId": "mkt-analytics-4",
+   "prompt": "You send a newsletter about the summer sale. Which tags are correct?",
+   "choices": [
+    "source=newsletter, medium=email, campaign=summer-sale",
+    "source=summer-sale, medium=newsletter, campaign=email",
+    "source=email, medium=summer-sale, campaign=newsletter",
+    "source=Newsletter 1, medium=Click here, campaign=June"
+   ],
+   "answer": 0,
+   "explain": "Source: where the click comes from. Medium: the type of channel. Campaign: the name of the operation.",
+   "variants": [
+    {
+     "prompt": "In your reports, “Facebook”, “facebook” and “FB” appear on three lines. What is the lesson?",
+     "choices": [
+      "Choose one lowercase name and write it down",
+      "Delete the two lines with fewer visits",
+      "Use a different name for each member of the team",
+      "Stop using tags on social networks altogether"
+     ],
+     "answer": 0,
+     "explain": "The values are case-sensitive. A shared naming rule avoids split figures, which cannot be merged easily afterwards."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:2",
+   "unitId": "mkt-analytics-4",
+   "prompt": "A visitor comes from a Google ad, then clicks a banner on your home page tagged utm_source=homepage, and buys. Who gets the credit in the tool?",
+   "choices": [
+    "The banner, which hides the Google ad",
+    "The Google ad, as it came first",
+    "Both of them, in two equal parts",
+    "Nobody, as the visit is deleted"
+   ],
+   "answer": 0,
+   "explain": "Never tag links inside your own site. Use an event to measure clicks on a banner."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:3",
+   "unitId": "mkt-analytics-4",
+   "prompt": "Half of your sales come from “paypal.com” in the report. What happened?",
+   "choices": [
+    "Customers left to pay, then came back to your site",
+    "PayPal advertises your products to its customers",
+    "Your store has been copied by another website",
+    "Your best customers are employees of PayPal"
+   ],
+   "answer": 0,
+   "explain": "The return from payment starts with a new source. Add the payment domain to the list of unwanted referrals."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:4",
+   "unitId": "mkt-analytics-4",
+   "prompt": "In 2026, what is true about third-party cookies?",
+   "choices": [
+    "Safari and Firefox block them, Chrome keeps them",
+    "They have been removed from every browser",
+    "Chrome blocks them, Safari and Firefox keep them",
+    "They are now accepted by all browsers by default"
+   ],
+   "answer": 0,
+   "explain": "Google dropped its plan to remove them from Chrome. Many old articles still announce their end."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:5",
+   "unitId": "mkt-analytics-4",
+   "prompt": "A visitor refuses advertising cookies. The site moves its tags to a server. Can it now track this person for advertising?",
+   "choices": [
+    "No, the refusal still applies on a server",
+    "Yes, because no cookie is set in the browser",
+    "Yes, if the server is located in Europe",
+    "No, unless the site has fewer than 1,000 visitors"
+   ],
+   "answer": 0,
+   "explain": "Server-side tracking changes who sends the data, not the rights of the person.",
+   "variants": [
+    {
+     "prompt": "A tool identifies visitors by their screen, fonts and settings, “with no cookie, so no banner”. What do you say?",
+     "choices": [
+      "Consent is needed for this kind of tracking too",
+      "It is a legal way to avoid the cookie banner",
+      "It is allowed when the fonts are free to use",
+      "It is allowed as long as the visitor stays anonymous"
+     ],
+     "answer": 0,
+     "explain": "This is fingerprinting. In Europe, reading information from a device for advertising needs consent, with or without a cookie."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:6",
+   "unitId": "mkt-analytics-4",
+   "prompt": "Google Ads shows 95 conversions, 15 of them modeled. What are these 15?",
+   "choices": [
+    "Estimates for people who could not be tracked",
+    "Sales that the store has not yet delivered",
+    "Test orders placed by your own team",
+    "Conversions of people who bought twice"
+   ],
+   "answer": 0,
+   "explain": "They are based on people who accepted tracking. They are useful for the overall trend, but no list of customers matches them."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-analytics-4:x:7",
+   "unitId": "mkt-analytics-4",
+   "prompt": "Which data is zero-party data?",
+   "choices": [
+    "“I have dry skin”, chosen by the customer in a quiz",
+    "“Viewed 5 creams”, recorded by the online store",
+    "“Probably aged 30 to 40”, bought from a data seller",
+    "“Visited yesterday”, stored in a browser cookie"
+   ],
+   "answer": 0,
+   "explain": "The person states it deliberately. Pages viewed are first-party data, observed by the site itself."
+  },
+  {
+   "kind": "order",
+   "key": "mkt-analytics-4:x:8",
+   "unitId": "mkt-analytics-4",
+   "prompt": "Put these steps in order when a visitor arrives on a site with consent mode.",
+   "steps": [
+    "The site sets the default choice: refused",
+    "The banner asks the visitor",
+    "The visitor accepts or refuses",
+    "The choice is passed to the Google tags",
+    "The tags adapt what they store and send"
+   ],
+   "explain": "In Europe, nothing non-essential may be stored before the choice. Consent mode passes the choice on; it does not replace the banner."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-case-3:x:7",
+   "unitId": "mkt-case-3",
+   "title": "The best ROAS is not the best campaign",
+   "scenario": "A cosmetics store has two campaigns at €2,000 each. Campaign A sells gift boxes: ROAS 5, margin 15%. Campaign B sells creams: ROAS 3, margin 60%.",
+   "steps": [
+    {
+     "prompt": "How much margin does campaign A bring, before the cost of the ads?",
+     "choices": [
+      "€1,500",
+      "€10,000",
+      "€3,000",
+      "€300"
+     ],
+     "answer": 0,
+     "feedback": "Sales: 2,000 x 5 = €10,000. Margin: 15% of 10,000 = €1,500, which is less than the €2,000 spent."
+    },
+    {
+     "prompt": "And campaign B?",
+     "choices": [
+      "€3,600, so a gain of €1,600 after the ads",
+      "€6,000, so a gain of €4,000 after the ads",
+      "€1,200, so a loss of €800 after the ads",
+      "€3,600, so a loss of €1,600 after the ads"
+     ],
+     "answer": 0,
+     "feedback": "Sales: 2,000 x 3 = €6,000. Margin: 60% = €3,600. Minus €2,000 of ads, €1,600 is left."
+    },
+    {
+     "prompt": "What do you propose?",
+     "choices": [
+      "Move budget from A to B step by step, and watch the margin",
+      "Move all of the budget to A, as it has the best ROAS",
+      "Keep both unchanged, since each has a ROAS above 1",
+      "Stop both and wait for the next season to start again"
+     ],
+     "answer": 0,
+     "feedback": "B earns money and A loses it. Go step by step, because the return of B may fall as its budget grows."
+    }
+   ],
+   "explain": "Compare campaigns by the margin left after the ads, not by ROAS."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-case-3:x:8",
+   "unitId": "mkt-case-3",
+   "title": "Cutting the video",
+   "scenario": "A furniture brand stops its video ads: the tool credits them with almost no sales. Six weeks later, brand searches are down 30%, and the ROAS of the search ads is still excellent.",
+   "steps": [
+    {
+     "prompt": "What did the videos probably do?",
+     "choices": [
+      "They created the interest that search ads then captured",
+      "Nothing, since no sale was credited to them",
+      "They took customers away from the search ads",
+      "They slowed the website down for all of its visitors"
+     ],
+     "answer": 0,
+     "feedback": "Video acts early in the journey. The purchase came later, through a search credited to another channel."
+    },
+    {
+     "prompt": "Why does the ROAS of the search ads stay excellent?",
+     "choices": [
+      "It measures those who search, not how many there are",
+      "Search ads have replaced the videos completely",
+      "The tool needs six months to update this figure",
+      "People who search always buy the most expensive item"
+     ],
+     "answer": 0,
+     "feedback": "The ratio can stay high while the volume falls. Look at the number of sales as well as the ratio."
+    },
+    {
+     "prompt": "How could the brand have limited the risk?",
+     "choices": [
+      "Stop the videos in some regions first, then compare",
+      "Stop the videos on a Monday rather than a Friday",
+      "Ask the tool to give more credit to the videos",
+      "Double the search ads on the day of the change"
+     ],
+     "answer": 0,
+     "feedback": "A regional test would have shown the effect at a small cost, before the whole country was affected."
+    }
+   ],
+   "explain": "A channel without credited sales may still feed all the others."
   }
  ]
 }

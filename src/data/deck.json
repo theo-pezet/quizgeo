@@ -5984,11 +5984,14 @@
    "subject": "marketing",
    "topic": "analytics",
    "level": null,
-   "term": "Looker Studio",
-   "definition": "A free tool from Google that turns your data into informative, easy to read, easy to share, and fully customizable dashboards.",
-   "example": "Connecting your Google Ads and GA4 to one beautiful report for your boss.",
+   "term": "Data Studio (Looker Studio)",
+   "definition": "Google’s free tool to turn data into interactive reports and dashboards that are easy to share. It was called Looker Studio from 2022 until Google returned to its first name in April 2026.",
+   "example": "A monthly report that brings together GA4, Google Ads and a spreadsheet, and updates by itself.",
    "tags": [
     "#Analytics"
+   ],
+   "alts": [
+    "A free Google tool for building shareable reports from several data sources."
    ]
   },
   {
@@ -9834,9 +9837,12 @@
    "topic": "general",
    "level": null,
    "term": "Exit Rate",
-   "definition": "The percentage of visitors who leave your site from a specific page, after having visited other pages on your site.",
-   "example": "Noticing that 60% of people leave your site after reaching the \"Thank You\" page (which is normal).",
-   "tags": []
+   "definition": "For one page, the share of its views that were the last of a session. A high rate is normal on a “thank you” page and a warning sign on a payment page.",
+   "example": "200 views of the delivery page, 90 of them the last of the visit: 45%.",
+   "tags": [],
+   "alts": [
+    "How often a given page is where the visit ends."
+   ]
   },
   {
    "id": "marketing-affiliate-network",

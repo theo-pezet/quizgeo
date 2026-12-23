@@ -4682,6 +4682,321 @@
    "alts": [
     "Meta’s comparison of your ad with its rivals, on quality, engagement and conversion."
    ]
+  },
+  {
+   "id": "marketing-x-users-new-and-active",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "debutant",
+   "term": "Total, new and active users",
+   "definition": "Three ways to count people in GA4. Total users: everyone who triggered an event. New users: a first visit. Active users: a visit with real engagement, the number shown by default.",
+   "example": "1,000 people come, 700 for the first time, and 600 stay longer than a few seconds.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Counting everybody, only the first visits, or only the people who really engaged."
+   ]
+  },
+  {
+   "id": "marketing-x-average-versus-median",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Average versus median",
+   "definition": "The average adds everything up and divides; the median is the value in the middle. When a few very large values exist, the median describes the typical case better.",
+   "example": "Baskets of €20, €25, €30, €35 and €900: average €202, median €30.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sum divided by count, against the middle value once everything is sorted."
+   ]
+  },
+  {
+   "id": "marketing-x-percentage-versus-percentage-point",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Percentage versus percentage point",
+   "definition": "A percentage point is the simple difference between two rates. A percentage change compares this difference with the starting rate.",
+   "example": "A conversion rate goes from 2% to 3%: up 1 point, but up 50% in relative terms.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Subtracting two rates, or expressing the change relative to the first one."
+   ]
+  },
+  {
+   "id": "marketing-x-simpsons-paradox",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Simpson’s paradox",
+   "definition": "A trend seen in every group can disappear or reverse in the total, when the groups do not have the same weight. Always look at the segments before you conclude.",
+   "example": "The conversion rate rises on mobile and on desktop, but falls overall, because the share of mobile visits has grown.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When the overall figure says the opposite of each segment."
+   ]
+  },
+  {
+   "id": "marketing-x-event-parameters",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Event parameters",
+   "definition": "The details sent with an event: which product, what price, which button. The event says what happened, and the parameters say more about it.",
+   "example": "Event “purchase”, with a value of 59.90, the currency EUR and the list of products.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Extra information attached to an action recorded by GA4."
+   ]
+  },
+  {
+   "id": "marketing-x-key-event",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "debutant",
+   "term": "Key event",
+   "definition": "In GA4, an event that you mark as important for your business, such as a purchase or a form sent. Google used to call it a conversion, a word now kept for Google Ads.",
+   "example": "You mark “quote_request” with a star, and leave “scroll” as a simple event.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "An action that matters to the business, singled out among all the events."
+   ]
+  },
+  {
+   "id": "marketing-x-data-retention",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Data retention in GA4",
+   "definition": "How long detailed user data stays available in explorations: 2 months by default, 14 months at most in the free version for user data. Standard reports, which are aggregated, are not affected.",
+   "example": "In March, an exploration finds nothing about last summer: the setting was still at 2 months.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The setting that decides how far back your explorations can go."
+   ]
+  },
+  {
+   "id": "marketing-x-thresholds-and-sampling",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Thresholds and sampling",
+   "definition": "Two reasons why GA4 figures may be incomplete. Thresholds hide rows about very few people, to protect them; sampling analyzes part of the data, then estimates the whole.",
+   "example": "A report shows 40 visits by city, but the total says 52: small cities were hidden.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Hidden small rows on one side, estimates from part of the data on the other."
+   ]
+  },
+  {
+   "id": "marketing-x-tag-trigger-variable",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Tag, trigger, variable",
+   "definition": "The three pieces of Google Tag Manager. The tag is what to send, the trigger is when to send it, and the variable is the information to add.",
+   "example": "Send a “purchase” event, on the confirmation page, with the amount of the order.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What, when, and with which data, in a tag manager."
+   ]
+  },
+  {
+   "id": "marketing-x-data-layer",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Data layer",
+   "definition": "A structured list of information that the site makes available to the tag manager, such as the order number or amount. It is more reliable than reading text on the page.",
+   "example": "The site pushes “value: 59.90”, and the tag still works after a redesign of the page.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Data prepared by the site for its tags, independent of how the page looks."
+   ]
+  },
+  {
+   "id": "marketing-x-platform-self-reporting",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Platform self-reporting",
+   "definition": "Each ad platform counts the sales that it touched, by its own rules. Two platforms can claim the same order, so their totals must not be added up.",
+   "example": "Google claims 60 sales and Meta 70, but the store took only 90 orders.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why the sales announced by ad platforms add up to more than your real sales."
+   ]
+  },
+  {
+   "id": "marketing-x-blended-view",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "debutant",
+   "term": "Blended view",
+   "definition": "Judging marketing as a whole: total sales divided by total ad spend, without splitting the credit. It is simple and hard to distort, but it does not say which channel works.",
+   "example": "€50,000 of sales for €10,000 of ads: a ratio of 5, whatever each platform claims.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "All the sales compared with all the ad spend, for the whole company."
+   ]
+  },
+  {
+   "id": "marketing-x-conversion-lift-test",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Conversion lift test",
+   "definition": "An experiment that splits an audience at random into two groups: one can see the ads, the other cannot. The difference in sales is what the ads really caused.",
+   "example": "1,200 sales with ads, 1,000 without, for two equal groups: 200 were caused by the ads.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Comparing people exposed to a campaign with similar people kept away from it."
+   ]
+  },
+  {
+   "id": "marketing-x-geo-holdout-test",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Geo holdout test",
+   "definition": "An experiment by area: you stop or start ads in some regions, and compare with similar regions where nothing changes. It needs no tracking of individuals.",
+   "example": "Ads stop for four weeks in Brittany and continue elsewhere: sales there fall by only 2%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Switching ads off in some regions in order to measure what they bring."
+   ]
+  },
+  {
+   "id": "marketing-x-self-reported-attribution",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "debutant",
+   "term": "Self-reported attribution",
+   "definition": "Asking customers how they heard about you, for example after they order. It reveals podcasts or word of mouth that tools miss, but memory is imperfect.",
+   "example": "The tool says “Google”, and the customer writes “my sister told me about you”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A question to customers about what made them come."
+   ]
+  },
+  {
+   "id": "marketing-x-triangulation",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Triangulation",
+   "definition": "Comparing several imperfect methods before you decide: platform data, experiments, statistical models and customer answers. When they agree, the conclusion is stronger.",
+   "example": "The model, a regional test and the survey all say that radio works better than reported.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Crossing several ways of measuring rather than trusting one."
+   ]
+  },
+  {
+   "id": "marketing-x-browser-tracking-limits",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Browser tracking limits",
+   "definition": "Protections built into browsers. Safari and Firefox block third-party cookies by default, and Safari also shortens the life of some first-party cookies. Chrome keeps third-party cookies, under user control.",
+   "example": "A person returns to your site after two weeks on an iPhone: they may be counted as new.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why the same visitor is recognized less well on Safari than on Chrome."
+   ]
+  },
+  {
+   "id": "marketing-x-utm-naming-rules",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "debutant",
+   "term": "UTM naming rules",
+   "definition": "A written convention for campaign tags: always lowercase, no spaces, the same word for the same source. “Facebook” and “facebook” would become two separate lines.",
+   "example": "The team shares a sheet with the only values allowed: facebook, newsletter, linkedin.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Agreeing once on how to write campaign tags, so that reports are not split."
+   ]
+  },
+  {
+   "id": "marketing-x-utm-mistakes",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "Tagging internal links",
+   "definition": "A common mistake: putting UTM tags on links between pages of your own site. It replaces the real source of the visit with your internal banner.",
+   "example": "A visitor from Google clicks your home banner tagged “banner”: the sale is credited to the banner.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Campaign tags used inside your own site, which erase where people came from."
+   ]
+  },
+  {
+   "id": "marketing-x-self-referral",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Self-referral",
+   "definition": "A visit whose source appears to be your own site or your payment provider. It often happens when people leave to pay and return. You fix it by listing the domains to ignore.",
+   "example": "Half of the sales are credited to “paypal.com”: the customers only paid there.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When your own domain or your payment page is shown as the origin of a sale."
+   ]
+  },
+  {
+   "id": "marketing-x-modeled-conversions",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "avance",
+   "term": "Modeled conversions",
+   "definition": "Conversions that the platform estimates because it could not observe them, for example after a refusal of cookies. They are based on the behavior of similar people who accepted.",
+   "example": "80 sales observed and 15 estimated: the report shows 95.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Estimated results that fill the gaps left by missing tracking."
+   ]
   }
  ]
 }
