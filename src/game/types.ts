@@ -184,6 +184,14 @@ export interface CaseExercise extends ExerciseBase {
   title: string;
   scenario: string;
   steps: CaseStep[];
+  /** Le même cas avec d'autres chiffres, où la bonne décision peut changer (voir variants.ts). */
+  variants?: CaseVariant[];
+}
+
+export interface CaseVariant {
+  scenario: string;
+  steps: CaseStep[];
+  explain: string;
 }
 
 /** Repérer la ligne fautive d'un extrait de code. `answer` est l'index de la ligne. */

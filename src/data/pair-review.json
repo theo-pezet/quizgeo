@@ -1,5 +1,9 @@
 {
  "distinct": [
+  ["marketing-x-budget-cut-order", "marketing-x-budget-or-target"],
+  ["marketing-x-budget-or-target", "marketing-x-segmented-break-even"],
+  ["marketing-x-contribution-roi", "marketing-x-marginal-contribution"],
+  ["marketing-x-pre-committed-stop-rule", "marketing-x-share-of-voice-rule"],
   ["css-x-aspect-ratio", "css-x-echelle-typographique"],
   ["css-x-attribute-selector", "css-x-selector-strength-a-b-c"],
   ["css-x-auto-margins", "css-x-margin"],

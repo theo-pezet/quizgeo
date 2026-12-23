@@ -33,7 +33,7 @@ interface Question {
 
 /** Chaque formulation posée à la main : question, variantes, étapes de cas. */
 function written(e: Exercise): Question[] {
-  if (e.kind === 'case') return e.steps.map((s, i) => ({ id: `${e.key}/${i}`, choices: s.choices, answer: s.answer }));
+  if (e.kind === 'case') return [e, ...(e.variants ?? [])].flatMap((v, n) => v.steps.map((s, i) => ({ id: `${e.key}${n ? `#${n - 1}` : ''}/${i}`, choices: s.choices, answer: s.answer })));
   if (e.kind !== 'qcm' || e.choiceCards) return [];
   const all = [{ id: e.key, choices: e.choices, answer: e.answer }, ...(e.variants ?? []).map((v, i) => ({ id: `${e.key}#${i}`, choices: v.choices, answer: v.answer }))];
   return all.filter((q) => q.choices.length >= 3);

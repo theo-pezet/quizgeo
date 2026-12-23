@@ -1,0 +1,1245 @@
+{
+ "unit": {
+  "id": "mkt-budget-1",
+  "subjectId": "marketing",
+  "topic": "budget-arbitration",
+  "world": "marketing-w11",
+  "title": "Budget allocation and profitability",
+  "description": "Expert level: where the next euro goes, what to cut first, conflicting evidence, stop rules, and defending a choice in front of finance"
+ },
+ "cards": [
+  {
+   "slug": "three-levels-of-return",
+   "level": "avance",
+   "term": "Three levels of return",
+   "definition": "The same spend can be judged as a whole, for one added campaign, or for the last euros only. Each answers a different question, so name the one you need before you calculate.",
+   "example": "The whole program returns 3 for 1, yet the last €5,000 added returned 1 for 1.",
+   "alts": [
+    "Judging a budget in total, for one extra campaign, or on its last slice, depending on the decision to take."
+   ]
+  },
+  {
+   "slug": "contribution-roi",
+   "level": "avance",
+   "term": "ROI on contribution",
+   "definition": "Extra revenue caused by the ads, multiplied by the share left after variable costs, minus the spend, divided by the spend. Revenue alone ignores what each sale costs to deliver.",
+   "example": "€70,000 of extra revenue at 40% leaves €28,000. For €20,000 spent, the return is 40%.",
+   "alts": [
+    "What the ads really add once product, shipping and payment costs are removed, compared with what they cost."
+   ]
+  },
+  {
+   "slug": "segmented-break-even",
+   "level": "avance",
+   "term": "Break-even target by segment",
+   "definition": "A separate minimum ROAS for each group of products or customers, because margins differ. One target for all overspends on thin margins and starves the rich ones.",
+   "example": "A 25% margin line needs a ROAS of 4, a 50% margin line only 2.",
+   "alts": [
+    "Setting the lowest acceptable return line by line, since a sale does not leave the same money everywhere."
+   ]
+  },
+  {
+   "slug": "allowable-acquisition-loss",
+   "level": "avance",
+   "term": "Allowable acquisition loss",
+   "definition": "How much a company accepts to lose on a first order, given what customers were observed to bring back later, how fast, and the cash it can tie up meanwhile.",
+   "example": "Losing €20 on day one is fine if the average customer returns €30 within 6 months and the cash is there.",
+   "alts": [
+    "The gap you agree to finance on day one, limited by observed repeat purchases and by the bank account."
+   ]
+  },
+  {
+   "slug": "budget-reality-check",
+   "level": "avance",
+   "term": "Goal-to-P&L check",
+   "definition": "Work out what the goal costs from the bottom up, then compare it with what the income statement and the cash can carry. If they disagree, change the goal, the time or the money, openly.",
+   "example": "The goal needs €150,000 and the business can carry €100,000: aim lower or take longer.",
+   "alts": [
+    "Costing the objective first, then confronting that amount with what the company can afford."
+   ]
+  },
+  {
+   "slug": "benchmark-skew",
+   "level": "avance",
+   "term": "Benchmark skew",
+   "definition": "A few very big spenders pull an industry average up, so the typical company sits well below it. Look at the median, the business model and the growth stage before comparing.",
+   "example": "Four firms spend 3%, 4%, 5% and 28% of revenue: the average is 10%, and no typical firm is there.",
+   "alts": [
+    "Why a sector average can mislead: some extreme companies move it far from the usual case."
+   ]
+  },
+  {
+   "slug": "hurdle-rate",
+   "level": "avance",
+   "term": "Hurdle rate",
+   "definition": "The minimum return the last euros must bring to be approved. With a flexible budget, you keep adding money while each new slice stays above it, then stop.",
+   "example": "The company asks €1.20 of contribution per extra euro: a slice at €1.10 is refused even though it is profitable.",
+   "alts": [
+    "A floor set in advance: any new slice of spend that brings less is turned down."
+   ]
+  },
+  {
+   "slug": "marginal-contribution",
+   "level": "avance",
+   "term": "Contribution of the last slice",
+   "definition": "Compare two spend levels: extra revenue times the contribution rate, minus the extra spend. The result can be negative while the channel as a whole still looks excellent.",
+   "example": "From €20,000 to €25,000, revenue rises by €10,000. At 40% that is €4,000 for €5,000 spent.",
+   "alts": [
+    "What the most recent increase added on its own, once its cost is removed."
+   ]
+  },
+  {
+   "slug": "equimarginal-principle",
+   "level": "avance",
+   "term": "Equimarginal principle",
+   "definition": "Move money from the channel where the last euro earns least to the one where it earns most, and stop when they earn the same or a limit such as stock is reached.",
+   "example": "Search last euro earns €0.90 and social €1.30: shift a little, measure, repeat.",
+   "alts": [
+    "The best split is reached when no transfer between channels can still improve the total."
+   ]
+  },
+  {
+   "slug": "extrapolation-risk",
+   "level": "avance",
+   "term": "Extrapolation risk",
+   "definition": "The further a forecast goes from spend levels already observed, the less it deserves trust. Response curves are known where you have been, and guessed everywhere else.",
+   "example": "Spend has ranged from €20,000 to €40,000. A forecast for €120,000 is a guess with decimals.",
+   "alts": [
+    "Predicting results for budgets never tried: the error grows with the distance from past data."
+   ]
+  },
+  {
+   "slug": "budget-or-target",
+   "level": "avance",
+   "term": "Budget lever or target lever",
+   "definition": "A bidding campaign is held back either by its daily money or by the return it must reach. Find which one binds before touching anything: changing the other has no effect.",
+   "example": "A campaign spends €600 of its €1,000 a day: only a lower ROAS target will make it grow.",
+   "alts": [
+    "Diagnosing what limits an automated campaign, its daily cap or its required return, before you change a setting."
+   ]
+  },
+  {
+   "slug": "brand-activation-split",
+   "level": "avance",
+   "term": "Brand and activation split",
+   "definition": "How much goes to future demand and how much to sales now. The famous 60/40 is an average across cases, to adjust for the category, the company size and the buying cycle.",
+   "example": "A new shop with few buyers in reach may start with more activation, then shift as it grows.",
+   "alts": [
+    "Sharing money between being remembered later and selling today, without treating one ratio as a law."
+   ]
+  },
+  {
+   "slug": "share-of-voice-rule",
+   "level": "avance",
+   "term": "Share of voice rule of thumb",
+   "definition": "Spending above your market share tends to come with growth, on average and slowly. Small brands gain less per point than leaders, and the quality of the ads changes everything.",
+   "example": "One 2009 study of 123 brands: 10 points above market share went with 0.5 point of growth.",
+   "alts": [
+    "An average link between being louder than your size and growing, far too rough to set a budget alone."
+   ]
+  },
+  {
+   "slug": "brand-search-overlap",
+   "level": "avance",
+   "term": "Paid and organic overlap",
+   "definition": "When your own name is searched, many people who click the ad would have clicked the free result just below. The ad gets the credit for a sale that was already coming.",
+   "example": "eBay paused ads on its own name: about 99.5% of those clicks still arrived through free results.",
+   "alts": [
+    "Buying clicks that would have reached you anyway, because the visitor was already looking for you."
+   ]
+  },
+  {
+   "slug": "inconclusive-test",
+   "level": "avance",
+   "term": "Inconclusive test",
+   "definition": "The interval includes both a gain and a loss. That is not proof of no effect: weigh the cost of each error, what is reversible, and whether waiting costs more than acting.",
+   "example": "Between €2,000 lost and €9,000 gained a month: the likely effect is positive, not certain.",
+   "alts": [
+    "A result too wide to prove a gain, which still helps to decide once both possible mistakes are priced."
+   ]
+  },
+  {
+   "slug": "evidence-hierarchy",
+   "level": "avance",
+   "term": "Evidence hierarchy",
+   "definition": "When sources disagree, trust the one that compares similar groups with and without ads. Use models to extend it, and platform reports to follow the days in between.",
+   "example": "Platform 900 sales, model 600, regional test 350: plan on 350 and find out why the rest differ.",
+   "alts": [
+    "An order of trust between experiment, model and platform report, instead of averaging them."
+   ]
+  },
+  {
+   "slug": "value-of-a-test",
+   "level": "avance",
+   "term": "Value of a test",
+   "definition": "What knowing the answer would change, in money, minus the cost of finding out. If you would act the same whatever the result, the experiment is worth nothing.",
+   "example": "A €10,000 experiment that can prevent a €60,000 mistake once in three times is worth paying for.",
+   "alts": [
+    "Comparing the price of an experiment with the losses it could avoid, given how likely it is to change your mind."
+   ]
+  },
+  {
+   "slug": "pre-committed-stop-rule",
+   "level": "avance",
+   "term": "Pre-committed stop rule",
+   "definition": "A threshold, a date and an action written before launch: what will make you stop, continue or speed up. Decided calmly, it protects you from excuses once money is spent.",
+   "example": "After €40,000, under 890 orders: stop. Above 1,300: release the next slice.",
+   "alts": [
+    "Writing in advance which figure, on which date, triggers which action."
+   ]
+  },
+  {
+   "slug": "budget-cut-order",
+   "level": "avance",
+   "term": "Order of budget cuts",
+   "definition": "Cut first what adds the least contribution per euro, not every line equally. State apart what cannot be seen yet, such as the later effect of less brand advertising.",
+   "example": "Take €60,000 from retargeting that brings €0.50 per euro before touching a line that brings €1.20.",
+   "alts": [
+    "Ranking lines by what each euro really adds, and starting savings from the weakest."
+   ]
+  },
+  {
+   "slug": "cfo-recommendation",
+   "level": "avance",
+   "term": "Finance-ready recommendation",
+   "definition": "One page: the choice, the expected gain in contribution, how far reality may fall before it loses money, the worst case, what is unknown, and when you will review it.",
+   "example": "\"Move €5,000. Likely gain €3,400 a month, at worst €1,000. Unknown: the next step. Review in 8 weeks.\"",
+   "alts": [
+    "A proposal that states gain, risk and unknowns in money, so that finance can say yes or no."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Ads cost €20,000 and cause €70,000 of extra revenue. Contribution is 40% of revenue. What is the ROI on contribution?",
+   "choices": [
+    "40%",
+    "250%",
+    "140%",
+    "350%"
+   ],
+   "explain": "€70,000 × 40% = €28,000. Minus €20,000 spent = €8,000, divided by €20,000 = 40%. Using revenue instead of contribution would show 250%.",
+   "variants": [
+    {
+     "prompt": "Ads cost €30,000 and cause €90,000 of extra revenue. Contribution is 30% of revenue. What is the ROI on contribution?",
+     "choices": [
+      "−10%",
+      "200%",
+      "90%",
+      "300%"
+     ],
+     "explain": "€90,000 × 30% = €27,000, which is €3,000 less than the spend: −3,000 / 30,000 = −10%. A ROAS of 3 can lose money."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Contribution is 25% of revenue on new customers, because of a welcome discount, and 40% on returning ones. Which break-even ROAS do you set?",
+   "choices": [
+    "4 for new customers, 2.5 for returning ones",
+    "2.5 for new customers, 4 for returning ones",
+    "About 3.1 for both groups, their average",
+    "1.25 for new customers, 1.4 for returning ones"
+   ],
+   "explain": "Break-even ROAS = 1 / contribution rate: 1 / 0.25 = 4 and 1 / 0.40 = 2.5. A single average target would accept losses on new customers and refuse good sales to returning ones.",
+   "variants": [
+    {
+     "prompt": "Contribution is 20% of revenue on electronics and 50% on accessories. Which break-even ROAS do you set?",
+     "choices": [
+      "5 for electronics, 2 for accessories",
+      "2 for electronics, 5 for accessories",
+      "About 2.9 for the whole catalog",
+      "1.2 for electronics, 1.5 for accessories"
+     ],
+     "explain": "1 / 0.20 = 5 and 1 / 0.50 = 2. The thinner the margin, the higher the ROAS a sale must reach."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A new customer costs €50 to acquire and brings €30 of contribution on the first order. You acquire 2,000 customers this month. How much contribution must later orders bring back?",
+   "choices": [
+    "€40,000",
+    "€100,000",
+    "€60,000",
+    "€160,000"
+   ],
+   "explain": "Each customer leaves a gap of €50 - €30 = €20. For 2,000 customers, €40,000 is tied up until repeat orders arrive. The €100,000 is the whole acquisition cost, partly paid back on day one.",
+   "variants": [
+    {
+     "prompt": "A new customer costs €70 to acquire and brings €40 of contribution on the first order. You acquire 1,500 customers this month. How much contribution must later orders bring back?",
+     "choices": [
+      "€45,000",
+      "€105,000",
+      "€60,000",
+      "€165,000"
+     ],
+     "explain": "The gap is €70 - €40 = €30 per customer, so €45,000 for 1,500 customers. It must fit in the cash plan, not only in the lifetime value."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Spend goes from €20,000 to €25,000 and incremental revenue from €80,000 to €90,000. Contribution is 40%. What did the last €5,000 do?",
+   "choices": [
+    "It lost €1,000",
+    "It earned €11,000",
+    "It earned €5,000",
+    "It earned €4,000"
+   ],
+   "explain": "Extra revenue €10,000 × 40% = €4,000, minus €5,000 spent = −€1,000. The channel as a whole still earns €11,000: that is the trap.",
+   "variants": [
+    {
+     "prompt": "Spend goes from €30,000 to €36,000 and incremental revenue from €100,000 to €120,000. Contribution is 40%. What did the last €6,000 do?",
+     "choices": [
+      "It earned €2,000",
+      "It earned €12,000",
+      "It earned €14,000",
+      "It earned €8,000"
+     ],
+     "explain": "Extra revenue €20,000 × 40% = €8,000, minus €6,000 spent = €2,000. The €12,000 is the profit of the whole channel, not of the increase."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each new €10,000 slice of spend brings, in order, €16,000, €13,000, €11,000 and €9,000 of contribution. The company wants at least €1.20 per extra euro. How much do you spend?",
+   "choices": [
+    "€20,000",
+    "€40,000",
+    "€30,000",
+    "€10,000"
+   ],
+   "explain": "Slices return 1.6, 1.3, 1.1 and 0.9. Only the first two reach 1.20. At €40,000 the average is still above 1.20, which hides two slices under the floor.",
+   "variants": [
+    {
+     "prompt": "Each new €10,000 slice of spend brings, in order, €18,000, €14,000, €12,500 and €10,000 of contribution. The company wants at least €1.25 per extra euro. How much do you spend?",
+     "choices": [
+      "€30,000",
+      "€40,000",
+      "€20,000",
+      "€10,000"
+     ],
+     "explain": "Slices return 1.8, 1.4, 1.25 and 1.0. The third is exactly at the floor, so it is accepted. The fourth is refused, although the average at €40,000 looks fine."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A program costs €60,000. You believe there is a 60% chance it brings €100,000 of contribution, and 40% that it brings nothing. A reliable test costs €10,000 and would tell you before you spend. Is it worth it?",
+   "choices": [
+    "Yes: knowing is worth up to €24,000",
+    "No: the program breaks even on average",
+    "Yes: it is certain to save €60,000",
+    "No: success is already the likely result"
+   ],
+   "explain": "Without the test: 60% × 100,000 - 60,000 = €0. With it, you only spend when it works: 60% × €40,000 = €24,000. Knowing is worth €24,000 and costs €10,000.",
+   "variants": [
+    {
+     "prompt": "A program costs €60,000. You believe there is a 90% chance it brings €100,000 of contribution, and 10% that it brings nothing. A reliable test costs €10,000 and would tell you before you spend. Is it worth it?",
+     "choices": [
+      "No: knowing is worth about €6,000",
+      "Yes: it could avoid losing €60,000",
+      "Yes: a decision should always be tested",
+      "No: a test cannot measure contribution"
+     ],
+     "explain": "Without the test: 90% × 100,000 - 60,000 = €30,000. With it: 90% × €40,000 = €36,000. Knowing adds €6,000 and costs €10,000. When you are nearly sure, testing pays less."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a holdout test, the platform claimed 500 orders and 200 were truly caused by the ads. This month, with the same setup, it claims 650. What is your best estimate of the orders caused?",
+   "choices": [
+    "260",
+    "650",
+    "350",
+    "450"
+   ],
+   "explain": "The test gives a ratio: 200 / 500 = 0.4. So 650 × 0.4 = 260. Subtracting a fixed 300 orders would assume the error never grows with volume.",
+   "variants": [
+    {
+     "prompt": "In a holdout test, the platform claimed 800 orders and 240 were truly caused by the ads. This month, with the same setup, it claims 1,000. What is your best estimate of the orders caused?",
+     "choices": [
+      "300",
+      "1,000",
+      "440",
+      "760"
+     ],
+     "explain": "240 / 800 = 0.3, and 1,000 × 0.3 = 300. Repeat the test when the setup, the audience or the budget changes a lot, since the ratio moves too."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A launch costs €90,000. The plan is 3,000 orders at €40 of contribution each. By how much can orders fall short before it loses money?",
+   "choices": [
+    "25%",
+    "33%",
+    "75%",
+    "30%"
+   ],
+   "explain": "Break-even is 90,000 / 40 = 2,250 orders, which is 25% under 3,000. This margin of error tells finance more than the profit forecast alone.",
+   "variants": [
+    {
+     "prompt": "A launch costs €120,000. The plan is 5,000 orders at €30 of contribution each. By how much can orders fall short before it loses money?",
+     "choices": [
+      "20%",
+      "25%",
+      "80%",
+      "30%"
+     ],
+     "explain": "Break-even is 120,000 / 30 = 4,000 orders, which is 20% under 5,000. Compare it with how wrong past forecasts were."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The head of paid search asks for €5,000 more, showing that the channel returned €4 for each €1 spent last year. What do you ask for?",
+   "choices": [
+    "What the most recent increase brought",
+    "The return of the best month last year",
+    "The return of the other channels last year",
+    "The same figure with a longer history"
+   ],
+   "explain": "Last year's average mixes excellent first euros with weak last ones. The request is about the next euros, so look at the latest increase.",
+   "variants": [
+    {
+     "prompt": "The board asks whether the marketing program as a whole was worth its cost last year. Which return do you show?",
+     "choices": [
+      "The total return, compared with no marketing",
+      "The return of the last €5,000 that was added",
+      "The return of the best campaign of the year",
+      "The return of the last month before the meeting"
+     ],
+     "explain": "Here the question is about everything, so the total return fits. The marginal one is for deciding on the next euros."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A coffee brand loses €25 on each first order. Its slide says a customer is worth €300 over 5 years. The company is 14 months old. What is wrong?",
+   "choices": [
+    "Nobody has yet observed 5 years of purchases",
+    "Five years is too short to judge loyalty",
+    "Losing money on a first order is never acceptable",
+    "Customer value should exclude the first order"
+   ],
+   "explain": "The €300 is mostly assumption. Use what the oldest cohorts really brought back in 12 months, and treat the rest as a bonus.",
+   "variants": [
+    {
+     "prompt": "Observed over 12 months, a customer brings back €60 for a €40 acquisition cost, but only after 9 months on average. Cash covers 4 months. What do you recommend?",
+     "choices": [
+      "Grow at the pace the cash allows",
+      "Stop acquisition, since cash is short",
+      "Grow at full speed, since value exceeds cost",
+      "Extend the horizon to 5 years in the report"
+     ],
+     "explain": "Each customer is profitable, but fast growth would empty the account before the money returns. Slow down, or find funding first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO wants 2,000 new customers. The bottom-up cost is €140,000 and the income statement can carry €100,000. What do you bring to the meeting?",
+   "choices": [
+    "Options: fewer customers, more time or more money",
+    "A plan at €100,000 that still promises 2,000 customers",
+    "A plan at €140,000, since the goal comes first",
+    "Last year's budget plus 5%, as a compromise"
+   ],
+   "explain": "Goal and means disagree. Hiding it only moves the problem to the end of the quarter. Show the price of each option and let the CEO choose.",
+   "variants": [
+    {
+     "prompt": "The bottom-up cost of the goal is €70,000 and the approved budget is €100,000. What do you do with the difference?",
+     "choices": [
+      "Show what a further €30,000 would really add",
+      "Spend it all, or it will be lost next year",
+      "Add 30% to every channel to use it fully",
+      "Keep quiet and hold it as a safety margin"
+     ],
+     "explain": "An approved budget is a ceiling, not a target. Extra money deserves the same test as any other: what would it add at the margin?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A survey says companies spend 9% of revenue on marketing on average, with a median of 5%. Your company spends 5%. The CEO worries about being behind. What do you answer?",
+   "choices": [
+    "Half of the companies spend 5% or less",
+    "We should reach 9% within two years",
+    "Surveys are useless for this question",
+    "Our marketing is twice as efficient"
+   ],
+   "explain": "A few heavy spenders pull the average up. The median describes the usual company better, and even then your margins and growth goals matter more.",
+   "variants": [
+    {
+     "prompt": "Your start-up spends 18% of revenue on marketing. A survey of large, established groups gives a median of 5%. Finance wants to align. What is your best argument?",
+     "choices": [
+      "Those firms have another size and growth stage",
+      "Medians are less reliable than averages",
+      "High spending always leads to high growth",
+      "Surveys underestimate real budgets by design"
+     ],
+     "explain": "A benchmark only helps between similar companies. The real defense is what your own last euros bring back, so prepare that figure too."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Mid-month, the budget of a channel is used up. Its last slice returned €1.50 of contribution per euro, and the company floor is €1.20. Cash and stock are fine. What do you propose?",
+   "choices": [
+    "Release another small slice and measure it",
+    "Stop until next month: the budget is spent",
+    "Double the budget of this channel right away",
+    "Take the money from the most visible channel"
+   ],
+   "explain": "The slice is above the floor, so stopping has a cost. Doubling would jump into unmeasured territory: go one step at a time.",
+   "variants": [
+    {
+     "prompt": "A channel still has €8,000 unspent this month. Its last slice returned €1.05 of contribution per euro, and the company floor is €1.20. What do you propose?",
+     "choices": [
+      "Leave it unspent, or use it where returns are higher",
+      "Spend it: €1.05 is still more than €1 spent",
+      "Spend it: unused money looks like bad planning",
+      "Spend it, then lower the floor to €1.05"
+     ],
+     "explain": "The floor exists because money and teams have better uses, and because estimates are uncertain. A small gain on paper does not clear it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Channel A earns €4 per euro on average and €0.80 on its last euros. Channel B earns €2 on average and €1.40 on its last euros. Where do you move money?",
+   "choices": [
+    "From A to B, in small steps",
+    "From B to A, which is twice as efficient",
+    "Nowhere: both channels are profitable",
+    "From both to a new, untested channel"
+   ],
+   "explain": "Only the last euros can be moved. In A they lose €0.20, in B they earn €0.40. Continue until the two are level.",
+   "variants": [
+    {
+     "prompt": "Channel A earns €1.10 on its last euros and channel B €1.40. B sells a product with three weeks of stock left and no delivery before two months. What do you do?",
+     "choices": [
+      "Hold B for now, since demand would exceed stock",
+      "Move money to B, since its last euros earn more",
+      "Move everything to A, since it has no constraint",
+      "Cut A and B equally until the stock arrives"
+     ],
+     "explain": "The best last euro is only worth it if you can deliver. Stock, team time and minimum spends are limits to check before moving money."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Monthly spend has ranged from €20,000 to €40,000. A model forecasts results for €100,000, with a range. How do you use it?",
+   "choices": [
+    "As a direction, to be checked step by step",
+    "As a target, since the model gives a range",
+    "As proof that €100,000 will be profitable",
+    "Not at all: models never help with budgets"
+   ],
+   "explain": "The range assumes that the shape of the curve holds far beyond the data. Move to €48,000 or €50,000, measure, then update the model.",
+   "variants": [
+    {
+     "prompt": "Monthly spend has ranged from €20,000 to €40,000. The model suggests €36,000 as the best level. How much trust does that figure deserve?",
+     "choices": [
+      "More: it lies inside what was already tried",
+      "Less: it is lower than the maximum already spent",
+      "The same as a forecast made for €100,000",
+      "None, until a competitor confirms it"
+     ],
+     "explain": "Inside the observed range, the curve rests on data. It can still be wrong if ads and season moved together, so confirm with a small change."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A Google Ads campaign with a ROAS target of 500% spends €900 of its €900 daily budget and reaches 640%. You want more sales. What is the first thing to try?",
+   "choices": [
+    "Raise the daily budget a little",
+    "Raise the ROAS target to 640%",
+    "Lower the ROAS target to 300%",
+    "Pause the campaign to reset learning"
+   ],
+   "explain": "It uses all its money and beats its target: the budget is what holds it back. Raise it in steps, and read what the extra spend returns.",
+   "variants": [
+    {
+     "prompt": "A Google Ads campaign with a ROAS target of 800% spends €250 of its €900 daily budget and reaches 790%. Break-even is 300%. You want more sales. What do you change?",
+     "choices": [
+      "Lower the ROAS target in steps",
+      "Raise the daily budget to €1,500",
+      "Raise the ROAS target to 900%",
+      "Split the budget across two campaigns"
+     ],
+     "explain": "The money is there but the target forbids most auctions. The target is an average to reach, so a lower one opens more of them. Watch the extra sales alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An agency tells a new B2B software company with 40 clients to put 60% of its budget into brand advertising, \"because it is the proven rule\". What is your answer?",
+   "choices": [
+    "It is an average: adjust it to our size and sales cycle",
+    "It is proven, so apply it from the first year",
+    "It is false: brand advertising never pays for B2B",
+    "It only applies to companies that advertise on TV"
+   ],
+   "explain": "The 60/40 split comes from averages over many campaigns. A company with few clients and a precise target can start elsewhere, and move over time.",
+   "variants": [
+    {
+     "prompt": "A well-known food brand has put 95% of its budget into promotions for three years. Sales hold, but only during discounts. What is the most likely diagnosis?",
+     "choices": [
+      "It harvests demand without renewing it",
+      "It spends too little on search ads",
+      "Its promotions are not big enough yet",
+      "Its brand is so strong that it needs no ads"
+     ],
+     "explain": "Promotions convert existing demand. Without brand work, fewer people think of the product at full price, and each promotion has to do more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your brand has 5% of the market. A rule says that 10 points of extra share of voice bring about 0.5 point of market share. It would cost €2 million more a year. What do you do?",
+   "choices": [
+    "Compare what 0.5 point is worth with €2 million",
+    "Approve: growing faster than rivals always pays",
+    "Refuse: share of voice has no link with growth",
+    "Approve half, to get half of the promised effect"
+   ],
+   "explain": "The rule turns into a business case: value of the share gained, over several years, against the cost. Small brands also tend to gain less than the average.",
+   "variants": [
+    {
+     "prompt": "A competitor doubles its advertising. Your sales have not moved after two months. The CEO wants to match the spend. What do you suggest first?",
+     "choices": [
+      "Watch sales and brand searches, with a trigger to act",
+      "Match the spend at once to protect market share",
+      "Cut your ads, since the competitor grows the market",
+      "Copy the competitor's message on the same channels"
+     ],
+     "explain": "Reacting by reflex starts a spending war. Set the sign that would make you respond, and keep testing whether your own last euros still pay."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Ads on your own brand name show a ROAS of 18. In regions where they were paused for four weeks, total sales did not change. No competitor bids on your name. What do you do?",
+   "choices": [
+    "Cut them, and check that sales still hold",
+    "Keep them: 18 is the best return of all",
+    "Increase them, since each euro brings €18",
+    "Keep them, since four weeks prove nothing"
+   ],
+   "explain": "Most of these visitors were already coming and used the free result instead. The money can work harder elsewhere. Keep a light watch on competitors.",
+   "variants": [
+    {
+     "prompt": "Ads on your own brand name were paused in some regions. Total sales there fell by 6%, because a rival took the top of the page. What do you conclude?",
+     "choices": [
+      "Here the ads protect sales: price that and decide",
+      "Ads on a brand name never add any sales",
+      "The test failed, since eBay found no effect",
+      "The rival must be reported before any decision"
+     ],
+     "explain": "The eBay result came from a very famous site with little competition on its name. Your own test wins: compare the contribution saved with the cost."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A test of a €10,000 change gives a likely gain of €4,000 a month, from a loss of €1,000 to a gain of €9,000. The change can be undone in a day. What do you decide?",
+   "choices": [
+    "Make the change and keep measuring",
+    "Reject it: the interval includes a loss",
+    "Wait for a test with a narrow interval",
+    "Announce a gain of €4,000 a month"
+   ],
+   "explain": "The odds favor a gain, the loss is small and you can go back. Waiting would cost about €4,000 a month. Just do not present the gain as certain.",
+   "variants": [
+    {
+     "prompt": "A test of a 3-year contract gives a likely gain of €4,000 a month, from a loss of €15,000 to a gain of €23,000. It cannot be cancelled. What do you decide?",
+     "choices": [
+      "Ask for a longer test or an exit clause first",
+      "Sign: the most likely result is a gain",
+      "Reject it for good: the effect is zero",
+      "Sign, and measure again after three years"
+     ],
+     "explain": "The same likely gain, but a heavy possible loss and no way back. Here more information, or a way out, is worth paying for."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For the same campaign, the platform reports 1,000 sales, a mix model 600 and a well-run regional test 350. Which figure goes in the budget file?",
+   "choices": [
+    "350, with a note on why the others differ",
+    "650, the average of the three sources",
+    "1,000, since the platform tracks each click",
+    "600, since it lies between the two others"
+   ],
+   "explain": "The test compares similar regions with and without ads, so it answers the causal question. An average mixes one good answer with two weaker ones.",
+   "variants": [
+    {
+     "prompt": "A regional test from three years ago gave 350 sales. Since then the budget has tripled and the audience has changed. The recent mix model says 600. What do you plan on?",
+     "choices": [
+      "Neither alone: rerun a test at today's level",
+      "350, since a test always beats a model",
+      "600, since the most recent figure wins",
+      "475, halfway between the two results"
+     ],
+     "explain": "A test is strong for the conditions in which it was run. When budget and audience change, the result expires and must be renewed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A colleague wants an €8,000 test of the color of a banner that will run for one more week. What do you ask first?",
+   "choices": [
+    "What would we do differently with the answer?",
+    "How many colors can we test at once?",
+    "Which tool will compute the significance?",
+    "Can we run it for two weeks instead?"
+   ],
+   "explain": "With one week left, no result can pay back €8,000. A test is bought for the decision it can change.",
+   "variants": [
+    {
+     "prompt": "Two years of contracts worth €900,000 depend on whether sponsorship brings new customers. Nobody has ever measured it. A regional test costs €25,000. What do you say?",
+     "choices": [
+      "Run it before signing: the stake is far larger",
+      "Skip it: sponsorship cannot be measured",
+      "Skip it: €25,000 is a pure loss of budget",
+      "Run it after signing, to justify the choice"
+     ],
+     "explain": "A costly, uncertain and hard-to-reverse decision is where a test is worth most, on condition that it comes before the signature."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three months after launch, orders are 40% under plan. The team says the season was unusual and asks for three more months. What should have been written before launch?",
+   "choices": [
+    "The result and date at which we stop",
+    "A more optimistic forecast for the season",
+    "A larger budget to absorb the shortfall",
+    "The name of the person responsible"
+   ],
+   "explain": "There is always a reason after the fact. A rule agreed in advance separates a real exception from an excuse.",
+   "variants": [
+    {
+     "prompt": "Your stop rule says: stop under 500 orders on March 1. On March 1 you have 480, and the site was down for three days. What is the fairest move?",
+     "choices": [
+      "Recompute without those days, once, in writing",
+      "Ignore the rule, since the team worked hard",
+      "Lower the threshold to 400 for next time",
+      "Extend by six months to be sure of the result"
+     ],
+     "explain": "A documented fault outside the test can be corrected openly, once. Moving the threshold because the result displeases would empty the rule of meaning."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You must save €50,000. Per euro, retargeting adds €0.40 of contribution, search €1.10 and brand video €0.80 this year plus an unmeasured later effect. Where do you cut first?",
+   "choices": [
+    "Retargeting",
+    "Brand video",
+    "Search",
+    "All three equally"
+   ],
+   "explain": "Each euro cut from retargeting saves €1 and loses €0.40. Brand video looks weak too, but part of its effect comes later: say so before touching it.",
+   "variants": [
+    {
+     "prompt": "Finance proposes the same 15% cut on every line, \"to be fair\". What is your best answer?",
+     "choices": [
+      "It cuts strong lines as much as weak ones",
+      "It is fair, so the teams will accept it",
+      "It should be 20% to leave a safety margin",
+      "It should only apply to the largest line"
+     ],
+     "explain": "Equal percentages ignore what each euro adds. The same savings taken from the weakest lines would cost far less contribution."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A CFO asks: \"What happens if you are wrong?\" Which answer helps most to decide?",
+   "choices": [
+    "We lose €12,000 at most, and stop by June 1",
+    "We are confident, the forecast is solid",
+    "The ROAS was 6 last year, so risk is low",
+    "Our competitors have already done it"
+   ],
+   "explain": "It gives the size of the loss and a date. Confidence, past averages and imitation do not tell finance what is at stake.",
+   "variants": [
+    {
+     "prompt": "You recommend a budget move, but the effect at higher spend has never been measured. How do you present it to finance?",
+     "choices": [
+      "State it as unknown, with the next step to learn",
+      "Leave it out, to keep the message simple",
+      "Give a precise estimate, without the doubt",
+      "Wait until everything is known to present"
+     ],
+     "explain": "Naming the unknown builds trust and protects you later. Add how and when you will find out, so that the doubt becomes a plan."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The last €5,000",
+   "scenario": "Halden sells coffee equipment online. Each €100 of revenue leaves €40 after product, shipping and payment costs. Ads cost €80,000 a month: Search €40,000, Social €30,000, brand-name search €10,000. Platforms report a ROAS of 5 for Search, 3 for Social and 15 for brand-name search.\n\nThree regional tests, scaled to the whole country, give the effect on monthly revenue:\n• Search cut by €5,000: revenue falls by €12,000\n• Social raised by €5,000: revenue rises by €16,000\n• Brand-name search cut by €5,000: revenue falls by €7,500 (95% interval: €1,500 to €13,500)\n\nThe total budget cannot grow. The CFO only accepts moves whose effect has been measured.",
+   "steps": [
+    {
+     "prompt": "Which figure should decide where €5,000 goes?",
+     "choices": [
+      "The contribution won or lost on the €5,000 that moves",
+      "The ROAS shown by each platform for the last full month",
+      "The share of total revenue that each channel brings in",
+      "The average contribution per euro spent in each channel"
+     ],
+     "feedback": "Only the euros that move matter. Reported ROAS and averages describe the whole channel, and platforms also claim sales that would have happened anyway."
+    },
+    {
+     "prompt": "Which move do you recommend?",
+     "choices": [
+      "€5,000 from brand-name search to Social",
+      "€5,000 from Search to Social",
+      "Nothing until the brand-name test is more precise",
+      "€10,000 to Social, half from each other channel"
+     ],
+     "feedback": "Social adds €1,400. Cutting brand-name search adds €2,000, against €200 for Search. Total: €3,400 more a month, and still €1,000 at the worst end of the interval. A second €5,000 on Social was never measured."
+    },
+    {
+     "prompt": "Which rule do you write down before moving the money?",
+     "choices": [
+      "Go back if contribution falls against unchanged regions",
+      "Go back if the ROAS reported for Social drops below 3",
+      "Go back if total revenue is lower than the month before",
+      "Review the whole split at the next yearly budget meeting"
+     ],
+     "feedback": "Unchanged regions remove the effect of season and promotions. The ROAS of Social is expected to drop as spend grows, so it would trigger a false alarm."
+    }
+   ],
+   "explain": "The channel with the best ROAS was the one to cut. Averages and platform reports hide what the last euros really do. The Search and Social tests also have a margin of error, not given here.",
+   "variants": [
+    {
+     "scenario": "Halden sells coffee equipment online. Each €100 of revenue leaves €40 after product, shipping and payment costs. Ads cost €80,000 a month: Search €40,000, Social €30,000, brand-name search €10,000. Platforms report a ROAS of 5 for Search, 3 for Social and 15 for brand-name search.\n\nThree regional tests, scaled to the whole country, give the effect on monthly revenue:\n• Search cut by €5,000: revenue falls by €8,000\n• Social raised by €5,000: revenue rises by €16,000\n• Brand-name search cut by €5,000: revenue falls by €16,000 (95% interval: €13,000 to €19,000)\n\nThe total budget cannot grow. The CFO only accepts moves whose effect has been measured.",
+     "steps": [
+      {
+       "prompt": "Which figure should decide where €5,000 goes?",
+       "choices": [
+        "The contribution won or lost on the €5,000 that moves",
+        "The ROAS shown by each platform for the last full month",
+        "The share of total revenue that each channel brings in",
+        "The average contribution per euro spent in each channel"
+       ],
+       "feedback": "Only the euros that move matter. Reported ROAS and averages describe the whole channel, and platforms also claim sales that would have happened anyway."
+      },
+      {
+       "prompt": "Which move do you recommend?",
+       "choices": [
+        "€5,000 from Search to Social",
+        "€5,000 from brand-name search to Social",
+        "Nothing until all three tests are more precise",
+        "€10,000 to Social, half from each other channel"
+       ],
+       "feedback": "Cutting Search adds €1,800 and Social adds €1,400: €3,200 more a month. Here brand-name search protects sales: cutting it saves €5,000 but loses €6,400, and still €5,200 at the best end of the interval."
+      },
+      {
+       "prompt": "Which rule do you write down before moving the money?",
+       "choices": [
+        "Go back if contribution falls against unchanged regions",
+        "Go back if the ROAS reported for Social drops below 3",
+        "Go back if total revenue is lower than the month before",
+        "Review the whole split at the next yearly budget meeting"
+       ],
+       "feedback": "Unchanged regions remove the effect of season and promotions. The ROAS of Social is expected to drop as spend grows, so it would trigger a false alarm."
+      }
+     ],
+     "explain": "Brand-name search is not always waste: in this version, the test shows that it earns its money. The rule is the same, the figures decide."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The CEO wants 1,500 customers",
+   "scenario": "Norvane sells water filters with a refill plan. The CEO wants 1,500 new customers this quarter. From past tests, the first 1,000 cost €60 each and the next 500 about €110 each. Observed over 12 months, a customer brings back €100 of contribution on average, most of it after the fourth month. Company rule: acquisition must be paid back within 12 months. Cash available for ads this quarter: €130,000.",
+   "steps": [
+    {
+     "prompt": "What does the goal really cost?",
+     "choices": [
+      "€115,000, and the last 500 customers cost €110 each",
+      "€90,000, since a customer costs €60 in our tests",
+      "€165,000, since the cost rises to €110 per customer",
+      "€130,000, since that is the cash available for ads"
+     ],
+     "feedback": "1,000 × €60 + 500 × €110 = €115,000. Always state both the total and the cost of the last customers: the decision is about them."
+    },
+    {
+     "prompt": "What do you recommend?",
+     "choices": [
+      "Fund about 1,000 and show the price of the next 500",
+      "Fund all 1,500: the average cost of €77 is under €100",
+      "Fund all 1,500: €115,000 is within the available cash",
+      "Fund 500 only, to keep the acquisition cost at its lowest"
+     ],
+     "feedback": "The last 500 cost €110 and bring back €100 in 12 months: they break the rule. The average of €77 hides them. Stopping at 500 would refuse customers who cost €60."
+    },
+    {
+     "prompt": "The CEO insists, for market share. What do you ask for?",
+     "choices": [
+      "An explicit exception to the 12-month rule for these 500",
+      "A 5-year customer value in the file, to cover the gap",
+      "A lower agency fee, so that the total looks acceptable",
+      "A separate report, so that they do not raise the average"
+     ],
+     "feedback": "The CEO may have good reasons, but the choice must be visible: these customers will take longer to pay back. The other answers hide it."
+    }
+   ],
+   "explain": "A goal is a sum of slices with different prices. An average under the limit can hide a last slice above it.",
+   "variants": [
+    {
+     "scenario": "Norvane sells water filters with a refill plan. The CEO wants 1,500 new customers this quarter. From past tests, the first 1,000 cost €60 each and the next 500 about €85 each. Observed over 12 months, a customer brings back €100 of contribution on average, most of it after the fourth month. Company rule: acquisition must be paid back within 12 months. Cash available for ads this quarter: €90,000.",
+     "steps": [
+      {
+       "prompt": "What does the goal really cost?",
+       "choices": [
+        "€102,500, and the last 500 customers cost €85 each",
+        "€90,000, since that is the cash available for ads",
+        "€127,500, since the cost rises to €85 per customer",
+        "€90,000, since a customer costs €60 in our tests"
+       ],
+       "feedback": "1,000 × €60 + 500 × €85 = €102,500. That is €12,500 more than the cash available this quarter."
+      },
+      {
+       "prompt": "What do you recommend?",
+       "choices": [
+        "Fund about 1,350 now, the rest when cash comes back",
+        "Fund 1,000 only: the next 500 break the payback rule",
+        "Fund all 1,500: each customer brings back over €85",
+        "Fund 1,350 and promise the CEO the full 1,500 anyway"
+       ],
+       "feedback": "This time the last 500 respect the rule: €85 for €100. Cash is the limit: €60,000 for the first 1,000, then €30,000 / €85, about 350 more."
+      },
+      {
+       "prompt": "What would release the last 150 customers soonest?",
+       "choices": [
+        "Money in sooner, such as an annual plan paid upfront",
+        "A stricter cost target of €60, to show discipline",
+        "A customer value counted over 36 months in the file",
+        "A goal moved to next year, without telling the CEO"
+       ],
+       "feedback": "The problem is timing, not profitability. Only cash that arrives earlier, or outside funding, solves it. A longer value horizon changes the report, not the bank account."
+      }
+     ],
+     "explain": "Profitable customers can still be unaffordable for a while. Find which limit binds, the payback rule or the cash, before you answer."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three sources, three answers",
+   "scenario": "Fennel sells meal kits. Video ads cost €50,000 a month. One order brings €40 of contribution. For the same month, three sources estimate the orders caused by video:\n• Ad platform: 4,000\n• Mix model: 2,400 (range 800 to 4,000)\n• Regional test: 1,500 (95% interval 900 to 2,100)\n\nThe test was well run, on comparable regions.",
+   "steps": [
+    {
+     "prompt": "Which estimate do you build the decision on?",
+     "choices": [
+      "The regional test: it compares areas with and without ads",
+      "The platform: it follows each person from ad to order",
+      "The mix model: it uses several years of company data",
+      "The average of the three sources, about 2,633 orders"
+     ],
+     "feedback": "The test measures what happens without the ads. The platform counts people who would have ordered anyway, and the model is wide. An average would import their errors."
+    },
+    {
+     "prompt": "Break-even is 1,250 orders. What do you do with video?",
+     "choices": [
+      "Keep the spend, and test longer before any increase",
+      "Double it: the platform shows €3.20 for each €1 spent",
+      "Stop it: the interval includes results under break-even",
+      "Announce €10,000 of monthly profit and close the topic"
+     ],
+     "feedback": "1,500 orders × €40 = €60,000 for €50,000 spent: a likely gain, not a sure one (€36,000 to €84,000). It is enough to continue, not to double."
+    },
+    {
+     "prompt": "How do you use the platform figures from now on?",
+     "choices": [
+      "Follow them daily, scaled by the ratio of the test",
+      "Ignore them: they are wrong by more than half",
+      "Use them for the budget: they have no interval",
+      "Use them only when they agree with the model"
+     ],
+     "feedback": "1,500 / 4,000 = about 0.38. The platform is quick and sees trends. The ratio corrects its level until the next test. A missing interval does not mean precision."
+    }
+   ],
+   "explain": "Test for the truth, model for the big picture, platform for the daily view. An interval that includes a loss calls for caution, not automatically for a stop.",
+   "variants": [
+    {
+     "scenario": "Fennel sells meal kits. Video ads cost €50,000 a month. One order brings €40 of contribution. For the same month, three sources estimate the orders caused by video:\n• Ad platform: 4,000\n• Mix model: 2,400 (range 800 to 4,000)\n• Regional test: 700 (95% interval 400 to 1,000)\n\nThe test was well run, on comparable regions.",
+     "steps": [
+      {
+       "prompt": "Which estimate do you build the decision on?",
+       "choices": [
+        "The regional test: it compares areas with and without ads",
+        "The platform: it follows each person from ad to order",
+        "The mix model: it uses several years of company data",
+        "The average of the three sources, about 2,367 orders"
+       ],
+       "feedback": "The test measures what happens without the ads. The platform counts people who would have ordered anyway, and the model is wide. An average would import their errors."
+      },
+      {
+       "prompt": "Break-even is 1,250 orders. What do you do with video?",
+       "choices": [
+        "Cut it in steps, and test again at a lower spend",
+        "Keep the spend, and test longer before any change",
+        "Keep it: the model range still includes a profit",
+        "Stop everything today: video does not cause orders"
+       ],
+       "feedback": "Even the best end of the interval, 1,000 orders, brings €40,000 for €50,000 spent. Waiting would cost about €22,000 a month. But the first euros of video may still pay, so step down and measure."
+      },
+      {
+       "prompt": "How do you use the platform figures from now on?",
+       "choices": [
+        "Follow them daily, scaled by the ratio of the test",
+        "Ignore them: they are wrong by more than half",
+        "Use them for the budget: they have no interval",
+        "Use them only when they agree with the model"
+       ],
+       "feedback": "700 / 4,000 = about 0.18. Expect this ratio to change as you cut, since the first euros usually work better than the last. Measure it again."
+      }
+     ],
+     "explain": "When the whole interval is under break-even, more precision will not change the decision: act now. Compare with a case where it straddles break-even."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Budget or target?",
+   "scenario": "An online shoe shop keeps 40% of revenue as contribution, so its break-even ROAS is 250%. Its Google Ads shopping campaign has a target ROAS of 500% and a daily budget of €1,000. It spends €600 a day for €3,060 of revenue.\n\nThe manager asks for a budget of €1,500. You first lower the target to 400% for four weeks: the campaign then spends €900 a day for €3,750 of revenue. Assume that the tracked revenue is really caused by the ads.",
+   "steps": [
+    {
+     "prompt": "Why would a €1,500 budget have changed nothing?",
+     "choices": [
+      "The target limits spending before the budget does",
+      "Google needs several months to use a new budget",
+      "The campaign was already below its break-even point",
+      "Shopping campaigns ignore the daily budget they get"
+     ],
+     "feedback": "It used €600 of €1,000: the money was not the limit. The 500% target kept it out of auctions expected to return less."
+    },
+    {
+     "prompt": "What do you do with the 400% target?",
+     "choices": [
+      "Go back up: the extra €300 returned €276",
+      "Keep it: the campaign is at 417%, above 250%",
+      "Keep it: revenue rose by €690 a day",
+      "Lower it to 300%, still above break-even"
+     ],
+     "feedback": "Extra revenue €690 × 40% = €276 of contribution for €300 spent: €24 lost a day. The 417% average is carried by the first €600."
+    },
+    {
+     "prompt": "What is the best next step?",
+     "choices": [
+      "Try 450%, and judge the extra spend alone",
+      "Return to 500% and never touch it again",
+      "Try 250%, since it is the break-even point",
+      "Raise the budget to €1,500 at 500%"
+     ],
+     "feedback": "The best point is probably between the two levels. At a 250% average target, the last sales would return far less than 250% and lose money."
+    }
+   ],
+   "explain": "A target ROAS is an average. When the average equals break-even, the last euros are well below it. Compare two levels and read only the difference.",
+   "variants": [
+    {
+     "scenario": "An online shoe shop keeps 40% of revenue as contribution, so its break-even ROAS is 250%. Its Google Ads shopping campaign has a target ROAS of 500% and a daily budget of €1,000. It spends €600 a day for €3,060 of revenue.\n\nThe manager asks for a budget of €1,500. You first lower the target to 400% for four weeks: the campaign then spends €900 a day for €4,110 of revenue. Assume that the tracked revenue is really caused by the ads.",
+     "steps": [
+      {
+       "prompt": "Why would a €1,500 budget have changed nothing?",
+       "choices": [
+        "The target limits spending before the budget does",
+        "Google needs several months to use a new budget",
+        "The campaign was already below its break-even point",
+        "Shopping campaigns ignore the daily budget they get"
+       ],
+       "feedback": "It used €600 of €1,000: the money was not the limit. The 500% target kept it out of auctions expected to return less."
+      },
+      {
+       "prompt": "What do you do with the 400% target?",
+       "choices": [
+        "Keep it: the extra €300 returned €420",
+        "Go back up: ROAS fell from 510% to 457%",
+        "Go back up: each order now costs more",
+        "Lower it to 250%, the break-even point"
+       ],
+       "feedback": "Extra revenue €1,050 × 40% = €420 of contribution for €300 spent: €120 more a day. A lower ROAS with more profit is good news."
+      },
+      {
+       "prompt": "What is the best next step?",
+       "choices": [
+        "Try 350%, and judge the extra spend alone",
+        "Stay at 400% for good, since it works",
+        "Try 250%, since it is the break-even point",
+        "Return to 500% to protect the average"
+       ],
+       "feedback": "The last step paid well, so another one is worth trying. Go gradually: at some point the extra spend will return less than it costs."
+      }
+     ],
+     "explain": "Protecting a high ROAS can cost profit. The question is always what the extra spend returned, never whether the average fell."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Cut €100,000",
+   "scenario": "A furniture brand must cut €100,000 from its €500,000 yearly advertising budget. Tests and past cuts show the contribution lost this year for each euro removed:\n• Brand-name search: €0.30, on up to €40,000\n• Retargeting: €0.50, on up to €60,000\n• Prospecting on social: €1.20\n• Brand video: €0.70 this year, plus an effect on later years that nobody has measured\n\nThe CFO wants the cut that hurts the business least.",
+   "steps": [
+    {
+     "prompt": "Where do you take the €100,000?",
+     "choices": [
+      "€40,000 from brand-name search, €60,000 from retargeting",
+      "€100,000 from brand video, which returns less than €1",
+      "20% from each line, so that every team shares the effort",
+      "€100,000 from prospecting, which is the largest line"
+     ],
+     "feedback": "Those are the weakest euros. Brand video at €0.70 already costs more this year, and its later effect comes on top."
+    },
+    {
+     "prompt": "How do you sum up the effect for the CFO?",
+     "choices": [
+      "€58,000 better off this year, after €42,000 of lost contribution",
+      "€100,000 better off this year, since the whole amount is saved",
+      "€42,000 worse off this year, since contribution goes down",
+      "No measurable effect this year, since only weak lines are cut"
+     ],
+     "feedback": "€40,000 × 0.30 + €60,000 × 0.50 = €42,000 lost, for €100,000 saved. Announcing the full €100,000 would come back to haunt you."
+    },
+    {
+     "prompt": "Six months later, the CFO wants €50,000 more. What do you say first?",
+     "choices": [
+      "The cheap cuts are gone: the next ones cost more",
+      "The first cut did no harm, so repeat the same one",
+      "No further cut is possible without closing the brand",
+      "Take it from brand video, its effect is mostly later"
+     ],
+     "feedback": "You started with the weakest euros, so what remains is stronger. Give the price of the next €50,000, including what is unknown for brand video, and let the CFO choose."
+    }
+   ],
+   "explain": "Cut by what each euro adds, give the net effect, and name what is not measured. Equal cuts look fair and destroy the most value.",
+   "variants": [
+    {
+     "scenario": "A furniture brand must cut €100,000 from its €500,000 yearly advertising budget. Tests and past cuts show the contribution lost this year for each euro removed:\n• Brand-name search: €0.30, on up to €40,000\n• Retargeting: €1.30\n• Prospecting on social: €0.60, on the last €60,000 spent\n• Brand video: €0.70 this year, plus an effect on later years that nobody has measured\n\nThe CFO wants the cut that hurts the business least.",
+     "steps": [
+      {
+       "prompt": "Where do you take the €100,000?",
+       "choices": [
+        "€40,000 from brand-name search, €60,000 from prospecting",
+        "€40,000 from brand-name search, €60,000 from retargeting",
+        "20% from each line, so that every team shares the effort",
+        "€100,000 from brand video, since its effect comes later"
+       ],
+       "feedback": "Here retargeting adds €1.30 per euro: cutting it would lose money. The last €60,000 of prospecting adds only €0.60. Habits about \"good\" and \"bad\" channels do not replace figures."
+      },
+      {
+       "prompt": "How do you sum up the effect for the CFO?",
+       "choices": [
+        "€52,000 better off this year, after €48,000 of lost contribution",
+        "€100,000 better off this year, since the whole amount is saved",
+        "€48,000 worse off this year, since contribution goes down",
+        "No measurable effect this year, since only weak lines are cut"
+       ],
+       "feedback": "€40,000 × 0.30 + €60,000 × 0.60 = €48,000 lost, for €100,000 saved. Net: €52,000."
+      },
+      {
+       "prompt": "Six months later, the CFO wants €50,000 more. What do you say first?",
+       "choices": [
+        "The cheap cuts are gone: the next ones cost more",
+        "The first cut did no harm, so repeat the same one",
+        "No further cut is possible without closing the brand",
+        "Take it from brand video, its effect is mostly later"
+       ],
+       "feedback": "You started with the weakest euros, so what remains is stronger. Give the price of the next €50,000, including what is unknown for brand video, and let the CFO choose."
+      }
+     ],
+     "explain": "The order of cuts depends on the figures of the moment, not on the reputation of a channel. Only the last euros of a line may be weak."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Convincing the CFO",
+   "scenario": "Osterby, a bedding brand, wants to enter a new country. Cost: €120,000 of ads over 6 months. One order brings €45 of contribution, and orders should follow spending evenly.\n• Low case (30% likely): 2,000 orders, a loss of €30,000\n• Base case (50%): 4,000 orders, a profit of €60,000\n• High case (20%): 5,000 orders, a profit of €105,000\n\nAds can be stopped in any week. The company can bear a loss of €40,000, not more.",
+   "steps": [
+    {
+     "prompt": "Which figure best shows how wrong the plan can be before it loses money?",
+     "choices": [
+      "The break-even of 2,667 orders, a third under the plan",
+      "The base case of 4,000 orders, the most likely result",
+      "The expected profit of €42,000 across the three cases",
+      "The profit of €105,000 that the high case would bring"
+     ],
+     "feedback": "€120,000 / contribution per order = 2,667 orders. The plan can miss by 33%. Compare that with how far past forecasts were from reality."
+    },
+    {
+     "prompt": "What do you recommend?",
+     "choices": [
+      "Go, with a checkpoint at €40,000 and a written stop rule",
+      "Go in full: the expected profit of €42,000 is positive",
+      "Refuse: there is a 30% chance of losing €30,000",
+      "Wait until the forecast has no low case any more"
+     ],
+     "feedback": "The low case costs €30,000, which the company can bear, and ads can stop at any time. A checkpoint makes the risk smaller still. A plan with no low case does not exist."
+    },
+    {
+     "prompt": "Which stop rule do you set at the €40,000 checkpoint?",
+     "choices": [
+      "Stop under about 890 orders, the break-even pace",
+      "Stop under about 1,333 orders, the pace of the plan",
+      "Stop if ROAS is lower than in the home country",
+      "Stop if the team no longer believes in the launch"
+     ],
+     "feedback": "€40,000 / €45 = about 890 orders. Under that, the money spent does not come back. The pace of the plan would stop a launch that is profitable, only less than hoped."
+    }
+   ],
+   "explain": "Finance does not ask for certainty. It asks how much can be lost, when you will know, and what you will do then.",
+   "variants": [
+    {
+     "scenario": "Osterby, a bedding brand, wants to enter a new country. Cost: €120,000 of ads over 6 months. One order brings €50 of contribution, and orders should follow spending evenly.\n• Low case (30% likely): 1,800 orders, a loss of €30,000\n• Base case (50%): 3,600 orders, a profit of €60,000\n• High case (20%): 4,500 orders, a profit of €105,000\n\nThe media partner wants the full €120,000 signed now, with no exit. The company can bear a loss of €20,000, not more.",
+     "steps": [
+      {
+       "prompt": "Which figure best shows how wrong the plan can be before it loses money?",
+       "choices": [
+        "The break-even of 2,400 orders, a third under the plan",
+        "The base case of 3,600 orders, the most likely result",
+        "The expected profit of €42,000 across the three cases",
+        "The profit of €105,000 that the high case would bring"
+       ],
+       "feedback": "€120,000 / contribution per order = 2,400 orders. The plan can miss by 33%. Compare that with how far past forecasts were from reality."
+      },
+      {
+       "prompt": "What do you recommend?",
+       "choices": [
+        "Do not sign as it is: negotiate an exit or a smaller start",
+        "Sign: the expected profit of €42,000 is positive",
+        "Sign, and set a strict stop rule at €40,000 spent",
+        "Give up the country: the low case loses €30,000"
+       ],
+       "feedback": "The low case loses €30,000 and the company can bear €20,000. A stop rule is useless when the money is already committed. Negotiating comes before giving up."
+      },
+      {
+       "prompt": "The partner accepts an exit after €40,000. Which stop rule do you set?",
+       "choices": [
+        "Stop under 800 orders, the break-even pace",
+        "Stop under 1,200 orders, the pace of the plan",
+        "Stop if ROAS is lower than in the home country",
+        "Stop if the partner advises you not to go on"
+       ],
+       "feedback": "€40,000 / €50 = 800 orders. The exit turns a €120,000 bet into a €40,000 one, and gives you the right to continue once you know more."
+      }
+     ],
+     "explain": "A positive expected profit is not enough when the worst case is more than the company can bear. The same plan becomes acceptable once you can leave it."
+    }
+   ]
+  }
+ ]
+}

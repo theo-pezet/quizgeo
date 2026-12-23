@@ -6587,11 +6587,13 @@
 "marketing-activation": [
 "marketing-aarrr-activation",
 "marketing-activation-rate",
+"marketing-x-brand-activation-split",
 "marketing-x-sponsorship-activation"
 ],
 "marketing-activation-rate": [
 "marketing-aarrr-activation",
 "marketing-activation",
+"marketing-x-brand-activation-split",
 "marketing-x-sponsorship-activation"
 ],
 "marketing-ad-exchange": [
@@ -6645,7 +6647,9 @@
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-anchoring-bias": [
@@ -6907,6 +6911,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -6937,6 +6942,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -6967,6 +6973,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7000,6 +7007,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7029,6 +7037,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7060,6 +7069,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-identity-resolution",
 "marketing-social-identity-theory",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7089,6 +7099,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7120,6 +7131,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7151,6 +7163,7 @@
 "marketing-brand-positioning",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7185,6 +7198,7 @@
 "marketing-voice-of-the-customer-voc",
 "marketing-voice-search-optimization",
 "marketing-x-ai-share-of-voice",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -7203,6 +7217,7 @@
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe",
+"marketing-x-share-of-voice-rule",
 "marketing-x-tone-of-voice"
 ],
 "marketing-branding-vs-direct-response": [
@@ -7223,7 +7238,8 @@
 "marketing-x-discount-break-even",
 "marketing-x-grp",
 "marketing-x-percentage-versus-percentage-point",
-"marketing-x-points-of-parity-and-difference"
+"marketing-x-points-of-parity-and-difference",
+"marketing-x-segmented-break-even"
 ],
 "marketing-broad-match": [
 "marketing-exact-match",
@@ -7544,6 +7560,7 @@
 "marketing-sla",
 "marketing-statistical-significance",
 "marketing-x-product-levels",
+"marketing-x-three-levels-of-return",
 "marketing-x-wcag-levels"
 ],
 "marketing-confirmation-bias": [
@@ -7611,8 +7628,10 @@
 "marketing-unit-margin",
 "marketing-x-back-margin-and-front-margin",
 "marketing-x-channel-margin",
+"marketing-x-contribution-roi",
 "marketing-x-margin-of-error",
-"marketing-x-margin-vs-markup"
+"marketing-x-margin-vs-markup",
+"marketing-x-marginal-contribution"
 ],
 "marketing-conversion": [
 "marketing-assisted-conversion",
@@ -7715,6 +7734,8 @@
 "marketing-x-switching-costs"
 ],
 "marketing-crawl-budget": [
+"marketing-x-budget-cut-order",
+"marketing-x-budget-or-target",
 "marketing-x-budget-pacing",
 "marketing-x-budget-reallocation",
 "marketing-x-budget-setting-methods",
@@ -7973,7 +7994,8 @@
 ],
 "marketing-diminishing-returns": [
 "marketing-x-return-policy",
-"marketing-x-return-rate-cost"
+"marketing-x-return-rate-cost",
+"marketing-x-three-levels-of-return"
 ],
 "marketing-direct-mail": [
 "marketing-branding-vs-direct-response",
@@ -8017,6 +8039,7 @@
 "marketing-brand-positioning",
 "marketing-brand-salience",
 "marketing-brand-voice",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -8436,6 +8459,7 @@
 "marketing-mobile-first-indexing",
 "marketing-x-cialdini-principles",
 "marketing-x-crisis-principles",
+"marketing-x-equimarginal-principle",
 "marketing-x-helpful-content",
 "marketing-x-product-lever"
 ],
@@ -8556,7 +8580,9 @@
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-gross-margin": [
@@ -8711,6 +8737,7 @@
 "marketing-x-impression-share",
 "marketing-x-relative-market-share",
 "marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule",
 "marketing-x-youtube-impressions-click-through-rate"
 ],
 "marketing-impressions": [
@@ -8932,6 +8959,7 @@
 "marketing-x-fewer-clicks",
 "marketing-x-install-clicks",
 "marketing-x-last-mile",
+"marketing-x-marginal-contribution",
 "marketing-x-one-click-unsubscribe",
 "marketing-x-retail-media-attribution-window",
 "marketing-x-self-reported-attribution",
@@ -9124,6 +9152,7 @@
 "marketing-x-survey-bias"
 ],
 "marketing-loss-aversion": [
+"marketing-x-allowable-acquisition-loss",
 "marketing-x-fewer-clicks"
 ],
 "marketing-lsi-keywords": [
@@ -9281,7 +9310,8 @@
 "marketing-x-market-definition-trap",
 "marketing-x-market-growth-rate",
 "marketing-x-relative-market-share",
-"marketing-x-share-of-shelf"
+"marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule"
 ],
 "marketing-marketing-automation-platform-map": [
 "marketing-automation",
@@ -9711,12 +9741,14 @@
 "marketing-rfm-analysis",
 "marketing-s-w-o-t-analysis",
 "marketing-sentiment-analysis",
+"marketing-x-budget-cut-order",
 "marketing-x-pre-registration-and-pre-order"
 ],
 "marketing-organic-ctr": [
 "marketing-ctr",
 "marketing-organic-reach",
 "marketing-organic-traffic",
+"marketing-x-brand-search-overlap",
 "marketing-x-organic-versus-paid"
 ],
 "marketing-organic-reach": [
@@ -9726,6 +9758,7 @@
 "marketing-organic-traffic",
 "marketing-reach",
 "marketing-reach-frequency",
+"marketing-x-brand-search-overlap",
 "marketing-x-organic-versus-paid"
 ],
 "marketing-organic-traffic": [
@@ -9737,6 +9770,7 @@
 "marketing-organic-reach",
 "marketing-paid-traffic",
 "marketing-referral-traffic",
+"marketing-x-brand-search-overlap",
 "marketing-x-organic-versus-paid",
 "marketing-x-traffic-drop-diagnosis"
 ],
@@ -9746,6 +9780,7 @@
 "marketing-negative-audience",
 "marketing-target-audience",
 "marketing-x-audience-retention-curve",
+"marketing-x-brand-search-overlap",
 "marketing-x-target-audience-and-prospect"
 ],
 "marketing-p-e-s-t-e-l-analysis": [
@@ -9780,6 +9815,7 @@
 "marketing-mobile-traffic",
 "marketing-organic-traffic",
 "marketing-referral-traffic",
+"marketing-x-brand-search-overlap",
 "marketing-x-earned-media",
 "marketing-x-organic-versus-paid",
 "marketing-x-traffic-drop-diagnosis"
@@ -9823,7 +9859,9 @@
 "marketing-x-cookie-consent-france",
 "marketing-x-end-cap",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-penetration-pricing": [
@@ -9887,6 +9925,7 @@
 "marketing-pre-roll-ad": [
 "marketing-bumper-ad",
 "marketing-mid-roll-ad",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-pre-registration-and-pre-order"
 ],
 "marketing-predictive-analytics": [
@@ -10296,6 +10335,7 @@
 "marketing-x-llms-txt"
 ],
 "marketing-roi": [
+"marketing-x-contribution-roi",
 "marketing-x-roi-mistakes"
 ],
 "marketing-rtb": [
@@ -10310,8 +10350,13 @@
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
+],
+"marketing-s-m-a-r-t-goals": [
+"marketing-x-budget-reality-check"
 ],
 "marketing-s-w-o-t-analysis": [
 "marketing-churn-analysis",
@@ -10389,6 +10434,7 @@
 "marketing-x-good-segment",
 "marketing-x-liste-dynamique",
 "marketing-x-segment-attractiveness",
+"marketing-x-segmented-break-even",
 "marketing-x-stp"
 ],
 "marketing-segmentation": [
@@ -10505,7 +10551,8 @@
 "marketing-x-esov-excess-share-of-voice",
 "marketing-x-impression-share",
 "marketing-x-relative-market-share",
-"marketing-x-share-of-shelf"
+"marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule"
 ],
 "marketing-share-of-voice-sov": [
 "marketing-brand-voice",
@@ -10519,6 +10566,7 @@
 "marketing-x-impression-share",
 "marketing-x-relative-market-share",
 "marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule",
 "marketing-x-tone-of-voice"
 ],
 "marketing-signal-to-noise-ratio": [
@@ -10534,6 +10582,7 @@
 "marketing-confidence-level",
 "marketing-x-product-levels",
 "marketing-x-sla-marketing-sales",
+"marketing-x-three-levels-of-return",
 "marketing-x-wcag-levels"
 ],
 "marketing-social-identity-theory": [
@@ -10677,6 +10726,8 @@
 "marketing-negative-audience",
 "marketing-overlap",
 "marketing-x-audience-retention-curve",
+"marketing-x-budget-or-target",
+"marketing-x-segmented-break-even",
 "marketing-x-stp",
 "marketing-x-target-audience-and-prospect"
 ],
@@ -10902,6 +10953,7 @@
 "marketing-voice-search-optimization",
 "marketing-x-ai-share-of-voice",
 "marketing-x-esov-excess-share-of-voice",
+"marketing-x-share-of-voice-rule",
 "marketing-x-tone-of-voice"
 ],
 "marketing-voice-search-optimization": [
@@ -10914,6 +10966,7 @@
 "marketing-x-aso",
 "marketing-x-esov-excess-share-of-voice",
 "marketing-x-product-page-optimization",
+"marketing-x-share-of-voice-rule",
 "marketing-x-tone-of-voice"
 ],
 "marketing-webhook": [
@@ -10961,7 +11014,9 @@
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-x-a11y-enforcement": [
@@ -11107,6 +11162,7 @@
 "marketing-x-nosnippet-and-ai-answers",
 "marketing-x-relative-market-share",
 "marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule",
 "marketing-x-tone-of-voice"
 ],
 "marketing-x-ai-written-copy": [
@@ -11114,6 +11170,10 @@
 "marketing-micro-copy",
 "marketing-x-proof-in-copy",
 "marketing-x-written-contract"
+],
+"marketing-x-allowable-acquisition-loss": [
+"marketing-loss-aversion",
+"marketing-x-fewer-clicks"
 ],
 "marketing-x-alt-text-a11y": [
 "marketing-x-competing-alternatives",
@@ -11493,6 +11553,39 @@
 "marketing-x-revenue-per-email",
 "marketing-x-transactional-versus-marketing-email"
 ],
+"marketing-x-brand-activation-split": [
+"marketing-activation",
+"marketing-activation-rate",
+"marketing-brand-awareness",
+"marketing-brand-dilution",
+"marketing-brand-equity",
+"marketing-brand-essence",
+"marketing-brand-hijacking",
+"marketing-brand-identity",
+"marketing-brand-lift-study",
+"marketing-brand-positioning",
+"marketing-brand-salience",
+"marketing-brand-voice",
+"marketing-distinctive-brand-assets",
+"marketing-x-brand-and-generic-app-searches",
+"marketing-x-brand-architecture",
+"marketing-x-brand-extension",
+"marketing-x-brand-mentions",
+"marketing-x-brand-personality",
+"marketing-x-brand-purpose",
+"marketing-x-brand-safety-and-suitability",
+"marketing-x-brand-versus-product",
+"marketing-x-charte-graphique",
+"marketing-x-coherence-omnicanale-marque",
+"marketing-x-employer-brand",
+"marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
+"marketing-x-new-to-brand-buyers",
+"marketing-x-plateforme-de-marque",
+"marketing-x-promesse-de-marque",
+"marketing-x-pyramide-de-keller-cbbe",
+"marketing-x-sponsorship-activation"
+],
 "marketing-x-brand-and-generic-app-searches": [
 "marketing-brand-awareness",
 "marketing-brand-dilution",
@@ -11513,6 +11606,7 @@
 "marketing-x-app-subtitle",
 "marketing-x-app-tracking-transparency",
 "marketing-x-aso",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
 "marketing-x-brand-mentions",
@@ -11546,6 +11640,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-extension",
 "marketing-x-brand-mentions",
@@ -11581,6 +11676,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-mentions",
@@ -11610,6 +11706,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -11641,6 +11738,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -11670,6 +11768,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -11699,6 +11798,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -11716,6 +11816,15 @@
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
 ],
+"marketing-x-brand-search-overlap": [
+"marketing-organic-ctr",
+"marketing-organic-reach",
+"marketing-organic-traffic",
+"marketing-overlap",
+"marketing-paid-traffic",
+"marketing-x-earned-media",
+"marketing-x-organic-versus-paid"
+],
 "marketing-x-brand-versus-product": [
 "marketing-brand-awareness",
 "marketing-brand-dilution",
@@ -11729,6 +11838,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-average-versus-median",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -11766,7 +11876,8 @@
 "marketing-roas",
 "marketing-x-discount-break-even",
 "marketing-x-marginal-return-on-ad-spend",
-"marketing-x-roas-versus-profit"
+"marketing-x-roas-versus-profit",
+"marketing-x-segmented-break-even"
 ],
 "marketing-x-brief-d-influence": [
 "marketing-influencer",
@@ -11806,23 +11917,56 @@
 "marketing-x-promo-code-tracking",
 "marketing-x-tracking-plan"
 ],
+"marketing-x-budget-cut-order": [
+"marketing-crawl-budget",
+"marketing-order-gap-analysis",
+"marketing-x-budget-or-target",
+"marketing-x-budget-pacing",
+"marketing-x-budget-reallocation",
+"marketing-x-budget-setting-methods",
+"marketing-x-budget-vs-actual",
+"marketing-x-pre-registration-and-pre-order"
+],
+"marketing-x-budget-or-target": [
+"marketing-crawl-budget",
+"marketing-target-audience",
+"marketing-x-budget-cut-order",
+"marketing-x-budget-pacing",
+"marketing-x-budget-reallocation",
+"marketing-x-budget-setting-methods",
+"marketing-x-budget-vs-actual",
+"marketing-x-leviers-panier-moyen",
+"marketing-x-segmented-break-even",
+"marketing-x-stp",
+"marketing-x-target-audience-and-prospect"
+],
 "marketing-x-budget-pacing": [
 "marketing-crawl-budget",
 "marketing-deal-size",
 "marketing-x-average-position",
 "marketing-x-average-versus-median",
+"marketing-x-budget-cut-order",
+"marketing-x-budget-or-target",
 "marketing-x-budget-reallocation",
 "marketing-x-budget-setting-methods",
 "marketing-x-budget-vs-actual"
 ],
+"marketing-x-budget-reality-check": [
+"marketing-s-m-a-r-t-goals",
+"marketing-x-trademark-check"
+],
 "marketing-x-budget-reallocation": [
 "marketing-crawl-budget",
+"marketing-x-budget-cut-order",
+"marketing-x-budget-or-target",
 "marketing-x-budget-pacing",
 "marketing-x-budget-setting-methods",
 "marketing-x-budget-vs-actual"
 ],
 "marketing-x-budget-setting-methods": [
 "marketing-crawl-budget",
+"marketing-x-budget-cut-order",
+"marketing-x-budget-or-target",
 "marketing-x-budget-pacing",
 "marketing-x-budget-reallocation",
 "marketing-x-budget-vs-actual"
@@ -11832,6 +11976,8 @@
 "marketing-x-actual-cpc",
 "marketing-x-average-versus-median",
 "marketing-x-brand-versus-product",
+"marketing-x-budget-cut-order",
+"marketing-x-budget-or-target",
 "marketing-x-budget-pacing",
 "marketing-x-budget-reallocation",
 "marketing-x-budget-setting-methods",
@@ -11859,7 +12005,9 @@
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-x-bundle-pricing": [
@@ -11907,11 +12055,13 @@
 "marketing-x-joint-business-plan",
 "marketing-x-moving-a-business",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
 "marketing-x-primary-gbp-category",
 "marketing-x-product-and-business-data",
 "marketing-x-profile-performance",
 "marketing-x-service-area-business",
+"marketing-x-share-of-voice-rule",
 "marketing-x-site-name",
 "marketing-x-utm-naming-rules"
 ],
@@ -12047,6 +12197,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -12092,7 +12243,8 @@
 ],
 "marketing-x-cialdini-principles": [
 "marketing-first-principles-thinking",
-"marketing-x-crisis-principles"
+"marketing-x-crisis-principles",
+"marketing-x-equimarginal-principle"
 ],
 "marketing-x-citation-versus-mention": [
 "marketing-x-average-versus-median",
@@ -12116,7 +12268,8 @@
 ],
 "marketing-x-claude-bots": [
 "marketing-x-choosing-what-to-block",
-"marketing-x-scenario-planning"
+"marketing-x-scenario-planning",
+"marketing-x-three-levels-of-return"
 ],
 "marketing-x-clear-headings-and-answers": [
 "marketing-branding-vs-direct-response",
@@ -12186,6 +12339,7 @@
 "marketing-commitment-and-consistency",
 "marketing-distinctive-brand-assets",
 "marketing-omnichannel",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-consistency",
@@ -12257,6 +12411,12 @@
 "marketing-x-content-refresh": [
 "marketing-x-core-update"
 ],
+"marketing-x-contribution-roi": [
+"marketing-contribution-margin",
+"marketing-roi",
+"marketing-x-marginal-contribution",
+"marketing-x-roi-mistakes"
+],
 "marketing-x-control-and-variant": [
 "marketing-synthetic-control",
 "marketing-x-a11y-enforcement",
@@ -12309,8 +12469,10 @@
 "marketing-x-green-claims-in-france",
 "marketing-x-outlook-bulk-sender-rules",
 "marketing-x-phone-consent-proof",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
 "marketing-x-sales-periods-soldes",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules",
 "marketing-x-valid-consent"
 ],
@@ -12426,6 +12588,7 @@
 "marketing-x-crisis-or-issue",
 "marketing-x-crisis-plan",
 "marketing-x-crisis-response-strategies",
+"marketing-x-equimarginal-principle",
 "marketing-x-post-crisis-review"
 ],
 "marketing-x-crisis-response-strategies": [
@@ -12569,7 +12732,8 @@
 ],
 "marketing-x-discount-break-even": [
 "marketing-break-even-point",
-"marketing-x-break-even-roas"
+"marketing-x-break-even-roas",
+"marketing-x-segmented-break-even"
 ],
 "marketing-x-discovery-call": [
 "marketing-call-to-value"
@@ -12587,6 +12751,7 @@
 "marketing-x-exclusive"
 ],
 "marketing-x-diversification-risk": [
+"marketing-x-extrapolation-risk",
 "marketing-x-price-promotion-risk"
 ],
 "marketing-x-dmarc-alignment": [
@@ -12629,6 +12794,7 @@
 ],
 "marketing-x-earned-media": [
 "marketing-paid-traffic",
+"marketing-x-brand-search-overlap",
 "marketing-x-emv",
 "marketing-x-organic-versus-paid",
 "marketing-x-paid-owned-and-shared-media"
@@ -12738,6 +12904,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -12779,6 +12946,11 @@
 "marketing-x-entry-barriers": [
 "marketing-category-entry-points"
 ],
+"marketing-x-equimarginal-principle": [
+"marketing-first-principles-thinking",
+"marketing-x-cialdini-principles",
+"marketing-x-crisis-principles"
+],
 "marketing-x-error-messages": [
 "marketing-x-form-labels-and-errors",
 "marketing-x-key-messages",
@@ -12800,6 +12972,7 @@
 "marketing-x-impression-share",
 "marketing-x-relative-market-share",
 "marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule",
 "marketing-x-tone-of-voice"
 ],
 "marketing-x-etapes-du-cycle-de-vie": [
@@ -12818,6 +12991,10 @@
 "marketing-x-in-app-events",
 "marketing-x-key-event"
 ],
+"marketing-x-evidence-hierarchy": [
+"marketing-x-message-hierarchy",
+"marketing-x-visual-hierarchy"
+],
 "marketing-x-exchange-and-value": [
 "marketing-ad-exchange"
 ],
@@ -12828,6 +13005,10 @@
 "marketing-domain-authority",
 "marketing-domain-rating-dr",
 "marketing-x-scaled-content-abuse"
+],
+"marketing-x-extrapolation-risk": [
+"marketing-x-diversification-risk",
+"marketing-x-price-promotion-risk"
 ],
 "marketing-x-fake-followers": [
 "marketing-x-fake-mentions",
@@ -12880,6 +13061,7 @@
 "marketing-first-click-attribution",
 "marketing-last-click-attribution",
 "marketing-loss-aversion",
+"marketing-x-allowable-acquisition-loss",
 "marketing-x-click-and-collect",
 "marketing-x-click-to-open-rate",
 "marketing-x-install-clicks",
@@ -13111,6 +13293,7 @@
 "marketing-x-good-better-best",
 "marketing-x-liste-dynamique",
 "marketing-x-segment-attractiveness",
+"marketing-x-segmented-break-even",
 "marketing-x-services-versus-goods",
 "marketing-x-stp"
 ],
@@ -13280,6 +13463,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -13382,6 +13566,7 @@
 "marketing-x-esov-excess-share-of-voice",
 "marketing-x-relative-market-share",
 "marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule",
 "marketing-x-youtube-impressions-click-through-rate"
 ],
 "marketing-x-in-app-events": [
@@ -13601,7 +13786,8 @@
 "marketing-x-training-versus-live-search"
 ],
 "marketing-x-last-mile": [
-"marketing-last-click-attribution"
+"marketing-last-click-attribution",
+"marketing-x-marginal-contribution"
 ],
 "marketing-x-launch-checklist": [
 "marketing-soft-launch",
@@ -13631,7 +13817,8 @@
 "marketing-interest-targeting"
 ],
 "marketing-x-leviers-panier-moyen": [
-"marketing-aov"
+"marketing-aov",
+"marketing-x-budget-or-target"
 ],
 "marketing-x-light-buyers": [
 "marketing-buyer-intent"
@@ -13658,6 +13845,7 @@
 "marketing-segment",
 "marketing-x-good-segment",
 "marketing-x-segment-attractiveness",
+"marketing-x-segmented-break-even",
 "marketing-x-stp",
 "marketing-x-users-new-and-active"
 ],
@@ -13857,6 +14045,12 @@
 "marketing-x-strategy-versus-tactics",
 "marketing-x-training-versus-live-search"
 ],
+"marketing-x-marginal-contribution": [
+"marketing-contribution-margin",
+"marketing-last-click-attribution",
+"marketing-x-contribution-roi",
+"marketing-x-last-mile"
+],
 "marketing-x-marginal-return-on-ad-spend": [
 "marketing-incremental-roas",
 "marketing-marginal-cac",
@@ -13956,6 +14150,7 @@
 ],
 "marketing-x-message-hierarchy": [
 "marketing-x-error-messages",
+"marketing-x-evidence-hierarchy",
 "marketing-x-key-messages",
 "marketing-x-landing-page-match",
 "marketing-x-message-house",
@@ -14091,6 +14286,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-multi-armed-bandit",
 "marketing-multi-touch-attribution",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -14165,6 +14361,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -14300,6 +14497,7 @@
 "marketing-organic-traffic",
 "marketing-paid-traffic",
 "marketing-x-average-versus-median",
+"marketing-x-brand-search-overlap",
 "marketing-x-brand-versus-product",
 "marketing-x-budget-vs-actual",
 "marketing-x-cash-vs-profit",
@@ -14336,7 +14534,9 @@
 "marketing-x-bulk-sender-rules",
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-x-owner-reply": [
@@ -14520,6 +14720,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-marketing-automation-platform-map",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -14666,9 +14867,27 @@
 "marketing-x-profile-suspension",
 "marketing-x-tagged-profile-link"
 ],
+"marketing-x-pre-committed-stop-rule": [
+"marketing-ai-governance",
+"marketing-governance-policy",
+"marketing-peak-end-rule",
+"marketing-pre-roll-ad",
+"marketing-rule-of-40",
+"marketing-x-70-20-10-rule",
+"marketing-x-bulk-sender-rules",
+"marketing-x-business-name-policy",
+"marketing-x-cookie-consent-france",
+"marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-registration-and-pre-order",
+"marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule",
+"marketing-x-utm-naming-rules"
+],
 "marketing-x-pre-registration-and-pre-order": [
 "marketing-order-gap-analysis",
-"marketing-pre-roll-ad"
+"marketing-pre-roll-ad",
+"marketing-x-budget-cut-order",
+"marketing-x-pre-committed-stop-rule"
 ],
 "marketing-x-press-monitoring": [
 "marketing-press-kit",
@@ -14701,6 +14920,7 @@
 ],
 "marketing-x-price-promotion-risk": [
 "marketing-x-diversification-risk",
+"marketing-x-extrapolation-risk",
 "marketing-x-promotion-cannibalization",
 "marketing-x-promotion-caps",
 "marketing-x-promotion-lever",
@@ -14720,8 +14940,10 @@
 "marketing-x-business-name-policy",
 "marketing-x-cookie-consent-france",
 "marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
 "marketing-x-price-increase",
 "marketing-x-price-lever",
+"marketing-x-share-of-voice-rule",
 "marketing-x-utm-naming-rules"
 ],
 "marketing-x-primary-gbp-category": [
@@ -14768,6 +14990,7 @@
 "marketing-x-product-levels": [
 "marketing-confidence-level",
 "marketing-sla",
+"marketing-x-three-levels-of-return",
 "marketing-x-wcag-levels"
 ],
 "marketing-x-product-lever": [
@@ -14873,6 +15096,7 @@
 "marketing-brand-salience",
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -14968,6 +15192,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-inverted-pyramid",
+"marketing-x-brand-activation-split",
 "marketing-x-brand-and-generic-app-searches",
 "marketing-x-brand-architecture",
 "marketing-x-brand-extension",
@@ -15081,7 +15306,8 @@
 "marketing-x-impression-share",
 "marketing-x-market-definition-trap",
 "marketing-x-market-growth-rate",
-"marketing-x-share-of-shelf"
+"marketing-x-share-of-shelf",
+"marketing-x-share-of-voice-rule"
 ],
 "marketing-x-release-notes": [
 "marketing-x-press-release"
@@ -15219,7 +15445,8 @@
 "marketing-x-play-metadata-policy",
 "marketing-x-return-rate-cost",
 "marketing-x-site-reputation-policy",
-"marketing-x-sunset-policy"
+"marketing-x-sunset-policy",
+"marketing-x-three-levels-of-return"
 ],
 "marketing-x-return-rate-cost": [
 "marketing-cpe",
@@ -15230,7 +15457,8 @@
 "marketing-x-fixed-and-variable-costs",
 "marketing-x-frais-de-port-et-livraison",
 "marketing-x-return-policy",
-"marketing-x-switching-costs"
+"marketing-x-switching-costs",
+"marketing-x-three-levels-of-return"
 ],
 "marketing-x-revenue-per-email": [
 "marketing-cold-email",
@@ -15353,7 +15581,8 @@
 "marketing-x-training-versus-live-search"
 ],
 "marketing-x-roi-mistakes": [
-"marketing-roi"
+"marketing-roi",
+"marketing-x-contribution-roi"
 ],
 "marketing-x-sales-periods-soldes": [
 "marketing-payback-period",
@@ -15389,7 +15618,8 @@
 "marketing-x-expired-domain-abuse"
 ],
 "marketing-x-scenario-planning": [
-"marketing-x-claude-bots"
+"marketing-x-claude-bots",
+"marketing-x-three-levels-of-return"
 ],
 "marketing-x-scope-creep": [
 "marketing-economies-of-scope",
@@ -15499,6 +15729,7 @@
 "marketing-segment",
 "marketing-x-good-segment",
 "marketing-x-liste-dynamique",
+"marketing-x-segmented-break-even",
 "marketing-x-stp"
 ],
 "marketing-x-segmentation-criteria": [
@@ -15508,6 +15739,19 @@
 "marketing-segmentation",
 "marketing-x-behavioral-segmentation",
 "marketing-x-micro-segmentation-limits"
+],
+"marketing-x-segmented-break-even": [
+"marketing-break-even-point",
+"marketing-segment",
+"marketing-target-audience",
+"marketing-x-break-even-roas",
+"marketing-x-budget-or-target",
+"marketing-x-discount-break-even",
+"marketing-x-good-segment",
+"marketing-x-liste-dynamique",
+"marketing-x-segment-attractiveness",
+"marketing-x-stp",
+"marketing-x-target-audience-and-prospect"
 ],
 "marketing-x-self-referral": [
 "marketing-referral",
@@ -15691,7 +15935,35 @@
 "marketing-x-esov-excess-share-of-voice",
 "marketing-x-impression-share",
 "marketing-x-on-shelf-availability",
-"marketing-x-relative-market-share"
+"marketing-x-relative-market-share",
+"marketing-x-share-of-voice-rule"
+],
+"marketing-x-share-of-voice-rule": [
+"marketing-ai-governance",
+"marketing-brand-voice",
+"marketing-governance-policy",
+"marketing-impression-share",
+"marketing-market-share",
+"marketing-peak-end-rule",
+"marketing-rule-of-40",
+"marketing-share-of-search",
+"marketing-share-of-voice-sov",
+"marketing-voice-of-the-customer-voc",
+"marketing-voice-search-optimization",
+"marketing-x-70-20-10-rule",
+"marketing-x-ai-share-of-voice",
+"marketing-x-bulk-sender-rules",
+"marketing-x-business-name-policy",
+"marketing-x-cookie-consent-france",
+"marketing-x-esov-excess-share-of-voice",
+"marketing-x-impression-share",
+"marketing-x-outlook-bulk-sender-rules",
+"marketing-x-pre-committed-stop-rule",
+"marketing-x-price-reduction-30-days",
+"marketing-x-relative-market-share",
+"marketing-x-share-of-shelf",
+"marketing-x-tone-of-voice",
+"marketing-x-utm-naming-rules"
 ],
 "marketing-x-shopper-versus-consumer": [
 "marketing-x-email-b2c"
@@ -15846,7 +16118,8 @@
 "marketing-x-sponsorship-activation": [
 "marketing-activation",
 "marketing-activation-rate",
-"marketing-sponsorship"
+"marketing-sponsorship",
+"marketing-x-brand-activation-split"
 ],
 "marketing-x-stated-versus-observed-behavior": [
 "marketing-x-average-versus-median",
@@ -16019,9 +16292,11 @@
 "marketing-segment",
 "marketing-target-audience",
 "marketing-x-average-position",
+"marketing-x-budget-or-target",
 "marketing-x-good-segment",
 "marketing-x-liste-dynamique",
 "marketing-x-segment-attractiveness",
+"marketing-x-segmented-break-even",
 "marketing-x-target-audience-and-prospect"
 ],
 "marketing-x-strategy-versus-tactics": [
@@ -16107,7 +16382,9 @@
 "marketing-prospect",
 "marketing-target-audience",
 "marketing-x-audience-retention-curve",
+"marketing-x-budget-or-target",
 "marketing-x-data-retention-for-prospects",
+"marketing-x-segmented-break-even",
 "marketing-x-stp"
 ],
 "marketing-x-targeting-strategies": [
@@ -16143,6 +16420,17 @@
 "marketing-x-video-seo",
 "marketing-x-youtube-seo"
 ],
+"marketing-x-three-levels-of-return": [
+"marketing-confidence-level",
+"marketing-diminishing-returns",
+"marketing-sla",
+"marketing-x-claude-bots",
+"marketing-x-product-levels",
+"marketing-x-return-policy",
+"marketing-x-return-rate-cost",
+"marketing-x-scenario-planning",
+"marketing-x-wcag-levels"
+],
 "marketing-x-three-search-stages": [
 "marketing-mobile-first-indexing",
 "marketing-x-page-indexing-report",
@@ -16177,7 +16465,8 @@
 "marketing-voice-of-the-customer-voc",
 "marketing-voice-search-optimization",
 "marketing-x-ai-share-of-voice",
-"marketing-x-esov-excess-share-of-voice"
+"marketing-x-esov-excess-share-of-voice",
+"marketing-x-share-of-voice-rule"
 ],
 "marketing-x-tracking-plan": [
 "marketing-cookieless-tracking",
@@ -16209,6 +16498,9 @@
 "marketing-x-trade-show": [
 "marketing-x-keyword-tradeoff",
 "marketing-x-trade-marketing"
+],
+"marketing-x-trademark-check": [
+"marketing-x-budget-reality-check"
 ],
 "marketing-x-traffic-drop-diagnosis": [
 "marketing-desktop-traffic",
@@ -16316,7 +16608,9 @@
 "marketing-x-cookie-consent-france",
 "marketing-x-naming",
 "marketing-x-outlook-bulk-sender-rules",
-"marketing-x-price-reduction-30-days"
+"marketing-x-pre-committed-stop-rule",
+"marketing-x-price-reduction-30-days",
+"marketing-x-share-of-voice-rule"
 ],
 "marketing-x-valid-consent": [
 "marketing-consent-mode-v2",
@@ -16390,6 +16684,7 @@
 "marketing-x-watch-time"
 ],
 "marketing-x-visual-hierarchy": [
+"marketing-x-evidence-hierarchy",
 "marketing-x-message-hierarchy"
 ],
 "marketing-x-voluntary-and-involuntary-churn": [
@@ -16420,7 +16715,8 @@
 "marketing-confidence-level",
 "marketing-sla",
 "marketing-x-product-levels",
-"marketing-x-rgaa-wcag"
+"marketing-x-rgaa-wcag",
+"marketing-x-three-levels-of-return"
 ],
 "marketing-x-weighted-pipeline": [
 "marketing-lead-velocity",

@@ -361,6 +361,10 @@ et fusionne dans code.extra.json ; puis `npm test`.
 4. `npm test` : les tests de contenu doivent rester verts.
 5. Optionnel : ajouter le sujet dans docs/play-store/fiche.md.
 
+DEUX VERSIONS D'UN CAS : un `case` peut avoir `variants` (scenario, steps,
+explain), le même cas avec d'autres chiffres où la bonne décision change. L'app
+les alterne à chaque passage (variants.ts). Modèle : mkt-budget-1.json.
+
 VARIANTES D'UN QCM (`variants`, v1.7.24) : chaque nouvelle variante a son
 propre `explain`. Sans lui, l'app affiche l'explication de l'originale, qui
 cite souvent d'autres chiffres ou un autre code (la cause des questions

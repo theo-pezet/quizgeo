@@ -22,7 +22,7 @@ export function CaseView({ exercise, onAnswer, locked }: Props) {
   // Chaque étape est mélangée une fois par affichage (la bonne réponse est
   // stockée en premier dans le contenu), puis reste stable pendant l'étape.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const presented = useMemo(() => exercise.steps.map((s) => presentCaseStep(s, Math.random)), [exercise.key]);
+  const presented = useMemo(() => exercise.steps.map((s) => presentCaseStep(s, Math.random)), [exercise.key, exercise.scenario]);
   const [stepIndex, setStepIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);

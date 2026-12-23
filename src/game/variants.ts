@@ -78,10 +78,16 @@ function checkForm(exercise: QcmExercise, rng: Rng, texts: VariantTexts): QcmExe
 /**
  * La forme à poser maintenant, selon le nombre de passages déjà faits :
  * passage n → forme n modulo le nombre de formes. Les autres exercices
- * (association, ordre, cas…) passent tels quels.
+ * (association, ordre…) passent tels quels ; un cas alterne ses versions chiffrées.
  */
 export function presentVariant(exercise: Exercise, question: QuestionProgress | undefined, rng: Rng, texts: VariantTexts): Exercise {
-  if (exercise.kind !== 'qcm' || !question || question.seen === 0) return exercise;
+  if (!question || question.seen === 0) return exercise;
+  if (exercise.kind === 'case' && exercise.variants) {
+    const { variants, ...rest } = exercise;
+    const turn = question.seen % (variants.length + 1);
+    return turn === 0 ? exercise : { ...rest, ...variants[turn - 1], form: `variant ${turn}` };
+  }
+  if (exercise.kind !== 'qcm') return exercise;
   const index = question.seen % formCount(exercise);
   const variants = exercise.variants ?? [];
   if (index === 0) return exercise;

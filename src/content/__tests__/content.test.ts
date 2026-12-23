@@ -158,9 +158,11 @@ describe('les exercices', () => {
       for (const ex of EN.EXERCISES) {
         if (ex.kind !== 'case') continue;
         expect(ex.title.trim().length).toBeGreaterThan(0);
-        expect(ex.scenario.trim().length).toBeGreaterThan(0);
-        expect(ex.steps.length).toBeGreaterThanOrEqual(2);
-        for (const st of ex.steps) {
+        for (const v of [ex, ...(ex.variants ?? [])]) {
+          expect(v.scenario.trim().length).toBeGreaterThan(0);
+          expect(v.steps.length).toBeGreaterThanOrEqual(2);
+        }
+        for (const st of [ex, ...(ex.variants ?? [])].flatMap((v) => v.steps)) {
           expect(st.choices.length).toBeGreaterThanOrEqual(2);
           expect(st.choices.length).toBeLessThanOrEqual(4);
           expect(st.answer).toBeGreaterThanOrEqual(0);

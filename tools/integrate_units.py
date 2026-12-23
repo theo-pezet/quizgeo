@@ -43,6 +43,18 @@ def texts(values, where, n=None):
     return [text(v, f"{where}[{i}]") for i, v in enumerate(values)]
 
 
+def case_body(e, key):
+    steps = []
+    for j, s in enumerate(e["steps"]):
+        choices = texts(s["choices"], f"{key}.steps[{j}].choices")
+        if len(choices) < 2:
+            raise ValueError(f"{key} : décision {j} sans choix")
+        steps.append({"prompt": text(s["prompt"], key), "choices": choices, "answer": 0, "feedback": text(s["feedback"], key)})
+    if len(steps) < 2:
+        raise ValueError(f"{key} : au moins 2 décisions")
+    return {"scenario": text(e["scenario"], key), "steps": steps, "explain": text(e["explain"], key)}
+
+
 def convert(doc: dict) -> dict:
     u = doc["unit"]
     unit_id, subject = u["id"], u["subjectId"]
@@ -110,15 +122,10 @@ def convert(doc: dict) -> dict:
                 raise ValueError(f"{key} : 3 à 6 étapes")
             out = {**base, "kind": "order", "prompt": text(e["prompt"], key), "steps": steps, "explain": text(e["explain"], key)}
         elif kind == "case":
-            steps = []
-            for j, s in enumerate(e["steps"]):
-                choices = texts(s["choices"], f"{key}.steps[{j}].choices")
-                if len(choices) < 2:
-                    raise ValueError(f"{key} : décision {j} sans choix")
-                steps.append({"prompt": text(s["prompt"], key), "choices": choices, "answer": 0, "feedback": text(s["feedback"], key)})
-            if len(steps) < 2:
-                raise ValueError(f"{key} : au moins 2 décisions")
-            out = {**base, "kind": "case", "title": text(e["title"], key), "scenario": text(e["scenario"], key), "steps": steps, "explain": text(e["explain"], key)}
+            out = {**base, "kind": "case", "title": text(e["title"], key), **case_body(e, key)}
+            # Le même cas avec d'autres chiffres : la bonne décision peut changer.
+            if e.get("variants"):
+                out["variants"] = [case_body(v, f"{key}.variant") for v in e["variants"]]
         elif kind == "compose":
             tokens, extra = e["tokens"], e.get("extra", [])
             if len(tokens) < 3 or len(extra) > 4 or any(x in tokens for x in extra):

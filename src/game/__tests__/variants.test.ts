@@ -25,6 +25,17 @@ const q: QcmExercise = {
 const seen = (n: number): QuestionProgress => ({ ...emptyQuestionProgress(q.key), seen: n });
 
 describe('formes d’une question', () => {
+  it('un cas alterne ses versions chiffrées, un cas sans version reste tel quel', () => {
+    const step = (answer: string) => ({ prompt: 'Decide', choices: [answer, 'no'], answer: 0, feedback: 'f' });
+    const base: Exercise = { kind: 'case', key: 'u:x:2', unitId: 'u', title: 'T', scenario: 'A', steps: [step('cut')], explain: 'a' };
+    const other = { scenario: 'B', steps: [step('keep')], explain: 'b' };
+    const both: Exercise = { ...base, variants: [other] };
+    expect(presentVariant(both, seen(0), () => 0, texts)).toBe(both);
+    expect(presentVariant(both, seen(1), () => 0, texts)).toEqual({ ...base, ...other, form: 'variant 1' });
+    expect(presentVariant(both, seen(2), () => 0, texts)).toBe(both);
+    expect(presentVariant(base, seen(1), () => 0, texts)).toBe(base);
+  });
+
   it('compte l’originale, les variantes et la vérification', () => {
     expect(formCount(q)).toBe(3);
     expect(formCount({ ...q, variants: undefined, choices: ['True', 'False'], answer: 0 })).toBe(1);
