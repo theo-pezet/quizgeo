@@ -8295,8 +8295,8 @@
    "topic": "code",
    "level": "intermediaire",
    "term": "SSL Certificate",
-   "definition": "Secure Sockets Layer: a digital certificate, issued by a certificate authority, that proves a website's identity and enables the encrypted HTTPS connection. The current protocol is TLS, but the \"SSL\" name stuck.",
-   "example": "Installing a free Let's Encrypt certificate so your site runs on HTTPS and Chrome stops showing \"Not secure\" next to the URL.",
+   "definition": "A digital identity card for a site, issued by a certificate authority, that enables encrypted HTTPS. The protocol is now called TLS. Since March 2026, it is valid for 200 days at most.",
+   "example": "Let's Encrypt gives them for free, and the host renews them by itself.",
    "tags": [
     "#Code_Medium"
    ],

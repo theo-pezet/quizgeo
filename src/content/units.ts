@@ -483,23 +483,95 @@ export const UNITS: readonly Unit[] = [
   { id: 'py-case-1', subjectId: 'python', title: 'Case studies', description: 'Automate a report, clean an export, rescue a silent script, build a small API', cards: [] },
 
   // ------------------------------------------------------------------ HTML
-  { id: 'web-1', subjectId: 'html', title: 'The web, client and server side', description: 'Front-end, back-end, browser, deployment, bug.', cards: slice('code', 0, 7) },
-  { id: 'web-2', subjectId: 'html', title: 'HTML: the basics', description: 'Tags, page structure, headings, links, images.', cards: [] },
-  { id: 'web-html-2', subjectId: 'html', title: 'HTML: semantics and SEO', description: 'Semantic tags, headings, title, meta, canonical, robots, forms.', cards: slice('html', 0, 10) },
-  { id: 'web-mkt-1', subjectId: 'html', title: 'The marketer’s web', description: 'GTM, dataLayer, pixels, consent, JSON-LD, Open Graph, LCP.', cards: slice('web-mkt', 0, 10) },
+  { id: 'web-1', subjectId: 'html', title: 'The web, client and server side', description: 'Who does what between the browser and the server', cards: [
+    'web-browser', 'html-x-client-and-server', 'web-front-end', 'web-back-end',
+    'html-x-internet-versus-web', 'html-x-parts-of-a-url', 'html-x-domain-name', 'html-x-ip-address',
+    'html-x-web-hosting', 'html-x-what-happens-when-a-page-loads', 'html-x-html-css-and-javascript-roles', 'web-javascript',
+    'web-source-code', 'html-x-client-code-is-visible', 'html-x-static-and-dynamic-pages', 'html-x-https-padlock',
+    'web-bug', 'web-deployment', 'html-x-local-and-online-version', 'html-x-browser-differences',
+  ] },
+  { id: 'web-2', subjectId: 'html', title: 'HTML: the basics', description: 'Text tags that carry meaning, and how browsers read mistakes', cards: [
+    'html-x-metadata-versus-content', 'html-x-one-main-heading', 'html-x-skipping-heading-levels', 'html-x-blockquote-and-q',
+    'html-x-cite-element', 'html-x-code-and-pre', 'html-x-abbr-element', 'html-x-time-element',
+    'html-x-mark-element', 'html-x-del-and-ins', 'html-x-sub-and-sup', 'html-x-small-element',
+    'html-x-address-element', 'html-x-figure-and-figcaption', 'html-x-download-attribute', 'html-x-obsolete-tags',
+    'html-x-html-validator', 'html-x-error-tolerant-parsing', 'html-x-block-inside-a-paragraph', 'html-x-boolean-attributes',
+  ] },
+  { id: 'web-html-2', subjectId: 'html', title: 'HTML: semantics and SEO', description: 'Tags with a role, and what search engines read', cards: [
+    'web-x-balise-semantique', 'html-x-main-element', 'html-x-header-and-footer', 'html-x-nav-element',
+    'html-x-article-versus-section', 'html-x-aside-element', 'html-x-search-element', 'web-x-hierarchie-de-titres',
+    'web-x-balise-title', 'web-x-meta-description', 'web-x-meta-viewport', 'web-x-attribut-alt',
+    'web-x-lien-canonique', 'web-x-meta-robots', 'html-x-noindex-blocked-by-robots-txt', 'html-x-crawlable-links',
+    'web-x-formulaire', 'web-x-attributs-data', 'html-x-details-and-summary', 'html-x-exclusive-accordion',
+  ] },
+  { id: 'web-mkt-1', subjectId: 'html', title: 'The marketer’s web', description: 'Tags, consent, sharing and speed, seen from the code', cards: [
+    'web-x-google-tag-manager', 'web-x-datalayer', 'web-x-tag-declencheur-variable', 'html-x-gtm-preview-mode',
+    'web-x-pixel-de-suivi', 'web-x-consentement-cmp', 'html-x-consent-before-tags', 'html-x-server-side-tagging',
+    'html-x-utm-parameters-in-a-link', 'html-x-utm-on-internal-links', 'web-x-json-ld', 'html-x-structured-data-must-match-the-page',
+    'web-x-hreflang', 'web-x-open-graph', 'html-x-social-preview-cache', 'web-x-lazy-loading',
+    'web-x-lcp', 'html-x-inp', 'html-x-lab-versus-field-data', 'html-x-third-party-script-cost',
+  ] },
 
   // ------------------------------------------------------------------- CSS
-  { id: 'web-3', subjectId: 'css', title: 'CSS: the basics', description: 'Selectors, properties, box model, flexbox.', cards: [] },
-  { id: 'web-css-2', subjectId: 'css', title: 'CSS: responsive layout', description: 'Specificity, flexbox, grid, media queries, units, variables, CLS.', cards: slice('css', 0, 10) },
-  { id: 'web-css-3', subjectId: 'css', title: 'CSS: colors, fonts and animations', description: 'hsl, rem, font-family, transitions, @keyframes, :hover, shadows, dark mode.', cards: ['web-x-couleurs-css', 'web-x-unites-rem-et-em', 'web-x-pile-de-polices', 'web-x-position-et-z-index', 'web-x-animation-et-keyframes', 'web-x-pseudo-classes-hover-et-focus', 'web-x-ombre-et-arrondi', 'web-x-mode-sombre-prefers-color-scheme'] },
+  { id: 'web-3', subjectId: 'css', title: 'CSS: the basics', description: 'Why a style applies or not, and the tools to find out', cards: [
+    'css-x-the-cascade', 'css-x-cascade-order', 'css-x-inherited-properties', 'css-x-inherit-initial-and-unset',
+    'css-x-important', 'css-x-selector-strength-a-b-c', 'css-x-style-not-applied', 'css-x-computed-value',
+    'css-x-attribute-selector', 'css-x-first-last-and-nth-child', 'css-x-nth-child-counts-all-siblings', 'css-x-pseudo-elements-before',
+    'css-x-content-property', 'css-x-percent-of-what', 'css-x-percentage-height', 'css-x-currentcolor',
+    'css-x-background-image-and-size', 'css-x-gradient', 'css-x-css-import-cost', 'css-x-feature-query-supports',
+  ] },
+  { id: 'web-css-2', subjectId: 'css', title: 'CSS: responsive layout', description: 'Flexbox, grid and media queries on every screen', cards: [
+    'web-x-selecteur', 'web-x-specificite', 'web-x-box-model', 'web-x-flexbox',
+    'css-x-justify-content-and-align-items', 'css-x-flex-direction-swaps-the-axes', 'css-x-flex-1', 'css-x-flex-wrap',
+    'css-x-flex-item-overflow-min-width-0', 'web-x-css-grid', 'css-x-fr-unit', 'css-x-grid-auto-fit-and-minmax',
+    'css-x-subgrid', 'web-x-media-query', 'css-x-mobile-first', 'web-x-unites-relatives',
+    'css-x-mobile-viewport-height-dvh', 'web-x-variables-css', 'web-x-transition', 'web-x-cls-et-css',
+  ] },
+  { id: 'web-css-3', subjectId: 'css', title: 'CSS: colors, fonts and animations', description: 'Modern colors, web fonts, layers and motion', cards: [
+    'web-x-couleurs-css', 'css-x-oklch-color', 'css-x-color-mix', 'css-x-contrast-color',
+    'css-x-light-dark', 'web-x-unites-rem-et-em', 'web-x-pile-de-polices', 'css-x-web-font-font-face',
+    'css-x-font-display-swap', 'css-x-variable-font', 'web-x-position-et-z-index', 'css-x-absolute-needs-a-positioned-parent',
+    'css-x-sticky-position', 'css-x-stacking-context', 'web-x-animation-et-keyframes', 'css-x-reduced-motion',
+    'web-x-pseudo-classes-hover-et-focus', 'css-x-focus-visible', 'web-x-ombre-et-arrondi', 'web-x-mode-sombre-prefers-color-scheme',
+  ] },
 
   // ------------------------------------------------------------ JavaScript
-  { id: 'web-4', subjectId: 'js', title: 'JavaScript: the basics', description: 'Variables, functions, arrays, DOM, events.', cards: [] },
-  { id: 'web-js-2', subjectId: 'js', title: 'JavaScript: the browser', description: 'DOM, events, arrays, JSON, async / await, fetch, console.', cards: slice('js', 0, 10) },
-  { id: 'web-5', subjectId: 'js', title: 'Developer tools', description: 'Git, GitHub, variables, functions, frameworks, SDK.', cards: slice('code', 0, 9) },
-  { id: 'web-6', subjectId: 'js', title: 'Performance and security', description: 'Minification, cache, SSL, DevTools, cookies, data layer.', cards: slice('code', 9, 18) },
-  { id: 'web-7', subjectId: 'js', title: 'Rendering and architecture', description: 'AJAX, SSR / CSR, headless, DNS, CDN, lazy loading.', cards: slice('code', 18, 30) },
-  { id: 'web-case-1', subjectId: 'js', title: 'Case studies', description: 'Tracking that doesn’t fire, a slow page, an ugly share preview.', cards: [] },
+  { id: 'web-4', subjectId: 'js', title: 'JavaScript: the basics', description: 'Types, conversions and the traps of the language', cards: [
+    'js-x-primitive-types', 'js-x-typeof', 'js-x-typeof-null-is-object', 'js-x-null-versus-undefined',
+    'js-x-list-of-falsy-values', 'js-x-empty-array-is-truthy', 'js-x-type-coercion', 'js-x-nan-is-not-equal-to-itself',
+    'js-x-parseint-versus-number', 'js-x-safe-integers-and-bigint', 'js-x-money-in-cents', 'js-x-hoisting',
+    'js-x-temporal-dead-zone', 'js-x-strict-mode', 'js-x-short-circuit-evaluation', 'js-x-numeric-separators',
+    'js-x-random-integer', 'js-x-date-months-start-at-0', 'js-x-temporal-api', 'js-x-reading-documentation-mdn',
+  ] },
+  { id: 'web-js-2', subjectId: 'js', title: 'JavaScript: the browser', description: 'Read the page, react to people and fetch data', cards: [
+    'web-x-dom', 'js-x-queryselector-and-queryselectorall', 'js-x-element-not-found-null', 'js-x-textcontent-versus-innerhtml',
+    'js-x-classlist', 'js-x-creating-and-inserting-elements', 'js-x-reading-an-input-value', 'web-x-evenement',
+    'js-x-addeventlistener', 'js-x-preventdefault', 'web-x-fonction-flechee', 'web-x-methodes-de-tableau',
+    'web-x-objet-et-json', 'js-x-json-parse-and-json-stringify', 'web-x-asynchrone-async-await', 'js-x-forgotten-await',
+    'web-x-fetch', 'web-x-console-du-navigateur', 'web-x-localstorage', 'web-x-script-async-defer',
+  ] },
+  { id: 'web-5', subjectId: 'js', title: 'Developer tools', description: 'The tools that every web team uses, explained simply', cards: [
+    'js-x-terminal', 'js-x-working-folder', 'web-git', 'web-github',
+    'js-x-clone-commit-push-pull', 'js-x-fork', 'js-x-readme-file', 'js-x-gitignore',
+    'js-x-secret-pushed-by-mistake', 'web-stack-overflow', 'js-x-ai-coding-assistant', 'web-variable',
+    'web-function', 'web-database', 'web-framework', 'web-library',
+    'web-sdk', 'js-x-package-manager', 'js-x-local-development-server', 'js-x-minimal-reproduction',
+  ] },
+  { id: 'web-6', subjectId: 'js', title: 'Performance and security', description: 'Fast pages, and doors closed to attackers', cards: [
+    'web-iframe', 'js-x-iframe-sandbox', 'web-minification', 'js-x-source-map',
+    'js-x-compression-brotli-gzip', 'web-cache', 'js-x-cache-control-and-fingerprinted-files', 'js-x-no-cache-versus-no-store',
+    'web-ssl-certificate', 'web-open-source', 'web-devtools', 'web-sitemap-xml',
+    'web-cookie-technical', 'web-data-layer', 'js-x-cross-site-scripting-xss', 'js-x-content-security-policy',
+    'js-x-subresource-integrity', 'js-x-core-web-vitals-thresholds', 'js-x-long-task', 'js-x-preload-and-preconnect',
+  ] },
+  { id: 'web-7', subjectId: 'js', title: 'Rendering and architecture', description: 'Where pages are built, and how addresses live and move', cards: [
+    'web-ajax', 'web-server-side-rendering-ssr', 'web-client-side-rendering-csr', 'js-x-static-site-generation-ssg',
+    'js-x-hydration', 'js-x-hydration-mismatch', 'js-x-single-page-application', 'web-headless-architecture',
+    'web-dns', 'js-x-dns-record-types', 'web-cdn', 'web-encryption',
+    'web-query-string', 'web-regex', 'web-slug', 'js-x-main-image-must-not-be-lazy',
+    'web-404-vs-301', 'js-x-301-versus-302', 'js-x-redirect-chain', 'js-x-real-time-options',
+  ] },
+  { id: 'web-case-1', subjectId: 'js', title: 'Case studies: the web', description: 'Real situations: diagnose first, then choose', cards: [] },
 ];
 
 export const UNIT_BY_ID: ReadonlyMap<string, Unit> = new Map(UNITS.map((u) => [u.id, u]));

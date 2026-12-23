@@ -29207,6 +29207,5740 @@
      "explain": "The crash is hidden, not repaired: some clients will never get their invoice, and nobody will know."
     }
    ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-1:x:13",
+   "unitId": "html-start-1",
+   "prompt": "What does the browser show for this line?",
+   "choices": [
+    "Big sale today, on one line",
+    "Big sale, then today below",
+    "Big, a wide gap, then sale today",
+    "Nothing, because of the new line"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<p>Big      sale\n   today</p>"
+   },
+   "explain": "Several spaces and new lines in the code count as one space. To start a new line on the page, use another element or <br>.",
+   "variants": [
+    {
+     "prompt": "How many spaces separate the two words on the page?",
+     "choices": [
+      "1",
+      "10",
+      "0",
+      "2"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<p>Free          delivery</p>"
+     },
+     "explain": "HTML collapses repeated spaces into one. Spacing on the page is the job of CSS."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-1:x:14",
+   "unitId": "html-start-1",
+   "prompt": "In this code, which element is the parent of <strong>?",
+   "choices": [
+    "<p>",
+    "<div>",
+    "today",
+    "<strong> has no parent"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<div>\n  <p>Only <strong>today</strong></p>\n</div>"
+   },
+   "explain": "The parent is the element directly around it. <div> is one level higher: it is the parent of <p>.",
+   "variants": [
+    {
+     "prompt": "Which two elements are siblings here?",
+     "choices": [
+      "<h2> and <p>",
+      "<p> and <em>",
+      "<div> and <h2>",
+      "<div> and <em>"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<div>\n  <h2>Shoes</h2>\n  <p>From <em>29</em> euros</p>\n</div>"
+     },
+     "explain": "Siblings share the same parent, here <div>. <em> is a child of <p>."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-1:x:15",
+   "unitId": "html-start-1",
+   "prompt": "You changed a heading in the file, but the open page still shows the old text. What do you do first?",
+   "choices": [
+    "Save the file, then reload the page",
+    "Close the computer and start it again",
+    "Delete the file and write a new one",
+    "Rename the file with another ending"
+   ],
+   "answer": 0,
+   "explain": "The browser does not follow the file. Save, then refresh. If nothing changes, check that you opened the right file.",
+   "variants": [
+    {
+     "prompt": "You want to read the HTML that a site sent to your browser. What do you use?",
+     "choices": [
+      "The View page source command",
+      "The print command of the browser",
+      "The browsing history",
+      "A screenshot of the page"
+     ],
+     "answer": 0,
+     "explain": "Ctrl+U on Windows, or a right click, shows the code as it was received."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-1:x:16",
+   "unitId": "html-start-1",
+   "prompt": "Your page contains HTML only. Which of these can it do?",
+   "choices": [
+    "Show a title, a text and a link",
+    "Add up the prices of a cart",
+    "Hide a button when the stock is empty",
+    "Check that a password is the right one"
+   ],
+   "answer": 0,
+   "explain": "HTML describes content. Calculations and decisions need a programming language, such as JavaScript.",
+   "variants": [
+    {
+     "prompt": "What happens to the word Open on this page?",
+     "choices": [
+      "It is bold too, because <strong> was never closed",
+      "It disappears, because the first line is wrong",
+      "It looks normal, because a new paragraph starts",
+      "It becomes a big title, because of the bold text above"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<p>Today: <strong>sale</p>\n<p>Open until 8 pm</p>"
+     },
+     "explain": "The browser keeps the bold going until it finds the end mark. Close it right after the word: <strong>sale</strong>."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-1:x:17",
+   "unitId": "html-start-1",
+   "prompt": "You want a section title in small letters. What is the right way?",
+   "choices": [
+    "Use <h2> for its level, and CSS for its size",
+    "Use <h6>, since it is the smallest title",
+    "Use <p>, and write the text in capital letters",
+    "Use <h1>, and leave a lot of spaces around it"
+   ],
+   "answer": 0,
+   "explain": "The level describes the plan of the page. The size is a question of style.",
+   "variants": [
+    {
+     "prompt": "A server receives a request for example.com/menu/, a folder. Which file does it usually send?",
+     "choices": [
+      "index.html",
+      "menu.css",
+      "first.html",
+      "The oldest file"
+     ],
+     "answer": 0,
+     "explain": "index.html is the usual default page of a folder."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-2:x:12",
+   "unitId": "html-start-2",
+   "prompt": "What does this link open from the page https://shop.com/blog/post.html?",
+   "choices": [
+    "https://shop.com/contact.html",
+    "https://shop.com/blog/contact.html",
+    "https://contact.html",
+    "https://shop.com/blog/../post.html"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<a href=\"../contact.html\">Contact</a>"
+   },
+   "explain": "../ leaves the blog folder, so the file is searched at the top of the site.",
+   "variants": [
+    {
+     "prompt": "And this one, from the same page https://shop.com/blog/post.html?",
+     "choices": [
+      "https://shop.com/contact.html",
+      "https://shop.com/blog/contact.html",
+      "https://contact.html",
+      "A file on your own computer"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<a href=\"/contact.html\">Contact</a>"
+     },
+     "explain": "A path that starts with / is read from the root of the site, whatever the current folder."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-2:x:13",
+   "unitId": "html-start-2",
+   "prompt": "What does a screen reader read for this image?",
+   "choices": [
+    "Red",
+    "Red leather bag",
+    "bag.jpg",
+    "Nothing"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<img src=\"bag.jpg\" alt=Red leather bag>"
+   },
+   "explain": "Without quotes, the value stops at the first space: leather and bag become two unknown attributes. Write alt=\"Red leather bag\".",
+   "variants": [
+    {
+     "prompt": "The image works on your computer but not online. The file is named Shoe.JPG. What is the likely cause?",
+     "choices": [
+      "Capital letters: the server sees two different names",
+      "The alt text is too short for the picture to be loaded",
+      "An image can only be shown on one computer",
+      "The closing tag </img> has been forgotten"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<img src=\"shoe.jpg\" alt=\"Shoe\">"
+     },
+     "explain": "Windows ignores capital letters in file names, most servers do not. Keep all names in lowercase."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-2:x:14",
+   "unitId": "html-start-2",
+   "prompt": "Which link opens the phone app on a mobile?",
+   "choices": [
+    "<a href=\"tel:+33123456789\">Call</a>",
+    "<a href=\"+33123456789\">Call</a>",
+    "<a phone=\"+33123456789\">Call</a>",
+    "<a href=\"call.html\" tel>Call</a>"
+   ],
+   "answer": 0,
+   "explain": "tel: is followed by the number in international format, without spaces.",
+   "variants": [
+    {
+     "prompt": "What happens when you click this link?",
+     "choices": [
+      "The page scrolls to the heading Our prices",
+      "The browser opens a page named prices.html",
+      "The browser searches the web for prices",
+      "Nothing, because # is not a valid address"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<a href=\"#prices\">See prices</a>\n<h2 id=\"prices\">Our prices</h2>"
+     },
+     "explain": "# followed by an id points to a place in the current page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-2:x:15",
+   "unitId": "html-start-2",
+   "prompt": "Which link text is the most useful?",
+   "choices": [
+    "Download the 2026 price list",
+    "Click here to know more",
+    "https://shop.com/p?id=92",
+    "Link to the next page"
+   ],
+   "answer": 0,
+   "explain": "People and screen readers often jump from link to link: the text must make sense alone.",
+   "variants": [
+    {
+     "prompt": "A logo is the only content of a link to the home page. Which alt is best?",
+     "choices": [
+      "alt=\"Home page\"",
+      "alt=\"\"",
+      "alt=\"logo.png\"",
+      "alt=\"Image\""
+     ],
+     "answer": 0,
+     "explain": "Here the image replaces the link text, so the alt must say where the click leads."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-2:x:16",
+   "unitId": "html-start-2",
+   "prompt": "Why add width and height to an <img>?",
+   "choices": [
+    "The browser keeps the space, so the text does not jump",
+    "The picture file becomes lighter and loads much faster",
+    "The picture is displayed in better quality on all screens",
+    "Without them, the picture is never shown to the visitor"
+   ],
+   "answer": 0,
+   "explain": "The browser learns the proportions before the file arrives. The weight of the file does not change.",
+   "variants": [
+    {
+     "prompt": "What appears on the page?",
+     "choices": [
+      "Steps 1, 2, 3, with one bullet under step 2",
+      "Steps 1, 2, 3, 4, one below the other",
+      "Four bullets, one below the other",
+      "Steps 1 and 2, then two bullets"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<ol>\n  <li>Mix</li>\n  <li>Bake\n    <ul><li>40 minutes</li></ul>\n  </li>\n  <li>Cool</li>\n</ol>"
+     },
+     "explain": "The inner list is placed inside the second li: it is a sub-level with its own bullets."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-3:x:12",
+   "unitId": "html-start-3",
+   "prompt": "A page shows CafÃ© in place of Café. What is the likely fix?",
+   "choices": [
+    "Save in UTF-8 and add <meta charset=\"utf-8\">",
+    "Replace every accent in the text with an image",
+    "Add lang=\"fr\" on the <html> element of the page",
+    "Write the word in capital letters: CAFÉ"
+   ],
+   "answer": 0,
+   "explain": "The file and the browser disagree on the encoding. lang gives the language, not the way letters are stored.",
+   "variants": [
+    {
+     "prompt": "Where does <meta charset=\"utf-8\"> go?",
+     "choices": [
+      "At the top of <head>",
+      "At the end of <body>",
+      "Before the doctype",
+      "Inside <title>"
+     ],
+     "answer": 0,
+     "explain": "The browser needs it before it reads any text, so it comes first in the head."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-3:x:13",
+   "unitId": "html-start-3",
+   "prompt": "You write a tutorial and want the reader to see <br> as text. What do you write?",
+   "choices": [
+    "&lt;br&gt;",
+    "<br>",
+    "\"<br>\"",
+    "<!-- <br> -->"
+   ],
+   "answer": 0,
+   "explain": "Written as it is, <br> breaks the line. Entities show the brackets.",
+   "variants": [
+    {
+     "prompt": "What does the visitor read?",
+     "choices": [
+      "5 < 10 & 10 > 5",
+      "5 &lt; 10 &amp; 10 &gt; 5",
+      "5 10 10 5",
+      "An error message"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<p>5 &lt; 10 &amp; 10 &gt; 5</p>"
+     },
+     "explain": "Entities are replaced by the characters they stand for: lt is less than, gt is greater than."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-3:x:14",
+   "unitId": "html-start-3",
+   "prompt": "Which of these pages has an old-fashioned display, called quirks mode?",
+   "choices": [
+    "A page whose doctype is missing",
+    "A page whose title is too long",
+    "A page without any image",
+    "A page written only in lowercase letters"
+   ],
+   "answer": 0,
+   "explain": "Without <!DOCTYPE html>, browsers imitate the sites of the 1990s. One line avoids it.",
+   "variants": [
+    {
+     "prompt": "Your company page contains this comment. What is the problem?",
+     "choices": [
+      "Any visitor can read it in the page source",
+      "Comments slow down the page by several seconds",
+      "Google displays comments in its results",
+      "A comment must not contain any number"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<!-- TODO: admin password is rose42 -->"
+     },
+     "explain": "A comment is not displayed, but it is sent with the page. A secret never goes in HTML."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-3:x:15",
+   "unitId": "html-start-3",
+   "prompt": "What is the right use of &nbsp;?",
+   "choices": [
+    "Keeping 20 and km on the same line",
+    "Pushing a title to the middle of the page",
+    "Making a large gap between two sections",
+    "Hiding a word from the visitors"
+   ],
+   "answer": 0,
+   "explain": "It prevents a line break between two words. Position and gaps are the job of CSS.",
+   "variants": [
+    {
+     "prompt": "How many lines does the visitor see?",
+     "choices": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<span>Tea</span>\n<span>Coffee</span>\n<div>Juice</div>\n<span>Water</span>"
+     },
+     "explain": "The two first spans share a line. The div takes its own line, so Water goes below."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "html-start-3:x:16",
+   "unitId": "html-start-3",
+   "prompt": "Which line gives the page its small tab icon?",
+   "choices": [
+    "<link rel=\"icon\" href=\"/icon.svg\">",
+    "<img src=\"/icon.svg\" alt=\"tab\">",
+    "<title src=\"/icon.svg\"></title>",
+    "<meta icon=\"/icon.svg\">"
+   ],
+   "answer": 0,
+   "explain": "The favicon is declared in the head, with a link element.",
+   "variants": [
+    {
+     "prompt": "What is wrong with this head?",
+     "choices": [
+      "<h1> is visible content: it belongs in <body>",
+      "<title> must come after <h1>, not before it",
+      "A head is not allowed to contain a <title>",
+      "Nothing is wrong: both are titles of the page"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<head>\n  <title>Shop</title>\n  <h1>Welcome</h1>\n</head>"
+     },
+     "explain": "The head holds information about the page. What people read goes in the body."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-1:x:1",
+   "unitId": "web-1",
+   "prompt": "Which part of this address is the domain name?",
+   "choices": [
+    "shop.com",
+    "https",
+    "/shoes",
+    "color=red"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "text",
+    "src": "https://shop.com/shoes?color=red#sizes"
+   },
+   "explain": "https is the protocol, /shoes the path, color=red a parameter and #sizes an anchor.",
+   "variants": [
+    {
+     "prompt": "In the same address, what does the server never receive?",
+     "choices": [
+      "#sizes",
+      "/shoes",
+      "color=red",
+      "shop.com"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "text",
+      "src": "https://shop.com/shoes?color=red#sizes"
+     },
+     "explain": "The anchor stays in the browser: it is only used to scroll to a place in the page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-1:x:2",
+   "unitId": "web-1",
+   "prompt": "A site shows a padlock in the address bar. What can you conclude?",
+   "choices": [
+    "The exchange is encrypted between you and the site",
+    "The company behind the site has been checked",
+    "The site cannot contain any virus or any misleading offer",
+    "The payment will be refunded in case of fraud"
+   ],
+   "answer": 0,
+   "explain": "HTTPS protects the transport. A scammer can also get a certificate, so read the domain name.",
+   "variants": [
+    {
+     "prompt": "A developer puts the key of a paid service in app.js, loaded by the page. What is the risk?",
+     "choices": [
+      "Anyone can read it and use it at your expense",
+      "The page will be displayed without its colors",
+      "The key will stop working after one visit",
+      "No risk: visitors only see the finished page"
+     ],
+     "answer": 0,
+     "explain": "Files sent to the browser are readable. The key must stay on the server, which calls the service."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-1:x:3",
+   "unitId": "web-1",
+   "prompt": "The new price is right on your computer but the site shows the old one. What is the most likely cause?",
+   "choices": [
+    "The new version has not been deployed yet",
+    "The visitors have a slower connection than you",
+    "The domain name has expired since this morning",
+    "HTML does not allow you to change a price"
+   ],
+   "answer": 0,
+   "explain": "Your local copy and the online one are separate. If it is deployed, then suspect a cache.",
+   "variants": [
+    {
+     "prompt": "Which page must be dynamic?",
+     "choices": [
+      "The order history of the logged-in customer",
+      "The legal notice of the company",
+      "A cake recipe that is the same for all the visitors",
+      "The presentation of the team"
+     ],
+     "answer": 0,
+     "explain": "Its content depends on who asks, so the server builds it from the database."
+    }
+   ]
+  },
+  {
+   "kind": "order",
+   "key": "web-1:x:4",
+   "unitId": "web-1",
+   "prompt": "Put in order what happens after you type an address and press Enter.",
+   "steps": [
+    "DNS finds the IP address of the domain",
+    "The browser opens a connection to the server",
+    "The browser sends its request",
+    "The server sends back the HTML",
+    "The browser draws the page"
+   ],
+   "explain": "Then the HTML asks for more files: styles, scripts and images, each with its own request."
+  },
+  {
+   "kind": "qcm",
+   "key": "web-1:x:5",
+   "unitId": "web-1",
+   "prompt": "Which action belongs to JavaScript, and not to HTML or CSS?",
+   "choices": [
+    "Adding up the cart when the quantity changes",
+    "Showing the title and the text of the product",
+    "Displaying the button in green",
+    "Saying that a text is a paragraph"
+   ],
+   "answer": 0,
+   "explain": "HTML is the content, CSS the appearance, JavaScript the behavior.",
+   "variants": [
+    {
+     "prompt": "Your phone sends an email from its mail app. What does it use?",
+     "choices": [
+      "The internet, but not the web",
+      "The web, but not the internet",
+      "Neither the internet nor the web",
+      "Only a DNS server"
+     ],
+     "answer": 0,
+     "explain": "The web is one of the services that run on the internet. Email is another one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-2:x:10",
+   "unitId": "web-2",
+   "prompt": "What does the browser do with this button?",
+   "choices": [
+    "The button is disabled",
+    "The button works normally",
+    "The button is not displayed",
+    "The browser shows an error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<button disabled=\"false\">Buy</button>"
+   },
+   "explain": "disabled is a boolean attribute: its presence is enough. To enable the button, remove it.",
+   "variants": [
+    {
+     "prompt": "How do you make this box unchecked when the page opens?",
+     "choices": [
+      "Remove the checked attribute",
+      "Write checked=\"false\" in the tag",
+      "Write checked=\"\"",
+      "Write checked=\"0\""
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<input type=\"checkbox\" checked=\"no\">"
+     },
+     "explain": "Any value, even empty, means checked. Only its absence means no."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-2:x:11",
+   "unitId": "web-2",
+   "prompt": "A closing tag is missing on your page. What does the browser do?",
+   "choices": [
+    "It guesses and displays the page without a message",
+    "It stops and shows the number of the wrong line",
+    "It displays the code in place of the page",
+    "It asks the server to send a better version"
+   ],
+   "answer": 0,
+   "explain": "Browsers are tolerant. A validator tells you what they repaired in silence.",
+   "variants": [
+    {
+     "prompt": "How does the browser understand this code?",
+     "choices": [
+      "The paragraph stops before the list",
+      "The list is inside the paragraph",
+      "The list is not displayed at all",
+      "The page shows an error message to the visitor"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<p class=\"intro\">Our offers:\n  <ul><li>Shoes</li></ul>\n  until Sunday\n</p>"
+     },
+     "explain": "A <p> cannot contain a list: the browser closes it first. until Sunday no longer belongs to the .intro style."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-2:x:12",
+   "unitId": "web-2",
+   "prompt": "Which code correctly marks a crossed-out price and the new one?",
+   "choices": [
+    "<del>49 €</del> <ins>39 €</ins>",
+    "<mark>49 €</mark> <small>39 €</small>",
+    "<sub>49 €</sub> <sup>39 €</sup>",
+    "<cite>49 €</cite> <b>39 €</b>"
+   ],
+   "answer": 0,
+   "explain": "del is what was removed, ins what was added. The meaning is there even without colors.",
+   "variants": [
+    {
+     "prompt": "You publish a script of ten lines on your blog. Which tags keep its spaces and new lines?",
+     "choices": [
+      "<pre><code> … </code></pre>",
+      "<blockquote> … </blockquote>",
+      "<p><small> … </small></p>",
+      "<address> … </address>"
+     ],
+     "answer": 0,
+     "explain": "pre keeps the layout, code says that it is a program."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-2:x:13",
+   "unitId": "web-2",
+   "prompt": "A tutorial tells you to use <center> and <font color=\"red\">. What do you conclude?",
+   "choices": [
+    "It is outdated: CSS does this work today",
+    "These are new tags, not yet known by all browsers",
+    "They only work inside a table or a form",
+    "They are the best choice for screen readers"
+   ],
+   "answer": 0,
+   "explain": "These elements left the standard long ago. AI answers still suggest them sometimes.",
+   "variants": [
+    {
+     "prompt": "Which code gives a machine the exact date of an event?",
+     "choices": [
+      "<time datetime=\"2027-03-08\">next Monday</time>",
+      "<time>next Monday, or maybe Tuesday</time>",
+      "<abbr title=\"date\">next Monday</abbr>",
+      "<address>2027-03-08</address>"
+     ],
+     "answer": 0,
+     "explain": "datetime holds the machine form. The visitor reads the text between the tags."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-2:x:14",
+   "unitId": "web-2",
+   "prompt": "A chart needs a visible legend. Which structure links the two?",
+   "choices": [
+    "<figure> with <img> and <figcaption>",
+    "<p> with <img> and <title>",
+    "<address> with <img> and <small>",
+    "<img> with a very long alt only"
+   ],
+   "answer": 0,
+   "explain": "The figcaption is read by everyone. The alt still describes the image for those who cannot see it.",
+   "variants": [
+    {
+     "prompt": "In which case is <mark> right?",
+     "choices": [
+      "Highlighting the searched word in the results",
+      "Showing the title of a book in the middle of a sentence",
+      "Writing the legal line at the bottom",
+      "Giving a yellow background to the menu"
+     ],
+     "answer": 0,
+     "explain": "mark means: relevant here. For pure decoration, use CSS."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-3:x:9",
+   "unitId": "web-html-3",
+   "prompt": "You submit this form. What does the server receive?",
+   "choices": [
+    "Nothing from the field: it has no name",
+    "email=ana@x.com",
+    "id=email",
+    "ana@x.com, but without any name before it"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<form method=\"post\">\n  <input type=\"email\" id=\"email\" value=\"ana@x.com\">\n  <button>Send</button>\n</form>"
+   },
+   "explain": "Only fields with a name are sent. id is for the label, CSS and scripts.",
+   "variants": [
+    {
+     "prompt": "What does this form send if you choose nothing else?",
+     "choices": [
+      "size=M",
+      "size=S, size=M and gift=yes",
+      "size=M and gift=no",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<form>\n  <input type=\"radio\" name=\"size\" value=\"S\">\n  <input type=\"radio\" name=\"size\" value=\"M\" checked>\n  <input type=\"checkbox\" name=\"gift\" value=\"yes\">\n</form>"
+     },
+     "explain": "An unchecked box sends nothing, not even no. The server must treat its absence as no."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-3:x:10",
+   "unitId": "web-html-3",
+   "prompt": "Why do you still check the data on the server when the field has required?",
+   "choices": [
+    "A visitor can remove required or send data without the page",
+    "The required attribute only works on Monday to Friday",
+    "Browsers have stopped supporting required since 2026",
+    "The server cannot receive a field that has required"
+   ],
+   "answer": 0,
+   "explain": "HTML checks help the user. The server protects the data.",
+   "variants": [
+    {
+     "prompt": "What happens when someone clicks Show password?",
+     "choices": [
+      "The form is sent, because a button submits by default",
+      "Only the show() function is run, and nothing else is sent",
+      "Nothing: a form can contain only one button",
+      "The password is erased from the field"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<form action=\"/signup\" method=\"post\">\n  <input type=\"password\" name=\"pw\">\n  <button onclick=\"show()\">Show password</button>\n  <button>Sign up</button>\n</form>"
+     },
+     "explain": "Without type=\"button\", every button of a form submits it. Write <button type=\"button\">."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-3:x:11",
+   "unitId": "web-html-3",
+   "prompt": "A form asks for a 6-digit code received by SMS. Which field is best?",
+   "choices": [
+    "<input name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\">",
+    "<input name=\"code\" type=\"number\" min=\"0\" max=\"999999\" step=\"1\">",
+    "<input name=\"code\" type=\"tel\" placeholder=\"Write the code here please\">",
+    "<textarea name=\"code\" rows=\"1\" cols=\"6\" maxlength=\"6\"></textarea>"
+   ],
+   "answer": 0,
+   "explain": "A code is not a quantity: type=\"number\" would drop the leading zeros of 004210.",
+   "variants": [
+    {
+     "prompt": "Which form should use method=\"get\"?",
+     "choices": [
+      "A product search",
+      "A login",
+      "A payment",
+      "The deletion of an account"
+     ],
+     "answer": 0,
+     "explain": "The answers appear in the address: the search can be shared or bookmarked. Never do this with a password."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-3:x:12",
+   "unitId": "web-html-3",
+   "prompt": "In a price table, how does a screen reader know that 29 € is a price?",
+   "choices": [
+    "The column heading is a <th scope=\"col\">",
+    "The cell is written in bold with <b>",
+    "The table has a colored background",
+    "The number is followed by a currency sign"
+   ],
+   "answer": 0,
+   "explain": "th gives the heading, scope gives its direction.",
+   "variants": [
+    {
+     "prompt": "What is wrong with this sign-up form?",
+     "choices": [
+      "The names vanish when you type: visible labels are missing",
+      "Two fields are not allowed in the same form",
+      "The type email does not exist for an input",
+      "A placeholder must contain at least ten letters"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<form>\n  <input type=\"email\" name=\"email\" placeholder=\"Email\">\n  <input type=\"text\" name=\"city\" placeholder=\"City\">\n</form>"
+     },
+     "explain": "A placeholder is an example, not a label. Add <label> elements that stay visible."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-3:x:13",
+   "unitId": "web-html-3",
+   "prompt": "You style a drop-down with appearance: base-select. What does a Firefox visitor see at the end of 2026?",
+   "choices": [
+    "The usual drop-down, which still works",
+    "An empty space where the list should be",
+    "A message that asks to change browser",
+    "The same design as in Chrome"
+   ],
+   "answer": 0,
+   "explain": "Unknown values are ignored by CSS, so the native list remains. It is a good progressive improvement.",
+   "variants": [
+    {
+     "prompt": "Three round buttons ask for the delivery method. How do you announce the question?",
+     "choices": [
+      "<fieldset> with a <legend>Delivery method</legend>",
+      "<table> with a <th>Delivery method</th>",
+      "<div title=\"Delivery method\"> around the buttons",
+      "<h1>Delivery method</h1> just before the form"
+     ],
+     "answer": 0,
+     "explain": "The legend is read with each option, so the choice makes sense without seeing the page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-2:x:106",
+   "unitId": "web-html-2",
+   "prompt": "A page must leave Google. The team adds noindex and also blocks it in robots.txt. What happens?",
+   "choices": [
+    "Google cannot read the noindex, so the address may stay",
+    "The page leaves Google twice as fast with both",
+    "The whole site is removed from the results",
+    "Google ignores robots.txt as soon as it sees a noindex tag"
+   ],
+   "answer": 0,
+   "explain": "Google must open the page to read noindex. Remove the block, wait for the page to disappear, then decide.",
+   "variants": [
+    {
+     "prompt": "Which link is Google sure to follow?",
+     "choices": [
+      "<a href=\"/shoes\">Shoes</a>",
+      "<span onclick=\"open('/shoes')\">Shoes</span>",
+      "<a onclick=\"open('/shoes')\">Shoes</a>",
+      "<button data-url=\"/shoes\">Shoes</button>"
+     ],
+     "answer": 0,
+     "explain": "Robots read href. A click that exists only in JavaScript is not a dependable path."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-2:x:107",
+   "unitId": "web-html-2",
+   "prompt": "What happens when you open the second question?",
+   "choices": [
+    "The first one closes by itself",
+    "Both stay open, one under the other",
+    "Nothing opens without JavaScript",
+    "The first one is removed from the page"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<details name=\"faq\" open>\n  <summary>Delivery?</summary>48 hours\n</details>\n<details name=\"faq\">\n  <summary>Returns?</summary>30 days\n</details>"
+   },
+   "explain": "details elements with the same name form a group: only one is open.",
+   "variants": [
+    {
+     "prompt": "What does the visitor see before any click?",
+     "choices": [
+      "Delivery times only",
+      "48 hours in France. only",
+      "Both texts",
+      "Nothing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<details>\n  <summary>Delivery times</summary>\n  <p>48 hours in France.</p>\n</details>"
+     },
+     "explain": "The summary is always visible. The rest appears on click, or if the open attribute is present."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-2:x:108",
+   "unitId": "web-html-2",
+   "prompt": "Which block deserves <article>?",
+   "choices": [
+    "A customer review that makes sense on its own",
+    "The menu with the six links at the top of the page",
+    "The copyright line at the bottom",
+    "A colored box around three buttons"
+   ],
+   "answer": 0,
+   "explain": "An article could be published elsewhere without losing its meaning.",
+   "variants": [
+    {
+     "prompt": "A blog page has a menu, a post and a box of related posts. Which tags fit, in this order?",
+     "choices": [
+      "nav, article, aside",
+      "header, nav, main",
+      "section, footer, article",
+      "aside, details, nav"
+     ],
+     "answer": 0,
+     "explain": "nav for the menu, article for the post, aside for what is next to the subject."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-2:x:109",
+   "unitId": "web-html-2",
+   "prompt": "What does a <div> become if you replace it with <main>?",
+   "choices": [
+    "A landmark that screen readers can reach directly",
+    "A wider block, centered in the middle of the page",
+    "A block that loads before the rest of the page",
+    "A block that Google displays in bold in its results"
+   ],
+   "answer": 0,
+   "explain": "The look does not change: the gain is the meaning. Use a single visible <main>.",
+   "variants": [
+    {
+     "prompt": "Which is the best container for the site search form in 2026?",
+     "choices": [
+      "<search>",
+      "<find>",
+      "<form type=\"search\">",
+      "<aside role=\"form\">"
+     ],
+     "answer": 0,
+     "explain": "<search> is available in all recent browsers and marks the zone as a search landmark."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-mkt-1:x:106",
+   "unitId": "web-mkt-1",
+   "prompt": "Which link is correctly tagged for a newsletter?",
+   "choices": [
+    "/sale?utm_source=newsletter&utm_medium=email",
+    "/sale#utm_source=newsletter&utm_medium=email",
+    "/sale?utm_source=newsletter?utm_medium=email",
+    "/sale&utm_source=newsletter&utm_medium=email"
+   ],
+   "answer": 0,
+   "explain": "One ? starts the parameters, & separates them. After #, most tools do not read them.",
+   "variants": [
+    {
+     "prompt": "A visitor from Google clicks this link on your home page, then buys. Which source risks getting the credit?",
+     "choices": [
+      "banner, and Google loses the credit",
+      "Google, since it came first",
+      "Both, half and half",
+      "The email campaign of the month"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<a href=\"/sale?utm_source=banner&utm_medium=home\">Sale</a>"
+     },
+     "explain": "UTM parameters are for links outside your site. For an internal banner, use an event."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-mkt-1:x:107",
+   "unitId": "web-mkt-1",
+   "prompt": "You replaced the og:image, but LinkedIn still shows the old picture. What do you do?",
+   "choices": [
+    "Ask its inspection tool to read the page again",
+    "Rename the site and publish the article again",
+    "Add a second og:image tag just under the first one",
+    "Wait: the picture can never be changed"
+   ],
+   "answer": 0,
+   "explain": "The network keeps its first reading. The Post Inspector forces a new one.",
+   "variants": [
+    {
+     "prompt": "The JSON-LD of a product declares 4.9 stars, but the page shows no review. What is the risk?",
+     "choices": [
+      "Google can ignore the markup or penalize the page",
+      "The page will no longer open on mobile phones",
+      "The rating will be shown twice in the results",
+      "No risk at all, since visitors never read the JSON-LD"
+     ],
+     "answer": 0,
+     "explain": "Structured data must describe what is visible on the page."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-mkt-1:x:108",
+   "unitId": "web-mkt-1",
+   "prompt": "Lighthouse gives 96, but the field data say that INP is 480 ms. Which one do you trust for real visitors?",
+   "choices": [
+    "The field data: they come from real devices",
+    "Lighthouse: it is a tool made by Google",
+    "Neither: you must take the average of both",
+    "Lighthouse: a score above 90 is always right"
+   ],
+   "answer": 0,
+   "explain": "A lab test runs without any real click. The threshold for a good INP is 200 ms.",
+   "variants": [
+    {
+     "prompt": "Which action has the best chance of improving a bad INP?",
+     "choices": [
+      "Remove the tracking scripts that nobody uses",
+      "Compress the image at the top of the page",
+      "Add more keywords to the title of the page",
+      "Move the site to a shorter domain name"
+     ],
+     "answer": 0,
+     "explain": "INP suffers when the main thread is busy with scripts. The image acts on LCP."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-mkt-1:x:109",
+   "unitId": "web-mkt-1",
+   "prompt": "You prepare a new tag in Google Tag Manager. How do you check it safely?",
+   "choices": [
+    "Open preview mode and do the action yourself",
+    "Publish it and ask visitors if it works",
+    "Read the name of the tag twice before publishing",
+    "Wait for the report of the following month"
+   ],
+   "answer": 0,
+   "explain": "Preview shows which tags fire and with which values, for you only.",
+   "variants": [
+    {
+     "prompt": "On a first visit in France, the Network tab shows a call to an ad platform before any click. What is the problem?",
+     "choices": [
+      "The tag does not wait for consent",
+      "The page contains too many images",
+      "The visitor uses the wrong browser",
+      "The banner should be placed at the top"
+     ],
+     "answer": 0,
+     "explain": "Advertising trackers need an active yes first. A displayed banner is not a yes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-4:x:9",
+   "unitId": "web-html-4",
+   "prompt": "A div works as a button with the mouse only. What is the best fix?",
+   "choices": [
+    "<button type=\"button\" onclick=\"buy()\">Buy</button>",
+    "<div class=\"btn\" role=\"button\" onclick=\"buy()\">Buy</div>",
+    "<div class=\"btn\" tabindex=\"0\" onclick=\"buy()\">Buy</div>",
+    "<a class=\"btn\" onclick=\"buy()\">Buy</a>"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<div class=\"btn\" onclick=\"buy()\">Buy</div>"
+   },
+   "explain": "A real button brings the focus, the Enter and Space keys and the role. role or tabindex alone give only a part.",
+   "variants": [
+    {
+     "prompt": "What does a screen reader say for this control?",
+     "choices": [
+      "Button, without a name",
+      "Close, button",
+      "Image, button",
+      "Nothing, it is skipped"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<button><svg aria-hidden=\"true\"></svg></button>"
+     },
+     "explain": "The icon is hidden and there is no text. Add aria-label=\"Close\" on the button."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-4:x:10",
+   "unitId": "web-html-4",
+   "prompt": "What is the difference between showModal() and show() on a <dialog>?",
+   "choices": [
+    "showModal() blocks the page behind and keeps the focus inside",
+    "showModal() opens a new tab, show() opens a new window",
+    "show() works on phones only, showModal() on computers only",
+    "There is none: they are two names for the same function"
+   ],
+   "answer": 0,
+   "explain": "For a confirmation, use showModal(): Esc closes it and the background is inactive.",
+   "variants": [
+    {
+     "prompt": "What does this code do on a click?",
+     "choices": [
+      "It opens a floating panel, without JavaScript",
+      "Nothing: a script is needed to open the panel",
+      "It opens a new page called menu",
+      "It hides the button and keeps the panel"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<button popovertarget=\"menu\">Menu</button>\n<div id=\"menu\" popover>Home, Shop, Contact</div>"
+     },
+     "explain": "popovertarget gives the id of the panel. A click elsewhere or Esc closes it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-4:x:11",
+   "unitId": "web-html-4",
+   "prompt": "A designer asks you to remove the blue outline of focused links. What do you answer?",
+   "choices": [
+    "Replace it with another visible style, on :focus-visible",
+    "Remove it: only a few old browsers display it",
+    "Remove it, and add a title on each link",
+    "Keep the outline, but in white on a white background"
+   ],
+   "answer": 0,
+   "explain": "Keyboard users need to see where they are. The style can change, not disappear.",
+   "variants": [
+    {
+     "prompt": "A filter updates the list without reloading. How do you tell a blind visitor that there are 3 results?",
+     "choices": [
+      "Write it in an element with role=\"status\"",
+      "Write it in red under the list",
+      "Put it in the title attribute of the list",
+      "Play a sound for each result"
+     ],
+     "answer": 0,
+     "explain": "A status region is read aloud when its text changes, without moving the focus."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-html-4:x:12",
+   "unitId": "web-html-4",
+   "prompt": "In which order do you write the images of a <picture>?",
+   "choices": [
+    "AVIF source, WebP source, then <img> with the JPEG",
+    "<img> with the JPEG, WebP source, then AVIF source",
+    "WebP source, <img> with the JPEG, then AVIF source",
+    "The order has no importance for the browser"
+   ],
+   "answer": 0,
+   "explain": "The browser takes the first source that it understands. The img at the end is the fallback, and it carries the alt.",
+   "variants": [
+    {
+     "prompt": "A side menu covers the page. How do you prevent the Tab key from reaching the links behind it?",
+     "choices": [
+      "Put inert on the content behind",
+      "Put hidden on the side menu",
+      "Put a darker color on the background",
+      "Put tabindex=\"1\" on every link"
+     ],
+     "answer": 0,
+     "explain": "inert removes a whole zone from the mouse, the keyboard and the screen readers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-1:x:13",
+   "unitId": "css-start-1",
+   "prompt": "What does this rule change?",
+   "choices": [
+    "Nothing: a semicolon is missing after red",
+    "The color only, because it comes first",
+    "The size only, because its line is complete",
+    "The color and the size of the paragraphs"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": "p {\n  color: red\n  font-size: 30px;\n}"
+   },
+   "explain": "Without ; the browser reads red font-size: 30px as one value, which means nothing. Both lines are lost.",
+   "variants": [
+    {
+     "prompt": "What does this rule change?",
+     "choices": [
+      "Only the size: colr is unknown and skipped",
+      "Nothing: one error cancels the whole rule",
+      "The color and the size of all the paragraphs",
+      "Only the color: colr is a short form"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "p {\n  colr: red;\n  font-size: 30px;\n}"
+     },
+     "explain": "An unknown property is ignored without a message, and the next lines still apply."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-1:x:14",
+   "unitId": "css-start-1",
+   "prompt": "Which declaration is correct?",
+   "choices": [
+    "margin: 0;",
+    "margin: 10;",
+    "margin = 10px;",
+    "margin: 10 px;"
+   ],
+   "answer": 0,
+   "explain": "0 needs no unit. Elsewhere, the unit is glued to the number and the separator is a colon.",
+   "variants": [
+    {
+     "prompt": "How wide is the box?",
+     "choices": [
+      "As wide as without this rule: the value is ignored",
+      "200 pixels, because pixels are the default unit",
+      "200 percent of the page, so it goes off the screen",
+      "0 pixels, because the unit cannot be guessed"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".box {\n  width: 200;\n}"
+     },
+     "explain": "A length needs a unit: write 200px. Only 0 can be written alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-1:x:15",
+   "unitId": "css-start-1",
+   "prompt": "You did not write any CSS, but the page has a space around it and large titles. Why?",
+   "choices": [
+    "The browser applies its own default styles",
+    "The HTML file contains hidden CSS rules",
+    "The server adds a style sheet to each page",
+    "The screen of the visitor is too wide"
+   ],
+   "answer": 0,
+   "explain": "Every browser has a basic style sheet. Your rules come on top of it.",
+   "variants": [
+    {
+     "prompt": "What color is the text of the paragraph?",
+     "choices": [
+      "Gray, inherited from body",
+      "Black, since no rule targets p",
+      "Navy, since it comes last",
+      "White, the default color"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "body { color: gray; }\nh1 { color: navy; }"
+     },
+     "explain": "The text color passes from the container to its content. A rule written for p would replace it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-1:x:16",
+   "unitId": "css-start-1",
+   "prompt": "You test a new color in the Inspect panel, then reload the page. What happens?",
+   "choices": [
+    "The old color comes back: nothing was saved",
+    "The new color is kept for you, not for the others",
+    "The new color is saved in the style sheet",
+    "The page has no color until the next visit"
+   ],
+   "answer": 0,
+   "explain": "DevTools changes only what is on your screen. Copy the value into your file.",
+   "variants": [
+    {
+     "prompt": "What does this rule target?",
+     "choices": [
+      "Every element of the page",
+      "The elements whose name has a star",
+      "The most important title",
+      "Only the element <star>"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "* { box-sizing: border-box; }"
+     },
+     "explain": "The star is the universal selector."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-2:x:14",
+   "unitId": "css-start-2",
+   "prompt": "Which color does #0f0 give?",
+   "choices": [
+    "Pure green, like #00ff00",
+    "Dark blue, like #0000f0",
+    "Pure red, like #ff0000",
+    "None: six characters are required"
+   ],
+   "answer": 0,
+   "explain": "Each character is doubled: 00 for red, ff for green, 00 for blue.",
+   "variants": [
+    {
+     "prompt": "What does this background look like over a photo?",
+     "choices": [
+      "A dark veil through which the photo is visible",
+      "A solid black that hides the whole photo",
+      "A gray that covers only the left half of the photo",
+      "Nothing: rgb() accepts three values only"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".veil { background-color: rgb(0 0 0 / 0.5); }"
+     },
+     "explain": "The value after the slash is the opacity: 0 is invisible, 1 is solid."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-2:x:15",
+   "unitId": "css-start-2",
+   "prompt": "What color is the text?",
+   "choices": [
+    "Green: the second value is not valid",
+    "Blue: the browser corrects the word",
+    "Black: the two lines cancel each other",
+    "Blue: the last line always wins"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": "p {\n  color: green;\n  color: blu;\n}"
+   },
+   "explain": "The last valid declaration wins. blu does not exist, so the line is ignored.",
+   "variants": [
+    {
+     "prompt": "Where does the card go?",
+     "choices": [
+      "It stays on the left, with its text centered inside",
+      "It moves to the center of the page, together with its text",
+      "It stays on the left, and so does its text",
+      "It takes the whole width of the page"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".card {\n  width: 300px;\n  text-align: center;\n}"
+     },
+     "explain": "text-align acts on the text inside. To center the box, add margin: 0 auto."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-2:x:16",
+   "unitId": "css-start-2",
+   "prompt": "Which declaration removes the line under a link?",
+   "choices": [
+    "text-decoration: none;",
+    "text-align: none;",
+    "font-style: normal;",
+    "border-bottom-width: 0;"
+   ],
+   "answer": 0,
+   "explain": "The default line is a text decoration. If you remove it, find another way to show that it is a link.",
+   "variants": [
+    {
+     "prompt": "Which font is displayed on a phone that has neither Brand Sans nor Arial?",
+     "choices": [
+      "The default sans-serif font of the phone",
+      "No text at all until Brand Sans is installed",
+      "Brand Sans, sent by the browser itself",
+      "The font of the last site that was visited"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "body { font-family: \"Brand Sans\", Arial, sans-serif; }"
+     },
+     "explain": "The browser goes through the list and takes the first font available. sans-serif always exists."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-2:x:17",
+   "unitId": "css-start-2",
+   "prompt": "Which text is the hardest to read?",
+   "choices": [
+    "Light gray #cccccc on white",
+    "Dark gray #333333 on white",
+    "White on navy blue",
+    "Black on a light yellow background"
+   ],
+   "answer": 0,
+   "explain": "The contrast is far too low, especially outdoors. Aim for at least 4.5 to 1 for body text.",
+   "variants": [
+    {
+     "prompt": "What does the browser do with the first line?",
+     "choices": [
+      "It is not a CSS comment: write /* main title */",
+      "It is a normal comment, accepted in any kind of file",
+      "It is displayed at the top of the page",
+      "It turns the title into plain text"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "<!-- main title -->\nh1 { color: navy; }"
+     },
+     "explain": "<!-- --> belongs to HTML. In a style sheet, notes go between /* and */."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-3:x:13",
+   "unitId": "css-start-3",
+   "prompt": "Which elements turn red?",
+   "choices": [
+    "Elements with sale placed inside a .card",
+    "Elements that have both classes at the same time",
+    "Elements with card or with sale",
+    "Only the first element with sale"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".card .sale { color: red; }"
+   },
+   "explain": "The space means inside. For both classes on the same element, write .card.sale.",
+   "variants": [
+    {
+     "prompt": "Which line is styled by this rule?",
+     "choices": [
+      "<p class=\"note\">Hello</p>",
+      "<div class=\"note\">Hello</div>",
+      "<p><b class=\"note\">Hello</b></p>",
+      "<p id=\"note\">Hello</p>"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "p.note { color: gray; }"
+     },
+     "explain": "Without a space, both conditions apply to the same element: a p that has the class note."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-3:x:14",
+   "unitId": "css-start-3",
+   "prompt": "What color is this paragraph: <p class=\"alert\">?",
+   "choices": [
+    "Red: a class is stronger than a tag name",
+    "Blue: the last rule of the file always wins",
+    "Purple: the two colors are mixed",
+    "Black: the two rules cancel each other"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".alert { color: red; }\np { color: blue; }"
+   },
+   "explain": "The order only matters between selectors of the same strength.",
+   "variants": [
+    {
+     "prompt": "This rule has no effect on <p class=\"price\">. Why?",
+     "choices": [
+      "The dot is missing before price",
+      "The word price is reserved in CSS",
+      "A paragraph cannot be green",
+      "The rule needs a second line"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "price { color: green; }"
+     },
+     "explain": "Without the dot, the browser looks for a <price> tag."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-3:x:15",
+   "unitId": "css-start-3",
+   "prompt": "The page appears without any style. What do you check first?",
+   "choices": [
+    "The path written in <link rel=\"stylesheet\">",
+    "The spelling of the title of the page",
+    "The number of classes used in the page",
+    "The size of the screen used by the visitor"
+   ],
+   "answer": 0,
+   "explain": "The Network tab of DevTools shows if style.css was found. A 404 means a wrong path.",
+   "variants": [
+    {
+     "prompt": "How many classes does this element have?",
+     "choices": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<a class=\"btn big btn-red\" href=\"/\">Go</a>"
+     },
+     "explain": "Classes are separated by spaces. The hyphen is a part of the name."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-3:x:16",
+   "unitId": "css-start-3",
+   "prompt": "Only the first level of the menu must be bold, not the sub-menus. Which selector do you use?",
+   "choices": [
+    ".menu > li > a",
+    ".menu li a",
+    ".menu, li, a",
+    ".menu.li.a"
+   ],
+   "answer": 0,
+   "explain": "> means directly inside. A space would also reach the links of the sub-menus.",
+   "variants": [
+    {
+     "prompt": "Which class name will age best?",
+     "choices": [
+      "product-card",
+      "blue-box-left",
+      "3columns",
+      "product card"
+     ],
+     "answer": 0,
+     "explain": "It describes the role. A digit at the start needs special writing, and a space makes two classes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-3:x:17",
+   "unitId": "css-start-3",
+   "prompt": "Where should you put the style of your 40 buttons?",
+   "choices": [
+    "In one class, .btn, used by all of them",
+    "In a style attribute, copied on each button",
+    "In 40 different ids, one per button",
+    "In an HTML comment above each button"
+   ],
+   "answer": 0,
+   "explain": "One edit then changes all the buttons at once.",
+   "variants": [
+    {
+     "prompt": "What does this rule do on a phone?",
+     "choices": [
+      "Little: a finger does not hover over a button",
+      "It makes the button navy all the time",
+      "It hides the button until the first tap",
+      "It opens the link as soon as the visitor scrolls"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".btn:hover { background: navy; }"
+     },
+     "explain": "Never hide useful information behind a hover: touch users may not see it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-4:x:14",
+   "unitId": "css-start-4",
+   "prompt": "What is the vertical space between the title and the text?",
+   "choices": [
+    "30px",
+    "50px",
+    "20px",
+    "10px"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": "h2 { margin-bottom: 20px; }\np { margin-top: 30px; }"
+   },
+   "explain": "Vertical margins of two neighbors collapse: the larger one wins. In flexbox or grid, they add up.",
+   "variants": [
+    {
+     "prompt": "What is the space between the two cards?",
+     "choices": [
+      "40px: margins do not collapse in flexbox",
+      "20px: the two margins collapse into one",
+      "0px: flexbox removes all the margins",
+      "10px: the margin is shared between the two cards"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".list { display: flex; flex-direction: column; }\n.card { margin: 20px 0; }"
+     },
+     "explain": "Collapsing only happens in the normal flow. In a flex container, use gap to set the space once."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-4:x:15",
+   "unitId": "css-start-4",
+   "prompt": "What is the total width of this card, borders included?",
+   "choices": [
+    "242px",
+    "200px",
+    "221px",
+    "240px"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".card {\n  width: 200px;\n  padding: 20px;\n  border: 1px solid;\n}"
+   },
+   "explain": "200 + 2 × 20 + 2 × 1. With box-sizing: border-box, it would be 200.",
+   "variants": [
+    {
+     "prompt": "How wide is the content of this card?",
+     "choices": [
+      "160px",
+      "200px",
+      "240px",
+      "180px"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".card {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n}"
+     },
+     "explain": "border-box includes the padding: 200 minus 20 on each side."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-4:x:16",
+   "unitId": "css-start-4",
+   "prompt": "How do you add 24px above a title without changing the other sides?",
+   "choices": [
+    "margin-top: 24px;",
+    "margin: 24px;",
+    "padding: 0 24px;",
+    "top-margin: 24px;"
+   ],
+   "answer": 0,
+   "explain": "margin: 24px would act on the four sides.",
+   "variants": [
+    {
+     "prompt": "Which side gets 30px?",
+     "choices": [
+      "Bottom",
+      "Top",
+      "Left",
+      "Right"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".box { margin: 10px 20px 30px 40px; }"
+     },
+     "explain": "The order is clockwise: top, right, bottom, left."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-4:x:17",
+   "unitId": "css-start-4",
+   "prompt": "You hide a message, but an empty space stays on the page. What did you use?",
+   "choices": [
+    "visibility: hidden",
+    "display: none !important",
+    "width: 0",
+    "color: none"
+   ],
+   "answer": 0,
+   "explain": "visibility keeps the place. display: none removes the box completely.",
+   "variants": [
+    {
+     "prompt": "A card has height: 100px. Its German text is longer. What happens?",
+     "choices": [
+      "The text goes past the bottom of the card",
+      "The card grows to contain the whole text",
+      "The text is made smaller and smaller until it fits",
+      "The end of the text is deleted"
+     ],
+     "answer": 0,
+     "explain": "A fixed height does not adapt. Remove it, or use min-height: 100px."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "css-start-4:x:18",
+   "unitId": "css-start-4",
+   "prompt": "A column must be 700px wide at most, and fit on a phone. What do you write?",
+   "choices": [
+    "max-width: 700px;",
+    "width: 700px;",
+    "min-width: 700px;",
+    "height: 700px;"
+   ],
+   "answer": 0,
+   "explain": "max-width sets a limit but lets the box shrink. width: 700px would overflow on a phone.",
+   "variants": [
+    {
+     "prompt": "Which declaration makes a round avatar from a square photo?",
+     "choices": [
+      "border-radius: 50%;",
+      "border: round;",
+      "display: circle;",
+      "corner-shape: circle;"
+     ],
+     "answer": 0,
+     "explain": "Half of the side on each corner draws a circle."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-3:x:9",
+   "unitId": "web-3",
+   "prompt": "What color is the first paragraph?",
+   "choices": [
+    "Black: it is the second child of the div",
+    "Red: it is the first paragraph",
+    "Red, and the second paragraph is red too",
+    "Black: nth-child starts at 0"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": "p:nth-child(1) { color: red; }\n/* <div><h2>Title</h2><p>One</p><p>Two</p></div> */"
+   },
+   "explain": "nth-child counts all the siblings, including the h2. Use p:first-of-type.",
+   "variants": [
+    {
+     "prompt": "Which rows are colored?",
+     "choices": [
+      "3, 6, 9 and so on",
+      "The first three only",
+      "1, 4, 7 and so on",
+      "Every row except the third"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "tr:nth-child(3n) { background: #eee; }"
+     },
+     "explain": "n takes the values 0, 1, 2…: 3n gives the multiples of 3."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-3:x:10",
+   "unitId": "web-3",
+   "prompt": "The ornament does not appear. What is missing?",
+   "choices": [
+    "content: \"\";",
+    "position: absolute;",
+    "an extra <span>",
+    "z-index: 1;"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".title::before {\n  width: 40px;\n  height: 4px;\n  background: red;\n  display: block;\n}"
+   },
+   "explain": "Without content, the pseudo-element is not created. An empty text is enough.",
+   "variants": [
+    {
+     "prompt": "What is the padding-top of the inner box, in pixels?",
+     "choices": [
+      "50",
+      "20",
+      "10",
+      "70"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".outer { width: 500px; height: 200px; }\n.inner { padding-top: 10%; }"
+     },
+     "explain": "Percentages of padding, even vertical, are calculated on the width of the container."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-3:x:11",
+   "unitId": "web-3",
+   "prompt": "Which selector is the strongest?",
+   "choices": [
+    "#menu a",
+    ".menu .item .link",
+    "nav ul li a.link",
+    "a.link:hover"
+   ],
+   "answer": 0,
+   "explain": "Compare the ids first: 1-0-1 beats any number of classes.",
+   "variants": [
+    {
+     "prompt": "The gradient does not show. Why?",
+     "choices": [
+      "A gradient is an image: use background-image",
+      "A gradient needs at least three different colors",
+      "The direction of the gradient is missing",
+      "Red and orange are too close to each other"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".hero { background-color: linear-gradient(red, orange); }"
+     },
+     "explain": "background-color accepts only a color. The short form background also works."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-3:x:12",
+   "unitId": "web-3",
+   "prompt": "Your rule is crossed out in the Styles panel. What does it mean?",
+   "choices": [
+    "Another rule wins for this property",
+    "The property does not exist in CSS",
+    "The rule is written in another file",
+    "The browser will apply it later on"
+   ],
+   "answer": 0,
+   "explain": "The winner is generally shown above. An unknown property has a warning sign.",
+   "variants": [
+    {
+     "prompt": "The menu inherits the color of the header, but not its border. Is it normal?",
+     "choices": [
+      "Yes: text settings are inherited, box settings are not",
+      "No: a child always inherits every property of its parent",
+      "Yes: only the first property written is inherited",
+      "No: the border should be inherited, unlike the color"
+     ],
+     "answer": 0,
+     "explain": "If you need it, border: inherit asks for it explicitly."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-3:x:13",
+   "unitId": "web-3",
+   "prompt": "How do you target only links to PDF files?",
+   "choices": [
+    "a[href$=\".pdf\"]",
+    "a.pdf-link-only",
+    "a:pdf",
+    "a > .pdf"
+   ],
+   "answer": 0,
+   "explain": "$= means ends with. ^= is starts with and *= is contains.",
+   "variants": [
+    {
+     "prompt": "What happens with this rule if the page has no other style?",
+     "choices": [
+      "Nothing visible: body has no fixed height",
+      "The panel takes the full height of the screen",
+      "The panel is 100 pixels high",
+      "The text is stretched vertically"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".panel { height: 100%; }\n/* <body><div class=\"panel\">Hi</div></body> */"
+     },
+     "explain": "A percentage needs a parent with a known height. Use min-height: 100dvh for a full screen."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-2:x:106",
+   "unitId": "web-css-2",
+   "prompt": "How many columns are there if .grid is 700px wide?",
+   "choices": [
+    "3",
+    "6",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n/* the grid contains 6 cards */"
+   },
+   "explain": "Three columns of 200px fit in 700px, four would need 800. Each then grows to about 233px.",
+   "variants": [
+    {
+     "prompt": "How wide is the second column?",
+     "choices": [
+      "380px",
+      "400px",
+      "333px",
+      "500px"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".page {\n  display: grid;\n  width: 1000px;\n  grid-template-columns: 200px 1fr 1fr;\n  gap: 20px;\n}"
+     },
+     "explain": "1000 minus 200 minus two gaps of 20 leaves 760, shared between two fr."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-2:x:107",
+   "unitId": "web-css-2",
+   "prompt": "Where do the buttons go?",
+   "choices": [
+    "Stacked, against the right side",
+    "Stacked, against the bottom",
+    "In a row, against the right side",
+    "In a row, against the bottom"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".bar {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n}"
+   },
+   "explain": "In a column, the main axis is vertical, so align-items acts horizontally.",
+   "variants": [
+    {
+     "prompt": "The search field must fill the space left by the button. What do you add to the field?",
+     "choices": [
+      "flex: 1;",
+      "width: 100vw;",
+      "float: right;",
+      "justify-content: center;"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".bar { display: flex; }"
+     },
+     "explain": "flex: 1 gives it all the free space. The button keeps its size."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-2:x:108",
+   "unitId": "web-css-2",
+   "prompt": "On a phone, a button at the bottom of a 100vh screen is hidden by the browser bar. What do you write?",
+   "choices": [
+    "min-height: 100dvh;",
+    "min-height: 110vh;",
+    "height: 100%;",
+    "min-height: 100screen;"
+   ],
+   "answer": 0,
+   "explain": "dvh follows the visible height, with or without the address bar.",
+   "variants": [
+    {
+     "prompt": "Following the mobile-first method, what does the main part of the style sheet describe?",
+     "choices": [
+      "The small screen, then min-width queries add columns",
+      "The large screen, then max-width queries remove columns",
+      "Both screens, in two completely separate files",
+      "The most recent phone, measured in pixels"
+     ],
+     "answer": 0,
+     "explain": "Simple styles come first, and the larger screens get the additions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-2:x:109",
+   "unitId": "web-css-2",
+   "prompt": "In a flex row, a long text without spaces pushes the button off the screen, although .text has flex: 1. Which line helps?",
+   "choices": [
+    ".text { min-width: 0; overflow-wrap: anywhere; }",
+    ".text { max-width: 100vw; font-weight: normal; }",
+    ".row { align-items: center; margin-right: 0; }",
+    ".row { flex-direction: row; padding-right: 20px; }"
+   ],
+   "answer": 0,
+   "explain": "A flex item refuses to go under the width of its content, unless you set min-width: 0.",
+   "variants": [
+    {
+     "prompt": "Ten tags in a flex row are squeezed together. What do you add to the container?",
+     "choices": [
+      "flex-wrap: wrap;",
+      "flex: none;",
+      "align-items: stretch;",
+      "overflow: visible;"
+     ],
+     "answer": 0,
+     "explain": "By default, everything stays on a single line. wrap creates new lines when needed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-2:x:110",
+   "unitId": "web-css-2",
+   "prompt": "In a row of cards, prices must align although the titles have different lengths. What is made for this?",
+   "choices": [
+    "subgrid, so that the cards share the same rows",
+    "float: left on each of the price elements",
+    "z-index, so that the prices are all on top",
+    "a larger font for the cards that have shorter titles"
+   ],
+   "answer": 0,
+   "explain": "Each card reuses the rows of the parent grid. All recent browsers support it.",
+   "variants": [
+    {
+     "prompt": "How do you center one element in a box, in both directions?",
+     "choices": [
+      "display: flex; justify-content: center; align-items: center;",
+      "display: flex; text-align: center; vertical-align: center;",
+      "display: block; margin: center; padding: center auto;",
+      "display: inline; justify-content: middle; align: middle;"
+     ],
+     "answer": 0,
+     "explain": "One setting per axis. With grid, place-items: center does both."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-3:x:1",
+   "unitId": "web-css-3",
+   "prompt": "The badge must stay in the corner of the card, but it goes to the corner of the page. What is missing?",
+   "choices": [
+    "position: relative; on the card",
+    "z-index: 1; on the badge",
+    "display: flex; on the card",
+    "float: right; on the badge"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".badge { position: absolute; top: 0; right: 0; }"
+   },
+   "explain": "An absolute element looks for the nearest positioned ancestor. Without one, it uses the page.",
+   "variants": [
+    {
+     "prompt": "This title does not stick when you scroll. What is missing?",
+     "choices": [
+      "top: 0;",
+      "z-index: 10;",
+      "display: block;",
+      "width: 100%;"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "h2 { position: sticky; }"
+     },
+     "explain": "sticky needs to know at which edge to stop. An ancestor with overflow: hidden can also prevent it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-3:x:2",
+   "unitId": "web-css-3",
+   "prompt": "Which declaration creates a stacking context on a parent, often by surprise?",
+   "choices": [
+    "opacity: 0.99;",
+    "color: black;",
+    "margin: 0;",
+    "font-weight: bold;"
+   ],
+   "answer": 0,
+   "explain": "opacity below 1, transform and filter do it too. The z-index of the children is then locked inside.",
+   "variants": [
+    {
+     "prompt": "The menu has z-index: 9999 but the banner covers it. Why?",
+     "choices": [
+      "The header is a closed group, placed under the banner",
+      "9999 is above the limit that browsers accept",
+      "An absolute element cannot have a z-index",
+      "The banner comes later in the file, so it always wins"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "header { position: relative; z-index: 1; }\nheader .menu { position: absolute; z-index: 9999; }\n.banner { position: relative; z-index: 2; }"
+     },
+     "explain": "The 9999 only counts inside the header, which is at level 1. Raise the header."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-3:x:3",
+   "unitId": "web-css-3",
+   "prompt": "The text stays invisible for two seconds while the font loads. What do you add?",
+   "choices": [
+    "font-display: swap;",
+    "font-weight: 400;",
+    "visibility: visible;",
+    "font-size-adjust: 1;"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": "@font-face {\n  font-family: Brand;\n  src: url(brand.woff2);\n}"
+   },
+   "explain": "The text appears immediately with a spare font. The change is less visible if the two fonts are close.",
+   "variants": [
+    {
+     "prompt": "What color is the text for a visitor in dark mode?",
+     "choices": [
+      "#eee",
+      "#222",
+      "A mix of the two",
+      "Black, the default"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ":root { color-scheme: light dark; }\np { color: light-dark(#222, #eee); }"
+     },
+     "explain": "The first value is for light mode, the second for dark mode. color-scheme must be declared."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-3:x:4",
+   "unitId": "web-css-3",
+   "prompt": "A visitor has asked their system to reduce motion. What do you do?",
+   "choices": [
+    "Replace the big movements with a simple fade, or nothing",
+    "Show them a message that asks them to change the setting",
+    "Play the same animations, but twice as fast",
+    "Send them to a page without images"
+   ],
+   "answer": 0,
+   "explain": "For some people, movement causes dizziness or nausea. prefers-reduced-motion lets you adapt.",
+   "variants": [
+    {
+     "prompt": "You want a clear outline for keyboard users only. Which selector do you use?",
+     "choices": [
+      "button:focus-visible",
+      "button:hover:not(a)",
+      "button:active",
+      "button:visited"
+     ],
+     "answer": 0,
+     "explain": "The browser shows it when the keyboard is used. After a mouse click on a button, it usually does not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-3:x:5",
+   "unitId": "web-css-3",
+   "prompt": "What is the advantage of a variable font?",
+   "choices": [
+    "One file contains all the weights",
+    "It changes on each visit",
+    "It works without any file to download",
+    "It translates the text by itself"
+   ],
+   "answer": 0,
+   "explain": "You avoid loading a file for regular, another for bold, and so on.",
+   "variants": [
+    {
+     "prompt": "What does this declaration give?",
+     "choices": [
+      "A light gray",
+      "A very dark gray",
+      "Pure black",
+      "Pure white"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".btn { background: color-mix(in srgb, black 20%, white); }"
+     },
+     "explain": "20% black and 80% white: the result is light. It is handy to create paler shades of a brand color."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-4:x:9",
+   "unitId": "web-css-4",
+   "prompt": "How wide is the box in a 500px container?",
+   "choices": [
+    "500px: the line is invalid and ignored",
+    "400px: 100% minus 100px",
+    "600px: the two values are added",
+    "100px: only the last value is read"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": ".main { width: calc(100% -100px); }"
+   },
+   "explain": "A space is required on both sides of the minus sign: calc(100% - 100px).",
+   "variants": [
+    {
+     "prompt": "How wide is the box in a 500px container?",
+     "choices": [
+      "300px",
+      "250px",
+      "275px",
+      "350px"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".main { width: calc(50% + 2 * 25px); }"
+     },
+     "explain": "50% of 500 is 250, plus 50. Multiplication comes before addition."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-4:x:10",
+   "unitId": "web-css-4",
+   "prompt": "Which animation is the smoothest on a small phone?",
+   "choices": [
+    "transform: translateX(100px)",
+    "left: 100px, with position: absolute",
+    "margin-left: 100px",
+    "width: 100px"
+   ],
+   "answer": 0,
+   "explain": "transform and opacity avoid recalculating the layout at each frame.",
+   "variants": [
+    {
+     "prompt": "Where does the box end up?",
+     "choices": [
+      "100px lower: its horizontal axis has turned too",
+      "100px to the right, and then turned on itself there",
+      "100px higher, and upside down",
+      "At the same place, because the two cancel out"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".box { transform: rotate(90deg) translateX(100px); }"
+     },
+     "explain": "After the quarter turn, the X axis points down. Write translateX first to go to the right."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-4:x:11",
+   "unitId": "web-css-4",
+   "prompt": "A long web address in a comment creates a horizontal scroll on mobile. Which line fixes it?",
+   "choices": [
+    "overflow-wrap: anywhere;",
+    "text-align: justify-all;",
+    "white-space: nowrap;",
+    "letter-spacing: -1px;"
+   ],
+   "answer": 0,
+   "explain": "It lets the browser cut inside a word when there is no other way.",
+   "variants": [
+    {
+     "prompt": "The digits of a countdown make the text shake. What do you use?",
+     "choices": [
+      "font-variant-numeric: tabular-nums;",
+      "text-transform: uppercase !important;",
+      "font-weight: bold;",
+      "font-size-adjust: from-font;"
+     ],
+     "answer": 0,
+     "explain": "In many fonts, 1 is narrower than 8. Tabular digits all have the same width."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-4:x:12",
+   "unitId": "web-css-4",
+   "prompt": "The site will exist in Arabic, which is read from right to left. Which declaration adapts by itself?",
+   "choices": [
+    "margin-inline-start: 16px;",
+    "margin: 0 0 0 16px;",
+    "padding-right: 16px;",
+    "text-align: start 16px;"
+   ],
+   "answer": 0,
+   "explain": "start is the left in English and the right in Arabic.",
+   "variants": [
+    {
+     "prompt": "The crop of the portraits cuts off the heads. What do you change?",
+     "choices": [
+      "object-position: top;",
+      "object-fit: scale-down;",
+      "aspect-ratio: 1;",
+      "overflow: visible;"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".portrait {\n  width: 200px; height: 200px;\n  object-fit: cover;\n}"
+     },
+     "explain": "By default, the crop keeps the center. fill would distort the face."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-4:x:13",
+   "unitId": "web-css-4",
+   "prompt": "A three-line title ends with one lonely word. What is made for this?",
+   "choices": [
+    "text-wrap: balance;",
+    "text-align: center;",
+    "word-spacing: 4px;",
+    "white-space: pre;"
+   ],
+   "answer": 0,
+   "explain": "It evens out the length of the lines. All recent browsers support it.",
+   "variants": [
+    {
+     "prompt": "Product descriptions must show two lines, then an ellipsis. What do you use?",
+     "choices": [
+      "-webkit-line-clamp: 2, with its companion lines",
+      "text-overflow: ellipsis alone",
+      "height: 2 lines, together with overflow: scroll",
+      "max-lines: 2, in all browsers"
+     ],
+     "answer": 0,
+     "explain": "text-overflow alone works on a single line. Despite its prefix, line-clamp works in all browsers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-5:x:9",
+   "unitId": "web-css-5",
+   "prompt": "What color is the button?",
+   "choices": [
+    "Green: it is outside the layers",
+    "Red: an id beats a class",
+    "Black: the rules cancel each other",
+    "Red, then green on hover"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "css",
+    "src": "@layer base {\n  #buy { color: red; }\n}\n.btn { color: green; }\n/* <a id=\"buy\" class=\"btn\"> */"
+   },
+   "explain": "Layers are compared before the strength of the selectors, and unlayered styles win.",
+   "variants": [
+    {
+     "prompt": "The card never changes, whatever its width. What is missing?",
+     "choices": [
+      "container-type: inline-size; on a parent",
+      "container-type: inline-size; on the .card itself",
+      "a viewport meta tag in the head of the page",
+      "the word screen after @container"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".card { display: block; }\n@container (min-width: 400px) {\n  .card { display: flex; }\n}"
+     },
+     "explain": "The query measures an ancestor declared as a container, never the element itself."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-5:x:10",
+   "unitId": "web-css-5",
+   "prompt": "A tooltip must stay attached to its button when the page scrolls or shrinks. What is the native solution?",
+   "choices": [
+    "Anchor positioning",
+    "A very high z-index",
+    "A media query per screen",
+    "A margin in pixels"
+   ],
+   "answer": 0,
+   "explain": "anchor-name on the button, position-anchor on the tooltip. All major browsers have had it since December 2026.",
+   "variants": [
+    {
+     "prompt": "How do you show a fade between two pages of the same site, without a framework?",
+     "choices": [
+      "With this rule in the CSS of both pages",
+      "With this rule and a script on each link",
+      "It is impossible: a new page is always abrupt",
+      "With an iframe that contains the two pages"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": "@view-transition { navigation: auto; }"
+     },
+     "explain": "The browser animates between the two pages. An older one changes page as usual."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-5:x:11",
+   "unitId": "web-css-5",
+   "prompt": "A feature is Baseline Newly available. What does it mean?",
+   "choices": [
+    "It works in the current version of all major browsers",
+    "It works in Chrome today, and soon in the other browsers",
+    "It has worked everywhere for more than ten years",
+    "It is planned, but no browser has it yet"
+   ],
+   "answer": 0,
+   "explain": "Visitors with an old phone may not have it. Widely available comes 30 months later.",
+   "variants": [
+    {
+     "prompt": "What does this bar do?",
+     "choices": [
+      "It grows as the reader scrolls down",
+      "It grows for one second on page load",
+      "It grows each time the mouse moves",
+      "It stays full: the duration is missing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "css",
+      "src": ".bar {\n  transform-origin: left;\n  animation: grow linear;\n  animation-timeline: scroll();\n}\n@keyframes grow { from { transform: scaleX(0); } }"
+     },
+     "explain": "The timeline is the scroll position, not the time. It is a reading progress bar without JavaScript."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-5:x:12",
+   "unitId": "web-css-5",
+   "prompt": "You use a very recent CSS feature for a visual effect. What is the safe approach?",
+   "choices": [
+    "The page stays usable where the effect does not exist",
+    "You block all the visitors whose browser is a little too old",
+    "You wait ten years before using anything new",
+    "You copy the effect in JavaScript for everyone"
+   ],
+   "answer": 0,
+   "explain": "It is progressive enhancement. CSS helps: what is unknown is ignored.",
+   "variants": [
+    {
+     "prompt": "How do you find the CSS that a page does not use?",
+     "choices": [
+      "With the Coverage tab of DevTools",
+      "With the HTML validator of the W3C",
+      "With the number of lines in the file",
+      "With the private mode of the browser"
+     ],
+     "answer": 0,
+     "explain": "Check several pages and states before deleting: a rule may be used only when a menu is open."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-css-5:x:13",
+   "unitId": "web-css-5",
+   "prompt": "The images of a card must have a border, but not those of the article inside it. What limits the style?",
+   "choices": [
+    "@scope (.card) to (.article)",
+    "@media (.card) and (.article)",
+    "@layer card, article",
+    "@import .card not .article"
+   ],
+   "answer": 0,
+   "explain": "The second selector is the stop: beyond it, the styles do not apply.",
+   "variants": [
+    {
+     "prompt": "Why name colors and spaces, as in --space-m: 16px?",
+     "choices": [
+      "To change the design in one place only",
+      "To make the page load faster on phones",
+      "To forbid the use of other values",
+      "To translate the style sheet into Sass"
+     ],
+     "answer": 0,
+     "explain": "These design tokens are shared by the designers and the developers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-1:x:12",
+   "unitId": "js-start-1",
+   "prompt": "What does this script print?",
+   "choices": [
+    "Nothing: the script does not start",
+    "Start, then an error",
+    "Start, then Middle",
+    "Start, then Middle, then an error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "console.log(\"Start\");\nconsole.log(\"Middle\";"
+   },
+   "explain": "A missing bracket is a SyntaxError: the engine refuses the whole file, even the correct lines.",
+   "variants": [
+    {
+     "prompt": "What does this script print?",
+     "choices": [
+      "Start, then an error",
+      "Nothing: the script does not start",
+      "Start, then Middle",
+      "An error, then Start"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Start\");\ncosole.log(\"Middle\");"
+     },
+     "explain": "The code is correctly written, so it starts. The unknown name cosole stops it at line 2 with a ReferenceError."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-1:x:13",
+   "unitId": "js-start-1",
+   "prompt": "Which line works?",
+   "choices": [
+    "console.log(\"It’s late\");",
+    "console.log('It’s late');",
+    "console.log(\"It’s late');",
+    "console.log(It’s late);"
+   ],
+   "answer": 0,
+   "explain": "In the second line, the apostrophe closes the text after It. Double quotes around the text avoid that.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Total: 5",
+      "Total: 2 + 3",
+      "Total:5",
+      "\"Total:\", 5"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Total:\", 2 + 3);"
+     },
+     "explain": "The comma separates two values. The calculation is outside the quotes, so it is done."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-1:x:14",
+   "unitId": "js-start-1",
+   "prompt": "The console says: Uncaught ReferenceError: totl is not defined, app.js:12. What do you do?",
+   "choices": [
+    "Open line 12 and check the spelling of totl",
+    "Reload the page twelve times to erase the error",
+    "Delete the file app.js and write it again",
+    "Add quotes around every word of the file"
+   ],
+   "answer": 0,
+   "explain": "The message gives the kind of problem, the name and the place. Here, it is probably total.",
+   "variants": [
+    {
+     "prompt": "Where do the messages of console.log appear?",
+     "choices": [
+      "In the Console tab of the browser tools",
+      "At the top of the page, in small letters",
+      "In an email sent to the developer",
+      "In the title of the browser tab"
+     ],
+     "answer": 0,
+     "explain": "Visitors do not see them. Press F12 to open the tools."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-1:x:15",
+   "unitId": "js-start-1",
+   "prompt": "A course is called Java for beginners. Will it teach you to animate a web page?",
+   "choices": [
+    "No: Java is another language",
+    "Yes: Java is the short name of JavaScript",
+    "Yes, but only for old web pages",
+    "No: web pages cannot be animated"
+   ],
+   "answer": 0,
+   "explain": "The two names look alike, nothing more. Look for a JavaScript course.",
+   "variants": [
+    {
+     "prompt": "How do you load the file app.js in a page?",
+     "choices": [
+      "<script src=\"app.js\"></script>",
+      "<script href=\"app.js\"></script>",
+      "<link src=\"app.js\">",
+      "<js file=\"app.js\"></js>"
+     ],
+     "answer": 0,
+     "explain": "script uses src. The closing tag is required, even when the element is empty."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-2:x:12",
+   "unitId": "js-start-2",
+   "prompt": "What does this print?",
+   "choices": [
+    "5",
+    "9",
+    "14",
+    "undefined"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "let a = 5;\nlet b = a;\na = 9;\nconsole.log(b);"
+   },
+   "explain": "b received the value 5, not a link to a. Changing a later has no effect on b.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "30",
+      "20",
+      "15",
+      "25"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "let total = 10;\ntotal += 5;\ntotal = total * 2;\nconsole.log(total);"
+     },
+     "explain": "10 + 5 = 15, then 15 × 2 = 30."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-2:x:13",
+   "unitId": "js-start-2",
+   "prompt": "What happens with this script?",
+   "choices": [
+    "An error: score is declared twice",
+    "It prints 8, the last value",
+    "It prints 5, the first value",
+    "It prints 5, then 8"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "let score = 5;\nlet score = 8;\nconsole.log(score);"
+   },
+   "explain": "To change a value, write score = 8 without let.",
+   "variants": [
+    {
+     "prompt": "What happens with this script?",
+     "choices": [
+      "An error: price is read too early",
+      "It prints 20",
+      "It prints price",
+      "It prints 20, the value of price"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(price);\nlet price = 20;"
+     },
+     "explain": "ReferenceError: Cannot access 'price' before initialization. Move the first line down."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-2:x:14",
+   "unitId": "js-start-2",
+   "prompt": "Which of these names is accepted?",
+   "choices": [
+    "price2",
+    "2price",
+    "my-price",
+    "my price"
+   ],
+   "answer": 0,
+   "explain": "A digit cannot come first. A hyphen is read as a minus sign.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "name",
+      "Ana",
+      "\"name\"",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const name = \"Ana\";\nconsole.log(\"name\");"
+     },
+     "explain": "The quotes make it a text. Without them, the value Ana would be displayed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-2:x:15",
+   "unitId": "js-start-2",
+   "prompt": "Which declaration fits a VAT rate that never changes in the script?",
+   "choices": [
+    "const vat = 0.2;",
+    "let vat = 0.2;",
+    "var vat = 0.2;",
+    "vat = 0.2;"
+   ],
+   "answer": 0,
+   "explain": "const says that the value will not change, and blocks an accidental change.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "milk milk",
+      "milk tea",
+      "tea milk",
+      "tea tea"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "let left = \"tea\";\nlet right = \"milk\";\nleft = right;\nright = left;\nconsole.log(left, right);"
+     },
+     "explain": "After line 3, tea is lost. To swap, write [left, right] = [right, left];"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-2:x:16",
+   "unitId": "js-start-2",
+   "prompt": "An AI gives you code full of var. What do you do?",
+   "choices": [
+    "Replace it with const, or let if the value changes",
+    "Keep it: var is the most recent declaration",
+    "Delete the lines that contain var",
+    "Put the word var in capital letters"
+   ],
+   "answer": 0,
+   "explain": "var dates from before 2015 and ignores blocks. The code works, but its traps are well known.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "string",
+      "number",
+      "five",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "let x = 5;\nx = \"five\";\nconsole.log(typeof x);"
+     },
+     "explain": "JavaScript lets a variable change its type. typeof gives the type of the current value."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-3:x:12",
+   "unitId": "js-start-3",
+   "prompt": "A form gives \"20\" and \"5\". Which line prints 25?",
+   "choices": [
+    "console.log(Number(\"20\") + Number(\"5\"));",
+    "console.log(\"20\" + \"5\");",
+    "console.log(\"20 + 5\");",
+    "console.log(Number(\"20\" + \"5\") + Number(\"0\"));"
+   ],
+   "answer": 0,
+   "explain": "Convert each value first. The last line converts \"205\", already glued.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "51 10",
+      "6 10",
+      "51 52",
+      "6 55"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "let quantity = \"5\";\nconsole.log(quantity + 1, quantity * 2);"
+     },
+     "explain": "+ glues as soon as there is a text. * converts the text into a number first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-3:x:13",
+   "unitId": "js-start-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "5",
+    "3",
+    "4",
+    "An error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "let name = \" ana \";\nname.trim();\nconsole.log(name.length);"
+   },
+   "explain": "trim gives a new text, which is lost here. Write name = name.trim();",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "false",
+      "true",
+      "Free",
+      "0"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"Free delivery\".includes(\"free\"));"
+     },
+     "explain": "Capital letters count. Compare in lowercase: text.toLowerCase().includes(\"free\")."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-3:x:14",
+   "unitId": "js-start-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "9.901",
+    "10.90",
+    "10.9",
+    "11"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "let price = 9.9;\nlet label = price.toFixed(2);\nconsole.log(label + 1);"
+   },
+   "explain": "toFixed returns a text, so + glues. Do all the calculations before formatting.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "false",
+      "true",
+      "0.3",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(0.1 + 0.2 === 0.3);"
+     },
+     "explain": "The sum is 0.30000000000000004. For money, count in cents, with whole numbers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-3:x:15",
+   "unitId": "js-start-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "Infinity",
+    "0",
+    "An error",
+    "NaN"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "console.log(10 / 0);"
+   },
+   "explain": "JavaScript does not stop. Check the divisor before dividing.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3 3 4",
+      "4 3 3",
+      "3 4 4",
+      "4 4 3"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(Math.floor(3.9), Math.round(3.2), Math.ceil(3.2));"
+     },
+     "explain": "floor goes down, round goes to the nearest, ceil goes up."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-3:x:16",
+   "unitId": "js-start-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "Hello ${name}",
+    "Hello Léa",
+    "Hello name",
+    "An error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const name = \"Léa\";\nconsole.log(\"Hello ${name}\");"
+   },
+   "explain": "${ } only works between backticks, not between double quotes.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "NaN",
+      "12",
+      "12 euros",
+      "0"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(Number(\"12 euros\"));"
+     },
+     "explain": "Number wants the whole text to be a number. parseInt(\"12 euros\") would give 12."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-4:x:12",
+   "unitId": "js-start-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "Match",
+    "No match",
+    "Nothing",
+    "An error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const color = \"green\";\nif (color === \"red\" || \"blue\") {\n  console.log(\"Match\");\n} else {\n  console.log(\"No match\");\n}"
+   },
+   "explain": "\"blue\" alone is a non-empty text, so it counts as true. Write color === \"red\" || color === \"blue\".",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true",
+      "false",
+      "An error",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const x = 10;\nconsole.log(1 < x < 5);"
+     },
+     "explain": "1 < 10 is true, then true < 5 becomes 1 < 5: true. Write x > 1 && x < 5."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-4:x:13",
+   "unitId": "js-start-4",
+   "prompt": "A customer spends 120. What does this print?",
+   "choices": [
+    "Silver",
+    "Gold",
+    "Silver, then Gold",
+    "Nothing"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const amount = 120;\nif (amount > 50) {\n  console.log(\"Silver\");\n} else if (amount > 100) {\n  console.log(\"Gold\");\n}"
+   },
+   "explain": "The first true condition wins, and the others are not read. Put the test on 100 first.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Order sent",
+      "Nothing",
+      "Thanks, then Order sent",
+      "Thanks"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const paid = false;\nif (paid)\n  console.log(\"Thanks\");\n  console.log(\"Order sent\");"
+     },
+     "explain": "Without braces, only the first line depends on the if. The indentation is misleading."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-4:x:14",
+   "unitId": "js-start-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "0 euro, then 20 euros",
+    "0 euro",
+    "0 euro, 20 euros, then Unknown",
+    "20 euros"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const plan = \"free\";\nswitch (plan) {\n  case \"free\":\n    console.log(\"0 euro\");\n  case \"pro\":\n    console.log(\"20 euros\");\n    break;\n  default:\n    console.log(\"Unknown\");\n}"
+   },
+   "explain": "There is no break after the first case, so the next one runs too, until its break.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Sold out",
+      "In stock",
+      "0",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const stock = 0;\nconsole.log(stock ? \"In stock\" : \"Sold out\");"
+     },
+     "explain": "0 counts as false, so the part after the colon is chosen."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-4:x:15",
+   "unitId": "js-start-4",
+   "prompt": "The offer is for people aged 18 or over. Which condition is right?",
+   "choices": [
+    "age >= 18",
+    "age > 18",
+    "age === 18",
+    "age => 18"
+   ],
+   "answer": 0,
+   "explain": "With > 18, a person who is exactly 18 would be refused. => is not a comparison.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Please fill in your email",
+      "Nothing: an empty text is a value",
+      "true",
+      "An error: ! needs a number"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const email = \"\";\nif (!email) {\n  console.log(\"Please fill in your email\");\n}"
+     },
+     "explain": "An empty text counts as false, and ! turns it into true."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-4:x:16",
+   "unitId": "js-start-4",
+   "prompt": "Which condition means: logged in, but without a subscription?",
+   "choices": [
+    "isLogged && !hasPlan",
+    "!isLogged && hasPlan",
+    "isLogged || !hasPlan",
+    "!(isLogged && hasPlan)"
+   ],
+   "answer": 0,
+   "explain": "The last one is also true for a visitor who is not logged in.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true false",
+      "true true",
+      "false false",
+      "false true"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"5\" == 5, \"5\" === 5);"
+     },
+     "explain": "Two signs convert before comparing, three signs also compare the type."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-5:x:12",
+   "unitId": "js-start-5",
+   "prompt": "What does this print?",
+   "choices": [
+    "30",
+    "60",
+    "10",
+    "0"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const prices = [10, 20, 30];\nlet total;\nfor (const p of prices) {\n  total = 0;\n  total += p;\n}\nconsole.log(total);"
+   },
+   "explain": "total goes back to 0 at each turn, so only the last price remains. Set it to 0 before the loop.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Ana, Leo, then undefined",
+      "Ana, then Leo",
+      "Ana only",
+      "Ana, Leo, then an error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const names = [\"Ana\", \"Leo\"];\nfor (let i = 0; i <= names.length; i++) {\n  console.log(names[i]);\n}"
+     },
+     "explain": "<= makes a third turn, where position 2 does not exist. Use < names.length."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-5:x:13",
+   "unitId": "js-start-5",
+   "prompt": "What does this print?",
+   "choices": [
+    "Ana 2",
+    "Mia 2",
+    "Ana 3",
+    "Mia 3"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const queue = [\"Ana\", \"Leo\", \"Mia\"];\nconst first = queue.shift();\nconsole.log(first, queue.length);"
+   },
+   "explain": "shift takes the first item out of the list and gives it back. pop would take Mia.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "-1",
+      "0",
+      "undefined",
+      "false"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const langs = [\"fr\", \"en\"];\nconsole.log(langs.indexOf(\"de\"));"
+     },
+     "explain": "-1 means not found. Watch out: in an if, -1 counts as true. Prefer includes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-5:x:14",
+   "unitId": "js-start-5",
+   "prompt": "What does this print?",
+   "choices": [
+    "0, then 1",
+    "tea, then milk",
+    "1, then 2",
+    "tea milk"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "for (const x in [\"tea\", \"milk\"]) {\n  console.log(x);\n}"
+   },
+   "explain": "in gives the positions. To get the values, write of.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "4, then 7",
+      "4 only",
+      "4, -1, then 7",
+      "-1 only"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "for (const n of [4, -1, 7]) {\n  if (n < 0) continue;\n  console.log(n);\n}"
+     },
+     "explain": "continue skips the rest of this turn. With break, the loop would stop after 4."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-5:x:15",
+   "unitId": "js-start-5",
+   "prompt": "The tab freezes with this code. Why?",
+   "choices": [
+    "i never changes, so the condition stays true",
+    "while can only be used with a list",
+    "The console refuses to show three numbers",
+    "The variable i must be declared with const"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "let i = 0;\nwhile (i < 3) {\n  console.log(i);\n}"
+   },
+   "explain": "Add i++ in the block. A loop must always move toward its end.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "14",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(\"tea,milk,sugar\".split(\",\").length);"
+     },
+     "explain": "split cuts at each comma: two commas make three pieces."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-5:x:16",
+   "unitId": "js-start-5",
+   "prompt": "How do you read the last item of the list colors, whatever its size?",
+   "choices": [
+    "colors.at(-1)",
+    "colors[-1]",
+    "colors[colors.length]",
+    "colors.last"
+   ],
+   "answer": 0,
+   "explain": "colors[-1] gives undefined in JavaScript. colors[colors.length - 1] works too.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "a-z-c",
+      "z-b-c",
+      "a-b-z",
+      "a-z-b-c"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const list = [\"a\", \"b\", \"c\"];\nlist[1] = \"z\";\nconsole.log(list.join(\"-\"));"
+     },
+     "explain": "Position 1 is the second item. Its value is replaced, not inserted."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-6:x:12",
+   "unitId": "js-start-6",
+   "prompt": "What does this print?",
+   "choices": [
+    "5, then undefined",
+    "5, then 5",
+    "5 only",
+    "undefined, then 5"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "function total(a, b) {\n  console.log(a + b);\n}\nconst result = total(2, 3);\nconsole.log(result);"
+   },
+   "explain": "The function displays 5 but returns nothing, so result is undefined. Use return a + b.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "NaN",
+      "2",
+      "undefined",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2));"
+     },
+     "explain": "b is undefined, and 2 + undefined is not a number. A default value, b = 0, would give 2."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-6:x:13",
+   "unitId": "js-start-6",
+   "prompt": "What does this print?",
+   "choices": [
+    "undefined",
+    "20",
+    "An error",
+    "Nothing"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "function getPrice() {\n  return\n    20;\n}\nconsole.log(getPrice());"
+   },
+   "explain": "A line break after return ends the instruction. Write return 20; on one line.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "FR 5",
+      "undefined 5",
+      "5 FR",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "function ship(price, country = \"FR\") {\n  return country + \" \" + price;\n}\nconsole.log(ship(5));"
+     },
+     "explain": "The second value is missing, so the default one is used."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-6:x:14",
+   "unitId": "js-start-6",
+   "prompt": "The function save runs as soon as the page loads, not on the click. Which line fixes it?",
+   "choices": [
+    "button.addEventListener(\"click\", save);",
+    "button.addEventListener(save(), \"click\");",
+    "button.addEventListener(\"click\", \"save\");",
+    "button.addEventListener(\"click\", save()());"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "button.addEventListener(\"click\", save());"
+   },
+   "explain": "With parentheses, save runs at once. Without them, you give the function itself.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "undefined",
+      "number",
+      "42",
+      "secret"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "function test() {\n  let secret = 42;\n}\ntest();\nconsole.log(typeof secret);"
+     },
+     "explain": "secret only exists inside the function. Outside, the name is unknown."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-6:x:15",
+   "unitId": "js-start-6",
+   "prompt": "What does this print?",
+   "choices": [
+    "5",
+    "10",
+    "5, then 10",
+    "undefined"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "function price(age) {\n  if (age < 12) return 5;\n  return 10;\n}\nconsole.log(price(8));"
+   },
+   "explain": "The first return ends the function. There is no need for an else.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "8",
+      "4",
+      "undefined",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const double = function (n) { return n * 2; };\nconst twice = double;\nconsole.log(twice(4));"
+     },
+     "explain": "A function is a value: twice and double are two names for the same one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-start-6:x:16",
+   "unitId": "js-start-6",
+   "prompt": "A function is called loadCleanAndSaveOrders. What is the best improvement?",
+   "choices": [
+    "Cut it into three functions with one job each",
+    "Give it a shorter name, such as doIt",
+    "Add a comment that explains the long name",
+    "Write all its lines in a single one"
+   ],
+   "answer": 0,
+   "explain": "Each part can then be tested and reused separately.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "0.2",
+      "5",
+      "20",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "function divide(a, b) { return a / b; }\nconsole.log(divide(2, 10));"
+     },
+     "explain": "The values are matched by position: 2 is divided by 10."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-4:x:9",
+   "unitId": "web-4",
+   "prompt": "Which value counts as false in an if?",
+   "choices": [
+    "\"\"",
+    "\"false\"",
+    "\"0\"",
+    "[]"
+   ],
+   "answer": 0,
+   "explain": "Only the empty text is falsy. \"0\" and \"false\" are non-empty texts.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "Found",
+      "No results",
+      "Nothing",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const results = [];\nif (results) {\n  console.log(\"Found\");\n} else {\n  console.log(\"No results\");\n}"
+     },
+     "explain": "An empty array is an object, so it counts as true. Test results.length === 0."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-4:x:10",
+   "unitId": "web-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "false true",
+    "true true",
+    "true false",
+    "false false"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const x = Number(\"abc\");\nconsole.log(x === NaN, Number.isNaN(x));"
+   },
+   "explain": "NaN is different from everything, even from itself. Only Number.isNaN gives the right answer.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "object undefined",
+      "null undefined",
+      "undefined undefined",
+      "object object"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "console.log(typeof null, typeof undefined);"
+     },
+     "explain": "It is a historical mistake. To detect null, write value === null."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-4:x:11",
+   "unitId": "web-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "12 NaN",
+    "12.9 NaN",
+    "13 12.9",
+    "12 12.9"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "console.log(parseInt(\"12.9px\"), Number(\"12.9px\"));"
+   },
+   "explain": "parseInt reads the digits at the start and stops at the point. parseFloat would give 12.9.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "0",
+      "1",
+      "12",
+      "31"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const d = new Date(2026, 0, 31);\nconsole.log(d.getMonth());"
+     },
+     "explain": "January is month 0 with Date. With the new Temporal, January is 1."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-4:x:12",
+   "unitId": "web-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "Hi, then an error",
+    "An error at once",
+    "Hi, then Bye",
+    "Hi, then undefined"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "hello();\nfunction hello() { console.log(\"Hi\"); }\nbye();\nconst bye = () => console.log(\"Bye\");"
+   },
+   "explain": "A function declaration can be called above its line. A const cannot be read before its own.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "null",
+      "undefined",
+      "An error",
+      "false"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const user = null;\nconsole.log(user && user.name);"
+     },
+     "explain": "The left part already decides, so user.name is never read. && gives back the value that decided."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-4:x:13",
+   "unitId": "web-4",
+   "prompt": "You add up prices such as 19.99 thousands of times. What is the safest?",
+   "choices": [
+    "Count in whole cents and divide for display",
+    "Round the total to the nearest euro at the end",
+    "Keep decimals and add 0.01 to each price",
+    "Store the prices as texts such as \"19.99\""
+   ],
+   "answer": 0,
+   "explain": "Whole numbers are exact up to 9 million billion. Decimals add up tiny errors.",
+   "variants": [
+    {
+     "prompt": "Which line gives a random whole number from 1 to 6?",
+     "choices": [
+      "Math.floor(Math.random() * 6) + 1",
+      "Math.round(Math.random() * 6)",
+      "Math.floor(Math.random() * 6)",
+      "Math.random(1, 6)"
+     ],
+     "answer": 0,
+     "explain": "random goes from 0 to just under 1. The second line can give 0, the third never gives 6."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-4:x:14",
+   "unitId": "web-4",
+   "prompt": "What does Temporal bring compared with Date?",
+   "choices": [
+    "Clear types for days and times, and months from 1",
+    "Dates that work without any browser at all",
+    "A display of the date in every language, by voice",
+    "Faster pages, because dates are no longer stored"
+   ],
+   "answer": 0,
+   "explain": "It works in the three major browsers since December 2026. Older devices still need Date or a library.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "9007199254740992",
+      "9007199254740993",
+      "Infinity",
+      "An error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const id = 9007199254740993;\nconsole.log(id);"
+     },
+     "explain": "Above Number.MAX_SAFE_INTEGER, some whole numbers cannot be stored. Use a text, or BigInt with n."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-3:x:9",
+   "unitId": "web-js-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "Ana x9",
+    "x9 x9",
+    "Ana Ana",
+    "name x9"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const user = { name: \"Ana\", key: \"x9\" };\nconst key = \"name\";\nconsole.log(user[key], user.key);"
+   },
+   "explain": "Brackets use the content of the variable. The dot looks for a field really called key.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "ana3, then leo5",
+      "ana, then leo",
+      "3, then 5",
+      "An error: an object cannot be looped over"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const scores = { ana: 3, leo: 5 };\nfor (const [name, n] of Object.entries(scores)) {\n  console.log(name + n);\n}"
+     },
+     "explain": "Object.entries gives pairs, and each pair is cut into two names."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-3:x:10",
+   "unitId": "web-js-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "Hi Ana, then true",
+    "Hi Ana, then false",
+    "Hi undefined, then true",
+    "An error on the first line"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const user = {\n  name: \"Ana\",\n  greet() { return \"Hi \" + this?.name; }\n};\nconst f = user.greet;\nconsole.log(user.greet());\nconsole.log(f === user.greet);"
+   },
+   "explain": "It is the same function. But calling f() alone would lose the object: this depends on how you call.",
+   "variants": [
+    {
+     "prompt": "This timer prints Hi undefined. Which line fixes it?",
+     "choices": [
+      "setTimeout(() => user.greet(), 100);",
+      "setTimeout(user.greet(), 100);",
+      "setTimeout(\"user.greet\", 100);",
+      "setTimeout(user, greet, 100);"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "setTimeout(user.greet, 100);"
+     },
+     "explain": "The arrow keeps the call on user, so this is right. The second line runs greet at once."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-3:x:11",
+   "unitId": "web-js-3",
+   "prompt": "What does this print?",
+   "choices": [
+    "50",
+    "900",
+    "undefined",
+    "#balance"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "class Account {\n  #balance = 50;\n  get balance() { return this.#balance; }\n}\nconst a = new Account();\na.balance = 900;\nconsole.log(a.balance);"
+   },
+   "explain": "There is no setter, so the assignment is ignored. In strict mode, it would even be a TypeError.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "2",
+      "3",
+      "1",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "function count(first, ...others) {\n  return others.length;\n}\nconsole.log(count(\"a\", \"b\", \"c\"));"
+     },
+     "explain": "The first value goes to first, the rest is gathered in an array."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-3:x:12",
+   "unitId": "web-js-3",
+   "prompt": "The file math.js contains: export const add = …; Which import is right?",
+   "choices": [
+    "import { add } from \"./math.js\";",
+    "import add from \"./math.js\";",
+    "import * from \"./math.js\";",
+    "import \"add\" from \"./math.js\";"
+   ],
+   "answer": 0,
+   "explain": "A named export needs braces and its exact name. Without braces, you ask for the default one.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "true true",
+      "false true",
+      "true false",
+      "false false"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const user = { email: undefined };\nconsole.log(\"email\" in user, user.email === undefined);"
+     },
+     "explain": "The key exists, but its value is undefined. Only in or Object.hasOwn makes the difference."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-4:x:9",
+   "unitId": "web-js-4",
+   "prompt": "Which line gives the prices in order without touching the original list?",
+   "choices": [
+    "prices.toSorted((a, b) => a - b)",
+    "prices.sort((a, b) => a - b)",
+    "prices.toSorted()",
+    "prices.sorted((a, b) => a - b)"
+   ],
+   "answer": 0,
+   "explain": "toSorted returns a copy. Without a function, it would also compare as text.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "[1, 10, 5]",
+      "[5, 10, 1]",
+      "[1, 5, 10]",
+      "undefined"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const prices = [5, 10, 1];\nconst sorted = prices.sort();\nconsole.log(prices);"
+     },
+     "explain": "Two traps: sort compares as text, so 10 comes before 5, and it changes the original list."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-4:x:10",
+   "unitId": "web-js-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "undefined",
+    "2",
+    "1",
+    "An error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const n = [1, 2, 3].map(x => { x * 2 });\nconsole.log(n[0]);"
+   },
+   "explain": "With braces, you must write return. Without braces, x => x * 2 returns the result.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "undefined",
+      "[2, 4]",
+      "[1, 2]",
+      "4"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const r = [1, 2].forEach(x => x * 2);\nconsole.log(r);"
+     },
+     "explain": "forEach returns nothing. To get a new list, use map."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-4:x:11",
+   "unitId": "web-js-4",
+   "prompt": "What happens with an empty cart?",
+   "choices": [
+    "A TypeError: no starting value",
+    "It prints 0, the usual total",
+    "It prints undefined",
+    "It prints NaN"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const cart = [];\nconst total = cart.reduce((sum, p) => sum + p);\nconsole.log(total);"
+   },
+   "explain": "Add 0 as the second argument: reduce((sum, p) => sum + p, 0).",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "3",
+      "2",
+      "1",
+      "5"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const orders = [[\"tea\", \"milk\"], [\"sugar\"]];\nconsole.log(orders.flat().length);"
+     },
+     "explain": "flat removes one level: tea, milk, sugar."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-4:x:12",
+   "unitId": "web-js-4",
+   "prompt": "What does this print?",
+   "choices": [
+    "2",
+    "3",
+    "1",
+    "undefined"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const orders = [{ c: \"FR\" }, { c: \"DE\" }, { c: \"FR\" }];\nconst g = Object.groupBy(orders, o => o.c);\nconsole.log(g.FR.length);"
+   },
+   "explain": "The object has two keys, FR and DE, and each holds the list of its orders.",
+   "variants": [
+    {
+     "prompt": "What does this print?",
+     "choices": [
+      "ana",
+      "leo",
+      "mia",
+      "ana,mia"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const a = new Set([\"ana\", \"leo\"]);\nconst b = new Set([\"leo\", \"mia\"]);\nconsole.log([...a.difference(b)].join());"
+     },
+     "explain": "difference keeps what is in a but not in b. intersection would give leo."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-2:x:106",
+   "unitId": "web-js-2",
+   "prompt": "The page contains the list below. What does the script print?",
+   "choices": [
+    "Tea",
+    "Tea, Milk",
+    "2",
+    "null"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<ul><li>Tea</li><li>Milk</li></ul>\n<script>\n  console.log(document.querySelector(\"li\").textContent);\n</script>"
+   },
+   "explain": "querySelector gives the first match only. querySelectorAll gives the full list.",
+   "variants": [
+    {
+     "prompt": "This page prints an error: Cannot read properties of null. Why?",
+     "choices": [
+      "The script runs before the button exists",
+      "An id cannot be used with querySelector",
+      "The text of a button cannot be changed",
+      "The word OK must be written without quotes"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<script>\n  document.querySelector(\"#buy\").textContent = \"OK\";\n</script>\n<button id=\"buy\">Buy</button>"
+     },
+     "explain": "The HTML is read from top to bottom. Use defer on an external file, or place the script at the end of the body."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-2:x:107",
+   "unitId": "web-js-2",
+   "prompt": "A visitor types <b>Ana</b> as their name. Which line displays it safely?",
+   "choices": [
+    "title.textContent = name;",
+    "title.innerHTML = name;",
+    "title.outerHTML = name;",
+    "document.write(name);"
+   ],
+   "answer": 0,
+   "explain": "textContent shows the characters as they are. The three others read the tags, so an attacker could run code.",
+   "variants": [
+    {
+     "prompt": "What does the visitor see?",
+     "choices": [
+      "<b>Hi</b>",
+      "Hi, in bold",
+      "Hi, not in bold",
+      "Nothing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<p></p>\n<script>\n  document.querySelector(\"p\").textContent = \"<b>Hi</b>\";\n</script>"
+     },
+     "explain": "textContent does not read tags: they are displayed as text."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-2:x:108",
+   "unitId": "web-js-2",
+   "prompt": "The visitor types 2 in the field and clicks. What appears?",
+   "choices": [
+    "21",
+    "3",
+    "2",
+    "NaN"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<input id=\"qty\" type=\"number\" value=\"2\">\n<button>+1</button> <p></p>\n<script>\n  document.querySelector(\"button\").addEventListener(\"click\", () => {\n    document.querySelector(\"p\").textContent = document.querySelector(\"#qty\").value + 1;\n  });\n</script>"
+   },
+   "explain": "The value of a field is text, even with type=\"number\". Write Number(field.value) + 1.",
+   "variants": [
+    {
+     "prompt": "How many clicks are needed to see the menu open again after the first one?",
+     "choices": [
+      "2 more: one closes it, the next one opens it",
+      "1 more: each click opens the menu",
+      "None: it stays open after the first click",
+      "It is impossible: toggle works only once"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<button>Menu</button> <nav></nav>\n<script>\n  document.querySelector(\"button\").addEventListener(\"click\", () => {\n    document.querySelector(\"nav\").classList.toggle(\"open\");\n  });\n</script>"
+     },
+     "explain": "toggle adds the class if it is absent and removes it if it is present."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-2:x:109",
+   "unitId": "web-js-2",
+   "prompt": "What does this code print?",
+   "choices": [
+    "[object Promise]5",
+    "25",
+    "205",
+    "undefined, then 5"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "async function getPrice() { return 20; }\nasync function main() {\n  const price = getPrice();\n  console.log(price + 5);\n}\nmain();"
+   },
+   "explain": "await is missing: price is a Promise, not 20. Write const price = await getPrice();",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "string object",
+      "object string",
+      "string string",
+      "object object"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const text = JSON.stringify({ a: 1 });\nconsole.log(typeof text, typeof JSON.parse(text));"
+     },
+     "explain": "stringify makes a text, parse makes an object from it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-2:x:110",
+   "unitId": "web-js-2",
+   "prompt": "The new line does not appear on the page. What is missing?",
+   "choices": [
+    "list.append(li);",
+    "li.show();",
+    "document.save(li);",
+    "li.innerHTML = \"Tea\";"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "const li = document.createElement(\"li\");\nli.textContent = \"Tea\";"
+   },
+   "explain": "The element exists only in memory until it is attached to the page.",
+   "variants": [
+    {
+     "prompt": "The page reloads as soon as the form is sent, and your message disappears. What do you add?",
+     "choices": [
+      "e.preventDefault();",
+      "e.stop();",
+      "form.reload = false;",
+      "return true;"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "form.addEventListener(\"submit\", (e) => {\n  message.textContent = \"Thanks!\";\n});"
+     },
+     "explain": "By default, sending a form loads a new page. preventDefault keeps you on this one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-5:x:9",
+   "unitId": "web-js-5",
+   "prompt": "In which order are the letters printed?",
+   "choices": [
+    "A, D, C, B",
+    "A, B, C, D",
+    "A, D, B, C",
+    "A, C, D, B"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");"
+   },
+   "explain": "The current code ends first, then the promises, then the timers, even at 0 ms.",
+   "variants": [
+    {
+     "prompt": "These three requests take one second each. How long does the function take?",
+     "choices": [
+      "About 3 seconds",
+      "About 1 second",
+      "About 6 seconds",
+      "Nothing, since it is asynchronous"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "async function load() {\n  const a = await fetch(\"/a\");\n  const b = await fetch(\"/b\");\n  const c = await fetch(\"/c\");\n}"
+     },
+     "explain": "Each await waits for the previous answer. With Promise.all, they would run together, in about 1 second."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-5:x:10",
+   "unitId": "web-js-5",
+   "prompt": "One of six widgets can fail. Which function lets you display the five others?",
+   "choices": [
+    "Promise.allSettled",
+    "Promise.all",
+    "Promise.race",
+    "Promise.allResolved"
+   ],
+   "answer": 0,
+   "explain": "allSettled gives the result of each promise, with its status. all stops at the first failure.",
+   "variants": [
+    {
+     "prompt": "The server answers 404. What does this code display?",
+     "choices": [
+      "Loaded",
+      "Failed",
+      "Loaded, then Failed",
+      "Nothing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "try {\n  const res = await fetch(\"/api/user\");\n  console.log(\"Loaded\");\n} catch (e) {\n  console.log(\"Failed\");\n}"
+     },
+     "explain": "fetch only fails when the network does. Test res.ok and throw an error yourself."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-5:x:11",
+   "unitId": "web-js-5",
+   "prompt": "A list of 500 products can change at any time. How do you handle the clicks on their Delete buttons?",
+   "choices": [
+    "One listener on the list, which looks at event.target",
+    "One listener per button, added again after each change",
+    "An onclick attribute with the code in each line",
+    "A timer that looks for clicks every 100 ms"
+   ],
+   "answer": 0,
+   "explain": "It is event delegation: thanks to bubbling, new lines work without any extra code.",
+   "variants": [
+    {
+     "prompt": "The visitor clicks the icon. What is printed?",
+     "choices": [
+      "icon, button",
+      "button, icon",
+      "icon",
+      "button"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "html",
+      "src": "<button><b id=\"icon\">x</b></button>\n<script>\n  const out = [];\n  document.querySelector(\"button\").addEventListener(\"click\", () => out.push(\"button\"));\n  document.querySelector(\"#icon\").addEventListener(\"click\", () => out.push(\"icon\"));\n  document.addEventListener(\"click\", () => console.log(out.join(\", \")));\n</script>"
+     },
+     "explain": "The click starts on the icon and goes up to its parents."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-5:x:12",
+   "unitId": "web-js-5",
+   "prompt": "Which line keeps the trace of the original failure?",
+   "choices": [
+    "throw new Error(\"Cannot load the cart\", { cause: e });",
+    "throw new Error(\"Cannot load the cart, sorry about that\");",
+    "console.log(\"Cannot load the cart: \" + typeof e);",
+    "return \"Cannot load the cart, please try again later\";"
+   ],
+   "answer": 0,
+   "explain": "error.cause then gives the original error, with its own message and its line.",
+   "variants": [
+    {
+     "prompt": "What is wrong with this code?",
+     "choices": [
+      "If saving fails, nobody will ever know",
+      "An empty block is not allowed in JavaScript",
+      "saveOrder is called twice in case of error",
+      "The variable e must be called error"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "try {\n  saveOrder();\n} catch (e) {}"
+     },
+     "explain": "At least log the error, tell the customer, or let it go up with throw."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-5:x:13",
+   "unitId": "web-js-5",
+   "prompt": "How do you read all the fields of a form at once?",
+   "choices": [
+    "new FormData(form)",
+    "form.values()",
+    "JSON.parse(form)",
+    "form.innerText"
+   ],
+   "answer": 0,
+   "explain": "It takes the fields that have a name. It can be given directly to the body of fetch.",
+   "variants": [
+    {
+     "prompt": "What does this code print?",
+     "choices": [
+      "red shoes string",
+      "red+shoes number",
+      "red shoes number",
+      "red+shoes string"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const u = new URL(\"https://shop.com/s?q=red+shoes&page=2\");\nconsole.log(u.searchParams.get(\"q\"), typeof u.searchParams.get(\"page\"));"
+     },
+     "explain": "The parameters are decoded, but they are always texts. Convert page before calculating."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-5:x:1",
+   "unitId": "web-5",
+   "prompt": "You pushed a payment key to a public repository an hour ago. What do you do first?",
+   "choices": [
+    "Cancel the key at the provider and create a new one",
+    "Delete the file, then commit with a discreet message",
+    "Add the file to .gitignore, which erases it everywhere",
+    "Wait to see if somebody uses it before acting"
+   ],
+   "answer": 0,
+   "explain": "The key stays in the history and robots have probably read it. Cleaning the repository comes after.",
+   "variants": [
+    {
+     "prompt": "Why add .env to .gitignore on the first day?",
+     "choices": [
+      "So that the secrets never enter the history",
+      "So that the project starts faster",
+      "So that the file is encrypted by Git",
+      "So that colleagues receive it by email"
+     ],
+     "answer": 0,
+     "explain": ".gitignore only acts on files that are not yet tracked. Give an .env.example without values to your colleagues."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-5:x:2",
+   "unitId": "web-5",
+   "prompt": "The terminal says that package.json does not exist, but you can see it in your editor. What do you check?",
+   "choices": [
+    "The folder where the terminal is, with pwd",
+    "The size of the package.json file",
+    "The version of the operating system",
+    "The color theme of the terminal"
+   ],
+   "answer": 0,
+   "explain": "The order acts where you are. Go to the project folder with cd.",
+   "variants": [
+    {
+     "prompt": "You arrive on a project that you do not know. What do you read first?",
+     "choices": [
+      "The README file",
+      "The largest file of the project",
+      "The list of all the past commits",
+      "The folder node_modules"
+     ],
+     "answer": 0,
+     "explain": "It explains what the project does and how to start it. If it is missing, write it."
+    }
+   ]
+  },
+  {
+   "kind": "order",
+   "key": "web-5:x:3",
+   "unitId": "web-5",
+   "prompt": "Put in order the steps of a change on a team project.",
+   "steps": [
+    "Clone the repository",
+    "Create a branch",
+    "Edit the files and test",
+    "Commit the change",
+    "Push the branch and open a pull request"
+   ],
+   "explain": "The clone is done only once. For the next change, start with a pull."
+  },
+  {
+   "kind": "qcm",
+   "key": "web-5:x:4",
+   "unitId": "web-5",
+   "prompt": "You ask for help with a bug. What gives you the best chance of a quick answer?",
+   "choices": [
+    "A ten-line example that shows the problem",
+    "The whole project in a compressed file",
+    "A photo of your screen taken with a phone",
+    "The sentence: it does not work, help please"
+   ],
+   "answer": 0,
+   "explain": "Add what you expected, what happens and the error message as text.",
+   "variants": [
+    {
+     "prompt": "An AI assistant gives you a function that seems right. What do you do before using it?",
+     "choices": [
+      "Read it, and test it on normal and extreme cases",
+      "Copy it as it is, because the AI has already tested it",
+      "Ask the same AI if it is sure of its answer",
+      "Rewrite it in another language to compare"
+     ],
+     "answer": 0,
+     "explain": "It can invent a function or forget a case, with a very confident tone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-5:x:5",
+   "unitId": "web-5",
+   "prompt": "You want to correct an open source project where you have no rights. How do you start?",
+   "choices": [
+    "With a fork, your own copy on GitHub",
+    "With a push to the main branch",
+    "With an email that contains the code",
+    "With a new account of the same name"
+   ],
+   "answer": 0,
+   "explain": "You then push to your copy and open a pull request toward the original.",
+   "variants": [
+    {
+     "prompt": "What does http://localhost:5173 show?",
+     "choices": [
+      "The site that runs on your own machine",
+      "The public site, seen from another country",
+      "A copy of the site kept by Google",
+      "The administration page of your router"
+     ],
+     "answer": 0,
+     "explain": "localhost is your computer. Nobody else can see this address from the internet."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-git-1:x:13",
+   "unitId": "js-git-1",
+   "prompt": "You typed git reset --hard and your last two commits have disappeared. What can save you?",
+   "choices": [
+    "git reflog, to find their ids",
+    "git status, to list the lost files",
+    "git pull, to download them again",
+    "Nothing: they are erased for good"
+   ],
+   "answer": 0,
+   "explain": "Commits stay for weeks in the local repository. Create a branch on the id that you found.",
+   "variants": [
+    {
+     "prompt": "A bug appeared somewhere in the last 1,000 commits. How many versions must you test with git bisect?",
+     "choices": [
+      "About 10",
+      "About 500",
+      "About 100",
+      "All 1,000"
+     ],
+     "answer": 0,
+     "explain": "Each test removes half: 1000, 500, 250… until 1, in ten steps."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-git-1:x:14",
+   "unitId": "js-git-1",
+   "prompt": "Your file contains a fix and a color test. You want to commit only the fix. What do you use?",
+   "choices": [
+    "git add -p",
+    "git add .",
+    "git commit -a",
+    "git stash drop"
+   ],
+   "answer": 0,
+   "explain": "It proposes each piece of the file separately. git add . would take everything.",
+   "variants": [
+    {
+     "prompt": "You committed with a typo in the message, and nothing has been pushed. What do you type?",
+     "choices": [
+      "git commit --amend",
+      "git revert HEAD",
+      "git push --force",
+      "git tag --fix"
+     ],
+     "answer": 0,
+     "explain": "amend replaces the last commit. If it is already shared, leave the typo."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-git-1:x:15",
+   "unitId": "js-git-1",
+   "prompt": "What does git fetch change in your files?",
+   "choices": [
+    "Nothing: it only downloads the news",
+    "It adds the changes of your colleagues",
+    "It deletes your uncommitted changes",
+    "It creates a commit with your changes"
+   ],
+   "answer": 0,
+   "explain": "pull is a fetch followed by a merge or a rebase. fetch alone lets you look first.",
+   "variants": [
+    {
+     "prompt": "Git says: You are in 'detached HEAD' state. You want to keep the work that you do now. What do you type?",
+     "choices": [
+      "git switch -c my-try",
+      "git push origin main",
+      "git reset --hard",
+      "git switch main"
+     ],
+     "answer": 0,
+     "explain": "Without a branch, your commits would have no name and would be easy to lose."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-git-1:x:16",
+   "unitId": "js-git-1",
+   "prompt": "You rebased your own branch, already pushed. How do you send it with the least risk?",
+   "choices": [
+    "git push --force-with-lease",
+    "git push --force",
+    "git push --all",
+    "git pull, then git push"
+   ],
+   "answer": 0,
+   "explain": "It refuses if somebody has pushed to this branch since your last fetch. --force would erase their work.",
+   "variants": [
+    {
+     "prompt": "Why not rebase the main branch that ten people use?",
+     "choices": [
+      "Their copies would no longer match the new history",
+      "The rebase command does not work on main",
+      "The site would be offline during the operation",
+      "The old commits would take twice as much space"
+     ],
+     "answer": 0,
+     "explain": "Rewritten commits have new ids. Everybody would have to repair their copy."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-git-1:x:17",
+   "unitId": "js-git-1",
+   "prompt": "A branch has 14 commits called fix, wip and oops. How do you get one clean commit on main?",
+   "choices": [
+    "With a squash merge of the pull request",
+    "With one tag for each of the commits",
+    "With a fast-forward merge of the branch",
+    "With git stash, before the merge"
+   ],
+   "answer": 0,
+   "explain": "The details of the draft disappear from main, and the pull request keeps them for the curious."
+  },
+  {
+   "kind": "qcm",
+   "key": "js-http-1:x:13",
+   "unitId": "js-http-1",
+   "prompt": "A logged-in employee opens the page reserved for administrators. Which code should the server send?",
+   "choices": [
+    "403",
+    "401",
+    "404",
+    "500"
+   ],
+   "answer": 0,
+   "explain": "The person is known but has no right. 401 would mean: identify yourself first.",
+   "variants": [
+    {
+     "prompt": "Somebody signs up with an email address that already has an account. Which code fits best?",
+     "choices": [
+      "409",
+      "200",
+      "401",
+      "503"
+     ],
+     "answer": 0,
+     "explain": "409 Conflict: the request is correct, but it clashes with the current state."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-http-1:x:14",
+   "unitId": "js-http-1",
+   "prompt": "Which request gets the paid orders, most recent first?",
+   "choices": [
+    "GET /orders?status=paid&sort=-date",
+    "GET /orders/paid/sort/date/desc/list",
+    "POST /getPaidOrders?sort=-date",
+    "DELETE /orders?status=unpaid"
+   ],
+   "answer": 0,
+   "explain": "The path gives the resource. Filters and sorting go after the question mark.",
+   "variants": [
+    {
+     "prompt": "What happens to the name with this request, if the API follows the standard?",
+     "choices": [
+      "It disappears: PUT replaces the whole customer",
+      "It stays: only the city is changed in the record",
+      "It becomes Lyon, like the city",
+      "It is doubled in the database"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "text",
+      "src": "PUT /customers/42\n{ \"city\": \"Lyon\" }"
+     },
+     "explain": "To change only the city, use PATCH."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-http-1:x:15",
+   "unitId": "js-http-1",
+   "prompt": "The network is cut just after a payment request. The app sends it again. How do you avoid paying twice?",
+   "choices": [
+    "The same idempotency key is sent with both requests",
+    "The second request is sent with the GET method",
+    "The app waits exactly one hour before retrying",
+    "The customer is asked to check their bank account"
+   ],
+   "answer": 0,
+   "explain": "The server recognizes the key and gives back the first result without paying again.",
+   "variants": [
+    {
+     "prompt": "A service answers 503. What is the best strategy?",
+     "choices": [
+      "Try again after 1, 2, then 4 seconds, and then stop",
+      "Send the request in a loop until it finally works",
+      "Send ten requests at once so that one gets through",
+      "Consider that the order has been validated"
+     ],
+     "answer": 0,
+     "explain": "Growing waiting times let the server recover. Add randomness so that all clients do not return together."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-http-1:x:16",
+   "unitId": "js-http-1",
+   "prompt": "The Network tab shows an OPTIONS request before your PUT to another domain. What is it?",
+   "choices": [
+    "The browser asks the server for permission",
+    "An attack that comes from another website",
+    "A first try that failed because of the network",
+    "A copy of the request sent to the analytics tool"
+   ],
+   "answer": 0,
+   "explain": "It is the CORS preflight. The server must answer with the methods and headers that it accepts.",
+   "variants": [
+    {
+     "prompt": "The server says that the body is empty, although you send JSON. What is probably missing?",
+     "choices": [
+      "The Content-Type: application/json header",
+      "The word async in front of fetch",
+      "A second JSON.stringify around the body",
+      "The size of the body in the URL"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "fetch(\"/api/leads\", {\n  method: \"POST\",\n  body: JSON.stringify({ email: \"ana@x.com\" })\n});"
+     },
+     "explain": "Without it, the body is announced as plain text, and many frameworks ignore it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-http-1:x:17",
+   "unitId": "js-http-1",
+   "prompt": "You must rename a field used by thousands of installed apps. What do you do?",
+   "choices": [
+    "Publish it in /v2 and keep /v1 for a while",
+    "Rename it tonight, when there is less traffic",
+    "Rename it, and answer 500 to the old apps",
+    "Ask the users to reinstall the app today"
+   ],
+   "answer": 0,
+   "explain": "Adding a field is safe. Renaming or removing one breaks the clients.",
+   "variants": [
+    {
+     "prompt": "How do you learn at once that a payment has been made, without asking every minute?",
+     "choices": [
+      "With a webhook: the service calls your URL",
+      "With a GraphQL query sent once a day",
+      "With a preflight request before the payment",
+      "With a PATCH on the page of the service"
+     ],
+     "answer": 0,
+     "explain": "Check the signature of the call, because anyone could send a fake one to this URL."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-node-1:x:12",
+   "unitId": "js-node-1",
+   "prompt": "You type: node import.js leads.csv. How do you read leads.csv in the script?",
+   "choices": [
+    "process.argv[2]",
+    "process.argv[0]",
+    "process.env.file",
+    "window.location"
+   ],
+   "answer": 0,
+   "explain": "Positions 0 and 1 are the path of node and the path of the script.",
+   "variants": [
+    {
+     "prompt": "The variable is set with DEBUG=false. What does this code print?",
+     "choices": [
+      "Debug mode",
+      "Normal mode",
+      "false",
+      "Nothing"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const debug = \"false\"; // process.env.DEBUG\nif (debug) console.log(\"Debug mode\");\nelse console.log(\"Normal mode\");"
+     },
+     "explain": "Environment variables are always texts, and \"false\" is not empty. Compare: process.env.DEBUG === \"true\"."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-node-1:x:13",
+   "unitId": "js-node-1",
+   "prompt": "In this list, what should come first in an Express application?",
+   "choices": [
+    "Reading the body and checking the login",
+    "The routes that delete data",
+    "The answer 404 for unknown pages",
+    "The handler for errors"
+   ],
+   "answer": 0,
+   "explain": "Then the routes, then the 404, and the error handler last.",
+   "variants": [
+    {
+     "prompt": "The route answers, but req.body is undefined. Why?",
+     "choices": [
+      "The JSON reader is declared after the route",
+      "Express cannot read JSON without a database",
+      "A POST request never contains a body",
+      "The name of the route must end with .json"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "app.post(\"/leads\", (req, res) => res.json(req.body.email));\napp.use(express.json());"
+     },
+     "explain": "Middleware runs in the order of the file. Move express.json() above the routes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-node-1:x:14",
+   "unitId": "js-node-1",
+   "prompt": "You must read a 5 GB log file on a server with 1 GB of memory. What do you use?",
+   "choices": [
+    "A stream, line by line",
+    "readFile, with await",
+    "readFileSync, at night",
+    "JSON.parse, in a loop"
+   ],
+   "answer": 0,
+   "explain": "readFile would load the whole file in memory. A stream keeps only one piece at a time.",
+   "variants": [
+    {
+     "prompt": "A script fails, but the deployment continues as if everything were fine. Why?",
+     "choices": [
+      "The script ends with code 0, which means success",
+      "The console.log line hides the error from the user",
+      "The deployment tool does not read JavaScript files",
+      "The message of the error is too short to be seen"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "try {\n  throw new Error(\"Migration failed\");\n} catch (e) {\n  console.log(e.message);\n}"
+     },
+     "explain": "The failure is only displayed. Add process.exitCode = 1; in the catch."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-node-1:x:15",
+   "unitId": "js-node-1",
+   "prompt": "node server.ts starts without any message, but tsc finds an error. Why?",
+   "choices": [
+    "Node removes the types without checking them",
+    "Node corrects the types while it is running",
+    "tsc is always stricter on Mondays",
+    "The file should be named server.js"
+   ],
+   "answer": 0,
+   "explain": "Run tsc --noEmit in your checks, and Node for the execution.",
+   "variants": [
+    {
+     "prompt": "This script works in its own folder, but not from another one. Which line fixes it?",
+     "choices": [
+      "await readFile(join(import.meta.dirname, \"data/leads.csv\"), \"utf8\");",
+      "await readFile(\"/data/leads.csv\", \"utf8\");",
+      "await readFile(\"./data/leads.csv\", \"utf8\");",
+      "await readFile(\"data/leads.csv\", \"utf8\", { from: \"script\" });"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const text = await readFile(\"data/leads.csv\", \"utf8\");"
+     },
+     "explain": "A relative path starts from the folder where the order was typed. import.meta.dirname gives the folder of the script."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-node-1:x:16",
+   "unitId": "js-node-1",
+   "prompt": "A visitor sends {\"quantity\": -5} directly to your API, without using the page. What do you need?",
+   "choices": [
+    "A check of the body on the server, and an answer 400",
+    "A min=\"1\" attribute on the field of the page",
+    "A longer address for the API, impossible to guess",
+    "A message that asks visitors to be careful"
+   ],
+   "answer": 0,
+   "explain": "The checks of the page can be bypassed. The server must validate everything that it receives.",
+   "variants": [
+    {
+     "prompt": "A database call fails without any catch. What happens to a recent Node server?",
+     "choices": [
+      "It stops, unless the failure is handled",
+      "It ignores the failure and continues",
+      "It restarts the call until it works",
+      "It sends an email to the developer"
+     ],
+     "answer": 0,
+     "explain": "An unhandled rejection ends the process. Handle errors in the route, and let a supervisor restart the server."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-ts-1:x:13",
+   "unitId": "js-ts-1",
+   "prompt": "What does this code print?",
+   "choices": [
+    "undefined",
+    "Ana",
+    "An error, because the type is wrong",
+    "name"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "interface User { name: string }\nconst user = JSON.parse('{\"nom\": \"Ana\"}') as User;\nconsole.log(user.name);"
+   },
+   "explain": "as does not check anything. Validate data from outside, for example with zod.",
+   "variants": [
+    {
+     "prompt": "What does the compiler do with the last line?",
+     "choices": [
+      "It refuses it: XL is not in the list",
+      "It accepts it: XL is a string",
+      "It replaces XL with the closest value, L",
+      "It adds XL to the type Size"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "type Size = \"S\" | \"M\" | \"L\";\nconst a: Size = \"M\";\nconst b: Size = \"XL\";"
+     },
+     "explain": "A union of literals only accepts the values listed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-ts-1:x:14",
+   "unitId": "js-ts-1",
+   "prompt": "You add a case to a union, and you want the compiler to show all the places to update. What do you use?",
+   "choices": [
+    "A never variable in the default branch",
+    "The type any on each of the functions",
+    "A comment above each switch",
+    "The sign ! after each value"
+   ],
+   "answer": 0,
+   "explain": "The new case is not assignable to never, so the compilation fails where it is not handled.",
+   "variants": [
+    {
+     "prompt": "In the if, which field can you read safely?",
+     "choices": [
+      "r.message",
+      "r.data",
+      "Both fields",
+      "Neither of them"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "type Result =\n  | { status: \"ok\"; data: string }\n  | { status: \"error\"; message: string };\nfunction show(r: Result) {\n  if (r.status === \"error\") {\n    // here\n  }\n}"
+     },
+     "explain": "Testing status lets the compiler know which shape it is. r.data would be refused here."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-ts-1:x:15",
+   "unitId": "js-ts-1",
+   "prompt": "Which type describes a user without the password field?",
+   "choices": [
+    "Omit<User, \"password\">",
+    "Pick<User, \"password\">",
+    "Partial<User>",
+    "User - \"password\""
+   ],
+   "answer": 0,
+   "explain": "Pick would keep only the password. Partial makes all the fields optional.",
+   "variants": [
+    {
+     "prompt": "What type does the compiler give to total?",
+     "choices": [
+      "number",
+      "any",
+      "unknown",
+      "string"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "const prices = [10, 20];\nconst total = prices[0] * 2;"
+     },
+     "explain": "It is inferred from the calculation. There is no need to write it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-ts-1:x:16",
+   "unitId": "js-ts-1",
+   "prompt": "What does the type (id: number) => void describe?",
+   "choices": [
+    "A function that takes a number and whose result is not used",
+    "A function that takes nothing and returns a number",
+    "A number that can also be empty",
+    "An object that has a field called id"
+   ],
+   "answer": 0,
+   "explain": "It is the usual type of a callback such as onSave.",
+   "variants": [
+    {
+     "prompt": "This line compiles, but crashes in the browser. Why?",
+     "choices": [
+      "The button is not on the page, and ! hid the warning",
+      "The sign ! turns the button into the value false",
+      "A listener cannot be added with TypeScript",
+      "The id must be written without the hash sign"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "document.querySelector(\"#buy\")!.addEventListener(\"click\", buy);"
+     },
+     "explain": "! is a promise made to the compiler. Test the value with an if instead."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-ts-1:x:17",
+   "unitId": "js-ts-1",
+   "prompt": "Your project uses TypeScript 7. Which command checks the types?",
+   "choices": [
+    "tsc --noEmit",
+    "tsgo --preview",
+    "node --types",
+    "npm run types7"
+   ],
+   "answer": 0,
+   "explain": "tsgo was the name of the preview. Since version 7, the compiler written in Go is the normal tsc.",
+   "variants": [
+    {
+     "prompt": "A project created with TypeScript 7 does not mention strict in its tsconfig. What happens?",
+     "choices": [
+      "The strict checks are on: it is the default",
+      "The strict checks are off, as in the past",
+      "The compiler refuses to start",
+      "Only the first file is checked strictly"
+     ],
+     "answer": 0,
+     "explain": "Since version 6, strict is on by default. An old project must write false to turn it off."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-6:x:9",
+   "unitId": "web-js-6",
+   "prompt": "What does the button show after one click, starting from 0?",
+   "choices": [
+    "1",
+    "3",
+    "0",
+    "An error"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "function Counter() {\n  const [n, setN] = useState(0);\n  function add() {\n    setN(n + 1);\n    setN(n + 1);\n    setN(n + 1);\n  }\n  return <button onClick={add}>{n}</button>;\n}"
+   },
+   "explain": "In the three lines, n is still 0. With setN(c => c + 1), the result would be 3.",
+   "variants": [
+    {
+     "prompt": "The new item is in the array, but the screen does not change. Why?",
+     "choices": [
+      "It is the same array, so React sees no change",
+      "push does not work inside a component",
+      "setItems must always be called before push",
+      "The item needs a CSS class to be displayed"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "function add(item) {\n  items.push(item);\n  setItems(items);\n}"
+     },
+     "explain": "Give a new array: setItems([...items, item])."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-6:x:10",
+   "unitId": "web-js-6",
+   "prompt": "You delete the first line of a list with text fields, and the texts move to the wrong lines. What is the likely cause?",
+   "choices": [
+    "The key is the position, which changes after a deletion",
+    "The key must be a text of at least eight letters",
+    "The map method cannot be used to display fields",
+    "The list contains too many lines for React to follow"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "js",
+    "src": "items.map((item, i) => <Row key={i} item={item} />)"
+   },
+   "explain": "Use a stable identifier, such as key={item.id}.",
+   "variants": [
+    {
+     "prompt": "What is wrong with this effect?",
+     "choices": [
+      "The old timer is never stopped when userId changes",
+      "setInterval is forbidden in a React component",
+      "The array should be empty so that it runs at each display",
+      "The effect runs before the component is displayed"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "js",
+      "src": "useEffect(() => {\n  setInterval(refresh, 1000);\n}, [userId]);"
+     },
+     "explain": "Return a cleanup function: return () => clearInterval(id);"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-6:x:11",
+   "unitId": "web-js-6",
+   "prompt": "You need the total of a cart that is already in the state. What is the simplest?",
+   "choices": [
+    "Calculate it during display, in a constant",
+    "Store it in a second state, with useEffect",
+    "Read it in the page with querySelector",
+    "Ask the server at each change"
+   ],
+   "answer": 0,
+   "explain": "A derived value does not need a state: it can never be out of date.",
+   "variants": [
+    {
+     "prompt": "In a Next.js page, which piece needs \"use client\"?",
+     "choices": [
+      "The button that opens a menu on click",
+      "The text of the article",
+      "The list of products read in the database",
+      "The footer with the legal links"
+     ],
+     "answer": 0,
+     "explain": "Clicks and state need JavaScript in the browser. The rest can stay on the server."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-6:x:12",
+   "unitId": "web-js-6",
+   "prompt": "A package that you install wants to run its own script. What happens with npm 12?",
+   "choices": [
+    "The script is blocked until you approve it",
+    "The script is run first, then checked",
+    "The package is deleted from the registry",
+    "The script is run, but only at night"
+   ],
+   "answer": 0,
+   "explain": "Many attacks used this moment. npm approve-scripts lets you accept those that are useful.",
+   "variants": [
+    {
+     "prompt": "Which command do you put on the deployment server to get exactly the tested versions?",
+     "choices": [
+      "npm ci",
+      "npm update",
+      "npm install --latest",
+      "npm start"
+     ],
+     "answer": 0,
+     "explain": "It installs what the lock file says, and stops if package.json does not match."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-js-6:x:13",
+   "unitId": "web-js-6",
+   "prompt": "A popular package was hacked three hours ago. Which setting would have protected you?",
+   "choices": [
+    "min-release-age=7",
+    "engine-strict=true",
+    "save-exact=false",
+    "fund=false"
+   ],
+   "answer": 0,
+   "explain": "npm ignores the versions that are too recent. Most malicious versions are removed within a few days.",
+   "variants": [
+    {
+     "prompt": "What does React Compiler change in your daily work?",
+     "choices": [
+      "You write useMemo and useCallback much less often",
+      "You no longer need to write any component",
+      "You can use React without JavaScript in the browser",
+      "You must compile the code by hand on each page"
+     ],
+     "answer": 0,
+     "explain": "It adds the memorization when the project is built, if the code respects the rules of React."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-6:x:1",
+   "unitId": "web-6",
+   "prompt": "Which file can be kept for one year without risk?",
+   "choices": [
+    "app.3f9a2c.js, whose name changes with its content",
+    "index.html, the home page of the whole site",
+    "/api/cart, the cart of the customer",
+    "app.js, whose name never changes"
+   ],
+   "answer": 0,
+   "explain": "A new version has a new name, so nobody receives the old one.",
+   "variants": [
+    {
+     "prompt": "The HTML page is served with this header. What does the browser do on the next visit?",
+     "choices": [
+      "It keeps the page, but checks that it is still valid",
+      "It never keeps the page, and downloads it again",
+      "It uses its copy without asking the server",
+      "It refuses to display the page a second time"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "text",
+      "src": "Cache-Control: no-cache"
+     },
+     "explain": "The name is misleading. To keep nothing at all, use no-store."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-6:x:2",
+   "unitId": "web-6",
+   "prompt": "A site measures LCP 2.1 s, INP 350 ms, CLS 0.05. What do you work on first?",
+   "choices": [
+    "INP: the limit is 200 ms",
+    "LCP: the limit is 1 second",
+    "CLS: the limit is 0.01",
+    "Nothing: the three are good"
+   ],
+   "answer": 0,
+   "explain": "Look for long tasks and heavy scripts. LCP is good up to 2.5 s and CLS up to 0.1.",
+   "variants": [
+    {
+     "prompt": "A click has no effect for a second although the page is displayed. What do you look for in the Performance tab?",
+     "choices": [
+      "Long tasks on the thread",
+      "Images without alt text",
+      "Redirects between pages",
+      "Unused CSS classes"
+     ],
+     "answer": 0,
+     "explain": "While a script is running, the browser cannot respond. Cut the task or use a worker."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-6:x:3",
+   "unitId": "web-6",
+   "prompt": "What happens to this script if the file on the CDN has been changed by an attacker?",
+   "choices": [
+    "The browser refuses to run it",
+    "The browser runs it, then shows a warning",
+    "The browser runs the previous version",
+    "The visitor must accept or refuse it"
+   ],
+   "answer": 0,
+   "code": {
+    "lang": "html",
+    "src": "<script src=\"https://cdn.example.com/lib.js\"\n  integrity=\"sha384-abc…\" crossorigin=\"anonymous\"></script>"
+   },
+   "explain": "The fingerprint does not match any more. It is the goal of Subresource Integrity.",
+   "variants": [
+    {
+     "prompt": "A script from ads.example.com is blocked on your page. Which header explains it?",
+     "choices": [
+      "This one: ads.example.com is not on the list",
+      "None: the blocking comes from the visitor’s network",
+      "This one: it forbids all external scripts",
+      "None: a header can only block images"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "text",
+      "src": "Content-Security-Policy: script-src 'self' https://cdn.example.com"
+     },
+     "explain": "Only your own domain and the CDN are allowed. Add another source only if you trust it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-6:x:4",
+   "unitId": "web-6",
+   "prompt": "You embed a page from an unknown partner. How do you limit the risks?",
+   "choices": [
+    "With the sandbox attribute on the iframe",
+    "With a very small iframe",
+    "With a title on the iframe",
+    "With loading=\"lazy\" on the iframe"
+   ],
+   "answer": 0,
+   "explain": "Everything is forbidden, then you give back only what is useful, such as allow-scripts.",
+   "variants": [
+    {
+     "prompt": "Which file gains almost nothing from Brotli compression?",
+     "choices": [
+      "photo.jpg",
+      "style.css",
+      "app.js",
+      "index.html"
+     ],
+     "answer": 0,
+     "explain": "A JPEG is already compressed. Texts lose up to three quarters of their weight."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-6:x:5",
+   "unitId": "web-6",
+   "prompt": "Production shows: error in app.js:1:9042. How do you find the real line?",
+   "choices": [
+    "With the source map of this version",
+    "By counting 9,042 characters by hand",
+    "By asking the visitor for their code",
+    "With the sitemap.xml file of the site"
+   ],
+   "answer": 0,
+   "explain": "It links the minified file to the original. Send it to your error tool, rather than to the public.",
+   "variants": [
+    {
+     "prompt": "Why check that certificates are renewed automatically?",
+     "choices": [
+      "They last 200 days at most, and soon less",
+      "They are paid for each day of use",
+      "They change the address of the site",
+      "They slow down the site as they get older"
+     ],
+     "answer": 0,
+     "explain": "The maximum goes down to 100 days in March 2027 and to 47 days in March 2029."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-7:x:1",
+   "unitId": "web-7",
+   "prompt": "React warns about a hydration mismatch. Which line can cause it?",
+   "choices": [
+    "<p>{new Date().toLocaleTimeString()}</p>",
+    "<p>{product.name}</p>",
+    "<p>{2 + 2}</p>",
+    "<p className=\"price\">{product.price}</p>"
+   ],
+   "answer": 0,
+   "explain": "The time differs between the server and the browser. Display it after hydration, in an effect.",
+   "variants": [
+    {
+     "prompt": "The page is visible, but its buttons do not react for two seconds. What is it waiting for?",
+     "choices": [
+      "The hydration: JavaScript has not finished loading",
+      "The DNS: the address of the site is still unknown",
+      "The sitemap: Google has not read the page yet",
+      "The certificate: the connection is not encrypted"
+     ],
+     "answer": 0,
+     "explain": "The HTML came ready to display. Less JavaScript means a shorter wait."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-7:x:2",
+   "unitId": "web-7",
+   "prompt": "The site works, but nobody receives emails at contact@example.com. Which DNS record do you check?",
+   "choices": [
+    "MX",
+    "A",
+    "CNAME",
+    "AAAA"
+   ],
+   "answer": 0,
+   "explain": "MX says which server receives the mail of the domain.",
+   "variants": [
+    {
+     "prompt": "You change the address of a page for good. Which code do you use?",
+     "choices": [
+      "301",
+      "302",
+      "404",
+      "200"
+     ],
+     "answer": 0,
+     "explain": "301 tells Google to replace the old address with the new one. 302 is for a temporary change."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-7:x:3",
+   "unitId": "web-7",
+   "prompt": "Which rendering suits a documentation site with 300 pages, changed once a week?",
+   "choices": [
+    "Static generation when the site is built",
+    "Server rendering on each request",
+    "Rendering in the browser, page by page",
+    "A WebSocket for each page"
+   ],
+   "answer": 0,
+   "explain": "The pages are the same for everyone and change rarely: prepared files are fast and cheap.",
+   "variants": [
+    {
+     "prompt": "Which image must not have loading=\"lazy\"?",
+     "choices": [
+      "The large image visible as soon as the page opens",
+      "The logos of the partners at the bottom",
+      "The photos of the customer reviews, further down",
+      "The map in the footer"
+     ],
+     "answer": 0,
+     "explain": "It is often the LCP element. Give it fetchpriority=\"high\" instead."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-7:x:4",
+   "unitId": "web-7",
+   "prompt": "You build a chat between a customer and support. Which technique fits best?",
+   "choices": [
+    "WebSocket",
+    "A page reload every minute",
+    "A sitemap",
+    "Static generation"
+   ],
+   "answer": 0,
+   "explain": "Both sides send messages at any time, so the channel must work in both directions.",
+   "variants": [
+    {
+     "prompt": "What do you improve here?",
+     "choices": [
+      "Fewer steps between the first and the last address",
+      "More redirects, to help Google find the pages",
+      "A 404 in the middle, to stop the chain",
+      "Nothing: three redirects are invisible to visitors"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "text",
+      "src": "http://shop.com  ->  301  https://shop.com\nhttps://shop.com  ->  301  https://www.shop.com\nhttps://www.shop.com  ->  302  https://www.shop.com/en/"
+     },
+     "explain": "Each step is a round trip. Aim for a single redirect to the final address."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "web-7:x:5",
+   "unitId": "web-7",
+   "prompt": "A visitor changes screen in an online mail application, and the browser does not load a new document. What is it?",
+   "choices": [
+    "A single-page application",
+    "A static site",
+    "A redirect chain on each click",
+    "A CDN"
+   ],
+   "answer": 0,
+   "explain": "The JavaScript changes the content and the address. The first loading is often heavier.",
+   "variants": [
+    {
+     "prompt": "In SSG, when is the HTML of a page produced?",
+     "choices": [
+      "When the site is built, before any visit",
+      "At each visit, by the server itself",
+      "After each visit, in the browser",
+      "When Google asks for the page"
+     ],
+     "answer": 0,
+     "explain": "To change a text, you build and publish again, or you use partial regeneration."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-deploy-1:x:12",
+   "unitId": "js-deploy-1",
+   "prompt": "You change the variable NEXT_PUBLIC_API_URL at the host, but the site still calls the old address. What is missing?",
+   "choices": [
+    "A new build, since the value is written in the files",
+    "A new domain, since the old one is in the cache",
+    "A reload of the page by each of the visitors",
+    "A second variable with the same name"
+   ],
+   "answer": 0,
+   "explain": "It is a build-time value. A variable read by the server is seen at the next start.",
+   "variants": [
+    {
+     "prompt": "Why is this Dockerfile slow each time you change a line of code?",
+     "choices": [
+      "Any change in the code redoes the installation",
+      "npm ci is slower than npm install in a container",
+      "The build should be run before the whole installation",
+      "COPY only accepts one file at a time"
+     ],
+     "answer": 0,
+     "code": {
+      "lang": "text",
+      "src": "COPY . .\nRUN npm ci\nRUN npm run build"
+     },
+     "explain": "Copy package.json and the lock file first, install, then copy the rest: the installation stays in the cache."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-deploy-1:x:13",
+   "unitId": "js-deploy-1",
+   "prompt": "You will move the site to another server tomorrow evening. What do you do today?",
+   "choices": [
+    "Lower the TTL of the DNS record to 300",
+    "Raise the TTL of the DNS record to 86400",
+    "Delete the DNS record, to clear the caches",
+    "Renew the domain name for ten years"
+   ],
+   "answer": 0,
+   "explain": "The old answers will then disappear in five minutes in place of a day.",
+   "variants": [
+    {
+     "prompt": "You must rename the column name to full_name without an outage. What do you do first?",
+     "choices": [
+      "Add full_name, and keep name for now",
+      "Rename the column during lunch",
+      "Delete name, then add full_name",
+      "Change the code before the database"
+     ],
+     "answer": 0,
+     "explain": "The old code still runs during the deployment. Delete name when nothing reads it any more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-deploy-1:x:14",
+   "unitId": "js-deploy-1",
+   "prompt": "A new payment page is published, but you want to show it to 5% of visitors and be able to stop it at once. What do you use?",
+   "choices": [
+    "A feature flag",
+    "A Git tag",
+    "A health check",
+    "A second domain"
+   ],
+   "answer": 0,
+   "explain": "The code is online but hidden behind a switch. No need to publish again to turn it off.",
+   "variants": [
+    {
+     "prompt": "The first request of the morning takes 900 ms, the following ones 40 ms. What is it?",
+     "choices": [
+      "A cold start of the serverless function",
+      "A certificate that is about to expire",
+      "A redirect chain on the home page",
+      "A TTL that is too short"
+     ],
+     "answer": 0,
+     "explain": "The function was asleep. A lighter bundle, or an instance that stays awake, reduces the delay."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "js-deploy-1:x:15",
+   "unitId": "js-deploy-1",
+   "prompt": "The host sends visitors to a new version whose database connection does not work. What was missing?",
+   "choices": [
+    "A health check that also tests the database",
+    "A longer Dockerfile with more instructions",
+    "A second domain name for the same site",
+    "A preview deployment kept for one year"
+   ],
+   "answer": 0,
+   "explain": "The host waits for an answer 200 before sending visitors. A page that always says OK is not enough.",
+   "variants": [
+    {
+     "prompt": "Why does everyone automate certificates today?",
+     "choices": [
+      "The maximum validity drops from 200 to 47 days by 2029",
+      "A certificate can only be installed at midnight",
+      "Browsers no longer accept free certificates",
+      "The price of a certificate doubles each year"
+     ],
+     "answer": 0,
+     "explain": "200 days since March 2026, 100 from March 2027, 47 from March 2029. One oversight and the site shows a warning."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "web-case-1:x:6",
+   "unitId": "web-case-1",
+   "title": "The sign-up form that loses customers",
+   "scenario": "A SaaS site has 4,000 visits a month on its sign-up page, but only 60 accounts created. On a phone, the form has nine fields, gray examples in place of labels, and an error message that says: Invalid form.",
+   "steps": [
+    {
+     "prompt": "What do you look at first?",
+     "choices": [
+      "Where people stop, on a real phone, with the keyboard open",
+      "The color of the button, compared with other sites",
+      "The number of visitors, which must be doubled first",
+      "The name of the company, which may be hard to read"
+     ],
+     "answer": 0,
+     "feedback": "Observe before changing. Watching two people fill in the form often says more than a long debate."
+    },
+    {
+     "prompt": "Which change to the HTML helps the most people?",
+     "choices": [
+      "Visible labels, the right input types and autocomplete",
+      "A smaller font so that the nine fields fit on one screen",
+      "A placeholder that is longer and more detailed",
+      "A popup that asks visitors to concentrate"
+     ],
+     "answer": 0,
+     "feedback": "The phone opens the right keyboard and fills in the email by itself. The labels stay readable while typing."
+    },
+    {
+     "prompt": "What do you do with the nine fields?",
+     "choices": [
+      "Keep the email and password, and ask for the rest later",
+      "Make all of them optional without saying so",
+      "Split them into nine pages with one field each",
+      "Hide seven of them with CSS but keep them required"
+     ],
+     "answer": 0,
+     "feedback": "Every question must be useful now. A hidden required field would block the form without explanation."
+    },
+    {
+     "prompt": "How should an error be shown?",
+     "choices": [
+      "Next to the field, in words, with what to do",
+      "In red at the top, with a code number",
+      "In an alert window that empties the form",
+      "Only in the console, for the developers"
+     ],
+     "answer": 0,
+     "feedback": "For example: The email needs an @, such as ana@example.com. Keep what has already been typed."
+    }
+   ],
+   "explain": "Observe on a real phone, let HTML do its work, ask for less, and explain errors where they happen."
+  },
+  {
+   "kind": "case",
+   "key": "web-case-1:x:7",
+   "unitId": "web-case-1",
+   "title": "The site is down on Monday morning",
+   "scenario": "At 8:10, customers see: Your connection is not private. The developers have not published anything since Thursday. The site worked perfectly on Sunday evening.",
+   "steps": [
+    {
+     "prompt": "What is the most likely cause?",
+     "choices": [
+      "The certificate has expired",
+      "The database is full",
+      "The CSS file is missing",
+      "Google has removed the site"
+     ],
+     "answer": 0,
+     "feedback": "This message is about HTTPS. Nothing was published, so think of something that expires with time."
+    },
+    {
+     "prompt": "How do you confirm it in ten seconds?",
+     "choices": [
+      "Open the certificate details in the browser and read the date",
+      "Restart all the servers one after the other and look",
+      "Read the last fifty commits of the project",
+      "Ask ten customers which browser and which phone they are using"
+     ],
+     "answer": 0,
+     "feedback": "A click on the warning or on the lock shows the validity dates."
+    },
+    {
+     "prompt": "The certificate is renewed and the site is back. What do you do next?",
+     "choices": [
+      "Automate the renewal and add an alert before the date",
+      "Write the next date on a paper near the screen",
+      "Buy a certificate that is valid for ten years",
+      "Go back to http, which has no certificate"
+     ],
+     "answer": 0,
+     "feedback": "Ten-year certificates no longer exist: 200 days at most in 2026, 47 in 2029."
+    }
+   ],
+   "explain": "A failure without any deployment often comes from something that expires: certificate, domain, key or card."
+  },
+  {
+   "kind": "case",
+   "key": "web-case-1:x:8",
+   "unitId": "web-case-1",
+   "title": "The key on GitHub",
+   "scenario": "A trainee pushed a file with the secret key of the payment service to a public repository at 9:00. It is 9:40. They have just deleted the file with a new commit.",
+   "steps": [
+    {
+     "prompt": "Is the problem solved?",
+     "choices": [
+      "No: the key is still in the history, and may have been copied",
+      "Yes: the file is no longer visible on the home page",
+      "Yes: robots only read repositories once a week",
+      "No: the file must be deleted twice to disappear"
+     ],
+     "answer": 0,
+     "feedback": "Robots scan public commits all the time. A key that has been published is burned."
+    },
+    {
+     "prompt": "What is the first action?",
+     "choices": [
+      "Revoke the key at the payment service and create a new one",
+      "Rewrite the whole history of the repository with a force push",
+      "Make the repository private and say nothing more",
+      "Ask GitHub support to delete the trainee’s account"
+     ],
+     "answer": 0,
+     "feedback": "Only revoking stops the use of the key. Cleaning the history can come after."
+    },
+    {
+     "prompt": "Then what do you check?",
+     "choices": [
+      "The activity of the payment account since 9:00",
+      "The number of stars of the repository",
+      "The spelling of the commit message",
+      "The speed of the site since 9:00"
+     ],
+     "answer": 0,
+     "feedback": "Look for refunds, transfers or requests that you do not recognize, and keep the evidence."
+    },
+    {
+     "prompt": "How do you prevent it from happening again?",
+     "choices": [
+      ".env in .gitignore, and a secret scanner that blocks the push",
+      "A written rule that forbids trainees to use Git at all",
+      "Shorter keys, which are easier to recognize",
+      "A single key shared by all the projects"
+     ],
+     "answer": 0,
+     "feedback": "People make mistakes: the tool must catch them. Do not blame the person, fix the system."
+    }
+   ],
+   "explain": "Revoke first, check the damage, then put a safety net in place."
   }
  ]
 }

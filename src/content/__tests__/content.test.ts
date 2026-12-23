@@ -6,7 +6,7 @@
 
 import { CATALOG, WORLDS, WORLD_BY_UNIT, contentFor, type Content } from '..';
 import { isAmbiguous, resolveUnitCards, shortDefinition, shownDefinition } from '../generate';
-import { MOVED_KEYS_IA, MOVED_KEYS_MARKETING, MOVED_KEYS_PYTHON, MOVED_KEYS_SEO, MOVED_KEYS_V1_8 } from '@/game/migrations';
+import { MOVED_KEYS_IA, MOVED_KEYS_MARKETING, MOVED_KEYS_PYTHON, MOVED_KEYS_SEO, MOVED_KEYS_V1_8, MOVED_KEYS_WEB } from '@/game/migrations';
 
 import keysV12 from './keys-v1.2.json';
 
@@ -32,7 +32,7 @@ describe('le contenu', () => {
     const frozen = keysV12 as Record<string, string[]>;
     for (const [unitId, keys] of Object.entries(frozen)) {
       const now = new Set(c.exercisesOfUnit(unitId).map((e) => e.key));
-      expect({ unitId, missing: keys.filter((k) => !now.has(k) && !c.EXERCISE_BY_KEY.has(MOVED_KEYS_V1_8[k] ?? MOVED_KEYS_SEO[k] ?? MOVED_KEYS_MARKETING[k] ?? MOVED_KEYS_IA[k] ?? MOVED_KEYS_PYTHON[k])) }).toEqual({ unitId, missing: [] });
+      expect({ unitId, missing: keys.filter((k) => !now.has(k) && !c.EXERCISE_BY_KEY.has(MOVED_KEYS_V1_8[k] ?? MOVED_KEYS_SEO[k] ?? MOVED_KEYS_MARKETING[k] ?? MOVED_KEYS_IA[k] ?? MOVED_KEYS_PYTHON[k] ?? MOVED_KEYS_WEB[k])) }).toEqual({ unitId, missing: [] });
     }
   });
 
@@ -66,7 +66,7 @@ describe('le contenu', () => {
     // Ce qui reste en français l'est exprès : noms propres, la mention légale
     // française exacte, un exemple d'encodage, et les exercices sur l'attribut
     // HTML « lang » (une page en français).
-    const ALLOWED = /Théo|Intermarché|Coopérative U|Genève|Gen\\u00e8ve|Cafetière|Publicité|Collaboration commerciale avec Marque X|Collaboration commerciale|Le Chat|Boréal Cosmétiques|Café|Léa|\\?"é\\?"|Bienvenue sur notre boutique|Bonjour|Français/g;
+    const ALLOWED = /Théo|Intermarché|Coopérative U|Genève|Gen\\u00e8ve|Cafetière|Publicité|Collaboration commerciale avec Marque X|Collaboration commerciale|Le Chat|Boréal Cosmétiques|CafÃ©|CAFÉ|Café|Léa|\\?"é\\?"|Bienvenue sur notre boutique|Bonjour|Français/g;
     const LANG_LESSONS = new Set(['web-html-2:w:4', 'web-html-4:w:1', 'web-html-4:w:7']);
     const texts: { where: string; text: string }[] = [];
     for (const card of c.CARDS) texts.push({ where: card.id, text: `${card.term} ${card.definition} ${card.example}` });

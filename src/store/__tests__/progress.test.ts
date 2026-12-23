@@ -54,9 +54,9 @@ describe('migration v3 sur le vrai contenu', () => {
     const traits = allUnitTraits(progress, EXERCISES, CATALOG, '2026-09-10');
     expect(CODE_UNITS.filter((u) => traits[u] !== 4)).toEqual([]);
     expect(currentUnit('python', traits, CATALOG)).not.toBe('py-1');
-    // La version stockée est passée à 11 : la migration ne se rejouera pas.
+    // La version stockée est passée à 12 : la migration ne se rejouera pas.
     const stored = JSON.parse((await AsyncStorage.getItem('progress.v1')) as string);
-    expect(stored.version).toBe(11);
+    expect(stored.version).toBe(12);
   });
 
   it('ne change rien de ce qu’un joueur de la 1.1 a vraiment répondu', async () => {

@@ -1,228 +1,1467 @@
 {
+"css-x-absolute-needs-a-positioned-parent": [
+"css-x-container-needs-a-type",
+"css-x-zero-needs-no-unit"
+],
 "css-x-aspect-ratio": [
 "css-x-echelle-typographique",
 "web-x-cls-et-css"
 ],
+"css-x-attribute-selector": [
+"css-x-child-selector",
+"css-x-class-selector",
+"css-x-descendant-selector",
+"css-x-has-is-where",
+"css-x-id-selector",
+"css-x-selector-list",
+"css-x-selector-strength-a-b-c",
+"css-x-type-selector",
+"css-x-universal-selector",
+"web-x-selecteur"
+],
 "css-x-auto-margins": [
+"css-x-grid-auto-fit-and-minmax",
 "css-x-margin",
-"css-x-margin-padding-gap"
+"css-x-margin-collapse",
+"css-x-margin-padding-gap",
+"css-x-negative-margin"
 ],
 "css-x-background-color": [
+"css-x-background-image-and-size",
+"css-x-color-mix",
+"css-x-contrast-color",
 "css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
 "css-x-text-color",
 "web-x-couleurs-css",
 "web-x-mode-sombre-prefers-color-scheme"
 ],
+"css-x-background-image-and-size": [
+"css-x-background-color",
+"css-x-font-size",
+"css-x-font-size-fluide-clamp"
+],
 "css-x-block-inline": [
+"css-x-inline-block",
 "css-x-inline-style"
 ],
 "css-x-border": [
+"css-x-box-sizing-border-box",
 "web-x-ombre-et-arrondi"
 ],
+"css-x-box-sizing-border-box": [
+"css-x-border",
+"css-x-everything-is-a-box",
+"css-x-total-width-of-a-box",
+"web-x-box-model",
+"web-x-ombre-et-arrondi"
+],
+"css-x-calc": [
+"css-x-spaces-in-calc"
+],
 "css-x-cascade-layers": [
+"css-x-cascade-order",
+"css-x-the-cascade",
 "web-x-specificite"
 ],
+"css-x-cascade-order": [
+"css-x-cascade-layers",
+"css-x-shorthand-order",
+"css-x-source-order",
+"css-x-the-cascade",
+"css-x-transform-order"
+],
+"css-x-cheap-animations": [
+"css-x-scroll-driven-animations",
+"web-x-animation-et-keyframes"
+],
+"css-x-child-selector": [
+"css-x-attribute-selector",
+"css-x-class-selector",
+"css-x-descendant-selector",
+"css-x-first-last-and-nth-child",
+"css-x-has-is-where",
+"css-x-id-selector",
+"css-x-nth-child-counts-all-siblings",
+"css-x-selector-list",
+"css-x-selector-strength-a-b-c",
+"css-x-type-selector",
+"css-x-universal-selector",
+"web-x-selecteur"
+],
+"css-x-clamping-text-to-several-lines": [
+"css-x-several-classes-on-one-element",
+"css-x-several-declarations"
+],
+"css-x-class-beats-type": [
+"css-x-class-names",
+"css-x-class-or-id",
+"css-x-class-selector",
+"css-x-element-with-a-class",
+"css-x-reusable-class"
+],
+"css-x-class-names": [
+"css-x-class-beats-type",
+"css-x-class-or-id",
+"css-x-class-selector",
+"css-x-element-with-a-class",
+"css-x-reusable-class"
+],
+"css-x-class-or-id": [
+"css-x-class-beats-type",
+"css-x-class-names",
+"css-x-class-selector",
+"css-x-element-with-a-class",
+"css-x-reusable-class"
+],
 "css-x-class-selector": [
+"css-x-attribute-selector",
+"css-x-child-selector",
+"css-x-class-beats-type",
+"css-x-class-names",
+"css-x-class-or-id",
+"css-x-descendant-selector",
+"css-x-element-with-a-class",
+"css-x-has-is-where",
+"css-x-id-selector",
+"css-x-reusable-class",
+"css-x-selector-list",
+"css-x-selector-strength-a-b-c",
+"css-x-type-selector",
+"css-x-universal-selector",
+"web-x-selecteur"
+],
+"css-x-colon-and-semicolon": [
+"css-x-missing-semicolon",
+"css-x-two-value-shorthand"
+],
+"css-x-color-mix": [
+"css-x-background-color",
+"css-x-contrast-color",
+"css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
+"css-x-text-color",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-computed-value": [
+"css-x-devtools-computed-lighthouse"
+],
+"css-x-container-needs-a-type": [
+"css-x-absolute-needs-a-positioned-parent",
+"css-x-container-queries",
+"css-x-zero-needs-no-unit"
+],
+"css-x-container-queries": [
+"css-x-container-needs-a-type"
+],
+"css-x-content-property": [
+"css-x-css-property",
+"css-x-unknown-property-is-ignored"
+],
+"css-x-contrast-color": [
+"css-x-background-color",
+"css-x-color-mix",
+"css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-readable-contrast",
+"css-x-rgb-color",
+"css-x-text-color",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-css-comment": [
+"css-x-html-comment-in-css"
+],
+"css-x-css-property": [
+"css-x-content-property",
+"css-x-unknown-property-is-ignored"
+],
+"css-x-css-rule": [
+"css-x-reading-a-rule-aloud",
+"css-x-scope-rule"
+],
+"css-x-declaration": [
+"css-x-later-declaration-wins",
+"css-x-several-declarations"
+],
+"css-x-default-browser-styles": [
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-style-not-applied",
+"css-x-style-tag",
+"css-x-unlayered-styles-win"
+],
+"css-x-descendant-selector": [
+"css-x-attribute-selector",
+"css-x-child-selector",
+"css-x-class-selector",
 "css-x-has-is-where",
 "css-x-id-selector",
 "css-x-selector-list",
+"css-x-selector-strength-a-b-c",
 "css-x-type-selector",
+"css-x-universal-selector",
 "web-x-selecteur"
+],
+"css-x-devtools-computed-lighthouse": [
+"css-x-computed-value",
+"css-x-try-it-in-devtools"
+],
+"css-x-display-none": [
+"css-x-font-display-swap"
 ],
 "css-x-echelle-typographique": [
 "css-x-aspect-ratio",
 "css-x-transform-translate-scale-rotate"
 ],
-"css-x-font-size": [
+"css-x-element-with-a-class": [
+"css-x-class-beats-type",
+"css-x-class-names",
+"css-x-class-or-id",
+"css-x-class-selector",
+"css-x-pseudo-elements-before",
+"css-x-reusable-class",
+"css-x-several-classes-on-one-element"
+],
+"css-x-everything-is-a-box": [
+"css-x-box-sizing-border-box",
+"css-x-total-width-of-a-box",
+"web-x-box-model",
+"web-x-ombre-et-arrondi"
+],
+"css-x-feature-query-supports": [
+"web-x-media-query"
+],
+"css-x-first-last-and-nth-child": [
+"css-x-child-selector",
+"css-x-mobile-first",
+"css-x-nth-child-counts-all-siblings",
+"css-x-tailwind-utility-first"
+],
+"css-x-fixed-height-trap": [
+"css-x-line-height-basics",
+"css-x-line-height-rythme-vertical",
+"css-x-mobile-viewport-height-dvh",
+"css-x-percentage-height",
+"css-x-width-height"
+],
+"css-x-flex-1": [
+"css-x-flex-direction-swaps-the-axes",
+"css-x-flex-item-overflow-min-width-0",
+"css-x-flex-wrap"
+],
+"css-x-flex-direction-swaps-the-axes": [
+"css-x-flex-1",
+"css-x-flex-item-overflow-min-width-0",
+"css-x-flex-wrap",
+"css-x-font-display-swap"
+],
+"css-x-flex-item-overflow-min-width-0": [
+"css-x-flex-1",
+"css-x-flex-direction-swaps-the-axes",
+"css-x-flex-wrap",
+"css-x-justify-content-and-align-items",
+"css-x-largeur-de-lecture-ch",
+"css-x-long-word-overflow",
+"css-x-max-width",
+"css-x-overflow-text-overflow",
+"css-x-total-width-of-a-box",
+"css-x-width-height"
+],
+"css-x-flex-wrap": [
+"css-x-flex-1",
+"css-x-flex-direction-swaps-the-axes",
+"css-x-flex-item-overflow-min-width-0",
+"css-x-text-wrap-balance"
+],
+"css-x-focus-visible": [
+"web-x-pseudo-classes-hover-et-focus"
+],
+"css-x-font-display-swap": [
+"css-x-display-none",
+"css-x-flex-direction-swaps-the-axes",
+"css-x-font-family",
+"css-x-font-size",
 "css-x-font-size-fluide-clamp",
+"css-x-font-style",
 "css-x-font-weight",
+"css-x-variable-font",
+"css-x-web-font-font-face",
+"web-x-pile-de-polices"
+],
+"css-x-font-family": [
+"css-x-font-display-swap",
+"css-x-font-size",
+"css-x-font-size-fluide-clamp",
+"css-x-font-style",
+"css-x-font-weight",
+"css-x-variable-font",
+"css-x-web-font-font-face",
+"web-x-pile-de-polices"
+],
+"css-x-font-size": [
+"css-x-background-image-and-size",
+"css-x-font-display-swap",
+"css-x-font-family",
+"css-x-font-size-fluide-clamp",
+"css-x-font-style",
+"css-x-font-weight",
+"css-x-variable-font",
+"css-x-web-font-font-face",
 "web-x-pile-de-polices"
 ],
 "css-x-font-size-fluide-clamp": [
+"css-x-background-image-and-size",
+"css-x-font-display-swap",
+"css-x-font-family",
 "css-x-font-size",
+"css-x-font-style",
 "css-x-font-weight",
+"css-x-variable-font",
+"css-x-web-font-font-face",
+"web-x-pile-de-polices"
+],
+"css-x-font-style": [
+"css-x-default-browser-styles",
+"css-x-font-display-swap",
+"css-x-font-family",
+"css-x-font-size",
+"css-x-font-size-fluide-clamp",
+"css-x-font-weight",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-style-not-applied",
+"css-x-style-tag",
+"css-x-unlayered-styles-win",
+"css-x-variable-font",
+"css-x-web-font-font-face",
 "web-x-pile-de-polices"
 ],
 "css-x-font-weight": [
+"css-x-font-display-swap",
+"css-x-font-family",
 "css-x-font-size",
 "css-x-font-size-fluide-clamp",
+"css-x-font-style",
+"css-x-variable-font",
+"css-x-web-font-font-face",
 "web-x-pile-de-polices"
 ],
+"css-x-fr-unit": [
+"css-x-units-are-required",
+"css-x-zero-needs-no-unit",
+"web-x-unites-relatives",
+"web-x-unites-rem-et-em"
+],
+"css-x-grid-auto-fit-and-minmax": [
+"css-x-auto-margins",
+"css-x-object-fit",
+"web-x-css-grid"
+],
 "css-x-has-is-where": [
+"css-x-attribute-selector",
+"css-x-child-selector",
 "css-x-class-selector",
+"css-x-descendant-selector",
 "css-x-id-selector",
 "css-x-selector-list",
+"css-x-selector-strength-a-b-c",
 "css-x-type-selector",
+"css-x-universal-selector",
 "web-x-selecteur"
 ],
 "css-x-hex-color": [
 "css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
+"css-x-short-hex-code",
 "css-x-text-color",
 "web-x-couleurs-css",
 "web-x-mode-sombre-prefers-color-scheme"
 ],
+"css-x-hover-style": [
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-inline-style",
+"css-x-style-not-applied",
+"css-x-style-tag",
+"css-x-unlayered-styles-win",
+"web-x-pseudo-classes-hover-et-focus"
+],
+"css-x-html-comment-in-css": [
+"css-x-css-comment"
+],
 "css-x-id-selector": [
+"css-x-attribute-selector",
+"css-x-child-selector",
 "css-x-class-selector",
+"css-x-descendant-selector",
 "css-x-has-is-where",
 "css-x-selector-list",
+"css-x-selector-strength-a-b-c",
 "css-x-type-selector",
+"css-x-universal-selector",
 "web-x-selecteur"
+],
+"css-x-inheritance-basics": [
+"css-x-line-height-basics"
+],
+"css-x-inherited-properties": [
+"css-x-logical-properties",
+"css-x-sass-vs-custom-properties"
+],
+"css-x-inline-block": [
+"css-x-block-inline",
+"css-x-inline-style"
 ],
 "css-x-inline-style": [
 "css-x-block-inline",
-"css-x-style-tag"
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-block",
+"css-x-style-not-applied",
+"css-x-style-tag",
+"css-x-unlayered-styles-win"
+],
+"css-x-justify-content-and-align-items": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-text-align",
+"css-x-text-align-centers-text-not-boxes"
 ],
 "css-x-largeur-de-lecture-ch": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-max-width",
+"css-x-total-width-of-a-box",
 "css-x-width-height"
+],
+"css-x-later-declaration-wins": [
+"css-x-declaration",
+"css-x-several-declarations"
 ],
 "css-x-letter-spacing-text-transform": [
+"css-x-transform-order",
 "css-x-transform-translate-scale-rotate"
 ],
-"css-x-line-height-rythme-vertical": [
+"css-x-light-dark": [
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-line-height-basics": [
+"css-x-fixed-height-trap",
+"css-x-inheritance-basics",
+"css-x-line-height-rythme-vertical",
+"css-x-mobile-viewport-height-dvh",
+"css-x-percentage-height",
 "css-x-width-height"
 ],
+"css-x-line-height-rythme-vertical": [
+"css-x-fixed-height-trap",
+"css-x-line-height-basics",
+"css-x-mobile-viewport-height-dvh",
+"css-x-percentage-height",
+"css-x-width-height"
+],
+"css-x-link-states": [
+"css-x-link-tag"
+],
 "css-x-link-tag": [
-"css-x-stylesheet"
+"css-x-link-states",
+"css-x-stylesheet",
+"css-x-wrong-stylesheet-path"
+],
+"css-x-logical-properties": [
+"css-x-inherited-properties",
+"css-x-sass-vs-custom-properties"
+],
+"css-x-long-word-overflow": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-overflow-text-overflow"
 ],
 "css-x-margin": [
 "css-x-auto-margins",
-"css-x-margin-padding-gap"
+"css-x-margin-collapse",
+"css-x-margin-padding-gap",
+"css-x-negative-margin"
+],
+"css-x-margin-collapse": [
+"css-x-auto-margins",
+"css-x-margin",
+"css-x-margin-padding-gap",
+"css-x-negative-margin"
 ],
 "css-x-margin-padding-gap": [
 "css-x-auto-margins",
 "css-x-margin",
+"css-x-margin-collapse",
+"css-x-negative-margin",
 "css-x-padding",
 "web-x-box-model"
+],
+"css-x-max-width": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-largeur-de-lecture-ch",
+"css-x-total-width-of-a-box",
+"css-x-width-height"
+],
+"css-x-missing-semicolon": [
+"css-x-colon-and-semicolon"
+],
+"css-x-mobile-first": [
+"css-x-first-last-and-nth-child",
+"css-x-mobile-viewport-height-dvh",
+"css-x-tailwind-utility-first"
+],
+"css-x-mobile-viewport-height-dvh": [
+"css-x-fixed-height-trap",
+"css-x-line-height-basics",
+"css-x-line-height-rythme-vertical",
+"css-x-mobile-first",
+"css-x-percentage-height",
+"css-x-width-height"
+],
+"css-x-named-colors": [
+"css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
+"css-x-hex-color",
+"css-x-oklch-color",
+"css-x-rgb-color",
+"css-x-text-color",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-negative-margin": [
+"css-x-auto-margins",
+"css-x-margin",
+"css-x-margin-collapse",
+"css-x-margin-padding-gap"
+],
+"css-x-nth-child-counts-all-siblings": [
+"css-x-child-selector",
+"css-x-first-last-and-nth-child"
+],
+"css-x-object-fit": [
+"css-x-grid-auto-fit-and-minmax",
+"css-x-object-position"
+],
+"css-x-object-position": [
+"css-x-object-fit",
+"css-x-sticky-position",
+"web-x-position-et-z-index"
+],
+"css-x-oklch-color": [
+"css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
+"css-x-hex-color",
+"css-x-named-colors",
+"css-x-rgb-color",
+"css-x-text-color",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-one-side-only": [
+"css-x-several-classes-on-one-element"
+],
+"css-x-overflow-text-overflow": [
+"css-x-flex-item-overflow-min-width-0",
+"css-x-long-word-overflow"
 ],
 "css-x-padding": [
 "css-x-margin-padding-gap"
 ],
-"css-x-sass-vs-custom-properties": [
-"web-x-variables-css"
+"css-x-percent-of-what": [
+"css-x-what-css-is-for"
 ],
-"css-x-selector-list": [
+"css-x-percentage-height": [
+"css-x-fixed-height-trap",
+"css-x-line-height-basics",
+"css-x-line-height-rythme-vertical",
+"css-x-mobile-viewport-height-dvh",
+"css-x-width-height"
+],
+"css-x-pseudo-elements-before": [
+"css-x-element-with-a-class",
+"css-x-several-classes-on-one-element",
+"web-x-pseudo-classes-hover-et-focus"
+],
+"css-x-readable-contrast": [
+"css-x-contrast-color"
+],
+"css-x-reading-a-rule-aloud": [
+"css-x-css-rule",
+"css-x-scope-rule"
+],
+"css-x-reusable-class": [
+"css-x-class-beats-type",
+"css-x-class-names",
+"css-x-class-or-id",
 "css-x-class-selector",
-"css-x-has-is-where",
-"css-x-id-selector",
-"css-x-type-selector",
-"web-x-selecteur"
+"css-x-element-with-a-class"
 ],
-"css-x-style-tag": [
-"css-x-inline-style"
-],
-"css-x-stylesheet": [
-"css-x-link-tag"
-],
-"css-x-text-color": [
+"css-x-rgb-color": [
 "css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
 "css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-text-color",
 "web-x-couleurs-css",
 "web-x-mode-sombre-prefers-color-scheme"
 ],
-"css-x-transform-translate-scale-rotate": [
-"css-x-echelle-typographique",
-"css-x-letter-spacing-text-transform"
+"css-x-sass-vs-custom-properties": [
+"css-x-inherited-properties",
+"css-x-logical-properties",
+"css-x-variable-font",
+"web-x-variables-css"
 ],
-"css-x-type-selector": [
+"css-x-scope-rule": [
+"css-x-css-rule",
+"css-x-reading-a-rule-aloud"
+],
+"css-x-scroll-driven-animations": [
+"css-x-cheap-animations",
+"web-x-animation-et-keyframes"
+],
+"css-x-selector-list": [
+"css-x-attribute-selector",
+"css-x-child-selector",
 "css-x-class-selector",
+"css-x-descendant-selector",
+"css-x-has-is-where",
+"css-x-id-selector",
+"css-x-selector-strength-a-b-c",
+"css-x-type-selector",
+"css-x-universal-selector",
+"web-x-selecteur"
+],
+"css-x-selector-strength-a-b-c": [
+"css-x-attribute-selector",
+"css-x-child-selector",
+"css-x-class-selector",
+"css-x-descendant-selector",
 "css-x-has-is-where",
 "css-x-id-selector",
 "css-x-selector-list",
+"css-x-type-selector",
+"css-x-universal-selector",
 "web-x-selecteur"
 ],
-"css-x-width-height": [
+"css-x-several-classes-on-one-element": [
+"css-x-clamping-text-to-several-lines",
+"css-x-element-with-a-class",
+"css-x-one-side-only",
+"css-x-pseudo-elements-before",
+"css-x-several-declarations",
+"web-x-pseudo-classes-hover-et-focus"
+],
+"css-x-several-declarations": [
+"css-x-clamping-text-to-several-lines",
+"css-x-declaration",
+"css-x-later-declaration-wins",
+"css-x-several-classes-on-one-element"
+],
+"css-x-short-hex-code": [
+"css-x-hex-color"
+],
+"css-x-shorthand-order": [
+"css-x-cascade-order",
+"css-x-source-order",
+"css-x-transform-order",
+"css-x-two-value-shorthand"
+],
+"css-x-source-order": [
+"css-x-cascade-order",
+"css-x-shorthand-order",
+"css-x-transform-order"
+],
+"css-x-space-changes-the-meaning": [
+"css-x-spaces-in-calc"
+],
+"css-x-spaces-in-calc": [
+"css-x-calc",
+"css-x-space-changes-the-meaning"
+],
+"css-x-sticky-position": [
+"css-x-object-position",
+"web-x-position-et-z-index"
+],
+"css-x-style-not-applied": [
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-style-tag",
+"css-x-unlayered-styles-win"
+],
+"css-x-style-tag": [
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-style-not-applied",
+"css-x-unlayered-styles-win"
+],
+"css-x-stylesheet": [
+"css-x-link-tag",
+"css-x-wrong-stylesheet-path"
+],
+"css-x-tailwind-utility-first": [
+"css-x-first-last-and-nth-child",
+"css-x-mobile-first"
+],
+"css-x-text-align": [
+"css-x-justify-content-and-align-items",
+"css-x-text-align-centers-text-not-boxes"
+],
+"css-x-text-align-centers-text-not-boxes": [
+"css-x-justify-content-and-align-items",
+"css-x-text-align"
+],
+"css-x-text-color": [
+"css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
+"css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
+"web-x-couleurs-css",
+"web-x-mode-sombre-prefers-color-scheme"
+],
+"css-x-text-wrap-balance": [
+"css-x-flex-wrap"
+],
+"css-x-the-cascade": [
+"css-x-cascade-layers",
+"css-x-cascade-order"
+],
+"css-x-total-width-of-a-box": [
+"css-x-box-sizing-border-box",
+"css-x-everything-is-a-box",
+"css-x-flex-item-overflow-min-width-0",
 "css-x-largeur-de-lecture-ch",
-"css-x-line-height-rythme-vertical"
+"css-x-max-width",
+"css-x-width-height",
+"web-x-box-model",
+"web-x-ombre-et-arrondi"
+],
+"css-x-transform-order": [
+"css-x-cascade-order",
+"css-x-letter-spacing-text-transform",
+"css-x-shorthand-order",
+"css-x-source-order",
+"css-x-transform-translate-scale-rotate"
+],
+"css-x-transform-translate-scale-rotate": [
+"css-x-echelle-typographique",
+"css-x-letter-spacing-text-transform",
+"css-x-transform-order"
+],
+"css-x-try-it-in-devtools": [
+"css-x-devtools-computed-lighthouse"
+],
+"css-x-two-value-shorthand": [
+"css-x-colon-and-semicolon",
+"css-x-shorthand-order"
+],
+"css-x-type-selector": [
+"css-x-attribute-selector",
+"css-x-child-selector",
+"css-x-class-selector",
+"css-x-descendant-selector",
+"css-x-has-is-where",
+"css-x-id-selector",
+"css-x-selector-list",
+"css-x-selector-strength-a-b-c",
+"css-x-universal-selector",
+"web-x-selecteur"
+],
+"css-x-units-are-required": [
+"css-x-fr-unit",
+"css-x-zero-needs-no-unit",
+"web-x-unites-relatives",
+"web-x-unites-rem-et-em"
+],
+"css-x-universal-selector": [
+"css-x-attribute-selector",
+"css-x-child-selector",
+"css-x-class-selector",
+"css-x-descendant-selector",
+"css-x-has-is-where",
+"css-x-id-selector",
+"css-x-selector-list",
+"css-x-selector-strength-a-b-c",
+"css-x-type-selector",
+"web-x-selecteur"
+],
+"css-x-unknown-property-is-ignored": [
+"css-x-content-property",
+"css-x-css-property"
+],
+"css-x-unlayered-styles-win": [
+"css-x-default-browser-styles",
+"css-x-font-style",
+"css-x-hover-style",
+"css-x-inline-style",
+"css-x-style-not-applied",
+"css-x-style-tag"
+],
+"css-x-variable-font": [
+"css-x-font-display-swap",
+"css-x-font-family",
+"css-x-font-size",
+"css-x-font-size-fluide-clamp",
+"css-x-font-style",
+"css-x-font-weight",
+"css-x-sass-vs-custom-properties",
+"css-x-web-font-font-face",
+"web-x-pile-de-polices",
+"web-x-variables-css"
+],
+"css-x-view-transitions": [
+"web-x-transition"
+],
+"css-x-web-font-font-face": [
+"css-x-font-display-swap",
+"css-x-font-family",
+"css-x-font-size",
+"css-x-font-size-fluide-clamp",
+"css-x-font-style",
+"css-x-font-weight",
+"css-x-variable-font",
+"web-x-pile-de-polices"
+],
+"css-x-what-css-is-for": [
+"css-x-percent-of-what"
+],
+"css-x-width-height": [
+"css-x-fixed-height-trap",
+"css-x-flex-item-overflow-min-width-0",
+"css-x-largeur-de-lecture-ch",
+"css-x-line-height-basics",
+"css-x-line-height-rythme-vertical",
+"css-x-max-width",
+"css-x-mobile-viewport-height-dvh",
+"css-x-percentage-height",
+"css-x-total-width-of-a-box"
+],
+"css-x-wrong-stylesheet-path": [
+"css-x-link-tag",
+"css-x-stylesheet"
+],
+"css-x-zero-needs-no-unit": [
+"css-x-absolute-needs-a-positioned-parent",
+"css-x-container-needs-a-type",
+"css-x-fr-unit",
+"css-x-units-are-required",
+"web-x-unites-relatives",
+"web-x-unites-rem-et-em"
+],
+"html-x-abbr-element": [
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-absolute-url": [
+"html-x-parts-of-a-url"
+],
+"html-x-accessible-name": [
+"html-x-domain-name",
+"html-x-name-attribute"
+],
+"html-x-address-element": [
+"html-x-abbr-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-ip-address",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-alt-text-basics": [
+"html-x-image-decorative-alt-vide",
+"web-x-attribut-alt"
 ],
 "html-x-aria-label-role": [
-"html-x-label-for"
+"html-x-aria-live-region",
+"html-x-first-rule-of-aria",
+"html-x-html-css-and-javascript-roles",
+"html-x-label-for",
+"html-x-placeholder-is-not-a-label"
+],
+"html-x-aria-live-region": [
+"html-x-aria-label-role",
+"html-x-first-rule-of-aria"
+],
+"html-x-article-versus-section": [
+"html-x-checkbox-versus-radio",
+"html-x-get-versus-post-in-forms",
+"html-x-internet-versus-web",
+"html-x-lab-versus-field-data",
+"html-x-metadata-versus-content"
+],
+"html-x-aside-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
 ],
 "html-x-attribute": [
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-attribute-quotes": [
+"html-x-attribute",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
 "web-x-attribut-alt",
 "web-x-attributs-data"
 ],
 "html-x-attributs-lang-dir": [
 "html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-autocomplete-attribute": [
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
 "web-x-attribut-alt",
 "web-x-attributs-data"
 ],
 "html-x-balise-picture": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
 "html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
 "html-x-srcset-sizes-formats",
 "html-x-table-structure",
+"html-x-time-element",
 "html-x-void"
+],
+"html-x-block-and-inline-elements": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-inside-a-paragraph",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-block-inside-a-paragraph": [
+"html-x-block-and-inline-elements",
+"html-x-image-inside-a-link",
+"html-x-paragraph"
+],
+"html-x-boolean-attributes": [
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-broken-image": [
+"html-x-image-decorative-alt-vide",
+"html-x-image-inside-a-link",
+"html-x-image-width-and-height",
+"html-x-img"
+],
+"html-x-browser-differences": [
+"web-browser"
 ],
 "html-x-button-submit": [
 "html-x-html-tag",
 "html-x-label-for",
+"html-x-missing-closing-tag",
 "web-x-balise-title",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
 ],
-"html-x-form-action-method": [
+"html-x-checkbox-versus-radio": [
+"html-x-article-versus-section",
+"html-x-get-versus-post-in-forms",
+"html-x-internet-versus-web",
+"html-x-lab-versus-field-data",
+"html-x-metadata-versus-content"
+],
+"html-x-cite-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-clickable-div": [
+"html-x-div-span"
+],
+"html-x-client-and-server": [
+"html-x-server-side-tagging"
+],
+"html-x-client-code-is-visible": [
+"html-x-visible-focus"
+],
+"html-x-client-validation-is-not-security": [
+"html-x-native-validation"
+],
+"html-x-comments-are-public": [
+"html-x-html-comment"
+],
+"html-x-consent-before-tags": [
+"html-x-lowercase-tags",
+"html-x-obsolete-tags",
+"html-x-open-close",
+"html-x-tags-are-not-displayed",
+"web-x-balise-semantique",
+"web-x-consentement-cmp"
+],
+"html-x-crawlable-links": [
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-customizable-select": [
+"html-x-select-option-textarea"
+],
+"html-x-dialog-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-div-span": [
+"html-x-clickable-div"
+],
+"html-x-domain-name": [
+"html-x-accessible-name",
+"html-x-name-attribute"
+],
+"html-x-download-attribute": [
 "html-x-attribute",
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-form-action-method",
 "html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-email-and-phone-links": [
+"html-x-crawlable-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-extra-spaces-collapse": [
+"html-x-non-breaking-space-nbsp"
+],
+"html-x-first-rule-of-aria": [
+"html-x-aria-label-role",
+"html-x-aria-live-region",
+"html-x-horizontal-rule-hr"
+],
+"html-x-form-action-method": [
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
 "web-x-attribut-alt",
 "web-x-attributs-data",
 "web-x-formulaire"
 ],
+"html-x-get-versus-post-in-forms": [
+"html-x-article-versus-section",
+"html-x-checkbox-versus-radio",
+"html-x-internet-versus-web",
+"html-x-lab-versus-field-data",
+"html-x-metadata-versus-content",
+"html-x-native-validation",
+"web-x-formulaire"
+],
 "html-x-global-attributes-id-class": [
 "html-x-attribute",
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
 "html-x-form-action-method",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
 "web-x-attribut-alt",
 "web-x-attributs-data"
 ],
-"html-x-headings": [
+"html-x-gtm-preview-mode": [
+"html-x-social-preview-cache"
+],
+"html-x-header-and-footer": [
+"html-x-table-headers-and-scope"
+],
+"html-x-heading-for-meaning-not-size": [
+"html-x-headings",
+"html-x-one-main-heading",
+"html-x-skipping-heading-levels",
+"html-x-srcset-sizes-formats",
 "web-x-hierarchie-de-titres"
 ],
+"html-x-headings": [
+"html-x-heading-for-meaning-not-size",
+"html-x-one-main-heading",
+"html-x-skipping-heading-levels",
+"web-x-hierarchie-de-titres"
+],
+"html-x-horizontal-rule-hr": [
+"html-x-first-rule-of-aria"
+],
+"html-x-html-comment": [
+"html-x-comments-are-public"
+],
+"html-x-html-css-and-javascript-roles": [
+"html-x-aria-label-role"
+],
 "html-x-html-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
 "html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-root-element",
 "html-x-html-tag",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
 "html-x-open-close",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
 "html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-html-root-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-root-relative-path",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
 "html-x-void"
 ],
 "html-x-html-tag": [
 "html-x-button-submit",
 "html-x-html-element",
 "html-x-label-for",
+"html-x-missing-closing-tag",
 "html-x-open-close",
+"html-x-tags-are-not-displayed",
 "web-x-balise-title",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
 ],
 "html-x-image-decorative-alt-vide": [
+"html-x-alt-text-basics",
+"html-x-broken-image",
+"html-x-image-inside-a-link",
+"html-x-image-width-and-height",
 "html-x-img",
 "html-x-void",
 "web-x-attribut-alt"
 ],
+"html-x-image-inside-a-link": [
+"html-x-block-inside-a-paragraph",
+"html-x-broken-image",
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-decorative-alt-vide",
+"html-x-image-width-and-height",
+"html-x-img",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-image-width-and-height": [
+"html-x-broken-image",
+"html-x-image-decorative-alt-vide",
+"html-x-image-inside-a-link",
+"html-x-img"
+],
 "html-x-img": [
-"html-x-image-decorative-alt-vide"
+"html-x-broken-image",
+"html-x-image-decorative-alt-vide",
+"html-x-image-inside-a-link",
+"html-x-image-width-and-height"
+],
+"html-x-inert-attribute": [
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-inputmode-attribute": [
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-internet-versus-web": [
+"html-x-article-versus-section",
+"html-x-checkbox-versus-radio",
+"html-x-get-versus-post-in-forms",
+"html-x-lab-versus-field-data",
+"html-x-metadata-versus-content"
+],
+"html-x-ip-address": [
+"html-x-address-element"
+],
+"html-x-lab-versus-field-data": [
+"html-x-article-versus-section",
+"html-x-checkbox-versus-radio",
+"html-x-get-versus-post-in-forms",
+"html-x-internet-versus-web",
+"html-x-metadata-versus-content"
 ],
 "html-x-label-for": [
 "html-x-aria-label-role",
 "html-x-attribute",
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
 "html-x-button-submit",
+"html-x-download-attribute",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
 "html-x-html-tag",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-link-target-rel",
+"html-x-missing-closing-tag",
+"html-x-name-attribute",
+"html-x-placeholder-is-not-a-label",
+"html-x-popover-attribute",
 "web-x-attribut-alt",
 "web-x-attributs-data",
 "web-x-balise-title",
@@ -230,42 +1469,453 @@
 "web-x-tag-declencheur-variable"
 ],
 "html-x-link-a": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
 "html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
 "web-x-lien-canonique"
 ],
 "html-x-link-target-rel": [
 "html-x-attribute",
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-crawlable-links",
+"html-x-download-attribute",
+"html-x-email-and-phone-links",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
+"html-x-image-inside-a-link",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-a",
+"html-x-link-text",
+"html-x-name-attribute",
+"html-x-page-anchor-link",
+"html-x-popover-attribute",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
 "web-x-attribut-alt",
 "web-x-attributs-data",
 "web-x-lien-canonique"
 ],
+"html-x-link-text": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-lowercase-tags": [
+"html-x-consent-before-tags",
+"html-x-obsolete-tags",
+"html-x-open-close",
+"html-x-tags-are-not-displayed",
+"web-x-balise-semantique"
+],
+"html-x-main-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-one-main-heading",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-mark-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-metadata-versus-content": [
+"html-x-article-versus-section",
+"html-x-checkbox-versus-radio",
+"html-x-get-versus-post-in-forms",
+"html-x-internet-versus-web",
+"html-x-lab-versus-field-data"
+],
+"html-x-missing-closing-tag": [
+"html-x-button-submit",
+"html-x-html-tag",
+"html-x-label-for",
+"html-x-open-close",
+"web-x-balise-title",
+"web-x-google-tag-manager",
+"web-x-tag-declencheur-variable"
+],
+"html-x-name-attribute": [
+"html-x-accessible-name",
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-domain-name",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-popover-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
 "html-x-native-validation": [
+"html-x-client-validation-is-not-security",
+"html-x-get-versus-post-in-forms",
 "web-x-formulaire"
 ],
+"html-x-nav-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-nesting": [
+"html-x-parent-and-child"
+],
+"html-x-noindex-blocked-by-robots-txt": [
+"web-x-meta-robots"
+],
+"html-x-non-breaking-space-nbsp": [
+"html-x-extra-spaces-collapse"
+],
+"html-x-obsolete-tags": [
+"html-x-consent-before-tags",
+"html-x-lowercase-tags",
+"html-x-open-close",
+"html-x-tags-are-not-displayed",
+"web-x-balise-semantique"
+],
+"html-x-one-main-heading": [
+"html-x-heading-for-meaning-not-size",
+"html-x-headings",
+"html-x-main-element",
+"html-x-skipping-heading-levels",
+"web-x-hierarchie-de-titres"
+],
 "html-x-open-close": [
+"html-x-consent-before-tags",
 "html-x-html-element",
 "html-x-html-tag",
+"html-x-lowercase-tags",
+"html-x-missing-closing-tag",
+"html-x-obsolete-tags",
+"html-x-tags-are-not-displayed",
 "web-x-balise-semantique"
+],
+"html-x-ordre-de-tabulation": [
+"html-x-tab-title"
+],
+"html-x-page-anchor-link": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-paragraph": [
+"html-x-block-inside-a-paragraph"
+],
+"html-x-parent-and-child": [
+"html-x-nesting",
+"html-x-parent-folder-path"
+],
+"html-x-parent-folder-path": [
+"html-x-parent-and-child",
+"html-x-relative-path",
+"html-x-root-relative-path"
+],
+"html-x-parts-of-a-url": [
+"html-x-absolute-url"
+],
+"html-x-placeholder-is-not-a-label": [
+"html-x-aria-label-role",
+"html-x-label-for"
+],
+"html-x-popover-attribute": [
+"html-x-attribute",
+"html-x-attribute-quotes",
+"html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
+"html-x-form-action-method",
+"html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
+"html-x-label-for",
+"html-x-link-target-rel",
+"html-x-name-attribute",
+"web-x-attribut-alt",
+"web-x-attributs-data"
+],
+"html-x-relative-path": [
+"html-x-parent-folder-path",
+"html-x-root-relative-path"
+],
+"html-x-root-relative-path": [
+"html-x-html-root-element",
+"html-x-parent-folder-path",
+"html-x-relative-path"
+],
+"html-x-search-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-select-option-textarea": [
+"html-x-customizable-select"
+],
+"html-x-server-side-tagging": [
+"html-x-client-and-server"
+],
+"html-x-sibling-elements": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-skip-link": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-skipping-heading-levels": [
+"html-x-heading-for-meaning-not-size",
+"html-x-headings",
+"html-x-one-main-heading",
+"web-x-hierarchie-de-titres"
+],
+"html-x-small-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-table-structure",
+"html-x-time-element",
+"html-x-void"
+],
+"html-x-social-preview-cache": [
+"html-x-gtm-preview-mode"
 ],
 "html-x-srcset-sizes-formats": [
 "html-x-balise-picture",
+"html-x-heading-for-meaning-not-size",
 "web-x-lazy-loading"
 ],
+"html-x-tab-title": [
+"html-x-ordre-de-tabulation",
+"web-x-balise-title"
+],
+"html-x-table-headers-and-scope": [
+"html-x-header-and-footer",
+"html-x-table-structure"
+],
 "html-x-table-structure": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
 "html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
 "html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-headers-and-scope",
+"html-x-time-element",
 "html-x-void"
 ],
-"html-x-void": [
+"html-x-tags-are-not-displayed": [
+"html-x-consent-before-tags",
+"html-x-html-tag",
+"html-x-lowercase-tags",
+"html-x-obsolete-tags",
+"html-x-open-close",
+"web-x-balise-semantique"
+],
+"html-x-time-element": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
 "html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
 "html-x-html-element",
+"html-x-html-root-element",
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-void"
+],
+"html-x-utm-on-internal-links": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-parameters-in-a-link",
+"web-x-lien-canonique"
+],
+"html-x-utm-parameters-in-a-link": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
+"html-x-link-a",
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"web-x-lien-canonique"
+],
+"html-x-view-page-source": [
+"web-source-code"
+],
+"html-x-visible-focus": [
+"html-x-client-code-is-visible"
+],
+"html-x-void": [
+"html-x-abbr-element",
+"html-x-address-element",
+"html-x-aside-element",
+"html-x-balise-picture",
+"html-x-block-and-inline-elements",
+"html-x-cite-element",
+"html-x-dialog-element",
+"html-x-html-element",
+"html-x-html-root-element",
 "html-x-image-decorative-alt-vide",
-"html-x-table-structure"
+"html-x-main-element",
+"html-x-mark-element",
+"html-x-nav-element",
+"html-x-search-element",
+"html-x-sibling-elements",
+"html-x-small-element",
+"html-x-table-structure",
+"html-x-time-element"
+],
+"html-x-what-happens-when-a-page-loads": [
+"html-x-what-html-is-for"
+],
+"html-x-what-html-is-for": [
+"html-x-what-happens-when-a-page-loads"
 ],
 "ia-agent": [
 "ia-x-agent-ia",
@@ -3596,33 +5246,205 @@
 "ia-x-supply-chain-risk",
 "ia-zero-shot"
 ],
+"js-x-301-versus-302": [
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown",
+"web-404-vs-301"
+],
+"js-x-401-versus-403": [
+"js-x-301-versus-302",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown"
+],
+"js-x-404-409-and-422": [
+"js-x-fetch-does-not-reject-on-404",
+"web-404-vs-301"
+],
 "js-x-acces-aux-proprietes": [
+"js-x-bracket-access-with-a-variable",
+"js-x-in-and-object-hasown",
+"js-x-literal-types",
+"js-x-object-groupby",
+"js-x-object-keys-values-entries",
 "js-x-tableau-d-objets",
 "js-x-template-literals",
+"js-x-typeof-null-is-object",
 "web-x-objet-et-json"
 ],
-"js-x-argument": [
+"js-x-addeventlistener": [
 "js-x-parameter"
+],
+"js-x-api-auth": [
+"js-x-list-keys-in-react",
+"js-x-object-keys-values-entries"
+],
+"js-x-apostrophe-inside-quotes": [
+"js-x-assigning-inside-an-if",
+"js-x-quotes-in-javascript",
+"js-x-quotes-or-variable",
+"js-x-reset-inside-the-loop"
+],
+"js-x-argument": [
+"js-x-argument-order",
+"js-x-missing-argument",
+"js-x-parameter"
+],
+"js-x-argument-order": [
+"js-x-argument",
+"js-x-database-migration-order",
+"js-x-event-loop-order",
+"js-x-fonction-ordre-superieur",
+"js-x-middleware-order",
+"js-x-missing-argument",
+"js-x-order-of-conditions",
+"js-x-top-to-bottom-order"
 ],
 "js-x-arithmetic": [
 "js-x-assignment",
 "js-x-comparison",
-"js-x-logical"
+"js-x-logical",
+"js-x-not-operator",
+"js-x-operator-precedence",
+"js-x-satisfies-operator",
+"js-x-ternary-operator"
 ],
 "js-x-array": [
+"js-x-empty-array-is-truthy",
+"js-x-for-in-on-an-array",
+"js-x-includes-in-an-array",
 "js-x-tableau-d-objets",
 "web-x-methodes-de-tableau"
+],
+"js-x-assigning-inside-an-if": [
+"js-x-apostrophe-inside-quotes",
+"js-x-assigning-to-a-const",
+"js-x-reset-inside-the-loop"
+],
+"js-x-assigning-to-a-const": [
+"js-x-assigning-inside-an-if",
+"js-x-const",
+"js-x-const-by-default",
+"js-x-const-let-portee-de-bloc"
 ],
 "js-x-assignment": [
 "js-x-arithmetic",
 "js-x-comparison",
-"js-x-logical"
+"js-x-logical",
+"js-x-not-operator",
+"js-x-operator-precedence",
+"js-x-satisfies-operator",
+"js-x-shortcut-assignment",
+"js-x-ternary-operator"
 ],
 "js-x-async-await-gestion-erreur": [
+"js-x-consistent-error-format",
+"js-x-error-cause",
+"js-x-forgotten-await",
+"js-x-off-by-one-error",
 "js-x-promise-then-catch-all",
+"js-x-sequential-versus-parallel-await",
 "js-x-try-catch-finally-throw",
 "web-x-asynchrone-async-await",
 "web-x-script-async-defer"
+],
+"js-x-automatic-certificate-renewal": [
+"js-x-automatic-semicolon-insertion",
+"web-ssl-certificate"
+],
+"js-x-automatic-semicolon-insertion": [
+"js-x-automatic-certificate-renewal",
+"js-x-semicolon"
+],
+"js-x-blocking-the-event-loop": [
+"js-x-customevent-delegation",
+"js-x-event-bubbling",
+"js-x-event-loop",
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-infinite-loop",
+"js-x-reset-inside-the-loop",
+"js-x-while-loop",
+"web-x-evenement"
+],
+"js-x-boolean": [
+"js-x-includes-in-an-array"
+],
+"js-x-bracket-access-with-a-variable": [
+"js-x-acces-aux-proprietes",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names",
+"web-variable"
+],
+"js-x-break-and-continue": [
+"js-x-switch-and-break"
+],
+"js-x-browser-console-basics": [
+"js-x-console-log",
+"js-x-key-in-the-browser-is-public",
+"js-x-return-versus-console-log",
+"js-x-several-values-in-console-log",
+"js-x-truthy-and-falsy-basics",
+"web-x-console-du-navigateur"
+],
+"js-x-build-step": [
+"js-x-build-time-or-runtime-variable",
+"js-x-reproducible-build"
+],
+"js-x-build-time-or-runtime-variable": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-step",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-node-js-runtime",
+"js-x-quotes-or-variable",
+"js-x-real-time-options",
+"js-x-reproducible-build",
+"js-x-runtime-validation",
+"js-x-swapping-two-variables",
+"js-x-types-disappear-at-runtime",
+"js-x-valid-variable-names",
+"web-variable"
+],
+"js-x-built-in-functions": [
+"js-x-built-in-test-runner",
+"js-x-node-fetch"
+],
+"js-x-built-in-test-runner": [
+"js-x-built-in-functions",
+"js-x-node-fetch"
+],
+"js-x-cache-control-and-fingerprinted-files": [
+"js-x-dockerfile-layers-and-cache",
+"js-x-no-cache-versus-no-store",
+"web-cache"
 ],
 "js-x-chainage-methodes": [
 "js-x-find-some-every",
@@ -3631,68 +5453,347 @@
 "js-x-reduce",
 "web-x-methodes-de-tableau"
 ],
+"js-x-changing-an-item": [
+"js-x-last-item"
+],
+"js-x-clone-commit-push-pull": [
+"js-x-commit-message",
+"js-x-fetch-versus-pull",
+"js-x-force-push-with-lease",
+"js-x-git-commit-amend",
+"js-x-pull-request",
+"js-x-push"
+],
 "js-x-closure": [
 "js-x-fonction-ordre-superieur"
+],
+"js-x-code-after-return": [
+"js-x-early-return",
+"js-x-missing-return-in-map",
+"js-x-no-return",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-string-methods-return-a-copy",
+"js-x-tofixed-returns-text"
+],
+"js-x-cold-start": [
+"js-x-date-months-start-at-0"
+],
+"js-x-commit-message": [
+"js-x-clone-commit-push-pull",
+"js-x-git-commit-amend"
 ],
 "js-x-comparison": [
 "js-x-arithmetic",
 "js-x-assignment",
-"js-x-logical"
+"js-x-logical",
+"js-x-not-operator",
+"js-x-operator-precedence",
+"js-x-satisfies-operator",
+"js-x-ternary-operator"
+],
+"js-x-condition-on-a-range": [
+"js-x-index-out-of-range",
+"js-x-order-of-conditions"
+],
+"js-x-consistent-error-format": [
+"js-x-async-await-gestion-erreur",
+"js-x-error-cause",
+"js-x-off-by-one-error"
 ],
 "js-x-console-log": [
+"js-x-browser-console-basics",
+"js-x-return-versus-console-log",
+"js-x-several-values-in-console-log",
 "web-x-console-du-navigateur"
 ],
 "js-x-const": [
+"js-x-assigning-to-a-const",
+"js-x-const-by-default",
 "js-x-const-let-portee-de-bloc"
 ],
-"js-x-const-let-portee-de-bloc": [
+"js-x-const-by-default": [
+"js-x-assigning-to-a-const",
 "js-x-const",
+"js-x-const-let-portee-de-bloc",
+"js-x-default-parameter",
+"js-x-default-versus-named-export",
+"js-x-install-scripts-blocked-by-default",
+"js-x-sort"
+],
+"js-x-const-let-portee-de-bloc": [
+"js-x-assigning-to-a-const",
+"js-x-const",
+"js-x-const-by-default",
+"js-x-forgotten-let",
 "js-x-let"
 ],
+"js-x-creating-and-inserting-elements": [
+"js-x-element-not-found-null"
+],
 "js-x-customevent-delegation": [
+"js-x-blocking-the-event-loop",
+"js-x-event-bubbling",
 "js-x-event-loop",
+"js-x-event-loop-order",
 "web-x-evenement"
+],
+"js-x-database-migration-order": [
+"js-x-argument-order",
+"js-x-event-loop-order",
+"js-x-fonction-ordre-superieur",
+"js-x-middleware-order",
+"js-x-order-of-conditions",
+"js-x-top-to-bottom-order",
+"web-database"
+],
+"js-x-date-months-start-at-0": [
+"js-x-cold-start"
 ],
 "js-x-debugger-points-arret-network": [
 "web-x-console-du-navigateur"
 ],
+"js-x-declare-before-use": [
+"js-x-top-to-bottom-order"
+],
+"js-x-default-parameter": [
+"js-x-const-by-default",
+"js-x-default-versus-named-export",
+"js-x-install-scripts-blocked-by-default",
+"js-x-not-equal",
+"js-x-parameter",
+"js-x-query-parameter-or-path",
+"js-x-rest-parameters",
+"js-x-sort"
+],
+"js-x-default-versus-named-export": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-const-by-default",
+"js-x-default-parameter",
+"js-x-fetch-versus-pull",
+"js-x-install-scripts-blocked-by-default",
+"js-x-modules-es",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-sort",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown"
+],
 "js-x-deploy-vercel-env": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
 "js-x-environments",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-preview-deployment",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names",
+"js-x-zero-downtime-deployment",
 "web-variable"
+],
+"js-x-derived-value-needs-no-effect": [
+"js-x-effect-dependencies-and-cleanup"
 ],
 "js-x-destructuring-et-spread": [
 "js-x-fonction-pure-immutabilite",
 "js-x-reference-vs-valeur"
 ],
+"js-x-discriminated-union": [
+"js-x-ts-union-narrowing"
+],
+"js-x-dns-propagation-and-ttl": [
+"js-x-dns-record-types",
+"js-x-domain-https",
+"web-dns"
+],
+"js-x-dns-record-types": [
+"js-x-dns-propagation-and-ttl",
+"js-x-domain-https",
+"web-dns"
+],
 "js-x-docker": [
-"js-x-hosting-types"
+"js-x-hosting-types",
+"js-x-main-image-must-not-be-lazy"
+],
+"js-x-dockerfile-layers-and-cache": [
+"js-x-cache-control-and-fingerprinted-files",
+"js-x-no-cache-versus-no-store",
+"web-cache",
+"web-data-layer"
 ],
 "js-x-document-cookie-httponly": [
 "web-cookie-technical"
 ],
 "js-x-domain-https": [
+"js-x-dns-propagation-and-ttl",
+"js-x-dns-record-types",
 "js-x-http-methods",
 "js-x-http-request",
 "web-dns"
 ],
+"js-x-dynamic-types": [
+"web-variable"
+],
+"js-x-early-return": [
+"js-x-code-after-return",
+"js-x-missing-return-in-map",
+"js-x-no-return",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-string-methods-return-a-copy",
+"js-x-tofixed-returns-text"
+],
+"js-x-effect-dependencies-and-cleanup": [
+"js-x-derived-value-needs-no-effect"
+],
+"js-x-element-not-found-null": [
+"js-x-creating-and-inserting-elements",
+"js-x-non-null-assertion",
+"js-x-null-versus-undefined",
+"js-x-typeof-null-is-object"
+],
+"js-x-else-if-chain": [
+"js-x-if-else",
+"js-x-prototype-chain",
+"js-x-redirect-chain",
+"js-x-supply-chain-attack"
+],
+"js-x-empty-array-is-truthy": [
+"js-x-array",
+"js-x-empty-text-check",
+"js-x-for-in-on-an-array",
+"js-x-includes-in-an-array",
+"js-x-tableau-d-objets",
+"js-x-truthy-and-falsy-basics",
+"web-x-methodes-de-tableau"
+],
+"js-x-empty-text-check": [
+"js-x-empty-array-is-truthy",
+"js-x-exhaustive-check-with-never",
+"js-x-health-check"
+],
+"js-x-env-file": [
+"js-x-everything-in-env-is-text",
+"js-x-process-argv"
+],
 "js-x-environments": [
 "js-x-deploy-vercel-env"
+],
+"js-x-error-cause": [
+"js-x-async-await-gestion-erreur",
+"js-x-consistent-error-format",
+"js-x-off-by-one-error"
 ],
 "js-x-esm-cjs": [
 "js-x-modules-es"
 ],
-"js-x-event-loop": [
+"js-x-event-bubbling": [
+"js-x-blocking-the-event-loop",
 "js-x-customevent-delegation",
-"js-x-for-loop",
-"js-x-for-of",
+"js-x-event-loop",
+"js-x-event-loop-order",
 "web-x-evenement"
 ],
+"js-x-event-loop": [
+"js-x-blocking-the-event-loop",
+"js-x-customevent-delegation",
+"js-x-event-bubbling",
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-infinite-loop",
+"js-x-reset-inside-the-loop",
+"js-x-while-loop",
+"web-x-evenement"
+],
+"js-x-event-loop-order": [
+"js-x-argument-order",
+"js-x-blocking-the-event-loop",
+"js-x-customevent-delegation",
+"js-x-database-migration-order",
+"js-x-event-bubbling",
+"js-x-event-loop",
+"js-x-fonction-ordre-superieur",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-infinite-loop",
+"js-x-middleware-order",
+"js-x-order-of-conditions",
+"js-x-reset-inside-the-loop",
+"js-x-top-to-bottom-order",
+"js-x-while-loop",
+"web-x-evenement"
+],
+"js-x-everything-in-env-is-text": [
+"js-x-env-file"
+],
+"js-x-exhaustive-check-with-never": [
+"js-x-empty-text-check",
+"js-x-health-check",
+"js-x-never-mutate-state",
+"js-x-never-rebase-shared-history"
+],
+"js-x-exit-codes-in-node": [
+"js-x-no-dom-in-node",
+"js-x-node-js-runtime",
+"js-x-node-path-and-file-locations",
+"js-x-node-release-lines-lts",
+"js-x-nodejs-runtime",
+"js-x-running-typescript-in-node"
+],
+"js-x-fast-forward-merge": [
+"js-x-git-conflict",
+"js-x-git-merge-rebase",
+"js-x-squash-merge"
+],
 "js-x-fetch-avance-post-abort": [
+"js-x-fetch-does-not-reject-on-404",
+"js-x-fetch-versus-pull",
+"js-x-git-status-and-git-diff",
+"js-x-json-parse-and-json-stringify",
 "js-x-node-fetch",
 "js-x-npm-package-json-semver",
 "js-x-status-codes",
 "web-x-fetch",
 "web-x-objet-et-json"
+],
+"js-x-fetch-does-not-reject-on-404": [
+"js-x-404-409-and-422",
+"js-x-fetch-avance-post-abort",
+"js-x-fetch-versus-pull",
+"js-x-node-fetch",
+"web-404-vs-301",
+"web-x-fetch"
+],
+"js-x-fetch-versus-pull": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-clone-commit-push-pull",
+"js-x-default-versus-named-export",
+"js-x-fetch-avance-post-abort",
+"js-x-fetch-does-not-reject-on-404",
+"js-x-no-cache-versus-no-store",
+"js-x-node-fetch",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-pull-request",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown",
+"web-x-fetch"
 ],
 "js-x-find-some-every": [
 "js-x-chainage-methodes",
@@ -3701,37 +5802,165 @@
 "web-x-methodes-de-tableau"
 ],
 "js-x-fonction-ordre-superieur": [
-"js-x-closure"
+"js-x-argument-order",
+"js-x-closure",
+"js-x-database-migration-order",
+"js-x-event-loop-order",
+"js-x-losing-this-in-a-callback",
+"js-x-middleware-order",
+"js-x-order-of-conditions",
+"js-x-top-to-bottom-order"
 ],
 "js-x-fonction-pure-immutabilite": [
 "js-x-destructuring-et-spread",
 "js-x-reference-vs-valeur"
 ],
+"js-x-for-in-on-an-array": [
+"js-x-array",
+"js-x-empty-array-is-truthy",
+"js-x-includes-in-an-array",
+"js-x-tableau-d-objets",
+"web-x-methodes-de-tableau"
+],
 "js-x-for-loop": [
+"js-x-blocking-the-event-loop",
 "js-x-event-loop",
-"js-x-for-of"
+"js-x-event-loop-order",
+"js-x-for-of",
+"js-x-infinite-loop",
+"js-x-reset-inside-the-loop",
+"js-x-while-loop"
 ],
 "js-x-for-of": [
+"js-x-blocking-the-event-loop",
 "js-x-event-loop",
-"js-x-for-loop"
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-infinite-loop",
+"js-x-reset-inside-the-loop",
+"js-x-while-loop"
+],
+"js-x-force-push-with-lease": [
+"js-x-clone-commit-push-pull",
+"js-x-push"
+],
+"js-x-forgotten-await": [
+"js-x-async-await-gestion-erreur",
+"js-x-forgotten-let",
+"js-x-sequential-versus-parallel-await",
+"web-x-asynchrone-async-await"
+],
+"js-x-forgotten-let": [
+"js-x-const-let-portee-de-bloc",
+"js-x-forgotten-await",
+"js-x-let"
 ],
 "js-x-fs-promises": [
-"js-x-promise-then-catch-all"
+"js-x-promise-allsettled-and-race",
+"js-x-promise-then-catch-all",
+"js-x-unhandled-promise-rejection"
 ],
 "js-x-function-call": [
 "js-x-this-et-contexte"
 ],
-"js-x-git-conflict": [
-"js-x-git-merge-rebase"
+"js-x-function-declaration": [
+"js-x-function-in-a-variable",
+"js-x-using-declaration"
 ],
-"js-x-git-merge-rebase": [
-"js-x-git-conflict"
+"js-x-function-in-a-variable": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-declaration",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names",
+"web-variable"
 ],
-"js-x-git-stash": [
+"js-x-function-without-parentheses": [
+"js-x-length-has-no-parentheses",
+"js-x-reduce-without-initial-value"
+],
+"js-x-getters-and-static-methods": [
+"js-x-hosting-types",
+"js-x-static-site-generation-ssg"
+],
+"js-x-git-add-p": [
+"js-x-git-bisect",
+"js-x-git-commit-amend",
+"js-x-git-reflog",
+"js-x-git-stash",
+"js-x-git-status-and-git-diff",
 "web-git"
 ],
+"js-x-git-bisect": [
+"js-x-git-add-p",
+"js-x-git-commit-amend",
+"js-x-git-reflog",
+"js-x-git-stash",
+"js-x-git-status-and-git-diff",
+"web-git"
+],
+"js-x-git-commit-amend": [
+"js-x-clone-commit-push-pull",
+"js-x-commit-message",
+"js-x-git-add-p",
+"js-x-git-bisect",
+"js-x-git-reflog",
+"js-x-git-stash",
+"js-x-git-status-and-git-diff",
+"web-git"
+],
+"js-x-git-conflict": [
+"js-x-fast-forward-merge",
+"js-x-git-merge-rebase",
+"js-x-squash-merge"
+],
+"js-x-git-merge-rebase": [
+"js-x-fast-forward-merge",
+"js-x-git-conflict",
+"js-x-never-rebase-shared-history",
+"js-x-squash-merge"
+],
+"js-x-git-reflog": [
+"js-x-git-add-p",
+"js-x-git-bisect",
+"js-x-git-commit-amend",
+"js-x-git-stash",
+"js-x-git-status-and-git-diff",
+"web-git"
+],
+"js-x-git-stash": [
+"js-x-git-add-p",
+"js-x-git-bisect",
+"js-x-git-commit-amend",
+"js-x-git-reflog",
+"js-x-git-status-and-git-diff",
+"web-git"
+],
+"js-x-git-status-and-git-diff": [
+"js-x-fetch-avance-post-abort",
+"js-x-git-add-p",
+"js-x-git-bisect",
+"js-x-git-commit-amend",
+"js-x-git-reflog",
+"js-x-git-stash",
+"js-x-status-codes",
+"web-git"
+],
+"js-x-git-three-areas": [
+"js-x-working-folder"
+],
+"js-x-health-check": [
+"js-x-empty-text-check",
+"js-x-exhaustive-check-with-never"
+],
 "js-x-hosting-types": [
-"js-x-docker"
+"js-x-docker",
+"js-x-getters-and-static-methods",
+"js-x-static-site-generation-ssg"
 ],
 "js-x-http-methods": [
 "js-x-domain-https",
@@ -3740,122 +5969,1017 @@
 "js-x-http-request": [
 "js-x-domain-https",
 "js-x-http-methods",
-"js-x-pull-request"
+"js-x-preflight-request",
+"js-x-pull-request",
+"js-x-validating-the-request-body"
+],
+"js-x-hydration": [
+"js-x-hydration-mismatch"
+],
+"js-x-hydration-mismatch": [
+"js-x-hydration"
+],
+"js-x-idempotency-key": [
+"js-x-key-in-the-browser-is-public"
+],
+"js-x-if-else": [
+"js-x-else-if-chain"
+],
+"js-x-iframe-sandbox": [
+"web-iframe"
+],
+"js-x-in-and-object-hasown": [
+"js-x-acces-aux-proprietes",
+"js-x-object-groupby",
+"js-x-object-keys-values-entries",
+"js-x-tableau-d-objets",
+"js-x-typeof-null-is-object",
+"web-x-objet-et-json"
+],
+"js-x-includes-in-an-array": [
+"js-x-array",
+"js-x-boolean",
+"js-x-empty-array-is-truthy",
+"js-x-for-in-on-an-array",
+"js-x-includes-in-text",
+"js-x-tableau-d-objets",
+"web-x-methodes-de-tableau"
+],
+"js-x-includes-in-text": [
+"js-x-includes-in-an-array"
+],
+"js-x-index": [
+"js-x-index-out-of-range"
+],
+"js-x-index-out-of-range": [
+"js-x-condition-on-a-range",
+"js-x-index"
+],
+"js-x-infinite-loop": [
+"js-x-blocking-the-event-loop",
+"js-x-event-loop",
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-reset-inside-the-loop",
+"js-x-while-loop"
+],
+"js-x-install-scripts-blocked-by-default": [
+"js-x-const-by-default",
+"js-x-default-parameter",
+"js-x-default-versus-named-export",
+"js-x-npm-scripts-vite",
+"js-x-script-tag",
+"js-x-sort",
+"web-x-script-async-defer"
+],
+"js-x-json-parse-and-json-stringify": [
+"js-x-fetch-avance-post-abort",
+"js-x-npm-package-json-semver",
+"web-x-objet-et-json"
+],
+"js-x-key-in-the-browser-is-public": [
+"js-x-browser-console-basics",
+"js-x-idempotency-key",
+"web-x-console-du-navigateur"
+],
+"js-x-keyof-and-typeof": [
+"js-x-typeof",
+"js-x-typeof-null-is-object"
+],
+"js-x-last-item": [
+"js-x-changing-an-item"
+],
+"js-x-length": [
+"js-x-length-has-no-parentheses"
+],
+"js-x-length-has-no-parentheses": [
+"js-x-function-without-parentheses",
+"js-x-length"
 ],
 "js-x-let": [
-"js-x-const-let-portee-de-bloc"
+"js-x-const-let-portee-de-bloc",
+"js-x-forgotten-let"
+],
+"js-x-list-keys-in-react": [
+"js-x-api-auth",
+"js-x-object-keys-values-entries",
+"js-x-react-compiler",
+"js-x-react-components-jsx"
+],
+"js-x-list-of-falsy-values": [
+"js-x-truthy-and-falsy-basics"
+],
+"js-x-literal-types": [
+"js-x-acces-aux-proprietes",
+"js-x-template-literals"
+],
+"js-x-local-development-server": [
+"js-x-local-variable",
+"js-x-server-and-client-components",
+"web-server-side-rendering-ssr"
+],
+"js-x-local-variable": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-development-server",
+"js-x-meaningful-variable-names",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names",
+"web-variable"
+],
+"js-x-lock-file-and-npm-ci": [
+"js-x-npm-package-json-semver",
+"js-x-npm-scripts-vite"
 ],
 "js-x-logical": [
 "js-x-arithmetic",
 "js-x-assignment",
-"js-x-comparison"
+"js-x-comparison",
+"js-x-not-operator",
+"js-x-operator-precedence",
+"js-x-satisfies-operator",
+"js-x-ternary-operator"
+],
+"js-x-loose-equality": [
+"js-x-strict-equality"
+],
+"js-x-losing-this-in-a-callback": [
+"js-x-fonction-ordre-superieur"
+],
+"js-x-main-image-must-not-be-lazy": [
+"js-x-docker",
+"web-lazy-loading"
 ],
 "js-x-map": [
 "js-x-chainage-methodes",
 "js-x-find-some-every",
+"js-x-map-or-foreach",
+"js-x-missing-return-in-map",
 "js-x-reduce",
 "js-x-set-et-map",
+"js-x-source-map",
 "web-x-methodes-de-tableau"
 ],
+"js-x-map-or-foreach": [
+"js-x-map",
+"js-x-missing-return-in-map",
+"js-x-pop-and-shift",
+"js-x-set-et-map",
+"js-x-source-map"
+],
+"js-x-meaningful-variable-names": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names",
+"web-variable"
+],
+"js-x-middleware-order": [
+"js-x-argument-order",
+"js-x-database-migration-order",
+"js-x-event-loop-order",
+"js-x-fonction-ordre-superieur",
+"js-x-order-of-conditions",
+"js-x-top-to-bottom-order"
+],
+"js-x-missing-argument": [
+"js-x-argument",
+"js-x-argument-order",
+"js-x-missing-return-in-map"
+],
+"js-x-missing-return-in-map": [
+"js-x-code-after-return",
+"js-x-early-return",
+"js-x-map",
+"js-x-map-or-foreach",
+"js-x-missing-argument",
+"js-x-no-return",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-set-et-map",
+"js-x-source-map",
+"js-x-string-methods-return-a-copy",
+"js-x-tofixed-returns-text"
+],
 "js-x-modules-es": [
+"js-x-default-versus-named-export",
 "js-x-esm-cjs"
 ],
+"js-x-nan": [
+"js-x-nan-is-not-equal-to-itself"
+],
+"js-x-nan-is-not-equal-to-itself": [
+"js-x-nan",
+"js-x-not-equal",
+"js-x-updating-from-itself"
+],
+"js-x-never-mutate-state": [
+"js-x-exhaustive-check-with-never",
+"js-x-never-rebase-shared-history",
+"js-x-state-updates-are-not-immediate"
+],
+"js-x-never-rebase-shared-history": [
+"js-x-exhaustive-check-with-never",
+"js-x-git-merge-rebase",
+"js-x-never-mutate-state"
+],
+"js-x-no-cache-versus-no-store": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-cache-control-and-fingerprinted-files",
+"js-x-default-versus-named-export",
+"js-x-dockerfile-layers-and-cache",
+"js-x-fetch-versus-pull",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown",
+"web-cache"
+],
+"js-x-no-dom-in-node": [
+"js-x-exit-codes-in-node",
+"js-x-node-js-runtime",
+"js-x-node-path-and-file-locations",
+"js-x-node-release-lines-lts",
+"js-x-nodejs-runtime",
+"js-x-running-typescript-in-node",
+"web-x-dom"
+],
+"js-x-no-return": [
+"js-x-code-after-return",
+"js-x-early-return",
+"js-x-missing-return-in-map",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-string-methods-return-a-copy",
+"js-x-tofixed-returns-text"
+],
 "js-x-node-fetch": [
+"js-x-built-in-functions",
+"js-x-built-in-test-runner",
 "js-x-fetch-avance-post-abort",
+"js-x-fetch-does-not-reject-on-404",
+"js-x-fetch-versus-pull",
 "web-x-fetch"
 ],
+"js-x-node-js-runtime": [
+"js-x-build-time-or-runtime-variable",
+"js-x-exit-codes-in-node",
+"js-x-no-dom-in-node",
+"js-x-node-path-and-file-locations",
+"js-x-node-release-lines-lts",
+"js-x-nodejs-runtime",
+"js-x-running-typescript-in-node",
+"js-x-runtime-validation",
+"js-x-types-disappear-at-runtime"
+],
+"js-x-node-path-and-file-locations": [
+"js-x-exit-codes-in-node",
+"js-x-no-dom-in-node",
+"js-x-node-js-runtime",
+"js-x-node-release-lines-lts",
+"js-x-nodejs-runtime",
+"js-x-query-parameter-or-path",
+"js-x-running-typescript-in-node"
+],
+"js-x-node-release-lines-lts": [
+"js-x-exit-codes-in-node",
+"js-x-no-dom-in-node",
+"js-x-node-js-runtime",
+"js-x-node-path-and-file-locations",
+"js-x-nodejs-runtime",
+"js-x-running-typescript-in-node",
+"js-x-tags-and-releases"
+],
+"js-x-nodejs-runtime": [
+"js-x-exit-codes-in-node",
+"js-x-no-dom-in-node",
+"js-x-node-js-runtime",
+"js-x-node-path-and-file-locations",
+"js-x-node-release-lines-lts",
+"js-x-running-typescript-in-node"
+],
+"js-x-non-null-assertion": [
+"js-x-element-not-found-null",
+"js-x-null-versus-undefined",
+"js-x-type-assertion-as",
+"js-x-typeof-null-is-object"
+],
 "js-x-not-equal": [
+"js-x-default-parameter",
+"js-x-nan-is-not-equal-to-itself",
 "js-x-strict-equality"
+],
+"js-x-not-operator": [
+"js-x-arithmetic",
+"js-x-assignment",
+"js-x-comparison",
+"js-x-logical",
+"js-x-operator-precedence",
+"js-x-satisfies-operator",
+"js-x-ternary-operator"
 ],
 "js-x-npm-package-json-semver": [
 "js-x-fetch-avance-post-abort",
+"js-x-json-parse-and-json-stringify",
+"js-x-lock-file-and-npm-ci",
 "js-x-npm-scripts-vite",
+"js-x-package-manager",
 "web-x-objet-et-json"
 ],
 "js-x-npm-scripts-vite": [
+"js-x-install-scripts-blocked-by-default",
+"js-x-lock-file-and-npm-ci",
 "js-x-npm-package-json-semver",
+"js-x-script-tag",
 "web-x-script-async-defer"
+],
+"js-x-null-versus-undefined": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-element-not-found-null",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-non-null-assertion",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown",
+"js-x-typeof-null-is-object",
+"js-x-undefined"
+],
+"js-x-object-groupby": [
+"js-x-acces-aux-proprietes",
+"js-x-in-and-object-hasown",
+"js-x-object-keys-values-entries",
+"js-x-tableau-d-objets",
+"js-x-typeof-null-is-object",
+"web-x-objet-et-json"
+],
+"js-x-object-keys-values-entries": [
+"js-x-acces-aux-proprietes",
+"js-x-api-auth",
+"js-x-in-and-object-hasown",
+"js-x-list-keys-in-react",
+"js-x-object-groupby",
+"js-x-tableau-d-objets",
+"js-x-typeof-null-is-object",
+"web-x-objet-et-json"
+],
+"js-x-off-by-one-error": [
+"js-x-async-await-gestion-erreur",
+"js-x-consistent-error-format",
+"js-x-error-cause",
+"js-x-one-function-one-job"
+],
+"js-x-one-function-one-job": [
+"js-x-off-by-one-error"
+],
+"js-x-operator-precedence": [
+"js-x-arithmetic",
+"js-x-assignment",
+"js-x-comparison",
+"js-x-logical",
+"js-x-not-operator",
+"js-x-satisfies-operator",
+"js-x-ternary-operator"
 ],
 "js-x-optional-chaining-et-nullish": [
 "js-x-chainage-methodes",
 "js-x-ts-optional"
 ],
+"js-x-order-of-conditions": [
+"js-x-argument-order",
+"js-x-condition-on-a-range",
+"js-x-database-migration-order",
+"js-x-event-loop-order",
+"js-x-fonction-ordre-superieur",
+"js-x-middleware-order",
+"js-x-top-to-bottom-order"
+],
+"js-x-package-manager": [
+"js-x-npm-package-json-semver"
+],
 "js-x-parameter": [
-"js-x-argument"
+"js-x-addeventlistener",
+"js-x-argument",
+"js-x-default-parameter",
+"js-x-query-parameter-or-path",
+"js-x-rest-parameters"
+],
+"js-x-parseint-versus-number": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown"
+],
+"js-x-pop-and-shift": [
+"js-x-map-or-foreach"
+],
+"js-x-preflight-request": [
+"js-x-http-request",
+"js-x-pull-request",
+"js-x-validating-the-request-body"
+],
+"js-x-preview-deployment": [
+"js-x-deploy-vercel-env",
+"js-x-zero-downtime-deployment"
+],
+"js-x-primitive-types": [
+"js-x-typeof"
+],
+"js-x-process-argv": [
+"js-x-env-file"
+],
+"js-x-promise-allsettled-and-race": [
+"js-x-fs-promises",
+"js-x-promise-then-catch-all",
+"js-x-unhandled-promise-rejection"
 ],
 "js-x-promise-then-catch-all": [
 "js-x-async-await-gestion-erreur",
 "js-x-fs-promises",
+"js-x-promise-allsettled-and-race",
 "js-x-try-catch-finally-throw",
+"js-x-unhandled-promise-rejection",
 "web-x-asynchrone-async-await"
 ],
+"js-x-prototype-chain": [
+"js-x-else-if-chain",
+"js-x-redirect-chain",
+"js-x-supply-chain-attack"
+],
 "js-x-pull-request": [
-"js-x-http-request"
+"js-x-clone-commit-push-pull",
+"js-x-fetch-versus-pull",
+"js-x-http-request",
+"js-x-preflight-request",
+"js-x-validating-the-request-body"
+],
+"js-x-push": [
+"js-x-clone-commit-push-pull",
+"js-x-force-push-with-lease"
+],
+"js-x-put-versus-patch": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown"
+],
+"js-x-query-parameter-or-path": [
+"js-x-default-parameter",
+"js-x-node-path-and-file-locations",
+"js-x-parameter",
+"js-x-rest-parameters",
+"web-query-string"
+],
+"js-x-quotes-in-javascript": [
+"js-x-apostrophe-inside-quotes",
+"js-x-quotes-or-variable"
+],
+"js-x-quotes-or-variable": [
+"js-x-apostrophe-inside-quotes",
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-quotes-in-javascript",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names",
+"web-variable"
+],
+"js-x-random-integer": [
+"js-x-safe-integers-and-bigint"
+],
+"js-x-react-compiler": [
+"js-x-list-keys-in-react",
+"js-x-react-components-jsx",
+"js-x-ts-7"
+],
+"js-x-react-components-jsx": [
+"js-x-list-keys-in-react",
+"js-x-react-compiler",
+"js-x-server-and-client-components"
+],
+"js-x-reading-an-input-value": [
+"js-x-reading-documentation-mdn",
+"js-x-reading-the-line-number"
+],
+"js-x-reading-documentation-mdn": [
+"js-x-reading-an-input-value",
+"js-x-reading-the-line-number"
+],
+"js-x-reading-the-line-number": [
+"js-x-reading-an-input-value",
+"js-x-reading-documentation-mdn"
+],
+"js-x-real-time-options": [
+"js-x-build-time-or-runtime-variable"
+],
+"js-x-redirect-chain": [
+"js-x-else-if-chain",
+"js-x-prototype-chain",
+"js-x-supply-chain-attack"
 ],
 "js-x-reduce": [
 "js-x-chainage-methodes",
 "js-x-find-some-every",
 "js-x-map",
+"js-x-reduce-without-initial-value",
 "web-x-methodes-de-tableau"
+],
+"js-x-reduce-without-initial-value": [
+"js-x-function-without-parentheses",
+"js-x-reduce"
 ],
 "js-x-reference-vs-valeur": [
 "js-x-destructuring-et-spread",
 "js-x-fonction-pure-immutabilite"
 ],
+"js-x-reproducible-build": [
+"js-x-build-step",
+"js-x-build-time-or-runtime-variable"
+],
+"js-x-reset-inside-the-loop": [
+"js-x-apostrophe-inside-quotes",
+"js-x-assigning-inside-an-if",
+"js-x-blocking-the-event-loop",
+"js-x-event-loop",
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-infinite-loop",
+"js-x-revert-reset",
+"js-x-while-loop"
+],
+"js-x-rest": [
+"js-x-rest-parameters"
+],
+"js-x-rest-parameters": [
+"js-x-default-parameter",
+"js-x-parameter",
+"js-x-query-parameter-or-path",
+"js-x-rest"
+],
+"js-x-return": [
+"js-x-code-after-return",
+"js-x-early-return",
+"js-x-missing-return-in-map",
+"js-x-no-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-string-methods-return-a-copy",
+"js-x-tofixed-returns-text"
+],
+"js-x-return-on-its-own-line": [
+"js-x-code-after-return",
+"js-x-early-return",
+"js-x-missing-return-in-map",
+"js-x-no-return",
+"js-x-return",
+"js-x-return-versus-console-log",
+"js-x-string-methods-return-a-copy",
+"js-x-tofixed-returns-text"
+],
+"js-x-return-versus-console-log": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-browser-console-basics",
+"js-x-code-after-return",
+"js-x-console-log",
+"js-x-default-versus-named-export",
+"js-x-early-return",
+"js-x-fetch-versus-pull",
+"js-x-missing-return-in-map",
+"js-x-no-cache-versus-no-store",
+"js-x-no-return",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-several-values-in-console-log",
+"js-x-string-methods-return-a-copy",
+"js-x-textcontent-versus-innerhtml",
+"js-x-tofixed-returns-text",
+"js-x-ts-any-unknown",
+"web-x-console-du-navigateur"
+],
 "js-x-revert-reset": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-reset-inside-the-loop",
+"js-x-return-versus-console-log",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml",
 "js-x-ts-any-unknown"
+],
+"js-x-running-total": [
+"js-x-running-typescript-in-node"
+],
+"js-x-running-typescript-in-node": [
+"js-x-exit-codes-in-node",
+"js-x-no-dom-in-node",
+"js-x-node-js-runtime",
+"js-x-node-path-and-file-locations",
+"js-x-node-release-lines-lts",
+"js-x-nodejs-runtime",
+"js-x-running-total",
+"js-x-ts-what",
+"js-x-typescript-types-interfaces"
+],
+"js-x-runtime-validation": [
+"js-x-build-time-or-runtime-variable",
+"js-x-node-js-runtime",
+"js-x-types-disappear-at-runtime"
+],
+"js-x-safe-integers-and-bigint": [
+"js-x-random-integer"
+],
+"js-x-satisfies-operator": [
+"js-x-arithmetic",
+"js-x-assignment",
+"js-x-comparison",
+"js-x-logical",
+"js-x-not-operator",
+"js-x-operator-precedence",
+"js-x-ternary-operator"
+],
+"js-x-script-tag": [
+"js-x-install-scripts-blocked-by-default",
+"js-x-npm-scripts-vite",
+"web-x-script-async-defer"
+],
+"js-x-secret-pushed-by-mistake": [
+"js-x-secrets-management"
+],
+"js-x-secrets-management": [
+"js-x-secret-pushed-by-mistake"
+],
+"js-x-semicolon": [
+"js-x-automatic-semicolon-insertion"
+],
+"js-x-sequential-versus-parallel-await": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-async-await-gestion-erreur",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-forgotten-await",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-textcontent-versus-innerhtml",
+"js-x-ts-any-unknown",
+"web-x-asynchrone-async-await"
+],
+"js-x-server-and-client-components": [
+"js-x-local-development-server",
+"js-x-react-components-jsx",
+"web-server-side-rendering-ssr"
 ],
 "js-x-sessionstorage-vs-localstorage": [
 "web-x-localstorage"
 ],
 "js-x-set-et-map": [
-"js-x-map"
+"js-x-map",
+"js-x-map-or-foreach",
+"js-x-missing-return-in-map",
+"js-x-set-operations",
+"js-x-source-map"
+],
+"js-x-set-operations": [
+"js-x-set-et-map"
+],
+"js-x-several-values-in-console-log": [
+"js-x-browser-console-basics",
+"js-x-console-log",
+"js-x-return-versus-console-log",
+"web-x-console-du-navigateur"
+],
+"js-x-shortcut-assignment": [
+"js-x-assignment"
+],
+"js-x-shorthand-properties": [
+"js-x-ts-optional"
+],
+"js-x-sort": [
+"js-x-const-by-default",
+"js-x-default-parameter",
+"js-x-default-versus-named-export",
+"js-x-install-scripts-blocked-by-default",
+"js-x-sort-changes-the-original"
+],
+"js-x-sort-changes-the-original": [
+"js-x-sort"
+],
+"js-x-source-map": [
+"js-x-map",
+"js-x-map-or-foreach",
+"js-x-missing-return-in-map",
+"js-x-set-et-map",
+"web-open-source"
+],
+"js-x-squash-merge": [
+"js-x-fast-forward-merge",
+"js-x-git-conflict",
+"js-x-git-merge-rebase"
+],
+"js-x-state-updates-are-not-immediate": [
+"js-x-never-mutate-state"
+],
+"js-x-static-site-generation-ssg": [
+"js-x-getters-and-static-methods",
+"js-x-hosting-types"
 ],
 "js-x-status-codes": [
-"js-x-fetch-avance-post-abort"
+"js-x-fetch-avance-post-abort",
+"js-x-git-status-and-git-diff"
 ],
 "js-x-strict-equality": [
+"js-x-loose-equality",
 "js-x-not-equal",
+"js-x-strict-mode",
+"js-x-ts-strict"
+],
+"js-x-strict-mode": [
+"js-x-strict-equality",
 "js-x-ts-strict"
 ],
 "js-x-string": [
+"js-x-string-methods-return-a-copy",
 "web-query-string"
+],
+"js-x-string-methods-return-a-copy": [
+"js-x-code-after-return",
+"js-x-early-return",
+"js-x-missing-return-in-map",
+"js-x-no-return",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-string",
+"js-x-tofixed-returns-text",
+"web-query-string"
+],
+"js-x-supply-chain-attack": [
+"js-x-else-if-chain",
+"js-x-prototype-chain",
+"js-x-redirect-chain"
+],
+"js-x-swapping-two-variables": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-quotes-or-variable",
+"js-x-valid-variable-names",
+"web-variable"
+],
+"js-x-switch-and-break": [
+"js-x-break-and-continue"
 ],
 "js-x-tableau-d-objets": [
 "js-x-acces-aux-proprietes",
 "js-x-array",
+"js-x-empty-array-is-truthy",
+"js-x-for-in-on-an-array",
+"js-x-in-and-object-hasown",
+"js-x-includes-in-an-array",
+"js-x-object-groupby",
+"js-x-object-keys-values-entries",
+"js-x-typeof-null-is-object",
 "web-x-methodes-de-tableau",
 "web-x-objet-et-json"
 ],
+"js-x-tags-and-releases": [
+"js-x-node-release-lines-lts"
+],
 "js-x-template-literals": [
-"js-x-acces-aux-proprietes"
+"js-x-acces-aux-proprietes",
+"js-x-literal-types"
+],
+"js-x-temporal-api": [
+"js-x-temporal-dead-zone"
+],
+"js-x-temporal-dead-zone": [
+"js-x-temporal-api"
+],
+"js-x-ternary-operator": [
+"js-x-arithmetic",
+"js-x-assignment",
+"js-x-comparison",
+"js-x-logical",
+"js-x-not-operator",
+"js-x-operator-precedence",
+"js-x-satisfies-operator"
+],
+"js-x-textcontent-versus-innerhtml": [
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-ts-any-unknown"
 ],
 "js-x-this-et-contexte": [
 "js-x-function-call",
 "web-x-fonction-flechee"
 ],
+"js-x-tofixed-returns-text": [
+"js-x-code-after-return",
+"js-x-early-return",
+"js-x-missing-return-in-map",
+"js-x-no-return",
+"js-x-return",
+"js-x-return-on-its-own-line",
+"js-x-return-versus-console-log",
+"js-x-string-methods-return-a-copy"
+],
+"js-x-top-to-bottom-order": [
+"js-x-argument-order",
+"js-x-database-migration-order",
+"js-x-declare-before-use",
+"js-x-event-loop-order",
+"js-x-fonction-ordre-superieur",
+"js-x-middleware-order",
+"js-x-order-of-conditions"
+],
+"js-x-truthy-and-falsy-basics": [
+"js-x-browser-console-basics",
+"js-x-empty-array-is-truthy",
+"js-x-list-of-falsy-values"
+],
 "js-x-try-catch-finally-throw": [
 "js-x-async-await-gestion-erreur",
 "js-x-promise-then-catch-all"
 ],
+"js-x-ts-7": [
+"js-x-react-compiler"
+],
 "js-x-ts-any-unknown": [
-"js-x-revert-reset"
+"js-x-301-versus-302",
+"js-x-401-versus-403",
+"js-x-default-versus-named-export",
+"js-x-fetch-versus-pull",
+"js-x-no-cache-versus-no-store",
+"js-x-null-versus-undefined",
+"js-x-parseint-versus-number",
+"js-x-put-versus-patch",
+"js-x-return-versus-console-log",
+"js-x-revert-reset",
+"js-x-sequential-versus-parallel-await",
+"js-x-textcontent-versus-innerhtml"
 ],
 "js-x-ts-interface-type": [
 "js-x-typescript-types-interfaces"
 ],
 "js-x-ts-optional": [
-"js-x-optional-chaining-et-nullish"
+"js-x-optional-chaining-et-nullish",
+"js-x-shorthand-properties"
 ],
 "js-x-ts-strict": [
-"js-x-strict-equality"
+"js-x-strict-equality",
+"js-x-strict-mode"
+],
+"js-x-ts-union-narrowing": [
+"js-x-discriminated-union"
 ],
 "js-x-ts-what": [
+"js-x-running-typescript-in-node",
 "js-x-typescript-types-interfaces"
 ],
+"js-x-type-assertion-as": [
+"js-x-non-null-assertion"
+],
+"js-x-typeof": [
+"js-x-keyof-and-typeof",
+"js-x-primitive-types",
+"js-x-typeof-null-is-object"
+],
+"js-x-typeof-null-is-object": [
+"js-x-acces-aux-proprietes",
+"js-x-element-not-found-null",
+"js-x-in-and-object-hasown",
+"js-x-keyof-and-typeof",
+"js-x-non-null-assertion",
+"js-x-null-versus-undefined",
+"js-x-object-groupby",
+"js-x-object-keys-values-entries",
+"js-x-tableau-d-objets",
+"js-x-typeof",
+"web-x-objet-et-json"
+],
+"js-x-types-disappear-at-runtime": [
+"js-x-build-time-or-runtime-variable",
+"js-x-node-js-runtime",
+"js-x-runtime-validation"
+],
 "js-x-typescript-types-interfaces": [
+"js-x-running-typescript-in-node",
 "js-x-ts-interface-type",
 "js-x-ts-what"
+],
+"js-x-undefined": [
+"js-x-null-versus-undefined"
+],
+"js-x-unhandled-promise-rejection": [
+"js-x-fs-promises",
+"js-x-promise-allsettled-and-race",
+"js-x-promise-then-catch-all"
+],
+"js-x-updating-from-itself": [
+"js-x-nan-is-not-equal-to-itself"
+],
+"js-x-using-declaration": [
+"js-x-function-declaration"
+],
+"js-x-valid-variable-names": [
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"web-variable"
+],
+"js-x-validating-the-request-body": [
+"js-x-http-request",
+"js-x-preflight-request",
+"js-x-pull-request"
+],
+"js-x-while-loop": [
+"js-x-blocking-the-event-loop",
+"js-x-event-loop",
+"js-x-event-loop-order",
+"js-x-for-loop",
+"js-x-for-of",
+"js-x-infinite-loop",
+"js-x-reset-inside-the-loop"
+],
+"js-x-working-folder": [
+"js-x-git-three-areas"
+],
+"js-x-zero-downtime-deployment": [
+"js-x-deploy-vercel-env",
+"js-x-preview-deployment"
 ],
 "marketing-301-redirect": [
 "marketing-redirect-301",
@@ -19352,8 +22476,21 @@
 "secu-x-xss": [
 "secu-x-stored-xss"
 ],
+"web-404-vs-301": [
+"js-x-301-versus-302",
+"js-x-404-409-and-422",
+"js-x-fetch-does-not-reject-on-404"
+],
 "web-back-end": [
 "web-front-end"
+],
+"web-browser": [
+"html-x-browser-differences"
+],
+"web-cache": [
+"js-x-cache-control-and-fingerprinted-files",
+"js-x-dockerfile-layers-and-cache",
+"js-x-no-cache-versus-no-store"
 ],
 "web-client-side-rendering-csr": [
 "web-server-side-rendering-ssr"
@@ -19361,7 +22498,15 @@
 "web-cookie-technical": [
 "js-x-document-cookie-httponly"
 ],
+"web-data-layer": [
+"js-x-dockerfile-layers-and-cache"
+],
+"web-database": [
+"js-x-database-migration-order"
+],
 "web-dns": [
+"js-x-dns-propagation-and-ttl",
+"js-x-dns-record-types",
 "js-x-domain-https"
 ],
 "web-framework": [
@@ -19372,85 +22517,171 @@
 "web-back-end"
 ],
 "web-git": [
-"js-x-git-stash"
+"js-x-git-add-p",
+"js-x-git-bisect",
+"js-x-git-commit-amend",
+"js-x-git-reflog",
+"js-x-git-stash",
+"js-x-git-status-and-git-diff"
+],
+"web-iframe": [
+"js-x-iframe-sandbox"
+],
+"web-lazy-loading": [
+"js-x-main-image-must-not-be-lazy"
 ],
 "web-library": [
 "web-framework",
 "web-sdk"
 ],
+"web-open-source": [
+"js-x-source-map"
+],
 "web-query-string": [
-"js-x-string"
+"js-x-query-parameter-or-path",
+"js-x-string",
+"js-x-string-methods-return-a-copy"
 ],
 "web-sdk": [
 "web-framework",
 "web-library"
 ],
 "web-server-side-rendering-ssr": [
+"js-x-local-development-server",
+"js-x-server-and-client-components",
 "web-client-side-rendering-csr"
 ],
+"web-source-code": [
+"html-x-view-page-source"
+],
+"web-ssl-certificate": [
+"js-x-automatic-certificate-renewal"
+],
 "web-variable": [
-"js-x-deploy-vercel-env"
+"js-x-bracket-access-with-a-variable",
+"js-x-build-time-or-runtime-variable",
+"js-x-deploy-vercel-env",
+"js-x-dynamic-types",
+"js-x-function-in-a-variable",
+"js-x-local-variable",
+"js-x-meaningful-variable-names",
+"js-x-quotes-or-variable",
+"js-x-swapping-two-variables",
+"js-x-valid-variable-names"
 ],
 "web-x-animation-et-keyframes": [
+"css-x-cheap-animations",
+"css-x-scroll-driven-animations",
 "web-x-transition"
 ],
 "web-x-asynchrone-async-await": [
 "js-x-async-await-gestion-erreur",
+"js-x-forgotten-await",
 "js-x-promise-then-catch-all",
+"js-x-sequential-versus-parallel-await",
 "web-x-script-async-defer"
 ],
 "web-x-attribut-alt": [
+"html-x-alt-text-basics",
 "html-x-attribute",
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
 "html-x-image-decorative-alt-vide",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
 "web-x-attributs-data"
 ],
 "web-x-attributs-data": [
 "html-x-attribute",
+"html-x-attribute-quotes",
 "html-x-attributs-lang-dir",
+"html-x-autocomplete-attribute",
+"html-x-boolean-attributes",
+"html-x-download-attribute",
 "html-x-form-action-method",
 "html-x-global-attributes-id-class",
+"html-x-inert-attribute",
+"html-x-inputmode-attribute",
 "html-x-label-for",
 "html-x-link-target-rel",
+"html-x-name-attribute",
+"html-x-popover-attribute",
 "web-x-attribut-alt"
 ],
 "web-x-balise-semantique": [
-"html-x-open-close"
+"html-x-consent-before-tags",
+"html-x-lowercase-tags",
+"html-x-obsolete-tags",
+"html-x-open-close",
+"html-x-tags-are-not-displayed"
 ],
 "web-x-balise-title": [
 "html-x-button-submit",
 "html-x-html-tag",
 "html-x-label-for",
+"html-x-missing-closing-tag",
+"html-x-tab-title",
 "web-x-google-tag-manager",
 "web-x-tag-declencheur-variable"
 ],
 "web-x-box-model": [
+"css-x-box-sizing-border-box",
+"css-x-everything-is-a-box",
 "css-x-margin-padding-gap",
+"css-x-total-width-of-a-box",
 "web-x-ombre-et-arrondi"
 ],
 "web-x-cls-et-css": [
 "css-x-aspect-ratio"
 ],
+"web-x-consentement-cmp": [
+"html-x-consent-before-tags"
+],
 "web-x-console-du-navigateur": [
+"js-x-browser-console-basics",
 "js-x-console-log",
-"js-x-debugger-points-arret-network"
+"js-x-debugger-points-arret-network",
+"js-x-key-in-the-browser-is-public",
+"js-x-return-versus-console-log",
+"js-x-several-values-in-console-log"
 ],
 "web-x-couleurs-css": [
 "css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
 "css-x-hex-color",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
 "css-x-text-color",
 "web-x-mode-sombre-prefers-color-scheme"
 ],
+"web-x-css-grid": [
+"css-x-grid-auto-fit-and-minmax"
+],
+"web-x-dom": [
+"js-x-no-dom-in-node"
+],
 "web-x-evenement": [
+"js-x-blocking-the-event-loop",
 "js-x-customevent-delegation",
-"js-x-event-loop"
+"js-x-event-bubbling",
+"js-x-event-loop",
+"js-x-event-loop-order"
 ],
 "web-x-fetch": [
 "js-x-fetch-avance-post-abort",
+"js-x-fetch-does-not-reject-on-404",
+"js-x-fetch-versus-pull",
 "js-x-node-fetch"
 ],
 "web-x-fonction-flechee": [
@@ -19458,29 +22689,43 @@
 ],
 "web-x-formulaire": [
 "html-x-form-action-method",
+"html-x-get-versus-post-in-forms",
 "html-x-native-validation"
 ],
 "web-x-google-tag-manager": [
 "html-x-button-submit",
 "html-x-html-tag",
 "html-x-label-for",
+"html-x-missing-closing-tag",
 "web-x-balise-title",
 "web-x-tag-declencheur-variable"
 ],
 "web-x-hierarchie-de-titres": [
-"html-x-headings"
+"html-x-heading-for-meaning-not-size",
+"html-x-headings",
+"html-x-one-main-heading",
+"html-x-skipping-heading-levels"
 ],
 "web-x-lazy-loading": [
 "html-x-srcset-sizes-formats"
 ],
 "web-x-lien-canonique": [
+"html-x-crawlable-links",
+"html-x-email-and-phone-links",
+"html-x-image-inside-a-link",
 "html-x-link-a",
-"html-x-link-target-rel"
+"html-x-link-target-rel",
+"html-x-link-text",
+"html-x-page-anchor-link",
+"html-x-skip-link",
+"html-x-utm-on-internal-links",
+"html-x-utm-parameters-in-a-link"
 ],
 "web-x-localstorage": [
 "js-x-sessionstorage-vs-localstorage"
 ],
 "web-x-media-query": [
+"css-x-feature-query-supports",
 "web-x-mode-sombre-prefers-color-scheme"
 ],
 "web-x-meta-description": [
@@ -19488,6 +22733,7 @@
 "web-x-meta-viewport"
 ],
 "web-x-meta-robots": [
+"html-x-noindex-blocked-by-robots-txt",
 "web-x-meta-description",
 "web-x-meta-viewport"
 ],
@@ -19498,14 +22744,23 @@
 "web-x-methodes-de-tableau": [
 "js-x-array",
 "js-x-chainage-methodes",
+"js-x-empty-array-is-truthy",
 "js-x-find-some-every",
+"js-x-for-in-on-an-array",
+"js-x-includes-in-an-array",
 "js-x-map",
 "js-x-reduce",
 "js-x-tableau-d-objets"
 ],
 "web-x-mode-sombre-prefers-color-scheme": [
 "css-x-background-color",
+"css-x-color-mix",
+"css-x-contrast-color",
 "css-x-hex-color",
+"css-x-light-dark",
+"css-x-named-colors",
+"css-x-oklch-color",
+"css-x-rgb-color",
 "css-x-text-color",
 "web-x-couleurs-css",
 "web-x-media-query"
@@ -19513,29 +22768,59 @@
 "web-x-objet-et-json": [
 "js-x-acces-aux-proprietes",
 "js-x-fetch-avance-post-abort",
+"js-x-in-and-object-hasown",
+"js-x-json-parse-and-json-stringify",
 "js-x-npm-package-json-semver",
-"js-x-tableau-d-objets"
+"js-x-object-groupby",
+"js-x-object-keys-values-entries",
+"js-x-tableau-d-objets",
+"js-x-typeof-null-is-object"
 ],
 "web-x-ombre-et-arrondi": [
 "css-x-border",
+"css-x-box-sizing-border-box",
+"css-x-everything-is-a-box",
+"css-x-total-width-of-a-box",
 "web-x-box-model"
 ],
 "web-x-pile-de-polices": [
+"css-x-font-display-swap",
+"css-x-font-family",
 "css-x-font-size",
 "css-x-font-size-fluide-clamp",
-"css-x-font-weight"
+"css-x-font-style",
+"css-x-font-weight",
+"css-x-variable-font",
+"css-x-web-font-font-face"
+],
+"web-x-position-et-z-index": [
+"css-x-object-position",
+"css-x-sticky-position"
+],
+"web-x-pseudo-classes-hover-et-focus": [
+"css-x-focus-visible",
+"css-x-hover-style",
+"css-x-pseudo-elements-before",
+"css-x-several-classes-on-one-element"
 ],
 "web-x-script-async-defer": [
 "js-x-async-await-gestion-erreur",
+"js-x-install-scripts-blocked-by-default",
 "js-x-npm-scripts-vite",
+"js-x-script-tag",
 "web-x-asynchrone-async-await"
 ],
 "web-x-selecteur": [
+"css-x-attribute-selector",
+"css-x-child-selector",
 "css-x-class-selector",
+"css-x-descendant-selector",
 "css-x-has-is-where",
 "css-x-id-selector",
 "css-x-selector-list",
-"css-x-type-selector"
+"css-x-selector-strength-a-b-c",
+"css-x-type-selector",
+"css-x-universal-selector"
 ],
 "web-x-specificite": [
 "css-x-cascade-layers"
@@ -19544,19 +22829,28 @@
 "html-x-button-submit",
 "html-x-html-tag",
 "html-x-label-for",
+"html-x-missing-closing-tag",
 "web-x-balise-title",
 "web-x-google-tag-manager"
 ],
 "web-x-transition": [
+"css-x-view-transitions",
 "web-x-animation-et-keyframes"
 ],
 "web-x-unites-relatives": [
+"css-x-fr-unit",
+"css-x-units-are-required",
+"css-x-zero-needs-no-unit",
 "web-x-unites-rem-et-em"
 ],
 "web-x-unites-rem-et-em": [
+"css-x-fr-unit",
+"css-x-units-are-required",
+"css-x-zero-needs-no-unit",
 "web-x-unites-relatives"
 ],
 "web-x-variables-css": [
-"css-x-sass-vs-custom-properties"
+"css-x-sass-vs-custom-properties",
+"css-x-variable-font"
 ]
 }
