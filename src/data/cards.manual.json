@@ -5777,6 +5777,1986 @@
    "alts": [
     "What people forget when they announce a flattering return on investment."
    ]
+  },
+  {
+   "id": "marketing-x-attention-ratio",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "avance",
+   "term": "Attention ratio",
+   "definition": "The number of links on a page compared with the number of goals it has. A campaign page should have one goal and very few other ways out.",
+   "example": "A page with one offer and 25 links has a ratio of 25 to 1: each link is a chance to lose the visitor.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Links on a page divided by its real goals; on a campaign page, the closer to 1, the better."
+   ]
+  },
+  {
+   "id": "marketing-x-value-proposition-test",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "Five-second test",
+   "definition": "Showing a page for five seconds, then asking what is offered, to whom, and why. If people cannot answer, the main message is not clear enough.",
+   "example": "Shown the home page, four people out of five say “something with data”: the headline must change.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A quick check that strangers understand your promise at first sight."
+   ]
+  },
+  {
+   "id": "marketing-x-form-length",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "Form length",
+   "definition": "Each field asked for has a cost: some people give up. Keep only what you need now, and explain any request that may seem surprising.",
+   "example": "A phone number is requested for a PDF: many leave. Without that field, more people finish.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why asking for less information usually brings more sign-ups."
+   ]
+  },
+  {
+   "id": "marketing-x-visual-hierarchy",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "debutant",
+   "term": "Visual hierarchy",
+   "definition": "Using size, contrast, space and position to show what matters most on a page. The eye goes first to what stands out.",
+   "example": "One large headline, one bright button, the rest quiet: people know where to look.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Arranging a page so that people see the essential first."
+   ]
+  },
+  {
+   "id": "marketing-x-trust-signals",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "debutant",
+   "term": "Trust signals",
+   "definition": "Elements that reassure before a purchase: real reviews, clear contact details, guarantees, return conditions, known payment methods. They must be true and easy to check.",
+   "example": "“Returns accepted for 30 days” and a phone number, placed next to the buy button.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Visible proof that a company is real and will keep its word."
+   ]
+  },
+  {
+   "id": "marketing-x-research-before-testing",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "Research before testing",
+   "definition": "Looking for the cause of a problem before you test a solution: analytics show where people leave, and recordings, surveys or interviews show why.",
+   "example": "60% leave at the delivery step; three recordings show that the price appears too late.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Finding out where and why people give up, before choosing what to change."
+   ]
+  },
+  {
+   "id": "marketing-x-session-recording",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "debutant",
+   "term": "Session recording",
+   "definition": "A replay of what a visitor did on a site: movements, clicks, scrolling, hesitation. Consent and hidden personal data are required.",
+   "example": "You see several people click on a picture that is not a link.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Watching real visits afterwards, to understand what blocked people."
+   ]
+  },
+  {
+   "id": "marketing-x-user-testing",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "User testing",
+   "definition": "Watching a few people try to complete a task while they think aloud. Five or so people from the same audience reveal many of the main problems, but give no reliable percentage.",
+   "example": "“Find the delivery price.” Four people out of five look in the wrong place.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Giving a task to a handful of people and observing where they struggle."
+   ]
+  },
+  {
+   "id": "marketing-x-test-hypothesis",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "Test hypothesis",
+   "definition": "A sentence written before a test: if we change this, then this figure will move, because of this reason. It makes a failed test useful too.",
+   "example": "If we show the delivery cost on the product page, more people will pay, because the surprise disappears.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "“If, then, because”: what you expect to happen, and why."
+   ]
+  },
+  {
+   "id": "marketing-x-control-and-variant",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "debutant",
+   "term": "Control and variant",
+   "definition": "The control is the current version, used as a reference. The variant contains the change. Both run at the same time, for people assigned at random.",
+   "example": "Half of the visitors see the usual page, the other half the page with the new headline.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The version in place and the modified one, compared at the same moment."
+   ]
+  },
+  {
+   "id": "marketing-x-statistical-power",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "avance",
+   "term": "Statistical power",
+   "definition": "The probability that a test detects an effect that really exists. It is often set at 80%. Small samples have low power and miss real improvements.",
+   "example": "With 80% power, a real gain of the chosen size is missed one time out of five.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The chance that your test sees a real difference instead of missing it."
+   ]
+  },
+  {
+   "id": "marketing-x-peeking",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "avance",
+   "term": "Peeking",
+   "definition": "Checking the result every day and stopping as soon as it looks significant. It creates many false winners, because chance swings a lot at the start.",
+   "example": "Day 3: “significant!” Day 14: no difference at all.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Ending a test early because the figures look good that day."
+   ]
+  },
+  {
+   "id": "marketing-x-sample-ratio-mismatch",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "avance",
+   "term": "Sample ratio mismatch",
+   "definition": "The groups of a test do not have the planned sizes, by more than chance can explain. It reveals a technical problem, and the result cannot be trusted.",
+   "example": "Planned: 50/50. Received: 10,000 visitors against 8,500. Find the bug before reading the result.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Unequal groups when they should be equal: a sign that a test is broken."
+   ]
+  },
+  {
+   "id": "marketing-x-novelty-effect",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "avance",
+   "term": "Novelty effect",
+   "definition": "A change attracts attention only because it is new. The gain fades when regular users get used to it.",
+   "example": "A new button gets 20% more clicks the first week, then returns to normal.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A temporary rise caused by curiosity, not by a better solution."
+   ]
+  },
+  {
+   "id": "marketing-x-guardrail-metric",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "avance",
+   "term": "Guardrail metric",
+   "definition": "A figure you watch during a test to be sure that you are not breaking something else: refunds, page speed, unsubscribes, order value.",
+   "example": "Orders rise by 5%, but refunds double: the variant is not a winner.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A second measure that warns you if a win costs too much elsewhere."
+   ]
+  },
+  {
+   "id": "marketing-x-prioritizing-tests",
+   "subject": "marketing",
+   "topic": "cro",
+   "level": "intermediaire",
+   "term": "Prioritizing tests",
+   "definition": "Choosing the order of tests with a simple score: expected impact, confidence in the idea, ease of doing it. The figures are estimates, useful for discussion.",
+   "example": "A new checkout step scores 8, 7 and 6; a new icon scores 1, 5 and 9.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Ranking test ideas by impact, confidence and effort."
+   ]
+  },
+  {
+   "id": "marketing-x-content-strategy",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "intermediaire",
+   "term": "Content strategy",
+   "definition": "Deciding who the content is for, which goal it serves, which subjects you can treat better than others, and how you will measure it. The calendar comes afterwards.",
+   "example": "A vet clinic writes for owners of puppies, on ten questions heard every week at the desk.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Audience, purpose, subjects and measurement, settled before you write."
+   ]
+  },
+  {
+   "id": "marketing-x-search-intent-and-content",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "intermediaire",
+   "term": "Matching content to intent",
+   "definition": "Giving people the form of answer they expect: a method for “how to”, a comparison for “best”, a product page for “buy”. The right subject in the wrong format fails.",
+   "example": "For “best hiking tents”, people want a comparison, not the story of your brand.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing the format that fits what the person came to do."
+   ]
+  },
+  {
+   "id": "marketing-x-content-inventory",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "intermediaire",
+   "term": "Content inventory",
+   "definition": "A list of all your pages with their results, used to choose what happens to each one: keep it, improve it, merge it with another, or remove it.",
+   "example": "200 articles: 40 bring almost all the visits, 60 need work, and 30 say the same thing.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Reviewing everything you have published, page by page, before writing more."
+   ]
+  },
+  {
+   "id": "marketing-x-content-repurposing",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "debutant",
+   "term": "Repurposing",
+   "definition": "Turning one piece of work into several formats, each adapted to its channel. It is more than a copy: the length, the opening and the images change.",
+   "example": "One interview becomes an article, three short videos and a newsletter.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Reusing the same material in new forms for other places."
+   ]
+  },
+  {
+   "id": "marketing-x-case-study-format",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "intermediaire",
+   "term": "Customer case study",
+   "definition": "The story of a real customer: the situation at the start, the problem, what was done, the measured result. It needs the customer’s permission.",
+   "example": "“A bakery in Lille reduced its unsold bread by 30% in four months. Here is how.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A true example told as problem, action and result."
+   ]
+  },
+  {
+   "id": "marketing-x-content-distribution",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "intermediaire",
+   "term": "Content distribution",
+   "definition": "Everything done to make people see a piece of content once it is published: newsletter, social networks, partners, sales team, ads. A good article that nobody sees is useless.",
+   "example": "Two days to write a guide, two more to send it, present it and adapt it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The work that starts after you click “publish”."
+   ]
+  },
+  {
+   "id": "marketing-x-content-performance",
+   "subject": "marketing",
+   "topic": "content",
+   "level": "intermediaire",
+   "term": "Content performance",
+   "definition": "Measuring content by its role: visits and reading for discovery, sign-ups for interest, sales it helped for decision. One single figure is not enough.",
+   "example": "An article with 300 visits brings 9 quote requests; another with 10,000 visits brings none.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Judging an article by the goal it was written for."
+   ]
+  },
+  {
+   "id": "marketing-x-subject-line",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "debutant",
+   "term": "Subject line",
+   "definition": "The line that makes people decide to open or ignore an email. Clear is better than clever, and it must match the content.",
+   "example": "“Your invoice tool: 3 new features” beats “You will not believe this”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The short title of an email, seen in the inbox."
+   ]
+  },
+  {
+   "id": "marketing-x-preheader",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "debutant",
+   "term": "Preheader",
+   "definition": "The short text shown after the subject in many inboxes. Left empty, it is often replaced by the first words of the email, such as “View in your browser”.",
+   "example": "Subject: “Your order is ready”. Next to it: “Pick it up before Saturday, 6 p.m.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The second line people read in the inbox, before they open."
+   ]
+  },
+  {
+   "id": "marketing-x-click-to-open-rate",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "Click-to-open rate",
+   "definition": "Clicks divided by opens. It is meant to judge the content for people who opened, but it inherits the errors of the open rate, since some opens are automatic.",
+   "example": "1,000 opens and 100 clicks give 10%, but 400 of these opens may be automatic.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The share of openers who clicked, as unreliable as the count of opens."
+   ]
+  },
+  {
+   "id": "marketing-x-spam-complaint-rate",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "Spam complaint rate",
+   "definition": "The share of recipients who report your email as spam. Gmail asks senders to stay below 0.3% in its tools. Above that, more of your emails go to the spam folder.",
+   "example": "10,000 emails delivered and 40 complaints: 0.4%, which is too high.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How often people click “report spam” on your emails."
+   ]
+  },
+  {
+   "id": "marketing-x-one-click-unsubscribe",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "One-click unsubscribe",
+   "definition": "A technical header that lets people leave your list from the inbox, with one click. Gmail and Yahoo require it for marketing emails from large senders.",
+   "example": "The word “Unsubscribe” appears next to the sender’s name, before the email is even read.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Leaving a list straight from the mail program, without a form."
+   ]
+  },
+  {
+   "id": "marketing-x-email-frequency",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "Email frequency",
+   "definition": "How often you write. Too much tires people, too little makes them forget who you are. Offering a choice, such as weekly or monthly, avoids losing them.",
+   "example": "“Too many emails? Get only the monthly summary.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Finding the right rhythm for your messages, or letting readers choose it."
+   ]
+  },
+  {
+   "id": "marketing-x-plain-text-versus-designed-email",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "Images off",
+   "definition": "A test for any email: is it still clear when the images are not shown? Key information and the button must be real text, not part of a picture.",
+   "example": "The whole offer is in one picture: some readers see an empty frame.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Checking that a message can be read without its pictures."
+   ]
+  },
+  {
+   "id": "marketing-x-email-a-b-test",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "Email A/B test",
+   "definition": "Sending two versions to random parts of a list, then the best one to the rest. Since opens are unreliable, judge on clicks, or better, on sales.",
+   "example": "Two subjects sent to 2,000 people each; the one with more orders goes to the other 16,000.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Comparing two versions on part of the list before the main send."
+   ]
+  },
+  {
+   "id": "marketing-x-bought-lists",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "debutant",
+   "term": "Bought email lists",
+   "definition": "Addresses sold by a third party. These people never asked to hear from you: many complaints, bad addresses, a damaged reputation, and for consumers in Europe, a legal problem.",
+   "example": "50,000 addresses for €200: after two sends, even your loyal customers no longer get your emails.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Contacts purchased from a seller, a shortcut that costs more than it brings."
+   ]
+  },
+  {
+   "id": "marketing-x-revenue-per-email",
+   "subject": "marketing",
+   "topic": "email",
+   "level": "intermediaire",
+   "term": "Revenue per email",
+   "definition": "The sales brought by a send divided by the number of emails delivered. It compares sends of different sizes better than opens or clicks do.",
+   "example": "€3,000 of sales for 20,000 emails delivered: €0.15 per email.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How much money each message delivered brings in."
+   ]
+  },
+  {
+   "id": "marketing-x-social-algorithm-signals",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Ranking signals",
+   "definition": "What a network says it looks at to order posts: your past activity, information about the post, about its author, and your relation with them. Each network, and each part of it, has its own rules.",
+   "example": "Instagram says that Feed, Stories, Explore and Reels each have their own ranking.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The clues a network uses to decide which posts each person sees."
+   ]
+  },
+  {
+   "id": "marketing-x-watch-time-and-saves",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Strong signals",
+   "definition": "Actions that take more effort than a like: watching to the end, saving, sharing with a friend, writing a real comment. They show that a post was really useful.",
+   "example": "40 likes and 90 saves on a checklist: people want to keep it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Saves, shares and full views, which say more than a simple like."
+   ]
+  },
+  {
+   "id": "marketing-x-social-platform-choice",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "debutant",
+   "term": "Choosing a network",
+   "definition": "Going where your customers are and where you can keep up a good level, rather than being everywhere. One well-kept account is worth more than five abandoned ones.",
+   "example": "A supplier of dental equipment chooses LinkedIn and leaves TikTok aside.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Picking one or two platforms according to your audience and your means."
+   ]
+  },
+  {
+   "id": "marketing-x-editorial-pillars",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "debutant",
+   "term": "Editorial pillars",
+   "definition": "Three to five subjects that an account always comes back to. They make it recognizable and help you find ideas.",
+   "example": "A cheese shop: how to choose, recipes, behind the scenes, the producers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The few recurring themes of an account."
+   ]
+  },
+  {
+   "id": "marketing-x-hashtags-today",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Hashtags today",
+   "definition": "Hashtags help classify a post, but they no longer create reach by themselves. A few precise ones are enough; clear words in the text and in the video count more.",
+   "example": "Three precise tags on a pottery video rather than thirty general ones.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Labels that still sort posts, with a smaller role than before."
+   ]
+  },
+  {
+   "id": "marketing-x-social-seo",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Social SEO",
+   "definition": "Being found in the search of a social network. It relies on the words people type, used in the caption, the text on screen, the speech and the profile.",
+   "example": "“Gluten-free bakery in Lyon” is written in the profile name and said in the video.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Making posts easy to find when people search inside an app."
+   ]
+  },
+  {
+   "id": "marketing-x-community-replies",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "debutant",
+   "term": "Replying to comments",
+   "definition": "Answering comments and questions as part of the work, not as an extra. A public answer helps everyone who has the same question.",
+   "example": "“Does it exist in size 45?” Your answer helps the forty people who read it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Talking back to people under your posts."
+   ]
+  },
+  {
+   "id": "marketing-x-social-customer-service",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Customer service on social media",
+   "definition": "Answer fast and calmly in public, then move to a private message for personal details. Never ask for an order number or an address in a comment.",
+   "example": "“Sorry about that, Paul. We have just sent you a message to find your parcel.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Public reply first, private conversation for the details."
+   ]
+  },
+  {
+   "id": "marketing-x-social-selling",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Social selling",
+   "definition": "Building relationships with possible customers on social networks by being useful, before talking about a sale. An automatic sales message sent to strangers is the opposite.",
+   "example": "A salesperson comments and shares advice for weeks; a prospect then asks for a quote.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Selling through trust built over time on a network."
+   ]
+  },
+  {
+   "id": "marketing-x-social-media-reporting",
+   "subject": "marketing",
+   "topic": "social",
+   "level": "intermediaire",
+   "term": "Social media report",
+   "definition": "A report that links posts to a goal: awareness, visits, requests, sales or service. It says what was learned and what will change next month.",
+   "example": "“Tutorials brought 70% of the visits: two a week in May.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Turning the figures of an account into decisions."
+   ]
+  },
+  {
+   "id": "marketing-x-acquisition-channel-fit",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Channel fit",
+   "definition": "The match between a product and the channels able to bring its customers: price, habits and format must suit each other. A cheap product cannot pay for expensive salespeople.",
+   "example": "A €9 app grows through search and referral; a €50,000 machine needs trade shows and meetings.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing channels that suit the price of the product and the habits of its buyers."
+   ]
+  },
+  {
+   "id": "marketing-x-aha-moment",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Aha moment",
+   "definition": "The instant when a person understands why the product is useful to them. You look for the action that people who stay have in common, then help newcomers reach it.",
+   "example": "In a shared photo app, it comes when a friend adds a picture to your album.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The click in someone’s mind: “so that is what this is for”."
+   ]
+  },
+  {
+   "id": "marketing-x-onboarding",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "debutant",
+   "term": "Onboarding",
+   "definition": "The first steps offered to a new user: welcome, setup, first success. Good onboarding asks for little and leads to a useful result quickly.",
+   "example": "The app creates a sample invoice for you, instead of showing ten help screens.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Guiding newcomers to their first useful result."
+   ]
+  },
+  {
+   "id": "marketing-x-time-to-value",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Time to value",
+   "definition": "The time between signing up and the first useful result. The shorter it is, the fewer people give up on the way.",
+   "example": "A tool that needs three days of setup loses people whom a ten-minute setup would keep.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How long a new user waits before the product helps them."
+   ]
+  },
+  {
+   "id": "marketing-x-viral-cycle-time",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "avance",
+   "term": "Viral cycle time",
+   "definition": "The time needed for a new user to bring in the next one. With the same number of invitations, a shorter cycle makes growth much faster.",
+   "example": "Inviting a friend the same day rather than after a month: twelve cycles a year become hundreds.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The delay between someone joining and their guests joining."
+   ]
+  },
+  {
+   "id": "marketing-x-growth-experiment",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Growth experiment",
+   "definition": "A quick and limited test with a written hypothesis, a measure of success, an end date and a decision planned in advance.",
+   "example": "“For two weeks, we offer setup by phone. If activation goes above 40%, we keep it.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Trying an idea on a small scale, with the rule for success set beforehand."
+   ]
+  },
+  {
+   "id": "marketing-x-habit-and-engagement-loops",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "avance",
+   "term": "Engagement loop",
+   "definition": "A cycle that brings people back: a trigger, a simple action, a reward, then something that prepares the next visit. It should serve the user, not trap them.",
+   "example": "A reminder, five minutes of Spanish, progress shown, and a goal for tomorrow.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Trigger, action, reward, reason to return: how a habit forms."
+   ]
+  },
+  {
+   "id": "marketing-x-churn-math-over-a-year",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "avance",
+   "term": "Yearly churn from monthly churn",
+   "definition": "Monthly churn cannot simply be multiplied by 12, since each month’s loss applies to those who remain. Formula: 1 minus (1 minus the monthly rate) to the power of 12.",
+   "example": "5% a month: 0.95 to the power of 12 = 54% remain, so 46% are lost, not 60%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why twelve losses of 5% do not add up to 60%."
+   ]
+  },
+  {
+   "id": "marketing-x-voluntary-and-involuntary-churn",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Voluntary and involuntary churn",
+   "definition": "Voluntary: the customer decides to leave. Involuntary: the payment fails, for example because a card has expired, although the customer wanted to stay. The solutions are completely different.",
+   "example": "Out of 100 departures, 25 are only cards that were refused.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Leaving by choice, or because a payment did not go through."
+   ]
+  },
+  {
+   "id": "marketing-x-dunning",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Dunning",
+   "definition": "Recovering a failed payment: new attempts on well-chosen days, clear reminders, a simple link to change the card. It saves customers who never meant to leave.",
+   "example": "“Your card has expired. Update it in one minute to keep your access.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Polite reminders and new attempts after a payment has failed."
+   ]
+  },
+  {
+   "id": "marketing-x-cancellation-flow",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Fair cancellation",
+   "definition": "Letting people cancel as easily as they signed up, while asking why and offering a useful alternative once, such as a pause. In France, online cancellation must be simple for contracts made online.",
+   "example": "“Cancel”, one optional question, “Pause for two months instead?”, and it is done.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Making it simple to leave, while learning why people do."
+   ]
+  },
+  {
+   "id": "marketing-x-loyalty-program",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Loyalty program",
+   "definition": "Rewarding customers for coming back: points, benefits, access. It works when the reward costs less than the extra purchases, and does not just discount sales that would happen anyway.",
+   "example": "A bookshop offers evenings with authors to regular customers rather than 5% off everything.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Benefits that give regular customers a reason to stay."
+   ]
+  },
+  {
+   "id": "marketing-x-win-back-timing",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Win-back timing",
+   "definition": "Choosing when to contact a former customer: not immediately, but when the need returns or the reason for leaving has been solved. The message must mention what has changed.",
+   "example": "“You left because there was no export. It is available since Monday.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Picking the right moment to invite an old customer back."
+   ]
+  },
+  {
+   "id": "marketing-x-mrr-movements",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "MRR movements",
+   "definition": "The four changes that explain monthly recurring revenue: new customers, upgrades, downgrades and cancellations. The total alone hides what is happening.",
+   "example": "+€5,000 new, +€1,000 upgrades, -€500 downgrades, -€3,500 lost: +€2,000 in the month.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "New, expansion, contraction and churn: what makes recurring revenue go up or down."
+   ]
+  },
+  {
+   "id": "marketing-x-free-trial",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "intermediaire",
+   "term": "Free trial",
+   "definition": "Full access for a limited time. Asking for a card brings fewer trials but a larger share of paying customers; no card brings more trials but less motivated ones.",
+   "example": "With a card: 100 trials, 50 customers. Without: 400 trials, 60 customers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Trying a paid product for a few days, with or without giving a card."
+   ]
+  },
+  {
+   "id": "marketing-x-bookings-billings-revenue",
+   "subject": "marketing",
+   "topic": "growth",
+   "level": "avance",
+   "term": "Bookings, billings, revenue",
+   "definition": "Three different amounts: bookings are what customers have signed for, billings what you have invoiced, and revenue what you have earned by delivering the service.",
+   "example": "€12,000 signed for one year, invoiced at once: after one month, the revenue is €1,000.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Signed, invoiced, earned: do not mix them up."
+   ]
+  },
+  {
+   "id": "marketing-x-persona-mistakes",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Weak persona",
+   "definition": "A profile full of invented details, such as a first name, a hobby or a photo, but with no information on needs, obstacles or the way of choosing. It does not help any decision.",
+   "example": "“Julie, 34, loves yoga”: what does she want to solve, and what makes her hesitate?",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A portrait that looks lively, but says nothing useful about buying."
+   ]
+  },
+  {
+   "id": "marketing-x-negative-persona",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Negative persona",
+   "definition": "A description of the people you do not want to attract, because they cost too much, leave quickly or need something you do not offer.",
+   "example": "An agency excludes projects under €2,000: its form asks for the budget.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The type of customer you choose not to look for."
+   ]
+  },
+  {
+   "id": "marketing-x-message-house",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Message house",
+   "definition": "A one-page tool: the main promise as the roof, three supporting messages as the pillars, and the proof as the base. Everyone in the company tells the same story.",
+   "example": "Roof: “Your accounts done in an hour a week”. Pillars: automatic, checked, simple.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "One promise, a few supporting points and evidence, so that everyone says the same thing."
+   ]
+  },
+  {
+   "id": "marketing-x-message-hierarchy",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Message hierarchy",
+   "definition": "Deciding what is said first, second and later. The first message must make people want to read the next one. Details come last.",
+   "example": "On a poster: the benefit in large type, the date below, the conditions in small print.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The order in which arguments appear, from the essential to the detail."
+   ]
+  },
+  {
+   "id": "marketing-x-reason-to-believe",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Reason to believe",
+   "definition": "What makes a promise credible: a figure, a test, a certification, a customer, a demonstration. Without it, a promise is only a claim.",
+   "example": "“Lasts twice as long”: tested by an independent laboratory, with a link to the report.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The proof that supports a promise."
+   ]
+  },
+  {
+   "id": "marketing-x-cac-by-channel",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "CAC by channel",
+   "definition": "The acquisition cost calculated separately for each channel. The overall average can look fine while one channel loses money.",
+   "example": "Average €60: search costs €35 per customer, display costs €190.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Looking at the cost of a new customer source by source."
+   ]
+  },
+  {
+   "id": "marketing-x-value-proposition-canvas",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "avance",
+   "term": "Value proposition canvas",
+   "definition": "A tool that places side by side what customers want to do, their pains and expected gains, and how the offer answers each of them.",
+   "example": "Pain: “I never know what my order will cost”. Answer: the total price is shown from the start.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Matching customers’ tasks, pains and gains with the elements of your offer."
+   ]
+  },
+  {
+   "id": "marketing-x-bottom-up-sizing",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Bottom-up sizing",
+   "definition": "Estimating a market from real units: number of possible customers x price x frequency. It is more credible than taking 1% of a huge global figure.",
+   "example": "12,000 hair salons in the region x €30 a month x 12 months = €4.3 M a year.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Building a market estimate customer by customer rather than from a world total."
+   ]
+  },
+  {
+   "id": "marketing-x-fast-follower",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Fast follower",
+   "definition": "A company that arrives soon after the pioneer, learns from its mistakes and does better. Being first is not always an advantage.",
+   "example": "Google was not the first search engine, nor Facebook the first social network.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Letting someone else open the way, then arriving quickly with something better."
+   ]
+  },
+  {
+   "id": "marketing-x-moat",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Moat",
+   "definition": "What protects a company from rivals over time: brand, network of users, costs, patents, data, habits. A feature that can be copied in a month is not one.",
+   "example": "A marketplace with a million active sellers is harder to copy than its website.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A lasting advantage that others struggle to copy."
+   ]
+  },
+  {
+   "id": "marketing-x-switching-costs",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Switching costs",
+   "definition": "What a customer loses by changing supplier: money, time, data, habits, risk. They hold customers back, but trapping people creates resentment.",
+   "example": "Changing accounting software means moving five years of data and training the team.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Everything that makes leaving for a rival difficult."
+   ]
+  },
+  {
+   "id": "marketing-x-strategy-versus-tactics",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Strategy versus tactics",
+   "definition": "Strategy is a choice: which customers, which benefit, what you will not do. Tactics are the actions that carry it out: ads, emails, events.",
+   "example": "Strategy: “the easiest software for tradespeople”. Tactic: short videos filmed on building sites.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing where and how to win, compared with the actions of each day."
+   ]
+  },
+  {
+   "id": "marketing-x-contact-company-deal",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "debutant",
+   "term": "Contact, company, deal",
+   "definition": "The three basic records of a CRM. The contact is a person, the company is where they work, and the deal is a possible sale with an amount and a date.",
+   "example": "Nadia (contact) works at Hotel Azur (company), which is considering 40 beds for €18,000 (deal).",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A person, an organization and a possible sale, linked to each other."
+   ]
+  },
+  {
+   "id": "marketing-x-data-hygiene",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Data hygiene",
+   "definition": "Keeping a customer base reliable: merging duplicates, filling in key fields, correcting formats, removing contacts that are no longer useful.",
+   "example": "“Paris”, “PARIS” and “75” for the same city: the segment misses two thirds of the people.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Regular cleaning so that lists and reports can be trusted."
+   ]
+  },
+  {
+   "id": "marketing-x-static-list",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "debutant",
+   "term": "Static list",
+   "definition": "A list of contacts fixed on a given day. It does not change unless you edit it, which suits a past event or a single send.",
+   "example": "The 120 people who came to the trade show on 12 March.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A snapshot of contacts, as opposed to a list that updates itself."
+   ]
+  },
+  {
+   "id": "marketing-x-workflow-mistakes",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Workflow safeguards",
+   "definition": "The rules that keep an automated scenario from annoying people: a way out when the goal is reached, a limit on messages, no sending at night, and a test before launch.",
+   "example": "Someone buys, but still receives “Do not forget your cart”: there was no exit rule.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Exits, limits and tests that stop an automation from going wrong."
+   ]
+  },
+  {
+   "id": "marketing-x-single-customer-view",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Single customer view",
+   "definition": "One profile that brings together purchases, messages, visits and support requests of a person. Every team sees the same story.",
+   "example": "The sales rep sees the open complaint, and does not call to offer a new product that day.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Everything you know about a customer, in one place."
+   ]
+  },
+  {
+   "id": "marketing-x-data-retention-for-prospects",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Keeping prospect data",
+   "definition": "Personal data cannot be kept forever. For prospects, the French authority CNIL recommends a maximum of three years after the last contact that came from the person.",
+   "example": "No click, reply or purchase for three years: the contact is deleted or asked again for consent.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How long you may keep the details of someone who never bought."
+   ]
+  },
+  {
+   "id": "marketing-x-product-photos",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "debutant",
+   "term": "Product photos",
+   "definition": "Images that replace the hands of the customer: several angles, a detail, the product in use, and its size next to a familiar object.",
+   "example": "A bag shown on a shoulder, open, with a laptop inside: three questions answered.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Pictures that show size, texture and use, so that people can judge without touching."
+   ]
+  },
+  {
+   "id": "marketing-x-category-page",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Category page",
+   "definition": "A page that lists the products of one family. It must help people choose: clear names, prices, useful filters, and a few words of advice.",
+   "example": "“Hiking shoes”: filters for ankle height and waterproofing, 48 models, a short guide.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The page between the home page and the product, where people compare."
+   ]
+  },
+  {
+   "id": "marketing-x-product-filters",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Product filters",
+   "definition": "Tools to narrow down a list by the criteria that buyers use: size, price, use, availability. Showing the number of results avoids dead ends.",
+   "example": "“Size 42 (18)” tells you before you click that 18 pairs exist.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sorting a long list by the criteria that matter to customers."
+   ]
+  },
+  {
+   "id": "marketing-x-site-search",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Site search",
+   "definition": "The search box of a store. People who use it often know what they want. It must accept typing errors and synonyms, and never end on an empty page.",
+   "example": "“Sofa bed” finds “convertible couch”, and an unknown word shows close products.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Helping visitors who type what they want inside your store."
+   ]
+  },
+  {
+   "id": "marketing-x-guest-checkout",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "debutant",
+   "term": "Guest checkout",
+   "definition": "Buying without creating an account. The account can be offered after the payment, in one click. Forced registration makes many people leave.",
+   "example": "“Continue as a guest”, then on the thank you page: “Add a password to follow your order”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Paying without having to register first."
+   ]
+  },
+  {
+   "id": "marketing-x-checkout-friction",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Checkout friction",
+   "definition": "Everything that slows down or worries people at payment: surprise costs, too many fields, errors that delete the form, a missing total.",
+   "example": "The total goes from €39 to €48 at the last step: the customer closes the page.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The obstacles between the cart and the confirmed order."
+   ]
+  },
+  {
+   "id": "marketing-x-payment-methods",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Payment methods",
+   "definition": "Offering the ways of paying that your customers already use. They depend on the country and the amount: card, digital wallet, payment in several parts.",
+   "example": "A store enters the Netherlands and adds iDEAL, used there for most online purchases.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Giving customers their usual way to pay."
+   ]
+  },
+  {
+   "id": "marketing-x-return-policy",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "debutant",
+   "term": "Return policy",
+   "definition": "The conditions for sending a product back. In the European Union, online buyers have 14 days to change their mind, with some exceptions. Clear conditions reassure and help sales.",
+   "example": "“30 days to change your mind, free label”, written next to the price.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What happens if the customer does not want to keep the product."
+   ]
+  },
+  {
+   "id": "marketing-x-sunset-policy",
+   "subject": "marketing",
+   "topic": "automation",
+   "level": "intermediaire",
+   "term": "Sunset policy",
+   "definition": "A written rule that says when you stop writing to people who no longer react: for example, after a last message without any reply. It protects the delivery of all your emails.",
+   "example": "No click for nine months, one last message, no answer: the address leaves the list.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Deciding in advance when to stop emailing silent contacts."
+   ]
+  },
+  {
+   "id": "marketing-x-dmarc-alignment",
+   "subject": "marketing",
+   "topic": "automation",
+   "level": "avance",
+   "term": "DMARC alignment",
+   "definition": "The domain that people see in the “From” address must match the domain verified by SPF or DKIM. Otherwise the email fails, even if SPF or DKIM is valid for another domain.",
+   "example": "“From: shop.com”, but the signature belongs to “sendtool.com”: not aligned.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The visible sender and the authenticated domain must be the same."
+   ]
+  },
+  {
+   "id": "marketing-x-outlook-bulk-sender-rules",
+   "subject": "marketing",
+   "topic": "automation",
+   "level": "intermediaire",
+   "term": "Outlook rules for large senders",
+   "definition": "Microsoft also requires SPF, DKIM and DMARC from domains that send more than 5,000 emails a day to its consumer addresses, such as Outlook.com and Hotmail.",
+   "example": "A brand passes Gmail’s checks, but forgets Hotmail: part of its list goes to junk.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Microsoft’s version of the authentication duties for bulk email."
+   ]
+  },
+  {
+   "id": "marketing-x-transactional-versus-marketing-email",
+   "subject": "marketing",
+   "topic": "automation",
+   "level": "intermediaire",
+   "term": "Transactional email",
+   "definition": "A message needed to carry out something the person requested: order confirmation, delivery notice, new password. It should be sent separately from promotions, so that complaints do not affect it.",
+   "example": "“Your parcel arrives today” must arrive, even if people are tired of your offers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Service messages about an order or an account, as opposed to promotions."
+   ]
+  },
+  {
+   "id": "marketing-x-score-decay",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "avance",
+   "term": "Score decay",
+   "definition": "Lowering the points of a contact as time passes without any action. Interest shown a year ago says little about today.",
+   "example": "A pricing page visit gives 20 points, and loses 5 each month without activity.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Points that fade over time so that old interest stops counting."
+   ]
+  },
+  {
+   "id": "marketing-x-meddic",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "avance",
+   "term": "MEDDIC",
+   "definition": "A checklist for large, complex sales: Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, Champion. It shows what you still do not know.",
+   "example": "Everything goes well, but nobody knows who signs: the “E” is empty, and the deal is at risk.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Six points to verify before you believe in a complicated deal."
+   ]
+  },
+  {
+   "id": "marketing-x-discovery-call",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Discovery call",
+   "definition": "A first conversation used to understand the situation, the problem and its cost, before any demonstration. The prospect should speak more than the seller.",
+   "example": "“How do you do it today? What does it cost you when it goes wrong?”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Asking and listening before presenting the product."
+   ]
+  },
+  {
+   "id": "marketing-x-speed-to-lead",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Speed to lead",
+   "definition": "The time between a request and the first real contact. The longer you wait, the lower the chance of reaching the person, who has often written to rivals too.",
+   "example": "Request at 10:02, call at 10:10: the person still has your page open.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How fast you call back someone who has just asked for information."
+   ]
+  },
+  {
+   "id": "marketing-x-weighted-pipeline",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "intermediaire",
+   "term": "Weighted pipeline",
+   "definition": "The sum of open deals, each multiplied by its probability of being won. It gives a more prudent forecast than the total amount.",
+   "example": "€10,000 at 50% and €40,000 at 10%: €9,000, not €50,000.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Deals counted according to their chance of closing."
+   ]
+  },
+  {
+   "id": "marketing-x-pipeline-coverage",
+   "subject": "marketing",
+   "topic": "crm",
+   "level": "avance",
+   "term": "Pipeline coverage",
+   "definition": "The value of open deals divided by the sales target still to reach. The right level depends on your win rate: with one deal in four won, you need about four times the target.",
+   "example": "€300,000 of deals for a target of €100,000: coverage of 3.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How many times your open deals cover the remaining target."
+   ]
+  },
+  {
+   "id": "marketing-x-return-rate-cost",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Cost of returns",
+   "definition": "What a returned order really costs: delivery there and back, checking, repackaging, a price cut if the item is damaged, and the ad spend that brought the sale.",
+   "example": "A €40 dress is returned: €5 out, €5 back, €3 of handling and €8 of ads, so €21 lost.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Everything you pay when a customer sends a product back."
+   ]
+  },
+  {
+   "id": "marketing-x-stockout",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Stockout",
+   "definition": "A product that is no longer available. The sale is lost, and any ad that still promotes it wastes money.",
+   "example": "The best-selling size is missing, but the campaign continues: many clicks, no sales.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Running out of a product that people want to buy."
+   ]
+  },
+  {
+   "id": "marketing-x-dead-stock",
+   "subject": "marketing",
+   "topic": "ecommerce",
+   "level": "intermediaire",
+   "term": "Dead stock",
+   "definition": "Products that have not sold for a long time and tie up money and space. Selling them off, bundling or giving them away often costs less than keeping them.",
+   "example": "300 phone cases for a model that nobody uses any more.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Goods that no longer sell and quietly cost money."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-purpose",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Brand purpose",
+   "definition": "The role a brand wants to play beyond making money. It only has value if the company acts on it, including when that is expensive.",
+   "example": "An outdoor brand that repairs old jackets, even though it sells fewer new ones.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why a brand exists apart from profit, proven by what it does."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-personality",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Brand personality",
+   "definition": "The human traits you give to a brand, such as curious, direct or warm. They guide its words, its images and the way it answers customers.",
+   "example": "“If our brand were a person, it would be a patient teacher, never a show-off.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Describing a brand as if it were someone you know."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-architecture",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "avance",
+   "term": "Brand architecture",
+   "definition": "How the brands of a company are organized: one name for everything, separate brands, or a family where the parent brand supports the others.",
+   "example": "Virgin uses one name in many sectors; Procter & Gamble sells Pampers and Ariel separately.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Deciding whether products share one name or live under different ones."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-extension",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Brand extension",
+   "definition": "Using a known brand for a new type of product. It works when people see a natural link and trust the brand for this new use.",
+   "example": "A maker of running shoes launches socks: easy. Yogurts: much harder to believe.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Taking a familiar name into another product category."
+   ]
+  },
+  {
+   "id": "marketing-x-naming",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Naming",
+   "definition": "Finding a name that is easy to say, remember and spell, that works abroad, that does not limit the future, and that is legally free.",
+   "example": "“Lyon Bikes” becomes awkward when the company opens in Lille and sells scooters.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing what a company or a product will be called."
+   ]
+  },
+  {
+   "id": "marketing-x-trademark-check",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Trademark check",
+   "definition": "Making sure, before launch, that nobody already uses the same or a similar name for similar products. Company names, domains and trademark registers must all be searched.",
+   "example": "A free web address proves nothing: a rival may have registered the name as a trademark.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Searching the registers before you print a name on anything."
+   ]
+  },
+  {
+   "id": "marketing-x-storytelling-structure",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Story structure",
+   "definition": "A simple frame for a story: a person wants something, meets an obstacle, tries, and ends up changed. Without an obstacle, there is no story.",
+   "example": "“Karim was closing his bakery at 9 p.m. to do the accounts. Then he tried something else.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Someone, a wish, a difficulty and a change."
+   ]
+  },
+  {
+   "id": "marketing-x-employer-brand",
+   "subject": "marketing",
+   "topic": "branding",
+   "level": "intermediaire",
+   "term": "Employer brand",
+   "definition": "The image of a company as a place to work, for candidates and for employees. It rests first on real working conditions, then on communication.",
+   "example": "Beautiful recruitment videos, but reviews by former employees that say the opposite.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How people see a company when they think of working there."
+   ]
+  },
+  {
+   "id": "marketing-x-video-script",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Video script",
+   "definition": "The written plan of a video: one idea, what is said and what is shown at each moment, and the expected action at the end.",
+   "example": "“0-3 s: the burnt cake. 3-20 s: the mistake. 20-35 s: the right gesture. End: save the recipe.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Words and images prepared before filming, around one single idea."
+   ]
+  },
+  {
+   "id": "marketing-x-audience-retention-curve",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Audience retention curve",
+   "definition": "A graph that shows what share of viewers is still there at each second. A sudden drop shows a boring or confusing moment, a bump shows a passage watched again.",
+   "example": "A drop at 0:42, just when the sponsor’s message starts.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Second by second, how many people are still watching."
+   ]
+  },
+  {
+   "id": "marketing-x-watch-time",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "debutant",
+   "term": "Watch time",
+   "definition": "The total time that people have spent watching a video. A long video seen halfway can bring more of it than a short one seen to the end.",
+   "example": "1,000 views of 4 minutes: about 67 hours.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "All the minutes viewed, added together."
+   ]
+  },
+  {
+   "id": "marketing-x-youtube-impressions-click-through-rate",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Impressions click-through rate",
+   "definition": "On YouTube, the share of displayed thumbnails that lead to a view. It judges the title and the thumbnail together, but must be read with the time watched afterwards.",
+   "example": "10,000 thumbnails shown, 600 views: 6%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How often people click when your thumbnail is shown to them."
+   ]
+  },
+  {
+   "id": "marketing-x-shorts-view-count",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Views of a Short",
+   "definition": "Since 31 March 2025, YouTube counts a view each time a Short starts or replays, with no minimum time. “Engaged views” count people who chose to continue.",
+   "example": "50,000 views, but 18,000 engaged views: many people swiped away.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "On YouTube’s short videos, a view only means that playback has started."
+   ]
+  },
+  {
+   "id": "marketing-x-vertical-and-horizontal-formats",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "debutant",
+   "term": "Vertical and horizontal video",
+   "definition": "Vertical (9:16) fills a phone held upright, horizontal (16:9) suits computers and televisions. Think of the format before filming, as cropping afterwards loses part of the image.",
+   "example": "A demonstration filmed in 16:9: once cropped, the hands are out of the picture.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing the shape of the picture according to the screen."
+   ]
+  },
+  {
+   "id": "marketing-x-captions-and-silent-viewing",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "debutant",
+   "term": "Captions",
+   "definition": "Text that displays what is said. It helps deaf people, people watching without sound and those who speak another language. Automatic captions must be proofread.",
+   "example": "On the train, without headphones: thanks to the text, the video is still understood.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Written words on a video for people who cannot hear it."
+   ]
+  },
+  {
+   "id": "marketing-x-safe-zones",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "debutant",
+   "term": "Safe zone",
+   "definition": "The part of a vertical video that is not covered by the buttons, the description or the account name. Important text must stay inside it.",
+   "example": "A price at the very bottom of the screen, hidden behind the caption of the post.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The area of the screen that remains visible under the app’s interface."
+   ]
+  },
+  {
+   "id": "marketing-x-hooks-and-payoff",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Hook and payoff",
+   "definition": "The opening raises an expectation, and the video must satisfy it. A strong start without an answer brings disappointed viewers who leave and do not come back.",
+   "example": "“This mistake costs you €50 a month”: the mistake must be shown, quickly and clearly.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Keeping the promise made in the first seconds."
+   ]
+  },
+  {
+   "id": "marketing-x-video-ad-structure",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Structure of a video ad",
+   "definition": "Catch attention at once, show the brand early, keep to one message, and say what to do. Many people leave before the end, so nothing essential should wait for it.",
+   "example": "The product appears in second 2, not after a mysterious 20-second film.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Early attention, visible brand, single message, clear action."
+   ]
+  },
+  {
+   "id": "marketing-x-music-and-image-rights",
+   "subject": "marketing",
+   "topic": "video",
+   "level": "intermediaire",
+   "term": "Music and image rights",
+   "definition": "Using a song requires permission, and a personal library in an app does not always cover advertising. Filming recognizable people for a brand also requires their agreement.",
+   "example": "A shop uses a hit song in an ad: the sound is cut, and the label asks for money.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Permissions needed for songs and for the people you film."
+   ]
+  },
+  {
+   "id": "marketing-x-penetration-versus-loyalty",
+   "subject": "marketing",
+   "topic": "marque",
+   "level": "avance",
+   "term": "Penetration and loyalty",
+   "definition": "Penetration is the share of households or companies that buy the brand at least once over a period. Growth comes mostly from there, much less from more frequent purchases.",
+   "example": "Going from 10% to 13% of households matters more than from 4.0 to 4.1 purchases a year.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How many people buy you, compared with how often they do."
+   ]
+  },
+  {
+   "id": "marketing-x-double-jeopardy",
+   "subject": "marketing",
+   "topic": "marque",
+   "level": "avance",
+   "term": "Double jeopardy",
+   "definition": "A pattern seen in many markets: small brands have far fewer buyers, and those buyers are also slightly less loyal. Low loyalty is therefore often a result of size.",
+   "example": "Brand A: 40% of households, 5 purchases. Brand B: 8%, 3.5 purchases.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Small brands are penalized twice: fewer customers, who also buy a little less often."
+   ]
+  },
+  {
+   "id": "marketing-x-light-buyers",
+   "subject": "marketing",
+   "topic": "marque",
+   "level": "intermediaire",
+   "term": "Light buyers",
+   "definition": "People who buy a brand only rarely. There are so many of them that they represent a large part of sales, and they forget easily, which is why ads must reach widely.",
+   "example": "Most buyers of a soda brand buy it only once or twice a year.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Occasional customers, numerous and easy to forget."
+   ]
+  },
+  {
+   "id": "marketing-x-the-95-5-rule-in-b2b",
+   "subject": "marketing",
+   "topic": "marque",
+   "level": "avance",
+   "term": "The 95-5 idea in B2B",
+   "definition": "At a given moment, only a small share of companies, about 5% as an order of magnitude, are ready to buy. The others will buy later, so they must already know you by then.",
+   "example": "A company changes its accounting software every five years: this quarter, about 5% are looking.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Most professional buyers are not in the market today, but will be one day."
+   ]
+  },
+  {
+   "id": "marketing-x-proof-in-copy",
+   "subject": "marketing",
+   "topic": "copywriting",
+   "level": "intermediaire",
+   "term": "Proof in copy",
+   "definition": "Placing evidence next to each important claim: a figure, a customer, a test, a guarantee. A claim without support is read as advertising.",
+   "example": "“Installed in 10 minutes”, followed by a real-time video of the installation.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A promise, then right beside it, what makes it believable."
+   ]
+  },
+  {
+   "id": "marketing-x-error-messages",
+   "subject": "marketing",
+   "topic": "copywriting",
+   "level": "debutant",
+   "term": "Error message",
+   "definition": "A text that says what went wrong and how to fix it, in simple words and without blaming the person.",
+   "example": "Not “Error 422”, but “This card has expired. Check the date or use another one.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What the screen says when something fails, with the way out."
+   ]
+  },
+  {
+   "id": "marketing-x-plain-language",
+   "subject": "marketing",
+   "topic": "copywriting",
+   "level": "debutant",
+   "term": "Plain language",
+   "definition": "Writing so that the reader understands at the first reading: common words, short sentences, active verbs, one idea at a time. It also helps experts, who read quickly.",
+   "example": "“Send us the form before 10 May” instead of “The form must be subject to prior transmission”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Simple words and short sentences, for everyone."
+   ]
+  },
+  {
+   "id": "marketing-x-editing",
+   "subject": "marketing",
+   "topic": "copywriting",
+   "level": "intermediaire",
+   "term": "Editing",
+   "definition": "Improving a text after writing it: cutting what adds nothing, moving the main idea up, replacing vague words, reading aloud. Aim to remove about a third.",
+   "example": "“We are happy to be able to offer you” becomes “Try”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Cutting and tightening once the first version is written."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-written-copy",
+   "subject": "marketing",
+   "topic": "copywriting",
+   "level": "intermediaire",
+   "term": "Copy written with AI",
+   "definition": "A draft produced by an AI tool. A person must add real facts, check each figure and remove empty phrases, because the text often sounds right without being right.",
+   "example": "The tool writes “trusted by thousands of customers”, while the shop has 140.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Machine-made text that still needs your facts, your checks and your style."
+   ]
+  },
+  {
+   "id": "marketing-x-fake-followers",
+   "subject": "marketing",
+   "topic": "influence",
+   "level": "intermediaire",
+   "term": "Fake followers",
+   "definition": "Bought or automatic accounts that inflate an audience. Signs: sudden jumps, comments with no link to the post, an audience in unexpected countries, a very low or strange engagement rate.",
+   "example": "200,000 followers, 90 likes a post, and comments that say “Nice pic!” under a recipe.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Accounts that look like an audience, but are not real people."
+   ]
+  },
+  {
+   "id": "marketing-x-written-contract",
+   "subject": "marketing",
+   "topic": "influence",
+   "level": "avance",
+   "term": "Written influencer contract",
+   "definition": "In France, since 1 January 2026, a written contract is required when the pay and benefits for one advertiser and one goal reach €1,000 before tax over a year. Gifts count.",
+   "example": "€600 in cash and €500 of products: the threshold is passed, so a contract is needed.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The signed document needed in France once a collaboration reaches a certain value, gifts included."
+   ]
+  },
+  {
+   "id": "marketing-x-promo-code-tracking",
+   "subject": "marketing",
+   "topic": "influence",
+   "level": "intermediaire",
+   "term": "Promo code tracking",
+   "definition": "Giving each creator a personal code to count their sales. It misses those who buy without the code, and counts people who found it on a coupon site.",
+   "example": "LEA10 is used 80 times, but 30 uses come from a site that lists discounts.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Counting sales by the discount code that customers type in."
+   ]
+  },
+  {
+   "id": "marketing-x-unity",
+   "subject": "marketing",
+   "topic": "psychologie",
+   "level": "intermediaire",
+   "term": "Unity",
+   "definition": "The feeling of belonging to the same group: family, region, profession, passion. We listen more easily to those we consider to be “one of us”.",
+   "example": "“Made by nurses, for nurses.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Cialdini’s seventh principle: a shared identity."
+   ]
+  },
+  {
+   "id": "marketing-x-default-effect",
+   "subject": "marketing",
+   "topic": "psychologie",
+   "level": "intermediaire",
+   "term": "Default effect",
+   "definition": "Many people keep the option already chosen for them. This gives great responsibility: the default must serve the customer, and paid extras must not be ticked in advance.",
+   "example": "Standard delivery selected at the start: most people do not change it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The tendency to leave a setting as it was found."
+   ]
+  },
+  {
+   "id": "marketing-x-replication-and-doubt",
+   "subject": "marketing",
+   "topic": "psychologie",
+   "level": "avance",
+   "term": "Fragile effects",
+   "definition": "Some famous psychology results are weaker, or work only in certain cases, when other researchers repeat the study. Treat them as ideas to test, not as laws.",
+   "example": "More choice does not always reduce sales: it depends on the product and the person.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why you should test a psychological “law” with your own customers."
+   ]
   }
  ]
 }

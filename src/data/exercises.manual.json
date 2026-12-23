@@ -15619,6 +15619,2474 @@
    ],
    "answer": 0,
    "explain": "Use it to plan what to say at each stage. Do not expect people to follow it in order."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:1",
+   "unitId": "mkt-cro-1",
+   "prompt": "A landing page has one offer, but also a menu with 12 links, 3 articles and social icons. What do you try first?",
+   "choices": [
+    "Remove the links that do not serve the offer",
+    "Add a second offer for the people who hesitate",
+    "Move the offer below the three articles",
+    "Add more icons so that the page looks alive"
+   ],
+   "answer": 0,
+   "explain": "Each exit takes attention away from the only goal of the page. On a campaign page, few links are needed.",
+   "variants": [
+    {
+     "prompt": "On which page is a complete navigation menu normal?",
+     "choices": [
+      "The home page of a store",
+      "The page of an ad for one webinar",
+      "The payment page of an order",
+      "The page of a single free guide"
+     ],
+     "answer": 0,
+     "explain": "A home page must lead to many places. The other three have one goal, so extra links mostly cost results."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:2",
+   "unitId": "mkt-cro-1",
+   "prompt": "You show your home page to five strangers for five seconds. Nobody can say what you sell. What do you change?",
+   "choices": [
+    "The headline, to say what it is and for whom",
+    "The number of photos, to show more of the team",
+    "The colors, to make the page more modern",
+    "The footer, to add the history of the company"
+   ],
+   "answer": 0,
+   "explain": "Visitors decide quickly. The headline must give the offer, the audience and the benefit without a second reading."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:3",
+   "unitId": "mkt-cro-1",
+   "prompt": "A form for a quote has 14 fields, and 80% of people give up. What is the best first step?",
+   "choices": [
+    "Keep the fields needed to answer, ask the rest later",
+    "Add a message that says the form is very short",
+    "Make all the fields larger to be easier to fill in",
+    "Put the form on two pages without saying so"
+   ],
+   "answer": 0,
+   "explain": "Every field costs replies. The size of the company or the budget can be asked during the first call."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:4",
+   "unitId": "mkt-cro-1",
+   "prompt": "A page gets 4,000 visitors and 120 orders. After a new headline: 4,000 visitors and 150 orders. What is the new conversion rate?",
+   "choices": [
+    "3.75%",
+    "3%",
+    "1.5%",
+    "25%"
+   ],
+   "answer": 0,
+   "explain": "150 / 4,000 = 3.75%, against 3% before. That is a relative gain of 25%, still to be confirmed by a proper test."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:5",
+   "unitId": "mkt-cro-1",
+   "prompt": "Which testimonial convinces the most?",
+   "choices": [
+    "“I saved four hours a week on invoices.” Lea, florist in Nantes",
+    "“Great product, I recommend it to everybody!” A happy customer",
+    "“The best solution on the market, by far.” The sales team",
+    "“Five stars out of five, nothing else to say.” Anonymous"
+   ],
+   "answer": 0,
+   "explain": "A name, a job and a precise result can be believed. Empty praise could be about anything."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:6",
+   "unitId": "mkt-cro-1",
+   "prompt": "A visitor is about to leave a page, and a window appears. Which use is the most respectful?",
+   "choices": [
+    "One useful offer, easy to close, shown once",
+    "A window with no visible button to close it",
+    "A message that says “No, I prefer to lose money”",
+    "The same window on every page of the site"
+   ],
+   "answer": 0,
+   "explain": "Exit intent can help if it adds something. Hidden buttons and shaming messages are dark patterns that damage trust."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-1:x:7",
+   "unitId": "mkt-cro-1",
+   "prompt": "What do you put on the thank you page after a sign-up?",
+   "choices": [
+    "What happens next, and one useful next step",
+    "The same sign-up form, in case it did not work",
+    "An empty page, so as not to distract the person",
+    "Ten banners for all the other offers of the site"
+   ],
+   "answer": 0,
+   "explain": "The person has just said yes. Confirm, say when they will hear from you, and suggest one action. It is also where you count the conversion."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-cro-1:x:8",
+   "unitId": "mkt-cro-1",
+   "title": "A page that nobody trusts",
+   "scenario": "A new online store sells mattresses at €600. 3% of visitors add one to the cart, but almost nobody pays. No review, no address, and “return conditions” can only be found at the bottom of the page.",
+   "steps": [
+    {
+     "prompt": "What is probably blocking people?",
+     "choices": [
+      "The risk they feel before spending €600",
+      "The color of the button on the product page",
+      "The lack of a video on the home page",
+      "The number of visitors, which is too low"
+     ],
+     "answer": 0,
+     "feedback": "They want the product, since they add it to the cart. They stop when they have to trust an unknown store."
+    },
+    {
+     "prompt": "What do you add next to the buy button?",
+     "choices": [
+      "Return conditions, contact details, real reviews",
+      "A countdown that starts again on each visit",
+      "The names of all the investors of the store",
+      "A longer text about the origin of the foam"
+     ],
+     "answer": 0,
+     "feedback": "These answer the questions people ask themselves at this moment. A false countdown makes things worse, and is misleading."
+    },
+    {
+     "prompt": "You have no customer reviews yet. What do you do?",
+     "choices": [
+      "Send some mattresses to test, and publish honest opinions",
+      "Write a few reviews yourself while you wait for real ones",
+      "Copy the reviews of a similar mattress from another store",
+      "Hide the subject until you have more than a hundred reviews"
+     ],
+     "answer": 0,
+     "feedback": "Invented reviews are illegal and destroy trust. Independent tests, clearly presented as such, are a good start."
+    }
+   ],
+   "explain": "When people want the product but do not pay, look at the risk they feel."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:1",
+   "unitId": "mkt-cro-2",
+   "prompt": "Day 3 of a two-week test: variant B is “significant” at 95%. What do you do?",
+   "choices": [
+    "Wait for the planned end of the test",
+    "Stop and put variant B online for everyone",
+    "Remove the control to send B more visitors",
+    "Extend the test to three months to be safe"
+   ],
+   "answer": 0,
+   "explain": "Looking every day and stopping at a good moment multiplies false winners. The size of the test must be set in advance.",
+   "variants": [
+    {
+     "prompt": "Why does checking a test every day and stopping at the first good result create false winners?",
+     "choices": [
+      "Each look is another chance to be fooled by luck",
+      "The visitors notice that they are being observed",
+      "The tool slows down when reports are opened often",
+      "The first days always favor the older version"
+     ],
+     "answer": 0,
+     "explain": "At the start, results swing a lot. With enough looks, chance alone will cross the threshold at some point."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:2",
+   "unitId": "mkt-cro-2",
+   "prompt": "A test planned at 50/50 gets 10,000 visitors on A and 8,500 on B. B wins. What do you do?",
+   "choices": [
+    "Look for the technical cause before any conclusion",
+    "Keep B, since it won with even fewer visitors",
+    "Multiply the results of B to make up the difference",
+    "Keep A, because it received the most visitors"
+   ],
+   "answer": 0,
+   "explain": "Such a gap is not chance. For example, B may load slowly and lose the most impatient people, which makes its rate look better."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:3",
+   "unitId": "mkt-cro-2",
+   "prompt": "Which sentence is a good test hypothesis?",
+   "choices": [
+    "If we show delivery costs earlier, more people will pay, as the surprise disappears",
+    "We are going to try a green button this week, since the boss has always liked green a lot",
+    "The new page is better than the old one, and the test will prove it to everybody",
+    "Let’s change the title, the photo and the price, then we will see what happens next"
+   ],
+   "answer": 0,
+   "explain": "It names the change, the expected effect and the reason. Even if it fails, you learn something about the reason."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:4",
+   "unitId": "mkt-cro-2",
+   "prompt": "What does a p-value of 0.03 mean?",
+   "choices": [
+    "If there were no real effect, such a gap would be rare",
+    "The new version has a 97% chance of being the best",
+    "The gain in sales will be exactly 3% in the long run",
+    "The test was seen by 3% of the visitors of the site"
+   ],
+   "answer": 0,
+   "explain": "It is about 3 chances in 100 under the assumption of no effect. It is not the probability that B is better."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:5",
+   "unitId": "mkt-cro-2",
+   "prompt": "Your site gets 300 visitors a month. You want to test two button texts. What do you say?",
+   "choices": [
+    "Too little traffic: talk to users and make bold changes",
+    "Launch the test, and trust the result after a week",
+    "Test ten versions at once to save some time",
+    "Lower the confidence level to 50% to finish faster"
+   ],
+   "answer": 0,
+   "explain": "With so few visitors, only a huge effect could be detected. Interviews, user tests and clear improvements bring more.",
+   "variants": [
+    {
+     "prompt": "You want to detect a smaller difference between two versions. What does the test need?",
+     "choices": [
+      "More visitors",
+      "Fewer visitors",
+      "A shorter duration",
+      "A lower price"
+     ],
+     "answer": 0,
+     "explain": "The smaller the effect, the more it is hidden by chance. The sample grows very fast when the target effect shrinks."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:6",
+   "unitId": "mkt-cro-2",
+   "prompt": "The variant brings 5% more orders, but refunds have doubled. What do you decide?",
+   "choices": [
+    "It does not win: a guardrail has been crossed",
+    "It wins, because orders are the only goal of the test",
+    "It wins, if the refunds are paid by another team",
+    "It is a tie, and you choose the version you prefer"
+   ],
+   "answer": 0,
+   "explain": "A promise that is too strong can bring orders and disappointment. Judge the whole result, not one figure."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-cro-2:x:7",
+   "unitId": "mkt-cro-2",
+   "prompt": "Why watch only five people in a user test?",
+   "choices": [
+    "They already reveal many of the main obstacles",
+    "They are enough to calculate a precise percentage",
+    "They represent the population of the country",
+    "They allow you to skip all the other methods"
+   ],
+   "answer": 0,
+   "explain": "The aim is to see problems, not to count them. Fix, then test again with five others."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-content-1:x:1",
+   "unitId": "mkt-content-1",
+   "prompt": "Article A: 10,000 visits, 0 quote requests. Article B: 300 visits, 9 quote requests. What do you conclude for a company that sells to professionals?",
+   "choices": [
+    "B reaches the right people: write more like it",
+    "A is the best, since its audience is much larger",
+    "B is a failure, because 300 visits is too few",
+    "Both are equal, as each has one strong point"
+   ],
+   "answer": 0,
+   "explain": "The goal is to find customers. A may still help awareness, if it speaks to people who could buy one day."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-content-1:x:2",
+   "unitId": "mkt-content-1",
+   "prompt": "An article written in 2023 loses half of its visits. Competitors have newer figures. What do you do first?",
+   "choices": [
+    "Update its facts and add what readers now expect",
+    "Change only the date shown at the top of the page",
+    "Delete it, then write about another subject",
+    "Publish the same article again at a new address"
+   ],
+   "answer": 0,
+   "explain": "The page already has a history and links. A real update is often the best use of your time.",
+   "variants": [
+    {
+     "prompt": "Which change is a false refresh?",
+     "choices": [
+      "A new date, with nothing else changed",
+      "New prices, checked this week",
+      "A new section on a frequent question",
+      "New screenshots of the current version"
+     ],
+     "answer": 0,
+     "explain": "Readers gain nothing from it, and Google says that changing dates to look fresh does not help."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-content-1:x:3",
+   "unitId": "mkt-content-1",
+   "prompt": "People search “best hiking tents for two”. Which format do you create?",
+   "choices": [
+    "A comparison with clear criteria",
+    "The history of your tent brand",
+    "A page to buy one single tent",
+    "A definition of the word tent"
+   ],
+   "answer": 0,
+   "explain": "“Best” means that they want to compare. Be open about your criteria, above all if you sell one of the tents."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-content-1:x:4",
+   "unitId": "mkt-content-1",
+   "prompt": "You have a great one-hour interview. What is good repurposing?",
+   "choices": [
+    "An article, short clips and a newsletter, each adapted",
+    "The full hour posted unchanged on every network",
+    "The same paragraph copied on ten different platforms",
+    "One picture of the interview with the date on it"
+   ],
+   "answer": 0,
+   "explain": "Each channel has its own length and habits. The material is the same, but the form changes."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-content-1:x:5",
+   "unitId": "mkt-content-1",
+   "prompt": "Should you put a guide behind a form?",
+   "choices": [
+    "Yes if it is worth an email; leave the basics open",
+    "Yes, always, since every reader must become a lead",
+    "No, never, because forms are forbidden in Europe",
+    "Yes, if the form contains at least ten questions"
+   ],
+   "answer": 0,
+   "explain": "A form reduces the number of readers and hides the content from search engines. Keep it for something with real value."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-content-1:x:6",
+   "unitId": "mkt-content-1",
+   "prompt": "A company publishes 20 articles a month, and nobody reads them. What is the best advice?",
+   "choices": [
+    "Publish less, and spend more time distributing",
+    "Publish 40 a month to double the chances",
+    "Make each article shorter than 100 words",
+    "Stop measuring so as not to be discouraged"
+   ],
+   "answer": 0,
+   "explain": "Volume does not replace usefulness or distribution. A few strong pieces, shown to the right people, do more."
+  },
+  {
+   "kind": "order",
+   "key": "mkt-content-1:x:7",
+   "unitId": "mkt-content-1",
+   "prompt": "Put the steps in order to create a useful customer case study.",
+   "steps": [
+    "Choose a customer with a measurable result",
+    "Ask for permission to tell the story",
+    "Interview the customer about the problem and the choices",
+    "Write: situation, action, result, in their words",
+    "Have it approved, then share it with prospects"
+   ],
+   "explain": "Permission comes early, and approval before publication. A result without a figure convinces much less."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-email-1:x:1",
+   "unitId": "mkt-email-1",
+   "prompt": "20,000 emails delivered, €3,000 of sales. Last week: 5,000 emails, €1,500 of sales. Which send did better per email?",
+   "choices": [
+    "The one from last week, with €0.30 per email",
+    "The one from this week, with €3,000 of sales",
+    "Both are equal, since the two figures doubled",
+    "The one from this week, with €0.15 per email"
+   ],
+   "answer": 0,
+   "explain": "1,500 / 5,000 = 0.30, against 3,000 / 20,000 = 0.15. The smaller list was probably better chosen."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-email-1:x:2",
+   "unitId": "mkt-email-1",
+   "prompt": "Your open rate jumps from 25% to 45% in one month, and clicks do not move. What is likely?",
+   "choices": [
+    "More automatic opens, not more readers",
+    "A subject line that everyone suddenly loves",
+    "A mistake in the number of clicks reported",
+    "A list that has doubled in size overnight"
+   ],
+   "answer": 0,
+   "explain": "Apple Mail loads images in advance, which counts as an open. Trust clicks, replies and sales."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-email-1:x:3",
+   "unitId": "mkt-email-1",
+   "prompt": "10,000 emails delivered, 45 spam complaints. What do you do?",
+   "choices": [
+    "Write only to those who recently showed interest",
+    "Nothing: 45 people is a tiny part of the list",
+    "Send again to those who did not open the message",
+    "Remove the unsubscribe link, which gives bad ideas"
+   ],
+   "answer": 0,
+   "explain": "45 / 10,000 = 0.45%, above the 0.3% limit set by Gmail. Reduce, sort the list, and make it easy to leave.",
+   "variants": [
+    {
+     "prompt": "Why is an easy unsubscribe link good for the sender?",
+     "choices": [
+      "Those who cannot leave will report the email as spam",
+      "Those who unsubscribe usually come back a week later",
+      "It increases the open rate of the people who left",
+      "It allows the sender to write to them without consent"
+     ],
+     "answer": 0,
+     "explain": "An unsubscribe costs one contact. A complaint hurts the delivery of your emails to everyone else."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-email-1:x:4",
+   "unitId": "mkt-email-1",
+   "prompt": "An address returns “user unknown”. What do you do with it?",
+   "choices": [
+    "Remove it from the list at once",
+    "Send again every day for a month",
+    "Move it to the list of best customers",
+    "Wait for the person to correct it"
+   ],
+   "answer": 0,
+   "explain": "This is a hard bounce: the address does not exist. A full inbox would be a soft bounce, which you can try again later."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-email-1:x:5",
+   "unitId": "mkt-email-1",
+   "prompt": "Someone offers you 50,000 addresses for €200. What is the best answer?",
+   "choices": [
+    "No: these people never asked to hear from you",
+    "Yes, if you write only once to each address",
+    "Yes, if your subject line is really honest",
+    "No, unless the price goes down to €100"
+   ],
+   "answer": 0,
+   "explain": "Complaints and bad addresses will damage your reputation. For consumers in France, prior consent is required anyway."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-email-1:x:6",
+   "unitId": "mkt-email-1",
+   "prompt": "Which subject line is the most honest and useful?",
+   "choices": [
+    "Your September training dates are online",
+    "RE: your request (you never wrote to them)",
+    "URGENT!!! OPEN BEFORE MIDNIGHT!!!",
+    "You have won something incredible"
+   ],
+   "answer": 0,
+   "explain": "It says what the email contains. A false reply or false urgency may bring one open, then a complaint."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-email-1:x:7",
+   "unitId": "mkt-email-1",
+   "title": "A list that no longer answers",
+   "scenario": "A garden center has 30,000 contacts collected since 2015. It writes to everyone three times a week. Clicks: 0.4%. Complaints: 0.35%. More and more emails go to spam.",
+   "steps": [
+    {
+     "prompt": "What is the main problem?",
+     "choices": [
+      "It writes too often to people who no longer care",
+      "It does not write often enough to be remembered",
+      "Its list is too small to be useful",
+      "Its emails contain too much information on plants"
+     ],
+     "answer": 0,
+     "feedback": "Few clicks and many complaints: a large part of the list has lost interest, and hurts delivery for the rest."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Write only to those active in the last months",
+      "Buy fresh addresses to replace the old ones",
+      "Send a fourth weekly email to wake people up",
+      "Change the name of the sender every week"
+     ],
+     "answer": 0,
+     "feedback": "Recent activity protects your reputation. You can then try to win back the others with one or two messages."
+    },
+    {
+     "prompt": "And for the inactive ones?",
+     "choices": [
+      "One last message, then stop writing to those who stay silent",
+      "Keep them all forever, as they cost nothing at all to keep",
+      "Send them the emails of the last six months in one single day",
+      "Call each of the 20,000 inactive people on the phone"
+     ],
+     "answer": 0,
+     "feedback": "A smaller list that reads your emails is worth more than a large one that ignores them."
+    }
+   ],
+   "explain": "Frequency, activity and complaints explain delivery better than the size of the list."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:1",
+   "unitId": "mkt-social-1",
+   "prompt": "A post is seen by 2,000 people, 3,000 times. It gets 60 likes, 20 comments, 10 shares and 10 saves. What is the engagement rate by reach?",
+   "choices": [
+    "5%",
+    "3.3%",
+    "3%",
+    "2%"
+   ],
+   "answer": 0,
+   "explain": "100 interactions / 2,000 people = 5%. By impressions it would be 3.3%. Always say which base you use.",
+   "variants": [
+    {
+     "prompt": "Two agencies announce engagement rates of 6% and 2% for the same account. How is it possible?",
+     "choices": [
+      "They do not divide by the same thing",
+      "One of them has counted the ads twice",
+      "The account lost followers in between",
+      "The rate changes with the time zone"
+     ],
+     "answer": 0,
+     "explain": "Reach, impressions and followers give very different results. Compare only rates calculated in the same way."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:2",
+   "unitId": "mkt-social-1",
+   "prompt": "Which reaction tells you most clearly that a tutorial was useful?",
+   "choices": [
+    "Many people save it for later",
+    "Many people scroll past it quickly",
+    "Many people see it without reacting",
+    "Many people like it within one second"
+   ],
+   "answer": 0,
+   "explain": "Saving takes an intention: the person wants to use it. A like can be automatic."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:3",
+   "unitId": "mkt-social-1",
+   "prompt": "“The Instagram algorithm hates links.” What do you answer?",
+   "choices": [
+    "There are several rankings, based on many signals",
+    "It is true, so never put a link anywhere at all",
+    "It is true, but only for accounts that are new",
+    "It is false, because posts are shown by date"
+   ],
+   "answer": 0,
+   "explain": "Instagram says that each part of the app has its own system. Test with your own account rather than follow a myth."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:4",
+   "unitId": "mkt-social-1",
+   "prompt": "A company with two employees wants to open accounts on six networks. What do you advise?",
+   "choices": [
+    "Start with the one or two where its customers are",
+    "Open the six, and post the same image on each",
+    "Open none before it has ten employees",
+    "Choose the network that is growing the fastest"
+   ],
+   "answer": 0,
+   "explain": "Quality and regularity need time. An abandoned account gives a worse impression than no account."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:5",
+   "unitId": "mkt-social-1",
+   "prompt": "A customer writes an angry comment about a lost parcel. What is the best public answer?",
+   "choices": [
+    "An apology, then a private message to find the parcel",
+    "A request to post the address and order number here",
+    "A reply that explains it is the fault of the carrier",
+    "Nothing, and the comment is deleted during the night"
+   ],
+   "answer": 0,
+   "explain": "Others are reading. Show that you act, and keep personal data private. Deleting often makes the anger grow.",
+   "variants": [
+    {
+     "prompt": "Under a post, ten people ask the same question about sizes. What do you do?",
+     "choices": [
+      "Answer publicly, and add the information to the post",
+      "Answer privately to each one, with the same text",
+      "Close the comments so that the question stops",
+      "Wait until a hundred people have asked it"
+     ],
+     "answer": 0,
+     "explain": "A public answer serves everyone, and the question shows that information was missing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:6",
+   "unitId": "mkt-social-1",
+   "prompt": "You connect with a prospect on LinkedIn. Which first message starts well?",
+   "choices": [
+    "A sincere remark about their recent post",
+    "A price list with a discount until midnight",
+    "The same long sales text sent to 300 people",
+    "A request for a call tomorrow at 9 a.m."
+   ],
+   "answer": 0,
+   "explain": "Social selling starts with a relation. A sales message to a stranger is ignored, or reported."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-social-1:x:7",
+   "unitId": "mkt-social-1",
+   "prompt": "Your report shows 12 charts. The manager asks “so what?” What was missing?",
+   "choices": [
+    "What you learned, and what you will change",
+    "A thirteenth chart with the number of likes",
+    "A longer period with more colorful charts",
+    "The technical name of each of the figures"
+   ],
+   "answer": 0,
+   "explain": "A report exists to help decide. Three figures and one decision are worth more than twelve charts."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:1",
+   "unitId": "mkt-growth-1",
+   "prompt": "1,000 sign-ups, 250 reach the first useful result, and 200 of these are still active a month later. Where do you work first?",
+   "choices": [
+    "On activation",
+    "On retention",
+    "On acquisition",
+    "On referral"
+   ],
+   "answer": 0,
+   "explain": "Only 25% reach value, but 80% of them stay. Helping more people to reach that point has the largest effect.",
+   "variants": [
+    {
+     "prompt": "Another product: 1,000 sign-ups, 700 activated, 35 still active after a month. What is the priority?",
+     "choices": [
+      "Understand why people do not come back",
+      "Bring in many more sign-ups with ads",
+      "Make the sign-up form a little shorter",
+      "Reward each person who invites a friend"
+     ],
+     "answer": 0,
+     "explain": "Only 5% of activated users stay. Filling a leaking bucket with ads wastes money."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:2",
+   "unitId": "mkt-growth-1",
+   "prompt": "Each user sends 4 invitations, and 20% of them are accepted. What is the virality coefficient?",
+   "choices": [
+    "0.8",
+    "0.2",
+    "5",
+    "24"
+   ],
+   "answer": 0,
+   "explain": "4 x 0.20 = 0.8. Below 1, referral amplifies growth but cannot sustain it alone.",
+   "variants": [
+    {
+     "prompt": "With a coefficient of 0.5, you gain 1,000 users through ads. How many do you end up with in total, after all the invitations?",
+     "choices": [
+      "About 2,000",
+      "About 1,000",
+      "About 1,500",
+      "An unlimited number"
+     ],
+     "answer": 0,
+     "explain": "1,000 + 500 + 250 + 125 and so on approaches 2,000: 1,000 / (1 - 0.5)."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:3",
+   "unitId": "mkt-growth-1",
+   "prompt": "In a photo app, people who receive a picture from a friend in the first week almost always stay. What do you do with this?",
+   "choices": [
+    "Help newcomers to invite a friend very early",
+    "Show them a longer presentation of the app",
+    "Send them a discount at the end of the month",
+    "Ask them to rate the app on their first day"
+   ],
+   "answer": 0,
+   "explain": "This looks like the aha moment. Check with a test, since people with friends in the app may simply be more motivated."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:4",
+   "unitId": "mkt-growth-1",
+   "prompt": "A tool asks for ten settings before showing anything. Most people leave. What do you change?",
+   "choices": [
+    "Show a useful result first, with default settings",
+    "Explain why the ten settings are so important",
+    "Add a progress bar and keep the ten settings",
+    "Send three emails to those who have given up"
+   ],
+   "answer": 0,
+   "explain": "You shorten the time to value. The settings can come later, once people have seen the benefit."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:5",
+   "unitId": "mkt-growth-1",
+   "prompt": "A marketplace for second-hand bikes has many buyers, but few sellers. Why is it stuck?",
+   "choices": [
+    "Each side comes only if the other side is there",
+    "Buyers always refuse to pay the price displayed",
+    "It has too many bikes and not enough visitors",
+    "Network effects appear only on social networks"
+   ],
+   "answer": 0,
+   "explain": "This is the starting problem of network effects. Begin with one city, and bring in the rarer side first."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:6",
+   "unitId": "mkt-growth-1",
+   "prompt": "Which growth experiment is well prepared?",
+   "choices": [
+    "Two weeks, one change, success if activation passes 40%",
+    "As long as needed, until a figure starts to go up",
+    "Five changes at once, to learn as much as possible",
+    "One day, on the most loyal customers of the company"
+   ],
+   "answer": 0,
+   "explain": "The rule is set in advance, so nobody can choose the figure that suits them afterwards."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-1:x:7",
+   "unitId": "mkt-growth-1",
+   "prompt": "A “growth hack” sends invitations to all the contacts of a user without telling them. What do you think?",
+   "choices": [
+    "It breaks trust and probably the law",
+    "It is clever, since it costs nothing",
+    "It is fine if the message is friendly",
+    "It is fine in the first year of a company"
+   ],
+   "answer": 0,
+   "explain": "Quick growth does not excuse deception. Using contacts without permission damages the brand and breaks privacy rules."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:1",
+   "unitId": "mkt-growth-2",
+   "prompt": "You have 500 subscribers on 1 March. During the month, 20 of them leave and 60 new ones arrive. What is the monthly churn?",
+   "choices": [
+    "4%",
+    "8%",
+    "3.7%",
+    "12%"
+   ],
+   "answer": 0,
+   "explain": "20 / 500 = 4%. New subscribers do not count: they were not there at the start."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:2",
+   "unitId": "mkt-growth-2",
+   "prompt": "Your monthly churn is 5%. About what share of your customers do you lose in a year?",
+   "choices": [
+    "46%",
+    "60%",
+    "5%",
+    "95%"
+   ],
+   "answer": 0,
+   "explain": "0.95 to the power of 12 = 0.54. 54% remain, so 46% are lost. Multiplying by 12 exaggerates.",
+   "variants": [
+    {
+     "prompt": "Two services: A loses 2% of its customers a month, B loses 20% a year. Which one keeps its customers better?",
+     "choices": [
+      "B, slightly",
+      "A, by far",
+      "They are equal",
+      "A, slightly"
+     ],
+     "answer": 0,
+     "explain": "0.98 to the power of 12 = 0.785: A loses about 21.5% a year, B 20%. Always compare over the same period."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:3",
+   "unitId": "mkt-growth-2",
+   "prompt": "You lose 10 small customers at €10 a month and win €300 a month of upgrades. What is true?",
+   "choices": [
+    "Customers are lost, but recurring revenue grows",
+    "Neither the customers nor the revenue have changed",
+    "The revenue falls, because ten customers have left",
+    "The churn is zero, since upgrades cancel the losses"
+   ],
+   "answer": 0,
+   "explain": "Customer churn is real, but €300 gained against €100 lost gives negative net revenue churn."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:4",
+   "unitId": "mkt-growth-2",
+   "prompt": "25% of your departures come from refused cards. What do you do first?",
+   "choices": [
+    "Try the payment again and make it easy to change the card",
+    "Offer these people a discount for one year if they stay with you",
+    "Call them to understand what they dislike about the product",
+    "Add a new feature that will make people want to stay longer"
+   ],
+   "answer": 0,
+   "explain": "These people did not choose to leave. A good reminder process often brings many of them back at low cost."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:5",
+   "unitId": "mkt-growth-2",
+   "prompt": "Two retention curves: A falls to 30% then stays flat. B is at 45% but still falls every month. What do you conclude?",
+   "choices": [
+    "A has found loyal users, B still loses everyone slowly",
+    "B is better in the long run, as its curve is higher today",
+    "A is worse, because it has lost more people at the start",
+    "Nothing, because both curves started at the same point"
+   ],
+   "answer": 0,
+   "explain": "A curve that becomes flat shows a group for whom the product is useful. A curve that never stops falling ends at zero."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:6",
+   "unitId": "mkt-growth-2",
+   "prompt": "A company hides the cancel button and forces people to call. What usually follows?",
+   "choices": [
+    "Anger, bad reviews, and possible sanctions",
+    "Customers who discover the product again",
+    "A lower churn, without any side effect",
+    "More recommendations from old customers"
+   ],
+   "answer": 0,
+   "explain": "Making it hard to leave delays the figure and destroys trust. In several countries, simple online cancellation is an obligation."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:7",
+   "unitId": "mkt-growth-2",
+   "prompt": "A shop gives 10% off to its most loyal customers all year long. What must it check?",
+   "choices": [
+    "That the discount brings purchases that would not have happened",
+    "That the discount is larger than the one given to new customers",
+    "That the card of the loyalty program has a modern design",
+    "That each loyal customer visits the shop every single day"
+   ],
+   "answer": 0,
+   "explain": "Otherwise it lowers its margin on people who would have paid full price. Services or early access may cost less and please more."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-2:x:8",
+   "unitId": "mkt-growth-2",
+   "prompt": "A customer left a year ago because a feature was missing. The feature is now ready. What do you write?",
+   "choices": [
+    "A short message that names the feature and invites a new try",
+    "A message that says that you are sad since they left",
+    "A 50% discount, without speaking of the feature",
+    "The same newsletter that all your customers receive"
+   ],
+   "answer": 0,
+   "explain": "The reason for leaving is gone, and you say so. It is the best moment for a win-back message."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:1",
+   "unitId": "mkt-growth-3",
+   "prompt": "A subscription costs €50 a month, the gross margin is 80% and the monthly churn is 4%. What is the lifetime value?",
+   "choices": [
+    "€1,000",
+    "€1,250",
+    "€200",
+    "€2,000"
+   ],
+   "answer": 0,
+   "explain": "50 x 0.80 / 0.04 = €1,000. Without the margin, you would announce €1,250, which is revenue.",
+   "variants": [
+    {
+     "prompt": "In the same case, the acquisition cost is €320. How long does it take to pay it back?",
+     "choices": [
+      "8 months",
+      "6.4 months",
+      "3 months",
+      "25 months"
+     ],
+     "answer": 0,
+     "explain": "Each month brings 50 x 0.80 = €40 of margin: 320 / 40 = 8. Without the margin, 6.4 months would be too optimistic."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:2",
+   "unitId": "mkt-growth-3",
+   "prompt": "Starting MRR: €10,000. In the month: €800 of upgrades, €300 of downgrades, €500 of cancellations, €2,000 of new customers. What is the NRR?",
+   "choices": [
+    "100%",
+    "120%",
+    "92%",
+    "108%"
+   ],
+   "answer": 0,
+   "explain": "(10,000 + 800 - 300 - 500) / 10,000 = 100%. New customers never count in retention.",
+   "variants": [
+    {
+     "prompt": "With the same figures, what is the GRR?",
+     "choices": [
+      "92%",
+      "100%",
+      "108%",
+      "95%"
+     ],
+     "answer": 0,
+     "explain": "(10,000 - 300 - 500) / 10,000 = 92%. GRR ignores upgrades, so it can never go above 100%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:3",
+   "unitId": "mkt-growth-3",
+   "prompt": "A startup has €600,000 in the bank and loses €50,000 a month. What is its runway?",
+   "choices": [
+    "12 months",
+    "6 months",
+    "30 months",
+    "50 months"
+   ],
+   "answer": 0,
+   "explain": "600,000 / 50,000 = 12. Raising money often takes several months, so the search starts long before the end."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:4",
+   "unitId": "mkt-growth-3",
+   "prompt": "A customer signs a one-year contract for €12,000 and pays at once. After one month, what is the revenue earned?",
+   "choices": [
+    "€1,000",
+    "€12,000",
+    "€0",
+    "€11,000"
+   ],
+   "answer": 0,
+   "explain": "One month out of twelve has been delivered. The bookings and the billings are €12,000, but the revenue is earned step by step."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:5",
+   "unitId": "mkt-growth-3",
+   "prompt": "A trial with a card: 100 trials, 50 customers. Without a card: 400 trials, 60 customers. What do you compare to decide?",
+   "choices": [
+    "The number of customers and the cost of helping all these trials",
+    "Only the conversion rate, which is 50% against 15%",
+    "Only the number of trials, which is four times higher",
+    "The color and the position of the button on the page"
+   ],
+   "answer": 0,
+   "explain": "60 is more than 50, but 400 people may need support. Then watch who stays: a rate alone is misleading."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:6",
+   "unitId": "mkt-growth-3",
+   "prompt": "A company grows by 50% a year with a margin of -15%. Does it pass the Rule of 40?",
+   "choices": [
+    "No, the total is 35%",
+    "Yes, because 50% is above 40%",
+    "Yes, the total is 65%",
+    "No, because its margin is negative"
+   ],
+   "answer": 0,
+   "explain": "50 - 15 = 35, just below 40. A strong growth rate can compensate for losses, but not entirely here."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-growth-3:x:7",
+   "unitId": "mkt-growth-3",
+   "prompt": "MRR is up by €2,000 this month. Why look at its movements?",
+   "choices": [
+    "A high level of losses can hide behind new sales",
+    "The total is always wrong in the first month",
+    "The movements replace the need for new customers",
+    "The law requires four figures for each subscription"
+   ],
+   "answer": 0,
+   "explain": "+€2,000 can be €2,100 won and €100 lost, or €20,000 won and €18,000 lost. The second business is fragile."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:1",
+   "unitId": "mkt-strategy-1",
+   "prompt": "Which persona is the most useful to a team that sells accounting software?",
+   "choices": [
+    "Runs a bakery, does the accounts on Sunday, fears a tax mistake",
+    "Named Sophie, aged 38, likes hiking, has a cat and drinks tea",
+    "Woman or man, between 18 and 75, with an average income",
+    "Modern and dynamic, loves new things and beautiful design"
+   ],
+   "answer": 0,
+   "explain": "It gives the situation, the problem and the fear, so it guides both the product and the message.",
+   "variants": [
+    {
+     "prompt": "Where should the information in a persona come from?",
+     "choices": [
+      "Interviews with real customers",
+      "The imagination of the team",
+      "A generator of random profiles",
+      "The profile of the manager"
+     ],
+     "answer": 0,
+     "explain": "A persona summarizes what real people say and do. Invented, it only confirms what the team already believed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:2",
+   "unitId": "mkt-strategy-1",
+   "prompt": "An agency loses money on very small projects. How does it use a negative persona?",
+   "choices": [
+    "It shows a minimum budget and asks for it in its form",
+    "It accepts all projects, but answers these ones later",
+    "It writes to small customers to tell them to go away",
+    "It doubles its ads to find even more small projects"
+   ],
+   "answer": 0,
+   "explain": "Saying clearly who the offer is not for saves time for everyone."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:3",
+   "unitId": "mkt-strategy-1",
+   "prompt": "“Our coffee capsules keep their aroma for 12 months.” What is missing?",
+   "choices": [
+    "A reason to believe it",
+    "A longer list of flavors",
+    "A famous person to say it",
+    "The history of the company"
+   ],
+   "answer": 0,
+   "explain": "A test, a method or an explanation is needed. Otherwise any rival can say the same."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:4",
+   "unitId": "mkt-strategy-1",
+   "prompt": "On a poster read in three seconds, what comes first?",
+   "choices": [
+    "The main benefit for the reader",
+    "The list of the partners",
+    "The conditions of the offer",
+    "The full address of the office"
+   ],
+   "answer": 0,
+   "explain": "The first message must catch interest. The rest is only read if this one works."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:5",
+   "unitId": "mkt-strategy-1",
+   "prompt": "Which action belongs to outbound marketing?",
+   "choices": [
+    "Calling companies that have never contacted you",
+    "Publishing a guide that people find on Google",
+    "Answering a question asked under your video",
+    "Sending the newsletter that people signed up for"
+   ],
+   "answer": 0,
+   "explain": "In outbound, you make the first move. In inbound, people come because they found something useful."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:6",
+   "unitId": "mkt-strategy-1",
+   "prompt": "You sell to companies in France. Which cold email is acceptable?",
+   "choices": [
+    "A message about the person’s job, with an easy way to refuse",
+    "A message to private addresses found on a social network",
+    "A message about holidays, sent to all kinds of managers",
+    "A message with no company name and no way to refuse"
+   ],
+   "answer": 0,
+   "explain": "For professionals, the subject must relate to their work, and they must be informed and able to refuse. For consumers, consent comes first."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-1:x:7",
+   "unitId": "mkt-strategy-1",
+   "prompt": "The sales team, the website and the support team each describe the product in a different way. Which tool do you use?",
+   "choices": [
+    "A message house",
+    "A heatmap",
+    "A media plan",
+    "A loyalty program"
+   ],
+   "answer": 0,
+   "explain": "One promise, a few arguments and shared proof on a single page. Each team then adapts the words, not the substance."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:1",
+   "unitId": "mkt-strategy-2",
+   "prompt": "You spent €8,000 on ads, €2,000 on tools and €10,000 on salaries, and gained 200 customers. What is the CAC?",
+   "choices": [
+    "€100",
+    "€40",
+    "€50",
+    "€10"
+   ],
+   "answer": 0,
+   "explain": "All the costs count: 20,000 / 200 = €100. With ads alone, you would announce €40."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:2",
+   "unitId": "mkt-strategy-2",
+   "prompt": "A customer spends €40, 5 times a year, for 3 years. The margin is 30%. What is the lifetime value on margin?",
+   "choices": [
+    "€180",
+    "€600",
+    "€200",
+    "€60"
+   ],
+   "answer": 0,
+   "explain": "40 x 5 x 3 = €600 of sales, and 30% of 600 = €180. This is the figure to compare with the CAC.",
+   "variants": [
+    {
+     "prompt": "With this value of €180 and a CAC of €120, what is the LTV/CAC ratio?",
+     "choices": [
+      "1.5",
+      "5",
+      "0.67",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "180 / 120 = 1.5, below the common benchmark of 3. With sales instead of margin, you would see 5 and feel safe."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:3",
+   "unitId": "mkt-strategy-2",
+   "prompt": "Your average CAC is €60. Search: €35. Display: €190. What do you do?",
+   "choices": [
+    "Study display alone: does it have another role, or is it too costly?",
+    "Nothing at all, because an average of €60 is right on target",
+    "Move the search budget to display to bring its cost down",
+    "Stop all of your ads until the two costs are finally equal"
+   ],
+   "answer": 0,
+   "explain": "The average hides a problem. Display may help awareness, which should then be measured differently."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:4",
+   "unitId": "mkt-strategy-2",
+   "prompt": "You double the ad budget: from 100 to 140 new customers, from €5,000 to €10,000. What did each extra customer cost?",
+   "choices": [
+    "€125",
+    "€71",
+    "€50",
+    "€100"
+   ],
+   "answer": 0,
+   "explain": "5,000 more euros for 40 more customers = €125. The average is only €71, which hides the falling return.",
+   "variants": [
+    {
+     "prompt": "Each extra customer costs you €125 and brings €110 of margin over time. What do you do?",
+     "choices": [
+      "Go back to a lower budget",
+      "Double the budget once more",
+      "Look only at the average cost",
+      "Raise the bid on every keyword"
+     ],
+     "answer": 0,
+     "explain": "The last euros lose money, although the average is still good. You decide on the marginal cost."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:5",
+   "unitId": "mkt-strategy-2",
+   "prompt": "In which case is freemium dangerous?",
+   "choices": [
+    "Each free user is expensive to serve, and few of them pay",
+    "The paid version solves an additional problem for big users",
+    "Free users invite colleagues who later become customers",
+    "Serving one more user costs the company almost nothing"
+   ],
+   "answer": 0,
+   "explain": "Free users must cost little or bring others. Otherwise growth increases the losses."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:6",
+   "unitId": "mkt-strategy-2",
+   "prompt": "A customer buys a camera. Which offer is cross-selling?",
+   "choices": [
+    "A bag and a memory card",
+    "A more expensive camera",
+    "A discount on the same camera",
+    "The same camera in two colors"
+   ],
+   "answer": 0,
+   "explain": "Cross-selling adds a complement. Offering a better camera would be upselling."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:7",
+   "unitId": "mkt-strategy-2",
+   "prompt": "A startup loses €3 on each order and plans to “make it up in volume”. What do you answer?",
+   "choices": [
+    "More orders will mean larger losses, unless a cost falls",
+    "It is a good plan, since volume always solves the problem",
+    "It is a good plan, provided that the ads are well targeted",
+    "Losses per order do not matter for an online company"
+   ],
+   "answer": 0,
+   "explain": "Unit economics must become positive: price, costs or basket have to change. Volume helps only if it lowers the cost of each order."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-2:x:8",
+   "unitId": "mkt-strategy-2",
+   "prompt": "Someone says “our LTV/CAC ratio is 3, so we are healthy”. What do you ask?",
+   "choices": [
+    "How LTV was calculated, and how long it takes to recover the CAC",
+    "Whether the ratio of 3 has been rounded up to the nearest number",
+    "Whether the logo appears in the calculation of the brand value",
+    "Which color was used for the ratio in the annual presentation"
+   ],
+   "answer": 0,
+   "explain": "A 3 based on sales or on a guess about ten years of loyalty means little. The payback time shows the risk for cash."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-3:x:1",
+   "unitId": "mkt-strategy-3",
+   "prompt": "You sell a €30 a month tool to hair salons. The region has 12,000 of them. What is the yearly market in the region?",
+   "choices": [
+    "About €4.3 M",
+    "About €360,000",
+    "About €43 M",
+    "About €144,000"
+   ],
+   "answer": 0,
+   "explain": "12,000 x 30 x 12 = €4.32 M. €360,000 is the figure for one month only.",
+   "variants": [
+    {
+     "prompt": "A founder writes: “The global beauty market is worth 500 billion. We only need 1%.” What do you ask?",
+     "choices": [
+      "How many customers, at what price, through which channel",
+      "Why the founder does not aim for 2% of the market instead",
+      "Whether the figure of 500 billion includes sales tax",
+      "Whether the company already has an office in each country"
+     ],
+     "answer": 0,
+     "explain": "“Only 1%” explains nothing. A bottom-up calculation shows how the money would really come in."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-3:x:2",
+   "unitId": "mkt-strategy-3",
+   "prompt": "You can sell only in France, online, to companies with fewer than 50 employees. What does this limit describe?",
+   "choices": [
+    "SAM",
+    "TAM",
+    "SOM",
+    "PMF"
+   ],
+   "answer": 0,
+   "explain": "It is the part you can serve with your offer. SOM would be the part you can realistically win in the near future."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-3:x:3",
+   "unitId": "mkt-strategy-3",
+   "prompt": "Which element is the strongest moat?",
+   "choices": [
+    "A network of a million active buyers and sellers",
+    "A dark mode that no rival has offered so far",
+    "A lower price for the first three months",
+    "A new logo that customers find attractive"
+   ],
+   "answer": 0,
+   "explain": "A network takes years to build, and each side attracts the other. The rest can be copied in a few weeks."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-3:x:4",
+   "unitId": "mkt-strategy-3",
+   "prompt": "You ask 200 active users: “How would you feel if this product disappeared?” 52% answer “very disappointed”. What do you conclude?",
+   "choices": [
+    "A good sign of product-market fit, to confirm with retention",
+    "A bad sign, because 48% of people are not very disappointed",
+    "Proof that the whole market will soon want to buy the product",
+    "Proof that the price can be doubled without losing anyone"
+   ],
+   "answer": 0,
+   "explain": "The common threshold is 40%. But you asked active users: the retention curve of all the newcomers must confirm it."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-3:x:5",
+   "unitId": "mkt-strategy-3",
+   "prompt": "Which one is an MVP for a meal delivery service?",
+   "choices": [
+    "One menu, one district, orders by message for two weeks",
+    "An app with every planned feature, launched in ten cities",
+    "A drawing of the future logo shown to friends and family",
+    "A half-finished app that shows an error at payment"
+   ],
+   "answer": 0,
+   "explain": "It delivers the real service at small scale and teaches you something. Small does not mean broken."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-strategy-3:x:6",
+   "unitId": "mkt-strategy-3",
+   "prompt": "“Our strategy is to post on Instagram three times a week.” What is wrong?",
+   "choices": [
+    "It is a tactic: the choice behind it is missing",
+    "Three posts a week are not enough for a strategy",
+    "Instagram is not used by any serious company",
+    "A strategy must never mention social networks"
+   ],
+   "answer": 0,
+   "explain": "For whom, for which benefit, instead of what? Without this choice, posts are only activity."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-strategy-3:x:7",
+   "unitId": "mkt-strategy-3",
+   "title": "First or second?",
+   "scenario": "You are preparing an app that turns voice notes into meeting reports. A rival has just launched the same idea. Its reviews say: “Great idea, but it gets names wrong and is hard to share.”",
+   "steps": [
+    {
+     "prompt": "Is it too late?",
+     "choices": [
+      "No: you can learn from what its users complain about",
+      "Yes: the first company to arrive always wins the market",
+      "Yes: two companies cannot offer the same type of product",
+      "No: the reviews show that nobody wants such a product"
+     ],
+     "answer": 0,
+     "feedback": "Being first gives a head start, not victory. The complaints show where to do better."
+    },
+    {
+     "prompt": "What do you do with the reviews?",
+     "choices": [
+      "Make correct names and easy sharing your first priorities",
+      "Copy all of its features, so as to have at least as many",
+      "Publish the bad reviews in your ads with its brand name",
+      "Ignore them, as your own idea is certainly different"
+     ],
+     "answer": 0,
+     "feedback": "A fast follower solves the known problems first. Attacking a rival with its reviews is risky and does not help your users."
+    },
+    {
+     "prompt": "What could protect you in the long run?",
+     "choices": [
+      "Data and habits: vocabulary of each team, links with its tools",
+      "The idea itself, since you had it at almost the same time",
+      "The launch price, kept as low as possible for as long as possible",
+      "The name of the app, as long as it contains the word meeting"
+     ],
+     "answer": 0,
+     "feedback": "The more the product knows the team and its tools, the harder it is to replace. Allow people to export their data all the same."
+    }
+   ],
+   "explain": "Arriving second is fine if you learn faster, then build something that is hard to copy."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-1:x:9",
+   "unitId": "mkt-crm-1",
+   "prompt": "A customer buys, then receives “Do not forget your cart” two hours later. What was missing in the workflow?",
+   "choices": [
+    "An exit rule once the purchase is made",
+    "A second reminder with a larger discount",
+    "A more friendly subject line in the message",
+    "A longer list of contacts to write to"
+   ],
+   "answer": 0,
+   "explain": "Every automated scenario needs a way out when its goal is reached. Test it with a real purchase before launch.",
+   "variants": [
+    {
+     "prompt": "A contact enters three scenarios on the same day and gets seven emails. What do you add?",
+     "choices": [
+      "A limit on the number of messages per person",
+      "A fourth scenario to say sorry for the emails",
+      "A button to receive the emails even faster",
+      "A trigger that starts all three at midnight"
+     ],
+     "answer": 0,
+     "explain": "Set a cap and priorities between scenarios. For example, no promotion while a support request is open."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-1:x:10",
+   "unitId": "mkt-crm-1",
+   "prompt": "You want to write to everyone who has not bought for 90 days, every week. Which list do you create?",
+   "choices": [
+    "An active list, which updates by itself",
+    "A static list, created again each Monday",
+    "A list of deals still open in the pipeline",
+    "A list of companies sorted by size"
+   ],
+   "answer": 0,
+   "explain": "People enter and leave the segment according to their last purchase. A static list would be out of date the next day."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-1:x:11",
+   "unitId": "mkt-crm-1",
+   "prompt": "In your base, 15% of customers appear twice, with different emails. What is the first consequence?",
+   "choices": [
+    "Wrong counts, and people who get the same message twice",
+    "Fewer people contacted, so a drop in the cost of sending",
+    "A better reputation with the mailbox providers",
+    "A higher number of real customers in the shops"
+   ],
+   "answer": 0,
+   "explain": "Duplicates distort every report and annoy people. Merge them, then prevent new ones with a unique key, such as the email."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-1:x:12",
+   "unitId": "mkt-crm-1",
+   "prompt": "A prospect left an email four years ago and has not reacted since. What should a French company do?",
+   "choices": [
+    "Delete the contact, or at least stop using it",
+    "Keep it, because an email is not personal data",
+    "Keep it, but change the first name in the record",
+    "Sell it to a partner before it becomes too old"
+   ],
+   "answer": 0,
+   "explain": "The recommended maximum is three years after the last contact from the person. The rule must be written and applied automatically."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-1:x:13",
+   "unitId": "mkt-crm-1",
+   "prompt": "A salesperson calls to sell an upgrade to a customer who has had an unsolved complaint for ten days. What would have helped?",
+   "choices": [
+    "A single customer view",
+    "A larger product range",
+    "A lower price for upgrades",
+    "A better phone network"
+   ],
+   "answer": 0,
+   "explain": "Purchases, messages and complaints in one place prevent this type of mistake."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-1:x:9",
+   "unitId": "mkt-ecom-1",
+   "prompt": "The total goes from €39 to €48 at the last step, and carts are abandoned. What do you change first?",
+   "choices": [
+    "Show delivery costs as early as the product page",
+    "Send three reminders to those who have left",
+    "Remove the total from the last step of the order",
+    "Make the payment button larger and brighter"
+   ],
+   "answer": 0,
+   "explain": "Extra costs are the first reason given for giving up, in the studies of the Baymard Institute. Honesty early on avoids the surprise.",
+   "variants": [
+    {
+     "prompt": "Your store requires an account before payment. What is the simplest improvement?",
+     "choices": [
+      "Let people buy as guests, and offer the account afterwards",
+      "Explain in a long text why an account is so important",
+      "Ask for the date of birth to make the account more personal",
+      "Offer the account twice, before and after the choice of delivery"
+     ],
+     "answer": 0,
+     "explain": "In the Baymard studies, about one person in five who gives up blames the forced account."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-1:x:10",
+   "unitId": "mkt-ecom-1",
+   "prompt": "Customers type “sofa bed” and get “0 results”, while you sell “convertible couches”. What do you do?",
+   "choices": [
+    "Add synonyms to the search and suggest close products",
+    "Remove the search box, since it does not work well",
+    "Rename the store so that it contains the word sofa",
+    "Wait for customers to learn the name you have chosen"
+   ],
+   "answer": 0,
+   "explain": "Read the list of searches with no result every month: it shows the words of your customers, and products you may lack."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-1:x:11",
+   "unitId": "mkt-ecom-1",
+   "prompt": "40% of the dresses sold are returned with the comment “not the size I expected”. What do you improve?",
+   "choices": [
+    "The photos and the size guide, with real measurements",
+    "The return conditions, by making them harder to find",
+    "The ads, by showing the dresses to more people",
+    "The price, by adding the cost of returns to it quietly"
+   ],
+   "answer": 0,
+   "explain": "Better information before the purchase reduces returns. Making returns harder lowers sales and may break the law."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-1:x:12",
+   "unitId": "mkt-ecom-1",
+   "prompt": "A customer in France buys shoes online, tries them at home and does not like them. What is the general rule?",
+   "choices": [
+    "They have 14 days to change their mind",
+    "They can only return them if there is a defect",
+    "They have no rights once the box is open",
+    "They must prove that they never wore them outside"
+   ],
+   "answer": 0,
+   "explain": "This right applies to most online purchases in the European Union, with exceptions such as custom-made items."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-1:x:13",
+   "unitId": "mkt-ecom-1",
+   "prompt": "You are not the featured seller on Amazon for a product. What does it change?",
+   "choices": [
+    "Most buyers will add the offer of another seller to the cart",
+    "Your product is removed from the results at the end of the day",
+    "Your reviews are given to the seller who has been featured",
+    "Amazon buys your stock at the price of the featured seller"
+   ],
+   "answer": 0,
+   "explain": "The main button sends sales to one offer. Price including delivery, speed, reliability and stock all count."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-auto-1:x:11",
+   "unitId": "mkt-auto-1",
+   "prompt": "Your emails pass SPF for “sendtool.com”, but the address shown is “contact@shop.com”. There is no DKIM signature. What does DMARC say for shop.com?",
+   "choices": [
+    "It fails, as the domains do not match",
+    "It passes, because SPF is valid",
+    "It passes, because the address is real",
+    "It is ignored when DKIM is missing"
+   ],
+   "answer": 0,
+   "explain": "SPF is valid for another domain than the one people see. Sign with DKIM for shop.com, or use your own sending domain."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-auto-1:x:12",
+   "unitId": "mkt-auto-1",
+   "prompt": "You send 8,000 emails a day to Gmail, Yahoo and Outlook.com addresses. Which statement is right?",
+   "choices": [
+    "All three ask you for SPF, DKIM and DMARC",
+    "Only Gmail asks for them, the others do not",
+    "These rules start at a million emails a day",
+    "One of the three records is enough everywhere"
+   ],
+   "answer": 0,
+   "explain": "The common threshold is about 5,000 emails a day. Authentication is a good idea well below it.",
+   "variants": [
+    {
+     "prompt": "Which record do you add first if nothing is in place and you want reports without blocking anything?",
+     "choices": [
+      "DMARC with the policy “none”, once SPF and DKIM are set",
+      "DMARC with the policy “reject”, before SPF and DKIM",
+      "BIMI with the logo of the company, then all the rest",
+      "None of them, because reports are sent by default"
+     ],
+     "answer": 0,
+     "explain": "The “none” policy only observes. Read the reports, correct your tools, then move to quarantine and reject."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-auto-1:x:13",
+   "unitId": "mkt-auto-1",
+   "prompt": "Order confirmations arrive in spam since a large promotion. What should have been done?",
+   "choices": [
+    "Send them from a separate stream, such as a subdomain",
+    "Add a promotion to each of the order confirmations",
+    "Send each of the confirmations three times in a row",
+    "Replace the confirmations with a monthly summary"
+   ],
+   "answer": 0,
+   "explain": "Complaints about promotions damaged the shared reputation. Service messages need their own sending address or subdomain."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-auto-1:x:14",
+   "unitId": "mkt-auto-1",
+   "prompt": "9,000 of your 30,000 contacts have not clicked for a year. What is the right order?",
+   "choices": [
+    "One or two last messages, then stop writing to the silent ones",
+    "Double the number of emails, then wait for another whole year",
+    "Delete all 30,000 contacts, then start again from an empty list",
+    "Write to these 9,000 only, and forget the 21,000 active contacts"
+   ],
+   "answer": 0,
+   "explain": "Re-engagement comes first, then the sunset policy. Continuing to write to silent addresses harms delivery."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-auto-1:x:15",
+   "unitId": "mkt-auto-1",
+   "prompt": "You want your logo to appear next to your emails in Gmail. What does it require?",
+   "choices": [
+    "DMARC enforced and a certified logo",
+    "A logo placed at the top of each email",
+    "At least 100,000 subscribers to the list",
+    "A paid subscription to Gmail for each reader"
+   ],
+   "answer": 0,
+   "explain": "BIMI relies on a strict DMARC policy, and Gmail asks for a certificate for the logo. It rewards senders who are already in order."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-2:x:11",
+   "unitId": "mkt-crm-2",
+   "prompt": "Three open deals: €20,000 at 50%, €50,000 at 20%, €10,000 at 90%. What is the weighted pipeline?",
+   "choices": [
+    "€29,000",
+    "€80,000",
+    "€40,000",
+    "€26,700"
+   ],
+   "answer": 0,
+   "explain": "10,000 + 10,000 + 9,000 = €29,000. The raw total of €80,000 would give a false sense of security."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-2:x:12",
+   "unitId": "mkt-crm-2",
+   "prompt": "You win one deal in four, and must still sign €100,000 this quarter. How much open pipeline do you need, roughly?",
+   "choices": [
+    "€400,000",
+    "€100,000",
+    "€125,000",
+    "€25,000"
+   ],
+   "answer": 0,
+   "explain": "100,000 / 0.25 = 400,000, so a coverage of 4. The rule “always 3 times” is only right if you win a third of your deals.",
+   "variants": [
+    {
+     "prompt": "Your coverage is high, but you miss your target every quarter. What do you check?",
+     "choices": [
+      "Whether old deals with no activity are still counted",
+      "Whether the target is written in the right currency",
+      "Whether the sales team uses the same font in its emails",
+      "Whether the number of leads can be doubled by tomorrow"
+     ],
+     "answer": 0,
+     "explain": "A pipeline full of dead deals looks good and closes nothing. Clean it: next step and date, or out."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-2:x:13",
+   "unitId": "mkt-crm-2",
+   "prompt": "A contact visited your prices 14 months ago and has 60 points. A sales rep calls and wastes time. What rule was missing?",
+   "choices": [
+    "Score decay",
+    "Lead routing",
+    "A longer form",
+    "A lower price"
+   ],
+   "answer": 0,
+   "explain": "Points must fall when nothing happens. Otherwise the list of hot leads fills up with cold ones."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-2:x:14",
+   "unitId": "mkt-crm-2",
+   "prompt": "A demo request arrives on Tuesday at 10 a.m. The team replies on Friday. What is the risk?",
+   "choices": [
+    "The person has already spoken with other suppliers",
+    "The person will want to buy a more expensive version",
+    "The person will have forgotten the address of the site",
+    "The person will be counted twice in the CRM"
+   ],
+   "answer": 0,
+   "explain": "Interest is highest at the moment of the request. A few minutes, or a clear time for a call, make a difference."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-2:x:15",
+   "unitId": "mkt-crm-2",
+   "prompt": "In a first call, the seller talks for 25 minutes out of 30 about the product. What was missing?",
+   "choices": [
+    "Questions about the prospect’s situation and problem",
+    "A longer presentation of the history of the company",
+    "A discount announced in the first minute of the call",
+    "A second seller to present the other half of the range"
+   ],
+   "answer": 0,
+   "explain": "A discovery call serves to understand. Without a known problem, a demonstration is a list of features."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-crm-2:x:16",
+   "unitId": "mkt-crm-2",
+   "prompt": "A large deal is moving well with a user who loves the product. Nobody has met the person who controls the budget. What does MEDDIC tell you?",
+   "choices": [
+    "The economic buyer is missing, so the deal is fragile",
+    "The champion is missing, so the deal is already lost",
+    "The pain is missing, so you must lower your price",
+    "Nothing, since the user’s opinion is always enough"
+   ],
+   "answer": 0,
+   "explain": "The user may be a champion, but does not sign. Ask for a meeting that includes the person who decides."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-2:x:11",
+   "unitId": "mkt-ecom-2",
+   "prompt": "A €50 order: product €20, delivery €6, payment fees €1, ads €12. What contribution margin is left?",
+   "choices": [
+    "€11",
+    "€30",
+    "€24",
+    "€23"
+   ],
+   "answer": 0,
+   "explain": "50 - 20 - 6 - 1 - 12 = €11. With a 20% return rate, it would fall further.",
+   "variants": [
+    {
+     "prompt": "You offer 20% off this same order. What remains, if nothing else changes?",
+     "choices": [
+      "About €1",
+      "About €9",
+      "About €11",
+      "About €6"
+     ],
+     "answer": 0,
+     "explain": "The price goes from €50 to €40, and the costs stay at €39. The discount took almost all of the margin."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-2:x:12",
+   "unitId": "mkt-ecom-2",
+   "prompt": "Sales of 100 dresses at €60. 35 come back. Each return costs €12 in handling and delivery. What do you keep in mind?",
+   "choices": [
+    "Net sales are €3,900, minus €420 of return costs",
+    "Net sales are €6,000, since the dresses were sold",
+    "Net sales are €3,900, and returns cost nothing more",
+    "Net sales are €2,100, as the 35 returned ones remain"
+   ],
+   "answer": 0,
+   "explain": "65 dresses x 60 = €3,900, and 35 x 12 = €420. Always calculate your ROAS after returns."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-2:x:13",
+   "unitId": "mkt-ecom-2",
+   "prompt": "Your best-selling product is out of stock for ten days. What do you do with its ads?",
+   "choices": [
+    "Pause them, or send them to a similar product",
+    "Leave them, to keep the learning of the campaign",
+    "Increase them, so that people wait impatiently",
+    "Hide the fact that it is out of stock until payment"
+   ],
+   "answer": 0,
+   "explain": "The product feed should update availability automatically. On the page, offer an alert and an alternative."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-2:x:14",
+   "unitId": "mkt-ecom-2",
+   "prompt": "A store sells €600,000 of goods at cost per year, with an average stock of €100,000. How many times does its stock turn over?",
+   "choices": [
+    "6 times a year",
+    "60 times a year",
+    "Once every 6 years",
+    "1.6 times a year"
+   ],
+   "answer": 0,
+   "explain": "600,000 / 100,000 = 6, so about every two months. A low figure means money asleep on the shelves."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-2:x:15",
+   "unitId": "mkt-ecom-2",
+   "prompt": "300 cases for an old phone have been in the warehouse for two years. What is the best decision?",
+   "choices": [
+    "Clear them, even at a loss, and free the space",
+    "Wait, because the phone may become popular again",
+    "Order 300 more to lower the average cost per unit",
+    "Raise the price to make up for the two lost years"
+   ],
+   "answer": 0,
+   "explain": "The money is already spent. Each extra month adds storage costs, while the shelf could hold products that sell."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-ecom-2:x:16",
+   "unitId": "mkt-ecom-2",
+   "prompt": "Your basket analysis shows that pasta machine buyers often add semolina flour. How do you use it?",
+   "choices": [
+    "Suggest the flour on the page and in the cart",
+    "Hide the flour, since people find it by themselves",
+    "Raise the price of the machine by the price of flour",
+    "Stop selling the flour to people without a machine"
+   ],
+   "answer": 0,
+   "explain": "You make a useful suggestion easier to accept. It is the principle of “frequently bought together”."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-1:x:9",
+   "unitId": "mkt-brand-1",
+   "prompt": "A bank says its purpose is “to protect the planet”, but changes nothing in its activity. What is the likely effect?",
+   "choices": [
+    "Distrust, since its words and its actions do not match",
+    "Loyalty, since a noble purpose is always enough",
+    "Nothing, since customers never read this type of text",
+    "Lower costs, since a purpose replaces advertising"
+   ],
+   "answer": 0,
+   "explain": "A purpose is judged by decisions. Without proof, it attracts criticism and may be a misleading claim."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-1:x:10",
+   "unitId": "mkt-brand-1",
+   "prompt": "A group sells a luxury perfume and a cheap detergent. Which brand architecture makes sense?",
+   "choices": [
+    "Separate brands, so that one image does not harm the other",
+    "One name for both, so as to save money on the two logos",
+    "One name for both, with a different color on each package",
+    "No name at all on the detergent, to protect the perfume"
+   ],
+   "answer": 0,
+   "explain": "The two promises have nothing in common. A single brand would blur both images.",
+   "variants": [
+    {
+     "prompt": "A software company launches a calendar, a chat and a file tool for the same customers. What is often the simplest choice?",
+     "choices": [
+      "One main brand, with a clear description for each tool",
+      "Three brands with nothing in common, each with its site",
+      "One new brand each time a tool receives an update",
+      "Three names that are hard to connect with the company"
+     ],
+     "answer": 0,
+     "explain": "The same customers and the same promise: each new tool benefits from the trust already earned."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-1:x:11",
+   "unitId": "mkt-brand-1",
+   "prompt": "You have found a name, and the .com address is free. What do you do before printing the packaging?",
+   "choices": [
+    "Search the trademark registers for similar names",
+    "Print quickly, since a free address is a proof",
+    "Add a hyphen to the name to make it legal",
+    "Ask three friends whether they like the name"
+   ],
+   "answer": 0,
+   "explain": "A free address gives no right to a name. An earlier trademark for similar products can force you to change everything."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-1:x:12",
+   "unitId": "mkt-brand-1",
+   "prompt": "A brand of children’s shoes wants to extend its range. Which product looks the most natural?",
+   "choices": [
+    "Rain boots for children",
+    "Wine for their parents",
+    "Accounting software for shops",
+    "Car tires for families"
+   ],
+   "answer": 0,
+   "explain": "The link is obvious, and the brand is already trusted for children’s feet. The further away, the less credible."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-1:x:13",
+   "unitId": "mkt-brand-1",
+   "prompt": "Which opening starts a real story?",
+   "choices": [
+    "“In March, Lina had 12 orders and no more flour.”",
+    "“Our company was founded in 1998 in Bordeaux.”",
+    "“We are passionate about quality and innovation.”",
+    "“Our range includes 14 products in 3 categories.”"
+   ],
+   "answer": 0,
+   "explain": "A person, a situation, a problem: we want to know what happens next. The other lines only inform or praise."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-1:x:14",
+   "unitId": "mkt-brand-1",
+   "prompt": "A company has trouble hiring and wants to work on its employer brand. Where does it start?",
+   "choices": [
+    "By asking employees what is good and what must change",
+    "By filming a video with actors in a very modern office",
+    "By asking its teams to post five-star reviews quickly",
+    "By paying influencers to talk about the company canteen"
+   ],
+   "answer": 0,
+   "explain": "The reality comes first. Former employees and candidates quickly compare the promise with what they see."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:9",
+   "unitId": "mkt-video-1",
+   "prompt": "Your retention curve falls sharply at 0:42, when you present your sponsor for 40 seconds. What do you try?",
+   "choices": [
+    "A shorter passage, linked to the subject of the video",
+    "The same passage, but moved to the first three seconds",
+    "A longer passage, to give people time to like the sponsor",
+    "The same passage twice, in case some people missed it"
+   ],
+   "answer": 0,
+   "explain": "The curve shows where people leave. A useful, brief message placed in the story costs fewer viewers."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:10",
+   "unitId": "mkt-video-1",
+   "prompt": "Video A: 5,000 views, 30 seconds watched on average. Video B: 1,000 views, 4 minutes on average. Which one has the most watch time?",
+   "choices": [
+    "B, with about 67 hours",
+    "A, with about 42 hours",
+    "A, because it has five times more views",
+    "They are equal, because the views compensate"
+   ],
+   "answer": 0,
+   "explain": "A: 5,000 x 0.5 minute = 2,500 minutes, or 42 hours. B: 1,000 x 4 = 4,000 minutes, or 67 hours."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:11",
+   "unitId": "mkt-video-1",
+   "prompt": "A Short has 50,000 views and 6,000 engaged views. What do you conclude?",
+   "choices": [
+    "Many people swiped at the start, so the hook needs work",
+    "50,000 people watched the video from the start to the end",
+    "The video was seen by exactly 6,000 different people",
+    "The counter is wrong, because the two figures must be equal"
+   ],
+   "answer": 0,
+   "explain": "On Shorts, a view is counted as soon as playback starts. Engaged views show who chose to stay."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:12",
+   "unitId": "mkt-video-1",
+   "prompt": "A title promises “the 3 settings that double your battery life”. The video gives them at minute 9 out of 10. What happens?",
+   "choices": [
+    "Many people leave, disappointed, before they get the answer",
+    "People wait patiently, as they have been promised something",
+    "The video gains watch time without any negative effect",
+    "The title is penalized because it contains a number"
+   ],
+   "answer": 0,
+   "explain": "Give a first setting early. A kept promise makes people stay for the rest.",
+   "variants": [
+    {
+     "prompt": "The thumbnail gets a click-through rate of 12%, but people leave after 15 seconds. What is the most likely cause?",
+     "choices": [
+      "The video does not match what the title and image promise",
+      "The thumbnail is not visible enough on a mobile phone",
+      "The video is not long enough to be recommended to people",
+      "The channel does not have enough subscribers so far"
+     ],
+     "answer": 0,
+     "explain": "The click is won, the promise is not kept. Align the start of the video with the thumbnail."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:13",
+   "unitId": "mkt-video-1",
+   "prompt": "A price is written at the very bottom of a vertical video. Once online, nobody sees it. Why?",
+   "choices": [
+    "It is outside the safe zone, behind the app’s text and buttons",
+    "It is written in white, a color that apps remove automatically",
+    "Prices are always hidden by the platforms in vertical videos",
+    "The video is too short for a price to have time to appear"
+   ],
+   "answer": 0,
+   "explain": "Description, buttons and account name cover the edges. Check a preview on a phone before publishing."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:14",
+   "unitId": "mkt-video-1",
+   "prompt": "A bakery wants to use a famous song in a paid ad on social networks. What is right?",
+   "choices": [
+    "It must check that it has the rights for advertising use",
+    "It may use it, since the song is available in the app",
+    "It may use up to 30 seconds of any song without asking",
+    "It may use it if it names the singer in the description"
+   ],
+   "answer": 0,
+   "explain": "Personal use and advertising do not have the same rights. Commercial libraries offered by platforms are a simple solution."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-video-1:x:15",
+   "unitId": "mkt-video-1",
+   "prompt": "In a 20-second ad, where do you show the brand?",
+   "choices": [
+    "In the first seconds, then again at the end",
+    "Only at the end, in order to create suspense",
+    "Only in the description below the video",
+    "Nowhere, so that the ad looks like a film"
+   ],
+   "answer": 0,
+   "explain": "Many people leave before the end. If the brand comes too late, they remember a nice film without knowing whose it is."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-2:x:11",
+   "unitId": "mkt-brand-2",
+   "prompt": "Brand A is bought by 40% of households, 5 times a year. Brand B by 8%, 3.5 times a year. How do you explain the lower loyalty of B?",
+   "choices": [
+    "It mainly comes with its small size",
+    "Its product is certainly of poor quality",
+    "Its customers are certainly much younger",
+    "Its loyalty card was launched too late"
+   ],
+   "answer": 0,
+   "explain": "This is double jeopardy: fewer buyers, who also buy a little less often. The first lever is to win more buyers.",
+   "variants": [
+    {
+     "prompt": "Brand B wants to double its sales. Which plan is the most realistic?",
+     "choices": [
+      "Reach many more households that never buy it",
+      "Make its buyers go from 3.5 to 7 purchases a year",
+      "Speak only to the 5% of its most loyal customers",
+      "Close its smallest points of sale to look exclusive"
+     ],
+     "answer": 0,
+     "explain": "No brand of this size has twice the purchase frequency of the others. Penetration is what changes with size."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-2:x:12",
+   "unitId": "mkt-brand-2",
+   "prompt": "Your base shows that 60% of buyers bought only once this year. Should you ignore them in your ads?",
+   "choices": [
+    "No, they are numerous and forget the brand quickly",
+    "Yes, because one purchase shows that they dislike you",
+    "Yes, because loyal customers bring in all of the sales",
+    "No, because the law requires you to contact them"
+   ],
+   "answer": 0,
+   "explain": "Light buyers add up to a large share of sales. Broad and regular advertising keeps the brand in mind."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-2:x:13",
+   "unitId": "mkt-brand-2",
+   "prompt": "You sell software that companies replace every five years. About what share of them changes in a given quarter?",
+   "choices": [
+    "5%",
+    "20%",
+    "50%",
+    "0.5%"
+   ],
+   "answer": 0,
+   "explain": "5 years = 20 quarters, and 1 / 20 = 5%. This is where the 95-5 idea comes from: an order of magnitude, not a law.",
+   "variants": [
+    {
+     "prompt": "What does this imply for your communication?",
+     "choices": [
+      "Be known by those who will buy later, not only by those ready now",
+      "Speak only to those who are ready to buy, and forget all the rest",
+      "Wait for five years before launching the next advertising campaign",
+      "Offer a discount to everyone so that they change software sooner"
+     ],
+     "answer": 0,
+     "explain": "On the day a company starts looking, it first thinks of names it already knows."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-2:x:14",
+   "unitId": "mkt-brand-2",
+   "prompt": "A brand has 10% of the market and 16% of the share of voice. What does its ESOV suggest, all else being equal?",
+   "choices": [
+    "A tendency to grow, with +6 points",
+    "A tendency to shrink, with -6 points",
+    "No change, as only sales matter",
+    "A certain doubling of its sales"
+   ],
+   "answer": 0,
+   "explain": "16 - 10 = +6. On average, a brand that speaks louder than its size tends to gain ground. It is a trend, not a promise."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-2:x:15",
+   "unitId": "mkt-brand-2",
+   "prompt": "A new director wants to replace the red box, the jingle and the slogan known for 15 years. What do you advise?",
+   "choices": [
+    "Measure how well each asset is recognized before touching it",
+    "Change everything at once so that people notice the difference",
+    "Change one of the three every month to keep people surprised",
+    "Keep everything the same, and never update any of your ads"
+   ],
+   "answer": 0,
+   "explain": "Recognized assets are capital built over years. You can renew the ads while keeping these signs."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-brand-2:x:16",
+   "unitId": "mkt-brand-2",
+   "prompt": "A brand puts its whole budget into promotions. Sales rise each time, then fall back to the same level. What is missing?",
+   "choices": [
+    "Work on the brand, which raises the base level over time",
+    "A larger discount, so that the increase lasts a bit longer",
+    "More promotions, so that there is no gap between them",
+    "A new tool to count the sales made during promotions"
+   ],
+   "answer": 0,
+   "explain": "Activation creates peaks. Brand building makes the level between the peaks go up slowly."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:11",
+   "unitId": "mkt-copy-1",
+   "prompt": "Which error message is the most helpful?",
+   "choices": [
+    "“This card has expired. Try another one or check the date.”",
+    "“Error 422: the entity could not be processed by the server.”",
+    "“You have entered your information in the wrong way again.”",
+    "“Oops! Something went wrong somewhere. Have a nice day!”"
+   ],
+   "answer": 0,
+   "explain": "It says what is wrong and what to do, without technical terms or blame."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:12",
+   "unitId": "mkt-copy-1",
+   "prompt": "“Our solution allows companies to proceed with the optimization of the management of their invoices.” Which rewrite is the best?",
+   "choices": [
+    "“Send your invoices in two clicks.”",
+    "“Our solution optimizes the invoicing management process.”",
+    "“Invoice management optimization, at last, for companies.”",
+    "“Discover an innovative solution for all your invoices.”"
+   ],
+   "answer": 0,
+   "explain": "A verb, a concrete action, a benefit. The others keep heavy or empty words."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:13",
+   "unitId": "mkt-copy-1",
+   "prompt": "An AI tool writes for your shop: “Thousands of customers trust us.” You have 140. What do you do?",
+   "choices": [
+    "Replace it with a true and precise fact",
+    "Keep it, because the tool is responsible",
+    "Keep it, because nobody will check it",
+    "Write “hundreds of customers” instead"
+   ],
+   "answer": 0,
+   "explain": "“140 customers, rated 4.8 out of 5” is true and more convincing. The company is responsible for what it publishes."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:14",
+   "unitId": "mkt-copy-1",
+   "prompt": "You write “Installed in 10 minutes”. What do you put next to it?",
+   "choices": [
+    "A video of the installation, not cut",
+    "Another promise about the quality",
+    "A photo of the head office at night",
+    "The word “really” in capital letters"
+   ],
+   "answer": 0,
+   "explain": "The proof must be close to the claim and match it exactly."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:15",
+   "unitId": "mkt-copy-1",
+   "prompt": "Your first draft is finished. Which way of editing improves it the most?",
+   "choices": [
+    "Cut a third, move the main idea up, read it aloud",
+    "Add adjectives, then add a longer introduction",
+    "Replace the short words with more impressive ones",
+    "Correct the spelling only, and never cut anything"
+   ],
+   "answer": 0,
+   "explain": "Most drafts start too slowly and say things twice. Reading aloud reveals heavy sentences."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:16",
+   "unitId": "mkt-copy-1",
+   "prompt": "“Save time with our tool.” How do you make this line more specific?",
+   "choices": [
+    "“Prepare the payroll in 20 minutes instead of 3 hours.”",
+    "“Save a lot of precious time with our amazing tool.”",
+    "“Save time, money and energy with our modern tool.”",
+    "“Our tool is the best way to save time every day.”"
+   ],
+   "answer": 0,
+   "explain": "A task, two durations, a comparison. The figures must of course come from real cases."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-copy-1:x:17",
+   "unitId": "mkt-copy-1",
+   "prompt": "“Only today: -20%”, displayed every day for six months. What is wrong?",
+   "choices": [
+    "It is false urgency, misleading and possibly illegal",
+    "It is badly placed and should be at the top of the page",
+    "It is not strong enough, and should show -50% instead",
+    "It is too long, and customers will not read all of it"
+   ],
+   "answer": 0,
+   "explain": "A deadline must be real. False urgency is a misleading practice, and regular visitors notice it."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-influence-1:x:11",
+   "unitId": "mkt-influence-1",
+   "prompt": "An account has 200,000 followers, about 90 likes per post, and gained 60,000 followers in two days. What do you suspect?",
+   "choices": [
+    "Bought followers, so you ask for audience statistics",
+    "A very loyal audience that prefers to stay discreet",
+    "A bug in the app, so you can sign without checking",
+    "A nano-influencer who has chosen the wrong category"
+   ],
+   "answer": 0,
+   "explain": "The rate is 0.05%, and the jump is not explained. Ask for the audience by country and the history of growth."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-influence-1:x:12",
+   "unitId": "mkt-influence-1",
+   "prompt": "A brand in France gives a creator €600 and €500 of products for one campaign. Is a written contract required?",
+   "choices": [
+    "Yes, because the total reaches €1,000 with the gifts",
+    "No, because only the €600 paid in cash is counted",
+    "No, because the threshold applies to brands abroad",
+    "No, because a private message is always sufficient"
+   ],
+   "answer": 0,
+   "explain": "Since 1 January 2026, the threshold is €1,000 before tax, and benefits in kind count.",
+   "variants": [
+    {
+     "prompt": "The same advertiser pays €400 in March, €400 in June and €400 in October for the same goal. What applies?",
+     "choices": [
+      "The amounts are added together over the year: €1,200",
+      "Each payment is below €1,000, so nothing is required",
+      "Only the largest payment counts, and it is only €400",
+      "Only the last payment counts, because it closes the year"
+     ],
+     "answer": 0,
+     "explain": "The total over the year is what counts for the same advertiser and goal. Below the threshold, a written agreement is still wise."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-influence-1:x:13",
+   "unitId": "mkt-influence-1",
+   "prompt": "The code LEA10 was used 80 times, but 30 uses come from a coupon site. How many sales can you attribute to Lea, with caution?",
+   "choices": [
+    "About 50, plus those who bought without the code",
+    "Exactly 80, since the code carries her name",
+    "Exactly 30, since coupon sites are more reliable",
+    "None, since a code never proves anything at all"
+   ],
+   "answer": 0,
+   "explain": "A code counts too much on one side and too little on the other. Ask new customers how they discovered you."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-influence-1:x:14",
+   "unitId": "mkt-influence-1",
+   "prompt": "A creator’s video does well. The brand wants to use it in its ads for six months. What does it check?",
+   "choices": [
+    "That the contract covers this use, this duration and these countries",
+    "That the video has passed a million views on the creator’s account",
+    "That the creator has removed the “Paid partnership” mention first",
+    "That the creator has more followers than the brand has customers"
+   ],
+   "answer": 0,
+   "explain": "Paying for a post does not give every right to the content. Usage must be written down."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-influence-1:x:15",
+   "unitId": "mkt-influence-1",
+   "prompt": "A comment under your post contains the phone number of another customer. What does a good moderation rule say?",
+   "choices": [
+    "Hide it quickly, since it exposes personal data",
+    "Leave it, since every comment shows engagement",
+    "Reply with your own number to calm things down",
+    "Pin it at the top so that the customer can see it"
+   ],
+   "answer": 0,
+   "explain": "Criticism deserves a reply, but personal data, insults and spam should be hidden."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-influence-1:x:16",
+   "unitId": "mkt-influence-1",
+   "prompt": "Mentions of your brand triple in one hour. The tool says 85% are positive, but many say “Great, broken again!” What do you do?",
+   "choices": [
+    "Read a sample yourself, as irony confuses the tool",
+    "Celebrate, because 85% positive is an excellent result",
+    "Wait for next month’s report to see the full trend",
+    "Delete the mentions that contain the word “broken”"
+   ],
+   "answer": 0,
+   "explain": "Automatic sentiment often misreads irony. A sudden peak always deserves a human look."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-psy-1:x:11",
+   "unitId": "mkt-psy-1",
+   "prompt": "A form offers an insurance policy already ticked at €4. What is the problem?",
+   "choices": [
+    "An extra that costs money must be chosen by the customer",
+    "The price should be shown in larger characters next to it",
+    "The box should be ticked only for the most loyal customers",
+    "There is none, since the customer can always untick the box"
+   ],
+   "answer": 0,
+   "explain": "In the European Union, paid extras cannot rely on a pre-ticked box. The default effect must not be used against people.",
+   "variants": [
+    {
+     "prompt": "Which default option helps the customer?",
+     "choices": [
+      "Reminders turned on before a subscription is renewed",
+      "The most expensive plan chosen without saying so",
+      "Sharing data with partners, activated from the start",
+      "A donation added to the cart without asking anyone"
+     ],
+     "answer": 0,
+     "explain": "The test is simple: would the customer thank you if they noticed the setting?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-psy-1:x:12",
+   "unitId": "mkt-psy-1",
+   "prompt": "“Designed by hikers, tested by hikers, for hikers.” Which principle is used?",
+   "choices": [
+    "Unity",
+    "Scarcity",
+    "Anchoring",
+    "Default effect"
+   ],
+   "answer": 0,
+   "explain": "The message says “we are like you”. It must be true: a false identity is quickly discovered."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-psy-1:x:13",
+   "unitId": "mkt-psy-1",
+   "prompt": "A blog claims: “Reducing the choice always increases sales tenfold.” What do you do?",
+   "choices": [
+    "Test it on your store, because the effect depends on the case",
+    "Remove half of the products from the site this same afternoon",
+    "Ignore it, because psychology never has any use in business",
+    "Repeat it in a meeting, because it comes from a famous study"
+   ],
+   "answer": 0,
+   "explain": "Reviews of many studies found an average effect close to zero, with strong differences between situations."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-psy-1:x:14",
+   "unitId": "mkt-psy-1",
+   "prompt": "A delivery is late, but the seller calls, apologizes and adds a small gift at the end. The customer gives a good rating. Which principle helps explain this?",
+   "choices": [
+    "The peak-end rule",
+    "The anchoring bias",
+    "The scarcity effect",
+    "The authority principle"
+   ],
+   "answer": 0,
+   "explain": "The end of an experience weighs heavily in the memory. It does not excuse a repeated problem."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-psy-1:x:15",
+   "unitId": "mkt-psy-1",
+   "prompt": "A famous actor, who knows nothing about medicine, praises a mattress “for your back”. Why does it work on some people?",
+   "choices": [
+    "Halo effect: the sympathy for him spreads to the product",
+    "Default effect: people keep the mattress they already have",
+    "Loss aversion: people are afraid of losing the actor",
+    "Framing: the mattress is shown in a horizontal position"
+   ],
+   "answer": 0,
+   "explain": "One quality we like colors our judgment of the rest. A back specialist would bring authority, if the opinion is sincere."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-psy-1:x:16",
+   "unitId": "mkt-psy-1",
+   "prompt": "“9 out of 10 patients recover” is more reassuring than “1 out of 10 does not”. What do you do on a health page?",
+   "choices": [
+    "Give both figures, so that people can judge clearly",
+    "Give only the first one, because it is the nicest",
+    "Give only the second one, in order to scare people",
+    "Give neither one, because figures are never read"
+   ],
+   "answer": 0,
+   "explain": "The facts are the same, but the framing changes the decision. On serious subjects, honest information shows both sides."
   }
  ]
 }

@@ -187,13 +187,13 @@
    "topic": "growth",
    "level": null,
    "term": "Churn Rate",
-   "definition": "The percentage of customers or subscribers who stop communicating or purchasing from a business during a given time period.",
-   "example": "A streaming service losing 5% of its subscribers every month.",
+   "definition": "The percentage of customers or subscribers lost during a period. Formula: customers lost during the period / customers at the start.",
+   "example": "500 subscribers on 1 March, 20 of them leave during the month: 4%.",
    "tags": [
     "#Growth"
    ],
    "alts": [
-    "The share of customers who stop buying or cancel during a given period."
+    "The share of customers at the start of a period who have left by the end."
    ]
   },
   {
@@ -1427,7 +1427,7 @@
    ],
    "cloze": "Lifetime Value: The total revenue a business can expect from a single customer over the whole business relationship. Formula: {{c1::Average Purchase Value * Purchases per Year * Customer Lifespan in Years}}.",
    "alts": [
-    "The total value a customer brings over the whole relationship with a company."
+    "What a customer brings in from the first purchase to the last, ideally counted on the margin."
    ]
   },
   {
@@ -1544,13 +1544,13 @@
    "topic": "growth",
    "level": null,
    "term": "Activation",
-   "definition": "The \"Aha! moment\" when a user first realizes the value of your product.",
-   "example": "A new Slack user sending their first message to a teammate.",
+   "definition": "The stage at which a new user gets real value from the product for the first time, usually by completing a key action.",
+   "example": "For a budgeting app: connecting a bank account and seeing a first month of spending.",
    "tags": [
     "#Growth"
    ],
    "alts": [
-    "The moment a new user first experiences the real value of a product."
+    "When a person who has just signed up truly starts to benefit from the product."
    ]
   },
   {
@@ -1925,13 +1925,13 @@
    "topic": "psychology",
    "level": null,
    "term": "Loss Aversion",
-   "definition": "A psychological principle where the pain of losing is psychologically twice as powerful as the pleasure of gaining.",
-   "example": "Marketing a tool by saying \"Stop losing $100 every day\" instead of \"Save $100 every day\".",
+   "definition": "The tendency to feel a loss more strongly than a gain of the same size. “About twice as much” is an often-quoted average that varies with people and situations.",
+   "example": "Losing €20 hurts more than finding €20 pleases.",
    "tags": [
     "#Psychology"
    ],
    "alts": [
-    "People feel a loss about twice as strongly as an equal gain."
+    "Why losing something weighs more than winning the same thing."
    ]
   },
   {
@@ -6320,13 +6320,13 @@
    "topic": "growth",
    "level": null,
    "term": "ARR",
-   "definition": "Annual Recurring Revenue: The yearly version of MRR.",
+   "definition": "Annual Recurring Revenue: the revenue that active subscriptions would bring over twelve months if nothing changed. Formula: MRR x 12.",
    "example": "A company with $100k MRR has an ARR of $1.2M.",
    "tags": [
     "#Growth_Finance"
    ],
    "alts": [
-    "Recurring subscription revenue expressed over a full year, often monthly figure times twelve."
+    "Monthly recurring revenue multiplied by twelve, leaving out one-off sales."
    ]
   },
   {
@@ -6335,14 +6335,14 @@
    "topic": "growth",
    "level": null,
    "term": "LTV (Formula - Simple)",
-   "definition": "Quick estimate of the revenue a customer brings in over their whole relationship with you. Formula: ARPU / Churn Rate.",
-   "example": "If a customer pays $10/month and stays for an average of 10 months (10% churn), their LTV is $100.",
+   "definition": "Quick estimate of what a customer brings in over the whole relationship. Formula: ARPU x gross margin / churn rate. Without the margin, you get revenue, not value.",
+   "example": "€50 a month, 80% margin, 4% monthly churn: 50 x 0.8 / 0.04 = €1,000.",
    "tags": [
     "#Growth_Finance"
    ],
-   "cloze": "Quick estimate of the revenue a customer brings in over their whole relationship with you. Formula: {{c1::ARPU / Churn Rate}}.",
+   "cloze": "Quick estimate of what a customer brings in over the whole relationship. Formula: {{c1::ARPU x gross margin / churn rate}}. Without the margin, you get revenue, not value.",
    "alts": [
-    "A quick estimate of customer value: average revenue per user divided by churn rate."
+    "Average revenue per user times the margin, divided by churn."
    ]
   },
   {
@@ -8984,11 +8984,11 @@
    "topic": "general",
    "level": null,
    "term": "Drip Campaign",
-   "definition": "A series of automated emails sent to people over a period of time based on specific triggers or schedules.",
-   "example": "Sending a welcome email on day 1, a tips email on day 3, and a discount email on day 7.",
+   "definition": "A series of emails prepared in advance and sent at fixed intervals after a starting point, such as a sign-up. Everyone gets the same messages in the same order.",
+   "example": "A five-day course: one lesson each morning after registration.",
    "tags": [],
    "alts": [
-    "A series of emails sent automatically over time to the same people."
+    "Planned messages sent one after another at set intervals."
    ]
   },
   {
@@ -8997,9 +8997,12 @@
    "topic": "general",
    "level": null,
    "term": "Cold Email",
-   "definition": "An email sent to a potential customer who has had no prior relationship with your business.",
-   "example": "Messaging a marketing manager you've never met to offer your agency's services.",
-   "tags": []
+   "definition": "An email sent to someone who has never been in contact with you. In France, consumers must agree beforehand; for professionals, it must concern their job and let them refuse easily.",
+   "example": "“I saw that you are hiring three drivers. We help transport companies plan their shifts.”",
+   "tags": [],
+   "alts": [
+    "A first message to a stranger, useful in B2B if it is relevant and easy to refuse."
+   ]
   },
   {
    "id": "marketing-cpl",
@@ -10647,9 +10650,12 @@
    "topic": "general",
    "level": null,
    "term": "Zeigarnik Effect",
-   "definition": "A psychological phenomenon stating that people remember uncompleted or interrupted tasks better than completed tasks.",
-   "example": "Using a progress bar in a survey that shows \"80% complete\" to encourage the user to finish the last few questions.",
-   "tags": []
+   "definition": "The idea that we remember unfinished tasks better than finished ones. The memory effect is debated, but the wish to finish something already started is often observed.",
+   "example": "“Your profile is 80% complete” makes people want to add the last element.",
+   "tags": [],
+   "alts": [
+    "An interrupted task stays in the mind and calls for an end."
+   ]
   },
   {
    "id": "marketing-authority-bias",
