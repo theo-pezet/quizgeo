@@ -1559,7 +1559,8 @@
 "marketing-multi-armed-bandit-testing",
 "marketing-multivariate-testing-mvt",
 "marketing-mvt-multivariate-testing",
-"marketing-server-side-a-b-testing"
+"marketing-server-side-a-b-testing",
+"marketing-x-creative-testing"
 ],
 "marketing-aarrr-activation": [
 "marketing-aarrr-framework",
@@ -1787,6 +1788,7 @@
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
 "marketing-x-ai-content-review",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-assisted-conversions": [
@@ -1802,6 +1804,7 @@
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
 "marketing-x-ai-content-review",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-attribution-bias": [
@@ -1931,6 +1934,8 @@
 "marketing-interest-targeting",
 "marketing-list-segmentation-behavioral",
 "marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-targeting-strategies"
 ],
 "marketing-behavioral-trigger": [
@@ -2032,6 +2037,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-employee-advocacy",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2056,6 +2062,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2081,6 +2088,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2106,6 +2114,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-internal-link-equity",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2133,6 +2142,7 @@
 "marketing-pca-principal-component-analysis",
 "marketing-quality-score-components",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2165,6 +2175,7 @@
 "marketing-propensity-modeling",
 "marketing-uplift-modeling",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2190,6 +2201,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2215,6 +2227,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-x-back-button-hijacking",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2241,6 +2254,7 @@
 "marketing-identity-resolution",
 "marketing-social-identity-theory",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2266,6 +2280,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-incrementality-lift",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2290,6 +2305,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2315,6 +2331,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2340,6 +2357,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -2370,6 +2388,7 @@
 "marketing-voice-search-optimization",
 "marketing-x-ai-share-of-voice",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-esov-excess-share-of-voice",
@@ -2405,11 +2424,14 @@
 "marketing-category-entry-points",
 "marketing-pain-point",
 "marketing-saturation-point",
+"marketing-x-break-even-roas",
 "marketing-x-grp"
 ],
 "marketing-broad-match": [
 "marketing-exact-match",
-"marketing-phrase-match"
+"marketing-phrase-match",
+"marketing-x-broad-targeting",
+"marketing-x-landing-page-match"
 ],
 "marketing-broken-link": [
 "marketing-black-hat-link-farm",
@@ -2970,6 +2992,8 @@
 "marketing-negative-keyword",
 "marketing-negative-keywords",
 "marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-forbidden-keywords",
 "marketing-x-keyword-cannibalization",
 "marketing-x-keyword-field",
@@ -2988,12 +3012,15 @@
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
 "marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-targeting-strategies"
 ],
 "marketing-continuous-learning": [
 "marketing-federated-learning",
 "marketing-machine-learning-attribution",
-"marketing-machine-learning-ml"
+"marketing-machine-learning-ml",
+"marketing-x-account-learning-phase"
 ],
 "marketing-contribution-margin": [
 "marketing-gross-margin",
@@ -3013,6 +3040,7 @@
 "marketing-micro-conversions",
 "marketing-mobile-traffic",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-conversion-path": [
@@ -3028,6 +3056,7 @@
 "marketing-micro-conversions",
 "marketing-spo-supply-path-optimization",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-conversion-rate": [
@@ -3042,6 +3071,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-conversions-api-capi": [
@@ -3058,6 +3088,7 @@
 "marketing-micro-conversions",
 "marketing-server-side-gtm",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-cookie": [
@@ -3078,7 +3109,8 @@
 "marketing-event-tracking",
 "marketing-eye-tracking",
 "marketing-probabilistic-tracking",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-app-tracking-transparency"
 ],
 "marketing-core-competency": [
 "marketing-core-web-vitals",
@@ -3102,7 +3134,9 @@
 "marketing-cac"
 ],
 "marketing-cpc": [
-"marketing-ppc"
+"marketing-ppc",
+"marketing-x-actual-cpc",
+"marketing-x-enhanced-cpc-retirement"
 ],
 "marketing-cpm": [
 "marketing-cost-per-mille-cpm"
@@ -3110,6 +3144,7 @@
 "marketing-crawl-budget": [
 "marketing-crawl-depth",
 "marketing-guerilla-marketing",
+"marketing-x-budget-pacing",
 "marketing-x-budget-vs-actual"
 ],
 "marketing-crawl-depth": [
@@ -3121,7 +3156,9 @@
 "marketing-creative-refresh": [
 "marketing-dynamic-creative",
 "marketing-dynamic-creative-optimization-dco",
-"marketing-programmatic-creative"
+"marketing-programmatic-creative",
+"marketing-x-creative-as-targeting",
+"marketing-x-creative-testing"
 ],
 "marketing-crm": [
 "marketing-cold-email",
@@ -3137,6 +3174,7 @@
 "marketing-eye-tracking",
 "marketing-probabilistic-tracking",
 "marketing-server-side-tracking",
+"marketing-x-app-tracking-transparency",
 "marketing-x-cross-sell-upsell"
 ],
 "marketing-cross-selling": [
@@ -3372,12 +3410,14 @@
 ],
 "marketing-demand-capture": [
 "marketing-demand-generation",
-"marketing-x-needs-wants-demand"
+"marketing-x-needs-wants-demand",
+"marketing-x-search-display-social-video"
 ],
 "marketing-demand-generation": [
 "marketing-demand-capture",
 "marketing-lead-generation",
-"marketing-x-needs-wants-demand"
+"marketing-x-needs-wants-demand",
+"marketing-x-search-display-social-video"
 ],
 "marketing-desktop-traffic": [
 "marketing-direct-traffic",
@@ -3399,7 +3439,8 @@
 "marketing-event-tracking",
 "marketing-eye-tracking",
 "marketing-probabilistic-tracking",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-app-tracking-transparency"
 ],
 "marketing-device-fingerprinting": [
 "marketing-cross-device-tracking",
@@ -3443,7 +3484,8 @@
 "marketing-direct-traffic",
 "marketing-programmatic-direct",
 "marketing-social-graph",
-"marketing-x-clear-headings-and-answers"
+"marketing-x-clear-headings-and-answers",
+"marketing-x-landing-page-match"
 ],
 "marketing-direct-response": [
 "marketing-branding-vs-direct-response",
@@ -3535,6 +3577,7 @@
 "marketing-brand-suitability",
 "marketing-brand-voice",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -3628,6 +3671,8 @@
 "marketing-dynamic-remarketing",
 "marketing-dynamic-search-ads-dsa",
 "marketing-programmatic-creative",
+"marketing-x-creative-as-targeting",
+"marketing-x-creative-testing",
 "marketing-x-liste-dynamique"
 ],
 "marketing-dynamic-creative-optimization-dco": [
@@ -3644,6 +3689,8 @@
 "marketing-spo-supply-path-optimization",
 "marketing-voice-search-optimization",
 "marketing-x-aso",
+"marketing-x-creative-as-targeting",
+"marketing-x-creative-testing",
 "marketing-x-liste-dynamique",
 "marketing-x-product-page-optimization"
 ],
@@ -3678,6 +3725,7 @@
 "marketing-dynamic-creative-optimization-dco",
 "marketing-dynamic-pricing",
 "marketing-dynamic-remarketing",
+"marketing-x-ai-max-for-search",
 "marketing-x-liste-dynamique"
 ],
 "marketing-economies-of-scale": [
@@ -3788,7 +3836,8 @@
 "marketing-x-re-engagement"
 ],
 "marketing-enhanced-measurement": [
-"marketing-x-closed-loop"
+"marketing-x-closed-loop",
+"marketing-x-enhanced-cpc-retirement"
 ],
 "marketing-etl": [
 "marketing-reverse-etl"
@@ -3800,6 +3849,8 @@
 "marketing-eye-tracking",
 "marketing-probabilistic-tracking",
 "marketing-server-side-tracking",
+"marketing-x-app-tracking-transparency",
+"marketing-x-event-deduplication",
 "marketing-x-in-app-events"
 ],
 "marketing-evergreen-content": [
@@ -3818,7 +3869,8 @@
 ],
 "marketing-exact-match": [
 "marketing-broad-match",
-"marketing-phrase-match"
+"marketing-phrase-match",
+"marketing-x-landing-page-match"
 ],
 "marketing-exit-intent": [
 "marketing-buyer-intent",
@@ -3875,7 +3927,8 @@
 "marketing-deterministic-tracking",
 "marketing-event-tracking",
 "marketing-probabilistic-tracking",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-app-tracking-transparency"
 ],
 "marketing-f-pattern": [
 "marketing-x-dark-patterns",
@@ -3892,7 +3945,8 @@
 "marketing-federated-learning": [
 "marketing-continuous-learning",
 "marketing-machine-learning-attribution",
-"marketing-machine-learning-ml"
+"marketing-machine-learning-ml",
+"marketing-x-account-learning-phase"
 ],
 "marketing-feed": [
 "marketing-product-feed",
@@ -4094,6 +4148,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-frequency": [
@@ -4146,6 +4201,8 @@
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
 "marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-geo-aeo",
 "marketing-x-geo-method",
 "marketing-x-geo-promises",
@@ -4231,6 +4288,7 @@
 "marketing-guerilla-marketing": [
 "marketing-crawl-budget",
 "marketing-guerrilla-marketing",
+"marketing-x-budget-pacing",
 "marketing-x-budget-vs-actual"
 ],
 "marketing-guerrilla-marketing": [
@@ -4291,6 +4349,9 @@
 "marketing-hard-bounce-vs-soft-bounce",
 "marketing-hard-sell",
 "marketing-soft-skills"
+],
+"marketing-header-bidding": [
+"marketing-x-smart-bidding"
 ],
 "marketing-headless-cms": [
 "marketing-cms",
@@ -4358,6 +4419,8 @@
 "marketing-geofencing",
 "marketing-interest-targeting",
 "marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-targeting-strategies"
 ],
 "marketing-identity-resolution": [
@@ -4383,7 +4446,9 @@
 "marketing-x-impression-share"
 ],
 "marketing-incremental-roas": [
-"marketing-roas"
+"marketing-roas",
+"marketing-x-break-even-roas",
+"marketing-x-roas-versus-profit"
 ],
 "marketing-incrementality": [
 "marketing-incrementality-lift",
@@ -4407,7 +4472,8 @@
 "marketing-multivariate-testing-mvt",
 "marketing-mvt-multivariate-testing",
 "marketing-randomized-controlled-trial-rct",
-"marketing-server-side-a-b-testing"
+"marketing-server-side-a-b-testing",
+"marketing-x-creative-testing"
 ],
 "marketing-indexability": [
 "marketing-crawlability"
@@ -4486,6 +4552,8 @@
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-targeting-strategies"
 ],
 "marketing-internal-link": [
@@ -4857,6 +4925,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-scoring-explicite-implicite",
 "marketing-x-store-conversion-rate"
 ],
@@ -5059,7 +5128,6 @@
 "marketing-lookalike-modeling",
 "marketing-negative-audience",
 "marketing-protected-audience-api",
-"marketing-segment",
 "marketing-target-audience"
 ],
 "marketing-lookalike-modeling": [
@@ -5173,13 +5241,15 @@
 "marketing-omnichannel-attribution",
 "marketing-shapley-value",
 "marketing-shapley-value-attribution",
-"marketing-time-decay-attribution"
+"marketing-time-decay-attribution",
+"marketing-x-account-learning-phase"
 ],
 "marketing-machine-learning-ml": [
 "marketing-artificial-intelligence-ai",
 "marketing-continuous-learning",
 "marketing-federated-learning",
-"marketing-machine-learning-attribution"
+"marketing-machine-learning-attribution",
+"marketing-x-account-learning-phase"
 ],
 "marketing-macro-conversion": [
 "marketing-assisted-conversion",
@@ -5193,6 +5263,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-store-conversion-rate"
 ],
 "marketing-magic-number": [
@@ -5405,6 +5476,7 @@
 "marketing-micro-copy",
 "marketing-micro-influencer",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-eaa-exemption",
 "marketing-x-store-conversion-rate"
 ],
@@ -5422,6 +5494,7 @@
 "marketing-micro-copy",
 "marketing-micro-influencer",
 "marketing-view-through-conversion",
+"marketing-x-conversion-values",
 "marketing-x-eaa-exemption",
 "marketing-x-store-conversion-rate"
 ],
@@ -5503,6 +5576,7 @@
 "marketing-multivariate-testing-mvt",
 "marketing-mvt-multivariate-testing",
 "marketing-server-side-a-b-testing",
+"marketing-x-creative-testing",
 "marketing-x-multi-location-brand"
 ],
 "marketing-multi-touch-attribution": [
@@ -5528,14 +5602,16 @@
 "marketing-incrementality-testing",
 "marketing-multi-armed-bandit-testing",
 "marketing-mvt-multivariate-testing",
-"marketing-server-side-a-b-testing"
+"marketing-server-side-a-b-testing",
+"marketing-x-creative-testing"
 ],
 "marketing-mvt-multivariate-testing": [
 "marketing-a-b-testing",
 "marketing-incrementality-testing",
 "marketing-multi-armed-bandit-testing",
 "marketing-multivariate-testing-mvt",
-"marketing-server-side-a-b-testing"
+"marketing-server-side-a-b-testing",
+"marketing-x-creative-testing"
 ],
 "marketing-native-ad-unit": [
 "marketing-native-advertising",
@@ -5657,7 +5733,8 @@
 "marketing-net-churn",
 "marketing-net-revenue-retention-nrr",
 "marketing-x-cash-vs-profit",
-"marketing-x-nps"
+"marketing-x-nps",
+"marketing-x-roas-versus-profit"
 ],
 "marketing-net-revenue-retention-nrr": [
 "marketing-aarrr-revenue",
@@ -5980,7 +6057,9 @@
 "marketing-x-cost-plus-pricing"
 ],
 "marketing-performance-max-pmax": [
+"marketing-x-ai-max-for-search",
 "marketing-x-bing-ai-performance",
+"marketing-x-pmax-control",
 "marketing-x-profile-performance",
 "marketing-x-search-console-performance"
 ],
@@ -5994,7 +6073,8 @@
 ],
 "marketing-phrase-match": [
 "marketing-broad-match",
-"marketing-exact-match"
+"marketing-exact-match",
+"marketing-x-landing-page-match"
 ],
 "marketing-physical-availability": [
 "marketing-mental-availability"
@@ -6130,7 +6210,8 @@
 "marketing-event-tracking",
 "marketing-eye-tracking",
 "marketing-probabilistic-matching",
-"marketing-server-side-tracking"
+"marketing-server-side-tracking",
+"marketing-x-app-tracking-transparency"
 ],
 "marketing-product-feed": [
 "marketing-feed",
@@ -6191,7 +6272,9 @@
 "marketing-dynamic-creative-optimization-dco",
 "marketing-programmatic-advertising",
 "marketing-programmatic-direct",
-"marketing-programmatic-guaranteed"
+"marketing-programmatic-guaranteed",
+"marketing-x-creative-as-targeting",
+"marketing-x-creative-testing"
 ],
 "marketing-programmatic-direct": [
 "marketing-branding-vs-direct-response",
@@ -6226,6 +6309,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
@@ -6438,6 +6522,9 @@
 "marketing-impression-share",
 "marketing-retention-rate"
 ],
+"marketing-responsive-design": [
+"marketing-x-responsive-search-ads"
+],
 "marketing-retail-media-network": [
 "marketing-retail-media-optimization"
 ],
@@ -6550,9 +6637,12 @@
 ],
 "marketing-roas": [
 "marketing-incremental-roas",
-"marketing-troas"
+"marketing-troas",
+"marketing-x-break-even-roas",
+"marketing-x-roas-versus-profit"
 ],
 "marketing-robots-txt": [
+"marketing-x-ads-txt",
 "marketing-x-llms-txt"
 ],
 "marketing-rtb": [
@@ -6658,7 +6748,6 @@
 ],
 "marketing-segment": [
 "marketing-customer-segmentation",
-"marketing-lookalike-audience",
 "marketing-x-good-segment",
 "marketing-x-liste-dynamique",
 "marketing-x-stp"
@@ -6775,6 +6864,7 @@
 "marketing-server-side-gtm",
 "marketing-server-side-tagging",
 "marketing-server-side-tracking",
+"marketing-x-creative-testing",
 "marketing-x-server-errors"
 ],
 "marketing-server-side-gtm": [
@@ -6803,6 +6893,7 @@
 "marketing-server-side-a-b-testing",
 "marketing-server-side-gtm",
 "marketing-server-side-tagging",
+"marketing-x-app-tracking-transparency",
 "marketing-x-server-errors"
 ],
 "marketing-sge": [
@@ -7048,6 +7139,7 @@
 "marketing-synthetic-control": [
 "marketing-causal-impact-model",
 "marketing-x-a11y-enforcement",
+"marketing-x-pmax-control",
 "marketing-x-search-generative-ai-control",
 "marketing-x-snippet-controls"
 ],
@@ -7073,6 +7165,8 @@
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting",
 "marketing-x-targeting-strategies"
 ],
 "marketing-tcpa": [
@@ -7287,6 +7381,7 @@
 "marketing-micro-conversion",
 "marketing-micro-conversions",
 "marketing-page-view",
+"marketing-x-conversion-values",
 "marketing-x-four-cs",
 "marketing-x-store-conversion-rate"
 ],
@@ -7424,8 +7519,27 @@
 ],
 "marketing-x-a11y-enforcement": [
 "marketing-synthetic-control",
+"marketing-x-pmax-control",
 "marketing-x-search-generative-ai-control",
 "marketing-x-snippet-controls"
+],
+"marketing-x-account-learning-phase": [
+"marketing-continuous-learning",
+"marketing-federated-learning",
+"marketing-machine-learning-attribution",
+"marketing-machine-learning-ml"
+],
+"marketing-x-actual-cpc": [
+"marketing-cpc",
+"marketing-x-budget-vs-actual",
+"marketing-x-enhanced-cpc-retirement"
+],
+"marketing-x-ad-relevance-diagnostics": [
+"marketing-x-local-relevance"
+],
+"marketing-x-ads-txt": [
+"marketing-robots-txt",
+"marketing-x-llms-txt"
 ],
 "marketing-x-affiliate-creators": [
 "marketing-affiliate-commission",
@@ -7448,6 +7562,7 @@
 "marketing-x-agency-evaluation"
 ],
 "marketing-x-ai-act-labels": [
+"marketing-x-app-tracking-transparency",
 "marketing-x-eaa",
 "marketing-x-phone-prospecting-2026"
 ],
@@ -7467,6 +7582,11 @@
 "marketing-x-ai-content-review": [
 "marketing-assisted-conversion",
 "marketing-assisted-conversions"
+],
+"marketing-x-ai-max-for-search": [
+"marketing-dynamic-search-ads-dsa",
+"marketing-performance-max-pmax",
+"marketing-x-pmax-control"
 ],
 "marketing-x-ai-share-of-voice": [
 "marketing-brand-voice",
@@ -7510,6 +7630,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
@@ -7523,6 +7644,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-business-name-policy",
 "marketing-x-in-app-events",
@@ -7537,6 +7659,7 @@
 "marketing-x-app-name",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-images-and-video",
 "marketing-x-in-app-events",
@@ -7565,6 +7688,7 @@
 "marketing-x-app-name",
 "marketing-x-app-preview",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-custom-store-listings",
 "marketing-x-in-app-events",
@@ -7591,6 +7715,28 @@
 "marketing-x-app-name",
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
+"marketing-x-app-tracking-transparency",
+"marketing-x-aso",
+"marketing-x-in-app-events",
+"marketing-x-play-store-vs-app-store",
+"marketing-x-rating-prompt",
+"marketing-x-store-description"
+],
+"marketing-x-app-tracking-transparency": [
+"marketing-cookieless-tracking",
+"marketing-cross-device-tracking",
+"marketing-deterministic-tracking",
+"marketing-event-tracking",
+"marketing-eye-tracking",
+"marketing-probabilistic-tracking",
+"marketing-progressive-web-app-pwa",
+"marketing-server-side-tracking",
+"marketing-x-ai-act-labels",
+"marketing-x-app-icon",
+"marketing-x-app-name",
+"marketing-x-app-preview",
+"marketing-x-app-store-ranking",
+"marketing-x-app-subtitle",
 "marketing-x-aso",
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
@@ -7625,6 +7771,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-custom-store-listings",
 "marketing-x-in-app-events",
 "marketing-x-play-store-vs-app-store",
@@ -7639,6 +7786,7 @@
 "marketing-x-store-screenshots"
 ],
 "marketing-x-average-position": [
+"marketing-x-budget-pacing",
 "marketing-x-stp"
 ],
 "marketing-x-avis-clients-verifies": [
@@ -7673,6 +7821,7 @@
 ],
 "marketing-x-bing-ai-performance": [
 "marketing-performance-max-pmax",
+"marketing-x-pmax-control",
 "marketing-x-profile-performance",
 "marketing-x-search-console-performance"
 ],
@@ -7698,6 +7847,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-mention",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-citation-versus-mention",
 "marketing-x-coherence-omnicanale-marque",
@@ -7707,6 +7857,37 @@
 "marketing-x-plateforme-de-marque",
 "marketing-x-promesse-de-marque",
 "marketing-x-pyramide-de-keller-cbbe"
+],
+"marketing-x-brand-safety-and-suitability": [
+"marketing-brand-advocacy",
+"marketing-brand-awareness",
+"marketing-brand-dilution",
+"marketing-brand-equity",
+"marketing-brand-equity-components",
+"marketing-brand-equity-modeling",
+"marketing-brand-essence",
+"marketing-brand-hijacking",
+"marketing-brand-identity",
+"marketing-brand-lift-study",
+"marketing-brand-positioning",
+"marketing-brand-salience",
+"marketing-brand-suitability",
+"marketing-brand-voice",
+"marketing-distinctive-brand-assets",
+"marketing-x-brand-mentions",
+"marketing-x-charte-graphique",
+"marketing-x-coherence-omnicanale-marque",
+"marketing-x-how-brands-grow",
+"marketing-x-multi-location-brand",
+"marketing-x-plateforme-de-marque",
+"marketing-x-promesse-de-marque",
+"marketing-x-pyramide-de-keller-cbbe"
+],
+"marketing-x-break-even-roas": [
+"marketing-break-even-point",
+"marketing-incremental-roas",
+"marketing-roas",
+"marketing-x-roas-versus-profit"
 ],
 "marketing-x-brief-d-influence": [
 "marketing-influencer",
@@ -7718,12 +7899,33 @@
 "marketing-x-influencer-law",
 "marketing-x-nano-influenceur"
 ],
+"marketing-x-broad-targeting": [
+"marketing-behavioral-targeting",
+"marketing-broad-match",
+"marketing-contextual-keyword-targeting",
+"marketing-contextual-targeting",
+"marketing-geo-targeting",
+"marketing-hyperlocal-targeting",
+"marketing-interest-targeting",
+"marketing-targeting",
+"marketing-x-creative-as-targeting",
+"marketing-x-targeting-strategies"
+],
+"marketing-x-budget-pacing": [
+"marketing-crawl-budget",
+"marketing-guerilla-marketing",
+"marketing-x-average-position",
+"marketing-x-budget-vs-actual"
+],
 "marketing-x-budget-vs-actual": [
 "marketing-crawl-budget",
 "marketing-guerilla-marketing",
+"marketing-x-actual-cpc",
+"marketing-x-budget-pacing",
 "marketing-x-cash-vs-profit",
 "marketing-x-citation-versus-mention",
 "marketing-x-margin-vs-markup",
+"marketing-x-roas-versus-profit",
 "marketing-x-seo-versus-geo",
 "marketing-x-training-versus-live-search"
 ],
@@ -7767,11 +7969,15 @@
 "marketing-x-service-area-business",
 "marketing-x-site-name"
 ],
+"marketing-x-campaign-ad-group-ad": [
+"marketing-x-focus-group"
+],
 "marketing-x-cash-vs-profit": [
 "marketing-net-profit",
 "marketing-x-budget-vs-actual",
 "marketing-x-citation-versus-mention",
 "marketing-x-margin-vs-markup",
+"marketing-x-roas-versus-profit",
 "marketing-x-seo-versus-geo",
 "marketing-x-training-versus-live-search"
 ],
@@ -7815,6 +8021,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-de-moderation",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -7843,6 +8050,7 @@
 "marketing-x-fake-mentions",
 "marketing-x-local-citation",
 "marketing-x-margin-vs-markup",
+"marketing-x-roas-versus-profit",
 "marketing-x-seo-versus-geo",
 "marketing-x-training-versus-live-search"
 ],
@@ -7897,6 +8105,7 @@
 "marketing-omnichannel-marketing",
 "marketing-x-brand-consistency",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-how-brands-grow",
 "marketing-x-multi-location-brand",
@@ -7918,6 +8127,21 @@
 ],
 "marketing-x-content-refresh": [
 "marketing-x-core-update"
+],
+"marketing-x-conversion-values": [
+"marketing-assisted-conversion",
+"marketing-assisted-conversions",
+"marketing-conversion",
+"marketing-conversion-path",
+"marketing-conversion-rate",
+"marketing-conversions-api-capi",
+"marketing-freemium-conversion-rate",
+"marketing-lead-magnet-conversion-rate",
+"marketing-macro-conversion",
+"marketing-micro-conversion",
+"marketing-micro-conversions",
+"marketing-view-through-conversion",
+"marketing-x-store-conversion-rate"
 ],
 "marketing-x-cookie-consent-france": [
 "marketing-consent-mode-v2",
@@ -7970,6 +8194,35 @@
 "marketing-x-creator-fit",
 "marketing-x-sponsored-ugc",
 "marketing-x-ugc-content"
+],
+"marketing-x-creative-as-targeting": [
+"marketing-behavioral-targeting",
+"marketing-contextual-keyword-targeting",
+"marketing-contextual-targeting",
+"marketing-creative-refresh",
+"marketing-dynamic-creative",
+"marketing-dynamic-creative-optimization-dco",
+"marketing-geo-targeting",
+"marketing-hyperlocal-targeting",
+"marketing-interest-targeting",
+"marketing-programmatic-creative",
+"marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-testing",
+"marketing-x-targeting-strategies"
+],
+"marketing-x-creative-testing": [
+"marketing-a-b-testing",
+"marketing-creative-refresh",
+"marketing-dynamic-creative",
+"marketing-dynamic-creative-optimization-dco",
+"marketing-incrementality-testing",
+"marketing-multi-armed-bandit-testing",
+"marketing-multivariate-testing-mvt",
+"marketing-mvt-multivariate-testing",
+"marketing-programmatic-creative",
+"marketing-server-side-a-b-testing",
+"marketing-x-creative-as-targeting"
 ],
 "marketing-x-creator-fit": [
 "marketing-product-market-fit-pmf",
@@ -8119,6 +8372,11 @@
 "marketing-x-end-cap": [
 "marketing-peak-end-rule"
 ],
+"marketing-x-enhanced-cpc-retirement": [
+"marketing-cpc",
+"marketing-enhanced-measurement",
+"marketing-x-actual-cpc"
+],
 "marketing-x-esov-excess-share-of-voice": [
 "marketing-brand-voice",
 "marketing-impression-share",
@@ -8135,6 +8393,10 @@
 ],
 "marketing-x-etapes-du-cycle-de-vie": [
 "marketing-lifecycle-marketing"
+],
+"marketing-x-event-deduplication": [
+"marketing-event-tracking",
+"marketing-x-in-app-events"
 ],
 "marketing-x-expired-domain-abuse": [
 "marketing-dns-domain-name-system",
@@ -8183,6 +8445,9 @@
 "marketing-feed",
 "marketing-product-feed",
 "marketing-x-live-shopping"
+],
+"marketing-x-focus-group": [
+"marketing-x-campaign-ad-group-ad"
 ],
 "marketing-x-forbidden-keywords": [
 "marketing-contextual-keyword-targeting",
@@ -8257,7 +8522,8 @@
 "marketing-x-profile-performance",
 "marketing-x-review-report",
 "marketing-x-search-console-performance",
-"marketing-x-search-generative-ai-control"
+"marketing-x-search-generative-ai-control",
+"marketing-x-search-terms-report"
 ],
 "marketing-x-geo-aeo": [
 "marketing-geo-targeting",
@@ -8378,6 +8644,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-multi-location-brand",
@@ -8441,7 +8708,9 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
+"marketing-x-event-deduplication",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-rating-prompt",
 "marketing-x-store-description"
@@ -8562,6 +8831,12 @@
 "marketing-x-pages-locales",
 "marketing-x-trade-marketing"
 ],
+"marketing-x-landing-page-match": [
+"marketing-broad-match",
+"marketing-direct-message-dm",
+"marketing-exact-match",
+"marketing-phrase-match"
+],
 "marketing-x-launch-tiers": [
 "marketing-abm-tiers",
 "marketing-influencer-tiers",
@@ -8591,7 +8866,8 @@
 "marketing-x-training-versus-live-search"
 ],
 "marketing-x-llms-txt": [
-"marketing-robots-txt"
+"marketing-robots-txt",
+"marketing-x-ads-txt"
 ],
 "marketing-x-local-backlink": [
 "marketing-black-hat-link-farm",
@@ -8686,6 +8962,7 @@
 "marketing-x-local-relevance": [
 "marketing-keyword-ranking",
 "marketing-local-seo",
+"marketing-x-ad-relevance-diagnostics",
 "marketing-x-app-store-ranking",
 "marketing-x-local-backlink",
 "marketing-x-local-citation",
@@ -8728,6 +9005,7 @@
 "marketing-x-budget-vs-actual",
 "marketing-x-cash-vs-profit",
 "marketing-x-citation-versus-mention",
+"marketing-x-roas-versus-profit",
 "marketing-x-seo-versus-geo",
 "marketing-x-training-versus-live-search"
 ],
@@ -8785,6 +9063,7 @@
 "marketing-multi-armed-bandit-testing",
 "marketing-multi-touch-attribution",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -8808,7 +9087,8 @@
 ],
 "marketing-x-needs-wants-demand": [
 "marketing-demand-capture",
-"marketing-demand-generation"
+"marketing-demand-generation",
+"marketing-x-search-display-social-video"
 ],
 "marketing-x-no-fixed-rank": [
 "marketing-ad-rank",
@@ -8892,6 +9172,7 @@
 "marketing-x-profile-performance",
 "marketing-x-review-report",
 "marketing-x-search-console-performance",
+"marketing-x-search-terms-report",
 "marketing-x-three-search-stages"
 ],
 "marketing-x-pages-locales": [
@@ -8980,6 +9261,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-marketing-automation-platform-map",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -9018,6 +9300,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-custom-store-listings",
 "marketing-x-in-app-events",
@@ -9038,6 +9321,17 @@
 "marketing-x-play-metadata-policy",
 "marketing-x-play-ranking",
 "marketing-x-play-store-vs-app-store"
+],
+"marketing-x-pmax-control": [
+"marketing-performance-max-pmax",
+"marketing-synthetic-control",
+"marketing-x-a11y-enforcement",
+"marketing-x-ai-max-for-search",
+"marketing-x-bing-ai-performance",
+"marketing-x-profile-performance",
+"marketing-x-search-console-performance",
+"marketing-x-search-generative-ai-control",
+"marketing-x-snippet-controls"
 ],
 "marketing-x-positioning-statement": [
 "marketing-brand-positioning",
@@ -9154,12 +9448,14 @@
 "marketing-x-google-business-profile",
 "marketing-x-icp",
 "marketing-x-page-indexing-report",
+"marketing-x-pmax-control",
 "marketing-x-practitioner-profile",
 "marketing-x-primary-gbp-category",
 "marketing-x-product-and-business-data",
 "marketing-x-profile-suspension",
 "marketing-x-review-report",
 "marketing-x-search-console-performance",
+"marketing-x-search-terms-report",
 "marketing-x-service-area-business"
 ],
 "marketing-x-profile-suspension": [
@@ -9187,6 +9483,7 @@
 "marketing-brand-voice",
 "marketing-distinctive-brand-assets",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-frais-de-port-et-livraison",
@@ -9226,6 +9523,7 @@
 "marketing-distinctive-brand-assets",
 "marketing-inverted-pyramid",
 "marketing-x-brand-mentions",
+"marketing-x-brand-safety-and-suitability",
 "marketing-x-charte-graphique",
 "marketing-x-coherence-omnicanale-marque",
 "marketing-x-how-brands-grow",
@@ -9267,6 +9565,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-grp",
 "marketing-x-in-app-events",
@@ -9286,6 +9585,9 @@
 ],
 "marketing-x-relance-panier-abandonne": [
 "marketing-cart-abandonment-rate"
+],
+"marketing-x-responsive-search-ads": [
+"marketing-responsive-design"
 ],
 "marketing-x-retail-media-types": [
 "marketing-x-app-store-ranking",
@@ -9324,6 +9626,7 @@
 "marketing-x-review-gating",
 "marketing-x-review-request-link",
 "marketing-x-search-console-performance",
+"marketing-x-search-terms-report",
 "marketing-x-self-serving-reviews",
 "marketing-x-store-ratings"
 ],
@@ -9357,6 +9660,18 @@
 "marketing-x-data-rights",
 "marketing-x-owner-reply",
 "marketing-x-usage-rights"
+],
+"marketing-x-roas-versus-profit": [
+"marketing-incremental-roas",
+"marketing-net-profit",
+"marketing-roas",
+"marketing-x-break-even-roas",
+"marketing-x-budget-vs-actual",
+"marketing-x-cash-vs-profit",
+"marketing-x-citation-versus-mention",
+"marketing-x-margin-vs-markup",
+"marketing-x-seo-versus-geo",
+"marketing-x-training-versus-live-search"
 ],
 "marketing-x-sample": [
 "marketing-sample-size"
@@ -9415,8 +9730,15 @@
 "marketing-x-bing-ai-performance",
 "marketing-x-generative-ai-report",
 "marketing-x-page-indexing-report",
+"marketing-x-pmax-control",
 "marketing-x-profile-performance",
-"marketing-x-review-report"
+"marketing-x-review-report",
+"marketing-x-search-terms-report"
+],
+"marketing-x-search-display-social-video": [
+"marketing-demand-capture",
+"marketing-demand-generation",
+"marketing-x-needs-wants-demand"
 ],
 "marketing-x-search-generative-ai-control": [
 "marketing-generative-ai",
@@ -9424,7 +9746,15 @@
 "marketing-synthetic-control",
 "marketing-x-a11y-enforcement",
 "marketing-x-generative-ai-report",
+"marketing-x-pmax-control",
 "marketing-x-snippet-controls"
+],
+"marketing-x-search-terms-report": [
+"marketing-x-generative-ai-report",
+"marketing-x-page-indexing-report",
+"marketing-x-profile-performance",
+"marketing-x-review-report",
+"marketing-x-search-console-performance"
 ],
 "marketing-x-segmentation-criteria": [
 "marketing-customer-segmentation",
@@ -9479,6 +9809,7 @@
 "marketing-x-image-seo",
 "marketing-x-margin-vs-markup",
 "marketing-x-pages-locales",
+"marketing-x-roas-versus-profit",
 "marketing-x-seo-myths",
 "marketing-x-third-party-seo-tools",
 "marketing-x-training-versus-live-search",
@@ -9544,11 +9875,15 @@
 "marketing-sales-enablement",
 "marketing-sla"
 ],
+"marketing-x-smart-bidding": [
+"marketing-header-bidding"
+],
 "marketing-x-snippet-controls": [
 "marketing-featured-snippet",
 "marketing-synthetic-control",
 "marketing-x-a11y-enforcement",
 "marketing-x-nosnippet-and-ai-answers",
+"marketing-x-pmax-control",
 "marketing-x-search-generative-ai-control"
 ],
 "marketing-x-soft-404": [
@@ -9605,6 +9940,7 @@
 "marketing-view-through-conversion",
 "marketing-x-app-store-ranking",
 "marketing-x-aso",
+"marketing-x-conversion-values",
 "marketing-x-custom-store-listings",
 "marketing-x-play-store-vs-app-store",
 "marketing-x-retail-media-types",
@@ -9622,6 +9958,7 @@
 "marketing-x-app-preview",
 "marketing-x-app-store-ranking",
 "marketing-x-app-subtitle",
+"marketing-x-app-tracking-transparency",
 "marketing-x-aso",
 "marketing-x-custom-store-listings",
 "marketing-x-gbp-description",
@@ -9731,7 +10068,9 @@
 "marketing-geo-targeting",
 "marketing-hyperlocal-targeting",
 "marketing-interest-targeting",
-"marketing-targeting"
+"marketing-targeting",
+"marketing-x-broad-targeting",
+"marketing-x-creative-as-targeting"
 ],
 "marketing-x-third-party-seo-tools": [
 "ia-first-party-data",
@@ -9806,6 +10145,7 @@
 "marketing-x-citation-versus-mention",
 "marketing-x-live-shopping",
 "marketing-x-margin-vs-markup",
+"marketing-x-roas-versus-profit",
 "marketing-x-seo-versus-geo"
 ],
 "marketing-x-ugc-content": [

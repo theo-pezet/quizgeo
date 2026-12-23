@@ -13408,6 +13408,709 @@
     }
    ],
    "explain": "Same date as a technical change: check access first, separate search from training, then measure by repetition."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-1:x:1",
+   "unitId": "mkt-paid-1",
+   "prompt": "Your margin is 25% of the selling price. A campaign shows a ROAS of 3. What do you conclude?",
+   "choices": [
+    "It loses money: it needs a ROAS of at least 4",
+    "It earns money, since any ROAS above 1 is profitable",
+    "It breaks even exactly, because 3 is the usual threshold",
+    "Nothing can be said without the cost per click"
+   ],
+   "answer": 0,
+   "explain": "Break-even ROAS = 1 / 0.25 = 4. At 3, each euro of ads brings back only €0.75 of margin.",
+   "variants": [
+    {
+     "prompt": "Your margin is 50%. From which ROAS does a campaign start to earn money?",
+     "choices": [
+      "Above 2",
+      "Above 0.5",
+      "Above 1",
+      "Above 5"
+     ],
+     "answer": 0,
+     "explain": "1 / 0.50 = 2. A ROAS of 2 brings €2 of sales, so €1 of margin, which just pays for €1 of ads."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-1:x:2",
+   "unitId": "mkt-paid-1",
+   "prompt": "Campaign A has a ROAS of 6 on products with a 10% margin. Campaign B has a ROAS of 3 on products with a 50% margin. Which one makes money?",
+   "choices": [
+    "Only B",
+    "Only A",
+    "Both of them",
+    "Neither of them"
+   ],
+   "answer": 0,
+   "explain": "A brings €0.60 of margin per euro of ads: a loss. B brings €1.50: a gain. The best ROAS is not always the best campaign.",
+   "variants": [
+    {
+     "prompt": "You spend €500 on ads and sell for €2,000. The products cost you €1,400. What is left?",
+     "choices": [
+      "€100",
+      "€600",
+      "€1,500",
+      "€2,000"
+     ],
+     "answer": 0,
+     "explain": "2,000 - 1,400 - 500 = 100. The ROAS of 4 looks comfortable, but the profit is thin."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-1:x:3",
+   "unitId": "mkt-paid-1",
+   "prompt": "A plumber handles emergencies in one city, with a small budget. Where do they start?",
+   "choices": [
+    "Search ads on urgent local requests",
+    "A video campaign shown across the whole country",
+    "Banners on the most visited news sites",
+    "A month of sponsored posts for brand awareness"
+   ],
+   "answer": 0,
+   "explain": "A person with a leak is already searching. Search ads capture that demand; video and banners are better at creating a demand that does not exist yet.",
+   "variants": [
+    {
+     "prompt": "You launch a product that nobody knows and nobody searches for. Why will search ads alone disappoint?",
+     "choices": [
+      "There is almost no existing demand to capture",
+      "Search engines refuse ads for new products",
+      "Search ads always cost more than video ads for the same result",
+      "Search ads only work for local businesses"
+     ],
+     "answer": 0,
+     "explain": "Search ads answer requests. When the request does not exist, you first need to show the product, for example with video or social ads."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-1:x:4",
+   "unitId": "mkt-paid-1",
+   "prompt": "An ad promises “Trail shoes at -20%”. The click opens the home page of the store. What is the problem?",
+   "choices": [
+    "The page does not repeat the promise of the ad",
+    "The discount is too small to interest a runner",
+    "The home page is always slower than other pages",
+    "The ad should never mention a price or a discount"
+   ],
+   "answer": 0,
+   "explain": "Visitors have to search for what they were promised, and many leave. Send them to the trail shoes, with the discount visible.",
+   "variants": [
+    {
+     "prompt": "Many clicks, almost no sales, and an ad that announces “Free trial”. What do you check first?",
+     "choices": [
+      "Whether the landing page really offers the free trial",
+      "Whether the logo is large enough and well placed in the ad",
+      "Whether the name of the campaign contains the word trial",
+      "Whether the ads are also shown on weekends"
+     ],
+     "answer": 0,
+     "explain": "When clicks are good and sales are not, the break is often between the ad and the page. Message match is the first thing to verify."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-1:x:5",
+   "unitId": "mkt-paid-1",
+   "prompt": "A Meta campaign started two days ago. The cost per lead moves from €8 to €30. What do you do?",
+   "choices": [
+    "Wait for more results before you judge or edit it",
+    "Change the audience, the image and the budget today",
+    "Stop it, since a good campaign is stable from day one",
+    "Double the budget so that the cost comes down by itself"
+   ],
+   "answer": 0,
+   "explain": "Results move a lot during the learning phase. Several big changes at once restart it, and you no longer know what had an effect.",
+   "variants": [
+    {
+     "prompt": "Which habit keeps a campaign stuck in its learning phase?",
+     "choices": [
+      "Making large edits almost every day",
+      "Leaving it alone for a full week",
+      "Using more than one image or video in the ad group",
+      "Tracking conversions on the website"
+     ],
+     "answer": 0,
+     "explain": "Each important change can restart the learning. Group your edits, then give the campaign time to collect data."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-1:x:6",
+   "unitId": "mkt-paid-1",
+   "prompt": "A banner placed at the bottom of a page counts 100,000 impressions, but only 20% are viewable. What does it mean?",
+   "choices": [
+    "About 20,000 had a real chance to be seen",
+    "20,000 people clicked on the banner",
+    "80,000 impressions came from robots",
+    "20,000 people still remember the brand a week later"
+   ],
+   "answer": 0,
+   "explain": "Viewable means that at least half of the ad stayed on screen for a second (two for video). It is a chance to be seen, not proof of attention."
+  },
+  {
+   "kind": "order",
+   "key": "mkt-paid-1:x:7",
+   "unitId": "mkt-paid-1",
+   "prompt": "Put the launch of a first ad campaign in order.",
+   "steps": [
+    "Define the goal and what a sale is worth to you",
+    "Check that conversions are recorded on the site",
+    "Prepare a page that repeats the promise of the ad",
+    "Launch with a budget you can afford to test",
+    "Wait for enough data, then compare with your break-even point"
+   ],
+   "explain": "Without a goal and tracking, you cannot tell whether the campaign earns money. Tracking comes before spending."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:1",
+   "unitId": "mkt-paid-2",
+   "prompt": "What does Google say about Quality Score and the ad auction?",
+   "choices": [
+    "It is a diagnostic, not a value used in the auction",
+    "It is multiplied by the bid to give the Ad Rank",
+    "It sets the maximum price you may bid",
+    "It replaces the bid when two ads are equal"
+   ],
+   "answer": 0,
+   "explain": "Many courses still teach “bid x Quality Score”. Google states that the score is not an input in the auction. The auction uses its own quality signals, calculated at that moment.",
+   "variants": [
+    {
+     "prompt": "A keyword has a Quality Score of 4. What is the right use of this number?",
+     "choices": [
+      "See which of its three components to improve",
+      "Report it to management as the main result",
+      "Average it with all the other keywords",
+      "Delete the keyword as soon as it is under 5"
+     ],
+     "answer": 0,
+     "explain": "Google advises against treating it as a performance indicator or averaging it. Read expected CTR, ad relevance and landing page experience, then fix the weakest."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:2",
+   "unitId": "mkt-paid-2",
+   "prompt": "Your keyword shows “Landing page experience: below average”, and the two other components are above average. What do you do?",
+   "choices": [
+    "Improve the page: relevance, speed, clarity on mobile",
+    "Raise the bid until the ad reaches the very first position on the page",
+    "Write ten new headlines for the same ad",
+    "Add more keywords to the same ad group"
+   ],
+   "answer": 0,
+   "explain": "The diagnostic points to the page. New headlines act on expected CTR and ad relevance, which are already good."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:3",
+   "unitId": "mkt-paid-2",
+   "prompt": "You set a maximum CPC of €2. The report shows an average CPC of €1.30. Why?",
+   "choices": [
+    "You pay only what is needed to keep your place",
+    "Google gives a discount to new advertisers",
+    "The missing €0.70 is charged at the end of the month",
+    "Some of the clicks were free because of their quality"
+   ],
+   "answer": 0,
+   "explain": "The actual CPC is the amount needed to pass the thresholds and stay ahead of the next advertiser. Your maximum is a limit, not a price."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:4",
+   "unitId": "mkt-paid-2",
+   "prompt": "In a first-price auction, you bid €5 and the next bidder €3. What do you pay?",
+   "choices": [
+    "€5",
+    "€3",
+    "€3.01",
+    "€4"
+   ],
+   "answer": 0,
+   "explain": "In a first-price auction the winner pays its own bid. In a second-price auction, the price would be just above €3.",
+   "variants": [
+    {
+     "prompt": "Many programmatic exchanges moved from second-price to first-price auctions. What does it change for a buyer?",
+     "choices": [
+      "Bidding far above the real value now costs that full amount",
+      "The winner now pays the price of the second bidder",
+      "Bids are no longer needed to win an impression on a large site",
+      "Prices are fixed one year in advance with each site"
+     ],
+     "answer": 0,
+     "explain": "In a first-price auction, you pay what you bid. Buyers therefore lower their bids to what the impression is really worth."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:5",
+   "unitId": "mkt-paid-2",
+   "prompt": "Which path does an impression follow in open programmatic buying?",
+   "choices": [
+    "Publisher, SSP, ad exchange, DSP, advertiser",
+    "Publisher, DSP, ad exchange, SSP, advertiser",
+    "Advertiser, SSP, publisher, DSP, ad exchange",
+    "Ad exchange, publisher, advertiser, SSP, DSP"
+   ],
+   "answer": 0,
+   "explain": "SSP is on the side of the seller (supply), DSP on the side of the buyer (demand). The exchange runs the auction between them."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:6",
+   "unitId": "mkt-paid-2",
+   "prompt": "A brand wants 2 million impressions on one newspaper, at a fixed price, with no auction. What does it buy?",
+   "choices": [
+    "Programmatic Guaranteed",
+    "A private marketplace",
+    "An open auction",
+    "Header bidding"
+   ],
+   "answer": 0,
+   "explain": "Volume and price are agreed in advance. A private marketplace is still an auction, but only for invited buyers.",
+   "variants": [
+    {
+     "prompt": "A magazine invites eight luxury brands to bid on its best space. What is it?",
+     "choices": [
+      "A private marketplace",
+      "Programmatic Guaranteed",
+      "An open auction",
+      "Contextual targeting"
+     ],
+     "answer": 0,
+     "explain": "There is an auction, but by invitation. With Programmatic Guaranteed, the volume and price would be agreed in advance."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-paid-2:x:7",
+   "unitId": "mkt-paid-2",
+   "title": "A bargain that looks strange",
+   "scenario": "A brand buys cheap video ads on “premium news sites”. Report: 1 million impressions, click rate of 9%, almost all at night, and visits of 0 seconds. No sales.",
+   "steps": [
+    {
+     "prompt": "What do you suspect first?",
+     "choices": [
+      "Fake traffic made by robots",
+      "A creative that people love too much",
+      "A target audience that works at night",
+      "A price that is too low to convince"
+     ],
+     "answer": 0,
+     "feedback": "A very high click rate, regular night activity and visits of 0 seconds are classic signs of invalid traffic."
+    },
+    {
+     "prompt": "How do you check that the seller may represent these news sites?",
+     "choices": [
+      "Look for the seller in the ads.txt file of each site",
+      "Ask the seller for a larger discount",
+      "Compare the logos of the news sites",
+      "Count the followers of the news sites on social networks"
+     ],
+     "answer": 0,
+     "feedback": "A publisher lists its authorized sellers in this public file. A seller that is absent is a serious warning."
+    },
+    {
+     "prompt": "What do you change in the next campaign?",
+     "choices": [
+      "Fewer, verified sites, and results judged on sales",
+      "The same sites with twice the budget",
+      "The same sites, but only during the day and on weekdays",
+      "More sites, chosen by the lowest price"
+     ],
+     "answer": 0,
+     "feedback": "A short and controlled path costs more per impression, but reaches people. The lowest price is often where the fraud is."
+    }
+   ],
+   "explain": "Results too good to be true, sellers to verify, and a goal closer to the sale."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-2:x:8",
+   "unitId": "mkt-paid-2",
+   "prompt": "A Meta ad had a 2% click rate. Three weeks later: frequency 7, click rate 0.7%, higher costs. What do you do?",
+   "choices": [
+    "Show new creative to the same audience or widen it",
+    "Raise the bid to win back the lost clicks",
+    "Keep it, as people need time to get used to it",
+    "Remove the tracking code to start again"
+   ],
+   "answer": 0,
+   "explain": "High frequency and a falling click rate mean ad fatigue. The message is worn out, not the auction."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:1",
+   "unitId": "mkt-paid-3",
+   "prompt": "Your keyword is [marketing coach], in exact match. Which search can still show your ad?",
+   "choices": [
+    "coach for marketing",
+    "free marketing course",
+    "football coach near me",
+    "marketing agency prices"
+   ],
+   "answer": 0,
+   "explain": "Exact match covers searches with the same meaning, not only the same letters. A course or an agency is another need.",
+   "variants": [
+    {
+     "prompt": "Which keyword format reaches the widest range of searches?",
+     "choices": [
+      "running shoes",
+      "“running shoes”",
+      "[running shoes]",
+      "[shoes for running]"
+     ],
+     "answer": 0,
+     "explain": "Without punctuation, it is broad match. Quotes mean phrase match and brackets mean exact match."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:2",
+   "unitId": "mkt-paid-3",
+   "prompt": "An optician sells glasses. The report shows clicks for “wine glasses” and “drinking glasses”. What do you do?",
+   "choices": [
+    "Add these requests as negative keywords",
+    "Raise the bid on the keyword glasses",
+    "Move the keyword to broad match",
+    "Write “glasses” more often in the ad"
+   ],
+   "answer": 0,
+   "explain": "This is the example given by Google itself. Negative keywords stop the ad for a need that you do not serve.",
+   "variants": [
+    {
+     "prompt": "You exclude “flower” as a negative keyword. What should you know?",
+     "choices": [
+      "Excluding it does not block its plural or its synonyms",
+      "It also blocks every word with a similar meaning",
+      "It only takes effect after 30 days",
+      "It lowers the price of all your other keywords"
+     ],
+     "answer": 0,
+     "explain": "Negative keywords do not cover close variants. You need to add “flowers” as well if you want to exclude it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:3",
+   "unitId": "mkt-paid-3",
+   "prompt": "A good account follows a target CPA of €30. You suddenly lower the target to €10. What is the most likely result?",
+   "choices": [
+    "The ads show much less often",
+    "The same number of sales, three times cheaper",
+    "The ads move to the first position for every search",
+    "Google refuses to save the new target"
+   ],
+   "answer": 0,
+   "explain": "The target is a constraint. If few auctions can bring a sale at €10, the system stops entering many of them. Change a target in small steps."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:4",
+   "unitId": "mkt-paid-3",
+   "prompt": "A store sells socks at €8 and coats at €400. It uses a strategy that maximizes the number of conversions. What is the risk?",
+   "choices": [
+    "It may sell many socks and few coats",
+    "It may refuse to count every sale under €100",
+    "It may show only the most expensive coats",
+    "It may stop measuring the sales of socks"
+   ],
+   "answer": 0,
+   "explain": "All conversions count the same. By sending the value of each sale and aiming at a ROAS, you tell the system what matters.",
+   "variants": [
+    {
+     "prompt": "Before you use a target ROAS, what must be in place?",
+     "choices": [
+      "A reliable value recorded with each conversion",
+      "At least ten different campaigns in the same account",
+      "A logo approved by Google",
+      "The same price for all products"
+     ],
+     "answer": 0,
+     "explain": "The system aims at value. If the values are missing or wrong, it optimizes toward the wrong sales."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:5",
+   "unitId": "mkt-paid-3",
+   "prompt": "You set €20 a day in Google Ads. One day costs €37. What do you think?",
+   "choices": [
+    "It is allowed: a day can reach twice the average",
+    "It is a mistake that Google must refund",
+    "Someone must have changed the budget during the day",
+    "The campaign has no limit for the month"
+   ],
+   "answer": 0,
+   "explain": "The daily budget is an average. In most campaigns, one day can cost up to double, and the month stays below 30.4 times the daily amount."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-paid-3:x:6",
+   "unitId": "mkt-paid-3",
+   "title": "Performance Max looks brilliant",
+   "scenario": "An online store starts a Performance Max campaign. ROAS: 9. But total sales have not moved, and the brand campaign has lost half of its clicks.",
+   "steps": [
+    {
+     "prompt": "What probably explains the ROAS of 9?",
+     "choices": [
+      "The campaign takes searches for the brand name",
+      "The products have become better in one month",
+      "The budget is too low to be measured",
+      "The other campaign was badly named"
+     ],
+     "answer": 0,
+     "feedback": "People who type the brand name often buy anyway. The new campaign takes credit for sales that existed already."
+    },
+    {
+     "prompt": "Which setting do you use first?",
+     "choices": [
+      "Brand exclusions in Performance Max",
+      "A higher budget for Performance Max",
+      "A new logo in the asset group",
+      "A shorter list of products"
+     ],
+     "answer": 0,
+     "feedback": "With the brand excluded, the campaign must find other searches and other people. Its ROAS will drop, but it will tell you more."
+    },
+    {
+     "prompt": "What do you watch to decide whether it helps?",
+     "choices": [
+      "The total sales and margin of the store",
+      "The ROAS of this campaign alone",
+      "The number of impressions on YouTube",
+      "The score given to the assets"
+     ],
+     "answer": 0,
+     "feedback": "If total sales rise by more than the cost, the campaign adds something. Its own ROAS cannot prove it."
+    }
+   ],
+   "explain": "An excellent ROAS can come from sales that would have happened anyway."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:7",
+   "unitId": "mkt-paid-3",
+   "prompt": "A colleague follows a 2023 course and looks for Enhanced CPC in Search campaigns. What do you answer?",
+   "choices": [
+    "It was removed from Search and Display in March 2025",
+    "It is now called Performance Max",
+    "It is reserved for accounts that spend over €10,000",
+    "It only appears after the learning phase"
+   ],
+   "answer": 0,
+   "explain": "Google advises other strategies, such as maximizing conversions or their value. Always check the date of an ads course."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-3:x:8",
+   "unitId": "mkt-paid-3",
+   "prompt": "What is the best use of pinning in a responsive search ad?",
+   "choices": [
+    "Only for a text that must appear in every ad",
+    "On every headline, to keep full control",
+    "On the shortest headline, to save space",
+    "On the keywords, to improve the match type"
+   ],
+   "answer": 0,
+   "explain": "Pinning everything removes the combinations that the format can test. Keep it for a legal notice or a compulsory message."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:1",
+   "unitId": "mkt-paid-4",
+   "prompt": "Meta shows 190 purchases, your store 100. The pixel and the Conversions API both work. What do you check first?",
+   "choices": [
+    "Whether both send the same event ID for each order",
+    "Whether the store has forgotten 90 orders",
+    "Whether the ad budget has doubled",
+    "Whether the pixel is placed above the logo"
+   ],
+   "answer": 0,
+   "explain": "Without a shared event ID, the same purchase arrives twice and is counted twice. This is called deduplication.",
+   "variants": [
+    {
+     "prompt": "Why send conversions from the server as well as from the browser?",
+     "choices": [
+      "Some browser signals are blocked or lost",
+      "Server signals do not require any consent",
+      "The browser pixel is now forbidden by Meta",
+      "The ads become free above a certain volume"
+     ],
+     "answer": 0,
+     "explain": "Blockers, settings and network problems remove some browser signals. The server completes them, but consent rules still apply."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:2",
+   "unitId": "mkt-paid-4",
+   "prompt": "A brand installs the Conversions API to “avoid asking for consent”. What do you say?",
+   "choices": [
+    "Consent rules apply to server signals too",
+    "It is a good idea, since no cookie is used",
+    "It is allowed for shops with under 50 employees",
+    "It is allowed if the data stays under 30 days"
+   ],
+   "answer": 0,
+   "explain": "Changing the technical path does not change the law. If the purpose is advertising, the person’s choice must be respected."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:3",
+   "unitId": "mkt-paid-4",
+   "prompt": "What is an easy audience to exclude from an ad for a first purchase offer?",
+   "choices": [
+    "People who are already customers",
+    "People who use a mobile phone",
+    "People who visited the site yesterday",
+    "People who live in a large city"
+   ],
+   "answer": 0,
+   "explain": "A customer who sees a first purchase offer costs money for nothing, and may feel badly treated.",
+   "variants": [
+    {
+     "prompt": "A customer bought a sofa yesterday and still sees the ad for this sofa. What was forgotten?",
+     "choices": [
+      "Excluding recent buyers from the retargeting",
+      "Adding a frequency of at least ten views per person",
+      "Using a larger picture of the sofa",
+      "Writing the price in the ad"
+     ],
+     "answer": 0,
+     "explain": "Dynamic remarketing needs an exclusion of recent buyers. Otherwise you pay to annoy people."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:4",
+   "unitId": "mkt-paid-4",
+   "prompt": "You test two videos. The second has another opening, another offer, another music and another audience. It wins. What did you learn?",
+   "choices": [
+    "Not much: you cannot tell which change worked",
+    "The new opening is better than the old one",
+    "The new offer is better than the old one",
+    "The new audience is better than the old one"
+   ],
+   "answer": 0,
+   "explain": "With four changes, any of them could explain the gap. Change one important idea, and keep the rest the same."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:5",
+   "unitId": "mkt-paid-4",
+   "prompt": "A mattress brand targets very widely, and its ad opens with “Do you wake up with back pain?” What is the strategy?",
+   "choices": [
+    "The message selects the audience",
+    "The platform forbids health topics",
+    "The brand wants the lowest possible click rate",
+    "The brand limits the ad to doctors"
+   ],
+   "answer": 0,
+   "explain": "People who recognize themselves stop, and the system learns from them. The creative does part of the targeting. Health claims must still follow the platform rules."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:6",
+   "unitId": "mkt-paid-4",
+   "prompt": "A restaurant offers a €14 lunch menu. Which setting saves the most money?",
+   "choices": [
+    "Show the ads in the morning, close to the restaurant",
+    "Show the ads all night, in the whole country",
+    "Limit the ads to people who already ate today",
+    "Show the same ad ten times a day to each person"
+   ],
+   "answer": 0,
+   "explain": "Dayparting and local targeting fit the need: people choose lunch in the morning, near where they are.",
+   "variants": [
+    {
+     "prompt": "You want people to see an ad no more than three times a week. What do you use?",
+     "choices": [
+      "Frequency capping",
+      "Dayparting",
+      "Geofencing",
+      "A lookalike audience"
+     ],
+     "answer": 0,
+     "explain": "A cap limits how many times the same person sees the ad. Dayparting chooses the hours, not the number."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-paid-4:x:7",
+   "unitId": "mkt-paid-4",
+   "title": "Good ad, bad result",
+   "scenario": "A running brand tests an ad on Instagram. Many likes and comments, a high engagement ranking, but a low conversion ranking and few sales.",
+   "steps": [
+    {
+     "prompt": "What do the diagnostics tell you?",
+     "choices": [
+      "The ad attracts, but what comes after does not convince",
+      "The ad is not shown to enough people",
+      "The platform does not like the brand and hides its ads",
+      "The price of each impression is too low"
+     ],
+     "answer": 0,
+     "feedback": "Engagement is good, so the message works. The break comes after the click."
+    },
+    {
+     "prompt": "What do you check next?",
+     "choices": [
+      "The landing page: offer, price, speed, delivery costs",
+      "The number of followers of the brand",
+      "The hour at which the comments were written",
+      "The length of the brand name"
+     ],
+     "answer": 0,
+     "feedback": "These are the elements that people discover after the ad. A surprise there costs sales."
+    },
+    {
+     "prompt": "The page is correct, but commenters are mostly fans who will not buy. What do you try?",
+     "choices": [
+      "A message that shows who the product is for, and its price",
+      "A contest that asks for even more comments, likes and shares",
+      "A second ad with the same joke, filmed in another place",
+      "A lower image quality to look authentic"
+     ],
+     "answer": 0,
+     "feedback": "A clearer message brings fewer reactions, but from people who may buy. Judge it on sales, not on likes."
+    }
+   ],
+   "explain": "Engagement shows interest in the ad. Only sales show interest in the product."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-paid-4:x:8",
+   "unitId": "mkt-paid-4",
+   "prompt": "On an iPhone, many people refuse to be tracked by an app. What is the effect on your reports?",
+   "choices": [
+    "Some sales are missing or estimated",
+    "Your ads are no longer shown on iPhones",
+    "Every sale is counted twice",
+    "The price of the product goes up"
+   ],
+   "answer": 0,
+   "explain": "With App Tracking Transparency, the link between ad and purchase is weaker. Platforms fill some gaps with estimates, so compare with your real sales."
   }
  ]
 }

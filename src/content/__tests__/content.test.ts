@@ -6,7 +6,7 @@
 
 import { CATALOG, WORLDS, WORLD_BY_UNIT, contentFor, type Content } from '..';
 import { isAmbiguous, resolveUnitCards, shortDefinition, shownDefinition } from '../generate';
-import { MOVED_KEYS_SEO, MOVED_KEYS_V1_8 } from '@/game/migrations';
+import { MOVED_KEYS_MARKETING, MOVED_KEYS_SEO, MOVED_KEYS_V1_8 } from '@/game/migrations';
 
 import keysV12 from './keys-v1.2.json';
 
@@ -32,7 +32,7 @@ describe('le contenu', () => {
     const frozen = keysV12 as Record<string, string[]>;
     for (const [unitId, keys] of Object.entries(frozen)) {
       const now = new Set(c.exercisesOfUnit(unitId).map((e) => e.key));
-      expect({ unitId, missing: keys.filter((k) => !now.has(k) && !c.EXERCISE_BY_KEY.has(MOVED_KEYS_V1_8[k] ?? MOVED_KEYS_SEO[k])) }).toEqual({ unitId, missing: [] });
+      expect({ unitId, missing: keys.filter((k) => !now.has(k) && !c.EXERCISE_BY_KEY.has(MOVED_KEYS_V1_8[k] ?? MOVED_KEYS_SEO[k] ?? MOVED_KEYS_MARKETING[k])) }).toEqual({ unitId, missing: [] });
     }
   });
 

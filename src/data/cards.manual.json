@@ -4292,6 +4292,396 @@
    "alts": [
     "Questions, original content, access, measurement, correction, then start again."
    ]
+  },
+  {
+   "id": "marketing-x-roas-versus-profit",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "ROAS versus profit",
+   "definition": "ROAS compares ad spend with revenue, not with profit. A campaign can show a good ROAS and still lose money once the cost of the products is counted.",
+   "example": "€1,000 of ads brings €3,000 of sales, but the products cost €2,200: the campaign loses €200.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The gap between sales earned per euro of ads and what is really left after costs."
+   ]
+  },
+  {
+   "id": "marketing-x-break-even-roas",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Break-even ROAS",
+   "definition": "The ROAS at which a campaign neither earns nor loses money. Formula: 1 divided by the margin rate, before the cost of ads.",
+   "example": "With a 25% margin, 1 / 0.25 = 4: below a ROAS of 4, each sale loses money.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The minimum return on ads needed to cover the cost of what you sell."
+   ]
+  },
+  {
+   "id": "marketing-x-search-display-social-video",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "debutant",
+   "term": "Capturing or creating demand",
+   "definition": "A way to choose an ad channel. Search ads answer people who are already looking; display, social and video ads reach people who were not looking yet.",
+   "example": "A locksmith buys search ads. A new kind of drink that nobody looks for starts with video.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing between answering an existing need and making people aware of one."
+   ]
+  },
+  {
+   "id": "marketing-x-campaign-ad-group-ad",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "debutant",
+   "term": "Campaign, ad group, ad",
+   "definition": "The three levels of an ad account. The campaign sets the goal and budget, the ad group gathers a theme or an audience, and the ad is what people see.",
+   "example": "Campaign “Shoes”, ad group “Trail running”, three ads that each show a different benefit.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Budget and goal at the top, theme in the middle, message at the bottom."
+   ]
+  },
+  {
+   "id": "marketing-x-account-learning-phase",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Learning phase",
+   "definition": "The period after a launch or a big change when the platform tests who responds and results move a lot. Frequent edits can start it again.",
+   "example": "You change the budget and the audience every day: the cost per sale never settles.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Early days of unstable results, while the system still collects data."
+   ]
+  },
+  {
+   "id": "marketing-x-viewability",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Viewability",
+   "definition": "A measure of whether an ad had a chance to be seen. The common standard: at least half of its pixels on screen, for one second in display and two seconds in video.",
+   "example": "A banner at the very bottom of a page is loaded, but the reader leaves before scrolling to it: not viewable.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Half the ad on screen for a second or two, so that a person could notice it."
+   ]
+  },
+  {
+   "id": "marketing-x-ad-policies",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Ad policies",
+   "definition": "The rules that a platform checks before and during a campaign: banned or restricted products, misleading claims, image rights, and a landing page that works.",
+   "example": "An ad promises “Lose 10 kg in a week”: it is refused, and repeated cases can suspend the account.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What the platform allows you to advertise, and how."
+   ]
+  },
+  {
+   "id": "marketing-x-landing-page-match",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "debutant",
+   "term": "Message match",
+   "definition": "The page that opens after the click repeats the promise of the ad: same product, same offer, same words. Otherwise people think they are in the wrong place.",
+   "example": "The ad says “Trail shoes at -20%”, but the click opens the home page: most visitors leave.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Keeping the promise of the ad on the page people land on."
+   ]
+  },
+  {
+   "id": "marketing-x-actual-cpc",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Actual CPC",
+   "definition": "What you really pay for a click. It is often lower than your maximum bid, because Google charges only what is needed to pass the ad thresholds and beat the advertiser just below you.",
+   "example": "Your limit is €2, but €1.30 was enough to stay above the next ad: you pay €1.30.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The final price of a click, usually below the limit you had set."
+   ]
+  },
+  {
+   "id": "marketing-x-ads-txt",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "ads.txt",
+   "definition": "A public file on a publisher’s site that lists the companies allowed to sell its ad space. Buyers use it to avoid sellers who pretend to represent a famous site.",
+   "example": "A seller offers space on a big newspaper, but is not in the newspaper’s file: the buyer refuses.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A list of authorized sellers that a site publishes to fight fake ad space."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-safety-and-suitability",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Brand safety and suitability",
+   "definition": "Safety means keeping ads away from content that is harmful for any brand, such as hate or violence. Suitability goes further: it depends on the values and limits of each brand.",
+   "example": "Both a toy brand and a beer brand avoid hate speech; only the toy brand also avoids a page about parties.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Controlling what your ads appear next to: rules for everyone, then rules of your own."
+   ]
+  },
+  {
+   "id": "marketing-x-search-terms-report",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Search terms report",
+   "definition": "The Google Ads report that shows what people really typed before they saw your ad. It is used to find new keywords and requests to exclude.",
+   "example": "Your keyword is “accounting software”, and the report shows “accounting course free”: add an exclusion.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The list of real searches behind your ads, as opposed to the keywords you chose."
+   ]
+  },
+  {
+   "id": "marketing-x-keyword-cannibalization-in-ads",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "Overlapping campaigns",
+   "definition": "Several campaigns of the same account aim at the same searches. Budget and data are split, and it becomes hard to know which campaign works.",
+   "example": "A brand campaign and a Performance Max campaign both answer searches for the brand name.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When two of your own campaigns compete for the same requests."
+   ]
+  },
+  {
+   "id": "marketing-x-responsive-search-ads",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "debutant",
+   "term": "Responsive search ads",
+   "definition": "Search ads for which you provide several headlines and descriptions. Google tests combinations and shows the ones that suit each search. You can pin a text to a fixed position.",
+   "example": "You write 12 headlines; one person sees the price and the delivery time, another sees the guarantee.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "You supply the pieces of text, and Google assembles the ad."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-max-for-search",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "AI Max for Search",
+   "definition": "An option for Search campaigns that widens the searches covered and adapts texts and landing pages with AI. Dynamic Search Ads campaigns move to it automatically from February 2027.",
+   "example": "A hotel turns it on and appears for “quiet room near the station”, a phrase absent from its keywords.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Google’s layer of AI for Search campaigns: wider matching and adapted ads."
+   ]
+  },
+  {
+   "id": "marketing-x-pmax-control",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "Performance Max controls",
+   "definition": "The settings that guide an automated Google campaign: brand exclusions, negative keywords, search themes, placement exclusions, and the quality of the assets and data you supply.",
+   "example": "A store excludes its own brand name, so that the campaign looks for new customers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How to keep a hand on a campaign that chooses channels and audiences by itself."
+   ]
+  },
+  {
+   "id": "marketing-x-smart-bidding",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Smart Bidding",
+   "definition": "Google’s automated bids, set at each auction to get conversions or conversion value. They use signals such as device, place, time and wording, and depend on reliable conversion tracking.",
+   "example": "Two people type the same words. The system bids more for the one who seems closer to buying.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Bids calculated by Google for each search, to reach a goal in conversions or in value."
+   ]
+  },
+  {
+   "id": "marketing-x-enhanced-cpc-retirement",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "Enhanced CPC",
+   "definition": "An old Google Ads option that adjusted manual bids. It ended for Search and Display campaigns in the week of 31 March 2025; campaigns still using it moved to manual CPC.",
+   "example": "An old course tells you to choose it, but it is no longer in the list of bid strategies.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A half-manual bid strategy that Google removed from Search and Display in March 2025."
+   ]
+  },
+  {
+   "id": "marketing-x-conversion-values",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Conversion values",
+   "definition": "The amount given to each conversion, so that bids can aim at value and not only at volume. Without them, a €10 sale and a €1,000 sale count the same.",
+   "example": "A quote request is worth €50, and a newsletter sign-up €2: the system then looks for more quotes.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Telling the platform how much each result is worth to you."
+   ]
+  },
+  {
+   "id": "marketing-x-budget-pacing",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Average daily budget",
+   "definition": "In Google Ads, an average and not a fixed limit. One day can cost up to twice this amount, but the month is limited to 30.4 times the daily budget in most campaigns.",
+   "example": "With €20 a day, a busy Monday can cost €40; the month still stays under €608.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The daily amount you set, which Google balances over the month."
+   ]
+  },
+  {
+   "id": "marketing-x-event-deduplication",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "Event deduplication",
+   "definition": "Making sure that one purchase sent both by the browser pixel and by the server is counted once. Both signals carry the same event name and the same event ID.",
+   "example": "100 orders, but the platform shows 190 purchases: the two signals probably have different IDs.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Merging two signals of the same action, so that it is not counted twice."
+   ]
+  },
+  {
+   "id": "marketing-x-broad-targeting",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Broad targeting",
+   "definition": "Giving the platform very few limits, such as country and age, and letting its system find buyers from your results. It needs good conversion data and a clear message.",
+   "example": "A mattress brand targets all adults in France; the ad itself speaks to people with back pain.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Few audience settings, with the algorithm left to look for the right people."
+   ]
+  },
+  {
+   "id": "marketing-x-app-tracking-transparency",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "App Tracking Transparency",
+   "definition": "Apple’s rule for apps: they must ask permission before tracking a person across the apps and websites of other companies. When people refuse, ad platforms see fewer conversions.",
+   "example": "“Allow this app to track your activity?” The person refuses: the purchase is harder to link to the ad.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The permission request that iPhone apps must show before following you elsewhere."
+   ]
+  },
+  {
+   "id": "marketing-x-creative-testing",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Creative testing",
+   "definition": "Comparing ads in a planned way: a clear hypothesis, similar conditions and enough results. Change one important idea at a time if you want to know what made the difference.",
+   "example": "Same video and offer, two different first sentences: the gap comes from the opening.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Learning which ad idea works, by isolating what you change."
+   ]
+  },
+  {
+   "id": "marketing-x-creative-as-targeting",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Creative as targeting",
+   "definition": "The idea that the message itself selects the audience. The people concerned stop and react, and the platform then shows the ad to similar people.",
+   "example": "“Do you teach a class of 30 pupils?” Teachers stop, others scroll past.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When the words and images of an ad decide who responds to it."
+   ]
+  },
+  {
+   "id": "marketing-x-ad-relevance-diagnostics",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "avance",
+   "term": "Ad relevance diagnostics",
+   "definition": "Three rankings from Meta that compare your ad with others aimed at the same audience: quality, engagement rate and conversion rate. They help you find a weak point, not judge profit.",
+   "example": "Good engagement but a low conversion ranking: people like the ad, and the page or offer does not follow.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Meta’s comparison of your ad with its rivals, on quality, engagement and conversion."
+   ]
   }
  ]
 }

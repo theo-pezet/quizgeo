@@ -1736,13 +1736,13 @@
    "topic": "paid",
    "level": null,
    "term": "Lookalike Audience",
-   "definition": "An audience created by an ad platform that shares similar characteristics with your existing customers.",
+   "definition": "An audience that an ad platform builds from people who resemble your customers. On Meta, automated campaigns now often treat it as a suggestion and may look beyond it.",
    "example": "Asking Facebook to find 1 million people who \"look like\" your current top 10% of buyers.",
    "tags": [
     "#Paid_Ads"
    ],
    "alts": [
-    "A group of new people that an ad platform finds because they resemble your current customers."
+    "People with a profile similar to your buyers, found by the platform from a list you provide."
    ]
   },
   {
@@ -2385,14 +2385,14 @@
    "topic": "paid",
    "level": null,
    "term": "Ad Rank",
-   "definition": "The value Google Ads computes at each auction to decide whether your ad shows and in which position. Simplified formula: Bid Amount * Quality Score (Google also factors in thresholds, search context and the impact of assets).",
-   "example": "Winning the top spot on Google Search even with a lower bid because your ad is more relevant.",
+   "definition": "The set of values that Google Ads calculates at each auction to decide whether your ad shows, and where. It combines your bid, ad quality, the context of the search and other factors.",
+   "example": "A rival bids more, but your ad is more useful for this search: yours can still appear above.",
    "tags": [
     "#Paid_Ads"
    ],
-   "cloze": "The value Google Ads computes at each auction to decide whether your ad shows and in which position. Simplified formula: {{c1::Bid Amount * Quality Score}} (Google also factors in thresholds, search context and the impact of assets).",
+   "cloze": "The set of values that Google Ads calculates at each auction to decide {{c1::whether your ad shows, and where}}. It combines your bid, ad quality, the context of the search and other factors.",
    "alts": [
-    "The score Google computes at each auction, mainly from bid and ad quality, to set whether and where an ad appears."
+    "What Google computes for each search to choose which ads appear, and in what order."
    ]
   },
   {
@@ -2401,13 +2401,13 @@
    "topic": "paid",
    "level": null,
    "term": "Quality Score",
-   "definition": "A 1 to 10 rating Google Ads gives each keyword to estimate how relevant your ads and landing page are. The higher it is, the less you pay for the same position.",
-   "example": "Improving your landing page speed to increase your Quality Score and lower your CPC.",
+   "definition": "A diagnostic score from 1 to 10 that Google Ads gives to a keyword, to show how your ad and page compare with other advertisers. It is not used in the auction: it only helps you find what to improve.",
+   "example": "A 3 out of 10 with “Landing page experience: below average” tells you to work on the page first.",
    "tags": [
     "#Paid_Ads"
    ],
    "alts": [
-    "A rating from 1 to 10 that Google gives a keyword based on the relevance of the ad and landing page."
+    "A grade out of 10 that shows where an ad or its page is weaker than others. It does not enter the auction."
    ]
   },
   {
@@ -3180,13 +3180,13 @@
    "topic": "paid",
    "level": null,
    "term": "Dynamic Search Ads (DSA)",
-   "definition": "Ads that Google automatically generates based on the content of your website.",
+   "definition": "Search ads that Google creates from the content of your website: it chooses the searches, the headline and the page. These campaigns move automatically to AI Max from February 2027.",
    "example": "Google seeing a new product on your site and creating an ad for it without you targeting keywords.",
    "tags": [
     "#Paid_Ads"
    ],
    "alts": [
-    "Search ads whose headlines and targeting Google builds from the content of your site."
+    "Search ads made from your site rather than from keywords, now being replaced by AI Max."
    ]
   },
   {
@@ -5676,7 +5676,7 @@
     "#Paid_Ads"
    ],
    "alts": [
-    "Reaching people based on their lasting hobbies and passions."
+    "Reaching people because of the topics they like and follow over time."
    ]
   },
   {
@@ -9025,7 +9025,7 @@
    "level": null,
    "term": "CPV",
    "definition": "Cost Per View. A bidding method for video campaigns where you pay per view; the threshold depends on the platform (30 seconds or an interaction on YouTube, a few seconds on Meta or TikTok).",
-   "example": "Paying $0.10 every time someone watches your YouTube ad for at least 30 seconds.",
+   "example": "Paying $0.10 for each view of your YouTube ad that lasts at least 30 seconds, or to the end if it is shorter.",
    "tags": []
   },
   {
