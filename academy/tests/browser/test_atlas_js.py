@@ -4096,3 +4096,758 @@ def test_atlas_js_skill_passport_prior_independent_survives_solution_consultatio
     assert jspage.locator("#atlasPassportHistory li").count() == 2
     assert "no saved attempts" in jspage.inner_text("#atlasPassportExperimentalHistory")
     assert jspage.errors == []
+
+
+# --- ATLAS JS DOM CURRICULUM 01: Module 3 experimental preview helpers ------
+
+DOM_MODULE3_ALTERNATIVES = {
+    "atlas.js-dom-selecting": (
+        "const title = document.querySelector('#shop-title');\n"
+        "const subtitle = document.querySelector('p.subtitle');\n"
+        "const firstHeading = document.querySelector('H2');\n"
+        "title.textContent = 'Harbor & Pine Workshop';\n"
+        "subtitle.textContent = 'Fictional outdoor furniture workshop';\n"
+        "firstHeading.textContent = 'Featured: Ash lounge chair';\n"
+    ),
+    "atlas.js-dom-updating": (
+        "const name = document.querySelector('#product-name').textContent;\n"
+        "const price = document.querySelector('.price');\n"
+        "const stock = document.querySelector('#stock-status');\n"
+        "document.querySelector('#cart-title').textContent = 'Cart for ' + name;\n"
+        "price.textContent = 'Unit price: 40 \u20ac';\n"
+        "stock.textContent = 'Stock status: ' + stock.textContent;\n"
+    ),
+    "atlas.js-dom-classes": (
+        "const product = document.querySelector('#product');\n"
+        "product.classList.toggle('featured', true);\n"
+        "const stock = document.querySelector('#stock-status');\n"
+        "stock.classList.toggle('muted', false);\n"
+        "stock.classList.toggle('available', true);\n"
+        "const note = document.querySelector('#cart-note');\n"
+        "note.classList.remove('muted');\n"
+    ),
+    "atlas.js-dom-events": (
+        "function showAdded() {\n"
+        "  const status = document.querySelector('#cart-status');\n"
+        "  status.textContent = 'Item added to cart.';\n"
+        "  status.classList.remove('muted');\n"
+        "  status.classList.add('highlight');\n"
+        "}\n"
+        "document.querySelector('#add-item').addEventListener('click', showAdded);\n"
+    ),
+    "atlas.js-dom-state": (
+        "const addButton = document.querySelector('#add-item');\n"
+        "const removeButton = document.querySelector('#remove-item');\n"
+        "const quantityDisplay = document.querySelector('#cart-quantity');\n"
+        "const totalDisplay = document.querySelector('#cart-total');\n"
+        "const status = document.querySelector('#cart-status');\n"
+        "const note = document.querySelector('#cart-note');\n"
+        "const cart = document.querySelector('#cart');\n"
+        "const UNIT_PRICE = 40;\n"
+        "let quantity = 0;\n"
+        "function renderCart() {\n"
+        "  quantityDisplay.textContent = 'Quantity: ' + quantity;\n"
+        "  totalDisplay.textContent = 'Total: ' + quantity * UNIT_PRICE + ' \u20ac';\n"
+        "  if (quantity === 0) {\n"
+        "    status.textContent = 'Cart is empty.';\n"
+        "    note.textContent = 'Add an item to start.';\n"
+        "  } else if (quantity === 1) {\n"
+        "    status.textContent = '1 item in cart.';\n"
+        "    note.textContent = 'Add one more item for a discount.';\n"
+        "  } else {\n"
+        "    status.textContent = quantity + ' items in cart.';\n"
+        "    note.textContent = 'Quantity discount available.';\n"
+        "  }\n"
+        "  if (quantity === 0) {\n"
+        "    cart.classList.add('empty');\n"
+        "    cart.classList.remove('filled');\n"
+        "    status.classList.add('muted');\n"
+        "    status.classList.remove('highlight');\n"
+        "    note.classList.add('muted');\n"
+        "  } else {\n"
+        "    cart.classList.remove('empty');\n"
+        "    cart.classList.add('filled');\n"
+        "    status.classList.remove('muted');\n"
+        "    status.classList.add('highlight');\n"
+        "    note.classList.remove('muted');\n"
+        "  }\n"
+        "}\n"
+        "addButton.addEventListener('click', function () {\n"
+        "  quantity += 1;\n"
+        "  renderCart();\n"
+        "});\n"
+        "removeButton.addEventListener('click', function () {\n"
+        "  if (quantity > 0) {\n"
+        "    quantity -= 1;\n"
+        "  }\n"
+        "  renderCart();\n"
+        "});\n"
+    ),
+    "atlas.js-dom-debugging": (
+        "const addButton = document.querySelector('#add-item');\n"
+        "const removeButton = document.querySelector('#remove-item');\n"
+        "const resetButton = document.querySelector('#reset-cart');\n"
+        "const quantityDisplay = document.querySelector('#cart-quantity');\n"
+        "const totalDisplay = document.querySelector('#cart-total');\n"
+        "const status = document.querySelector('#cart-status');\n"
+        "const note = document.querySelector('#cart-note');\n"
+        "const cart = document.querySelector('#cart');\n"
+        "const UNIT_PRICE = 40;\n"
+        "let quantity = 0;\n"
+        "function renderCart() {\n"
+        "  quantityDisplay.textContent = 'Quantity: ' + quantity;\n"
+        "  totalDisplay.textContent = 'Total: ' + quantity * UNIT_PRICE + ' \u20ac';\n"
+        "  if (quantity === 0) {\n"
+        "    status.textContent = 'Cart is empty.';\n"
+        "    note.textContent = 'Add an item to start.';\n"
+        "  } else if (quantity === 1) {\n"
+        "    status.textContent = '1 item in cart.';\n"
+        "    note.textContent = 'Add one more item for a discount.';\n"
+        "  } else {\n"
+        "    status.textContent = quantity + ' items in cart.';\n"
+        "    note.textContent = 'Quantity discount available.';\n"
+        "  }\n"
+        "  if (quantity === 0) {\n"
+        "    cart.classList.add('empty');\n"
+        "    cart.classList.remove('filled');\n"
+        "    cart.classList.remove('discount');\n"
+        "    status.classList.add('muted');\n"
+        "    status.classList.remove('highlight');\n"
+        "    note.classList.add('muted');\n"
+        "    note.classList.remove('discount');\n"
+        "  } else {\n"
+        "    cart.classList.remove('empty');\n"
+        "    cart.classList.add('filled');\n"
+        "    status.classList.remove('muted');\n"
+        "    status.classList.add('highlight');\n"
+        "    note.classList.remove('muted');\n"
+        "    if (quantity >= 2) {\n"
+        "      cart.classList.add('discount');\n"
+        "      note.classList.add('discount');\n"
+        "    } else {\n"
+        "      cart.classList.remove('discount');\n"
+        "      note.classList.remove('discount');\n"
+        "    }\n"
+        "  }\n"
+        "}\n"
+        "addButton.addEventListener('click', function () {\n"
+        "  quantity += 1;\n"
+        "  renderCart();\n"
+        "});\n"
+        "removeButton.addEventListener('click', function () {\n"
+        "  if (quantity > 0) {\n"
+        "    quantity -= 1;\n"
+        "  }\n"
+        "  renderCart();\n"
+        "});\n"
+        "resetButton.addEventListener('click', function () {\n"
+        "  quantity = 0;\n"
+        "  renderCart();\n"
+        "});\n"
+    ),
+}
+DOM_MODULE3_ALTERNATIVES["atlas.js-dom-interactive-cart"] = DOM_MODULE3_ALTERNATIVES["atlas.js-dom-debugging"]
+
+
+def dom_content(p):
+    return p.evaluate("""async () => {
+      const m = await import('/atlas/js-dom-curriculum.mjs');
+      const items = {};
+      for (const item of m.ATLAS_JS_DOM_WORK_ITEMS) {
+        items[item.id] = {
+          id: item.id,
+          kind: item.kind,
+          number: item.number,
+          version: item.version,
+          title: item.title,
+          summary: item.summary,
+          brief: item.brief,
+          explanation: item.explanation,
+          solutionExplanation: item.solutionExplanation,
+          guidedExample: {
+            title: item.guidedExample.title,
+            code: item.guidedExample.code,
+            expectedOutput: item.guidedExample.expectedOutput,
+            note: item.guidedExample.note,
+          },
+          starterCode: item.starterCode,
+          solutionCode: item.solutionCode,
+          hints: [...item.hints],
+          skills: [...(item.skills ?? [item.skill])],
+          tests: item.tests.map((t) => ({ id: t.id, label: t.label, description: t.description })),
+          objectives: [...item.objectives],
+          prerequisites: [...item.prerequisites],
+          tasks: [...item.tasks],
+          evaluationRef: item.evaluationRef,
+          scenarioCounts: { fixed: item.scenarioCounts.fixed, generated: item.scenarioCounts.generated },
+        };
+      }
+      return {
+        items,
+        module: {
+          id: m.ATLAS_JS_DOM_MODULE_ID,
+          title: m.ATLAS_JS_DOM_MODULE.title,
+          version: m.ATLAS_JS_DOM_VERSION,
+          policy: m.ATLAS_JS_DOM_POLICY,
+          contract: m.ATLAS_JS_DOM_CONTRACT,
+          activityIds: [...m.ATLAS_JS_DOM_MODULE.activityIds],
+          projectId: m.ATLAS_JS_DOM_MODULE.projectId,
+        },
+        skills: { ...m.ATLAS_JS_DOM_SKILLS },
+        referentials: Object.keys(m.ATLAS_JS_DOM_REFERENTIALS),
+      };
+    }""")
+
+
+def select_dom_activity(p, item_id):
+    current = p.input_value("#atlasJsDomActivity")
+    p.select_option("#atlasJsDomActivity", item_id)
+    if current == item_id:
+        preview_src = p.locator("#atlasJsPreview").get_attribute("srcdoc") or ""
+        if "cart-quantity" not in preview_src:
+            # The freshly opened workspace still shows the pilot demo while
+            # the first Module 3 option is preselected; load its starter to
+            # enter Module 3 scope explicitly (same pattern as Module 2).
+            p.click("#atlasJsLoadDomStarter")
+    wait_until(
+        p,
+        f"document.getElementById('atlasJsDomActivity')?.value === {json.dumps(item_id)} && "
+        f"document.getElementById('atlasJsDomActivityMeta')?.innerText.includes({json.dumps(item_id)}) && "
+        "(document.getElementById('atlasJsPreview')?.getAttribute('srcdoc') || '').includes('cart-quantity')",
+    )
+
+
+def dom_snapshot(p):
+    return p.evaluate("""() => {
+      const overall = document.getElementById('atlasJsDomEvaluationOverall');
+      const solution = document.getElementById('atlasJsDomSolution');
+      return {
+        activity: document.getElementById('atlasJsDomActivity')?.value || null,
+        activityTitle: document.getElementById('atlasJsDomActivityTitle')?.innerText || '',
+        meta: document.getElementById('atlasJsDomActivityMeta')?.innerText || '',
+        objectives: document.getElementById('atlasJsDomActivityObjectives')?.innerText || '',
+        prerequisites: document.getElementById('atlasJsDomActivityPrerequisites')?.innerText || '',
+        activityExplanation: document.getElementById('atlasJsDomActivityExplanation')?.innerText || '',
+        guidedCode: document.getElementById('atlasJsDomGuidedExampleCode')?.textContent || '',
+        guidedNote: document.getElementById('atlasJsDomGuidedExampleNote')?.innerText || '',
+        brief: document.getElementById('atlasJsDomActivityBrief')?.innerText || '',
+        tasks: document.getElementById('atlasJsDomActivityTasks')?.innerText || '',
+        tests: [...document.querySelectorAll('#atlasJsDomActivityTests li')].map((li) => li.innerText),
+        hints: [...document.querySelectorAll('#atlasJsDomActivityHints p[id^="atlasJsDomHint"]')].map((el) => el.innerText),
+        hintLabel: document.getElementById('atlasJsShowDomHint')?.innerText || '',
+        hintDisabled: Boolean(document.getElementById('atlasJsShowDomHint')?.disabled),
+        hintCount: document.getElementById('atlasJsDomHintCount')?.dataset.hintsUsed || null,
+        solutionCode: document.getElementById('atlasJsDomSolutionCode')?.textContent || '',
+        solutionExplanation: document.getElementById('atlasJsDomSolutionExplanation')?.textContent || '',
+        solutionWrapper: solution ? {
+          open: solution.dataset.solutionOpen,
+          consulted: solution.dataset.solutionConsulted,
+          consultations: solution.dataset.solutionConsultations,
+        } : null,
+        toggleExists: Boolean(document.getElementById('atlasJsDomToggleSolution')),
+        toggleText: document.getElementById('atlasJsDomToggleSolution')?.innerText || '',
+        toggleExpanded: document.getElementById('atlasJsDomToggleSolution')?.getAttribute('aria-expanded') || null,
+        toggleControls: document.getElementById('atlasJsDomToggleSolution')?.getAttribute('aria-controls') || null,
+        toggleDisabled: Boolean(document.getElementById('atlasJsDomToggleSolution')?.disabled),
+        contentHidden: (() => { const el = document.getElementById('atlasJsDomSolutionContent'); return el ? Boolean(el.hidden) : null; })(),
+        solutionNotice: document.getElementById('atlasJsDomSolutionNotice')?.innerText || '',
+        status: overall?.dataset.domStatus || null,
+        outcome: overall?.dataset.domOutcome || null,
+        seed: overall?.dataset.domSeed || null,
+        hintsUsed: overall?.dataset.hintsUsed || null,
+        overallSolutionConsulted: overall?.dataset.solutionConsulted || null,
+        overallSolutionConsultations: overall?.dataset.solutionConsultations || null,
+        durableCredit: overall?.dataset.durableCredit || null,
+        persisted: overall?.dataset.persisted || null,
+        overall: overall?.innerText || '',
+        evaluationExplanation: document.getElementById('atlasJsDomEvaluationExplanation')?.innerText || '',
+        checks: [...document.querySelectorAll('#atlasJsDomChecks li')].map((li) => ({
+          id: li.dataset.checkId, status: li.dataset.checkStatus, text: li.innerText,
+        })),
+        skills: [...document.querySelectorAll('#atlasJsDomSkills li')].map((li) => ({
+          id: li.dataset.skillId, status: li.dataset.skillStatus, text: li.innerText,
+        })),
+        rows: [...document.querySelectorAll('#atlasJsDomTests li')].map((li) => ({
+          id: li.dataset.testId,
+          status: li.dataset.testStatus,
+          kind: li.dataset.scenarioKind,
+          checkId: li.dataset.checkId,
+          label: li.querySelector('[data-test-label]')?.innerText || '',
+          text: li.innerText || '',
+        })),
+        notice: document.getElementById('atlasJsDomEvaluationNotice')?.innerText || '',
+        empty: Boolean(document.getElementById('atlasJsDomEvaluationEmpty')),
+        running: Boolean(document.getElementById('atlasJsDomEvaluationRunning')),
+        version: document.getElementById('atlasJsDomEvaluationVersion')?.innerText || '',
+        previewNote: document.getElementById('atlasJsDomPreviewNote')?.innerText || '',
+        previewStatus: document.getElementById('atlasJsPreviewStatus')?.innerText || '',
+        code: document.getElementById('atlasJsCode')?.value || '',
+        evalPanelText: document.getElementById('atlasJsDomEvaluationPanel')?.innerText || '',
+        modulePanelText: document.getElementById('atlasJsModule3Panel')?.innerText || '',
+        discard: document.getElementById('atlasJsDiscardNotice')?.innerText || '',
+        runSummary: document.getElementById('atlasJsResultSummary')?.innerText || '',
+        runStatus: document.getElementById('atlasJsResultSummary')?.dataset.resultStatus || null,
+        runError: document.getElementById('atlasJsError')?.innerText || '',
+        runConsole: [...document.querySelectorAll('#atlasJsConsole li')].map((li) => li.innerText),
+        pilotOverallCount: document.querySelectorAll('#atlasJsEvaluationOverall').length,
+        curriculumOverallCount: document.querySelectorAll('#atlasJsCurriculumEvaluationOverall').length,
+      };
+    }""")
+
+
+def run_dom_tests(p, code=None, activity=None, timeout=45000):
+    if activity is not None:
+        select_dom_activity(p, activity)
+    if code is not None:
+        p.fill("#atlasJsCode", code)
+    wait_until(p, "!document.getElementById('atlasJsDomRunTests')?.disabled")
+    p.click("#atlasJsDomRunTests")
+    wait_until(
+        p,
+        "(() => { const run = document.getElementById('atlasJsDomRunTests'); const running = document.getElementById('atlasJsDomEvaluationRunning'); "
+        "const overall = document.getElementById('atlasJsDomEvaluationOverall'); const notice = document.getElementById('atlasJsDomEvaluationNotice'); "
+        "const error = document.getElementById('atlasJsError'); return Boolean(run && !run.disabled && !running && (overall || notice || error)); })()",
+        timeout=timeout,
+    )
+    return dom_snapshot(p)
+
+
+def dom_preview_state(p):
+    deadline = time.time() + 10
+    last = None
+    while time.time() < deadline:
+        try:
+            element = p.query_selector("#atlasJsPreview")
+            frame = element.content_frame() if element is not None else None
+            if frame is None:
+                last = "preview iframe or content frame not ready"
+            else:
+                state = frame.evaluate("""() => {
+                  const quantity = document.querySelector('#cart-quantity');
+                  if (!quantity) return { ready: false };
+                  const cart = document.querySelector('#cart');
+                  const status = document.querySelector('#cart-status');
+                  const note = document.querySelector('#cart-note');
+                  return {
+                    ready: true,
+                    quantity: quantity.textContent,
+                    total: document.querySelector('#cart-total')?.textContent ?? null,
+                    status: status?.textContent ?? null,
+                    note: note?.textContent ?? null,
+                    cartClass: cart?.getAttribute('class') || '',
+                    statusClass: status?.getAttribute('class') || '',
+                    noteClass: note?.getAttribute('class') || '',
+                    shopTitle: document.querySelector('#shop-title')?.textContent ?? null,
+                    productName: document.querySelector('#product-name')?.textContent ?? null,
+                    addCount: document.querySelectorAll('#add-item').length,
+                    scriptCount: document.querySelectorAll('script').length,
+                    imgCount: document.querySelectorAll('img').length,
+                    svgCount: document.querySelectorAll('svg').length,
+                    iframeCount: document.querySelectorAll('iframe').length,
+                    csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') || '',
+                    bodyHtml: document.body?.innerHTML || '',
+                    xss: window.__atlasXss ?? null,
+                  };
+                }""")
+                if state.get("ready"):
+                    return frame, state
+                last = "Module 3 preview document not ready"
+        except Exception as exc:
+            last = exc
+        time.sleep(0.05)
+    raise AssertionError(f"Module 3 JavaScript preview frame not found; last={last!r}")
+
+
+def get_atlas_db_state(p):
+    return atlas_db_state(p)
+
+
+def test_dom_module3_official_solutions_ui_preview_and_reference_evidence(jspage):
+    """ATLAS JS DOM CURRICULUM 01: the Module 3 experimental preview exposes six
+    progressive DOM activities and the interactive cart mini-project; every
+    official solution passes real controlled-click scenarios through the
+    isolated Runner, and the sanitized preview matches the last observed
+    scenario with no learner script."""
+    open_js_workspace(jspage)
+    content = dom_content(jspage)
+    items = content["items"]
+    assert list(items.keys()) == [
+        "atlas.js-dom-selecting",
+        "atlas.js-dom-updating",
+        "atlas.js-dom-classes",
+        "atlas.js-dom-events",
+        "atlas.js-dom-state",
+        "atlas.js-dom-debugging",
+        "atlas.js-dom-interactive-cart",
+    ]
+    assert content["module"]["title"] == "Module 3 - JavaScript DOM & Events"
+    assert content["module"]["version"] == "atlas-js-module3@1"
+    assert content["module"]["policy"] == "atlas-js-module3-experimental@1"
+    assert content["module"]["contract"] == "atlas-js-dom-curriculum@1"
+    assert content["module"]["activityIds"] == list(items.keys())[:6]
+    assert content["module"]["projectId"] == "atlas.js-dom-interactive-cart"
+    assert len(content["referentials"]) == 7
+    assert jspage.locator("#atlasJsDomActivity option").count() == 7
+    assert jspage.locator("#atlasJsDomRunTests").inner_text() == "Run tests"
+    # The existing Module 2 panel and primary action remain intact and separate.
+    assert jspage.locator("#atlasJsModule2Panel").count() == 1
+    assert "Module 2" in jspage.inner_text("#atlasJsModule2Panel")
+    assert jspage.locator("#atlasJsCurriculumRunTests").count() == 1
+    module_text = jspage.inner_text("#atlasJsModule3Panel")
+    for fragment in (
+        "Module 3",
+        "Experimental preview",
+        "no persistence",
+        "no durable credit",
+        "Interactions are controlled by the host",
+        "contains no learner JavaScript",
+        "no Module 3 referential enters the durable Skill passport",
+    ):
+        assert fragment in module_text, fragment
+
+    initial = dom_snapshot(jspage)
+    assert initial["activity"] == "atlas.js-dom-selecting"
+    assert "Activity 1 of 6" in initial["meta"] and "Version 1" in initial["meta"]
+    assert "atlas:atlas.js-dom-selecting@1" in initial["meta"]
+    assert "web.js-dom-select.apply" in initial["meta"]
+    assert "id" in initial["objectives"].lower()
+    assert "Module 2" in initial["prerequisites"]
+    assert "querySelector" in initial["activityExplanation"]
+    assert "querySelector" in initial["guidedCode"] and initial["guidedNote"]
+    assert "Harbor & Pine" in initial["brief"]
+    assert "subtitle" in initial["tasks"]
+    assert len(initial["tests"]) == 2
+    assert initial["hints"] == []
+    assert initial["hintLabel"] == "Show hint 1 of 3" and initial["hintDisabled"] is False
+    assert "querySelector('#shop-title').textContent" in initial["solutionCode"]
+    assert len(initial["solutionExplanation"]) > 40
+    assert initial["solutionWrapper"] == {"open": "false", "consulted": "false", "consultations": "0"}
+    assert initial["toggleExists"] and initial["contentHidden"] is True
+    assert initial["empty"] is True and initial["rows"] == [] and initial["status"] is None
+    assert initial["pilotOverallCount"] == 0 and initial["curriculumOverallCount"] == 0
+    assert "atlas-js-dom-curriculum@1" in initial["version"]
+    assert "atlas-js-module3@1" in initial["version"]
+    assert "20261220" in initial["version"]
+
+    # Selecting Module 3 switches the preview to the Module 3 fixture. It is
+    # static, script-free, sandboxed and host-controlled.
+    select_dom_activity(jspage, "atlas.js-dom-selecting")
+    frame0, preview0 = dom_preview_state(jspage)
+    assert preview0["quantity"] == "Quantity: 0" and preview0["total"] == "Total: 0 \u20ac"
+    assert preview0["status"] == "Cart is empty." and preview0["note"] == "Add an item to start."
+    assert preview0["scriptCount"] == 0 and preview0["imgCount"] == 0 and preview0["iframeCount"] == 0
+    assert "script-src 'none'" in preview0["csp"] and "default-src 'none'" in preview0["csp"]
+    assert jspage.locator("#atlasJsPreview").get_attribute("sandbox") == ""
+    assert "Module 3" in jspage.inner_text("#atlasJsPreviewStatus")
+    assert "no learner script" in jspage.inner_text("#atlasJsPreviewStatus").lower()
+
+    # Free Run executes the Module 3 starter in a fresh isolated context and
+    # updates the Module 3 preview, but is never a pedagogical evaluation.
+    jspage.click("#atlasJsRun")
+    free_run = wait_run_done(jspage)
+    assert free_run["status"] == "ok" and "Completed (ok)" in free_run["summary"]
+    after_free = dom_snapshot(jspage)
+    assert after_free["status"] is None and after_free["rows"] == [] and after_free["empty"] is True
+    assert after_free["pilotOverallCount"] == 0 and after_free["curriculumOverallCount"] == 0
+    _, free_preview = dom_preview_state(jspage)
+    assert free_preview["quantity"] == "Quantity: 0" and free_preview["status"] == "Cart is empty."
+    assert free_preview["scriptCount"] == 0 and "script-src 'none'" in free_preview["csp"]
+
+    for item_id, item in items.items():
+        snap = run_dom_tests(jspage, code=item["solutionCode"], activity=item_id)
+        assert snap["status"] == "passed", (item_id, snap["overall"], snap["evaluationExplanation"], [r for r in snap["rows"] if r["status"] != "passed"][:3])
+        assert snap["outcome"] == "independent", (item_id, snap["overall"])
+        assert snap["durableCredit"] == "false" and snap["persisted"] == "false", (item_id, snap["durableCredit"], snap["persisted"])
+        assert snap["hintsUsed"] == "0" and snap["seed"] == "20261220"
+        assert snap["overallSolutionConsulted"] == "false" and snap["overallSolutionConsultations"] == "0"
+        fixed = item["scenarioCounts"]["fixed"]
+        generated = item["scenarioCounts"]["generated"]
+        assert len(snap["rows"]) == fixed + generated
+        assert sum(1 for row in snap["rows"] if row["kind"] == "fixed") == fixed
+        assert sum(1 for row in snap["rows"] if row["kind"] == "generated") == generated
+        assert all(row["status"] == "passed" and row["label"] == "Passed" for row in snap["rows"])
+        assert any("Expected:" in row["text"] and "Obtained:" in row["text"] for row in snap["rows"])
+        assert len(snap["checks"]) == 2 + len(item["tests"])
+        assert [check["id"] for check in snap["checks"]][:2] == ["sync-subset", "observations-valid"]
+        assert all(check["status"] == "passed" for check in snap["checks"])
+        assert len(snap["skills"]) == len(item["skills"])
+        assert all(skill["status"] == "demonstrated" for skill in snap["skills"])
+        assert "Solved on your own" in snap["overall"]
+        explanation = snap["evaluationExplanation"].lower()
+        assert "experimental curriculum preview" in explanation
+        assert "no durable credit" in explanation
+        assert "nothing is saved" in explanation or "no module 3 persistence" in explanation
+        assert "no module 3 persistence format exists yet" in explanation
+        assert item["evaluationRef"] in snap["version"]
+        assert snap["pilotOverallCount"] == 0 and snap["curriculumOverallCount"] == 0
+        assert "Module 3" in snap["previewStatus"]
+        assert "no learner script" in snap["previewStatus"].lower()
+        if item_id == "atlas.js-dom-interactive-cart":
+            assert len(snap["skills"]) == 5
+            assert len(snap["rows"]) == 15
+            row_ids = {row["id"] for row in snap["rows"]}
+            for boundary_id in (
+                "initial-empty",
+                "remove-from-empty",
+                "repeated-remove-below-zero",
+                "reset-after-three-adds",
+                "new-interaction-after-reset",
+                "two-adds-discount",
+                "discount-removed-on-remove",
+            ):
+                assert boundary_id in row_ids, boundary_id
+            assert sum(1 for row in snap["rows"] if row["kind"] == "generated") == 5
+            # Preview concordance: the iframe contains the sanitized snapshot
+            # of the last scenario that returned one, with its exact observed
+            # texts and classes.
+            import re as _re
+            match = _re.search(r'evaluation scenario "([^"]+)"', snap["previewStatus"])
+            assert match, snap["previewStatus"]
+            scenario_id = match.group(1)
+            expected = jspage.evaluate("""async ({ itemId, scenarioId }) => {
+              const m = await import('/atlas/js-dom-curriculum.mjs');
+              const plan = m.getAtlasJsDomPlan(itemId);
+              const scenario = plan.scenarios.find((s) => s.id === scenarioId);
+              return scenario ? {
+                observeIds: [...scenario.observeIds],
+                expectedTexts: { ...scenario.expectedTexts },
+                expectedClasses: Object.fromEntries(Object.entries(scenario.expectedClasses).map(([key, value]) => [key, [...value]])),
+              } : null;
+            }""", {"itemId": item_id, "scenarioId": scenario_id})
+            assert expected is not None, scenario_id
+            frame, preview = dom_preview_state(jspage)
+            key_to_dom = {
+                "cart-quantity": "quantity",
+                "cart-total": "total",
+                "cart-status": "status",
+                "cart-note": "note",
+            }
+            for observe_id in expected["observeIds"]:
+                assert preview[key_to_dom[observe_id]] == expected["expectedTexts"][observe_id], (observe_id, preview, expected)
+            class_to_dom = {
+                "cart": "cartClass",
+                "cart-status": "statusClass",
+                "cart-note": "noteClass",
+            }
+            for element_id, expected_classes in expected["expectedClasses"].items():
+                actual = sorted(preview[class_to_dom[element_id]].split())
+                assert actual == sorted(expected_classes), (element_id, actual, expected_classes)
+            assert preview["scriptCount"] == 0 and preview["imgCount"] == 0 and preview["iframeCount"] == 0
+            assert "script-src 'none'" in preview["csp"]
+            # Clicking inside the sandboxed preview never runs learner code or
+            # changes the displayed virtual-DOM snapshot.
+            frame.locator("#add-item").click()
+            time.sleep(0.2)
+            _, preview_after_click = dom_preview_state(jspage)
+            assert preview_after_click["quantity"] == preview["quantity"]
+            assert preview_after_click["total"] == preview["total"]
+            assert preview_after_click["status"] == preview["status"]
+    assert jspage.errors == []
+
+
+def test_dom_module3_alternatives_starters_and_technical_classification(jspage):
+    """Legitimate alternative DOM solutions pass all official scenarios, every
+    starter stays incomplete, out-of-scope/unsupported DOM APIs and runtime
+    errors are distinguished, timeout/Stop never validate, and the next run
+    recovers in a fresh context."""
+    open_js_workspace(jspage)
+    content = dom_content(jspage)
+    items = content["items"]
+
+    for item_id, code in DOM_MODULE3_ALTERNATIVES.items():
+        snap = run_dom_tests(jspage, code=code, activity=item_id)
+        assert snap["status"] == "passed", (item_id, snap["overall"], [r for r in snap["rows"] if r["status"] != "passed"][:3])
+        assert snap["outcome"] == "independent", (item_id, snap["outcome"])
+        assert all(row["status"] == "passed" for row in snap["rows"])
+        assert snap["durableCredit"] == "false" and snap["persisted"] == "false"
+
+    for item_id, item in items.items():
+        snap = run_dom_tests(jspage, code=item["starterCode"], activity=item_id)
+        assert snap["status"] == "failed", (item_id, snap["overall"], snap["outcome"])
+        assert snap["outcome"] in ("failed", "partial"), (item_id, snap["outcome"])
+        assert any(row["status"] != "passed" for row in snap["rows"])
+        assert not all(row["status"] == "passed" for row in snap["rows"])
+        assert snap["durableCredit"] == "false" and snap["persisted"] == "false"
+
+    # A constant answer that only paints the empty status cannot satisfy the
+    # varying click sequences of the interactive cart mini-project.
+    constant_cart = (
+        "const status = document.querySelector('#cart-status');\n"
+        "status.textContent = 'Cart is empty.';\n"
+    )
+    constant = run_dom_tests(jspage, code=constant_cart, activity="atlas.js-dom-interactive-cart")
+    assert constant["status"] == "failed" and constant["outcome"] in ("failed", "partial"), constant["overall"]
+    assert any(row["status"] == "failed" for row in constant["rows"])
+    assert not all(row["status"] == "passed" for row in constant["rows"])
+
+    # Out-of-contract Promise syntax is not evaluated, never a pedagogical pass.
+    selecting = items["atlas.js-dom-selecting"]["solutionCode"]
+    promise_code = "Promise.resolve('x');\n" + selecting
+    out = run_dom_tests(jspage, code=promise_code, activity="atlas.js-dom-selecting")
+    assert out["status"] == "not-evaluated" and out["outcome"] == "not-evaluated", out["overall"]
+    assert all(row["status"] == "not-evaluated" for row in out["rows"])
+    assert "outside the supported synchronous subset" in out["evalPanelText"]
+    assert out["skills"] and all(skill["status"] == "not-evaluated" for skill in out["skills"])
+    assert out["checks"][0]["id"] == "sync-subset" and out["checks"][0]["status"] == "failed"
+
+    # Unsupported DOM API (querySelectorAll) is outside the supported DOM
+    # subset and classified as not-evaluated/out-of-scope, not as a pass.
+    unsupported_dom = "document.querySelectorAll('button');\n" + selecting
+    unsupported = run_dom_tests(jspage, code=unsupported_dom, activity="atlas.js-dom-selecting")
+    assert unsupported["status"] == "not-evaluated" and unsupported["outcome"] == "not-evaluated", unsupported["overall"]
+    assert "outside the supported DOM/virtual-DOM subset" in unsupported["evalPanelText"]
+    assert all(skill["status"] == "not-evaluated" for skill in unsupported["skills"])
+
+    # A pedagogical runtime mistake (wrong selector / null dereference) is a
+    # failed evaluated result with gates passed, distinct from out-of-scope.
+    runtime_error = "document.querySelector('#missing-element').textContent = 'x';\n"
+    failed = run_dom_tests(jspage, code=runtime_error, activity="atlas.js-dom-selecting")
+    assert failed["status"] == "failed" and failed["outcome"] == "failed", (failed["overall"], failed["evalPanelText"])
+    assert all(row["status"] == "failed" for row in failed["rows"])
+    assert any("raised an error" in row["text"] for row in failed["rows"])
+    assert failed["checks"][0]["status"] == "passed" and failed["checks"][1]["status"] == "passed"
+    assert all(skill["status"] == "not-demonstrated" for skill in failed["skills"])
+
+    # Timeout: infinite loop in one scenario breaks the run into explicit
+    # Not evaluated rows and never demonstrates a skill.
+    timed_out = run_dom_tests(jspage, code="while (true) { }", activity="atlas.js-dom-selecting", timeout=30000)
+    assert timed_out["status"] == "not-evaluated" and timed_out["outcome"] == "not-evaluated", (timed_out["overall"], timed_out["evalPanelText"])
+    assert all(row["status"] == "not-evaluated" for row in timed_out["rows"])
+    assert any("timeout" in row["text"].lower() or "timed out" in row["text"].lower() for row in timed_out["rows"])
+    assert all(skill["status"] == "not-evaluated" for skill in timed_out["skills"])
+
+    # Stop: explicit stopped execution is Not evaluated and never a pass.
+    jspage.fill("#atlasJsCode", "while (true) { }")
+    wait_until(jspage, "!document.getElementById('atlasJsDomRunTests')?.disabled")
+    jspage.click("#atlasJsDomRunTests")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'command'")
+    jspage.click("#atlasJsStop")
+    wait_until(
+        jspage,
+        "document.getElementById('atlasJsDomEvaluationOverall')?.dataset.domOutcome === 'not-evaluated' && !document.getElementById('atlasJsDomEvaluationRunning')",
+        timeout=15000,
+    )
+    stopped = dom_snapshot(jspage)
+    assert stopped["status"] == "not-evaluated" and stopped["outcome"] == "not-evaluated", stopped["overall"]
+    assert all(row["status"] == "not-evaluated" for row in stopped["rows"])
+    assert "stopped" in stopped["evalPanelText"].lower() or "stop" in stopped["evalPanelText"].lower()
+    assert all(skill["status"] == "not-evaluated" for skill in stopped["skills"])
+
+    recovered = run_dom_tests(jspage, code=selecting, activity="atlas.js-dom-selecting")
+    assert recovered["status"] == "passed" and recovered["outcome"] == "independent"
+    assert not jspage.errors
+
+
+def test_dom_module3_assistance_stale_stop_and_no_persistence_or_durable_credit(jspage):
+    """Module 3 assistance is distinguished from autonomy in-tab only, stale
+    results are cleared or discarded on edits, and no Module 3 operation writes
+    IndexedDB or localStorage, changes save formats or credits the passport."""
+    open_atlas(jspage)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    db_before = get_atlas_db_state(jspage)
+    storage_before = storage_snapshot(jspage)
+    act(jspage, "atlas-js-open")
+    jspage.wait_for_selector("#atlasJsCode")
+    wait_until(jspage, "!document.getElementById('atlasJsRun')?.disabled")
+    content = dom_content(jspage)
+    items = content["items"]
+    solution = items["atlas.js-dom-selecting"]["solutionCode"]
+
+    select_dom_activity(jspage, "atlas.js-dom-selecting")
+    jspage.click("#atlasJsShowDomHint")
+    wait_until(jspage, "document.getElementById('atlasJsDomHint1')?.innerText.includes('selectors')")
+    assert jspage.inner_text("#atlasJsShowDomHint") == "Show hint 2 of 3"
+    jspage.click("#atlasJsDomToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsDomSolutionContent')?.hidden === false")
+    assert jspage.locator("#atlasJsDomToggleSolution").get_attribute("aria-expanded") == "true"
+    assert "Reference solution consulted" in jspage.inner_text("#atlasJsDomSolutionNotice")
+    waited = run_dom_tests(jspage, code=solution, activity=None)
+    assert waited["status"] == "passed" and waited["outcome"] == "with-help", (waited["overall"], waited["evaluationExplanation"])
+    assert waited["hintsUsed"] == "1"
+    assert waited["overallSolutionConsulted"] == "true" and waited["overallSolutionConsultations"] == "1"
+    assert waited["durableCredit"] == "false" and waited["persisted"] == "false"
+    assert "Solved with guidance" in waited["overall"]
+    assert "1 hint" in waited["evaluationExplanation"] and "reference solution consulted" in waited["evaluationExplanation"]
+    assert "no durable credit" in waited["evaluationExplanation"].lower()
+
+    # Opening more help after a displayed result does not rewrite that result.
+    jspage.click("#atlasJsShowDomHint")
+    wait_until(jspage, "!!document.getElementById('atlasJsDomHint2')")
+    jspage.click("#atlasJsDomToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsDomSolutionContent')?.hidden === true")
+    still = dom_snapshot(jspage)
+    assert still["outcome"] == "with-help" and still["hintsUsed"] == "1"
+    assert still["overallSolutionConsultations"] == "1"
+    jspage.click("#atlasJsDomToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsDomSolutionContent')?.hidden === false")
+    # Reopening increments the in-tab consultation count for the next run.
+    waited2 = run_dom_tests(jspage)
+    assert waited2["outcome"] == "with-help" and waited2["hintsUsed"] == "2"
+    assert waited2["overallSolutionConsultations"] == "2"
+
+    # Switching to another Module 3 item runs independently unless help was
+    # used for that item; returning preserves the in-tab counters.
+    independent = run_dom_tests(jspage, code=items["atlas.js-dom-updating"]["solutionCode"], activity="atlas.js-dom-updating")
+    assert independent["status"] == "passed" and independent["outcome"] == "independent"
+    assert independent["hintsUsed"] == "0" and independent["overallSolutionConsulted"] == "false"
+    select_dom_activity(jspage, "atlas.js-dom-selecting")
+    back = dom_snapshot(jspage)
+    assert back["hintCount"] == "2" and back["solutionWrapper"]["consulted"] == "true"
+    assert back["solutionWrapper"]["consultations"] == "2"
+
+    # Stale displayed result after editing: cleared and explained, not shown
+    # as the result of the new code.
+    passed = run_dom_tests(jspage, code=solution)
+    assert passed["status"] == "passed"
+    jspage.fill("#atlasJsCode", "// edited after the last tests\n" + solution)
+    wait_until(
+        jspage,
+        "!document.getElementById('atlasJsDomEvaluationOverall') && "
+        "document.getElementById('atlasJsDomEvaluationNotice')?.innerText.includes('cleared')",
+    )
+    edited = dom_snapshot(jspage)
+    assert edited["rows"] == [] and edited["status"] is None and edited["empty"] is False
+    assert "Module 3" in edited["notice"] and "not the result of the current editor text" in edited["notice"]
+    assert "Module 3" in edited["discard"] and "not the result of the current editor text" in edited["discard"]
+    # The preview resets to the static Module 3 fixture after the stale result.
+    _, reset_preview = dom_preview_state(jspage)
+    assert reset_preview["quantity"] == "Quantity: 0" and reset_preview["status"] == "Cart is empty."
+
+    # Code change while a Module 3 evaluation is running discards late results.
+    jspage.fill("#atlasJsCode", "while (true) { }")
+    wait_until(jspage, "!document.getElementById('atlasJsDomRunTests')?.disabled")
+    jspage.click("#atlasJsDomRunTests")
+    wait_until(jspage, "document.getElementById('atlasJsRunning')?.dataset.phase === 'command'")
+    jspage.fill("#atlasJsCode", solution)
+    wait_until(jspage, "document.getElementById('atlasJsDomEvaluationRunning')?.innerText.includes('discarded')")
+    jspage.click("#atlasJsStop")
+    wait_until(
+        jspage,
+        "document.getElementById('atlasJsDomEvaluationNotice')?.innerText.includes('discarded') && !document.getElementById('atlasJsDomEvaluationRunning')",
+        timeout=15000,
+    )
+    discarded = dom_snapshot(jspage)
+    assert discarded["status"] is None and discarded["rows"] == [] and discarded["running"] is False
+    assert "discarded and are not displayed for the current code" in discarded["notice"]
+
+    # No Module 3 operation touched ATLAS IndexedDB or localStorage, and no
+    # Module 3 attempt/revision/assistance event exists in the saved document.
+    assert get_atlas_db_state(jspage) == db_before, "Module 3 must not write to the ATLAS database"
+    assert storage_snapshot(jspage) == storage_before, "Module 3 must not write to localStorage or sessionStorage"
+    assert jspage.evaluate("""async () => {
+      const m = await import('/atlas/content.mjs');
+      const dom = await import('/atlas/js-dom-curriculum.mjs');
+      return Object.keys(dom.ATLAS_JS_DOM_SKILLS).some((skill) => Object.hasOwn(m.ATLAS_SKILLS, skill));
+    }""") is False
+
+    # After reload Module 3 code and assistance are not restored (in memory
+    # only), and no Module 3 evaluation result is displayed.
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    open_js_workspace(jspage)
+    select_dom_activity(jspage, "atlas.js-dom-selecting")
+    reloaded = dom_snapshot(jspage)
+    assert reloaded["empty"] is True and reloaded["rows"] == [] and reloaded["status"] is None
+    assert reloaded["hintCount"] == "0" and reloaded["solutionWrapper"]["consulted"] == "false"
+    assert reloaded["code"] == items["atlas.js-dom-selecting"]["starterCode"]
+    assert not jspage.errors
