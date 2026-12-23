@@ -20,6 +20,7 @@ import {
   atlasEvidence,
 } from "./atlas/contract.mjs";
 import {
+  validateAtlasJsData,
   createStoredAtlasJsAssistanceEvent,
   createAtlasJsAttemptFromSummary,
   applyAtlasJsCheck,
@@ -57,6 +58,7 @@ import {
 
 const FINANCE_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/finance-state-v3.json", import.meta.url), "utf8"));
 const PYTHON_FIXTURE = JSON.parse(readFileSync(new URL("./tests/fixtures/recovery/python-workspace-v2.json", import.meta.url), "utf8"));
+const QA7_NATIVE_BACKUP = JSON.parse(readFileSync(new URL("./tests/fixtures/atlas-js/qa7-native-backup-v2.json", import.meta.url), "utf8"));
 const AT = "2026-12-19T10:00:00.000Z";
 const T0 = "2026-12-19T09:00:00.000Z";
 const T1 = "2026-12-19T09:30:00.000Z";
@@ -207,6 +209,71 @@ test("GLOBALV2 parser: versions, sections, adapter availability and invalid file
     /ATLAS adapter is not available in this normal mode/i,
   );
   assert.equal(parseGlobalBackup(text, { availableSections: ["finance", "python", "atlas", "preferences"] }).version, 2);
+});
+
+test("REVIEW01 JSP-PASS-001: global v2 accepts authentic QA7 @2 ATLAS backup and refuses mutated history before any write", () => {
+  const env = buildGlobalBackup({
+    version: 2,
+    finance: nativeFinance(),
+    python: nativePython(),
+    atlas: QA7_NATIVE_BACKUP,
+    preferences: { theme: "dark", pythonEditor: "codemirror" },
+    exportedAt: AT,
+  });
+  const text = serializeGlobalBackup(env);
+  assert.ok(text.includes("atlas:atlas.js-order-engine@2"));
+  const parsed = parseGlobalBackup(text);
+  assert.equal(parsed.atlas.sourceVersion, 2);
+  assert.deepEqual(parsed.atlas.backup.data.javascript, QA7_NATIVE_BACKUP.data.javascript);
+  assert.equal(parsed.atlas.counts.javascript.attempts, 1);
+  assert.equal(parsed.atlas.counts.javascript.revisions, 1);
+  assert.equal(parsed.atlas.counts.javascript.drafts, 1);
+  const current = {
+    financeState: emptyFinanceState(),
+    pythonData: emptyPythonData(),
+    atlasState: createAtlasState(),
+    preferenceRaw: { theme: null, pythonEditor: null },
+  };
+  const preview = previewGlobalImport(parsed, current);
+  assert.equal(preview.atlas.javascript.attempts.added, 1);
+  assert.equal(preview.atlas.javascript.revisions.added, 1);
+  assert.equal(preview.atlas.javascript.drafts.added, 1);
+  assert.equal(preview.atlas.javascript.added, 3);
+  const first = mergeAtlasBackup(createAtlasState(), parsed.atlas.backup);
+  assert.equal(first.state.javascript.attempts.length, 1);
+  assert.equal(first.state.javascript.attempts[0].version, 2);
+  assert.equal(first.state.javascript.attempts[0].evaluationRef, "atlas:atlas.js-order-engine@2");
+  assert.equal(validateAtlasJsData(first.state.javascript), true);
+  assert.deepEqual(creditedSkills(first.state), {});
+  const evidence = atlasEvidence(first.state);
+  assert.equal(evidence.totals.experimental, 1);
+  assert.equal(evidence.totals.skillsCredited, 0);
+  const second = mergeAtlasBackup(first.state, parsed.atlas.backup);
+  assert.equal(second.report.totals.added, 0);
+  assert.deepEqual(second.state, first.state, "authentic QA7 global double import is idempotent");
+
+  const mutations = [
+    ["scenario identifier", (payload) => { payload.sections.atlas.data.javascript.attempts[0].results[0].scenarioId = "invented-scenario-not-in-qa7"; }],
+    ["expected result", (payload) => { payload.sections.atlas.data.javascript.attempts[0].results[0].expectedDisplay = "9999"; }],
+    ["scenario order", (payload) => {
+      const results = payload.sections.atlas.data.javascript.attempts[0].results;
+      [results[0], results[1]] = [results[1], results[0]];
+    }],
+    ["scenario check mapping", (payload) => { payload.sections.atlas.data.javascript.attempts[0].results[0].checkId = "project-discount-rate"; }],
+  ];
+  for (const [label, mutate] of mutations) {
+    const mutated = structuredClone(env);
+    mutate(mutated);
+    assert.throws(() => parseGlobalBackup(serializeGlobalBackup(mutated)), /Invalid ATLAS section/, label);
+  }
+
+  // The same invalid ATLAS section inside a global envelope is refused by the
+  // native merge path with the precise scenario error before any write.
+  for (const [label, mutate] of mutations) {
+    const mutatedNative = structuredClone(QA7_NATIVE_BACKUP);
+    mutate({ sections: { atlas: { data: mutatedNative.data } } });
+    assert.throws(() => mergeAtlasBackup(createAtlasState(), mutatedNative), /does not match/i, label);
+  }
 });
 
 test("GLOBALV2 preview/merge: additions, idempotent double import and conflicts kept in every laboratory", () => {

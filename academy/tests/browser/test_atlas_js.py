@@ -3921,3 +3921,169 @@ def test_atlas_js_skill_passport_evidence_visible_when_runner_unavailable_and_no
         assert page.errors == []
     finally:
         ctx.close()
+
+
+def test_atlas_js_skill_passport_qa7_authentic_v2_backup_restore_double_import_and_mutation_refusal(jspage, tmp_path):
+    """REVIEW 01 JSP-PASS-001: a native backup produced by authentic QA7 code
+    restores its @2 attempt and assistance without durable credit, survives
+    double import, and any mutation of its historical scenario plan is refused
+    before write with no change to IndexedDB."""
+    fixture = ACADEMY / "tests" / "fixtures" / "atlas-js" / "qa7-native-backup-v2.json"
+    authentic = json.loads(fixture.read_text(encoding="utf-8"))
+    open_atlas(jspage)
+    wait_until(jspage, "document.getElementById('atlasSaveStatus')?.dataset.saveState === 'saved'")
+    jspage.set_input_files("#atlasImport", str(fixture))
+    jspage.wait_for_selector("#atlasImportBox")
+    preview = jspage.inner_text("#atlasImportPreview")
+    assert "ATLAS backup v2" in preview and "JavaScript:" in preview
+    assert "1 draft, 1 revision, 1 attempt" in preview
+    jspage.click('[data-action="atlas-import-confirm"]')
+    wait_until(jspage, "document.getElementById('atlasBackupStatus')?.innerText.startsWith('Imported:')")
+    state = wait_js_db(jspage, lambda s: len(js_section(s).get("attempts", [])) == 1)
+    js = js_section(state)
+    attempt = js["attempts"][0]
+    assert attempt["id"] == "qa7-attempt-order-engine-v2"
+    assert attempt["version"] == 2 and attempt["moduleVersion"] == "atlas-js-module2@2"
+    assert attempt["policy"] == "atlas-js-module2-experimental@2"
+    assert attempt["evaluationRef"] == "atlas:atlas.js-order-engine@2"
+    assert attempt["total"] == 37 and attempt["fixedScenarioCount"] == 32 and attempt["generatedScenarioCount"] == 5
+    assert js["attempts"] == authentic["data"]["javascript"]["attempts"]
+
+    evidence = jspage.evaluate("""async (d) => {
+      const m = await import('/atlas/contract.mjs');
+      return { credited: m.creditedSkills(d), evidence: m.atlasEvidence(d), valid: m.validateAtlasState({ ...d, attempts: [], helpEvents: [], drafts: {}, revisions: {} }) };
+    }""", js_doc_of(state))
+    assert evidence["credited"] == {}
+    assert evidence["evidence"]["totals"]["experimental"] == 1
+    assert evidence["evidence"]["totals"]["skillsCredited"] == 0
+    assert evidence["evidence"]["attempts"][0]["durable"] is False and evidence["evidence"]["attempts"][0]["experimental"] is True
+
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    for row in jspage.locator("#atlasPassport [data-atlas-skill]").all():
+        assert row.get_attribute("data-atlas-evidence") == "none"
+    experimental = jspage.inner_text("#atlasPassportExperimentalHistory")
+    assert "1 saved attempt" in experimental
+    assert "atlas:atlas.js-order-engine@2" in experimental
+    assert "never credit durable JavaScript skills retroactively" in experimental
+    rows = jspage.locator("#atlasPassportHistory li")
+    assert rows.count() == 1
+    assert rows.first.get_attribute("data-atlas-experimental-credit") == "false"
+    assert rows.first.get_attribute("data-atlas-durable-credit") is None
+    assert "Experimental history" in rows.first.inner_text()
+    assert jspage.locator("#atlasPassportNoProject").count() == 1
+
+    # Reload preserves the authentic @2 history as uncredited local evidence.
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    assert jspage.locator("#atlasPassportHistory li").count() == 1
+    assert "atlas:atlas.js-order-engine@2" in jspage.inner_text("#atlasPassportExperimentalHistory")
+    assert jspage.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 6
+
+    # Double import of the authentic backup is idempotent and writes nothing.
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.getElementById('atlasImport')")
+    before = atlas_db_state(jspage)
+    jspage.set_input_files("#atlasImport", str(fixture))
+    jspage.wait_for_selector("#atlasImportBox")
+    preview2 = jspage.inner_text("#atlasImportPreview")
+    assert "0 new records" in preview2 and "JavaScript:" in preview2
+    jspage.click('[data-action="atlas-import-confirm"]')
+    wait_until(jspage, "document.getElementById('atlasBackupStatus')?.innerText.startsWith('Imported:')")
+    assert atlas_db_state(jspage) == before
+
+    # Native validation before write rejects inauthentic @2 scenario plan edits.
+    mutations = (
+        ("scenario-id", lambda a: a["results"][0].__setitem__("scenarioId", "invented-scenario-not-in-qa7"), "does not match expected scenario"),
+        ("expected-display", lambda a: a["results"][0].__setitem__("expectedDisplay", "9999"), "expectedDisplay does not match"),
+        ("order", lambda a: a["results"].__setitem__(slice(0, 2), [a["results"][1], a["results"][0]]), "does not match expected scenario"),
+        ("check-mapping", lambda a: a["results"][0].__setitem__("checkId", "project-discount-rate"), "checkId does not match"),
+    )
+    for label, mutate, message in mutations:
+        modified = json.loads(json.dumps(authentic, ensure_ascii=False))
+        mutate(modified["data"]["javascript"]["attempts"][0])
+        path = tmp_path / f"qa7-mutated-{label}.json"
+        path.write_text(json.dumps(modified, ensure_ascii=False), encoding="utf-8")
+        jspage.set_input_files("#atlasImport", str(path))
+        wait_until(jspage, "!!document.getElementById('atlasImportError')")
+        error_text = jspage.inner_text("#atlasImportError")
+        assert "Nothing imported" in error_text and message in error_text, (label, error_text)
+        assert jspage.locator('[data-action="atlas-import-confirm"]').count() == 0
+        assert atlas_db_state(jspage) == before, label
+    assert jspage.errors == []
+
+
+def test_atlas_js_skill_passport_prior_independent_survives_solution_consultation_reset_reload(jspage):
+    """REVIEW 01 JSP-PASS-002: an autonomous proof recorded before any help
+    stays independent and credited; a solution consultation persisted after it
+    is never cleared by Reset, activity change or reload and makes later saved
+    attempts with-help even though the earlier proof remains best evidence."""
+    open_js_workspace(jspage)
+    content = curriculum_content(jspage)
+    solution = content["items"]["atlas.js-variables-types"]["solutionCode"]
+    select_activity(jspage, "atlas.js-variables-types")
+    own = run_curriculum_tests(jspage, code=solution, activity="atlas.js-variables-types")
+    assert own["status"] == "passed" and own["outcome"] == "independent"
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+    state1 = wait_js_db(jspage, lambda s: len(js_section(s).get("attempts", [])) == 1)
+    first_attempt = js_section(state1)["attempts"][0]
+    assert first_attempt["outcome"] == "independent" and first_attempt["assistanceEventIds"] == []
+
+    # A later persisted reference-solution consultation never rewrites the
+    # earlier attempt.
+    jspage.click("#atlasJsToggleSolution")
+    wait_until(jspage, "document.getElementById('atlasJsSolutionContent')?.hidden === false")
+    wait_js_db(jspage, lambda s: any(e["kind"] == "solution-consulted" and e["itemId"] == "atlas.js-variables-types" for e in js_section(s).get("assistanceEvents", [])))
+    mid = wait_js_db(jspage, lambda s: len(js_section(s).get("assistanceEvents", [])) == 1)
+    solution_event = js_section(mid)["assistanceEvents"][0]
+    assert js_section(mid)["attempts"][0]["outcome"] == "independent"
+    assert js_section(mid)["attempts"][0]["assistanceEventIds"] == []
+
+    # Reset, activity change and reload never forget the consultation.
+    jspage.click("#atlasJsReset")
+    wait_until(jspage, "document.getElementById('atlasJsNotice')?.innerText.includes('Execution session reset')")
+    select_activity(jspage, "atlas.js-operators-metrics")
+    select_activity(jspage, "atlas.js-variables-types")
+    wait_until(jspage, f"document.getElementById('atlasJsCode')?.value === {json.dumps(solution)}")
+    wait_js_db(jspage, lambda s: js_section(s).get("preferences", {}).get("lastActivityId") == "atlas.js-variables-types")
+    assert jspage.locator("#atlasJsAssistanceSummary").get_attribute("data-solution-consultations") == "1"
+    jspage.reload()
+    jspage.wait_for_selector("#nav button")
+    open_js_workspace(jspage)
+    wait_until(jspage, "document.getElementById('atlasJsActivity')?.value === 'atlas.js-variables-types'")
+    wait_until(jspage, "document.getElementById('atlasJsAssistanceSummary')?.dataset.solutionConsultations === '1'")
+    assert jspage.locator("#atlasJsAssistanceSummary").get_attribute("data-hints-used") == "0"
+
+    later = run_curriculum_tests(jspage, code=solution, activity="atlas.js-variables-types")
+    assert later["status"] == "passed" and later["outcome"] == "with-help"
+    assert later["overallSolutionConsulted"] == "true" and later["overallSolutionConsultations"] == "1"
+    assert later["hintsUsed"] == "0" and "Solved with guidance" in later["overall"]
+    wait_until(jspage, "document.getElementById('atlasJsCurriculumSaveNotice')?.innerText.includes('Saved on this device')")
+    state2 = wait_js_db(jspage, lambda s: len(js_section(s).get("attempts", [])) == 2)
+    attempts = js_section(state2)["attempts"]
+    assert attempts[0]["outcome"] == "independent" and attempts[0]["assistanceEventIds"] == []
+    assert attempts[1]["status"] == "passed" and attempts[1]["outcome"] == "with-help"
+    assert attempts[1]["assistance"] == "with-help" and attempts[1]["solutionConsulted"] is True
+    assert attempts[1]["solutionConsultations"] == 1 and attempts[1]["hintsUsed"] == 0
+    assert attempts[1]["assistanceEventIds"] == [solution_event["id"]]
+    evidence = jspage.evaluate("""async (d) => {
+      const m = await import('/atlas/contract.mjs');
+      return { credited: m.creditedSkills(d), evidence: m.atlasEvidence(d) };
+    }""", js_doc_of(state2))
+    assert evidence["credited"] == {"web.js-variables-types.apply": {"independent": True, "withHelp": True, "attempts": 2}}
+    assert evidence["evidence"]["skills"]["web.js-variables-types.apply"]["status"] == "independent"
+    assert [evidence["evidence"]["skills"]["web.js-variables-types.apply"][key] for key in ("independent", "withHelp", "notYet")] == [1, 1, 0]
+
+    jspage.locator('[data-action="atlas-home"]').first.click()
+    wait_until(jspage, "!!document.querySelector('[data-action^=\"atlas-open-\"]')")
+    act(jspage, "skill")
+    wait_until(jspage, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+    wait_until(jspage, "document.querySelector('[data-atlas-skill=\"web.js-variables-types.apply\"]')?.dataset.atlasEvidence === 'independent'")
+    row = jspage.locator('[data-atlas-skill="web.js-variables-types.apply"]')
+    assert row.get_attribute("data-atlas-evidence") == "independent"
+    assert [c.strip() for c in row.locator("td").all_inner_texts()][1:5] == ["Solved on your own", "1", "1", "0"]
+    assert jspage.locator("#atlasPassportHistory li").count() == 2
+    assert "no saved attempts" in jspage.inner_text("#atlasPassportExperimentalHistory")
+    assert jspage.errors == []

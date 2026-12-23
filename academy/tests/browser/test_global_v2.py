@@ -1053,3 +1053,76 @@ def test_global_v2_read_only_tab_cannot_confirm_import_or_export_complete(gb_bro
         assert not a.errors
     finally:
         ctx_a.close()
+
+
+def test_global_v2_review01_qa7_authentic_atlas_backup_restores_uncredited_and_rejects_mutated_plan(gb_browser, base_url, tmp_path):
+    """REVIEW 01 JSP-PASS-001: an authentic QA7 native ATLAS backup embedded
+    in global v2 restores its @2 attempt without durable credit, survives a
+    double import, and an edited @2 scenario plan is refused before any write."""
+    fixture = ACADEMY / "tests" / "fixtures" / "atlas-js" / "qa7-global-backup-v2.json"
+    env = json.loads(fixture.read_text(encoding="utf-8"))
+    ctx, page = new_page(gb_browser, base_url)
+    try:
+        open_backup(page)
+        page.set_input_files("#globalImportFile", str(fixture))
+        wait_until(page, "document.getElementById('globalImportPreview').textContent.includes('global backup v2')")
+        preview = page.inner_text("#globalImportPreview")
+        assert "Sections present: Finance & Analytics, Python workspace, ATLAS, Preferences." in preview
+        assert "ATLAS: 3 new records to add (0 HTML/CSS drafts, 0 HTML/CSS revisions, 0 HTML/CSS attempts, 0 HTML/CSS help events, 3 JavaScript records to add (1 draft, 1 code revision, 1 evaluated attempt, 0 assistance events)); 0 already present; 0 conflicts (current kept)." in preview
+        assert atlas_saved(page)["state"] is None, "global preview never writes"
+        act(page, "global-import-confirm")
+        wait_until(page, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        outcome = page.inner_text("#globalOutcome")
+        assert "ATLAS: imported 3 new records" in outcome and "3 JavaScript records (1 draft, 1 code revision, 1 evaluated attempt, 0 assistance events)" in outcome
+        reload(page)
+        saved = atlas_saved(page)
+        js = saved["state"]["doc"]["javascript"]
+        assert len(js["attempts"]) == 1 and js["attempts"][0]["version"] == 2
+        assert js["attempts"][0]["moduleVersion"] == "atlas-js-module2@2"
+        assert js["attempts"][0]["evaluationRef"] == "atlas:atlas.js-order-engine@2"
+        assert len(js["drafts"]) == 1 and sum(len(v) for v in js["revisions"].values()) == 1
+
+        # Honest passport: @2 stay experimental history, never credited.
+        act(page, "skill")
+        wait_until(page, "document.querySelector('#atlasPassport [data-atlas-skill]') !== null")
+        for row in page.locator("#atlasPassport [data-atlas-skill]").all():
+            assert row.get_attribute("data-atlas-evidence") == "none"
+        assert page.locator("#atlasPassportHistory li").count() == 1
+        assert page.locator("#atlasPassportNoProject").count() == 1
+        experimental = page.inner_text("#atlasPassportExperimentalHistory")
+        assert "1 saved attempt" in experimental and "atlas:atlas.js-order-engine@2" in experimental
+        history_item = page.locator("#atlasPassportHistory li").first
+        assert history_item.get_attribute("data-atlas-experimental-credit") == "false"
+        assert history_item.get_attribute("data-atlas-durable-credit") is None
+
+        # Double global import adds nothing and changes nothing.
+        open_backup(page)
+        before = atlas_saved(page)
+        page.set_input_files("#globalImportFile", str(fixture))
+        wait_until(page, "document.getElementById('globalImportPreview').textContent.includes('0 new records')")
+        preview2 = page.inner_text("#globalImportPreview")
+        assert "0 new records to add" in preview2 and "ATLAS: 0 new records to add" in preview2
+        act(page, "global-import-confirm")
+        wait_until(page, "document.getElementById('globalOutcome') && document.getElementById('globalOutcome').textContent.includes('Global import complete.')")
+        reload(page)
+        assert atlas_saved(page) == before
+
+        # Mutating a historical @2 scenario id inside global v2 is refused
+        # during preview, before any write or confirm action.
+        mutated = json.loads(json.dumps(env, ensure_ascii=False))
+        mutated["sections"]["atlas"]["data"]["javascript"]["attempts"][0]["results"][0]["scenarioId"] = "invented-scenario-not-in-qa7"
+        mutated_path = tmp_path / "qa7-global-mutated-scenario.json"
+        mutated_path.write_text(json.dumps(mutated, ensure_ascii=False), encoding="utf-8")
+        before_refusal = atlas_saved(page)
+        open_backup(page)
+        page.set_input_files("#globalImportFile", str(mutated_path))
+        wait_until(page, "!!document.getElementById('globalPreviewError')")
+        error = page.inner_text("#globalPreviewError")
+        assert "Nothing imported" in error and "Invalid ATLAS section" in error
+        assert "scenarioId invented-scenario-not-in-qa7 does not match expected scenario subtotal-empty" in error
+        assert page.locator('[data-action="global-import-confirm"]').count() == 0
+        assert atlas_saved(page) == before_refusal
+        assert page.evaluate("localStorage.getItem('skilltrail.academy.global-import.journal')") is None
+        assert page.errors == []
+    finally:
+        ctx.close()

@@ -258,6 +258,9 @@ def test_atlas_home_explains_prototype_roadmap_and_limits(apage):
     assert "Module 0 · HTML and CSS foundations" in text
     assert "Module 1 · CSS layout and responsive design" in text
     assert "HTML semantics and accessibility" in text
+    assert "DOM manipulation and browser events" in text
+    assert "Interactive web applications" in text
+    assert "DOM manipulation, events and interactive web applications" not in text
     assert "Professional projects" in text
     assert p.locator('[data-action^="atlas-open-"]').count() == TOTAL_WORK_ITEMS
     assert "0 of 14 work items checked successfully" in p.inner_text("#atlasSessionSummary")

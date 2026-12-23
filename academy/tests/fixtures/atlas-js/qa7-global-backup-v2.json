@@ -1,0 +1,1051 @@
+{
+ "format": "skilltrail.academy.global-backup",
+ "version": 2,
+ "exportedAt": "2026-12-22T10:10:00.000Z",
+ "product": {
+  "name": "Skilltrail Academy",
+  "backupFormat": "skilltrail.academy.global-backup",
+  "backupVersion": 2
+ },
+ "sections": {
+  "finance": {
+   "format": "skilltrail.academy.backup",
+   "version": 1,
+   "exportedAt": "2026-12-22T10:10:00.000Z",
+   "data": {
+    "notice": "Practice data recorded by this browser. Not a certificate and not tamper-proof.",
+    "raw": {
+     "skilltrail.academy.finance.v3": "{\"schema\":\"skilltrail.academy.finance\",\"version\":3,\"registryVersion\":10,\"seeds\":{\"train\":100002,\"pro\":1},\"attempts\":[{\"id\":\"b772b61d-d1b4-40b1-a26f-509e2ef355b8\",\"caseId\":\"finance-v2-homeGoods-100001\",\"mode\":\"train\",\"generator\":{\"id\":\"finance\",\"version\":2,\"seed\":100001},\"snapshot\":{\"revenue\":73081.08,\"cogs\":31267.86,\"adSpend\":19553.36,\"attributedRevenue\":49040.03,\"newCustomers\":263},\"snapshotSource\":\"shown\",\"contentVersion\":3,\"skills\":[\"finance.paid-media-cac.apply\"],\"results\":{\"finance.paid-media-cac.apply\":\"incorrect\"},\"answers\":{\"paidMediaCAC\":\"0\"},\"startedAt\":\"2026-12-17T12:25:13.118Z\",\"at\":\"2026-12-17T12:25:13.120Z\"},{\"id\":\"1cc67815-6f43-4c40-b46e-65b996404081\",\"caseId\":\"finance-v2-homeGoods-100002\",\"mode\":\"train\",\"generator\":{\"id\":\"finance\",\"version\":2,\"seed\":100002},\"snapshot\":{\"revenue\":126151.65,\"cogs\":57384.15,\"adSpend\":14995.16,\"attributedRevenue\":71820.7,\"newCustomers\":476},\"snapshotSource\":\"shown\",\"contentVersion\":3,\"skills\":[\"finance.paid-media-cac.apply\"],\"results\":{\"finance.paid-media-cac.apply\":\"correct\"},\"answers\":{\"paidMediaCAC\":\"31.5\"},\"startedAt\":\"2026-12-17T12:25:13.121Z\",\"at\":\"2026-12-17T12:25:13.121Z\"}],\"helpEvents\":[{\"id\":\"9e7d0e73-a406-4998-bcbc-72bcc30f74d3\",\"attemptId\":\"b772b61d-d1b4-40b1-a26f-509e2ef355b8\",\"caseId\":\"finance-v2-homeGoods-100001\",\"type\":\"hint\",\"skills\":[\"finance.paid-media-cac.apply\"],\"label\":\"CAC hint 1\",\"at\":\"2026-12-17T12:25:13.120Z\"},{\"id\":\"25b952d2-fd11-49d9-8381-db863db50bc5\",\"attemptId\":\"57d9f0e2-c410-4b43-ae0a-db3a413f5c37\",\"caseId\":\"finance-v2-beauty-1\",\"type\":\"definition\",\"skills\":[\"finance.paid-media-cac.apply\"],\"label\":\"CAC formula (synthetic open exposure)\",\"at\":\"2026-12-17T12:25:13.124Z\"}],\"pending\":{\"pro\":{\"id\":\"57d9f0e2-c410-4b43-ae0a-db3a413f5c37\",\"mode\":\"pro\",\"caseId\":\"finance-v2-beauty-1\",\"generator\":{\"id\":\"finance\",\"version\":2,\"seed\":1},\"snapshot\":{\"revenue\":164295.39,\"cogs\":60163,\"adSpend\":10609.1,\"attributedRevenue\":42563.21,\"newCustomers\":331},\"startedAt\":\"2026-12-17T12:25:13.124Z\",\"hint\":0}},\"notes\":[{\"id\":\"7b26b60a-64c7-46dd-bc36-0f4a03696c28\",\"caseId\":\"finance-v2-homeGoods-100002\",\"at\":\"2026-12-17T12:25:13.121Z\",\"text\":\"Synthetic Finance note: check contribution before scaling.\"},{\"id\":\"42b60fa5-69e1-41ae-8c12-34ee3b90ce2b\",\"caseId\":\"finance-v2-homeGoods-100002\",\"at\":\"2026-12-17T12:25:13.121Z\",\"text\":\"Synthetic Finance note v2: request retention evidence.\"}],\"prefs\":{},\"games\":[{\"id\":\"recovery-game\",\"mission\":\"mission.quarter\",\"model\":{\"id\":\"quarter\",\"version\":1},\"seed\":7,\"startedAt\":\"2026-12-16T10:00:00.000Z\",\"months\":[{\"month\":1,\"budgets\":{\"Search\":18000,\"Social\":20000,\"Affiliates\":6000},\"justification\":\"Synthetic month 1: keep learning.\",\"at\":\"2026-12-16T10:05:00.000Z\"},{\"month\":2,\"budgets\":{\"Search\":25000,\"Social\":15000,\"Affiliates\":8000},\"justification\":\"Synthetic month 2: shift to search.\",\"at\":\"2026-12-16T10:10:00.000Z\"}],\"closedAt\":null,\"debrief\":null}]}",
+     "skilltrail.academy.prefs.theme": "dark"
+    },
+    "state": {
+     "schema": "skilltrail.academy.finance",
+     "version": 3,
+     "registryVersion": 10,
+     "seeds": {
+      "train": 100002,
+      "pro": 1
+     },
+     "attempts": [
+      {
+       "id": "b772b61d-d1b4-40b1-a26f-509e2ef355b8",
+       "caseId": "finance-v2-homeGoods-100001",
+       "mode": "train",
+       "generator": {
+        "id": "finance",
+        "version": 2,
+        "seed": 100001
+       },
+       "snapshot": {
+        "revenue": 73081.08,
+        "cogs": 31267.86,
+        "adSpend": 19553.36,
+        "attributedRevenue": 49040.03,
+        "newCustomers": 263
+       },
+       "snapshotSource": "shown",
+       "contentVersion": 3,
+       "skills": [
+        "finance.paid-media-cac.apply"
+       ],
+       "results": {
+        "finance.paid-media-cac.apply": "incorrect"
+       },
+       "answers": {
+        "paidMediaCAC": "0"
+       },
+       "startedAt": "2026-12-17T12:25:13.118Z",
+       "at": "2026-12-17T12:25:13.120Z"
+      },
+      {
+       "id": "1cc67815-6f43-4c40-b46e-65b996404081",
+       "caseId": "finance-v2-homeGoods-100002",
+       "mode": "train",
+       "generator": {
+        "id": "finance",
+        "version": 2,
+        "seed": 100002
+       },
+       "snapshot": {
+        "revenue": 126151.65,
+        "cogs": 57384.15,
+        "adSpend": 14995.16,
+        "attributedRevenue": 71820.7,
+        "newCustomers": 476
+       },
+       "snapshotSource": "shown",
+       "contentVersion": 3,
+       "skills": [
+        "finance.paid-media-cac.apply"
+       ],
+       "results": {
+        "finance.paid-media-cac.apply": "correct"
+       },
+       "answers": {
+        "paidMediaCAC": "31.5"
+       },
+       "startedAt": "2026-12-17T12:25:13.121Z",
+       "at": "2026-12-17T12:25:13.121Z"
+      }
+     ],
+     "helpEvents": [
+      {
+       "id": "9e7d0e73-a406-4998-bcbc-72bcc30f74d3",
+       "attemptId": "b772b61d-d1b4-40b1-a26f-509e2ef355b8",
+       "caseId": "finance-v2-homeGoods-100001",
+       "type": "hint",
+       "skills": [
+        "finance.paid-media-cac.apply"
+       ],
+       "label": "CAC hint 1",
+       "at": "2026-12-17T12:25:13.120Z"
+      },
+      {
+       "id": "25b952d2-fd11-49d9-8381-db863db50bc5",
+       "attemptId": "57d9f0e2-c410-4b43-ae0a-db3a413f5c37",
+       "caseId": "finance-v2-beauty-1",
+       "type": "definition",
+       "skills": [
+        "finance.paid-media-cac.apply"
+       ],
+       "label": "CAC formula (synthetic open exposure)",
+       "at": "2026-12-17T12:25:13.124Z"
+      }
+     ],
+     "pending": {
+      "pro": {
+       "id": "57d9f0e2-c410-4b43-ae0a-db3a413f5c37",
+       "mode": "pro",
+       "caseId": "finance-v2-beauty-1",
+       "generator": {
+        "id": "finance",
+        "version": 2,
+        "seed": 1
+       },
+       "snapshot": {
+        "revenue": 164295.39,
+        "cogs": 60163,
+        "adSpend": 10609.1,
+        "attributedRevenue": 42563.21,
+        "newCustomers": 331
+       },
+       "startedAt": "2026-12-17T12:25:13.124Z",
+       "hint": 0
+      }
+     },
+     "notes": [
+      {
+       "id": "7b26b60a-64c7-46dd-bc36-0f4a03696c28",
+       "caseId": "finance-v2-homeGoods-100002",
+       "at": "2026-12-17T12:25:13.121Z",
+       "text": "Synthetic Finance note: check contribution before scaling."
+      },
+      {
+       "id": "42b60fa5-69e1-41ae-8c12-34ee3b90ce2b",
+       "caseId": "finance-v2-homeGoods-100002",
+       "at": "2026-12-17T12:25:13.121Z",
+       "text": "Synthetic Finance note v2: request retention evidence."
+      }
+     ],
+     "prefs": {},
+     "games": [
+      {
+       "id": "recovery-game",
+       "mission": "mission.quarter",
+       "model": {
+        "id": "quarter",
+        "version": 1
+       },
+       "seed": 7,
+       "startedAt": "2026-12-16T10:00:00.000Z",
+       "months": [
+        {
+         "month": 1,
+         "budgets": {
+          "Search": 18000,
+          "Social": 20000,
+          "Affiliates": 6000
+         },
+         "justification": "Synthetic month 1: keep learning.",
+         "at": "2026-12-16T10:05:00.000Z"
+        },
+        {
+         "month": 2,
+         "budgets": {
+          "Search": 25000,
+          "Social": 15000,
+          "Affiliates": 8000
+         },
+         "justification": "Synthetic month 2: shift to search.",
+         "at": "2026-12-16T10:10:00.000Z"
+        }
+       ],
+       "closedAt": null,
+       "debrief": null
+      }
+     ]
+    }
+   }
+  },
+  "python": {
+   "format": "skilltrail.python.backup",
+   "version": 2,
+   "exportedAt": "2026-12-22T10:10:00.000Z",
+   "data": {
+    "schema": "skilltrail.python",
+    "version": 2,
+    "exercises": {
+     "py0.ctr": {
+      "revisions": [
+       {
+        "id": "bff37274-402e-41e2-86ae-dedcf19bc33f",
+        "at": "2026-12-01T10:00:01.000Z",
+        "kind": "start",
+        "code": "clicks = 0\nimpressions = 1\nctr = ...\n"
+       },
+       {
+        "id": "cba041e8-155f-4a96-896c-1ec8d2d1d1d2",
+        "at": "2026-12-01T10:00:02.000Z",
+        "kind": "run",
+        "code": "clicks = 68\nimpressions = 2500\nctr = clicks / impressions * 100\nprint(f'CTR: {ctr:.2f} %')\n"
+       },
+       {
+        "id": "e48c5fa4-9801-4fbd-aea3-8360235747cc",
+        "at": "2026-12-01T10:00:06.000Z",
+        "kind": "autosave",
+        "code": "ctr = 0  # synthetic failed revision\n"
+       }
+      ],
+      "head": "e48c5fa4-9801-4fbd-aea3-8360235747cc"
+     },
+     "py5.periods": {
+      "revisions": [
+       {
+        "id": "56b60d71-da63-40a6-aa42-3f652c18b43b",
+        "at": "2026-12-01T10:00:08.000Z",
+        "kind": "start",
+        "code": "def report_periods(today):\n    return {}\n"
+       }
+      ],
+      "head": "56b60d71-da63-40a6-aa42-3f652c18b43b"
+     }
+    },
+    "attempts": [
+     {
+      "id": "b4cd95cd-9f00-46fa-b4eb-ad8cf1f4e158",
+      "exerciseId": "py0.ctr",
+      "version": 1,
+      "at": "2026-12-01T10:00:05.000Z",
+      "seed": 1,
+      "mode": "tests",
+      "passed": 2,
+      "total": 2,
+      "ok": true,
+      "passedTests": [
+       "test_ctr_value",
+       "test_printed"
+      ],
+      "failed": [],
+      "context": {
+       "review": "python.arithmetic-operators.write"
+      },
+      "evaluationRef": "py0.ctr@1"
+     },
+     {
+      "id": "6d6b5e56-e604-46ce-8d90-3250fb436c44",
+      "exerciseId": "py0.ctr",
+      "version": 1,
+      "at": "2026-12-01T10:00:07.000Z",
+      "seed": 2,
+      "mode": "tests",
+      "passed": 1,
+      "total": 2,
+      "ok": false,
+      "passedTests": [
+       "test_printed"
+      ],
+      "failed": [
+       "test_ctr_value"
+      ],
+      "evaluationRef": "py0.ctr@1"
+     },
+     {
+      "id": "ab183704-66e4-4899-89ca-3017684703f1",
+      "exerciseId": "py5.periods",
+      "version": 1,
+      "at": "2026-12-01T10:00:09.000Z",
+      "seed": 3,
+      "mode": "tests",
+      "passed": 3,
+      "total": 3,
+      "ok": true,
+      "passedTests": [
+       "test_monday_report",
+       "test_midweek_uses_last_complete_week",
+       "test_any_day"
+      ],
+      "failed": [],
+      "evaluationRef": "py5.periods@1"
+     },
+     {
+      "id": "efb5cf6f-3dd9-44fa-869f-4f2c1acd60a9",
+      "exerciseId": "py5.periods",
+      "version": 2,
+      "at": "2026-12-01T10:00:10.000Z",
+      "seed": 4,
+      "mode": "tests",
+      "passed": 6,
+      "total": 6,
+      "ok": true,
+      "passedTests": [
+       "test_monday_report",
+       "test_midweek_uses_last_complete_week",
+       "test_first_day_has_no_month_to_date",
+       "test_leap_year_first_march",
+       "test_month_boundaries_and_year_change",
+       "test_any_day"
+      ],
+      "failed": [],
+      "evaluationRef": "py5.periods@2"
+     }
+    ],
+    "help": [
+     {
+      "id": "92368bc7-8ecf-4bd2-8db1-477d06a5500e",
+      "exerciseId": "py0.ctr",
+      "type": "hint-1",
+      "at": "2026-12-01T10:00:03.000Z"
+     },
+     {
+      "id": "a226b96b-6678-4149-8414-4d4f6bd29885",
+      "exerciseId": "py0.ctr",
+      "type": "hint-2",
+      "at": "2026-12-01T10:00:04.000Z"
+     },
+     {
+      "id": "a8e3b30e-6b7c-47bb-bcaa-032907996e85",
+      "exerciseId": "py5.periods",
+      "type": "hint-1",
+      "at": "2026-12-01T10:00:11.000Z"
+     }
+    ],
+    "projects": {
+     "recovery-project": {
+      "id": "recovery-project",
+      "entry": "main.py",
+      "files": {
+       "main.py": {
+        "type": "python",
+        "head": "4c9786db-aae1-4ad7-b3e8-3f1e2518b4db",
+        "revisions": [
+         {
+          "id": "4c9786db-aae1-4ad7-b3e8-3f1e2518b4db",
+          "at": "2026-12-01T10:00:12.000Z",
+          "kind": "start",
+          "content": "from helpers import greet\n\nif __name__ == '__main__':\n    print(greet('Skilltrail'))\n"
+         }
+        ]
+       },
+       "helpers.py": {
+        "type": "python",
+        "head": "5a53d481-4e0d-436d-9f4b-c82081b1f66d",
+        "revisions": [
+         {
+          "id": "96299802-363e-48c4-b299-22df0bed1564",
+          "at": "2026-12-01T10:00:12.000Z",
+          "kind": "start",
+          "content": "def greet(name):\n    return f'Hello, {name}!'\n"
+         },
+         {
+          "id": "5a53d481-4e0d-436d-9f4b-c82081b1f66d",
+          "at": "2026-12-01T10:00:13.000Z",
+          "kind": "run",
+          "content": "def greet(name):\n    return f'Hi, {name}!'\n"
+         }
+        ]
+       },
+       "tests/test_helpers.py": {
+        "type": "test",
+        "head": "d66af0b3-5640-46c1-b76d-f5c1275d7a1b",
+        "revisions": [
+         {
+          "id": "d66af0b3-5640-46c1-b76d-f5c1275d7a1b",
+          "at": "2026-12-01T10:00:12.000Z",
+          "kind": "start",
+          "content": "from helpers import greet\n\ndef test_greet():\n    assert greet('Ana') == 'Hello, Ana!'\n"
+         }
+        ]
+       },
+       "README.md": {
+        "type": "readme",
+        "head": "32a832ae-9e60-45e9-a291-c0ea6d3f215c",
+        "revisions": [
+         {
+          "id": "32a832ae-9e60-45e9-a291-c0ea6d3f215c",
+          "at": "2026-12-01T10:00:12.000Z",
+          "kind": "start",
+          "content": "# Recovery project\n\nSynthetic project used to test backups.\n"
+         }
+        ]
+       },
+       "notes.txt": {
+        "type": "data",
+        "head": "64a67c42-afd8-44d5-88a8-ed1fc9d06f1c",
+        "revisions": [
+         {
+          "id": "64a67c42-afd8-44d5-88a8-ed1fc9d06f1c",
+          "at": "2026-12-01T10:00:14.000Z",
+          "kind": "autosave",
+          "content": "Synthetic project notes.\n"
+         }
+        ]
+       }
+      },
+      "updatedAt": "2026-12-01T10:00:14.000Z"
+     }
+    }
+   }
+  },
+  "atlas": {
+   "format": "skilltrail.atlas.backup",
+   "version": 2,
+   "exportedAt": "2026-12-22T10:05:00.000Z",
+   "data": {
+    "schema": "skilltrail.atlas",
+    "version": 2,
+    "attempts": [],
+    "helpEvents": [],
+    "drafts": {},
+    "revisions": {},
+    "javascript": {
+     "schema": "skilltrail.atlas.javascript",
+     "version": 1,
+     "drafts": {
+      "atlas.js-order-engine": {
+       "code": "function calculateSubtotal(items) {\n  let subtotal = 0;\n  for (const item of items) {\n    subtotal = subtotal + item.price * item.quantity;\n  }\n  return subtotal;\n}\n\nfunction discountRate(customer, subtotal) {\n  if (customer.member === true) {\n    if (subtotal >= 150) {\n      return 0.15;\n    }\n    return 0.10;\n  }\n  if (subtotal >= 200) {\n    return 0.05;\n  }\n  return 0;\n}\n\nfunction shippingCost(subtotal, customer) {\n  if (subtotal === 0) {\n    return 0;\n  }\n  if (customer.member === true) {\n    return 0;\n  }\n  if (subtotal >= 75) {\n    return 0;\n  }\n  return 9.9;\n}\n\nfunction calculateOrder(order) {\n  const subtotal = calculateSubtotal(order.items);\n  const rate = discountRate(order.customer, subtotal);\n  const discount = subtotal * rate;\n  const shipping = shippingCost(subtotal, order.customer);\n  return Math.round((subtotal - discount + shipping) * 100) / 100;\n}\n\nfunction validateOrder(order) {\n  if (order === null || typeof order !== \"object\" || Array.isArray(order)) {\n    return false;\n  }\n  if (!Array.isArray(order.items)) {\n    return false;\n  }\n  if (order.customer === null || typeof order.customer !== \"object\" || Array.isArray(order.customer)) {\n    return false;\n  }\n  if (typeof order.customer.member !== \"boolean\") {\n    return false;\n  }\n  for (const item of order.items) {\n    if (item === null || typeof item !== \"object\" || Array.isArray(item)) {\n      return false;\n    }\n    if (typeof item.price !== \"number\" || !isFinite(item.price) || item.price < 0) {\n      return false;\n    }\n    if (typeof item.quantity !== \"number\" || !isFinite(item.quantity) || item.quantity <= 0) {\n      return false;\n    }\n    if (Math.floor(item.quantity) !== item.quantity) {\n      return false;\n    }\n  }\n  return true;\n}\n",
+       "updatedAt": "2026-12-22T10:00:01.000Z"
+      }
+     },
+     "revisions": {
+      "atlas.js-order-engine": [
+       {
+        "id": "qa7-check-order-engine-v2",
+        "at": "2026-12-22T10:00:01.000Z",
+        "kind": "check",
+        "code": "function calculateSubtotal(items) {\n  let subtotal = 0;\n  for (const item of items) {\n    subtotal = subtotal + item.price * item.quantity;\n  }\n  return subtotal;\n}\n\nfunction discountRate(customer, subtotal) {\n  if (customer.member === true) {\n    if (subtotal >= 150) {\n      return 0.15;\n    }\n    return 0.10;\n  }\n  if (subtotal >= 200) {\n    return 0.05;\n  }\n  return 0;\n}\n\nfunction shippingCost(subtotal, customer) {\n  if (subtotal === 0) {\n    return 0;\n  }\n  if (customer.member === true) {\n    return 0;\n  }\n  if (subtotal >= 75) {\n    return 0;\n  }\n  return 9.9;\n}\n\nfunction calculateOrder(order) {\n  const subtotal = calculateSubtotal(order.items);\n  const rate = discountRate(order.customer, subtotal);\n  const discount = subtotal * rate;\n  const shipping = shippingCost(subtotal, order.customer);\n  return Math.round((subtotal - discount + shipping) * 100) / 100;\n}\n\nfunction validateOrder(order) {\n  if (order === null || typeof order !== \"object\" || Array.isArray(order)) {\n    return false;\n  }\n  if (!Array.isArray(order.items)) {\n    return false;\n  }\n  if (order.customer === null || typeof order.customer !== \"object\" || Array.isArray(order.customer)) {\n    return false;\n  }\n  if (typeof order.customer.member !== \"boolean\") {\n    return false;\n  }\n  for (const item of order.items) {\n    if (item === null || typeof item !== \"object\" || Array.isArray(item)) {\n      return false;\n    }\n    if (typeof item.price !== \"number\" || !isFinite(item.price) || item.price < 0) {\n      return false;\n    }\n    if (typeof item.quantity !== \"number\" || !isFinite(item.quantity) || item.quantity <= 0) {\n      return false;\n    }\n    if (Math.floor(item.quantity) !== item.quantity) {\n      return false;\n    }\n  }\n  return true;\n}\n"
+       }
+      ]
+     },
+     "attempts": [
+      {
+       "id": "qa7-attempt-order-engine-v2",
+       "activityId": "atlas.js-order-engine",
+       "version": 2,
+       "evaluationRef": "atlas:atlas.js-order-engine@2",
+       "contract": "atlas-js-curriculum@1",
+       "moduleVersion": "atlas-js-module2@2",
+       "policy": "atlas-js-module2-experimental@2",
+       "at": "2026-12-22T10:00:01.000Z",
+       "seed": 20261220,
+       "codeRevisionId": "qa7-check-order-engine-v2",
+       "status": "passed",
+       "outcome": "independent",
+       "assistance": "independent",
+       "hintsUsed": 0,
+       "solutionConsulted": false,
+       "solutionConsultations": 0,
+       "assistanceEventIds": [],
+       "passedCount": 37,
+       "failedCount": 0,
+       "notEvaluatedCount": 0,
+       "total": 37,
+       "fixedScenarioCount": 32,
+       "generatedScenarioCount": 5,
+       "reasonCode": null,
+       "gates": {
+        "sync-subset": "passed",
+        "observations-valid": "passed"
+       },
+       "checks": [
+        {
+         "id": "sync-subset",
+         "kind": "gate",
+         "status": "passed"
+        },
+        {
+         "id": "observations-valid",
+         "kind": "gate",
+         "status": "passed"
+        },
+        {
+         "id": "project-subtotal",
+         "kind": "check",
+         "status": "passed"
+        },
+        {
+         "id": "project-discount-rate",
+         "kind": "check",
+         "status": "passed"
+        },
+        {
+         "id": "project-shipping-cost",
+         "kind": "check",
+         "status": "passed"
+        },
+        {
+         "id": "project-order-total",
+         "kind": "check",
+         "status": "passed"
+        },
+        {
+         "id": "project-order-validation",
+         "kind": "check",
+         "status": "passed"
+        }
+       ],
+       "skills": [
+        {
+         "id": "web.js-variables-types.apply",
+         "status": "demonstrated"
+        },
+        {
+         "id": "web.js-operators-metrics.apply",
+         "status": "demonstrated"
+        },
+        {
+         "id": "web.js-conditions.apply",
+         "status": "demonstrated"
+        },
+        {
+         "id": "web.js-functions.apply",
+         "status": "demonstrated"
+        },
+        {
+         "id": "web.js-arrays-objects.apply",
+         "status": "demonstrated"
+        }
+       ],
+       "results": [
+        {
+         "scenarioId": "subtotal-empty",
+         "label": "Project subtotal: empty items array",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0",
+         "observedDisplay": "0",
+         "explanation": "Expected 0, obtained 0.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-subtotal"
+        },
+        {
+         "scenarioId": "subtotal-two-items",
+         "label": "Project subtotal: two product objects",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "205",
+         "observedDisplay": "205",
+         "explanation": "Expected 205, obtained 205.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-subtotal"
+        },
+        {
+         "scenarioId": "discount-regular-small",
+         "label": "Project discount: non-member below 200",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0",
+         "observedDisplay": "0",
+         "explanation": "Expected 0, obtained 0.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-discount-rate"
+        },
+        {
+         "scenarioId": "discount-member-small",
+         "label": "Project discount: member below 150",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0.1",
+         "observedDisplay": "0.1",
+         "explanation": "Expected 0.1, obtained 0.1.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-discount-rate"
+        },
+        {
+         "scenarioId": "discount-nonmember-large",
+         "label": "Project discount: non-member at 200",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0.05",
+         "observedDisplay": "0.05",
+         "explanation": "Expected 0.05, obtained 0.05.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-discount-rate"
+        },
+        {
+         "scenarioId": "discount-member-large",
+         "label": "Project discount: member at 150",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0.15",
+         "observedDisplay": "0.15",
+         "explanation": "Expected 0.15, obtained 0.15.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-discount-rate"
+        },
+        {
+         "scenarioId": "shipping-empty",
+         "label": "Project shipping: empty order",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0",
+         "observedDisplay": "0",
+         "explanation": "Expected 0, obtained 0.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-shipping-cost"
+        },
+        {
+         "scenarioId": "shipping-nonmember-paid",
+         "label": "Project shipping: non-member below 75",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "9.9",
+         "observedDisplay": "9.9",
+         "explanation": "Expected 9.9, obtained 9.9.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-shipping-cost"
+        },
+        {
+         "scenarioId": "shipping-nonmember-free",
+         "label": "Project shipping: non-member at 75",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0",
+         "observedDisplay": "0",
+         "explanation": "Expected 0, obtained 0.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-shipping-cost"
+        },
+        {
+         "scenarioId": "shipping-member-free",
+         "label": "Project shipping: member below 75",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0",
+         "observedDisplay": "0",
+         "explanation": "Expected 0, obtained 0.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-shipping-cost"
+        },
+        {
+         "scenarioId": "order-regular",
+         "label": "Project order total: non-member above 75 with free shipping and no discount",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "83",
+         "observedDisplay": "83",
+         "explanation": "Expected 83, obtained 83.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-total"
+        },
+        {
+         "scenarioId": "order-member",
+         "label": "Project order total: member with large-order discount and free shipping",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "153",
+         "observedDisplay": "153",
+         "explanation": "Expected 153, obtained 153.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-total"
+        },
+        {
+         "scenarioId": "order-small-nonmember",
+         "label": "Project order total: non-member below 75 with paid shipping and a decimal subtotal",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "49.88",
+         "observedDisplay": "49.88",
+         "explanation": "Expected 49.88, obtained 49.88.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-total"
+        },
+        {
+         "scenarioId": "order-large-nonmember",
+         "label": "Project order total: non-member at 200 with 5% discount and free shipping",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "209",
+         "observedDisplay": "209",
+         "explanation": "Expected 209, obtained 209.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-total"
+        },
+        {
+         "scenarioId": "validation-valid",
+         "label": "Project validation: valid non-empty order",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "true",
+         "observedDisplay": "true",
+         "explanation": "Expected true, obtained true.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-empty-cart",
+         "label": "Project validation: empty items array is valid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "true",
+         "observedDisplay": "true",
+         "explanation": "Expected true, obtained true.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-valid-zero-price",
+         "label": "Project validation: valid order with zero price and a non-member customer",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "true",
+         "observedDisplay": "true",
+         "explanation": "Expected true, obtained true.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-null-order",
+         "label": "Project validation: null order is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-missing-customer",
+         "label": "Project validation: missing customer is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-null-customer",
+         "label": "Project validation: null customer is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-member-missing",
+         "label": "Project validation: missing member property is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-member-wrong-type",
+         "label": "Project validation: non-boolean member property is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-items-missing",
+         "label": "Project validation: missing items property is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-items-wrong-type",
+         "label": "Project validation: non-array items object is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-zero-quantity",
+         "label": "Project validation: quantity 0 is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-negative-quantity",
+         "label": "Project validation: negative quantity is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-fractional-quantity",
+         "label": "Project validation: fractional quantity is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-non-numeric-quantity",
+         "label": "Project validation: non-numeric quantity is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-negative-price",
+         "label": "Project validation: negative price is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-non-numeric-price",
+         "label": "Project validation: non-numeric price is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-null-item",
+         "label": "Project validation: null item is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "validation-non-object-item",
+         "label": "Project validation: non-object item is invalid",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": false,
+         "checkId": "project-order-validation"
+        },
+        {
+         "scenarioId": "generated-1",
+         "label": "Generated 1: project subtotal with 5 products",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "373",
+         "observedDisplay": "373",
+         "explanation": "Expected 373, obtained 373.",
+         "technical": "",
+         "generated": true,
+         "checkId": "project-subtotal"
+        },
+        {
+         "scenarioId": "generated-2",
+         "label": "Generated 2: project discount for member with subtotal 233",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0.15",
+         "observedDisplay": "0.15",
+         "explanation": "Expected 0.15, obtained 0.15.",
+         "technical": "",
+         "generated": true,
+         "checkId": "project-discount-rate"
+        },
+        {
+         "scenarioId": "generated-3",
+         "label": "Generated 3: project shipping for member with subtotal 100",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "0",
+         "observedDisplay": "0",
+         "explanation": "Expected 0, obtained 0.",
+         "technical": "",
+         "generated": true,
+         "checkId": "project-shipping-cost"
+        },
+        {
+         "scenarioId": "generated-4",
+         "label": "Generated 4: full order total for 2 products and a member",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "78.3",
+         "observedDisplay": "78.3",
+         "explanation": "Expected 78.3, obtained 78.3.",
+         "technical": "",
+         "generated": true,
+         "checkId": "project-order-total"
+        },
+        {
+         "scenarioId": "generated-5",
+         "label": "Generated 5: invalid order (negative price)",
+         "status": "passed",
+         "reasonCode": null,
+         "expectedDisplay": "false",
+         "observedDisplay": "false",
+         "explanation": "Expected false, obtained false.",
+         "technical": "",
+         "generated": true,
+         "checkId": "project-order-validation"
+        }
+       ]
+      }
+     ],
+     "assistanceEvents": [],
+     "preferences": {
+      "lastActivityId": null
+     }
+    }
+   }
+  },
+  "preferences": {
+   "format": "skilltrail.academy.preferences",
+   "version": 1,
+   "exportedAt": "2026-12-22T10:10:00.000Z",
+   "data": {
+    "theme": "light",
+    "pythonEditor": "codemirror"
+   }
+  }
+ },
+ "inventory": [
+  {
+   "section": "finance",
+   "format": "skilltrail.academy.backup",
+   "version": 1,
+   "exportedAt": "2026-12-22T10:10:00.000Z",
+   "counts": {
+    "attempts": 2,
+    "helpEvents": 2,
+    "notes": 2,
+    "games": 1,
+    "unreadableParts": 0
+   }
+  },
+  {
+   "section": "python",
+   "format": "skilltrail.python.backup",
+   "version": 2,
+   "exportedAt": "2026-12-22T10:10:00.000Z",
+   "counts": {
+    "exercises": 2,
+    "exerciseRevisions": 4,
+    "attempts": 4,
+    "help": 3,
+    "projects": 1,
+    "projectFiles": 5,
+    "projectFileRevisions": 6,
+    "reviews": 0
+   }
+  },
+  {
+   "section": "atlas",
+   "format": "skilltrail.atlas.backup",
+   "version": 2,
+   "exportedAt": "2026-12-22T10:05:00.000Z",
+   "counts": {
+    "attempts": 0,
+    "helpEvents": 0,
+    "drafts": 0,
+    "revisions": 0,
+    "javascript": {
+     "drafts": 1,
+     "revisions": 1,
+     "attempts": 1,
+     "assistanceEvents": 0
+    }
+   }
+  },
+  {
+   "section": "preferences",
+   "format": "skilltrail.academy.preferences",
+   "version": 1,
+   "exportedAt": "2026-12-22T10:10:00.000Z",
+   "counts": {
+    "keys": 2
+   }
+  }
+ ]
+}

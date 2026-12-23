@@ -58,11 +58,11 @@
     },
     {
       "id": "javascript-dom",
-      "labels": { "en": "DOM manipulation, browser events and interactive web applications" },
+      "labels": { "en": "DOM manipulation and browser events" },
       "skills": ["web.javascript-dom.apply"],
       "decision": {
         "status": "practice-planned",
-        "reason": "JavaScript fundamentals are now practised in ATLAS Module 2 edition 3; mobile DOM/events content and interactive applications remain planned because the evaluated subset stays synchronous and DOM-free, and the hosted prototypes stay behind loopback opt-in gates.",
+        "reason": "JavaScript fundamentals are now practised in ATLAS Module 2 edition 3; mobile DOM and browser events remain planned because the evaluated subset stays synchronous and DOM-free. Interactive web applications remain a separate planned concept; the hosted prototypes stay behind loopback opt-in gates.",
         "by": "Claude (ATLAS JS SKILL PASSPORT 01, read from the mobile snapshot; to be confirmed by Theo and ChatGPT)",
         "date": "2026-12-23"
       }
