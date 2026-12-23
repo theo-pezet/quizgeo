@@ -1002,7 +1002,7 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
     status = "not-evaluated";
     outcome = "not-evaluated";
     const gateSummary = ATLAS_JS_CURRICULUM_GATES.map((gateId) => `${gateId} ${gates[gateId]}`).join(", ");
-    explanation = `Not evaluated — ${notEvaluatedCount} of ${total} Module 2 scenario tests could not be evaluated under ${ATLAS_JS_CURRICULUM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is demonstrated and nothing is credited.`;
+    explanation = `Not evaluated — ${notEvaluatedCount} of ${total} Module 2 scenario tests could not be evaluated under ${ATLAS_JS_CURRICULUM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is considered demonstrated and nothing is credited.`;
   } else if (passedCount === total) {
     status = "passed";
     outcome = assistance === "with-help" ? "with-help" : "independent";
