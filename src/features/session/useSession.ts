@@ -430,10 +430,10 @@ export function useSession(spec: SessionSpec) {
       ? { index: before.filter((st) => st.retry).length + 1, total: retryTotal }
       : { index: Math.min(mainBefore + 1, state.mainCount), total: state.mainCount };
 
-  // La question précédente et son verdict, en lecture seule.
+  // La question précédente et son verdict, en lecture seule, sous la forme qui a été posée.
   const prevStep = state.steps[state.index - 1];
   const previous: { step: QuestionStep; feedback: Feedback } | null =
-    state.index > 0 && state.previousFeedback && prevStep?.exercise !== undefined ? { step: prevStep, feedback: state.previousFeedback } : null;
+    state.index > 0 && state.previousFeedback && prevStep?.exercise !== undefined ? { step: { ...prevStep, exercise: forms.current.get(state.index - 1) ?? prevStep.exercise }, feedback: state.previousFeedback } : null;
 
   return { state, current, previous, answer, next, ratio, counter, inRetry, inPretest, unitId, hard: init.hard, canBeSure };
 }

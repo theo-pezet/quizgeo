@@ -194,3 +194,32 @@ describe('fiches « New » et auto-explication', () => {
     expect(s.get().counter.total).toBe(s.get().state.mainCount);
   });
 });
+
+describe('question précédente', () => {
+  it('montre la forme qui a été posée (variante comprise), pas l’énoncé d’origine', () => {
+    const { UNITS, EXERCISES } = content();
+    const unitId = UNITS[0].id;
+    // Tout déjà vu une fois : chaque QCM à variantes est posé sous sa première variante.
+    const progress = useProgress.getState().progress;
+    const questions = Object.fromEntries(
+      EXERCISES.filter((e) => e.unitId === unitId).map((e) => [e.key, { key: e.key, seen: 1, correct: 1, streak: 1, lastAnswerCorrect: true, lastSeenAt: '2026-01-01T10:00:00.000Z', inReview: false }]),
+    );
+    act(() => {
+      useProgress.getState().setProgress({ ...progress, questions: { ...progress.questions, ...questions } });
+    });
+    const s = mount({ mode: 'unit', unitId });
+    let variantsSeen = 0;
+    for (let i = 0; i < s.get().state.mainCount - 1; i += 1) {
+      const asked = s.get().current?.exercise;
+      if (asked?.kind === 'qcm' && asked.form) variantsSeen += 1;
+      act(() => {
+        s.get().answer(true);
+      });
+      act(() => {
+        s.get().next();
+      });
+      expect(s.get().previous?.step.exercise).toBe(asked);
+    }
+    expect(variantsSeen).toBeGreaterThan(0);
+  });
+});
