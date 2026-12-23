@@ -6,7 +6,9 @@ import { CATALOG, contentFor } from '@/content';
 import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
 import { BADGES, MAX_FREEZES, MONTHLY_TARGET, SHOP, STUDY_GOAL_CHOICES, allUnitTraits, boostMinutesLeft, buyBoost, buyFreeze, deckStats, displayedStreak, lastWeekMinutes, setStudyGoal, isActiveToday, levelProgress, reviewQueueSize, streakIsAtRisk, toDayKey } from '@/game';
-import { monthLabel, useLang, useT, type Key } from '@/i18n';
+import { formatDay, monthLabel, useLang, useT, type Key } from '@/i18n';
+import { makeBackup, readBackup, restoreBackup } from '@/lib/backup';
+import { openFile, saveFile } from '@/lib/backupFile';
 import { confirm } from '@/lib/confirm';
 import { requestReminderPermission } from '@/lib/notifications';
 import { claudeUrl } from '@/lib/askClaude';
@@ -59,6 +61,34 @@ export default function ProfileScreen() {
     const url = claudeUrl(text);
     if (Platform.OS === 'web') (globalThis as { open?: (u: string, t: string, f: string) => unknown }).open?.(url, '_blank', 'noopener');
     else void Linking.openURL(url).catch(() => undefined);
+  };
+  const [backupNote, setBackupNote] = useState<string | null>(null);
+  const saveBackup = async () => {
+    const name = `skilltrail-backup-${toDayKey(new Date())}.json`;
+    try {
+      if (await saveFile(name, makeBackup())) setBackupNote(t('profile.backup.saved', { name }));
+    } catch {
+      setBackupNote(t('profile.backup.saveFailed'));
+    }
+  };
+  const loadBackup = async () => {
+    const failed = () => setBackupNote(t('profile.backup.restoreFailed'));
+    try {
+      const text = await openFile();
+      if (text === null) return;
+      const backup = readBackup(text);
+      if (typeof backup === 'string') {
+        setBackupNote(t(`profile.backup.${backup}`));
+        return;
+      }
+      const { xp } = backup.data.progress.state.progress;
+      const date = formatDay(toDayKey(new Date(backup.at)), uiLang);
+      confirm(t('profile.backup.confirm.title'), t('profile.backup.confirm.body', { date, xp, current: useProgress.getState().progress.xp }), () => {
+        restoreBackup(backup).then(() => setBackupNote(t('profile.backup.restored')), failed);
+      });
+    } catch {
+      failed();
+    }
   };
   // Au retour sur l'onglet : nouvelle journée, énergie, boost à jour. Puis
   // toutes les 30 s tant qu'il reste affiché (minutes de boost, énergie).
@@ -271,6 +301,20 @@ export default function ProfileScreen() {
               </View>
             ))}
           </View>
+        )}
+      </Card>
+
+      <Card>
+        <Text variant="h2">{t('profile.backup')}</Text>
+        <Text variant="small" secondary>
+          {t('profile.backup.body')}
+        </Text>
+        <Button label={t('profile.backup.save')} onPress={() => void saveBackup()} />
+        <Button label={t('profile.backup.restore')} tone="secondary" onPress={() => void loadBackup()} />
+        {backupNote && (
+          <Text variant="small" accessibilityLiveRegion="polite">
+            {backupNote}
+          </Text>
         )}
       </Card>
 
