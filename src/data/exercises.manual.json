@@ -12,7 +12,7 @@
     "A new HTML markup standard for AI-generated content"
    ],
    "answer": 0,
-   "explain": "GEO aims to get cited in generated answers, whereas SEO aims to rank in a list of links. The two overlap, but GEO mainly rewards the clarity, authority and \"citability\" of a passage.",
+   "explain": "GEO aims to be used as a source in generated answers, whereas SEO aims to rank in a list of links. The foundations are shared: useful, accessible and original pages.",
    "variants": [
     {
      "prompt": "A brand wants ChatGPT and Perplexity to quote its guides when users ask about its field. What is this work called?",
@@ -46,10 +46,10 @@
     "SEO aims for a rank among links; GEO, for a citation in an answer",
     "SEO targets text results; GEO only targets image and video search",
     "SEO is paid per click, while GEO remains entirely free",
-    "None: GEO is just the new marketing name for SEO"
+    "SEO is for search engines; GEO is only for maps and local shops"
    ],
    "answer": 0,
-   "explain": "In a generated answer there are no ten positions: there are a few cited sources. Being \"well ranked\" is no longer enough, you have to be the source the model chooses to pick up.",
+   "explain": "In a generated answer there are no ten positions, only a few cited sources. The work remains largely the same: for Google, optimizing for its AI answers is still SEO.",
    "variants": [
     {
      "prompt": "In SEO you win a position among links. What do you win in GEO?",
@@ -59,17 +59,19 @@
       "A verified badge on social networks",
       "A higher bid in the Google auction"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "The goal is to be named or linked in the text written by the AI."
     },
     {
      "prompt": "Which statement about SEO and GEO is right?",
      "choices": [
       "They share foundations, but GEO is measured in citations, not rankings",
-      "GEO replaces SEO entirely, so classic SEO is now useless",
+      "GEO replaces SEO entirely, so classic SEO is now completely useless",
       "GEO concerns only paid placements inside AI assistants",
       "SEO and GEO are measured with the same rank tracker and the same metric"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "An indexed, useful page serves both. Only the way of measuring changes, since AI answers have no fixed rank."
     }
    ]
   },
@@ -77,37 +79,37 @@
    "kind": "qcm",
    "key": "mkt-geo-1:x:3",
    "unitId": "mkt-geo-1",
-   "prompt": "Which of these signals helps a passage most to get cited by an AI?",
+   "prompt": "Which page is the most practical, for readers and for AI engines alike?",
    "choices": [
-    "A direct answer in 2 or 3 sentences, under an explicit heading",
-    "A long introductory paragraph before getting to the point",
-    "The main keyword repeated in every sentence of the passage",
-    "A very long passage that covers every aspect of the topic"
+    "A page with explicit headings and direct answers",
+    "A page with a long introduction before the point",
+    "A page with the main keyword in every sentence",
+    "A page with no headings, in one long block of text"
    ],
    "answer": 0,
-   "explain": "Generative engines extract passages. A short block that answers the question asked by the heading on its own can be cited without rewriting, which is exactly what the model is looking for.",
+   "explain": "Clear headings and direct answers help readers, and Microsoft recommends them for AI search. It is no guarantee: Google says that no special format or length is needed for its AI answers.",
    "variants": [
     {
-     "prompt": "You want an AI to quote your page on how to choose running shoes. How should the key passage look?",
+     "prompt": "Your page explains how to choose running shoes. How do you present the main advice?",
      "choices": [
-      "A clear heading, then a direct 2 or 3 sentence answer",
+      "A clear heading, then the answer, then the details",
       "A long story about the brand before the answer",
       "The keyword running shoes in every single line",
       "One long paragraph that covers every possible question"
      ],
      "answer": 0,
-     "explain": "AI engines lift passages. A clear heading followed by a short, direct answer can be quoted as is; a long brand story or keyword stuffing gives them nothing clean to cite."
+     "explain": "The reader finds the answer at once, then goes further if needed. The clearest page is also the easiest to quote."
     },
     {
-     "prompt": "Why do short, self-contained passages get cited more by AI engines?",
+     "prompt": "Is a short answer under a heading enough to be cited by an AI?",
      "choices": [
-      "They can be lifted as an answer without extra context",
-      "AI engines only index the first two sentences of a page",
-      "Short passages always rank first on Google",
-      "They contain more keywords per sentence"
+      "No: it helps, but the content must also be worth it",
+      "Yes: every engine cites the shortest answer it finds",
+      "Yes, provided that the answer has exactly 40 words",
+      "No: AI engines cite only pages without any headings"
      ],
      "answer": 0,
-     "explain": "An answer engine copies a block into its reply. A passage that makes sense without the rest of the page can be quoted directly, with no rewriting."
+     "explain": "No engine publishes such a rule. A clear layout makes good information easy to find; it does not replace it."
     }
    ]
   },
@@ -191,25 +193,26 @@
    "kind": "qcm",
    "key": "mkt-geo-1:x:6",
    "unitId": "mkt-geo-1",
-   "prompt": "Why do brand mentions (even without a link) matter in GEO?",
+   "prompt": "Your brand is praised on blogs and in videos, without a link. Can it count in AI answers?",
    "choices": [
-    "AIs associate brand and topic from the whole web, links or not",
-    "Google automatically counts them as dofollow backlinks",
-    "They pass on PageRank, just like a regular followed link",
-    "They don't count: only links have any influence on AI models"
+    "Yes: they can repeat what is said about you",
+    "Yes: Google turns each mention into a followed link",
+    "Yes: each mention passes PageRank, just as a link does",
+    "No: AI answers can use only pages that link to you"
    ],
    "answer": 0,
-   "explain": "An LLM doesn't need a link to connect your brand to a topic: it only needs the association to appear often in its data. Textual brand awareness becomes a lever in its own right.",
+   "explain": "Google says its AI answers can show what is said about products across the web. No engine publishes how much mentions count, and artificial ones are not a solution.",
    "variants": [
     {
      "prompt": "Your brand is named in many articles and forums without links. How can it help in GEO?",
      "choices": [
-      "AI models link the brand to the topic from these mentions",
+      "AI answers may pick up what these pages say",
       "Google converts each mention into a dofollow link by itself",
       "Mentions pass PageRank exactly like links",
       "It cannot help, since only links count"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "A tool that reads these pages can name you. The effect is possible, not guaranteed or measured by the engines."
     },
     {
      "prompt": "Which action builds unlinked brand mentions that AI engines can pick up?",
@@ -220,7 +223,7 @@
       "Adding the brand name to the alt text of images"
      ],
      "answer": 0,
-     "explain": "Language models learn which brands go with which topics from text they read. Being quoted in trade press and expert roundups creates those associations, link or not; hidden link networks and self-mentions do not."
+     "explain": "These are independent texts that talk about you for a good reason. Hidden links and self-praise do not create a reputation."
     }
    ]
   },
@@ -234,7 +237,7 @@
     "False"
    ],
    "answer": 1,
-   "explain": "llms.txt is a proposal to guide models toward your important content. Useful and cheap, but no engine guarantees reading it, let alone citing you.",
+   "explain": "llms.txt is only a proposal. Google Search ignores it, with neither gain nor harm. Other tools may read it, but none promises a citation in return.",
    "variants": [
     {
      "prompt": "Adding an llms.txt file is enough to make AI assistants cite your site.",
@@ -243,16 +246,16 @@
       "False"
      ],
      "answer": 1,
-     "explain": "False. llms.txt is an optional proposal; no major AI engine promises to use it. Citations depend on content, authority and mentions."
+     "explain": "The file is optional and Google ignores it. Accessible and useful pages come first."
     },
     {
-     "prompt": "An llms.txt file is at best a helpful map for AI tools, not a guarantee of citation.",
+     "prompt": "Google Search ignores the llms.txt file, which neither helps nor harms a site.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "explain": "True. It is a proposed standard, not a ranking lever; quality content and reputation drive citations."
+     "explain": "Google says so in its guide to AI answers. Other services may choose to read it."
     }
    ]
   },
@@ -260,31 +263,31 @@
    "kind": "qcm",
    "key": "mkt-geo-1:x:8",
    "unitId": "mkt-geo-1",
-   "prompt": "Structured data (schema.org) helps generative engines understand a page.",
+   "prompt": "Google requires special structured data to appear in its AI answers.",
    "choices": [
     "True",
     "False"
    ],
-   "answer": 0,
-   "explain": "Markup makes the content type explicit (FAQ, product, author, review). The search pipelines of generative engines rely heavily on the classic index, where this markup matters.",
+   "answer": 1,
+   "explain": "Google says no special markup is needed for its AI answers. Structured data remains useful for rich results, and Microsoft presents it as a help for AI systems.",
    "variants": [
     {
-     "prompt": "Schema.org markup in JSON-LD can help AI engines identify entities, prices or authors on a page.",
+     "prompt": "Schema.org markup can state clearly the price or the author of a page.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "explain": "True. Structured data makes facts explicit and easier to extract, even if it does not guarantee a citation."
+     "explain": "It labels these facts for machines. That does not guarantee a citation in an AI answer."
     },
     {
-     "prompt": "Structured data has no effect at all on how engines understand a page.",
+     "prompt": "Once your structured data is valid, you are sure to be cited by AI engines.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 1,
-     "explain": "False. Schema.org markup makes entities and facts explicit, which helps search and answer engines read the page."
+     "explain": "Valid markup describes a page. It gives no right to be chosen as a source."
     }
    ]
   },
@@ -294,13 +297,13 @@
    "unitId": "mkt-geo-1",
    "prompt": "Put the steps to optimize a page for GEO in order",
    "steps": [
-    "Identify the questions people ask AIs about the topic",
-    "Write a direct, self-contained answer under each question, used as a heading",
-    "Add a piece of new information (data, example, first-hand experience)",
-    "Mark up the page (author, FAQ, dates) and make it easy to crawl",
-    "Check in ChatGPT / Perplexity whether the page is cited, and adjust"
+    "List the real questions that people ask about the topic",
+    "Gather information that others lack (data, test, first-hand experience)",
+    "Write a clear page, with explicit headings and direct answers",
+    "Check that the page is indexed and open to search robots",
+    "Ask AI tools the questions many times, then improve what is missing"
    ],
-   "explain": "You start from real demand, structure for extraction, make yourself unique, make yourself readable, then measure. Without the final measurement, you never know whether it works."
+   "explain": "You start from real demand, find something new to say, write it clearly, check access, then measure by repetition. A single test proves nothing, because AI answers vary."
   },
   {
    "kind": "case",
@@ -515,35 +518,35 @@
     {
      "prompt": "Which project should you start with?",
      "choices": [
-      "Creating content that answers the questions people ask AIs",
+      "Publishing useful answers with the firm's own cases and prices",
       "Buying 200 backlinks to gain authority quickly",
       "Adding an llms.txt file at the root and waiting",
       "Rewriting the 40 service pages with an AI to refresh them"
      ],
      "answer": 0,
-     "feedback": "Generative engines cite what answers the question, with information they can't find elsewhere. Without citable content, there's nothing to cite."
+     "feedback": "The site has no original content. Real cases and prices give people, and AI tools, information that they cannot find elsewhere."
     },
     {
-     "prompt": "The content is ready. How do you get the brand mentions that do the rest?",
+     "prompt": "The content is ready. How do you make the firm better known elsewhere?",
      "choices": [
-      "Local press, trusted directories, customer reviews, even without a link",
+      "Local press, serious directories and genuine customer reviews",
       "Posting comments on dozens of forums, each with a link back to the site",
       "Paid links on foreign sites with high domain authority",
       "Nothing: good content always ends up cited on its own"
      ],
      "answer": 0,
-     "feedback": "An LLM associates a brand with a topic through the frequency and quality of mentions in its sources. Recognized directories and local press carry a lot of weight for a location-based query."
+     "feedback": "AI answers can repeat what other sites say about you. Honest sources build a reputation, while planted comments can be treated as spam."
     },
     {
      "prompt": "How do you prove to the client that it works?",
      "choices": [
-      "Tracking the weekly citation rate on 30 questions asked to AIs",
+      "Tracking the citation rate on 30 questions, each asked many times",
       "Counting the pages published since the start of the project",
-      "Tracking classic Google rankings on the client's keywords",
+      "Tracking only the classic Google rankings on the client's keywords",
       "A screenshot of ChatGPT citing the firm on a lucky day"
      ],
      "answer": 0,
-     "feedback": "GEO is measured like SEO: a panel of queries, a frequency, a rate. Referral traffic from chatgpt.com or perplexity.ai in GA4 confirms it."
+     "feedback": "Answers vary, so you need many questions and repetition. Visits from ChatGPT or Perplexity in Google Analytics complete the picture."
     }
    ],
    "explain": "Citable, original content → brand mentions → weekly measurement of citations."
@@ -677,13 +680,13 @@
    "unitId": "mkt-case-2",
    "prompt": "Your client wants to \"be number one on ChatGPT\". What do you tell them?",
    "choices": [
-    "That there is no rank: you aim to be cited often, and measure it",
-    "That they need to pay OpenAI to appear at the top of answers",
-    "That it's impossible, since AI answers are completely random",
+    "That there is no fixed rank: you aim to be cited often, and measure it",
+    "That they need to pay OpenAI to appear at the top of its normal answers",
+    "That nothing can be measured, since the answers are completely random",
     "That adding an llms.txt file at the root of the site is enough"
    ],
    "answer": 0,
-   "explain": "GEO is about citation frequency, not rank. Setting the right indicator from the start avoids disappointment.",
+   "explain": "The lists change with each request, so a position means little. How often you appear over many answers is a more solid indicator.",
    "variants": [
     {
      "prompt": "A client asks for the top spot in ChatGPT answers. What is the honest reply?",
@@ -693,7 +696,8 @@
       "Nothing can be done, as AI answers are pure chance",
       "An llms.txt file at the root guarantees the result"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "OpenAI does not guarantee placement in its search. You can improve your chances and measure frequency, not reserve a place."
     },
     {
      "prompt": "How do you measure GEO progress for a brand?",
@@ -703,7 +707,8 @@
       "Count the likes on its LinkedIn company page",
       "Measure the bounce rate of the home page"
      ],
-     "answer": 0
+     "answer": 0,
+     "explain": "Varied questions, asked many times, show a trend. A fixed list of links does not exist in ChatGPT."
     }
    ]
   },
@@ -711,31 +716,31 @@
    "kind": "qcm",
    "key": "mkt-case-2:x:6",
    "unitId": "mkt-case-2",
-   "prompt": "A text based on original data is more likely to be cited by an AI than a text that summarizes others.",
+   "prompt": "A text with original data gives an AI a better reason to cite it than a text that summarizes others.",
    "choices": [
     "True",
     "False"
    ],
    "answer": 0,
-   "explain": "Information gain: the model has no reason to cite a source that repeats what ten others already say.",
+   "explain": "Google calls unique, non-commodity content the most influential advice for its AI answers. A page that repeats ten others adds nothing.",
    "variants": [
     {
-     "prompt": "Pages with original data, such as a new survey, tend to be cited more by AI engines than rewrites of other sources.",
+     "prompt": "Publishing your own survey can give AI engines a reason to cite you.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "explain": "True. Original data brings information gain: the engine needs it to answer and credits the source."
+     "explain": "Nobody else has these figures. It is an advantage, not a guarantee."
     },
     {
-     "prompt": "A page that only rewrites existing articles is as likely to be cited by an AI as an original study.",
+     "prompt": "Rewriting existing articles is the best way to stand out in AI answers.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 1,
-     "explain": "False. A rewrite adds nothing new; AI engines prefer the original source that holds the data."
+     "explain": "A rewrite adds nothing new. Your own data, tests or experience do."
     }
    ]
   },
@@ -11875,6 +11880,1534 @@
     }
    ],
    "explain": "Date, scope, cause, repair: a calm method avoids rewriting a site that only had one wrong line."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:10",
+   "unitId": "mkt-geo-1",
+   "prompt": "Your site is updated tonight with a new price. Tomorrow, which AI answer can show it?",
+   "choices": [
+    "One that searches the web before it answers",
+    "One that relies only on what it learned in training",
+    "One from a model released last year, used offline",
+    "Any AI answer, since models learn every night"
+   ],
+   "answer": 0,
+   "explain": "Only a live search can read a recent change. What a model learned dates from before its release.",
+   "variants": [
+    {
+     "prompt": "An AI without web access gives your address from two years ago. What is the likely cause?",
+     "choices": [
+      "Its training data is older than your move",
+      "Your site loads too slowly on mobile phones",
+      "Your new address is not written in bold",
+      "The AI tool has blocked your new address"
+     ],
+     "answer": 0,
+     "explain": "With no search, the model repeats what it learned. It cannot know about a later change."
+    },
+    {
+     "prompt": "Which question most needs a live search?",
+     "choices": [
+      "“Is the museum open this Monday?”",
+      "“What is the capital of Portugal?”",
+      "“How many sides has a hexagon?”",
+      "“Who wrote Romeo and Juliet?”"
+     ],
+     "answer": 0,
+     "explain": "Opening hours change. The other facts are stable, so a model can know them from training."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:11",
+   "unitId": "mkt-geo-1",
+   "prompt": "An AI tool fetches four pages, then writes its answer from them. What is this called?",
+   "choices": [
+    "Grounding",
+    "Fine-tuning",
+    "Keyword stuffing",
+    "Canonicalization"
+   ],
+   "answer": 0,
+   "explain": "The answer is grounded in documents fetched for the question. Fine-tuning changes the model itself.",
+   "variants": [
+    {
+     "prompt": "Why does grounding matter to a site owner?",
+     "choices": [
+      "Your page can be fetched and linked as a source",
+      "Your page is added to the model for good",
+      "Your page no longer needs to be indexed",
+      "Your page is rewritten by the AI on your site"
+     ],
+     "answer": 0,
+     "explain": "The tool fetches pages at the time of the question. For Google, they come from its Search index."
+    },
+    {
+     "prompt": "Does grounding make every AI answer true?",
+     "choices": [
+      "No: the tool can misread a page or pick a poor one",
+      "Yes: an answer with links is always verified by hand",
+      "Yes: the model may only copy whole sentences",
+      "No: grounded answers are always invented"
+     ],
+     "answer": 0,
+     "explain": "Relying on documents reduces errors, but does not remove them. The sources still need checking."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:12",
+   "unitId": "mkt-geo-1",
+   "prompt": "Someone asks Google’s AI “How do I fix a lawn full of weeds?”. It also searches “best herbicides” and “prevent weeds”. What is this?",
+   "choices": [
+    "Query fan-out",
+    "Keyword stuffing",
+    "Query cannibalization",
+    "A search penalty"
+   ],
+   "answer": 0,
+   "explain": "One question becomes several related searches run together.",
+   "variants": [
+    {
+     "prompt": "What does query fan-out change for your content?",
+     "choices": [
+      "A page can be found through a related question",
+      "A page must repeat the question word for word",
+      "A page needs a separate copy per wording",
+      "A page is visible only for its exact title"
+     ],
+     "answer": 0,
+     "explain": "The AI also looks for related subjects. A page that treats its topic well can be found that way."
+    },
+    {
+     "prompt": "A colleague wants 80 pages, one per fan-out query, only to win AI answers. What is the risk with Google?",
+     "choices": [
+      "It can count as scaled content abuse",
+      "The pages will be ranked in random order",
+      "Google will charge for each extra page",
+      "There is none if each title is different"
+     ],
+     "answer": 0,
+     "explain": "Google names this practice directly: pages made mainly to manipulate results or AI answers break its spam policy."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:13",
+   "unitId": "mkt-geo-1",
+   "prompt": "What do AI Overviews and AI Mode have in common?",
+   "choices": [
+    "Both are AI features of Google Search with links",
+    "Both are paid ad formats sold by Google",
+    "Both are apps separate from Google Search",
+    "Both are tools made by OpenAI for ChatGPT"
+   ],
+   "answer": 0,
+   "explain": "One is a summary on the results page, the other a conversation. Both belong to Google Search.",
+   "variants": [
+    {
+     "prompt": "A person asks Google a long question, reads the answer, then adds “and with children?”. Which feature fits best?",
+     "choices": [
+      "AI Mode",
+      "Google Trends",
+      "Search Console",
+      "Google Alerts"
+     ],
+     "answer": 0,
+     "explain": "AI Mode is made for follow-up questions in the same exchange."
+    },
+    {
+     "prompt": "You search for a recipe. A written summary sits above the usual links on the same page. What is it?",
+     "choices": [
+      "An AI Overview",
+      "A sitemap",
+      "An AI Mode chat",
+      "A sponsored link"
+     ],
+     "answer": 0,
+     "explain": "It is a summary placed on the normal results page. AI Mode is a separate, conversational view."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:14",
+   "unitId": "mkt-geo-1",
+   "prompt": "A client says: “We appear in Copilot, so we appear in every AI tool.” What do you answer?",
+   "choices": [
+    "Each tool has its own robots and choices",
+    "Correct: they all share one list of sites",
+    "Correct, but only for sites in English",
+    "Copilot is the only tool that shows sources"
+   ],
+   "answer": 0,
+   "explain": "Presence in one tool proves nothing for the others. Check them one by one.",
+   "variants": [
+    {
+     "prompt": "Which advice applies to every AI engine?",
+     "choices": [
+      "No single recipe: check what each one documents",
+      "Add an llms.txt file and wait for the citations",
+      "Pay each engine to be listed as a source",
+      "Copy the style of the first result on Google"
+     ],
+     "answer": 0,
+     "explain": "The official recommendations differ. For example, Google and Microsoft do not say the same about markup."
+    },
+    {
+     "prompt": "Google says a file is ignored. What can you conclude for ChatGPT?",
+     "choices": [
+      "Nothing: read OpenAI’s own documentation",
+      "It is ignored too, as rules are shared",
+      "It is required, as rules are opposite",
+      "It is banned from the web entirely"
+     ],
+     "answer": 0,
+     "explain": "Google speaks for Google. Each engine must be checked in its own documentation."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:15",
+   "unitId": "mkt-geo-1",
+   "prompt": "An AI writes “Veloria makes solid bikes” and links to a magazine. What did Veloria get?",
+   "choices": [
+    "A mention, but no citation of its site",
+    "A citation of its site, but no mention",
+    "Both a mention and a citation of its site",
+    "Neither, since the link goes elsewhere"
+   ],
+   "answer": 0,
+   "explain": "The brand is named, but the source linked is the magazine.",
+   "variants": [
+    {
+     "prompt": "An AI answer links to your guide without naming your brand. What did you get?",
+     "choices": [
+      "A citation without a mention",
+      "A mention without a citation",
+      "A paid ad without a label",
+      "A penalty without a notice"
+     ],
+     "answer": 0,
+     "explain": "Your page is used as a source, even if the brand does not appear in the text."
+    },
+    {
+     "prompt": "Why count citations and mentions separately?",
+     "choices": [
+      "They show two different results: source or reputation",
+      "One of the two is always worth exactly double",
+      "A page can never obtain the two together",
+      "AI tools forbid mentions of company names"
+     ],
+     "answer": 0,
+     "explain": "Being linked shows that your page is used. Being named shows that your brand is recognized."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:16",
+   "unitId": "mkt-geo-1",
+   "prompt": "In the Pew study of March 2025, how often was a classic result clicked when an AI summary was shown?",
+   "choices": [
+    "In 8% of visits, against 15% without a summary",
+    "In 15% of visits, against 8% without a summary",
+    "In 50% of visits, against 90% without a summary",
+    "In 0% of visits, against 100% without a summary"
+   ],
+   "answer": 0,
+   "explain": "The click rate was almost halved in this study of US adults. Google disputes its method.",
+   "variants": [
+    {
+     "prompt": "Impressions are stable and rankings too, but clicks fall by 30%. Which cause should you check?",
+     "choices": [
+      "An AI summary now answers the question",
+      "The site has been removed from the index",
+      "The robots.txt file blocks the whole site",
+      "Google counts every impression twice"
+     ],
+     "answer": 0,
+     "explain": "With a removed or blocked site, impressions would fall too. Look at the results page itself."
+    },
+    {
+     "prompt": "How should you present the Pew figures to a client?",
+     "choices": [
+      "As one US study from 2025, disputed by Google",
+      "As a law that applies to every site and country",
+      "As official data published by Google itself",
+      "As a forecast for the next ten years"
+     ],
+     "answer": 0,
+     "explain": "A study has a place, a date and a method. Saying so avoids false promises."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:17",
+   "unitId": "mkt-geo-1",
+   "prompt": "Which page gives an AI the best reason to choose it?",
+   "choices": [
+    "Your own test of ten locks, with the times",
+    "A summary of the ten best-known articles",
+    "A longer version of the encyclopedia page",
+    "A list of links to guides on other websites"
+   ],
+   "answer": 0,
+   "explain": "The test brings facts that exist nowhere else. The others repeat what is already available.",
+   "variants": [
+    {
+     "prompt": "A florist wants original content without a budget. What is the best idea?",
+     "choices": [
+      "Note how long each flower lasts in the shop",
+      "Translate an article from a large magazine",
+      "Ask an AI for ten general tips on flowers",
+      "Copy the supplier’s product descriptions"
+     ],
+     "answer": 0,
+     "explain": "First-hand experience costs little and nobody else has it."
+    },
+    {
+     "prompt": "Your guide says the same as nine others. What do you add first?",
+     "choices": [
+      "Your prices, tests or real cases",
+      "A longer and nicer introduction",
+      "Ten more synonyms of the main word",
+      "A second copy on another domain"
+     ],
+     "answer": 0,
+     "explain": "Length and synonyms add nothing new. Facts from your own work do."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:18",
+   "unitId": "mkt-geo-1",
+   "prompt": "What did the original GEO study find about adding statistics, quotations and sources?",
+   "choices": [
+    "It improved presence in its tests",
+    "It made no difference in its tests",
+    "It removed the pages from its tests",
+    "It worked only with paid articles"
+   ],
+   "answer": 0,
+   "explain": "These methods were among the best on its test bench. Results varied with the subject.",
+   "variants": [
+    {
+     "prompt": "An agency says: “This study proves +41% citations for your site.” What is wrong?",
+     "choices": [
+      "It was measured on a test bench, not on your site",
+      "The study was about the price of online ads",
+      "The study found that nothing ever works",
+      "The figure applies only to printed books"
+     ],
+     "answer": 0,
+     "explain": "It is a maximum measured by researchers in their own test. It promises nothing for a given site."
+    },
+    {
+     "prompt": "Which figure is honest to add to your page?",
+     "choices": [
+      "A real one, with its date and its source",
+      "A round one invented to look convincing",
+      "A competitor’s one shown as your own",
+      "An old one without saying its year"
+     ],
+     "answer": 0,
+     "explain": "A false figure misleads readers and can be repeated by an AI under your name."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:19",
+   "unitId": "mkt-geo-1",
+   "prompt": "A colleague writes “cheap shoes” 25 times on a page to please AI tools. What do you say?",
+   "choices": [
+    "It does not help, and Google sees it as spam",
+    "It helps ChatGPT, but does not help Google",
+    "It helps if the words are written in white",
+    "It helps from the 30th repetition onwards"
+   ],
+   "answer": 0,
+   "explain": "The original GEO study found no gain from stuffing, and Google’s policies forbid it.",
+   "variants": [
+    {
+     "prompt": "Do you need every synonym of a word for Google’s AI to understand your page?",
+     "choices": [
+      "No: its systems understand meaning",
+      "Yes: at least ten for each keyword",
+      "Yes, but only in the page headings",
+      "No: synonyms are banned from pages"
+     ],
+     "answer": 0,
+     "explain": "Google says there is no need to write down every variation of a search."
+    },
+    {
+     "prompt": "Which sentence would you keep?",
+     "choices": [
+      "“Resoling takes two days and costs €35.”",
+      "“Shoe repair by the shoe repair shoe shop.”",
+      "“Best shoes, top shoes, great shoes, shoes.”",
+      "“Shoes shoes repair cheap repair shoes.”"
+     ],
+     "answer": 0,
+     "explain": "It answers a question with facts. The others only repeat words."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:20",
+   "unitId": "mkt-geo-1",
+   "prompt": "Google says of cutting pages into tiny blocks for its AI answers:",
+   "choices": [
+    "It is not necessary",
+    "It is compulsory",
+    "It is forbidden",
+    "It is worth ten places"
+   ],
+   "answer": 0,
+   "explain": "Its systems can handle several subjects on a page and find the useful part.",
+   "variants": [
+    {
+     "prompt": "What is the ideal page length for Google’s AI answers?",
+     "choices": [
+      "There is none: it depends on the readers",
+      "Exactly 300 words, in three short blocks",
+      "At least 3,000 words on a single page",
+      "Under 100 words, with only one heading"
+     ],
+     "answer": 0,
+     "explain": "Google gives no ideal length. A page may be short or long according to the need."
+    },
+    {
+     "prompt": "Your 1,500-word guide is clear and appreciated. An agency wants to split it into 30 mini-pages “for the AI”. What do you do?",
+     "choices": [
+      "Keep it whole, as nothing requires the split",
+      "Split it, as Google’s AI reads only 50 words",
+      "Delete it, as long pages are penalized",
+      "Turn it into one image to save space"
+     ],
+     "answer": 0,
+     "explain": "Splitting a good guide makes it less practical and brings nothing at Google."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:21",
+   "unitId": "mkt-geo-1",
+   "prompt": "Microsoft and Google give different advice on short passages. What is a sensible approach?",
+   "choices": [
+    "Clear sections for readers, without splitting for its own sake",
+    "A separate website for each of the search engines",
+    "Pages of a single sentence, repeated for every question",
+    "No headings at all, so that neither one is favored"
+   ],
+   "answer": 0,
+   "explain": "A clear page suits both: Microsoft likes easy passages, and Google likes text organized for readers.",
+   "variants": [
+    {
+     "prompt": "Which opening suits a section called “How long does delivery take?”",
+     "choices": [
+      "“Delivery takes two to four days in Spain.”",
+      "“Since 1987, our family has loved parcels.”",
+      "“Delivery is a word that comes from Latin.”",
+      "“Many people ask themselves many questions.”"
+     ],
+     "answer": 0,
+     "explain": "The first sentence answers the title. The rest can come later."
+    },
+    {
+     "prompt": "Which heading helps readers most?",
+     "choices": [
+      "“How to change a bike tire”",
+      "“Some interesting information”",
+      "“Section 4, part B, continued”",
+      "“Read this before anything else”"
+     ],
+     "answer": 0,
+     "explain": "It says exactly what the section contains."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:22",
+   "unitId": "mkt-geo-1",
+   "prompt": "Should you write a second version of your pages, in a special style for Google’s AI?",
+   "choices": [
+    "No: write for people, the systems understand",
+    "Yes: use only questions and one-word answers",
+    "Yes: remove all the pronouns from the text",
+    "No: AI systems never read any web pages"
+   ],
+   "answer": 0,
+   "explain": "Google calls this rewriting unnecessary.",
+   "variants": [
+    {
+     "prompt": "Which sentence comes from the official Google advice on AI answers?",
+     "choices": [
+      "Good SEO remains the foundation",
+      "Classic SEO must now be abandoned",
+      "Every page needs an AI-only copy",
+      "Only pages written by AI are used"
+     ],
+     "answer": 0,
+     "explain": "Its AI answers rely on the Search index, so the same foundations apply."
+    },
+    {
+     "prompt": "An article is easy for machines, but readers leave it after five seconds. What is the priority?",
+     "choices": [
+      "Make it useful and pleasant for people",
+      "Add more code that only machines see",
+      "Publish the same text on ten domains",
+      "Hide the text from human visitors"
+     ],
+     "answer": 0,
+     "explain": "Google asks for content made for people. Pleasing a machine alone is not a goal."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:23",
+   "unitId": "mkt-geo-1",
+   "prompt": "Which product description follows Microsoft’s advice for AI search?",
+   "choices": [
+    "“42 dB dishwasher, made for open kitchens”",
+    "“Innovative dishwasher for modern people”",
+    "“The best dishwasher you will ever own”",
+    "“A dishwasher like you have never seen”"
+   ],
+   "answer": 0,
+   "explain": "It gives a measure and a context. The others are only praise.",
+   "variants": [
+    {
+     "prompt": "How do you make “eco-friendly bag” more useful?",
+     "choices": [
+      "“Made from 85% recycled polyester”",
+      "“Truly and deeply eco-friendly bag”",
+      "“The greenest bag on this planet”",
+      "“Bag for people who love nature”"
+     ],
+     "answer": 0,
+     "explain": "A measurable fact can be checked and compared."
+    },
+    {
+     "prompt": "Which claim can a reader check?",
+     "choices": [
+      "“Charges to 80% in 28 minutes”",
+      "“Charges faster than you think”",
+      "“Charging has been reinvented”",
+      "“A truly electrifying charge”"
+     ],
+     "answer": 0,
+     "explain": "It gives a figure and a condition. The others cannot be measured."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:24",
+   "unitId": "mkt-geo-1",
+   "prompt": "A restaurant’s allergens appear only in a photo of the menu. What does Microsoft advise?",
+   "choices": [
+    "Also write them in the text of the page",
+    "Use a larger photo with brighter colors",
+    "Put the photo inside a downloadable PDF",
+    "Hide the photo in a tab closed by default"
+   ],
+   "answer": 0,
+   "explain": "AI systems may miss what exists only in an image, a PDF or a closed tab.",
+   "variants": [
+    {
+     "prompt": "Where is the safest place for an essential price?",
+     "choices": [
+      "In the visible text of the page",
+      "In a PDF behind a contact form",
+      "In a video, spoken but not written",
+      "In an image without any description"
+     ],
+     "answer": 0,
+     "explain": "Visible text is the easiest to read for people, search engines and AI tools."
+    },
+    {
+     "prompt": "Must you delete all your PDFs?",
+     "choices": [
+      "No, but put the key facts on a page too",
+      "Yes: search engines can never read them",
+      "Yes: AI companies charge for each PDF",
+      "No: a PDF is always better than a page"
+     ],
+     "answer": 0,
+     "explain": "A PDF can be indexed. Microsoft simply advises not to rely on it for the essential."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:25",
+   "unitId": "mkt-geo-1",
+   "prompt": "An AI says your hotel has a pool. It closed in 2024. What do you do first?",
+   "choices": [
+    "Correct the pages that still mention it",
+    "Rebuild the pool before the next summer",
+    "Wait until every AI company calls you",
+    "Publish the wrong answer on your site"
+   ],
+   "answer": 0,
+   "explain": "Old pages, directories and profiles can feed the mistake. Correct those that you control, then ask others.",
+   "variants": [
+    {
+     "prompt": "Your hours differ on your site, your Google profile and a directory. What is the danger?",
+     "choices": [
+      "An AI may repeat the wrong ones",
+      "An AI will show all your competitors",
+      "Your domain name will be removed",
+      "Your site will be sold at auction"
+     ],
+     "answer": 0,
+     "explain": "Without a consistent source, a tool can take the outdated version."
+    },
+    {
+     "prompt": "Is changing only the date at the top of an article enough to make it fresh?",
+     "choices": [
+      "No: the content itself must be updated",
+      "Yes: engines look only at the date",
+      "Yes, if the date is written in bold",
+      "No: dates are forbidden on articles"
+     ],
+     "answer": 0,
+     "explain": "A new date on old facts misleads readers. Correct the facts first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:26",
+   "unitId": "mkt-geo-1",
+   "prompt": "A shop sells lamps online. Which Google tool can feed its AI answers with prices and stock?",
+   "choices": [
+    "Merchant Center",
+    "Google Translate",
+    "Google Calendar",
+    "Google Trends"
+   ],
+   "answer": 0,
+   "explain": "The product feed sent there can be used in Google’s results and AI answers.",
+   "variants": [
+    {
+     "prompt": "And for a hairdresser who receives customers on site?",
+     "choices": [
+      "A complete Business Profile",
+      "A product feed with 5,000 items",
+      "A paid subscription to Gemini",
+      "A file named hairdresser.txt"
+     ],
+     "answer": 0,
+     "explain": "Google cites this profile for local businesses, in its advice on AI answers."
+    },
+    {
+     "prompt": "How do your images and videos gain a chance in Google’s AI answers?",
+     "choices": [
+      "By following the usual image and video advice",
+      "By adding the words “AI answer” to each file",
+      "By sending them by email to Google each week",
+      "By removing all the text that surrounds them"
+     ],
+     "answer": 0,
+     "explain": "Google asks for nothing special: good visual content follows the same rules as before."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:27",
+   "unitId": "mkt-geo-1",
+   "prompt": "An agency offers 200 forum comments praising you, “to train the AIs”. What do you answer?",
+   "choices": [
+    "No: it is fake, and Google filters spam",
+    "Yes, if the accounts are all different",
+    "Yes, if each comment has 50 words or more",
+    "No: 500 comments would be a better deal"
+   ],
+   "answer": 0,
+   "explain": "Invented praise deceives people. Google says seeking such mentions helps less than it seems.",
+   "variants": [
+    {
+     "prompt": "Which action earns honest mentions?",
+     "choices": [
+      "Publish a study that journalists can quote",
+      "Pay strangers to write perfect reviews",
+      "Create ten blogs that pretend to be clients",
+      "Sign forum messages with a false name"
+     ],
+     "answer": 0,
+     "explain": "People talk about you because you gave them something useful."
+    },
+    {
+     "prompt": "Which mention of your brand is authentic?",
+     "choices": [
+      "A customer’s own story on a blog",
+      "A script written by your sales team",
+      "A review exchanged for a free phone",
+      "A message posted by your fake account"
+     ],
+     "answer": 0,
+     "explain": "It comes from a real person, with no script and no reward."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-1:x:28",
+   "unitId": "mkt-geo-1",
+   "prompt": "An agency sells special markup “required for Google’s AI answers”. What do you know?",
+   "choices": [
+    "Google requires no special markup for them",
+    "Google requires it for sites over 100 pages",
+    "Google accepts it only from its partners",
+    "Google charges a fee for each of the tags"
+   ],
+   "answer": 0,
+   "explain": "No special code is needed. Structured data keeps its interest for rich results.",
+   "variants": [
+    {
+     "prompt": "Should you remove your structured data, since Google does not require it for AI answers?",
+     "choices": [
+      "No: it is still useful for rich results",
+      "Yes: it blocks all the AI answers",
+      "Yes: it makes each page ten times slower",
+      "No: it guarantees the first position"
+     ],
+     "answer": 0,
+     "explain": "It can still display prices, ratings or events in the results."
+    },
+    {
+     "prompt": "What must structured data match?",
+     "choices": [
+      "What visitors can see on the page",
+      "What the competitors declare on theirs",
+      "What the page will say next year",
+      "What the most searched keywords are"
+     ],
+     "answer": 0,
+     "explain": "Markup describes the visible content. Declaring something else breaks Google’s rules."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "key": "mkt-geo-1:x:29",
+   "unitId": "mkt-geo-1",
+   "title": "The AI-ready package",
+   "scenario": "A garden center hires you. Its guide to roses is excellent and well ranked. An agency offers an “AI-ready package”: llms.txt, 60 mini-pages and 100 forum comments.",
+   "steps": [
+    {
+     "prompt": "What do you say about the 60 mini-pages?",
+     "choices": [
+      "Refuse them: one good guide is enough",
+      "Accept them if they are published slowly",
+      "Accept them if an AI writes each of them",
+      "Refuse them: 200 pages would be needed"
+     ],
+     "answer": 0,
+     "feedback": "Near-identical pages made to influence AI answers can break Google’s spam policy."
+    },
+    {
+     "prompt": "And about the llms.txt file?",
+     "choices": [
+      "Optional: Google ignores it, so expect no gain there",
+      "Essential: without it, no AI can read the website",
+      "Dangerous: Google penalizes the sites that have one",
+      "Urgent: it must be online before the forum comments"
+     ],
+     "answer": 0,
+     "feedback": "It neither helps nor harms at Google. Other tools may read it, with no promise."
+    },
+    {
+     "prompt": "The budget is available. Where does it do the most good?",
+     "choices": [
+      "A two-year test of rose varieties, with results",
+      "More comments, but on forums with more members",
+      "A second website with the same guide to roses",
+      "A new logo that contains the letters “AI”"
+     ],
+     "answer": 0,
+     "feedback": "Facts that only the garden center can provide give everyone a reason to cite it."
+    }
+   ],
+   "explain": "Refuse the tricks, keep what is good, and invest in information that others do not have."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:1",
+   "unitId": "mkt-geo-2",
+   "prompt": "Your page is indexed, but never shown as a link in Google’s AI Overviews. Which setting could explain it?",
+   "choices": [
+    "A “nosnippet” rule on the page",
+    "A title shorter than 60 characters",
+    "An address that contains a hyphen",
+    "A page without any structured data"
+   ],
+   "answer": 0,
+   "explain": "A supporting link must be allowed to show a snippet. Markup and title length are not conditions.",
+   "variants": [
+    {
+     "prompt": "A page is indexed, allows snippets, and its site is included. Will it appear in AI answers?",
+     "choices": [
+      "It can, but nothing guarantees it",
+      "Yes, in every answer on its subject",
+      "No, it must also have an llms.txt file",
+      "No, it must also pay for a Google ad"
+     ],
+     "answer": 0,
+     "explain": "These conditions open the door. The choice of sources is then made for each question."
+    },
+    {
+     "prompt": "Which page can be a supporting link in AI Mode?",
+     "choices": [
+      "An indexed page that allows a snippet",
+      "A page marked noindex but well written",
+      "A page blocked by a password",
+      "A page in a site excluded from AI features"
+     ],
+     "answer": 0,
+     "explain": "Without indexing, a snippet or inclusion, a page cannot be shown there."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:2",
+   "unitId": "mkt-geo-2",
+   "prompt": "A newspaper wants to leave Google’s AI answers but keep its usual rankings. What does it use?",
+   "choices": [
+    "The Search generative AI control",
+    "A noindex tag on each of its articles",
+    "A robots.txt rule that blocks Googlebot",
+    "The disavow tool, on its own articles"
+   ],
+   "answer": 0,
+   "explain": "This Search Console setting is made for that. Noindex would remove the articles from all results.",
+   "variants": [
+    {
+     "prompt": "A site excludes itself from Google’s AI features. What happens to its normal rankings?",
+     "choices": [
+      "This choice is not used to rank it",
+      "They drop within two days",
+      "They rise to make up for the loss",
+      "They are frozen for a full year"
+     ],
+     "answer": 0,
+     "explain": "Google says the control is not a ranking signal for the other parts of Search."
+    },
+    {
+     "prompt": "What does the excluded site lose?",
+     "choices": [
+      "Impressions and clicks from AI answers",
+      "Its place in the usual list of links",
+      "Its access to the Search Console tool",
+      "The data already stored in Google Analytics"
+     ],
+     "answer": 0,
+     "explain": "It no longer appears in these features, so it receives no traffic from them."
+    },
+    {
+     "prompt": "Does this control stop the training of Google’s models?",
+     "choices": [
+      "No: Google-Extended limits training",
+      "Yes: it blocks all uses at the same time",
+      "Yes, but only for the images of the site",
+      "No: only a paid contract can limit training"
+     ],
+     "answer": 0,
+     "explain": "Two needs, two settings: one for presence in AI answers, one for training."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:3",
+   "unitId": "mkt-geo-2",
+   "prompt": "A lawyer wants only one paragraph to stay out of snippets and AI answers. What fits best?",
+   "choices": [
+    "data-nosnippet around the paragraph",
+    "noindex on the whole of the page",
+    "nosnippet on the whole of the page",
+    "A robots.txt block on the whole folder"
+   ],
+   "answer": 0,
+   "explain": "It targets a piece of the page. The other solutions touch the entire page or folder.",
+   "variants": [
+    {
+     "prompt": "What does “max-snippet:50” do for Google’s AI answers?",
+     "choices": [
+      "It also limits the text they can take",
+      "It has no effect on AI answers at all",
+      "It asks for 50 citations each month",
+      "It cuts the page into 50 small blocks"
+     ],
+     "answer": 0,
+     "explain": "The limit on the extract also applies to what Google’s AI answers can use."
+    },
+    {
+     "prompt": "You add “nosnippet” to all your pages. What side effect should you expect?",
+     "choices": [
+      "Your normal results lose their description too",
+      "Your pages leave the index on the same evening",
+      "Your pages stop being visited by any robot",
+      "Your site becomes the main source of AI answers"
+     ],
+     "answer": 0,
+     "explain": "The rule applies to the usual results as well as to AI answers. Weigh it before a mass change."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:4",
+   "unitId": "mkt-geo-2",
+   "prompt": "A photographer disallows Google-Extended in robots.txt. What happens?",
+   "choices": [
+    "Training is limited, Search is unchanged",
+    "The site disappears from Google Images",
+    "The site leaves AI Overviews within a day",
+    "Googlebot stops visiting all of the pages"
+   ],
+   "answer": 0,
+   "explain": "This name concerns Google’s models. It does not control presence in Search.",
+   "variants": [
+    {
+     "prompt": "You search your server logs for “Google-Extended” and find nothing. Why?",
+     "choices": [
+      "It is not a separate robot",
+      "Your logs hide Google’s visits",
+      "Your site is not known to Google",
+      "It visits only on the first of January"
+     ],
+     "answer": 0,
+     "explain": "It is only a name read in robots.txt. The pages are visited by the usual Google robots."
+    },
+    {
+     "prompt": "Which goal calls for Google-Extended?",
+     "choices": [
+      "Refusing the training of Google’s models",
+      "Leaving AI Overviews in Google Search",
+      "Removing one page from Google Search",
+      "Slowing down the visits of Googlebot"
+     ],
+     "answer": 0,
+     "explain": "Leaving AI Overviews depends on the Search Console control, and removing a page on noindex."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:5",
+   "unitId": "mkt-geo-2",
+   "prompt": "A magazine wants to appear in ChatGPT search, but refuses to train OpenAI’s models. What does it do?",
+   "choices": [
+    "Allow OAI-SearchBot and block GPTBot",
+    "Allow GPTBot and block OAI-SearchBot",
+    "Block both and add an llms.txt file",
+    "Allow both and add a noindex tag"
+   ],
+   "answer": 0,
+   "explain": "OpenAI says these two settings are independent.",
+   "variants": [
+    {
+     "prompt": "A site blocks OAI-SearchBot. What does OpenAI say will happen?",
+     "choices": [
+      "It is not shown in ChatGPT search answers",
+      "It is removed from Google the same week",
+      "It is used even more to train the models",
+      "It appears first, but without a link"
+     ],
+     "answer": 0,
+     "explain": "It can still appear as a simple navigation link, but not in the search answers."
+    },
+    {
+     "prompt": "You corrected robots.txt this morning, and ChatGPT search has not changed. What do you do?",
+     "choices": [
+      "Wait about a day before testing again",
+      "Delete the site and create a new one",
+      "Block the robot, then allow it hourly",
+      "Write the same rule ten times in a row"
+     ],
+     "answer": 0,
+     "explain": "OpenAI announces about 24 hours for its systems to take the change into account."
+    },
+    {
+     "prompt": "You allow OAI-SearchBot. Is your place in ChatGPT guaranteed?",
+     "choices": [
+      "No: access is needed, but not enough",
+      "Yes: for all the questions about you",
+      "Yes: for a period of exactly one year",
+      "No: you must also allow GPTBot first"
+     ],
+     "answer": 0,
+     "explain": "Access only makes it possible. OpenAI does not guarantee any placement."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:6",
+   "unitId": "mkt-geo-2",
+   "prompt": "Which OpenAI robot collects content that may train its models?",
+   "choices": [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "OAI-AdsBot"
+   ],
+   "answer": 0,
+   "explain": "The others are used for search, for requests by people, and for checking ads.",
+   "variants": [
+    {
+     "prompt": "Your log shows a ChatGPT-User visit at 14:32. What does it probably mean?",
+     "choices": [
+      "Someone’s request needed your page",
+      "OpenAI is training a new model on it",
+      "Your page has just become number one",
+      "Your site has been attacked by a robot"
+     ],
+     "answer": 0,
+     "explain": "This agent is triggered by a person’s action, not by automatic crawling."
+    },
+    {
+     "prompt": "Can robots.txt surely stop user-triggered visits?",
+     "choices": [
+      "No: OpenAI and Perplexity say it may not apply",
+      "Yes: this file blocks access to any type of visitor",
+      "Yes, if the file is larger than one megabyte in size",
+      "No: robots.txt was abandoned by everyone in 2020"
+     ],
+     "answer": 0,
+     "explain": "A person asked for the page. To protect content for good, use a login or a server rule."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:7",
+   "unitId": "mkt-geo-2",
+   "prompt": "Which robot should you allow to appear in Perplexity’s results?",
+   "choices": [
+    "PerplexityBot",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "Google-Extended"
+   ],
+   "answer": 0,
+   "explain": "Each engine has its own robot. This one is not used for training, says Perplexity.",
+   "variants": [
+    {
+     "prompt": "A site refuses training by Anthropic, but wants to stay visible in Claude. What does it block?",
+     "choices": [
+      "ClaudeBot only",
+      "Claude-SearchBot only",
+      "Claude-User only",
+      "All three robots"
+     ],
+     "answer": 0,
+     "explain": "ClaudeBot is for training. Blocking the other two may reduce visibility, says Anthropic."
+    },
+    {
+     "prompt": "What is Claude-User for?",
+     "choices": [
+      "Opening a page that a person’s request needs",
+      "Collecting pages in bulk for training models",
+      "Checking the ads bought on search engines",
+      "Sending emails to the owners of websites"
+     ],
+     "answer": 0,
+     "explain": "It acts for a user. Training belongs to ClaudeBot."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:8",
+   "unitId": "mkt-geo-2",
+   "prompt": "Robots.txt allows PerplexityBot, but the server answers “403” to each visit. Where do you look?",
+   "choices": [
+    "In the firewall or CDN rules",
+    "In the length of the page titles",
+    "In the colors of the home page",
+    "In the list of your backlinks"
+   ],
+   "answer": 0,
+   "explain": "A security layer can refuse a robot that robots.txt accepts. Allow the published IP addresses.",
+   "variants": [
+    {
+     "prompt": "A visitor calls itself “GPTBot”, but its IP address is not in OpenAI’s list. What do you conclude?",
+     "choices": [
+      "It may be an impostor using the name",
+      "It is a new version, always reliable",
+      "It is a customer who uses ChatGPT",
+      "It is Google testing your protection"
+     ],
+     "answer": 0,
+     "explain": "Anyone can write a false name. The published IP list lets you check."
+    },
+    {
+     "prompt": "Who should you ask to let the real AI robots through a CDN?",
+     "choices": [
+      "The person who manages security rules",
+      "The person who writes the blog posts",
+      "The person who runs the newsletter",
+      "The person who designed the logo"
+     ],
+     "answer": 0,
+     "explain": "The block is in the protection settings, not in the content."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:9",
+   "unitId": "mkt-geo-2",
+   "prompt": "A company blocks every robot with “AI” in its name, then complains that ChatGPT never cites it. What do you check first?",
+   "choices": [
+    "Whether the search robots are blocked too",
+    "Whether the logo is large enough to read",
+    "Whether the articles have over 3,000 words",
+    "Whether the training robots visit each day"
+   ],
+   "answer": 0,
+   "explain": "It may have blocked search along with training. The two are set separately.",
+   "variants": [
+    {
+     "prompt": "A site lives from the ads displayed on its pages. Is blocking AI search robots always the right choice?",
+     "choices": [
+      "No: weigh the lost visits against the content used",
+      "Yes: every robot must always be blocked everywhere",
+      "Yes: a blocked site automatically gets paid by AIs",
+      "No: blocking a robot is forbidden by web standards"
+     ],
+     "answer": 0,
+     "explain": "It is a business decision. Measure what these tools send you before deciding."
+    },
+    {
+     "prompt": "Which rule blocks GPTBot from the whole site?",
+     "choices": [
+      "User-agent: GPTBot, then Disallow: /",
+      "User-agent: GPTBot, then Allow: / only",
+      "User-agent: *, then Sitemap: /GPTBot",
+      "User-agent: Googlebot, then Disallow: /"
+     ],
+     "answer": 0,
+     "explain": "The first line names the robot, and “/” covers the whole site."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:10",
+   "unitId": "mkt-geo-2",
+   "prompt": "You correct 300 prices tonight. How do you tell Bing without waiting for its next visit?",
+   "choices": [
+    "Send the addresses with IndexNow",
+    "Write the date in bold on each page",
+    "Block Bing, then unblock it at noon",
+    "Buy a search ad for all 300 products"
+   ],
+   "answer": 0,
+   "explain": "The protocol signals changed pages at once to the engines that take part.",
+   "variants": [
+    {
+     "prompt": "Does IndexNow guarantee that a page will be indexed?",
+     "choices": [
+      "No: it only signals the change",
+      "Yes: within the next ten seconds",
+      "Yes, if the page is in English",
+      "No: it is used to delete pages only"
+     ],
+     "answer": 0,
+     "explain": "The engine is informed faster, then decides for itself."
+    },
+    {
+     "prompt": "When is IndexNow useful?",
+     "choices": [
+      "When a page is added, changed or deleted",
+      "Only when a site is created for the first time",
+      "Every hour, even if nothing has changed",
+      "Only when a page has lost all its links"
+     ],
+     "answer": 0,
+     "explain": "It reports real changes. Sending unchanged pages brings nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:11",
+   "unitId": "mkt-geo-2",
+   "prompt": "A client shows a screenshot: “We are number 1 in ChatGPT!” What do you explain?",
+   "choices": [
+    "The list changes each time, so one capture proves little",
+    "The rank is official and will stay the same all year",
+    "The rank is good only if the screenshot is in color",
+    "The list is the same for everyone, but only at night"
+   ],
+   "answer": 0,
+   "explain": "In the SparkToro study, the same list almost never came back. Only repetition tells you something.",
+   "variants": [
+    {
+     "prompt": "In that study, how likely was ChatGPT to give the same list of brands twice?",
+     "choices": [
+      "Less than 1 chance in 100",
+      "About 1 chance in 2",
+      "About 1 chance in 5",
+      "More than 99 chances in 100"
+     ],
+     "answer": 0,
+     "explain": "The number, choice and order of brands varied almost every time."
+    },
+    {
+     "prompt": "What should replace “our position in ChatGPT” in a report?",
+     "choices": [
+      "How often we appear over many answers",
+      "The best position obtained this year",
+      "The number of letters in our name",
+      "The date of our first conversation"
+     ],
+     "answer": 0,
+     "explain": "The study’s author finds frequency reasonable, and position without value."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:12",
+   "unitId": "mkt-geo-2",
+   "prompt": "You ask 20 questions, 5 times each. Your brand is named in 35 answers. What is its visibility rate?",
+   "choices": [
+    "35%",
+    "70%",
+    "175%",
+    "7%"
+   ],
+   "answer": 0,
+   "explain": "20 × 5 = 100 answers, and 35 / 100 = 35%.",
+   "variants": [
+    {
+     "prompt": "Your rate goes from 30% on 10 answers to 40% on 10 answers. What do you conclude?",
+     "choices": [
+      "Nothing yet: one answer makes the difference",
+      "The strategy works, so double the budget now",
+      "The strategy fails, so stop everything now",
+      "The tool now prefers your brand for good"
+     ],
+     "answer": 0,
+     "explain": "3 out of 10, then 4 out of 10: it may be chance. Collect many more answers."
+    },
+    {
+     "prompt": "Brand A is named in 45 answers out of 150. What is its rate?",
+     "choices": [
+      "30%",
+      "45%",
+      "3.3%",
+      "33%"
+     ],
+     "answer": 0,
+     "explain": "45 / 150 = 0.30, so 30%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:13",
+   "unitId": "mkt-geo-2",
+   "prompt": "Which prompt set gives the most reliable measure?",
+   "choices": [
+    "40 real wordings, each asked several times",
+    "1 perfect question, asked a single time",
+    "1 question that already names your brand",
+    "40 copies of the same question in one day"
+   ],
+   "answer": 0,
+   "explain": "People ask in very different ways, and answers vary. You need both variety and repetition.",
+   "variants": [
+    {
+     "prompt": "Your test question is “Why is Veloria the best bike brand?”. What is the problem?",
+     "choices": [
+      "It already names the brand you want to find",
+      "It is too short for an AI tool to understand it",
+      "It should be written entirely in capital letters",
+      "It should name at least ten different countries"
+     ],
+     "answer": 0,
+     "explain": "The answer will mention it in any case. Test with what a customer would ask before knowing you."
+    },
+    {
+     "prompt": "Where do you find good questions for your set?",
+     "choices": [
+      "In calls and emails from customers",
+      "In your own advertising slogans",
+      "In a random list of rare words",
+      "In the source code of the website"
+     ],
+     "answer": 0,
+     "explain": "They show how people really speak about their need."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:14",
+   "unitId": "mkt-geo-2",
+   "prompt": "On the same questions, you get 30 mentions and your rivals 90 together. What is your share of voice?",
+   "choices": [
+    "25%",
+    "33%",
+    "30%",
+    "75%"
+   ],
+   "answer": 0,
+   "explain": "30 / (30 + 90) = 30 / 120 = 25%. Your own mentions are also in the total.",
+   "variants": [
+    {
+     "prompt": "Your visibility rate is stable at 40%, but your share of voice falls. What does it mean?",
+     "choices": [
+      "Rivals are named more often than before",
+      "Your brand is no longer named anywhere",
+      "The calculation has been done backwards",
+      "Your website is now blocked for everyone"
+     ],
+     "answer": 0,
+     "explain": "You appear as much as before, but others take up more space in the answers."
+    },
+    {
+     "prompt": "Two agencies give you different shares of voice for the same month. What do you compare first?",
+     "choices": [
+      "Their questions, tools and formulas",
+      "The colors and fonts of their charts",
+      "The size of their respective offices",
+      "The number of pages in their reports"
+     ],
+     "answer": 0,
+     "explain": "No standard exists. Without the same method, the figures cannot be compared."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:15",
+   "unitId": "mkt-geo-2",
+   "prompt": "Search Console shows an impression share of “20 to 40%” for a query group. What does it mean?",
+   "choices": [
+    "20 to 40% of the AI answers include a link to you",
+    "20 to 40% of the visitors bought one of your items",
+    "Your pages are between position 20 and position 40",
+    "20 to 40% of your pages are blocked by robots.txt"
+   ],
+   "answer": 0,
+   "explain": "It is the share of Google’s AI answers, for these queries, that contain a link to your site.",
+   "variants": [
+    {
+     "prompt": "A query group has 60 impressions and no impression share. Is it a bug?",
+     "choices": [
+      "No: at least 100 impressions are needed",
+      "Yes: the site must be verified once again",
+      "Yes: every group must display a figure",
+      "No: the figure is reserved for ad clients"
+     ],
+     "answer": 0,
+     "explain": "Below that threshold, Google does not display the measure."
+    },
+    {
+     "prompt": "Your impression share is 60 to 80%, but clicks are low. What is a possible reason?",
+     "choices": [
+      "The answer satisfies people without a visit",
+      "The site is excluded from the AI answers",
+      "The links to your site are never displayed",
+      "The group is made up only of your rivals"
+     ],
+     "answer": 0,
+     "explain": "A link displayed is not a link clicked. Many people stop at the answer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:16",
+   "unitId": "mkt-geo-2",
+   "prompt": "Where can you see how often Copilot cites your pages?",
+   "choices": [
+    "In Bing Webmaster Tools",
+    "In Google Search Console",
+    "In the App Store reports",
+    "In your robots.txt file"
+   ],
+   "answer": 0,
+   "explain": "The AI Performance report covers Copilot and Bing’s AI summaries.",
+   "variants": [
+    {
+     "prompt": "In this Bing report, one page has 90 citations. What can you say?",
+     "choices": [
+      "It is often used as a source",
+      "It is in first place on Bing",
+      "It brought exactly 90 sales",
+      "It is the only page indexed"
+     ],
+     "answer": 0,
+     "explain": "A citation counts a use as a source. It gives neither rank, nor clicks, nor sales."
+    },
+    {
+     "prompt": "What do “grounding queries” show in that report?",
+     "choices": [
+      "A sample of phrases the AI used to find you",
+      "The full text of every private conversation",
+      "The questions your own team asks by email",
+      "The words that are banned from the web pages"
+     ],
+     "answer": 0,
+     "explain": "They are examples of search phrases, not a complete list."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:17",
+   "unitId": "mkt-geo-2",
+   "prompt": "In Google Analytics, where do you look for visits sent by ChatGPT?",
+   "choices": [
+    "In the AI Assistant channel",
+    "In the Email channel",
+    "In the Affiliates channel",
+    "In the Audio channel"
+   ],
+   "answer": 0,
+   "explain": "It gathers visits from recognized chatbots such as ChatGPT, Gemini or Copilot.",
+   "variants": [
+    {
+     "prompt": "Does the AI Assistant channel count clicks from Google’s AI Overviews?",
+     "choices": [
+      "No: they are left out of this channel",
+      "Yes: they are its main source of visits",
+      "Yes, but only for visits from phones",
+      "No: Overviews never contain any links"
+     ],
+     "answer": 0,
+     "explain": "For Google’s AI answers, look at the Generative AI report in Search Console."
+    },
+    {
+     "prompt": "ChatGPT names you often, but the channel shows 12 visits. Is it a contradiction?",
+     "choices": [
+      "No: people can read without clicking",
+      "Yes: each mention must create a visit",
+      "Yes: the channel counts only weekends",
+      "No: Analytics counts one visit in 100"
+     ],
+     "answer": 0,
+     "explain": "Being named and being visited are two results. Follow both."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-geo-2:x:18",
+   "unitId": "mkt-geo-2",
+   "prompt": "An agency writes: “Guaranteed citation in ChatGPT thanks to our secret tag.” What do you do?",
+   "choices": [
+    "Refuse: nobody can guarantee it",
+    "Accept if the price is reasonable",
+    "Accept if the tag is very short",
+    "Ask for two tags at the same price"
+   ],
+   "answer": 0,
+   "explain": "OpenAI itself does not guarantee placement, and no secret tag is documented.",
+   "variants": [
+    {
+     "prompt": "What is a good question to ask a GEO provider?",
+     "choices": [
+      "“Which official page supports this advice?”",
+      "“How many secret tags do you own today?”",
+      "“Can you make us first by this Friday?”",
+      "“Do you have a friend who works at OpenAI?”"
+     ],
+     "answer": 0,
+     "explain": "Google advises checking that recommendations agree with its official documentation."
+    },
+    {
+     "prompt": "Which commitment is credible?",
+     "choices": [
+      "“We will measure 200 answers each month.”",
+      "“We will be cited in 100% of the answers.”",
+      "“We will delete your rivals from ChatGPT.”",
+      "“We will buy the first place from Google.”"
+     ],
+     "answer": 0,
+     "explain": "It concerns the work done, not a result that nobody controls."
+    }
+   ]
+  },
+  {
+   "kind": "order",
+   "key": "mkt-geo-2:x:19",
+   "unitId": "mkt-geo-2",
+   "prompt": "Your brand never appears in ChatGPT search. Put the checks in order, from access to content",
+   "steps": [
+    "Read robots.txt: is OAI-SearchBot allowed?",
+    "Check that the firewall lets the real robot through",
+    "Wait about a day for the change to be taken into account",
+    "Ask many real questions, several times each",
+    "Improve the pages on the questions where you are absent"
+   ],
+   "explain": "Without access, content cannot help. Measure only once the door is open, then work on what is missing."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-geo-2:x:20",
+   "unitId": "mkt-geo-2",
+   "title": "The bakery chain that vanished",
+   "scenario": "A chain of 12 bakeries was often named by ChatGPT. Since its new website went live three weeks ago, it is no longer cited. Its Google rankings are stable.",
+   "steps": [
+    {
+     "prompt": "What do you check first?",
+     "choices": [
+      "Access for OAI-SearchBot, in robots.txt and firewall",
+      "The number of keywords in the titles of the 12 shops",
+      "The number of followers of the chain on social media",
+      "The recipe for the bread, changed at the same moment"
+     ],
+     "answer": 0,
+     "feedback": "The date matches the new site, and Google is fine. An access setting specific to one robot is the best lead."
+    },
+    {
+     "prompt": "The new CDN blocks all AI robots. The owner refuses training, but wants to be cited. What do you set?",
+     "choices": [
+      "Allow search robots, block training robots",
+      "Allow training robots, block search robots",
+      "Block all of them and add an llms.txt file",
+      "Allow all of them and remove the firewall"
+     ],
+     "answer": 0,
+     "feedback": "Search and training have separate robots. There is no need to lower the protection for everyone."
+    },
+    {
+     "prompt": "How do you check the return over the next weeks?",
+     "choices": [
+      "Repeat the same 30 questions, many times each",
+      "Ask one question, once, from the owner’s phone",
+      "Count the loaves of bread sold on that Sunday",
+      "Compare the site’s colors with the older version"
+     ],
+     "answer": 0,
+     "feedback": "The same set, run repeatedly, allows a fair comparison before and after."
+    }
+   ],
+   "explain": "Same date as a technical change: check access first, separate search from training, then measure by repetition."
   }
  ]
 }

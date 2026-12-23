@@ -1,6 +1,6 @@
 import { unitTraits } from '../mastery';
 import {
-  ADDED_KEYS_SEO, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_SEO, MOVED_KEYS_V1_8,
+  ADDED_KEYS_GEO, ADDED_KEYS_SEO, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_SEO, MOVED_KEYS_V1_8,
 } from '../migrations';
 import { emptyProgress, emptyQuestionProgress, emptyUnitProgress, type Progress } from '../types';
 import { makeExercise } from './fixtures';
@@ -216,6 +216,18 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
       if (raw.questions[from]) expect(after.questions[to]).toBeDefined();
     }
     expect(migratePersistedProgress(after, 7)).toEqual(after);
+  });
+
+  it('v8 : le chapitre GEO acquis garde ses couronnes malgré ses nouvelles questions', () => {
+    const old = Array.from({ length: 9 }, (_, i) => `mkt-geo-1:x:${i + 1}`);
+    const raw = {
+      ...emptyProgress(),
+      units: { 'mkt-geo-1': { ...emptyUnitProgress('mkt-geo-1'), firstTraitEarned: true } },
+      questions: Object.fromEntries(old.map((k) => [k, { ...emptyQuestionProgress(k), seen: 5, correct: 5, streak: 3, lastAnswerCorrect: true }])),
+    };
+    const exercises = [...old, ...ADDED_KEYS_GEO['mkt-geo-1']].map((key) => makeExercise(key, 'mkt-geo-1'));
+    expect(unitTraits(migratePersistedProgress(raw, 7), 'mkt-geo-1', exercises)).toBe(4);
+    expect(unitTraits(migratePersistedProgress(raw, 8), 'mkt-geo-1', exercises)).toBeLessThan(4);
   });
 
   it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {

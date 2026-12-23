@@ -3587,6 +3587,711 @@
    "alts": [
     "Software outside Google that estimates links and rankings with its own data."
    ]
+  },
+  {
+   "id": "marketing-x-geo-aeo",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "GEO (or AEO)",
+   "definition": "Work that aims to have your pages and your brand used in the answers written by AI tools, such as ChatGPT or Perplexity.",
+   "example": "A bike shop improves its repair guide so that AI tools use it when people ask how to fix a brake.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The effort to be used as a source by AI tools when they write an answer."
+   ]
+  },
+  {
+   "id": "marketing-x-seo-versus-geo",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "SEO versus GEO",
+   "definition": "Two ways to be found that share the same foundations. One is counted in positions among links, the other in presence inside a written answer. Google sees the second as part of the first.",
+   "example": "Your guide is 4th among the links and is also one of the three sources of the AI answer.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A place in a list of links compared with a presence inside a written answer."
+   ]
+  },
+  {
+   "id": "marketing-x-training-versus-live-search",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Training versus live search",
+   "definition": "Two origins of what an AI says: what the model learned before its release, and the pages it fetches when the question is asked. Only the second can include what you changed yesterday.",
+   "example": "Without searching the web, an AI gives your old price. With a search, it reads the new one on your site.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What a model learned long ago compared with what it fetches at the time of the question."
+   ]
+  },
+  {
+   "id": "marketing-x-grounding",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Grounding (RAG)",
+   "definition": "Fetching pages first, then writing the answer from what they say. The model relies on fresh documents instead of memory alone, and can show links to them.",
+   "example": "Asked about train strikes tomorrow, the tool fetches three news pages, then sums them up with links.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Basing an AI answer on documents fetched for the question, not on memory alone."
+   ]
+  },
+  {
+   "id": "marketing-x-query-fan-out",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Query fan-out",
+   "definition": "Several related searches that the model launches at the same time from a single question, to gather more material before it answers.",
+   "example": "“Fix a lawn full of weeds” also triggers “best herbicides” and “prevent weeds without chemicals”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "One question turned by the AI into several searches run together."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-overviews",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "AI Overviews",
+   "definition": "Summaries written by Google’s AI and shown on the results page for some searches, with links to the pages that support them.",
+   "example": "Above the usual links, a paragraph explains how to descale a kettle and links to four sites.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The AI summaries placed by Google on its results page, with supporting links."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-mode",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "AI Mode",
+   "definition": "Google’s conversational search. You ask a long question, read a written answer with links, then continue with follow-up questions.",
+   "example": "You ask for a three-day trip with a dog, then add “and without a car?” in the same exchange.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A version of Google Search that works as a conversation, with follow-up questions."
+   ]
+  },
+  {
+   "id": "marketing-x-answer-engines-compared",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Answer engines compared",
+   "definition": "There is no single AI search. Google, ChatGPT, Perplexity, Claude and Copilot each have their own robots, their own settings and their own way of choosing sources.",
+   "example": "A site can appear in Copilot and be absent from ChatGPT because it blocks one robot.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Each AI search tool has separate robots, settings and choices of sources."
+   ]
+  },
+  {
+   "id": "marketing-x-citation-versus-mention",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Citation versus mention",
+   "definition": "Two ways to appear in an AI answer. Either your page is linked as a source, or your brand is simply named in the text. One can happen without the other.",
+   "example": "“Brands such as Veloria are popular” names the shop, but the source linked is a magazine.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Being linked as a source compared with being named in the text."
+   ]
+  },
+  {
+   "id": "marketing-x-fewer-clicks",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Click loss with AI summaries",
+   "definition": "When a summary already answers, fewer people open a link. In a Pew study of US adults in March 2025, a classic result was clicked in 8% of visits with a summary, against 15% without. Google disputes the method.",
+   "example": "A page keeps the same impressions but receives fewer visits since a summary answers the question.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The drop in visits to sites when the results page already gives a written answer."
+   ]
+  },
+  {
+   "id": "marketing-x-information-gain",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Information gain",
+   "definition": "What your page brings that the others do not have, such as a test, a survey, a price list or first-hand experience.",
+   "example": "You time ten bike locks against a grinder and publish the results: nobody else has these figures.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The new facts or experience that a page adds to what is already online."
+   ]
+  },
+  {
+   "id": "marketing-x-statistics-and-quotations",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Statistics and quotations",
+   "definition": "Adding figures, quotes from experts and named sources to a text. These were among the most effective methods in the academic study that made GEO known, measured on a test bench.",
+   "example": "“Heating costs less” becomes “Heating fell by 18% in the 40 homes measured, says engineer Ada Morel”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Backing a text with figures and expert words, a method that did well in the original GEO study."
+   ]
+  },
+  {
+   "id": "marketing-x-keyword-stuffing-in-ai-answers",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Keyword stuffing and AI answers",
+   "definition": "Repeating the same words to look relevant. In the original GEO study, this old trick did not improve presence in AI answers. For Google, it is also a spam practice.",
+   "example": "“Our cheap shoes are cheap shoes for buyers of cheap shoes” helps neither readers nor AI tools.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Repeating search terms on a page, a trick that fails with AI tools too."
+   ]
+  },
+  {
+   "id": "marketing-x-clear-headings-and-answers",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Clear headings and direct answers",
+   "definition": "Organizing a page so that each part has an explicit title and quickly says what the reader came for. Microsoft recommends it for AI search, and Google recommends it for readers.",
+   "example": "Under “How long does the battery last?”, the first sentence says “About nine hours”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A page whose titles say what follows and whose text gets to the point."
+   ]
+  },
+  {
+   "id": "marketing-x-chunking-myth",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "The chunking myth",
+   "definition": "The false idea that a page must be cut into tiny blocks to appear in Google’s AI answers. Google says it is not needed and that no ideal length exists.",
+   "example": "An agency cuts a good 1,500-word guide into 30 mini-pages “for the AI”: useless work.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The mistaken belief that Google’s AI needs texts cut into tiny pieces."
+   ]
+  },
+  {
+   "id": "marketing-x-writing-for-ai-only",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Writing only for AI",
+   "definition": "Rewriting pages in a special style for machines. Google says it is unnecessary, as its systems understand synonyms and meaning. The text must first serve people.",
+   "example": "A page made of robotic question-and-answer lines loses its readers and gains nothing at Google.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Adapting a text to machines rather than readers, which Google calls unnecessary."
+   ]
+  },
+  {
+   "id": "marketing-x-specific-claims",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Specific claims",
+   "definition": "Statements that give a measure, a condition or a context instead of a vague compliment. Microsoft advises them for AI search.",
+   "example": "“42 dB dishwasher for open kitchens” instead of “very quiet dishwasher”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Precise and measurable statements in place of vague praise."
+   ]
+  },
+  {
+   "id": "marketing-x-locked-content",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Content that AI may miss",
+   "definition": "Key information placed only in an image, a PDF or a closed tab. Microsoft warns that AI systems may skip it, and advises putting it in the text of the page.",
+   "example": "The opening hours exist only in a photo of the door: an AI tool may never read them.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Important facts hidden in images, PDFs or closed tabs, where a tool may not read them."
+   ]
+  },
+  {
+   "id": "marketing-x-fresh-and-accurate-facts",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Fresh and accurate facts",
+   "definition": "Keeping prices, dates and hours correct everywhere they appear. An outdated page can feed a wrong AI answer about you.",
+   "example": "Your old price list from 2023 is still online, and an AI announces the wrong rate.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Correct and up-to-date details, so that an AI does not repeat an old mistake."
+   ]
+  },
+  {
+   "id": "marketing-x-images-and-video",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "Images and video in AI answers",
+   "definition": "Visual content can also appear in Google’s AI answers. The usual advice for image and video search is enough.",
+   "example": "A question about tying a bow tie brings up a short video next to the text.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Visual content, which Google’s AI answers can display too."
+   ]
+  },
+  {
+   "id": "marketing-x-product-and-business-data",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Product and business data",
+   "definition": "The details you give Google through Merchant Center or a Business Profile. They can also feed its AI answers about shops and items for sale.",
+   "example": "The AI answer shows the price and stock of a lamp, taken from the shop’s product feed.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Shop and item details sent to Google, which its AI answers can use."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-mentions",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Brand mentions",
+   "definition": "What blogs, videos, forums and the press say about you, with or without a link. AI answers can repeat it, but no engine publishes how much it counts.",
+   "example": "An AI recommends a campsite after reading three travel blogs that praise it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Your name quoted elsewhere on the web, which AI answers may repeat."
+   ]
+  },
+  {
+   "id": "marketing-x-fake-mentions",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Fake mentions",
+   "definition": "Planted comments, paid praise and invented reviews meant to influence AI answers. Google says seeking them is not as helpful as it seems, and its spam systems apply.",
+   "example": "An agency creates 50 forum accounts to praise the same mattress.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Artificial praise planted on forums or blogs to influence AI tools."
+   ]
+  },
+  {
+   "id": "marketing-x-one-page-per-variation",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "One page per variation",
+   "definition": "Creating a separate page for every way of asking the same thing. When the main aim is to manipulate rankings or AI answers, Google treats it as scaled content abuse.",
+   "example": "“Best vet for cats”, “best cat vet” and “top vet for a cat” each get a near-identical page.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Mass production of near-identical pages for each wording of a search."
+   ]
+  },
+  {
+   "id": "marketing-x-structured-data-and-ai",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Structured data and AI",
+   "definition": "Code that labels a price, an author or an event. Google does not require it for its AI answers. Microsoft presents it as a help for AI systems. It guarantees nothing.",
+   "example": "You keep product markup for its rich results, without expecting a place in AI answers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Labels in the code of a page: optional for Google’s AI answers, useful elsewhere."
+   ]
+  },
+  {
+   "id": "marketing-x-llms-txt",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "llms.txt",
+   "definition": "A proposed text file that gives AI tools a short guide to a site. Google Search ignores it, which neither helps nor harms. Other tools may read it, with no promise of a citation.",
+   "example": "A software company lists its main help pages in it for coding assistants.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "An optional guide file for AI tools, ignored by Google Search."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-answer-eligibility",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Eligibility for Google’s AI answers",
+   "definition": "The conditions a page must meet to be shown as a supporting link: be indexed, be allowed to show a snippet, and belong to a site included in Search generative AI features. Meeting them guarantees nothing.",
+   "example": "A guide marked “nosnippet” is indexed, but cannot be a supporting link in an AI Overview.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The minimum conditions for a page to be linked in AI Overviews and AI Mode."
+   ]
+  },
+  {
+   "id": "marketing-x-search-generative-ai-control",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Search generative AI control",
+   "definition": "A Search Console setting that includes or excludes a whole site from AI Overviews, AI Mode and the AI features of Discover. It is not used as a ranking signal elsewhere in Search.",
+   "example": "A newspaper chooses “Exclude”: its articles leave the AI answers and stay among the usual links.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The Search Console switch to leave Google’s AI answers but stay in its results."
+   ]
+  },
+  {
+   "id": "marketing-x-nosnippet-and-ai-answers",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Snippet limits and AI answers",
+   "definition": "The rules nosnippet, max-snippet and data-nosnippet. They restrict the text shown under a link, and also what Google’s AI answers can take from the page.",
+   "example": "A lawyer puts data-nosnippet on one paragraph: it is no longer shown or reused, the rest is.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Tags that restrict the extract shown by Google, including in its AI answers."
+   ]
+  },
+  {
+   "id": "marketing-x-google-extended",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Google-Extended",
+   "definition": "A name used in robots.txt to limit the training of Google’s AI models with your content. It is not a separate robot, and it does not remove a site from Search or AI Overviews.",
+   "example": "A photographer disallows it to refuse training, and the portfolio stays in Google Search.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A robots.txt name for refusing the training of Google’s models."
+   ]
+  },
+  {
+   "id": "marketing-x-oai-searchbot",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "OAI-SearchBot",
+   "definition": "OpenAI’s search robot. Block it and your site is no longer shown in ChatGPT search answers, although a simple navigation link may remain.",
+   "example": "A travel site allows it so that its city guides can be shown as sources in ChatGPT.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The robot to allow in order to appear in ChatGPT search answers."
+   ]
+  },
+  {
+   "id": "marketing-x-gptbot",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "GPTBot",
+   "definition": "OpenAI’s training robot. It collects content that may be used to improve its models. Blocking it does not stop you from appearing in ChatGPT search.",
+   "example": "A publisher blocks it to refuse training, and keeps the search robot allowed.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The OpenAI robot that collects content for training models."
+   ]
+  },
+  {
+   "id": "marketing-x-user-triggered-visits",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "User-triggered visits",
+   "definition": "Visits made by ChatGPT-User or Perplexity-User when a person’s request needs a page. Robots.txt may not apply to them, since a human asked for the visit.",
+   "example": "Someone pastes your link and asks for a summary: a visit appears in your server log at that second.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Page visits launched by a person’s request to an AI tool, not by automatic crawling."
+   ]
+  },
+  {
+   "id": "marketing-x-perplexitybot",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "PerplexityBot",
+   "definition": "A search robot that finds websites so that an AI answer engine can link to them in its results. Its company says it is not used to train AI models.",
+   "example": "A recipe site allows it, then sees its first links in Perplexity’s answers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Perplexity’s search robot, not used for training according to the company."
+   ]
+  },
+  {
+   "id": "marketing-x-claude-bots",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Claude’s three bots",
+   "definition": "Three robots from Anthropic: ClaudeBot for training, Claude-SearchBot for search quality, and Claude-User for requests made by people. Each one is set separately in robots.txt.",
+   "example": "A site blocks ClaudeBot only: it refuses training but can still be read for a user’s request.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Anthropic’s separate robots for training, search and user requests."
+   ]
+  },
+  {
+   "id": "marketing-x-choosing-what-to-block",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Choosing which AI bots to block",
+   "definition": "A decision made robot by robot. You can refuse training while allowing search, because the large AI companies use separate names for the two uses.",
+   "example": "Robots.txt disallows GPTBot and ClaudeBot, and allows OAI-SearchBot and Claude-SearchBot.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Deciding robot by robot, for example no to training but yes to search."
+   ]
+  },
+  {
+   "id": "marketing-x-firewall-blocks",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Firewall block",
+   "definition": "A refusal by the protection of your server or CDN, even though robots.txt says yes. OpenAI and Perplexity publish their IP addresses so that you can let the real robots through.",
+   "example": "Robots.txt allows PerplexityBot, but the log shows only 403 errors for its visits.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A security layer that rejects a robot which robots.txt allows."
+   ]
+  },
+  {
+   "id": "marketing-x-indexnow",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "IndexNow",
+   "definition": "A protocol that tells participating search engines, such as Bing, that a page was added, changed or deleted. They no longer have to discover it by chance. Indexing is not guaranteed.",
+   "example": "You change a price at 9:00, and your site sends the address to Bing at once.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "An instant signal to engines such as Bing that a page has changed."
+   ]
+  },
+  {
+   "id": "marketing-x-no-fixed-rank",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "No fixed rank in AI answers",
+   "definition": "The same question gives different lists from one time to the next. In a SparkToro study, ChatGPT and Google’s AI had less than 1 chance in 100 of giving the same list of brands twice.",
+   "example": "Asked three times for the best knives, the tool names 4, then 7, then 5 brands, in another order.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "AI lists change at each request, so a position in them means very little."
+   ]
+  },
+  {
+   "id": "marketing-x-visibility-rate",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Visibility rate",
+   "definition": "The share of answers in which your brand appears, over a series of questions asked many times. Formula: answers that name you divided by all the answers collected.",
+   "example": "Named in 18 answers out of 60, a brand scores 30%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The percentage of AI answers that name a brand, over many repeated questions."
+   ]
+  },
+  {
+   "id": "marketing-x-prompt-set",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Prompt set",
+   "definition": "The list of questions used to test your presence in AI tools. It must hold many real wordings and be run several times, since people never ask in the same way.",
+   "example": "40 questions taken from customer calls, each asked 5 times a month in three tools.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A varied list of questions, run repeatedly to test presence in AI tools."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-share-of-voice",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Share of voice in AI answers",
+   "definition": "Your presence compared with that of your rivals, on the same questions. A common formula divides your mentions by all the mentions of the brands followed.",
+   "example": "You get 30 mentions, rivals get 90 together: 30 out of 120, so 25%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Your part of all the brand mentions counted in a set of AI answers."
+   ]
+  },
+  {
+   "id": "marketing-x-impression-share",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Impression share",
+   "definition": "For a group of queries, the percentage of Google’s AI answers that included a link to your site. Search Console shows it in ranges of 20 points, from 100 impressions in the group.",
+   "example": "For “bike repair”, the report shows 20 to 40%: up to four answers in ten link to you.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The part of Google’s AI answers with a link to your site, for a group of queries."
+   ]
+  },
+  {
+   "id": "marketing-x-bing-ai-performance",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Bing AI Performance",
+   "definition": "A report in Microsoft’s tools for site owners. It shows how often your pages are cited in Copilot and in similar summaries, which pages, and a sample of the phrases used to find them.",
+   "example": "It shows 210 citations this month, half of them for a single guide.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The Bing Webmaster Tools report on citations in Copilot and Bing’s AI summaries."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-assistant-channel",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "AI Assistant channel",
+   "definition": "A traffic category in Google Analytics for visits that come from tools such as ChatGPT, Gemini or Copilot. It leaves out AI Overviews and AI Mode.",
+   "example": "320 visits this month came from a link clicked in a chatbot.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The Google Analytics category for visits sent by chatbots."
+   ]
+  },
+  {
+   "id": "marketing-x-geo-promises",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "debutant",
+   "term": "GEO promises to refuse",
+   "definition": "Offers that guarantee a citation, a first place or a secret tag. No engine sells or guarantees a place in its normal answers, and Google advises checking such claims against its documentation.",
+   "example": "“Number 1 on ChatGPT in 30 days, or your money back”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sales claims such as a guaranteed place in AI answers."
+   ]
+  },
+  {
+   "id": "marketing-x-geo-method",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "GEO method",
+   "definition": "A working loop: start from the real questions of customers, add information that others lack, check access for robots, measure over many answers, then correct.",
+   "example": "A vet lists 20 questions heard at the desk, publishes real prices, then measures each month.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Questions, original content, access, measurement, correction, then start again."
+   ]
   }
  ]
 }

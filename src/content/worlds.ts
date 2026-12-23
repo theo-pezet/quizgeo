@@ -47,7 +47,7 @@ const BASE_WORLDS: World[] = [
     'mkt-bases-2',
   ]),
   w('marketing', 2, '🔍', '#D9480F', 'SEO', 'Getting found on Google', ['mkt-seo-1', 'mkt-seo-2', 'mkt-seo-3', 'mkt-seo-4', 'mkt-seo-5', 'mkt-seo-6']),
-  w('marketing', 3, '🤖', '#B5179E', 'GEO', 'Getting cited by AI', ['mkt-geo-1', 'mkt-case-2']),
+  w('marketing', 3, '🤖', '#B5179E', 'GEO', 'Getting cited by AI', ['mkt-geo-1', 'mkt-geo-2', 'mkt-case-2']),
   w('marketing', 4, '📣', '#B45309', 'Advertising', 'Buying traffic without wasting it', ['mkt-paid-1', 'mkt-paid-2', 'mkt-paid-3', 'mkt-paid-4']),
   w('marketing', 5, '📊', '#0891B2', 'Analytics', 'Measuring and attributing', ['mkt-analytics-1', 'mkt-analytics-2', 'mkt-analytics-3', 'mkt-analytics-4', 'mkt-case-3']),
   w('marketing', 6, '✍️', '#16A34A', 'Conversion and content', 'Pages, emails, social', ['mkt-cro-1', 'mkt-cro-2', 'mkt-content-1', 'mkt-email-1', 'mkt-social-1']),

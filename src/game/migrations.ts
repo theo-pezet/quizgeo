@@ -7,6 +7,7 @@
 
 import addedKeysV1_5 from './data/added-keys-v1.5.json';
 import addedKeysV1_8 from './data/added-keys-v1.8.json';
+import addedKeysGeo from './data/added-keys-geo.json';
 import addedKeysSeo from './data/added-keys-seo.json';
 import codeKeysV1_1 from './data/code-keys-v1.1.json';
 import movedKeysV1_8 from './data/moved-keys-v1.8.json';
@@ -72,6 +73,9 @@ export const MOVED_KEYS_V1_8: Readonly<Record<string, string>> = movedKeysV1_8;
  */
 export const ADDED_KEYS_SEO: Readonly<Record<string, readonly string[]>> = addedKeysSeo;
 export const MOVED_KEYS_SEO: Readonly<Record<string, string>> = movedKeysSeo;
+
+/** v8 : les exercices ajoutés au chapitre GEO (liste FIGÉE à la sortie). */
+export const ADDED_KEYS_GEO: Readonly<Record<string, readonly string[]>> = addedKeysGeo;
 
 /** Ce que l'apprenant sait d'un exercice suit l'exercice quand il change de chapitre. */
 export function moveQuestionKeys(progress: Progress, moved: Readonly<Record<string, string>>): Progress {
@@ -144,5 +148,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 6) progress = grandfatherNewExercises(moveQuestionKeys(progress, MOVED_KEYS_V1_8), ADDED_KEYS_V1_8);
   // Dans cet ordre : le niveau d'un chapitre acquis se lit sur ses anciennes questions, avant qu'elles partent.
   if (fromVersion < 7) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_SEO), MOVED_KEYS_SEO);
+  if (fromVersion < 8) progress = grandfatherNewExercises(progress, ADDED_KEYS_GEO);
   return progress;
 }
