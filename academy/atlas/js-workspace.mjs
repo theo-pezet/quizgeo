@@ -288,6 +288,36 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.domEvaluationNotice = "";
     state.domPreview = null;
   }
+  function module2DraftCodeFor(item) {
+    const draft = persistence?.getDraft?.(item.id) ?? null;
+    return draft && typeof draft.code === "string" ? draft.code : null;
+  }
+  function module2WorkingCodeFor(item) {
+    if (state.editorScope === "module2" && state.activityId === item.id) return state.code;
+    return module2DraftCodeFor(item);
+  }
+  function switchToModule2Scope(item, { loadDraft = true } = {}) {
+    const switching = state.editorScope !== "module2" || state.activityId !== item.id;
+    if (!switching) return { switching: false, draftCode: state.code };
+    if (state.editorScope === "module2" && persistence) void persistence.flushPendingDraft("autosave");
+    const draftCode = module2DraftCodeFor(item);
+    state.activityId = item.id;
+    state.editorScope = "module2";
+    state.inputRevision += 1;
+    state.session = null;
+    state.evaluation = null;
+    state.evaluationNotice = "";
+    state.evalPreview = null;
+    clearPilotDisplay();
+    clearCurriculumDisplay();
+    clearDomDisplay();
+    state.discardNotice = "";
+    state.error = "";
+    state.staleCleared = false;
+    if (loadDraft) state.code = draftCode !== null ? draftCode : item.starterCode;
+    if (persistence) void persistence.setPreference(item.id);
+    return { switching: true, draftCode };
+  }
 
   // Config arrives asynchronously. Refresh only when the ATLAS UI is on screen
   // (never replace another page under the user's pointer) and, on the ATLAS
@@ -586,6 +616,13 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       .join("");
     const guided = item.guidedExample;
     const meta = `${item.kind === "project" ? "Mini-project" : `Activity ${item.number} of ${ATLAS_JS_DOM_MODULE.activityIds.length}`} · Version ${item.version} · Referential <code>${esc(item.evaluationRef)}</code> · ${skills.length > 1 ? "Skills" : "Skill"} ${skills.map((skill) => `<code>${esc(skill)}</code>`).join(", ")}`;
+    const canFreeClick = configReady() && !state.running && Boolean(state.session?.sessionActive);
+    const freeClickControls = item.kind === "project" && state.editorScope === "module3"
+      ? `<div class="actions" id="atlasJsDomFreeClickControls" role="group" aria-label="Free Run host-controlled click targets">` +
+        `<button id="atlasJsClickRemove" class="btn" type="button" data-action="atlas-js-dom-click-remove"${canFreeClick ? "" : " disabled"}>Trigger click on #remove-item (free Run)</button>` +
+        `<button id="atlasJsClickReset" class="btn" type="button" data-action="atlas-js-dom-click-reset"${canFreeClick ? "" : " disabled"}>Trigger click on #reset-cart (free Run)</button>` +
+        `</div><p class="tiny muted" id="atlasJsDomFreeClickNotice">Manual host-controlled interactions for this mini-project free Run: Add uses the editor trigger on <code>#add-item</code>; Remove and Reset use the controls above through the same existing Runner event command. They are free-execution diagnostics only, never an evaluation result, never saved and never credited. The preview stays script-free; clicking inside it does nothing.</p>`
+      : "";
     const guidedHtml = guided
       ? `<h3>Guided example: ${esc(guided.title ?? "worked example")}</h3>` +
         `<div class="tablewrap"><pre class="tiny" id="atlasJsDomGuidedExampleCode">${esc(guided.code ?? "")}</pre></div>` +
@@ -612,7 +649,8 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
         ? '<p class="notice tiny" id="atlasJsDomSolutionNotice" role="status">Reference solution consulted — this activity cannot be reported as independent success in this tab. A previously displayed result is not rewritten retroactively.</p>'
         : "") +
       `<div id="atlasJsDomSolutionContent"${solutionOpen ? "" : " hidden"}><div class="tablewrap"><pre class="tiny" id="atlasJsDomSolutionCode">${esc(item.solutionCode)}</pre></div><p class="tiny muted" id="atlasJsDomSolutionExplanation">${esc(item.solutionExplanation)}</p></div>` +
-      `</div>`
+      `</div>` +
+      freeClickControls
     );
   }
 
@@ -721,6 +759,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const preview = currentPreview();
     const ready = configReady();
     const canClick = ready && !state.running && Boolean(state.session?.sessionActive);
+    const domProjectFreeClicks = state.editorScope === "module3" && selectedDomActivity().kind === "project";
     return (
       domEvaluationHtml() +
       curriculumEvaluationHtml() +
@@ -734,7 +773,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       `<div class="panel" id="atlasJsPreviewPanel"><div class="sectionhead"><h2 id="atlasJsPreviewTitle" tabindex="-1">Sandboxed HTML/CSS preview</h2><span class="tag">sandbox="" · no scripts</span></div>` +
       `<p class="tiny muted" id="atlasJsPreviewStatus">${esc(previewStatusText())}</p>` +
       `<div class="atlas-preview-shell"><iframe id="atlasJsPreview" class="atlas-preview" title="ATLAS experimental JavaScript preview — no scripts" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div>` +
-      `<p class="tiny muted">The preview renders only sanitized HTML/CSS snapshots in an empty sandbox with CSP <code>script-src 'none'</code>. Clicking inside the preview does nothing; use the trusted click trigger in the editor panel. Supported click target: <code>#add-item</code>${canClick ? "" : " (available after a successful Run)"}.</p></div>`
+      `<p class="tiny muted">The preview renders only sanitized HTML/CSS snapshots in an empty sandbox with CSP <code>script-src 'none'</code>. Clicking inside the preview does nothing; use the trusted host click controls in the editor or Module 3 mini-project panel. Supported click target: <code>#add-item</code>${domProjectFreeClicks ? " plus free-Run controls for <code>#remove-item</code> and <code>#reset-cart</code>" : ""}${canClick ? "" : " (available after a successful Run)"}.</p></div>`
     );
   }
 
@@ -743,6 +782,8 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     const shown = shownHintsFor(item.id);
     const domItem = selectedDomActivity();
     const domShown = domShownHintsFor(domItem.id);
+    const freeClickReady = configReady() && !state.running && Boolean(state.session?.sessionActive);
+    const domProjectScope = state.editorScope === "module3" && domItem.kind === "project";
     return {
       run: !configReady() || state.running,
       runTests: !configReady() || state.running,
@@ -758,7 +799,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       domActivity: !configReady() || state.running,
       domSolutionToggle: !configReady() || state.running,
       stop: !configReady() || !state.running,
-      click: !configReady() || state.running || !state.session?.sessionActive,
+      click: !freeClickReady,
+      clickRemove: !freeClickReady || !domProjectScope,
+      clickReset: !freeClickReady || !domProjectScope,
       reset: !configReady(),
       demo: !configReady() || state.running,
     };
@@ -783,6 +826,8 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       atlasJsPilot: disabled.pilot,
       atlasJsStop: disabled.stop,
       atlasJsClickButton: disabled.click,
+      atlasJsClickRemove: disabled.clickRemove,
+      atlasJsClickReset: disabled.clickReset,
       atlasJsReset: disabled.reset,
       atlasJsRestoreDemo: disabled.demo,
     };
@@ -1178,8 +1223,14 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
 
   async function runCurriculumTests() {
     if (!configReady() || state.running) return;
-    if (state.editorScope === "module3") clearDomDisplay();
-    state.editorScope = "module2";
+    if (state.editorScope !== "module2") {
+      // A Module 2 evaluation triggered from Module 3 or a pilot must restore
+      // the real Module 2 draft/starer, never evaluate or persist the foreign
+      // editor bytes as Module 2 evidence.
+      const selected = selectedActivity();
+      switchToModule2Scope(selected);
+      state.notice = `Module 2 item restored for evaluation: ${selected.title}.`;
+    }
     const code = state.code;
     const item = selectedActivity();
     if (typeof code !== "string" || code.length > JS_MAX_CODE_CHARS) {
@@ -1427,7 +1478,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
           args: [],
           clicks: scenario.clicks,
           observeIds: scenario.observeIds,
-          document: plan.document,
+          document: scenario.document ?? plan.document,
         });
         if (state.active?.op !== op) return;
         state.active.phase = "command";
@@ -1545,15 +1596,17 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     rerender();
   }
 
-  async function triggerClick() {
+  async function triggerClick(targetId = "add-item") {
     if (!configReady() || state.running || !state.session?.sessionActive) return;
+    if (!["add-item", "remove-item", "reset-cart"].includes(targetId)) return;
+    if (targetId !== "add-item" && !(state.editorScope === "module3" && selectedDomActivity().kind === "project")) return;
     const session = state.session;
     const captured = {
       op: ++opCounter,
       runId: session.runId,
       code: state.code,
       revision: state.inputRevision,
-      targetId: "add-item",
+      targetId,
       previousSession: {
         runId: session.runId,
         code: session.code,
@@ -1570,7 +1623,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.notice = "";
     rerender();
     try {
-      const eventPromise = client.event({ runId: session.runId, eventType: "click", targetId: "add-item" });
+      const eventPromise = client.event({ runId: session.runId, eventType: "click", targetId });
       if (state.active?.op !== captured.op) return;
       state.active.phase = "command";
       rerender();
@@ -1709,7 +1762,11 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       rerender();
       return;
     }
-    const previousCode = state.code;
+    // Only Module 2 working/persisted code may be preserved as a durable
+    // revision. Experimental Module 3 and pilot code must never enter Module 2
+    // history or replace a saved draft.
+    const previousCode = module2WorkingCodeFor(item) ?? item.starterCode;
+    switchToModule2Scope(item, { loadDraft: false });
     state.editorScope = "module2";
     state.code = item.starterCode;
     state.inputRevision += 1;
@@ -1751,31 +1808,20 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     if (!el || state.running) return;
     if (el.id === "atlasJsActivity") {
       const item = getAtlasJsCurriculumItem(String(el.value ?? ""));
-      if (!item || item.id === state.activityId) return;
-      if (persistence && state.editorScope === "module2") void persistence.flushPendingDraft("autosave");
-      state.activityId = item.id;
-      state.editorScope = "module2";
-      const draft = persistence?.getDraft?.(item.id) ?? null;
-      state.code = draft && typeof draft.code === "string" ? draft.code : item.starterCode;
-      state.inputRevision += 1;
-      state.session = null;
-      state.evaluation = null;
-      state.evaluationNotice = "";
-      state.evalPreview = null;
-      clearCurriculumDisplay();
-      clearDomDisplay();
-      state.curriculumEvaluationNotice = `Module 2 item selected: ${item.title}. ${draft ? "Saved code draft restored." : "Starter code loaded."} No tests were executed; the displayed Module 2 result was cleared. Hints and reference-solution consultations already recorded remain counted. Click Load activity starter or edit the code, then Run tests. Run remains free execution.`;
-      state.discardNotice = "";
-      state.error = "";
+      if (!item) return;
+      if (item.id === state.activityId && state.editorScope === "module2") return;
+      const switched = switchToModule2Scope(item);
+      if (!switched.switching) return;
+      state.curriculumEvaluationNotice = `Module 2 item selected: ${item.title}. ${module2DraftCodeFor(item) !== null ? "Saved code draft restored." : "Starter code loaded."} No tests were executed; the displayed Module 2 result was cleared. Hints and reference-solution consultations already recorded remain counted. Click Load activity starter or edit the code, then Run tests. Run remains free execution.`;
       state.notice = "";
-      if (persistence) void persistence.setPreference(item.id);
       rerender();
       return;
     }
     if (el.id === "atlasJsDomActivity") {
       const item = getAtlasJsDomItem(String(el.value ?? ""));
-      if (!item || item.id === state.domActivityId) return;
+      if (!item || (item.id === state.domActivityId && state.editorScope === "module3")) return;
       if (state.editorScope === "module2" && persistence) void persistence.flushPendingDraft("autosave");
+      const itemChanged = item.id !== state.domActivityId;
       state.domActivityId = item.id;
       state.editorScope = "module3";
       state.code = item.starterCode;
@@ -1784,7 +1830,9 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       clearPilotDisplay();
       clearCurriculumDisplay();
       clearDomDisplay();
-      state.domEvaluationNotice = `Module 3 item selected: ${item.title}. Starter code loaded in memory only (experimental preview, not saved and no durable credit). No tests were executed; the displayed Module 3 result was cleared. Hints and solution consultations already opened in this tab for this activity remain counted. Click Run tests to evaluate.`;
+      state.domEvaluationNotice = itemChanged
+        ? `Module 3 item selected: ${item.title}. Starter code loaded in memory only (experimental preview, not saved and no durable credit). No tests were executed; the displayed Module 3 result was cleared. Hints and solution consultations already opened in this tab for this activity remain counted. Click Run tests to evaluate.`
+        : "";
       state.discardNotice = "";
       state.error = "";
       state.notice = "";
@@ -1875,7 +1923,11 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       rerender();
       return;
     }
-    const previousCode = state.code;
+    // Preserve the Module 2 working draft only. If the restore is triggered
+    // from Module 3 or a pilot, those experimental bytes are never durable
+    // revision material.
+    const previousCode = module2WorkingCodeFor(item) ?? revision.code;
+    switchToModule2Scope(item, { loadDraft: false });
     state.editorScope = "module2";
     state.code = revision.code;
     state.inputRevision += 1;
@@ -1883,6 +1935,7 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
     state.evaluation = null;
     state.evaluationNotice = "";
     state.evalPreview = null;
+    clearPilotDisplay();
     clearCurriculumDisplay();
     clearDomDisplay();
     state.discardNotice = "";
@@ -2022,7 +2075,15 @@ export function createAtlasJsWorkspace({ esc, btn, heading, go, rerender, reques
       return true;
     }
     if (action === "atlas-js-click") {
-      void triggerClick();
+      void triggerClick("add-item");
+      return true;
+    }
+    if (action === "atlas-js-dom-click-remove") {
+      void triggerClick("remove-item");
+      return true;
+    }
+    if (action === "atlas-js-dom-click-reset") {
+      void triggerClick("reset-cart");
       return true;
     }
     if (action === "atlas-js-reset") {

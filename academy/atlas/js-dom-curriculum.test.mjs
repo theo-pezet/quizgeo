@@ -16,6 +16,8 @@ import {
   ATLAS_JS_DOM_MODULE_ID,
   ATLAS_JS_DOM_VERSION,
   ATLAS_JS_DOM_POLICY,
+  ATLAS_JS_DOM_SUPERSEDED_VERSION,
+  ATLAS_JS_DOM_SUPERSEDED_POLICY,
   ATLAS_JS_DOM_DEFAULT_SEED,
   ATLAS_JS_DOM_DURABLE_CREDIT,
   ATLAS_JS_DOM_GATES,
@@ -147,8 +149,10 @@ function summarizePassing(itemId = "atlas.js-dom-interactive-cart", meta = {}) {
 test("Module 3 content: six progressive English Harbor & Pine DOM activities and an interactive cart mini-project", () => {
   assert.equal(ATLAS_JS_DOM_CONTRACT, "atlas-js-dom-curriculum@1");
   assert.equal(ATLAS_JS_DOM_MODULE_ID, "module3-javascript-dom-events");
-  assert.equal(ATLAS_JS_DOM_VERSION, "atlas-js-module3@1");
-  assert.equal(ATLAS_JS_DOM_POLICY, "atlas-js-module3-experimental@1");
+  assert.equal(ATLAS_JS_DOM_VERSION, "atlas-js-module3@2");
+  assert.equal(ATLAS_JS_DOM_POLICY, "atlas-js-module3-experimental@2");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION, "atlas-js-module3@1");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY, "atlas-js-module3-experimental@1");
   assert.equal(ATLAS_JS_DOM_DURABLE_CREDIT, false);
   assert.equal(ATLAS_JS_DOM_DEFAULT_SEED, 20261220);
   assert.deepEqual([...ATLAS_JS_DOM_GATES], ["sync-subset", "observations-valid"]);
@@ -181,10 +185,10 @@ test("Module 3 content: six progressive English Harbor & Pine DOM activities and
 
   for (const [index, item] of ATLAS_JS_DOM_WORK_ITEMS.entries()) {
     assert.equal(item.moduleId, ATLAS_JS_DOM_MODULE_ID);
-    assert.equal(item.version, 1);
+    assert.equal(item.version, 2);
     assert.equal(item.number, index + 1);
     assert.match(item.id, /^atlas\.js-dom-[a-z0-9-]+$/);
-    assert.equal(item.evaluationRef, `atlas:${item.id}@1`);
+    assert.equal(item.evaluationRef, `atlas:${item.id}@2`);
     assert.equal(item.entry, null);
     assert.deepEqual([...item.entryFunctions], []);
     for (const field of ["title", "summary", "brief", "explanation", "solutionExplanation"]) {
@@ -242,16 +246,16 @@ test("Module 3 content: six progressive English Harbor & Pine DOM activities and
   assert.ok(!/<script/i.test(ATLAS_JS_DOM_HTML));
 });
 
-test("Module 3 referentials and isolation: versioned experimental skills, no durable passport/storage/Module 2 changes", () => {
-  assert.equal(Object.keys(ATLAS_JS_DOM_REFERENTIALS).length, 7);
+test("Module 3 referentials and isolation: versioned @2 refs, frozen @1 traceability, no durable passport/storage/Module 2 changes", () => {
+  assert.equal(Object.keys(ATLAS_JS_DOM_REFERENTIALS).length, 14);
   assert.ok(Object.isFrozen(ATLAS_JS_DOM_REFERENTIALS));
   for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
     const ref = getAtlasJsDomReferential(item.id);
     assert.ok(ref);
     assert.equal(ref, ATLAS_JS_DOM_REFERENTIALS[item.evaluationRef]);
-    assert.equal(getAtlasJsDomReferential(item, 1), ref);
+    assert.equal(getAtlasJsDomReferential(item, 2), ref);
     assert.equal(ref.activityId, item.id);
-    assert.equal(ref.version, 1);
+    assert.equal(ref.version, 2);
     assert.equal(ref.moduleId, ATLAS_JS_DOM_MODULE_ID);
     assert.equal(ref.edition, ATLAS_JS_DOM_VERSION);
     assert.equal(ref.policy, ATLAS_JS_DOM_POLICY);
@@ -264,7 +268,29 @@ test("Module 3 referentials and isolation: versioned experimental skills, no dur
     assert.equal(ref.fixedScenarioCount, item.scenarioCounts.fixed);
     assert.equal(ref.generatedScenarioCount, item.scenarioCounts.generated);
     assert.ok(Object.isFrozen(ref) && Object.isFrozen(ref.checks) && Object.isFrozen(ref.gates) && Object.isFrozen(ref.skills) && Object.isFrozen(ref.skillChecks));
-    assert.equal(getAtlasJsDomReferential(item.id, 2), null);
+
+    // The previous experimental edition stays queryable and frozen with its
+    // original edition/policy/evaluationRef and the same historical checks.
+    const legacy = getAtlasJsDomReferential(item.id, 1);
+    assert.ok(legacy, `${item.id}: @1 traceability retained`);
+    assert.equal(legacy, ATLAS_JS_DOM_REFERENTIALS[`atlas:${item.id}@1`]);
+    assert.equal(legacy.activityId, item.id);
+    assert.equal(legacy.version, 1);
+    assert.equal(legacy.moduleId, ATLAS_JS_DOM_MODULE_ID);
+    assert.equal(legacy.edition, ATLAS_JS_DOM_SUPERSEDED_VERSION);
+    assert.equal(legacy.policy, ATLAS_JS_DOM_SUPERSEDED_POLICY);
+    assert.equal(legacy.evaluationRef, `atlas:${item.id}@1`);
+    assert.equal(legacy.durableCredit, false);
+    assert.equal(legacy.persisted, false);
+    assert.deepEqual([...legacy.checks], [...ref.checks]);
+    assert.deepEqual([...legacy.skills], [...ref.skills]);
+    assert.deepEqual([...legacy.gates], [...ref.gates]);
+    assert.deepEqual(legacy.skillChecks, ref.skillChecks);
+    assert.equal(legacy.fixedScenarioCount, ref.fixedScenarioCount);
+    assert.equal(legacy.generatedScenarioCount, ref.generatedScenarioCount);
+    assert.ok(Object.isFrozen(legacy) && Object.isFrozen(legacy.checks) && Object.isFrozen(legacy.gates) && Object.isFrozen(legacy.skills) && Object.isFrozen(legacy.skillChecks));
+    assert.notEqual(legacy, ref);
+    assert.equal(getAtlasJsDomReferential(item.id, 3), null);
     assert.equal(getAtlasJsDomReferential(item.id, 0), null);
     assert.equal(getAtlasJsDomReferential(item.id, "1"), null);
   }
@@ -283,6 +309,7 @@ test("Module 3 referentials and isolation: versioned experimental skills, no dur
   for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
     assert.equal(Object.hasOwn(ATLAS_EVALUATION_REFERENTIALS, item.evaluationRef), false);
     assert.equal(Object.hasOwn(ATLAS_JS_CURRICULUM_REFERENTIALS, item.evaluationRef), false);
+    assert.equal(Object.hasOwn(ATLAS_JS_CURRICULUM_REFERENTIALS, `atlas:${item.id}@1`), false);
   }
   assert.equal(ATLAS_JS_MODULE2_WORK_ITEMS.length, 7);
   assert.equal(Object.keys(ATLAS_JS_CURRICULUM_REFERENTIALS).length, 21);
@@ -325,12 +352,17 @@ test("Module 3 plans: fixed + generated reproducible click scenarios, host-side 
     assert.equal(generated.length, plan.generatedScenarioCount);
     assert.equal(new Set(plan.scenarios.map((scenario) => scenario.id)).size, plan.scenarios.length);
     const fixedKeys = new Set(fixed.map((scenario) => scenario.clicks.join(">")));
-    const ids = elementIdsFromDocument(plan.document);
     for (const scenario of plan.scenarios) {
       assert.equal(scenario.entry, null);
       assert.deepEqual([...scenario.args], []);
       assert.ok(plan.referential.checks.includes(scenario.checkId), `${item.id}/${scenario.id}: known checkId`);
       assert.ok(Array.isArray(scenario.clicks) && scenario.clicks.length <= 12);
+      assert.ok(scenario.document && typeof scenario.document === "object", `${item.id}/${scenario.id}: scenario fixture document`);
+      assert.equal(validateDocumentModel(scenario.document) !== null, true, `${item.id}/${scenario.id}: fixture document passes protocol validation`);
+      assert.equal(typeof scenario.fixtureLabel, "string");
+      assert.ok(scenario.fixtureLabel.length > 0);
+      assert.ok(scenario.fixtureData && typeof scenario.fixtureData === "object");
+      const ids = elementIdsFromDocument(scenario.document);
       assert.ok(scenario.clicks.every((target) => typeof target === "string" && ids.has(target)), `${item.id}/${scenario.id}: click targets exist in fixture`);
       assert.ok(scenario.observeIds.length > 0 && scenario.observeIds.length <= 8);
       assert.equal(new Set(scenario.observeIds).size, scenario.observeIds.length);
@@ -353,7 +385,7 @@ test("Module 3 plans: fixed + generated reproducible click scenarios, host-side 
         args: scenario.args,
         clicks: scenario.clicks,
         observeIds: scenario.observeIds,
-        document: plan.document,
+        document: scenario.document,
       };
       const validated = validateHostPortMessage(request);
       assert.equal(validated.ok, true, `${item.id}/${scenario.id}: ${validated.reason}`);
@@ -393,6 +425,48 @@ test("Module 3 plans: fixed + generated reproducible click scenarios, host-side 
   assert.ok(projectGenerated.some((scenario) => scenario.clicks[0] === "remove-item"));
   assert.ok(projectGenerated.some((scenario) => scenario.clicks.filter((target) => target === "add-item").length >= 2));
   assert.ok(projectGenerated.every((scenario) => new Set(project.scenarios.map((entry) => entry.checkId)).has(scenario.checkId)));
+
+  // Static activities now use reproducible fixture variants and preservation
+  // checks rather than pretending that no-op clicks add evaluated coverage.
+  const selectingPlan = getAtlasJsDomPlan("atlas.js-dom-selecting");
+  const selectingGenerated = selectingPlan.scenarios.filter((scenario) => scenario.generated);
+  assert.ok(selectingGenerated.every((scenario) => scenario.fixtureLabel !== "default"));
+  assert.ok(new Set(selectingGenerated.map((scenario) => scenario.fixtureLabel)).size === selectingGenerated.length);
+  assert.ok(new Set(selectingGenerated.map((scenario) => scenario.fixtureData.productName)).size > 1);
+  assert.ok(new Set(selectingGenerated.map((scenario) => scenario.fixtureData.cartClasses.join(" "))).size > 1);
+  assert.ok(selectingPlan.scenarios.every((scenario) => scenario.expectedTexts["shop-title"] === "Harbor & Pine Workshop" && scenario.expectedTexts["cart-title"] === scenario.fixtureData.cartTitle));
+  assert.ok(selectingPlan.scenarios.every((scenario) => scenario.expectedClasses.product.join(" ") === [...scenario.fixtureData.productClasses].sort().join(" ") && scenario.expectedClasses.cart.join(" ") === [...scenario.fixtureData.cartClasses].sort().join(" ")));
+
+  const updatingPlan = getAtlasJsDomPlan("atlas.js-dom-updating");
+  const updatingGenerated = updatingPlan.scenarios.filter((scenario) => scenario.generated);
+  const updatingNames = new Set(updatingPlan.scenarios.map((scenario) => scenario.fixtureData.productName));
+  const updatingStocks = new Set(updatingPlan.scenarios.map((scenario) => scenario.fixtureData.stockStatus));
+  assert.ok(updatingNames.size >= 4, "Updating varies product names across reproducible fixtures");
+  assert.ok(updatingStocks.size >= 4, "Updating varies stock states across reproducible fixtures");
+  assert.ok(updatingPlan.scenarios.every((scenario) => scenario.expectedTexts["product-price"] === "Unit price: 40 €"), "The explicitly requested 40 € constant stays fixed");
+  assert.ok(updatingPlan.scenarios.every((scenario) => scenario.expectedTexts["cart-title"] === `Cart for ${scenario.fixtureData.productName}`));
+  assert.ok(updatingPlan.scenarios.every((scenario) => scenario.expectedTexts["stock-status"] === `Stock status: ${scenario.fixtureData.stockStatus}`));
+  assert.ok(updatingPlan.scenarios.every((scenario) => scenario.expectedTexts["cart-note"] === scenario.fixtureData.cartNote && scenario.expectedTexts["cart-quantity"] === scenario.fixtureData.cartQuantity && scenario.expectedTexts["cart-total"] === scenario.fixtureData.cartTotal && scenario.expectedTexts["cart-status"] === scenario.fixtureData.cartStatus));
+  const hardcodedDefaultPasses = updatingPlan.scenarios.filter((scenario) => scenario.expectedTexts["cart-title"] === "Cart for Ash lounge chair" && scenario.expectedTexts["stock-status"] === "Stock status: In stock");
+  assert.ok(hardcodedDefaultPasses.length < updatingPlan.scenarios.length, "Hardcoded default name/stock cannot satisfy every Updating fixture");
+  assert.ok(updatingPlan.scenarios.some((scenario) => scenario.expectedTexts["cart-note"] !== "Add an item to start."));
+  const updatingOtherSeed = getAtlasJsDomPlan("atlas.js-dom-updating", { seed: (ATLAS_JS_DOM_DEFAULT_SEED + 1) >>> 0 });
+  assert.notDeepEqual(
+    updatingGenerated.map((scenario) => scenario.fixtureLabel),
+    updatingOtherSeed.scenarios.filter((scenario) => scenario.generated).map((scenario) => scenario.fixtureLabel),
+    "Another seed changes generated Updating fixtures",
+  );
+  assert.equal(new Set(selectingPlan.scenarios.map((scenario) => scenario.document)).size > 1, true);
+
+  const classesPlan = getAtlasJsDomPlan("atlas.js-dom-classes");
+  const classesGenerated = classesPlan.scenarios.filter((scenario) => scenario.generated);
+  assert.ok(classesGenerated.every((scenario) => scenario.fixtureLabel !== "default"));
+  assert.ok(classesGenerated.every((scenario) => scenario.fixtureData.productClasses.length > 1 && scenario.fixtureData.stockClasses.length > 2 && scenario.fixtureData.cartNoteClasses.length > 2));
+  assert.ok(classesPlan.scenarios.every((scenario) => scenario.expectedTexts["product-name"] === scenario.fixtureData.productName && scenario.expectedTexts["stock-status"] === scenario.fixtureData.stockStatus && scenario.expectedTexts["cart-note"] === scenario.fixtureData.cartNote));
+  assert.ok(classesPlan.scenarios.every((scenario) => scenario.expectedClasses.product.includes("featured") && scenario.expectedClasses.product.includes("product")));
+  assert.ok(classesPlan.scenarios.every((scenario) => !scenario.expectedClasses["stock-status"].includes("muted") && scenario.expectedClasses["stock-status"].includes("available")));
+  assert.ok(classesPlan.scenarios.every((scenario) => !scenario.expectedClasses["cart-note"].includes("muted")));
+  assert.ok(classesPlan.scenarios.some((scenario) => scenario.expectedClasses.product.length > 2 && scenario.expectedClasses["stock-status"].length > 2 && scenario.expectedClasses.cart.length > 2));
 
   for (const badSeed of [-1, 1.5, null, "42", 0x100000000, Number.NaN]) {
     assert.throws(() => getAtlasJsDomPlan("atlas.js-dom-selecting", { seed: badSeed }), /seed/i, String(badSeed));
@@ -599,4 +673,86 @@ test("Module 3 grading distinguishes out-of-scope, runtime errors, timeout/Stop,
   assert.equal(both.outcome, "with-help");
   assert.equal(both.hintsUsed, 3);
   assert.equal(both.solutionConsultations, 1);
+});
+
+test("REVIEW 01 DOM-003: summary validates the canonical plan, item version, seed and complete result set", () => {
+  const item = getAtlasJsDomItem("atlas.js-dom-updating");
+  const plan = getAtlasJsDomPlan(item.id);
+  const results = passingResults(item, plan);
+  const baseMeta = {
+    expectedScenarios: plan.scenarios,
+    plan,
+    seed: plan.seed,
+    fixedScenarioCount: plan.fixedScenarioCount,
+    generatedScenarioCount: plan.generatedScenarioCount,
+  };
+  const canonicalPass = summarizeAtlasJsDomEvaluation(item, results, baseMeta);
+  assert.equal(canonicalPass.status, "passed");
+  assert.equal(canonicalPass.integrity.ok, true);
+  assert.equal(canonicalPass.total, results.length);
+  // Canonical derivation also works when callers only give the seed or omit meta.
+  assert.equal(summarizeAtlasJsDomEvaluation(item, results).status, "passed");
+  assert.equal(summarizeAtlasJsDomEvaluation(item, results, { seed: plan.seed }).status, "passed");
+  assert.equal(summarizeAtlasJsDomEvaluation(item, results, {
+    expectedScenarios: plan.scenarios.map((scenario) => ({ id: scenario.id, label: scenario.label, generated: scenario.generated, checkId: scenario.checkId })),
+    seed: plan.seed,
+  }).status, "passed");
+
+  const rejected = [
+    ["empty expected plan", [], { expectedScenarios: [], seed: plan.seed, fixedScenarioCount: 0, generatedScenarioCount: 0 }],
+    ["one-scenario truncated result/plan", [results[0]], { expectedScenarios: [plan.scenarios[0]], seed: plan.seed, fixedScenarioCount: 1, generatedScenarioCount: 0 }],
+    ["truncated supplied plan with full results", results, { expectedScenarios: plan.scenarios.slice(0, -1) }],
+    ["extra supplied scenario", results, { expectedScenarios: [...plan.scenarios, { ...plan.scenarios[0], id: "extra-scenario" }] }],
+    ["duplicate supplied scenario id", results, { expectedScenarios: [...plan.scenarios, plan.scenarios[0]] }],
+    ["wrong supplied scenario checkId", results, { expectedScenarios: plan.scenarios.map((scenario, index) => index === 0 ? { ...scenario, checkId: "dom-text-price" } : scenario) }],
+    ["wrong plan module version", results, { plan: { ...plan, moduleVersion: "atlas-js-module3@9" } }],
+    ["wrong plan policy", results, { plan: { ...plan, policy: "atlas-js-module3-experimental@9" } }],
+    ["wrong plan seed", results, { plan: { ...plan, seed: (plan.seed + 1) >>> 0 } }],
+    ["wrong evaluation seed for default results", results, { seed: (plan.seed + 1) >>> 0, expectedScenarios: plan.scenarios }],
+    ["wrong plan scenarios", results, { plan: { ...plan, scenarios: plan.scenarios.slice(0, -1) } }],
+    ["wrong fixed count metadata", results, { fixedScenarioCount: plan.fixedScenarioCount + 1 }],
+    ["wrong generated count metadata", results, { generatedScenarioCount: plan.generatedScenarioCount + 1 }],
+    ["old item version", results, { ...baseMeta, plan: undefined, expectedScenarios: undefined }],
+    ["missing canonical result", results.slice(0, -1), {}],
+    ["extra canonical result", [...results, { ...results[0] }], {}],
+    ["duplicate canonical result id", results.map((result, index) => index === 1 ? { ...result, scenarioId: results[0].scenarioId } : result), {}],
+    ["unknown canonical result id", results.map((result, index) => index === 0 ? { ...result, scenarioId: "unknown" } : result), {}],
+    ["label mismatch", results.map((result, index) => index === 0 ? { ...result, label: "Altered label" } : result), {}],
+    ["generated flag mismatch", results.map((result, index) => index === 0 ? { ...result, generated: true } : result), {}],
+    ["result checkId mismatch", results.map((result, index) => index === 0 ? { ...result, checkId: "dom-text-price" } : result), {}],
+  ];
+  for (const [label, list, meta] of rejected) {
+    let testItem = item;
+    let testList = list;
+    let testMeta = meta;
+    if (label === "old item version") {
+      testItem = { ...item, version: 1, evaluationRef: `atlas:${item.id}@1` };
+      testList = results;
+      testMeta = { seed: plan.seed };
+    }
+    const summary = summarizeAtlasJsDomEvaluation(testItem, testList, testMeta);
+    assert.equal(summary.status, "not-evaluated", label);
+    assert.equal(summary.outcome, "not-evaluated", label);
+    assert.equal(summary.integrity.ok, false, label);
+    assert.equal(summary.passedCount, 0, label);
+    assert.deepEqual([...summary.demonstratedSkills], [], label);
+    assert.ok(summary.skills.every((skill) => skill.status === "not-evaluated"), label);
+  }
+
+  // Historical @1 referential version is traceable but cannot be presented as
+  // the current @2 canonical plan.
+  const legacyRef = getAtlasJsDomReferential(item.id, 1);
+  assert.equal(legacyRef.evaluationRef, "atlas:atlas.js-dom-updating@1");
+  assert.equal(legacyRef.version, 1);
+  const legacyPlan = {
+    ...plan,
+    moduleVersion: ATLAS_JS_DOM_SUPERSEDED_VERSION,
+    policy: ATLAS_JS_DOM_SUPERSEDED_POLICY,
+    item: { ...item, version: 1, evaluationRef: legacyRef.evaluationRef },
+    evaluationRef: legacyRef.evaluationRef,
+    referentialVersion: legacyRef.evaluationRef,
+  };
+  const legacySummary = summarizeAtlasJsDomEvaluation({ ...item, version: 1, evaluationRef: legacyRef.evaluationRef }, results, { plan: legacyPlan });
+  assert.equal(legacySummary.status, "not-evaluated");
+  assert.equal(legacySummary.integrity.ok, false);
 });

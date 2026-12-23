@@ -19,8 +19,10 @@ import { friendlyJsError, technicalJsError } from "./js-diagnostics.mjs";
 
 export const ATLAS_JS_DOM_CONTRACT = "atlas-js-dom-curriculum@1";
 export const ATLAS_JS_DOM_MODULE_ID = "module3-javascript-dom-events";
-export const ATLAS_JS_DOM_VERSION = "atlas-js-module3@1";
-export const ATLAS_JS_DOM_POLICY = "atlas-js-module3-experimental@1";
+export const ATLAS_JS_DOM_VERSION = "atlas-js-module3@2";
+export const ATLAS_JS_DOM_POLICY = "atlas-js-module3-experimental@2";
+export const ATLAS_JS_DOM_SUPERSEDED_VERSION = "atlas-js-module3@1";
+export const ATLAS_JS_DOM_SUPERSEDED_POLICY = "atlas-js-module3-experimental@1";
 export const ATLAS_JS_DOM_DEFAULT_SEED = 20261220;
 export const ATLAS_JS_DOM_DURABLE_CREDIT = false;
 export const ATLAS_JS_DOM_GATES = Object.freeze(["sync-subset", "observations-valid"]);
@@ -129,6 +131,119 @@ function clone(value) {
 
 export const ATLAS_JS_DOM_DOCUMENT = deepFreeze(clone(BUILT_DOCUMENT.document));
 
+// --- Reproducible document fixtures (host-side initial data) ---------------
+
+const FIXTURE_TEXT_KEYS = Object.freeze([
+  "shopTitle", "shopSubtitle", "productName", "productPrice", "stockStatus",
+  "cartTitle", "cartStatus", "cartQuantity", "cartTotal", "cartNote",
+]);
+const FIXTURE_CLASS_KEYS = Object.freeze([
+  "shopSubtitleClasses", "productClasses", "stockClasses", "cartClasses", "cartStatusClasses", "cartNoteClasses",
+]);
+const DEFAULT_FIXTURE_DATA = Object.freeze({
+  shopTitle: "Harbor & Pine",
+  shopSubtitle: "Workshop storefront",
+  shopSubtitleClasses: Object.freeze(["subtitle", "muted"]),
+  productName: "Ash lounge chair",
+  productPrice: "Price: 40 €",
+  stockStatus: "In stock",
+  productClasses: Object.freeze(["product"]),
+  stockClasses: Object.freeze(["status", "muted"]),
+  cartTitle: "Your cart",
+  cartStatus: "Cart is empty.",
+  cartQuantity: "Quantity: 0",
+  cartTotal: "Total: 0 €",
+  cartNote: "Add an item to start.",
+  cartClasses: Object.freeze(["cart", "empty"]),
+  cartStatusClasses: Object.freeze(["status", "muted"]),
+  cartNoteClasses: Object.freeze(["note", "muted"]),
+});
+
+function escapeFixtureText(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function escapeFixtureAttribute(value) {
+  return escapeFixtureText(value).replaceAll('"', "&quot;");
+}
+
+function normalizeFixtureClassList(value, key) {
+  if (!Array.isArray(value) || value.length < 1 || value.length > 8) throw Error(`Module 3 fixture ${key} must contain 1 to 8 class tokens.`);
+  const seen = new Set();
+  for (const token of value) {
+    if (typeof token !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(token)) throw Error(`Module 3 fixture ${key} has an invalid class token.`);
+    if (seen.has(token)) throw Error(`Module 3 fixture ${key} has a duplicate class token.`);
+    seen.add(token);
+  }
+  return Object.freeze([...value]);
+}
+
+function normalizeFixtureData(overrides = {}) {
+  if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) throw Error("Module 3 fixture overrides must be an object.");
+  for (const key of Object.keys(overrides)) {
+    if (!FIXTURE_TEXT_KEYS.includes(key) && !FIXTURE_CLASS_KEYS.includes(key)) throw Error(`Module 3 fixture has an unknown field ${key}.`);
+  }
+  const out = { ...DEFAULT_FIXTURE_DATA, ...overrides };
+  for (const key of FIXTURE_TEXT_KEYS) {
+    if (typeof out[key] !== "string" || !out[key].length || out[key].length > 160) throw Error(`Module 3 fixture ${key} must be a bounded non-empty string.`);
+  }
+  for (const key of FIXTURE_CLASS_KEYS) out[key] = normalizeFixtureClassList(out[key], key);
+  return deepFreeze(out);
+}
+
+function setFixtureText(html, id, value) {
+  const pattern = new RegExp(`(<(?:h1|h2|p) id="${id}"[^>]*>)[^<]*(</(?:h1|h2|p)>)`);
+  if (!pattern.test(html)) throw Error(`Module 3 fixture template misses text element #${id}.`);
+  return html.replace(pattern, (match, open, close) => open + escapeFixtureText(value) + close);
+}
+
+function setFixtureClasses(html, id, classes) {
+  const pattern = new RegExp(`(<[^>]* id="${id}"[^>]* class=")[^"]*("[^>]*>)`);
+  if (!pattern.test(html)) throw Error(`Module 3 fixture template misses classed element #${id}.`);
+  return html.replace(pattern, (match, open, close) => open + escapeFixtureAttribute(classes.join(" ")) + close);
+}
+
+function renderAtlasJsDomFixtureHtml(data) {
+  let html = ATLAS_JS_DOM_HTML;
+  html = setFixtureText(html, "shop-title", data.shopTitle);
+  html = setFixtureText(html, "shop-subtitle", data.shopSubtitle);
+  html = setFixtureClasses(html, "shop-subtitle", data.shopSubtitleClasses);
+  html = setFixtureText(html, "product-name", data.productName);
+  html = setFixtureText(html, "product-price", data.productPrice);
+  html = setFixtureClasses(html, "product", data.productClasses);
+  html = setFixtureText(html, "stock-status", data.stockStatus);
+  html = setFixtureClasses(html, "stock-status", data.stockClasses);
+  html = setFixtureText(html, "cart-title", data.cartTitle);
+  html = setFixtureText(html, "cart-status", data.cartStatus);
+  html = setFixtureClasses(html, "cart-status", data.cartStatusClasses);
+  html = setFixtureText(html, "cart-quantity", data.cartQuantity);
+  html = setFixtureText(html, "cart-total", data.cartTotal);
+  html = setFixtureText(html, "cart-note", data.cartNote);
+  html = setFixtureClasses(html, "cart", data.cartClasses);
+  html = setFixtureClasses(html, "cart-note", data.cartNoteClasses);
+  return html;
+}
+
+const DEFAULT_FIXTURE = deepFreeze({
+  data: DEFAULT_FIXTURE_DATA,
+  document: ATLAS_JS_DOM_DOCUMENT,
+  html: ATLAS_JS_DOM_HTML,
+});
+const FIXTURE_CACHE = new Map([[JSON.stringify(DEFAULT_FIXTURE_DATA), DEFAULT_FIXTURE]]);
+
+function getFixture(overrides = {}) {
+  const data = normalizeFixtureData(overrides);
+  const key = JSON.stringify(data);
+  const cached = FIXTURE_CACHE.get(key);
+  if (cached) return cached;
+  const html = renderAtlasJsDomFixtureHtml(data);
+  const built = buildAtlasJsDocument(html);
+  if (!built.ok) throw Error("Module 3 scenario fixture is outside the ATLAS JS document subset: " + built.error);
+  const fixture = deepFreeze({ data, document: deepFreeze(clone(built.document)), html });
+  FIXTURE_CACHE.set(key, fixture);
+  return fixture;
+}
+
 // --- Curriculum content (English, Harbor & Pine fictional universe) --------
 
 export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
@@ -137,12 +252,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 1,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Selecting page elements",
     summary: "Use document.querySelector with id, class and tag selectors to find the Harbor & Pine heading, subtitle and featured product name.",
     skill: "web.js-dom-select.apply",
     skills: Object.freeze(["web.js-dom-select.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-selecting@1",
+    evaluationRef: "atlas:atlas.js-dom-selecting@2",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 3, generated: 3 }),
@@ -196,12 +311,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 2,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Updating page content",
     summary: "Read and update textContent so the cart title, unit price and stock label show accurate Harbor & Pine information.",
     skill: "web.js-dom-text.apply",
     skills: Object.freeze(["web.js-dom-text.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-updating@1",
+    evaluationRef: "atlas:atlas.js-dom-updating@2",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 3, generated: 3 }),
@@ -215,35 +330,35 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
       "Module 2: string concatenation and variables.",
     ]),
     explanation:
-      "textContent represents the text inside an element. Reading element.textContent returns a string; writing element.textContent replaces the element's children with one text node containing exactly the string you assign. That makes it the safe way to update page content: tags such as <script> or <img> written into textContent stay inert text and never execute. Build a label by reading one element and concatenating text from another. For example, const name = document.querySelector('#product-name').textContent; then set the cart title to 'Cart for ' + name. Updating an element's textContent detaches its previous child elements: in this fixture the elements you update are leaf paragraphs or headings, so no later selector depends on detached children.",
+      "textContent represents the text inside an element. Reading element.textContent returns a string; writing element.textContent replaces the element's children with one text node containing exactly the string you assign. That makes it the safe way to update page content: tags such as <script> or <img> written into textContent stay inert text and never execute. Build a label by reading one element and concatenating text from another. For example, const name = document.querySelector('#product-name').textContent; then set the cart title to 'Cart for ' + name. The fixture used by each scenario can contain another product name and another stock state, so read both from the page instead of copying the default example. The unit price label is the one explicitly fixed commercial constant required by the brief: 'Unit price: 40 €'. Updating an element's textContent detaches its previous child elements: in this fixture the elements you update are leaf paragraphs or headings, so no later selector depends on detached children.",
     guidedExample: Object.freeze({
       title: "Reading and composing textContent",
       code: "const name = document.querySelector('#product-name').textContent;\nconst note = document.querySelector('#cart-note');\nnote.textContent = 'Viewing ' + name + ' in the cart.';\nconsole.log(note.textContent);",
       expectedOutput: "Viewing Ash lounge chair in the cart.",
-      note: "The script reads the product name as a string, concatenates it into a new sentence and replaces only the note's text.",
+      note: "The script reads the product name as a string, concatenates it into a new sentence and replaces only the note's text. In the default fixture the product is Ash lounge chair; evaluation scenarios vary both the product name and the stock state.",
     }),
     brief:
-      "Harbor & Pine wants the cart summary to identify the featured product and show clear price and stock labels. Update #cart-title to 'Cart for ' + the current #product-name text, set #product-price to 'Unit price: 40 €', and read #stock-status then set it to 'Stock status: ' + its current text.",
+      "Harbor & Pine wants the cart summary to identify the featured product and show clear price and stock labels. Update #cart-title to 'Cart for ' + the current #product-name text, set #product-price to 'Unit price: 40 €' (the fixed reference unit price), and read #stock-status then set it to 'Stock status: ' + its current text. Do not alter unrelated content or cart controls.",
     tasks: Object.freeze([
-      "Read the current #product-name textContent and set #cart-title to 'Cart for ' + that name.",
+      "Read the current #product-name textContent (the product name varies by fixture) and set #cart-title to 'Cart for ' + that name.",
       "Set #product-price textContent to 'Unit price: 40 €'.",
-      "Set #stock-status textContent to 'Stock status: In stock' by reading its current text and prefixing 'Stock status: '.",
-      "Use textContent for every read and write. Do not use innerHTML or change the element structure.",
+      "Read the current #stock-status text (for example 'In stock', 'Low stock' or another provided state) and set it to 'Stock status: ' + that text.",
+      "Use textContent only for the three target updates; leave #product-name, the cart controls, #cart-note and all classes unchanged. Do not use innerHTML or change the element structure.",
     ]),
     starterCode:
       "const productName = document.querySelector('#product-name').textContent;\ndocument.querySelector('#cart-title').textContent = 'Cart for ' + productName;\n\n// TODO: update #product-price to 'Unit price: 40 €'.\n// TODO: read #stock-status and prefix its text with 'Stock status: '.\n",
     hints: Object.freeze([
-      "Select #product-price directly and assign the exact string 'Unit price: 40 €' to its textContent.",
-      "For #stock-status, select the paragraph once and store it in a const because you read and write the same element.",
-      "Set stock.textContent = 'Stock status: ' + stock.textContent; the read happens before the assignment replaces the old text.",
+      "Select #product-price directly and assign the exact required constant string 'Unit price: 40 €' to its textContent.",
+      "For #stock-status, select the paragraph once and store it in a const because you read and write the same element; never hardcode 'In stock', because fixtures vary the stock state.",
+      "Set stock.textContent = 'Stock status: ' + stock.textContent; the read happens before the assignment replaces the old text. Also keep the existing cart-title composition reading #product-name each time.",
     ]),
     solutionCode:
       "const productName = document.querySelector('#product-name').textContent;\ndocument.querySelector('#cart-title').textContent = 'Cart for ' + productName;\ndocument.querySelector('#product-price').textContent = 'Unit price: 40 €';\nconst stock = document.querySelector('#stock-status');\nstock.textContent = 'Stock status: ' + stock.textContent;\n",
     solutionExplanation:
-      "The product name is read from #product-name and joined to the prefix 'Cart for ' to update #cart-title. The price paragraph receives an exact commercial label whose total still matches the fixed 40 € unit price used by later cart activities. The stock paragraph is stored in a const because it is both read and written: 'Stock status: ' is concatenated with its old text 'In stock', then assigned back through textContent. Because textContent treats the value as plain text, this cannot inject markup.",
+      "The product name is read from #product-name on each run and joined to the prefix 'Cart for ' to update #cart-title, so a fixture with a different product name gets its own title. The price paragraph receives the explicit fixed commercial constant 'Unit price: 40 €' required by the brief. The stock paragraph is stored in a const because it is both read and written: 'Stock status: ' is concatenated with its current text (for example 'In stock', 'Low stock' or another fixture state), then assigned back through textContent. Because textContent treats the value as plain text, this cannot inject markup. A solution that hardcodes the default product name or 'In stock' fails the other fixtures, while all equivalent read-and-concatenate forms pass.",
     tests: Object.freeze([
-      Object.freeze({ id: "dom-text-title", label: "Cart title composed from product name", description: "The cart title reads 'Cart for Ash lounge chair'." }),
-      Object.freeze({ id: "dom-text-price", label: "Price and stock labels", description: "The unit price and stock status display the exact requested text." }),
+      Object.freeze({ id: "dom-text-title", label: "Cart title composed from current product name", description: "The cart title reads 'Cart for ' plus the product name supplied by the current fixture." }),
+      Object.freeze({ id: "dom-text-price", label: "Price constant and current stock label", description: "The unit price is the required 40 € label and the stock status prefixes the current fixture stock state, while unrelated content and controls stay unchanged." }),
     ]),
     skillChecks: Object.freeze({
       "web.js-dom-text.apply": Object.freeze(["dom-text-title", "dom-text-price"]),
@@ -254,12 +369,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 3,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Changing visual states",
     summary: "Use classList add, remove and toggle to show a featured product, available stock and an active cart note.",
     skill: "web.js-dom-classes.apply",
     skills: Object.freeze(["web.js-dom-classes.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-classes@1",
+    evaluationRef: "atlas:atlas.js-dom-classes@2",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 3, generated: 3 }),
@@ -312,12 +427,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 4,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Handling click events",
     summary: "Attach a click listener to the Add button so a controlled host click updates the cart status text and its highlight class.",
     skill: "web.js-dom-events.apply",
     skills: Object.freeze(["web.js-dom-events.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-events@1",
+    evaluationRef: "atlas:atlas.js-dom-events@2",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 5, generated: 3 }),
@@ -370,12 +485,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 5,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Managing interactive state",
     summary: "Keep a quantity between controlled Add and Remove clicks, render the total and cart messages, and never let quantity go below zero.",
     skill: "web.js-dom-state.apply",
     skills: Object.freeze(["web.js-dom-state.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-state@1",
+    evaluationRef: "atlas:atlas.js-dom-state@2",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 6, generated: 3 }),
@@ -430,12 +545,12 @@ export const ATLAS_JS_DOM_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_DOM_MODULE_ID,
     number: 6,
     kind: "activity",
-    version: 1,
+    version: 2,
     title: "Debugging DOM interactions",
     summary: "Diagnose a broken interactive cart: wrong singular/plural text, Remove going below zero, Reset setting one item and visual classes that never clear.",
     skill: "web.js-dom-debugging.apply",
     skills: Object.freeze(["web.js-dom-debugging.apply"]),
-    evaluationRef: "atlas:atlas.js-dom-debugging@1",
+    evaluationRef: "atlas:atlas.js-dom-debugging@2",
     entry: null,
     entryFunctions: Object.freeze([]),
     scenarioCounts: Object.freeze({ fixed: 9, generated: 3 }),
@@ -492,7 +607,7 @@ export const ATLAS_JS_DOM_PROJECT = Object.freeze({
   moduleId: ATLAS_JS_DOM_MODULE_ID,
   number: 7,
   kind: "project",
-  version: 1,
+  version: 2,
   title: "Mini-project - Harbor & Pine interactive cart",
   summary: "Build the complete Harbor & Pine interactive cart with Add, Remove, Reset, quantity, total, empty/filled messages and visual classes.",
   skills: Object.freeze([
@@ -502,7 +617,7 @@ export const ATLAS_JS_DOM_PROJECT = Object.freeze({
     "web.js-dom-events.apply",
     "web.js-dom-state.apply",
   ]),
-  evaluationRef: "atlas:atlas.js-dom-interactive-cart@1",
+  evaluationRef: "atlas:atlas.js-dom-interactive-cart@2",
   entry: null,
   entryFunctions: Object.freeze([]),
   scenarioCounts: Object.freeze({ fixed: 10, generated: 5 }),
@@ -580,6 +695,85 @@ for (const item of ATLAS_JS_DOM_WORK_ITEMS) deepFreeze(item);
 deepFreeze(ATLAS_JS_DOM_MODULE);
 deepFreeze(ATLAS_JS_DOM_SKILLS);
 
+const LEGACY_V1_REFERENTIAL_SPECS = Object.freeze([
+  Object.freeze({
+    activityId: "atlas.js-dom-selecting",
+    checks: Object.freeze(["dom-select-id-class", "dom-select-tag"]),
+    skills: Object.freeze(["web.js-dom-select.apply"]),
+    skillChecks: Object.freeze({ "web.js-dom-select.apply": Object.freeze(["dom-select-id-class", "dom-select-tag"]) }),
+    fixedScenarioCount: 3, generatedScenarioCount: 3,
+  }),
+  Object.freeze({
+    activityId: "atlas.js-dom-updating",
+    checks: Object.freeze(["dom-text-title", "dom-text-price"]),
+    skills: Object.freeze(["web.js-dom-text.apply"]),
+    skillChecks: Object.freeze({ "web.js-dom-text.apply": Object.freeze(["dom-text-title", "dom-text-price"]) }),
+    fixedScenarioCount: 3, generatedScenarioCount: 3,
+  }),
+  Object.freeze({
+    activityId: "atlas.js-dom-classes",
+    checks: Object.freeze(["dom-class-add-remove", "dom-class-toggle"]),
+    skills: Object.freeze(["web.js-dom-classes.apply"]),
+    skillChecks: Object.freeze({ "web.js-dom-classes.apply": Object.freeze(["dom-class-add-remove", "dom-class-toggle"]) }),
+    fixedScenarioCount: 3, generatedScenarioCount: 3,
+  }),
+  Object.freeze({
+    activityId: "atlas.js-dom-events",
+    checks: Object.freeze(["dom-event-click", "dom-event-target"]),
+    skills: Object.freeze(["web.js-dom-events.apply"]),
+    skillChecks: Object.freeze({ "web.js-dom-events.apply": Object.freeze(["dom-event-click", "dom-event-target"]) }),
+    fixedScenarioCount: 5, generatedScenarioCount: 3,
+  }),
+  Object.freeze({
+    activityId: "atlas.js-dom-state",
+    checks: Object.freeze(["dom-state-quantity-total", "dom-state-remove-boundary", "dom-state-empty-visuals"]),
+    skills: Object.freeze(["web.js-dom-state.apply"]),
+    skillChecks: Object.freeze({ "web.js-dom-state.apply": Object.freeze(["dom-state-quantity-total", "dom-state-remove-boundary", "dom-state-empty-visuals"]) }),
+    fixedScenarioCount: 6, generatedScenarioCount: 3,
+  }),
+  Object.freeze({
+    activityId: "atlas.js-dom-debugging",
+    checks: Object.freeze(["dom-debug-content", "dom-debug-remove-floor", "dom-debug-reset-and-classes"]),
+    skills: Object.freeze(["web.js-dom-debugging.apply"]),
+    skillChecks: Object.freeze({ "web.js-dom-debugging.apply": Object.freeze(["dom-debug-content", "dom-debug-remove-floor", "dom-debug-reset-and-classes"]) }),
+    fixedScenarioCount: 9, generatedScenarioCount: 3,
+  }),
+  Object.freeze({
+    activityId: "atlas.js-dom-interactive-cart",
+    checks: Object.freeze(["cart-empty-state", "cart-add-updates", "cart-remove-floor", "cart-reset", "cart-visual-classes"]),
+    skills: Object.freeze([
+      "web.js-dom-select.apply", "web.js-dom-text.apply", "web.js-dom-classes.apply", "web.js-dom-events.apply", "web.js-dom-state.apply",
+    ]),
+    skillChecks: Object.freeze({
+      "web.js-dom-select.apply": Object.freeze(["cart-empty-state"]),
+      "web.js-dom-text.apply": Object.freeze(["cart-add-updates", "cart-remove-floor"]),
+      "web.js-dom-classes.apply": Object.freeze(["cart-visual-classes"]),
+      "web.js-dom-events.apply": Object.freeze(["cart-add-updates", "cart-reset"]),
+      "web.js-dom-state.apply": Object.freeze(["cart-remove-floor", "cart-reset", "cart-visual-classes"]),
+    }),
+    fixedScenarioCount: 10, generatedScenarioCount: 5,
+  }),
+]);
+
+function freezeLegacyV1Referential(spec) {
+  return deepFreeze({
+    activityId: spec.activityId,
+    version: 1,
+    moduleId: ATLAS_JS_DOM_MODULE_ID,
+    edition: ATLAS_JS_DOM_SUPERSEDED_VERSION,
+    evaluationRef: `atlas:${spec.activityId}@1`,
+    policy: ATLAS_JS_DOM_SUPERSEDED_POLICY,
+    durableCredit: false,
+    persisted: false,
+    checks: [...spec.checks],
+    gates: [...ATLAS_JS_DOM_GATES],
+    skills: [...spec.skills],
+    skillChecks: Object.fromEntries(Object.entries(spec.skillChecks).map(([skill, list]) => [skill, [...list]])),
+    fixedScenarioCount: spec.fixedScenarioCount,
+    generatedScenarioCount: spec.generatedScenarioCount,
+  });
+}
+
 function freezeReferential(item) {
   const skills = item.skills ?? (item.skill ? [item.skill] : []);
   const checks = item.tests.map((test) => test.id);
@@ -611,12 +805,22 @@ function freezeReferential(item) {
   });
 }
 
-export const ATLAS_JS_DOM_REFERENTIALS = Object.freeze(Object.fromEntries(
-  ATLAS_JS_DOM_WORK_ITEMS.map((item) => {
-    const ref = freezeReferential(item);
+const LEGACY_V1_REFERENTIALS = Object.freeze(Object.fromEntries(
+  LEGACY_V1_REFERENTIAL_SPECS.map((spec) => {
+    const ref = freezeLegacyV1Referential(spec);
     return [ref.evaluationRef, ref];
   }),
 ));
+
+export const ATLAS_JS_DOM_REFERENTIALS = Object.freeze({
+  ...LEGACY_V1_REFERENTIALS,
+  ...Object.fromEntries(
+    ATLAS_JS_DOM_WORK_ITEMS.map((item) => {
+      const ref = freezeReferential(item);
+      return [ref.evaluationRef, ref];
+    }),
+  ),
+});
 
 const ITEM_BY_ID = new Map(ATLAS_JS_DOM_WORK_ITEMS.map((item) => [item.id, item]));
 
@@ -646,9 +850,9 @@ export function domCurriculumDisplayList() {
 // --- Host-side expected DOM model (independent from learner code) -----------
 
 const ITEM_OBSERVE_IDS = Object.freeze({
-  "atlas.js-dom-selecting": Object.freeze(["shop-title", "shop-subtitle", "product-name"]),
-  "atlas.js-dom-updating": Object.freeze(["cart-title", "product-price", "stock-status"]),
-  "atlas.js-dom-classes": Object.freeze(["stock-status", "cart-note", "product-name"]),
+  "atlas.js-dom-selecting": Object.freeze(["shop-title", "shop-subtitle", "product-name", "product-price", "cart-title", "cart-status", "cart-total", "cart-note"]),
+  "atlas.js-dom-updating": Object.freeze(["cart-title", "product-price", "stock-status", "product-name", "cart-quantity", "cart-total", "cart-status", "cart-note"]),
+  "atlas.js-dom-classes": Object.freeze(["stock-status", "cart-note", "product-name", "product-price", "cart-title", "cart-quantity", "cart-total", "cart-status"]),
   "atlas.js-dom-events": Object.freeze(["cart-status", "cart-total", "cart-note"]),
   "atlas.js-dom-state": Object.freeze(["cart-quantity", "cart-total", "cart-status", "cart-note"]),
   "atlas.js-dom-debugging": Object.freeze(["cart-quantity", "cart-total", "cart-status", "cart-note"]),
@@ -721,38 +925,66 @@ function expectedFullCart(quantity) {
   };
 }
 
-function expectedFor(itemId, clicks) {
+function expectedFor(itemId, clicks, fixtureData = DEFAULT_FIXTURE_DATA) {
   if (itemId === "atlas.js-dom-selecting") {
     return {
       texts: {
         "shop-title": "Harbor & Pine Workshop",
         "shop-subtitle": "Fictional outdoor furniture workshop",
         "product-name": "Featured: Ash lounge chair",
+        "product-price": fixtureData.productPrice,
+        "cart-title": fixtureData.cartTitle,
+        "cart-status": fixtureData.cartStatus,
+        "cart-total": fixtureData.cartTotal,
+        "cart-note": fixtureData.cartNote,
       },
-      classes: {},
+      classes: {
+        product: sortedClasses(fixtureData.productClasses),
+        cart: sortedClasses(fixtureData.cartClasses),
+        "cart-status": sortedClasses(fixtureData.cartStatusClasses),
+        "cart-note": sortedClasses(fixtureData.cartNoteClasses),
+      },
     };
   }
   if (itemId === "atlas.js-dom-updating") {
     return {
       texts: {
-        "cart-title": "Cart for Ash lounge chair",
+        "cart-title": "Cart for " + fixtureData.productName,
         "product-price": "Unit price: 40 €",
-        "stock-status": "Stock status: In stock",
+        "stock-status": "Stock status: " + fixtureData.stockStatus,
+        "product-name": fixtureData.productName,
+        "cart-quantity": fixtureData.cartQuantity,
+        "cart-total": fixtureData.cartTotal,
+        "cart-status": fixtureData.cartStatus,
+        "cart-note": fixtureData.cartNote,
       },
-      classes: {},
+      classes: {
+        product: sortedClasses(fixtureData.productClasses),
+        "stock-status": sortedClasses(fixtureData.stockClasses),
+        cart: sortedClasses(fixtureData.cartClasses),
+        "cart-status": sortedClasses(fixtureData.cartStatusClasses),
+        "cart-note": sortedClasses(fixtureData.cartNoteClasses),
+      },
     };
   }
   if (itemId === "atlas.js-dom-classes") {
     return {
       texts: {
-        "stock-status": "In stock",
-        "cart-note": "Add an item to start.",
-        "product-name": "Ash lounge chair",
+        "stock-status": fixtureData.stockStatus,
+        "cart-note": fixtureData.cartNote,
+        "product-name": fixtureData.productName,
+        "product-price": fixtureData.productPrice,
+        "cart-title": fixtureData.cartTitle,
+        "cart-quantity": fixtureData.cartQuantity,
+        "cart-total": fixtureData.cartTotal,
+        "cart-status": fixtureData.cartStatus,
       },
       classes: {
-        product: sortedClasses(["product", "featured"]),
-        "stock-status": sortedClasses(["status", "available"]),
-        "cart-note": sortedClasses(["note"]),
+        product: sortedClasses([...fixtureData.productClasses, "featured"]),
+        "stock-status": sortedClasses([...fixtureData.stockClasses.filter((token) => token !== "muted"), "available"]),
+        cart: sortedClasses(fixtureData.cartClasses),
+        "cart-status": sortedClasses(fixtureData.cartStatusClasses),
+        "cart-note": sortedClasses(fixtureData.cartNoteClasses.filter((token) => token !== "muted")),
       },
     };
   }
@@ -795,21 +1027,72 @@ function expectedFor(itemId, clicks) {
 
 // --- Fixed and generated scenarios ------------------------------------------
 
+const FIXTURE_SELECT_ALT_1 = Object.freeze({
+  productName: "Cedar table",
+  cartTitle: "Your workshop cart",
+  cartStatus: "Cart ready.",
+  cartNote: "Choose a chair to begin.",
+  productClasses: Object.freeze(["product", "workshop"]),
+  cartClasses: Object.freeze(["cart", "empty", "showcase"]),
+  cartStatusClasses: Object.freeze(["status", "muted", "cart-state"]),
+  cartNoteClasses: Object.freeze(["note", "muted"]),
+});
+const FIXTURE_SELECT_ALT_2 = Object.freeze({
+  productName: "Reed stool",
+  cartTitle: "Harbor cart",
+  cartStatus: "No items yet.",
+  cartNote: "Add a product.",
+  productClasses: Object.freeze(["product", "seasonal"]),
+  cartClasses: Object.freeze(["cart", "empty"]),
+  cartStatusClasses: Object.freeze(["status", "muted"]),
+  cartNoteClasses: Object.freeze(["note", "muted", "handmade-note"]),
+});
+const FIXTURE_UPDATE_ALT_1 = Object.freeze({
+  productName: "Cedar dining table",
+  stockStatus: "In stock: 3 left",
+  cartNote: "Ready for the workshop.",
+});
+const FIXTURE_UPDATE_ALT_2 = Object.freeze({
+  productName: "Oak reading lamp",
+  stockStatus: "Out of stock",
+  cartNote: "Cart waiting for items.",
+});
+const FIXTURE_CLASS_ALT_1 = Object.freeze({
+  productName: "Cedar table",
+  stockStatus: "Low stock",
+  cartNote: "Choose a chair to begin.",
+  productClasses: Object.freeze(["product", "workshop"]),
+  stockClasses: Object.freeze(["status", "muted", "stock-checked"]),
+  cartNoteClasses: Object.freeze(["note", "muted", "handmade"]),
+  cartClasses: Object.freeze(["cart", "empty", "workshop-cart"]),
+  cartStatusClasses: Object.freeze(["status", "muted", "calm-state"]),
+});
+const FIXTURE_CLASS_ALT_2 = Object.freeze({
+  productName: "Reed stool",
+  stockStatus: "Made to order",
+  cartNote: "Pick a chair to begin.",
+  productClasses: Object.freeze(["product", "seasonal"]),
+  stockClasses: Object.freeze(["status", "muted", "special-order"]),
+  cartNoteClasses: Object.freeze(["note", "muted", "editor-note"]),
+  cartClasses: Object.freeze(["cart", "empty", "display-cart"]),
+  cartStatusClasses: Object.freeze(["status", "muted", "quiet-state"]),
+});
+
 const FIXED_SPECS = Object.freeze({
   "atlas.js-dom-selecting": Object.freeze([
-    Object.freeze({ id: "select-initial", label: "Initial load with id, class and tag selections", clicks: Object.freeze([]), checkId: "dom-select-id-class" }),
-    Object.freeze({ id: "select-after-heading-click", label: "Controlled click on the heading leaves selected text unchanged", clicks: Object.freeze(["product-name"]), checkId: "dom-select-tag" }),
-    Object.freeze({ id: "select-after-static-clicks", label: "Two unrelated controlled clicks leave selected text unchanged", clicks: Object.freeze(["shop-title", "product-price"]), checkId: "dom-select-id-class" }),
+    Object.freeze({ id: "select-initial", label: "Initial load with id, class and tag selections on the default fixture", clicks: Object.freeze([]), checkId: "dom-select-id-class" }),
+    Object.freeze({ id: "select-after-heading-click", label: "Fixture variant 'Cedar table / Your workshop cart' with one unrelated click", clicks: Object.freeze(["product-name"]), fixtureOverrides: FIXTURE_SELECT_ALT_1, checkId: "dom-select-tag" }),
+    Object.freeze({ id: "select-after-static-clicks", label: "Fixture variant 'Reed stool / Harbor cart' with two unrelated clicks", clicks: Object.freeze(["shop-title", "product-price"]), fixtureOverrides: FIXTURE_SELECT_ALT_2, checkId: "dom-select-id-class" }),
   ]),
   "atlas.js-dom-updating": Object.freeze([
-    Object.freeze({ id: "update-initial", label: "Initial content updates for cart title, price and stock", clicks: Object.freeze([]), checkId: "dom-text-title" }),
-    Object.freeze({ id: "update-after-product-click", label: "Controlled click on the product name leaves text updates unchanged", clicks: Object.freeze(["product-name"]), checkId: "dom-text-price" }),
-    Object.freeze({ id: "update-after-static-clicks", label: "Two unrelated controlled clicks leave updated copy unchanged", clicks: Object.freeze(["cart-total", "product-price"]), checkId: "dom-text-title" }),
+    Object.freeze({ id: "update-initial", label: "Default fixture: Ash lounge chair / In stock content updates", clicks: Object.freeze([]), checkId: "dom-text-title" }),
+    Object.freeze({ id: "update-after-product-click", label: "Fixture variant: Cedar dining table / In stock: 3 left", clicks: Object.freeze(["product-name"]), fixtureOverrides: FIXTURE_UPDATE_ALT_1, checkId: "dom-text-price" }),
+    Object.freeze({ id: "update-after-static-clicks", label: "Fixture variant: Oak reading lamp / Out of stock", clicks: Object.freeze(["cart-total", "product-price"]), fixtureOverrides: FIXTURE_UPDATE_ALT_2, checkId: "dom-text-title" }),
   ]),
   "atlas.js-dom-classes": Object.freeze([
-    Object.freeze({ id: "classes-initial", label: "Initial visual classes: featured product, available stock and active note", clicks: Object.freeze([]), checkId: "dom-class-add-remove" }),
-    Object.freeze({ id: "classes-after-note-click", label: "Controlled click on the cart total leaves visual classes unchanged", clicks: Object.freeze(["cart-total"]), checkId: "dom-class-toggle" }),
-    Object.freeze({ id: "classes-after-static-clicks", label: "Two unrelated controlled clicks leave visual classes unchanged", clicks: Object.freeze(["product-price", "cart-title"]), checkId: "dom-class-add-remove" }),
+    Object.freeze({ id: "classes-initial", label: "Default fixture initial visual classes", clicks: Object.freeze([]), checkId: "dom-class-add-remove" }),
+    Object.freeze({ id: "classes-after-note-click", label: "Fixture variant 'Cedar table' preserves extra class tokens", clicks: Object.freeze(["cart-total"]), fixtureOverrides: FIXTURE_CLASS_ALT_1, checkId: "dom-class-toggle" }),
+    Object.freeze({ id: "classes-after-static-clicks", label: "Fixture variant 'Reed stool' preserves extra tokens with unrelated clicks", clicks: Object.freeze(["product-price", "cart-title"]), fixtureOverrides: FIXTURE_CLASS_ALT_2, checkId: "dom-class-add-remove" }),
   ]),
   "atlas.js-dom-events": Object.freeze([
     Object.freeze({ id: "event-no-click", label: "Before any controlled click the cart status stays empty", clicks: Object.freeze([]), checkId: "dom-event-target" }),
@@ -888,30 +1171,121 @@ function generatedSpecsFor(item, seed) {
   const count = item.scenarioCounts.generated;
   if (!checks || checks.length !== count) throw Error(`Module 3 generated check mapping mismatch for ${item.id}.`);
   const out = [];
-  const push = (clicks, index) => {
+  const push = (clicks, index, { fixtureOverrides = undefined, fixtureLabel = "default" } = {}) => {
     out.push(Object.freeze({
       id: `generated-${index + 1}`,
-      label: `Generated ${index + 1}: ${clicks.length} controlled click${clicks.length === 1 ? "" : "s"} (${clicks.join(", ")})`,
+      label: `Generated ${index + 1}: ${clicks.length} controlled click${clicks.length === 1 ? "" : "s"} (${clicks.join(", ")})${fixtureLabel === "default" ? "" : ` - fixture ${fixtureLabel}`}`,
       clicks: Object.freeze(clicks),
+      ...(fixtureOverrides ? { fixtureOverrides } : {}),
+      fixtureLabel,
       checkId: checks[index],
       generated: true,
     }));
   };
+  const pick = (list) => list[Math.floor(rand() * list.length)];
+  const withExtra = (base, extra) => Object.freeze([...base, extra]);
 
-  if (item.id === "atlas.js-dom-selecting" || item.id === "atlas.js-dom-updating" || item.id === "atlas.js-dom-classes") {
-    const pools = {
-      "atlas.js-dom-selecting": ["shop-title", "shop-subtitle", "product-name", "product-price"],
-      "atlas.js-dom-updating": ["product-name", "cart-title", "cart-total", "product-price"],
-      "atlas.js-dom-classes": ["cart-total", "product-price", "cart-title", "stock-status"],
-    };
-    const targets = pools[item.id];
+  if (item.id === "atlas.js-dom-selecting") {
+    const targets = ["shop-title", "shop-subtitle", "product-name", "product-price"];
+    const names = ["Cedar table", "Reed stool", "Oak desk", "Linen lamp", "Harbor bench"];
+    const cartTitles = ["Harbor cart", "Workshop cart", "Your workshop cart", "Seasonal cart"];
+    const cartStatuses = ["Cart ready.", "No items yet.", "Empty cart.", "Start your cart."];
+    const cartNotes = ["Choose a chair to begin.", "Add a product to begin.", "Pick an item to start.", "No items selected yet."];
+    const productExtras = ["workshop", "seasonal", "display", "handmade"];
+    const cartExtras = ["showcase", "workshop-cart", "display-cart", "seasonal-cart"];
+    const statusExtras = ["cart-state", "calm-state", "quiet-state", "cart-view"];
+    const noteExtras = ["handmade-note", "editor-note", "active-note", "cart-hint"];
+    const usedFixtures = new Set();
     for (let index = 0; index < count; index += 1) {
-      const clicks = makeUniqueSequence(rand, used, {
-        minLength: index + 1,
-        maxLength: index + 3,
-        targets,
-      });
-      push(clicks, index);
+      const clicks = makeUniqueSequence(rand, used, { minLength: index + 1, maxLength: index + 3, targets });
+      let fixtureOverrides;
+      let fixtureLabel;
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        const productName = pick(names);
+        const cartTitle = pick(cartTitles);
+        fixtureLabel = `${productName} / ${cartTitle}`;
+        if (usedFixtures.has(fixtureLabel)) continue;
+        usedFixtures.add(fixtureLabel);
+        fixtureOverrides = {
+          productName,
+          cartTitle,
+          cartStatus: pick(cartStatuses),
+          cartNote: pick(cartNotes),
+          productClasses: withExtra(["product"], pick(productExtras)),
+          cartClasses: withExtra(["cart", "empty"], pick(cartExtras)),
+          cartStatusClasses: withExtra(["status", "muted"], pick(statusExtras)),
+          cartNoteClasses: withExtra(["note", "muted"], pick(noteExtras)),
+        };
+        break;
+      }
+      if (!fixtureOverrides) throw Error("Module 3 selecting generated fixtures could not be made unique within bounds.");
+      push(clicks, index, { fixtureOverrides, fixtureLabel });
+    }
+    return out;
+  }
+
+  if (item.id === "atlas.js-dom-updating") {
+    const targets = ["product-name", "cart-title", "cart-total", "product-price"];
+    const names = ["Cedar dining table", "Reed stool", "Oak desk", "Linen lamp", "Harbor bench"];
+    const stocks = ["Low stock", "In stock: 2 left", "Made to order", "In stock: 5 left"];
+    const notes = ["Ready for the workshop.", "Cart waiting for items.", "Workshop cart ready.", "Add a product to begin."];
+    const usedFixtures = new Set();
+    for (let index = 0; index < count; index += 1) {
+      const clicks = makeUniqueSequence(rand, used, { minLength: index + 1, maxLength: index + 3, targets });
+      let fixtureOverrides;
+      let fixtureLabel;
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        const productName = pick(names);
+        const stockStatus = pick(stocks);
+        const cartNote = pick(notes);
+        fixtureLabel = `${productName} / ${stockStatus}`;
+        if (usedFixtures.has(fixtureLabel)) continue;
+        usedFixtures.add(fixtureLabel);
+        fixtureOverrides = { productName, stockStatus, cartNote };
+        break;
+      }
+      if (!fixtureOverrides) throw Error("Module 3 updating generated fixtures could not be made unique within bounds.");
+      push(clicks, index, { fixtureOverrides, fixtureLabel });
+    }
+    return out;
+  }
+
+  if (item.id === "atlas.js-dom-classes") {
+    const targets = ["cart-total", "product-price", "cart-title", "stock-status"];
+    const names = ["Cedar table", "Reed stool", "Oak desk", "Linen lamp", "Harbor bench"];
+    const stocks = ["Low stock", "In stock: 2 left", "Made to order", "In stock: 5 left"];
+    const notes = ["Choose a chair to begin.", "Pick a chair to begin.", "Browse the workshop.", "Add a product to begin."];
+    const productExtras = ["workshop", "seasonal", "display", "handmade"];
+    const stockExtras = ["stock-checked", "special-order", "limited-stock", "warehouse"];
+    const noteExtras = ["handmade", "editor-note", "active-note", "cart-hint"];
+    const cartExtras = ["showcase", "workshop-cart", "display-cart", "seasonal-cart"];
+    const statusExtras = ["cart-state", "calm-state", "quiet-state", "cart-view"];
+    const usedFixtures = new Set();
+    for (let index = 0; index < count; index += 1) {
+      const clicks = makeUniqueSequence(rand, used, { minLength: index + 1, maxLength: index + 3, targets });
+      let fixtureOverrides;
+      let fixtureLabel;
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        const productName = pick(names);
+        const stockStatus = pick(stocks);
+        const productExtra = pick(productExtras);
+        fixtureLabel = `${productName} / ${stockStatus} / ${productExtra}`;
+        if (usedFixtures.has(fixtureLabel)) continue;
+        usedFixtures.add(fixtureLabel);
+        fixtureOverrides = {
+          productName,
+          stockStatus,
+          cartNote: pick(notes),
+          productClasses: withExtra(["product"], productExtra),
+          stockClasses: withExtra(["status", "muted"], pick(stockExtras)),
+          cartNoteClasses: withExtra(["note", "muted"], pick(noteExtras)),
+          cartClasses: withExtra(["cart", "empty"], pick(cartExtras)),
+          cartStatusClasses: withExtra(["status", "muted"], pick(statusExtras)),
+        };
+        break;
+      }
+      if (!fixtureOverrides) throw Error("Module 3 classes generated fixtures could not be made unique within bounds.");
+      push(clicks, index, { fixtureOverrides, fixtureLabel });
     }
     return out;
   }
@@ -984,16 +1358,35 @@ function normalizeDomSeed(seed) {
   return seed;
 }
 
+function documentElementIds(document) {
+  const ids = new Set();
+  for (const root of document?.nodes ?? []) {
+    const stack = [root];
+    while (stack.length) {
+      const node = stack.pop();
+      if (node?.type === "element") {
+        if (typeof node.attrs?.id === "string") ids.add(node.attrs.id);
+        for (const child of node.children ?? []) stack.push(child);
+      }
+    }
+  }
+  return ids;
+}
+
 function makeDomScenario(item, spec) {
-  const expected = expectedFor(item.id, spec.clicks);
+  const fixture = getFixture(spec.fixtureOverrides ?? {});
+  const expected = expectedFor(item.id, spec.clicks, fixture.data);
   const observeIds = ITEM_OBSERVE_IDS[item.id];
+  const elementIds = documentElementIds(fixture.document);
   for (const id of observeIds) {
+    if (!elementIds.has(id)) throw Error(`Module 3 scenario ${item.id}/${spec.id} observes missing fixture element #${id}.`);
     if (typeof expected.texts[id] !== "string") throw Error(`Module 3 scenario ${item.id}/${spec.id} misses expected text for observed id ${id}.`);
   }
   for (const id of Object.keys(expected.texts)) {
     if (!observeIds.includes(id)) throw Error(`Module 3 scenario ${item.id}/${spec.id} expects text for unobserved id ${id}.`);
   }
   for (const [id, classes] of Object.entries(expected.classes)) {
+    if (!elementIds.has(id)) throw Error(`Module 3 scenario ${item.id}/${spec.id} expects classes for missing fixture element #${id}.`);
     if (!Array.isArray(classes) || classes.length === 0 || classes.length > 8) throw Error(`Module 3 scenario ${item.id}/${spec.id} has invalid expected classes for ${id}.`);
   }
   return deepFreeze({
@@ -1007,6 +1400,9 @@ function makeDomScenario(item, spec) {
     expectedClasses: Object.freeze(Object.fromEntries(Object.entries(expected.classes).map(([id, list]) => [id, Object.freeze([...list])]))),
     checkId: spec.checkId,
     generated: spec.generated === true,
+    fixtureLabel: spec.fixtureLabel ?? "default",
+    fixtureData: fixture.data,
+    document: fixture.document,
   });
 }
 
@@ -1308,6 +1704,8 @@ function validateDomResultShape(result, expectedById, seenIds) {
   if (Object.prototype.hasOwnProperty.call(result, "generated") && typeof result.generated !== "boolean") return "invalid generated flag";
   if (typeof result.checkId !== "string" || !result.checkId.length || result.checkId.length > 80) return "invalid checkId";
   const expectedEntry = expectedById.get(result.scenarioId);
+  if (expectedEntry && result.label !== expectedEntry.label) return `result label does not match canonical scenario "${expectedEntry.id}"`;
+  if (expectedEntry && Object.prototype.hasOwnProperty.call(result, "generated") && result.generated !== expectedEntry.generated) return `result generated flag does not match canonical scenario "${expectedEntry.id}"`;
   if (expectedEntry && result.checkId !== expectedEntry.checkId) return `result checkId "${clip(result.checkId, 60)}" does not match expected check "${expectedEntry.checkId}"`;
   if (result.status === "passed") {
     if (result.reasonCode !== null) return "passed status requires a null reasonCode";
@@ -1334,40 +1732,151 @@ function aggregateDomCheckStatus(results) {
   return "failed";
 }
 
+function validateSuppliedDomScenarioPlan(supplied, plan) {
+  if (!Array.isArray(supplied)) return "expected scenario list must be an array";
+  const canonicalById = new Map(plan.scenarios.map((scenario) => [scenario.id, scenario]));
+  const seen = new Set();
+  for (const entry of supplied) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return "malformed expected scenario";
+    if (typeof entry.id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(entry.id)) return "malformed expected scenario id";
+    if (seen.has(entry.id)) return `duplicate expected scenario id "${entry.id}"`;
+    const canonical = canonicalById.get(entry.id);
+    if (!canonical) return `unexpected expected scenario "${entry.id}"`;
+    if (entry.checkId !== canonical.checkId) return `expected scenario "${entry.id}" checkId does not match the canonical plan`;
+    if (entry.label !== undefined && entry.label !== canonical.label) return `expected scenario "${entry.id}" label does not match the canonical plan`;
+    if (entry.generated !== undefined && entry.generated !== canonical.generated) return `expected scenario "${entry.id}" generated flag does not match the canonical plan`;
+    if (entry.clicks !== undefined && JSON.stringify(entry.clicks) !== JSON.stringify(canonical.clicks)) return `expected scenario "${entry.id}" clicks do not match the canonical plan`;
+    if (entry.observeIds !== undefined && JSON.stringify(entry.observeIds) !== JSON.stringify(canonical.observeIds)) return `expected scenario "${entry.id}" observeIds do not match the canonical plan`;
+    if (entry.fixtureLabel !== undefined && entry.fixtureLabel !== canonical.fixtureLabel) return `expected scenario "${entry.id}" fixture does not match the canonical plan`;
+    if (entry.expectedTexts !== undefined && JSON.stringify(entry.expectedTexts) !== JSON.stringify(canonical.expectedTexts)) return `expected scenario "${entry.id}" expected texts do not match the canonical plan`;
+    if (entry.expectedClasses !== undefined && JSON.stringify(entry.expectedClasses) !== JSON.stringify(canonical.expectedClasses)) return `expected scenario "${entry.id}" expected classes do not match the canonical plan`;
+    seen.add(entry.id);
+  }
+  if (seen.size !== plan.scenarios.length) {
+    const missing = plan.scenarios.find((scenario) => !seen.has(scenario.id));
+    return `missing expected scenario "${missing?.id ?? "unknown"}"`;
+  }
+  return null;
+}
+
+function validateMetaPlan(metaPlan, plan, canonicalItem, seed) {
+  if (!metaPlan || typeof metaPlan !== "object" || Array.isArray(metaPlan)) return "evaluation plan must be an object";
+  if (metaPlan.contract !== ATLAS_JS_DOM_CONTRACT) return "evaluation plan contract does not match the canonical contract";
+  if (metaPlan.moduleVersion !== ATLAS_JS_DOM_VERSION) return "evaluation plan module version does not match the current edition";
+  if (metaPlan.policy !== ATLAS_JS_DOM_POLICY) return "evaluation plan policy does not match the current experimental policy";
+  if (!metaPlan.item || metaPlan.item.id !== canonicalItem.id || metaPlan.item.version !== canonicalItem.version || metaPlan.item.evaluationRef !== canonicalItem.evaluationRef) {
+    return "evaluation plan item version/referential does not match the canonical referential";
+  }
+  if (metaPlan.evaluationRef !== canonicalItem.evaluationRef || metaPlan.referentialVersion !== canonicalItem.evaluationRef) {
+    return "evaluation plan evaluationRef does not match the canonical referential";
+  }
+  if (!isValidAtlasJsDomSeed(metaPlan.seed) || metaPlan.seed !== seed) return "evaluation plan seed does not match the evaluation seed";
+  if (metaPlan.fixedScenarioCount !== plan.fixedScenarioCount || metaPlan.generatedScenarioCount !== plan.generatedScenarioCount) {
+    return "evaluation plan fixed/generated counts do not match the canonical plan";
+  }
+  if (metaPlan.durableCredit === true || metaPlan.persisted === true) return "evaluation plan must not claim durable credit or persistence";
+  const scenariosError = validateSuppliedDomScenarioPlan(metaPlan.scenarios, plan);
+  if (scenariosError) return `evaluation plan scenarios are invalid: ${scenariosError}`;
+  if (metaPlan.document !== undefined && JSON.stringify(metaPlan.document) !== JSON.stringify(plan.document)) {
+    return "evaluation plan base document does not match the canonical plan";
+  }
+  return null;
+}
+
 export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
   const rawMeta = meta && typeof meta === "object" && !Array.isArray(meta) ? meta : {};
-  const expectedSource = rawMeta.expectedScenarios ?? rawMeta.scenarios ?? rawMeta.plan?.scenarios ?? null;
   const restMeta = { ...rawMeta };
+  const hasExpectedScenarios = Object.prototype.hasOwnProperty.call(rawMeta, "expectedScenarios");
+  const hasScenarios = Object.prototype.hasOwnProperty.call(rawMeta, "scenarios");
+  const hasPlan = Object.prototype.hasOwnProperty.call(rawMeta, "plan");
+  const hasSeed = Object.prototype.hasOwnProperty.call(rawMeta, "seed") && rawMeta.seed !== undefined;
+  const hasFixedMeta = Object.prototype.hasOwnProperty.call(rawMeta, "fixedScenarioCount");
+  const hasGeneratedMeta = Object.prototype.hasOwnProperty.call(rawMeta, "generatedScenarioCount");
   delete restMeta.expectedScenarios;
   delete restMeta.scenarios;
   delete restMeta.plan;
-  const referential = item ? getAtlasJsDomReferential(item) : null;
 
-  let expectedError = null;
-  const expected = [];
-  if (!Array.isArray(expectedSource)) {
-    expectedError = "missing expected scenario list";
-  } else {
-    const seenExpected = new Set();
-    for (const scenario of expectedSource) {
-      if (!scenario || typeof scenario !== "object" || Array.isArray(scenario)) { expectedError = "malformed expected scenario"; break; }
-      if (typeof scenario.id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(scenario.id)) { expectedError = "malformed expected scenario id"; break; }
-      if (seenExpected.has(scenario.id)) { expectedError = `duplicate expected scenario id "${scenario.id}"`; break; }
-      if (!referential || typeof scenario.checkId !== "string" || !referential.checks.includes(scenario.checkId)) { expectedError = "malformed expected scenario checkId"; break; }
-      seenExpected.add(scenario.id);
-      expected.push({
-        id: scenario.id,
-        label: typeof scenario.label === "string" && scenario.label.length ? scenario.label.slice(0, 400) : scenario.id,
-        generated: scenario.generated === true,
-        checkId: scenario.checkId,
-      });
+  const itemRef = item && typeof item === "object" && !Array.isArray(item) ? item : null;
+  const canonicalItem = itemRef && typeof itemRef.id === "string" ? getAtlasJsDomItem(itemRef.id) : null;
+  const referential = canonicalItem ? getAtlasJsDomReferential(canonicalItem) : null;
+  let integrityError = null;
+  if (!canonicalItem) integrityError = "unknown Module 3 item";
+  else if (!referential) integrityError = "missing Module 3 referential";
+  else if (itemRef.version !== canonicalItem.version) integrityError = `item version "${String(itemRef.version)}" does not match current referential version ${canonicalItem.version}`;
+  else if (itemRef.evaluationRef !== canonicalItem.evaluationRef) integrityError = `item evaluationRef "${String(itemRef.evaluationRef)}" does not match current referential ${canonicalItem.evaluationRef}`;
+  else if (itemRef.moduleId !== canonicalItem.moduleId) integrityError = "item moduleId does not match the canonical Module 3 module";
+  for (const [field, expectedValue] of [
+    ["contract", ATLAS_JS_DOM_CONTRACT],
+    ["moduleVersion", ATLAS_JS_DOM_VERSION],
+    ["policy", ATLAS_JS_DOM_POLICY],
+    ["itemId", canonicalItem?.id],
+    ["evaluationRef", canonicalItem?.evaluationRef],
+    ["referentialVersion", canonicalItem?.evaluationRef],
+  ]) {
+    if (!integrityError && Object.prototype.hasOwnProperty.call(rawMeta, field) && expectedValue !== undefined && rawMeta[field] !== expectedValue) {
+      integrityError = `meta ${field} does not match the canonical Module 3 evaluation`;
     }
   }
+
+  let seed = null;
+  if (hasSeed) {
+    if (!isValidAtlasJsDomSeed(rawMeta.seed)) integrityError ??= "evaluation seed must be an unsigned 32-bit integer";
+    else seed = rawMeta.seed;
+  }
+  const rawPlan = hasPlan ? rawMeta.plan : null;
+  if (hasPlan && !integrityError) {
+    if (!rawPlan || typeof rawPlan !== "object" || Array.isArray(rawPlan)) integrityError = "evaluation plan must be an object";
+    else if (!hasSeed) {
+      if (!isValidAtlasJsDomSeed(rawPlan.seed)) integrityError = "evaluation plan seed must be an unsigned 32-bit integer";
+      else seed = rawPlan.seed;
+    } else if (!isValidAtlasJsDomSeed(rawPlan.seed)) integrityError = "evaluation plan seed must be an unsigned 32-bit integer";
+  }
+  if (!hasSeed && seed === null && !integrityError) seed = ATLAS_JS_DOM_DEFAULT_SEED;
+
+  let plan = null;
+  if (!integrityError && canonicalItem && seed !== null) {
+    try {
+      plan = getAtlasJsDomPlan(canonicalItem.id, { seed });
+    } catch (error) {
+      integrityError = "canonical Module 3 plan could not be built: " + String(error?.message ?? error).slice(0, 200);
+    }
+  }
+  if (!integrityError && hasPlan) {
+    const planError = validateMetaPlan(rawPlan, plan, canonicalItem, seed);
+    if (planError) integrityError = planError;
+  }
+  if (!integrityError) {
+    for (const supplied of [
+      ...(hasExpectedScenarios ? [rawMeta.expectedScenarios] : []),
+      ...(hasScenarios ? [rawMeta.scenarios] : []),
+    ]) {
+      const suppliedError = validateSuppliedDomScenarioPlan(supplied, plan);
+      if (suppliedError) { integrityError = suppliedError; break; }
+    }
+  }
+  if (!integrityError) {
+    if (hasFixedMeta && rawMeta.fixedScenarioCount !== plan.fixedScenarioCount) integrityError = "fixedScenarioCount does not match the canonical plan";
+    else if (hasGeneratedMeta && rawMeta.generatedScenarioCount !== plan.generatedScenarioCount) integrityError = "generatedScenarioCount does not match the canonical plan";
+  }
+
+  const expected = plan
+    ? plan.scenarios.map((scenario) => ({
+      id: scenario.id,
+      label: scenario.label,
+      generated: scenario.generated === true,
+      checkId: scenario.checkId,
+    }))
+    : [];
   const expectedById = new Map(expected.map((entry) => [entry.id, entry]));
-  let integrityError = expectedError;
+  const fixedCount = plan ? plan.fixedScenarioCount : null;
+  const generatedCount = plan ? plan.generatedScenarioCount : null;
+  delete restMeta.seed;
+  delete restMeta.fixedScenarioCount;
+  delete restMeta.generatedScenarioCount;
+
   const list = Array.isArray(results) ? results : null;
   if (!integrityError && list === null) integrityError = "results must be an array";
-  if (!integrityError && list.length !== expected.length) integrityError = `expected exactly ${expected.length} results for the expected scenarios, received ${list.length}`;
+  if (!integrityError && list.length !== expected.length) integrityError = `expected exactly ${expected.length} results for the canonical Module 3 plan, received ${list.length}`;
   if (!integrityError) {
     const seenIds = new Set();
     for (const result of list) {
@@ -1393,25 +1902,19 @@ export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
   const solutionConsulted = solutionConsultedRaw === true || solutionConsultations > 0;
   const normalizedSolutionConsultations = solutionConsulted ? Math.max(1, solutionConsultations) : 0;
   const assistance = hintsUsed > 0 || solutionConsulted ? "with-help" : "independent";
-  const seed = Number.isInteger(restMeta.seed) && restMeta.seed >= 0 && restMeta.seed <= 0xffffffff ? restMeta.seed : null;
-  const fixedCount = Number.isInteger(restMeta.fixedScenarioCount) && restMeta.fixedScenarioCount >= 0 ? restMeta.fixedScenarioCount : item?.scenarioCounts?.fixed ?? null;
-  const generatedCount = Number.isInteger(restMeta.generatedScenarioCount) && restMeta.generatedScenarioCount >= 0 ? restMeta.generatedScenarioCount : item?.scenarioCounts?.generated ?? null;
-  delete restMeta.seed;
-  delete restMeta.fixedScenarioCount;
-  delete restMeta.generatedScenarioCount;
 
   const baseMetaFields = {
     contract: ATLAS_JS_DOM_CONTRACT,
     moduleVersion: ATLAS_JS_DOM_VERSION,
-    referentialVersion: item?.evaluationRef ?? null,
-    evaluationRef: item?.evaluationRef ?? null,
+    referentialVersion: canonicalItem?.evaluationRef ?? null,
+    evaluationRef: canonicalItem?.evaluationRef ?? null,
     policy: ATLAS_JS_DOM_POLICY,
     durableCredit: false,
     persisted: false,
-    itemId: item?.id ?? "unknown",
-    itemTitle: item?.title ?? "Unknown Module 3 item",
-    itemKind: item?.kind ?? "activity",
-    version: item?.version ?? 1,
+    itemId: canonicalItem?.id ?? "unknown",
+    itemTitle: canonicalItem?.title ?? "Unknown Module 3 item",
+    itemKind: canonicalItem?.kind ?? "activity",
+    version: canonicalItem?.version ?? 1,
   };
 
   const buildCheckAndSkillShells = (normalizedResults, payload) => {
@@ -1428,7 +1931,7 @@ export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
         skillIds: [],
       }));
     }
-    for (const test of item?.tests ?? []) {
+    for (const test of canonicalItem?.tests ?? []) {
       if (!checks.some((check) => check.id === test.id)) {
         const mappedSkills = referential ? referential.skills.filter((skill) => referential.skillChecks[skill]?.includes(test.id)) : [];
         checks.push(deepFreezeCopy({
@@ -1447,7 +1950,7 @@ export function summarizeAtlasJsDomEvaluation(item, results, meta = {}) {
       const mappedChecks = referential.skillChecks[skillId] ?? [];
       const statuses = mappedChecks.map((checkId) => payload.checkStatuses[checkId] ?? "not-evaluated");
       let status;
-      if (expectedError || integrityError || !requiredGatesPassed) status = "not-evaluated";
+      if (integrityError || !requiredGatesPassed) status = "not-evaluated";
       else if (statuses.some((entry) => entry === "not-evaluated")) status = "not-evaluated";
       else if (statuses.every((entry) => entry === "passed")) status = "demonstrated";
       else status = "not-demonstrated";
