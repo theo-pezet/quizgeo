@@ -222,7 +222,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-product-market-fit-pmf', 'marketing-product-market-fit-score', 'marketing-pivot', 'marketing-early-adopters',
     'marketing-market-cannibalization', 'marketing-opportunity-cost', 'marketing-x-strategy-versus-tactics',
   ] },
-  { id: 'mkt-case-1', subjectId: 'marketing', title: 'Case studies: the big mix', description: 'Traffic, Ads budget, keywords, email, bounce: several decisions to make.', cards: [] },
+  { id: 'mkt-case-1', subjectId: 'marketing', title: 'Case studies: the big mix', description: 'Traffic, Ads budget, keywords, email, bounce, a trial that does not convert, an influencer code: several decisions to make.', cards: [] },
 
   // -------------------------------------------------------------------- IA
   { id: 'ia-1', subjectId: 'ia', title: 'The words of AI', description: 'Hallucination, fine-tuning, multimodal, parameters, open source.', cards: slice('ai', 0, 8) },

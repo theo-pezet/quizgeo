@@ -66,7 +66,7 @@ describe('le contenu', () => {
     // Ce qui reste en français l'est exprès : noms propres, la mention légale
     // française exacte, un exemple d'encodage, et les exercices sur l'attribut
     // HTML « lang » (une page en français).
-    const ALLOWED = /Théo|Genève|Gen\\u00e8ve|Cafetière|Publicité|Collaboration commerciale avec Marque X|Collaboration commerciale|Le Chat|Boréal Cosmétiques|Café|Léa|\\?"é\\?"|Bienvenue sur notre boutique|Bonjour|Français/g;
+    const ALLOWED = /Théo|Intermarché|Coopérative U|Genève|Gen\\u00e8ve|Cafetière|Publicité|Collaboration commerciale avec Marque X|Collaboration commerciale|Le Chat|Boréal Cosmétiques|Café|Léa|\\?"é\\?"|Bienvenue sur notre boutique|Bonjour|Français/g;
     const LANG_LESSONS = new Set(['web-html-2:w:4', 'web-html-4:w:1', 'web-html-4:w:7']);
     const texts: { where: string; text: string }[] = [];
     for (const card of c.CARDS) texts.push({ where: card.id, text: `${card.term} ${card.definition} ${card.example}` });

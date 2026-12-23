@@ -18087,6 +18087,1079 @@
    ],
    "answer": 0,
    "explain": "The facts are the same, but the framing changes the decision. On serious subjects, honest information shows both sides."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-1:x:13",
+   "unitId": "mkt-law-1",
+   "prompt": "Which of these is personal data?",
+   "choices": [
+    "The IP address of a visitor",
+    "The number of visits in June",
+    "The average basket of a store",
+    "The most visited page of a site"
+   ],
+   "answer": 0,
+   "explain": "It can lead back to a person or a household. The others are totals that concern nobody in particular."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-1:x:14",
+   "unitId": "mkt-law-1",
+   "prompt": "To sign up for a newsletter, a form requires the email, the phone number and the date of birth. What is wrong?",
+   "choices": [
+    "It asks for more than it needs",
+    "It should also ask for the address",
+    "It should ask for the ID number as well",
+    "It is fine, since the data may be useful one day"
+   ],
+   "answer": 0,
+   "explain": "Data minimization: the email is enough. The other fields can be optional, with a stated reason."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-1:x:15",
+   "unitId": "mkt-law-1",
+   "prompt": "“By buying, you agree to receive offers from our 40 partners.” Is this consent valid?",
+   "choices": [
+    "No, it is neither free nor specific",
+    "Yes, because it is written in the general terms",
+    "Yes, because the customer has made a purchase",
+    "No, because 40 partners is above the legal limit of 10"
+   ],
+   "answer": 0,
+   "explain": "The purchase is linked to an unrelated agreement, and the person has no real choice. A separate, unticked box is needed."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-1:x:16",
+   "unitId": "mkt-law-1",
+   "prompt": "An employee sends a file with 3,000 customers and their addresses to the wrong person. What do you do?",
+   "choices": [
+    "Assess the risk, and inform the CNIL within 72 hours if there is one",
+    "Wait to see whether one of the 3,000 customers makes a formal complaint",
+    "Ask the person to delete it, and speak about it to nobody",
+    "Inform the CNIL within one year, in the annual report"
+   ],
+   "answer": 0,
+   "explain": "Write down the incident in all cases. If the risk is high, the customers must also be warned."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-1:x:17",
+   "unitId": "mkt-law-1",
+   "prompt": "You use an email tool based in another country to write to your customers. Who is responsible for how their data is used?",
+   "choices": [
+    "You are, and a contract must set the rules for the tool",
+    "The tool alone, because the data is stored on its servers",
+    "Nobody, because the data has left the country already",
+    "The customers, because they gave you their address"
+   ],
+   "answer": 0,
+   "explain": "You decide on the purpose, so you are the controller. The tool is a processor and has its own duties too."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-1:x:18",
+   "unitId": "mkt-law-1",
+   "prompt": "A supplier sells you 5,000 phone numbers of consumers in France, “all agreed”. What do you ask for?",
+   "choices": [
+    "The proof of each agreement: date, wording, your company named",
+    "A discount, because some of the numbers will surely be wrong",
+    "A promise by email that the numbers are of excellent quality",
+    "Nothing, because the seller of the file bears all of the risk"
+   ],
+   "answer": 0,
+   "explain": "Without proof that names you, the calls are illegal. The one who calls must be able to show the agreement."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:13",
+   "unitId": "mkt-law-2",
+   "prompt": "In April, a shop puts up “Spring SOLDES: -30%”. What is the problem?",
+   "choices": [
+    "The word is reserved for the official periods",
+    "The discount is below the legal minimum of 50%",
+    "Spring promotions are forbidden in all shops",
+    "The poster must be approved by the city hall"
+   ],
+   "answer": 0,
+   "explain": "“Promotion” or “special offer” would be fine. The 30-day price rule applies in both cases."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:14",
+   "unitId": "mkt-law-2",
+   "prompt": "An agency offers you 50 five-star reviews for €200. What do you risk by accepting?",
+   "choices": [
+    "A sanction for a misleading practice, and the loss of trust",
+    "Nothing at all, provided that the reviews are well written and varied",
+    "Nothing, because the agency is the only one responsible",
+    "A small delay before the reviews appear on your page"
+   ],
+   "answer": 0,
+   "explain": "Ordering false reviews is illegal. Ask real customers instead, whether they are happy or not.",
+   "variants": [
+    {
+     "prompt": "A store shows only its positive reviews and says nothing about it. What is the right practice?",
+     "choices": [
+      "Publish the bad ones too, and explain how reviews are checked",
+      "Delete all of the reviews, since they are too risky for a store",
+      "Move the bad ones to a page which is hard for people to find",
+      "Ask the unhappy customers to change their rating for a gift"
+     ],
+     "answer": 0,
+     "explain": "Hiding bad reviews gives a false picture. Replying calmly to criticism often reassures more than a perfect score."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:15",
+   "unitId": "mkt-law-2",
+   "prompt": "A soap bottle says “Environmentally friendly”. What do you advise for France?",
+   "choices": [
+    "Remove it, and give a precise fact that you can prove",
+    "Keep it, and add a drawing of a green leaf beside it",
+    "Keep it, since everyone understands what it means",
+    "Replace it with “Good for the planet”, which is softer"
+   ],
+   "answer": 0,
+   "explain": "This phrase is banned on products and packaging in France. “Refill pack: 70% less plastic” is precise, if you can prove it."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:16",
+   "unitId": "mkt-law-2",
+   "prompt": "You find a perfect photo on a search engine for your ad. What do you check?",
+   "choices": [
+    "Who owns it, and whether its license covers advertising",
+    "Whether it is large enough to be printed on a poster",
+    "Whether fewer than ten other sites have already used it",
+    "Whether the author’s name is hidden in one of its corners"
+   ],
+   "answer": 0,
+   "explain": "A photo online is not a free photo. Keep the license, with its date and its limits."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:17",
+   "unitId": "mkt-law-2",
+   "prompt": "A yogurt brand wants to write “Protects you from the flu”. What is the rule?",
+   "choices": [
+    "Forbidden: a food cannot claim to prevent a disease",
+    "Allowed if the brand sells more than a million yogurts",
+    "Allowed if a doctor can be seen in the background",
+    "Allowed if the sentence ends with a question mark"
+   ],
+   "answer": 0,
+   "explain": "Only authorized health claims can be used, under precise conditions, and never to prevent or treat a disease."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:18",
+   "unitId": "mkt-law-2",
+   "prompt": "You film a customer in your store and want to use the video in an ad for two years. What do you need?",
+   "choices": [
+    "A written agreement that names the ad, its duration and media",
+    "A simple smile from the customer in front of the camera",
+    "The receipt of the customer, which is kept for two years",
+    "A sign at the entrance that gives the opening hours of the store"
+   ],
+   "answer": 0,
+   "explain": "Agreeing to be filmed is not agreeing to be in an ad. The document protects both sides."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-law-2:x:19",
+   "unitId": "mkt-law-2",
+   "prompt": "You publish a realistic video of an actor made with AI. The tool has already added an invisible mark. Is that enough?",
+   "choices": [
+    "No, the public must also be told clearly",
+    "Yes, the invisible mark is made for this purpose",
+    "Yes, as long as the actor is not a famous person",
+    "No, the video must be made again with a camera"
+   ],
+   "answer": 0,
+   "explain": "The mark is for machines and is the duty of the tool provider. The visible mention is your responsibility."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:11",
+   "unitId": "mkt-a11y-1",
+   "prompt": "A seller promises: “One line of code, and your site complies with the law.” What do you answer?",
+   "choices": [
+    "No tool of this kind can correct everything, an audit is needed",
+    "It is true, as long as the tool is paid for every month",
+    "It is true for small sites with fewer than fifty pages",
+    "No law exists in this field for now, so no tool can be necessary"
+   ],
+   "answer": 0,
+   "explain": "Structure, forms and texts must be corrected in the site itself. Test with a keyboard and a screen reader."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:12",
+   "unitId": "mkt-a11y-1",
+   "prompt": "In a form, the wrong fields simply turn red. What do you add?",
+   "choices": [
+    "A text that names the error and how to correct it",
+    "A brighter red so that everyone can see it well",
+    "A sound each time that a field has been filled in",
+    "A button to empty the whole form and start again"
+   ],
+   "answer": 0,
+   "explain": "Color alone does not inform everyone. “Postcode: 5 digits expected” helps all users."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:13",
+   "unitId": "mkt-a11y-1",
+   "prompt": "A designer removes the outline around active buttons because “it is ugly”. What is the consequence?",
+   "choices": [
+    "Keyboard users no longer know where they are on the page",
+    "The page loads more slowly for people using a mobile phone",
+    "The buttons can no longer be clicked with a mouse at all",
+    "The site is no longer displayed in the search results"
+   ],
+   "answer": 0,
+   "explain": "Design a visible outline that suits your brand instead of deleting it."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:14",
+   "unitId": "mkt-a11y-1",
+   "prompt": "A page contains eight links called “Read more”. Which correction helps the most?",
+   "choices": [
+    "“Read more about our delivery times”",
+    "“Read more”, but in larger letters",
+    "“READ MORE”, all in capital letters",
+    "“Read more” with a small arrow icon"
+   ],
+   "answer": 0,
+   "explain": "In a list of links, each one must be understood on its own."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:15",
+   "unitId": "mkt-a11y-1",
+   "prompt": "A newsletter consists of a single large image containing all the text. What happens for a blind reader without a description?",
+   "choices": [
+    "They receive nothing usable",
+    "They hear the text in the image",
+    "They receive a plain text version made by Gmail",
+    "They see the image in high contrast"
+   ],
+   "answer": 0,
+   "explain": "Use real text. It also helps when images are blocked, and it is easier to find in a mailbox.",
+   "variants": [
+    {
+     "prompt": "Which hashtag is read best by a screen reader?",
+     "choices": [
+      "#WinterSaleInLyon",
+      "#wintersaleinlyon",
+      "#WINTERSALEINLYON",
+      "#winter_sale_in_lyon_2027_shop"
+     ],
+     "answer": 0,
+     "explain": "Capital letters separate the words. This also avoids misunderstandings for everyone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:16",
+   "unitId": "mkt-a11y-1",
+   "prompt": "Your site is only partly accessible. What do you write in the accessibility statement?",
+   "choices": [
+    "The true level, the known problems and a contact",
+    "That the site is fully compliant, to reassure people",
+    "Nothing until the site is completely compliant",
+    "Only the name of the tool used to build the site"
+   ],
+   "answer": 0,
+   "explain": "It serves to inform people honestly and give them another way to get help."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-a11y-1:x:17",
+   "unitId": "mkt-a11y-1",
+   "prompt": "An audit is planned for next month in France, while a new version of the RGAA has been announced. What do you do?",
+   "choices": [
+    "Check which version applies on the official site, and do the audit",
+    "Cancel the audit and wait until the new version is five years old",
+    "Do the audit without any reference, to save time and money",
+    "Use a list found on a blog, as long as it is a recent one"
+   ],
+   "answer": 0,
+   "explain": "The version in force stays valid until the text says otherwise. The main corrections are useful in both."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-gtm-1:x:12",
+   "unitId": "mkt-gtm-1",
+   "prompt": "A manager loves your tool, but the IT team is worried about data security. What do you do?",
+   "choices": [
+    "Give the manager clear answers on security to share with IT",
+    "Go around the IT team and have the contract signed quickly",
+    "Offer a discount to the IT team so that they change opinion",
+    "Wait for the IT team to discover the benefits by themselves"
+   ],
+   "answer": 0,
+   "explain": "Your champion needs arguments suited to each person. A blocker who has been heard may become an ally."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-gtm-1:x:13",
+   "unitId": "mkt-gtm-1",
+   "prompt": "Your product could help dentists, restaurants, garages and schools. You are a team of four. Where do you start?",
+   "choices": [
+    "With one segment that you can reach and serve very well",
+    "With all four, so as not to miss any opportunity for sales",
+    "With the largest one, even if you know nothing about it",
+    "With none of them until the product suits all four perfectly"
+   ],
+   "answer": 0,
+   "explain": "That is the beachhead: references and word of mouth build up faster in a narrow market."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-gtm-1:x:14",
+   "unitId": "mkt-gtm-1",
+   "prompt": "Most of your prospects manage their schedules in a spreadsheet. Who is your main competitor?",
+   "choices": [
+    "The spreadsheet, and the habit that goes with it",
+    "The largest software company in your category",
+    "The newest start-up that has just raised money",
+    "Nobody, since a spreadsheet cannot be a competitor"
+   ],
+   "answer": 0,
+   "explain": "Show at what point the spreadsheet costs them time or mistakes, and make the change easy."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-gtm-1:x:15",
+   "unitId": "mkt-gtm-1",
+   "prompt": "Launch day: the ads work, but the support team does not know the product. What was missing?",
+   "choices": [
+    "A checklist including the preparation of the teams",
+    "A much larger budget for the ads of the first morning",
+    "A second launch organized on the very same day",
+    "A discount to make up for the lack of answers"
+   ],
+   "answer": 0,
+   "explain": "Sales, support, page, measurement: a launch concerns the whole company, not only marketing.",
+   "variants": [
+    {
+     "prompt": "You add a small export button to the product. What size of launch do you plan?",
+     "choices": [
+      "A line in the list of updates and a note to users concerned",
+      "A press conference with journalists from the whole industry",
+      "A national campaign on television during the evening news",
+      "No message at all, since users always notice new buttons"
+     ],
+     "answer": 0,
+     "explain": "Keep the large launches for large news. Otherwise people stop paying attention."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-plan-1:x:12",
+   "unitId": "mkt-plan-1",
+   "prompt": "Spending goes from €10,000 to €12,000, and revenue from €50,000 to €53,000. What is the marginal ROAS?",
+   "choices": [
+    "1.5",
+    "4.4",
+    "5",
+    "26.5"
+   ],
+   "answer": 0,
+   "explain": "3,000 / 2,000 = 1.5. The average is still 4.4, but the last €2,000 brought back very little.",
+   "variants": [
+    {
+     "prompt": "Channel A: average ROAS 6, marginal 1.2. Channel B: average 3, marginal 2.8. Where do you put the next €1,000?",
+     "choices": [
+      "In B, as its next euros bring in more",
+      "In A, as its average is twice as high",
+      "Half in each, as the averages balance out",
+      "In neither, as both averages are above 1"
+     ],
+     "answer": 0,
+     "explain": "The next euro follows the marginal return. A is already saturated. Then check that the margin covers the cost."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-plan-1:x:13",
+   "unitId": "mkt-plan-1",
+   "prompt": "You want 500 new customers, and each one costs about €80. What budget does the objective method give?",
+   "choices": [
+    "€40,000",
+    "€4,000",
+    "€6,250",
+    "€400,000"
+   ],
+   "answer": 0,
+   "explain": "500 x 80 = 40,000. If the money is not available, lower the objective or improve the cost, rather than promising the impossible."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-plan-1:x:14",
+   "unitId": "mkt-plan-1",
+   "prompt": "Banner: CPM of €2, 20% in the target. Radio: CPM of €6, 80% in the target. What is the cost per thousand people in the target?",
+   "choices": [
+    "Banner €10, radio €7.50",
+    "Banner €2, radio €6",
+    "Banner €0.40, radio €4.80",
+    "Banner €10, radio €48"
+   ],
+   "answer": 0,
+   "explain": "2 / 0.20 = 10, and 6 / 0.80 = 7.50. The cheapest on paper becomes the more expensive one."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-plan-1:x:15",
+   "unitId": "mkt-plan-1",
+   "prompt": "A campaign stops. Half of its effect remains each week. What is left of an effect of 100 after three weeks?",
+   "choices": [
+    "12.5",
+    "0",
+    "50",
+    "33.3"
+   ],
+   "answer": 0,
+   "explain": "50, then 25, then 12.5. This is adstock: ads continue to act after they stop, less and less."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-plan-1:x:16",
+   "unitId": "mkt-plan-1",
+   "prompt": "Garden furniture sells mostly in May and June. When does the campaign start?",
+   "choices": [
+    "In March, when people begin to compare",
+    "In July, once the peak has passed",
+    "In November, when ads cost the least",
+    "On the same scale every month of the year"
+   ],
+   "answer": 0,
+   "explain": "You must be in people’s minds before the purchase. Also check that the stock will be there."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-plan-1:x:17",
+   "unitId": "mkt-plan-1",
+   "prompt": "A company moves 60% of its budget to a new channel in one day. Sales change. What do you know?",
+   "choices": [
+    "Almost nothing, as too much has changed at once",
+    "That the new channel is better than the old one",
+    "That the old channel had no effect on sales at all",
+    "That the budget must be moved again the next day"
+   ],
+   "answer": 0,
+   "explain": "Move a limited share, keep a comparison, and leave time for the effect to appear."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:10",
+   "unitId": "mkt-agency-1",
+   "prompt": "Your agency created the ad account in its own name. You want to change agency. What is the risk?",
+   "choices": [
+    "You lose the history and must start again from scratch",
+    "You must pay for all of the ads a second time",
+    "Your ads continue to run forever, and nobody can stop them",
+    "Your website will be deleted by the ad platform"
+   ],
+   "answer": 0,
+   "explain": "Create accounts in your company’s name, and give the agency an access that you can remove."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:11",
+   "unitId": "mkt-agency-1",
+   "prompt": "You paid €4,000 for a logo. The contract says nothing about rights. In France, what is true?",
+   "choices": [
+    "Paying is not enough: a written transfer of rights is needed",
+    "Paying is enough: the logo belongs to you for any type of use",
+    "The logo belongs to everyone as soon as it has been published",
+    "The rights are transferred automatically after a year of use"
+   ],
+   "answer": 0,
+   "explain": "List the uses, the duration, the countries and the media. Do it before the work starts."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:12",
+   "unitId": "mkt-agency-1",
+   "prompt": "A monthly contract mentions “social media management”. After three months, each side feels cheated. Why?",
+   "choices": [
+    "The content was not precise: number of posts, corrections, times",
+    "The price was not a round number, which always creates a doubt",
+    "A monthly contract is not suitable for any type of agency work",
+    "The agency should have offered twice as many posts for free"
+   ],
+   "answer": 0,
+   "explain": "A clear scope avoids most conflicts, and makes it easier to quote additional requests."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:13",
+   "unitId": "mkt-agency-1",
+   "prompt": "A client asks for “one more small version”, for the eleventh time. What should the agency do?",
+   "choices": [
+    "Say that it is outside the scope and offer a quote or an exchange",
+    "Do it without a word, then lower the quality of the next jobs",
+    "Refuse to answer until the end of the contract has been reached",
+    "Do it, then add a surprise to the invoice at the end of the year"
+   ],
+   "answer": 0,
+   "explain": "Scope creep is dealt with early and calmly. Saying nothing damages the relationship more than a clear answer."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:14",
+   "unitId": "mkt-agency-1",
+   "prompt": "Which feedback helps a creative team the most?",
+   "choices": [
+    "“Parents will miss the price, which is their first question.”",
+    "“I showed it to my cousin, who does not like the blue much.”",
+    "“Make the logo bigger, the text red and move the photo.”",
+    "“It is not quite there yet, please try something with more wow.”"
+   ],
+   "answer": 0,
+   "explain": "It names the target and the problem. The team can then find the best solution."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:15",
+   "unitId": "mkt-agency-1",
+   "prompt": "Four agencies present their work. The most brilliant speaker wins everyone over. How do you stay objective?",
+   "choices": [
+    "Score each one alone on criteria set beforehand, then discuss",
+    "Vote by a show of hands right after the best presentation",
+    "Choose the cheapest one, since price is the only real fact",
+    "Ask the four agencies to vote for one another in secret"
+   ],
+   "answer": 0,
+   "explain": "The scorecard protects you from the halo effect. Also ask to meet the people who will do the work."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-agency-1:x:16",
+   "unitId": "mkt-agency-1",
+   "prompt": "In France, an agency buys space for you and obtains a 15% discount from the media. What should happen?",
+   "choices": [
+    "The discount appears on the invoice sent to you",
+    "The agency keeps it without mentioning it to you",
+    "The media pays it in cash to the agency’s manager",
+    "It is shared equally between all of the agency’s clients"
+   ],
+   "answer": 0,
+   "explain": "The Sapin law requires transparency. The agency may keep part of it only if your contract says so."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:11",
+   "unitId": "mkt-finance-1",
+   "prompt": "Sales: €100,000. Products: €60,000. Rent and salaries: €25,000. Marketing: €10,000. What is the operating result?",
+   "choices": [
+    "€5,000",
+    "€40,000",
+    "€15,000",
+    "€30,000"
+   ],
+   "answer": 0,
+   "explain": "Gross profit is 40,000. Minus 25,000 and 10,000, there is €5,000 left: a small overspend on ads would erase it."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:12",
+   "unitId": "mkt-finance-1",
+   "prompt": "Stock: €30,000. Customers owe you €20,000. You owe suppliers €15,000. What is the working capital need?",
+   "choices": [
+    "€35,000",
+    "€65,000",
+    "€50,000",
+    "€5,000"
+   ],
+   "answer": 0,
+   "explain": "30,000 + 20,000 - 15,000 = 35,000. This money must be found even if the company makes a profit.",
+   "variants": [
+    {
+     "prompt": "A successful promotion doubles sales, but customers pay after 60 days and suppliers want their money after 30. What is the danger?",
+     "choices": [
+      "A lack of cash, despite the profit",
+      "A fall in the turnover of the year",
+      "A profit that is too large to be declared",
+      "A stock that sells too slowly for the shop"
+     ],
+     "answer": 0,
+     "explain": "Growth must be financed. Tell finance before the promotion, not after."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:13",
+   "unitId": "mkt-finance-1",
+   "prompt": "A project costs €10,000. It brings in €1,000, then €3,000, then €6,000 a month. When is it paid back?",
+   "choices": [
+    "At the end of month 3",
+    "At the end of month 1",
+    "At the end of month 10",
+    "At the end of month 6"
+   ],
+   "answer": 0,
+   "explain": "1,000 + 3,000 + 6,000 = 10,000. Dividing by the first month would have suggested 10 months."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:14",
+   "unitId": "mkt-finance-1",
+   "prompt": "At a rate of 5%, what is €1,000 received in one year worth today?",
+   "choices": [
+    "€952",
+    "€1,050",
+    "€1,000",
+    "€950"
+   ],
+   "answer": 0,
+   "explain": "1,000 / 1.05 = 952. Subtracting 5% gives 950, which is close but not the right method."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:15",
+   "unitId": "mkt-finance-1",
+   "prompt": "The yearly budget was €500,000 of sales. In June, everything points to €440,000. What do you do?",
+   "choices": [
+    "Update the forecast and propose actions now",
+    "Keep saying €500,000 until the end of December",
+    "Change the original budget to hide the difference",
+    "Stop measuring sales until things get better"
+   ],
+   "answer": 0,
+   "explain": "The budget stays as a reference and the forecast changes. Finance prefers bad news early to a surprise."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:16",
+   "unitId": "mkt-finance-1",
+   "prompt": "You have spent €80,000 on a tool that nobody uses. Finishing it costs €40,000 more. What do you compare?",
+   "choices": [
+    "The €40,000 to come with what the tool would really bring",
+    "The €120,000 in total with the price of a cheaper tool",
+    "The €80,000 already spent with the budget of last year",
+    "Nothing: with €80,000 spent, stopping is not possible"
+   ],
+   "answer": 0,
+   "explain": "The €80,000 is gone in both cases. Only future costs and gains matter."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-finance-1:x:17",
+   "unitId": "mkt-finance-1",
+   "prompt": "Which sentence is the most likely to convince a finance director?",
+   "choices": [
+    "“€50,000 returns €70,000 of margin in 14 months; €45,000 at worst.”",
+    "“This campaign will generate 12 million views and a lot of buzz.”",
+    "“All of our competitors do it, so we absolutely have to do it too.”",
+    "“Our community loves this type of content, and so does the team.”"
+   ],
+   "answer": 0,
+   "explain": "Amount, margin, time and a cautious case: it can be compared with other uses of the same money."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-case-1:x:7",
+   "unitId": "mkt-case-1",
+   "title": "The trial that does not convert",
+   "scenario": "You sell a scheduling app to hair salons. 600 trials a month without a card, 24 of which become customers. Only 90 salons add their first appointment during the trial.",
+   "steps": [
+    {
+     "prompt": "What is the conversion rate from trial to customer?",
+     "choices": [
+      "4%",
+      "15%",
+      "26.7%",
+      "24%"
+     ],
+     "answer": 0,
+     "feedback": "24 / 600 = 4%. Among the 90 salons that added an appointment, 24 / 90 = 26.7% become customers."
+    },
+    {
+     "prompt": "Where is the main loss?",
+     "choices": [
+      "Before the first appointment: only 15% get that far",
+      "After the trial, because 24 customers is too few to survive",
+      "Before the sign-up, because 600 trials is too low a number",
+      "At the payment page, because salons do not like to pay"
+     ],
+     "answer": 0,
+     "feedback": "90 / 600 = 15%. Those who use the app convert well, but most never reach that point."
+    },
+    {
+     "prompt": "What do you test first?",
+     "choices": [
+      "Create the first appointment together, right after the sign-up",
+      "Double the ad budget to reach 1,200 trials every month",
+      "Extend the trial from 14 to 60 days for all of the salons",
+      "Lower the price of the app by half for all new customers"
+     ],
+     "answer": 0,
+     "feedback": "You shorten the time to value. More trials or more time would not solve the difficult start."
+    }
+   ],
+   "explain": "Look for the step where most people stop, then help them over it before paying for more traffic."
+  },
+  {
+   "kind": "case",
+   "key": "mkt-case-1:x:8",
+   "unitId": "mkt-case-1",
+   "title": "The influencer code",
+   "scenario": "A cosmetics brand pays a creator €3,000. Her code is used 100 times, with an average basket of €50 before tax and a margin of 60% before the 10% discount. 40 of the uses come from a coupon site.",
+   "steps": [
+    {
+     "prompt": "What margin is left on an order after the discount?",
+     "choices": [
+      "€25",
+      "€30",
+      "€45",
+      "€20"
+     ],
+     "answer": 0,
+     "feedback": "50 x 0.60 = €30. The 10% discount costs €5, so €25 remains."
+    },
+    {
+     "prompt": "If you count the 100 orders, has the campaign paid for itself?",
+     "choices": [
+      "No: €2,500 of margin for €3,000 spent",
+      "Yes: €5,000 of sales for €3,000 spent",
+      "Yes: 100 orders is a very good number",
+      "No: €1,500 of margin for €3,000 spent"
+     ],
+     "answer": 0,
+     "feedback": "100 x 25 = 2,500. Sales are not margin. And 40 orders probably do not come from her."
+    },
+    {
+     "prompt": "What do you do before deciding whether to work with her again?",
+     "choices": [
+      "Ask new customers how they found you, and compare new buyers",
+      "Sign for a year right away, since the code was used 100 times",
+      "Publish her figures to encourage other creators to do better",
+      "Judge the campaign on the number of likes under her videos"
+     ],
+     "answer": 0,
+     "feedback": "Some buyers saw her and forgot the code. Asking them completes the picture in both directions."
+    }
+   ],
+   "explain": "A code gives a clue, not the truth. Think in margin, remove what does not come from the creator, and look for what the code misses."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:11",
+   "unitId": "mkt-trade-1",
+   "prompt": "Your product is in 30% of stores, but these stores make 65% of the category’s sales. What is true?",
+   "choices": [
+    "Numeric distribution 30%, weighted distribution 65%",
+    "Numeric distribution 65%, weighted distribution 30%",
+    "Both are at 47.5%, which is the average of the two",
+    "Weighted distribution cannot be higher than numeric"
+   ],
+   "answer": 0,
+   "explain": "You are present in the stores that matter. Winning many small shops would bring less."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:12",
+   "unitId": "mkt-trade-1",
+   "prompt": "Normal sales: 1,000 packs a week. During a promotion: 1,800. In the following weeks: 500 fewer in total. What was really gained?",
+   "choices": [
+    "300 packs",
+    "800 packs",
+    "1,300 packs",
+    "1,800 packs"
+   ],
+   "answer": 0,
+   "explain": "800 more, then 500 fewer: people had stocked up. Then compare the margin of these 300 packs with the cost of the discount."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:13",
+   "unitId": "mkt-trade-1",
+   "prompt": "A brand delivered 10,000 units to a chain. Two months later, 2,000 have been sold. What does the brand do?",
+   "choices": [
+    "Work on sales in store, because sell-out does not follow",
+    "Celebrate, because the 10,000 units have been invoiced",
+    "Deliver 10,000 more, so that the shelf looks fuller",
+    "Do nothing, because sell-out concerns only the retailer"
+   ],
+   "answer": 0,
+   "explain": "Unsold stock blocks new orders and may cost you your place on the shelf."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:14",
+   "unitId": "mkt-trade-1",
+   "prompt": "Your brand makes 20% of the category’s sales but has 12% of the shelf. How do you present this to the retailer?",
+   "choices": [
+    "With the gain expected for the whole category",
+    "By demanding 20% of the shelf, as a legal right",
+    "By offering to pay for the space in secret",
+    "By asking for the rivals to be withdrawn"
+   ],
+   "answer": 0,
+   "explain": "The retailer thinks in terms of category. Show that better balanced space reduces empty shelves and increases total sales."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:15",
+   "unitId": "mkt-trade-1",
+   "prompt": "A child chooses a cereal for its taste, the parent buys it. What do you put on the front of the pack?",
+   "choices": [
+    "Something for both: pleasure and a reassurance for parents",
+    "Only a cartoon character, because the child will eat it",
+    "Only the nutritional table, because the parent will pay",
+    "Only the price, because everyone looks at it in the store"
+   ],
+   "answer": 0,
+   "explain": "The consumer wants it, the shopper agrees to buy it. A good pack speaks to both."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:16",
+   "unitId": "mkt-trade-1",
+   "prompt": "A shampoo is offered at 45% off in a French supermarket. What do you say?",
+   "choices": [
+    "It is above the 40% cap for hygiene products",
+    "It is allowed, as the caps concern only food",
+    "It is allowed, as the cap for shampoo is 50%",
+    "It is allowed, if the product is a private label"
+   ],
+   "answer": 0,
+   "explain": "Since the law of 2025, the cap is 40% for these products and remains at 34% for food."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-trade-1:x:17",
+   "unitId": "mkt-trade-1",
+   "prompt": "You sign an agreement with the national center of a group of independent owners. What do you plan next?",
+   "choices": [
+    "Visits to stores, as each owner keeps some freedom",
+    "Nothing, as all of the stores will now have to stock you",
+    "A lawsuit, as some of the stores will not order",
+    "A price rise, as the listing is now guaranteed"
+   ],
+   "answer": 0,
+   "explain": "In these groups, the decision is also made locally. Your sales force makes the difference."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-retailmedia-1:x:11",
+   "unitId": "mkt-retailmedia-1",
+   "prompt": "Retailer A shows a ROAS of 5 over 30 days, retailer B a ROAS of 4 over 14 days. Which one is better?",
+   "choices": [
+    "You cannot tell until the windows are the same",
+    "A, because 5 is higher than 4 whatever the days",
+    "B, because a shorter window is always better",
+    "They are equal, since 5 / 30 is close to 4 / 14"
+   ],
+   "answer": 0,
+   "explain": "Ask for the same window, the same products counted, and the share of new buyers."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-retailmedia-1:x:12",
+   "unitId": "mkt-retailmedia-1",
+   "prompt": "You pay to appear first when people type the name of your own brand. ROAS: 12. What do you check?",
+   "choices": [
+    "What happens to sales when you stop in some regions",
+    "Whether you can double the bid to reach a ROAS of 24",
+    "Whether the ad has at least five different colors",
+    "Nothing, because a ROAS of 12 speaks for itself"
+   ],
+   "answer": 0,
+   "explain": "Many of these people would have bought anyway. Only a comparison shows the incremental share.",
+   "variants": [
+    {
+     "prompt": "After stopping in half of the regions, sales there fall by 3%. What do you conclude?",
+     "choices": [
+      "The ad brings little, so part of the money can go elsewhere",
+      "The ad brings in all the sales, so the budget must be doubled",
+      "The test has failed, as sales should have fallen to zero",
+      "The brand is in danger, as it has lost 3% of its customers"
+     ],
+     "answer": 0,
+     "explain": "Put this money into general searches, where people have not chosen a brand yet. Watch what rivals do on your name."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-retailmedia-1:x:13",
+   "unitId": "mkt-retailmedia-1",
+   "prompt": "Your product page has one blurry photo, two reviews and stock for three days. You have €5,000 for ads. What first?",
+   "choices": [
+    "Improve the page and the stock, then advertise",
+    "Spend it all quickly, before the stock runs out",
+    "Buy reviews so that there are at least fifty",
+    "Lower the price to zero to attract more reviews"
+   ],
+   "answer": 0,
+   "explain": "Paying for clicks to a weak page wastes money. Buying reviews is illegal."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-retailmedia-1:x:14",
+   "unitId": "mkt-retailmedia-1",
+   "prompt": "An ad for a shampoo is credited with €10,000 of sales, €4,000 of which is for other products of the brand. What do you report?",
+   "choices": [
+    "€6,000 for the shampoo and €4,000 of halo, shown separately",
+    "€10,000 for the shampoo, without going into further detail",
+    "€4,000 only, because halo sales are the only new ones",
+    "€14,000 in total, by adding the halo to the first figure"
+   ],
+   "answer": 0,
+   "explain": "The two are interesting, but mixing them exaggerates the effect on the product advertised."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-retailmedia-1:x:15",
+   "unitId": "mkt-retailmedia-1",
+   "prompt": "Of 1,000 orders attributed to your ads, 180 come from people who had not bought your brand for a year. What does it tell you?",
+   "choices": [
+    "18% are new to the brand on this store",
+    "82% are new to the brand on this store",
+    "180% growth in the number of customers",
+    "18% of all customers will never come back"
+   ],
+   "answer": 0,
+   "explain": "180 / 1,000 = 18%. The rest are existing buyers, some of whom would have bought anyway."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-retailmedia-1:x:16",
+   "unitId": "mkt-retailmedia-1",
+   "prompt": "You prepare your first live sale. Which plan is the best?",
+   "choices": [
+    "Three products, demonstrations, one offer, someone for comments",
+    "Forty products shown for thirty seconds each, without a break",
+    "A one-hour reading of the product sheets, with the sound off",
+    "A surprise broadcast at 4 a.m. so as to have no competition"
+   ],
+   "answer": 0,
+   "explain": "Few products, shown well and with enough stock. Announce the time in advance."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:11",
+   "unitId": "mkt-pr-1",
+   "prompt": "Which subject is the most likely to interest a local journalist?",
+   "choices": [
+    "“Rents down 8% in the city, based on 40,000 ads”",
+    "“Our company is delighted to be ten years old”",
+    "“Our new website is now more modern and fluid”",
+    "“Our sales director has been given a promotion”"
+   ],
+   "answer": 0,
+   "explain": "It is new, local, backed by figures and useful to readers. The others mainly interest the company."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:12",
+   "unitId": "mkt-pr-1",
+   "prompt": "You tell a journalist something, then add: “That was off the record.” What can happen?",
+   "choices": [
+    "It may be published, since nothing was agreed beforehand",
+    "It cannot be published, since the magic words were said",
+    "The journalist must delete their notes in front of you",
+    "It can be published, but only in a foreign newspaper"
+   ],
+   "answer": 0,
+   "explain": "The agreement comes before the information. The simplest rule is to say only what you would accept to read."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:13",
+   "unitId": "mkt-pr-1",
+   "prompt": "“We are sorry if some people felt offended, but our intentions were good.” What is wrong?",
+   "choices": [
+    "It doubts the harm and looks for excuses",
+    "It is far too short to be published online",
+    "It should have been signed by a lawyer",
+    "It admits too much and will cost money"
+   ],
+   "answer": 0,
+   "explain": "“If” and “but” cancel the apology. Name the facts, recognize the effect, and say what changes.",
+   "variants": [
+    {
+     "prompt": "You charged 312 customers twice. Which message is best?",
+     "choices": [
+      "“We charged 312 of you twice. The refund is made tomorrow.”",
+      "“A technical incident may have affected some operations.”",
+      "“Our bank had a problem, for which we are not to blame.”",
+      "“Mistakes happen, and we thank you for understanding.”"
+     ],
+     "answer": 0,
+     "explain": "A fact, a figure, a repair and a date. Then explain what prevents it from happening again."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:14",
+   "unitId": "mkt-pr-1",
+   "prompt": "A false rumor says that your bread contains plastic. You have laboratory analyses. What do you do?",
+   "choices": [
+    "Deny it clearly and publish the evidence",
+    "Apologize, so as to calm everyone down",
+    "Say nothing at all, since the rumor is untrue",
+    "Attack the first person who shared it"
+   ],
+   "answer": 0,
+   "explain": "When the accusation is false, a denial with proof is right. An apology would confirm the rumor."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:15",
+   "unitId": "mkt-pr-1",
+   "prompt": "An agency reports: “Your articles are worth €400,000 in ad space.” What do you ask for?",
+   "choices": [
+    "What they changed: messages repeated, visits, requests",
+    "The same calculation with the prices of television ads",
+    "A higher figure, by including the photos in the total",
+    "Payment of the €400,000 to the company’s account"
+   ],
+   "answer": 0,
+   "explain": "An article is not an ad, and its value cannot be found in a price list. Look at the content and its effects."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:16",
+   "unitId": "mkt-pr-1",
+   "prompt": "Saturday evening, a serious problem spreads online. Nobody knows who can publish on the accounts. What was missing?",
+   "choices": [
+    "A crisis plan with roles, contacts and access",
+    "A younger team, since it would have been faster",
+    "An agency that posts ten messages every hour",
+    "A larger number of followers on each network"
+   ],
+   "answer": 0,
+   "explain": "Prepare it when all is well, on two pages, and test it. A plan discovered during the crisis is useless."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-pr-1:x:17",
+   "unitId": "mkt-pr-1",
+   "prompt": "You have promised an exclusive to a daily newspaper. A television channel asks for the same news. What do you say?",
+   "choices": [
+    "That it will be available after the first publication",
+    "That it is an exclusive for them as well, in secret",
+    "That there is no news, and that they are mistaken",
+    "That they can have it if they pay for a few ads"
+   ],
+   "answer": 0,
+   "explain": "Keeping your word matters more than one article. Offer them another angle or an interview for the next day."
   }
  ]
 }

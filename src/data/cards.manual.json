@@ -7757,6 +7757,1506 @@
    "alts": [
     "Why you should test a psychological “law” with your own customers."
    ]
+  },
+  {
+   "id": "marketing-x-personal-data",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "debutant",
+   "term": "Personal data",
+   "definition": "Any information that identifies a person, directly or by combining several elements: name, email, phone, customer number, IP address, location, photo.",
+   "example": "“Woman, 47, baker, lives in this village of 300 people”: no name, but everyone knows who it is.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Everything that can lead back to a human being."
+   ]
+  },
+  {
+   "id": "marketing-x-valid-consent",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Valid consent",
+   "definition": "An agreement that is free, specific, informed and given by a clear action. The person must be able to withdraw it as easily as they gave it, and you must be able to prove it.",
+   "example": "An empty box to tick for the newsletter, separate from the general terms of sale.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A real yes: chosen, understood, provable, and easy to take back."
+   ]
+  },
+  {
+   "id": "marketing-x-legitimate-interest",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "avance",
+   "term": "Legitimate interest",
+   "definition": "A legal basis that allows some uses without consent, if the interest of the company is real, the use is necessary, and the rights of people do not weigh more. People must be informed and able to object.",
+   "example": "Preventing payment fraud on a store: useful, expected by customers and limited.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Balancing what the company needs against what people can reasonably expect."
+   ]
+  },
+  {
+   "id": "marketing-x-data-minimization",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Data minimization",
+   "definition": "Collecting only what is needed for the stated purpose. A field “just in case” is not justified, and each extra piece of data adds a risk.",
+   "example": "To send a newsletter, the email is enough: no date of birth, no phone number.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Asking only for what you will really use."
+   ]
+  },
+  {
+   "id": "marketing-x-retention-periods",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Retention period",
+   "definition": "How long each type of data is kept, decided in advance and linked to the purpose. Afterwards, the data is deleted, made anonymous, or archived if a law requires it.",
+   "example": "Invoices are kept for ten years for accounting, but not the browsing history of the customer.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "An end date set for each type of information you hold."
+   ]
+  },
+  {
+   "id": "marketing-x-phone-consent-proof",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Proof of phone consent",
+   "definition": "In France, a company that calls consumers to sell must be able to show who agreed, when, how, for which company and which subject. The agreement lasts one year at most.",
+   "example": "A file bought with the note “all opt-in”, but no date and no wording: unusable.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Being able to show that the person agreed to be called."
+   ]
+  },
+  {
+   "id": "marketing-x-data-processor-contract",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "avance",
+   "term": "Data processor contract",
+   "definition": "The contract required by the GDPR with any supplier that handles personal data on your behalf: purposes, security, subcontractors, location, deletion at the end.",
+   "example": "Your email tool, your host and your call center are all processors.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Written rules for suppliers that work with your customers’ data."
+   ]
+  },
+  {
+   "id": "marketing-x-data-breach",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Data breach",
+   "definition": "Personal data lost, stolen, changed or seen by the wrong people. If there is a risk for them, the CNIL must be informed within 72 hours, and the people themselves if the risk is high.",
+   "example": "A customer file sent by mistake to the wrong mailing list.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When information about people gets out or is lost."
+   ]
+  },
+  {
+   "id": "marketing-x-cnil-sanctions",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "CNIL sanctions",
+   "definition": "The French authority can order a correction, publish its decision and impose a fine of up to 4% of worldwide turnover or €20 million, whichever is higher. Cookies and prospecting are among its regular subjects.",
+   "example": "In September 2025: €325 million for Google and €150 million for Shein, cookies being involved in both cases.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What a company risks in France when it does not respect personal data."
+   ]
+  },
+  {
+   "id": "marketing-x-sales-periods-soldes",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Sales periods in France",
+   "definition": "The “soldes” take place twice a year, on dates set by law. They are the usual time when a store may sell at a loss, on goods already offered for at least a month. Outside them, the word cannot be used.",
+   "example": "In April, “Spring soldes” is not allowed; “Spring promotion” is.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Two official periods each year for selling off stock."
+   ]
+  },
+  {
+   "id": "marketing-x-fake-reviews",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Fake reviews",
+   "definition": "Writing, buying or ordering false opinions, or hiding bad ones, is a misleading practice. A site must also say whether and how it checks that reviews come from real customers.",
+   "example": "An agency offers “50 five-star reviews for €200”: both the seller and the buyer are at risk.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Invented or sorted opinions that deceive customers."
+   ]
+  },
+  {
+   "id": "marketing-x-green-claims-in-france",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "avance",
+   "term": "Green claims in France",
+   "definition": "French law already bans phrases such as “biodegradable” or “environmentally friendly” on a product or its packaging, and punishes misleading claims. The European directive adds rules on vague claims and labels.",
+   "example": "“Respects nature” on a bottle: remove it, and write “bottle made of 100% recycled plastic”, if it is true.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What French rules already forbid when a brand talks about the environment."
+   ]
+  },
+  {
+   "id": "marketing-x-influencer-contract-threshold",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "avance",
+   "term": "Contents of an influencer contract",
+   "definition": "In France, a required written contract must state who the parties are, the task, the pay or the value of gifts, the rights and duties, and that French law applies when the French public is targeted.",
+   "example": "A two-line private message does not contain any of these elements.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What must be written in the agreement between a brand and a creator."
+   ]
+  },
+  {
+   "id": "marketing-x-shared-liability-of-brand-and-creator",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Shared liability",
+   "definition": "In France, the brand, the creator and their agent can all be held responsible for damage caused to others when they carry out an influencer contract.",
+   "example": "The creator forgets the ad mention: the brand cannot simply say “it was not us”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A brand also answers for what its paid creators publish."
+   ]
+  },
+  {
+   "id": "marketing-x-ai-content-marking",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "avance",
+   "term": "Marking of AI content",
+   "definition": "In the EU, providers of generative AI tools must add a machine-readable mark to what they produce. Tools already on the market before August 2026 had until 2 December 2026. This is separate from telling the public about a deepfake.",
+   "example": "The mark hidden in the file helps software detect it; the visible mention informs people.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A technical signature added by the tool, so that software can recognize generated content."
+   ]
+  },
+  {
+   "id": "marketing-x-contests-and-prize-draws",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Contests and prize draws",
+   "definition": "Games organized to promote a brand. Rules must be easy to find: dates, conditions, prizes, how winners are chosen. A hidden condition or a prize never given is a misleading practice.",
+   "example": "“Win a trip” without saying that a purchase is required: the condition must be visible at once.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Promotional games with clear rules and prizes that are really given."
+   ]
+  },
+  {
+   "id": "marketing-x-image-rights",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Image rights",
+   "definition": "A recognizable person must agree to the use of their image. The agreement should state the media, the purpose, the duration and the countries. For a child, the parents must agree.",
+   "example": "A customer smiles at your camera: this does not mean “yes” to a poster in the subway.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Permission needed to use someone’s face or figure."
+   ]
+  },
+  {
+   "id": "marketing-x-copyright-in-marketing",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Copyright in marketing",
+   "definition": "Photos, texts, music, fonts and drawings belong to their authors, even when they are easy to find online. You need a license, and must respect its limits.",
+   "example": "“Free for personal use” does not allow you to use a font on packaging.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Works found online are not free to use for a brand."
+   ]
+  },
+  {
+   "id": "marketing-x-arpp",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "debutant",
+   "term": "ARPP",
+   "definition": "The French advertising self-regulatory body. It writes ethical rules, advises before publication and must give an opinion on television ads before they are shown. It does not replace the law or the courts.",
+   "example": "A brand asks for advice on a joke in its ad before it goes on air.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The French advertising profession’s own organization for ethics."
+   ]
+  },
+  {
+   "id": "marketing-x-food-and-health-claims",
+   "subject": "marketing",
+   "topic": "droit",
+   "level": "intermediaire",
+   "term": "Health claims on food",
+   "definition": "In the EU, a food product can only use health claims from an authorized list, under set conditions. Saying that a food prevents, treats or cures a disease is forbidden.",
+   "example": "“Calcium is needed for normal bones” can be allowed; “Prevents flu” cannot.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What a food brand may and may not say about health."
+   ]
+  },
+  {
+   "id": "marketing-x-disability-and-digital-use",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Permanent, temporary, situational",
+   "definition": "A difficulty can last for life, for a few weeks, or only in a given situation. A solution made for one group therefore helps many other people.",
+   "example": "One arm, a broken arm, a baby in one’s arms: all three need to use the screen with one hand.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Three kinds of difficulty that call for the same good design."
+   ]
+  },
+  {
+   "id": "marketing-x-rgaa-version-5",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "avance",
+   "term": "RGAA 5",
+   "definition": "The next version of the French reference, prepared to take WCAG 2.2 into account. The State announced its publication for the end of 2026 and a binding decree in 2027. Until then, version 4.1.2 remains the reference.",
+   "example": "An audit planned this month is done with 4.1.2, not postponed.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The upcoming update of the French accessibility reference, to follow on the official site."
+   ]
+  },
+  {
+   "id": "marketing-x-accessibility-statement",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Accessibility statement",
+   "definition": "A public page that says how far a site complies, which contents are not accessible, and how to report a problem or ask for help.",
+   "example": "In the footer: “Accessibility: partially compliant”, with a link to the details and a contact.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The page where a site honestly describes its level of accessibility."
+   ]
+  },
+  {
+   "id": "marketing-x-wcag-levels",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "WCAG levels",
+   "definition": "Three levels of requirements: A is the minimum, AA the usual target of laws and contracts, AAA the most demanding, rarely possible for a whole site.",
+   "example": "Contrast for normal text: 4.5 to 1 at AA, 7 to 1 at AAA.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A, AA and AAA, from the basic to the most demanding."
+   ]
+  },
+  {
+   "id": "marketing-x-decorative-image",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Decorative image",
+   "definition": "An image that brings no information, such as a line or a background shape. Its alternative text is left empty on purpose, so that screen readers skip it.",
+   "example": "A small wave between two paragraphs: nothing useful to announce.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A purely visual element that screen readers should ignore."
+   ]
+  },
+  {
+   "id": "marketing-x-colour-alone",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Color alone",
+   "definition": "Information must never be given by color only. Add a word, an icon or a shape, because some people do not distinguish certain colors.",
+   "example": "“The fields in red are required” becomes “Required” written next to each field.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Red or green is not enough: say it another way too."
+   ]
+  },
+  {
+   "id": "marketing-x-focus-visible",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Visible focus",
+   "definition": "The outline that shows which link, button or field is active when moving with the keyboard. Removing it for the sake of appearance leaves people lost.",
+   "example": "Press Tab several times: can you always tell where you are?",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Seeing where you are on a page without a mouse."
+   ]
+  },
+  {
+   "id": "marketing-x-heading-structure",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "intermediaire",
+   "term": "Heading structure",
+   "definition": "Titles marked as real headings, in a logical order: one main title, then sections, then subsections. Screen reader users jump from one to the next to find what they want.",
+   "example": "Large bold text looks like a title, but a screen reader reads it as an ordinary sentence.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A true outline of the page, not only bigger letters."
+   ]
+  },
+  {
+   "id": "marketing-x-link-text",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Link text",
+   "definition": "The words of a link must say where it leads, even when read out of context. Screen readers can display a list of all the links on a page.",
+   "example": "Ten times “click here” says nothing; “Download the 2027 price list” does.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Naming the destination in the link itself."
+   ]
+  },
+  {
+   "id": "marketing-x-form-labels-and-errors",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "intermediaire",
+   "term": "Form labels and errors",
+   "definition": "Each field has a visible label that remains when you type, and each error says in words which field is wrong and how to correct it.",
+   "example": "“Email: the @ sign is missing” rather than a simple red border.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Clear names for the fields, and clear explanations when something is wrong."
+   ]
+  },
+  {
+   "id": "marketing-x-captions-and-transcripts",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "debutant",
+   "term": "Captions and transcripts",
+   "definition": "Captions display speech and useful sounds in time with a video. A transcript gives the whole content as text, which suits podcasts and can be searched.",
+   "example": "“[A door slams]” matters to understand why the actor turns around.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Written versions of what is said and heard."
+   ]
+  },
+  {
+   "id": "marketing-x-accessible-emails-and-social-posts",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "intermediaire",
+   "term": "Accessible emails and posts",
+   "definition": "Real text rather than one large image, descriptions for images, good contrast, few emojis, and a capital letter for each word of a hashtag so that it is read correctly.",
+   "example": "“#SummerInParis” is read as three words, “#summerinparis” often is not.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The same care for newsletters and social networks as for a site."
+   ]
+  },
+  {
+   "id": "marketing-x-accessibility-overlay-limits",
+   "subject": "marketing",
+   "topic": "accessibilite",
+   "level": "intermediaire",
+   "term": "Limits of overlays",
+   "definition": "Tools added to a site in one line of code cannot correct everything: missing descriptions, forms, keyboard use. They do not make a site compliant, and may get in the way of screen readers.",
+   "example": "The button changes the text size, but the payment form still does not work with a keyboard.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why an add-on does not replace real corrections."
+   ]
+  },
+  {
+   "id": "marketing-x-champion-and-blocker",
+   "subject": "marketing",
+   "topic": "gtm",
+   "level": "intermediaire",
+   "term": "Champion and blocker",
+   "definition": "The champion wants your solution and defends it internally. The blocker slows it down, often for good reasons such as security, workload or budget. You must help the first and answer the second.",
+   "example": "The manager is convinced, but IT fears for the data: send her a security file to pass on.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "In a client company, the person who pushes your project and the one who holds it back."
+   ]
+  },
+  {
+   "id": "marketing-x-hybrid-motion",
+   "subject": "marketing",
+   "topic": "gtm",
+   "level": "intermediaire",
+   "term": "Hybrid sales motion",
+   "definition": "Letting small customers sign up alone, and having salespeople contact the accounts whose use shows a larger need.",
+   "example": "Twelve people from the same company use the free version: a salesperson offers a team plan.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Self-service to start, a salesperson when the stakes are higher."
+   ]
+  },
+  {
+   "id": "marketing-x-launch-checklist",
+   "subject": "marketing",
+   "topic": "gtm",
+   "level": "intermediaire",
+   "term": "Launch checklist",
+   "definition": "Everything to be ready before the date: message, page, price, trained salespeople, informed support, measurement, and a plan if something breaks.",
+   "example": "The ad is online, but the support team discovers the product through customers’ questions.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The list of points to verify before announcing a product."
+   ]
+  },
+  {
+   "id": "marketing-x-beachhead-market",
+   "subject": "marketing",
+   "topic": "gtm",
+   "level": "intermediaire",
+   "term": "Beachhead market",
+   "definition": "The first small market in which you focus everything in order to become the reference, before moving to the next one. It must be reachable, share the same problem and talk among itself.",
+   "example": "Scheduling software only for dentists in one region, then for all medical offices.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Winning one narrow segment first, then expanding from there."
+   ]
+  },
+  {
+   "id": "marketing-x-product-positioning-in-b2b",
+   "subject": "marketing",
+   "topic": "gtm",
+   "level": "intermediaire",
+   "term": "B2B positioning by alternative",
+   "definition": "Defining a product in relation to what the customer would do without it: a spreadsheet, an intern, a rival, or nothing. The real opponent is often the habit.",
+   "example": "“Better than your spreadsheet as soon as you have more than five vehicles.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Explaining your value compared with what people use today."
+   ]
+  },
+  {
+   "id": "marketing-x-media-brief",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "debutant",
+   "term": "Media brief",
+   "definition": "The page that starts a media plan: objective, target, budget, dates, regions, message, formats available, and how success will be judged.",
+   "example": "“Reach 60% of parents aged 25 to 44 in Brittany before 1 September, €80,000, two 20-second videos.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What the person building the plan must know before choosing media."
+   ]
+  },
+  {
+   "id": "marketing-x-cpm-comparison-across-media",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "intermediaire",
+   "term": "Comparing CPMs",
+   "definition": "The cheapest cost per thousand is not always the best: compare the share of the real target, the visibility, the length of attention and the context.",
+   "example": "Banner: €2 but barely seen. Cinema: €60, large screen, attentive audience.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Judging a price per thousand contacts together with the quality of each contact."
+   ]
+  },
+  {
+   "id": "marketing-x-adstock-and-carryover",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "avance",
+   "term": "Adstock",
+   "definition": "The effect of an ad that continues after the end of the campaign and fades little by little. Judging results on the last day only underestimates media that build memory.",
+   "example": "If half of the effect remains each week: 100, then 50, 25, 12.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The memory of advertising, which weakens over time."
+   ]
+  },
+  {
+   "id": "marketing-x-media-saturation-curve",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "avance",
+   "term": "Saturation curve",
+   "definition": "The curve linking spending to results: the first euros bring a lot, then each additional euro brings less, as you reach the same people again.",
+   "example": "From €0 to €10,000: 200 sales. From €10,000 to €20,000: only 60 more.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why doubling a budget does not double sales."
+   ]
+  },
+  {
+   "id": "marketing-x-media-laydown-and-seasonality",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "intermediaire",
+   "term": "Media calendar",
+   "definition": "Placing the spending over the year according to the moments when people buy, the prices of media, stock levels and what rivals do. A little before the peak is often better than during it.",
+   "example": "Garden furniture: visible from March, when people start to compare, rather than in July.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Deciding in which weeks the money will be spent."
+   ]
+  },
+  {
+   "id": "marketing-x-budget-setting-methods",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "intermediaire",
+   "term": "Budget methods",
+   "definition": "Several ways to set a budget: a percentage of sales, the same as rivals, what is left over, or starting from the objective and calculating what it costs. The last one is the most logical.",
+   "example": "Goal: 500 customers. Expected cost: €80 each. Budget: €40,000.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How to decide on the total amount to spend."
+   ]
+  },
+  {
+   "id": "marketing-x-70-20-10-rule",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "intermediaire",
+   "term": "70-20-10 rule",
+   "definition": "A simple way to divide a budget: about 70% on what is proven, 20% on what looks promising, 10% on experiments. It is a guide, not a law.",
+   "example": "€70,000 on search, €20,000 on video, €10,000 on a new network.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Mostly the reliable, some of the promising, a little of the unknown."
+   ]
+  },
+  {
+   "id": "marketing-x-marginal-return-on-ad-spend",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "avance",
+   "term": "Marginal ROAS",
+   "definition": "The additional revenue brought in by the last euros spent, not the average. It is what tells you whether to increase or reduce a channel.",
+   "example": "From €10,000 to €12,000 of spending, revenue goes from €50,000 to €53,000: 3,000 / 2,000 = 1.5.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What the next euro brings in, as opposed to all the euros on average."
+   ]
+  },
+  {
+   "id": "marketing-x-budget-reallocation",
+   "subject": "marketing",
+   "topic": "media",
+   "level": "intermediaire",
+   "term": "Budget reallocation",
+   "definition": "Moving money from a saturated channel to a more useful one, in small steps, while measuring. Large sudden changes make the results impossible to read.",
+   "example": "10% moved from brand search to video, then six weeks of observation.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Shifting part of the spending step by step."
+   ]
+  },
+  {
+   "id": "marketing-x-in-house-versus-agency",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "In-house or agency",
+   "definition": "In-house brings knowledge of the product and speed; an agency brings varied skills and an outside view. Many companies keep the strategy and the data, and entrust the production or a specialty.",
+   "example": "A shop writes its own newsletters, but entrusts its annual film to a studio.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing what your team does and what you hand over."
+   ]
+  },
+  {
+   "id": "marketing-x-pitch-process",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Pitch process",
+   "definition": "Choosing an agency among a few candidates: three or four at most, the same brief, enough time, a meeting with the people who will really work, and compensation if creative work is requested.",
+   "example": "Asking ten agencies for a free campaign: the best ones decline.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A fair competition between a small number of agencies."
+   ]
+  },
+  {
+   "id": "marketing-x-scorecard",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Agency scorecard",
+   "definition": "A grid with criteria and weights defined before the presentations. Each person scores alone, then the group discusses. It limits the effect of a brilliant speaker.",
+   "example": "Understanding of the problem 30%, team 25%, method 20%, price 15%, references 10%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Scoring first, talking next."
+   ]
+  },
+  {
+   "id": "marketing-x-retainer-and-scope",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Scope of a retainer",
+   "definition": "The exact content of a monthly fee: number of deliverables, days, corrections included, response times. Without it, each side imagines something different.",
+   "example": "“Eight posts, two rounds of corrections, one report a month”, not “social media management”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What the monthly price includes, and what it does not."
+   ]
+  },
+  {
+   "id": "marketing-x-scope-creep",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Scope creep",
+   "definition": "Small additional requests that pile up until the work far exceeds what was agreed. A simple rule is needed: each addition is quoted, or replaces something else.",
+   "example": "“Just one more version” eleven times: three days of unpaid work.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A project that grows little by little without anyone deciding it."
+   ]
+  },
+  {
+   "id": "marketing-x-media-rebates",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "avance",
+   "term": "Media rebates",
+   "definition": "Discounts that media grant for the volume bought. In France, for space bought on behalf of an advertiser, they must appear on the invoice, and the agency can keep a share only if the contract provides for it.",
+   "example": "A 15% discount for volume shown on the invoice sent to the advertiser.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Who benefits from the discounts obtained when buying space, and how they are shown."
+   ]
+  },
+  {
+   "id": "marketing-x-account-ownership",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Account ownership",
+   "definition": "The ad accounts, analytics, domain and pages must belong to the advertiser, who gives access to the agency. Otherwise, the history is lost when the contract ends.",
+   "example": "The agency created the ad account in its own name: five years of data stay with it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Keeping the keys to your own tools and data."
+   ]
+  },
+  {
+   "id": "marketing-x-intellectual-property-transfer",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "avance",
+   "term": "Transfer of rights",
+   "definition": "In France, paying for a creation does not automatically transfer the rights. The contract must list each right transferred, the uses, the countries and the duration.",
+   "example": "A logo paid for but without a written transfer: its use on products can be disputed.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The written clause that allows you to use what an agency has created."
+   ]
+  },
+  {
+   "id": "marketing-x-creative-feedback",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Useful feedback",
+   "definition": "Comments that start from the objective and the target, describe the problem and leave the solution to the creators. One person gathers the opinions before sending them.",
+   "example": "“Parents will not see the price” rather than “Make the text bigger and blue”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Pointing out what does not work and why, without redrawing everything."
+   ]
+  },
+  {
+   "id": "marketing-x-quarterly-business-review",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Quarterly review",
+   "definition": "A meeting every three months on the substance: results against objectives, what has been learned, what to stop, priorities for the next quarter. It is not a reading of figures.",
+   "example": "“Video costs twice as much, but brings new customers: we continue until June.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Taking stock together every three months, then deciding what comes next."
+   ]
+  },
+  {
+   "id": "marketing-x-ending-a-contract",
+   "subject": "marketing",
+   "topic": "agences",
+   "level": "intermediaire",
+   "term": "Ending an agency contract",
+   "definition": "Preparing the end from the start: notice period, handover of files and access, unfinished work, final invoices. A clean end protects both sides.",
+   "example": "Three months’ notice, a list of accounts and a handover meeting with the new agency.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Leaving on good terms with your files and your access."
+   ]
+  },
+  {
+   "id": "marketing-x-gross-profit-in-the-p-l",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "intermediaire",
+   "term": "Gross profit",
+   "definition": "What remains from sales after paying for the goods themselves. It must cover everything else: rent, salaries, marketing, and finally profit.",
+   "example": "Sales €100,000, products €60,000: €40,000 to pay for all the rest.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The amount left after the cost of products, which pays for the company to run."
+   ]
+  },
+  {
+   "id": "marketing-x-fixed-and-variable-costs",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "intermediaire",
+   "term": "Fixed and variable costs",
+   "definition": "Fixed costs stay the same whatever the sales, at least for a time: rent, salaries. Variable costs follow each sale: product, parcel, payment fees.",
+   "example": "100 or 1,000 orders: the rent does not change, but the cost of boxes does.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Costs that remain, compared with costs that follow each sale."
+   ]
+  },
+  {
+   "id": "marketing-x-working-capital",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "avance",
+   "term": "Working capital need",
+   "definition": "The money tied up in daily business: stock plus what customers owe you, minus what you owe your suppliers. Growth usually increases it.",
+   "example": "Stock €30,000 + customers €20,000 - suppliers €15,000 = €35,000 to finance.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Cash locked in stock and unpaid invoices."
+   ]
+  },
+  {
+   "id": "marketing-x-forecast",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "intermediaire",
+   "term": "Forecast",
+   "definition": "A regularly updated estimate of where the year will end, based on the latest facts. The budget is the initial promise, the forecast is the current reality.",
+   "example": "Budget: €500,000. In June, the forecast says €440,000: you can still act.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Updating the expected result instead of defending the old plan."
+   ]
+  },
+  {
+   "id": "marketing-x-scenario-planning",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "intermediaire",
+   "term": "Three scenarios",
+   "definition": "Preparing a cautious, a likely and an optimistic version, each with its assumptions. It shows which assumption changes everything, and what to do if things go badly.",
+   "example": "If the conversion rate is 1% instead of 2%, the project no longer pays for itself.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Low, middle and high versions of a plan, with their assumptions."
+   ]
+  },
+  {
+   "id": "marketing-x-payback-on-a-project",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "intermediaire",
+   "term": "Cumulative payback",
+   "definition": "Adding up the gains month after month until they cover the initial cost. It takes into account a slow start, which a simple division ignores.",
+   "example": "Cost €10,000. Gains: €1,000, €3,000, €6,000: paid back at the end of month 3.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Counting month by month until the money has come back."
+   ]
+  },
+  {
+   "id": "marketing-x-discounting-and-npv",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "avance",
+   "term": "Present value",
+   "definition": "One euro in a year is worth less than one euro today, because of risk and of what the money could earn. NPV adds up all future flows brought back to today’s value, minus the initial cost.",
+   "example": "At 5%, €1,000 received in a year is worth 1,000 / 1.05 = €952 today.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Bringing future money back to what it is worth now."
+   ]
+  },
+  {
+   "id": "marketing-x-marketing-as-cost-or-investment",
+   "subject": "marketing",
+   "topic": "finance",
+   "level": "intermediaire",
+   "term": "Marketing as an investment",
+   "definition": "In accounts, advertising is mostly an expense of the year, although part of its effect lasts. To convince a finance director, speak of margin, time and risk, not of views.",
+   "example": "“€50,000 brings back €70,000 of margin in 14 months, and €45,000 in the cautious case.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Presenting marketing spending in the language of finance."
+   ]
+  },
+  {
+   "id": "marketing-x-shopper-versus-consumer",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "debutant",
+   "term": "Shopper and consumer",
+   "definition": "The shopper buys, the consumer uses. They are often two different people, with different concerns: price and ease in store, taste or pleasure at home.",
+   "example": "The father buys the cereals, the daughter eats them.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The person at the checkout, and the person who will use the product."
+   ]
+  },
+  {
+   "id": "marketing-x-assortment",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "Assortment",
+   "definition": "The selection of products offered in a store. The best one is not the largest: each product must bring something that the others do not.",
+   "example": "Of 14 strawberry jams, 5 make 90% of sales: the others take up space.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Choosing which products deserve a place on the shelf."
+   ]
+  },
+  {
+   "id": "marketing-x-share-of-shelf",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "Share of shelf",
+   "definition": "The portion of the shelf occupied by a brand, often compared with its share of sales. A gap between the two is an argument in a negotiation.",
+   "example": "20% of the category’s sales, but only 12% of the space: the brand asks for more.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How much room a brand gets, compared with the whole category."
+   ]
+  },
+  {
+   "id": "marketing-x-numeric-and-weighted-distribution",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "avance",
+   "term": "Numeric and weighted distribution",
+   "definition": "Numeric: the percentage of stores that carry the product. Weighted: the same, but each store counts according to its sales in the category.",
+   "example": "Present in 30% of stores, but the largest ones: weighted distribution of 65%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How many stores sell you, and how important these stores are."
+   ]
+  },
+  {
+   "id": "marketing-x-on-shelf-availability",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "On-shelf availability",
+   "definition": "The product is really on the shelf when the shopper wants it. It may be in the storeroom and still be missing from the shelf.",
+   "example": "Stock shown on the computer: 12. On the shelf: an empty space since this morning.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Making sure that the product can be picked up, not only that it is in stock."
+   ]
+  },
+  {
+   "id": "marketing-x-sell-in-and-sell-out",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "Sell-in and sell-out",
+   "definition": "Sell-in is what the brand sells to the retailer, sell-out what the retailer sells to shoppers. Good sell-in without sell-out means stock that will come back as a problem.",
+   "example": "10,000 units delivered, 2,000 sold at the checkout: no new order for a long time.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sales to the store, compared with sales by the store."
+   ]
+  },
+  {
+   "id": "marketing-x-promotion-uplift",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "Promotion uplift",
+   "definition": "The additional sales during a promotion compared with what would have been sold without it. Formula: (sales with promotion - normal sales) / normal sales.",
+   "example": "1,000 normally, 1,800 during the promotion: +80%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What a promotion adds to normal sales."
+   ]
+  },
+  {
+   "id": "marketing-x-promotion-cannibalization",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "avance",
+   "term": "Promotion side effects",
+   "definition": "Part of the additional sales is only moved: customers who stock up and buy less afterwards, or who leave another product of the same brand.",
+   "example": "+800 packs during the promotion, then -500 in the following weeks: 300 really gained.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sales that a promotion takes from later weeks or from your other products."
+   ]
+  },
+  {
+   "id": "marketing-x-back-margin-and-front-margin",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "avance",
+   "term": "Front and back margin",
+   "definition": "Front margin: the difference between the retailer’s selling price and the invoiced purchase price. Back margin: what the supplier pays afterwards, for example for services or according to volume.",
+   "example": "Bought at €2, sold at €2.50, then €0.10 paid back at the end of the year for a display.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What a retailer earns at the checkout, and what it receives from the supplier later."
+   ]
+  },
+  {
+   "id": "marketing-x-joint-business-plan",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "Joint business plan",
+   "definition": "A plan built by a brand and a retailer: shared objectives, products, promotions, calendar, data and results reviewed together.",
+   "example": "“Grow the plant-based category by 8% this year”, with four actions and a monthly review.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A shared yearly plan between a supplier and a chain."
+   ]
+  },
+  {
+   "id": "marketing-x-french-retail-players",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "debutant",
+   "term": "Main French retailers",
+   "definition": "E.Leclerc is the market leader for everyday products, followed by Carrefour, Intermarché, Coopérative U, Auchan and Lidl. Leclerc, Intermarché and U are groups of independent store owners, which changes how you sell to them.",
+   "example": "An agreement with the national center does not always guarantee a place in each store.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Who counts in French supermarkets, and who decides in each group."
+   ]
+  },
+  {
+   "id": "marketing-x-retail-search-ads",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "intermediaire",
+   "term": "Retail search ads",
+   "definition": "Buying keywords in the search engine of a store or a marketplace. The person is close to buying, so relevance, price and reviews count as much as the bid.",
+   "example": "“Sugar-free cereals” typed on a supermarket’s site: your product appears first, marked as sponsored.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Paying to appear when shoppers type a product into a store’s search box."
+   ]
+  },
+  {
+   "id": "marketing-x-retailer-first-party-data",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "intermediaire",
+   "term": "Retailer purchase data",
+   "definition": "What a retailer knows about real purchases through its site and loyalty card. It allows targeting by actual behavior, with respect for the information and choices given to customers.",
+   "example": "People who have bought baby milk in the last three months, rather than “interested in babies”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Knowing what was bought, not only what was looked at."
+   ]
+  },
+  {
+   "id": "marketing-x-new-to-brand-buyers",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "intermediaire",
+   "term": "New-to-brand",
+   "definition": "Buyers who have not bought the brand on this store for a given period, often a year. This shows whether the ads win customers or reward existing ones.",
+   "example": "1,000 orders attributed, 180 of them new to the brand: 18%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The share of orders coming from people who did not buy you before."
+   ]
+  },
+  {
+   "id": "marketing-x-retail-media-attribution-window",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "avance",
+   "term": "Retail attribution window",
+   "definition": "The number of days after an ad during which a sale is credited to it. A longer window gives a better figure for the same sales, so never compare two retailers without checking it.",
+   "example": "ROAS of 5 over 30 days at one retailer, 4 over 14 days at the other: impossible to compare as they are.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The period during which a retailer credits a sale to an ad."
+   ]
+  },
+  {
+   "id": "marketing-x-halo-sales",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "avance",
+   "term": "Halo sales",
+   "definition": "Sales of other products of the brand credited to an ad for one product. Useful to know, but they must be displayed separately.",
+   "example": "An ad for shampoo, and a purchase of the conditioner from the same range.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When an ad for one item also sells its neighbors."
+   ]
+  },
+  {
+   "id": "marketing-x-retail-media-incrementality",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "avance",
+   "term": "Retail media incrementality",
+   "definition": "The share of sales that would not have happened without the ad. It is often low on your own brand name, since these people were already looking for you.",
+   "example": "Ads stopped in half of the regions: sales there fall by only 3%.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Checking that you are not paying for purchases that were already certain."
+   ]
+  },
+  {
+   "id": "marketing-x-retail-readiness",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "intermediaire",
+   "term": "Retail readiness",
+   "definition": "What must be in place before paying for ads: stock, correct price, good photos, clear title, enough reviews, delivery times.",
+   "example": "Paying for clicks to a page with one blurry photo and “Out of stock”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Preparing the product page and the stock before you advertise."
+   ]
+  },
+  {
+   "id": "marketing-x-trade-and-media-budgets",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "intermediaire",
+   "term": "Who pays for retail media",
+   "definition": "The money may come from the sales budget negotiated with the retailer or from the media budget. The two teams must agree, otherwise the same amount is counted twice.",
+   "example": "The sales director promises €50,000 of ads, but marketing discovers it in March.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sorting out which department finances ads at a retailer."
+   ]
+  },
+  {
+   "id": "marketing-x-social-commerce",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "debutant",
+   "term": "Social commerce",
+   "definition": "Discovering and buying a product within a social network: video, product page, payment. The network becomes a store, with its commission and its rules.",
+   "example": "A person sees a lamp in a video, and pays without opening another site.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Shopping that takes place inside a social app."
+   ]
+  },
+  {
+   "id": "marketing-x-live-selling-basics",
+   "subject": "marketing",
+   "topic": "commerce",
+   "level": "intermediaire",
+   "term": "Preparing a live sale",
+   "definition": "Three essentials: a clear offer reserved for the live, a regular rhythm with demonstrations and answers, and sufficient stock. Also plan someone to handle the comments.",
+   "example": "Every ten minutes: product, demonstration, question, price, reminder of the stock.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Offer, pace, stock and answers: what makes a live sale work."
+   ]
+  },
+  {
+   "id": "marketing-x-newsworthiness",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Newsworthiness",
+   "definition": "What makes something interesting for a journalist’s readers: it is new, close to them, useful, surprising, or affects many people. What matters to your company is not always news.",
+   "example": "“We are celebrating our 10th anniversary”: no. “Rents fell by 8% here, according to our 40,000 ads”: yes.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The reasons why a journalist would speak about it."
+   ]
+  },
+  {
+   "id": "marketing-x-media-list",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "debutant",
+   "term": "Press list",
+   "definition": "A small and up-to-date list of journalists who really cover your subject, with what they have written and how they like to be contacted.",
+   "example": "Fifteen names chosen after reading their articles, rather than 2,000 purchased addresses.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The right journalists, few in number and well known to you."
+   ]
+  },
+  {
+   "id": "marketing-x-exclusive",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Exclusive",
+   "definition": "Giving a piece of news to a single outlet before the others. In exchange, you hope for a longer article. You never promise the same exclusive twice.",
+   "example": "A national daily reveals the study on Monday, the others receive it on Tuesday.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "News offered first to one media outlet only."
+   ]
+  },
+  {
+   "id": "marketing-x-off-the-record",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "avance",
+   "term": "Off the record",
+   "definition": "Information given to a journalist on the condition that it will not be published or attributed. It must be agreed before speaking, never after. When in doubt, say nothing.",
+   "example": "“This is off the record, by the way” after the sentence: too late.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Speaking under a confidentiality agreement made beforehand."
+   ]
+  },
+  {
+   "id": "marketing-x-spokesperson",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "debutant",
+   "term": "Spokesperson",
+   "definition": "The person who speaks for the company. They know the subject, have practiced, and can say “I do not know, I will come back to you” rather than guess.",
+   "example": "The production manager, trained in interviews, speaks better about safety than the sales director.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The trained voice of the company in the media."
+   ]
+  },
+  {
+   "id": "marketing-x-key-messages",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Key messages",
+   "definition": "Two or three simple ideas, each with a proof, which you want to be remembered after an interview. You return to them without avoiding the questions.",
+   "example": "“No customer has been affected. The cause is known. The correction takes place tonight.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The few points that must remain after an interview."
+   ]
+  },
+  {
+   "id": "marketing-x-press-monitoring",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "debutant",
+   "term": "Press monitoring",
+   "definition": "Following what is published about your company, your sector and your rivals, to answer quickly, correct mistakes and spot subjects.",
+   "example": "An alert at 8 a.m.: a local newspaper gives the wrong address for your store.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Keeping an eye on what the media say."
+   ]
+  },
+  {
+   "id": "marketing-x-measuring-pr",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Measuring PR",
+   "definition": "Judging press relations by what they change: quality of articles, messages repeated, visits, searches for the brand, reputation. Converting an article into the price of an ad is not a serious measure.",
+   "example": "Three articles in trade magazines bring 40 qualified requests: more useful than 200 copies of a press release.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Looking at the effects of coverage rather than an invented advertising value."
+   ]
+  },
+  {
+   "id": "marketing-x-crisis-or-issue",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Issue or crisis",
+   "definition": "An issue is a difficulty handled with the usual means. A crisis threatens people, the business or trust, develops fast and requires a dedicated organization.",
+   "example": "An angry comment: an issue. A dangerous product already sold: a crisis.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Telling an everyday problem from a serious threat."
+   ]
+  },
+  {
+   "id": "marketing-x-crisis-plan",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Crisis plan",
+   "definition": "A short document prepared when all is well: who decides, who speaks, contacts, access to accounts, draft messages, likely scenarios. It must be tested once a year.",
+   "example": "Saturday, 10 p.m.: who has the password for the social accounts?",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Roles, contacts and messages ready before the trouble starts."
+   ]
+  },
+  {
+   "id": "marketing-x-apology",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Good apology",
+   "definition": "Naming what happened, recognizing the harm, saying what you are doing to repair it and to prevent it from happening again. No “if”, no “but”.",
+   "example": "“We charged 312 people twice. They will be refunded tomorrow. The check has been changed.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Admitting, repairing and preventing, without excuses."
+   ]
+  },
+  {
+   "id": "marketing-x-crisis-response-strategies",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "avance",
+   "term": "Crisis responses",
+   "definition": "Three families: deny when the accusation is false, with proof; explain when responsibility is limited; repair and apologize when you are responsible. The choice depends on the facts, not on what is convenient.",
+   "example": "False rumor: evidence. Supplier’s fault: explanation and help. Your own mistake: apology and repair.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Denying, explaining or repairing, according to your real responsibility."
+   ]
+  },
+  {
+   "id": "marketing-x-post-crisis-review",
+   "subject": "marketing",
+   "topic": "relations-presse",
+   "level": "intermediaire",
+   "term": "Post-crisis review",
+   "definition": "A meeting a few days later: what happened, when each decision was made, what helped, what was missing, and who changes what before when.",
+   "example": "“It took us four hours to find the phone number of the supplier”: corrected within the week.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Learning from a crisis once it is over."
+   ]
   }
  ]
 }
