@@ -22382,99 +22382,1291 @@
 "python-x-library",
 "python-x-stdlib"
 ],
-"secu-x-command-injection": [
-"secu-x-injection",
-"secu-x-sql-injection"
+"secu-x-3-2-1-backup-rule": [
+"secu-x-backup",
+"secu-x-offline-or-immutable-backup"
 ],
-"secu-x-csp": [
+"secu-x-administration-page-exposure": [
+"secu-x-hidden-context-exposure",
+"secu-x-staging-site-exposure"
+],
+"secu-x-agent-goal-hijack": [
+"secu-x-agent-identity",
+"secu-x-agent-sandbox"
+],
+"secu-x-agent-identity": [
+"secu-x-agent-goal-hijack",
+"secu-x-agent-sandbox",
+"secu-x-cloud-identity-and-permissions-iam"
+],
+"secu-x-agent-sandbox": [
+"secu-x-agent-goal-hijack",
+"secu-x-agent-identity"
+],
+"secu-x-ai-guardrails-are-not-permissions": [
+"secu-x-cloud-identity-and-permissions-iam",
+"secu-x-legal-hacking-needs-permission"
+],
+"secu-x-ai-output-is-untrusted": [
+"secu-x-output-escaping",
+"secu-x-untrusted-input"
+],
+"secu-x-allowlist-validation": [
+"secu-x-validation-is-not-escaping"
+],
+"secu-x-argument-injection": [
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-attack-surface": [
+"secu-x-timing-attack"
+],
+"secu-x-authenticated-encryption-aes-gcm": [
+"secu-x-encoding-encryption-hashing",
+"secu-x-encryption-at-rest-and-in-transit",
+"secu-x-end-to-end-encryption",
+"secu-x-symmetric-encryption"
+],
+"secu-x-authentication-failures": [
+"secu-x-authn-authz",
+"secu-x-cryptographic-failures",
+"secu-x-message-authentication-code-hmac",
+"secu-x-software-or-data-integrity-failures",
+"secu-x-software-supply-chain-failures",
+"secu-x-step-up-authentication"
+],
+"secu-x-authn-authz": [
+"secu-x-authentication-failures",
+"secu-x-authorization-code-with-pkce",
+"secu-x-message-authentication-code-hmac",
+"secu-x-step-up-authentication"
+],
+"secu-x-authorization-code-with-pkce": [
+"secu-x-authn-authz"
+],
+"secu-x-automated-scanning": [
+"secu-x-dependency-updates",
+"secu-x-secret-scanning"
+],
+"secu-x-avoid-the-shell": [
+"secu-x-web-shell"
+],
+"secu-x-awareness-list-not-a-checklist": [
+"secu-x-security-checklist"
+],
+"secu-x-backup": [
+"secu-x-3-2-1-backup-rule",
+"secu-x-offline-or-immutable-backup"
+],
+"secu-x-bearer-token": [
+"secu-x-csrf-token",
+"secu-x-json-web-token-jwt",
+"secu-x-refresh-token",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-blind-sql-injection": [
+"secu-x-argument-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-raw-sql-inside-an-orm",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-broken-access-control": [
+"secu-x-function-level-access",
+"secu-x-md5-and-sha-1-are-broken",
+"secu-x-role-based-access-control",
+"secu-x-vector-store-access-control"
+],
+"secu-x-browser-extensions": [
+"secu-x-extension-and-content-type-lie"
+],
+"secu-x-business-logic-flaw": [
+"secu-x-flaws-in-ai-written-code"
+],
+"secu-x-centralized-tamper-proof-logs": [
+"secu-x-secrets-in-logs"
+],
+"secu-x-certificate-authority": [
+"secu-x-certificate-warning",
+"secu-x-tls-certificate",
+"secu-x-urgency-and-authority"
+],
+"secu-x-certificate-warning": [
+"secu-x-certificate-authority",
+"secu-x-tls-certificate"
+],
+"secu-x-check-on-every-request": [
+"secu-x-leaked-password-check",
+"secu-x-ownership-check",
+"secu-x-redirect-uri-check",
+"secu-x-request-size-limits",
+"secu-x-server-side-request-forgery-ssrf",
+"secu-x-webhook-signature-check"
+],
+"secu-x-ci-cd-pipeline-security": [
+"secu-x-csp",
 "secu-x-row-level-security",
 "secu-x-security-checklist",
+"secu-x-security-code-review",
 "secu-x-security-headers",
 "secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
 "secu-x-security-update"
+],
+"secu-x-cia-triad": [
+"secu-x-software-or-data-integrity-failures"
+],
+"secu-x-cloud-identity-and-permissions-iam": [
+"secu-x-agent-identity",
+"secu-x-ai-guardrails-are-not-permissions",
+"secu-x-cloud-metadata-address",
+"secu-x-legal-hacking-needs-permission"
+],
+"secu-x-cloud-metadata-address": [
+"secu-x-cloud-identity-and-permissions-iam"
+],
+"secu-x-command-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-containment-first": [
+"secu-x-email-account-comes-first"
+],
+"secu-x-cookie": [
+"secu-x-cookie-scope-domain-path",
+"secu-x-host-cookie-prefix"
+],
+"secu-x-cookie-scope-domain-path": [
+"secu-x-cookie",
+"secu-x-domain-account-protection",
+"secu-x-host-cookie-prefix",
+"secu-x-lookalike-domain",
+"secu-x-path-traversal",
+"secu-x-reading-a-domain-name",
+"secu-x-scopes"
+],
+"secu-x-coordinated-vulnerability-disclosure": [
+"secu-x-known-exploited-vulnerability",
+"secu-x-threat-vulnerability-risk",
+"secu-x-vulnerability"
+],
+"secu-x-cors": [
+"secu-x-cors-misconfiguration"
+],
+"secu-x-cors-misconfiguration": [
+"secu-x-cors",
+"secu-x-security-misconfiguration"
+],
+"secu-x-credential-stuffing": [
+"secu-x-default-credentials",
+"secu-x-temporary-credentials"
+],
+"secu-x-cryptographic-failures": [
+"secu-x-authentication-failures",
+"secu-x-software-or-data-integrity-failures",
+"secu-x-software-supply-chain-failures"
+],
+"secu-x-csp": [
+"secu-x-ci-cd-pipeline-security",
+"secu-x-csp-nonce",
+"secu-x-csp-report-only",
+"secu-x-row-level-security",
+"secu-x-same-origin-policy",
+"secu-x-security-checklist",
+"secu-x-security-code-review",
+"secu-x-security-headers",
+"secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
+"secu-x-security-update"
+],
+"secu-x-csp-nonce": [
+"secu-x-csp",
+"secu-x-csp-report-only",
+"secu-x-nonce-reuse"
+],
+"secu-x-csp-report-only": [
+"secu-x-csp",
+"secu-x-csp-nonce"
 ],
 "secu-x-csrf": [
 "secu-x-csrf-token"
 ],
 "secu-x-csrf-token": [
-"secu-x-csrf"
+"secu-x-bearer-token",
+"secu-x-csrf",
+"secu-x-json-web-token-jwt",
+"secu-x-refresh-token",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-cwe-top-25": [
+"secu-x-llm-app-risks",
+"secu-x-owasp-top10"
+],
+"secu-x-database-account-rights": [
+"secu-x-database-exposed-to-the-internet",
+"secu-x-domain-account-protection",
+"secu-x-email-account-comes-first",
+"secu-x-maintainer-account-takeover"
+],
+"secu-x-database-exposed-to-the-internet": [
+"secu-x-database-account-rights"
+],
+"secu-x-ddos-protection": [
+"secu-x-domain-account-protection",
+"secu-x-hidden-button-is-not-protection"
+],
+"secu-x-default-credentials": [
+"secu-x-credential-stuffing",
+"secu-x-deny-by-default",
+"secu-x-secure-by-default",
+"secu-x-temporary-credentials"
+],
+"secu-x-deny-by-default": [
+"secu-x-default-credentials",
+"secu-x-secure-by-default"
 ],
 "secu-x-dependency-updates": [
-"secu-x-security-update"
+"secu-x-automated-scanning",
+"secu-x-security-update",
+"secu-x-transitive-dependency",
+"secu-x-vulnerable-dependency-audit"
+],
+"secu-x-digital-signature": [
+"secu-x-verify-the-signature",
+"secu-x-webhook-signature-check"
+],
+"secu-x-dom-based-xss": [
+"secu-x-reflected-xss",
+"secu-x-role-based-access-control",
+"secu-x-stored-xss",
+"secu-x-svg-and-file-xss",
+"secu-x-union-based-injection",
+"secu-x-what-xss-can-do",
+"secu-x-xss"
+],
+"secu-x-domain-account-protection": [
+"secu-x-cookie-scope-domain-path",
+"secu-x-database-account-rights",
+"secu-x-ddos-protection",
+"secu-x-email-account-comes-first",
+"secu-x-hidden-button-is-not-protection",
+"secu-x-lookalike-domain",
+"secu-x-maintainer-account-takeover",
+"secu-x-reading-a-domain-name"
+],
+"secu-x-email-account-comes-first": [
+"secu-x-containment-first",
+"secu-x-database-account-rights",
+"secu-x-domain-account-protection",
+"secu-x-maintainer-account-takeover"
+],
+"secu-x-encoding-encryption-hashing": [
+"secu-x-authenticated-encryption-aes-gcm",
+"secu-x-encryption-at-rest-and-in-transit",
+"secu-x-end-to-end-encryption",
+"secu-x-password-hashing",
+"secu-x-symmetric-encryption"
+],
+"secu-x-encryption-at-rest-and-in-transit": [
+"secu-x-authenticated-encryption-aes-gcm",
+"secu-x-encoding-encryption-hashing",
+"secu-x-end-to-end-encryption",
+"secu-x-symmetric-encryption"
+],
+"secu-x-end-of-support": [
+"secu-x-end-to-end-encryption",
+"secu-x-fake-support-call",
+"secu-x-keys-in-the-front-end"
+],
+"secu-x-end-to-end-encryption": [
+"secu-x-authenticated-encryption-aes-gcm",
+"secu-x-encoding-encryption-hashing",
+"secu-x-encryption-at-rest-and-in-transit",
+"secu-x-end-of-support",
+"secu-x-keys-in-the-front-end",
+"secu-x-symmetric-encryption"
+],
+"secu-x-error-messages-leak": [
+"secu-x-generic-login-error",
+"secu-x-message-authentication-code-hmac",
+"secu-x-verbose-error-page"
+],
+"secu-x-escaping-depends-on-context": [
+"secu-x-framework-auto-escaping",
+"secu-x-hidden-context-exposure",
+"secu-x-output-escaping",
+"secu-x-validation-is-not-escaping"
+],
+"secu-x-exceptional-conditions": [
+"secu-x-race-condition"
+],
+"secu-x-extension-and-content-type-lie": [
+"secu-x-browser-extensions"
+],
+"secu-x-fake-support-call": [
+"secu-x-end-of-support"
+],
+"secu-x-file-upload-risks": [
+"secu-x-install-script-risk",
+"secu-x-safe-upload-storage",
+"secu-x-threat-vulnerability-risk"
+],
+"secu-x-firewall": [
+"secu-x-web-application-firewall-waf"
+],
+"secu-x-flaws-in-ai-written-code": [
+"secu-x-business-logic-flaw"
+],
+"secu-x-framework-auto-escaping": [
+"secu-x-escaping-depends-on-context",
+"secu-x-output-escaping",
+"secu-x-validation-is-not-escaping"
+],
+"secu-x-function-level-access": [
+"secu-x-broken-access-control",
+"secu-x-role-based-access-control",
+"secu-x-row-level-security",
+"secu-x-vector-store-access-control"
+],
+"secu-x-generic-login-error": [
+"secu-x-error-messages-leak",
+"secu-x-mfa",
+"secu-x-verbose-error-page"
+],
+"secu-x-hash-function": [
+"secu-x-slow-hash"
+],
+"secu-x-hidden-button-is-not-protection": [
+"secu-x-ddos-protection",
+"secu-x-domain-account-protection",
+"secu-x-hidden-context-exposure"
+],
+"secu-x-hidden-context-exposure": [
+"secu-x-administration-page-exposure",
+"secu-x-escaping-depends-on-context",
+"secu-x-hidden-button-is-not-protection",
+"secu-x-staging-site-exposure"
+],
+"secu-x-host-cookie-prefix": [
+"secu-x-cookie",
+"secu-x-cookie-scope-domain-path"
 ],
 "secu-x-httponly": [
 "secu-x-samesite",
 "secu-x-secure-flag"
 ],
-"secu-x-injection": [
+"secu-x-https": [
+"secu-x-https-does-not-mean-honest",
+"secu-x-what-https-does-not-hide"
+],
+"secu-x-https-does-not-mean-honest": [
+"secu-x-https",
+"secu-x-what-https-does-not-hide"
+],
+"secu-x-indirect-prompt-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
 "secu-x-command-injection",
-"secu-x-sql-injection"
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sensitive-data-in-prompts",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-insecure-deserialization": [
+"secu-x-insecure-design"
+],
+"secu-x-insecure-design": [
+"secu-x-insecure-deserialization"
+],
+"secu-x-install-script-risk": [
+"secu-x-file-upload-risks",
+"secu-x-third-party-scripts",
+"secu-x-threat-vulnerability-risk"
+],
+"secu-x-json-web-token-jwt": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-refresh-token",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-key-management": [
+"secu-x-key-rotation",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-and-private-key"
+],
+"secu-x-key-rotation": [
+"secu-x-key-management",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-and-private-key"
+],
+"secu-x-keys-in-the-front-end": [
+"secu-x-end-of-support",
+"secu-x-end-to-end-encryption",
+"secu-x-restricted-api-keys",
+"secu-x-ssh-keys"
+],
+"secu-x-known-exploited-vulnerability": [
+"secu-x-coordinated-vulnerability-disclosure",
+"secu-x-threat-vulnerability-risk",
+"secu-x-vulnerability"
+],
+"secu-x-leaked-password-check": [
+"secu-x-check-on-every-request",
+"secu-x-no-forced-password-expiry",
+"secu-x-ownership-check",
+"secu-x-password-hashing",
+"secu-x-password-manager",
+"secu-x-password-spraying",
+"secu-x-redirect-uri-check",
+"secu-x-safe-password-reset",
+"secu-x-webhook-signature-check"
+],
+"secu-x-legal-hacking-needs-permission": [
+"secu-x-ai-guardrails-are-not-permissions",
+"secu-x-cloud-identity-and-permissions-iam"
 ],
 "secu-x-llm-app-risks": [
+"secu-x-cwe-top-25",
+"secu-x-owasp-asvs",
+"secu-x-owasp-top10",
+"secu-x-web-application-firewall-waf"
+],
+"secu-x-lookalike-domain": [
+"secu-x-cookie-scope-domain-path",
+"secu-x-domain-account-protection",
+"secu-x-reading-a-domain-name"
+],
+"secu-x-maintainer-account-takeover": [
+"secu-x-database-account-rights",
+"secu-x-domain-account-protection",
+"secu-x-email-account-comes-first",
+"secu-x-subdomain-takeover"
+],
+"secu-x-mcp-server-trust": [
+"secu-x-never-trust-client",
+"secu-x-server-side-request-forgery-ssrf",
+"secu-x-zero-trust"
+],
+"secu-x-md5-and-sha-1-are-broken": [
+"secu-x-broken-access-control"
+],
+"secu-x-message-authentication-code-hmac": [
+"secu-x-authentication-failures",
+"secu-x-authn-authz",
+"secu-x-error-messages-leak",
+"secu-x-step-up-authentication"
+],
+"secu-x-mfa": [
+"secu-x-generic-login-error",
+"secu-x-mfa-fatigue"
+],
+"secu-x-mfa-fatigue": [
+"secu-x-mfa"
+],
+"secu-x-never-invent-your-own-crypto": [
+"secu-x-never-trust-client"
+],
+"secu-x-never-trust-client": [
+"secu-x-mcp-server-trust",
+"secu-x-never-invent-your-own-crypto",
+"secu-x-zero-trust"
+],
+"secu-x-no-complete-fix-for-prompt-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sensitive-data-in-prompts",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection",
+"secu-x-why-quotes-are-not-the-fix"
+],
+"secu-x-no-forced-password-expiry": [
+"secu-x-leaked-password-check",
+"secu-x-password-hashing",
+"secu-x-password-manager",
+"secu-x-password-spraying",
+"secu-x-safe-password-reset",
+"secu-x-session-expiry-and-logout",
+"secu-x-token-expiry"
+],
+"secu-x-nonce-reuse": [
+"secu-x-csp-nonce"
+],
+"secu-x-nosql-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-oauth-2-0": [
+"secu-x-oauth-consent-phishing"
+],
+"secu-x-oauth-consent-phishing": [
+"secu-x-oauth-2-0",
+"secu-x-phishing",
+"secu-x-spear-phishing"
+],
+"secu-x-offline-or-immutable-backup": [
+"secu-x-3-2-1-backup-rule",
+"secu-x-backup"
+],
+"secu-x-open-ports": [
+"secu-x-open-redirect"
+],
+"secu-x-open-redirect": [
+"secu-x-open-ports",
+"secu-x-redirect-uri-check"
+],
+"secu-x-origin-and-sec-fetch-headers": [
+"secu-x-same-origin-policy",
+"secu-x-security-headers"
+],
+"secu-x-orm": [
+"secu-x-raw-sql-inside-an-orm"
+],
+"secu-x-output-escaping": [
+"secu-x-ai-output-is-untrusted",
+"secu-x-escaping-depends-on-context",
+"secu-x-framework-auto-escaping",
+"secu-x-validation-is-not-escaping"
+],
+"secu-x-owasp-asvs": [
+"secu-x-llm-app-risks",
 "secu-x-owasp-top10"
 ],
 "secu-x-owasp-top10": [
-"secu-x-llm-app-risks"
+"secu-x-cwe-top-25",
+"secu-x-llm-app-risks",
+"secu-x-owasp-asvs"
+],
+"secu-x-ownership-check": [
+"secu-x-check-on-every-request",
+"secu-x-leaked-password-check",
+"secu-x-redirect-uri-check",
+"secu-x-webhook-signature-check"
+],
+"secu-x-password-hashing": [
+"secu-x-encoding-encryption-hashing",
+"secu-x-leaked-password-check",
+"secu-x-no-forced-password-expiry",
+"secu-x-password-manager",
+"secu-x-password-spraying",
+"secu-x-safe-password-reset"
+],
+"secu-x-password-manager": [
+"secu-x-leaked-password-check",
+"secu-x-no-forced-password-expiry",
+"secu-x-password-hashing",
+"secu-x-password-spraying",
+"secu-x-safe-password-reset",
+"secu-x-secrets-manager"
+],
+"secu-x-password-spraying": [
+"secu-x-leaked-password-check",
+"secu-x-no-forced-password-expiry",
+"secu-x-password-hashing",
+"secu-x-password-manager",
+"secu-x-safe-password-reset"
+],
+"secu-x-path-traversal": [
+"secu-x-cookie-scope-domain-path"
+],
+"secu-x-phishing": [
+"secu-x-oauth-consent-phishing",
+"secu-x-spear-phishing"
+],
+"secu-x-post-quantum-key-exchange": [
+"secu-x-key-management",
+"secu-x-key-rotation",
+"secu-x-public-and-private-key"
+],
+"secu-x-prompt-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-second-order-injection",
+"secu-x-sensitive-data-in-prompts",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-public-and-private-key": [
+"secu-x-key-management",
+"secu-x-key-rotation",
+"secu-x-post-quantum-key-exchange",
+"secu-x-public-storage-bucket"
+],
+"secu-x-public-storage-bucket": [
+"secu-x-public-and-private-key",
+"secu-x-safe-upload-storage"
+],
+"secu-x-race-condition": [
+"secu-x-exceptional-conditions"
+],
+"secu-x-raw-sql-inside-an-orm": [
+"secu-x-blind-sql-injection",
+"secu-x-orm",
+"secu-x-sql-injection"
+],
+"secu-x-reading-a-domain-name": [
+"secu-x-cookie-scope-domain-path",
+"secu-x-domain-account-protection",
+"secu-x-lookalike-domain",
+"secu-x-table-and-column-names"
+],
+"secu-x-recovery-codes": [
+"secu-x-recovery-time-and-recovery-point"
+],
+"secu-x-recovery-time-and-recovery-point": [
+"secu-x-recovery-codes"
+],
+"secu-x-redirect-uri-check": [
+"secu-x-check-on-every-request",
+"secu-x-leaked-password-check",
+"secu-x-open-redirect",
+"secu-x-ownership-check",
+"secu-x-webhook-signature-check"
+],
+"secu-x-reflected-xss": [
+"secu-x-dom-based-xss",
+"secu-x-stored-xss",
+"secu-x-svg-and-file-xss",
+"secu-x-what-xss-can-do",
+"secu-x-xss"
+],
+"secu-x-refresh-token": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-json-web-token-jwt",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-request-size-limits": [
+"secu-x-check-on-every-request",
+"secu-x-server-side-request-forgery-ssrf"
+],
+"secu-x-restricted-api-keys": [
+"secu-x-keys-in-the-front-end",
+"secu-x-ssh-keys"
+],
+"secu-x-role-based-access-control": [
+"secu-x-broken-access-control",
+"secu-x-dom-based-xss",
+"secu-x-function-level-access",
+"secu-x-union-based-injection",
+"secu-x-vector-store-access-control"
 ],
 "secu-x-row-level-security": [
+"secu-x-ci-cd-pipeline-security",
 "secu-x-csp",
+"secu-x-function-level-access",
 "secu-x-security-checklist",
+"secu-x-security-code-review",
 "secu-x-security-headers",
 "secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
 "secu-x-security-update"
+],
+"secu-x-safe-password-reset": [
+"secu-x-leaked-password-check",
+"secu-x-no-forced-password-expiry",
+"secu-x-password-hashing",
+"secu-x-password-manager",
+"secu-x-password-spraying",
+"secu-x-safe-upload-storage"
+],
+"secu-x-safe-upload-storage": [
+"secu-x-file-upload-risks",
+"secu-x-public-storage-bucket",
+"secu-x-safe-password-reset"
+],
+"secu-x-same-origin-policy": [
+"secu-x-csp",
+"secu-x-origin-and-sec-fetch-headers"
 ],
 "secu-x-samesite": [
 "secu-x-httponly",
 "secu-x-secure-flag"
 ],
+"secu-x-scopes": [
+"secu-x-cookie-scope-domain-path"
+],
+"secu-x-second-order-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
 "secu-x-secret": [
-"secu-x-secret-scanning"
+"secu-x-secret-scanning",
+"secu-x-secrets-in-logs",
+"secu-x-secrets-manager"
 ],
 "secu-x-secret-scanning": [
-"secu-x-secret"
+"secu-x-automated-scanning",
+"secu-x-secret",
+"secu-x-secrets-in-logs",
+"secu-x-secrets-manager"
+],
+"secu-x-secrets-in-logs": [
+"secu-x-centralized-tamper-proof-logs",
+"secu-x-secret",
+"secu-x-secret-scanning",
+"secu-x-secrets-manager"
+],
+"secu-x-secrets-manager": [
+"secu-x-password-manager",
+"secu-x-secret",
+"secu-x-secret-scanning",
+"secu-x-secrets-in-logs"
+],
+"secu-x-secure-by-default": [
+"secu-x-default-credentials",
+"secu-x-deny-by-default",
+"secu-x-secure-development-lifecycle",
+"secu-x-secure-flag",
+"secu-x-secure-random-numbers"
+],
+"secu-x-secure-development-lifecycle": [
+"secu-x-secure-by-default",
+"secu-x-secure-flag",
+"secu-x-secure-random-numbers"
 ],
 "secu-x-secure-flag": [
 "secu-x-httponly",
-"secu-x-samesite"
+"secu-x-samesite",
+"secu-x-secure-by-default",
+"secu-x-secure-development-lifecycle",
+"secu-x-secure-random-numbers"
+],
+"secu-x-secure-random-numbers": [
+"secu-x-secure-by-default",
+"secu-x-secure-development-lifecycle",
+"secu-x-secure-flag"
 ],
 "secu-x-security-checklist": [
+"secu-x-awareness-list-not-a-checklist",
+"secu-x-ci-cd-pipeline-security",
 "secu-x-csp",
 "secu-x-row-level-security",
+"secu-x-security-code-review",
 "secu-x-security-headers",
 "secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
+"secu-x-security-update"
+],
+"secu-x-security-code-review": [
+"secu-x-ci-cd-pipeline-security",
+"secu-x-csp",
+"secu-x-row-level-security",
+"secu-x-security-checklist",
+"secu-x-security-headers",
+"secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
 "secu-x-security-update"
 ],
 "secu-x-security-headers": [
+"secu-x-ci-cd-pipeline-security",
 "secu-x-csp",
+"secu-x-origin-and-sec-fetch-headers",
 "secu-x-row-level-security",
 "secu-x-security-checklist",
+"secu-x-security-code-review",
 "secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
 "secu-x-security-update"
 ],
 "secu-x-security-misconfiguration": [
+"secu-x-ci-cd-pipeline-security",
+"secu-x-cors-misconfiguration",
 "secu-x-csp",
 "secu-x-row-level-security",
 "secu-x-security-checklist",
+"secu-x-security-code-review",
 "secu-x-security-headers",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
+"secu-x-security-update"
+],
+"secu-x-security-questions": [
+"secu-x-ci-cd-pipeline-security",
+"secu-x-csp",
+"secu-x-row-level-security",
+"secu-x-security-checklist",
+"secu-x-security-code-review",
+"secu-x-security-headers",
+"secu-x-security-misconfiguration",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt",
+"secu-x-security-update"
+],
+"secu-x-security-through-obscurity": [
+"secu-x-ci-cd-pipeline-security",
+"secu-x-csp",
+"secu-x-row-level-security",
+"secu-x-security-checklist",
+"secu-x-security-code-review",
+"secu-x-security-headers",
+"secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-txt",
+"secu-x-security-update"
+],
+"secu-x-security-txt": [
+"secu-x-ci-cd-pipeline-security",
+"secu-x-csp",
+"secu-x-row-level-security",
+"secu-x-security-checklist",
+"secu-x-security-code-review",
+"secu-x-security-headers",
+"secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
 "secu-x-security-update"
 ],
 "secu-x-security-update": [
+"secu-x-ci-cd-pipeline-security",
 "secu-x-csp",
 "secu-x-dependency-updates",
 "secu-x-row-level-security",
 "secu-x-security-checklist",
+"secu-x-security-code-review",
 "secu-x-security-headers",
-"secu-x-security-misconfiguration"
+"secu-x-security-misconfiguration",
+"secu-x-security-questions",
+"secu-x-security-through-obscurity",
+"secu-x-security-txt"
+],
+"secu-x-sensitive-data-in-prompts": [
+"secu-x-indirect-prompt-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-prompt-injection"
+],
+"secu-x-server-side-request-forgery-ssrf": [
+"secu-x-check-on-every-request",
+"secu-x-mcp-server-trust",
+"secu-x-request-size-limits"
+],
+"secu-x-session": [
+"secu-x-session-expiry-and-logout",
+"secu-x-session-fixation",
+"secu-x-session-id-randomness",
+"secu-x-session-or-token",
+"secu-x-session-theft"
+],
+"secu-x-session-expiry-and-logout": [
+"secu-x-no-forced-password-expiry",
+"secu-x-session",
+"secu-x-session-fixation",
+"secu-x-session-id-randomness",
+"secu-x-session-or-token",
+"secu-x-session-theft",
+"secu-x-token-expiry"
+],
+"secu-x-session-fixation": [
+"secu-x-session",
+"secu-x-session-expiry-and-logout",
+"secu-x-session-id-randomness",
+"secu-x-session-or-token",
+"secu-x-session-theft"
+],
+"secu-x-session-id-randomness": [
+"secu-x-session",
+"secu-x-session-expiry-and-logout",
+"secu-x-session-fixation",
+"secu-x-session-or-token",
+"secu-x-session-theft"
+],
+"secu-x-session-or-token": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-json-web-token-jwt",
+"secu-x-refresh-token",
+"secu-x-session",
+"secu-x-session-expiry-and-logout",
+"secu-x-session-fixation",
+"secu-x-session-id-randomness",
+"secu-x-session-theft",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-session-theft": [
+"secu-x-session",
+"secu-x-session-expiry-and-logout",
+"secu-x-session-fixation",
+"secu-x-session-id-randomness",
+"secu-x-session-or-token"
+],
+"secu-x-signs-of-a-compromise": [
+"secu-x-single-sign-on-sso"
+],
+"secu-x-single-sign-on-sso": [
+"secu-x-signs-of-a-compromise"
+],
+"secu-x-slow-hash": [
+"secu-x-hash-function",
+"secu-x-slow-regex-redos"
+],
+"secu-x-slow-regex-redos": [
+"secu-x-slow-hash"
+],
+"secu-x-software-bill-of-materials-sbom": [
+"secu-x-software-or-data-integrity-failures",
+"secu-x-software-supply-chain-failures",
+"secu-x-supply-chain"
+],
+"secu-x-software-or-data-integrity-failures": [
+"secu-x-authentication-failures",
+"secu-x-cia-triad",
+"secu-x-cryptographic-failures",
+"secu-x-software-bill-of-materials-sbom",
+"secu-x-software-supply-chain-failures",
+"secu-x-supply-chain"
+],
+"secu-x-software-supply-chain-failures": [
+"secu-x-authentication-failures",
+"secu-x-cryptographic-failures",
+"secu-x-software-bill-of-materials-sbom",
+"secu-x-software-or-data-integrity-failures",
+"secu-x-supply-chain"
+],
+"secu-x-spear-phishing": [
+"secu-x-oauth-consent-phishing",
+"secu-x-phishing"
 ],
 "secu-x-sql-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
 "secu-x-command-injection",
-"secu-x-injection"
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-raw-sql-inside-an-orm",
+"secu-x-second-order-injection",
+"secu-x-template-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-ssh-keys": [
+"secu-x-keys-in-the-front-end",
+"secu-x-restricted-api-keys"
+],
+"secu-x-staging-site-exposure": [
+"secu-x-administration-page-exposure",
+"secu-x-hidden-context-exposure"
+],
+"secu-x-step-up-authentication": [
+"secu-x-authentication-failures",
+"secu-x-authn-authz",
+"secu-x-message-authentication-code-hmac"
 ],
 "secu-x-stored-xss": [
+"secu-x-dom-based-xss",
+"secu-x-reflected-xss",
+"secu-x-svg-and-file-xss",
+"secu-x-what-xss-can-do",
 "secu-x-xss"
 ],
+"secu-x-subdomain-takeover": [
+"secu-x-maintainer-account-takeover"
+],
+"secu-x-supply-chain": [
+"secu-x-software-bill-of-materials-sbom",
+"secu-x-software-or-data-integrity-failures",
+"secu-x-software-supply-chain-failures"
+],
+"secu-x-svg-and-file-xss": [
+"secu-x-dom-based-xss",
+"secu-x-reflected-xss",
+"secu-x-stored-xss",
+"secu-x-what-xss-can-do",
+"secu-x-xss"
+],
+"secu-x-symmetric-encryption": [
+"secu-x-authenticated-encryption-aes-gcm",
+"secu-x-encoding-encryption-hashing",
+"secu-x-encryption-at-rest-and-in-transit",
+"secu-x-end-to-end-encryption"
+],
+"secu-x-table-and-column-names": [
+"secu-x-reading-a-domain-name"
+],
+"secu-x-template-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-union-based-injection"
+],
+"secu-x-temporary-credentials": [
+"secu-x-credential-stuffing",
+"secu-x-default-credentials"
+],
+"secu-x-third-party-scripts": [
+"secu-x-install-script-risk"
+],
+"secu-x-threat-actor": [
+"secu-x-threat-model",
+"secu-x-threat-vulnerability-risk"
+],
+"secu-x-threat-model": [
+"secu-x-threat-actor",
+"secu-x-threat-vulnerability-risk"
+],
+"secu-x-threat-vulnerability-risk": [
+"secu-x-coordinated-vulnerability-disclosure",
+"secu-x-file-upload-risks",
+"secu-x-install-script-risk",
+"secu-x-known-exploited-vulnerability",
+"secu-x-threat-actor",
+"secu-x-threat-model",
+"secu-x-vulnerability"
+],
+"secu-x-timing-attack": [
+"secu-x-attack-surface"
+],
+"secu-x-tls-certificate": [
+"secu-x-certificate-authority",
+"secu-x-certificate-warning",
+"secu-x-tls-handshake"
+],
+"secu-x-tls-handshake": [
+"secu-x-tls-certificate"
+],
+"secu-x-token-expiry": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-json-web-token-jwt",
+"secu-x-no-forced-password-expiry",
+"secu-x-refresh-token",
+"secu-x-session-expiry-and-logout",
+"secu-x-session-or-token",
+"secu-x-token-revocation",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-token-revocation": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-json-web-token-jwt",
+"secu-x-refresh-token",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-transitive-dependency": [
+"secu-x-dependency-updates",
+"secu-x-vulnerable-dependency-audit"
+],
+"secu-x-union-based-injection": [
+"secu-x-argument-injection",
+"secu-x-blind-sql-injection",
+"secu-x-command-injection",
+"secu-x-dom-based-xss",
+"secu-x-indirect-prompt-injection",
+"secu-x-injection",
+"secu-x-no-complete-fix-for-prompt-injection",
+"secu-x-nosql-injection",
+"secu-x-prompt-injection",
+"secu-x-role-based-access-control",
+"secu-x-second-order-injection",
+"secu-x-sql-injection",
+"secu-x-template-injection"
+],
+"secu-x-untrusted-input": [
+"secu-x-ai-output-is-untrusted"
+],
+"secu-x-urgency-and-authority": [
+"secu-x-certificate-authority"
+],
+"secu-x-validation-is-not-escaping": [
+"secu-x-allowlist-validation",
+"secu-x-escaping-depends-on-context",
+"secu-x-framework-auto-escaping",
+"secu-x-output-escaping"
+],
+"secu-x-vector-store-access-control": [
+"secu-x-broken-access-control",
+"secu-x-function-level-access",
+"secu-x-role-based-access-control",
+"secu-x-where-to-store-a-token"
+],
+"secu-x-verbose-error-page": [
+"secu-x-error-messages-leak",
+"secu-x-generic-login-error"
+],
+"secu-x-verify-by-another-channel": [
+"secu-x-verify-the-signature"
+],
+"secu-x-verify-the-signature": [
+"secu-x-digital-signature",
+"secu-x-verify-by-another-channel",
+"secu-x-webhook-signature-check"
+],
+"secu-x-vulnerability": [
+"secu-x-coordinated-vulnerability-disclosure",
+"secu-x-known-exploited-vulnerability",
+"secu-x-threat-vulnerability-risk"
+],
+"secu-x-vulnerable-dependency-audit": [
+"secu-x-dependency-updates",
+"secu-x-transitive-dependency"
+],
+"secu-x-web-application-firewall-waf": [
+"secu-x-firewall",
+"secu-x-llm-app-risks"
+],
+"secu-x-web-shell": [
+"secu-x-avoid-the-shell"
+],
+"secu-x-webhook-signature-check": [
+"secu-x-check-on-every-request",
+"secu-x-digital-signature",
+"secu-x-leaked-password-check",
+"secu-x-ownership-check",
+"secu-x-redirect-uri-check",
+"secu-x-verify-the-signature"
+],
+"secu-x-what-https-does-not-hide": [
+"secu-x-https",
+"secu-x-https-does-not-mean-honest",
+"secu-x-what-not-to-log",
+"secu-x-what-xss-can-do"
+],
+"secu-x-what-not-to-log": [
+"secu-x-what-https-does-not-hide",
+"secu-x-what-xss-can-do"
+],
+"secu-x-what-xss-can-do": [
+"secu-x-dom-based-xss",
+"secu-x-reflected-xss",
+"secu-x-stored-xss",
+"secu-x-svg-and-file-xss",
+"secu-x-what-https-does-not-hide",
+"secu-x-what-not-to-log",
+"secu-x-xss"
+],
+"secu-x-where-to-store-a-token": [
+"secu-x-bearer-token",
+"secu-x-csrf-token",
+"secu-x-json-web-token-jwt",
+"secu-x-refresh-token",
+"secu-x-session-or-token",
+"secu-x-token-expiry",
+"secu-x-token-revocation",
+"secu-x-vector-store-access-control"
+],
+"secu-x-why-quotes-are-not-the-fix": [
+"secu-x-no-complete-fix-for-prompt-injection"
+],
 "secu-x-xss": [
-"secu-x-stored-xss"
+"secu-x-dom-based-xss",
+"secu-x-reflected-xss",
+"secu-x-stored-xss",
+"secu-x-svg-and-file-xss",
+"secu-x-what-xss-can-do"
+],
+"secu-x-zero-trust": [
+"secu-x-mcp-server-trust",
+"secu-x-never-trust-client"
 ],
 "web-404-vs-301": [
 "js-x-301-versus-302",

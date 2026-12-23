@@ -129,9 +129,9 @@ const BASE_WORLDS: World[] = [
   w('js', 3, '🚀', '#16A34A', 'In production', 'Performance, deployment, case studies', ['web-6', 'web-7', 'js-deploy-1', 'web-case-1']),
 
   // ------------------------------------------------------- Sécurité web (facultatif)
-  w('secu', 1, '🔐', '#475569', 'The basics', 'Threats, HTTPS, cookies, passwords', []),
-  w('secu', 2, '🕷️', '#B91C1C', 'Classic attacks', 'Injection, XSS, access control, CSRF', []),
-  w('secu', 3, '🧯', '#0F766E', 'Protecting a project', 'Secrets, supply chain, OWASP, AI apps', []),
+  w('secu', 1, '🔐', '#475569', 'The basics', 'Scams, HTTPS, passwords, sessions', []),
+  w('secu', 2, '🕷️', '#B91C1C', 'Classic attacks', 'Injection, XSS, access control, files', []),
+  w('secu', 3, '🧯', '#0F766E', 'Protecting a project', 'Encryption, secrets, cloud, OWASP, AI, incidents', []),
 ];
 
 // Les unités rédigées en JSON rejoignent le monde qu'elles déclarent, à la suite.

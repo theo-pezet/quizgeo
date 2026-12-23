@@ -1,7 +1,7 @@
 import { unitTraits } from '../mastery';
 import {
   ADDED_KEYS_GEO, ADDED_KEYS_IA, ADDED_KEYS_MARKETING,
-  ADDED_KEYS_PYTHON, ADDED_KEYS_SEO, ADDED_KEYS_WEB, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_IA, MOVED_KEYS_MARKETING,
+  ADDED_KEYS_PYTHON, ADDED_KEYS_SECU, ADDED_KEYS_SEO, ADDED_KEYS_WEB, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_IA, MOVED_KEYS_MARKETING,
   MOVED_KEYS_PYTHON, MOVED_KEYS_SEO, MOVED_KEYS_V1_8, MOVED_KEYS_WEB,
 } from '../migrations';
 import { emptyProgress, emptyQuestionProgress, emptyUnitProgress, type Progress } from '../types';
@@ -289,6 +289,19 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(unitTraits(after, 'html-start-1', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_WEB[k]]).toBeDefined();
     expect(migratePersistedProgress(after, 12)).toEqual(after);
+  });
+
+  it('v13 : un chapitre de sécurité complété garde ses couronnes', () => {
+    const old = ['sec-1:x:1', 'sec-1:x:2', 'sec-1:match:0'];
+    const raw = {
+      ...emptyProgress(),
+      units: { 'sec-1': { ...emptyUnitProgress('sec-1'), firstTraitEarned: true } },
+      questions: Object.fromEntries(old.map((k) => [k, { ...emptyQuestionProgress(k), seen: 5, correct: 5, streak: 3, lastAnswerCorrect: true }])),
+    };
+    const after = migratePersistedProgress(raw, 12);
+    const exercises = [...old, ...ADDED_KEYS_SECU['sec-1']].map((key) => makeExercise(key, 'sec-1'));
+    expect(unitTraits(after, 'sec-1', exercises)).toBe(4);
+    expect(migratePersistedProgress(after, 13)).toEqual(after);
   });
 
   it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {

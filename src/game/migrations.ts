@@ -12,6 +12,7 @@ import addedKeysIa from './data/added-keys-ia.json';
 import addedKeysMarketing from './data/added-keys-marketing.json';
 import addedKeysPython from './data/added-keys-python.json';
 import addedKeysSeo from './data/added-keys-seo.json';
+import addedKeysSecu from './data/added-keys-secu.json';
 import addedKeysWeb from './data/added-keys-web.json';
 import codeKeysV1_1 from './data/code-keys-v1.1.json';
 import movedKeysV1_8 from './data/moved-keys-v1.8.json';
@@ -101,6 +102,9 @@ export const MOVED_KEYS_PYTHON: Readonly<Record<string, string>> = movedKeysPyth
 export const ADDED_KEYS_WEB: Readonly<Record<string, readonly string[]>> = addedKeysWeb;
 export const MOVED_KEYS_WEB: Readonly<Record<string, string>> = movedKeysWeb;
 
+/** v13 : la sécurité, complétée (liste FIGÉE à la sortie). Aucune question n'y a changé de clé. */
+export const ADDED_KEYS_SECU: Readonly<Record<string, readonly string[]>> = addedKeysSecu;
+
 /** Ce que l'apprenant sait d'un exercice suit l'exercice quand il change de chapitre. */
 export function moveQuestionKeys(progress: Progress, moved: Readonly<Record<string, string>>): Progress {
   const from = Object.keys(moved).filter((key) => progress.questions[key] !== undefined);
@@ -177,5 +181,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 10) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_IA), MOVED_KEYS_IA);
   if (fromVersion < 11) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_PYTHON), MOVED_KEYS_PYTHON);
   if (fromVersion < 12) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_WEB), MOVED_KEYS_WEB);
+  if (fromVersion < 13) progress = grandfatherNewExercises(progress, ADDED_KEYS_SECU);
   return progress;
 }
