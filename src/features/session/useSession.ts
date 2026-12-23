@@ -403,6 +403,9 @@ export function useSession(spec: SessionSpec) {
       if (s.phase !== 'feedback' && !onLearn) return s;
       const nextIndex = s.index + 1;
       if (nextIndex < s.steps.length) return { ...s, index: nextIndex, phase: 'question', feedback: null, previousFeedback: s.feedback };
+      // Bannie ou signalée juste après l'erreur : elle ne revient pas en rattrapage.
+      const { EXERCISE_BY_KEY } = content();
+      retryQueue.current = retryQueue.current.filter((e) => EXERCISE_BY_KEY.has(e.key));
       if (retryQueue.current.length > 0) {
         const retries: Step[] = retryQueue.current.map((exercise) => ({ exercise, retry: true }));
         retryQueue.current = [];

@@ -1,6 +1,10 @@
+import { content } from '@/content/useContent';
 import type { Exercise } from '@/game';
+import { useReports } from '@/store/reports';
 
-import { buildReport, shownForm } from '../reports';
+import { MIN_UNIT_QUESTIONS, asideKeys, buildReport, isFixed, shownForm, signature, type ReportItem } from '../reports';
+
+jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
 const q = { kind: 'qcm', key: 'u:x:1', unitId: 'u', prompt: 'What are the 4 Ps?', choices: ['Product, price, place, promotion', 'People'], answer: 0, explain: 'The marketing mix.' } as unknown as Exercise;
 const v = { kind: 'order', key: 'u:x:2', unitId: 'u', prompt: 'Order', steps: ['a', 'b', 'c'], explain: '' } as unknown as Exercise;
@@ -47,5 +51,42 @@ describe('buildReport', () => {
     const text = buildReport([{ key: 'gone:x:1', at: '2026-12-05T10:00:00Z', shown: shownForm(q) }], new Map());
     expect(text).toContain('Question: What are the 4 Ps?');
     expect(text).toContain('(this question no longer exists in the app)');
+  });
+});
+
+describe('questions mises de côté', () => {
+  const unit = Array.from({ length: MIN_UNIT_QUESTIONS + 1 }, (_, i) => ({ ...q, key: `u:x:${i}` })) as Exercise[];
+  const byKey = new Map(unit.map((e) => [e.key, e]));
+  const item = (i: number, extra: Partial<ReportItem> = {}): ReportItem => ({ key: `u:x:${i}`, at: `2026-12-23T10:0${i}:00Z`, reason: 'wrong', sig: signature(unit[i]), ...extra });
+
+  it('une question signalée revient quand son contenu change, une bannie jamais', () => {
+    const fixed = new Map([...byKey, ['u:x:1', { ...unit[1], explain: 'Corrected.' } as Exercise]]);
+    expect(asideKeys([item(1)], unit, byKey)).toEqual(new Set(['u:x:1']));
+    expect(asideKeys([item(1)], unit, fixed).size).toBe(0);
+    expect(asideKeys([item(1, { reason: 'ban' })], unit, fixed).size).toBe(1);
+    expect(isFixed(item(1), new Map())).toBe(true);
+  });
+
+  it('un ancien signalement, sans empreinte, met aussi la question de côté', () => {
+    expect(asideKeys([{ key: 'u:x:1', at: '2026-12-01T10:00:00Z' }], unit, byKey).size).toBe(1);
+  });
+
+  it('ne vide jamais un chapitre : les premières mises de côté passent, pas les suivantes', () => {
+    expect(asideKeys([item(2), item(1)], unit, byKey)).toEqual(new Set(['u:x:1']));
+  });
+
+  it('le motif part avec le signalement', () => {
+    expect(buildReport([item(1, { reason: 'unclear' })], byKey)).toContain('Problem: the question is unclear');
+  });
+
+  it('les leçons et la file de révision ne voient plus la question ; annuler la rend', () => {
+    const before = content().EXERCISES.length;
+    const e = content().EXERCISES[0];
+    useReports.getState().add({ key: e.key, reason: 'ban' });
+    expect(content().EXERCISE_BY_KEY.has(e.key)).toBe(false);
+    expect(content().exercisesOfUnit(e.unitId).some((x) => x.key === e.key)).toBe(false);
+    expect(content().EXERCISES).toHaveLength(before - 1);
+    useReports.getState().remove([e.key]);
+    expect(content().EXERCISES).toHaveLength(before);
   });
 });

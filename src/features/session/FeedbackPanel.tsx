@@ -3,10 +3,12 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, Share, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 
+import { contentFor } from '@/content';
+import { useContent } from '@/content/useContent';
 import type { Exercise } from '@/game';
 import { useT } from '@/i18n';
 import { buildAskPrompt, claudeUrl, deviceLocale } from '@/lib/askClaude';
-import { shownForm } from '@/lib/reports';
+import { ASIDE_REASONS, isFixed, shownForm, signature } from '@/lib/reports';
 import { sandboxSource } from '@/lib/sandbox';
 import { useReports } from '@/store/reports';
 import { Button, FadeUp, Icon, Shake, Text, fonts, radius, space, useColors } from '@/ui';
@@ -154,8 +156,14 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
   const t = useT();
   const colors = useColors();
   const [copied, setCopied] = useState(false);
-  const reported = useReports((s) => s.items[exercise.key] !== undefined);
-  const toggleReport = useReports((s) => s.toggle);
+  const { lang, EXERCISE_BY_KEY } = useContent();
+  // Le contenu complet : la question mise de côté n'est plus dans l'autre.
+  const all = contentFor(lang).EXERCISE_BY_KEY;
+  const item = useReports((s) => s.items[exercise.key]);
+  const addReport = useReports((s) => s.add);
+  const removeReports = useReports((s) => s.remove);
+  const [choosing, setChoosing] = useState(false);
+  const aside = item !== undefined && !isFixed(item, all);
   const prompt = () => buildAskPrompt({ exercise, unitTitle, correct: feedback.correct, given: feedback.given, whyWrong: feedback.whyWrong, locale: deviceLocale() });
 
   const openClaude = () => {
@@ -186,6 +194,46 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
   };
 
   const sandbox = sandboxSource(exercise);
+  if (aside) {
+    return (
+      <View style={styles.ask}>
+        <Text variant="small" style={styles.asideText} accessibilityLiveRegion="polite">
+          {t(EXERCISE_BY_KEY.has(exercise.key) ? 'session.aside.full' : item.reason === 'ban' ? 'session.aside.banned' : 'session.aside.reported')}
+        </Text>
+        <Pressable onPress={() => removeReports([exercise.key])} accessibilityRole="button" hitSlop={8} style={[styles.askBtn, { borderColor: colors.border }]}>
+          <Icon name="arrow-undo" size={16} color={colors.textSecondary} />
+          <Text variant="small" secondary style={{ fontWeight: '700' }}>
+            {t('session.aside.undo')}
+          </Text>
+        </Pressable>
+      </View>
+    );
+  }
+  if (choosing) {
+    return (
+      <View style={styles.ask}>
+        {ASIDE_REASONS.map((reason) => (
+          <Pressable
+            key={reason}
+            onPress={() => {
+              const original = all.get(exercise.key);
+              addReport({ key: exercise.key, unitTitle, reason, shown: shownForm(exercise), ...(original ? { sig: signature(original) } : {}) });
+              setChoosing(false);
+            }}
+            accessibilityRole="button"
+            hitSlop={8}
+            style={[styles.askBtn, { borderColor: reason === 'ban' ? colors.danger : colors.border }]}>
+            <Text variant="small" style={{ color: reason === 'ban' ? colors.danger : colors.textSecondary, fontWeight: '700' }}>
+              {t(`session.aside.${reason}`)}
+            </Text>
+          </Pressable>
+        ))}
+        <Pressable onPress={() => setChoosing(false)} accessibilityRole="button" accessibilityLabel={t('common.cancel')} hitSlop={8} style={[styles.askBtn, { borderColor: colors.border }]}>
+          <Icon name="close" size={16} color={colors.textSecondary} />
+        </Pressable>
+      </View>
+    );
+  }
   return (
     <View style={styles.ask}>
       <Pressable onPress={openClaude} accessibilityRole="link" accessibilityHint={t('session.ask.hint')} hitSlop={8} style={[styles.askBtn, { borderColor: tint }]}>
@@ -200,18 +248,15 @@ function AskRow({ feedback, exercise, unitTitle, tint }: { feedback: Feedback; e
           {copied ? t('session.ask.copied') : t('session.ask.share')}
         </Text>
       </Pressable>
-      <Pressable
-        onPress={() => toggleReport(exercise.key, unitTitle, shownForm(exercise))}
-        accessibilityRole="button"
-        accessibilityState={{ selected: reported }}
-        accessibilityHint={t('session.report.hint')}
-        hitSlop={8}
-        style={[styles.askBtn, { borderColor: reported ? colors.danger : colors.border }]}>
-        <Icon name={reported ? 'flag' : 'flag-outline'} size={16} color={reported ? colors.danger : colors.textSecondary} />
-        <Text variant="small" style={{ color: reported ? colors.danger : colors.textSecondary, fontWeight: '700' }}>
-          {reported ? t('session.report.done') : t('session.report')}
-        </Text>
-      </Pressable>
+      {/* Pas au prétest : la même question est déjà prévue plus loin dans la leçon. */}
+      {!feedback.pretest && (
+        <Pressable onPress={() => setChoosing(true)} accessibilityRole="button" accessibilityHint={t('session.report.hint')} hitSlop={8} style={[styles.askBtn, { borderColor: colors.border }]}>
+          <Icon name="flag-outline" size={16} color={colors.textSecondary} />
+          <Text variant="small" secondary style={{ fontWeight: '700' }}>
+            {t('session.report')}
+          </Text>
+        </Pressable>
+      )}
       {sandbox && (
         <Pressable
           onPress={() => router.push({ pathname: '/sandbox', params: { lang: sandbox.lang, code: sandbox.code } })}
@@ -233,6 +278,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   ask: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   askBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 2, borderRadius: 999, paddingVertical: 4, paddingHorizontal: space.sm },
+  asideText: { flex: 1, fontWeight: '700' },
   panel: { gap: space.md },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   body: { gap: space.md },

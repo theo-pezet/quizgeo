@@ -2,7 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, Platform, Share, StyleSheet, Switch, View } from 'react-native';
 
-import { CATALOG } from '@/content';
+import { CATALOG, contentFor } from '@/content';
 import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
 import { BADGES, DAILY_GOALS, MAX_FREEZES, MONTHLY_TARGET, SHOP, STUDY_GOAL_CHOICES, allUnitTraits, applySetDailyGoal, boostMinutesLeft, buyBoost, buyFreeze, deckStats, displayedStreak, lastWeekMinutes, setStudyGoal, isActiveToday, levelProgress, reviewQueueSize, streakIsAtRisk, toDayKey } from '@/game';
@@ -11,7 +11,7 @@ import { confirm } from '@/lib/confirm';
 import { requestReminderPermission } from '@/lib/notifications';
 import { claudeUrl } from '@/lib/askClaude';
 import { versionLabel } from '@/lib/appVersion';
-import { buildReport } from '@/lib/reports';
+import { buildReport, isFixed } from '@/lib/reports';
 import { useProgress, useSettings } from '@/store/progress';
 import { useReports } from '@/store/reports';
 import { Button, Card, Icon, ProgressBar, Screen, Text, radius, space, useColors, type IconName } from '@/ui';
@@ -22,7 +22,7 @@ export default function ProfileScreen() {
   const colors = useColors();
   const t = useT();
   const uiLang = useLang();
-  const { CARDS, EXERCISES, EXERCISE_BY_KEY, SUBJECTS: ALL_SUBJECTS, UNITS } = useContent();
+  const { lang, CARDS, EXERCISES, EXERCISE_BY_KEY, SUBJECTS: ALL_SUBJECTS, UNITS } = useContent();
   const SUBJECTS = useActiveSubjects();
   const chosen = useSettings((s) => s.subjects);
   const setSubjects = useSettings((s) => s.setSubjects);
@@ -40,9 +40,15 @@ export default function ProfileScreen() {
   const setSound = useSettings((s) => s.setSound);
   const tick = useProgress((s) => s.tick);
   const reports = useReports((s) => s.items);
-  const clearReports = useReports((s) => s.clear);
-  const reportList = Object.values(reports);
-  const reportText = () => buildReport(reportList, EXERCISE_BY_KEY, versionLabel());
+  const removeReports = useReports((s) => s.remove);
+  const [listOpen, setListOpen] = useState(false);
+  const allByKey = contentFor(lang).EXERCISE_BY_KEY;
+  const asideList = Object.values(reports).sort((a, b) => (a.at < b.at ? 1 : -1));
+  const fixedList = asideList.filter((r) => isFixed(r, allByKey));
+  const pending = asideList.filter((r) => !fixedList.includes(r));
+  const reportList = pending.filter((r) => r.reason !== 'ban');
+  const keysOf = (list: typeof asideList) => list.map((r) => r.key);
+  const reportText = () => buildReport(reportList, allByKey, versionLabel());
   const sendReports = () => {
     // Une URL trop longue est refusée : au-delà, on passe par le partage.
     const text = reportText();
@@ -122,16 +128,51 @@ export default function ProfileScreen() {
 
       <Card color={reportList.length > 0 ? colors.danger : undefined}>
         <Text variant="h2">{t('profile.reports.title')}</Text>
-        <Text variant="small" secondary>
-          {reportList.length > 0 ? t('profile.reports.body', { count: reportList.length }) : t('profile.reports.empty')}
-        </Text>
+        {asideList.length === 0 && (
+          <Text variant="small" secondary>
+            {t('profile.reports.empty')}
+          </Text>
+        )}
+        {fixedList.length > 0 && (
+          <View style={styles.row}>
+            <Text variant="small" style={styles.asideText}>
+              {t('profile.reports.fixed', { count: fixedList.length })}
+            </Text>
+            <Button label={t('study.report.ok')} tone="secondary" size="sm" onPress={() => removeReports(keysOf(fixedList))} />
+          </View>
+        )}
+        {reportList.length > 0 && (
+          <Text variant="small" secondary>
+            {t('profile.reports.body', { count: reportList.length })}
+          </Text>
+        )}
+        {pending.length > reportList.length && (
+          <Text variant="small" secondary>
+            {t('profile.reports.banned', { count: pending.length - reportList.length })}
+          </Text>
+        )}
         {reportList.length > 0 && (
           <>
             <Button label={t('profile.reports.send')} onPress={sendReports} />
             <Button label={t('profile.reports.share')} tone="secondary" onPress={() => void Share.share({ message: reportText() }).catch(() => undefined)} />
-            <Button label={t('profile.reports.clear')} tone="ghost" onPress={() => confirm(t('profile.reports.clear'), t('profile.reports.body', { count: reportList.length }), clearReports)} />
+            <Button label={t('profile.reports.clear')} tone="ghost" onPress={() => confirm(t('profile.reports.clear'), t('profile.reports.clear.body', { count: reportList.length }), () => removeReports(keysOf(reportList)))} />
           </>
         )}
+        {pending.length > 0 && <Button label={t(listOpen ? 'profile.reports.hide' : 'profile.reports.list')} tone="ghost" onPress={() => setListOpen((v) => !v)} />}
+        {listOpen &&
+          pending.map((r) => (
+            <View key={r.key} style={styles.row}>
+              <View style={styles.asideText}>
+                <Text variant="small" numberOfLines={3}>
+                  {r.shown?.question[0].replace(/^Question: /, '') ?? r.unitTitle ?? r.key}
+                </Text>
+                <Text variant="small" secondary>
+                  {[r.unitTitle, r.reason && t(`session.aside.${r.reason}`)].filter(Boolean).join(' · ')}
+                </Text>
+              </View>
+              <Button label={t('profile.reports.restore')} tone="secondary" size="sm" onPress={() => removeReports([r.key])} />
+            </View>
+          ))}
       </Card>
 
       <Card>
@@ -386,6 +427,7 @@ const styles = StyleSheet.create({
   tile: { width: '48%', flexGrow: 1, borderWidth: 2, borderRadius: radius.md, padding: space.md, gap: 2 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 2, borderRadius: radius.pill, paddingVertical: 6, paddingHorizontal: space.md },
+  asideText: { flex: 1 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.sm },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   grow: { flex: 1 },
