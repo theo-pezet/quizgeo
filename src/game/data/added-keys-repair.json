@@ -1,0 +1,251 @@
+{
+ "mkt-mix-1": [
+  "mkt-mix-1:def:marketing-co-creation",
+  "mkt-mix-1:term:marketing-x-strategic-and-operational-marketing",
+  "mkt-mix-1:cloze:marketing-x-strategic-and-operational-marketing",
+  "mkt-mix-1:match:4",
+  "mkt-mix-1:x:18",
+  "mkt-mix-1:x:19"
+ ],
+ "mkt-stp-1": [
+  "mkt-stp-1:def:marketing-customer-profiling",
+  "mkt-stp-1:term:marketing-x-frame-of-reference",
+  "mkt-stp-1:match:4",
+  "mkt-stp-1:x:18",
+  "mkt-stp-1:x:19"
+ ],
+ "mkt-market-1": [
+  "mkt-market-1:def:marketing-core-competency",
+  "mkt-market-1:term:marketing-market-saturation",
+  "mkt-market-1:match:4",
+  "mkt-market-1:x:18",
+  "mkt-market-1:x:19"
+ ],
+ "mkt-price-1": [
+  "mkt-price-1:term:marketing-tiered-pricing",
+  "mkt-price-1:x:18"
+ ],
+ "mkt-dist-1": [
+  "mkt-dist-1:def:marketing-vertical-integration",
+  "mkt-dist-1:term:marketing-x-franchise",
+  "mkt-dist-1:match:4",
+  "mkt-dist-1:x:16",
+  "mkt-dist-1:x:17"
+ ],
+ "mkt-research-1": [
+  "mkt-research-1:term:marketing-survivorship-bias",
+  "mkt-research-1:x:17"
+ ],
+ "mkt-bases-1": [
+  "mkt-bases-1:def:marketing-cms",
+  "mkt-bases-1:term:marketing-ux",
+  "mkt-bases-1:match:4",
+  "mkt-bases-1:x:8",
+  "mkt-bases-1:x:9"
+ ],
+ "mkt-bases-2": [
+  "mkt-bases-2:def:marketing-omtm",
+  "mkt-bases-2:term:marketing-conversion-path",
+  "mkt-bases-2:match:4",
+  "mkt-bases-2:x:8",
+  "mkt-bases-2:x:9"
+ ],
+ "mkt-seo-1": [
+  "mkt-seo-1:term:marketing-knowledge-panel",
+  "mkt-seo-1:def:marketing-bot",
+  "mkt-seo-1:term:marketing-x-google-discover",
+  "mkt-seo-1:match:4",
+  "mkt-seo-1:x:17",
+  "mkt-seo-1:x:18",
+  "mkt-seo-1:x:19"
+ ],
+ "mkt-seo-2": [
+  "mkt-seo-2:term:marketing-keyword-density",
+  "mkt-seo-2:x:20"
+ ],
+ "mkt-seo-3": [
+  "mkt-seo-3:def:marketing-log-file-analysis",
+  "mkt-seo-3:term:marketing-crawl-depth",
+  "mkt-seo-3:match:4",
+  "mkt-seo-3:x:20",
+  "mkt-seo-3:x:21"
+ ],
+ "mkt-seo-4": [
+  "mkt-seo-4:term:marketing-canonical-conflict",
+  "mkt-seo-4:x:22"
+ ],
+ "mkt-seo-6": [
+  "mkt-seo-6:term:marketing-keyword-ranking",
+  "mkt-seo-6:def:marketing-x-branded-and-non-branded-queries",
+  "mkt-seo-6:term:marketing-x-seo-change-log",
+  "mkt-seo-6:def:marketing-x-seo-forecast",
+  "mkt-seo-6:cloze:marketing-x-seo-forecast",
+  "mkt-seo-6:term:marketing-x-content-pruning",
+  "mkt-seo-6:match:4",
+  "mkt-seo-6:x:18",
+  "mkt-seo-6:x:19",
+  "mkt-seo-6:x:20",
+  "mkt-seo-6:x:21",
+  "mkt-seo-6:x:22"
+ ],
+ "mkt-local-1": [
+  "mkt-local-1:term:marketing-x-business-profile-photos",
+  "mkt-local-1:x:27"
+ ],
+ "mkt-local-2": [
+  "mkt-local-2:term:marketing-x-tagged-profile-link",
+  "mkt-local-2:def:marketing-x-moving-a-business",
+  "mkt-local-2:term:marketing-x-local-services-ads",
+  "mkt-local-2:def:marketing-x-products-and-services-on-the-profile",
+  "mkt-local-2:term:marketing-x-bing-places",
+  "mkt-local-2:match:4",
+  "mkt-local-2:x:17",
+  "mkt-local-2:x:18",
+  "mkt-local-2:x:19",
+  "mkt-local-2:x:20",
+  "mkt-local-2:x:21"
+ ],
+ "mkt-aso-1": [
+  "mkt-aso-1:def:marketing-x-google-play-short-description",
+  "mkt-aso-1:term:marketing-x-brand-and-generic-app-searches",
+  "mkt-aso-1:match:4",
+  "mkt-aso-1:x:19",
+  "mkt-aso-1:x:20"
+ ],
+ "mkt-aso-2": [
+  "mkt-aso-2:def:marketing-x-feature-graphic",
+  "mkt-aso-2:term:marketing-x-release-notes",
+  "mkt-aso-2:def:marketing-x-app-install-campaigns",
+  "mkt-aso-2:term:marketing-x-pre-registration-and-pre-order",
+  "mkt-aso-2:def:marketing-x-store-editorial-featuring",
+  "mkt-aso-2:term:marketing-x-retention-after-install",
+  "mkt-aso-2:match:3",
+  "mkt-aso-2:match:4",
+  "mkt-aso-2:x:19",
+  "mkt-aso-2:x:20",
+  "mkt-aso-2:x:21",
+  "mkt-aso-2:x:22",
+  "mkt-aso-2:x:23",
+  "mkt-aso-2:x:24"
+ ],
+ "mkt-paid-1": [
+  "mkt-paid-1:def:marketing-interstitial-ad",
+  "mkt-paid-1:term:marketing-contextual-advertising",
+  "mkt-paid-1:match:4",
+  "mkt-paid-1:x:8",
+  "mkt-paid-1:x:9"
+ ],
+ "mkt-paid-3": [
+  "mkt-paid-3:term:marketing-x-demand-gen-campaigns",
+  "mkt-paid-3:x:9"
+ ],
+ "mkt-analytics-2": [
+  "mkt-analytics-2:term:marketing-x-debugview",
+  "mkt-analytics-2:x:8"
+ ],
+ "mkt-analytics-3": [
+  "mkt-analytics-3:term:marketing-multi-touch-attribution",
+  "mkt-analytics-3:x:9"
+ ],
+ "mkt-cro-1": [
+  "mkt-cro-1:term:marketing-fitts-law",
+  "mkt-cro-1:x:9"
+ ],
+ "mkt-cro-2": [
+  "mkt-cro-2:term:marketing-confirmation-bias",
+  "mkt-cro-2:x:8"
+ ],
+ "mkt-growth-1": [
+  "mkt-growth-1:def:marketing-community-led-growth",
+  "mkt-growth-1:term:marketing-gamification",
+  "mkt-growth-1:match:4",
+  "mkt-growth-1:x:8",
+  "mkt-growth-1:x:9"
+ ],
+ "mkt-growth-2": [
+  "mkt-growth-2:term:marketing-customer-feedback-loop",
+  "mkt-growth-2:x:9"
+ ],
+ "mkt-growth-3": [
+  "mkt-growth-3:term:marketing-arppu",
+  "mkt-growth-3:x:8"
+ ],
+ "mkt-strategy-1": [
+  "mkt-strategy-1:def:marketing-soft-sell",
+  "mkt-strategy-1:term:marketing-conversational-marketing",
+  "mkt-strategy-1:match:4",
+  "mkt-strategy-1:x:8",
+  "mkt-strategy-1:x:9"
+ ],
+ "mkt-strategy-2": [
+  "mkt-strategy-2:term:marketing-tripwire",
+  "mkt-strategy-2:x:9"
+ ],
+ "mkt-strategy-3": [
+  "mkt-strategy-3:term:marketing-laggards",
+  "mkt-strategy-3:x:8"
+ ],
+ "mkt-crm-1": [
+  "mkt-crm-1:def:marketing-data-enrichment",
+  "mkt-crm-1:term:marketing-next-best-action",
+  "mkt-crm-1:match:4",
+  "mkt-crm-1:x:14",
+  "mkt-crm-1:x:15"
+ ],
+ "mkt-ecom-1": [
+  "mkt-ecom-1:term:marketing-breadcrumbs",
+  "mkt-ecom-1:x:14"
+ ],
+ "mkt-ecom-2": [
+  "mkt-ecom-2:term:marketing-order-gap-analysis",
+  "mkt-ecom-2:x:17"
+ ],
+ "mkt-brand-1": [
+  "mkt-brand-1:term:marketing-brand-essence",
+  "mkt-brand-1:x:15"
+ ],
+ "mkt-video-1": [
+  "mkt-video-1:term:marketing-mid-roll-ad",
+  "mkt-video-1:x:16"
+ ],
+ "mkt-brand-2": [
+  "mkt-brand-2:term:marketing-clutter",
+  "mkt-brand-2:x:17"
+ ],
+ "mkt-psy-1": [
+  "mkt-psy-1:def:marketing-cognitive-dissonance",
+  "mkt-psy-1:term:marketing-social-currency",
+  "mkt-psy-1:def:marketing-priming",
+  "mkt-psy-1:term:marketing-social-identity-theory",
+  "mkt-psy-1:def:marketing-cognitive-load",
+  "mkt-psy-1:match:5",
+  "mkt-psy-1:x:17",
+  "mkt-psy-1:x:18",
+  "mkt-psy-1:x:19",
+  "mkt-psy-1:x:20",
+  "mkt-psy-1:x:21"
+ ],
+ "mkt-law-1": [
+  "mkt-law-1:term:marketing-data-sovereignty",
+  "mkt-law-1:x:19"
+ ],
+ "mkt-agency-1": [
+  "mkt-agency-1:def:marketing-white-label",
+  "mkt-agency-1:term:marketing-sla",
+  "mkt-agency-1:match:4",
+  "mkt-agency-1:x:17",
+  "mkt-agency-1:x:18"
+ ],
+ "mkt-finance-1": [
+  "mkt-finance-1:term:marketing-unit-margin",
+  "mkt-finance-1:x:18"
+ ],
+ "mkt-trade-1": [
+  "mkt-trade-1:term:marketing-x-shrinkflation",
+  "mkt-trade-1:x:18"
+ ],
+ "mkt-retailmedia-1": [
+  "mkt-retailmedia-1:term:marketing-x-digital-shelf",
+  "mkt-retailmedia-1:x:17"
+ ]
+}

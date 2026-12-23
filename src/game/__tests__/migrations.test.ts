@@ -1,9 +1,10 @@
 import { unitTraits } from '../mastery';
 import {
   ADDED_KEYS_GEO, ADDED_KEYS_IA, ADDED_KEYS_MARKETING,
-  ADDED_KEYS_PYTHON, ADDED_KEYS_SECU, ADDED_KEYS_SEO, ADDED_KEYS_WEB, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_IA, MOVED_KEYS_MARKETING,
-  MOVED_KEYS_PYTHON, MOVED_KEYS_SEO, MOVED_KEYS_V1_8, MOVED_KEYS_WEB,
+  ADDED_KEYS_PYTHON, ADDED_KEYS_REPAIR, ADDED_KEYS_SECU, ADDED_KEYS_SEO, ADDED_KEYS_WEB, ADDED_KEYS_V1_5, ADDED_KEYS_V1_8, CODE_KEYS_V1_1, grandfatherNewExercises, migratePersistedProgress, migrateProgress, moveQuestionKeys, MOVED_KEYS_IA, MOVED_KEYS_MARKETING,
+  MERGED_CARDS, MOVED_KEYS_PYTHON, MOVED_KEYS_SEO, MOVED_KEYS_V1_8, MOVED_KEYS_WEB,
 } from '../migrations';
+import { emptyCardState } from '../srs';
 import { emptyProgress, emptyQuestionProgress, emptyUnitProgress, type Progress } from '../types';
 import { makeExercise } from './fixtures';
 
@@ -195,7 +196,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(after.questions[to]).toEqual(question(to, 6));
     const exercises = [kept, ...ADDED_KEYS_V1_8['mkt-local-1']].map((key) => makeExercise(key, 'mkt-local-1'));
     expect(unitTraits(after, 'mkt-local-1', exercises)).toBe(4);
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
     expect(migratePersistedProgress(raw, 6).questions[from]).toBeDefined();
   });
 
@@ -217,7 +218,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
       expect(after.questions[from]).toBeUndefined();
       if (raw.questions[from]) expect(after.questions[to]).toBeDefined();
     }
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('v8 : le chapitre GEO acquis garde ses couronnes malgré ses nouvelles questions', () => {
@@ -243,7 +244,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     const exercises = ['mkt-paid-2:match:0', ...ADDED_KEYS_MARKETING['mkt-paid-2']].map((key) => makeExercise(key, 'mkt-paid-2'));
     expect(unitTraits(after, 'mkt-paid-2', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_MARKETING[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('v10 : un chapitre d’IA réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
@@ -258,7 +259,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(old.length).toBeGreaterThan(1);
     expect(unitTraits(after, 'ia-6', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_IA[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('v11 : un chapitre de Python réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
@@ -273,7 +274,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(old.length).toBeGreaterThan(1);
     expect(unitTraits(after, 'py-2', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_PYTHON[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('v12 : un chapitre du web réécrit garde ses couronnes, et chaque question déplacée garde sa progression', () => {
@@ -288,7 +289,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     expect(old.length).toBeGreaterThan(1);
     expect(unitTraits(after, 'html-start-1', exercises)).toBe(4);
     for (const k of old.slice(0, -1)) expect(after.questions[MOVED_KEYS_WEB[k]]).toBeDefined();
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('v13 : un chapitre de sécurité complété garde ses couronnes', () => {
@@ -301,7 +302,7 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
     const after = migratePersistedProgress(raw, 12);
     const exercises = [...old, ...ADDED_KEYS_SECU['sec-1']].map((key) => makeExercise(key, 'sec-1'));
     expect(unitTraits(after, 'sec-1', exercises)).toBe(4);
-    expect(migratePersistedProgress(after, 14)).toEqual(after);
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('v14 : aucune couronne ne baisse avec les nouveaux paliers', () => {
@@ -313,6 +314,25 @@ describe('v3 : exercices « lis le code » ajoutés en 1.1', () => {
         expect(unitTraits(migratePersistedProgress(raw, 13), 'u', exercises)).toBe(Math.min(4, a, b) + 1);
       }
     }
+  });
+
+  it('v15 : un chapitre complété garde ses couronnes, une carte en double transmet sa mémoire', () => {
+    const [unit, added] = Object.entries(ADDED_KEYS_REPAIR)[0];
+    const [twin, kept] = Object.entries(MERGED_CARDS)[0];
+    const old = `${unit}:x:0`;
+    const raw = {
+      ...emptyProgress(),
+      units: { [unit]: { ...emptyUnitProgress(unit), firstTraitEarned: true } },
+      questions: { [old]: { ...emptyQuestionProgress(old), seen: 5, correct: 5, streak: 4, lastAnswerCorrect: true } },
+      cards: { [twin]: { ...emptyCardState(twin), intervalDays: 9 } },
+    };
+    const after = migratePersistedProgress(raw, 14);
+    expect(unitTraits(after, unit, [old, ...added].map((key) => makeExercise(key, unit)))).toBe(4);
+    expect(after.cards).toEqual({ [kept]: { ...raw.cards[twin], id: kept } });
+    // La carte gardée a déjà sa mémoire : elle l'emporte.
+    const both = { ...raw, cards: { ...raw.cards, [kept]: emptyCardState(kept) } };
+    expect(migratePersistedProgress(both, 14).cards).toEqual({ [kept]: emptyCardState(kept) });
+    expect(migratePersistedProgress(after, 15)).toEqual(after);
   });
 
   it('moveQuestionKeys n’écrase jamais une réponse déjà donnée sous la nouvelle clé', () => {

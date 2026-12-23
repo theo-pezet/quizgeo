@@ -11,10 +11,12 @@ import addedKeysGeo from './data/added-keys-geo.json';
 import addedKeysIa from './data/added-keys-ia.json';
 import addedKeysMarketing from './data/added-keys-marketing.json';
 import addedKeysPython from './data/added-keys-python.json';
+import addedKeysRepair from './data/added-keys-repair.json';
 import addedKeysSeo from './data/added-keys-seo.json';
 import addedKeysSecu from './data/added-keys-secu.json';
 import addedKeysWeb from './data/added-keys-web.json';
 import codeKeysV1_1 from './data/code-keys-v1.1.json';
+import mergedCards from './data/merged-cards-marketing.json';
 import movedKeysV1_8 from './data/moved-keys-v1.8.json';
 import movedKeysIa from './data/moved-keys-ia.json';
 import movedKeysMarketing from './data/moved-keys-marketing.json';
@@ -105,6 +107,24 @@ export const MOVED_KEYS_WEB: Readonly<Record<string, string>> = movedKeysWeb;
 
 /** v13 : la sécurité, complétée (liste FIGÉE à la sortie). Aucune question n'y a changé de clé. */
 export const ADDED_KEYS_SECU: Readonly<Record<string, readonly string[]>> = addedKeysSecu;
+
+/** v15 : les sujets manquants du marketing (liste FIGÉE à la sortie). */
+export const ADDED_KEYS_REPAIR: Readonly<Record<string, readonly string[]>> = addedKeysRepair;
+
+/** v15 : les cartes en double retirées du Deck, ancienne carte → carte gardée (liste FIGÉE à la sortie). */
+export const MERGED_CARDS: Readonly<Record<string, string>> = mergedCards;
+
+/** La mémoire d'une carte en double passe à la carte gardée, si celle-ci n'a encore rien. */
+export function mergeCards(progress: Progress, merged: Readonly<Record<string, string>>): Progress {
+  const from = Object.keys(merged).filter((id) => progress.cards[id] !== undefined);
+  if (from.length === 0) return progress;
+  const cards = { ...progress.cards };
+  for (const id of from) {
+    cards[merged[id]] ??= { ...cards[id], id: merged[id] };
+    delete cards[id];
+  }
+  return { ...progress, cards };
+}
 
 /** Ce que l'apprenant sait d'un exercice suit l'exercice quand il change de chapitre. */
 export function moveQuestionKeys(progress: Progress, moved: Readonly<Record<string, string>>): Progress {
@@ -197,5 +217,6 @@ export function migratePersistedProgress(raw: unknown, fromVersion: number): Pro
   if (fromVersion < 12) progress = moveQuestionKeys(grandfatherNewExercises(progress, ADDED_KEYS_WEB), MOVED_KEYS_WEB);
   if (fromVersion < 13) progress = grandfatherNewExercises(progress, ADDED_KEYS_SECU);
   if (fromVersion < 14) progress = keepCrownsV14(progress);
+  if (fromVersion < 15) progress = mergeCards(grandfatherNewExercises(progress, ADDED_KEYS_REPAIR), MERGED_CARDS);
   return progress;
 }

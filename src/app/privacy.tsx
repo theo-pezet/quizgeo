@@ -13,7 +13,7 @@ export default function PrivacyScreen() {
   const t = useT();
   const colors = useColors();
   const { UNITS, EXERCISES, CARDS } = useContent();
-  const sections = ['local', 'permissions', 'ads', 'delete'] as const;
+  const sections = ['local', 'network', 'permissions', 'ads', 'delete'] as const;
   return (
     <Screen>
       <Stack.Screen

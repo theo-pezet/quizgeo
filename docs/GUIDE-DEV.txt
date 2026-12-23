@@ -161,7 +161,7 @@ Fichiers et rôles :
                    et division, avec progression intra-journée via dayFraction).
                    Conçu pour être remplacé par un service en ligne : seule
                    leagueStandings() produirait alors des vrais joueurs.
-- badges.ts      : 17 badges à conditions (BADGES). Les noms affichés sont
+- badges.ts      : 16 badges à conditions (BADGES). Les noms affichés sont
                    dans src/i18n (clé badge.<id>).
 - placement.ts   : TEST DE NIVEAU. pickPlacementQuestions (10 QCM répartis sur
                    les premiers 70 % des unités), placementSkip (score sur 10 +

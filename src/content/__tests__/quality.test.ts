@@ -107,6 +107,21 @@ describe('contrôleur qualité', () => {
     expect(bad).toEqual([]);
   });
 
+  it('chaque chapitre enseigne au moins 20 sujets (hors études de cas et audits de code)', () => {
+    const isCase = (id: string) => /-(case|audit)-\d+$/.test(id);
+    const bad = c.UNITS.filter((u) => !isCase(u.id)).map((u) => ({ id: u.id, n: resolveUnitCards(u, c.CARDS).length })).filter((u) => u.n < 20);
+    expect(bad).toEqual([]);
+  });
+
+  it('chaque question à choix existe en au moins deux formulations', () => {
+    expect(c.EXERCISES.filter((e) => e.kind === 'qcm' && !e.variants?.length).map((e) => e.key)).toEqual([]);
+  });
+
+  it('aucune carte n’est hors chapitre', () => {
+    const taught = new Set(c.UNITS.flatMap((u) => resolveUnitCards(u, c.CARDS).map((x) => x.id)));
+    expect(c.CARD_IDS.filter((id) => !taught.has(id))).toEqual([]);
+  });
+
   it('chaque question a une explication (sauf les associations)', () => {
     expect(c.EXERCISES.filter((e) => e.kind !== 'match' && !e.explain?.trim()).map((e) => e.key)).toEqual([]);
   });

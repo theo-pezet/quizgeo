@@ -186,7 +186,7 @@
    "topic": "acteurs",
    "level": "debutant",
    "term": "Google DeepMind",
-   "definition": "Google's AI division, born from the merger of Google Brain and DeepMind. Creator of AlphaGo, AlphaFold and the Gemini family, which powers AI Overviews in Search.",
+   "definition": "The AI division of the search giant, born in 2023 from the merger of its Brain team and a London lab. Creator of AlphaGo, AlphaFold and the Gemini family, which powers AI Overviews.",
    "example": "The Bard chatbot, launched in 2023, was renamed Gemini in February 2024.",
    "tags": [
     "#manual"
@@ -201,7 +201,7 @@
    "topic": "acteurs",
    "level": "debutant",
    "term": "Meta AI and Llama",
-   "definition": "Meta released the open-weights Llama models from 2023 (Llama 2, 3, 4), under its own licence. In April 2026 it changed course and launched Muse Spark, a closed model.",
+   "definition": "The company behind Facebook released a family of open-weights models from 2023, under its own licence. In April 2026 it changed course and launched Muse Spark, a closed model.",
    "example": "Many models derived from Llama exist on Hugging Face, and remain downloadable.",
    "tags": [
     "#manual"
@@ -261,7 +261,7 @@
    "topic": "acteurs",
    "level": "debutant",
    "term": "Closed model vs open weights",
-   "definition": "A closed model is only accessible through its publisher's API (GPT, Claude, Gemini); an open-weights model can be downloaded and run on your own machines (Llama, Mistral, DeepSeek).",
+   "definition": "One is only accessible through its publisher’s API (GPT, Claude, Gemini); the other can be downloaded and run on your own machines (Llama, Mistral, DeepSeek).",
    "example": "Choosing open weights lets you keep your data on your own servers, at the cost of the infrastructure.",
    "tags": [
     "#manual"
@@ -366,7 +366,7 @@
    "topic": "llm",
    "level": "intermediaire",
    "term": "Weights",
-   "definition": "The billions of numbers that make up a trained model, adjusted during learning. \"Releasing the weights\" = letting people download the model.",
+   "definition": "The billions of numbers that make up a trained model, adjusted during learning. Releasing them means letting people download the model.",
    "example": "A 7-billion-parameter model weighs about 14 GB at 16-bit precision.",
    "tags": [
     "#manual"
@@ -388,21 +388,6 @@
    ],
    "alts": [
     "Teaching a small model by making it copy the answers of a bigger one."
-   ]
-  },
-  {
-   "id": "ia-x-multimodal",
-   "subject": "ia",
-   "topic": "llm",
-   "level": "debutant",
-   "term": "Multimodal",
-   "definition": "Model that accepts and/or produces several types of data: text, image, audio, video.",
-   "example": "Sending a screenshot of a Google Ads dashboard and asking \"what's wrong here?\".",
-   "tags": [
-    "#manual"
-   ],
-   "alts": [
-    "A model that accepts or produces more than one kind of data: text, images, audio or video."
    ]
   },
   {
@@ -886,21 +871,6 @@
    ]
   },
   {
-   "id": "ia-x-bibliotheque-de-prompts",
-   "subject": "ia",
-   "topic": "prompting",
-   "level": "debutant",
-   "term": "Prompt library",
-   "definition": "Collection of proven prompts, versioned and shared within a team, so nobody starts from scratch and results stay consistent.",
-   "example": "An \"SEO article brief\" prompt approved by the team, reused for every topic.",
-   "tags": [
-    "#manual"
-   ],
-   "alts": [
-    "A versioned, shared set of proven prompts that a team reuses for consistent results."
-   ]
-  },
-  {
    "id": "ia-x-agent-ia",
    "subject": "ia",
    "topic": "agents",
@@ -1156,21 +1126,6 @@
    ]
   },
   {
-   "id": "ia-x-biais-algorithmique",
-   "subject": "ia",
-   "topic": "regulation",
-   "level": "debutant",
-   "term": "Algorithmic bias",
-   "definition": "A system's tendency to reproduce or amplify the inequalities present in its training data: gender, origin, age.",
-   "example": "A recruiting tool trained on ten years of male hires screens out women's CVs.",
-   "tags": [
-    "#manual"
-   ],
-   "alts": [
-    "A system reproducing or amplifying inequalities found in its training data."
-   ]
-  },
-  {
    "id": "ia-x-ai-overviews",
    "subject": "ia",
    "topic": "marketing-ia",
@@ -1371,28 +1326,13 @@
    "topic": "concepts",
    "level": "debutant",
    "term": "None",
-   "definition": "The \"nothing\" value: the absence of a result. A function without “return” returns None. Test for it with “is None”, never with “==”.",
+   "definition": "The \"nothing\" value: the absence of a result. A function without “return” gives it back. Test for it with “is”, not with “==”.",
    "example": "customer = find_customer(email) ; if customer is None: print(\"unknown\")",
    "tags": [
     "#manual"
    ],
    "alts": [
     "The special value meaning no value at all, tested with is rather than ==."
-   ]
-  },
-  {
-   "id": "python-x-commentaire",
-   "subject": "python",
-   "topic": "concepts",
-   "level": "debutant",
-   "term": "Comment",
-   "definition": "Text ignored by Python, introduced by “#”, to explain WHY the code does something (the WHAT is already said by the code).",
-   "example": "# The target CPA comes from the client contract, don't compute it here",
-   "tags": [
-    "#manual"
-   ],
-   "alts": [
-    "Text after a hash sign, ignored by the interpreter, that explains why the code does something."
    ]
   },
   {
@@ -1416,7 +1356,7 @@
    "topic": "concepts",
    "level": "intermediaire",
    "term": "Mutable / immutable",
-   "definition": "A list or a dict is modified in place (mutable); a string, a tuple or a number never changes (immutable): any \"modification\" creates a new value.",
+   "definition": "A list or a dict can be modified in place; a string, a tuple or a number never changes, so any \"modification\" creates a new value.",
    "example": "channels.append(\"geo\") modifies the list; name.upper() returns a new string, name stays unchanged.",
    "tags": [
     "#manual"
@@ -1968,7 +1908,7 @@
    "topic": "donnees-py",
    "level": "intermediaire",
    "term": "datetime",
-   "definition": "Date/time type. pd.to_datetime() converts a text column; you can then extract the month, group by week, filter a period.",
+   "definition": "The type for dates and times. pandas can convert a text column to it; you can then extract the month, group by week or filter a period.",
    "example": "df[\"date\"] = pd.to_datetime(df[\"date\"]) ; df.resample(\"W\", on=\"date\")[\"clicks\"].sum()",
    "tags": [
     "#manual"
@@ -2032,6 +1972,9 @@
    "example": "assert \"cost\" in df.columns, \"missing cost column\"",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "One line that stops everything with an error when something you took for granted turns out to be untrue."
    ]
   },
   {
@@ -2055,7 +1998,7 @@
    "topic": "pratiques",
    "level": "debutant",
    "term": "Docstring",
-   "definition": "Documentation string at the top of a function, between triple quotes: what it does, its parameters, what it returns. Read by help() and by editors.",
+   "definition": "A text at the top of a function, between triple quotes: what it does, its parameters, what it returns. Read by help() and by editors.",
    "example": "def cpa(cost, conversions):\n    \"\"\"Cost per acquisition; returns None if there are no conversions.\"\"\"",
    "tags": [
     "#manual"
@@ -2250,7 +2193,7 @@
    "topic": "html",
    "level": "debutant",
    "term": "Form",
-   "definition": "<form> tag that groups fields (<input>, <select>, <textarea>) and a submit button, then sends the entered data to the server when the user submits. It is the container; its action and method attributes set the destination and the HTTP verb.",
+   "definition": "The element that groups fields and a send button, then passes the entered data to the server. Its action and method attributes set the destination and the HTTP verb.",
    "example": "<form action=\"/signup\" method=\"post\"> … <button type=\"submit\">Sign up</button>",
    "tags": [
     "#manual"
@@ -2595,7 +2538,7 @@
    "topic": "web-mkt",
    "level": "intermediaire",
    "term": "dataLayer",
-   "definition": "JavaScript array (window.dataLayer) into which the site pushes information (events, product, value) that GTM reads to fire tags.",
+   "definition": "A JavaScript array into which the site pushes information (events, product, value) that GTM reads to fire tags.",
    "example": "dataLayer.push({ event: \"purchase\", value: 89.9, currency: \"EUR\" });",
    "tags": [
     "#manual"
@@ -2659,6 +2602,9 @@
    "example": "A \"Product\" JSON-LD with price and reviews can show stars in the SERP.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "A script block that describes a page to search engines with the vocabulary of schema.org."
    ]
   },
   {
@@ -2667,7 +2613,7 @@
    "topic": "web-mkt",
    "level": "avance",
    "term": "Hreflang",
-   "definition": "<link rel=\"alternate\" hreflang=\"fr-FR\"> tags that indicate the versions of a page by language and country, so Google serves the right one to the right people.",
+   "definition": "Link tags that indicate the versions of a page by language and country (fr-FR, en-GB), so Google serves the right one to the right people.",
    "example": "A page in fr-FR, fr-CA and en-GB declares all three, each pointing to the others.",
    "tags": [
     "#manual"
@@ -2716,6 +2662,9 @@
    "example": "Converting the hero to WebP and preloading it takes the LCP from 4 s to 1.8 s.",
    "tags": [
     "#manual"
+   ],
+   "alts": [
+    "How long the biggest visible element of a page takes to appear; good means 2.5 seconds or less."
    ]
   },
   {
@@ -2739,7 +2688,7 @@
    "topic": "css",
    "level": "debutant",
    "term": "rem and em units",
-   "definition": "Two units tied to font size: rem refers to the root's (16 px by default), em to the element's own or its parent's, so em compounds when elements are nested. Prefer rem for predictable sizes.",
+   "definition": "Two units tied to font size: one follows the root of the page (16 px by default), the other the element or its parent, so it compounds when elements are nested. The first gives predictable sizes.",
    "example": "li { font-size: 1.2em; }: a list nested inside a list grows to 1.44 times the base; with 1.2rem, every level stays at 19.2 px.",
    "tags": [
     "#manual"
@@ -2829,7 +2778,7 @@
    "topic": "css",
    "level": "intermediaire",
    "term": "Dark mode (prefers-color-scheme)",
-   "definition": "The media query @media (prefers-color-scheme: dark) applies styles when the system is in dark mode. With CSS variables you only redefine the colours.",
+   "definition": "A media query that applies other styles when the system uses a black background. With variables, you only redefine the colors.",
    "example": ":root { --bg: #fff } @media (prefers-color-scheme: dark) { :root { --bg: #14131C } }",
    "tags": [
     "#manual"
@@ -4599,7 +4548,7 @@
    "topic": "paid",
    "level": "avance",
    "term": "Enhanced CPC",
-   "definition": "An old Google Ads option that adjusted manual bids. It ended for Search and Display campaigns in the week of 31 March 2025; campaigns still using it moved to manual CPC.",
+   "definition": "An old Google Ads option that adjusted manual bids. It ended for Search and Display campaigns in the week of 31 March 2025; campaigns still using it moved to manual bidding.",
    "example": "An old course tells you to choose it, but it is no longer in the list of bid strategies.",
    "tags": [
     "#manual"
@@ -5079,7 +5028,7 @@
    "topic": "fondamentaux",
    "level": "intermediaire",
    "term": "Product range: width and depth",
-   "definition": "The width is the number of product lines a company sells. The depth is the number of versions within one line.",
+   "definition": "Two measures of what a company sells: the number of its product families, and the number of versions within one family.",
    "example": "Shampoo, soap and cream make three lines; twelve kinds of shampoo make one deep line.",
    "tags": [
     "#manual"
@@ -5109,7 +5058,7 @@
    "topic": "fondamentaux",
    "level": "debutant",
    "term": "Exchange and value",
-   "definition": "Marketing rests on an exchange in which each side gains something it values more than what it gives. For the buyer, value means the benefits compared with all the costs, including time and effort.",
+   "definition": "The base of marketing: each side gains something it prefers to what it gives. For the buyer, the benefits are weighed against all the costs, including time and effort.",
    "example": "You pay €12 to have a meal delivered, because an hour of rest is worth more to you.",
    "tags": [
     "#manual"
@@ -9369,7 +9318,7 @@
    "topic": "ia-start",
    "level": "debutant",
    "term": "Training vs using a model",
-   "definition": "Training sets the numbers inside the model, once, at great cost. Using it (inference) runs the finished model on each request, and normally leaves it unchanged.",
+   "definition": "One phase sets the numbers inside the model, once, at great cost. The other, inference, runs the finished model on each request and normally leaves it unchanged.",
    "example": "Correcting an assistant in a chat helps that chat, but does not retrain the model on the spot.",
    "tags": [
     "#manual"
@@ -9459,7 +9408,7 @@
    "topic": "ia-start",
    "level": "debutant",
    "term": "Automation vs AI",
-   "definition": "If a clear rule always gives the right result, plain automation is cheaper, faster and more reliable. AI is useful when inputs vary and rules cannot cover them.",
+   "definition": "If a clear rule always gives the right result, a simple script is cheaper, faster and more reliable. A model is useful when inputs vary and rules cannot cover them.",
    "example": "Sending an invoice on the 1st of each month needs no AI. Sorting free-text complaints does.",
    "tags": [
     "#manual"
@@ -11364,7 +11313,7 @@
    "topic": "donnees",
    "level": "debutant",
    "term": "Primary and foreign keys",
-   "definition": "A primary key identifies one row and is unique. A foreign key points to the primary key of another table, which links the two.",
+   "definition": "One identifies each row and is unique. The other points to the unique identifier of another table, which links the two.",
    "example": "In the orders table, customer_id points to the id of a row in the customers table.",
    "tags": [
     "#manual"
@@ -13710,7 +13659,8 @@
     "#manual"
    ],
    "alts": [
-    "New eyes on the work."
+    "New eyes on the work.",
+    "A fresh assistant that did not write the code is asked to find its faults."
    ]
   },
   {
@@ -19089,7 +19039,7 @@
    "topic": "pandas",
    "level": "intermediaire",
    "term": "size() vs count()",
-   "definition": "After a groupby, one counts every row of the group, the other only the cells that are filled.",
+   "definition": "After a groupby, one gives the number of rows in each group, the other only the cells that are filled.",
    "example": "10 orders, 8 with a rating: 10 with the first, 8 with the second.",
    "tags": [
     "#manual"
@@ -19449,7 +19399,7 @@
    "topic": "sql",
    "level": "intermediaire",
    "term": "NULL comparisons",
-   "definition": "A missing value is not equal to anything, not even to another one. Only IS NULL and IS NOT NULL find or exclude it.",
+   "definition": "A missing value is not equal to anything, not even to another one. Only a special test with IS finds or excludes it.",
    "example": "WHERE phone IS NULL",
    "tags": [
     "#manual"
@@ -19479,7 +19429,7 @@
    "topic": "sql",
    "level": "intermediaire",
    "term": "COUNT(*) vs COUNT(column)",
-   "definition": "The first counts all the rows, the second only those where the field is filled.",
+   "definition": "Two ways to count in SQL: the first takes all the rows, the second only those where the field is filled.",
    "example": "100 clients, 80 with a phone: 100, then 80.",
    "tags": [
     "#manual"
@@ -19740,7 +19690,8 @@
     "#manual"
    ],
    "alts": [
-    "y = x @ W + b, learned from data."
+    "y = x @ W + b, learned from data.",
+    "A block that multiplies each input by a learned number, adds everything up, then adds a constant."
    ]
   },
   {
@@ -24525,7 +24476,8 @@
     "#manual"
    ],
    "alts": [
-    "The grandparent of let."
+    "The grandparent of let.",
+    "The pre-2015 keyword for creating a variable, which leaks out of blocks and allows duplicates."
    ]
   },
   {
@@ -24759,7 +24711,7 @@
    "topic": "js-start",
    "level": "debutant",
    "term": "NaN",
-   "definition": "The result of an impossible conversion or calculation: Not a Number.",
+   "definition": "The special number you get from an impossible conversion or calculation, such as Number(\"abc\"). It is not even equal to itself.",
    "example": "Number(\"abc\")",
    "tags": [
     "#manual"
@@ -25524,7 +25476,7 @@
    "topic": "js",
    "level": "intermediaire",
    "term": "parseInt() versus Number()",
-   "definition": "The first reads the digits at the start and ignores the rest; the second refuses anything that is not entirely a number.",
+   "definition": "Two ways to convert text: the first reads the digits at the start and ignores the rest; the second refuses anything that is not entirely numeric.",
    "example": "\"12px\" gives 12 with one, NaN with the other.",
    "tags": [
     "#manual"
@@ -25860,7 +25812,8 @@
     "#manual"
    ],
    "alts": [
-    "The sieve of lists."
+    "The sieve of lists.",
+    "Builds a new array with only the items that pass your test."
    ]
   },
   {
@@ -25929,7 +25882,7 @@
    "topic": "js-arrays",
    "level": "intermediaire",
    "term": "toSorted() and with()",
-   "definition": "Two methods that give a modified copy: one ordered, the other with one item replaced.",
+   "definition": "Two methods that give a modified copy of an array: one puts it in order, the other replaces a single item.",
    "example": "const next = list.with(0, \"new\");",
    "tags": [
     "#manual"
@@ -26550,7 +26503,8 @@
     "#manual"
    ],
    "alts": [
-    "Look, or take?"
+    "Look, or take?",
+    "One command only looks at what changed on the server, the other also merges it into your work."
    ]
   },
   {
@@ -31531,6 +31485,549 @@
    ],
    "alts": [
     "How does an honest finder know who to write to?"
+   ]
+  },
+  {
+   "id": "marketing-x-strategic-and-operational-marketing",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Strategic and operational marketing",
+   "definition": "Strategic marketing decides where to compete: market, segments, positioning. Operational marketing carries it out with the 4Ps, over months rather than years.",
+   "example": "Choosing to serve freelancers is strategic; the price of the plan and the launch emails are operational.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Two levels of work: first choosing the battlefield and the position, then acting on product, price, place and promotion."
+   ],
+   "cloze": "Strategic marketing decides {{c1::where to compete}}: market, segments, positioning. Operational marketing carries it out with the 4Ps, over months rather than years."
+  },
+  {
+   "id": "marketing-x-frame-of-reference",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Frame of reference",
+   "definition": "The category in which customers place you, and so the rivals they compare you with. Choosing it changes what looks expensive, normal or new.",
+   "example": "Presented as a coffee, a €4 drink is expensive; presented as a dessert, it is cheap.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The mental shelf where buyers put your product, which decides what it is compared with."
+   ]
+  },
+  {
+   "id": "marketing-x-franchise",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Franchise",
+   "definition": "A brand lets independent owners open stores under its name, with its methods, in exchange for an entry fee and royalties.",
+   "example": "A bakery chain grows from 5 to 80 shops with the money of its franchisees.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Independent shopkeepers pay to use a brand, its recipe for success and its support."
+   ]
+  },
+  {
+   "id": "marketing-x-google-discover",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Google Discover",
+   "definition": "A feed of articles shown in the Google app without any search, chosen from a person’s interests. It can bring large but irregular peaks of visits.",
+   "example": "An article about a rare bird gets 40,000 visits in two days, then almost none.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Content suggested by Google on the phone before the person has typed anything."
+   ]
+  },
+  {
+   "id": "marketing-x-branded-and-non-branded-queries",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "Branded and non-branded queries",
+   "definition": "Branded queries contain your name; non-branded ones describe a need. The first measure your fame, the second your SEO work.",
+   "example": "“Decathlon tent” is branded, “tent for two people” is not.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Separating searches made by people who already know you from those of people who discover you."
+   ]
+  },
+  {
+   "id": "marketing-x-seo-change-log",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "intermediaire",
+   "term": "SEO change log",
+   "definition": "A dated list of what changed on the site and outside it: releases, new texts, redirects, Google updates. It lets you explain a rise or a fall.",
+   "example": "“12 March: new menu. 14 March: start of a core update.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A diary of site changes that you compare with the traffic curve."
+   ]
+  },
+  {
+   "id": "marketing-x-seo-forecast",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "SEO forecast",
+   "definition": "Estimating visits and sales from search volume, an expected position and its usual click rate, then a conversion rate. It gives a range, never a promise.",
+   "example": "5,000 searches × 8% of clicks × 2% of orders = 8 orders a month.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A calculation from searches to clicks to orders that shows whether the work is worth it."
+   ],
+   "cloze": "Estimating visits and sales from search volume, an expected position and its usual click rate, then a conversion rate. It gives {{c1::a range}}, never a promise."
+  },
+  {
+   "id": "marketing-x-content-pruning",
+   "subject": "marketing",
+   "topic": "seo",
+   "level": "avance",
+   "term": "Content pruning",
+   "definition": "Reviewing old pages to improve, merge, redirect or delete those that help nobody. The aim is a more useful site, not fewer pages.",
+   "example": "Six thin articles on the same subject become one complete guide, with redirects.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sorting through a site’s old pages: update, combine or remove."
+   ]
+  },
+  {
+   "id": "marketing-x-business-profile-photos",
+   "subject": "marketing",
+   "topic": "local",
+   "level": "debutant",
+   "term": "Business Profile photos",
+   "definition": "Real pictures of the front, the inside, the team and the products, added by the owner or by customers. They help people recognize and choose the place.",
+   "example": "A photo of the entrance from the street, so that people do not walk past it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The images on a local listing that show what the place really looks like."
+   ]
+  },
+  {
+   "id": "marketing-x-tagged-profile-link",
+   "subject": "marketing",
+   "topic": "local",
+   "level": "intermediaire",
+   "term": "Tagged profile link",
+   "definition": "Adding UTM tags to the website link of a Business Profile, so that these visits are not lost among organic or direct ones.",
+   "example": "?utm_source=google&utm_medium=organic&utm_campaign=business-profile",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Labeling the link on your local listing so that analytics shows what it brings."
+   ]
+  },
+  {
+   "id": "marketing-x-moving-a-business",
+   "subject": "marketing",
+   "topic": "local",
+   "level": "intermediaire",
+   "term": "Moving a business",
+   "definition": "When a shop moves, you change the address on the existing profile and everywhere else, rather than creating a new profile. The reviews stay.",
+   "example": "A bakery moves 800 meters away and keeps its 240 reviews.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Keeping the same listing with a new address, so as not to lose its history."
+   ]
+  },
+  {
+   "id": "marketing-x-local-services-ads",
+   "subject": "marketing",
+   "topic": "local",
+   "level": "intermediaire",
+   "term": "Local Services Ads",
+   "definition": "Google ads for certain trades, in certain countries, paid per lead rather than per click, after a check of the company. Since 2026, Google has been moving them into Performance Max.",
+   "example": "A locksmith pays for each call received through the ad, not for each view.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A format reserved for some local trades, billed by contact after verification."
+   ]
+  },
+  {
+   "id": "marketing-x-products-and-services-on-the-profile",
+   "subject": "marketing",
+   "topic": "local",
+   "level": "debutant",
+   "term": "Products and services on the profile",
+   "definition": "A section of the Business Profile where you list what you sell, with descriptions and sometimes prices.",
+   "example": "A garage lists “brake change, from €120” and “air conditioning refill, €79”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The part of a local listing that details your offers and their prices."
+   ]
+  },
+  {
+   "id": "marketing-x-bing-places",
+   "subject": "marketing",
+   "topic": "local",
+   "level": "debutant",
+   "term": "Bing Places",
+   "definition": "Microsoft’s free listing service for businesses. It feeds Bing and Bing Maps, and helps local facts reach the tools that rely on Bing.",
+   "example": "A hotel imports its Google profile into Bing Places in a few minutes.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The equivalent of a Google Business Profile on Microsoft’s search engine and maps."
+   ]
+  },
+  {
+   "id": "marketing-x-google-play-short-description",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "Google Play short description",
+   "definition": "The 80-character text shown at the top of a Google Play page, before the full description. It must sum up the benefit in one line.",
+   "example": "“Learn guitar in 10 minutes a day, even with no experience.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The one-line pitch of an Android app, limited to eighty characters."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-and-generic-app-searches",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "Brand and generic app searches",
+   "definition": "Separating installs from people who typed the app’s name from those who searched for a need. Only the second show new demand won in the store.",
+   "example": "“Duolingo” is a brand search, “learn Spanish” is a generic one.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Telling apart people who were looking for you and people who were looking for a solution."
+   ]
+  },
+  {
+   "id": "marketing-x-feature-graphic",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "Feature graphic",
+   "definition": "The wide banner of a Google Play page (1024 × 500 pixels). It can be shown in the store’s collections and as the cover of the video.",
+   "example": "A recipe app shows a finished dish and three words, readable on a phone.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The large landscape image required for an Android listing."
+   ]
+  },
+  {
+   "id": "marketing-x-release-notes",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "debutant",
+   "term": "Release notes",
+   "definition": "The “What’s new” text shown with an update. It tells existing users what changed, and shows visitors that the app is alive.",
+   "example": "“You can now export your data. We fixed the crash on tablets.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The short message that explains to users what the latest version brings."
+   ]
+  },
+  {
+   "id": "marketing-x-app-install-campaigns",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "App install campaigns",
+   "definition": "Google’s automated ads for apps (App campaigns): you give texts, images, videos and a target, and the system shows them on Search, Play, YouTube and other sites.",
+   "example": "Target: €2 per install, then €15 per first subscription.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Automated ads whose goal is a download, or an action after it."
+   ]
+  },
+  {
+   "id": "marketing-x-pre-registration-and-pre-order",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "Pre-registration and pre-order",
+   "definition": "Announcing an app before its release: people sign up on Google Play (pre-registration) or on the App Store (pre-order), then receive it on launch day.",
+   "example": "A game collects 50,000 sign-ups and climbs the charts on its first day.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Letting people reserve an app before it is available."
+   ]
+  },
+  {
+   "id": "marketing-x-store-editorial-featuring",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "Store editorial featuring",
+   "definition": "Being chosen by the App Store or Google Play teams for a collection or a “Today” story. You can propose your app, but you cannot buy it.",
+   "example": "A hiking app is featured in the week before the summer holidays.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A selection made by the store’s editors, which highlights an app for a while."
+   ]
+  },
+  {
+   "id": "marketing-x-retention-after-install",
+   "subject": "marketing",
+   "topic": "aso",
+   "level": "intermediaire",
+   "term": "Retention after install",
+   "definition": "The share of people still using the app after 1, 7 or 30 days. It says whether the store page attracted the right people.",
+   "example": "1,000 installs, 250 users on day 1, 80 on day 30.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How many downloaders are still active some days later."
+   ]
+  },
+  {
+   "id": "marketing-x-demand-gen-campaigns",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Demand Gen campaigns",
+   "definition": "Google campaigns with images and videos on YouTube, Discover, Gmail and partner sites, aimed at people who are not searching yet. They replaced Discovery campaigns.",
+   "example": "A sofa brand shows its new range in the YouTube feed to people interested in decoration.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Visual Google ads that create interest before any search."
+   ]
+  },
+  {
+   "id": "marketing-x-debugview",
+   "subject": "marketing",
+   "topic": "analytics",
+   "level": "intermediaire",
+   "term": "DebugView",
+   "definition": "The GA4 screen that shows, almost live, the events sent by a test device, with their parameters. It serves to check the tracking before publishing.",
+   "example": "You click “Add to cart” on your phone, and add_to_cart appears with its price.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A live window for checking that each action sends the right event."
+   ]
+  },
+  {
+   "id": "marketing-x-shrinkflation",
+   "subject": "marketing",
+   "topic": "trade",
+   "level": "intermediaire",
+   "term": "Shrinkflation",
+   "definition": "Reducing the quantity in a pack without lowering its price. Since July 2024, large food stores in France must display it for two months.",
+   "example": "A pack of chips goes from 150 g to 130 g, still at €2.50.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Less product for the same price, a hidden price rise."
+   ]
+  },
+  {
+   "id": "marketing-x-digital-shelf",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "intermediaire",
+   "term": "Digital shelf",
+   "definition": "Everything that decides your visibility on a retailer’s site: position in its search, photos, reviews, price, stock. It is monitored like a physical shelf.",
+   "example": "Your cereal is 14th for “granola”, behind six private labels.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Your place and your presentation in the pages of an online store."
+   ]
+  },
+  {
+   "id": "marketing-x-tracking-plan",
+   "subject": "marketing",
+   "topic": "data",
+   "level": "intermediaire",
+   "term": "Tracking plan",
+   "definition": "The document that lists each event to measure, when it fires, its parameters and why it is useful. Marketing, product and developers all work from it.",
+   "example": "add_to_cart: click on the button; parameters: product_id, price, currency.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The shared list of what must be measured on a site or app, written before the code."
+   ],
+   "cloze": "The document that lists {{c1::each event to measure}}, when it fires, its parameters and why it is useful. Marketing, product and developers all work from it."
+  },
+  {
+   "id": "marketing-x-metric-definition",
+   "subject": "marketing",
+   "topic": "data",
+   "level": "intermediaire",
+   "term": "Metric definition",
+   "definition": "The precise, shared rule behind a figure: what is counted, what is excluded, over which period and from which source.",
+   "example": "“Active customer”: at least one paid, non-refunded order in the last 12 months.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The written rule that makes everybody calculate the same number in the same way."
+   ]
+  },
+  {
+   "id": "marketing-x-data-quality-test",
+   "subject": "marketing",
+   "topic": "data",
+   "level": "intermediaire",
+   "term": "Data quality test",
+   "definition": "An automatic check that runs on each load: no duplicates, no empty key, plausible values, usual volume.",
+   "example": "Alert: 40 orders loaded today, against 900 on a normal day.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A rule that verifies the data before anyone uses it."
+   ]
+  },
+  {
+   "id": "marketing-x-sponsorship-activation",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Sponsorship activation",
+   "definition": "Everything done around a sponsorship to make it live: contests, content, meetings, offers. Without it, there is only a logo on a wall.",
+   "example": "The sponsor of a marathon offers a training plan and a photo at the finish line.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The extra budget and ideas that turn a purchased logo into a real experience."
+   ]
+  },
+  {
+   "id": "marketing-x-out-of-home-advertising",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Out-of-home advertising",
+   "definition": "Posters and screens outside the home: streets, stations, bus shelters, shops. It must be understood in a few seconds, from a distance.",
+   "example": "Seven words, one image and one logo by the side of the road.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Ads people pass on their way: billboards, transport, digital screens."
+   ]
+  },
+  {
+   "id": "marketing-x-tv-and-connected-tv",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "TV and connected TV",
+   "definition": "Classic TV sells reach by program. Connected TV (CTV) serves ads through the internet, with finer targeting, on smaller audiences.",
+   "example": "The same series, but two neighbors see two different ads.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Television ads, either the same for all viewers or chosen household by household."
+   ]
+  },
+  {
+   "id": "marketing-x-radio-and-audio-ads",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Radio and audio ads",
+   "definition": "Ads heard on radio or streaming services. Without images, everything relies on the voice, a sound, a simple message and repetition.",
+   "example": "Three spots a day near rush hour, with the same four notes at the end.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Advertising for the ear, often heard while doing something else."
+   ]
+  },
+  {
+   "id": "marketing-x-host-read-podcast-ad",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Host-read podcast ad",
+   "definition": "A sponsor’s message read by the host of a podcast, in their own words. It benefits from the trust of a loyal audience, and must be announced as advertising.",
+   "example": "“This episode is supported by… I have used it for three months, and here is why.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A presenter recommends a product to listeners, in their usual voice."
+   ]
+  },
+  {
+   "id": "marketing-x-trade-show",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Trade show",
+   "definition": "An event where companies in a sector meet. It is profitable when meetings are booked beforehand and contacts are followed up at once.",
+   "example": "25 meetings booked in advance, calls within 48 hours.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A professional fair used to meet prospects, partners and rivals in the same place."
+   ]
+  },
+  {
+   "id": "marketing-x-measuring-offline-media",
+   "subject": "marketing",
+   "topic": "paid",
+   "level": "intermediaire",
+   "term": "Measuring offline media",
+   "definition": "Several clues are combined: dedicated codes and addresses, rises in searches and direct visits, questions to buyers, and tests by area.",
+   "example": "Brand searches: +35% in the ten minutes after a TV spot.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Estimating the effect of posters, radio or TV, where nobody clicks."
    ]
   }
  ]

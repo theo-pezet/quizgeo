@@ -23,7 +23,6 @@ export type BadgeId =
   | 'night'
   | 'corrector'
   | 'chrono'
-  | 'reader'
   | 'regular'
   | 'legendary'
   | 'quests_10'
@@ -103,11 +102,6 @@ export const BADGES: readonly BadgeDefinition[] = [
     id: 'chrono',
     name: 'Chronomètre',
     condition: ({ progress }) => progress.counters.chronoPerfects >= 1,
-  },
-  {
-    id: 'reader',
-    name: 'Lecteur',
-    condition: ({ progress }) => progress.counters.sourcesOpened >= 10,
   },
   {
     id: 'regular',

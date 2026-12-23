@@ -36,22 +36,21 @@ CE QUE TU APPRENDS
 • HTML, CSS et JavaScript : le web côté navigateur, le SEO technique, GTM et le dataLayer, les Core Web Vitals.
 
 COMMENT TU APPRENDS
-• 105 unités et plus de 1 900 exercices : QCM, vrai/faux, textes à trous, associations, remises en ordre, et des cas pratiques à plusieurs décisions tirés de situations réelles.
+• 190 unités et plus de 7 500 exercices : QCM, vrai/faux, textes à trous, associations, remises en ordre, et des cas pratiques à plusieurs décisions tirés de situations réelles.
 • Pour le code, tu lis et tu prédis : « qu'affiche ce code ? », trouve la ligne qui plante, assemble la ligne, avec la sortie réelle révélée et une explication propre à chaque mauvaise réponse. Et douze scripts écrits par une IA à auditer.
 • Une explication à chaque réponse, juste ou fausse, avec un exemple concret.
-• Un deck de 1 500 cartes en répétition espacée (Encore / Difficile / Bien / Facile) : ce que tu rates en leçon revient dans le deck.
+• Un deck de 3 600 cartes en répétition espacée (Encore / Difficile / Bien / Facile) : ce que tu rates en leçon revient dans le deck.
 • Le mode maîtrise : à partir de 3 couronnes, plus de choix, tu tapes la réponse.
 
 POUR TENIR DANS LA DURÉE
 • Objectif du jour, série quotidienne et gels, quêtes tirées au sort chaque jour.
 • 5 couronnes par unité, qui se fissurent si tu ne reviens pas.
-• Énergie : une leçon coûte 5 points, ils reviennent avec le temps ; réviser est toujours gratuit.
 • Gemmes gagnées en jouant, jamais achetées : gel de série, boost d'XP.
 • Mode Blitz : 60 secondes, XP doublés. Test de sortie pour sauter ce que tu sais déjà.
-• 18 badges, rappels facultatifs, sons et animations.
+• 16 badges, rappels facultatifs, sons et animations.
 
 SANS RIEN DEMANDER
-• Aucun compte, aucune donnée envoyée : tout reste sur ton téléphone.
+• Aucun compte : ta progression reste sur ton téléphone. L’app contacte seulement Expo pour ses mises à jour.
 • Aucune publicité, aucun achat intégré.
 • Fonctionne hors ligne, dans le métro comme dans l'avion.
 
@@ -71,6 +70,8 @@ Résultat attendu : PEGI 3 / Tous publics.
 ## Sécurité des données (formulaire Play)
 
 - Collecte de données : **non**. Aucune donnée n'est collectée ni partagée.
+  À revérifier avant envoi : les mises à jour Expo transmettent une adresse IP
+  et la version de l’app (voir la page Privacy).
 - Données chiffrées en transit : sans objet (aucune transmission).
 - Suppression des données : désinstaller l'application, ou Profil →
   Réinitialiser.

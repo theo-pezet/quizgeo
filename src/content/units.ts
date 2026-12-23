@@ -18,6 +18,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-sem', 'marketing-segmentation', 'marketing-x-target-audience-and-prospect', 'marketing-x-paid-owned-and-shared-media',
     'marketing-x-organic-versus-paid', 'marketing-x-campaign-and-always-on', 'marketing-x-call-to-action-in-one-line', 'marketing-x-brand-versus-product',
     'marketing-x-landing-page-versus-home-page', 'marketing-vanity-metrics',
+    'marketing-cms', 'marketing-ux',
   ] },
   { id: 'mkt-bases-2', subjectId: 'marketing', title: 'Funnel, leads and goals', description: 'Funnel stages and their limits, conversion math, leads, KPIs and SMART goals, leading indicators, ROI and its classic mistakes', cards: [
     'marketing-funnel', 'marketing-tofu', 'marketing-mofu', 'marketing-bofu',
@@ -25,6 +26,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-lead-magnet', 'marketing-cpl', 'marketing-kpi', 'marketing-kpi-vs-okr',
     'marketing-s-m-a-r-t-goals', 'marketing-x-leading-and-lagging-indicators', 'marketing-roi', 'marketing-x-roi-mistakes',
     'marketing-saas', 'marketing-buyer-intent',
+    'marketing-omtm', 'marketing-conversion-path',
   ] },
   { id: 'mkt-seo-1', subjectId: 'marketing', title: 'SEO: how Google works', description: 'Crawling, indexing, ranking systems, title links, snippets, SERP features, CTR and the myths to drop', cards: [
     'marketing-seo', 'marketing-x-three-search-stages', 'marketing-organic-traffic', 'marketing-x-search-essentials',
@@ -32,6 +34,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-serp', 'marketing-x-title-link', 'marketing-meta-description', 'marketing-featured-snippet',
     'marketing-x-site-name', 'marketing-serp-features', 'marketing-organic-ctr', 'marketing-zero-click-search',
     'marketing-voice-search-optimization',
+    'marketing-knowledge-panel', 'marketing-bot', 'marketing-x-google-discover',
   ] },
   { id: 'mkt-seo-2', subjectId: 'marketing', title: 'SEO: keywords and content', description: 'Search intent, long tail, clusters, cannibalization, helpful content, AI writing, images and video', cards: [
     'marketing-user-intent', 'marketing-long-tail-keyword', 'marketing-x-keyword-metrics', 'marketing-keyword-gap-analysis',
@@ -39,6 +42,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-x-helpful-content', 'marketing-x-non-commodity-content', 'marketing-x-who-how-why', 'marketing-x-ai-content-review',
     'marketing-thin-content', 'marketing-keyword-stuffing', 'marketing-skyscraper-technique', 'marketing-x-content-refresh',
     'marketing-alt-text', 'marketing-x-image-seo', 'marketing-x-video-seo',
+    'marketing-keyword-density',
   ] },
   { id: 'mkt-seo-3', subjectId: 'marketing', title: 'SEO: crawling and indexing', description: 'Robots.txt, noindex, sitemaps, URLs, crawl budget, HTTP errors, JavaScript, mobile-first and removals', cards: [
     'marketing-crawlability', 'marketing-robots-txt', 'marketing-indexability', 'marketing-x-noindex',
@@ -46,6 +50,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-crawl-budget', 'marketing-x-404-410', 'marketing-x-server-errors', 'marketing-x-soft-404',
     'marketing-broken-link', 'marketing-x-js-rendering', 'marketing-mobile-first-indexing', 'marketing-x-lazy-loading',
     'marketing-x-faceted-navigation', 'marketing-x-removals-tool',
+    'marketing-log-file-analysis', 'marketing-crawl-depth',
   ] },
   { id: 'mkt-seo-4', subjectId: 'marketing', title: 'SEO: duplicates, moves and speed', description: 'Canonicals, redirects, site moves, HTTPS, hreflang, Core Web Vitals and structured data', cards: [
     'marketing-canonicalization', 'marketing-canonical-tag', 'marketing-x-duplicate-content', 'marketing-301-redirect',
@@ -53,6 +58,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-hreflang-tag', 'marketing-x-x-default', 'marketing-x-page-experience', 'marketing-core-web-vitals',
     'marketing-lcp', 'marketing-x-inp', 'marketing-cls', 'marketing-fid',
     'marketing-schema-markup', 'marketing-rich-snippets', 'marketing-x-faq-rich-result',
+    'marketing-canonical-conflict',
   ] },
   { id: 'mkt-seo-5', subjectId: 'marketing', title: 'SEO: links and spam rules', description: 'PageRank, anchors, nofollow, authority scores, link farms, scaled content, cloaking and disavowing', cards: [
     'marketing-backlink', 'marketing-x-pagerank', 'marketing-internal-linking', 'marketing-external-linking',
@@ -67,6 +73,8 @@ export const UNITS: readonly Unit[] = [
     'marketing-x-seasonality', 'marketing-pogo-sticking', 'marketing-dwell-time', 'marketing-serp-volatility',
     'marketing-technical-seo-audit', 'marketing-x-page-indexing-report', 'marketing-x-url-inspection', 'marketing-x-traffic-drop-diagnosis',
     'marketing-x-core-update', 'marketing-x-manual-action', 'marketing-x-third-party-seo-tools',
+    'marketing-keyword-ranking', 'marketing-x-branded-and-non-branded-queries', 'marketing-x-seo-change-log', 'marketing-x-seo-forecast',
+    'marketing-x-content-pruning',
   ] },
   { id: 'mkt-geo-1', subjectId: 'marketing', title: 'GEO: how AI engines pick sources', description: 'How ChatGPT, Google, Perplexity, Claude and Copilot find pages, what makes a good source, and the myths to forget', cards: [
     'marketing-x-geo-aeo', 'marketing-x-seo-versus-geo', 'marketing-x-training-versus-live-search', 'marketing-x-grounding',
@@ -92,6 +100,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-native-advertising', 'marketing-affiliate-marketing', 'marketing-affiliate-commission', 'marketing-remarketing',
     'marketing-lookalike-audience', 'marketing-x-campaign-ad-group-ad', 'marketing-x-account-learning-phase', 'marketing-x-viewability',
     'marketing-x-ad-policies', 'marketing-x-landing-page-match',
+    'marketing-interstitial-ad', 'marketing-contextual-advertising',
   ] },
   { id: 'mkt-paid-2', subjectId: 'marketing', title: 'Auctions and programmatic', description: 'Ad Rank, Quality Score, actual CPC, auctions, DSP and SSP, private deals, ads.txt, fraud, brand safety and ad fatigue', cards: [
     'marketing-ad-rank', 'marketing-quality-score', 'marketing-quality-score-components', 'marketing-x-actual-cpc',
@@ -106,6 +115,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-dynamic-search-ads-dsa', 'marketing-x-ai-max-for-search', 'marketing-performance-max-pmax', 'marketing-x-pmax-control',
     'marketing-x-smart-bidding', 'marketing-tcpa', 'marketing-troas', 'marketing-x-enhanced-cpc-retirement',
     'marketing-impression-share', 'marketing-x-conversion-values', 'marketing-x-budget-pacing',
+    'marketing-x-demand-gen-campaigns',
   ] },
   { id: 'mkt-paid-4', subjectId: 'marketing', title: 'Targeting, creative and social ads', description: 'Audiences, Conversions API and deduplication, iOS consent, broad targeting, retargeting, dynamic creative and how to test an ad', cards: [
     'marketing-custom-audience', 'marketing-capi', 'marketing-x-event-deduplication', 'marketing-interest-targeting',
@@ -127,6 +137,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-custom-dimension', 'marketing-custom-metric', 'marketing-exploration-ga4', 'marketing-x-data-retention',
     'marketing-cohort-analysis', 'marketing-x-thresholds-and-sampling', 'marketing-bigquery', 'marketing-gtm',
     'marketing-x-tag-trigger-variable', 'marketing-x-data-layer', 'marketing-looker-studio',
+    'marketing-x-debugview',
   ] },
   { id: 'mkt-analytics-3', subjectId: 'marketing', title: 'Attributing sales', description: 'Attribution models, what GA4 still offers, platform self-reporting, incrementality, lift and geo tests, media mix modeling and triangulation', cards: [
     'marketing-attribution-model', 'marketing-last-click-attribution', 'marketing-first-click-attribution', 'marketing-linear-attribution',
@@ -134,6 +145,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-assisted-conversion', 'marketing-x-platform-self-reporting', 'marketing-x-blended-view', 'marketing-incrementality',
     'marketing-x-conversion-lift-test', 'marketing-x-geo-holdout-test', 'marketing-attribution-bias', 'marketing-selection-bias',
     'marketing-media-mix-modeling-mmm', 'marketing-x-self-reported-attribution', 'marketing-x-triangulation',
+    'marketing-multi-touch-attribution',
   ] },
   { id: 'mkt-analytics-4', subjectId: 'marketing', title: 'Tracking, cookies and UTM', description: 'First and third-party cookies, UTM rules and mistakes, self-referrals, browser limits, server-side tracking, consent mode and modeled conversions', cards: [
     'marketing-cookie', 'marketing-first-party-cookies', 'marketing-third-party-cookies-deprecation', 'marketing-privacy-sandbox',
@@ -150,6 +162,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-friction', 'marketing-x-form-length', 'marketing-above-the-fold', 'marketing-below-the-fold',
     'marketing-x-visual-hierarchy', 'marketing-f-pattern', 'marketing-x-trust-signals', 'marketing-social-proof-testimonials',
     'marketing-exit-intent', 'marketing-squeeze-page', 'marketing-thank-you-page',
+    'marketing-fitts-law',
   ] },
   { id: 'mkt-cro-2', subjectId: 'marketing', title: 'Testing seriously', description: 'Research, session recordings, user tests, hypotheses, significance, power, sample size, peeking, sample ratio mismatch, novelty and guardrails', cards: [
     'marketing-x-research-before-testing', 'marketing-heatmap', 'marketing-x-session-recording', 'marketing-x-user-testing',
@@ -157,6 +170,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-multivariate-testing-mvt', 'marketing-statistical-significance', 'marketing-p-value', 'marketing-confidence-level',
     'marketing-x-statistical-power', 'marketing-sample-size', 'marketing-x-peeking', 'marketing-x-sample-ratio-mismatch',
     'marketing-x-novelty-effect', 'marketing-x-guardrail-metric', 'marketing-x-prioritizing-tests',
+    'marketing-confirmation-bias',
   ] },
   { id: 'mkt-content-1', subjectId: 'marketing', title: 'Content marketing', description: 'Content strategy, search intent, evergreen content and decay, refresh, repurposing, gated content, case studies, distribution and measuring results', cards: [
     'marketing-content-marketing', 'marketing-x-content-strategy', 'marketing-x-search-intent-and-content', 'marketing-pillar-content',
@@ -186,6 +200,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-referral', 'marketing-virality-coefficient', 'marketing-x-viral-cycle-time', 'marketing-growth-loop',
     'marketing-flywheel-effect', 'marketing-growth-hacking', 'marketing-x-growth-experiment', 'marketing-automation',
     'marketing-network-effect', 'marketing-x-habit-and-engagement-loops',
+    'marketing-community-led-growth', 'marketing-gamification',
   ] },
   { id: 'mkt-growth-2', subjectId: 'marketing', title: 'Retention and churn', description: 'Customer and revenue churn, yearly churn math, failed payments, health scores, fair cancellation, cohort curves, loyalty programs and win-back', cards: [
     'marketing-churn-rate', 'marketing-logo-churn', 'marketing-revenue-churn', 'marketing-net-churn',
@@ -193,6 +208,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-churn-prediction', 'marketing-customer-health-score', 'marketing-churn-analysis', 'marketing-anti-churn-campaign',
     'marketing-x-cancellation-flow', 'marketing-cohort-retention-curve', 'marketing-retention-rate', 'marketing-expansion-revenue',
     'marketing-customer-loyalty', 'marketing-x-loyalty-program', 'marketing-x-win-back-timing',
+    'marketing-customer-feedback-loop',
   ] },
   { id: 'mkt-growth-3', subjectId: 'marketing', title: 'SaaS metrics', description: 'MRR and its movements, ARPU, NRR and GRR, lifetime value with margin, payback, free trials, burn and runway, the Rule of 40, and bookings versus revenue', cards: [
     'marketing-mrr', 'marketing-arr', 'marketing-x-mrr-movements', 'marketing-arpu',
@@ -200,6 +216,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-payback-period', 'marketing-freemium-conversion-rate', 'marketing-x-free-trial', 'marketing-burn-rate',
     'marketing-runway', 'marketing-burn-multiple', 'marketing-rule-of-40', 'marketing-magic-number',
     'marketing-lead-velocity-rate-lvr', 'marketing-x-bookings-billings-revenue', 'marketing-unicorn',
+    'marketing-arppu',
   ] },
   { id: 'mkt-strategy-1', subjectId: 'marketing', title: 'Personas and messages', description: 'Useful personas and their mistakes, who not to target, message house and hierarchy, proof, inbound and outbound, cold email and privacy', cards: [
     'marketing-persona', 'marketing-x-persona-mistakes', 'marketing-demographics', 'marketing-psychographics',
@@ -207,6 +224,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-usp', 'marketing-x-reason-to-believe', 'marketing-social-proof', 'marketing-inbound-marketing',
     'marketing-outbound-marketing', 'marketing-cold-email', 'marketing-word-of-mouth', 'marketing-privacy-policy',
     'marketing-gdpr', 'marketing-scalability',
+    'marketing-soft-sell', 'marketing-conversational-marketing',
   ] },
   { id: 'mkt-strategy-2', subjectId: 'marketing', title: 'LTV, CAC and offers', description: 'Lifetime value on margin, CAC by channel, marginal CAC, value proposition canvas, freemium, upsell and cross-sell, NPS and unit economics', cards: [
     'marketing-ltv', 'marketing-clv-predictive', 'marketing-cac', 'marketing-ltv-cac-ratio',
@@ -214,6 +232,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-x-value-proposition-canvas', 'marketing-customer-segmentation', 'marketing-lead-nurturing', 'marketing-evergreen-funnel',
     'marketing-personalization', 'marketing-product-led-growth-plg', 'marketing-freemium', 'marketing-upselling',
     'marketing-cross-selling', 'marketing-nps', 'marketing-unit-economics',
+    'marketing-tripwire',
   ] },
   { id: 'mkt-strategy-3', subjectId: 'marketing', title: 'Market and growth', description: 'TAM, SAM and SOM, bottom-up sizing, blue ocean, first movers and fast followers, moats, switching costs, MVP, product-market fit and strategy versus tactics', cards: [
     'marketing-tam', 'marketing-sam', 'marketing-som', 'marketing-x-bottom-up-sizing',
@@ -221,6 +240,7 @@ export const UNITS: readonly Unit[] = [
     'marketing-economies-of-scale', 'marketing-x-moat', 'marketing-x-switching-costs', 'marketing-mvp',
     'marketing-product-market-fit-pmf', 'marketing-product-market-fit-score', 'marketing-pivot', 'marketing-early-adopters',
     'marketing-market-cannibalization', 'marketing-opportunity-cost', 'marketing-x-strategy-versus-tactics',
+    'marketing-laggards',
   ] },
   { id: 'mkt-case-1', subjectId: 'marketing', title: 'Case studies: the big mix', description: 'Traffic, Ads budget, keywords, email, bounce, a trial that does not convert, an influencer code: several decisions to make.', cards: [] },
 

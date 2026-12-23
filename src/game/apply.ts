@@ -430,25 +430,6 @@ export function applySessionEnd(
   };
 }
 
-/** Ouverture d'un lien source. Peut décrocher le badge « Lecteur ». */
-export function applySourceOpened(
-  progress: Progress,
-  questions: readonly Exercise[],
-  catalog: Catalog,
-  now: Date,
-): { progress: Progress; newBadges: BadgeId[] } {
-  const next: Progress = {
-    ...progress,
-    counters: { ...progress.counters, sourcesOpened: progress.counters.sourcesOpened + 1 },
-  };
-  const traitsByUnit = allUnitTraits(next, questions, catalog, toDayKey(now));
-  const newBadges = evaluateBadges({ progress: next, traitsByUnit, catalog });
-  return {
-    progress: { ...next, badges: awardBadges(next.badges, newBadges, now.toISOString()) },
-    newBadges,
-  };
-}
-
 export interface CardReviewAction {
   cardId: string;
   grade: Grade;

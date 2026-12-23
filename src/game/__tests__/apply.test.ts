@@ -3,7 +3,7 @@
  * l'ouverture d'une source.
  */
 
-import { applyAnswerAction, applyCardReview, applySessionEnd, applySourceOpened } from '../apply';
+import { applyAnswerAction, applyCardReview, applySessionEnd } from '../apply';
 import { reviewQueueSize } from '../review';
 import type { Exercise, Progress, SessionMode, UnitId } from '../types';
 import { CATALOG, makeUnit, progressWith, withFirstTrait, withQuestionState, withStepsDue } from './fixtures';
@@ -310,25 +310,6 @@ describe('applyCardReview', () => {
     expect(r.xpGained).toBe(0);
     expect(r.progress.cards['marketing-seo'].due).toBe('2026-09-09');
     expect(r.progress.counters.cardsReviewed).toBe(1);
-  });
-});
-
-describe('applySourceOpened', () => {
-  it('compte les ouvertures', () => {
-    const r = applySourceOpened(progressWith(), bank, CATALOG, AT_19H);
-    expect(r.progress.counters.sourcesOpened).toBe(1);
-    expect(r.newBadges).toEqual([]);
-  });
-
-  it('décerne « Lecteur » à la dixième', () => {
-    let p = progressWith();
-    let last = applySourceOpened(p, bank, CATALOG, AT_19H);
-    for (let i = 1; i < 10; i += 1) last = applySourceOpened(last.progress, bank, CATALOG, AT_19H);
-    expect(last.progress.counters.sourcesOpened).toBe(10);
-    expect(last.newBadges).toEqual(['reader']);
-    expect(last.progress.badges.reader).toBe(AT_19H.toISOString());
-    p = last.progress;
-    expect(applySourceOpened(p, bank, CATALOG, AT_19H).newBadges).toEqual([]);
   });
 });
 

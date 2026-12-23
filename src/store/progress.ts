@@ -50,7 +50,8 @@ export const useProgress = create<ProgressStore>()(
       // v6 (1.8) : « Local SEO and ASO » découpé en quatre chapitres.
       // v7 à v9 : chapitres SEO, GEO puis le reste du marketing réécrits.
       // v14 : couronnes 4 et 5 au rappel espacé (voir keepCrownsV14).
-      version: 14,
+      // v15 : sujets marketing ajoutés, cartes en double fusionnées.
+      version: 15,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ progress: state.progress }),
       // Appelé par zustand seulement quand la version stockée diffère : les

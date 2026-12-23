@@ -53,10 +53,10 @@ function earns(id: BadgeId, context: BadgeContext): boolean {
   return evaluateBadges(context).includes(id);
 }
 
-describe('les 17 badges sont tous définis, une fois chacun', () => {
-  it('a 17 identifiants uniques', () => {
-    expect(BADGES).toHaveLength(17);
-    expect(new Set(BADGE_IDS).size).toBe(17);
+describe('les 16 badges sont tous définis, une fois chacun', () => {
+  it('a 16 identifiants uniques', () => {
+    expect(BADGES).toHaveLength(16);
+    expect(new Set(BADGE_IDS).size).toBe(16);
   });
 });
 
@@ -182,15 +182,6 @@ describe('chrono — Chronomètre', () => {
   });
 });
 
-describe('reader — Lecteur', () => {
-  it('tombe à 10 liens source ouverts', () => {
-    expect(earns('reader', ctx({ counters: { sourcesOpened: 10 } as never }))).toBe(true);
-  });
-  it('ne tombe pas à 9', () => {
-    expect(earns('reader', ctx({ counters: { sourcesOpened: 9 } as never }))).toBe(false);
-  });
-});
-
 describe('regular — Fidèle', () => {
   it('tombe à 100 sessions', () => {
     expect(earns('regular', ctx({ counters: { sessionsCompleted: 100 } as never }))).toBe(true);
@@ -265,7 +256,7 @@ describe('awardBadges', () => {
 
   it('ne mute pas l’entrée', () => {
     const before: Record<string, string> = {};
-    awardBadges(before, ['reader'], NOW);
+    awardBadges(before, ['perfect'], NOW);
     expect(before).toEqual({});
   });
 });

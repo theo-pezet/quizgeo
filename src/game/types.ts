@@ -387,7 +387,6 @@ export interface Counters {
   sessionsCompleted: number;
   /** Questions sorties de la file de révision. */
   reviewRecovered: number;
-  sourcesOpened: number;
   chronoPerfects: number;
   /** Nécessaires pour évaluer les badges depuis le seul état Progress. */
   perfectSessions: number;
@@ -546,7 +545,6 @@ export function emptyProgress(): Progress {
     counters: {
       sessionsCompleted: 0,
       reviewRecovered: 0,
-      sourcesOpened: 0,
       chronoPerfects: 0,
       perfectSessions: 0,
       earlySessions: 0,
