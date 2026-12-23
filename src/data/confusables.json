@@ -269,48 +269,66 @@
 ],
 "ia-agent": [
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
 ],
 "ia-agentic-workflow": [
 "ia-prompt-chaining",
-"ia-x-boucle-agentique"
+"ia-x-agentic-rag",
+"ia-x-boucle-agentique",
+"ia-x-workflow-vs-agent"
 ],
 "ia-algorithmic-bias": [
 "ia-bias-ai",
 "ia-bias-mitigation",
+"ia-x-automation-bias",
 "ia-x-biais-algorithmique",
-"ia-x-compromis-biais-variance"
+"ia-x-compromis-biais-variance",
+"ia-x-position-bias"
+],
+"ia-alignment": [
+"ia-x-deceptive-alignment"
 ],
 "ia-api-key": [
 "ia-x-env-api-key"
 ],
 "ia-attention-mechanism": [
-"ia-x-attention-is-all-you-need"
+"ia-x-attention-is-all-you-need",
+"ia-x-multi-head-attention"
 ],
 "ia-autoregressive-model": [
 "ia-x-autoregressif"
 ],
 "ia-backpropagation": [
-"ia-gradient-descent"
+"ia-gradient-descent",
+"ia-x-backpropagation-revival"
 ],
 "ia-bias-ai": [
 "ia-algorithmic-bias",
 "ia-bias-mitigation",
+"ia-x-automation-bias",
 "ia-x-biais-algorithmique",
-"ia-x-compromis-biais-variance"
+"ia-x-compromis-biais-variance",
+"ia-x-position-bias"
 ],
 "ia-bias-mitigation": [
 "ia-algorithmic-bias",
 "ia-bias-ai",
+"ia-x-automation-bias",
 "ia-x-biais-algorithmique",
-"ia-x-compromis-biais-variance"
+"ia-x-compromis-biais-variance",
+"ia-x-position-bias"
 ],
 "ia-catastrophic-forgetting": [
 "ia-model-collapse",
@@ -320,35 +338,57 @@
 "ia-open-source-ai",
 "ia-x-modele-ferme-vs-poids-ouverts"
 ],
+"ia-compute": [
+"ia-x-compute-optimal-training",
+"ia-x-test-time-compute"
+],
 "ia-constitutional-ai": [
 "ia-rlaif"
 ],
 "ia-context-window": [
 "ia-in-context-learning",
+"ia-x-context-budget",
 "ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
-"ia-x-mcp-model-context-protocol"
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context"
 ],
 "ia-creative-suite-ai": [
+"ia-x-creative-testing-with-ai",
 "ia-x-ia-suite-bureautique"
 ],
 "ia-data-leakage-ai": [
-"ia-data-privacy-ai"
+"ia-data-privacy-ai",
+"ia-x-data-leakage"
 ],
 "ia-data-privacy-ai": [
 "ia-data-leakage-ai"
 ],
 "ia-embedding": [
-"ia-x-embedding"
+"ia-x-embedding",
+"ia-x-embedding-dimensions",
+"ia-x-re-embedding",
+"ia-x-same-embedding-model-rule",
+"ia-x-token-embedding"
+],
+"ia-explainable-ai-xai": [
+"ia-x-xai-and-grok"
 ],
 "ia-few-shot": [
+"ia-x-shot-list",
 "ia-zero-shot",
 "ia-zero-shot-chain-of-thought"
 ],
 "ia-fine-tuning": [
 "ia-parameter-efficient-fine-tuning-peft",
-"ia-x-fine-tuning-supervise-sft"
+"ia-x-ai-act-fines",
+"ia-x-fine-tuning-supervise-sft",
+"ia-x-rag-vs-fine-tuning"
 ],
 "ia-first-party-data": [
 "ia-third-party-data",
@@ -372,7 +412,9 @@
 "marketing-zero-party-strategy"
 ],
 "ia-gradient-descent": [
-"ia-backpropagation"
+"ia-backpropagation",
+"ia-x-gradient-boosting",
+"ia-x-vanishing-gradient"
 ],
 "ia-hallucination": [
 "ia-hallucination-rate"
@@ -383,13 +425,23 @@
 "ia-in-context-learning": [
 "ia-context-window",
 "ia-x-apprentissage-par-renforcement",
+"ia-x-context-budget",
 "ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-deep-learning",
 "ia-x-fenetre-de-contexte",
+"ia-x-gpus-for-deep-learning",
+"ia-x-in-weights-vs-in-context",
+"ia-x-learning-rate",
+"ia-x-long-context-models",
 "ia-x-machine-learning-plain",
 "ia-x-mcp-model-context-protocol",
-"ia-x-supervise-vs-non-supervise"
+"ia-x-rag-vs-long-context",
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
 ],
 "ia-inference": [
 "ia-inference-cost"
@@ -398,6 +450,8 @@
 "ia-inference",
 "ia-x-batchs-seeds-et-cout-d-iteration",
 "ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token"
 ],
@@ -405,10 +459,18 @@
 "ia-x-clustering"
 ],
 "ia-knowledge-distillation": [
-"ia-x-distillation"
+"ia-x-distillation",
+"ia-x-in-weights-vs-in-context",
+"ia-x-knowledge-cutoff"
+],
+"ia-latent-space": [
+"ia-x-state-space-models"
 ],
 "ia-lora": [
 "ia-parameter-efficient-fine-tuning-peft"
+],
+"ia-loss-function": [
+"ia-x-loss-curves"
 ],
 "ia-modality": [
 "ia-multimodal",
@@ -436,34 +498,63 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-neural-network": [
 "ia-x-reseau-convolutif"
 ],
 "ia-open-source-ai": [
 "ia-closed-source-ai",
-"ia-x-modele-ferme-vs-poids-ouverts"
+"ia-x-modele-ferme-vs-poids-ouverts",
+"ia-x-open-weights-licence"
 ],
 "ia-output": [
+"ia-x-consistency-across-outputs",
 "ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
 "ia-x-verification-des-sources-usage-pro"
+],
+"ia-over-collaboration": [
+"ia-x-over-prompting"
 ],
 "ia-parameter-efficient-fine-tuning-peft": [
 "ia-fine-tuning",
 "ia-lora",
 "ia-parameters",
-"ia-x-fine-tuning-supervise-sft"
+"ia-x-active-vs-total-parameters",
+"ia-x-ai-act-fines",
+"ia-x-enum-parameter",
+"ia-x-fine-tuning-supervise-sft",
+"ia-x-rag-vs-fine-tuning",
+"ia-x-removed-sampling-parameters"
 ],
 "ia-parameters": [
-"ia-parameter-efficient-fine-tuning-peft"
+"ia-parameter-efficient-fine-tuning-peft",
+"ia-x-active-vs-total-parameters",
+"ia-x-enum-parameter",
+"ia-x-removed-sampling-parameters"
 ],
 "ia-persona-ai": [
 "ia-x-persona-synthetique",
@@ -471,14 +562,21 @@
 ],
 "ia-personalized-generative-ai": [
 "ia-x-generative-ai",
-"ia-x-geo-generative-engine-optimization"
+"ia-x-geo-generative-engine-optimization",
+"ia-x-predictive-vs-generative-ai",
+"ia-x-predictive-vs-generative-marketing"
 ],
 "ia-pre-training": [
 "ia-training-data",
+"ia-x-compute-optimal-training",
 "ia-x-corpus-d-entrainement",
 "ia-x-cout-d-entrainement",
 "ia-x-droit-d-auteur-et-entrainement",
-"ia-x-train-validation-test"
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
 ],
 "ia-prompt-chaining": [
 "ia-agentic-workflow",
@@ -487,14 +585,24 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-prompt-injection": [
 "ia-negative-prompt",
@@ -502,14 +610,24 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-prompt-library": [
 "ia-negative-prompt",
@@ -517,14 +635,24 @@
 "ia-prompt-injection",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-prompt-sensitivity": [
 "ia-negative-prompt",
@@ -532,33 +660,56 @@
 "ia-prompt-injection",
 "ia-prompt-library",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-rag": [
+"ia-x-access-control-in-rag",
+"ia-x-agentic-rag",
+"ia-x-rag-vs-fine-tuning",
+"ia-x-rag-vs-long-context"
 ],
 "ia-regression-analysis": [
 "ia-x-ai-regression",
 "ia-x-classification-vs-regression",
 "ia-x-error-analysis",
-"ia-x-regression-lineaire-logistique"
+"ia-x-regression-lineaire-logistique",
+"ia-x-regression-to-the-average",
+"ia-x-spreadsheet-analysis-with-ai"
 ],
 "ia-rlaif": [
 "ia-constitutional-ai"
 ],
 "ia-safety-guardrails": [
-"ia-x-garde-fous-guardrails"
+"ia-x-frontier-safety-framework",
+"ia-x-garde-fous-guardrails",
+"ia-x-safety-classifier"
 ],
 "ia-seed": [
 "ia-x-batchs-seeds-et-cout-d-iteration"
 ],
 "ia-small-language-model-slm": [
 "ia-vision-language-model",
-"ia-x-llm-plain"
+"ia-x-camera-language",
+"ia-x-llm-plain",
+"ia-x-small-diffs",
+"ia-x-tokens-and-languages"
 ],
 "ia-sparsity": [
 "ia-moe"
@@ -583,7 +734,9 @@
 "marketing-swot-analysis"
 ],
 "ia-synthetic-data": [
-"ia-x-persona-synthetique"
+"ia-x-persona-synthetique",
+"ia-x-synthetic-media",
+"ia-x-synthetic-training-data"
 ],
 "ia-system-prompt": [
 "ia-negative-prompt",
@@ -591,14 +744,28 @@
 "ia-prompt-injection",
 "ia-prompt-library",
 "ia-prompt-sensitivity",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-expert-systems",
+"ia-x-high-risk-ai-system",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-rule-based-system",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-system-card",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-temperature": [
 "ia-x-temperature"
@@ -606,12 +773,20 @@
 "ia-text-to-image": [
 "ia-multimodal",
 "ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
 "ia-x-droits-d-auteur-des-images-generees",
 "ia-x-image-de-reference-et-coherence",
-"ia-x-structure-d-un-prompt-d-image"
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
 ],
 "ia-text-to-video": [
-"ia-x-generation-video"
+"ia-x-generation-video",
+"ia-x-image-to-video"
 ],
 "ia-third-party-data": [
 "ia-first-party-data",
@@ -628,14 +803,34 @@
 "ia-token-limit": [
 "ia-x-cout-par-token",
 "ia-x-max-tokens",
-"ia-x-rate-limit-retry"
+"ia-x-next-token-prediction",
+"ia-x-prompt-vs-model-limits",
+"ia-x-rate-limit-retry",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-top-p-nucleus-sampling": [
+"ia-x-removed-sampling-parameters",
+"ia-x-sampling"
 ],
 "ia-training-data": [
 "ia-pre-training",
+"ia-x-compute-optimal-training",
 "ia-x-corpus-d-entrainement",
 "ia-x-cout-d-entrainement",
 "ia-x-droit-d-auteur-et-entrainement",
-"ia-x-train-validation-test"
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
+],
+"ia-transformer-architecture": [
+"ia-x-vision-transformer"
 ],
 "ia-turing-completeness": [
 "ia-turing-test",
@@ -653,25 +848,71 @@
 ],
 "ia-vision-language-model": [
 "ia-small-language-model-slm",
+"ia-x-camera-language",
 "ia-x-llm-plain",
-"ia-x-vision-par-ordinateur"
+"ia-x-tokens-and-languages",
+"ia-x-vision-par-ordinateur",
+"ia-x-vision-transformer"
+],
+"ia-x-4xx-vs-5xx": [
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-word-error-rate"
+],
+"ia-x-access-control-in-rag": [
+"ia-rag",
+"ia-x-agentic-rag",
+"ia-x-first-and-last-frame-control",
+"ia-x-length-and-tone-control",
+"ia-x-rag-vs-fine-tuning",
+"ia-x-rag-vs-long-context"
+],
+"ia-x-active-vs-total-parameters": [
+"ia-parameter-efficient-fine-tuning-peft",
+"ia-parameters",
+"ia-x-enum-parameter",
+"ia-x-removed-sampling-parameters"
 ],
 "ia-x-agent-ia": [
 "ia-agent",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-boucle-agentique",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-agent-identity": [
+"ia-agent",
+"ia-x-agent-ia",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-agents-md",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-evaluation-d-agent",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
 ],
 "ia-x-agent-loop-code": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-boucle-agentique",
 "ia-x-coding-agent",
@@ -679,78 +920,279 @@
 "ia-x-humain-dans-la-boucle",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-production-feedback-loop",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
 ],
 "ia-x-agent-skill": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-skill-atrophy",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-agentic-rag": [
+"ia-agentic-workflow",
+"ia-rag",
+"ia-x-access-control-in-rag",
+"ia-x-boucle-agentique",
+"ia-x-rag-vs-fine-tuning",
+"ia-x-rag-vs-long-context"
+],
+"ia-x-agents-md": [
+"ia-agent",
+"ia-x-agent-ia",
+"ia-x-agent-identity",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-evaluation-d-agent",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-ai-act": [
+"ia-x-ai-act-fines",
+"ia-x-ai-act-timeline"
+],
+"ia-x-ai-act-fines": [
+"ia-fine-tuning",
+"ia-parameter-efficient-fine-tuning-peft",
+"ia-x-ai-act",
+"ia-x-ai-act-timeline",
+"ia-x-fine-tuning-supervise-sft",
+"ia-x-rag-vs-fine-tuning"
+],
+"ia-x-ai-act-timeline": [
+"ia-x-ai-act",
+"ia-x-ai-act-fines"
+],
+"ia-x-ai-chips-beyond-gpus": [
+"ia-x-gpus-for-deep-learning"
+],
+"ia-x-ai-disclosure-in-ads": [
+"ia-x-progressive-disclosure"
+],
+"ia-x-ai-effect": [
+"ia-x-eliza-effect"
 ],
 "ia-x-ai-regression": [
 "ia-regression-analysis",
 "ia-x-classification-vs-regression",
-"ia-x-regression-lineaire-logistique"
+"ia-x-regression-lineaire-logistique",
+"ia-x-regression-to-the-average"
+],
+"ia-x-ai-umbrella": [
+"ia-x-jagged-intelligence"
+],
+"ia-x-api-call": [
+"ia-x-parallel-tool-calls",
+"ia-x-tool-call-id"
 ],
 "ia-x-appel-d-outil-tool-use": [
-"ia-x-computer-use"
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-dual-use",
+"ia-x-strict-tool-use"
 ],
 "ia-x-apprentissage-par-renforcement": [
 "ia-in-context-learning",
 "ia-x-deep-learning",
+"ia-x-gpus-for-deep-learning",
+"ia-x-learning-rate",
 "ia-x-machine-learning-plain",
-"ia-x-supervise-vs-non-supervise"
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
+],
+"ia-x-arbre-de-decision-foret-aleatoire": [
+"ia-x-automated-decision-right",
+"ia-x-decision-threshold"
+],
+"ia-x-argument-validation": [
+"ia-x-cross-validation",
+"ia-x-train-validation-test"
+],
+"ia-x-ask-me-questions-first": [
+"ia-x-asking-for-quotes-first",
+"ia-x-documents-before-the-question",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-reproduce-the-bug-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-time-to-first-token"
+],
+"ia-x-asking-for-quotes-first": [
+"ia-x-ask-me-questions-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-reproduce-the-bug-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-time-to-first-token"
 ],
 "ia-x-assistant-de-code-vibe-coding": [
 "ia-x-assistant-ia-generaliste",
-"ia-x-coding-agent"
+"ia-x-base-model-vs-assistant",
+"ia-x-coding-agent",
+"ia-x-web-search-assistant"
 ],
 "ia-x-assistant-ia-generaliste": [
 "ia-x-assistant-de-code-vibe-coding",
+"ia-x-base-model-vs-assistant",
 "ia-x-ia-suite-bureautique",
-"ia-x-modele-a-usage-general-gpai"
+"ia-x-modele-a-usage-general-gpai",
+"ia-x-web-search-assistant"
 ],
 "ia-x-attention-is-all-you-need": [
-"ia-attention-mechanism"
+"ia-attention-mechanism",
+"ia-x-multi-head-attention"
+],
+"ia-x-audience-in-the-prompt": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-auto-critique": [
+"ia-x-self-consistency"
+],
+"ia-x-automated-decision-right": [
+"ia-x-arbre-de-decision-foret-aleatoire",
+"ia-x-automated-tests",
+"ia-x-decision-threshold",
+"ia-x-likeness-rights",
+"ia-x-right-altitude"
+],
+"ia-x-automated-tests": [
+"ia-x-automated-decision-right"
+],
+"ia-x-automation-bias": [
+"ia-algorithmic-bias",
+"ia-bias-ai",
+"ia-bias-mitigation",
+"ia-x-automation-vs-ai",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-automatisation-no-code-ia",
+"ia-x-biais-algorithmique",
+"ia-x-compromis-biais-variance",
+"ia-x-position-bias"
+],
+"ia-x-automation-vs-ai": [
+"ia-x-automation-bias",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-automatisation-no-code-ia"
 ],
 "ia-x-automatisation-marketing-par-agents": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
+"ia-x-automation-bias",
+"ia-x-automation-vs-ai",
 "ia-x-automatisation-no-code-ia",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
 ],
 "ia-x-automatisation-no-code-ia": [
+"ia-x-automation-bias",
+"ia-x-automation-vs-ai",
 "ia-x-automatisation-marketing-par-agents"
 ],
 "ia-x-autoregressif": [
 "ia-autoregressive-model"
 ],
+"ia-x-backpropagation-revival": [
+"ia-backpropagation"
+],
+"ia-x-bad-tasks-for-ai": [
+"ia-x-clear-task-statement",
+"ia-x-cost-per-solved-task",
+"ia-x-good-tasks-for-ai",
+"ia-x-scheduled-ai-tasks"
+],
 "ia-x-base-de-donnees-relationnelle-sql": [
-"ia-vector-database"
+"ia-vector-database",
+"ia-x-text-to-sql"
+],
+"ia-x-base-model-vs-assistant": [
+"ia-x-assistant-de-code-vibe-coding",
+"ia-x-assistant-ia-generaliste",
+"ia-x-web-search-assistant"
+],
+"ia-x-batch-processing": [
+"ia-x-batch-size"
+],
+"ia-x-batch-size": [
+"ia-x-batch-processing",
+"ia-x-eval-sample-size",
+"ia-x-tool-response-size"
 ],
 "ia-x-batchs-seeds-et-cout-d-iteration": [
 "ia-inference-cost",
 "ia-seed",
 "ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
 "ia-x-cout-d-entrainement",
-"ia-x-cout-par-token"
+"ia-x-cout-par-token",
+"ia-x-maximum-iterations"
+],
+"ia-x-benchmark": [
+"ia-x-benchmark-contamination"
+],
+"ia-x-benchmark-contamination": [
+"ia-x-benchmark"
 ],
 "ia-x-biais-algorithmique": [
 "ia-algorithmic-bias",
 "ia-bias-ai",
 "ia-bias-mitigation",
-"ia-x-compromis-biais-variance"
+"ia-x-automation-bias",
+"ia-x-compromis-biais-variance",
+"ia-x-position-bias"
 ],
 "ia-x-bibliotheque-de-prompts": [
 "ia-negative-prompt",
@@ -759,19 +1201,35 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-x-boucle-agentique": [
 "ia-agentic-workflow",
 "ia-x-agent-ia",
 "ia-x-agent-loop-code",
-"ia-x-humain-dans-la-boucle"
+"ia-x-agentic-rag",
+"ia-x-humain-dans-la-boucle",
+"ia-x-production-feedback-loop"
+],
+"ia-x-brand-voice-guide-for-ai": [
+"ia-x-clonage-de-voix-et-consentement",
+"ia-x-mention-de-marque"
 ],
 "ia-x-cache-de-prompt": [
 "ia-negative-prompt",
@@ -780,208 +1238,767 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-stable-prefix",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-camera-language": [
+"ia-small-language-model-slm",
+"ia-vision-language-model",
+"ia-x-llm-plain",
+"ia-x-tokens-and-languages"
 ],
 "ia-x-chain-of-thought": [
 "ia-x-modele-de-raisonnement",
+"ia-x-supply-chain-risk",
 "ia-zero-shot-chain-of-thought"
+],
+"ia-x-charte-usage-ia-donnees-confidentielles": [
+"ia-x-usage-object"
+],
+"ia-x-chat-history": [
+"ia-x-chat-template"
+],
+"ia-x-chat-template": [
+"ia-x-chat-history",
+"ia-x-prompt-template-variables",
+"ia-x-template-de-prompt-equipe"
+],
+"ia-x-chatbot-de-support": [
+"ia-x-chatbot-transparency"
+],
+"ia-x-chatbot-transparency": [
+"ia-x-chatbot-de-support"
+],
+"ia-x-checkpoint": [
+"ia-x-human-checkpoint"
 ],
 "ia-x-choisir-son-generateur-d-image": [
 "ia-text-to-image",
+"ia-x-common-ai-image-flaws",
 "ia-x-droits-d-auteur-des-images-generees",
 "ia-x-image-de-reference-et-coherence",
-"ia-x-structure-d-un-prompt-d-image"
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-ci": [
+"ia-x-continuous-batching"
+],
+"ia-x-citations-in-answers": [
+"ia-x-confabulated-citation"
 ],
 "ia-x-classification-vs-regression": [
 "ia-regression-analysis",
 "ia-x-ai-regression",
-"ia-x-regression-lineaire-logistique"
+"ia-x-regression-lineaire-logistique",
+"ia-x-regression-to-the-average"
+],
+"ia-x-classifier-free-guidance": [
+"ia-x-safety-classifier",
+"ia-x-structured-vs-free-output"
+],
+"ia-x-clear-task-statement": [
+"ia-x-bad-tasks-for-ai",
+"ia-x-cost-per-solved-task",
+"ia-x-good-tasks-for-ai",
+"ia-x-scheduled-ai-tasks"
+],
+"ia-x-clonage-de-voix-et-consentement": [
+"ia-x-brand-voice-guide-for-ai"
 ],
 "ia-x-clustering": [
 "ia-k-means-clustering"
 ],
+"ia-x-code-grader": [
+"ia-x-content-based-filtering",
+"ia-x-rule-based-system"
+],
 "ia-x-coding-agent": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-assistant-de-code-vibe-coding",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-commercial-use-terms": [
+"ia-x-appel-d-outil-tool-use",
+"ia-x-computer-use",
+"ia-x-dual-use",
+"ia-x-strict-tool-use"
+],
+"ia-x-common-ai-image-flaws": [
+"ia-text-to-image",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
 ],
 "ia-x-compromis-biais-variance": [
 "ia-algorithmic-bias",
 "ia-bias-ai",
 "ia-bias-mitigation",
-"ia-x-biais-algorithmique"
+"ia-x-automation-bias",
+"ia-x-biais-algorithmique",
+"ia-x-position-bias"
+],
+"ia-x-compte-rendu-reunion-ia": [
+"ia-x-structured-note-taking"
+],
+"ia-x-compute-optimal-training": [
+"ia-compute",
+"ia-pre-training",
+"ia-training-data",
+"ia-x-corpus-d-entrainement",
+"ia-x-cout-d-entrainement",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-test-time-compute",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
 ],
 "ia-x-computer-use": [
 "ia-x-appel-d-outil-tool-use",
+"ia-x-commercial-use-terms",
+"ia-x-dual-use",
+"ia-x-strict-tool-use",
 "ia-x-vision-par-ordinateur"
 ],
+"ia-x-confabulated-citation": [
+"ia-x-citations-in-answers"
+],
+"ia-x-conflicting-instructions": [
+"ia-x-instruction-hierarchy",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-project-instructions",
+"ia-x-right-altitude"
+],
+"ia-x-consistency-across-outputs": [
+"ia-output",
+"ia-x-format-de-sortie",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-self-consistency",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-content-based-filtering": [
+"ia-x-code-grader",
+"ia-x-data-filtering",
+"ia-x-filtrage-collaboratif",
+"ia-x-metadata-filtering",
+"ia-x-rule-based-system"
+],
 "ia-x-content-credentials": [
+"ia-x-short-lived-credentials",
 "ia-x-watermarking"
 ],
 "ia-x-contenu-genere-par-ia-et-seo": [
 "ia-x-droits-d-auteur-des-images-generees",
-"ia-x-mention-genere-par-ia"
+"ia-x-mention-genere-par-ia",
+"ia-x-verifying-generated-numbers"
+],
+"ia-x-context-budget": [
+"ia-context-window",
+"ia-in-context-learning",
+"ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
+"ia-x-context-rot",
+"ia-x-cost-budget",
+"ia-x-fenetre-de-contexte",
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context"
 ],
 "ia-x-context-engineering": [
 "ia-context-window",
 "ia-in-context-learning",
+"ia-x-context-budget",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
-"ia-x-mcp-model-context-protocol"
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context"
+],
+"ia-x-context-in-a-prompt": [
+"ia-context-window",
+"ia-in-context-learning",
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-budget",
+"ia-x-context-engineering",
+"ia-x-context-poisoning",
+"ia-x-context-rot",
+"ia-x-customer-data-in-prompts",
+"ia-x-fenetre-de-contexte",
+"ia-x-in-weights-vs-in-context",
+"ia-x-indirect-injection",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-rag-vs-long-context",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-context-poisoning": [
+"ia-context-window",
+"ia-in-context-learning",
+"ia-x-context-budget",
+"ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-rot",
+"ia-x-data-poisoning",
+"ia-x-fenetre-de-contexte",
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-memory-poisoning",
+"ia-x-rag-vs-long-context",
+"ia-x-tool-poisoning"
 ],
 "ia-x-context-rot": [
 "ia-context-window",
 "ia-in-context-learning",
+"ia-x-context-budget",
 "ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
 "ia-x-fenetre-de-contexte",
-"ia-x-mcp-model-context-protocol"
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context"
+],
+"ia-x-contextual-retrieval": [
+"ia-x-just-in-time",
+"ia-x-retrieval-vs-generation-errors"
+],
+"ia-x-continuous-batching": [
+"ia-x-ci"
 ],
 "ia-x-corpus-d-entrainement": [
 "ia-pre-training",
 "ia-training-data",
+"ia-x-compute-optimal-training",
 "ia-x-cout-d-entrainement",
 "ia-x-droit-d-auteur-et-entrainement",
-"ia-x-train-validation-test"
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
 ],
 "ia-x-cost-budget": [
 "ia-inference-cost",
 "ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-context-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token"
+],
+"ia-x-cost-of-a-conversation": [
+"ia-inference-cost",
+"ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-cost-budget",
+"ia-x-cost-per-solved-task",
+"ia-x-cout-d-entrainement",
+"ia-x-cout-par-token"
+],
+"ia-x-cost-per-solved-task": [
+"ia-inference-cost",
+"ia-x-bad-tasks-for-ai",
+"ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-clear-task-statement",
+"ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cout-d-entrainement",
+"ia-x-cout-par-token",
+"ia-x-good-tasks-for-ai",
+"ia-x-scheduled-ai-tasks",
+"ia-x-tokens-per-second"
 ],
 "ia-x-cout-d-entrainement": [
 "ia-inference-cost",
 "ia-pre-training",
 "ia-training-data",
 "ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-compute-optimal-training",
 "ia-x-corpus-d-entrainement",
 "ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
 "ia-x-cout-par-token",
 "ia-x-droit-d-auteur-et-entrainement",
-"ia-x-train-validation-test"
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
 ],
 "ia-x-cout-par-token": [
 "ia-inference-cost",
 "ia-token-limit",
 "ia-x-batchs-seeds-et-cout-d-iteration",
 "ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
 "ia-x-cout-d-entrainement",
-"ia-x-max-tokens"
+"ia-x-max-tokens",
+"ia-x-next-token-prediction",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-creative-testing-with-ai": [
+"ia-creative-suite-ai"
+],
+"ia-x-cross-validation": [
+"ia-x-argument-validation",
+"ia-x-train-validation-test"
+],
+"ia-x-customer-data-in-prompts": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-data-drift": [
+"ia-x-long-output-drift"
+],
+"ia-x-data-filtering": [
+"ia-x-content-based-filtering",
+"ia-x-filtrage-collaboratif",
+"ia-x-metadata-filtering"
+],
+"ia-x-data-leakage": [
+"ia-data-leakage-ai"
+],
+"ia-x-data-poisoning": [
+"ia-x-context-poisoning",
+"ia-x-memory-poisoning",
+"ia-x-tool-poisoning"
+],
+"ia-x-deceptive-alignment": [
+"ia-alignment"
+],
+"ia-x-decision-threshold": [
+"ia-x-arbre-de-decision-foret-aleatoire",
+"ia-x-automated-decision-right"
 ],
 "ia-x-deep-blue": [
 "ia-x-deep-learning",
+"ia-x-gpus-for-deep-learning",
 "ia-x-recherche-approfondie-deep-research"
 ],
 "ia-x-deep-learning": [
 "ia-in-context-learning",
 "ia-x-apprentissage-par-renforcement",
 "ia-x-deep-blue",
+"ia-x-gpus-for-deep-learning",
+"ia-x-learning-rate",
 "ia-x-machine-learning-plain",
 "ia-x-recherche-approfondie-deep-research",
-"ia-x-supervise-vs-non-supervise"
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
 ],
 "ia-x-deepfake": [
 "ia-x-detection-de-deepfake"
+],
+"ia-x-deepseek": [
+"ia-x-deepseek-r1"
+],
+"ia-x-deepseek-r1": [
+"ia-x-deepseek"
 ],
 "ia-x-definition-of-done": [
 "ia-x-tool-definition"
 ],
 "ia-x-detection-de-deepfake": [
-"ia-x-deepfake"
+"ia-x-deepfake",
+"ia-x-object-detection"
+],
+"ia-x-diff-review": [
+"ia-x-review-by-a-second-agent",
+"ia-x-review-mining",
+"ia-x-small-diffs"
 ],
 "ia-x-distillation": [
 "ia-knowledge-distillation"
 ],
+"ia-x-documents-before-the-question": [
+"ia-x-ask-me-questions-first",
+"ia-x-summarizing-long-documents"
+],
+"ia-x-dpia": [
+"ia-x-measuring-ai-marketing-impact"
+],
 "ia-x-droit-d-auteur-et-entrainement": [
 "ia-pre-training",
 "ia-training-data",
+"ia-x-compute-optimal-training",
 "ia-x-corpus-d-entrainement",
 "ia-x-cout-d-entrainement",
 "ia-x-droits-d-auteur-des-images-generees",
-"ia-x-train-validation-test"
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
 ],
 "ia-x-droits-d-auteur-des-images-generees": [
 "ia-text-to-image",
 "ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
 "ia-x-contenu-genere-par-ia-et-seo",
 "ia-x-droit-d-auteur-et-entrainement",
 "ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
 "ia-x-mention-genere-par-ia",
-"ia-x-structure-d-un-prompt-d-image"
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images",
+"ia-x-verifying-generated-numbers"
+],
+"ia-x-dry-run": [
+"ia-x-memory-to-run-a-model"
+],
+"ia-x-dual-use": [
+"ia-x-appel-d-outil-tool-use",
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-strict-tool-use"
+],
+"ia-x-early-stopping": [
+"ia-x-stopping-condition"
+],
+"ia-x-edge-ai": [
+"ia-x-edge-cases-in-evals"
+],
+"ia-x-edge-cases-in-evals": [
+"ia-x-edge-ai",
+"ia-x-eval",
+"ia-x-eval-sample-size",
+"ia-x-eval-saturation"
+],
+"ia-x-eliza-effect": [
+"ia-x-ai-effect"
 ],
 "ia-x-embedding": [
-"ia-embedding"
+"ia-embedding",
+"ia-x-embedding-dimensions",
+"ia-x-re-embedding",
+"ia-x-same-embedding-model-rule",
+"ia-x-token-embedding"
+],
+"ia-x-embedding-dimensions": [
+"ia-embedding",
+"ia-x-embedding",
+"ia-x-re-embedding",
+"ia-x-same-embedding-model-rule",
+"ia-x-token-embedding"
+],
+"ia-x-enum-parameter": [
+"ia-parameter-efficient-fine-tuning-peft",
+"ia-parameters",
+"ia-x-active-vs-total-parameters",
+"ia-x-removed-sampling-parameters"
 ],
 "ia-x-env-api-key": [
-"ia-api-key"
+"ia-api-key",
+"ia-x-prompt-template-variables"
 ],
 "ia-x-error-analysis": [
-"ia-regression-analysis"
+"ia-regression-analysis",
+"ia-x-4xx-vs-5xx",
+"ia-x-error-as-tool-result",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-spreadsheet-analysis-with-ai",
+"ia-x-word-error-rate"
+],
+"ia-x-error-as-tool-result": [
+"ia-x-4xx-vs-5xx",
+"ia-x-error-analysis",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-tool-result",
+"ia-x-tool-result-clearing",
+"ia-x-word-error-rate"
+],
+"ia-x-eval": [
+"ia-x-edge-cases-in-evals",
+"ia-x-eval-sample-size",
+"ia-x-eval-saturation"
+],
+"ia-x-eval-sample-size": [
+"ia-x-batch-size",
+"ia-x-edge-cases-in-evals",
+"ia-x-eval",
+"ia-x-eval-saturation",
+"ia-x-tool-response-size"
+],
+"ia-x-eval-saturation": [
+"ia-x-edge-cases-in-evals",
+"ia-x-eval",
+"ia-x-eval-sample-size"
 ],
 "ia-x-evaluation-d-agent": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-jeu-d-evaluation",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-offline-vs-online-eval",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-expert-systems": [
+"ia-system-prompt",
+"ia-x-high-risk-ai-system",
+"ia-x-prompt-systeme",
+"ia-x-rule-based-system",
+"ia-x-system-card"
+],
+"ia-x-explore-plan-code-commit": [
+"ia-x-git-commit"
+],
+"ia-x-face-recognition": [
+"ia-x-hugging-face"
+],
+"ia-x-feature-scaling": [
+"ia-x-features-et-labels",
+"ia-x-lois-d-echelle-scaling-laws"
 ],
 "ia-x-features-et-labels": [
+"ia-x-feature-scaling",
 "ia-x-mention-genere-par-ia"
 ],
 "ia-x-fenetre-de-contexte": [
 "ia-context-window",
 "ia-in-context-learning",
+"ia-x-context-budget",
 "ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
 "ia-x-context-rot",
-"ia-x-mcp-model-context-protocol"
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context"
+],
+"ia-x-filtrage-collaboratif": [
+"ia-x-content-based-filtering",
+"ia-x-data-filtering",
+"ia-x-metadata-filtering"
 ],
 "ia-x-fine-tuning-supervise-sft": [
 "ia-fine-tuning",
 "ia-parameter-efficient-fine-tuning-peft",
+"ia-x-ai-act-fines",
+"ia-x-rag-vs-fine-tuning",
 "ia-x-supervise-vs-non-supervise"
+],
+"ia-x-first-and-last-frame-control": [
+"ia-x-access-control-in-rag",
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-first-draft-vs-final",
+"ia-x-length-and-tone-control",
+"ia-x-reproduce-the-bug-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-time-to-first-token"
+],
+"ia-x-first-draft-vs-final": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-reproduce-the-bug-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-time-to-first-token"
 ],
 "ia-x-format-de-sortie": [
 "ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
 "ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-frontier-model": [
+"ia-x-frontier-safety-framework"
+],
+"ia-x-frontier-safety-framework": [
+"ia-safety-guardrails",
+"ia-x-frontier-model",
+"ia-x-safety-classifier"
 ],
 "ia-x-garde-fous-guardrails": [
 "ia-safety-guardrails"
 ],
 "ia-x-generation-video": [
-"ia-text-to-video"
+"ia-text-to-video",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-retrieval-vs-generation-errors"
 ],
 "ia-x-generative-ai": [
 "ia-personalized-generative-ai",
-"ia-x-geo-generative-engine-optimization"
+"ia-x-geo-generative-engine-optimization",
+"ia-x-predictive-vs-generative-ai",
+"ia-x-predictive-vs-generative-marketing"
 ],
 "ia-x-geo-generative-engine-optimization": [
 "ia-personalized-generative-ai",
-"ia-x-generative-ai"
+"ia-x-generative-ai",
+"ia-x-predictive-vs-generative-ai",
+"ia-x-predictive-vs-generative-marketing"
+],
+"ia-x-git-commit": [
+"ia-x-explore-plan-code-commit"
+],
+"ia-x-good-tasks-for-ai": [
+"ia-x-bad-tasks-for-ai",
+"ia-x-clear-task-statement",
+"ia-x-cost-per-solved-task",
+"ia-x-scheduled-ai-tasks"
+],
+"ia-x-gpus-for-deep-learning": [
+"ia-in-context-learning",
+"ia-x-ai-chips-beyond-gpus",
+"ia-x-apprentissage-par-renforcement",
+"ia-x-deep-blue",
+"ia-x-deep-learning",
+"ia-x-learning-rate",
+"ia-x-machine-learning-plain",
+"ia-x-recherche-approfondie-deep-research",
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
+],
+"ia-x-gradient-boosting": [
+"ia-gradient-descent",
+"ia-x-vanishing-gradient"
+],
+"ia-x-greedy-decoding": [
+"ia-x-speculative-decoding"
+],
+"ia-x-high-risk-ai-system": [
+"ia-system-prompt",
+"ia-x-expert-systems",
+"ia-x-prompt-systeme",
+"ia-x-rule-based-system",
+"ia-x-supply-chain-risk",
+"ia-x-system-card"
+],
+"ia-x-hugging-face": [
+"ia-x-face-recognition"
 ],
 "ia-x-humain-dans-la-boucle": [
 "ia-x-agent-loop-code",
 "ia-x-boucle-agentique",
-"ia-x-human-checkpoint"
+"ia-x-human-checkpoint",
+"ia-x-production-feedback-loop"
 ],
 "ia-x-human-checkpoint": [
+"ia-x-checkpoint",
 "ia-x-humain-dans-la-boucle"
 ],
 "ia-x-ia-suite-bureautique": [
@@ -991,8 +2008,88 @@
 "ia-x-image-de-reference-et-coherence": [
 "ia-text-to-image",
 "ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-consistency-across-outputs",
 "ia-x-droits-d-auteur-des-images-generees",
-"ia-x-structure-d-un-prompt-d-image"
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-path-references",
+"ia-x-self-consistency",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-image-segmentation": [
+"ia-text-to-image",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-image-to-image": [
+"ia-text-to-image",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-image-to-video": [
+"ia-text-to-image",
+"ia-text-to-video",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-generation-video",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-improper-output-handling": [
+"ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-in-weights-vs-in-context": [
+"ia-context-window",
+"ia-in-context-learning",
+"ia-knowledge-distillation",
+"ia-x-context-budget",
+"ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
+"ia-x-context-rot",
+"ia-x-fenetre-de-contexte",
+"ia-x-knowledge-cutoff",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-modele-ferme-vs-poids-ouverts",
+"ia-x-open-weights-licence",
+"ia-x-poids-weights",
+"ia-x-rag-vs-long-context"
 ],
 "ia-x-indirect-injection": [
 "ia-negative-prompt",
@@ -1001,117 +2098,519 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-instruction-hierarchy": [
+"ia-x-conflicting-instructions",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-project-instructions",
+"ia-x-right-altitude"
 ],
 "ia-x-instructions-personnalisees-memoire-projets": [
+"ia-x-conflicting-instructions",
+"ia-x-instruction-hierarchy",
 "ia-x-memoire-d-agent",
-"ia-x-project-instructions"
+"ia-x-memory-poisoning",
+"ia-x-memory-to-run-a-model",
+"ia-x-project-instructions",
+"ia-x-right-altitude"
+],
+"ia-x-iterating-on-an-output": [
+"ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-jagged-intelligence": [
+"ia-x-ai-umbrella"
 ],
 "ia-x-jailbreak": [
 "ia-x-prompt-injection"
 ],
 "ia-x-jeu-d-evaluation": [
-"ia-x-evaluation-d-agent"
+"ia-x-evaluation-d-agent",
+"ia-x-offline-vs-online-eval"
+],
+"ia-x-judge-calibration": [
+"ia-x-llm-judge"
+],
+"ia-x-just-in-time": [
+"ia-x-contextual-retrieval",
+"ia-x-measuring-time-saved",
+"ia-x-one-change-at-a-time",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-test-time-compute",
+"ia-x-time-to-first-token",
+"ia-x-tool-search"
+],
+"ia-x-knowledge-cutoff": [
+"ia-knowledge-distillation",
+"ia-x-in-weights-vs-in-context"
+],
+"ia-x-learning-rate": [
+"ia-in-context-learning",
+"ia-x-apprentissage-par-renforcement",
+"ia-x-deep-learning",
+"ia-x-gpus-for-deep-learning",
+"ia-x-machine-learning-plain",
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
 ],
 "ia-x-least-privilege-agent": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-memoire-d-agent",
-"ia-x-multi-agents"
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-legal-basis-training": [
+"ia-pre-training",
+"ia-training-data",
+"ia-x-compute-optimal-training",
+"ia-x-corpus-d-entrainement",
+"ia-x-cout-d-entrainement",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
+],
+"ia-x-length-and-tone-control": [
+"ia-x-access-control-in-rag",
+"ia-x-first-and-last-frame-control"
+],
+"ia-x-liability-for-ai-output": [
+"ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-likeness-rights": [
+"ia-x-automated-decision-right",
+"ia-x-right-altitude"
 ],
 "ia-x-llm-judge": [
+"ia-x-judge-calibration",
 "ia-x-llm-plain"
 ],
 "ia-x-llm-plain": [
 "ia-small-language-model-slm",
 "ia-vision-language-model",
-"ia-x-llm-judge"
+"ia-x-camera-language",
+"ia-x-llm-judge",
+"ia-x-tokens-and-languages"
+],
+"ia-x-lois-d-echelle-scaling-laws": [
+"ia-x-feature-scaling"
+],
+"ia-x-long-context-models": [
+"ia-context-window",
+"ia-in-context-learning",
+"ia-x-context-budget",
+"ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
+"ia-x-context-rot",
+"ia-x-fenetre-de-contexte",
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-output-drift",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context",
+"ia-x-summarizing-long-documents"
+],
+"ia-x-long-output-drift": [
+"ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-data-drift",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-context-models",
+"ia-x-rag-vs-long-context",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
+"ia-x-summarizing-long-documents",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-loss-curves": [
+"ia-loss-function"
 ],
 "ia-x-machine-learning-plain": [
 "ia-in-context-learning",
 "ia-x-apprentissage-par-renforcement",
 "ia-x-deep-learning",
-"ia-x-supervise-vs-non-supervise"
+"ia-x-gpus-for-deep-learning",
+"ia-x-learning-rate",
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
+],
+"ia-x-matrice-de-confusion": [
+"ia-x-mixed-precision",
+"ia-x-recall-at-k"
 ],
 "ia-x-max-tokens": [
 "ia-token-limit",
-"ia-x-cout-par-token"
+"ia-x-cout-par-token",
+"ia-x-next-token-prediction",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-maximum-iterations": [
+"ia-x-batchs-seeds-et-cout-d-iteration"
+],
+"ia-x-mcp-host-client-server": [
+"ia-x-mcp-model-context-protocol",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-server-sent-events",
+"ia-x-server-side-tools",
+"ia-x-stateless-mcp",
+"ia-x-untrusted-mcp"
 ],
 "ia-x-mcp-model-context-protocol": [
 "ia-context-window",
 "ia-in-context-learning",
+"ia-x-context-budget",
 "ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-host-client-server",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-rag-vs-long-context",
+"ia-x-stateless-mcp",
 "ia-x-untrusted-mcp"
+],
+"ia-x-mcp-tools-resources-prompts": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-host-client-server",
+"ia-x-mcp-model-context-protocol",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-stateless-mcp",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-untrusted-mcp",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-measuring-ai-marketing-impact": [
+"ia-x-dpia",
+"ia-x-measuring-time-saved"
+],
+"ia-x-measuring-time-saved": [
+"ia-x-just-in-time",
+"ia-x-measuring-ai-marketing-impact",
+"ia-x-one-change-at-a-time",
+"ia-x-test-time-compute",
+"ia-x-time-to-first-token"
 ],
 "ia-x-memoire-d-agent": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-instructions-personnalisees-memoire-projets",
 "ia-x-least-privilege-agent",
-"ia-x-multi-agents"
+"ia-x-memory-poisoning",
+"ia-x-memory-to-run-a-model",
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-memory-poisoning": [
+"ia-x-context-poisoning",
+"ia-x-data-poisoning",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-memoire-d-agent",
+"ia-x-memory-to-run-a-model",
+"ia-x-tool-poisoning"
+],
+"ia-x-memory-to-run-a-model": [
+"ia-x-dry-run",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-memoire-d-agent",
+"ia-x-memory-poisoning"
+],
+"ia-x-mention-de-marque": [
+"ia-x-brand-voice-guide-for-ai"
 ],
 "ia-x-mention-genere-par-ia": [
 "ia-x-contenu-genere-par-ia-et-seo",
 "ia-x-droits-d-auteur-des-images-generees",
-"ia-x-features-et-labels"
+"ia-x-features-et-labels",
+"ia-x-verifying-generated-numbers"
 ],
 "ia-x-messages-roles": [
 "ia-x-role-persona"
+],
+"ia-x-meta-ai-et-llama": [
+"ia-x-meta-prompting"
+],
+"ia-x-meta-prompting": [
+"ia-x-meta-ai-et-llama",
+"ia-x-over-prompting",
+"ia-x-role-persona"
+],
+"ia-x-metadata-filtering": [
+"ia-x-content-based-filtering",
+"ia-x-data-filtering",
+"ia-x-filtrage-collaboratif"
+],
+"ia-x-mid-training": [
+"ia-pre-training",
+"ia-training-data",
+"ia-x-compute-optimal-training",
+"ia-x-corpus-d-entrainement",
+"ia-x-cout-d-entrainement",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-legal-basis-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
+],
+"ia-x-mixed-precision": [
+"ia-x-matrice-de-confusion"
+],
+"ia-x-model-card": [
+"ia-x-system-card"
+],
+"ia-x-model-retirement": [
+"ia-x-pinned-model-version"
+],
+"ia-x-model-routing": [
+"ia-x-routing-pattern"
 ],
 "ia-x-modele-a-usage-general-gpai": [
 "ia-x-assistant-ia-generaliste"
 ],
 "ia-x-modele-de-raisonnement": [
-"ia-x-chain-of-thought"
+"ia-x-chain-of-thought",
+"ia-x-reasoning-effort",
+"ia-x-reasoning-models-history",
+"ia-x-unfaithful-reasoning"
+],
+"ia-x-modele-de-recompense": [
+"ia-x-reward-hacking",
+"ia-x-rl-verifiable-rewards"
 ],
 "ia-x-modele-ferme-vs-poids-ouverts": [
 "ia-closed-source-ai",
 "ia-open-source-ai",
+"ia-x-in-weights-vs-in-context",
+"ia-x-open-weights-licence",
 "ia-x-poids-weights"
 ],
 "ia-x-multi-agents": [
 "ia-agent",
 "ia-x-agent-ia",
+"ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
-"ia-x-memoire-d-agent"
+"ia-x-memoire-d-agent",
+"ia-x-multi-head-attention",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-multi-head-attention": [
+"ia-attention-mechanism",
+"ia-x-attention-is-all-you-need",
+"ia-x-multi-agents"
 ],
 "ia-x-multimodal": [
 "ia-modality",
 "ia-multimodal"
 ],
+"ia-x-native-image-generation": [
+"ia-text-to-image",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-generation-video",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-next-token-prediction": [
+"ia-token-limit",
+"ia-x-cout-par-token",
+"ia-x-max-tokens",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-object-detection": [
+"ia-x-detection-de-deepfake",
+"ia-x-usage-object"
+],
+"ia-x-offline-vs-online-eval": [
+"ia-x-evaluation-d-agent",
+"ia-x-jeu-d-evaluation"
+],
+"ia-x-one-change-at-a-time": [
+"ia-x-just-in-time",
+"ia-x-measuring-time-saved",
+"ia-x-test-time-compute",
+"ia-x-time-to-first-token"
+],
+"ia-x-open-weights-licence": [
+"ia-open-source-ai",
+"ia-x-in-weights-vs-in-context",
+"ia-x-modele-ferme-vs-poids-ouverts",
+"ia-x-poids-weights"
+],
+"ia-x-over-prompting": [
+"ia-over-collaboration",
+"ia-x-meta-prompting",
+"ia-x-role-persona"
+],
+"ia-x-parallel-thinking": [
+"ia-x-parallel-tool-calls",
+"ia-x-thinking-tokens"
+],
+"ia-x-parallel-tool-calls": [
+"ia-x-api-call",
+"ia-x-parallel-thinking",
+"ia-x-tool-call-id"
+],
+"ia-x-path-references": [
+"ia-x-image-de-reference-et-coherence"
+],
+"ia-x-permission-mode": [
+"ia-x-permission-to-say-i-dont-know"
+],
+"ia-x-permission-to-say-i-dont-know": [
+"ia-x-permission-mode",
+"ia-x-say-what-to-do"
+],
 "ia-x-persona-synthetique": [
 "ia-persona-ai",
 "ia-synthetic-data",
-"ia-x-role-persona"
+"ia-x-role-persona",
+"ia-x-synthetic-media",
+"ia-x-synthetic-training-data"
+],
+"ia-x-pinned-model-version": [
+"ia-x-model-retirement"
 ],
 "ia-x-poids-weights": [
-"ia-x-modele-ferme-vs-poids-ouverts"
+"ia-x-in-weights-vs-in-context",
+"ia-x-modele-ferme-vs-poids-ouverts",
+"ia-x-open-weights-licence"
+],
+"ia-x-position-bias": [
+"ia-algorithmic-bias",
+"ia-bias-ai",
+"ia-bias-mitigation",
+"ia-x-automation-bias",
+"ia-x-biais-algorithmique",
+"ia-x-compromis-biais-variance"
+],
+"ia-x-predictive-vs-generative-ai": [
+"ia-personalized-generative-ai",
+"ia-x-generative-ai",
+"ia-x-geo-generative-engine-optimization",
+"ia-x-predictive-vs-generative-marketing"
+],
+"ia-x-predictive-vs-generative-marketing": [
+"ia-personalized-generative-ai",
+"ia-x-generative-ai",
+"ia-x-geo-generative-engine-optimization",
+"ia-x-predictive-vs-generative-ai"
+],
+"ia-x-production-feedback-loop": [
+"ia-x-agent-loop-code",
+"ia-x-boucle-agentique",
+"ia-x-humain-dans-la-boucle"
+],
+"ia-x-progressive-disclosure": [
+"ia-x-ai-disclosure-in-ads"
 ],
 "ia-x-project-instructions": [
-"ia-x-instructions-personnalisees-memoire-projets"
+"ia-x-conflicting-instructions",
+"ia-x-instruction-hierarchy",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-right-altitude"
 ],
 "ia-x-prompt-injection": [
 "ia-negative-prompt",
@@ -1120,14 +2619,49 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
 "ia-x-jailbreak",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-prompt-migration": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-x-prompt-plain": [
 "ia-negative-prompt",
@@ -1136,13 +2670,23 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-x-prompt-systeme": [
 "ia-negative-prompt",
@@ -1151,36 +2695,389 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-expert-systems",
+"ia-x-high-risk-ai-system",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-rule-based-system",
 "ia-x-structure-d-un-prompt-d-image",
-"ia-x-template-de-prompt-equipe"
+"ia-x-success-criteria-in-prompt",
+"ia-x-system-card",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-prompt-template-variables": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-chat-template",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-env-api-key",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-prompt-versioning": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-prompt-vs-model-limits": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-token-limit",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-rate-limit-retry",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-pull-request": [
+"ia-x-request-timeout"
+],
+"ia-x-rag-vs-fine-tuning": [
+"ia-fine-tuning",
+"ia-parameter-efficient-fine-tuning-peft",
+"ia-rag",
+"ia-x-access-control-in-rag",
+"ia-x-agentic-rag",
+"ia-x-ai-act-fines",
+"ia-x-fine-tuning-supervise-sft",
+"ia-x-rag-vs-long-context"
+],
+"ia-x-rag-vs-long-context": [
+"ia-context-window",
+"ia-in-context-learning",
+"ia-rag",
+"ia-x-access-control-in-rag",
+"ia-x-agentic-rag",
+"ia-x-context-budget",
+"ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
+"ia-x-context-rot",
+"ia-x-fenetre-de-contexte",
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-long-output-drift",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-fine-tuning",
+"ia-x-summarizing-long-documents"
 ],
 "ia-x-rate-limit-retry": [
-"ia-token-limit"
+"ia-token-limit",
+"ia-x-prompt-vs-model-limits"
+],
+"ia-x-re-embedding": [
+"ia-embedding",
+"ia-x-embedding",
+"ia-x-embedding-dimensions",
+"ia-x-same-embedding-model-rule",
+"ia-x-token-embedding"
+],
+"ia-x-reasoning-effort": [
+"ia-x-modele-de-raisonnement",
+"ia-x-reasoning-models-history",
+"ia-x-unfaithful-reasoning"
+],
+"ia-x-reasoning-models-history": [
+"ia-x-modele-de-raisonnement",
+"ia-x-reasoning-effort",
+"ia-x-unfaithful-reasoning"
+],
+"ia-x-recall-at-k": [
+"ia-x-matrice-de-confusion"
 ],
 "ia-x-recherche-approfondie-deep-research": [
 "ia-x-deep-blue",
-"ia-x-deep-learning"
+"ia-x-deep-learning",
+"ia-x-gpus-for-deep-learning"
 ],
 "ia-x-regression-lineaire-logistique": [
 "ia-regression-analysis",
 "ia-x-ai-regression",
-"ia-x-classification-vs-regression"
+"ia-x-classification-vs-regression",
+"ia-x-regression-to-the-average"
+],
+"ia-x-regression-to-the-average": [
+"ia-regression-analysis",
+"ia-x-ai-regression",
+"ia-x-classification-vs-regression",
+"ia-x-regression-lineaire-logistique"
+],
+"ia-x-removed-sampling-parameters": [
+"ia-parameter-efficient-fine-tuning-peft",
+"ia-parameters",
+"ia-top-p-nucleus-sampling",
+"ia-x-active-vs-total-parameters",
+"ia-x-enum-parameter",
+"ia-x-sampling"
+],
+"ia-x-reproduce-the-bug-first": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-test-first-with-an-agent",
+"ia-x-time-to-first-token"
+],
+"ia-x-request-timeout": [
+"ia-x-pull-request"
 ],
 "ia-x-reseau-convolutif": [
 "ia-neural-network"
 ],
+"ia-x-retrieval-vs-generation-errors": [
+"ia-x-4xx-vs-5xx",
+"ia-x-contextual-retrieval",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-generation-video",
+"ia-x-just-in-time",
+"ia-x-native-image-generation",
+"ia-x-word-error-rate"
+],
+"ia-x-review-by-a-second-agent": [
+"ia-agent",
+"ia-x-agent-ia",
+"ia-x-agent-identity",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-agents-md",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-diff-review",
+"ia-x-evaluation-d-agent",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-review-mining",
+"ia-x-test-first-with-an-agent",
+"ia-x-tokens-per-second",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-review-mining": [
+"ia-x-diff-review",
+"ia-x-review-by-a-second-agent",
+"ia-x-tdm-opt-out"
+],
+"ia-x-reward-hacking": [
+"ia-x-modele-de-recompense",
+"ia-x-rl-verifiable-rewards"
+],
+"ia-x-right-altitude": [
+"ia-x-automated-decision-right",
+"ia-x-conflicting-instructions",
+"ia-x-instruction-hierarchy",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-likeness-rights",
+"ia-x-project-instructions"
+],
+"ia-x-rl-verifiable-rewards": [
+"ia-in-context-learning",
+"ia-x-apprentissage-par-renforcement",
+"ia-x-deep-learning",
+"ia-x-gpus-for-deep-learning",
+"ia-x-learning-rate",
+"ia-x-machine-learning-plain",
+"ia-x-modele-de-recompense",
+"ia-x-reward-hacking",
+"ia-x-supervise-vs-non-supervise",
+"ia-x-transfer-learning"
+],
 "ia-x-role-persona": [
 "ia-persona-ai",
 "ia-x-messages-roles",
+"ia-x-meta-prompting",
+"ia-x-over-prompting",
 "ia-x-persona-synthetique"
+],
+"ia-x-routing-pattern": [
+"ia-x-model-routing"
+],
+"ia-x-rule-based-system": [
+"ia-system-prompt",
+"ia-x-code-grader",
+"ia-x-content-based-filtering",
+"ia-x-expert-systems",
+"ia-x-high-risk-ai-system",
+"ia-x-prompt-systeme",
+"ia-x-same-embedding-model-rule",
+"ia-x-system-card"
+],
+"ia-x-safety-classifier": [
+"ia-safety-guardrails",
+"ia-x-classifier-free-guidance",
+"ia-x-frontier-safety-framework"
+],
+"ia-x-same-embedding-model-rule": [
+"ia-embedding",
+"ia-x-embedding",
+"ia-x-embedding-dimensions",
+"ia-x-re-embedding",
+"ia-x-rule-based-system",
+"ia-x-token-embedding"
+],
+"ia-x-sampling": [
+"ia-top-p-nucleus-sampling",
+"ia-x-removed-sampling-parameters"
+],
+"ia-x-say-what-to-do": [
+"ia-x-permission-to-say-i-dont-know"
+],
+"ia-x-scheduled-ai-tasks": [
+"ia-x-bad-tasks-for-ai",
+"ia-x-clear-task-statement",
+"ia-x-cost-per-solved-task",
+"ia-x-good-tasks-for-ai"
+],
+"ia-x-self-consistency": [
+"ia-x-auto-critique",
+"ia-x-consistency-across-outputs",
+"ia-x-image-de-reference-et-coherence"
+],
+"ia-x-sending-an-image": [
+"ia-text-to-image",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-text-in-images"
+],
+"ia-x-server-sent-events": [
+"ia-x-mcp-host-client-server",
+"ia-x-server-side-tools",
+"ia-x-untrusted-mcp"
+],
+"ia-x-server-side-tools": [
+"ia-x-mcp-host-client-server",
+"ia-x-server-sent-events",
+"ia-x-untrusted-mcp"
+],
+"ia-x-short-lived-credentials": [
+"ia-x-content-credentials"
+],
+"ia-x-shot-list": [
+"ia-few-shot",
+"ia-zero-shot",
+"ia-zero-shot-chain-of-thought"
+],
+"ia-x-skill-atrophy": [
+"ia-x-agent-skill"
+],
+"ia-x-small-diffs": [
+"ia-small-language-model-slm",
+"ia-x-diff-review"
+],
+"ia-x-spec": [
+"ia-x-specification-gaming"
+],
+"ia-x-specification-gaming": [
+"ia-x-spec"
+],
+"ia-x-speculative-decoding": [
+"ia-x-greedy-decoding"
 ],
 "ia-x-speech-to-text": [
 "ia-x-synthese-vocale"
+],
+"ia-x-spreadsheet-analysis-with-ai": [
+"ia-regression-analysis",
+"ia-x-error-analysis"
+],
+"ia-x-stable-prefix": [
+"ia-x-cache-de-prompt"
+],
+"ia-x-state-space-models": [
+"ia-latent-space"
+],
+"ia-x-stateless-api": [
+"ia-x-stateless-mcp"
+],
+"ia-x-stateless-mcp": [
+"ia-x-mcp-host-client-server",
+"ia-x-mcp-model-context-protocol",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-stateless-api",
+"ia-x-untrusted-mcp"
+],
+"ia-x-stopping-condition": [
+"ia-x-early-stopping"
+],
+"ia-x-strict-tool-use": [
+"ia-x-appel-d-outil-tool-use",
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-dual-use"
 ],
 "ia-x-structure-d-un-prompt-d-image": [
 "ia-negative-prompt",
@@ -1190,26 +3087,148 @@
 "ia-prompt-sensitivity",
 "ia-system-prompt",
 "ia-text-to-image",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
 "ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-droits-d-auteur-des-images-generees",
 "ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-native-image-generation",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
-"ia-x-template-de-prompt-equipe"
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-sending-an-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe",
+"ia-x-text-in-images",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-structured-note-taking": [
+"ia-x-compte-rendu-reunion-ia",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output"
+],
+"ia-x-structured-outputs": [
+"ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-note-taking",
+"ia-x-structured-vs-free-output",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-structured-vs-free-output": [
+"ia-output",
+"ia-x-classifier-free-guidance",
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-note-taking",
+"ia-x-structured-outputs",
+"ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-success-criteria": [
+"ia-x-success-criteria-in-prompt"
+],
+"ia-x-success-criteria-in-prompt": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria",
+"ia-x-template-de-prompt-equipe",
+"ia-x-xml-tags-in-prompts"
+],
+"ia-x-summarizing-long-documents": [
+"ia-x-documents-before-the-question",
+"ia-x-long-context-models",
+"ia-x-long-output-drift",
+"ia-x-rag-vs-long-context"
 ],
 "ia-x-supervise-vs-non-supervise": [
 "ia-in-context-learning",
 "ia-x-apprentissage-par-renforcement",
 "ia-x-deep-learning",
 "ia-x-fine-tuning-supervise-sft",
-"ia-x-machine-learning-plain"
+"ia-x-gpus-for-deep-learning",
+"ia-x-learning-rate",
+"ia-x-machine-learning-plain",
+"ia-x-rl-verifiable-rewards",
+"ia-x-transfer-learning"
+],
+"ia-x-supply-chain-risk": [
+"ia-x-chain-of-thought",
+"ia-x-high-risk-ai-system",
+"ia-zero-shot-chain-of-thought"
 ],
 "ia-x-synthese-vocale": [
 "ia-x-speech-to-text"
+],
+"ia-x-synthetic-media": [
+"ia-synthetic-data",
+"ia-x-persona-synthetique",
+"ia-x-synthetic-training-data"
+],
+"ia-x-synthetic-training-data": [
+"ia-pre-training",
+"ia-synthetic-data",
+"ia-training-data",
+"ia-x-compute-optimal-training",
+"ia-x-corpus-d-entrainement",
+"ia-x-cout-d-entrainement",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-persona-synthetique",
+"ia-x-synthetic-media",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using"
+],
+"ia-x-system-card": [
+"ia-system-prompt",
+"ia-x-expert-systems",
+"ia-x-high-risk-ai-system",
+"ia-x-model-card",
+"ia-x-prompt-systeme",
+"ia-x-rule-based-system"
+],
+"ia-x-tdm-opt-out": [
+"ia-x-review-mining"
 ],
 "ia-x-temperature": [
 "ia-temperature"
@@ -1221,44 +3240,338 @@
 "ia-prompt-library",
 "ia-prompt-sensitivity",
 "ia-system-prompt",
+"ia-x-audience-in-the-prompt",
 "ia-x-bibliotheque-de-prompts",
 "ia-x-cache-de-prompt",
+"ia-x-chat-template",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
 "ia-x-prompt-injection",
+"ia-x-prompt-migration",
 "ia-x-prompt-plain",
 "ia-x-prompt-systeme",
-"ia-x-structure-d-un-prompt-d-image"
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-xml-tags-in-prompts"
 ],
 "ia-x-test-de-turing": [
 "ia-turing-completeness",
 "ia-turing-test"
 ],
+"ia-x-test-first-with-an-agent": [
+"ia-agent",
+"ia-x-agent-ia",
+"ia-x-agent-identity",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-agents-md",
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-evaluation-d-agent",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-reproduce-the-bug-first",
+"ia-x-review-by-a-second-agent",
+"ia-x-time-to-first-token",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-test-time-compute": [
+"ia-compute",
+"ia-x-compute-optimal-training",
+"ia-x-just-in-time",
+"ia-x-measuring-time-saved",
+"ia-x-one-change-at-a-time",
+"ia-x-time-to-first-token"
+],
+"ia-x-text-in-images": [
+"ia-text-to-image",
+"ia-x-choisir-son-generateur-d-image",
+"ia-x-common-ai-image-flaws",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-image-segmentation",
+"ia-x-image-to-image",
+"ia-x-image-to-video",
+"ia-x-native-image-generation",
+"ia-x-sending-an-image",
+"ia-x-structure-d-un-prompt-d-image"
+],
+"ia-x-text-to-sql": [
+"ia-x-base-de-donnees-relationnelle-sql"
+],
+"ia-x-thinking-tokens": [
+"ia-token-limit",
+"ia-x-cout-par-token",
+"ia-x-max-tokens",
+"ia-x-next-token-prediction",
+"ia-x-parallel-thinking",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-time-to-first-token": [
+"ia-token-limit",
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cout-par-token",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-just-in-time",
+"ia-x-max-tokens",
+"ia-x-measuring-time-saved",
+"ia-x-next-token-prediction",
+"ia-x-one-change-at-a-time",
+"ia-x-reproduce-the-bug-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-test-time-compute",
+"ia-x-thinking-tokens",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-token-embedding": [
+"ia-embedding",
+"ia-token-limit",
+"ia-x-cout-par-token",
+"ia-x-embedding",
+"ia-x-embedding-dimensions",
+"ia-x-max-tokens",
+"ia-x-next-token-prediction",
+"ia-x-re-embedding",
+"ia-x-same-embedding-model-rule",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-token-estimation": [
+"ia-token-limit",
+"ia-x-cout-par-token",
+"ia-x-max-tokens",
+"ia-x-next-token-prediction",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-tokens-and-languages",
+"ia-x-tokens-per-second"
+],
+"ia-x-tokens-and-languages": [
+"ia-small-language-model-slm",
+"ia-token-limit",
+"ia-vision-language-model",
+"ia-x-camera-language",
+"ia-x-cout-par-token",
+"ia-x-llm-plain",
+"ia-x-max-tokens",
+"ia-x-next-token-prediction",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-per-second"
+],
+"ia-x-tokens-per-second": [
+"ia-token-limit",
+"ia-x-cost-per-solved-task",
+"ia-x-cout-par-token",
+"ia-x-max-tokens",
+"ia-x-next-token-prediction",
+"ia-x-review-by-a-second-agent",
+"ia-x-thinking-tokens",
+"ia-x-time-to-first-token",
+"ia-x-token-embedding",
+"ia-x-token-estimation",
+"ia-x-tokens-and-languages"
+],
+"ia-x-tool-call-id": [
+"ia-x-api-call",
+"ia-x-parallel-tool-calls"
+],
 "ia-x-tool-definition": [
 "ia-x-definition-of-done"
+],
+"ia-x-tool-poisoning": [
+"ia-x-context-poisoning",
+"ia-x-data-poisoning",
+"ia-x-memory-poisoning"
+],
+"ia-x-tool-response-size": [
+"ia-x-batch-size",
+"ia-x-eval-sample-size",
+"ia-x-truncated-response"
+],
+"ia-x-tool-result": [
+"ia-x-error-as-tool-result",
+"ia-x-tool-result-clearing"
+],
+"ia-x-tool-result-clearing": [
+"ia-x-error-as-tool-result",
+"ia-x-tool-result"
+],
+"ia-x-tool-search": [
+"ia-x-just-in-time"
 ],
 "ia-x-train-validation-test": [
 "ia-pre-training",
 "ia-training-data",
+"ia-x-argument-validation",
+"ia-x-compute-optimal-training",
 "ia-x-corpus-d-entrainement",
 "ia-x-cout-d-entrainement",
-"ia-x-droit-d-auteur-et-entrainement"
+"ia-x-cross-validation",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-training-vs-using"
+],
+"ia-x-training-vs-using": [
+"ia-pre-training",
+"ia-training-data",
+"ia-x-compute-optimal-training",
+"ia-x-corpus-d-entrainement",
+"ia-x-cout-d-entrainement",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test"
+],
+"ia-x-transfer-learning": [
+"ia-in-context-learning",
+"ia-x-apprentissage-par-renforcement",
+"ia-x-deep-learning",
+"ia-x-gpus-for-deep-learning",
+"ia-x-learning-rate",
+"ia-x-machine-learning-plain",
+"ia-x-rl-verifiable-rewards",
+"ia-x-supervise-vs-non-supervise"
+],
+"ia-x-truncated-response": [
+"ia-x-tool-response-size"
+],
+"ia-x-unfaithful-reasoning": [
+"ia-x-modele-de-raisonnement",
+"ia-x-reasoning-effort",
+"ia-x-reasoning-models-history"
 ],
 "ia-x-untrusted-mcp": [
-"ia-x-mcp-model-context-protocol"
+"ia-x-mcp-host-client-server",
+"ia-x-mcp-model-context-protocol",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-server-sent-events",
+"ia-x-server-side-tools",
+"ia-x-stateless-mcp"
 ],
 "ia-x-upscale-et-export-hd": [
 "ia-upscaling"
 ],
+"ia-x-usage-object": [
+"ia-x-charte-usage-ia-donnees-confidentielles",
+"ia-x-object-detection"
+],
+"ia-x-vanishing-gradient": [
+"ia-gradient-descent",
+"ia-x-gradient-boosting"
+],
 "ia-x-verification-des-sources-usage-pro": [
 "ia-output",
-"ia-x-format-de-sortie"
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output"
+],
+"ia-x-verifying-generated-numbers": [
+"ia-x-contenu-genere-par-ia-et-seo",
+"ia-x-droits-d-auteur-des-images-generees",
+"ia-x-mention-genere-par-ia"
 ],
 "ia-x-vision-par-ordinateur": [
 "ia-vision-language-model",
-"ia-x-computer-use"
+"ia-x-computer-use",
+"ia-x-vision-transformer"
+],
+"ia-x-vision-transformer": [
+"ia-transformer-architecture",
+"ia-vision-language-model",
+"ia-x-vision-par-ordinateur"
 ],
 "ia-x-watermarking": [
 "ia-x-content-credentials"
+],
+"ia-x-web-search-assistant": [
+"ia-x-assistant-de-code-vibe-coding",
+"ia-x-assistant-ia-generaliste",
+"ia-x-base-model-vs-assistant"
+],
+"ia-x-word-error-rate": [
+"ia-x-4xx-vs-5xx",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-retrieval-vs-generation-errors"
+],
+"ia-x-workflow-vs-agent": [
+"ia-agent",
+"ia-agentic-workflow",
+"ia-x-agent-ia",
+"ia-x-agent-identity",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-agents-md",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-evaluation-d-agent",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent"
+],
+"ia-x-xai-and-grok": [
+"ia-explainable-ai-xai"
+],
+"ia-x-xml-tags-in-prompts": [
+"ia-negative-prompt",
+"ia-prompt-chaining",
+"ia-prompt-injection",
+"ia-prompt-library",
+"ia-prompt-sensitivity",
+"ia-system-prompt",
+"ia-x-audience-in-the-prompt",
+"ia-x-bibliotheque-de-prompts",
+"ia-x-cache-de-prompt",
+"ia-x-context-in-a-prompt",
+"ia-x-customer-data-in-prompts",
+"ia-x-indirect-injection",
+"ia-x-mcp-tools-resources-prompts",
+"ia-x-prompt-injection",
+"ia-x-prompt-migration",
+"ia-x-prompt-plain",
+"ia-x-prompt-systeme",
+"ia-x-prompt-template-variables",
+"ia-x-prompt-versioning",
+"ia-x-prompt-vs-model-limits",
+"ia-x-structure-d-un-prompt-d-image",
+"ia-x-success-criteria-in-prompt",
+"ia-x-template-de-prompt-equipe"
 ],
 "ia-zero-party-data": [
 "ia-first-party-data",
@@ -1273,11 +3586,14 @@
 ],
 "ia-zero-shot": [
 "ia-few-shot",
+"ia-x-shot-list",
 "ia-zero-shot-chain-of-thought"
 ],
 "ia-zero-shot-chain-of-thought": [
 "ia-few-shot",
 "ia-x-chain-of-thought",
+"ia-x-shot-list",
+"ia-x-supply-chain-risk",
 "ia-zero-shot"
 ],
 "js-x-acces-aux-proprietes": [

@@ -49,7 +49,7 @@ export const useProgress = create<ProgressStore>()(
       // v5 (1.7) : objectif par défaut ramené à 1 h (voir migratePersistedProgress).
       // v6 (1.8) : « Local SEO and ASO » découpé en quatre chapitres.
       // v7 à v9 : chapitres SEO, GEO puis le reste du marketing réécrits.
-      version: 9,
+      version: 10,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ progress: state.progress }),
       // Appelé par zustand seulement quand la version stockée diffère : les
