@@ -22,9 +22,9 @@ Preuves et limites : `ATLAS-JS-EVALUATION-REVIEW-01-REPORT.md`.
 `academy/atlas/JS-CURRICULUM.md`, `ATLAS-JS-CURRICULUM-01-REPORT.md` et
 `ATLAS-JS-CURRICULUM-REVIEW-01-REPORT.md` — six activités progressives +
 mini-projet `atlas.js-order-engine`, contrat `atlas-js-curriculum@1`, édition
-courante `atlas-js-module2@2`, politique `atlas-js-module2-experimental@2`,
-référentiels courants `atlas:atlas.js-*@2` (les `@1` remplacés restent gelés
-et documentés), scénarios fixes et générés, correcteur hôte, `Run` libre
+courante `atlas-js-module2@3`, politique durable `atlas-js-module2-durable@3`,
+référentiels courants `atlas:atlas.js-*@3` (les `@2`/`@1` remplacés restent gelés,
+documentés et non crédités), scénarios fixes et générés, correcteur hôte, `Run` libre
 distinct de `Run tests`. **Revue 01 (M2-001 à M2-005) :** portes
 `sync-subset`/`observations-valid` obligatoires avant toute attribution de
 compétence ; solution de référence repliable accessible au clavier suivie

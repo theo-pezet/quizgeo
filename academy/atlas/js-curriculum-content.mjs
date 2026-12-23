@@ -1,33 +1,34 @@
-// ATLAS Module 2 — JavaScript Fundamentals: experimental curriculum content.
+// ATLAS Module 2 — JavaScript Fundamentals: curriculum content.
 //
 // This module holds the six progressive learning activities and the order
-// engine mini-project of the Harbour & Pine fictional e-commerce universe.
-// The content is data only (English UI text and starter/solution code), lives
-// outside the durable ATLAS curriculum/evidence tables, and carries no
-// persistence or skill credit: JavaScript persistence and passport evidence
-// are intentionally deferred to a dedicated mission. Every official solution
-// is written inside atlas-js-sync-subset@1 and is validated by the tests.
+// engine mini-project of the Harbor & Pine fictional e-commerce universe.
+// The content is data only (English UI text and starter/solution code).
+// Edition @3 is the durable-credit edition documented in JS-CURRICULUM.md;
+// historical @1/@2 editions remain frozen below. Official solutions stay
+// inside atlas-js-sync-subset@1 and are validated by the tests.
 
 export const ATLAS_JS_CURRICULUM_CONTRACT = "atlas-js-curriculum@1";
 export const ATLAS_JS_MODULE2_ID = "module2-javascript-fundamentals";
-// CURRICULUM REVIEW 01 (M2-001 to M2-005): the edition, the experimental
-// policy and all seven referentials move to version 2. The previous edition
-// `atlas-js-module2@1`, policy `atlas-js-module2-experimental@1` and frozen
-// referentials `atlas:atlas.js-*@1` are kept unchanged below (append-only) and
-// documented in academy/atlas/JS-CURRICULUM.md. The evaluation contract
-// identifier `atlas-js-curriculum@1` keeps its result/summary format.
-export const ATLAS_JS_MODULE2_VERSION = "atlas-js-module2@2";
-export const ATLAS_JS_MODULE2_SUPERSEDED_VERSION = "atlas-js-module2@1";
+// ATLAS JS SKILL PASSPORT 01: the durable-credit edition moves the current
+// Module 2 content to version 3 with a new policy and seven new referentials.
+// The previous `@2` edition/policy/referentials (and the original `@1` set)
+// remain frozen below as append-only history and never credit the passport.
+export const ATLAS_JS_MODULE2_VERSION = "atlas-js-module2@3";
+export const ATLAS_JS_MODULE2_SUPERSEDED_VERSION = "atlas-js-module2@2";
+export const ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1 = "atlas-js-module2@1";
 export const ATLAS_JS_CURRICULUM_DEFAULT_SEED = 20261220;
-export const ATLAS_JS_CURRICULUM_POLICY = "atlas-js-module2-experimental@2";
-export const ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY = "atlas-js-module2-experimental@1";
-export const ATLAS_JS_CURRICULUM_DURABLE_CREDIT = false;
+export const ATLAS_JS_CURRICULUM_POLICY = "atlas-js-module2-durable@3";
+export const ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY = "atlas-js-module2-experimental@2";
+export const ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1 = "atlas-js-module2-experimental@1";
+export const ATLAS_JS_CURRICULUM_DURABLE_CREDIT = true;
 export const ATLAS_JS_CURRICULUM_GATES = Object.freeze(["sync-subset", "observations-valid"]);
+export const ATLAS_JS_DURABLE_POLICY_RULE =
+  "A JavaScript skill is credited only from an evaluated Module 2 attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit=true (edition atlas-js-module2@3): both integrity gates sync-subset and observations-valid must pass, every check mapped to that skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental referentials @1/@2 stay in history and never credit retroactively. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification; long-term retention is not assessed.";
 
-// Assistance is tracked per activity in tab memory only (no persistence and
-// no durable credit). Hints and reference-solution consultations are distinct
-// events; the pure builder prepares a future durable event model without
-// writing anything to storage in this mission.
+// Assistance events distinguish hints from reference-solution consultations.
+// Stored events are persisted by js-storage.mjs and projected into durable
+// credit only when a confirmed durable @3 attempt references a coherent
+// history; a solution consultation is always assistance, never autonomy.
 export const ATLAS_JS_CURRICULUM_ASSISTANCE_EVENT_SCHEMA = "atlas-js-curriculum-assistance@1";
 export const ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS = Object.freeze({
   hint: "hint-opened",
@@ -70,12 +71,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 1,
     kind: "activity",
-    version: 2,
+    version: 3,
     title: "Variables, constants and types",
     summary: "Declare constants and variables, recognise numbers, strings and booleans, and build an exact product price label.",
     skill: "web.js-variables-types.apply",
     skills: Object.freeze(["web.js-variables-types.apply"]),
-    evaluationRef: "atlas:atlas.js-variables-types@2",
+    evaluationRef: "atlas:atlas.js-variables-types@3",
     entry: "productPriceLabel",
     entryFunctions: Object.freeze(["productPriceLabel"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -128,12 +129,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 2,
     kind: "activity",
-    version: 2,
+    version: 3,
     title: "Operators and commercial indicators",
     summary: "Use arithmetic operators, percentages and cent rounding to compute a net revenue after a discount.",
     skill: "web.js-operators-metrics.apply",
     skills: Object.freeze(["web.js-operators-metrics.apply"]),
-    evaluationRef: "atlas:atlas.js-operators-metrics@2",
+    evaluationRef: "atlas:atlas.js-operators-metrics@3",
     entry: "netRevenue",
     entryFunctions: Object.freeze(["netRevenue"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -188,12 +189,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 3,
     kind: "activity",
-    version: 2,
+    version: 3,
     title: "Conditions and decision rules",
     summary: "Write comparison and logical conditions with if / else if / else to decide free-shipping eligibility.",
     skill: "web.js-conditions.apply",
     skills: Object.freeze(["web.js-conditions.apply"]),
-    evaluationRef: "atlas:atlas.js-conditions@2",
+    evaluationRef: "atlas:atlas.js-conditions@3",
     entry: "shippingFee",
     entryFunctions: Object.freeze(["shippingFee"]),
     scenarioCounts: Object.freeze({ fixed: 5, generated: 3 }),
@@ -248,12 +249,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 4,
     kind: "activity",
-    version: 2,
+    version: 3,
     title: "Functions and reusable calculations",
     summary: "Define reusable helper functions with parameters and return values, then compose them into a final order charge.",
     skill: "web.js-functions.apply",
     skills: Object.freeze(["web.js-functions.apply"]),
-    evaluationRef: "atlas:atlas.js-functions@2",
+    evaluationRef: "atlas:atlas.js-functions@3",
     entry: "finalCharge",
     entryFunctions: Object.freeze(["lineTotal", "discountAmount", "finalCharge"]),
     scenarioCounts: Object.freeze({ fixed: 6, generated: 3 }),
@@ -308,12 +309,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 5,
     kind: "activity",
-    version: 2,
+    version: 3,
     title: "Arrays, objects and loops",
     summary: "Store products as objects in an array and accumulate the catalogue value with a loop.",
     skill: "web.js-arrays-objects.apply",
     skills: Object.freeze(["web.js-arrays-objects.apply"]),
-    evaluationRef: "atlas:atlas.js-arrays-objects@2",
+    evaluationRef: "atlas:atlas.js-arrays-objects@3",
     entry: "catalogueValue",
     entryFunctions: Object.freeze(["catalogueValue"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -368,12 +369,12 @@ export const ATLAS_JS_MODULE2_ACTIVITIES = Object.freeze([
     moduleId: ATLAS_JS_MODULE2_ID,
     number: 6,
     kind: "activity",
-    version: 2,
+    version: 3,
     title: "Diagnosing and fixing a broken calculation",
     summary: "Reproduce a runtime TypeError with Run, read the diagnostic and repair a broken order rule: null placeholder, missing total and an assignment in a condition.",
     skill: "web.js-debugging.apply",
     skills: Object.freeze(["web.js-debugging.apply"]),
-    evaluationRef: "atlas:atlas.js-debugging@2",
+    evaluationRef: "atlas:atlas.js-debugging@3",
     entry: "orderStatus",
     entryFunctions: Object.freeze(["orderStatus"]),
     scenarioCounts: Object.freeze({ fixed: 4, generated: 3 }),
@@ -430,7 +431,7 @@ export const ATLAS_JS_MODULE2_PROJECT = Object.freeze({
   moduleId: ATLAS_JS_MODULE2_ID,
   number: 7,
   kind: "project",
-  version: 2,
+  version: 3,
   title: "Mini-project — Harbor & Pine order engine",
   summary: "Build the calculation engine for a fictional Harbor & Pine order: subtotal, discount, shipping, total and validation.",
   skills: Object.freeze([
@@ -440,7 +441,7 @@ export const ATLAS_JS_MODULE2_PROJECT = Object.freeze({
     "web.js-functions.apply",
     "web.js-arrays-objects.apply",
   ]),
-  evaluationRef: "atlas:atlas.js-order-engine@2",
+  evaluationRef: "atlas:atlas.js-order-engine@3",
   entry: null,
   entryFunctions: Object.freeze(["calculateSubtotal", "discountRate", "shippingCost", "calculateOrder", "validateOrder"]),
   scenarioCounts: Object.freeze({ fixed: 32, generated: 5 }),
@@ -526,7 +527,7 @@ function deepFreeze(value) {
 for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) deepFreeze(item);
 deepFreeze(ATLAS_JS_MODULE2_MODULE);
 
-function freezeReferential({ activityId, version, edition, evaluationRef, policy, checks, skills, skillChecks, fixedScenarioCount, generatedScenarioCount }) {
+function freezeReferential({ activityId, version, edition, evaluationRef, policy, durableCredit, checks, skills, skillChecks, fixedScenarioCount, generatedScenarioCount }) {
   for (const skill of skills) {
     const mapped = skillChecks?.[skill];
     if (!Array.isArray(mapped) || mapped.length === 0) throw Error(`Module 2 referential ${evaluationRef}: missing skill mapping for ${skill}.`);
@@ -544,7 +545,7 @@ function freezeReferential({ activityId, version, edition, evaluationRef, policy
     edition,
     evaluationRef,
     policy,
-    durableCredit: ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
+    durableCredit: durableCredit === true,
     checks: [...checks],
     gates: [...ATLAS_JS_CURRICULUM_GATES],
     skills: [...skills],
@@ -563,6 +564,7 @@ export function buildCurriculumReferential(item) {
     edition: ATLAS_JS_MODULE2_VERSION,
     evaluationRef: item.evaluationRef,
     policy: ATLAS_JS_CURRICULUM_POLICY,
+    durableCredit: ATLAS_JS_CURRICULUM_DURABLE_CREDIT,
     checks: item.tests.map((test) => test.id),
     skills,
     skillChecks: item.skillChecks ?? {},
@@ -643,9 +645,39 @@ const LEGACY_V1_REFERENTIALS = Object.fromEntries(LEGACY_V1_REFERENTIAL_SPECS.ma
   return [evaluationRef, freezeReferential({
     activityId: spec.activityId,
     version: 1,
+    edition: ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1,
+    evaluationRef,
+    policy: ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1,
+    durableCredit: false,
+    checks: spec.checks,
+    skills: spec.skills,
+    skillChecks: spec.skillChecks,
+    fixedScenarioCount: spec.fixedScenarioCount,
+    generatedScenarioCount: spec.generatedScenarioCount,
+  })];
+}));
+
+// Frozen version-2 experimental referentials from CURRICULUM REVIEW 01 and
+// PERSISTENCE 01: same checks/skills as v1, with the reviewed counts
+// (conditions 5 fixed, functions 6 fixed, order-engine 32 fixed). Kept
+// append-only and explicitly non-durable; it is never rebuilt from @3 content.
+const LEGACY_V2_REFERENTIAL_SPECS = Object.freeze(LEGACY_V1_REFERENTIAL_SPECS.map((spec) => ({
+  ...spec,
+  fixedScenarioCount:
+    spec.activityId === "atlas.js-order-engine" ? 32
+      : spec.activityId === "atlas.js-conditions" ? 5
+        : spec.activityId === "atlas.js-functions" ? 6
+          : spec.fixedScenarioCount,
+})));
+const LEGACY_V2_REFERENTIALS = Object.fromEntries(LEGACY_V2_REFERENTIAL_SPECS.map((spec) => {
+  const evaluationRef = `atlas:${spec.activityId}@2`;
+  return [evaluationRef, freezeReferential({
+    activityId: spec.activityId,
+    version: 2,
     edition: ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
     evaluationRef,
     policy: ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
+    durableCredit: false,
     checks: spec.checks,
     skills: spec.skills,
     skillChecks: spec.skillChecks,
@@ -656,6 +688,7 @@ const LEGACY_V1_REFERENTIALS = Object.fromEntries(LEGACY_V1_REFERENTIAL_SPECS.ma
 
 export const ATLAS_JS_CURRICULUM_REFERENTIALS = Object.freeze({
   ...LEGACY_V1_REFERENTIALS,
+  ...LEGACY_V2_REFERENTIALS,
   ...Object.fromEntries(ATLAS_JS_MODULE2_WORK_ITEMS.map((item) => {
     const ref = buildCurriculumReferential(item);
     return [ref.evaluationRef, ref];
@@ -677,8 +710,8 @@ export function getAtlasJsCurriculumReferential(itemOrId, version = undefined) {
   return ATLAS_JS_CURRICULUM_REFERENTIALS[`atlas:${item.id}@${resolvedVersion}`] ?? null;
 }
 
-// Pure, frozen assistance event for tab-memory tracking today and a possible
-// future durable evidence model. It performs no I/O and never persists.
+// Pure, frozen assistance event builder for Module 2. Stored events are
+// created by js-storage.mjs; this builder itself performs no I/O.
 export function createAtlasJsCurriculumAssistanceEvent({ itemId, kind, hintIndex = null, sequence = null } = {}) {
   const item = ITEM_BY_ID.get(String(itemId ?? "")) ?? null;
   if (!item) throw Error("Module 2 assistance event requires a known item id.");

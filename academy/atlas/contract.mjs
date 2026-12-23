@@ -8,6 +8,14 @@
 // references are preserved but never credited with skills.
 
 import { ATLAS_LIMITS } from "./limits.mjs";
+import { ATLAS_SKILLS } from "./content.mjs";
+import {
+  ATLAS_JS_CURRICULUM_SKILLS,
+  ATLAS_JS_MODULE2_WORK_ITEMS,
+  ATLAS_JS_MODULE2_VERSION,
+  getAtlasJsCurriculumItem,
+  getAtlasJsCurriculumReferential,
+} from "./js-curriculum-content.mjs";
 import {
   ATLAS_JS_STATE_VERSION as JS_STATE_VERSION,
   ATLAS_JS_STORAGE_CONTRACT,
@@ -63,9 +71,10 @@ export const ATLAS_EVIDENCE_POLICY = Object.freeze({
   rule: "For a whole work item, an attempt is independent only when every deterministic check passes and no hint was opened for that activity before the attempt. Any hint makes the attempt solved with guidance, never independent. Skill credit follows creditRule: only the checks mapped to that skill and the integrity gates decide which skills a partial project demonstrates.",
   creditRule: "A skill is credited only from a recorded deterministic check attempt when every integrity gate passes and every check mapped to that skill in its frozen referential passes. A partially successful project credits only the skills whose mapped checks passed, never all of its skills automatically. A failed gate credits no skill.",
   executionRule: "Typing in the editor, saving a draft, updating the preview or running the page is not evidence: only a recorded check attempt can credit a skill.",
+  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental referentials @1/@2 are kept in history and never credit retroactively. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
   retentionClaim: false,
   retentionLabel: "Retention not assessed yet",
-  retentionRule: "Retention is not claimed: Modules 0 and 1 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
+  retentionRule: "Retention is not claimed: Modules 0, 1 and 2 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
   tamperEvidence: "Local ATLAS backups are plain JSON, not signed: they are practice records, not a certificate or tamper-proof proof.",
 });
 
@@ -781,11 +790,12 @@ export function mergeAtlasBackup(current, backupDoc) {
   return { state: next, report };
 }
 
-// Per-skill credit projection for one known attempt. Every global integrity
-// gate must pass, then a skill is credited only when every frozen check mapped
-// to it passes. A partially successful project therefore credits the skills
-// actually demonstrated, never all skills automatically. Help is activity-wide:
-// any hint opened before the attempt makes its credited skills "with-help".
+// Per-skill credit projection for one known HTML/CSS attempt. Every global
+// integrity gate must pass, then a skill is credited only when every frozen
+// check mapped to it passes. A partially successful project therefore credits
+// the skills actually demonstrated, never all skills automatically. Help is
+// activity-wide: any hint opened before the attempt makes its credited skills
+// "with-help".
 function attemptSkillCredits(attempt, ref) {
   if (!ref) return {};
   const byId = new Map(attempt.checks.map((c) => [c.id, c.ok === true]));
@@ -800,9 +810,57 @@ function attemptSkillCredits(attempt, ref) {
   return credits;
 }
 
+const ATLAS_JS_CREDIT_GATES = Object.freeze(["sync-subset", "observations-valid"]);
+
+function jsAttemptReference(attempt) {
+  const item = getAtlasJsCurriculumItem(attempt.activityId);
+  return item ? getAtlasJsCurriculumReferential(item, attempt.version) : null;
+}
+
+// Only a durable-credit frozen JS referential (@3) can credit skills. Both
+// integrity gates, every mapped check, a valid referenced check revision and
+// a coherent assistance history are enforced by js-storage validation; this
+// projection re-checks the credit gates and stored demonstrated skill status.
+// @1/@2 experimental history and unknown references never credit.
+function jsAttemptSkillCredits(attempt, ref) {
+  if (!ref || ref.durableCredit !== true) return {};
+  if (attempt.status === "not-evaluated" || attempt.outcome === "not-evaluated") return {};
+  if (!ATLAS_JS_CREDIT_GATES.every((id) => attempt.gates?.[id] === "passed")) return {};
+  const checkStatus = new Map((attempt.checks ?? []).filter((c) => c.kind === "check").map((c) => [c.id, c.status]));
+  const storedSkills = new Map((attempt.skills ?? []).map((s) => [s.id, s.status]));
+  const level = attempt.assistance === "with-help" ? "with-help" : "independent";
+  const credits = {};
+  for (const skill of ref.skills) {
+    const required = ref.skillChecks?.[skill];
+    if (!Array.isArray(required) || !required.length) continue;
+    if (storedSkills.get(skill) !== "demonstrated") continue;
+    if (!required.every((id) => checkStatus.get(id) === "passed")) continue;
+    credits[skill] = level;
+  }
+  return credits;
+}
+
+function jsOutcomeLabel(attempt, ref) {
+  if (!ref) return "Historical reference not recognised — not credited";
+  if (ref.durableCredit !== true) return "Experimental history — not credited";
+  if (attempt.outcome === "independent") return ATLAS_EVIDENCE_POLICY.independent;
+  if (attempt.outcome === "with-help") return ATLAS_EVIDENCE_POLICY.withHelp;
+  if (attempt.outcome === "not-evaluated") return "Not evaluated";
+  return ATLAS_EVIDENCE_POLICY.incomplete;
+}
+
+function creditEntry(credited, skill, level) {
+  const entry = (credited[skill] ??= { independent: false, withHelp: false, attempts: 0 });
+  entry.attempts++;
+  if (level === "independent") entry.independent = true;
+  else entry.withHelp = true;
+}
+
 // Evidence projection: only structurally valid attempts with a known frozen
-// referential can credit skills. Unknown historical references are preserved
-// by state/merge but ignored here. This is practice evidence, not certification.
+// referential that authorizes durable credit can credit skills. HTML/CSS uses
+// the @1 referentials above; JavaScript uses only @3 durable referentials and
+// ignores experimental @1/@2 history and unknown references. This is persisted
+// local practice evidence, not certification; retention is not assessed.
 export function creditedSkills(state) {
   validateAtlasStateStructure(state);
   const credited = {};
@@ -810,12 +868,12 @@ export function creditedSkills(state) {
     const ref = getReferential(attempt.activityId, attempt.version);
     if (!ref) continue; // unknown historical reference: never credit skills
     const credits = attemptSkillCredits(attempt, ref);
-    for (const skill of Object.keys(credits)) {
-      const entry = (credited[skill] ??= { independent: false, withHelp: false, attempts: 0 });
-      entry.attempts++;
-      if (credits[skill] === "independent") entry.independent = true;
-      else entry.withHelp = true;
-    }
+    for (const skill of Object.keys(credits)) creditEntry(credited, skill, credits[skill]);
+  }
+  for (const attempt of state.javascript?.attempts ?? []) {
+    const ref = jsAttemptReference(attempt);
+    const credits = jsAttemptSkillCredits(attempt, ref);
+    for (const skill of Object.keys(credits)) creditEntry(credited, skill, credits[skill]);
   }
   return credited;
 }
@@ -825,42 +883,60 @@ export function creditedSkills(state) {
 // ("not-yet"), solved only with guidance ("with-help") and solved on your own
 // ("independent"). A project's partial attempt is evaluated skill by skill via
 // its mapped checks. Unknown historical references are listed as unresolved
-// and never increase any skill count. Retention is deliberately not assessed.
+// and never increase any skill count. Experimental JavaScript @1/@2 attempts
+// remain visible as uncredited history. Retention is deliberately not assessed.
 export function atlasEvidence(state) {
   validateAtlasStateStructure(state);
   const skills = {};
+  for (const skill of Object.keys(ATLAS_SKILLS)) {
+    skills[skill] = {
+      skill,
+      status: "none",
+      label: ATLAS_SKILL_STATUS_LABELS.none,
+      independent: 0,
+      withHelp: 0,
+      notYet: 0,
+      attempts: 0,
+      workItems: [],
+      firstEvidenceAt: null,
+      lastEvidenceAt: null,
+      lastAttemptAt: null,
+      retention: {
+        assessed: false,
+        label: ATLAS_EVIDENCE_POLICY.retentionLabel,
+        reason: ATLAS_EVIDENCE_POLICY.retentionRule,
+      },
+    };
+  }
   for (const ref of Object.values(ATLAS_EVALUATION_REFERENTIALS)) {
+    for (const skill of ref.skills) if (skills[skill] && !skills[skill].workItems.includes(ref.activityId)) skills[skill].workItems.push(ref.activityId);
+  }
+  for (const item of ATLAS_JS_MODULE2_WORK_ITEMS) {
+    const ref = getAtlasJsCurriculumReferential(item);
+    if (!ref || ref.durableCredit !== true) continue;
     for (const skill of ref.skills) {
-      if (skills[skill]) continue;
-      skills[skill] = {
-        skill,
-        status: "none",
-        label: ATLAS_SKILL_STATUS_LABELS.none,
-        independent: 0,
-        withHelp: 0,
-        notYet: 0,
-        attempts: 0,
-        workItems: [],
-        firstEvidenceAt: null,
-        lastEvidenceAt: null,
-        lastAttemptAt: null,
-        retention: {
-          assessed: false,
-          label: ATLAS_EVIDENCE_POLICY.retentionLabel,
-          reason: ATLAS_EVIDENCE_POLICY.retentionRule,
-        },
-      };
+      if (skills[skill] && !skills[skill].workItems.includes(item.id)) skills[skill].workItems.push(item.id);
     }
   }
-  for (const ref of Object.values(ATLAS_EVALUATION_REFERENTIALS)) {
-    for (const skill of ref.skills) if (!skills[skill].workItems.includes(ref.activityId)) skills[skill].workItems.push(ref.activityId);
-  }
-  const ordered = state.attempts
+  const orderedHtml = state.attempts
     .map((attempt, index) => ({ attempt, index, time: Date.parse(attempt.at) }))
     .sort((a, b) => (a.time === b.time ? a.index - b.index : a.time - b.time));
-  const attempts = [];
+  const combined = [];
   const unresolved = [];
-  for (const { attempt, time } of ordered) {
+  const experimental = [];
+  let sequence = 0;
+  const recordSkillResult = (entry, at, time, credit) => {
+    if (entry.lastAttemptAt === null || time > Date.parse(entry.lastAttemptAt)) entry.lastAttemptAt = at;
+    if (!credit) {
+      entry.notYet++;
+      return;
+    }
+    if (credit === "independent") entry.independent++;
+    else entry.withHelp++;
+    if (entry.firstEvidenceAt === null || time < Date.parse(entry.firstEvidenceAt)) entry.firstEvidenceAt = at;
+    if (entry.lastEvidenceAt === null || time > Date.parse(entry.lastEvidenceAt)) entry.lastEvidenceAt = at;
+  };
+  for (const { attempt, time, index } of orderedHtml) {
     const ref = getReferential(attempt.activityId, attempt.version);
     const known = Boolean(ref);
     const passedChecks = attempt.checks.filter((c) => c.ok === true).length;
@@ -868,16 +944,9 @@ export function atlasEvidence(state) {
     if (known) {
       for (const skill of ref.skills) {
         const entry = skills[skill];
+        if (!entry) continue;
         entry.attempts++;
-        if (entry.lastAttemptAt === null || time > Date.parse(entry.lastAttemptAt)) entry.lastAttemptAt = attempt.at;
-        if (!credits[skill]) {
-          entry.notYet++;
-          continue;
-        }
-        if (credits[skill] === "independent") entry.independent++;
-        else entry.withHelp++;
-        if (entry.firstEvidenceAt === null || time < Date.parse(entry.firstEvidenceAt)) entry.firstEvidenceAt = attempt.at;
-        if (entry.lastEvidenceAt === null || time > Date.parse(entry.lastEvidenceAt)) entry.lastEvidenceAt = attempt.at;
+        recordSkillResult(entry, attempt.at, time, credits[skill]);
       }
     }
     const row = {
@@ -898,7 +967,7 @@ export function atlasEvidence(state) {
       unresolvedReason: known ? null : "unknown-reference",
       evidenceId: known ? evidenceId(attempt.activityId, attempt.version, attempt.id) : null,
     };
-    attempts.push(row);
+    combined.push({ row, time, seq: sequence++ });
     if (!known) {
       unresolved.push({
         id: attempt.id,
@@ -908,9 +977,72 @@ export function atlasEvidence(state) {
         at: attempt.at,
         storedPassed: attempt.passed,
         reason: "unknown-reference",
+        source: "html-css",
+      });
+    }
+    if (index < 0) throw Error("unreachable");
+  }
+  const jsAttempts = Array.isArray(state.javascript?.attempts) ? state.javascript.attempts : [];
+  for (const attempt of jsAttempts) {
+    const item = getAtlasJsCurriculumItem(attempt.activityId);
+    const ref = jsAttemptReference(attempt);
+    const known = Boolean(ref);
+    const durable = ref?.durableCredit === true;
+    const experimentalRef = known && !durable;
+    const credits = durable ? jsAttemptSkillCredits(attempt, ref) : {};
+    const time = Date.parse(attempt.at);
+    if (durable) {
+      for (const skill of ref.skills) {
+        const entry = skills[skill];
+        if (!entry) continue;
+        entry.attempts++;
+        recordSkillResult(entry, attempt.at, time, credits[skill]);
+      }
+    }
+    const row = {
+      id: attempt.id,
+      activityId: attempt.activityId,
+      version: attempt.version,
+      evaluationRef: attempt.evaluationRef,
+      at: attempt.at,
+      known,
+      durable,
+      experimental: experimentalRef,
+      source: "javascript",
+      title: item?.title ?? attempt.activityId,
+      kind: item?.kind ?? "activity",
+      storedPassed: attempt.status === "passed",
+      outcome: known ? attempt.outcome : "unresolved",
+      outcomeLabel: jsOutcomeLabel(attempt, ref),
+      passedChecks: attempt.passedCount,
+      totalChecks: attempt.total,
+      helpCount: Number.isInteger(attempt.hintsUsed) ? attempt.hintsUsed : 0,
+      hintsUsed: Number.isInteger(attempt.hintsUsed) ? attempt.hintsUsed : 0,
+      solutionConsultations: Number.isInteger(attempt.solutionConsultations) ? attempt.solutionConsultations : 0,
+      assistance: attempt.assistance ?? null,
+      gates: attempt.gates ? { ...attempt.gates } : null,
+      credits: { ...credits },
+      creditedSkills: Object.keys(credits),
+      unresolvedReason: known ? null : "unknown-reference",
+      evidenceId: durable ? evidenceId(attempt.activityId, attempt.version, attempt.id) : null,
+    };
+    combined.push({ row, time, seq: sequence++ });
+    if (experimentalRef) experimental.push(row);
+    if (!known) {
+      unresolved.push({
+        id: attempt.id,
+        activityId: attempt.activityId,
+        version: attempt.version,
+        evaluationRef: attempt.evaluationRef,
+        at: attempt.at,
+        storedPassed: attempt.status === "passed",
+        reason: "unknown-reference",
+        source: "javascript",
       });
     }
   }
+  combined.sort((a, b) => (a.time === b.time ? a.seq - b.seq : a.time - b.time));
+  const attempts = combined.map((entry) => entry.row);
   for (const entry of Object.values(skills)) {
     entry.status = entry.attempts === 0 ? "none" : entry.independent > 0 ? "independent" : entry.withHelp > 0 ? "with-help" : "not-yet";
     entry.label = ATLAS_SKILL_STATUS_LABELS[entry.status];
@@ -921,6 +1053,7 @@ export function atlasEvidence(state) {
     skills,
     attempts,
     unresolved,
+    experimental,
     retention: {
       assessed: false,
       label: ATLAS_EVIDENCE_POLICY.retentionLabel,
@@ -929,6 +1062,7 @@ export function atlasEvidence(state) {
     totals: {
       attempts: attempts.length,
       unresolved: unresolved.length,
+      experimental: experimental.length,
       skillsPractised: Object.values(skills).filter((entry) => entry.attempts > 0).length,
       skillsCredited: Object.values(skills).filter((entry) => entry.independent + entry.withHelp > 0).length,
     },

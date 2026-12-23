@@ -375,8 +375,8 @@ test("ATLAS integrates by registration, exposes two modules of activities/projec
   assert.equal(activities.filter((a) => a.kind === "project").length, 2);
   assert.ok(activities.every((a) => a.id && a.title && a.version === 1 && a.skills.length >= 1));
   const skills = atlasLab.content.skills();
-  assert.equal(skills.length, 12);
-  assert.ok(skills.every((s) => /^web\.[a-z-]+\.apply$/.test(s)));
+  assert.equal(skills.length, 18);
+  assert.ok(skills.every((s) => /^web\.[a-z0-9-]+\.apply$/.test(s)));
   assert.ok(activities.every((a) => a.skills.every((s) => skills.includes(s))));
   assert.deepEqual(atlasLab.backup, {
     section: "atlas",

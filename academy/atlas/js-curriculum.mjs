@@ -1,14 +1,14 @@
 // ATLAS Module 2 — JavaScript Fundamentals: trusted host-side generator,
-// evaluator and summary for the six experimental curriculum activities and
-// the order-engine mini-project.
+// evaluator and summary for the six curriculum activities and the
+// order-engine mini-project.
 //
 // The isolation architecture and Run/Run tests path are reused unchanged:
 // learner code is validated by atlas-js-sync-subset@1 and executed in a fresh
 // QuickJS context through the isolated Runner. Expected values are computed
 // only in this host module and are never sent to the Worker/Runner/learner.
 // Every generated scenario is bounded, deterministic for a seed and kept
-// alongside the fixed scenarios. Results remain in tab memory and never
-// create durable JavaScript credit or passport evidence.
+// alongside the fixed scenarios. A confirmed saved @3 attempt is projected
+// by contract.mjs into the local Skill passport; free Run and pilots are not.
 
 import { friendlyJsError, technicalJsError } from "./js-diagnostics.mjs";
 import { stream } from "../sim/prng.mjs";
@@ -855,7 +855,7 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
     referentialVersion: item?.evaluationRef ?? null,
     evaluationRef: item?.evaluationRef ?? null,
     policy: ATLAS_JS_CURRICULUM_POLICY,
-    durableCredit: false,
+    durableCredit: referential?.durableCredit === true,
     itemId: item?.id ?? "unknown",
     itemTitle: item?.title ?? "Unknown Module 2 item",
     itemKind: item?.kind ?? "activity",
@@ -992,6 +992,9 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
     : [];
   const firstNotEvaluated = normalizedResults.find((result) => result.status === "not-evaluated");
 
+  const durableNote = referential?.durableCredit === true
+    ? "This evaluated @3 attempt can credit its demonstrated JavaScript skills in the local ATLAS Skill passport only after its attempt, check revision and assistance history are confirmed saved in IndexedDB on this device. It is local pedagogical evidence, never a professional certification, and retention is not assessed."
+    : "This historical experimental referential is kept for practice history only and never credits JavaScript skills in the passport.";
   let status;
   let outcome;
   let explanation;
@@ -999,24 +1002,24 @@ export function summarizeAtlasJsCurriculumEvaluation(item, results, meta = {}) {
     status = "not-evaluated";
     outcome = "not-evaluated";
     const gateSummary = ATLAS_JS_CURRICULUM_GATES.map((gateId) => `${gateId} ${gates[gateId]}`).join(", ");
-    explanation = `Not evaluated — ${notEvaluatedCount} of ${total} Module 2 scenario tests could not be evaluated under ${ATLAS_JS_CURRICULUM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is considered demonstrated and nothing is credited.`;
+    explanation = `Not evaluated — ${notEvaluatedCount} of ${total} Module 2 scenario tests could not be evaluated under ${ATLAS_JS_CURRICULUM_CONTRACT} (integrity gates: ${gateSummary}). No test or skill is demonstrated and nothing is credited.`;
   } else if (passedCount === total) {
     status = "passed";
     outcome = assistance === "with-help" ? "with-help" : "independent";
     if (outcome === "independent") {
-      explanation = `All ${total} Module 2 tests passed without hints or reference-solution consultation in this tab. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. This is an experimental local result only: no durable JavaScript credit, no passport entry, nothing is saved.`;
+      explanation = `All ${total} Module 2 tests passed without hints or reference-solution consultation in this tab. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. ${durableNote}`;
     } else {
       const assistanceParts = [];
       if (hintsUsed > 0) assistanceParts.push(`${hintsUsed} hint${hintsUsed === 1 ? "" : "s"} opened in this tab`);
       if (solutionConsulted) assistanceParts.push(`the reference solution consulted in this tab (${normalizedSolutionConsultations} consultation${normalizedSolutionConsultations === 1 ? "" : "s"})`);
-      explanation = `All ${total} Module 2 tests passed with ${assistanceParts.join(" and ")}. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. This is an experimental local result only: no durable JavaScript credit, no passport entry, nothing is saved.`;
+      explanation = `All ${total} Module 2 tests passed with ${assistanceParts.join(" and ")}. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. ${durableNote}`;
     }
   } else {
     status = "failed";
     outcome = passedCount > 0 ? "partial" : "failed";
     explanation = outcome === "partial"
-      ? `Partial completion — ${passedCount} of ${total} Module 2 tests passed and ${demonstratedSkills.length} of ${skills.length} skills demonstrated. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. Not yet complete; no durable JavaScript credit is attributed.`
-      : `Not yet complete — 0 of ${total} Module 2 tests passed and no skill demonstrated. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. No durable JavaScript credit is attributed.`;
+      ? `Partial completion — ${passedCount} of ${total} Module 2 tests passed and ${demonstratedSkills.length} of ${skills.length} skills demonstrated. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. ${durableNote}`
+      : `Not yet complete — 0 of ${total} Module 2 tests passed and no skill demonstrated. Outcome: ${ATLAS_JS_CURRICULUM_OUTCOME_LABELS[outcome]}. ${durableNote}`;
   }
   return deepFreezeCopy({
     ...restMeta,

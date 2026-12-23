@@ -47,6 +47,8 @@ import {
   ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
   ATLAS_JS_CURRICULUM_POLICY,
   ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
+  ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1,
+  ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1,
   getAtlasJsCurriculumItem,
   getAtlasJsCurriculumReferential,
 } from "./js-curriculum-content.mjs";
@@ -307,10 +309,11 @@ test("JSPERSIST migration & backups: v1 state migrates non-destructively, native
   assert.equal(second.report.totals.added, 0);
   assert.equal(second.report.totals.duplicates, 5);
   assert.deepEqual(second.state, merged.state, "double import is idempotent");
-  assert.deepEqual(creditedSkills(merged.state), {}, "JavaScript attempts never credit skills");
+  assert.deepEqual(creditedSkills(merged.state), { "web.js-variables-types.apply": { independent: false, withHelp: true, attempts: 1 } }, "confirmed durable @3 JavaScript attempts credit their demonstrated skill with the real assistance level");
   const evidence = atlasEvidence(merged.state);
-  assert.equal(evidence.attempts.length, 0, "JavaScript attempts stay outside the durable passport projection");
-  assert.equal(evidence.totals.attempts, 0);
+  assert.equal(evidence.attempts.length, 1, "confirmed durable @3 JavaScript attempts are projected into the passport");
+  assert.equal(evidence.totals.attempts, 1);
+  assert.equal(evidence.skills["web.js-variables-types.apply"].status, "with-help");
 
   // Historical v1 native backup merges on top of a state that already has JS
   // data without dropping or overwriting the JavaScript records.
@@ -516,8 +519,8 @@ function legacyAttemptFor(itemId) {
     version: 1,
     evaluationRef: `atlas:${itemId}@1`,
     contract: ATLAS_JS_CURRICULUM_CONTRACT,
-    moduleVersion: ATLAS_JS_MODULE2_SUPERSEDED_VERSION,
-    policy: ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY,
+    moduleVersion: ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1,
+    policy: ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1,
     at: T1,
     seed: 20261220,
     codeRevisionId: `js-legacy-check-${itemId}`,
@@ -632,8 +635,8 @@ test("JSP-001 historical compatibility: @1 referentials keep their own counts/ed
     assert.doesNotThrow(() => parseAtlasBackup(exportAtlasBackup(state, T2)));
     const attempt = state.javascript.attempts[0];
     assert.equal(attempt.version, 1);
-    assert.equal(attempt.moduleVersion, ATLAS_JS_MODULE2_SUPERSEDED_VERSION);
-    assert.equal(attempt.policy, ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY);
+    assert.equal(attempt.moduleVersion, ATLAS_JS_MODULE2_SUPERSEDED_VERSION_V1);
+    assert.equal(attempt.policy, ATLAS_JS_CURRICULUM_SUPERSEDED_POLICY_V1);
   }
   const badEdition = stateWithLegacyAttempt("atlas.js-variables-types");
   badEdition.javascript.attempts[0].moduleVersion = ATLAS_JS_MODULE2_VERSION;
@@ -684,7 +687,9 @@ test("JSP-001 historical compatibility: @1 referentials keep their own counts/ed
   assert.equal(validateAtlasJsData(unknown.javascript), true);
   assert.doesNotThrow(() => parseAtlasBackup(exportAtlasBackup(unknown, T2)));
   assert.deepEqual(creditedSkills(unknown), {});
-  assert.equal(atlasEvidence(unknown).totals.attempts, 0);
+  assert.equal(atlasEvidence(unknown).totals.attempts, 1, "unknown historical JavaScript reference stays visible in history without credit");
+  assert.equal(atlasEvidence(unknown).unresolved.length, 1);
+  assert.deepEqual(atlasEvidence(unknown).experimental, []);
   assert.equal(atlasEvidence(unknown).skills["web.js-legacy.apply"], undefined);
 
   // Unknown references still verify structurally derived gates/checks/results.

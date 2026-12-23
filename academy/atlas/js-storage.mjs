@@ -3,8 +3,9 @@
 // Pure validation and state-transition helpers for the nested `javascript`
 // section of the `skilltrail.atlas` v2 document. No browser storage is
 // accessed here: storage.mjs serializes every transition in the same
-// dedicated IndexedDB transaction as HTML/CSS work. No function in this module
-// credits skills in the durable passport.
+// dedicated IndexedDB transaction as HTML/CSS work. Validation reproduces
+// frozen @1/@2/@3 referentials; evidence projection lives in contract.mjs and
+// credits only confirmed durable @3 attempts.
 
 import { ATLAS_LIMITS } from "./limits.mjs";
 import {
@@ -215,15 +216,15 @@ function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds
   if (revision.kind !== "check") throw Error(`ATLAS JavaScript attempt ${attempt.id} must reference a check revision.`);
   if (Date.parse(revision.at) > Date.parse(attempt.at)) throw Error(`ATLAS JavaScript attempt ${attempt.id} is dated before its code revision.`);
 
-  // Resolve the frozen referential from the known item/version. Current @2
+  // Resolve the frozen referential from the known item/version. Current @3
   // referentials are checked against their complete frozen plan for the stored
-  // seed. Historical @1 referentials keep their own edition/policy/counts and
-  // frozen check/skill mapping; unknown historical references stay structural.
+  // seed. Historical @2/@1 referentials keep their own edition/policy/counts
+  // and frozen check/skill mapping; unknown historical references stay
+  // structural and never credit durable skills (see contract.mjs).
   const knownItem = getAtlasJsCurriculumItem(attempt.activityId);
   let referential = null;
   if (knownItem) {
-    if (attempt.version === knownItem.version) referential = getAtlasJsCurriculumReferential(knownItem);
-    else if (attempt.version === 1) referential = getAtlasJsCurriculumReferential(knownItem, 1);
+    referential = getAtlasJsCurriculumReferential(knownItem, attempt.version);
   }
   if (referential) {
     if (attempt.contract !== ATLAS_JS_CURRICULUM_CONTRACT) {
@@ -331,9 +332,9 @@ function validateAttemptRecord(attempt, { revisionsById, assistanceById, seenIds
       }
     }
   } else if (referential) {
-    // Historical @1 referentials: frozen counts/checks/skills are verified,
+    // Historical @2/@1 referentials: frozen counts/checks/skills are verified,
     // while their legacy scenario list is deliberately not reconstructed from
-    // the current @2 content.
+    // the current @3 content. These referentials never credit the passport.
     if (attempt.total !== referential.fixedScenarioCount + referential.generatedScenarioCount || attempt.fixedScenarioCount !== referential.fixedScenarioCount || attempt.generatedScenarioCount !== referential.generatedScenarioCount) {
       throw Error(`ATLAS JavaScript attempt ${attempt.id} scenario counts do not match its frozen historical referential.`);
     }

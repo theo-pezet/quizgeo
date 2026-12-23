@@ -45,14 +45,26 @@
       ]
     },
     {
+      "id": "javascript-fundamentals",
+      "labels": { "en": "JavaScript fundamentals (variables, types, operators, conditions, functions, arrays/objects and debugging)" },
+      "skills": [
+        "web.js-variables-types.apply",
+        "web.js-operators-metrics.apply",
+        "web.js-conditions.apply",
+        "web.js-functions.apply",
+        "web.js-arrays-objects.apply",
+        "web.js-debugging.apply"
+      ]
+    },
+    {
       "id": "javascript-dom",
-      "labels": { "en": "JavaScript fundamentals and DOM manipulation" },
+      "labels": { "en": "DOM manipulation, browser events and interactive web applications" },
       "skills": ["web.javascript-dom.apply"],
       "decision": {
         "status": "practice-planned",
-        "reason": "Mobile teaches JavaScript basics and browser DOM/events; writing and debugging JavaScript is deliberately outside the Module 0 prototype and planned for a later ATLAS module.",
-        "by": "Claude (ATLAS foundation, read from the mobile content; to be confirmed by Théo and ChatGPT)",
-        "date": "2026-12-18"
+        "reason": "JavaScript fundamentals are now practised in ATLAS Module 2 edition 3; mobile DOM/events content and interactive applications remain planned because the evaluated subset stays synchronous and DOM-free, and the hosted prototypes stay behind loopback opt-in gates.",
+        "by": "Claude (ATLAS JS SKILL PASSPORT 01, read from the mobile snapshot; to be confirmed by Theo and ChatGPT)",
+        "date": "2026-12-23"
       }
     },
     {
@@ -99,6 +111,11 @@
       "id": "atlas-storefront-collection",
       "labels": { "en": "Harbor & Pine responsive collection page: Flexbox, CSS Grid, relative sizing and mobile-first media queries" },
       "status": "available"
+    },
+    {
+      "id": "atlas-js-order-engine",
+      "labels": { "en": "Harbor & Pine order engine: pure synchronous JavaScript variables, operators, conditions, functions, arrays/objects and validation" },
+      "status": "available"
     }
   ],
   "links": [
@@ -131,12 +148,12 @@
     { "from": "mobile:web-css-4", "type": "teaches", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["css-x-echelle-typographique", "css-x-transform-translate-scale-rotate", "css-x-object-fit", "css-x-aspect-ratio"] },
 
     { "from": "mobile:web-js-2", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-dom", "web-x-evenement", "web-x-fonction-flechee", "web-x-methodes-de-tableau", "web-x-script-async-defer"] },
-    { "from": "mobile:js-start-1", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
-    { "from": "mobile:js-start-2", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
-    { "from": "mobile:js-start-3", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
-    { "from": "mobile:js-start-4", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
-    { "from": "mobile:js-start-5", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
-    { "from": "mobile:js-start-6", "type": "teaches", "to": "concept:javascript-dom", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-1", "type": "teaches", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-2", "type": "teaches", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-3", "type": "teaches", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-4", "type": "teaches", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-5", "type": "teaches", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
+    { "from": "mobile:js-start-6", "type": "teaches", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)" },
 
     { "from": "mobile:web-html-3", "type": "teaches", "to": "concept:forms-validation", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["html-x-form-action-method", "html-x-input-types", "html-x-label-for", "html-x-select-option-textarea", "html-x-native-validation", "html-x-button-submit"] },
     { "from": "mobile:web-html-2", "type": "teaches", "to": "concept:forms-validation", "reviewedBy": "Claude (ATLAS foundation, read from snapshot cards; to be confirmed by Théo and ChatGPT)", "cards": ["web-x-formulaire", "web-x-attributs-data"] },
@@ -166,6 +183,7 @@
     { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:html-accessibility", "reviewedBy": "Claude (ATLAS Module 01)" },
     { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:css-selectors", "reviewedBy": "Claude (ATLAS Module 01)" },
     { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:css-box-model", "reviewedBy": "Claude (ATLAS Module 01)" },
-    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS Module 01)" }
+    { "from": "project:atlas-storefront-collection", "type": "applies", "to": "concept:flexbox-grid-responsive", "reviewedBy": "Claude (ATLAS Module 01)" },
+    { "from": "project:atlas-js-order-engine", "type": "applies", "to": "concept:javascript-fundamentals", "reviewedBy": "Claude (ATLAS JS SKILL PASSPORT 01)" }
   ]
 }

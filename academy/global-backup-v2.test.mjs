@@ -480,7 +480,7 @@ test("GLOBALV2 preferences and Python v1 native compatibility", () => {
   assert.equal(failing.getItem(PREFERENCES.theme.storageKey), null);
 });
 
-test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through parse, preview and idempotent merge without passport credit", () => {
+test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through parse, preview and idempotent merge with local durable credit", () => {
   const itemId = "atlas.js-variables-types";
   const item = getAtlasJsCurriculumItem(itemId);
   const plan = getAtlasJsCurriculumPlan(itemId);
@@ -551,17 +551,20 @@ test("GLOBALV2 + JSPERSIST: global v2 carries JavaScript Module 2 data through p
   assert.deepEqual(merged.state.javascript, state.javascript);
   assert.equal(merged.report.javascript.attempts.added, 1);
   const credited = creditedSkills(merged.state);
-  assert.deepEqual(Object.keys(credited), ["web.html-structure.apply"], "only the HTML/CSS attempt projects skills");
+  assert.deepEqual(Object.keys(credited).sort(), ["web.html-structure.apply", "web.js-variables-types.apply"], "both confirmed HTML/CSS and durable @3 JavaScript attempts project skills");
   assert.equal(credited["web.html-structure.apply"].withHelp, true);
-  assert.equal(Object.keys(credited).some((skill) => skill.startsWith("web.js-")), false, "JavaScript attempts never credit HTML/CSS or JavaScript skills");
+  assert.equal(credited["web.js-variables-types.apply"].withHelp, true);
+  assert.equal(credited["web.js-variables-types.apply"].independent, false, "assistance history prevents independent JavaScript credit");
   const evidence = atlasEvidence(merged.state);
-  assert.equal(evidence.totals.attempts, 1, "the JavaScript attempt stays outside the durable passport evidence projection");
-  assert.equal(evidence.attempts.some((attempt) => attempt.attemptId === "atlas-js-attempt-global-1"), false);
+  assert.equal(evidence.totals.attempts, 2, "the confirmed JavaScript attempt is projected with the HTML/CSS attempt");
+  assert.equal(evidence.attempts.some((attempt) => attempt.id === "atlas-js-attempt-global-1" && attempt.source === "javascript"), true);
+  assert.equal(evidence.skills["web.js-variables-types.apply"].status, "with-help");
   assert.equal(merged.state.javascript.attempts[0].outcome, "with-help");
   const second = mergeAtlasBackup(merged.state, parsed.atlas.backup);
   assert.equal(second.report.totals.added, 0);
   assert.equal(second.report.javascript.totals.duplicates, 4);
   assert.deepEqual(second.state, merged.state, "global v2 JavaScript re-import is idempotent");
+  assert.deepEqual(creditedSkills(second.state), credited, "double import does not double credit");
 
   // A global v2 envelope containing an incoherent JavaScript attempt is refused
   // by validation before any preview/write.
