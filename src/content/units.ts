@@ -12,8 +12,20 @@ const slice = (topic: string, from: number, to: number): CardSlice[] => [{ topic
 
 export const UNITS: readonly Unit[] = [
   // ------------------------------------------------------------- Marketing
-  { id: 'mkt-bases-1', subjectId: 'marketing', title: 'Core vocabulary', description: 'Conversion, B2B, CPM, segmentation: the words everyone uses.', cards: slice('general', 0, 8) },
-  { id: 'mkt-bases-2', subjectId: 'marketing', title: 'Funnel and leads', description: 'ROI, KPI, TOFU / MOFU / BOFU: the prospect’s journey.', cards: slice('strategy', 0, 8) },
+  { id: 'mkt-bases-1', subjectId: 'marketing', title: 'Core vocabulary', description: 'B2B and B2C, conversions, CPM, SEM, audience and prospect, organic and paid, campaigns, calls to action, brand and product, vanity metrics', cards: [
+    'marketing-b2b', 'marketing-b2c', 'marketing-conversion', 'marketing-x-micro-goal-and-main-goal',
+    'marketing-keyword', 'marketing-cpm', 'marketing-newsletter', 'marketing-smm',
+    'marketing-sem', 'marketing-segmentation', 'marketing-x-target-audience-and-prospect', 'marketing-x-paid-owned-and-shared-media',
+    'marketing-x-organic-versus-paid', 'marketing-x-campaign-and-always-on', 'marketing-x-call-to-action-in-one-line', 'marketing-x-brand-versus-product',
+    'marketing-x-landing-page-versus-home-page', 'marketing-vanity-metrics',
+  ] },
+  { id: 'mkt-bases-2', subjectId: 'marketing', title: 'Funnel, leads and goals', description: 'Funnel stages and their limits, conversion math, leads, KPIs and SMART goals, leading indicators, ROI and its classic mistakes', cards: [
+    'marketing-funnel', 'marketing-tofu', 'marketing-mofu', 'marketing-bofu',
+    'marketing-x-funnel-limits', 'marketing-x-funnel-conversion-math', 'marketing-lead', 'marketing-prospect',
+    'marketing-lead-magnet', 'marketing-cpl', 'marketing-kpi', 'marketing-kpi-vs-okr',
+    'marketing-s-m-a-r-t-goals', 'marketing-x-leading-and-lagging-indicators', 'marketing-roi', 'marketing-x-roi-mistakes',
+    'marketing-saas', 'marketing-buyer-intent',
+  ] },
   { id: 'mkt-seo-1', subjectId: 'marketing', title: 'SEO: how Google works', description: 'Crawling, indexing, ranking systems, title links, snippets, SERP features, CTR and the myths to drop', cards: [
     'marketing-seo', 'marketing-x-three-search-stages', 'marketing-organic-traffic', 'marketing-x-search-essentials',
     'marketing-e-e-a-t', 'marketing-x-ranking-systems', 'marketing-x-seo-myths', 'marketing-x-ranking-guarantee',

@@ -4997,6 +4997,786 @@
    "alts": [
     "Estimated results that fill the gaps left by missing tracking."
    ]
+  },
+  {
+   "id": "marketing-x-marketing-myopia",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Marketing myopia",
+   "definition": "The mistake of defining a business by its product rather than by the need it serves. The idea comes from Theodore Levitt, who wrote about it in 1960.",
+   "example": "Railway companies thought they sold trains, not transport, and let cars and planes take their customers.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Looking so closely at what you make that you forget why people buy it."
+   ]
+  },
+  {
+   "id": "marketing-x-core-product-and-augmented-product",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Augmented product",
+   "definition": "Everything added around the product itself: delivery, installation, warranty, advice, community. When two offers are close, it often makes the difference.",
+   "example": "Two identical washing machines: one is delivered upstairs and the old one is taken away.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The services around an offer that can tip the balance between two similar items."
+   ]
+  },
+  {
+   "id": "marketing-x-product-line-and-range",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Product range: width and depth",
+   "definition": "The width is the number of product lines a company sells. The depth is the number of versions within one line.",
+   "example": "Shampoo, soap and cream make three lines; twelve kinds of shampoo make one deep line.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How many families of products are offered, and how many versions in each."
+   ]
+  },
+  {
+   "id": "marketing-x-services-versus-goods",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "What makes services different",
+   "definition": "A service cannot be touched before you buy it, is made and used at the same time, varies with the person who delivers it, and cannot be stored.",
+   "example": "An empty seat on tonight’s flight cannot be sold tomorrow.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Intangible, produced on the spot, variable, and lost if not used in time."
+   ]
+  },
+  {
+   "id": "marketing-x-exchange-and-value",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Exchange and value",
+   "definition": "Marketing rests on an exchange in which each side gains something it values more than what it gives. For the buyer, value means the benefits compared with all the costs, including time and effort.",
+   "example": "You pay €12 to have a meal delivered, because an hour of rest is worth more to you.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Each side gives something and gets something that matters more to it."
+   ]
+  },
+  {
+   "id": "marketing-x-marketing-versus-sales",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Marketing versus sales",
+   "definition": "Marketing understands a market, shapes the offer and creates interest among many people. Sales work with individuals to answer their questions and close the deal.",
+   "example": "Marketing brings 40 demo requests; the sales team turns 10 of them into contracts.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "One prepares the ground for a whole market, the other convinces person by person."
+   ]
+  },
+  {
+   "id": "marketing-x-kano-model",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Kano model",
+   "definition": "A way to sort features by their effect on satisfaction: basic ones annoy when absent, performance ones please in proportion, and delighters surprise. Delighters become basic over time.",
+   "example": "In a hotel: clean sheets are basic, the size of the room is performance, a homemade cake is a delighter.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Sorting what customers expect, what they want more of, and what they did not expect."
+   ]
+  },
+  {
+   "id": "marketing-x-behavioral-segmentation",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Behavioral segmentation",
+   "definition": "Grouping customers by what they do: how often they buy, how much they use, how loyal they are, when they buy. It relies on facts rather than on opinions.",
+   "example": "A coffee shop separates those who come every morning from those who come once a month.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Splitting a market by usage, frequency and loyalty."
+   ]
+  },
+  {
+   "id": "marketing-x-firmographics",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Firmographics",
+   "definition": "The criteria used to segment companies: sector, number of employees, revenue, location, tools already in use. They play the role of age or income for individuals.",
+   "example": "Target: hotels with 20 to 100 rooms, in France, that still take bookings by phone.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Describing companies by sector, size and place in order to group them."
+   ]
+  },
+  {
+   "id": "marketing-x-micro-segmentation-limits",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Limits of micro-segmentation",
+   "definition": "Very small segments cost more to serve: more messages, more versions, less data for each. Beyond a certain point, the extra sales no longer pay for the work.",
+   "example": "60 versions of an email for 60 groups of 50 people: hours of work for a few extra orders.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why splitting a market too finely ends up costing more than it brings."
+   ]
+  },
+  {
+   "id": "marketing-x-points-of-parity-and-difference",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Points of parity and difference",
+   "definition": "Points of parity are what you need to be taken seriously in a category. Points of difference are what makes people choose you rather than another brand.",
+   "example": "For a bank: being safe is parity; opening an account in five minutes is a difference.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "First match the category on the essentials, then stand out on something that matters."
+   ]
+  },
+  {
+   "id": "marketing-x-repositioning",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Repositioning",
+   "definition": "Changing the place that a brand holds in people’s minds, by changing the target, the benefit or the category. It takes time and may lose existing customers.",
+   "example": "An energy drink for sick people becomes a sports drink: same product, another role.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Moving a brand to another place in the mind of buyers."
+   ]
+  },
+  {
+   "id": "marketing-x-competing-alternatives",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Competing alternatives",
+   "definition": "What customers would do if your product did not exist. The answer is often not a direct rival, but a spreadsheet, a friend or doing nothing.",
+   "example": "A budgeting app competes with a notebook more than with other apps.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The other ways people have to solve the problem, including doing nothing."
+   ]
+  },
+  {
+   "id": "marketing-x-segment-attractiveness",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Segment attractiveness",
+   "definition": "The criteria for choosing which segments to serve: size, growth, profitability, strength of rivals, and your own ability to serve them well.",
+   "example": "The largest segment has five strong rivals; a smaller one is growing and nobody serves it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Weighing size, growth, competition and your strengths before choosing a target."
+   ]
+  },
+  {
+   "id": "marketing-x-entry-barriers",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Entry barriers",
+   "definition": "What makes it hard for a new company to enter a market: heavy investment, licenses, patents, strong brands, access to distribution, customers who find it hard to switch.",
+   "example": "Opening a phone network needs billions and a license; opening a food truck does not.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Obstacles that protect the companies already in place from newcomers."
+   ]
+  },
+  {
+   "id": "marketing-x-substitutes",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Substitutes",
+   "definition": "Products from another category that meet the same need. They limit the price that a whole industry can charge.",
+   "example": "For a short trip, the train is a substitute for the plane.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Another way to solve the same problem, outside the industry."
+   ]
+  },
+  {
+   "id": "marketing-x-relative-market-share",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Relative market share",
+   "definition": "Your market share divided by that of your largest rival. Above 1, you are the leader. It is the horizontal axis of the BCG matrix.",
+   "example": "You have 20% and the leader 40%: 0.5. If the leader has only 10%: 2.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Your weight compared with the strongest competitor, not with the whole market."
+   ]
+  },
+  {
+   "id": "marketing-x-diversification-risk",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Risk of diversification",
+   "definition": "Selling a new product to a new market means learning two things at once, with little of your past experience to rely on. The risk falls when the new activity shares skills, brand or customers with the old one.",
+   "example": "A restaurant that sells its sauces in shops takes less risk than one that opens a gym.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why moving into an unknown market with an unknown product is the boldest path."
+   ]
+  },
+  {
+   "id": "marketing-x-market-growth-rate",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Market growth rate",
+   "definition": "How fast the total sales of a market change in a year: the new size minus the old one, divided by the old one. Compare it with your own growth.",
+   "example": "A market goes from €80 M to €100 M: up 25%. You grew by 10%, so you lost share.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The yearly change of the whole market, used to judge your own progress."
+   ]
+  },
+  {
+   "id": "marketing-x-direct-and-indirect-competitors",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Direct and indirect competitors",
+   "definition": "Direct competitors sell a similar offer to the same people. Indirect competitors meet the same need in another way.",
+   "example": "For a pizzeria: another pizzeria is direct; a supermarket with ready meals is indirect.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Same offer on one side, same need but another solution on the other."
+   ]
+  },
+  {
+   "id": "marketing-x-market-definition-trap",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Market definition trap",
+   "definition": "A market share depends on how you draw the market. A narrow definition flatters you and hides rivals; a very wide one makes you look tiny. State the definition with the figure.",
+   "example": "“80% of organic lemonade in glass bottles” may be 0.5% of soft drinks.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How the chosen boundaries can make a share look huge or ridiculous."
+   ]
+  },
+  {
+   "id": "marketing-x-competition-based-pricing",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Competition-based pricing",
+   "definition": "Setting your price from what rivals charge: same, a little lower or a little higher. It is quick, but it ignores your costs and your value, and may start a price war.",
+   "example": "A petrol station looks at the station across the road before it sets its price.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Taking the prices of rivals as the starting point."
+   ]
+  },
+  {
+   "id": "marketing-x-bundle-pricing",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Bundle pricing",
+   "definition": "Selling several products together for less than their total price. It raises the basket and helps slower products sell, but it can also give a discount to people who would have bought everything.",
+   "example": "Burger €6, fries €3, drink €3: €12 separately, €9.50 as a menu.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "One price for a group of items, lower than buying them one by one."
+   ]
+  },
+  {
+   "id": "marketing-x-discount-break-even",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Break-even of a discount",
+   "definition": "The extra volume needed to earn as much as before a discount. Formula: discount divided by (margin minus discount), all as percentages of the original price.",
+   "example": "Margin 30%, discount 10%: 10 / (30 - 10) = 50% more sales just to earn the same.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How many more units you must sell for a price cut to cost you nothing."
+   ]
+  },
+  {
+   "id": "marketing-x-price-increase",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Raising a price",
+   "definition": "A price increase is better accepted when it is announced early, explained in simple words and linked to value. Existing customers can keep the old price for a time.",
+   "example": "“From 1 March, €12 instead of €10. Your current price stays valid for six months.”",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How to charge more without breaking trust."
+   ]
+  },
+  {
+   "id": "marketing-x-direct-and-indirect-channels",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Choosing between direct and indirect",
+   "definition": "Selling directly keeps the margin, the data and the relationship, but you must attract customers yourself. Going through resellers brings reach quickly, in exchange for part of the margin.",
+   "example": "A cheese maker earns €8 per cheese at the market, and €4 through shops, but sells ten times more there.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Keeping the margin or gaining reach: the main trade-off of distribution."
+   ]
+  },
+  {
+   "id": "marketing-x-wholesaler-and-retailer",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Wholesaler and retailer",
+   "definition": "A wholesaler buys large quantities and sells to professionals. A retailer sells to the final customer, in small quantities.",
+   "example": "A fishmonger buys at dawn from a trader at the market hall, then sells fillets to the public.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "One supplies shops, the other serves the public."
+   ]
+  },
+  {
+   "id": "marketing-x-channel-margin",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Channel margin",
+   "definition": "The part of the final price kept by each intermediary. It is calculated on that intermediary’s selling price, step by step.",
+   "example": "The shop sells at €20 before tax and keeps 40%: it buys at €12. That is your revenue.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What each reseller keeps on the way from the maker to the buyer."
+   ]
+  },
+  {
+   "id": "marketing-x-push-and-pull",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Push and pull",
+   "definition": "Push: convincing resellers to stock and promote the product. Pull: making the final customer ask for it. Most brands need both.",
+   "example": "Push: a bonus for shops that display the product. Pull: a TV ad that sends people to look for it.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Acting on the shop so that it sells, or on the public so that it asks."
+   ]
+  },
+  {
+   "id": "marketing-x-click-and-collect",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Click and collect",
+   "definition": "Ordering online and picking up in the store. The customer saves delivery costs, and the store gets a visit, often with an extra purchase.",
+   "example": "You order a drill at noon, collect it at 6 p.m. and leave with a box of screws too.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Buying on the site, then fetching the order at the shop."
+   ]
+  },
+  {
+   "id": "marketing-x-showrooming-and-webrooming",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Showrooming and webrooming",
+   "definition": "Showrooming: seeing a product in a shop, then buying it online. Webrooming: looking for information online, then buying in a shop.",
+   "example": "You try shoes in town and order them at home; your neighbor reads reviews, then goes to the store.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Look here, buy there: from the shop to the web, or the other way round."
+   ]
+  },
+  {
+   "id": "marketing-x-moments-of-truth",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Moments of truth",
+   "definition": "The few contacts that decide whether a customer buys, stays or leaves: seeing the product, using it for the first time, asking for help. They deserve more care than the rest.",
+   "example": "The hotel is lovely, but the guest waited 40 minutes at check-in: that is what they tell friends.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The rare moments in a journey that make or break the relationship."
+   ]
+  },
+  {
+   "id": "marketing-x-last-mile",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Last mile",
+   "definition": "The final step of delivery, from a local warehouse to the customer. It is often the most expensive part, and the one people remember.",
+   "example": "500 km by truck costs little per parcel; the last 5 km, door by door, cost far more.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The end of the delivery route: short, expensive and decisive."
+   ]
+  },
+  {
+   "id": "marketing-x-research-question",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "debutant",
+   "term": "Research question",
+   "definition": "What you need to know in order to make a decision. You write the decision first, then the question, and only then choose the method.",
+   "example": "Decision: open on Sundays or not? Question: how many of our customers would come, and when?",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The precise point a study must answer, linked to a choice you have to make."
+   ]
+  },
+  {
+   "id": "marketing-x-margin-of-error",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Margin of error",
+   "definition": "The range around a survey result in which the true figure probably lies. With a random sample of 1,000 people, it is about 3 points either way, at a 95% confidence level.",
+   "example": "52% against 48% in a survey of 1,000 people: too close to name a winner.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "How far a survey result may be from reality because only some people were asked."
+   ]
+  },
+  {
+   "id": "marketing-x-leading-and-double-questions",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Leading and double questions",
+   "definition": "A leading question suggests its answer. A double question asks two things at once, so the answer cannot be interpreted. Both must be rewritten.",
+   "example": "“Is our service fast and friendly?” Someone who finds it fast but cold cannot answer.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Two classic wording mistakes: pushing toward an answer, or mixing two questions."
+   ]
+  },
+  {
+   "id": "marketing-x-rating-scale",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Rating scale",
+   "definition": "A series of ordered answers, for example from “strongly disagree” to “strongly agree”. Keep the scale balanced and use the same one over time.",
+   "example": "“Excellent, very good, good, fair” has three positive answers out of four: it is not balanced.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Ordered answers used to measure an opinion, with as many positive as negative ones."
+   ]
+  },
+  {
+   "id": "marketing-x-saturation-in-interviews",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "avance",
+   "term": "Saturation",
+   "definition": "In interviews, the point at which new conversations stop bringing new ideas. It tells you when to stop. A mixed audience needs more interviews than a uniform one.",
+   "example": "The ninth and tenth customers repeat what the others said: you can stop there.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "When more interviews only repeat what you have already heard."
+   ]
+  },
+  {
+   "id": "marketing-x-stated-versus-observed-behavior",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Stated versus observed behavior",
+   "definition": "What people say they do often differs from what they do, without any wish to lie. Whenever possible, check answers against facts.",
+   "example": "70% say they read labels; the cameras in the store show that 15% do.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The gap between answers to a survey and real actions."
+   ]
+  },
+  {
+   "id": "marketing-x-correlation-versus-causation",
+   "subject": "marketing",
+   "topic": "fondamentaux",
+   "level": "intermediaire",
+   "term": "Correlation versus causation",
+   "definition": "Two figures can move together without one causing the other: a third factor, chance or the reverse relation may explain it. Only an experiment settles the matter.",
+   "example": "Ice cream sales and drownings rise together: summer explains both.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Moving at the same time does not prove that one creates the other."
+   ]
+  },
+  {
+   "id": "marketing-x-micro-goal-and-main-goal",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "intermediaire",
+   "term": "Micro-conversion and main conversion",
+   "definition": "The main conversion is the goal that brings value, such as a sale. A micro-conversion is a small step toward it, such as adding to the cart or creating an account.",
+   "example": "Watching the demo is a small step; signing the quote is the real goal.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Small steps that announce a sale, and the sale itself."
+   ]
+  },
+  {
+   "id": "marketing-x-target-audience-and-prospect",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "debutant",
+   "term": "Target, audience and prospect",
+   "definition": "The target is the group you want to reach. The audience is the people who really see your messages. A prospect is one person or company likely to buy.",
+   "example": "You aim at young parents, but your videos are mostly watched by grandparents.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The group you aim at, the group you reach, and one person who may buy."
+   ]
+  },
+  {
+   "id": "marketing-x-paid-owned-and-shared-media",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "intermediaire",
+   "term": "Owned media",
+   "definition": "The channels that a company controls: website, app, newsletter, shop. Unlike social networks, nobody else can change their rules or cut your access.",
+   "example": "An account with 50,000 followers can be suspended; a list of 5,000 emails stays with you.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Your own site, newsletter or app, as opposed to space you rent or borrow."
+   ]
+  },
+  {
+   "id": "marketing-x-organic-versus-paid",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "debutant",
+   "term": "Organic versus paid",
+   "definition": "Organic results come without paying for the space: search results, posts, recommendations. Paid results stop when the budget stops. Organic is not free: it takes time and work.",
+   "example": "Your article brings visitors for two years; your ad brings them until Friday.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Visibility earned over time, or bought for as long as you pay."
+   ]
+  },
+  {
+   "id": "marketing-x-campaign-and-always-on",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "intermediaire",
+   "term": "Campaign and always-on",
+   "definition": "A campaign has a start, an end and one goal. Always-on marketing runs all year to stay present and answer everyday demand.",
+   "example": "A sale for Mother’s Day on one side; search ads on your main products all year on the other.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A planned peak on one side, a continuous presence on the other."
+   ]
+  },
+  {
+   "id": "marketing-x-call-to-action-in-one-line",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "debutant",
+   "term": "Next step",
+   "definition": "What you ask a person to do after your message: call, book, download. One message should have one main step, written with a verb and a clear result.",
+   "example": "“Book a free 15-minute call” says more than “Learn more”.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "The single action a message invites people to take."
+   ]
+  },
+  {
+   "id": "marketing-x-brand-versus-product",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "debutant",
+   "term": "Brand versus product",
+   "definition": "The product is what people buy and use. The brand is what they think and feel about it, and what makes them recognize and choose it.",
+   "example": "In a blind test, two colas are close; with the labels on, opinions change.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What you sell, compared with what people have in mind about it."
+   ]
+  },
+  {
+   "id": "marketing-x-landing-page-versus-home-page",
+   "subject": "marketing",
+   "topic": "general",
+   "level": "debutant",
+   "term": "Landing page versus home page",
+   "definition": "A home page introduces the company and leads to many places. A landing page serves one campaign, with one promise and one action.",
+   "example": "An ad for a free trial leads to a page that talks only about this trial.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "A page made for one offer, as opposed to the front door of the site."
+   ]
+  },
+  {
+   "id": "marketing-x-funnel-limits",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Limits of the funnel",
+   "definition": "People do not move in a straight line: they compare, forget, come back, ask a friend. The funnel remains useful for planning messages, not for describing a real journey.",
+   "example": "Someone reads three reviews, waits two months, then buys in a store after a friend’s advice.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Why real buyers zigzag instead of going down step by step."
+   ]
+  },
+  {
+   "id": "marketing-x-funnel-conversion-math",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "Funnel math",
+   "definition": "Dividing each step by the one before it shows where most people are lost. Multiplying all the rates gives the overall rate.",
+   "example": "1,000 visits, 100 carts, 20 orders: 10% then 20%, so 2% overall.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Calculating the rate of each stage to find the weakest one."
+   ]
+  },
+  {
+   "id": "marketing-x-leading-and-lagging-indicators",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "avance",
+   "term": "Leading and lagging indicators",
+   "definition": "A leading indicator moves before the result and lets you act in time. A lagging indicator confirms the result once it is too late to change it.",
+   "example": "Demos booked this week announce next month’s sales; the revenue of the month only records them.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "Signals that announce a result, compared with figures that confirm it."
+   ]
+  },
+  {
+   "id": "marketing-x-roi-mistakes",
+   "subject": "marketing",
+   "topic": "strategy",
+   "level": "intermediaire",
+   "term": "ROI mistakes",
+   "definition": "Classic errors when calculating a return: using sales instead of margin, forgetting working time or tools, and counting sales that would have happened anyway.",
+   "example": "“€5,000 of sales for €1,000 of ads, ROI 400%”: the cost of the products is missing.",
+   "tags": [
+    "#manual"
+   ],
+   "alts": [
+    "What people forget when they announce a flattering return on investment."
+   ]
   }
  ]
 }

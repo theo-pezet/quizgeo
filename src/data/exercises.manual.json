@@ -14819,6 +14819,806 @@
     }
    ],
    "explain": "A channel without credited sales may still feed all the others."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-mix-1:x:13",
+   "unitId": "mkt-mix-1",
+   "prompt": "A maker of film cameras says “we are in the business of film”. Photos on phones arrive. What is its mistake?",
+   "choices": [
+    "It defines itself by its product, not by the need",
+    "It spends too much money on market research",
+    "It sells to too many different customer groups",
+    "It has set its prices too low for too many years"
+   ],
+   "answer": 0,
+   "explain": "People want to keep and share memories. This is marketing myopia: seeing the product and missing the need.",
+   "variants": [
+    {
+     "prompt": "How would a drill maker avoid marketing myopia?",
+     "choices": [
+      "By asking what people want to do with the hole",
+      "By adding a new color to its drills every year",
+      "By selling its drills in many more hardware stores",
+      "By comparing its drills with those of its rivals"
+     ],
+     "answer": 0,
+     "explain": "Customers want a shelf on the wall. That may lead to adhesive hooks or a fitting service, not only to better drills."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-mix-1:x:14",
+   "unitId": "mkt-mix-1",
+   "prompt": "In a hotel, guests complain when the Wi-Fi is down, but nobody praises it when it works. In the Kano model, what is Wi-Fi?",
+   "choices": [
+    "A basic feature",
+    "A performance feature",
+    "A delighter",
+    "An unwanted feature"
+   ],
+   "answer": 0,
+   "explain": "Its absence creates anger, its presence goes unnoticed. Fix basic features before you invest in surprises.",
+   "variants": [
+    {
+     "prompt": "Ten years ago, free delivery in 24 hours surprised customers. Today they expect it. What does it show?",
+     "choices": [
+      "Delighters become basic features over time",
+      "Customers no longer care about delivery",
+      "Basic features can be removed after ten years",
+      "Performance features never change category"
+     ],
+     "answer": 0,
+     "explain": "Expectations rise. An advantage that everyone copies soon becomes the minimum."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-mix-1:x:15",
+   "unitId": "mkt-mix-1",
+   "prompt": "A theater has 200 empty seats tonight. Why is it a different problem from 200 unsold books?",
+   "choices": [
+    "A seat not sold tonight is lost forever",
+    "Books always cost more to make than seats",
+    "A theater cannot change the price of a seat",
+    "Readers buy more often than theatergoers"
+   ],
+   "answer": 0,
+   "explain": "A service cannot be stored. That is why theaters, hotels and airlines adjust their prices according to demand."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-mix-1:x:16",
+   "unitId": "mkt-mix-1",
+   "prompt": "A brand sells shampoo, soap and cream, with 2 versions of each. It adds ten new shampoos. What changes?",
+   "choices": [
+    "The depth of one line",
+    "The width of the range",
+    "The number of product lines",
+    "The price positioning"
+   ],
+   "answer": 0,
+   "explain": "The number of lines stays at three. Only the shampoo line gets deeper, with a risk of confusing buyers."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-mix-1:x:17",
+   "unitId": "mkt-mix-1",
+   "prompt": "Two shops sell the same phone at the same price. One offers a free setup and a loan phone during repairs. What does it work on?",
+   "choices": [
+    "The augmented product",
+    "The core benefit",
+    "The place in the mix",
+    "The market share"
+   ],
+   "answer": 0,
+   "explain": "The phone is identical. The services around it create the difference."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-stp-1:x:12",
+   "unitId": "mkt-stp-1",
+   "prompt": "Segment A: 100,000 people, five strong rivals, low margins. Segment B: 20,000 people, growing, no specialist. You are a small company. What do you do?",
+   "choices": [
+    "Look closely at B, where you can win a place",
+    "Choose A at once, as it has the most people in it",
+    "Serve both segments with the same offer and message",
+    "Wait until B is as large as A, then enter the market"
+   ],
+   "answer": 0,
+   "explain": "The biggest segment is not always the best for you. Growth, competition and your own means count as much as size."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-stp-1:x:13",
+   "unitId": "mkt-stp-1",
+   "prompt": "A new bank says only “your money is safe with us”. Why is it a weak positioning?",
+   "choices": [
+    "Every bank must offer it: it is a point of parity",
+    "Safety does not interest the customers of a bank",
+    "It is a point of difference that rivals will copy",
+    "A bank is not allowed to talk about safety"
+   ],
+   "answer": 0,
+   "explain": "Safety is needed to be considered, but it gives no reason to choose this bank. A point of difference is missing.",
+   "variants": [
+    {
+     "prompt": "Which of these can be a point of difference for a train company?",
+     "choices": [
+      "A guaranteed seat next to a power outlet and a quiet car",
+      "Trains that follow the rules of safety on every line",
+      "A website where tickets can be bought",
+      "Trains that arrive at a station"
+     ],
+     "answer": 0,
+     "explain": "The others are expected from any company. A difference must matter to the traveler and be hard to find elsewhere."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-stp-1:x:14",
+   "unitId": "mkt-stp-1",
+   "prompt": "You sell a scheduling tool to hairdressers. Most of them use a paper diary. Who is your main competitor?",
+   "choices": [
+    "The paper diary",
+    "The leading scheduling software",
+    "The most famous hairdresser",
+    "The local business directory"
+   ],
+   "answer": 0,
+   "explain": "This is the competing alternative. Your message must show why it is worth leaving paper, not why you beat other software."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-stp-1:x:15",
+   "unitId": "mkt-stp-1",
+   "prompt": "You sell software to companies. Which criteria are firmographic?",
+   "choices": [
+    "Sector, number of employees and revenue",
+    "Values, lifestyle and personality",
+    "Age, gender and family situation",
+    "Pages viewed, clicks and time on site"
+   ],
+   "answer": 0,
+   "explain": "They describe a company as age or income describe a person. You can then add behavior, such as the tools it uses."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-stp-1:x:16",
+   "unitId": "mkt-stp-1",
+   "prompt": "A team sends 60 versions of an email to 60 tiny groups. Sales rise by €200 a month, for 15 hours of extra work. What do you suggest?",
+   "choices": [
+    "Merge the groups into a few that really differ",
+    "Create 60 more groups to double the gain",
+    "Send the same email to everybody, with no segments",
+    "Stop email marketing, since the gain is so small"
+   ],
+   "answer": 0,
+   "explain": "Segments are useful when people react differently. When groups are too fine, the work costs more than it brings."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-stp-1:x:17",
+   "unitId": "mkt-stp-1",
+   "prompt": "A brand of soap for babies notices that adults with sensitive skin buy it. It decides to talk to them. What is it doing?",
+   "choices": [
+    "Repositioning",
+    "Skimming",
+    "Diversifying",
+    "Benchmarking"
+   ],
+   "answer": 0,
+   "explain": "The product stays the same, but the target and the benefit change. Keep an eye on the parents, who may feel forgotten."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-market-1:x:12",
+   "unitId": "mkt-market-1",
+   "prompt": "You have 20% of the market, and your biggest rival has 40%. What is your relative market share?",
+   "choices": [
+    "0.5",
+    "2",
+    "20%",
+    "0.6"
+   ],
+   "answer": 0,
+   "explain": "20 / 40 = 0.5. Below 1, someone is ahead of you, so in the BCG matrix you are on the low side.",
+   "variants": [
+    {
+     "prompt": "You have only 15% of the market, but your biggest rival has 5%. How does the BCG matrix see you?",
+     "choices": [
+      "As a leader, with a relative share of 3",
+      "As a small player, with a share of only 15%",
+      "As a dog, whatever the growth of the market is",
+      "As a question mark, since 15% is below 50%"
+     ],
+     "answer": 0,
+     "explain": "15 / 5 = 3. In a scattered market, 15% can be enough to dominate."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-market-1:x:13",
+   "unitId": "mkt-market-1",
+   "prompt": "Your sales rose by 10% this year. The market went from €80 M to €100 M. What do you conclude?",
+   "choices": [
+    "You lost market share",
+    "You gained market share",
+    "Your share did not change",
+    "The market fell by 20%"
+   ],
+   "answer": 0,
+   "explain": "The market grew by 25%, much faster than you. Growing is not enough when everyone else grows faster."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-market-1:x:14",
+   "unitId": "mkt-market-1",
+   "prompt": "A brand claims “85% of the market”. You learn that it counts only organic lemonade in glass bottles. What do you ask?",
+   "choices": [
+    "Its share of all the drinks its buyers could choose",
+    "The number of bottles that it has in its warehouse",
+    "The price of the glass used to make the bottles",
+    "The share of lemonade made with organic lemons"
+   ],
+   "answer": 0,
+   "explain": "The definition of the market changes everything. Look at what the customer really compares."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-market-1:x:15",
+   "unitId": "mkt-market-1",
+   "prompt": "In which market do existing companies enjoy the highest entry barriers?",
+   "choices": [
+    "Mobile phone networks",
+    "Home cleaning services",
+    "Food trucks",
+    "Web design"
+   ],
+   "answer": 0,
+   "explain": "A license and billions in equipment are needed. In the other three, a person can start in a few weeks."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-market-1:x:16",
+   "unitId": "mkt-market-1",
+   "prompt": "Which competitor is indirect for a language school?",
+   "choices": [
+    "A free language app on a phone",
+    "A school in the next street",
+    "A national chain of language schools",
+    "A school that offers cheaper lessons"
+   ],
+   "answer": 0,
+   "explain": "The app meets the same need in another way. The other three sell the same kind of offer."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-market-1:x:17",
+   "unitId": "mkt-market-1",
+   "prompt": "A bakery wants to grow with the least risk. Which move fits?",
+   "choices": [
+    "Sell more to people who already live nearby",
+    "Open a hotel in another country",
+    "Launch a line of clothes for bakers",
+    "Sell kitchen software to restaurants"
+   ],
+   "answer": 0,
+   "explain": "Existing product, existing market: this is market penetration, the safest box of the Ansoff matrix."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-price-1:x:13",
+   "unitId": "mkt-price-1",
+   "prompt": "Your margin is 30%. You give a 10% discount. How many more units must you sell to earn as much as before?",
+   "choices": [
+    "50% more",
+    "10% more",
+    "20% more",
+    "30% more"
+   ],
+   "answer": 0,
+   "explain": "10 / (30 - 10) = 0.5. The margin per unit falls from 30 to 20, so you need one and a half times as many sales.",
+   "variants": [
+    {
+     "prompt": "Your margin is 40%, and you want to offer 20% off. By how much must the volume grow just to break even?",
+     "choices": [
+      "By 100%",
+      "By 20%",
+      "By 40%",
+      "By 50%"
+     ],
+     "answer": 0,
+     "explain": "20 / (40 - 20) = 1, so 100% more. A discount that looks modest can cost half of the margin."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-price-1:x:14",
+   "unitId": "mkt-price-1",
+   "prompt": "A fast-food menu costs €9.50 instead of €12. For which customer does the restaurant lose money compared with before?",
+   "choices": [
+    "The one who would have bought all three items anyway",
+    "The one who came only to buy a burger at €6",
+    "The one who adds a drink because of the menu",
+    "The one who hesitated between two restaurants"
+   ],
+   "answer": 0,
+   "explain": "This customer would have paid €12. The bundle wins when it makes other people add something."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-price-1:x:15",
+   "unitId": "mkt-price-1",
+   "prompt": "Two petrol stations lower their prices in turn, every day for a month. What happens in the end?",
+   "choices": [
+    "Both earn less, and drivers get used to low prices",
+    "The first one to lower its prices always wins",
+    "Both earn more, since the volume grows without limit",
+    "Drivers stop buying, as they no longer trust them"
+   ],
+   "answer": 0,
+   "explain": "This is a price war. Before you follow a price cut, look for another reason for people to choose you."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-price-1:x:16",
+   "unitId": "mkt-price-1",
+   "prompt": "You must raise your subscription from €10 to €12. Which announcement protects trust best?",
+   "choices": [
+    "An early message, a clear reason, and the old price kept for a while",
+    "No message at all, and a new amount on the next bill at the end of the month",
+    "A long message about the economy, with the new price in the very last line",
+    "A message that says the price is going down for some of our customers only"
+   ],
+   "answer": 0,
+   "explain": "People accept an increase better than a surprise. Hiding it costs cancellations and complaints. In many cases, the law also requires notice."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-price-1:x:17",
+   "unitId": "mkt-price-1",
+   "prompt": "You buy at €50 and want a margin of 50% of the selling price. What price do you set, before tax?",
+   "choices": [
+    "€100",
+    "€75",
+    "€60",
+    "€150"
+   ],
+   "answer": 0,
+   "explain": "Margin 50% means the cost is the other half: 50 / 0.5 = 100. At €75, the markup is 50% but the margin is only 33%."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-dist-1:x:11",
+   "unitId": "mkt-dist-1",
+   "prompt": "A shop sells your jam at €5 before tax and keeps a 40% margin. What do you receive per jar?",
+   "choices": [
+    "€3",
+    "€2",
+    "€4.60",
+    "€5"
+   ],
+   "answer": 0,
+   "explain": "The shop keeps 40% of 5, so €2. You receive €3, from which you still pay your own costs.",
+   "variants": [
+    {
+     "prompt": "You need €12 per unit, and shops take a 40% margin on their selling price. What is the price in the shop, before tax?",
+     "choices": [
+      "€20",
+      "€16.80",
+      "€14.40",
+      "€30"
+     ],
+     "answer": 0,
+     "explain": "€12 is the remaining 60%: 12 / 0.6 = 20. Adding 40% to 12 gives €16.80, which is too low."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-dist-1:x:12",
+   "unitId": "mkt-dist-1",
+   "prompt": "A drinks brand pays supermarkets for a better display, and also runs TV ads. Which is which?",
+   "choices": [
+    "The display is push, the TV ads are pull",
+    "The display is pull, the TV ads are push",
+    "Both are push, since the brand pays for them",
+    "Both are pull, since both are aimed at buyers"
+   ],
+   "answer": 0,
+   "explain": "The display acts through the store. The ads make people look for the product themselves."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-dist-1:x:13",
+   "unitId": "mkt-dist-1",
+   "prompt": "Customers try your shoes in a shop, then buy them cheaper on another website. What is it called?",
+   "choices": [
+    "Showrooming",
+    "Webrooming",
+    "Click and collect",
+    "Channel conflict"
+   ],
+   "answer": 0,
+   "explain": "The shop becomes a showroom for another seller. Good advice, same-day pickup and price matching can limit it."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-dist-1:x:14",
+   "unitId": "mkt-dist-1",
+   "prompt": "A store offers free pickup two hours after an online order. What does it gain, apart from delivery savings?",
+   "choices": [
+    "Extra visits, and often extra purchases on the spot",
+    "A higher price on every product sold through the site",
+    "The end of all returns made by its online customers",
+    "A way to close the store and keep only the website"
+   ],
+   "answer": 0,
+   "explain": "People come to collect and see other products. The store becomes an asset for online sales."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-dist-1:x:15",
+   "unitId": "mkt-dist-1",
+   "prompt": "A brand has perfect ads and a lovely site, but parcels arrive late and damaged. What do you fix first?",
+   "choices": [
+    "The delivery, a moment of truth that people remember",
+    "The ads, so that new customers replace the unhappy ones",
+    "The site, with a new home page and more pictures",
+    "The logo, so that the brand looks more trustworthy"
+   ],
+   "answer": 0,
+   "explain": "The last mile is part of the brand. Buying more traffic only creates more disappointed customers."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-research-1:x:12",
+   "unitId": "mkt-research-1",
+   "prompt": "A survey of 1,000 people gives 51% for name A and 49% for name B. What do you conclude?",
+   "choices": [
+    "The gap is too small to choose on this basis",
+    "Name A wins, because it has more than half",
+    "Name B wins, because surveys favor name A",
+    "The survey is false, as it should give 50/50"
+   ],
+   "answer": 0,
+   "explain": "The margin of error is about 3 points. Keep both names, or decide on other criteria, such as legal availability.",
+   "variants": [
+    {
+     "prompt": "A survey asks 100 people instead of 1,000. What happens to the margin of error?",
+     "choices": [
+      "It grows from about 3 to about 10 points",
+      "It stays at about 3 points in both cases",
+      "It falls from about 3 to less than 1 point",
+      "It grows from about 3 to exactly 30 points"
+     ],
+     "answer": 0,
+     "explain": "It depends on the square root of the sample size. Ten times fewer people gives a margin about three times larger."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-research-1:x:13",
+   "unitId": "mkt-research-1",
+   "prompt": "“Do you find our app simple and useful?” What is wrong with this question?",
+   "choices": [
+    "It asks two things at the same time",
+    "It is too short to be understood",
+    "It should use the name of the app",
+    "It should be asked before the purchase"
+   ],
+   "answer": 0,
+   "explain": "Someone may find the app simple but useless. Split it into two questions, with neutral wording."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-research-1:x:14",
+   "unitId": "mkt-research-1",
+   "prompt": "Customers who use your chat buy twice as much. A manager wants to push everyone to the chat. What do you say?",
+   "choices": [
+    "Motivated buyers may simply use the chat more",
+    "The chat doubles the sales, so go ahead at once",
+    "The chat lowers the sales and must be removed",
+    "Nothing can ever be learned from such a figure"
+   ],
+   "answer": 0,
+   "explain": "The cause may run the other way. Offer the chat to a random half of the visitors and compare.",
+   "variants": [
+    {
+     "prompt": "Sales went up in the month of the new logo. What is the best way to know whether the logo is the cause?",
+     "choices": [
+      "Look at what else changed, or test on one group",
+      "Ask the designer of the logo for an opinion",
+      "Change the logo again and hope for the same result",
+      "Trust the calendar, as the two events coincide"
+     ],
+     "answer": 0,
+     "explain": "Season, price, ads or a rival in trouble may explain the rise. Coincidence is not proof."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-research-1:x:15",
+   "unitId": "mkt-research-1",
+   "prompt": "You plan 15 interviews. From the 9th, you hear nothing new. What do you do?",
+   "choices": [
+    "Stop, or go to a different type of customer",
+    "Go on to 15, whatever people tell you",
+    "Start again with the first eight people",
+    "Turn the results into percentages"
+   ],
+   "answer": 0,
+   "explain": "This is saturation. Your time is better spent on another group, or on measuring with a survey."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-research-1:x:16",
+   "unitId": "mkt-research-1",
+   "prompt": "A manager says “let’s do a survey”. What is your first question?",
+   "choices": [
+    "What decision will the answers help us make?",
+    "How many questions can we fit on one page?",
+    "Which online survey tool is the cheapest?",
+    "Can we send it to everyone before Friday?"
+   ],
+   "answer": 0,
+   "explain": "Without a decision to make, a survey produces figures that nobody uses."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:1",
+   "unitId": "mkt-bases-1",
+   "prompt": "A company sells accounting software to restaurants. What is it?",
+   "choices": [
+    "B2B",
+    "B2C",
+    "D2C",
+    "C2C"
+   ],
+   "answer": 0,
+   "explain": "The customer is a business. The buyer is often not the only decision maker, and sales take longer than for a private person."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:2",
+   "unitId": "mkt-bases-1",
+   "prompt": "A display campaign costs €300 for 100,000 impressions. What is the CPM?",
+   "choices": [
+    "€3",
+    "€0.003",
+    "€30",
+    "€333"
+   ],
+   "answer": 0,
+   "explain": "CPM = cost / impressions x 1,000 = 300 / 100,000 x 1,000 = €3.",
+   "variants": [
+    {
+     "prompt": "With a CPM of €5 and a budget of €1,000, how many impressions can you buy?",
+     "choices": [
+      "200,000",
+      "5,000",
+      "20,000",
+      "1,000,000"
+     ],
+     "answer": 0,
+     "explain": "1,000 / 5 = 200 blocks of 1,000 impressions, so 200,000."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:3",
+   "unitId": "mkt-bases-1",
+   "prompt": "Which figure is most likely to be a vanity metric for an online store?",
+   "choices": [
+    "The number of followers on Instagram",
+    "The number of repeat customers",
+    "The margin earned per order",
+    "The cost of winning a new customer"
+   ],
+   "answer": 0,
+   "explain": "It can rise without a single extra sale. The other three are linked directly to the results of the store.",
+   "variants": [
+    {
+     "prompt": "A post gets 2 million views and no visit to the site. What do you tell a proud manager?",
+     "choices": [
+      "It is only useful if it helps a goal: which one?",
+      "It is a success, whatever the goal of the post was",
+      "It is a failure, because 2 million is not enough",
+      "It proves that the product is ready to be sold"
+     ],
+     "answer": 0,
+     "explain": "Reach can serve awareness, if that was the goal and it is measured. Otherwise it is only a flattering number."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:4",
+   "unitId": "mkt-bases-1",
+   "prompt": "Your ad campaign stops on Friday. On Monday, which visits continue?",
+   "choices": [
+    "Those from your articles in search results",
+    "Those from your ads on social networks",
+    "Those from sponsored links in search results",
+    "Those from the banners on a partner site"
+   ],
+   "answer": 0,
+   "explain": "Organic visits do not depend on a daily budget. They do depend on the work done before."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:5",
+   "unitId": "mkt-bases-1",
+   "prompt": "A company has 80,000 followers and no email list. What is the main risk?",
+   "choices": [
+    "A change of rules on the network can cut its access",
+    "The followers may ask to be paid for their attention",
+    "The network must share its customers with rivals",
+    "It is illegal to have followers without a list"
+   ],
+   "answer": 0,
+   "explain": "A social account is rented space. A newsletter or a site is owned media: build both."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:6",
+   "unitId": "mkt-bases-1",
+   "prompt": "Which text is the best next step at the end of a page about a dance class?",
+   "choices": [
+    "Book a free trial class",
+    "Click here",
+    "Dance is a passion",
+    "Find out more about us"
+   ],
+   "answer": 0,
+   "explain": "It has a verb, a clear result and little risk. “Click here” does not say what happens next."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-1:x:7",
+   "unitId": "mkt-bases-1",
+   "prompt": "You run an ad for a guide. Where should the click lead?",
+   "choices": [
+    "To a page about this guide, with one button",
+    "To the home page, so that people see everything",
+    "To the contact page, to save people some time",
+    "To the list of all the articles of the blog"
+   ],
+   "answer": 0,
+   "explain": "A landing page keeps one promise and asks for one action. A home page offers too many exits."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:1",
+   "unitId": "mkt-bases-2",
+   "prompt": "5,000 visits, 500 carts, 50 payments. An average store keeps about 30% of its carts. Where do you work first?",
+   "choices": [
+    "On the step from cart to payment",
+    "On bringing in more visitors",
+    "On the step from visit to cart",
+    "On the average value of an order"
+   ],
+   "answer": 0,
+   "explain": "50 / 500 = 10%, far below the 30% of the comparison. More visitors would lose just as many carts.",
+   "variants": [
+    {
+     "prompt": "2,000 visits, 6% become leads, and 10% of leads become customers. How many customers?",
+     "choices": [
+      "12",
+      "120",
+      "320",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "2,000 x 6% = 120 leads, then 120 x 10% = 12 customers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:2",
+   "unitId": "mkt-bases-2",
+   "prompt": "A campaign costs €2,000 and brings €8,000 of sales. The products cost €4,000. What is the ROI?",
+   "choices": [
+    "100%",
+    "300%",
+    "400%",
+    "50%"
+   ],
+   "answer": 0,
+   "explain": "Net profit = 8,000 - 4,000 - 2,000 = 2,000. ROI = 2,000 / 2,000 = 100%. Forgetting the cost of the products gives a false 300%."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:3",
+   "unitId": "mkt-bases-2",
+   "prompt": "Which goal is SMART?",
+   "choices": [
+    "Get 60 demo requests by 30 June, against 40 last quarter",
+    "Become the favorite brand of all the young people in France",
+    "Improve the image of the company as soon as possible",
+    "Post more often and better on the social networks this year"
+   ],
+   "answer": 0,
+   "explain": "It is specific, measurable, dated and compared with a known starting point. The others cannot be checked."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:4",
+   "unitId": "mkt-bases-2",
+   "prompt": "You manage a sales target for December. Which figure lets you act as early as October?",
+   "choices": [
+    "The number of quotes sent this week",
+    "The revenue of the month of December",
+    "The annual profit of the company",
+    "The number of invoices already paid"
+   ],
+   "answer": 0,
+   "explain": "Quotes are a leading indicator. The other figures arrive when the month is over."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:5",
+   "unitId": "mkt-bases-2",
+   "prompt": "Who is at the top of the funnel for a brand of running shoes?",
+   "choices": [
+    "Someone reading “how to start running”",
+    "Someone comparing two models of your brand",
+    "Someone looking for a discount code at payment",
+    "Someone asking about the return policy"
+   ],
+   "answer": 0,
+   "explain": "This person has a project but is not looking for a brand yet. Help first, sell later.",
+   "variants": [
+    {
+     "prompt": "Which content suits a person at the bottom of the funnel?",
+     "choices": [
+      "A free trial or a detailed quote",
+      "An article on the history of the sport",
+      "A general video on staying healthy",
+      "A quiz on your favorite color"
+     ],
+     "answer": 0,
+     "explain": "They are ready to choose. They need proof, conditions and an easy way to buy."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:6",
+   "unitId": "mkt-bases-2",
+   "prompt": "A dentist’s site offers a guide in exchange for an email. 400 people download it, for €800 of ads. What is the cost per lead?",
+   "choices": [
+    "€2",
+    "€0.50",
+    "€4",
+    "€8"
+   ],
+   "answer": 0,
+   "explain": "800 / 400 = €2 per contact. Then check how many become patients: a cheap lead can be a poor one."
+  },
+  {
+   "kind": "qcm",
+   "key": "mkt-bases-2:x:7",
+   "unitId": "mkt-bases-2",
+   "prompt": "Someone saw your ad in May, read a review in June and bought in a store in August. What does it say about the funnel?",
+   "choices": [
+    "It is a simple map, not the real path of each buyer",
+    "It is useless, and nobody should ever draw one again",
+    "It is wrong, since this person did not follow it in order",
+    "It is complete, because the person ended up buying"
+   ],
+   "answer": 0,
+   "explain": "Use it to plan what to say at each stage. Do not expect people to follow it in order."
   }
  ]
 }
