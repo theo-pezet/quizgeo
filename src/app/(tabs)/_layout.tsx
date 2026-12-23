@@ -31,12 +31,11 @@ export default function TabsLayout() {
         // Hauteur explicite + marge basse : sur Android 15+ (edge-to-edge) la barre
         // système recouvre le bas de l'écran, il faut la compenser nous-mêmes.
         // Icône 24 + libellé 16 (hauteur de ligne explicite : Nunito a de grands
-        // jambages, « Ligue » et « Parcours » étaient coupés en bas).
+        // jambages, « Parcours » était coupé en bas).
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, borderTopWidth: 2, height: 66 + insets.bottom, paddingTop: 4, paddingBottom: insets.bottom + 6 },
         tabBarLabelStyle: { fontFamily: fonts.extraBold, fontSize: 11, lineHeight: 16, marginTop: 2 },
       }}>
       <Tabs.Screen name="index" options={{ title: t('tabs.path'), tabBarIcon: icon('map', 'map-outline') }} />
-      <Tabs.Screen name="league" options={{ title: t('tabs.league'), tabBarIcon: icon('trophy', 'trophy-outline') }} />
       <Tabs.Screen name="deck" options={{ title: t('tabs.deck'), tabBarIcon: icon('albums', 'albums-outline') }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile'), tabBarIcon: icon('person-circle', 'person-circle-outline') }} />
     </Tabs>

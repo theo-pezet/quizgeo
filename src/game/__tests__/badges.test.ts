@@ -53,10 +53,10 @@ function earns(id: BadgeId, context: BadgeContext): boolean {
   return evaluateBadges(context).includes(id);
 }
 
-describe('les 18 badges sont tous définis, une fois chacun', () => {
-  it('a 18 identifiants uniques', () => {
-    expect(BADGES).toHaveLength(18);
-    expect(new Set(BADGE_IDS).size).toBe(18);
+describe('les 17 badges sont tous définis, une fois chacun', () => {
+  it('a 17 identifiants uniques', () => {
+    expect(BADGES).toHaveLength(17);
+    expect(new Set(BADGE_IDS).size).toBe(17);
   });
 });
 
@@ -211,14 +211,6 @@ describe('quests_10 — Chasseur de quêtes', () => {
   it('tombe à 10 quêtes accomplies, pas à 9', () => {
     expect(earns('quests_10', ctx({ counters: { questsCompleted: 10 } as never }))).toBe(true);
     expect(earns('quests_10', ctx({ counters: { questsCompleted: 9 } as never }))).toBe(false);
-  });
-});
-
-describe('league_gold — Ligue Or', () => {
-  it('tombe en division Or (2) ou plus, pas en Argent', () => {
-    const base = progressWith();
-    expect(earns('league_gold', ctx({ league: { ...base.league, tier: 2 } }))).toBe(true);
-    expect(earns('league_gold', ctx({ league: { ...base.league, tier: 1 } }))).toBe(false);
   });
 });
 

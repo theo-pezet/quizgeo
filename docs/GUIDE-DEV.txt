@@ -149,13 +149,14 @@ Fichiers et rôles :
                    (progress.monthly.medals, « AAAA-MM ») et 100 gemmes. Compté
                    dans applySessionEnd pour toute leçon (unit / free) d'au
                    moins 5 questions. Remis à zéro au changement de mois.
-- league.ts      : ligue hebdomadaire de 30, 10 divisions, promotion des 7
+- league.ts      : RETIRÉE DE L'APP (plus aucun écran, division figée) tant
+                   qu'il n'y a pas de vrais joueurs. Ligue hebdomadaire de 30, 10 divisions, promotion des 7
                    premiers, relégation des 5 derniers, 3 rivaux persistants
                    (rivalSeed), adversaires simulés (déterministes par semaine
                    et division, avec progression intra-journée via dayFraction).
                    Conçu pour être remplacé par un service en ligne : seule
                    leagueStandings() produirait alors des vrais joueurs.
-- badges.ts      : 18 badges à conditions (BADGES). Les noms affichés sont
+- badges.ts      : 17 badges à conditions (BADGES). Les noms affichés sont
                    dans src/i18n (clé badge.<id>).
 - placement.ts   : TEST DE NIVEAU. pickPlacementQuestions (10 QCM répartis sur
                    les premiers 70 % des unités), placementSkip (score sur 10 +
@@ -455,8 +456,6 @@ d'Android 15+).
   badge, défi du mois, série), bouton fixe en bas.
 - session/blitz.tsx : 60 secondes de QCM sans correction, XP ×2, record par
   matière (progress.blitz).
-- (tabs)/league.tsx : classement de la semaine, zone (promotion / maintien /
-  relégation), issue de la semaine précédente.
 - (tabs)/deck.tsx et deck/review.tsx : le deck filtré par matières actives,
   statistiques SRS, révision en cartes (again / hard / good / easy avec
   aperçu des intervalles). Une erreur en leçon replanifie la carte pour

@@ -47,7 +47,6 @@ POUR TENIR DANS LA DURÉE
 • 5 couronnes par unité, qui se fissurent si tu ne reviens pas.
 • Énergie : une leçon coûte 5 points, ils reviennent avec le temps ; réviser est toujours gratuit.
 • Gemmes gagnées en jouant, jamais achetées : recharge d'énergie, gel de série, boost d'XP.
-• Ligue hebdomadaire de 30 joueurs, 10 divisions, trois rivaux qui te suivent.
 • Mode Blitz : 60 secondes, XP doublés. Test de sortie pour sauter ce que tu sais déjà.
 • 18 badges, rappels facultatifs, sons et animations.
 

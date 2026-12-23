@@ -27,7 +27,6 @@ export type BadgeId =
   | 'regular'
   | 'legendary'
   | 'quests_10'
-  | 'league_gold'
   | 'goal_7';
 
 export interface BadgeContext {
@@ -124,11 +123,6 @@ export const BADGES: readonly BadgeDefinition[] = [
     id: 'quests_10',
     name: 'Chasseur de quêtes',
     condition: ({ progress }) => progress.counters.questsCompleted >= 10,
-  },
-  {
-    id: 'league_gold',
-    name: 'Ligue Or',
-    condition: ({ progress }) => progress.league.tier >= 2,
   },
   {
     id: 'goal_7',

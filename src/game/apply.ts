@@ -13,7 +13,6 @@ import { creditDailyXp, dailyRatio, ensureDaily } from './daily';
 import { daysBetween, localHour, toDayKey } from './dates';
 import { GEMS, SHOP, addGems, spendGems, streakMilestoneGems, xpMultiplier } from './economy';
 import { currentEnergy, maxEnergyFor, modeCostsEnergy, refillEnergy, settleEnergy } from './energy';
-import { addLeagueXp, clearLeagueOutcome, ensureLeague } from './league';
 import { applyQuestEvent, ensureQuests, questsReward, type QuestEvent } from './quests';
 import { PATH_TRAITS, allUnitTraits, applyUnitSessionResult, newlyUnlocked, unitTraits } from './mastery';
 import { MONTHLY_REWARD, ensureMonthly, recordMonthlyLesson } from './monthly';
@@ -40,8 +39,10 @@ import {
 } from './types';
 
 /**
- * Remet l'état au présent : quêtes du jour, semaine de ligue, énergie
- * régénérée. Appelé au début de chaque action et à chaque retour au premier
+ * Remet l'état au présent : quêtes du jour, énergie régénérée.
+ * La ligue est retirée de l'app tant qu'elle n'oppose que des robots : sa
+ * division est figée, le bonus d'énergie déjà gagné reste acquis.
+ * Appelé au début de chaque action et à chaque retour au premier
  * plan. Idempotent.
  */
 export function applyTick(progress: Progress, now: Date): Progress {
@@ -49,7 +50,6 @@ export function applyTick(progress: Progress, now: Date): Progress {
   const ticked: Progress = {
     ...progress,
     quests: ensureQuests(progress.quests, today),
-    league: ensureLeague(progress.league, today),
     energy: settleEnergy(progress.energy, now, maxEnergyFor(progress.league)),
     daily: ensureDaily(progress.daily, today),
     monthly: ensureMonthly(progress.monthly, today),
@@ -186,7 +186,6 @@ export function applyAnswerAction(progress: Progress, action: AnswerAction): Ans
       ...ticked.counters,
       reviewRecovered: ticked.counters.reviewRecovered + (outcome.leftQueue ? 1 : 0),
     },
-    league: addLeagueXp(ticked.league, xpGained),
   };
 
   let questsCompleted: Quest[] = [];
@@ -338,7 +337,7 @@ export function applySessionEnd(
   const bonusXp = bonusAllowed ? breakdown.completion + breakdown.perfect : 0;
   const xpBefore = progressAtSessionStart.xp;
   const ticked = applyTick(progress, now);
-  let next: Progress = { ...ticked, xp: addXp(ticked.xp, bonusXp), league: addLeagueXp(ticked.league, bonusXp) };
+  let next: Progress = { ...ticked, xp: addXp(ticked.xp, bonusXp) };
 
   // 1b. Gemmes de la session (l'énergie ne se rembourse plus : elle ne se dépense plus).
   const energyRefunded = 0;
@@ -553,7 +552,6 @@ export function applyCardReview(progress: Progress, action: CardReviewAction): C
     xp: addXp(ticked.xp, xpGained),
     cards: { ...ticked.cards, [action.cardId]: card },
     counters: { ...ticked.counters, cardsReviewed: ticked.counters.cardsReviewed + 1 },
-    league: addLeagueXp(ticked.league, xpGained),
   };
   let questsCompleted: Quest[] = [];
   if (first) {
@@ -609,11 +607,6 @@ export function applyBuyRefill(progress: Progress, now: Date): Progress | null {
   const gems = spendGems(progress.gems, SHOP.refill.cost);
   if (gems === null) return null;
   return { ...progress, gems, energy: refillEnergy(now, max) };
-}
-
-/** Le bilan de ligue a été affiché. */
-export function applyLeagueOutcomeSeen(progress: Progress): Progress {
-  return { ...progress, league: clearLeagueOutcome(progress.league) };
 }
 
 /** Fin d'un Blitz : on retient le meilleur score par matière. */

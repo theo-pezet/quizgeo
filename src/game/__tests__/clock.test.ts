@@ -96,6 +96,5 @@ describe('quêtes et objectif du jour', () => {
     expect(back.quests).toBe(later.quests);
     expect(back.daily).toBe(later.daily);
     expect(back.monthly).toBe(later.monthly);
-    expect(back.league).toBe(later.league);
   });
 });

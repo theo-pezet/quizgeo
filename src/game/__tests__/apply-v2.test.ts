@@ -7,7 +7,6 @@ import {
   applyAnswerAction,
   applyBuyRefill,
   applyCardReview,
-  applyLeagueOutcomeSeen,
   applySessionEnd,
   applyStartLesson,
   applyTick,
@@ -46,15 +45,15 @@ const end = (p: Progress, overrides: Partial<Parameters<typeof applySessionEnd>[
   });
 
 describe('applyTick', () => {
-  it('inscrit les quêtes du jour et la ligue de la semaine, et est idempotent', () => {
+  it('inscrit les quêtes du jour et est idempotent', () => {
     const p = applyTick(progressWith(), AT_19H);
     expect(p.quests.day).toBe(TODAY);
     expect(p.quests.items).toHaveLength(3);
-    expect(p.league.weekKey).toBe('2026-09-07');
     expect(p.energy.value).toBe(MAX_ENERGY);
     const again = applyTick(p, AT_19H);
     expect(again.quests).toBe(p.quests);
-    expect(again.league).toBe(p.league);
+    // Ligue retirée : figée, quel que soit le temps écoulé.
+    expect(applyTick(p, new Date(2026, 9, 30)).league).toBe(p.league);
   });
 });
 
@@ -75,11 +74,6 @@ describe('applyAnswerAction — énergie, ligue, boost, quêtes', () => {
     const wrong = answer(p, false);
     expect(wrong.energySpent).toBe(0);
     expect(wrong.progress.energy.value).toBe(MAX_ENERGY);
-  });
-
-  it('verse les XP à la ligue de la semaine', () => {
-    const r = answer(progressWith(), true);
-    expect(r.progress.league.xpThisWeek).toBe(10);
   });
 
   it('double les XP de réponse avec un boost actif', () => {
@@ -135,10 +129,6 @@ describe('applySessionEnd — gemmes, énergie, quêtes, ligue', () => {
     expect(r.gemsGained).toBe(GEMS.lesson + GEMS.perfect + 50);
   });
 
-  it('verse le bonus de session à la ligue', () => {
-    expect(end(progressWith()).progress.league.xpThisWeek).toBe(50);
-  });
-
   it('fait avancer les quêtes leçon, sans-faute, combo et XP', () => {
     const p = withQuests(progressWith(), [quest('lessons', 1, 10), quest('perfect', 1, 40), quest('combo', 5, 20), quest('xp', 50, 30)]);
     const r = end(p, { bestCombo: 6 });
@@ -160,7 +150,6 @@ describe('applyCardReview — quêtes et ligue', () => {
     p.boost = { activeUntil: new Date(AT_19H.getTime() + 60000).toISOString() };
     const r = applyCardReview(p, { cardId: 'c', grade: 'good', now: AT_19H });
     expect(r.xpGained).toBe(10);
-    expect(r.progress.league.xpThisWeek).toBe(10);
     expect(r.questsCompleted.map((q) => q.kind)).toEqual(['cards', 'xp']);
     expect(r.progress.gems).toBe(35);
   });
@@ -181,12 +170,6 @@ describe('boutique et ligue', () => {
     expect(r?.energy.value).toBe(MAX_ENERGY);
     expect(r?.gems).toBe(0);
     expect(applyBuyRefill(r as Progress, AT_19H)).toBeNull();
-  });
-
-  it('applyLeagueOutcomeSeen efface le bilan en attente', () => {
-    const p = progressWith();
-    p.league.pendingOutcome = { weekKey: '2026-08-31', tier: 0, rank: 3, result: 'promoted', newTier: 1 };
-    expect(applyLeagueOutcomeSeen(p).league.pendingOutcome).toBeNull();
   });
 });
 

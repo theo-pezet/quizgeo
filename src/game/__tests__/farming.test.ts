@@ -70,7 +70,6 @@ describe('deck : pas de farm en boucle', () => {
     for (let i = 0; i < 20; i += 1) p = deckSession(p, 'hard').progress;
     expect(p.xp).toBe(xpAfterFirst);
     expect(p.gems).toBe(gemsAfterFirst);
-    expect(p.league.xpThisWeek).toBe(xpAfterFirst);
     // Les révisions restent comptées comme telles.
     expect(p.counters.cardsReviewed).toBe(21 * CARD_IDS.length);
   });

@@ -92,7 +92,7 @@ export default function ProfileScreen() {
   const crowns = Object.values(traits).reduce<number>((a, tr) => a + tr, 0);
   const queue = reviewQueueSize(progress, EXERCISE_BY_KEY, today);
   const deck = deckStats(progress.cards, CARDS.map((c) => c.id), today);
-  const badgesEarned = Object.keys(progress.badges).length;
+  const badgesEarned = BADGES.filter((b) => progress.badges[b.id] !== undefined).length;
   const streakActive = isActiveToday(progress.streak, today);
   const atRisk = streakIsAtRisk(progress.streak, today);
   const shownStreak = displayedStreak(progress.streak, today);

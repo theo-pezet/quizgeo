@@ -30,8 +30,6 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
   tous les 14 jours.
 - **Énergie** (30, une leçon en coûte 5, une erreur 1, un sans-faute en
   rembourse 2, +1 toutes les 12 min) — les révisions restent gratuites.
-  **Bonus de ligue** : la ligue actuelle relève le plafond (+5 Argent,
-  +10 Or… +30 Diamant) ; une relégation le fait redescendre.
 - **Une carte, plusieurs visages** (deck) : après deux révisions, une carte
   se présente tantôt par son terme, tantôt par sa définition, un exemple ou
   un texte à trou (terme masqué), jamais deux fois de suite pareil. Une carte
@@ -66,15 +64,15 @@ répétition espacée (comme Anki), et des cas pratiques. Interface et contenu
 - **Question précédente** : pendant une leçon, un petit bouton ↶ réaffiche la
   question d'avant, telle qu'elle a été répondue, avec son explication.
 - **Gemmes** et boutique (recharge, gel de série, boost XP ×2), **quêtes du
-  jour**, **ligue hebdomadaire** (30 joueurs, 10 divisions ; adversaires
-  simulés hors ligne, remplaçables par un service en ligne).
+  jour**, ligue hebdomadaire **retirée de l'app** tant qu'il n'y a pas de vrais
+  joueurs (moteur gardé dans `src/game/league.ts`).
 - Série quotidienne avec gels, 17 badges, niveaux, sessions libres par matière.
   Un rattrapage ne rapporte pas d'XP, et les petits événements (niveau,
   quêtes, badges, série) tiennent sur l'écran de résumé : seules la couronne
   (avec ce qui est maîtrisé) et le monde terminé ont leur page.
 - **Blitz** (60 s, XP ×2), **test de sortie** (8/10 sur une unité verrouillée
   valide les précédentes), **rappels locaux** (série en danger, énergie
-  rechargée, Android uniquement), trois **rivaux** récurrents en ligue.
+  rechargée, Android uniquement).
 - **Anglais uniquement (1.3).** Le marketing, l'IA et le code se pratiquent en
   anglais : l'app n'a plus de français ni d'espagnol. Contenu : `deck.json`
   (classeur Excel), `cards.manual.json` et `exercises.manual.json` (cartes et
