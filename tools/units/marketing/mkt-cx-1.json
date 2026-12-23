@@ -1,0 +1,1314 @@
+{
+ "unit": {
+  "id": "mkt-cx-1",
+  "subjectId": "marketing",
+  "topic": "experience-client",
+  "world": "marketing-w11",
+  "title": "End-to-end customer experience",
+  "description": "Expert level: real journeys, cost of a problem, NPS limits, silent customers, promises you can keep, and repairs that pay"
+ },
+ "cards": [
+  {
+   "slug": "evidence-based-journey",
+   "level": "avance",
+   "term": "Evidence-based journey",
+   "definition": "A map of the customer path drawn from real traces: orders, calls, returns, session recordings, interviews. A map imagined in a workshop only shows what the company believes.",
+   "example": "The workshop forgot a step: 30% of buyers call to know if the order went through.",
+   "alts": [
+    "Describing the path of customers from data and interviews rather than from internal opinions."
+   ]
+  },
+  {
+   "slug": "customer-episode",
+   "level": "avance",
+   "term": "Customer episode",
+   "definition": "Everything a person does to reach one goal, across several channels and weeks: moving home, returning an item. Each contact can be rated good and the whole still be tiring.",
+   "example": "Joining a provider: 6 calls, 1 visit, 3 emails. Each scores 8 out of 10, the whole 5.",
+   "alts": [
+    "Judging the whole effort made to reach a goal, not each separate contact."
+   ]
+  },
+  {
+   "slug": "team-handoff",
+   "level": "avance",
+   "term": "Handoff between teams",
+   "definition": "The moment when a customer passes from one department to another. Many failures are born there: information gets lost, and each team has met its own target.",
+   "example": "Sales promises an installation on Friday; the technicians never saw the note.",
+   "alts": [
+    "The point where a file changes hands inside the company, and where it often gets lost."
+   ]
+  },
+  {
+   "slug": "cost-of-a-problem",
+   "level": "avance",
+   "term": "Yearly cost of a problem",
+   "definition": "Customers affected × additional share who leave because of it × margin lost for each, plus handling costs. Only the additional departures count, not all departures.",
+   "example": "5,000 late orders, 8 points more departures, €50 of margin each: €20,000, plus the calls.",
+   "alts": [
+    "Turning a customer irritation into money, by counting the losses that it really adds."
+   ]
+  },
+  {
+   "slug": "fix-priority",
+   "level": "avance",
+   "term": "Order of repairs",
+   "definition": "Ranking problems by what fixing them saves, compared with effort and chances of success. The most frequent, the most visible or the CEO’s own may not come first.",
+   "example": "Late parcels: €90,000 saved for €30,000. New app: €100,000 saved for €400,000.",
+   "alts": [
+    "Choosing what to repair first according to the gain obtained per euro spent."
+   ]
+  },
+  {
+   "slug": "silent-dissatisfaction",
+   "level": "avance",
+   "term": "Silent dissatisfaction",
+   "definition": "Most unhappy customers never write to you: they buy less, or leave. The number of complaints depends as much on how easy it is to complain as on the size of the problem.",
+   "example": "40 complaints about a size guide, but 2,300 returns with the reason \"too small\".",
+   "alts": [
+    "Unhappy customers who say nothing and go, so that complaints underestimate the trouble."
+   ]
+  },
+  {
+   "slug": "contact-rate-per-order",
+   "level": "avance",
+   "term": "Contacts per 100 orders",
+   "definition": "The number of requests to customer service divided by orders, and not the raw volume. It separates growth from deterioration, and can be followed reason by reason.",
+   "example": "Calls +20%, orders +50%: from 10 contacts per 100 orders to 8. The service improves.",
+   "alts": [
+    "Relating the calls and messages received to sales activity, in order to compare periods."
+   ]
+  },
+  {
+   "slug": "upstream-cause",
+   "level": "avance",
+   "term": "Upstream cause",
+   "definition": "The decision, page or process that produces the requests, and not the reason noted by the agent. \"Where is my parcel?\" is the symptom; the promised date is often the source.",
+   "example": "One confusing sentence on the invoice caused 600 calls a month.",
+   "alts": [
+    "Going back from the reason for a call to what created the need to call."
+   ]
+  },
+  {
+   "slug": "repeat-contact",
+   "level": "avance",
+   "term": "Repeat contact",
+   "definition": "A customer who comes back for the same problem within a few days. It shows that the first answer did not solve it, even if the call was short and the survey polite.",
+   "example": "Average call: 4 minutes. But 35% call again within 7 days.",
+   "alts": [
+    "A second request on the same subject, a sign that the first one settled nothing."
+   ]
+  },
+  {
+   "slug": "nps-uncertainty",
+   "level": "avance",
+   "term": "Uncertainty of an NPS",
+   "definition": "NPS subtracts two percentages, so it is less stable than a simple one. With a few hundred answers, count on 6 to 10 points either way before saying that it moves.",
+   "example": "400 answers, 45% promoters, 25% detractors: NPS 20, give or take 8.",
+   "alts": [
+    "The wide band of doubt that surrounds a recommendation score calculated on few answers."
+   ]
+  },
+  {
+   "slug": "same-score-different-mix",
+   "level": "avance",
+   "term": "Same score, different mix",
+   "definition": "An NPS of 20 may hide 20% promoters and no detractors, or 60% and 40%. The first case calls for enthusiasm, the second for repairs. Always show the three shares.",
+   "example": "NPS stable at 10, but detractors go from 15% to 35%: the customer base is splitting in two.",
+   "alts": [
+    "Two identical results that cover opposite situations, visible only in the breakdown."
+   ]
+  },
+  {
+   "slug": "score-pressure",
+   "level": "avance",
+   "term": "Score pressure",
+   "definition": "When bonuses depend on a satisfaction score, people work on the score: begging for a 10, choosing who is surveyed, avoiding hard cases. The figure rises, not the experience.",
+   "example": "\"Anything under 9 counts as a zero for me,\" says the seller while handing over the tablet.",
+   "alts": [
+    "The distortion of a satisfaction figure when employees are paid on it."
+   ]
+  },
+  {
+   "slug": "missing-answers-gap",
+   "level": "avance",
+   "term": "Gap due to missing answers",
+   "definition": "Those who answer a survey differ from those who do not. Compare both groups on what you know of everyone: purchases, returns, departures. If they differ, correct or qualify.",
+   "example": "12% answer. They reorder twice as often as the others: the score flatters you.",
+   "alts": [
+    "The distortion coming from the fact that some customers never reply to surveys."
+   ]
+  },
+  {
+   "slug": "promise-gap",
+   "level": "avance",
+   "term": "Promise gap",
+   "definition": "The distance between what the advertising or the seller led people to expect and what they get. It can be reduced from both sides: deliver better, or promise more accurately.",
+   "example": "\"Installed in one hour\", in reality three. Announcing \"half a day\" calms the complaints.",
+   "alts": [
+    "Disappointment born from an announcement that reality does not match."
+   ]
+  },
+  {
+   "slug": "recovery-paradox",
+   "level": "avance",
+   "term": "Recovery paradox",
+   "definition": "The idea that a customer whose problem was well solved becomes more loyal than one without a problem. A 2007 review of studies found it for satisfaction, not for repurchase.",
+   "example": "Handle failures well, but never count on them to create loyalty.",
+   "alts": [
+    "The belief, only partly confirmed, that a well-handled mistake is worth more than none."
+   ]
+  },
+  {
+   "slug": "proportionate-repair",
+   "level": "avance",
+   "term": "Proportionate repair",
+   "definition": "Matching the reply to the harm: speed and clear information for a small nuisance, refund and human contact for a serious one. A voucher does not replace a solution.",
+   "example": "Wedding dress late: courier today and a call, not 10% off the next order.",
+   "alts": [
+    "Adjusting the compensation to the seriousness of what the customer has really suffered."
+   ]
+  },
+  {
+   "slug": "keepable-promise",
+   "level": "avance",
+   "term": "Promise you can keep",
+   "definition": "A time announced from the slow cases, not from the average. If the average is 2 days but one parcel in ten takes over 4, \"2 days\" disappoints a lot of people.",
+   "example": "Announce \"4 days at most\", kept 9 times out of 10, and many will be pleasantly surprised.",
+   "alts": [
+    "Setting an announced delay on what is achieved nearly every time, not on the usual case."
+   ]
+  },
+  {
+   "slug": "score-to-behavior-link",
+   "level": "avance",
+   "term": "Link from score to behavior",
+   "definition": "Checking that customers who give better scores really stay longer or buy more, then that raising the score changes this. The first does not prove the second.",
+   "example": "Score 9–10: 88% stay. Score 0–6: 61%. But the first are also your oldest customers.",
+   "alts": [
+    "Verifying that a satisfaction figure foretells what people do, before investing to raise it."
+   ]
+  },
+  {
+   "slug": "two-feedback-loops",
+   "level": "avance",
+   "term": "Two feedback loops",
+   "definition": "The short one: call back the unhappy customer and settle their case. The long one: gather the cases, find the shared cause and change the process. The first alone never ends.",
+   "example": "Short: a refund within 48 hours. Long: the product page corrected in May.",
+   "alts": [
+    "Handling each unhappy person, and separately removing what makes them unhappy."
+   ]
+  },
+  {
+   "slug": "phased-repair",
+   "level": "avance",
+   "term": "Phased repair",
+   "definition": "Rolling out a fix to some stores or customers first, drawn at random, and comparing departures, contacts and costs. It shows whether the gain on paper really exists.",
+   "example": "New packaging in 10 warehouses out of 20: breakage falls by 3 points, against 0.5 elsewhere.",
+   "alts": [
+    "Introducing an improvement in part of the network to measure what it brings."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "6,000 customers a year get a damaged item. 25% of them leave, against 15% of the others. Margin lost per departure: €70. Handling: €4 per case. What is the yearly cost?",
+   "choices": [
+    "€66,000",
+    "€42,000",
+    "€105,000",
+    "€129,000"
+   ],
+   "explain": "Additional departures: 25 − 15 = 10 points. 6,000 × 10% × 70 = €42,000, + 24,000 of handling. Counting the 25% would blame damage for normal departures.",
+   "variants": [
+    {
+     "prompt": "12,000 customers a year wait too long. 17% of them leave, against 12% of the others. Margin lost per departure: €40. Half of them call, at €3 a call. What is the yearly cost?",
+     "choices": [
+      "€42,000",
+      "€24,000",
+      "€81,600",
+      "€99,600"
+     ],
+     "explain": "17 − 12 = 5 points. 12,000 × 5% × 40 = €24,000, + 6,000 calls × 3 = €18,000. The calls weigh nearly as much as the departures."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "NPS of 20 with 400 answers: about ±8 points. Next quarter: 25, with the same number. What do you say?",
+   "choices": [
+    "Nothing proven: the change is within the noise",
+    "Clear progress: +5 points is a good quarter",
+    "Progress of 25%, since 25 is a quarter more than 20",
+    "A fall, once the margin has been removed"
+   ],
+   "explain": "On the change, the margin is about 8 × 1.41 = 11 points. A bonus or a plan based on these 5 points would reward luck.",
+   "variants": [
+    {
+     "prompt": "NPS of 20 with 400 answers: about ±8 points. How many answers would bring the margin down to ±4?",
+     "choices": [
+      "About 1,600",
+      "About 800",
+      "About 600",
+      "About 6,400"
+     ],
+     "explain": "Half the margin requires four times the answers. For a small company, looking at a whole year is more realistic."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Last year: 12,000 orders and 1,200 contacts. This year: 18,750 orders and 1,500 contacts. How is the service doing?",
+   "choices": [
+    "Better: from 10 to 8 contacts per 100 orders",
+    "Worse: 300 more contacts than last year",
+    "The same: contacts follow the orders",
+    "Worse: contacts have increased by 25%"
+   ],
+   "explain": "1,200 / 12,000 = 10%, 1,500 / 18,750 = 8%. The team needs more people, but the experience is improving.",
+   "variants": [
+    {
+     "prompt": "Last year: 9,000 orders and 900 contacts. This year: 9,000 orders and 1,080 contacts. How is the service doing?",
+     "choices": [
+      "Worse: from 10 to 12 contacts per 100 orders",
+      "The same: the number of orders has not moved",
+      "Better: customers dare to speak to us more",
+      "Worse: from 10 to 18 contacts per 100 orders"
+     ],
+     "explain": "1,080 / 9,000 = 12%. Orders are stable, so something new makes people call. Look at which reason grew."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Agent A: 5 minutes per call, 40% of customers call again once. Agent B: 6 minutes, 10% call again once. Which one costs less time per solved problem?",
+   "choices": [
+    "B: 6.6 minutes, against 7 for A",
+    "A: 5 minutes, against 6 for B",
+    "Both cost the same, about 6 minutes",
+    "A: 5.4 minutes, against 6.1 for B"
+   ],
+   "explain": "A: 5 × 1.4 = 7. B: 6 × 1.1 = 6.6. And B’s customers wait and explain themselves only once.",
+   "variants": [
+    {
+     "prompt": "Method A: 4 minutes per call, 50% of customers call again once. Method B: 7 minutes, no one calls again. Which one costs less time, and what does it hide?",
+     "choices": [
+      "A: 6 minutes against 7, but half must call twice",
+      "B: 7 minutes against 8, and nobody calls twice",
+      "A: 4 minutes against 7, and nothing is hidden",
+      "B: 7 minutes against 10, but the calls are longer"
+     ],
+     "explain": "4 × 1.5 = 6. A is cheaper for you by a minute, and more tiring for customers. The time saved must be compared with the departures."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Quarter 1: 30% promoters, 10% detractors. Quarter 2: 45% promoters, 25% detractors. What happens?",
+   "choices": [
+    "The NPS stays at 20, but customers are splitting",
+    "The NPS goes from 20 to 45: great progress",
+    "The NPS falls from 20 to −25: an emergency",
+    "Nothing: the same score means the same situation"
+   ],
+   "explain": "30 − 10 = 20 and 45 − 25 = 20. Detractors have more than doubled: who are they, and what changed for them?",
+   "variants": [
+    {
+     "prompt": "Store A: 25% promoters, 5% detractors. Store B: 60% promoters, 40% detractors. Both have an NPS of 20. What do you do?",
+     "choices": [
+      "Look for what goes wrong for part of B",
+      "Treat both alike, since the score is equal",
+      "Copy the methods of B, as it has more promoters",
+      "Close B, since 40% of detractors is too many"
+     ],
+     "explain": "B does very well for some and very badly for others: a team, a day or a product. A is calm, without enthusiasm."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Yearly saving and cost of three repairs: late parcels €90,000 for €30,000; new app €100,000 for €400,000; clearer invoice €60,000 for €10,000. Where do you start?",
+   "choices": [
+    "The invoice, then the parcels",
+    "The app, which saves the most",
+    "The parcels, then the application",
+    "All three, with a third of the budget each"
+   ],
+   "explain": "Per euro spent: invoice 6, parcels 3, app 0.25. The largest saving is also the worst investment here.",
+   "variants": [
+    {
+     "prompt": "Yearly saving and cost of three repairs: returns €80,000 for €40,000, 90% sure; chat €200,000 for €50,000, 20% sure; signs €30,000 for €10,000, 90% sure. Which is the best bet per euro?",
+     "choices": [
+      "The signs, at about 2.7 per euro",
+      "The chat, at about 4 per euro",
+      "The returns, at about 1.8 per euro",
+      "The returns, since they save €80,000"
+     ],
+     "explain": "Weighted by the chances: signs 27/10 = 2.7, returns 72/40 = 1.8, chat 40/50 = 0.8. The impressive promise rests on little."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Delivery takes 2 days on average. 50% arrive within 1 day, 80% within 3, 95% within 5. Which delay do you announce, so as to keep your word 19 times out of 20?",
+   "choices": [
+    "5 days",
+    "3 days",
+    "2 days",
+    "1 day"
+   ],
+   "explain": "95% within 5 days = 19 out of 20. \"2 days\" would disappoint more than one customer in five. Then work on the slow cases to announce less.",
+   "variants": [
+    {
+     "prompt": "Repairs take 6 days on average. 60% are done within 5 days, 90% within 10, 98% within 15. You announce \"6 days\". Roughly how many customers are disappointed?",
+     "choices": [
+      "Between 10% and 40%",
+      "Fewer than 2% of them",
+      "Exactly half of them",
+      "More than 60% of them"
+     ],
+     "explain": "At 5 days, 40% are still waiting; at 10 days, 10%. The average says nothing about those who wait. \"10 days\" would disappoint one in ten."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Breakage goes from 4% to 1% in the 10 warehouses with the new box, and from 3.8% to 3.3% in the 10 others. What does the box bring?",
+   "choices": [
+    "About 2.5 points less",
+    "About 3 points less",
+    "About 0.5 points less",
+    "About 2.3 points less"
+   ],
+   "explain": "(4 − 1) − (3.8 − 3.3) = 2.5. Half a point came from something else. This is the figure to be multiplied by the volume.",
+   "variants": [
+    {
+     "prompt": "Departures go from 9% to 6% in the stores with the new welcome, and from 9% to 7% in the others. What does the welcome bring?",
+     "choices": [
+      "About 1 point less",
+      "About 3 points less",
+      "About 2 points less",
+      "About 5 points less"
+     ],
+     "explain": "(9 − 6) − (9 − 7) = 1. The \"3 points\" of the internal newsletter would triple the real effect, and the expected return."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a workshop, eight managers draw the customer journey with sticky notes. The result is clear and everyone agrees. What is missing?",
+   "choices": [
+    "Traces and words from real customers",
+    "A nicer version made by a designer",
+    "The signature of the executive committee",
+    "More steps, so as to be more precise"
+   ],
+   "explain": "Agreement between colleagues proves that they share the same beliefs. Listen to 20 calls and watch 10 people order before going further.",
+   "variants": [
+    {
+     "prompt": "Data show that 22% of customers contact you between payment and delivery. This step is not on your map. What do you do?",
+     "choices": [
+      "Add it, and find out what they want to know",
+      "Leave it out, since it is not a planned step",
+      "Leave it out: 78% of customers do not do it",
+      "Hide the phone number during this period"
+     ],
+     "explain": "It exists for customers, even if no one designed it. A page or a message at the right time may make most of these contacts useless."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Phone 8/10, technician 8.5/10, website 8/10. But only 5/10 for \"becoming a customer\". Why?",
+   "choices": [
+    "The effort adds up over the whole path",
+    "One of the three contacts must be lying",
+    "The last question was badly understood",
+    "Customers always rate the total lower"
+   ],
+   "explain": "Repeating one’s case, waiting between steps, following it all up: no contact carries this tiredness. Name one person in charge of the whole path.",
+   "variants": [
+    {
+     "prompt": "Who should answer for the experience of \"returning a product\"?",
+     "choices": [
+      "One person, for the path from start to refund",
+      "Each department, for its own share of the work",
+      "The website team, where the return begins",
+      "Customer service, which gets the complaints"
+     ],
+     "explain": "Four teams can each succeed and the refund still take a month. One owner looks at the delay seen by the customer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Sales closes the contract in 2 days, installation is done in 3. Yet the customer waits 16 days. Where do you look?",
+   "choices": [
+    "At what happens between the two teams",
+    "At the speed of the salespeople",
+    "At the number of technicians available",
+    "At the customers who answer too slowly"
+   ],
+   "explain": "2 + 3 = 5: eleven days are spent in a queue that nobody measures. Follow one real file, hour by hour.",
+   "variants": [
+    {
+     "prompt": "A customer must explain their problem again to each new agent. What solves it best?",
+     "choices": [
+      "A shared file, which each agent reads first",
+      "A shorter waiting time between agents",
+      "A polite apology at the start of each call",
+      "A satisfaction survey at the end of the call"
+     ],
+     "explain": "The information is lost at each transfer. Better: the first agent stays in charge until the end, even when others help."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A report states: \"Customers who had a delay leave at 30%: delays cost us 30% of these customers.\" What is wrong?",
+   "choices": [
+    "Part of them would have left without the delay",
+    "30% is much too low a figure to be really worrying",
+    "Delays never make customers leave",
+    "The figure should be given in euros"
+   ],
+   "explain": "If the others leave at 22%, the delay explains 8 points at most. Even then, delayed customers may differ: remote areas, for example.",
+   "variants": [
+    {
+     "prompt": "Finance doubts your \"€400,000 lost because of returns\". What makes the figure solid?",
+     "choices": [
+      "Showing each term, its source and a low case",
+      "Repeating it in all the committee meetings",
+      "Finding a consulting firm that says the same",
+      "Adding the loss of image, which is priceless"
+     ],
+     "explain": "Number of customers, additional departures, margin: each can be discussed. With the low case, the discussion moves on to the solution."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO received an angry letter about gift wrapping and wants it fixed this week. It concerns 0.2% of orders. What do you do?",
+   "choices": [
+    "Settle that case, and show its place in the ranking",
+    "Stop the other projects to deal with wrapping",
+    "Explain that a CEO should not read letters",
+    "Do nothing, in the hope that the subject is forgotten"
+   ],
+   "explain": "The customer deserves an answer today. The list of problems with their cost lets the CEO decide, rather than the last letter received.",
+   "variants": [
+    {
+     "prompt": "Problem A affects 40% of customers, who hardly care. Problem B affects 2%, half of whom leave. What do you compare?",
+     "choices": [
+      "The margin lost in each case, and the cost of fixing",
+      "The number of customers affected, so A comes first",
+      "The anger of customers, so B comes first",
+      "The date at which each of them appeared"
+     ],
+     "explain": "Neither frequency nor intensity alone decides. 1% of customers leaving may cost far more than a nuisance that changes nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Complaints fall by 30% after you removed the phone number from the site. What do you conclude?",
+   "choices": [
+    "Complaining is harder: nothing says they are happier",
+    "Customers are clearly more satisfied than they were before",
+    "The phone was the cause of most complaints",
+    "The team can be reduced by 30% from now on"
+   ],
+   "explain": "Look at what they do: returns, reorders, departures, public reviews. If those get worse, you have only turned off the alarm.",
+   "variants": [
+    {
+     "prompt": "You make complaining very easy: one button in the app. Complaints double. How do you present it?",
+     "choices": [
+      "We now see problems that were hidden from us",
+      "The service has become two times worse",
+      "The button must be removed as soon as possible",
+      "Customers complain for no good reason"
+     ],
+     "explain": "Announce it before the launch, otherwise the team will be blamed for its own openness. Then follow repeat purchases to judge."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Contacts rise by 40%, as much as orders. The operations director asks for an emergency plan. What do you say?",
+   "choices": [
+    "Quality is stable: we need capacity, not a crisis plan",
+    "Quality is falling, and this must be treated at once today",
+    "Nothing needs doing, since the rate is stable",
+    "We must slow down sales until calls fall"
+   ],
+   "explain": "The rate per order has not moved. But 40% more calls do need people: growth has a cost, which must be planned.",
+   "variants": [
+    {
+     "prompt": "The overall contact rate is stable at 9%. But \"refund not received\" goes from 0.5% to 2%, while other reasons fall. What do you do?",
+     "choices": [
+      "Deal with refunds, hidden by the average",
+      "Nothing, since the total rate has not moved",
+      "Congratulate the team on the other reasons only",
+      "Change the list of reasons for the next report"
+     ],
+     "explain": "The total hides a problem that is growing fourfold. A customer waiting for money is among those who will not come back."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "First reason for calls: \"Where is my parcel?\" The team proposes to hire five agents. What do you propose first?",
+   "choices": [
+    "Send tracking and a realistic date by message",
+    "Train the agents to answer much faster",
+    "Record a message asking people to be patient",
+    "Hire ten agents, so as to have a margin"
+   ],
+   "explain": "The call is born from missing information. The best call is the one the customer never needed to make.",
+   "variants": [
+    {
+     "prompt": "Agents code 45% of calls as \"other\". What does that prevent you from doing?",
+     "choices": [
+      "Seeing what creates the calls, so removing it",
+      "Paying agents according to their number of calls",
+      "Measuring how long the calls last on average",
+      "Knowing how many customers call each day"
+     ],
+     "explain": "Listen to 50 of these calls, and create the two or three missing reasons. A short list, revised every few months, beats 60 codes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The team is judged on average call time, down from 7 to 4 minutes. Repeat calls go from 15% to 38%. What do you do?",
+   "choices": [
+    "Judge them on problems really solved",
+    "Congratulate them, and aim for 3 minutes",
+    "Forbid customers to call twice in a week",
+    "Add agents to absorb the repeat calls"
+   ],
+   "explain": "Agents hurry the customer to protect their figure. Time stays useful for planning, not for judging people.",
+   "variants": [
+    {
+     "prompt": "A customer marks \"very satisfied\" after a call, then calls again three days later for the same reason. Which figure do you believe?",
+     "choices": [
+      "The second call: it shows what was not solved",
+      "The survey: it gives the customer’s own opinion",
+      "Neither, as the two contradict each other",
+      "The average of the two indicators together"
+     ],
+     "explain": "They rated a friendly agent, not a solved problem. Behavior completes what people say."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your NPS goes from 31 to 24 with 150 answers. The CEO calls a crisis meeting. What do you bring?",
+   "choices": [
+    "The margin, and the reasons given by detractors",
+    "A plan to win back the 7 points that were lost",
+    "The NPS of a competitor, which is lower than ours",
+    "A proposal to stop measuring the NPS"
+   ],
+   "explain": "With 150 answers, a change of 7 points may be pure chance. The comments, on the other hand, are useful today.",
+   "variants": [
+    {
+     "prompt": "A supplier promises: \"NPS is the best predictor of growth.\" What do you know about it?",
+     "choices": [
+      "A 2007 study did not find this superiority again",
+      "It has been proven for all countries and sectors",
+      "It is false: NPS has no link with anything",
+      "It is true, provided there are 100 answers"
+     ],
+     "explain": "With data from 21 Norwegian companies, researchers did not find NPS clearly better than other measures. It can remain useful, but not as a magic number."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your dashboard shows only: NPS 34. What do you add first?",
+   "choices": [
+    "The shares of promoters, passives and detractors",
+    "The NPS of the ten largest companies in the world",
+    "A color: green above 30, and red below it",
+    "The NPS to two decimals, to be more precise"
+   ],
+   "explain": "Three figures instead of one, and you see at once whether to repair or to delight. Add the number of answers.",
+   "variants": [
+    {
+     "prompt": "Passives go from 20% to 50%, and promoters from 55% to 30%. Detractors fall from 25% to 20%. What do you tell the team?",
+     "choices": [
+      "Fewer people are angry, but far fewer are delighted",
+      "All is well: detractors are becoming less numerous",
+      "Nothing has changed: passives are not counted",
+      "The passives will soon become promoters"
+     ],
+     "explain": "NPS falls from 30 to 10. Something that pleased has disappeared. Ask former promoters what they no longer find."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Since sellers get a bonus on satisfaction, the score has gone from 7.9 to 9.6. Returns and repurchases have not moved. What do you think?",
+   "choices": [
+    "They are influencing the score, not the experience",
+    "Satisfaction is up, and the rest will follow in time",
+    "Repurchases are the wrong indicator here",
+    "The bonus must be doubled to go further"
+   ],
+   "explain": "Real progress would leave a trace in behavior. Detach the bonus from the score, and use comments to help sellers progress.",
+   "variants": [
+    {
+     "prompt": "You want customer feedback to help stores improve. How do you use the score?",
+     "choices": [
+      "To choose what to work on, never to pay people",
+      "To rank stores in public every single month",
+      "To decide on the yearly bonus of each store manager",
+      "To dismiss the last three in the ranking"
+     ],
+     "explain": "Once the stakes are personal, the information gets corrupted. A store must gain something by showing you its problems."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "9% of customers answer your survey: 4.6 out of 5. How do you check that it represents the others?",
+   "choices": [
+    "Compare what both groups buy, return and leave",
+    "Send the survey again to those who answered",
+    "Trust it, since 9% of 50,000 is a lot of people",
+    "Remove the extreme answers from both sides"
+   ],
+   "explain": "4,500 answers reduce chance, not this bias. If the silent ones leave twice as often, your 4.6 speaks of the happy ones.",
+   "variants": [
+    {
+     "prompt": "Your survey is sent after a delivery. What does it leave out?",
+     "choices": [
+      "Those who gave up, or never got their order",
+      "Those who paid by credit card online",
+      "Those who bought the most in the year",
+      "Those who had already answered the previous one"
+     ],
+     "explain": "The most unhappy never reach the question. Also survey abandoned baskets and cancellations, or read the traces they leave."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The ad says \"Ready in 5 minutes\". Users need 25. Product cannot improve before autumn. What do you do now?",
+   "choices": [
+    "Correct the promise, starting with the ad",
+    "Wait for autumn, as the ad works very well",
+    "Add \"on average\" in small print to the ad",
+    "Tell customer service to calm people down"
+   ],
+   "explain": "Each sale based on 5 minutes prepares a disappointment, and may mislead legally. Which true benefit is just as attractive?",
+   "variants": [
+    {
+     "prompt": "Your service is good, but the reviews say: \"Not what I expected.\" Where do you look first?",
+     "choices": [
+      "At what ads, pages and sellers announce",
+      "At the quality of the service, to improve it",
+      "At the age of customers who leave reviews",
+      "At the prices charged by your competitors"
+     ],
+     "explain": "Quality may be right and the expectation wrong. Reread the page as someone who does not know you, and listen to three sales calls."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A manager says: \"A customer whose problem we solve is more loyal than the others. Mistakes are an opportunity.\" What do you reply?",
+   "choices": [
+    "Handle them well, but avoiding them is worth more",
+    "You are right: solved problems create the best fans",
+    "You are right, but only for expensive products",
+    "Handling mistakes well has no effect at all"
+   ],
+   "explain": "Studies combined in 2007 find more satisfaction, but no gain in repurchase. And many of the disappointed never give you a chance to make up for it.",
+   "variants": [
+    {
+     "prompt": "In your data, customers with a solved problem reorder at 62%, those without a problem at 55%. Is this proof that solving creates loyalty?",
+     "choices": [
+      "No: those who write may already be more attached",
+      "Yes: 7 points more is a clear difference",
+      "Yes, as long as there are more than 1,000 customers",
+      "No: the two figures should be the same"
+     ],
+     "explain": "Occasional customers leave without a word; regular ones write. Compare people with the same number of past purchases."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A customer’s heating has failed in January, with a baby at home. What is the right first reply?",
+   "choices": [
+    "A technician today and a portable heater",
+    "A 20% voucher on the next maintenance visit",
+    "A letter of apology signed by the CEO",
+    "A full refund of the contract next month"
+   ],
+   "explain": "The harm is the cold, now. Money and excuses come afterwards. Agents must be allowed to decide this without waiting for a signature.",
+   "variants": [
+    {
+     "prompt": "Your rule grants €10 to anyone who complains about a delay. Complaints rise, delays do not. What do you change?",
+     "choices": [
+      "Give according to the delay noted, without asking",
+      "Lower the amount to €5 for everybody",
+      "Refuse all compensation from now on",
+      "Ask for a detailed letter and photos with each request"
+     ],
+     "explain": "The rule rewards the complaint, not the harm. Automatic compensation is fairer: those who say nothing also get it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Marketing wants to announce \"24-hour delivery\" since the average is 22 hours. What do you ask for?",
+   "choices": [
+    "The share of orders that really arrive in 24 hours",
+    "The average of our two largest competitors",
+    "An average calculated on more orders",
+    "The opinion of the warehouse manager"
+   ],
+   "explain": "With an average of 22 hours, a third of the parcels may well arrive later. Customers live their own case, not your average.",
+   "variants": [
+    {
+     "prompt": "Announcing \"5 days\" instead of \"2 days\" would cause fewer complaints, but maybe fewer sales. How do you decide?",
+     "choices": [
+      "Test both, and count sales, calls and reorders",
+      "Keep 2 days, since a sale is always a sale",
+      "Choose 5 days, since honesty always pays off in sales",
+      "Choose 3 days, as a fair compromise"
+     ],
+     "explain": "The first order is only a part of the effect. Count the margin over several months, calls and departures included."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Customers rated 9 or 10 spend twice as much. A colleague concludes: \"Raising scores will double spending.\" What do you object?",
+   "choices": [
+    "Big buyers may simply be the happiest already",
+    "Scores have no link with what people spend",
+    "Twice as much is too little to be worth it",
+    "Scores can never be raised in practice"
+   ],
+   "explain": "Spending may explain the score, or habit explain both. Improve the service in a few stores and see what spending does.",
+   "variants": [
+    {
+     "prompt": "You must choose between three satisfaction questions to follow. What do you base your choice on?",
+     "choices": [
+      "The one that best foretells who will leave",
+      "The one that gives us the highest score",
+      "The one that our competitors use most often",
+      "The one with the longest scale of answers"
+     ],
+     "explain": "Compare last year’s answers with what customers did next. The winner may be satisfaction, effort or NPS: it depends on your business."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For a year, the team has called back every unhappy customer within 24 hours. The number of unhappy customers does not fall. Why?",
+   "choices": [
+    "Nobody deals with the cause the cases share",
+    "The team should call back within 12 hours",
+    "Customers have become more and more demanding",
+    "The team does not offer enough discounts"
+   ],
+   "explain": "You are drying the floor with the tap open. Each month, take the first reason and give it an owner with the power to change the process.",
+   "variants": [
+    {
+     "prompt": "A customer tells the survey: \"I was charged twice.\" The monthly report counts them among billing errors. What was forgotten?",
+     "choices": [
+      "Refunding this customer now",
+      "Adding a more precise error code",
+      "Sending them the monthly report",
+      "Asking them to rate the survey"
+     ],
+     "explain": "The long loop ran, the short one did not. They told you about it, and nothing happened: the worst possible answer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The new return process should save €300,000. The director wants to deploy it everywhere on Monday. What do you suggest?",
+   "choices": [
+    "Half of the stores first, drawn at random",
+    "All the stores, since the gain is so high",
+    "The volunteer stores, which are more motivated",
+    "The head office store, close to the team"
+   ],
+   "explain": "If it works, you lose a few weeks. If it does not, you avoid a national failure and you know the real saving.",
+   "variants": [
+    {
+     "prompt": "A fix deployed everywhere in September is followed by a fall in complaints. Can you credit it?",
+     "choices": [
+      "Not surely: September may differ for other reasons",
+      "Yes, since the fall came right after the fix",
+      "Yes, if the fall is greater than 10%",
+      "No, since a fix never has any effect in the first month"
+     ],
+     "explain": "End of the holidays, fewer orders, other products. Look at the reason you treated: did it fall more than the others?"
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Which one first?",
+   "scenario": "Lumeo sells furniture online: 60,000 orders a year. Three known problems:\n\n- Missing screws: customers affected 3,000, additional departures 12 points, cost of the repair €15,000\n- Late delivery: customers affected 9,000, additional departures 6 points, cost of the repair €120,000\n- Site slow in the evening: customers affected 25,000, additional departures 0.4 points, cost of the repair €80,000\n\nMargin lost per departure: €150. You can fund one repair.",
+   "steps": [
+    {
+     "prompt": "Which problem costs the most each year?",
+     "choices": [
+      "Late delivery: €81,000",
+      "Missing screws: €54,000",
+      "The slow site: €375,000",
+      "Late delivery: €135,000"
+     ],
+     "feedback": "9,000 × 6% × 150 = €81,000. Screws: 3,000 × 12% × 150 = €54,000. Site: 25,000 × 0.4% × 150 = €15,000."
+    },
+    {
+     "prompt": "Which one do you repair first?",
+     "choices": [
+      "The screws: €54,000 a year for €15,000",
+      "The delivery, since it costs the most",
+      "The site, which affects the most people",
+      "The screws, since they affect the fewest"
+     ],
+     "feedback": "3.6 euros saved per euro in the first year, against 0.7 for delivery. The money comes back in about three months, and can fund the next one."
+    },
+    {
+     "prompt": "What remains to be checked about \"12 points\"?",
+     "choices": [
+      "That these customers do not differ from the rest",
+      "That 12 is really the average of the sector",
+      "That the customers have really counted all the screws",
+      "That the figure is given with two decimals"
+     ],
+     "feedback": "Missing screws may concern the cheapest range, whose buyers seldom return. Compare with buyers of the same furniture without the problem."
+    }
+   ],
+   "explain": "Cost of the problem, cost of the repair, solidity of the link: three columns are enough to end a debate.",
+   "variants": [
+    {
+     "scenario": "Lumeo sells furniture online: 60,000 orders a year. Three known problems:\n\n- Missing screws: customers affected 3,000, additional departures 2 points, cost of the repair €90,000\n- Late delivery: customers affected 9,000, additional departures 14 points, cost of the repair €120,000\n- Site slow in the evening: customers affected 25,000, additional departures 0.4 points, cost of the repair €80,000\n\nMargin lost per departure: €150. You can fund one repair.",
+     "steps": [
+      {
+       "prompt": "Which problem costs the most each year?",
+       "choices": [
+        "Late delivery: €189,000",
+        "Missing screws: €9,000",
+        "The slow site: €15,000",
+        "Late delivery: €1,350,000"
+       ],
+       "feedback": "9,000 × 14% × 150 = €189,000, very far ahead of the others."
+      },
+      {
+       "prompt": "Which one do you repair first?",
+       "choices": [
+        "The delivery: paid back in about 8 months",
+        "The site, since it is the cheapest to repair",
+        "The screws, which are the easiest to explain",
+        "None: €120,000 is too high for one repair"
+       ],
+       "feedback": "120,000 / 189,000 = 0.63 years, provided that the repair removes the whole problem. If it removes half, count 15 months."
+      },
+      {
+       "prompt": "The repair will take 10 months. What do you do at once?",
+       "choices": [
+        "Announce realistic dates, and warn when late",
+        "Offer a voucher on every order placed",
+        "Remove the delivery dates from the site",
+        "Wait for the repair without saying anything to buyers"
+       ],
+       "feedback": "Part of the departures comes from the broken promise, not from the delay itself. This correction costs almost nothing."
+      }
+     ],
+     "explain": "Same problems, opposite order: priorities come from the figures, not from habit."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A bonus on the NPS",
+   "scenario": "You run customer experience at Hotelia, 12 hotels. The CEO wants to pay managers according to NPS.\n\nLyon hotel: 38 last quarter, 29 this quarter.\n90 answers each quarter.\nReturn rate of guests: stable. The comments mention no new subject.",
+   "steps": [
+    {
+     "prompt": "What do you say about the 9-point fall?",
+     "choices": [
+      "Within the noise, with so few answers",
+      "Serious: the manager must explain it",
+      "Moderate: 9 points out of 100 is little",
+      "Certain, since the same survey was used"
+     ],
+     "feedback": "With 90 answers, the margin on such a change is about ±20 points. Returns and comments do not confirm any fall."
+    },
+    {
+     "prompt": "What do you answer on the bonus?",
+     "choices": [
+      "It would reward luck, and distort the answers",
+      "It is fine, if the target is set at 35",
+      "It is fine, if the bonus stays below 5%",
+      "It is fine, provided that it is calculated every month"
+     ],
+     "feedback": "With this noise, a good manager can lose it and a bad one win it. And everyone will learn to choose who gets the survey."
+    },
+    {
+     "prompt": "What do you propose instead?",
+     "choices": [
+      "Judge on repairs made, and share the comments",
+      "Drop every measure of guest satisfaction",
+      "Pay the bonus on the average of the 12 hotels",
+      "Ask each manager to rate their own hotel"
+     ],
+     "feedback": "A manager controls actions: breakdowns fixed within 24 hours, calls returned. The score helps to choose the subjects."
+    }
+   ],
+   "explain": "A noisy figure can start a conversation, never set a salary.",
+   "variants": [
+    {
+     "scenario": "You run customer experience at Hotelia, 12 hotels. The CEO wants to pay managers according to NPS.\n\nLyon hotel: 38 last quarter, 24 this quarter.\n1,500 answers each quarter.\nReturn rate of guests: from 41% to 35%. 60% of new negative comments mention breakfast, handed over to a supplier in March.",
+     "steps": [
+      {
+       "prompt": "What do you say about the 14-point fall?",
+       "choices": [
+        "Real: the margin on it is about ±5 points",
+        "Within the noise, like most NPS changes",
+        "Doubtful, as no other clue confirms it",
+        "Real, but too small to deserve an action"
+       ],
+       "feedback": "1,500 answers make the change solid, and guests come back less often. Three clues agree."
+      },
+      {
+       "prompt": "What do you do first?",
+       "choices": [
+        "See breakfast on site, and compare with before",
+        "Replace the manager of the Lyon hotel without waiting",
+        "Launch an advertising campaign for the hotel",
+        "Wait for another quarter so as to be certain"
+       ],
+       "feedback": "The cause has a date and a subject. Check it with your own eyes: late opening, empty buffet, cold welcome?"
+      },
+      {
+       "prompt": "The supplier saves €70,000 a year. Do you go back?",
+       "choices": [
+        "Compare it with the margin of the lost returns",
+        "Yes, since guests must always come before the costs",
+        "No, since a saving must never be undone",
+        "Yes, since the NPS must return to 38"
+       ],
+       "feedback": "6 points fewer returns on a whole hotel may cost far more, or less. Perhaps the supplier can also correct the service for a fraction of the sum."
+      }
+     ],
+     "explain": "The same indicator, with enough answers and other clues, becomes an alert to be taken seriously."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Four more agents",
+   "scenario": "Velia rents electric bikes by the month. Calls: 3,200 a month, against 2,000 a year ago. Subscribers: 21,000, against 20,000.\n\nReasons for the calls:\n- \"I do not understand my bill\": 46%, against 12% a year ago\n- Breakdown: 24%\n- Change of address: 12%\n- Other: 18%\n\nThe format of the bill changed in February.\n\nThe service director asks for 4 more agents, or €160,000 a year.",
+   "steps": [
+    {
+     "prompt": "What is happening?",
+     "choices": [
+      "More calls per subscriber, because of the bill",
+      "Normal growth: calls follow the subscribers",
+      "More breakdowns, due to aging bikes",
+      "A less efficient team than a year ago"
+     ],
+     "feedback": "From 10 to about 15 calls per 100 subscribers. The bill alone goes from 240 to about 1,470 calls a month."
+    },
+    {
+     "prompt": "What do you propose before hiring?",
+     "choices": [
+      "Rewrite the bill, tested with 10 customers",
+      "Explain the bill to customers when they call",
+      "Record a phone message about the new bill",
+      "Hire two agents, as a halfway solution"
+     ],
+     "feedback": "1,200 calls a month come from one document. Correcting it costs a few days; four agents cost €160,000 every year."
+    },
+    {
+     "prompt": "Correction takes 6 weeks. And in the meantime?",
+     "choices": [
+      "Temporary help, and an email explaining the bill",
+      "Four permanent hires at once, to be on the safe side",
+      "Nothing: six weeks go by quickly enough",
+      "A pause in sending the bills to customers"
+     ],
+     "feedback": "Customers calling today need an answer. Temporary help fits a temporary problem."
+    }
+   ],
+   "explain": "Hiring for avoidable calls means paying every year for a badly written page.",
+   "variants": [
+    {
+     "scenario": "Velia rents electric bikes by the month. Calls: 3,000 a month, against 2,000 a year ago. Subscribers: 30,000, against 20,000.\n\nReasons for the calls:\n- Breakdown: 31%, against 30% a year ago\n- Bill: 13%, against 12%\n- Change of address: 25%, against 26%\n- Other: 31%, against 32%\n\nThe time to answer has gone from 1 to 9 minutes.\n\nThe service director asks for 4 more agents, or €160,000 a year.",
+     "steps": [
+      {
+       "prompt": "What is happening?",
+       "choices": [
+        "Growth: same number of calls per subscriber",
+        "A deterioration: 1,000 more calls a month",
+        "A billing problem, which must be treated",
+        "A team that has become lazy over the year"
+       ],
+       "feedback": "2,000 / 20,000 = 10%, 3,000 / 30,000 = 10%, and the same reasons. The service did not get worse: it is overloaded."
+      },
+      {
+       "prompt": "Is the request for agents justified?",
+       "choices": [
+        "Yes, and it should have come with the growth",
+        "No: the cause of the calls must be removed first",
+        "No, since the number per subscriber is stable",
+        "Yes, but only if subscribers continue to grow"
+       ],
+       "feedback": "50% more calls with the same team: the 9 minutes come from there. Include this cost per subscriber in the next growth plan."
+      },
+      {
+       "prompt": "Which upstream action would help in the longer term?",
+       "choices": [
+        "Change of address online, without calling",
+        "A longer message while customers wait",
+        "A more visible number on the home page",
+        "A bonus for the agents who hang up fastest"
+       ],
+       "feedback": "25% of the calls are for a simple form. It will not replace the hires now, but it will slow the need for the next ones."
+      }
+     ],
+     "explain": "The rate per customer tells whether to repair or to reinforce. Here, reinforce first."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Ready in seven days",
+   "scenario": "Fenno sells made-to-measure blinds. The site announces \"Ready in 7 days\".\n\nLast quarter:\n- Average: 7 days\n- Within 7 days: 58%\n- Within 10 days: 88%\n- Within 14 days: 97%\n\n1 star reviews about delays: 19% of all reviews.\n\nSales fears that a longer date will drive customers away.",
+   "steps": [
+    {
+     "prompt": "Sales says: \"The average is 7 days, so we keep our promise.\" What do you reply?",
+     "choices": [
+      "42% of customers wait longer than announced",
+      "The average must have been wrongly calculated",
+      "You are right: the average is what counts",
+      "19% of customers wait longer than announced"
+     ],
+     "feedback": "100 − 58 = 42%. The fast orders pull the average down; they do nothing for those who are still waiting."
+    },
+    {
+     "prompt": "Which date do you test?",
+     "choices": [
+      "\"10 days\", or 14 for the difficult models",
+      "\"7 days on average\", with an asterisk",
+      "\"As soon as possible\", without any figure",
+      "\"5 days\", so as to motivate the workshop"
+     ],
+     "feedback": "10 days is kept 88 times out of 100 today. If the slow cases are always the same models, announce their own delay."
+    },
+    {
+     "prompt": "How do you measure the effect on sales?",
+     "choices": [
+      "Show both dates at random, up to the reorder",
+      "Ask visitors which of the dates they prefer",
+      "Compare the sales of this month and last month",
+      "Look at the click on the \"order\" button only"
+     ],
+     "feedback": "You may lose a few orders and gain calls, returns and reviews. Only a comparison that lasts shows the balance."
+    }
+   ],
+   "explain": "A promise is judged by the share of people for whom it is kept.",
+   "variants": [
+    {
+     "scenario": "Fenno sells made-to-measure blinds. The site announces \"Ready in 7 days\".\n\nLast quarter:\n- Average: 5 days\n- Within 7 days: 94%\n- Within 10 days: 96%\n- Within 14 days: 97%\n\n1 star reviews about delays: 3% of all reviews.\n\nSales fears that a longer date will drive customers away.",
+     "steps": [
+      {
+       "prompt": "Is the promise well chosen?",
+       "choices": [
+        "Yes: it is kept for 94% of customers",
+        "No: 5 days should be announced, as the average",
+        "No: 14 days should be announced, to be safe",
+        "No: a precise date must never be announced"
+       ],
+       "feedback": "19 times out of 20 or nearly. Announcing 5 days would disappoint many people; 14 would drive some away for nothing."
+      },
+      {
+       "prompt": "Who deserves your attention now?",
+       "choices": [
+        "The 6% who are late, and what they share",
+        "The 94%, to make them wait even less",
+        "The visitors who hesitate about the color",
+        "The workshop, which works too slowly"
+       ],
+       "feedback": "Between 10 and 14 days, few parcels: these late orders are special cases. One model, one supplier, or one fitter?"
+      },
+      {
+       "prompt": "What do you do for an order that will be late?",
+       "choices": [
+        "Warn before day 7, with a new sure date",
+        "Wait for the customer to call about it",
+        "Send an automatic voucher on day 14",
+        "Warn on day 7, without giving a new date"
+       ],
+       "feedback": "People plan their day around the delivery. A date announced early and kept repairs a good part of the damage."
+      }
+     ],
+     "explain": "When the promise holds, work on the exceptions and on the way to announce them."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Every light is green",
+   "scenario": "Assura sells home insurance. After a water leak, a customer meets: the phone line, an expert, a repairer, then the payment. Scores out of 10:\n\n- Phone: score 8.6, target reached: yes\n- Expert: score 8.2, target reached: yes\n- Repairer: score 8.4, target reached: yes\n- Payment: score 8.1, target reached: yes\n- Whole claim: score 5.3\n\nEach step takes 2 to 4 days. The whole claim takes 47 days. Customers call 5 times on average to know \"where things stand\".",
+   "steps": [
+    {
+     "prompt": "Where is the problem?",
+     "choices": [
+      "Between the steps, where nobody is in charge",
+      "At the payment, which has the lowest score",
+      "At the phone, since customers call 5 times",
+      "Nowhere, since all the targets are reached"
+     ],
+     "feedback": "Four steps of 2 to 4 days make 16 days at most. Over 30 days are spent waiting between two teams."
+    },
+    {
+     "prompt": "Which decision changes the most?",
+     "choices": [
+      "One owner per claim, judged on the total delay",
+      "A higher target for each of the four steps",
+      "A new survey after each of the 5 phone calls",
+      "A training course on kindness for all of the experts"
+     ],
+     "feedback": "As long as everyone answers for their part, the waiting belongs to nobody. The total delay is the figure the customer lives."
+    },
+    {
+     "prompt": "What do you offer customers right away?",
+     "choices": [
+      "A message at each step, with the next date",
+      "A direct number to the director of claims",
+      "A gift for each week of extra waiting",
+      "An app that shows the score of each step"
+     ],
+     "feedback": "Five calls to know \"where things stand\": they first miss information. It costs little and frees the phone line."
+    }
+   ],
+   "explain": "The sum of good steps does not make a good path. Measure the whole, and give it an owner.",
+   "variants": [
+    {
+     "scenario": "Assura sells home insurance. After a water leak, a customer meets: the phone line, an expert, a repairer, then the payment. Scores out of 10:\n\n- Phone: score 8.6, target reached: yes\n- Expert: score 8.2, target reached: yes\n- Repairer: score 4.1, target reached: no\n- Payment: score 8.1, target reached: yes\n- Whole claim: score 5.6\n\nThe whole claim takes 19 days. 70% of bad comments speak of repairers who come twice, for lack of the right part.",
+     "steps": [
+      {
+       "prompt": "Where is the problem?",
+       "choices": [
+        "At the repairer, who lacks information",
+        "Between the steps, where nobody is in charge",
+        "At the payment, which has the lowest score",
+        "In the survey, which is much too severe"
+       ],
+       "feedback": "Here one step stands out, and the total delay is reasonable. The comments say why: a second visit."
+      },
+      {
+       "prompt": "What is the upstream cause to check first?",
+       "choices": [
+        "The photos and measures sent by the expert",
+        "The friendliness of the repairers on site",
+        "The number of repairers in each region",
+        "The price paid for each of the repairs"
+       ],
+       "feedback": "If the repairer does not know which part to bring, the source is one step earlier. The low score lands on the one who suffers from it."
+      },
+      {
+       "prompt": "How do you check that a better file from the expert solves it?",
+       "choices": [
+        "Try it in some regions, count second visits",
+        "Ask the experts if they like the new file",
+        "Deploy it everywhere, then compare the scores",
+        "Wait for next year and its satisfaction survey"
+       ],
+       "feedback": "The number of second visits reacts at once, and costs money. The regions without the new file give the comparison."
+      }
+     ],
+     "explain": "The place where the customer suffers is not always the place where the problem is born."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Only 24 complaints",
+   "scenario": "At Mirelle (cosmetics), a batch of cream has caused red patches, confirmed by the laboratory.\n\n- Tubes sold: 1,200\n- Complaints received: 24\n- Refund cost: €30 per tube\n\nThe customer service manager proposes to reply only to those who complained.",
+   "steps": [
+    {
+     "prompt": "What do 24 complaints out of 1,200 tubes tell you?",
+     "choices": [
+      "At least 2% are affected, probably more",
+      "Exactly 2% of customers have been affected",
+      "98% of customers are satisfied with the cream",
+      "The problem is too rare to deserve an action"
+     ],
+     "feedback": "Many people throw away the tube and say nothing. Complaints give a minimum, not a measure."
+    },
+    {
+     "prompt": "Who do you contact?",
+     "choices": [
+      "The 1,200 buyers, today, asking them to stop",
+      "The 24 people only, with a gift and an apology",
+      "The 24 people, and the best customers",
+      "Nobody, so as not to frighten customers"
+     ],
+     "feedback": "Health is at stake: everyone must be told, and the legal duties on product safety checked at once with a lawyer."
+    },
+    {
+     "prompt": "What do you offer?",
+     "choices": [
+      "A refund to all, and a contact for reactions",
+      "A voucher of 15% on the next order placed",
+      "A new tube of the same batch, free of charge",
+      "A refund only on proof from a doctor"
+     ],
+     "feedback": "€36,000 at most: little beside an injured person. No proof to give, no form to fill in: the mistake is yours."
+    }
+   ],
+   "explain": "Faced with a health risk, silence from customers is never a reassuring sign.",
+   "variants": [
+    {
+     "scenario": "At Mirelle (cosmetics), a batch of cream has caused no reaction, but its lid closes badly.\n\n- Tubes sold: 1,200\n- Complaints received: 24\n- Refund cost: €30 per tube\n\nThe customer service manager proposes to reply only to those who complained.",
+     "steps": [
+      {
+       "prompt": "What do 24 complaints out of 1,200 tubes tell you?",
+       "choices": [
+        "A minimum: others have said nothing",
+        "That exactly 24 of the lids are faulty",
+        "That customers are far too demanding",
+        "That all of the 1,200 lids are faulty"
+       ],
+       "feedback": "Test 50 tubes from the stock: in an hour, you will know the share of bad lids better than by waiting for complaints."
+      },
+      {
+       "prompt": "Your test finds 40% of bad lids. What do you do for the buyers?",
+       "choices": [
+        "Write to all, and send a lid to those who want one",
+        "Refund the 1,200 buyers in full, without asking",
+        "Reply to the 24 only, since the others are happy",
+        "Say nothing, but correct the next batch"
+       ],
+       "feedback": "The harm is small: a simple, quick solution is enough. About 480 customers are concerned, not 24."
+      },
+      {
+       "prompt": "How do you prevent it next time?",
+       "choices": [
+        "A check of the lids before each shipment",
+        "A larger team to answer the complaints",
+        "A sentence on the site about fragile lids",
+        "A lower price for tubes with a bad lid"
+       ],
+       "feedback": "The short loop repairs these buyers, the long one closes the source. Ten tubes tested per batch would have been enough."
+      }
+     ],
+     "explain": "The same number of complaints calls for two very different replies: it is the harm that decides."
+    }
+   ]
+  }
+ ]
+}

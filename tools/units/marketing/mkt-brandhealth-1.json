@@ -1,0 +1,1291 @@
+{
+ "unit": {
+  "id": "mkt-brandhealth-1",
+  "subjectId": "marketing",
+  "topic": "sante-marque",
+  "world": "marketing-w11",
+  "title": "Brand health: signal or noise?",
+  "description": "Expert level: surveys that decide, margins on a change, brand size effect, regional tests, brand demand and the link with sales"
+ },
+ "cards": [
+  {
+   "slug": "decision-first-tracker",
+   "level": "avance",
+   "term": "Decision-first tracker",
+   "definition": "A brand survey built backwards: list the decisions it must feed, then keep only the questions that could change one. The rest costs money and creates false alarms.",
+   "example": "\"If consideration stalls while awareness grows, we rework the message\": this question stays.",
+   "alts": [
+    "Choosing survey questions according to what you would do differently after the answer."
+   ]
+  },
+  {
+   "slug": "margin-on-a-change",
+   "level": "avance",
+   "term": "Margin on a change",
+   "definition": "The uncertainty of a gap between two waves. Both have their own error, so it is about 1.4 times the margin of a single one when the samples are the same size.",
+   "example": "1,000 people per wave, around 50%: ±3 points on each score, but ±4.4 on the change.",
+   "alts": [
+    "The band of doubt around an evolution, wider than the one around each of the two scores."
+   ]
+  },
+  {
+   "slug": "small-subgroup-trap",
+   "level": "avance",
+   "term": "Small-subgroup trap",
+   "definition": "A survey solid in total becomes fragile once cut by age, region and income. Each slice has its own margin, set by its own number of respondents, not by the total.",
+   "example": "1,000 people in all, but 80 aged 18 to 24: about ±11 points for them.",
+   "alts": [
+    "Reading a figure on a thin slice of the sample as if it were as sure as the total."
+   ]
+  },
+  {
+   "slug": "pooled-waves",
+   "level": "avance",
+   "term": "Pooled waves",
+   "definition": "Adding several survey waves together to get a steadier figure. You gain precision and lose speed: a sudden move is spread out and shows up late.",
+   "example": "Three months of 400 interviews are read as one block of 1,200, updated each month.",
+   "alts": [
+    "Merging consecutive measurements, which calms the curve but delays the detection of a shift."
+   ]
+  },
+  {
+   "slug": "false-alarm-count",
+   "level": "avance",
+   "term": "False alarms in a big report",
+   "definition": "With a 5% error threshold, one indicator in twenty seems to move by pure chance. The more lines a report has, the more \"significant\" changes mean nothing.",
+   "example": "60 stable indicators: expect about 3 to light up. Which ones did you predict beforehand?",
+   "alts": [
+    "Expecting a few changes due to luck when you compare dozens of figures at once."
+   ]
+  },
+  {
+   "slug": "frozen-questionnaire",
+   "level": "avance",
+   "term": "Frozen questionnaire",
+   "definition": "Same wording, order, answer lists, target and collection method from one wave to the next. Otherwise you no longer know if people changed, or only the question.",
+   "example": "Moving the brand list before the open question alone can raise spontaneous awareness.",
+   "alts": [
+    "Keeping the survey strictly identical, so that evolutions come from the public and not from the tool."
+   ]
+  },
+  {
+   "slug": "parallel-run",
+   "level": "avance",
+   "term": "Parallel run",
+   "definition": "When you must change supplier or method, run the old and the new version during the same period. The gap between them is used to link the two series.",
+   "example": "Same month: 46% with the old panel, 41% with the new one. A break of 5 points, not a fall.",
+   "alts": [
+    "Making two survey systems work side by side once, to measure the jump caused by the switch."
+   ]
+  },
+  {
+   "slug": "category-buyer-base",
+   "level": "avance",
+   "term": "Category buyer base",
+   "definition": "Interviewing people who buy the category, or soon will, including those who never bought you. Asking only your customers says nothing about the growth still to win.",
+   "example": "For a dog food brand: dog owners, not the whole population and not your subscribers.",
+   "alts": [
+    "Defining who must be interviewed: everyone who may purchase this type of product."
+   ]
+  },
+  {
+   "slug": "stage-conversion",
+   "level": "avance",
+   "term": "Conversion between brand stages",
+   "definition": "Dividing each level by the previous one: knows, considers, buys. It locates the blockage, while raw scores mostly follow the size of the brand.",
+   "example": "Known by 60%, considered by 12%: 20% pass through. The rival gets 40%.",
+   "alts": [
+    "The share of people who pass from knowing a brand to considering it, then to buying it."
+   ]
+  },
+  {
+   "slug": "brand-size-effect",
+   "level": "avance",
+   "term": "Brand size effect",
+   "definition": "Big brands get more \"yes\" on nearly every image question, because buyers of a brand describe it more. Compare each score with what a brand of that size would normally get.",
+   "example": "You are at 18% for \"reliable\", the leader at 40%. For your size, 13% was expected: a strength.",
+   "alts": [
+    "The mechanical advantage of large brands in image surveys, to be removed before judging."
+   ]
+  },
+  {
+   "slug": "situations-per-person",
+   "level": "avance",
+   "term": "Situations linked per person",
+   "definition": "Among those who link you to at least one buying situation, the average number of them. Few links per person: you come to mind on rare occasions only.",
+   "example": "A soup linked to \"cold evening\" only; its rival to \"cold evening\", \"quick lunch\" and \"ill\".",
+   "alts": [
+    "How many different buying occasions bring your brand to mind, for those who know it."
+   ]
+  },
+  {
+   "slug": "asset-fame-uniqueness",
+   "level": "avance",
+   "term": "Fame and uniqueness of an asset",
+   "definition": "Two measures for a color, a shape or a sound shown without the name: how many people link it to you, and what share of the brands cited is yours. You need both.",
+   "example": "Orange box: 60% of people cite a brand, but only half of them yours. Not yet a signature.",
+   "alts": [
+    "Checking that a brand sign is recognized by many people and attributed to no one else."
+   ]
+  },
+  {
+   "slug": "fake-brand-control",
+   "level": "avance",
+   "term": "Fake brand control",
+   "definition": "Adding a brand that does not exist to the list. Those who say they know it show how much a prompted score is inflated by guessing or politeness.",
+   "example": "9% \"know\" the invented brand. Your 14% is therefore much less solid than it looks.",
+   "alts": [
+    "An invented name slipped into a survey to estimate the share of careless answers."
+   ]
+  },
+  {
+   "slug": "clean-brand-demand",
+   "level": "avance",
+   "term": "Clean brand demand",
+   "definition": "Searches for your name, once you remove other meanings, customers who only want to log in, and peaks due to news. What remains is closer to real interest.",
+   "example": "\"Orion\": the brand, but also the constellation. Follow \"orion shoes\" instead.",
+   "alts": [
+    "Sorting the searches on your name, to keep those that show an interest in buying."
+   ]
+  },
+  {
+   "slug": "lead-check",
+   "level": "avance",
+   "term": "Lead check",
+   "definition": "Testing whether an indicator really moves before sales, over several past years, and by how long. Some brand figures only follow sales: more buyers, so more people who know you.",
+   "example": "Over 12 quarters, consideration moves two quarters before sales. Awareness, at the same time.",
+   "alts": [
+    "Verifying in the past data that a brand figure announces the market instead of reflecting it."
+   ]
+  },
+  {
+   "slug": "stated-derived-importance",
+   "level": "avance",
+   "term": "Stated and derived importance",
+   "definition": "What people say matters, against what is statistically linked to their choice. Everyone says \"price\"; the link with preference may point to something they mention less.",
+   "example": "Declared first: price. Best linked to preference: \"easy to return\".",
+   "alts": [
+    "Comparing declared reasons with those that the answers reveal without saying so."
+   ]
+  },
+  {
+   "slug": "regional-brand-test",
+   "level": "avance",
+   "term": "Regional brand test",
+   "definition": "Running the campaign in some areas only, with the same survey everywhere, before and after. The gain is the change in exposed areas minus the change in the others.",
+   "example": "Exposed areas +6 points, others +4: the campaign explains about 2 points.",
+   "alts": [
+    "Measuring the effect of brand advertising by comparing the evolution with and without it."
+   ]
+  },
+  {
+   "slug": "brand-reading-calendar",
+   "level": "avance",
+   "term": "Brand reading calendar",
+   "definition": "Deciding before the campaign what will be read and when: attention during it, memory at the end, consideration in the following months, price and sales over a year or more.",
+   "example": "At 3 weeks: is the brand recognized in the ad? At 6 months: does consideration move?",
+   "alts": [
+    "Setting in advance the date at which each brand effect can reasonably be judged."
+   ]
+  },
+  {
+   "slug": "pre-campaign-baseline",
+   "level": "avance",
+   "term": "Pre-campaign baseline",
+   "definition": "A measure taken before the first ad, with the same method as afterwards. Without it, you can describe a score, but not say that something has changed.",
+   "example": "Survey in the two weeks before the launch, not in the middle of the first week on TV.",
+   "alts": [
+    "The starting point recorded before any advertising, needed to speak of progress."
+   ]
+  },
+  {
+   "slug": "converging-signals",
+   "level": "avance",
+   "term": "Converging signals",
+   "definition": "Concluding only when several sources with different flaws point the same way: survey, searches, sales without promotion, price accepted. One alone can lie.",
+   "example": "Consideration +3, clean searches +12%, full-price sales +5%: the progress is credible.",
+   "alts": [
+    "Crossing several independent clues before saying that the brand is doing better."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A wave has a margin of ±3 points. The next wave, same size, also ±3. What is the margin on the change between them?",
+   "choices": [
+    "About ±4 points",
+    "About ±3 points",
+    "About ±6 points",
+    "About ±1.5 points"
+   ],
+   "explain": "The two errors combine without simply adding up: 3 × 1.41 = 4.2. A rise of 3 points can therefore be noise.",
+   "variants": [
+    {
+     "prompt": "A wave has a margin of ±5 points. The next wave, same size, also ±5. What is the margin on the change between them?",
+     "choices": [
+      "About ±7 points",
+      "About ±5 points",
+      "About ±10 points",
+      "About ±2.5 points"
+     ],
+     "explain": "5 × 1.41 = 7. The two errors rarely go fully in opposite directions, so the total is below 10."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your survey of 1,000 people has a margin of ±3 points. You want ±1.5. How many people do you need?",
+   "choices": [
+    "About 4,000",
+    "About 2,000",
+    "About 1,500",
+    "About 9,000"
+   ],
+   "explain": "The margin falls with the square root of the number: half the margin costs four times the interviews. Is a decision worth that price?",
+   "variants": [
+    {
+     "prompt": "A survey of 900 people has a margin of ±3.3 points. How many people are needed for about ±1.1?",
+     "choices": [
+      "About 8,100",
+      "About 2,700",
+      "About 1,800",
+      "About 5,400"
+     ],
+     "explain": "A margin three times smaller requires nine times more people: 900 × 9 = 8,100. Pooling waves is often cheaper."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "1,200 people, awareness 30%, margin ±2.6 points. Among them, 80 are aged 18 to 24, also at 30%. What is the margin for this group?",
+   "choices": [
+    "About ±10 points",
+    "About ±2.6 points",
+    "About ±4 points",
+    "About ±40 points"
+   ],
+   "explain": "15 times fewer people, so a margin about 3.9 times larger (√15). Between two waves, this group would need a move of 14 points to be noticed.",
+   "variants": [
+    {
+     "prompt": "1,600 people, consideration 40%, margin ±2.4 points. Among them, 100 live in the north, also at 40%. What is the margin for the north?",
+     "choices": [
+      "About ±10 points",
+      "About ±2.4 points",
+      "About ±5 points",
+      "About ±38 points"
+     ],
+     "explain": "16 times fewer people, so a margin 4 times larger: 2.4 × 4 = 9.6. The size of the total sample does not protect a slice of it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A report follows 80 indicators, and nothing has really changed. With a 5% error threshold, how many will look \"significant\"?",
+   "choices": [
+    "About 4",
+    "None",
+    "About 16",
+    "About 40"
+   ],
+   "explain": "80 × 5% = 4. A story can always be invented for each. Trust those announced before the survey, or confirmed by the next wave.",
+   "variants": [
+    {
+     "prompt": "A report crosses 20 image items with 6 age groups. Nothing has really changed. At a 5% threshold, how many cells will light up?",
+     "choices": [
+      "About 6",
+      "None",
+      "About 1",
+      "About 30"
+     ],
+     "explain": "20 × 6 = 120 cells, × 5% = 6. Cutting the data more finely mostly manufactures more false alarms."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your brand: known by 60%, considered by 15%, bought by 6%. In the category, usual passages are 45% then 40%. Where is the problem?",
+   "choices": [
+    "Between knowing and considering",
+    "Between considering and buying",
+    "In awareness, which is too low",
+    "Nowhere, the passages are normal"
+   ],
+   "explain": "15 / 60 = 25%, against 45%. Then 6 / 15 = 40%, as usual. People know you and do not see why they would choose you.",
+   "variants": [
+    {
+     "prompt": "Your brand: known by 20%, considered by 8%, bought by 6%. In the category, usual passages are 40% then 40%. What do you conclude?",
+     "choices": [
+      "It convinces well but too few people know it",
+      "It is known but is not seen as a possible choice",
+      "It is considered but people give up when buying",
+      "It needs a new message before anything else"
+     ],
+     "explain": "8 / 20 = 40%, 6 / 8 = 75%. Once known, it performs well: the first lever is to reach more people."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your blue bottle, shown without a name: 80% of people cite a brand, but only 24% cite yours. What do you conclude?",
+   "choices": [
+    "It is famous, but not specific to you",
+    "It is specific to you, but little known",
+    "It is a strong signature, to be protected",
+    "It is useless, and must be dropped at once"
+   ],
+   "explain": "24 / 80 = 30% of the answers. Used alone, this blue mostly advertises others. Add a sign of your own next to it.",
+   "variants": [
+    {
+     "prompt": "Your jingle, played without a name: 50% of people cite a brand, and 45% cite yours. What do you conclude?",
+     "choices": [
+      "It is truly yours, and can still gain fame",
+      "It is famous, but people mix it up with others",
+      "It is too little known to be worth keeping",
+      "It proves that people intend to buy from you"
+     ],
+     "explain": "45 / 50 = 90% of the answers are right. The uniqueness is there: repetition will do the rest."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Consideration goes from 31% to 38% in the regions with the campaign, and from 32% to 34% elsewhere. What gain is due to the campaign?",
+   "choices": [
+    "About 5 points",
+    "About 7 points",
+    "About 4 points",
+    "About 9 points"
+   ],
+   "explain": "(38 − 31) − (34 − 32) = 5. The 2 points gained without ads would have come anyway. Then check the margin on this gap.",
+   "variants": [
+    {
+     "prompt": "Consideration goes from 20% to 22% in the regions with the campaign, and from 20% to 23% elsewhere. What do you conclude?",
+     "choices": [
+      "No effect of the campaign is visible",
+      "The campaign brought about 2 points",
+      "The campaign brought about 5 points",
+      "The campaign damaged the brand"
+     ],
+     "explain": "2 − 3 = −1 point, within the noise. The whole market is rising. Without the other regions, you would have celebrated +2."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For \"innovative\", your brand scores 18% and the leader 40%. For their size, one expected 12% for you and 44% for the leader. Who has a real strength there?",
+   "choices": [
+    "You, since 18% is far above 12%",
+    "The leader, since 40% is above 18%",
+    "Both, in equal proportions",
+    "Neither, since both are under 50%"
+   ],
+   "explain": "You reach 1.5 times the expected level, the leader 0.9. The raw table shows who is big; the gap from the expected level shows who is different.",
+   "variants": [
+    {
+     "prompt": "For \"good value\", your brand, the largest, scores 50% and a small rival 20%. For their size, one expected 52% and 11%. What do you watch?",
+     "choices": [
+      "The rival, far above its expected level",
+      "Nothing, since you lead by 30 points",
+      "Your score, which is falling dangerously",
+      "The question, which must be badly written"
+     ],
+     "explain": "20 against 11 expected: buyers link it to this idea. Your 50% only reflects your size. That is where the attack may come from."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier offers you a tracker with 90 questions \"to be complete\". What do you ask first?",
+   "choices": [
+    "Which decision would each answer change?",
+    "Can we get the same thing with 120 questions?",
+    "Can the report arrive in a nicer format?",
+    "Which other brands already use this survey?"
+   ],
+   "explain": "Without a decision behind it, a question produces a chart that will be commented on, then forgotten. It also tires respondents, who answer less carefully.",
+   "variants": [
+    {
+     "prompt": "For three years, one item of the tracker has moved up and down without anyone acting on it. What do you do?",
+     "choices": [
+      "Drop it, or say what it would trigger",
+      "Keep it, since three years of history is precious",
+      "Show it in larger print in the next report",
+      "Measure it twice as often from now on"
+     ],
+     "explain": "History has value only if it is used. If no level of this figure would make you act, the money is better spent on a larger sample."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Awareness goes from 41% to 43%, with 800 people per wave. The team wants to announce it to the committee. What do you say?",
+   "choices": [
+    "The change is within the noise: wait or cross-check",
+    "The rise is proven, since the survey is serious",
+    "Awareness is falling, given the margin of error",
+    "The survey is worthless and must be stopped"
+   ],
+   "explain": "On this change, the margin is about ±5 points. You may say \"stable\", and look for other clues, but not \"we are growing\".",
+   "variants": [
+    {
+     "prompt": "Consideration has risen for five waves in a row: 20, 21, 22, 23, 24. Each step is within the margin. What do you conclude?",
+     "choices": [
+      "The regular rise is a real clue, taken as a whole",
+      "Nothing, since none of the steps is significant",
+      "The rise is certain, and it will last",
+      "The survey is rigged, as it is too regular"
+     ],
+     "explain": "Compare the first with the last, or fit a trend: four small steps the same way are informative. The margin applies to each pair, not to the whole story."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Men aged 25 to 34 in the south: −12 points!\" The wave has 1,000 people, 45 of them in this group. What do you do?",
+   "choices": [
+    "Check that number, and wait for other waves",
+    "Launch a campaign aimed at men in the south",
+    "Announce a crisis among young men",
+    "Remove men from the next survey wave"
+   ],
+   "explain": "With 45 people, about ±20 points on a change are possible by chance. Such a finding is a question, not an answer.",
+   "variants": [
+    {
+     "prompt": "You really need to follow parents of babies, 6% of your sample of 1,000. What do you ask the supplier for?",
+     "choices": [
+      "Extra interviews with this group only",
+      "A much larger total sample of 10,000",
+      "A finer breakdown of the 60 people",
+      "An average of this group and all the others"
+     ],
+     "explain": "Interview for example 400 of them on purpose, then restore their true weight in the total. It is much cheaper than raising the whole sample."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your monthly tracker of 300 people goes up and down, and each month the committee worries. What do you change?",
+   "choices": [
+    "Show three months together, updated monthly",
+    "Ask for the figures to be corrected by hand",
+    "Reduce it to 150 people, so as to save money",
+    "Send the committee only the good months"
+   ],
+   "explain": "900 people instead of 300: the noise falls by about 40%. Tell them that a sudden shock will take longer to show.",
+   "variants": [
+    {
+     "prompt": "A scandal hits your brand on March 3. Your tracker shows blocks of six months. How do you follow the effect?",
+     "choices": [
+      "Read week by week, with the doubt that goes with it",
+      "Wait for the six-month block, which is safer",
+      "Divide the change in the block by six",
+      "Use the block, since it contains the scandal"
+     ],
+     "explain": "A long block drowns the shock among normal months. Here speed matters more, and the effect is probably large enough to stand out from the noise."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two waves of 1,000 people were read separately. This month, one image item out of 70 falls \"significantly\". Nobody expected it. What do you do?",
+   "choices": [
+    "Note it, and see if the next wave confirms it",
+    "Change the campaign to correct this item",
+    "Look for the cause in all the past campaigns",
+    "Hide it, since it must be a mistake"
+   ],
+   "explain": "Out of 70, about 3 or 4 light up by chance. A real fall will still be there next time; a false one will usually vanish.",
+   "variants": [
+    {
+     "prompt": "Before the campaign, you wrote: \"We expect a rise on 'easy to use'.\" It rises clearly, along with 3 other items out of 60. How do you read this?",
+     "choices": [
+      "The expected one is solid, the 3 others are doubtful",
+      "The four are equally solid, as they passed the test",
+      "The four are doubtful, as they come from one survey",
+      "The 3 others are more interesting, being unexpected"
+     ],
+     "explain": "Announcing it in advance made it a test. The three others are about what chance alone produces: leads to be checked."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To modernize the survey, the team replaces \"Do you know this brand?\" with \"Have you heard of this brand?\" The score rises by 8 points. What do you say?",
+   "choices": [
+    "The question changed: no conclusion on the brand",
+    "Awareness is up 8 points, thanks to our efforts",
+    "The former question was hiding our real score",
+    "The rise must be halved, so as to be careful"
+   ],
+   "explain": "\"Heard of\" is easier to accept than \"know\". Start a new series, or put the former question back.",
+   "variants": [
+    {
+     "prompt": "The survey moves from phone to online, and spontaneous awareness changes by 6 points overnight. What is the first suspect?",
+     "choices": [
+      "The method of collection",
+      "The last advertising campaign",
+      "A new competitor on the market",
+      "A general loss of memory"
+     ],
+     "explain": "Different people, more time to think, no interviewer: the way of asking changes the answers. This is exactly what a parallel run measures."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You must change supplier in January. How do you keep your five years of history?",
+   "choices": [
+    "Run both surveys together once or twice",
+    "Ask the new one to copy the old results",
+    "Multiply the new results by the old average",
+    "Start from zero, and throw away the past"
+   ],
+   "explain": "The gap measured at the same moment gives the jump due to the method. It costs one or two extra waves and saves five years of reading.",
+   "variants": [
+    {
+     "prompt": "During the same month, the old survey says 50% and the new one 44%. The next month, the new one says 46%. How do you read this?",
+     "choices": [
+      "Around stable or slightly up, no fall",
+      "A fall of 4 points since the month before",
+      "A fall of 6 points, followed by a rise",
+      "A rise of 2 points, which is certain"
+     ],
+     "explain": "44 and 46 come from the same tool: +2, to be compared with the margin. The 50 belongs to another ruler, 6 points higher."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your survey is sent to your newsletter subscribers. 94% know the brand and 70% like it. What is it worth for tracking the brand?",
+   "choices": [
+    "Little: these people have already chosen you",
+    "A lot: the answers come from real customers",
+    "A lot, provided there are over 1,000 of them",
+    "Little: people always lie in online surveys"
+   ],
+   "explain": "You are measuring your fans. Growth depends mainly on category buyers who seldom or never buy you, and they are not in the file.",
+   "variants": [
+    {
+     "prompt": "You sell electric wheelchairs. The supplier offers 2,000 people representing the whole population. What is the problem?",
+     "choices": [
+      "Very few of them will ever buy this product",
+      "2,000 people are not enough for a country",
+      "The population is too varied to be surveyed",
+      "The survey will cost less than it should"
+     ],
+     "explain": "You would pay for hundreds of irrelevant interviews. Start with users, relatives and prescribers, even if there are only 400 of them."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Everyone in your team is worried: the leader beats you on all 15 image items. What do you explain?",
+   "choices": [
+    "Big brands win almost everywhere: look at the gaps",
+    "The leader is better in all fields: copy its image",
+    "The 15 items were chosen to favor the leader",
+    "Your brand has no image and needs a new name"
+   ],
+   "explain": "People describe the brands they use. Compare each score with what your size predicts: that is where strengths and weaknesses appear.",
+   "variants": [
+    {
+     "prompt": "Your brand has doubled its buyers. \"Friendly\", \"modern\" and \"useful\" all rise by similar proportions. What do you conclude?",
+     "choices": [
+      "It is the effect of size, not a new image",
+      "The brand has become much more friendly",
+      "The advertising message is finally understood",
+      "Three separate campaigns have succeeded"
+     ],
+     "explain": "When everything rises together, more people simply know you well. An image that changes shows on some items more than on others."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your juice is known by 70% of buyers, but almost always linked to \"breakfast\". The rival is linked to five occasions. What do you work on?",
+   "choices": [
+    "One more occasion, repeated for a long time",
+    "Awareness, so as to go from 70% to 80%",
+    "A lower price at breakfast time only",
+    "A new logo, to look different from the rival"
+   ],
+   "explain": "Being known is not the problem, coming to mind is. Choose a frequent occasion where the product is credible, \"after school\" for example.",
+   "variants": [
+    {
+     "prompt": "The team wants to link the brand to nine new occasions within one year, one campaign each. What do you object?",
+     "choices": [
+      "Memory requires repetition: choose one or two",
+      "Nine is not enough to catch up with the leader",
+      "A brand must be linked to one single occasion",
+      "Occasions are chosen by customers, not by us"
+     ],
+     "explain": "Nine short campaigns leave nine weak traces. More links is the right goal over years, not over twelve months."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The agency wants to remove your name from the ads: \"Everyone recognizes our green.\" What do you ask for?",
+   "choices": [
+    "A test of the green, without the name",
+    "A vote of the marketing team on the green",
+    "A darker green, which would be more visible",
+    "The opinion of the agency that chose it"
+   ],
+   "explain": "The team sees this green every day, buyers do not. Show it alone and ask which brand it is: if most hesitate, the name stays.",
+   "variants": [
+    {
+     "prompt": "A new director wants to replace your mascot, seen as old-fashioned. 78% of buyers link it to you, and almost to you alone. What do you recommend?",
+     "choices": [
+      "Modernize it while keeping it recognizable",
+      "Replace it, since fashions always change",
+      "Replace it, but keep the name of the mascot",
+      "Drop it for a year, to see if people miss it"
+     ],
+     "explain": "Such a link takes years to build and is lost quickly. The boredom is inside the company, not among buyers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A prompted list gives your young brand 11% awareness. An invented brand gets 10%. What do you announce?",
+   "choices": [
+    "Our real awareness is close to zero for now",
+    "Our awareness is exactly 1%, by subtraction",
+    "Our awareness is 11%, a very good start",
+    "The survey must be redone without the fake brand"
+   ],
+   "explain": "You barely do better than a name nobody has seen. The subtraction gives an idea, not an exact figure: guessing varies from one name to another.",
+   "variants": [
+    {
+     "prompt": "In your survey, many people tick everything in the list, including the invented brand. What do you do?",
+     "choices": [
+      "Set aside those who tick it all, in every wave",
+      "Keep them all, as they are part of the public",
+      "Remove your brand from their answers only",
+      "Drop the list and guess the awareness"
+     ],
+     "explain": "The filter must be the same in each wave, otherwise it creates a fake evolution. Report how many people were removed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Searches for your name jump by 60% in one week. What do you check before celebrating?",
+   "choices": [
+    "What is typed along with your name",
+    "Whether the ad budget can be raised at once",
+    "Whether the rival has also had a good week",
+    "Whether the sales team has been informed"
+   ],
+   "explain": "A failure, a recall or a film with the same name also makes people search. Look at the words typed with your name.",
+   "variants": [
+    {
+     "prompt": "Your brand searches rise as fast as your number of customers. Most are \"login\" and \"invoice\". What do they measure?",
+     "choices": [
+      "The use of the service by existing customers",
+      "The growing desire of the market for the brand",
+      "The success of the latest advertising campaign",
+      "The number of future customers next quarter"
+     ],
+     "explain": "Your customers use the search engine as a door. Isolate the words that show a discovery: \"reviews\", \"price\", \"versus\"."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Over four years, awareness and sales rise together, in the same quarters. Can you use awareness to predict sales?",
+   "choices": [
+    "No, it accompanies them but does not precede them",
+    "Yes, since the two curves have the same shape",
+    "Yes, if awareness is over 50% at the start",
+    "No, since awareness never has any effect on sales"
+   ],
+   "explain": "More buyers also means more people who know you. To predict, the figure must move before, and do so several times.",
+   "variants": [
+    {
+     "prompt": "Consideration moved before sales in 2 cases out of the 3 you have. What do you do with it?",
+     "choices": [
+      "A lead to be followed, without promising sales",
+      "A rule: +1 point of consideration means +1% of sales",
+      "Nothing, since 3 cases will never prove anything",
+      "A proof, since 2 out of 3 is a clear majority"
+     ],
+     "explain": "Three cases are thin. Follow it, write your forecasts and compare. After ten quarters, you will know whether it deserves your trust."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Asked why they choose a bank, people say \"the fees\". In the answers, what best separates those who prefer you is \"they answer fast\". What do you do?",
+   "choices": [
+    "Test a message on speed, and keep fees decent",
+    "Lower the fees, since the customers ask for it",
+    "Ignore the survey, since it contradicts itself",
+    "Talk about fees and speed in equal parts"
+   ],
+   "explain": "The reason given is often the one that sounds sensible. The link found is not a proof of cause either: hence the test.",
+   "variants": [
+    {
+     "prompt": "\"Safety\" is declared very important by all airline passengers, but does not separate those who prefer one company. What do you conclude?",
+     "choices": [
+      "It is required of all, so it does not make the choice",
+      "It is not important, and can be forgotten",
+      "It should be the main message of the campaign",
+      "The passengers probably did not understand the question"
+     ],
+     "explain": "All companies are judged safe, so it does not decide. The day one is no longer, it would become decisive."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The campaign will run in the whole country at once. How can you still judge its effect on the brand?",
+   "choices": [
+    "Hold back a few comparable regions at the start",
+    "Compare with last year, the same month",
+    "Ask people whether the ad convinced them",
+    "Compare people who saw it with those who did not"
+   ],
+   "explain": "Those who saw the ad often differ: they watch more TV, or already buy you. A few regions served later give a fair comparison.",
+   "variants": [
+    {
+     "prompt": "In your regional test, the exposed regions are the big cities and the others the countryside. What is the risk?",
+     "choices": [
+      "The two would have moved differently anyway",
+      "The campaign costs more in the countryside",
+      "City people never answer brand surveys",
+      "There is none, if there are enough people"
+     ],
+     "explain": "A rival, a fashion or a season may hit cities first. Pair similar regions, then draw at random which one receives the campaign."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three weeks after the start of a brand campaign, sales have not moved. The CEO wants to stop. What do you show?",
+   "choices": [
+    "What was to be read at 3 weeks, and its result",
+    "A study showing that branding always pays off",
+    "The number of times the ad has been broadcast",
+    "The sales forecast, corrected upwards"
+   ],
+   "explain": "If people do not recognize the brand in the ad, stop or correct it. If they do, the rest was planned for later, in writing.",
+   "variants": [
+    {
+     "prompt": "Eighteen months after a big brand campaign, consideration, clean searches and full-price sales have not moved. What do you do?",
+     "choices": [
+      "Admit the failure, and look for its cause",
+      "Wait another year, since brands take time",
+      "Double the budget, as it must have been too low",
+      "Switch to an indicator that has gone up"
+     ],
+     "explain": "\"It takes time\" must have an end date, otherwise nothing can ever be judged. The calendar protects you in both directions."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The campaign starts in ten days, and no survey exists. What is the best use of a small budget?",
+   "choices": [
+    "A short measure now, the same again afterwards",
+    "A large and very detailed survey once it has ended",
+    "A survey during the campaign, at its peak",
+    "No survey, since it is too late to be useful"
+   ],
+   "explain": "Five questions before are worth more than fifty after. The starting level cannot be made up later: people do not remember what they used to think.",
+   "variants": [
+    {
+     "prompt": "Your \"before\" measure took place in December, during a big promotion. The \"after\" one will be in March. What is the problem?",
+     "choices": [
+      "The starting point was already unusual",
+      "March is always too late for a survey",
+      "Promotions make people refuse to answer",
+      "There is none: both waves are identical"
+     ],
+     "explain": "You would compare an excited month with a calm one, and the campaign would look useless. Compare with regions without the campaign, measured on the same dates."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Awareness +1, searches flat, full-price sales flat, but 3 image items up. The agency speaks of a \"clear success\". And you?",
+   "choices": [
+    "Not proven: the solid clues did not move",
+    "A success, since four indicators are rising",
+    "A failure, and the agency must be changed",
+    "A success for the image, a failure for sales"
+   ],
+   "explain": "Three items out of dozens may be chance, and +1 is noise. Several clues with different flaws should have moved together.",
+   "variants": [
+    {
+     "prompt": "Consideration is stable, but you sell more at full price, and clean searches rise by 15%. What do you say?",
+     "choices": [
+      "Encouraging, to be confirmed by the next wave",
+      "The brand is stable: only the survey counts",
+      "The brand is much stronger: raise the prices",
+      "The survey is wrong and can be abandoned"
+     ],
+     "explain": "Two independent clues out of three go the same way, and the survey may miss a small move. Say what is known, and what is still open."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "So, did it work?",
+   "scenario": "You direct the Nelda brand of tea. Tracker: 500 category buyers per wave, same questionnaire.\n\n- Knows Nelda: spring 52%, autumn 55%\n- Considers it: spring 21%, autumn 23%\n\nThe margin on a change is about ±6 points for \"knows\" and ±5 for \"considers\".\n\nBetween the two waves, you spent €400,000 on advertising. The CEO writes: \"So, did it work?\"",
+   "steps": [
+    {
+     "prompt": "What do these figures prove?",
+     "choices": [
+      "Nothing yet: both rises are within the noise",
+      "A gain of 3 points in awareness, due to the ads",
+      "A gain on both lines, but smaller than hoped",
+      "A failure, since €400,000 should bring much more"
+     ],
+     "feedback": "+3 for a margin of ±6, +2 for ±5. The rises may be real, but this survey is too small to see them."
+    },
+    {
+     "prompt": "What do you answer the CEO?",
+     "choices": [
+      "I cannot tell yet: here is how we will know",
+      "Yes, all the indicators of the brand are rising",
+      "No, the indicators have not really moved",
+      "It is too technical to be summed up in a message"
+     ],
+     "feedback": "\"Not proven\" is neither yes nor no. Give the next step and its date with it, otherwise it sounds like an excuse."
+    },
+    {
+     "prompt": "Which clue could help within the week?",
+     "choices": [
+      "Brand searches and full-price sales, by region",
+      "A second survey of 500 people, with new questions",
+      "The opinion of the sales team on the campaign",
+      "The number of people who saw the advertisement"
+     ],
+     "feedback": "They already exist and have other flaws than the survey. If they rise where advertising was heaviest, the case becomes more solid."
+    }
+   ],
+   "explain": "A small survey can miss a real effect. \"Not proven\" is not \"no effect\".",
+   "variants": [
+    {
+     "scenario": "You direct the Nelda brand of tea. Tracker: 2,000 category buyers per wave, same questionnaire.\n\n- Knows Nelda: spring 52%, autumn 53%\n- Considers it: spring 21%, autumn 27%\n\nThe margin on a change is about ±3 points for \"knows\" and ±2.6 for \"considers\".\n\nBetween the two waves, you spent €400,000 on advertising. The CEO writes: \"So, did it work?\"",
+     "steps": [
+      {
+       "prompt": "What do these figures show?",
+       "choices": [
+        "Consideration really moved, awareness did not",
+        "Awareness really moved, consideration did not",
+        "Both lines have really moved over the summer",
+        "Neither of the two lines has really moved"
+       ],
+       "feedback": "+6 for a margin of ±2.6: hard to explain by chance. +1 for ±3: nothing to say."
+      },
+      {
+       "prompt": "Can you say that the €400,000 caused this gain?",
+       "choices": [
+        "Not yet: something else may have changed too",
+        "Yes, since the rise is outside the margin",
+        "Yes, since advertising is meant for that",
+        "No, advertising never acts on consideration"
+       ],
+       "feedback": "The margin excludes chance, not other causes: a rival in trouble, a new flavor, a lower price. You need regions or a period without ads."
+      },
+      {
+       "prompt": "Which check do you launch first?",
+       "choices": [
+        "Compare regions with much and little advertising",
+        "Interview 2,000 more people with the same survey",
+        "Ask buyers if the advertising influenced them",
+        "Repeat the same campaign and see what happens"
+       ],
+       "feedback": "If the gain is concentrated where the ads ran, they become the best explanation. More interviews would only confirm the +6."
+      }
+     ],
+     "explain": "Two separate questions: is the change real, and who caused it? The margin only answers the first."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "An awareness campaign?",
+   "scenario": "Orvelo sells city bikes. Survey of buyers in the category:\n\n- Knows: Orvelo 60%, main rival 64%\n- Considers: Orvelo 9%, main rival 32%\n- Bought in the last 3 years: Orvelo 3%, main rival 8%\n\nThe agency recommends a large awareness campaign for €600,000.",
+   "steps": [
+    {
+     "prompt": "Where does Orvelo lose the most, compared with its rival?",
+     "choices": [
+      "Between knowing and considering",
+      "Between considering and buying",
+      "At the start: too few people know it",
+      "Everywhere in the same proportion"
+     ],
+     "feedback": "9 / 60 = 15%, against 32 / 64 = 50%. Then 3 / 9 = 33%, better than the 25% of the rival."
+    },
+    {
+     "prompt": "What do you think of the recommendation?",
+     "choices": [
+      "It treats a stage that is not the problem",
+      "It is right: awareness always comes first",
+      "It is right, but the budget is too low",
+      "It is wrong, since ads never sell bikes"
+     ],
+     "feedback": "60% already know the brand, almost as many as for the rival. Repeating the name will not tell them why to choose it."
+    },
+    {
+     "prompt": "What do you do before spending?",
+     "choices": [
+      "Find out why those who know it rule it out",
+      "Ask another agency for a cheaper campaign",
+      "Lower the price of all of the bikes by 10%",
+      "Run the campaign in half of the country"
+     ],
+     "feedback": "About 20 interviews with these people, then a question in the survey. The cause may be the price, the style, the shops, or a past defect."
+    }
+   ],
+   "explain": "These figures say where people leave, never why. The next euro goes to understanding.",
+   "variants": [
+    {
+     "scenario": "Orvelo sells city bikes. Survey of buyers in the category:\n\n- Knows: Orvelo 18%, main rival 64%\n- Considers: Orvelo 9%, main rival 32%\n- Bought in the last 3 years: Orvelo 3%, main rival 8%\n\nThe agency recommends a large awareness campaign for €600,000.",
+     "steps": [
+      {
+       "prompt": "Where does Orvelo lose the most, compared with its rival?",
+       "choices": [
+        "At the start: too few people know it",
+        "Between knowing and considering",
+        "Between considering and buying",
+        "Everywhere in the same proportion"
+       ],
+       "feedback": "18% against 64%. After that, 9 / 18 = 50% as for the rival, and 3 / 9 = 33%, a little better."
+      },
+      {
+       "prompt": "What do you think of the recommendation?",
+       "choices": [
+        "The direction is good, the amount is to be tested",
+        "It is wrong: consideration must always come first",
+        "It is perfect, and can be signed at once",
+        "It is wrong: the brand has too few buyers"
+       ],
+       "feedback": "Those who know it react well, so reaching more of them makes sense. But €600,000 in one go is a bet: a few cities first."
+      },
+      {
+       "prompt": "What must be checked before promising sales?",
+       "choices": [
+        "Whether the shops carry the bikes there",
+        "Whether the rival will change its logo",
+        "Whether the 18% is really 18% and not 19%",
+        "Whether the agency has won any awards"
+       ],
+       "feedback": "Making people want a bike they cannot find pays the rival. Presence and advertising go together."
+      }
+     ],
+     "explain": "The same three figures read as passages turn \"more awareness\" into a reasoned choice."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Minus nine points",
+   "scenario": "Since 2021, Calda (heating) has measured its brand each quarter by phone: 1,000 homeowners. To save money, the new supplier will work online.\n\nLast quarter by phone: 48% consider Calda.\nFirst quarter online: 39%.\n\nThe two surveys never ran at the same time. The sales of the quarter are normal.",
+   "steps": [
+    {
+     "prompt": "What do you write in the report?",
+     "choices": [
+      "New method: this figure cannot be compared",
+      "Consideration loses 9 points in one quarter",
+      "Consideration loses 9 points, to be confirmed",
+      "Consideration is about 43%, on average"
+     ],
+     "feedback": "The fall mixes the method, the season and perhaps a real move. No calculation separates them afterwards."
+    },
+    {
+     "prompt": "How do you repair the series?",
+     "choices": [
+      "Pay for one more phone wave alongside",
+      "Add 9 points to all the future online waves",
+      "Remove 9 points from the past phone waves",
+      "Wait a year for the figures to converge"
+     ],
+     "feedback": "Adding 9 assumes that the whole gap comes from the method, which is what you do not know. One wave in parallel measures it."
+    },
+    {
+     "prompt": "The parallel wave gives: phone 47%, online 40%. What do you conclude?",
+     "choices": [
+      "A break of about 7 points, a stable brand",
+      "A fall of 7 points, confirmed this time",
+      "A brand that is recovering after a bad quarter",
+      "Two bad surveys, which contradict each other"
+     ],
+     "feedback": "Same moment, two tools: the gap comes from the method. By phone, 48 then 47: nothing has moved. The two series can be linked."
+    }
+   ],
+   "explain": "Saving on the survey cost a quarter of blindness. The parallel run is part of the price of changing.",
+   "variants": [
+    {
+     "scenario": "Since 2021, Calda (heating) has measured its brand each quarter by phone: 1,000 homeowners. To save money, the new supplier will work online.\n\nLast quarter by phone: 48% consider Calda.\nFirst quarter online: 39%.\n\nFortunately, both surveys ran together last quarter: phone 48%, online 47%. Sales have fallen by 6% this quarter.",
+     "steps": [
+      {
+       "prompt": "What do you write in the report?",
+       "choices": [
+        "A probable real fall of about 8 points",
+        "A break of 9 points, due to the method",
+        "Nothing, since the method has changed",
+        "A fall of 1 point, within the margin"
+       ],
+       "feedback": "Online last quarter: 47%. Online now: 39%. Same tool, −8, for a margin of about ±4.4. The method explains only 1 point."
+      },
+      {
+       "prompt": "What do you look for first?",
+       "choices": [
+        "What changed for homeowners this quarter",
+        "A supplier who would give a better figure",
+        "A way to go back to the phone survey",
+        "The person who chose the online method"
+       ],
+       "feedback": "New rival, price, bad press, public aid: search by date and by region. Sales are falling too, so time matters."
+      },
+      {
+       "prompt": "Does the fall in sales come from the fall in consideration?",
+       "choices": [
+        "Possible, but both may share the same cause",
+        "Certain, since the two go down together",
+        "Impossible, since heating is only bought rarely",
+        "Certain in the other direction only"
+       ],
+       "feedback": "A rival’s promotion could lower both at once. The order of events and the regions will help to decide."
+      }
+     ],
+     "explain": "The parallel run paid for itself: it turned an endless debate on the method into an alert."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Behind everywhere",
+   "scenario": "Image survey for Brisa, a small brand of sun cream (8% of buyers), against Solane, the leader (40%).\n\n- Protects well: Brisa 14% (normal for its size: 15%), Solane 52% (normal for its size: 51%)\n- Pleasant to apply: Brisa 13% (normal for its size: 12%), Solane 41% (normal for its size: 44%)\n- Respects the sea: Brisa 21% (normal for its size: 10%), Solane 30% (normal for its size: 33%)\n- Good value: Brisa 9% (normal for its size: 11%), Solane 37% (normal for its size: 36%)\n\nYour intern concludes: \"We are behind everywhere.\"",
+   "steps": [
+    {
+     "prompt": "What do you answer?",
+     "choices": [
+      "We are behind in size, but ahead on the sea",
+      "That is right: Solane wins on all four items",
+      "That is wrong: Brisa wins on all four items",
+      "We should compare ourselves with a smaller brand"
+     ],
+     "feedback": "21% against 10% expected: more than double. The other three are close to what a brand of this size normally gets."
+    },
+    {
+     "prompt": "What do you do with \"Respects the sea\"?",
+     "choices": [
+      "Check that it matters when people choose",
+      "Make it the slogan as of tomorrow morning",
+      "Abandon it, since only 21% think so",
+      "Copy the message of Solane on this item"
+     ],
+     "feedback": "A difference is useful only if it weighs in the choice. Ask buyers, and see if it separates those who prefer Brisa."
+    },
+    {
+     "prompt": "Should \"Protects well\" become a priority?",
+     "choices": [
+      "No: it is at its normal level for the size",
+      "Yes: 14% against 52% is alarming",
+      "Yes: we must be first on every item",
+      "No: protection does not matter to buyers"
+     ],
+     "feedback": "It will grow with the number of buyers. However, check that nobody doubts it: for a sun cream, a doubt would be fatal."
+    }
+   ],
+   "explain": "Reading an image table without correcting for size always leads to imitating the leader.",
+   "variants": [
+    {
+     "scenario": "Image survey for Brisa, a small brand of sun cream (8% of buyers), against Solane, the leader (40%).\n\n- Protects well: Brisa 14% (normal for its size: 15%), Solane 52% (normal for its size: 51%)\n- Pleasant to apply: Brisa 5% (normal for its size: 12%), Solane 41% (normal for its size: 44%)\n- Respects the sea: Brisa 11% (normal for its size: 10%), Solane 30% (normal for its size: 33%)\n- Good value: Brisa 9% (normal for its size: 11%), Solane 37% (normal for its size: 36%)\n\nYour intern concludes: \"We are behind everywhere.\"",
+     "steps": [
+      {
+       "prompt": "What do you see that the intern has not seen?",
+       "choices": [
+        "A real weakness: \"Pleasant to apply\"",
+        "A real strength: \"Respects the sea\"",
+        "A real weakness: \"Protects well\"",
+        "Nothing: everything is explained by the size"
+       ],
+       "feedback": "5% against 12% expected: less than half. The other items are near their expected level."
+      },
+      {
+       "prompt": "What do you do first?",
+       "choices": [
+        "Have the cream tried blind, against Solane",
+        "Launch ads saying that it is pleasant",
+        "Lower the price, to make up for it",
+        "Remove this item from the next survey"
+       ],
+       "feedback": "Is it the product or its reputation? If it is sticky, advertising will not fix it. If it is not, an outdated image can be corrected."
+      },
+      {
+       "prompt": "In the blind test, both creams are rated equally. What do you conclude?",
+       "choices": [
+        "The product is fine, its reputation is not",
+        "The survey was wrong from the beginning",
+        "The formula must be changed all the same",
+        "Solane has a less pleasant cream than ours"
+       ],
+       "feedback": "People react to the name or to a former formula. Samples and demonstrations will change minds better than a claim."
+      }
+     ],
+     "explain": "The gap from the expected level points at the real problem, then a test says if it is the product or the image."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Six cities against six",
+   "scenario": "Vanto (luggage) tests a brand campaign: 6 cities receive it, 6 similar ones, chosen by drawing lots, do not. Consideration, 1,500 buyers in each group and each wave:\n\n- With campaign: before 24%, after 3 months 33%\n- Without: before 24%, after 3 months 26%\n\nMargin on the difference of changes: about ±4.5 points.\n\nThe national version would cost €2 million.",
+   "steps": [
+    {
+     "prompt": "What gain do you attribute to the campaign?",
+     "choices": [
+      "About 7 points",
+      "About 9 points",
+      "About 2 points",
+      "About 33 points"
+     ],
+     "feedback": "(33 − 24) − (26 − 24) = 7, more than the margin of ±4.5. The true effect is probably between 3 and 11 or so."
+    },
+    {
+     "prompt": "Is that enough to spend €2 million?",
+     "choices": [
+      "No: what a point brings must be estimated",
+      "Yes: the effect on the brand is proven",
+      "No: a test in 6 cities never proves anything",
+      "Yes: a rise of 9 points cannot be refused"
+     ],
+     "feedback": "The brand moved, but does it pay? Look at sales and full-price sales in the same cities, even if they are less precise."
+    },
+    {
+     "prompt": "In the 6 cities, sales have not moved yet. What do you propose?",
+     "choices": [
+      "Extend to a few cities, with a date for sales",
+      "Give up, since only sales really count",
+      "Go national, since sales will surely follow",
+      "Change the indicator presented to the CEO"
+     ],
+     "feedback": "A suitcase is bought every few years: three months are short. Say when sales should move, and keep cities without the campaign until then."
+    }
+   ],
+   "explain": "Test with a comparison, then translation into money, then extension in stages.",
+   "variants": [
+    {
+     "scenario": "Vanto (luggage) tests a brand campaign: 6 cities receive it, 6 similar ones, chosen by drawing lots, do not. Consideration, 1,500 buyers in each group and each wave:\n\n- With campaign: before 24%, after 3 months 29%\n- Without: before 24%, after 3 months 28%\n\nMargin on the difference of changes: about ±4.5 points.\n\nThe national version would cost €2 million.",
+     "steps": [
+      {
+       "prompt": "What gain do you attribute to the campaign?",
+       "choices": [
+        "None visible: 1 point, for ±4.5",
+        "About 5 points, which is a clear success",
+        "About 4 points, just at the limit",
+        "Minus 4 points: the campaign did harm"
+       ],
+       "feedback": "(29 − 24) − (28 − 24) = 1. Consideration rose everywhere: a season, a fashion, or the holidays coming."
+      },
+      {
+       "prompt": "The agency insists: \"+5 points in three months!\" What do you reply?",
+       "choices": [
+        "The cities without ads gained 4 as well",
+        "The survey is not reliable enough to judge",
+        "We were hoping for at least 10 points",
+        "The agency is not allowed to see the results"
+       ],
+       "feedback": "The fact is enough, without a quarrel. That is precisely why the six other cities were kept aside."
+      },
+      {
+       "prompt": "What do you do with the €2 million?",
+       "choices": [
+        "Hold them, and find out why it did not work",
+        "Spend them, as a national campaign works better",
+        "Spend them on the same ad, but for six months",
+        "Return them to finance, and stop advertising"
+       ],
+       "feedback": "Was the brand recognized in the ad? Was the pressure high enough? The answer decides whether to correct the ad or the plan."
+      }
+     ],
+     "explain": "Without the six other cities, €2 million would have left on the strength of a season."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Everyone is looking for us",
+   "scenario": "Every Monday, the CEO of Tamaro (running shoes) looks at Google searches for \"Tamaro\". They were stable for a year. This month: +70%.\n\nThe words typed with the name:\n- \"tamaro recall\": 38% of searches\n- \"tamaro sole problem\": 14%\n- \"tamaro reviews\": 11%\n- others: 37%\n\nThe CEO wants to double production.",
+   "steps": [
+    {
+     "prompt": "What does this jump say?",
+     "choices": [
+      "People are worried about a defect",
+      "The brand is becoming fashionable",
+      "The advertising is finally paying off",
+      "The searches come from competitors"
+     ],
+     "feedback": "More than half of the searches speak of a recall or a problem. A rising curve is not always good news."
+    },
+    {
+     "prompt": "What do you tell the CEO about production?",
+     "choices": [
+      "Nothing more to produce: a problem to handle",
+      "Double it, since interest is interest",
+      "Increase it by 70%, like the searches",
+      "Wait for a month before talking about it"
+     ],
+     "feedback": "Producing more of a disputed model would add to the losses. The subject for today is the safety and information of buyers."
+    },
+    {
+     "prompt": "Which indicator do you give the CEO from now on?",
+     "choices": [
+      "Searches that show a buying interest only",
+      "Total searches, but smoothed over three months",
+      "No more searches, since they are misleading",
+      "Searches for the brand and for all its rivals"
+     ],
+     "feedback": "\"Tamaro shoes\", \"price\", \"size\": sorted, this curve becomes useful again. The problem words deserve their own alert."
+    }
+   ],
+   "explain": "Before commenting on a curve, read what people typed.",
+   "variants": [
+    {
+     "scenario": "Every Monday, the CEO of Tamaro (running shoes) looks at Google searches for \"Tamaro\". They were stable for a year. This month: +25%.\n\nThe words typed with the name:\n- \"tamaro trail shoes\": 30% of searches\n- \"tamaro price\": 18%\n- \"tamaro size guide\": 12%\n- \"tamaro login\": 5%\n- others: 35%\n\nThe rival with a similar name has done nothing special.\n\nThe CEO wants to double production.",
+     "steps": [
+      {
+       "prompt": "What does this rise say?",
+       "choices": [
+        "A real buying interest, to be cross-checked",
+        "A problem with the product, to be handled",
+        "A simple use by existing customers",
+        "Nothing at all: searches never count"
+       ],
+       "feedback": "Product, price, size: words of people who are about to choose. The clean demand is growing."
+      },
+      {
+       "prompt": "Is it enough to double production?",
+       "choices": [
+        "No: +25% of searches is not +100% of sales",
+        "Yes: searches always come before sales",
+        "Yes: running out of stock is worse than a surplus",
+        "No: production never depends on demand"
+       ],
+       "feedback": "It is a clue on direction, not a quantity. What happened to orders the last times searches rose?"
+      },
+      {
+       "prompt": "Which check is the most useful now?",
+       "choices": [
+        "See if sales followed past rises, and when",
+        "Survey 1,000 people on their love of the brand",
+        "Ask Google for the names of the searchers",
+        "Compare with searches for running in general over ten years"
+       ],
+       "feedback": "If sales followed twice, about six weeks later, you can size a reasonable increase. If they never did, wait for orders."
+      }
+     ],
+     "explain": "A clean signal, checked against the past, then a proportionate decision."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1337 @@
+{
+ "unit": {
+  "id": "mkt-product-1",
+  "subjectId": "marketing",
+  "topic": "marketing-produit",
+  "world": "marketing-w11",
+  "title": "Product marketing: why we win or lose",
+  "description": "Expert level: win-loss interviews, indecision, messages by segment, adoption, net gain of a launch, retirement and innovation"
+ },
+ "cards": [
+  {
+   "slug": "win-loss-interview",
+   "level": "avance",
+   "term": "Win-loss interview",
+   "definition": "A talk with a buyer a few weeks after their choice, whether they chose you or not, led by someone other than the seller. Follow the story of the decision, not a list of qualities.",
+   "example": "\"What happened the day you decided to look for a solution? Who did you see first?\"",
+   "alts": [
+    "Asking recent buyers how they really decided, in order to understand sales and defeats."
+   ]
+  },
+  {
+   "slug": "recorded-loss-reason",
+   "level": "avance",
+   "term": "Loss reason noted by sales",
+   "definition": "The box ticked in the sales tool after a defeat. It gives the version of the seller, often \"price\" or \"timing\", which hurts nobody. Useful for counting, not enough for deciding.",
+   "example": "Tool: 60% \"price\". Interviews: the price was accepted, but the return was not proven.",
+   "alts": [
+    "The official explanation of a defeat, entered by the person who lost the deal."
+   ]
+  },
+  {
+   "slug": "no-decision-loss",
+   "level": "avance",
+   "term": "Loss to no decision",
+   "definition": "The buyer chooses nobody and keeps things as they are, from habit or from fear of making a mistake. It must be counted apart from defeats against a rival: the remedy is different.",
+   "example": "100 lost deals: 35 to rivals, 65 with no decision. A comparison sheet will help with 35.",
+   "alts": [
+    "A sale that dies because the client changes nothing, not because a rival wins."
+   ]
+  },
+  {
+   "slug": "two-win-rates",
+   "level": "avance",
+   "term": "Two win rates",
+   "definition": "Sales won out of all closed deals, and sales won out of those where someone was chosen. The first shows the difficulty of getting a decision, the second your strength against rivals.",
+   "example": "30 won, 20 to rivals, 50 undecided: 30% overall, 60% against rivals.",
+   "alts": [
+    "Calculating success with and without the deals in which the buyer chose nobody."
+   ]
+  },
+  {
+   "slug": "win-rate-by-slice",
+   "level": "avance",
+   "term": "Win rate by slice",
+   "definition": "Breaking down wins by type of client, rival and origin of the contact. A falling total may come from a new mix of deals, with no loss of strength in any slice.",
+   "example": "Small firms 40%, large ones 15%. More large ones this quarter: the total falls.",
+   "alts": [
+    "Studying success group by group, before concluding that the sales team performs worse."
+   ]
+  },
+  {
+   "slug": "trigger-event",
+   "level": "avance",
+   "term": "Trigger event",
+   "definition": "What makes someone start looking now, after months of putting up with the problem: a new boss, an inspection, a breakdown, a hire. It tells when and where to show up.",
+   "example": "Payroll software: most searches start after a mistake on a pay slip.",
+   "alts": [
+    "The precise fact that turns an accepted nuisance into an active search for a solution."
+   ]
+  },
+  {
+   "slug": "fear-of-mistake",
+   "level": "avance",
+   "term": "Buyer’s fear of a mistake",
+   "definition": "A convinced buyer can still freeze, for fear of being blamed. Repeating the benefits makes it worse. Reduce the choice, recommend clearly, and limit the risk.",
+   "example": "\"For your case, take this one. If the first month fails, you leave with no fee.\"",
+   "alts": [
+    "Hesitation due to the personal risk of choosing badly, not to a lack of interest."
+   ]
+  },
+  {
+   "slug": "stable-core-adapted-proof",
+   "level": "avance",
+   "term": "Same core, adapted proof",
+   "definition": "One promise for the whole company; what changes by segment is the problem described, the example and the evidence. Rewriting the promise for each group makes the brand unreadable.",
+   "example": "Core: \"close your books in one day\". Shops: stock example. Clinics: insurance example.",
+   "alts": [
+    "Keeping a single main message, and varying illustrations according to the audience."
+   ]
+  },
+  {
+   "slug": "claim-you-can-own",
+   "level": "avance",
+   "term": "Claim that rivals cannot copy",
+   "definition": "A useful test for a message: put the name of a rival in its place. If it is still true, it says nothing in your favor. Look for a fact that matters to the buyer and that you alone can show.",
+   "example": "\"Simple and powerful\" fits everyone. \"Live in 4 days, or it is free\" does not.",
+   "alts": [
+    "Checking that a sentence would become false if a competitor signed it."
+   ]
+  },
+  {
+   "slug": "retelling-test",
+   "level": "avance",
+   "term": "Retelling test",
+   "definition": "Show a page for a few seconds to people in the target, hide it, then ask what is sold, to whom, and why. Their words matter more than their opinion of the text.",
+   "example": "8 out of 10 say \"a kind of calendar\". You sell quality control: rewrite the title.",
+   "alts": [
+    "Asking a reader to explain your offer in their own words, to see what they understood."
+   ]
+  },
+  {
+   "slug": "honest-comparison-sheet",
+   "level": "avance",
+   "term": "Honest comparison sheet",
+   "definition": "One page per rival for the sales team: when we win, when we lose, the question to ask, the proof to show. It admits their strengths, otherwise the first client who knows them stops believing.",
+   "example": "\"Over 500 users, they do better: do not fight there.\"",
+   "alts": [
+    "A guide against a competitor that also says in which cases it is the better choice."
+   ]
+  },
+  {
+   "slug": "launch-result-chain",
+   "level": "avance",
+   "term": "Launch result chain",
+   "definition": "Setting before launch what must happen in order: told, tried, used again, paid. Each has a figure and a date. Articles and applause belong to the first link only.",
+   "example": "Day 30: 40% of clients informed, 15% have tried. Day 90: 8% use it each week.",
+   "alts": [
+    "Planning the successive proofs of a successful release, up to use and income."
+   ]
+  },
+  {
+   "slug": "adoption-breakdown",
+   "level": "avance",
+   "term": "Adoption breakdown",
+   "definition": "Among those for whom it is meant: how many have seen the feature, tried it, and use it again. The weakest passage says whether to work on visibility, on ease or on value.",
+   "example": "Seen 20%, tried 60% of them, used again 70% of them: it is good, but hidden.",
+   "alts": [
+    "Cutting the use of a new function into steps, so as to know what blocks it."
+   ]
+  },
+  {
+   "slug": "sales-ramp",
+   "level": "avance",
+   "term": "Sales team take-up",
+   "definition": "The share of sellers who really present the new offer, and how long before their first sale. A launch often fails there: a training session attended is not an offer proposed.",
+   "example": "40 sellers trained, 9 have quoted it after two months: that is the first problem.",
+   "alts": [
+    "Following how many salespeople actually propose the novelty to their clients."
+   ]
+  },
+  {
+   "slug": "net-launch-gain",
+   "level": "avance",
+   "term": "Net gain of a launch",
+   "definition": "Margin of the new product, minus margin lost on your own products that it replaces, minus launch costs. Sales alone make it look bigger than it is.",
+   "example": "€500,000 of margin, €180,000 taken from the old range, €120,000 of launch: €200,000.",
+   "alts": [
+    "What a novelty really adds, once you remove what it takes from your other offers."
+   ]
+  },
+  {
+   "slug": "hidden-cost-of-range",
+   "level": "avance",
+   "term": "Hidden cost of an old product",
+   "definition": "What an aging item takes up without anyone seeing it: support, stock, updates, training, attention. Its margin on paper may hide a loss, or it may be bringing in other purchases.",
+   "example": "Margin €60,000. Support, stock and updates: €85,000. But 30% of its buyers buy a refill.",
+   "alts": [
+    "All the work absorbed by an old reference and missing from its apparent profit."
+   ]
+  },
+  {
+   "slug": "retirement-plan",
+   "level": "avance",
+   "term": "Product retirement plan",
+   "definition": "Who is affected, what replaces it, dates of last sale and end of support, contracts, data, spare parts, and messages in the right order: teams, big clients, everyone.",
+   "example": "Last sale in March, support until December next year, assisted transfer to the new version.",
+   "alts": [
+    "Organizing the end of an offer: replacement, calendar, commitments and announcements."
+   ]
+  },
+  {
+   "slug": "problem-behind-request",
+   "level": "avance",
+   "term": "Problem behind the request",
+   "definition": "A client asks for a solution; look for the situation that creates the need. Then count how many others live it, and what it costs them. The loudest is not the most representative.",
+   "example": "\"I want an Excel export\" becomes \"my boss does not have access to the figures\".",
+   "alts": [
+    "Going back from the function demanded to the difficulty met, before building anything."
+   ]
+  },
+  {
+   "slug": "behavioral-demand-test",
+   "level": "avance",
+   "term": "Demand test by commitment",
+   "definition": "Before building, propose the offer and measure an act that costs something: deposit, appointment, signed order, data provided. \"I would buy it\" costs nothing and predicts little.",
+   "example": "300 people \"interested\", 11 leave a €50 deposit. Say honestly that it does not exist yet.",
+   "alts": [
+    "Measuring interest in a future product by what people do, not by what they say."
+   ]
+  },
+  {
+   "slug": "innovation-mix",
+   "level": "avance",
+   "term": "Innovation mix",
+   "definition": "Sharing effort between improving what exists, extending to nearby needs, and trying the unknown. Each has its own criteria: asking a bold idea for a precise return kills it at once.",
+   "example": "Example of a split: 70% improvement, 20% nearby, 10% new. The right mix depends on the sector.",
+   "alts": [
+    "Dividing resources between safe improvements and riskier bets, with different yardsticks."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "120 closed deals: 24 won, 8 lost to rivals, 88 with no decision. What do your two win rates say?",
+   "choices": [
+    "20% overall, 75% against rivals: help them decide",
+    "20% overall, 75% against rivals: beat the rivals",
+    "25% overall, 20% against rivals: beat the rivals",
+    "75% overall, 20% against rivals: all is well"
+   ],
+   "explain": "24 / 120 = 20%, 24 / 32 = 75%. Rivals hardly ever beat you. The opponent is the client who changes nothing.",
+   "variants": [
+    {
+     "prompt": "120 closed deals: 24 won, 72 lost to rivals, 24 with no decision. What do your two win rates say?",
+     "choices": [
+      "20% overall, 25% against rivals: beat the rivals",
+      "20% overall, 25% against rivals: help them decide",
+      "25% overall, 75% against rivals: help them decide",
+      "75% overall, 25% against rivals: all is well"
+     ],
+     "explain": "24 / 120 = 20%, 24 / 96 = 25%. Same overall rate as a company blocked by indecision, but here clients do decide, for someone else."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Small firms: 40% of deals won, large ones: 15%. Last quarter: 80 small and 20 large. This quarter: 40 small and 60 large, same rates. What happens to the total?",
+   "choices": [
+    "It falls from 35% to 25%, with no loss of strength",
+    "It stays at 27.5%, since both of the rates have not moved",
+    "It falls from 40% to 15%: the team is weaker",
+    "It rises, since the large ones bring in more"
+   ],
+   "explain": "32 + 3 = 35 wins, then 16 + 9 = 25. Only the mix has changed. The real question: is the large segment worth the effort?",
+   "variants": [
+    {
+     "prompt": "Last quarter: 50 small firms (50% won) and 50 large (20%). This quarter: 80 small (45%) and 20 large (15%). What happens?",
+     "choices": [
+      "The total rises to 39%, but each slice gets worse",
+      "The total rises to 39%: the team is progressing",
+      "The total falls to 30%: the team is declining",
+      "The total stays at 35%, and each slice is stable"
+     ],
+     "explain": "25 + 10 = 35, then 36 + 3 = 39. The progress comes only from having more small firms. Behind it, you lose 5 points everywhere."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "New feature: 20% of the target has seen it, 60% of them tried it, 70% of those use it again. Where do you act?",
+   "choices": [
+    "On visibility: the rest works",
+    "On ease: too few people try it",
+    "On value: too few people return",
+    "Everywhere: only 8% of them use it"
+   ],
+   "explain": "0.2 × 0.6 × 0.7 = 8%. With 80% informed and the same behavior, it would be 34%. No need to touch the feature.",
+   "variants": [
+    {
+     "prompt": "New feature: 80% of the target has seen it, 60% of them tried it, 10% of those use it again. Where do you act?",
+     "choices": [
+      "On value: people try, then drop it",
+      "On visibility: more announcements are needed",
+      "On ease: too few people dare to try it",
+      "Nowhere: 60% of trials is excellent"
+     ],
+     "explain": "0.8 × 0.6 × 0.1 = 5%. Announcing it more would mean disappointing more people. Talk to those who tried it once."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "New product: 4,000 sales, €50 of margin each. 35% come from your old model (€40 of margin). Launch: €60,000. What is the net gain?",
+   "choices": [
+    "€84,000",
+    "€140,000",
+    "€200,000",
+    "€130,000"
+   ],
+   "explain": "200,000 − (1,400 × 40) − 60,000 = €84,000. Less than half of the margin announced at the launch party.",
+   "variants": [
+    {
+     "prompt": "New product: 3,000 sales, €60 of margin each. 70% come from your old model (€55 of margin). Launch: €50,000. What is the net gain?",
+     "choices": [
+      "€14,500",
+      "€130,000",
+      "€64,500",
+      "€180,000"
+     ],
+     "explain": "180,000 − (2,100 × 55) − 50,000 = €14,500. The product mostly replaces another. Useful if a rival was about to take these customers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An old printer: margin €60,000, but support €45,000, stock €25,000, updates €15,000. Of its 400 buyers, 30% also buy €250 of margin in ink. What do you conclude?",
+   "choices": [
+    "A small gain of €5,000, thanks to the ink",
+    "A clear loss of €25,000, so stop it right away",
+    "A gain of €60,000, so keep it as it is",
+    "A gain of €90,000, with the ink added"
+   ],
+   "explain": "60 − 85 = −25, + (120 × 250 = 30) = +5. The two hidden sides cancel out. Would these clients buy the ink with another printer?",
+   "variants": [
+    {
+     "prompt": "An old printer: margin €60,000, but support €45,000, stock €25,000, updates €15,000. Of its 400 buyers, 30% also buy €120 of margin in ink. What do you conclude?",
+     "choices": [
+      "A loss of about €10,600, even with the ink",
+      "A gain of about €14,400, thanks to the ink",
+      "A gain of about €74,400, with the ink added",
+      "A loss of about €25,000, as ink does not count"
+     ],
+     "explain": "60 − 85 = −25, + (120 × 120 = 14.4) = −10.6. Before stopping it: which of these costs will really disappear?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "40 sellers were trained on the new offer. 9 have proposed it, and these sell 2.5 a month each. The target is 60 sales a month. Where is the lever?",
+   "choices": [
+    "Getting 15 more sellers to propose it",
+    "Asking the 9 to sell almost seven a month",
+    "Training the 40 a second time, in the same way",
+    "Spending more on advertising for the offer"
+   ],
+   "explain": "9 × 2.5 = 22.5. With 24 sellers at the same pace: 60. First ask the 31 others why they do not propose it.",
+   "variants": [
+    {
+     "prompt": "30 sellers, all of whom propose the new offer. Together they sell 12 a month; the target is 60. Where is the problem?",
+     "choices": [
+      "In the offer, its target or its message",
+      "In the number of sellers who take part",
+      "In the training, which was not attended",
+      "In the monthly target, which is too low"
+     ],
+     "explain": "Everyone proposes it and clients say no: 0.4 sales per seller. More effort will not change that. Listen to the refusals."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two ideas shown to 600 people each. A: 420 say \"I would buy it\", 6 leave a €50 deposit. B: 180 say so, 48 leave the deposit. Which one do you keep?",
+   "choices": [
+    "B: 8% commit, against 1% for A",
+    "A: 70% want it, against 30% for B",
+    "A, but with a lower deposit of €10",
+    "Neither: 48 people is far too few"
+   ],
+   "explain": "48 / 600 = 8% and 6 / 600 = 1%. Saying yes is polite and free, a deposit is not. Look also at who the 48 are.",
+   "variants": [
+    {
+     "prompt": "On a page read by 600 people of your target, 48 leave a refundable €50 deposit. The target counts 20,000 people. What do you say to finance?",
+     "choices": [
+      "Up to 1,600 sales in theory, fewer in real life",
+      "Exactly 1,600 sales in the first year",
+      "20,000 sales, since the whole target is concerned",
+      "Nothing: a deposit never leads to a purchase"
+     ],
+     "explain": "8% × 20,000 = 1,600, if everyone sees the offer and confirms. The deposit is refundable and your 600 visitors may be the keenest. Give a range."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Of 100 deals lost, the sales tool says \"price\" for 60. In interviews with 20 of these 60, only 5 confirm it. What is the best estimate for price?",
+   "choices": [
+    "About 15 deals out of 100",
+    "60 deals out of the 100",
+    "5 deals out of the 100",
+    "About 25 deals out of 100"
+   ],
+   "explain": "5 / 20 = 25%, applied to 60 = 15. With 20 interviews, the figure remains rough, but it is far from 60. A discount would miss the point.",
+   "variants": [
+    {
+     "prompt": "Of 100 deals lost, the sales tool says \"price\" for 40. In interviews with 20 of these 40, 16 confirm it. What do you conclude?",
+     "choices": [
+      "The price is a real subject, in about 32 deals",
+      "The sales tool is nearly always wrong about prices",
+      "The price must be cut by 40% for everybody",
+      "The price counts in exactly 16 of the deals"
+     ],
+     "explain": "16 / 20 = 80%, × 40 = 32. This time the tool is right. Too expensive compared with what: a rival, the budget, the benefit?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Who should conduct the interviews with clients who said no?",
+   "choices": [
+    "Someone who did not take part in the sale",
+    "The seller, who knows the case best",
+    "The sales director, for more weight",
+    "Nobody: a written form sent by email is just as good"
+   ],
+   "explain": "In front of the seller, people are polite, or resume the negotiation. A neutral person hears things that nobody would write.",
+   "variants": [
+    {
+     "prompt": "How do you begin an interview with a buyer who chose a rival?",
+     "choices": [
+      "Tell me how this project began for you",
+      "Why did you not choose our solution?",
+      "What do you think of our prices, on a scale of 1 to 5?",
+      "What would make you change your mind today?"
+     ],
+     "explain": "The story brings back facts, people and dates. \"Why not us?\" gets a tidy reason, made up afterwards."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You only interview clients you lost. What do you miss?",
+   "choices": [
+    "What makes you win, and must not be broken",
+    "Nothing: only defeats can teach something",
+    "The opinion of the sellers on these clients",
+    "The exact price paid to the competitor"
+   ],
+   "explain": "You may \"correct\" what the others chose you for. Interview both, and compare the stories.",
+   "variants": [
+    {
+     "prompt": "Eight interviews, and three buyers mention the same confusing demonstration. What do you do?",
+     "choices": [
+      "Check it in other deals, and test a new version",
+      "Wait for 400 interviews, to be statistically sure",
+      "Announce that 37.5% of defeats come from there",
+      "Ignore it, since five people did not mention it"
+     ],
+     "explain": "Interviews reveal causes, they do not measure their share. Three times is enough for a lead that can be checked cheaply."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Sales demands a 15% price cut: \"60% of our defeats are due to price.\" What do you do first?",
+   "choices": [
+    "Call about fifteen of these clients back",
+    "Grant 15%, since the figure is clear",
+    "Grant 7%, so as to find a compromise",
+    "Refuse, since sellers always say that about prices"
+   ],
+   "explain": "\"Price\" may mean \"I did not see what I would gain\". A cut applies to all clients, including those who were paying without complaint.",
+   "variants": [
+    {
+     "prompt": "How do you make the reasons noted in the tool more useful?",
+     "choices": [
+      "Ask for the rival, the step, and what the client said",
+      "Add about thirty more reasons to the drop-down list of the tool",
+      "Remove the field, since it is often wrong",
+      "Make the \"price\" reason impossible to select"
+     ],
+     "explain": "Facts are harder to embellish than a cause. The list remains a counter: interviews explain it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two thirds of your defeats end with no decision. The team is preparing a file against your main rival. What do you say?",
+   "choices": [
+    "It handles the minority: work on indecision too",
+    "Excellent: there is always a rival behind a defeat",
+    "It should cover all of the rivals, not one",
+    "It is useless, since rivals never matter"
+   ],
+   "explain": "For these clients, the choice is not you or the other, but moving or not. Quantify the cost of waiting, and reduce the risk of change.",
+   "variants": [
+    {
+     "prompt": "How do you recognize a deal that will probably end with no decision?",
+     "choices": [
+      "Nobody can say what happens if nothing changes",
+      "The client asks a lot of questions on the price",
+      "The client also receives two of your competitors",
+      "The client wants to speak to another customer"
+     ],
+     "explain": "Comparing, negotiating and checking are signs of a real project. The absence of consequences is the sign of a project that can wait forever."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The committee looks at a single win rate: 22%, stable. What do you add?",
+   "choices": [
+    "The share of deals that end with no decision",
+    "The number of calls made by each seller",
+    "The win rate, with one more decimal place",
+    "The win rate of the best and of the worst seller"
+   ],
+   "explain": "22% may hide two opposite companies: one beaten by its rivals, the other by the hesitation of its clients.",
+   "variants": [
+    {
+     "prompt": "Sales now closes sleeping deals at the end of each month. The overall win rate falls from 30% to 21%; it remains 58% against rivals. What do you conclude?",
+     "choices": [
+      "We are counting better, not selling worse",
+      "The team is losing its strength against rivals",
+      "Sleeping deals should remain open for longer",
+      "The product has become less attractive"
+     ],
+     "explain": "The deals were already lost, but invisible. The rate against rivals has not moved. Explain the change of counting before anyone panics."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The win rate falls from 32% to 24%. The CEO suspects the sales team. What do you look at first?",
+   "choices": [
+    "Each type of client, before and after",
+    "The working hours of the sales team",
+    "The sector average for the same period",
+    "The number of new sellers since January"
+   ],
+   "explain": "A campaign that brings in many small, unsuitable contacts lowers the average without anyone selling worse. The cause may even be yours.",
+   "variants": [
+    {
+     "prompt": "Against Kelvo, you win 55% of deals. Against Orix, 12%. You meet Orix twice as often as last year. What do you do?",
+     "choices": [
+      "Find out why we meet Orix, and on which clients",
+      "Ask the sellers to work harder against Orix",
+      "Copy the offer of Orix as closely as the law permits",
+      "Announce that Kelvo is no longer a competitor"
+     ],
+     "explain": "Perhaps your ads now attract its favorite clients. Avoiding a bad fight is sometimes simpler than winning it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You sell fire doors. Buyers say: \"We had needed them for years.\" What do you ask?",
+   "choices": [
+    "What happened the week you started looking",
+    "How much you were ready to pay for them",
+    "Which brands of fire door you knew at the time",
+    "Why you waited so long before calling us"
+   ],
+   "explain": "An inspection, building work, a fire next door: this is the moment to be present. The need existed; the trigger decided.",
+   "variants": [
+    {
+     "prompt": "Most of your clients start looking for accounting software just after hiring their first employee. What do you do with that?",
+     "choices": [
+      "Be present where hiring is prepared",
+      "Wait for them to have ten employees",
+      "Advertise to all companies, all year round",
+      "Ask them to look for software earlier"
+     ],
+     "explain": "Guides on the first hire, partners who help with it, ads for these words: you arrive at the right time instead of shouting all year."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The buyer says: \"I am convinced, but let me look at four more solutions.\" The seller repeats the advantages. What would you advise?",
+   "choices": [
+    "Recommend one option, and limit the risk",
+    "Send a longer document on all of the benefits",
+    "Offer a discount if they sign today",
+    "Present the entire range once again"
+   ],
+   "explain": "They no longer doubt the product, but themselves. More information adds more doubt. Take part of the responsibility: a clear opinion, a trial, a way out.",
+   "variants": [
+    {
+     "prompt": "Which offer best reduces the fear of being wrong?",
+     "choices": [
+      "A two-month start on one site, with a free exit",
+      "A 10% discount on a three-year contract",
+      "A complete list of the 200 functions of the product",
+      "A film showing the history of the company"
+     ],
+     "explain": "The mistake becomes small and reversible. The discount lowers the price of a mistake that remains large."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The hospital team wants \"the caring platform\", the factory team \"the ruthless platform\". Same product. What do you decide?",
+   "choices": [
+    "One promise, with proof and examples for each",
+    "Each team its own slogan, since it knows its clients",
+    "A neutral slogan, which means nothing to anyone",
+    "Two brands, with two separate websites"
+   ],
+   "explain": "A person can change sector, read the press, visit your site: they must recognize you. The example of the hospital does the rest.",
+   "variants": [
+    {
+     "prompt": "In a new segment, the core promise \"save time\" leaves people indifferent: they pay by the hour and fear mistakes. What do you do?",
+     "choices": [
+      "Check if the product meets their need, then the core",
+      "Repeat \"save time\", but louder and more often",
+      "Add \"without mistakes\" in small print to the page",
+      "Promise zero mistakes, since that is what they want"
+     ],
+     "explain": "Adapting the proof is not enough if the benefit itself does not count. Either another real benefit fits, or it is not your segment."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your title: \"The innovative solution that simplifies your daily life.\" What is the quickest test?",
+   "choices": [
+    "Put the name of a rival in it: still true?",
+    "Ask the team if they like it",
+    "Translate it into three other languages",
+    "Count the number of words that it contains"
+   ],
+   "explain": "It would suit a bank, a vacuum cleaner and a rival. Say what it does, for whom, and with which verifiable fact.",
+   "variants": [
+    {
+     "prompt": "Only you can say \"designed in our own workshop in Lille\". Buyers do not care. Is it a good claim?",
+     "choices": [
+      "No: being unique is not enough, it must matter",
+      "Yes: no competitor will be able to copy it",
+      "Yes, provided that it is written in large print",
+      "No: a place name must never be in a claim"
+     ],
+     "explain": "Two conditions: true for you alone, and useful to the buyer. Perhaps the workshop allows repairs within 48 hours: that is the benefit."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You show the new page to ten people: \"Do you like it?\" Nine say yes. What did you learn?",
+   "choices": [
+    "Almost nothing about what they understood",
+    "That the page is ready to be put online",
+    "That one person in ten will never buy",
+    "That the new page is much better than the old one"
+   ],
+   "explain": "People like a page and are wrong about the product. Hide it and ask: what is it, who is it for, why this one?",
+   "variants": [
+    {
+     "prompt": "Who should take part in the retelling test for a page aimed at pharmacists?",
+     "choices": [
+      "Pharmacists who do not know you",
+      "Colleagues from other departments",
+      "Clients who have used it for years",
+      "Students paid to answer surveys"
+     ],
+     "explain": "Colleagues and clients complete the gaps with what they already know. Students do not know the job. Five to eight strangers from the target show the main misunderstandings."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your sheet on a rival lists 25 reasons why you are better and none for them. A client used it for two years. What happens?",
+   "choices": [
+    "The seller loses credibility in one minute",
+    "The client is convinced by the 25 reasons",
+    "The client asks for the sheet in writing",
+    "Nothing: clients never compare suppliers"
+   ],
+   "explain": "The client knows what it did well. Admitting where they are good, then saying when you are needed, is much more convincing.",
+   "variants": [
+    {
+     "prompt": "The comparison sheet dates from 14 months ago. The rival has since changed its prices. What do you do to prevent this?",
+     "choices": [
+      "Name an owner, a date, and collect field feedback",
+      "Write a longer sheet, so that it lasts longer",
+      "Remove all of the comparison sheets from the shared folder",
+      "Ask each seller to write a sheet of their own"
+     ],
+     "explain": "A wrong sheet is worse than none: it gets the seller contradicted. The people who meet the rival each week are the best alarm."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "30 days after launch: 60 articles, 2 million views, and 0.4% of clients have tried the product. The agency congratulates itself. And you?",
+   "choices": [
+    "The first link holds, the second one is broken",
+    "It is a success: use will follow by itself",
+    "It is a failure: the press never brings anything",
+    "It is too early to say anything before a year"
+   ],
+   "explain": "Many people know, almost no one tries. Is the access hidden, the benefit unclear, the target wrong? That is what to look for this week.",
+   "variants": [
+    {
+     "prompt": "Two days before the launch, nobody has written what \"success\" means. What do you do?",
+     "choices": [
+      "Write three figures with dates, and get agreement",
+      "Postpone the launch for at least three months",
+      "Wait for the first results, so as to set realistic goals",
+      "Take the goals of the previous product launch"
+     ],
+     "explain": "An hour is enough. Goals chosen after the fact always describe what happened, and nobody ever learns anything."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Only 6% of users use the new report.\" It is meant for managers, who are 8% of users. What do you say?",
+   "choices": [
+    "75% of the target uses it: it is a success",
+    "6% is far too low: it must be promoted to everyone",
+    "6% is too low: the report must be removed",
+    "It should be made mandatory for managers"
+   ],
+   "explain": "6 / 8 = 75%, if these users are really managers. Always divide by the people for whom it was made.",
+   "variants": [
+    {
+     "prompt": "Everyone tries the new assistant in the first week: 70%. In week 8, 9% still use it. What did the launch measure?",
+     "choices": [
+      "Curiosity, and not lasting usefulness",
+      "The real demand, which will come back",
+      "A technical fault, starting in week 2",
+      "A bad announcement of the new feature"
+     ],
+     "explain": "The first days measure the announcement. Ask those who stayed what they do with it, and those who left what was missing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your sellers attended the training but do not propose the new offer. What is the most useful question?",
+   "choices": [
+    "What do you lose by proposing it to a client?",
+    "How much did you like the training, from 1 to 10?",
+    "Why are you not more motivated by it?",
+    "Have you read the 40 pages of the guide?"
+   ],
+   "explain": "Perhaps the commission is lower, the sale longer, or they fear a question they cannot answer. Each cause has its own remedy.",
+   "variants": [
+    {
+     "prompt": "Five sellers out of 40 make 80% of the sales of the new offer. What do you do?",
+     "choices": [
+      "Listen to their calls, and share what they do",
+      "Give these five all of the new contacts",
+      "Tell the other 35 that they are not trying hard enough",
+      "Train the 40 again with the same slides"
+     ],
+     "explain": "They have found the right client, the right question or the right example. Their method is worth more than your guide."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "At the committee, the new range is presented as \"+€2 million in sales\". What do you ask?",
+   "choices": [
+    "How much comes from our own products?",
+    "How many articles spoke about the range?",
+    "Can we announce €3 million for next year?",
+    "Which color is the best seller of all?"
+   ],
+   "explain": "If €1.5 million was bought from you before, the real growth is €0.5 million, sometimes with a lower margin.",
+   "variants": [
+    {
+     "prompt": "Your new model takes 60% of its sales from your old one. A rival is about to release the same thing. What do you think?",
+     "choices": [
+      "Better to replace ourselves than to be replaced",
+      "Withdraw it, since it is eating into our own sales",
+      "Raise its price until it stops selling",
+      "Wait for the rival, to see if it works"
+     ],
+     "explain": "The right comparison is not \"with or without the new model, all else equal\", but the future where the rival takes these clients."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Finance wants to delete the 40 products that sell least. What do you check before saying yes?",
+   "choices": [
+    "Which other purchases they bring with them",
+    "Who had the idea for each of these products",
+    "Whether their packaging could be modernized",
+    "Whether competitors also have 40 of them"
+   ],
+   "explain": "A spare part that sells little can keep a client who buys a lot. Look at the baskets and accounts, not only at the lines.",
+   "variants": [
+    {
+     "prompt": "An old product looks profitable: margin €90,000. The support team says: \"It takes up two of us full time.\" What do you do?",
+     "choices": [
+      "Add its real costs before judging it",
+      "Keep it, since a margin is always a margin",
+      "Stop it, since it annoys the support team",
+      "Raise its price by the cost of two salaries"
+     ],
+     "explain": "Two people cost more than the margin in many companies. If they would really be freed for something else, the product is losing money."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You stop a software used by 900 clients. The email leaves on Friday evening: \"End of service in 30 days.\" What is the worst consequence?",
+   "choices": [
+    "Clients lose trust in all your other products",
+    "The support team has to work on Saturday morning",
+    "Some clients will not have read the email",
+    "The website has to be updated in a hurry"
+   ],
+   "explain": "They conclude that any product of yours can disappear. A long delay, a transfer and a human contact cost less than this doubt.",
+   "variants": [
+    {
+     "prompt": "In what order do you announce the end of a product?",
+     "choices": [
+      "Internal teams, major clients, then everyone",
+      "Everyone, major clients, then internal teams",
+      "The press, everyone, and then internal teams",
+      "Major clients, the press, and then nobody else"
+     ],
+     "explain": "Teams must know how to answer on the first day. Major clients must not learn it from a public message. Check the contracts before all that."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your largest client demands a \"red button to block everything\". What do you ask?",
+   "choices": [
+    "Tell me about the last time you needed it",
+    "Which shade of red would suit you best?",
+    "How much would you pay for this button?",
+    "Can you wait until the end of the year?"
+   ],
+   "explain": "They tell you about an order sent by mistake. A 10-minute delay before sending may solve it, for them and for others.",
+   "variants": [
+    {
+     "prompt": "One client writes to you 40 times for a function. 200 others mention a slowness once. How do you compare?",
+     "choices": [
+      "By people affected and by what it costs them",
+      "By number of messages received: 40 is a lot",
+      "By size of the client who made the request",
+      "By date, the oldest request being the first"
+     ],
+     "explain": "40 messages remain one client. Persistence measures patience, not the size of the problem."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A survey finds that 64% \"would certainly buy\" your future product. Production costs €800,000 to launch. What do you do before?",
+   "choices": [
+    "Ask for a commitment that costs something",
+    "Launch: 64% is a very large majority",
+    "Do the same survey again with 5,000 people",
+    "Launch, but with a target of 32%"
+   ],
+   "explain": "More answers would measure the same good intentions more precisely. Preorder, deposit, signed trial: that is another kind of information.",
+   "variants": [
+    {
+     "prompt": "You put a \"Buy\" button for a product that does not exist, to count the clicks. How do you stay honest?",
+     "choices": [
+      "Say so right after the click, and charge nothing",
+      "Take the money, and refund it after a month",
+      "Display \"out of stock\" without explaining anything more",
+      "Say nothing, since a click commits nobody"
+     ],
+     "explain": "\"It is in preparation: do you want to be told?\" You get your measure and a contact, without deceiving anyone. False stock shortages mislead people."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A committee asks for the same proof for all projects: a return of 20% within 18 months. What will happen in five years?",
+   "choices": [
+    "Only small improvements will be left",
+    "The company will be the most innovative",
+    "The projects will all return over 20%",
+    "The committee will have less work to do"
+   ],
+   "explain": "A new idea cannot prove this figure at the start. Ask it for something else: what will we have learned in three months, for how much?",
+   "variants": [
+    {
+     "prompt": "A company puts 70% of its innovation effort into improvements, 20% into nearby needs, 10% into the unknown. Must you do the same?",
+     "choices": [
+      "No: it is a reference that varies by sector",
+      "Yes: this is the rule for all companies",
+      "No: everything should go into the unknown instead",
+      "Yes, provided that the budget is large"
+     ],
+     "explain": "This split was observed among successful companies, and its authors say that it depends on the sector. Useful for asking: what is our real split today?"
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Twenty percent off",
+   "scenario": "Pliora sells planning software to clinics. 100 deals closed this year:\n\n- Won: 28\n- Lost to a rival: 10\n- No decision: 62\n\nThe sales tool notes \"price\" for most of the defeats. You had 12 clients interviewed:\n- 8: \"We liked it, but moving all the schedules scared us\"\n- 2: \"Management had other priorities\"\n- 2: \"Too expensive\"\n\nThe sales director wants to lower prices by 20%.",
+   "steps": [
+    {
+     "prompt": "Who beats you most often?",
+     "choices": [
+      "The choice to change nothing",
+      "The rival with the lowest prices",
+      "The rival with the best software",
+      "The management of the clinics"
+     ],
+     "feedback": "62 deals with no decision, against 10 to a rival. When clients choose, they choose you 28 times out of 38."
+    },
+    {
+     "prompt": "What do you think of the 20% cut?",
+     "choices": [
+      "It costs a lot and treats a minor cause",
+      "It is needed, since the tool says \"price\"",
+      "It is needed, but 10% would be enough",
+      "It is useless: price never matters at all"
+     ],
+     "feedback": "2 out of 12 speak of price. The 28 clients who sign at the current price would also get the discount."
+    },
+    {
+     "prompt": "What do you try instead?",
+     "choices": [
+      "Move the schedules ourselves, in one week",
+      "A 30-page guide to moving one’s schedules",
+      "A comparison sheet on each of the rivals",
+      "A reminder each week to those who hesitate"
+     ],
+     "feedback": "The fear has a name: moving the schedules. Do it for them, on one department first, and say so at the first meeting."
+    }
+   ],
+   "explain": "A discount lowers the price of a risk that people do not want to take. Remove the risk.",
+   "variants": [
+    {
+     "scenario": "Pliora sells planning software to clinics. 100 deals closed this year:\n\n- Won: 24\n- Lost to a rival: 52\n- No decision: 24\n\nThe sales tool notes \"price\" for most of the defeats. You had 12 clients interviewed:\n- 7: \"The other one connects to our patient files, you do not\"\n- 3: \"Too expensive for something that is not connected\"\n- 2: \"We already knew the other one\"\n\nThe sales director wants to lower prices by 20%.",
+     "steps": [
+      {
+       "prompt": "Who beats you most often?",
+       "choices": [
+        "A rival, when the client makes a choice",
+        "The choice to change nothing at all",
+        "The lack of budget in the clinics",
+        "The time taken to make the decision"
+       ],
+       "feedback": "52 defeats against a rival. When clients choose, they choose you only 24 times out of 76, or 32%."
+      },
+      {
+       "prompt": "What is hidden behind \"too expensive\"?",
+       "choices": [
+        "A missing connection, not a price",
+        "A price above that of the market",
+        "Purchasing managers who negotiate",
+        "Clinics that have become poorer"
+       ],
+       "feedback": "Seven say it openly, and three link the price to it. The value is lower than the rival’s, so any price seems high."
+      },
+      {
+       "prompt": "The connection will take 8 months to build. What do you do in the meantime?",
+       "choices": [
+        "Aim for clinics that do not need it",
+        "Lower the prices by 20% for everyone",
+        "Promise the connection for next month",
+        "Stop selling until it is available"
+       ],
+       "feedback": "Some clinics have no computerized files, or another system. Concentrate your effort there, and give others an honest date."
+      }
+     ],
+     "explain": "Same tool, same \"price\" box, two different diseases. Only the interviews tell them apart."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Announce it again",
+   "scenario": "Notiq (note-taking app) launched \"Shared folders\" 60 days ago, for its 50,000 team users.\n\n- Have seen it: 30,000\n- Have tried it: 2,400\n- Used it again in the last week: 1,700\n\nThe product team wants to announce it again with a big campaign.",
+   "steps": [
+    {
+     "prompt": "Which passage is broken?",
+     "choices": [
+      "Seen but not tried: 8% of them",
+      "Not seen: only 60% of the target",
+      "Tried but not used again: 71%",
+      "None: 1,700 users is a good start"
+     ],
+     "feedback": "2,400 / 30,000 = 8%, then 1,700 / 2,400 = 71%. Those who try it stay. Almost no one gets that far."
+    },
+    {
+     "prompt": "Should it be announced again?",
+     "choices": [
+      "No: the same people would ignore it again",
+      "Yes: 20,000 people have not seen it yet",
+      "Yes, since those who try it adopt it",
+      "No: the feature must first be redone"
+     ],
+     "feedback": "30,000 have seen it and 92% did nothing. Find out what stops them, before sending the 20,000 others down the same path."
+    },
+    {
+     "prompt": "What do you do this week?",
+     "choices": [
+      "Watch 6 users meet the feature for the first time",
+      "Survey 5,000 users on their satisfaction with the app",
+      "Record a tutorial video of 12 minutes",
+      "Add three options to the shared folders"
+     ],
+     "feedback": "A vague name, a button asking for admin rights, a fear of sharing everything? Six people are enough to see it."
+    }
+   ],
+   "explain": "Find the weak link first: noise only helps when visibility is the problem.",
+   "variants": [
+    {
+     "scenario": "Notiq (note-taking app) launched \"Shared folders\" 60 days ago, for its 50,000 team users.\n\n- Have seen it: 30,000\n- Have tried it: 18,000\n- Used it again in the last week: 1,100\n\nThe product team wants to announce it again with a big campaign.",
+     "steps": [
+      {
+       "prompt": "Which passage is broken?",
+       "choices": [
+        "Tried but not used again: 6%",
+        "Seen but not tried: 60% of them",
+        "Not seen: only 60% of the target",
+        "None: 18,000 trials is excellent"
+       ],
+       "feedback": "1,100 / 18,000 = 6%. People understand the idea and want it, then go back to their old habit."
+      },
+      {
+       "prompt": "Should it be announced again?",
+       "choices": [
+        "No: it would disappoint more people",
+        "Yes: 20,000 people have not seen it yet",
+        "Yes: 18,000 trials show the demand",
+        "No: the campaign would cost too much"
+       ],
+       "feedback": "You only get one first try. Every user who is disappointed today will be harder to bring back once it is corrected."
+      },
+      {
+       "prompt": "Who do you talk to first?",
+       "choices": [
+        "Those who tried it twice, then stopped",
+        "Those who have never opened the app",
+        "The 1,100 regulars, and nobody else",
+        "The competitors who have this function"
+       ],
+       "feedback": "They came back, so they had a real need, and something failed. The 1,100 regulars will tell you what holds; these will tell you what breaks."
+      }
+     ],
+     "explain": "Many trials and little use: the message is good, the product is not there yet."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A record success",
+   "scenario": "Aquaro sells water filters. Its new model, \"Aquaro 2\", in its first year:\n\n- 20,000 sales, margin €60 each\n- 30% of buyers already owned, or would have bought, the Aquaro 1 (margin €45)\n- Launch costs: €300,000\n\nThe CEO wants to announce to shareholders: \"Record success\".",
+   "steps": [
+    {
+     "prompt": "What is the net gain of the first year?",
+     "choices": [
+      "€630,000",
+      "€1,200,000",
+      "€900,000",
+      "€930,000"
+     ],
+     "feedback": "20,000 × 60 = 1,200,000. Minus 6,000 × 45 = 270,000, minus 300,000 of launch = €630,000."
+    },
+    {
+     "prompt": "Is \"record success\" fair?",
+     "choices": [
+      "Say what is new: 14,000 additional sales",
+      "Yes: 20,000 sales, nothing else to add",
+      "No: 30% come from us, so it is a failure",
+      "No: one never talks about a first year"
+     ],
+     "feedback": "70% of buyers would not have bought from you. That is the good news, and it stands up to questions."
+    },
+    {
+     "prompt": "What becomes of the Aquaro 1?",
+     "choices": [
+      "Compare its real costs with what it still brings",
+      "Stop it at once, since it is the older model",
+      "Keep it, since one must never remove anything from a range",
+      "Lower its price by half, to empty the stocks"
+     ],
+     "feedback": "A cheaper model can block a rival, or make the range confusing. Look at who still buys it, and what it costs to maintain."
+    }
+   ],
+   "explain": "A good launch, announced with the right figure, stays good when shareholders ask questions.",
+   "variants": [
+    {
+     "scenario": "Aquaro sells water filters. Its new model, \"Aquaro 2\", in its first year:\n\n- 20,000 sales, margin €38 each\n- 75% of buyers already owned, or would have bought, the Aquaro 1 (margin €45)\n- Launch costs: €300,000\n\nThe CEO wants to announce to shareholders: \"Record success\".",
+     "steps": [
+      {
+       "prompt": "What is the net result of the first year?",
+       "choices": [
+        "−€215,000",
+        "€760,000",
+        "€460,000",
+        "+€85,000"
+       ],
+       "feedback": "20,000 × 38 = 760,000. Minus 15,000 × 45 = 675,000, minus 300,000 = −€215,000."
+      },
+      {
+       "prompt": "What is the main problem?",
+       "choices": [
+        "It replaces a model that earned more",
+        "It does not sell in sufficient quantity",
+        "It costs too much in advertising",
+        "It arrived on the market too late"
+       ],
+       "feedback": "€7 less on each sale moved from one model to the other. The more it convinces your clients, the more you lose."
+      },
+      {
+       "prompt": "Can there be a good reason to continue?",
+       "choices": [
+        "Yes, if a rival was about to take these clients",
+        "Yes, since 20,000 sales a year cannot be stopped",
+        "No: a loss must be stopped immediately",
+        "No: a product must never replace another"
+       ],
+       "feedback": "The launch costs will not return, and those clients might have left. Then work on the margin: price, components, less advantageous old model."
+      }
+     ],
+     "explain": "Sales measure the noise of a launch. The net gain measures its usefulness."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Fourteen years of service",
+   "scenario": "Tempora has sold the \"Classic\" time clock for 14 years.\n\n- 1,100 active clients, 4% of sales\n- Real yearly result, once support and stock are counted: −€70,000\n- 140 of them also rent your large software: €900,000 a year\n\nThe product director wants to stop everything at the end of the month.",
+   "steps": [
+    {
+     "prompt": "What do you look at before deciding?",
+     "choices": [
+      "The 140 clients who bring in €900,000",
+      "The 4% of sales, which is negligible",
+      "The 14 years of history of the product",
+      "The opinion of the sellers of the Classic"
+     ],
+     "feedback": "Losing a few of these accounts would cost more than €70,000. Who are they, and what do they do with the Classic?"
+    },
+    {
+     "prompt": "What do you propose?",
+     "choices": [
+      "An end in 18 months, with an assisted transfer",
+      "An end this month, as the product director asks",
+      "No end at all, so as not to upset anyone",
+      "An end this month, except for the 140 clients"
+     ],
+     "feedback": "About €100,000 of losses spread over 18 months protect €900,000 a year. Sales stop much earlier than support."
+    },
+    {
+     "prompt": "How do the 140 learn the news?",
+     "choices": [
+      "By a call from their contact, with a solution",
+      "By the same email as all of the other clients get",
+      "By a banner on the page of the product",
+      "By their next invoice, in a short note"
+     ],
+     "feedback": "The call begins with what replaces it. An impersonal email would invite them to compare all your products with the market."
+    }
+   ],
+   "explain": "Stopping a product also means caring for the relationships it carries.",
+   "variants": [
+    {
+     "scenario": "Tempora has sold the \"Classic\" time clock for 14 years.\n\n- 60 active clients, 0.3% of sales\n- Real yearly result, once support and stock are counted: −€70,000\n- None of them buys anything else, and a rival sells an equivalent product\n\nThe product director wants to stop everything at the end of the month.",
+     "steps": [
+      {
+       "prompt": "What do you look at before deciding?",
+       "choices": [
+        "Contracts, and what we owe these 60 clients",
+        "The image of the brand on social media",
+        "The possibility of finding 1,000 new clients",
+        "The cost of a new version of the Classic"
+       ],
+       "feedback": "Guarantees, spare parts, notice periods, data: these commitments set the calendar. Commercially, there is little doubt."
+      },
+      {
+       "prompt": "What do you propose?",
+       "choices": [
+        "An end in a few months, helping them to move",
+        "To continue, out of loyalty to these 60 clients",
+        "To triple the price, so that they leave alone",
+        "An end this month, with just one short email"
+       ],
+       "feedback": "Over €1,100 of loss per client each year: continuing is not reasonable. Tripling the price would be a hidden end, less honest than an announced one."
+      },
+      {
+       "prompt": "Should the rival be recommended?",
+       "choices": [
+        "Yes, if it suits them: they will remember it",
+        "No, one must never name any competitor",
+        "No, let them search for a solution on their own",
+        "Yes, but in exchange for a commission"
+       ],
+       "feedback": "You lose nothing you wanted to keep. These 60 clients will change jobs, and will talk about how you treated them."
+      }
+     ],
+     "explain": "The same loss of €70,000 leads to two calendars, depending on what is attached to it."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Superb, but",
+   "scenario": "Kordo makes a tool that checks construction sites. You test the new home page with 10 site managers. They see it for 8 seconds, then explain it.\n\nTitle: \"Building tomorrow, together.\"\n\n- 6 say: \"a construction company\"\n- 2 say: \"a recruitment site\"\n- 1 says: \"software to check sites\"\n- 1 does not know\n\nAll of them find it beautiful.\n\nThe CEO finds the page \"superb\" and wants it online tomorrow.",
+   "steps": [
+    {
+     "prompt": "What do you conclude?",
+     "choices": [
+      "It is beautiful, but does not say what is sold",
+      "It is ready, since everyone finds it beautiful",
+      "The site managers did not look at it carefully",
+      "8 seconds are too short to judge any page"
+     ],
+     "feedback": "1 out of 10 understood. Real visitors will not have more patience, and nobody will be there to explain it to them."
+    },
+    {
+     "prompt": "Which title do you test next?",
+     "choices": [
+      "Check your site in 20 minutes, from your phone",
+      "Building tomorrow, together, with innovation",
+      "The leading solution for construction players",
+      "Kordo: passion for building since 2016"
+     ],
+     "feedback": "What it does, for whom, with which concrete gain. The time must be true, and be proven on the page."
+    },
+    {
+     "prompt": "The CEO holds on to the current title. What do you do?",
+     "choices": [
+      "Show them the ten answers, in their exact words",
+      "Put it online as it is, since the CEO decides it all",
+      "Explain the theory of a good title to them",
+      "Put your own title online without a word"
+     ],
+     "feedback": "\"A construction company\", said six site managers. The words of clients convince better than your opinion on style."
+    }
+   ],
+   "explain": "Beauty opens the door, understanding makes people come in.",
+   "variants": [
+    {
+     "scenario": "Kordo makes a tool that checks construction sites. You test the new home page with 10 site managers. They see it for 8 seconds, then explain it.\n\nTitle: \"Check your site in 20 minutes, from your phone.\"\n\n- 9 say: \"an app to inspect construction sites\"\n- 1 says: \"a remote camera\"\n\nBut 7 out of 10 add: \"Like Sitora, then.\"\n\nThe CEO finds the page \"superb\" and wants it online tomorrow.",
+     "steps": [
+      {
+       "prompt": "What do you conclude?",
+       "choices": [
+        "It is understood, but not different from Sitora",
+        "It is perfect as it is, and can be put online tomorrow",
+        "It is confusing, since one of them was wrong",
+        "It copies Sitora, which is forbidden by law"
+       ],
+       "feedback": "The first question is solved: what is it? The second is still open: why you, and not the one they already know?"
+      },
+      {
+       "prompt": "What do you look for?",
+       "choices": [
+        "What clients who left Sitora gained with you",
+        "A more poetic title than that of Sitora",
+        "A list of all the functions of the product",
+        "A price that is a little lower than Sitora’s"
+       ],
+       "feedback": "Those who changed have compared for real. Their words will give you the difference that counts, and the proof."
+      },
+      {
+       "prompt": "They say: \"With you, the report is accepted by the insurer.\" What do you do with it?",
+       "choices": [
+        "Verify it, then put it high on the page, with proof",
+        "Put it in the title at once, without checking",
+        "Leave it out, as it interests insurers only",
+        "Ask Sitora whether its own reports are accepted by them too"
+       ],
+       "feedback": "Useful to the buyer, and hard to copy if it is true. Check with several insurers before promising it."
+      }
+     ],
+     "explain": "Being understood is the first step. Being preferred requires a true difference that matters."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The connected suitcase",
+   "scenario": "Your team dreams of a \"connected suitcase\" at €290. Development: €600,000.\n\n- Survey of 1,000 travelers: 71% \"would buy it\"\n- Preorder page, seen by 3,000 travelers: 9 refundable deposits of €30\n- 15 interviews: 13 speak of lost luggage, none of a \"connection\"",
+   "steps": [
+    {
+     "prompt": "Which figure do you believe the most?",
+     "choices": [
+      "9 deposits out of 3,000, or 0.3%",
+      "71% of the 1,000 people surveyed",
+      "The average of the two, about 36%",
+      "Neither one, before the real launch"
+     ],
+     "feedback": "A deposit, even refundable, requires an effort. The survey measures sympathy for the idea."
+    },
+    {
+     "prompt": "What do the interviews teach you?",
+     "choices": [
+      "The problem exists, your solution misses it",
+      "The problem does not exist among travelers",
+      "Travelers do not understand the technology",
+      "More interviews are needed before concluding"
+     ],
+     "feedback": "They fear losing their luggage. Do they need a €290 suitcase, or a €30 tag to slip into their own?"
+    },
+    {
+     "prompt": "What do you propose to the team?",
+     "choices": [
+      "Test a tag to slip in, in the same way",
+      "Start development, as the survey is excellent",
+      "Lower the price of the suitcase to €250",
+      "Stop all innovation for the rest of the year"
+     ],
+     "feedback": "Same problem, cheaper solution, same test with a deposit. If it fails too, you will have spent weeks and not €600,000."
+    }
+   ],
+   "explain": "Falling in love with a problem protects you better than falling in love with a product.",
+   "variants": [
+    {
+     "scenario": "Your team dreams of a \"connected suitcase\" at €290. Development: €600,000.\n\n- Survey of 1,000 travelers: 34% \"would buy it\"\n- Preorder page, seen by 3,000 travelers: 210 refundable deposits of €30\n- 15 interviews: 11 have already lost a suitcase and say: \"I would have paid to find it\"",
+     "steps": [
+      {
+       "prompt": "Which figure do you believe the most?",
+       "choices": [
+        "210 deposits out of 3,000, or 7%",
+        "34% of the 1,000 people surveyed",
+        "The average of the two, about 20%",
+        "Neither one, before the real launch"
+       ],
+       "feedback": "7% of visitors acted. The survey is less flattering than for other projects, but the behavior is much stronger."
+      },
+      {
+       "prompt": "What does this 7% not tell you?",
+       "choices": [
+        "How many will confirm, and how many will hear of it",
+        "Whether travelers have any interest at all in the product",
+        "Whether the page was seen by real people",
+        "Whether the survey was correctly carried out"
+       ],
+       "feedback": "The visitors came from where? A refundable deposit is not a purchase, and the cost of reaching the next 100,000 people is unknown."
+      },
+      {
+       "prompt": "What do you ask the committee for?",
+       "choices": [
+        "€80,000 for 200 suitcases, sold and followed",
+        "€600,000 at once, before a rival has the same idea",
+        "Nothing, since 34% is less than a half",
+        "€600,000, but spread over two years"
+       ],
+       "feedback": "Real sales, real returns, real breakdowns: this stage answers the next questions before the big expense."
+      }
+     ],
+     "explain": "A good signal does not earn the whole budget. It earns the next stage."
+    }
+   ]
+  }
+ ]
+}
