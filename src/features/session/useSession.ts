@@ -20,6 +20,9 @@ import {
   applySessionEnd,
   applySkipTestPassed,
   applyTick,
+  allUnitTraits,
+  composeMixedSession,
+  dueQuestions,
   GEMS,
   HANDWRITTEN,
   TYPED_FROM_TRAITS,
@@ -55,7 +58,8 @@ import { useProgress } from '@/store/progress';
 export type SessionSpec =
   | { mode: 'unit'; unitId: string; skipTest?: boolean }
   | { mode: 'review' }
-  | { mode: 'free'; subjectId: string };
+  | { mode: 'free'; subjectId: string }
+  | { mode: 'mixed'; subjectId: string };
 
 export interface QuestionStep {
   exercise: Exercise;
@@ -158,6 +162,11 @@ function compose(spec: SessionSpec, progress: Progress): Exercise[] {
       const left = guidedLeft(progress, today).review;
       return composeReviewSession(reviewQueue(progress, today), EXERCISE_BY_KEY, left, (e) => SUBJECT_OF_UNIT.get(e.unitId) ?? e.unitId);
     }
+    case 'mixed': {
+      const today = toDayKey(new Date());
+      const exercises = exercisesOfSubject(spec.subjectId);
+      return composeMixedSession(dueQuestions(progress, exercises, allUnitTraits(progress, exercises, CATALOG, today), today));
+    }
     case 'free':
       return composeFreeSession(exercisesOfSubject(spec.subjectId), rng);
   }
@@ -172,7 +181,7 @@ function start(spec: SessionSpec): { steps: Step[]; empty: boolean; startProgres
   const started = applyTick(store.progress, now);
   store.setProgress(started);
   // Rappel plutôt que reconnaissance : dès la 1re couronne, les QCM typables se tapent.
-  const hard = spec.mode === 'unit' && unitTraits(started, spec.unitId, content().EXERCISES, toDayKey(now)) >= TYPED_FROM_TRAITS;
+  const hard = spec.mode === 'mixed' || (spec.mode === 'unit' && unitTraits(started, spec.unitId, content().EXERCISES, toDayKey(now)) >= TYPED_FROM_TRAITS);
   const lesson = spec.mode === 'unit' && !spec.skipTest;
   const firstTime = lesson && !unitStarted(started, spec.unitId);
   // Prétest : une unité jamais commencée s'ouvre sur deux questions de la leçon.
@@ -244,7 +253,8 @@ export function useSession(spec: SessionSpec) {
     }
     current = { ...raw, exercise: shown };
   }
-  const mode: SessionMode = spec.mode;
+  // Une révision mélangée est une leçon comme une autre (XP, gemmes, quêtes).
+  const mode: SessionMode = spec.mode === 'mixed' ? 'unit' : spec.mode;
   const unitId = spec.mode === 'unit' ? spec.unitId : null;
 
   // « I'm sure » est-il proposé sur l'exercice courant ? Lu au rendu : la
@@ -339,6 +349,7 @@ export function useSession(spec: SessionSpec) {
       const ended = applySessionEnd(store.progress, {
         mode,
         unitId,
+        mixedSubjectId: spec.mode === 'mixed' ? spec.subjectId : undefined,
         questionCount: s.mainCount,
         correctCount: s.correctCount,
         chrono: false,

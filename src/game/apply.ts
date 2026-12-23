@@ -205,6 +205,8 @@ export interface SessionEndAction {
   mode: SessionMode;
   /** Renseigné pour `mode === 'unit'` uniquement. */
   unitId: UnitId | null;
+  /** Révision mélangée (mode 'unit' sans unité) : sa matière, pour la séance guidée. */
+  mixedSubjectId?: string;
   questionCount: number;
   correctCount: number;
   chrono: boolean;
@@ -249,6 +251,8 @@ export interface SessionEndResult {
   freezeConsumedFor: string | null;
   newBadges: BadgeId[];
   newlyUnlockedUnits: UnitId[];
+  /** Toutes les unités qui ont gagné une couronne : une révision mélangée peut en faire monter plusieurs. */
+  crownedUnits: UnitId[];
   gemsGained: number;
   questsCompleted: Quest[];
   /** L'objectif d'étude du jour est tombé pendant la session. */
@@ -388,8 +392,8 @@ export function applySessionEnd(
   gemsGained += questsReward(questsCompleted);
 
   // 4c. La séance guidée : une leçon de plus pour la rotation des thèmes.
-  if (action.mode === 'unit' && action.skipTest !== true && counted && action.unitId !== null) {
-    const subjectId = action.catalog.units.find((u) => u.id === action.unitId)?.subjectId;
+  if (action.mode === 'unit' && action.skipTest !== true && counted) {
+    const subjectId = action.mixedSubjectId ?? action.catalog.units.find((u) => u.id === action.unitId)?.subjectId;
     if (subjectId !== undefined) next = countLesson(next, subjectId, action.unitId, today);
   }
 
@@ -423,6 +427,7 @@ export function applySessionEnd(
     freezeConsumedFor,
     newBadges,
     newlyUnlockedUnits: newlyUnlocked(traitsMapBefore, traitsMapAfter, catalog),
+    crownedUnits: Object.keys(traitsMapAfter).filter((id) => traitsMapAfter[id] > traitsMapBefore[id]),
     gemsGained,
     questsCompleted,
     goalReached: next.study.metOn !== progressAtSessionStart.study.metOn,

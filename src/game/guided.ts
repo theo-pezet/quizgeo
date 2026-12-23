@@ -13,9 +13,11 @@
  * court décale les thèmes au lendemain, rien ne se perd.
  */
 
-import { PATH_TRAITS, currentUnit, isUnitUnlocked } from './mastery';
-import { isStepDue, nextStepDay } from './review';
-import { FULL_SESSION_LENGTH } from './xp';
+import { PATH_TRAITS, isUnitUnlocked } from './mastery';
+import { daysBetween } from './dates';
+import { interleaveBy } from './learning';
+import { STEP_GAPS, STREAK_CAP, isStepDue, nextStepDay } from './review';
+import { FULL_SESSION_LENGTH, MIN_SESSION_LENGTH } from './xp';
 import type { Catalog, DayKey, Exercise, GuidedState, Progress, Traits, UnitId } from './types';
 import { emptyGuided, subjectUnits } from './types';
 
@@ -44,8 +46,8 @@ export function countGuided(progress: Progress, counter: GuidedCounter, n: numbe
   return { ...progress, guided: { ...s, [counter]: s[counter] + Math.max(0, n) } };
 }
 
-/** Une leçon finie : compte pour le jour, pour la rotation de sa matière, et l'unité est marquée faite aujourd'hui. */
-export function countLesson(progress: Progress, subjectId: string, unitId: UnitId, today: DayKey): Progress {
+/** Une leçon finie : compte pour le jour, pour la rotation de sa matière, et l'unité (aucune : révision mélangée) est marquée faite aujourd'hui. */
+export function countLesson(progress: Progress, subjectId: string, unitId: UnitId | null, today: DayKey): Progress {
   const s = guidedToday(progress.guided, today);
   const units = s.units ?? [];
   return {
@@ -53,39 +55,54 @@ export function countLesson(progress: Progress, subjectId: string, unitId: UnitI
     guided: {
       ...s,
       lessons: s.lessons + 1,
-      units: units.includes(unitId) ? units : [...units, unitId],
+      units: unitId === null || units.includes(unitId) ? units : [...units, unitId],
       lessonCounts: { ...s.lessonCounts, [subjectId]: (s.lessonCounts[subjectId] ?? 0) + 1 },
     },
   };
 }
 
 /**
- * L'unité à proposer dans une matière : celle du chemin (currentUnit), sauf
+ * L'unité à proposer dans une matière : la première pas encore acquise, sauf
  * si elle a déjà été faite aujourd'hui. Refaire la même leçon le même jour,
  * c'est répondre de mémoire immédiate : on prend alors l'unité ouverte
  * suivante pas encore acquise, ou rien (la matière attend demain).
  */
-export function guidedUnit(
-  subjectId: string,
-  traits: Record<string, Traits>,
-  catalog: Catalog,
-  doneToday: readonly string[],
-  ready: Readonly<Record<string, number>> = {},
-  lessonsDone = 0,
-): UnitId | null {
-  // Une leçon sur deux consolide : l'unité acquise qui a le plus de questions à échéance, assez pour une leçon.
-  const toConsolidate =
-    subjectUnits(catalog, subjectId)
-      .filter((u) => !doneToday.includes(u.id) && (traits[u.id] ?? 0) >= PATH_TRAITS && (ready[u.id] ?? 0) >= FULL_SESSION_LENGTH)
-      .sort((a, b) => ready[b.id] - ready[a.id])[0]?.id ?? null;
-  if (toConsolidate !== null && lessonsDone % 2 === 1) return toConsolidate;
-  const current = currentUnit(subjectId, traits, catalog);
-  if (current !== null && !doneToday.includes(current)) return current;
+export function guidedUnit(subjectId: string, traits: Record<string, Traits>, catalog: Catalog, doneToday: readonly string[]): UnitId | null {
   for (const unit of subjectUnits(catalog, subjectId)) {
     if (doneToday.includes(unit.id)) continue;
     if ((traits[unit.id] ?? 0) < PATH_TRAITS && isUnitUnlocked(unit.id, traits, catalog)) return unit.id;
   }
-  return toConsolidate;
+  return null;
+}
+
+/**
+ * Les questions à échéance des unités acquises, les plus en retard d'abord
+ * (en proportion de leur délai). Celles de la file « à revoir » y restent.
+ */
+export function dueQuestions(progress: Progress, exercises: readonly Exercise[], traits: Readonly<Record<string, Traits>>, today: DayKey): Exercise[] {
+  const due: { exercise: Exercise; late: number }[] = [];
+  for (const exercise of exercises) {
+    const q = progress.questions[exercise.key];
+    if (q === undefined || q.inReview || (traits[exercise.unitId] ?? 0) < PATH_TRAITS || !isStepDue(q, today)) continue;
+    const day = nextStepDay(q) ?? today;
+    due.push({ exercise, late: daysBetween(day, today) / Math.max(1, STEP_GAPS[Math.min(q.streak, STREAK_CAP)]) });
+  }
+  return due.sort((a, b) => b.late - a.late).map((d) => d.exercise);
+}
+
+/**
+ * La révision mélangée : ce qui est à échéance dans TOUTES les unités
+ * acquises d'une matière, entrelacé par unité. Réviser unité par unité
+ * laissait attendre des mois les dernières questions de chacune, trop peu
+ * nombreuses pour remplir une leçon : la 5e couronne ne venait presque jamais.
+ */
+export function composeMixedSession(due: readonly Exercise[]): Exercise[] {
+  return interleaveBy(due.slice(0, FULL_SESSION_LENGTH), (e) => e.unitId);
+}
+
+/** Une leçon sur deux est une révision mélangée, si elle est complète ; quand le chemin attend demain, une courte suffit. */
+export function isMixedTurn(due: number, lessonsDone: number, pathUnit: UnitId | null): boolean {
+  return pathUnit === null ? due >= MIN_SESSION_LENGTH : lessonsDone % 2 === 1 && due >= FULL_SESSION_LENGTH;
 }
 
 /** Par unité : les questions qu'une bonne réponse ferait monter aujourd'hui, et le prochain jour où il y en aura. */

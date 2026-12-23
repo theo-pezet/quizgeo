@@ -209,6 +209,10 @@ describe('applySessionEnd', () => {
     const r = endSession(afterAnswers, { progressAtSessionStart: start });
     expect(r.traitsBefore).toBe(2);
     expect(r.traitsAfter).toBe(3);
+    // La même séance en révision mélangée : sans unité, mais la couronne est annoncée et la leçon comptée.
+    const mixed = endSession(afterAnswers, { progressAtSessionStart: start, unitId: null, mixedSubjectId: 'seo' });
+    expect(mixed.crownedUnits).toEqual([UNIT]);
+    expect(mixed.progress.guided).toMatchObject({ lessons: 1, units: [], lessonCounts: { seo: 1 } });
   });
 
   it('signale les unités ouvertes par la fin de session', () => {

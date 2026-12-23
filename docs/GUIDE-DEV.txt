@@ -146,8 +146,9 @@ Fichiers et rôles :
 - study.ts       : l'OBJECTIF DU JOUR, unique, en minutes (10 à 120), avec
                    gemmes, dette et bilan des jours manqués.
 - guided.ts      : la séance du jour : deck, erreurs, duels, leçons. Une leçon
-                   sur deux consolide une unité acquise qui a au moins 10
-                   questions à échéance.
+                   sur deux est une révision mélangée : les questions à
+                   échéance de toutes les unités acquises de la matière
+                   (dueQuestions, composeMixedSession).
 - quests.ts      : 3 quêtes tirées chaque jour (graine = la date, donc
                    identiques pour tous), progression, récompenses.
 - monthly.ts     : DÉFI DU MOIS : 20 leçons dans le mois civil = une médaille

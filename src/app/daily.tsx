@@ -18,7 +18,8 @@ import {
   guidedLeft,
   guidedToday,
   guidedUnit,
-  unitReadiness,
+  dueQuestions,
+  isMixedTurn,
   nextGuidedBlock,
   pickLessonSubject,
   reviewQueueSize,
@@ -39,7 +40,7 @@ import { Button, Card, Icon, ProgressBar, Screen, Text, space, useColors } from 
 export default function DailyRoute() {
   const colors = useColors();
   const t = useT();
-  const { CARD_BY_ID, EXERCISES, EXERCISE_BY_KEY, UNIT_BY_ID, SUBJECT_BY_ID, cardIdsOf } = useContent();
+  const { CARD_BY_ID, EXERCISES, EXERCISE_BY_KEY, UNIT_BY_ID, SUBJECT_BY_ID, cardIdsOf, exercisesOfSubject } = useContent();
   const subjects = useActiveSubjects();
   const progress = useProgress((s) => s.progress);
   const tick = useProgress((s) => s.tick);
@@ -82,15 +83,16 @@ export default function DailyRoute() {
   const target = studyTarget(progress.study);
   const goalMet = progress.study.metOn === today;
 
+  // Une leçon sans unité est une révision mélangée.
   const block: GuidedBlock & { unitId?: string } = useMemo(() => {
     const ids = subjects.flatMap((s) => cardIdsOf(s.id));
     const deckAvailable = composeDeckSession(progress.cards, ids, today, Math.random, { limit: left.deck, newLimit: Math.min(DAILY_NEW_CARDS, left.deck) }).length;
     const traits = allUnitTraits(progress, EXERCISES, CATALOG, today);
-    const { ready } = unitReadiness(progress, EXERCISES, today);
-    const unitOf = new Map<string, string>();
+    const unitOf = new Map<string, string | undefined>();
     for (const s of subjects) {
-      const unit = guidedUnit(s.id, traits, CATALOG, g.units ?? [], ready, g.lessonCounts[s.id] ?? 0);
-      if (unit && UNIT_BY_ID.has(unit)) unitOf.set(s.id, unit);
+      const unit = guidedUnit(s.id, traits, CATALOG, g.units ?? []);
+      if (isMixedTurn(dueQuestions(progress, exercisesOfSubject(s.id), traits, today).length, g.lessonCounts[s.id] ?? 0, unit)) unitOf.set(s.id, undefined);
+      else if (unit && UNIT_BY_ID.has(unit)) unitOf.set(s.id, unit);
     }
     const lessonSubject = pickLessonSubject(g.lessonCounts, [...unitOf.keys()], STUDY_PLAN_WEIGHTS);
     const next = nextGuidedBlock({
@@ -120,6 +122,7 @@ export default function DailyRoute() {
         return;
       case 'lesson':
         if (block.unitId) router.push({ pathname: '/session/[unitId]', params: { unitId: block.unitId } });
+        else router.push({ pathname: '/session/mixed', params: { subjectId: block.subjectId } });
         return;
       case 'done':
         return;
@@ -132,13 +135,13 @@ export default function DailyRoute() {
     block.kind === 'deck' ? t('guided.block.deck', { count: block.size })
     : block.kind === 'review' ? t('guided.block.review', { count: block.size })
     : block.kind === 'duels' ? t('guided.block.duels', { count: block.size })
-    : block.kind === 'lesson' ? t(block.extra ? 'guided.block.extra' : 'guided.block.lesson', { subject: subject ? `${subject.emoji} ${subject.title}` : block.subjectId })
+    : block.kind === 'lesson' ? t(!block.unitId ? 'guided.block.mixed' : block.extra ? 'guided.block.extra' : 'guided.block.lesson', { subject: subject ? `${subject.emoji} ${subject.title}` : block.subjectId })
     : t('guided.block.done');
   const body =
     block.kind === 'deck' ? t('guided.block.deck.body')
     : block.kind === 'review' ? t('guided.block.review.body')
     : block.kind === 'duels' ? t('guided.block.duels.body')
-    : block.kind === 'lesson' ? (unit?.title ?? '')
+    : block.kind === 'lesson' ? (unit?.title ?? t('guided.block.mixed.body'))
     : t('guided.block.done.body');
   const resting = breakLeft > 0;
   const minutes = Math.floor(breakLeft / 60);

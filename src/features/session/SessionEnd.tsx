@@ -40,6 +40,7 @@ export function SessionEnd({ state, spec, color }: { state: SessionState; spec: 
   const perfect = state.mainCount > 0 && state.correctCount === state.mainCount;
   const good = state.correctCount >= state.mainCount * 0.6;
   const crownGained = !!r && spec.mode === 'unit' && r.traitsAfter > r.traitsBefore;
+  const mixedCrowns = r && spec.mode === 'mixed' ? r.crownedUnits : [];
   const world = spec.mode === 'unit' ? WORLD_BY_UNIT.get(spec.unitId) : undefined;
 
   const worldDone = useMemo(() => {
@@ -48,14 +49,16 @@ export function SessionEnd({ state, spec, color }: { state: SessionState; spec: 
     return isWorldComplete(world, traits, PATH_TRAITS);
   }, [r, world, EXERCISES]);
 
+  const mixedTraits = useMemo(() => (r && spec.mode === 'mixed' ? allUnitTraits(r.progress, EXERCISES, CATALOG, toDayKey(new Date())) : {}), [r, spec.mode, EXERCISES]);
+
   const pages = useMemo<Page[]>(() => {
     const out: Page[] = [{ kind: 'recap' }];
     if (!r) return out;
     if (state.skipTest) out.push({ kind: 'skip' });
-    if (crownGained || r.newlyUnlockedUnits.length > 0) out.push({ kind: 'crown' });
+    if (crownGained || mixedCrowns.length > 0 || r.newlyUnlockedUnits.length > 0) out.push({ kind: 'crown' });
     if (worldDone) out.push({ kind: 'world' });
     return out;
-  }, [r, state.skipTest, crownGained, worldDone]);
+  }, [r, state.skipTest, crownGained, mixedCrowns.length, worldDone]);
 
   const [index, setIndex] = useState(0);
   const page = pages[index];
@@ -102,7 +105,7 @@ export function SessionEnd({ state, spec, color }: { state: SessionState; spec: 
           emoji="👑"
           color={colors.gold}
           title={
-            crownGained
+            crownGained || mixedCrowns.length > 0
               ? t('end.crown.title')
               : r.newlyUnlockedUnits.length > 1
                 ? t('end.unlocked.list', { count: r.newlyUnlockedUnits.length })
@@ -118,6 +121,16 @@ export function SessionEnd({ state, spec, color }: { state: SessionState; spec: 
             <Pop delay={300}>
               <Crowns count={r.traitsAfter} size={30} />
             </Pop>
+          )}
+          {mixedCrowns.length > 0 && (
+            <View style={[styles.list, { backgroundColor: colors.surfaceAlt }]}>
+              {mixedCrowns.map((id) => (
+                <View key={id} style={styles.listRow}>
+                  <Crowns count={mixedTraits[id]} size={16} />
+                  <Text variant="bodyBold">{UNIT_BY_ID.get(id)?.title ?? id}</Text>
+                </View>
+              ))}
+            </View>
           )}
           {r.newlyUnlockedUnits.length > 0 && (
             <View style={[styles.list, { backgroundColor: colors.surfaceAlt }]}>

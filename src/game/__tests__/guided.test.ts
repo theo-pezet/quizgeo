@@ -7,7 +7,10 @@ import {
   countLesson,
   guidedLeft,
   guidedToday,
+  composeMixedSession,
+  dueQuestions,
   guidedUnit,
+  isMixedTurn,
   unitReadiness,
   nextGuidedBlock,
   pickLessonSubject,
@@ -28,6 +31,8 @@ describe('compteurs du jour', () => {
     p = countLesson(p, 'marketing', 'm1', D1);
     p = countLesson(p, 'marketing', 'm1', D1);
     expect(p.guided).toEqual({ day: D1, deck: 3, review: 0, duels: 0, lessons: 2, units: ['m1'], lessonCounts: { marketing: 2 } });
+    // Une révision mélangée compte sans marquer d'unité.
+    expect(countLesson(p, 'marketing', null, D1).guided).toMatchObject({ lessons: 3, units: ['m1'], lessonCounts: { marketing: 3 } });
     // État d'avant la 1.7.1, sans la liste des unités du jour.
     const old = { ...p, guided: { ...p.guided, units: undefined as unknown as string[] } };
     expect(countLesson(old, 'ia', 'i1', D1).guided.units).toEqual(['i1']);
@@ -110,14 +115,34 @@ describe('unité proposée', () => {
     expect(guidedUnit('vide', {}, catalog, [])).toBeNull();
   });
 
-  it('consolide une leçon sur deux, l’unité acquise la plus chargée, s’il y a de quoi faire une leçon', () => {
-    const traits = { p1: 3, p2: 4 } as const;
-    expect(guidedUnit('python', traits, catalog, [], { p1: 12, p2: 30 }, 1)).toBe('p2');
-    expect(guidedUnit('python', traits, catalog, ['p2'], { p1: 12, p2: 30 }, 1)).toBe('p1');
-    expect(guidedUnit('python', traits, catalog, [], { p1: 12, p2: 30 }, 2)).toBe('p3');
-    expect(guidedUnit('python', traits, catalog, [], { p1: 9 }, 1)).toBe('p3');
-    // Plus rien de neuf aujourd'hui : on consolide quand même.
-    expect(guidedUnit('python', traits, catalog, ['p3'], { p1: 12 }, 2)).toBe('p1');
+  it('révise une leçon sur deux, ou dès que le chemin attend demain', () => {
+    expect(isMixedTurn(10, 1, 'p3')).toBe(true);
+    expect(isMixedTurn(10, 2, 'p3')).toBe(false);
+    expect(isMixedTurn(9, 1, 'p3')).toBe(false);
+    expect(isMixedTurn(5, 2, null)).toBe(true);
+    expect(isMixedTurn(4, 1, null)).toBe(false);
+  });
+
+  it('mélange ce qui est à échéance dans les unités acquises, le plus en retard d’abord', () => {
+    const [a1, a2, a3, a4] = makeUnit('p1', 4);
+    const [b1] = makeUnit('p2', 1);
+    const [c1] = makeUnit('p3', 1);
+    const p = emptyProgress();
+    const set = (e: Exercise, streak: number, nextStepOn: string | undefined, inReview = false) => {
+      p.questions[e.key] = { ...emptyQuestionProgress(e.key), seen: 1, streak, nextStepOn, inReview };
+    };
+    set(a1, 4, '2026-11-13'); // 7 jours de retard sur 21
+    set(a2, 2, '2026-11-14'); // 6 sur 3
+    set(a3, 2, '2026-11-21'); // demain
+    set(a4, 1, '2026-11-01', true); // dans la file « à revoir »
+    set(b1, 0, undefined); // sauvegarde sans date
+    set(c1, 1, '2026-11-01'); // unité pas encore acquise
+    const [d1] = makeUnit('p4', 1);
+    set(d1, 1, '2026-11-01'); // unité inconnue
+    const due = dueQuestions(p, [a1, a2, a3, a4, b1, c1, d1, ...makeUnit('p5', 1)], { p1: 3, p2: 5, p3: 2 }, '2026-11-20');
+    expect(due).toEqual([a2, a1, b1]);
+    expect(composeMixedSession(due)).toEqual([a2, b1, a1]);
+    expect(composeMixedSession(makeUnit('p1', 14))).toHaveLength(10);
   });
 
   it('compte les questions prêtes à monter et le prochain jour', () => {
