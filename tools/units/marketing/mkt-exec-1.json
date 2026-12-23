@@ -1,0 +1,1314 @@
+{
+ "unit": {
+  "id": "mkt-exec-1",
+  "subjectId": "marketing",
+  "topic": "comite-direction",
+  "world": "marketing-w11",
+  "title": "Convincing the executive committee",
+  "description": "Expert level: a clear request, options, ranges, bad news, objections, board metrics, staged funding and decisions that last"
+ },
+ "cards": [
+  {
+   "slug": "decision-request",
+   "level": "avance",
+   "term": "Decision request",
+   "definition": "One sentence saying what you want approved: amount, purpose, duration, deadline. Without it, the meeting comments on slides and nobody decides.",
+   "example": "\"I ask for €150,000 until June to open the clinic channel. Answer needed by March 10.\"",
+   "alts": [
+    "Stating precisely what the committee must approve, how much and by when."
+   ]
+  },
+  {
+   "slug": "answer-first",
+   "level": "avance",
+   "term": "Answer first",
+   "definition": "Give your conclusion in the opening minute, then the reasons, and keep the method for those who ask. Leaders often interrupt: what matters must already be said.",
+   "example": "\"We should stop the magazine. Three reasons.\" Then the reasons, not the history.",
+   "alts": [
+    "Opening with the recommendation rather than building up to it."
+   ]
+  },
+  {
+   "slug": "pre-meeting",
+   "level": "avance",
+   "term": "Pre-meeting conversations",
+   "definition": "Seeing the key people one by one before the committee, to hear their objections and improve the proposal. It is not about trapping anyone: say the same thing to everyone.",
+   "example": "The operations director mentions a stock limit on Monday: the plan is corrected by Thursday.",
+   "alts": [
+    "Talking to each decision maker beforehand, so that no serious objection is discovered in the room."
+   ]
+  },
+  {
+   "slug": "executive-lens",
+   "level": "avance",
+   "term": "Executive lens",
+   "definition": "What each leader is accountable for, and so looks at first: cash for finance, workload for operations, targets for sales. Same facts, but a different first question to answer.",
+   "example": "For finance: when does the money come back? For operations: how many more parcels a day?",
+   "alts": [
+    "Presenting the facts from the angle of the responsibility of the person listening."
+   ]
+  },
+  {
+   "slug": "committee-and-board",
+   "level": "avance",
+   "term": "Executive committee and board",
+   "definition": "The first runs the company and arbitrates means. The second represents owners, approves major directions and checks risks. A campaign detail has no place in the second.",
+   "example": "Board: \"enter Germany, main risk, limit of €2 million\". Committee: who hires, and when.",
+   "alts": [
+    "Knowing which body handles daily arbitration and which one oversees the long term."
+   ]
+  },
+  {
+   "slug": "real-options",
+   "level": "avance",
+   "term": "Real options",
+   "definition": "Two or three choices that you would accept to carry out, each with cost, gain and risk. Two absurd ones around your favorite fool nobody and damage your credibility.",
+   "example": "A: pilot at €50,000. B: launch at €200,000. C: wait for the new site in September.",
+   "alts": [
+    "Offering several credible paths instead of one good idea between two bad ones."
+   ]
+  },
+  {
+   "slug": "cost-of-inaction",
+   "level": "avance",
+   "term": "Cost of doing nothing",
+   "definition": "What the company loses by leaving things as they are, with a figure and a date. It must be as well proven as the gain, otherwise it sounds like blackmail.",
+   "example": "Each month without the fix: 400 abandoned orders, about €8,000 of margin.",
+   "alts": [
+    "Putting a price on the status quo, so that \"not now\" becomes a real choice."
+   ]
+  },
+  {
+   "slug": "range-estimate",
+   "level": "avance",
+   "term": "Range estimate",
+   "definition": "Low, likely and high results, with what would lead to each. A single number looks sure and becomes a promise; a range shows what you know and what you do not.",
+   "example": "€80,000 to €160,000, likely €120,000. The low case: only half of the stores take part.",
+   "alts": [
+    "Announcing a bracket and its causes rather than one precise figure."
+   ]
+  },
+  {
+   "slug": "stated-confidence",
+   "level": "avance",
+   "term": "Stated confidence",
+   "definition": "Saying how solid each claim is, and on what it rests: tested, observed or supposed. It directs the discussion to the weak points before someone else finds them.",
+   "example": "\"Tested on 12 stores: solid. Effect on loyalty: an assumption, checked in May.\"",
+   "alts": [
+    "Separating openly what is proven from what is only believed."
+   ]
+  },
+  {
+   "slug": "early-warning",
+   "level": "avance",
+   "term": "Early warning",
+   "definition": "Announcing a problem as soon as it is likely, with what you know and the date of the next update. Research shows that people tend to delay bad news, which removes solutions.",
+   "example": "\"We may miss March by 10%. I will know on the 15th, and here is what I am preparing.\"",
+   "alts": [
+    "Sharing a likely problem before it is certain, while there is still time to act."
+   ]
+  },
+  {
+   "slug": "bad-news-structure",
+   "level": "avance",
+   "term": "Bad-news structure",
+   "definition": "The fact and its size, the cause if known, the consequences, what is under way, the decision needed. No excuse at the start, no blame, no reassuring adjective.",
+   "example": "\"The launch slips by six weeks: −€300,000. Cause: a failed test. Two options.\"",
+   "alts": [
+    "An order for announcing a failure: facts first, then impact, cause and choices."
+   ]
+  },
+  {
+   "slug": "forecast-track-record",
+   "level": "avance",
+   "term": "Forecast track record",
+   "definition": "Comparing what you announced with what happened, over several quarters. A small, known error earns trust; results always far above target also show poor forecasting.",
+   "example": "Last four quarters: −3%, +2%, −4%, +1%. The next figure will be believed.",
+   "alts": [
+    "The history of your predictions, on which the trust given to the next one depends."
+   ]
+  },
+  {
+   "slug": "board-metrics",
+   "level": "avance",
+   "term": "Few board metrics",
+   "definition": "Four to six figures linked to the result: growth, margin, cost to win a customer, loyalty, future demand. Each with a trend, a target and one sentence of meaning.",
+   "example": "Drop \"2 million impressions\". Keep \"winning a customer costs €62, against €55 last year\".",
+   "alts": [
+    "Limiting the report to leaders to the handful of numbers that change a decision."
+   ]
+  },
+  {
+   "slug": "stable-definition",
+   "level": "avance",
+   "term": "Stable definition",
+   "definition": "A metric keeps the same calculation from one report to the next. If it must change, say so, and show both versions side by side for a while.",
+   "example": "\"Active customers\" goes from 12 to 6 months: show 40,000 and 31,000 on the same page.",
+   "alts": [
+    "Never changing the way a figure is computed without announcing it and showing the effect."
+   ]
+  },
+  {
+   "slug": "question-behind",
+   "level": "avance",
+   "term": "Question behind the objection",
+   "definition": "An objection often covers another worry: risk, workload, a past failure, a loss of influence. Ask what would need to be true for the person to agree.",
+   "example": "\"Too expensive\" sometimes means \"last time, nobody told me it was failing\".",
+   "alts": [
+    "Looking for the real worry under a critical remark, before you reply to it."
+   ]
+  },
+  {
+   "slug": "useful-no",
+   "level": "avance",
+   "term": "Useful no",
+   "definition": "A refusal from which you leave with the reason, the condition that would change the answer and a date. Insisting without anything new wastes your credit.",
+   "example": "\"Not before cash improves. Come back in September if the pilot stays under €40.\"",
+   "alts": [
+    "Turning a rejection into precise conditions for coming back."
+   ]
+  },
+  {
+   "slug": "staged-funding",
+   "level": "avance",
+   "term": "Staged funding",
+   "definition": "Asking for the money in steps, each one released by a result fixed in advance. The committee risks less, and you get started sooner.",
+   "example": "€40,000 now; €120,000 more if a new customer costs under €50 after ten weeks.",
+   "alts": [
+    "A budget paid in several parts, each one depending on a proof."
+   ]
+  },
+  {
+   "slug": "cross-team-cost",
+   "level": "avance",
+   "term": "Cost to other teams",
+   "definition": "What your project asks from others: hours, stock, calls, system changes. Left out of the file, it comes back as an objection in the room, or as a delay later.",
+   "example": "The promotion adds 900 calls to customer service: 2 temporary workers, included in the request.",
+   "alts": [
+    "Counting the effort your idea requires outside your own department."
+   ]
+  },
+  {
+   "slug": "backup-slides",
+   "level": "avance",
+   "term": "Backup pages",
+   "definition": "Details kept out of the talk but ready to open: method, assumptions, sources, sensitivity. They let you be brief without looking light.",
+   "example": "Five slides shown, twelve in reserve. \"How was it measured?\" Page 9.",
+   "alts": [
+    "The supporting material shown only if someone asks for it."
+   ]
+  },
+  {
+   "slug": "decision-record",
+   "level": "avance",
+   "term": "Decision record",
+   "definition": "A few lines sent the same day: what was decided, by whom, on which assumptions, next step, review date. It prevents three different memories of one meeting.",
+   "example": "\"Approved: €40,000 until May 30. Goal: under €50 per customer. Review: June 5.\"",
+   "alts": [
+    "A short written trace of what the meeting settled and of what comes next."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A payment bug makes you lose 400 orders a month, with a margin of €20 each. The committee wants to wait five months. What does waiting cost?",
+   "choices": [
+    "€40,000 of margin",
+    "€8,000 of margin",
+    "€20,000 of margin",
+    "€100,000 of margin"
+   ],
+   "explain": "400 × 20 = €8,000 a month, × 5 = €40,000. Compare it with the cost of the repair: the debate becomes simple.",
+   "variants": [
+    {
+     "prompt": "A delivery problem makes you lose 250 orders a month, with a margin of €32 each. The committee wants to wait three months. What does waiting cost?",
+     "choices": [
+      "€24,000 of margin",
+      "€8,000 of margin",
+      "€96,000 of margin",
+      "€12,000 of margin"
+     ],
+     "explain": "250 × 32 = €8,000 a month, × 3 = €24,000. Say margin, not revenue: finance will check."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three cases for a project: €60,000 (25% chance), €120,000 (50%), €200,000 (25%). What is the average expected gain?",
+   "choices": [
+    "€125,000",
+    "€120,000",
+    "€126,667",
+    "€130,000"
+   ],
+   "explain": "15 + 60 + 50 = €125,000. Show the three cases as well: the committee decides on the risk, not only on the average.",
+   "variants": [
+    {
+     "prompt": "Three cases for a project: €20,000 (50% chance), €100,000 (30%), €200,000 (20%). What is the average expected gain?",
+     "choices": [
+      "€80,000",
+      "€100,000",
+      "€106,667",
+      "€64,000"
+     ],
+     "explain": "10 + 30 + 40 = €80,000. The most likely result, €20,000, is far below. Saying only \"€80,000\" would be misleading."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project costs €240,000 and brings €20,000 of margin a month, starting four months after the expense. When is the money back?",
+   "choices": [
+    "After 16 months",
+    "After 12 months",
+    "After 8 months",
+    "After 20 months"
+   ],
+   "explain": "240,000 / 20,000 = 12 months of margin, plus 4 months of waiting. Finance will see it at once if you forget them.",
+   "variants": [
+    {
+     "prompt": "A project costs €180,000 and brings €15,000 of margin a month, starting two months after the expense. When is the money back?",
+     "choices": [
+      "After 14 months",
+      "After 12 months",
+      "After 10 months",
+      "After 24 months"
+     ],
+     "explain": "180,000 / 15,000 = 12 months, plus 2 months of waiting. The start delay counts as much as the monthly gain."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Gaps between your forecasts and reality over four quarters: −3%, +2%, −4%, +1%. What is the average size of your error?",
+   "choices": [
+    "2.5%",
+    "1%",
+    "10%",
+    "4%"
+   ],
+   "explain": "(3 + 2 + 4 + 1) / 4 = 2.5%. Drop the signs: otherwise errors cancel out, and you would announce 1%.",
+   "variants": [
+    {
+     "prompt": "Results compared with your targets over four quarters: +22%, +18%, +25%, +19%. What does this say about your forecasts?",
+     "choices": [
+      "They are too low by about 21% on average",
+      "They are excellent, since you always win",
+      "They are right, with an error close to 1%",
+      "They are too high by about 21% on average"
+     ],
+     "explain": "(22 + 18 + 25 + 19) / 4 = 21%. Always winning by this much means the target was not real, and stocks and hiring were planned on a wrong figure."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A promotion will bring 3,000 orders. 30% of them lead to a call. One person handles 90 calls a week. How many person-weeks do you ask customer service for?",
+   "choices": [
+    "10",
+    "33",
+    "3",
+    "27"
+   ],
+   "explain": "3,000 × 30% = 900 calls, / 90 = 10 person-weeks. Put their cost in your request instead of discovering it later.",
+   "variants": [
+    {
+     "prompt": "A promotion will bring 5,000 orders. 12% of them lead to a call. One person handles 75 calls a week. How many person-weeks do you ask customer service for?",
+     "choices": [
+      "8",
+      "67",
+      "12",
+      "6"
+     ],
+     "explain": "5,000 × 12% = 600 calls, / 75 = 8 person-weeks. A small percentage of a large volume remains real work."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A project costs €160,000 and brings €300,000 if it works, a 40% chance. A first stage at €40,000 tells you which case you are in, before the other €120,000. What is the average result?",
+   "choices": [
+    "+€32,000 in stages, −€40,000 at once",
+    "−€40,000 in both of the cases",
+    "+€140,000 in stages, −€40,000 at once",
+    "+€32,000 in both of the cases"
+   ],
+   "explain": "At once: 40% × 300 − 160 = −40. In stages: 40% × (300 − 120) − 40 = +32. The right to stop makes a bad bet a good one.",
+   "variants": [
+    {
+     "prompt": "A project costs €200,000 and brings €400,000 if it works, a 50% chance. A first stage at €50,000 tells you which case you are in, before the other €150,000. What is the average result?",
+     "choices": [
+      "+€75,000 in stages, €0 at once",
+      "€0 in both of the cases",
+      "+€200,000 in stages, €0 at once",
+      "+€75,000 in both of the cases"
+     ],
+     "explain": "At once: 50% × 400 − 200 = 0. In stages: 50% × (400 − 150) − 50 = +75. This assumes the first stage gives a reliable answer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Last year: 40,000 active customers, counted over 12 months. This year: 31,000, counted over 6 months. Over 6 months, last year gave 29,000. What is the real change?",
+   "choices": [
+    "+7%",
+    "−23%",
+    "−28%",
+    "+38%"
+   ],
+   "explain": "Compare like with like: 31,000 / 29,000 = +7%. Without the note on the calculation, the board would have seen a fall of 23%.",
+   "variants": [
+    {
+     "prompt": "Last year: 20,000 active customers, counted over 6 months. This year: 26,000, counted over 12 months. Over 12 months, last year gave 28,000. What is the real change?",
+     "choices": [
+      "−7%",
+      "+30%",
+      "+40%",
+      "−29%"
+     ],
+     "explain": "Compare like with like: 26,000 / 28,000 = −7%. The change in calculation turned a fall into a flattering +30%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Marketing and sales spent €930,000 and won 15,000 customers. Last year, each one cost €55. Which sentence belongs in the board report?",
+   "choices": [
+    "A new customer costs €62, up from €55: here is why",
+    "We won 15,000 customers thanks to our great campaigns",
+    "Our campaigns were seen by two million people",
+    "We spent €930,000, in line with our budget"
+   ],
+   "explain": "930,000 / 15,000 = €62, or +13%. A figure, a comparison and a meaning: the board can ask the right question.",
+   "variants": [
+    {
+     "prompt": "Marketing and sales spent €1,260,000 and won 18,000 customers. Last year, each one cost €70. Which sentence belongs in the board report?",
+     "choices": [
+      "A new customer still costs €70, with more volume",
+      "We won 18,000 customers thanks to our great campaigns",
+      "Our campaigns were seen by two million people",
+      "We spent €1,260,000, more than last year"
+     ],
+     "explain": "1,260,000 / 18,000 = €70. Growing without paying more per customer is good news, which the raw spending would hide."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After your 30-minute presentation, everyone congratulates you and the meeting moves on. Nothing is approved. What was missing?",
+   "choices": [
+    "A clear question to approve or refuse",
+    "More charts to support the reasoning",
+    "A longer time to go through the details",
+    "A more enthusiastic tone at the end"
+   ],
+   "explain": "The committee did not know it had to decide. Announce it at the start: what, how much, until when.",
+   "variants": [
+    {
+     "prompt": "Which request can a committee decide on right now?",
+     "choices": [
+      "€80,000 until June to test 3 cities, review on July 5",
+      "A significant effort on brand image next year",
+      "Support from everyone here for our new digital ambition",
+      "A larger budget, to be defined together later"
+     ],
+     "explain": "Amount, purpose, end and review date: a yes has a precise meaning. The others get approval that commits nobody."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have 20 minutes. After 4 minutes, the CEO must leave. You were still on the history of the market. What do you change next time?",
+   "choices": [
+    "Say the recommendation in the first minute",
+    "Ask for all phones to be switched off first",
+    "Send all the slides one week in advance",
+    "Speak faster so as to finish in 4 minutes"
+   ],
+   "explain": "What is said first is what is heard. The history interests those who already know where you are going.",
+   "variants": [
+    {
+     "prompt": "You must recommend closing a shop, in front of its founder. Do you still give the answer first?",
+     "choices": [
+      "Yes, with respect and with the main reason at once",
+      "No, one must first go over all the figures",
+      "No, the answer should be sent by email later",
+      "Yes, and then leave the room so as to avoid a debate"
+     ],
+     "explain": "Making people wait for bad news increases tension. Be direct and careful, ideally after speaking to the founder in private."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In the committee, the operations director reveals that the warehouse cannot absorb your plan. You discover it in front of everyone. What should you have done?",
+   "choices": [
+    "See them before the meeting to hear their limits",
+    "Prepare a stronger answer to all of their objections",
+    "Remove the warehouse from the presentation",
+    "Ask the CEO to back you in advance"
+   ],
+   "explain": "This objection was easy to know. Ten minutes on Monday would have changed the plan, and turned an opponent into a coauthor.",
+   "variants": [
+    {
+     "prompt": "Before the committee, you promise the sales director more leads, and the finance director less spending. The two compare notes. What is the consequence?",
+     "choices": [
+      "Your word loses its value for a long time",
+      "None, since each of them got what they wanted",
+      "They will both support the project even more",
+      "They will have to settle it between themselves"
+     ],
+     "explain": "Adapting the angle is fine, changing the facts is not. Everything said in private must be sayable in the room."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You present a loyalty program. The finance director looks at the clock. Which sentence wakes them up?",
+   "choices": [
+    "It costs €90,000 and pays back in 11 months",
+    "Our customers will feel truly recognized",
+    "All our competitors already have one of these",
+    "The app was designed by a great studio"
+   ],
+   "explain": "Finance answers for cash. Start with their question; the customer experience comes next, for others.",
+   "variants": [
+    {
+     "prompt": "The operations director is against your 48-hour flash sale. The margin is excellent. What do you talk about first?",
+     "choices": [
+      "The number of parcels a day, and how to spread them",
+      "The margin, since it benefits the whole company",
+      "The success of the same sale at a competitor",
+      "The support of the CEO for this kind of sale"
+     ],
+     "explain": "Their problem is the peak, not the margin. Suggest a cap or a longer delivery time, then the margin will be heard."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have ten minutes in front of the board. Which subject deserves them?",
+   "choices": [
+    "Entering a new country, its risk and its limit",
+    "The choice between two advertising slogans",
+    "The new layout of the monthly newsletter",
+    "The calendar of social media posts for spring"
+   ],
+   "explain": "The board approves directions and monitors risks. The rest belongs to the team or the committee.",
+   "variants": [
+    {
+     "prompt": "A board member asks why the button on the home page is blue. What do you do?",
+     "choices": [
+      "Answer briefly, then return to the decision",
+      "Launch a debate on the colors of the brand",
+      "Promise to change it before the next meeting",
+      "Explain that this is not a subject for a board"
+     ],
+     "explain": "A short, polite answer is enough. Changing it to please would mean that details are decided there, and lecturing them would cost you an ally."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your three options: do nothing, spend €2 million, or your project at €200,000. A member smiles. Why?",
+   "choices": [
+    "Two of the options are there only for show",
+    "Three options are too many for a committee",
+    "The project should have been presented alone",
+    "The most expensive option is always chosen"
+   ],
+   "explain": "Everyone sees the trick. Offer choices you would accept to carry out, such as a pilot, and say which one you prefer and why.",
+   "variants": [
+    {
+     "prompt": "The committee picks option B, while you had recommended A. B was credible and costed. What do you do?",
+     "choices": [
+      "Carry out B fully, and note what would justify A",
+      "Carry out B slowly, to show that A was better",
+      "Present A again at each of the next meetings",
+      "Say that B was only there for comparison"
+     ],
+     "explain": "You offered it, so it must be feasible. Commit to it, with the review criteria: that is how your next recommendation gets weight."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"If we do nothing, we will be dead in two years.\" The committee sighs. How do you make it credible?",
+   "choices": [
+    "Give the monthly loss observed, and its source",
+    "Repeat it with a more serious tone of voice",
+    "Quote a famous company that disappeared",
+    "Move the date forward to one year from now"
+   ],
+   "explain": "A dramatic claim without proof discredits what follows. A measured loss, even a modest one, carries more weight.",
+   "variants": [
+    {
+     "prompt": "You calculate that waiting six months costs €15,000. The project costs €60,000 and other teams are overloaded. What do you conclude?",
+     "choices": [
+      "Waiting can be a reasonable choice here",
+      "The project must start at once anyway",
+      "The cost of waiting should be left out",
+      "The calculation must be redone until higher"
+     ],
+     "explain": "The cost of doing nothing sometimes says that there is no hurry. Presenting it anyway is what makes you credible the day it is high."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The CEO insists: \"Give me one figure, not a range.\" What do you answer?",
+   "choices": [
+    "€120,000 is likely, and here is what would lower it",
+    "€120,000, with nothing else, since they asked",
+    "I cannot give any figure before the end",
+    "€160,000, to show my confidence in the team"
+   ],
+   "explain": "Give the figure, and attach the main condition to it. You answer the request without turning an estimate into a promise.",
+   "variants": [
+    {
+     "prompt": "Your range for a launch goes from €10,000 to €900,000. What do you do before the committee?",
+     "choices": [
+      "Find what causes the gap, and test it first",
+      "Present the average, about €455,000",
+      "Reduce it to €300,000 to €500,000",
+      "Present only the high end, to get approval"
+     ],
+     "explain": "Such a width says you do not know enough to launch. Identify the unknown that weighs most, and ask for the means to remove it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A slide states: \"Loyalty will rise by 20%.\" It is a guess from the team. How do you write it?",
+   "choices": [
+    "Assumption: +20%, to be checked by a test in May",
+    "Loyalty will rise by 20%, says the marketing team",
+    "Loyalty will rise by 20% if all goes well",
+    "Loyalty will rise considerably from May on"
+   ],
+   "explain": "Naming the assumption and its check protects you. If a member discovers it alone, they will doubt every other line.",
+   "variants": [
+    {
+     "prompt": "Out of six claims in your file, five are tested and one is fragile. You have little time. Which one do you speak about?",
+     "choices": [
+      "The fragile one, saying how you will check it",
+      "The strongest one, so as to make a good impression",
+      "None, and you let the members find it",
+      "All six, giving the same time to each"
+     ],
+     "explain": "The fragile one decides the risk. Bringing it up yourself shows mastery, and avoids an unpleasant discovery."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On the 5th of the month, you see that the target will probably be missed by 10%. You are only 70% sure. When do you warn the CEO?",
+   "choices": [
+    "Now, saying what is certain and what is not",
+    "At the end of the month, with the final figure",
+    "When you have found a complete solution",
+    "Never, if you can make up for it next month"
+   ],
+   "explain": "On the 5th, there is still time to act together. At the end of the month, it will only be an observation, with \"Why did you not tell me?\"",
+   "variants": [
+    {
+     "prompt": "A junior colleague announces a serious mistake to you, the same day. How do you react in front of the team?",
+     "choices": [
+      "Thank them for the speed, then handle the mistake",
+      "Point out the mistake, so that it serves as an example",
+      "Say nothing now, and mention it at the yearly review",
+      "Ask why they did not check their work better"
+     ],
+     "explain": "Your reaction decides whether the next mistake will be hidden. The cause is analyzed afterwards, calmly."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "How do you open the announcement of a failed launch?",
+   "choices": [
+    "The launch missed its goal: 400 sales out of 1,500",
+    "The market has been particularly difficult this spring",
+    "The team worked very hard and can be proud",
+    "There are many positive lessons in this launch"
+   ],
+   "explain": "The fact and its size come first. Context, praise and lessons are heard afterwards; placed before, they sound like excuses.",
+   "variants": [
+    {
+     "prompt": "You announce a six-week delay caused by another department. Its director is in the room. What do you say about the cause?",
+     "choices": [
+      "The test failed on the 3rd: here are our two options",
+      "The other department did not keep its promises",
+      "I would rather not say here who is responsible for it",
+      "It is nobody’s fault, these things just happen"
+     ],
+     "explain": "Describe the event, not the culprit, and move to the choices. Agree on the wording with the director beforehand."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For a year, your team has exceeded its targets by 20% to 25%. Finance is not impressed. Why?",
+   "choices": [
+    "Forecasts far too low make planning wrong",
+    "Finance is jealous of the marketing results",
+    "25% is not enough compared with the market",
+    "Finance only looks at spending, not at results"
+   ],
+   "explain": "Stocks, cash and hiring follow your figures. A good forecast is close, not generous.",
+   "variants": [
+    {
+     "prompt": "You are asked for a forecast in a field where you have already been wrong by 30% twice. What do you do?",
+     "choices": [
+      "Give it with a wide range, and recall the two errors",
+      "Give a very low figure, so that you are sure to beat it",
+      "Refuse to forecast anything in this field again",
+      "Give a precise figure, to restore confidence"
+     ],
+     "explain": "Your past error is the best measure of your uncertainty. Saying it yourself starts to rebuild trust."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your board report has 34 metrics. A member asks: \"So, is it going well?\" What do you do for the next one?",
+   "choices": [
+    "Keep five, each with its trend and its meaning",
+    "Add a summary table of the 34 metrics",
+    "Add a color code to each of the metrics",
+    "Send the 34 metrics two weeks earlier"
+   ],
+   "explain": "If the question comes up, the report has failed. Five figures that answer it are worth more than 34 that are accurate.",
+   "variants": [
+    {
+     "prompt": "Sales are up 12%, thanks to very heavy discounts. Which figure must go beside this one for the board?",
+     "choices": [
+      "Margin after discounts, over the same period",
+      "The number of visits to the online shop",
+      "The satisfaction of the marketing team",
+      "The number of promotional emails sent"
+     ],
+     "explain": "Growth that was bought can hide a loss. Putting the margin next to it is honest, and the question would have come anyway."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The new tool counts leads differently: 20% more, with no change in reality. The report goes out tomorrow. What do you do?",
+   "choices": [
+    "Show both counts and explain the change",
+    "Show the new figure, which is better for us",
+    "Show the old figure, and say nothing about it",
+    "Leave leads out of the report this month"
+   ],
+   "explain": "An unexplained jump gets discovered in the end, and casts doubt on all the rest. Two lines are enough.",
+   "variants": [
+    {
+     "prompt": "Marketing announces 900 new customers and finance 780. The debate lasts 20 minutes. How do you prevent it next time?",
+     "choices": [
+      "Agree with finance on one written definition",
+      "Bring proof that the 900 are really customers",
+      "Always announce the average of both figures",
+      "Let finance present all figures from now on"
+     ],
+     "explain": "Both are probably right, with different rules: order date or payment date, cancellations included or not. Settle it before the meeting."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"It is too expensive,\" says the finance director about a project that pays back in 6 months. What do you reply first?",
+   "choices": [
+    "What would make this expense acceptable to you?",
+    "It is not expensive: please look at the return again",
+    "We can lower the budget by 20% right away",
+    "All our competitors spend much more than us"
+   ],
+   "explain": "The return is good, so the worry is elsewhere: cash this quarter, a past failure, a doubt on the figures. Ask before you defend yourself.",
+   "variants": [
+    {
+     "prompt": "The sales director criticizes each detail of your new lead process, which will remove a task from their team. What do you suspect?",
+     "choices": [
+      "A fear of losing control or influence",
+      "A real interest in perfect processes",
+      "A lack of time to read the document",
+      "A disagreement about the software used"
+     ],
+     "explain": "The details are defensible, but their number says something else. Talk in private about what the team will become, then offer them a real role."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The committee refuses your project: \"Not now.\" What do you ask before leaving the room?",
+   "choices": [
+    "Which result or date would change your answer?",
+    "Can we vote again, now that you have thought it over?",
+    "Who exactly was against the project, and why?",
+    "Could I start with a small part of it anyway?"
+   ],
+   "explain": "With a condition and a date, \"not now\" becomes a path. Without them, you will come back in three months with the same file.",
+   "variants": [
+    {
+     "prompt": "Your project was refused in March because of cash. In June, cash has not changed and nothing is new. What do you do?",
+     "choices": [
+      "Wait for the condition, or bring a cheaper version",
+      "Present it again with more conviction",
+      "Present it to the board, above the committee",
+      "Start it with the budget of another project"
+     ],
+     "explain": "The reason for the refusal still stands. Coming back without news wears out your credit; going around the decision destroys it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You ask for €160,000 for a channel never tried before. The committee hesitates. What do you propose?",
+   "choices": [
+    "€40,000 first, the rest if the result is reached",
+    "€160,000 all the same, or nothing at all",
+    "€120,000, by cutting each line by a quarter",
+    "€160,000, with a promise that it will work"
+   ],
+   "explain": "A stage buys information. Cutting a quarter everywhere keeps the same uncertainty with fewer means.",
+   "variants": [
+    {
+     "prompt": "The first stage succeeded at €58 per customer. The agreed limit was €50. You believe in the project. What do you do?",
+     "choices": [
+      "Say the limit is missed, and explain what could change",
+      "Ask for the rest, since €58 is close enough",
+      "Change the calculation so as to get under €50",
+      "Ask for the rest without mentioning the limit"
+     ],
+     "explain": "The limit was your word. State the miss, then argue: perhaps a second short test, with a precise reason to do better."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your new offer will require 3 weeks of work from the IT team. How do you put it in the request?",
+   "choices": [
+    "With their agreement, the weeks and their cost",
+    "In a footnote, so as not to worry anyone",
+    "Not at all: it is up to them to organize",
+    "By saying that IT will surely find the time"
+   ],
+   "explain": "A cost discovered in the room looks hidden. With the agreement of IT, it becomes an argument: the subject has been handled.",
+   "variants": [
+    {
+     "prompt": "Sales and marketing both ask for the last €100,000. The CEO tells you to agree between yourselves. What do you propose?",
+     "choices": [
+      "Compare both uses with the same criteria",
+      "Share it equally, so as to stay on good terms",
+      "Give it to the team that asked for it first",
+      "Let the CEO draw one of the two at random"
+     ],
+     "explain": "Same horizon, same margin, same level of proof. If the best use is on the other side, saying so will be worth more than €100,000 later."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A member asks how you measured the 14%. You have the answer in a 40-line table. What do you do?",
+   "choices": [
+    "Give it in one sentence, then offer the backup page",
+    "Display the whole table and go through it line by line",
+    "Say that the method is too technical for here",
+    "Promise an answer by email within the week"
+   ],
+   "explain": "\"12 stores against 12 others, for ten weeks. The detail is on page 9.\" Those who want more can have it.",
+   "variants": [
+    {
+     "prompt": "You have 25 slides for 15 minutes. All of them seem useful. How do you sort them?",
+     "choices": [
+      "Keep those without which the decision would change",
+      "Keep them all, and spend 30 seconds on each",
+      "Keep the ones with the nicest-looking charts",
+      "Keep those that took the most time to prepare"
+     ],
+     "explain": "The others go in backup, ready to open. The effort spent on a page says nothing about its use in the room."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two weeks after the committee, sales believes the budget is €60,000. You remember €40,000. What was missing?",
+   "choices": [
+    "A short written summary the same day",
+    "A recording of the whole meeting",
+    "A second meeting to repeat the first",
+    "A better memory in the sales team"
+   ],
+   "explain": "Five lines are enough: decision, amount, assumptions, next step, review date. Nobody rereads an hour of recording.",
+   "variants": [
+    {
+     "prompt": "A year later, a decision turns out to be bad. The record shows that the assumptions were reasonable then. What is it used for?",
+     "choices": [
+      "Judging the reasoning, not only the result",
+      "Finding the person who must be punished",
+      "Proving that nobody could have been wrong",
+      "Avoiding any similar decision in the future"
+     ],
+     "explain": "A good decision can end badly, and a bad one well. The record shows what was known, and what to check earlier next time."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Ten minutes for €150,000",
+   "scenario": "You direct marketing at Vetia, which sells animal food. You want to sell through vet clinics.\n\n- Cost: €150,000\n- Expected margin: €25,000 a month, starting 3 months after the expense\n- A pilot in 8 clinics: successful for four months\n- Operations would have to prepare small parcels, which their director has already accepted\n\nYou have 10 minutes in front of the executive committee.",
+   "steps": [
+    {
+     "prompt": "What is your first sentence?",
+     "choices": [
+      "I ask for €150,000 to open 60 clinics, paid back in 9 months",
+      "The animal food market has changed a lot in ten years",
+      "I would like to share with you a project that is close to my heart",
+      "Our pilot in 8 clinics produced very interesting data"
+     ],
+     "feedback": "150,000 / 25,000 = 6 months of margin, plus 3 of waiting. The request, the use and the return fit in one breath."
+    },
+    {
+     "prompt": "Which weak point do you raise yourself?",
+     "choices": [
+      "8 clinics are few: these may be the most motivated",
+      "Operations could change their mind next month",
+      "The committee may not know the world of clinics",
+      "The pilot could have lasted a year instead of four months"
+     ],
+     "feedback": "Volunteer clinics are often better than the average. Say it, and give the margin at which the project still holds."
+    },
+    {
+     "prompt": "The CEO says: \"Fine, but I am worried about cash.\" What do you offer?",
+     "choices": [
+      "Open 20 clinics first, the others if margin follows",
+      "Lower the total by 20%, without changing the whole plan",
+      "Repeat that the project pays back in 9 months",
+      "Ask for the whole amount, but in two payments"
+     ],
+     "feedback": "A stage reduces the risk and the cash out. Two payments with no condition would only move the problem."
+    }
+   ],
+   "explain": "Request, return, weak point, fallback: with these four sentences ready, ten minutes are plenty.",
+   "variants": [
+    {
+     "scenario": "You direct marketing at Vetia, which sells animal food. You want to sell through vet clinics.\n\n- Cost: €150,000\n- Expected margin: €10,000 a month, starting 3 months after the expense\n- A pilot in 8 clinics: started three weeks ago\n- Operations would have to prepare small parcels, and their director has not been told\n\nYou have 10 minutes in front of the executive committee.",
+     "steps": [
+      {
+       "prompt": "Before asking for the €150,000, what do you do?",
+       "choices": [
+        "Finish the pilot and see the operations director",
+        "Go anyway: ten minutes with them are rare",
+        "Go, hiding the fact that the pilot is recent",
+        "Go, and announce a margin of €25,000"
+       ],
+       "feedback": "Three weeks prove little, and an unprepared colleague will object in the room. Going too early may cost you the only yes."
+      },
+      {
+       "prompt": "You must keep your slot. What do you ask for?",
+       "choices": [
+        "Agreement on the result the pilot must reach",
+        "The €150,000, subject to later adjustments",
+        "Nothing: present the pilot for information only",
+        "Half of the amount, so as to start somewhere"
+       ],
+       "feedback": "Agreeing on the criterion before the result is a real decision. In three months, the discussion will be short."
+      },
+      {
+       "prompt": "With €10,000 a month, when does the money come back?",
+       "choices": [
+        "After 18 months",
+        "After 15 months",
+        "After 12 months",
+        "After 9 months"
+       ],
+       "feedback": "150,000 / 10,000 = 15 months, plus 3 of waiting. The project is less attractive: what volume would bring it under a year?"
+      }
+     ],
+     "explain": "Knowing that it is too early is part of the job. Ask for the decision that the evidence allows today."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Nobody has asked yet",
+   "scenario": "It is May 6. Your team promised 2,000 sales by June 30 for the new Orbis lamp.\n\nTo date: 420 sales in 5 weeks out of 13. Sales are steady from week to week, and no promotion is planned.\n\nThe factory plans to produce 1,500 more lamps on May 20. The CEO has not asked for news.",
+   "steps": [
+    {
+     "prompt": "At this pace, where will you be on June 30?",
+     "choices": [
+      "Around 1,090 sales, 45% under the promise",
+      "Around 2,000 sales, since there is time left",
+      "Around 1,600 sales, 20% under the promise",
+      "Impossible to say before the end of May"
+     ],
+     "feedback": "420 / 5 = 84 a week, × 13 = 1,092. The estimate is rough, but no plausible error brings it back to 2,000."
+    },
+    {
+     "prompt": "When do you warn the CEO?",
+     "choices": [
+      "Today, before the production of May 20",
+      "On May 31, with a full month of figures",
+      "On June 30, with the final result",
+      "When the CEO asks for news of the launch"
+     ],
+     "feedback": "The date that counts is May 20. After it, 1,500 lamps will be added to the stock and one solution will have disappeared."
+    },
+    {
+     "prompt": "How do you begin?",
+     "choices": [
+      "Orbis is heading for 1,100 sales, not 2,000",
+      "The start of Orbis is a little slower than planned",
+      "The team is giving everything it has for Orbis",
+      "I have good and bad news to share about Orbis"
+     ],
+     "feedback": "\"A little slower\" hides 45%. Give the size, then the cause if you know it, then the decision on production."
+    }
+   ],
+   "explain": "Bad news loses value every day. The right moment is before the last decision that it could change.",
+   "variants": [
+    {
+     "scenario": "It is May 6. Your team promised 2,000 sales by June 30 for the new Orbis lamp.\n\nTo date: 700 sales in 5 weeks out of 13. Last year, a similar lamp made 35% of its sales in the first 5 weeks, then sped up in June.\n\nThe factory plans to produce 1,500 more lamps on May 20. The CEO has not asked for news.",
+     "steps": [
+      {
+       "prompt": "Where will you be on June 30?",
+       "choices": [
+        "Near 2,000, if the season repeats itself",
+        "Around 1,820, without any doubt",
+        "Around 1,000, very far from the promise",
+        "Impossible to say before June 30"
+       ],
+       "feedback": "700 / 35% = 2,000. The simple rule of three gives 1,820, because it ignores June. Two methods, two figures: say both."
+      },
+      {
+       "prompt": "Do you speak to the CEO?",
+       "choices": [
+        "Yes, briefly: on track, and what to check on June 5",
+        "No, since there is no problem to announce",
+        "Yes, by asking to cancel the production",
+        "No, since the CEO has not asked anything"
+       ],
+       "feedback": "Ten seconds of regular news build the trust that will serve the day things go wrong. Silence worries people, or surprises them later."
+      },
+      {
+       "prompt": "What about the production of May 20?",
+       "choices": [
+        "Keep it, or split it in two if it costs little",
+        "Cancel it, since 1,820 is less than 2,000",
+        "Double it, since June will be excellent",
+        "Decide on it without telling the factory director"
+       ],
+       "feedback": "The forecast supports it, with a doubt on June. If splitting is cheap, it keeps a way out without risking a shortage."
+      }
+     ],
+     "explain": "Warning early does not mean alarming. Give the status, the doubt and the date when it will be settled."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Our customers love it",
+   "scenario": "You propose to replace the paper catalog of Marlow, a furniture seller, with an online version.\n\nSaving: €200,000 a year.\nTest on 5,000 customers without the catalog, against 5,000 with it: 4% fewer orders without it, or about €40,000 of margin a year for the whole customer base.\n\nThe sales director is against: \"Our customers love it.\"",
+   "steps": [
+    {
+     "prompt": "What does the test say about the project?",
+     "choices": [
+      "A net gain of about €160,000 a year",
+      "A net gain of €200,000 a year",
+      "A net loss of about €40,000 a year",
+      "Nothing, since customers love the catalog"
+     ],
+     "feedback": "200,000 − 40,000 = €160,000. The sales director is partly right: there is a loss. It is smaller than the saving."
+    },
+    {
+     "prompt": "What do you say to the sales director before the committee?",
+     "choices": [
+      "Which customers worry you the most?",
+      "The test proves that you are mistaken",
+      "The CEO has already agreed with me",
+      "The catalog belongs to another era"
+     ],
+     "feedback": "The 4% may come from a few large accounts that only they know. The question brings useful information, and maybe an ally."
+    },
+    {
+     "prompt": "They fear for 300 large, loyal accounts. What do you propose?",
+     "choices": [
+      "Keep the catalog for these 300, and measure",
+      "Give up the whole project, for the sake of peace",
+      "Keep the catalog for all, but thinner",
+      "Ignore it, since 300 is a small number"
+     ],
+     "feedback": "The exception costs little and handles the real worry. It is not a concession for show: it probably reduces the 4%."
+    }
+   ],
+   "explain": "Behind \"customers love it\", there was a precise fear. Handling it improves the project.",
+   "variants": [
+    {
+     "scenario": "You propose to replace the paper catalog of Marlow, a furniture seller, with an online version.\n\nSaving: €200,000 a year.\nTest on 5,000 customers without the catalog, against 5,000 with it: 26% fewer orders without it, or about €260,000 of margin a year for the whole customer base.\n\nThe sales director is against: \"Our customers love it.\"",
+     "steps": [
+      {
+       "prompt": "What does the test say about the project?",
+       "choices": [
+        "A net loss of about €60,000 a year",
+        "A net gain of about €200,000 a year",
+        "A net gain of about €60,000 a year",
+        "Nothing, since the test was too small"
+       ],
+       "feedback": "200,000 − 260,000 = −€60,000. The sales director was right, and your own test shows it."
+      },
+      {
+       "prompt": "The committee is in two days. What do you do?",
+       "choices": [
+        "Withdraw the project, and show the test result",
+        "Present it with the €200,000 saving only",
+        "Present it, saying that the 26% will fade in time",
+        "Cancel your slot without giving any reason"
+       ],
+       "feedback": "Presenting a test that proves you wrong is worth more than a win: your next figures will be believed."
+      },
+      {
+       "prompt": "Which next step seems the most promising?",
+       "choices": [
+        "Mail only those who order thanks to the catalog",
+        "Print twice as many catalogs from now on",
+        "Close the online store, since paper works",
+        "Repeat the same test with other customers until it changes"
+       ],
+       "feedback": "26% on average: some customers order without it. Mailing only the others could save part of the €200,000 without losing the sales."
+      }
+     ],
+     "explain": "Your credibility is built the day you give up your own idea because of a figure."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One page for the board",
+   "scenario": "You prepare the marketing page for the board of Sonnar, which sells hearing aids. The available figures:\n\n- Sales: +14%\n- Margin after discounts: −3 points\n- Cost to win a customer: €180, against €150 last year\n- Customers who recommend the brand: stable\n- 4 million ad views\n- 212 posts published\n\nThe CEO suggests: \"Put the +14% in large letters, that is enough.\"",
+   "steps": [
+    {
+     "prompt": "What is the message of the page?",
+     "choices": [
+      "Growth is strong, but we are paying more for it",
+      "Growth is excellent and the strategy is working",
+      "Advertising has never been as visible as this year",
+      "The year is a failure, in spite of the growth"
+     ],
+     "feedback": "+14%, but less margin and a customer that costs 20% more: these three figures only make sense together."
+    },
+    {
+     "prompt": "Which figures do you remove?",
+     "choices": [
+      "Ad views and number of posts",
+      "Margin and cost to win a customer",
+      "Cost to win a customer and sales",
+      "Sales and recommendation"
+     ],
+     "feedback": "Views and posts describe activity. The board can decide nothing from them."
+    },
+    {
+     "prompt": "What do you answer to the CEO?",
+     "choices": [
+      "The +14% first, with the margin right beside it",
+      "Agreed, the board will find the rest by itself",
+      "I refuse, since the +14% is a misleading figure",
+      "Agreed, with the margin in tiny letters below"
+     ],
+     "feedback": "The good news keeps its place, and the board does not learn the rest from someone else. You also protect the CEO."
+    }
+   ],
+   "explain": "A board page is an honest sentence, supported by the four or five figures that prove it.",
+   "variants": [
+    {
+     "scenario": "You prepare the marketing page for the board of Sonnar, which sells hearing aids. The available figures:\n\n- Sales: +2%\n- Margin after discounts: +4 points\n- Cost to win a customer: €120, against €150 last year\n- Customers who recommend the brand: stable\n- 4 million ad views\n- 212 posts published\n\nThe CEO is worried: \"+2% is embarrassing. Let us talk about the 4 million views.\"",
+     "steps": [
+      {
+       "prompt": "What is the message of the page?",
+       "choices": [
+        "Growth is modest, but it earns more and costs less",
+        "Growth is disappointing, and we apologize for it",
+        "Visibility is up sharply, which prepares the future",
+        "Everything is going well on all of the indicators"
+       ],
+       "feedback": "+2% in sales, +4 points of margin, a customer 20% cheaper to win: each sale is worth more than last year."
+      },
+      {
+       "prompt": "Which question will the board certainly ask?",
+       "choices": [
+        "Can we grow faster and keep this margin?",
+        "Why were only 212 posts published this year?",
+        "Which ad was seen the most over the year?",
+        "Why is recommendation written in second place?"
+       ],
+       "feedback": "The figures call for it. Prepare the answer: how much can you add at €120 before the cost rises?"
+      },
+      {
+       "prompt": "What do you do with the 4 million views?",
+       "choices": [
+        "Leave them in the backup pages",
+        "Put them at the top, as the CEO wishes",
+        "Put them beside sales, without comment",
+        "Turn them into money to impress more"
+       ],
+       "feedback": "They would distract from a rather good result. Placed at the top, they would suggest there is something to hide."
+      }
+     ],
+     "explain": "A modest figure that is well explained does less harm than a large figure that explains nothing."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The last €100,000",
+   "scenario": "Two requests for the last €100,000 of the year at Tilio, a toy maker.\n\n- Marketing (you): Christmas campaign, expected margin €180,000 this year, based on the last three Christmases\n- Customer service: chat tool, expected saving €150,000 a year for three years, based on the supplier’s brochure\n\nThe CEO asks both of you for a joint proposal.",
+   "steps": [
+    {
+     "prompt": "Why can these two figures not be compared as they are?",
+     "choices": [
+      "They differ in duration and in level of proof",
+      "They come from two different departments",
+      "One is about toys and the other about software",
+      "The second one is lower than the first one"
+     ],
+     "feedback": "€180,000 this year, fairly certain, against €450,000 over three years, promised by a seller. Bring them to the same basis first."
+    },
+    {
+     "prompt": "What do you suggest to your colleague?",
+     "choices": [
+      "A test of the tool for a month, before deciding",
+      "Taking the brochure figure as it stands",
+      "Dividing the €100,000 into two halves",
+      "Leaving the choice to the CEO alone"
+     ],
+     "feedback": "The unknown is the real saving. A short trial may answer it, provided that the Christmas deadline allows it."
+    },
+    {
+     "prompt": "The test cannot finish before the Christmas deadline. What do you propose together?",
+     "choices": [
+      "The campaign now, the tool in January if it works",
+      "The tool now, since three years beat one",
+      "Neither, since information is incomplete",
+      "The campaign now, and nothing at all for the tool"
+     ],
+     "feedback": "Christmas will not wait, the tool can. Your colleague leaves with a test, a criterion and a date: not a defeat."
+    }
+   ],
+   "explain": "To arbitrate, put the same duration and the same level of proof on both sides, then look at what can wait.",
+   "variants": [
+    {
+     "scenario": "Two requests for the last €100,000 of the year at Tilio, a toy maker.\n\n- Marketing (you): Christmas campaign, expected margin €110,000 this year, a guess for a brand new format\n- Customer service: chat tool, expected saving €150,000 a year for three years, measured during a two-month trial\n\nThe CEO asks both of you for a joint proposal.",
+     "steps": [
+      {
+       "prompt": "What does an honest comparison say?",
+       "choices": [
+        "The tool is better: more, longer and better proven",
+        "The campaign is better, since it brings in new sales",
+        "They are equal, since each costs €100,000",
+        "No one can tell before the end of the year"
+       ],
+       "feedback": "€110,000 supposed, for a cost of €100,000, against €450,000 measured over three years. The gap is too large for a doubt."
+      },
+      {
+       "prompt": "Your team is counting on this campaign. What do you do?",
+       "choices": [
+        "Support the tool, and explain why to the team",
+        "Defend the campaign, out of loyalty to the team",
+        "Raise the forecast of the campaign to €200,000",
+        "Let your colleague win without saying anything"
+       ],
+       "feedback": "A marketing director is first a leader of the company. The team will accept a reason more easily than a silence."
+      },
+      {
+       "prompt": "What can you ask for in return?",
+       "choices": [
+        "A small test of the new format, on a tiny budget",
+        "A promise of €100,000 for marketing next year",
+        "A share of the savings made by the customer service",
+        "Nothing, since asking would look bad"
+       ],
+       "feedback": "A test turns your guess into proof for next year. A promise of budget without proof would repeat the same problem."
+      }
+     ],
+     "explain": "Giving up a budget for a better use costs little and builds the credit you will need one day."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The rule was written",
+   "scenario": "Three months ago, the committee gave you €40,000 to test podcasts for Runa, a meditation app. Written rule: €160,000 more if a paying customer costs less than €50.\n\nResult: 1,000 paying customers.\nYou discover that 450 of them had already been using the free version before the test.",
+   "steps": [
+    {
+     "prompt": "What does a customer really cost?",
+     "choices": [
+      "Between €40 and €73, depending on these 450",
+      "€40 exactly, so the goal has clearly been reached",
+      "€73 exactly, so the goal has been missed",
+      "€89, by counting only the 450 customers"
+     ],
+     "feedback": "40,000 / 1,000 = €40, or 40,000 / 550 = €73 if none of the 450 came thanks to podcasts. The truth lies in between."
+    },
+    {
+     "prompt": "The rule reads \"less than €50\", and nobody noticed the 450. What do you do?",
+     "choices": [
+      "Show both figures, and say what is unknown",
+      "Announce €40, since the written rule is respected",
+      "Announce €73, so as to look very careful",
+      "Announce €56, the average of both figures"
+     ],
+     "feedback": "Finance may find the 450 in a month. Coming from you, it is rigor; coming from them, it is concealment."
+    },
+    {
+     "prompt": "What do you ask the committee for?",
+     "choices": [
+      "A short test with a group not exposed to podcasts",
+      "The €160,000, as the written rule provides",
+      "The end of podcasts, since there is a doubt",
+      "A new rule, with a limit of €75"
+     ],
+     "feedback": "The question is precise: how many would have paid anyway? A comparison group answers it for a fraction of the €160,000."
+    }
+   ],
+   "explain": "Respecting a rule also means saying when it was badly written.",
+   "variants": [
+    {
+     "scenario": "Three months ago, the committee gave you €40,000 to test podcasts for Runa, a meditation app. Written rule: €160,000 more if a paying customer costs less than €50.\n\nResult: 640 paying customers.\nThe first six weeks cost €85 per customer. The last six, after a change of host, cost €48.",
+     "steps": [
+      {
+       "prompt": "What is the result against the rule?",
+       "choices": [
+        "Missed: about €62 per customer",
+        "Reached: €48 per customer",
+        "Missed: about €85 per customer",
+        "Reached, given the change of host"
+       ],
+       "feedback": "40,000 / 640 = €62.50. The rule covers the whole test, not its best half."
+      },
+      {
+       "prompt": "How do you present the last six weeks?",
+       "choices": [
+        "As a promising lead, still to be confirmed",
+        "As the real result, since it is more recent",
+        "As a proof that the rule was too strict",
+        "As a detail to be left in the backup pages"
+       ],
+       "feedback": "€48 is encouraging, but it was chosen after the fact, over a short period. Say so before someone points it out."
+      },
+      {
+       "prompt": "What do you ask the committee for?",
+       "choices": [
+        "€25,000 for ten weeks with this host, same limit",
+        "€160,000, since the trend is now favorable",
+        "Nothing, since the written rule must end the project",
+        "€160,000, with a limit raised to €65"
+       ],
+       "feedback": "A new, limited test with the same limit answers the only open question. Moving the limit to fit the result would empty the rule of its meaning."
+      }
+     ],
+     "explain": "A missed target does not always close the subject. It requires being said clearly, before asking for more."
+    }
+   ]
+  }
+ ]
+}

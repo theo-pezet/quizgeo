@@ -1,0 +1,1291 @@
+{
+ "unit": {
+  "id": "mkt-pricing-2",
+  "subjectId": "marketing",
+  "topic": "etudes-prix",
+  "world": "marketing-w11",
+  "title": "Advanced pricing research",
+  "description": "Expert level: price surveys, choice studies, real tests, allowable volume loss, discounts, rivals, and raising prices for existing customers"
+ },
+ "cards": [
+  {
+   "slug": "price-range-survey",
+   "level": "avance",
+   "term": "Van Westendorp survey",
+   "definition": "Four questions about one product: at which price is it too cheap to be trusted, a bargain, getting expensive, too expensive? It gives a range people find acceptable, not the number of buyers.",
+   "example": "Answers for a lamp point to €35 to €55. Nobody has said they would buy one.",
+   "alts": [
+    "A way to find the price zone that seems normal to people, without predicting sales."
+   ]
+  },
+  {
+   "slug": "hypothetical-bias",
+   "level": "avance",
+   "term": "Hypothetical bias",
+   "definition": "People state a higher amount in a study than they pay with their own money. A 2020 review of 77 studies found about 21% on average, with wide differences between cases.",
+   "example": "Answers say €60. Before betting on it, sell a small batch at €60 and at €50.",
+   "alts": [
+    "The gap between what respondents claim they would spend and what they really spend."
+   ]
+  },
+  {
+   "slug": "gabor-granger",
+   "level": "avance",
+   "term": "Gabor-Granger method",
+   "definition": "Show a price and ask if the person would buy, then repeat at other prices. You get a demand curve for your product alone, without rivals in view.",
+   "example": "70% say yes at €20, 50% at €25, 30% at €30: the best revenue is near €20 to €25.",
+   "alts": [
+    "Asking for a yes or no at several prices, to draw how many buyers each one keeps."
+   ]
+  },
+  {
+   "slug": "choice-based-conjoint",
+   "level": "avance",
+   "term": "Choice-based conjoint",
+   "definition": "Respondents pick between complete offers whose features and price vary. Their choices reveal what they give up for what, which direct questions rarely show.",
+   "example": "Bag A: leather, €120. Bag B: canvas, 5-year warranty, €100. Which one, or neither?",
+   "alts": [
+    "A study where people choose between full offers, so as to deduce the weight of each feature."
+   ]
+  },
+  {
+   "slug": "part-worth",
+   "level": "avance",
+   "term": "Part-worth value",
+   "definition": "The weight a study gives to each level of a feature. Only differences within one feature can be read; compared with the effect of price, they give an order of magnitude in euros.",
+   "example": "Going from 1 to 3 years of warranty adds 0.6, and €10 more removes 0.4: worth about €15.",
+   "alts": [
+    "The contribution of one version of a feature to the preference for the whole offer."
+   ]
+  },
+  {
+   "slug": "none-option",
+   "level": "avance",
+   "term": "No-purchase option",
+   "definition": "The answer \"none of these\" in a choice study. Without it, everyone is forced to buy, and a price rise seems to cost nothing except to rivals.",
+   "example": "At €150, 45% pick \"none\": the market shrinks, which the forced version hid.",
+   "alts": [
+    "Letting respondents refuse every offer, so that the study can show lost buyers."
+   ]
+  },
+  {
+   "slug": "share-simulator",
+   "level": "avance",
+   "term": "Preference simulator",
+   "definition": "A tool that turns study results into predicted choices between offers. It assumes everyone knows and finds every product, so its shares are not market shares.",
+   "example": "Predicted 30%, but only half of the shops stock it: do not order for 30%.",
+   "alts": [
+    "Software that estimates who would choose what, in an ideal world of full information."
+   ]
+  },
+  {
+   "slug": "allowable-volume-loss",
+   "level": "avance",
+   "term": "Allowable volume loss",
+   "definition": "The fall in units that leaves total margin unchanged after a price rise: rise / (old unit margin + rise). The thinner the margin, the more loss a rise can stand.",
+   "example": "Margin €20, price up €5: 5 / 25 = 20% fewer units and the same total margin.",
+   "alts": [
+    "How many sales you can lose after an increase before you earn less than before."
+   ]
+  },
+  {
+   "slug": "elasticity-from-history",
+   "level": "avance",
+   "term": "Elasticity read from history",
+   "definition": "Estimating price sensitivity from past sales. It misleads when price moved together with something else: season, promotion, shortage or a rival leaving.",
+   "example": "Prices rose in December and so did sales. Christmas explains it, not the price.",
+   "alts": [
+    "Deducing the effect of price from old data, with the risk of confusing it with other causes."
+   ]
+  },
+  {
+   "slug": "margin-elasticity-rule",
+   "level": "avance",
+   "term": "Best-price rule",
+   "definition": "If sensitivity were constant, the price that maximizes profit would be unit cost × e / (e − 1), with e the elasticity without its sign, above 1. A compass, not an order.",
+   "example": "Cost €30 and e = 3: 30 × 3 / 2 = €45. With e = 2: €60.",
+   "alts": [
+    "A formula linking cost and price sensitivity to the most profitable price."
+   ]
+  },
+  {
+   "slug": "price-test-design",
+   "level": "avance",
+   "term": "Price test by area",
+   "definition": "Compare similar areas, shops or periods with different prices, chosen at random and set in advance. It avoids showing two prices side by side to people who talk to each other.",
+   "example": "10 stores keep €9.90, 10 similar stores move to €10.90, for eight weeks.",
+   "alts": [
+    "Trying two prices on separate and comparable groups, without neighbors seeing both."
+   ]
+  },
+  {
+   "slug": "delayed-price-effect",
+   "level": "avance",
+   "term": "Delayed price effect",
+   "definition": "Part of the reaction comes later: fewer renewals, smaller orders, complaints. Judging a price on first purchases alone flatters the high one, or the deep discount.",
+   "example": "Sign-ups barely fell at €29, but after three months 40% had left, against 25% before.",
+   "alts": [
+    "What a new price does to customers weeks after the first purchase."
+   ]
+  },
+  {
+   "slug": "price-waterfall",
+   "level": "avance",
+   "term": "Price waterfall",
+   "definition": "From list price to the money really kept, after every discount, bonus, free delivery and payment term. The leaks are small one by one and large together.",
+   "example": "List €100, minus 10 discount, 4 bonus, 6 transport: €80 pocketed.",
+   "alts": [
+    "Following each deduction between the displayed price and what is actually received."
+   ]
+  },
+  {
+   "slug": "discount-discipline",
+   "level": "avance",
+   "term": "Discount discipline",
+   "definition": "Rules on who can grant what, for which return: volume, commitment, faster payment. A cut given for nothing teaches buyers to ask again.",
+   "example": "−8% for a two-year contract, yes. −8% \"because he insisted\", no.",
+   "alts": [
+    "Never lowering a price without getting something in exchange, within fixed limits."
+   ]
+  },
+  {
+   "slug": "price-fence",
+   "level": "avance",
+   "term": "Price fence",
+   "definition": "A condition that lets some customers pay less without everybody doing so: age, date, volume, booking early. It must be easy to explain and hard to bypass.",
+   "example": "Train tickets cost less when booked 30 days ahead: business travelers rarely can.",
+   "alts": [
+    "The rule that separates people who get the lower price from those who pay the full one."
+   ]
+  },
+  {
+   "slug": "competitor-reaction",
+   "level": "avance",
+   "term": "Competitor reaction",
+   "definition": "What rivals will do after your move, depending on their costs, stocks and habits. A cut they can match in a day brings no lasting share, only lower margins for all.",
+   "example": "You go down 10%, they follow on Friday: same shares, everybody earns less.",
+   "alts": [
+    "Anticipating the reply of the others before you change a price."
+   ]
+  },
+  {
+   "slug": "economic-value",
+   "level": "avance",
+   "term": "Economic value to the customer",
+   "definition": "Price of the best alternative, plus what your difference earns or saves, minus what it costs to switch. It is a ceiling: leave the buyer a good part of the gain.",
+   "example": "Rival €1,000, your machine saves €600 of power, switching costs €200: ceiling €1,400.",
+   "alts": [
+    "The most a rational buyer could pay, given the next best solution."
+   ]
+  },
+  {
+   "slug": "price-metric",
+   "level": "avance",
+   "term": "Price metric",
+   "definition": "The unit you charge for: per user, per order, per month, per kilo. A good one rises with the value received, is easy to predict and does not punish use.",
+   "example": "Charging per user makes teams share one login. Charging per invoice follows their activity.",
+   "alts": [
+    "What the bill is counted on, a choice often heavier than the amount itself."
+   ]
+  },
+  {
+   "slug": "grandfathering",
+   "level": "avance",
+   "term": "Grandfathering",
+   "definition": "Letting existing customers keep the old price, for a time or for good, when a new one arrives. It protects trust, but costs margin and complicates the offer.",
+   "example": "New customers pay €25 from May; the others keep €19 until December.",
+   "alts": [
+    "Sparing current subscribers from an increase applied to newcomers."
+   ]
+  },
+  {
+   "slug": "segment-price-response",
+   "level": "avance",
+   "term": "Price response by segment",
+   "definition": "The same rise loses many buyers in one group and none in another. An average hides both, and often leads to a price that suits nobody.",
+   "example": "+10%: hobbyists −30%, professionals −2%. Average −12%, true for no one.",
+   "alts": [
+    "Measuring the effect of a price group by group instead of on the total."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A product sells at €50 with a unit margin of €20. The price goes up by €5. How many sales can you lose before total margin falls?",
+   "choices": [
+    "20%",
+    "10%",
+    "25%",
+    "40%"
+   ],
+   "explain": "5 / (20 + 5) = 20%. The 10% price rise is not the answer: what counts is the new margin per unit.",
+   "variants": [
+    {
+     "prompt": "A product sells at €40 with a unit margin of €12. The price goes up by €4. How many sales can you lose before total margin falls?",
+     "choices": [
+      "25%",
+      "10%",
+      "33%",
+      "40%"
+     ],
+     "explain": "4 / (12 + 4) = 25%. Dividing by the old margin (4 / 12 = 33%) overstates what you can afford to lose."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You sell 1,000 units with a margin of €20. A price rise of €5 costs 15% of the volume, and unit cost does not change. What happens to total margin?",
+   "choices": [
+    "It rises by €1,250",
+    "It falls by €3,000",
+    "It rises by €5,000",
+    "It falls by €750"
+   ],
+   "explain": "Before: 1,000 × 20 = €20,000. After: 850 × 25 = €21,250. Fewer sales and more margin is a common, counterintuitive result.",
+   "variants": [
+    {
+     "prompt": "You sell 1,000 units with a margin of €20. A price rise of €5 costs 30% of the volume, and unit cost does not change. What happens to total margin?",
+     "choices": [
+      "It falls by €2,500",
+      "It rises by €5,000",
+      "It falls by €6,000",
+      "It rises by €1,500"
+     ],
+     "explain": "Before: 1,000 × 20 = €20,000. After: 700 × 25 = €17,500. Beyond a 20% loss, this rise costs money."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a study, 70% would buy at €20, 50% at €25 and 30% at €30. The unit cost is €12. Which price gives the best margin per person asked?",
+   "choices": [
+    "€25",
+    "€20",
+    "€30",
+    "€20 and €25 are equal"
+   ],
+   "explain": "Margin: 70% × 8 = 5.60, 50% × 13 = 6.50, 30% × 18 = 5.40. Revenue alone would have pointed to €20.",
+   "variants": [
+    {
+     "prompt": "In a study, 70% would buy at €20, 50% at €25 and 30% at €30. The unit cost is almost zero. Which price gives the best margin per person asked?",
+     "choices": [
+      "€20",
+      "€25",
+      "€30",
+      "€25 and €30 are equal"
+     ],
+     "explain": "With no cost, margin equals revenue: 14.00, 12.50 and 9.00. The same answers give another price because the cost has changed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Unit cost is €30 and measured elasticity is −3. The current price is €60. What does the best-price rule suggest?",
+   "choices": [
+    "Looking lower, around €45",
+    "Looking higher, around €90",
+    "Keeping €60, twice the cost",
+    "Looking lower, around €33"
+   ],
+   "explain": "30 × 3 / (3 − 1) = €45. The rule assumes constant sensitivity: use it as a direction, then test a step such as €55.",
+   "variants": [
+    {
+     "prompt": "Unit cost is €40 and measured elasticity is −5. The current price is €46. What does the best-price rule suggest?",
+     "choices": [
+      "Looking higher, around €50",
+      "Looking lower, around €41",
+      "Keeping €46, near the cost",
+      "Looking higher, around €80"
+     ],
+     "explain": "40 × 5 / (5 − 1) = €50. Even with very sensitive buyers, a price can be too low."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a choice study, moving from a 1-year to a 3-year warranty adds 0.6 of preference. A €10 rise removes 0.4. What is the longer warranty worth, roughly?",
+   "choices": [
+    "About €15",
+    "About €6",
+    "About €24",
+    "About €10"
+   ],
+   "explain": "0.6 / 0.4 × 10 = €15. It is an average order of magnitude, stated in a study: not a price to print tomorrow.",
+   "variants": [
+    {
+     "prompt": "In a choice study, moving from standard to next-day delivery adds 0.9 of preference. A €5 rise removes 0.3. What is next-day delivery worth, roughly?",
+     "choices": [
+      "About €15",
+      "About €4.50",
+      "About €1.70",
+      "About €27"
+     ],
+     "explain": "0.9 / 0.3 × 5 = €15. If it costs you €8, the option may be worth offering, after a real test."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "List price: €200. Discount: €20. Year-end bonus: €9. Free delivery: €11. Cost of late payment: €4. How much is really kept?",
+   "choices": [
+    "€156",
+    "€180",
+    "€171",
+    "€160"
+   ],
+   "explain": "200 − 20 − 9 − 11 − 4 = €156. The invoice shows €180, and 22% of the list price has gone.",
+   "variants": [
+    {
+     "prompt": "List price: €80. Discount: €8. Year-end bonus: €4. Free delivery: €6. Cost of late payment: €2. How much is really kept?",
+     "choices": [
+      "€60",
+      "€72",
+      "€68",
+      "€62"
+     ],
+     "explain": "80 − 8 − 4 − 6 − 2 = €60. A quarter of the list price disappears, and more than half of it outside the visible discount."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The best rival machine costs €1,000. Yours saves €600 of power over its life, and switching costs the buyer €200. What is the ceiling for your price?",
+   "choices": [
+    "€1,400",
+    "€1,600",
+    "€1,800",
+    "€1,200"
+   ],
+   "explain": "1,000 + 600 − 200 = €1,400. At that price the buyer gains nothing by switching, so aim below it.",
+   "variants": [
+    {
+     "prompt": "The best rival software costs €5,000 a year. Yours saves €1,800 of work, and switching costs €300 a year. What is the ceiling for your price?",
+     "choices": [
+      "€6,500",
+      "€6,800",
+      "€7,100",
+      "€5,300"
+     ],
+     "explain": "5,000 + 1,800 − 300 = €6,500. The buyer must also believe the €1,800: prove it before you price on it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Out of 100 visitors, 10 subscribe at either price. After three months, 75% are still there at €24 and 60% at €29. Which price earns more in the third month?",
+   "choices": [
+    "€24",
+    "€29",
+    "They are equal",
+    "Impossible to tell"
+   ],
+   "explain": "Per subscriber: 24 × 75% = €18.00, against 29 × 60% = €17.40. The first month said the opposite.",
+   "variants": [
+    {
+     "prompt": "Out of 100 visitors, 10 subscribe at either price. After three months, 80% are still there at €24 and 70% at €29. Which price earns more in the third month?",
+     "choices": [
+      "€29",
+      "€24",
+      "They are equal",
+      "Impossible to tell"
+     ],
+     "explain": "Per subscriber: 29 × 70% = €20.30, against 24 × 80% = €19.20. Keep watching: the gap may close over the next months."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A Van Westendorp survey gives an accepted range of €35 to €55. A colleague writes: \"We will sell 10,000 units at €45.\" What is wrong?",
+   "choices": [
+    "The method does not measure how many people buy",
+    "The middle of the range should be €50 and not €45",
+    "The range is too wide for a price to be chosen",
+    "The method only works for prices under €30"
+   ],
+   "explain": "It says what seems normal, not who will buy. For volume, you need a purchase question, a choice study or a real test.",
+   "variants": [
+    {
+     "prompt": "You launch a product nobody has ever seen. In a Van Westendorp survey, answers go from €5 to €400. What do you conclude?",
+     "choices": [
+      "People lack a reference, so ask the question differently",
+      "The best price is the average, around €200",
+      "The product interests nobody at any price",
+      "A bigger sample will bring the answers together"
+     ],
+     "explain": "Without knowing the category, people guess. Show the use and the alternatives, or have them choose between complete offers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a survey, buyers say they would pay €60 on average. The team wants to print €60 on the box. What do you say?",
+   "choices": [
+    "Stated amounts run high: test real sales first",
+    "Fine: an average of buyers is a reliable basis",
+    "Print €72, since people always understate prices",
+    "Print €30, since surveys always double the truth"
+   ],
+   "explain": "The bias is real and its size varies: no fixed correction is safe. A small real sale is worth more than a coefficient.",
+   "variants": [
+    {
+     "prompt": "A consultant says: \"Our choice study is free of the bias of surveys, since we never ask for a price directly.\" What do you answer?",
+     "choices": [
+      "Choices without real money are biased too",
+      "Correct: indirect methods remove the bias",
+      "Correct, provided that 1,000 people answer",
+      "Then a direct question would be useless"
+     ],
+     "explain": "A 2020 review even found a larger gap for indirect methods. Choice studies are excellent for comparing features, less so for an absolute price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You sell a basic cable among ten similar ones. A Gabor-Granger study, showing only your cable, recommends €19. The others cost €12. What do you do?",
+   "choices": [
+    "Redo the study with the rival offers in view",
+    "Apply €19, since the study is about our product",
+    "Apply €12, since studies are of no use here",
+    "Apply €15.50, halfway between the two"
+   ],
+   "explain": "People answered as if you were alone. On a crowded shelf, the choice depends on the neighbors.",
+   "variants": [
+    {
+     "prompt": "In a Gabor-Granger study, everyone saw the prices from the lowest to the highest. What do you fear?",
+     "choices": [
+      "The first price served as a reference for the rest",
+      "The answers are far too honest to be used as they are",
+      "The sample contains too many regular buyers",
+      "The highest price was never seen by anyone"
+     ],
+     "explain": "The starting point influences the following answers. Vary the order from one person to another."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You hesitate between five features and three price levels for a new suitcase. Which study fits best?",
+   "choices": [
+    "A choice study between complete offers",
+    "A survey on the ideal price of a suitcase",
+    "A satisfaction survey of present customers",
+    "A group discussion with eight travelers"
+   ],
+   "explain": "You want to know what people give up for what. Only choices between complete offers show the trade-offs.",
+   "variants": [
+    {
+     "prompt": "A team prepares a choice study with 14 features of 5 levels each. What is the main risk?",
+     "choices": [
+      "Tired people decide on one or two features",
+      "The software will refuse so many combinations",
+      "The answers will be too precise to be read",
+      "Respondents will always choose \"none\""
+     ],
+     "explain": "Faced with overload, people simplify, often looking only at price or brand. Keep the few features that really matter for the decision."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A study shows a value of 1.2 for the color blue and 0.8 for a 3-year warranty. The team concludes: \"Blue matters more than the warranty.\" What is wrong?",
+   "choices": [
+    "Only gaps inside one feature can be compared",
+    "Colors must never be included in such a study",
+    "The values should first be turned into percentages",
+    "The warranty should have been tested at 5 years"
+   ],
+   "explain": "The zero is arbitrary in each feature. Compare the distance between the best and worst color with the distance between warranties.",
+   "variants": [
+    {
+     "prompt": "A study values a longer battery at €40 on average. In fact, a third of people value it at €110 and the others at about €5. What do you do?",
+     "choices": [
+      "Offer it as an option for those who want it",
+      "Include it and raise the price by €40",
+      "Drop it, since most people do not care",
+      "Include it for all, and raise the price by €110"
+     ],
+     "explain": "The average describes nobody. When tastes differ this much, an option or a higher version captures the value without charging the others."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a choice study, a €150 offer keeps 60% of the choices. There was no \"none\" answer. Your boss wants to launch at €150. What do you say?",
+   "choices": [
+    "Some would have bought nothing: we cannot see it",
+    "At 60% of the choices, the launch carries no risk",
+    "We should try €200, since 60% is a high figure",
+    "The study should have included more colors"
+   ],
+   "explain": "People were forced to choose. The number tells you who wins between offers, not whether they would buy at all.",
+   "variants": [
+    {
+     "prompt": "In a choice study with a \"none\" answer, 80% of respondents choose \"none\" for every offer. What is the first thing to check?",
+     "choices": [
+      "Whether the right people were asked",
+      "Whether the statistical model is recent",
+      "Whether the \"none\" answer can be removed",
+      "Whether the colors were displayed well"
+     ],
+     "explain": "If they are not in the market, their refusal says nothing. Removing \"none\" would hide the problem, not solve it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The simulator predicts 30% of choices for your new yogurt. It will be in a third of stores, with little advertising. What do you order?",
+   "choices": [
+    "Much less: few people will see or know it",
+    "Exactly 30% of the market, as predicted",
+    "More than 30%, so as to avoid any shortage",
+    "Nothing, since simulators are never right"
+   ],
+   "explain": "The simulator assumes everyone knows it and finds it. Correct for distribution and awareness before planning production.",
+   "variants": [
+    {
+     "prompt": "What is a preference simulator most reliable for?",
+     "choices": [
+      "Comparing several versions of your own offer",
+      "Forecasting next year’s sales in units",
+      "Setting the share of each competitor",
+      "Measuring the awareness of your brand"
+     ],
+     "explain": "Errors of the ideal world weigh on every version alike, so the ranking holds better than the absolute level."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Over two years, each price cut was followed by a jump in sales. Each one also came with an ad campaign. What can you say about the effect of price?",
+   "choices": [
+    "Nothing certain: price and ads moved together",
+    "Customers are very sensitive to the price",
+    "Ads have no effect, only the price counts",
+    "Sales will jump again even without any campaign"
+   ],
+   "explain": "Two causes that always move together cannot be separated by calculation. Change one without the other, at least once.",
+   "variants": [
+    {
+     "prompt": "Your price rose by 10% in March and sales fell by 2%. In March, your main rival was out of stock. What do you conclude?",
+     "choices": [
+      "The rise was probably helped by the shortage",
+      "Customers hardly react to our prices",
+      "We can go up another 10% straight away",
+      "The rise is what caused the shortage"
+     ],
+     "explain": "Buyers had nowhere else to go. Wait for the rival to come back before you call this low sensitivity."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The best-price rule gives €45, but the usual price is €60. Elasticity was measured between €57 and €62. What do you do?",
+   "choices": [
+    "Try a step such as €55, and measure again",
+    "Go down to €45, since the formula is proven",
+    "Keep €60, since formulas do not apply here",
+    "Go down to €45 for new customers only"
+   ],
+   "explain": "€45 is far outside the observed zone. Sensitivity may change on the way, and so may the reaction of rivals.",
+   "variants": [
+    {
+     "prompt": "Measured elasticity is −0.6: a 10% rise costs 6% of sales. The unit cost is positive. What does it mean for your profit?",
+     "choices": [
+      "A moderate rise should increase it",
+      "A cut would be the best way to raise it",
+      "The price is already at its best level",
+      "The best-price rule gives the exact price"
+     ],
+     "explain": "You lose fewer sales than you gain on each. The formula does not work below 1: it only says \"higher\", and sensitivity will grow as you go up."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You want to test two prices on your website. Members of a very active forum compare everything. Which design is the safest?",
+   "choices": [
+    "One price per country, in similar countries",
+    "A different price for each and every visitor",
+    "The high price for loyal customers only",
+    "Both prices displayed, to see what happens"
+   ],
+   "explain": "Separate areas limit leaks and anger. A higher price kept for loyal customers would be the worst story to see on that forum.",
+   "variants": [
+    {
+     "prompt": "Ten stores test a higher price. The manager chose the ten best ones \"to give it a chance\". What is the problem?",
+     "choices": [
+      "These stores differ from the others from the start",
+      "Ten stores can never be enough for a real price test",
+      "The manager should have chosen the ten worst",
+      "A price can only be tested on the internet"
+     ],
+     "explain": "Their good results may come from their location. Draw the stores at random among similar ones, then compare changes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A price test shows no loss of sign-ups after two weeks. The product is a monthly subscription. What do you do before extending the new price?",
+   "choices": [
+    "Watch cancellations over several renewals",
+    "Extend it now, since sign-ups have held up",
+    "Raise the price further in the same test",
+    "Stop, since two weeks prove nothing at all"
+   ],
+   "explain": "The decision to stay is taken at each renewal. Continue the test on the same people rather than concluding or giving up.",
+   "variants": [
+    {
+     "prompt": "A 40% discount brings twice as many first orders. What do you check before calling it a success?",
+     "choices": [
+      "Whether these customers buy again at full price",
+      "Whether the discount could go up to 50%",
+      "Whether the rival has noticed the offer",
+      "Whether the site stood up to the traffic"
+     ],
+     "explain": "Some come only for the discount. Compare their later orders with those of customers who came at full price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The average discount has been stable at 10% for three years, and the margin is melting. Where do you look first?",
+   "choices": [
+    "Bonuses, delivery and payment terms",
+    "Raw material prices on world markets",
+    "The size of the sales team",
+    "The advertising budget by channel"
+   ],
+   "explain": "Discounts move to where nobody counts them. Lay out every line between the list price and the money received.",
+   "variants": [
+    {
+     "prompt": "Two customers buy the same volume. Client A gets −15% and pays on time. Client B gets −8%, with free urgent deliveries every week. What do you do?",
+     "choices": [
+      "Compute what each one really leaves you",
+      "Bring B to −15%, for the sake of fairness",
+      "Take away the discount granted to A",
+      "Nothing, since B has the smaller discount"
+     ],
+     "explain": "The visible discount is only one line. Weekly urgent deliveries may cost far more than 7 points."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A good customer asks for −10%. \"Otherwise I will look elsewhere.\" What do you offer first?",
+   "choices": [
+    "A lower price in exchange for a longer contract",
+    "The 10% at once, so as not to lose them",
+    "A flat refusal, since prices are never discussed",
+    "5% now, and another 5% next year"
+   ],
+   "explain": "An exchange protects the price and tests the threat. Giving without return teaches them to ask every year.",
+   "variants": [
+    {
+     "prompt": "80% of discounts are signed in the last three days of the quarter. What does this reveal?",
+     "choices": [
+      "Buyers have learned to wait for your deadline",
+      "Buyers have more money at the end of quarters",
+      "Your list price is too low for this market",
+      "Your salespeople work better under pressure"
+     ],
+     "explain": "Your calendar has become their weapon. Spread the targets, and require something in return whatever the date."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A museum gives −50% to \"people on a low income\", with no proof required. Half of visitors ask for it. What was missing?",
+   "choices": [
+    "A condition that is simple to check",
+    "A bigger discount for the lowest incomes",
+    "A higher full price to make up for it",
+    "A poster to explain the discount better"
+   ],
+   "explain": "A fence anyone can climb is not one. A student card, a day of the week or an official document does the sorting without debate.",
+   "variants": [
+    {
+     "prompt": "An app wants to charge iPhone owners 20% more, without saying so. What is the main danger?",
+     "choices": [
+      "Buyers will find it unfair once they discover it",
+      "iPhone owners will no longer be able to pay for it",
+      "The difference is too small to be worth it",
+      "Android users will ask to pay more as well"
+     ],
+     "explain": "A condition with no acceptable reason breaks trust. In the EU, a price personalized by an automated decision must also be disclosed to consumers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have 8% of the market. A price cut of 10% would bring in share, \"if the leader does not move\". Its costs are lower than yours. What do you expect?",
+   "choices": [
+    "It can follow and hold longer than you",
+    "It will leave this market to you",
+    "It will raise its prices to stand out",
+    "It will never notice such a small rival"
+   ],
+   "explain": "Starting a price war against a lower-cost rival means choosing the ground where you are weakest. Look for a difference it cannot copy by Friday.",
+   "variants": [
+    {
+     "prompt": "A small rival cuts its price by 15% in one region. It is short of cash. What do you do first?",
+     "choices": [
+      "Check whether your customers really leave",
+      "Match the price in the whole country",
+      "Go lower than them in every region",
+      "Announce publicly that you will follow them"
+     ],
+     "explain": "Reacting everywhere to a local move is expensive. Measure real losses, then reply only where they exist."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your tool saves a client €10,000 a year. You charge €9,500. Few sign, though the calculation is correct. Why?",
+   "choices": [
+    "Too little gain left for the risk they take",
+    "The price should be exactly €10,000",
+    "The clients are not able to calculate",
+    "The tool should save them even more of their time"
+   ],
+   "explain": "Changing takes effort and the saving is only a promise. Leave a clear share of the value to the buyer, and guarantee part of it.",
+   "variants": [
+    {
+     "prompt": "You calculate the value of your product against \"doing nothing\". Clients all use a rival at €300. What must change?",
+     "choices": [
+      "Start from €300 and value only the difference",
+      "Nothing, since value does not depend on rivals",
+      "Start from your costs, plus a normal margin",
+      "Remove the rival from the sales arguments"
+     ],
+     "explain": "The buyer compares with the next best solution, not with nothing. You only get paid for what you do better."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A messaging tool charges per message sent. Clients like it but limit their use. What does this suggest?",
+   "choices": [
+    "The unit charged discourages the use itself",
+    "The price of each message must be increased",
+    "Clients do not really need messages",
+    "The invoice should be sent more often"
+   ],
+   "explain": "A meter running on each action creates restraint, then departures. Look for a unit that follows value, such as active contacts.",
+   "variants": [
+    {
+     "prompt": "Software for hotels hesitates between charging per employee or per room. Its value: filling rooms. Which unit do you prefer?",
+     "choices": [
+      "Per room, closer to what the client gains",
+      "Per employee, as other software often does",
+      "A single price for all hotels, big or small",
+      "Per hour of connection to the software"
+     ],
+     "explain": "The more rooms, the more it earns for the client. Per employee, a hotel would share accounts without using it less."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You raise a subscription from €19 to €25. What is the most careful way to treat existing customers?",
+   "choices": [
+    "Notice, a reason, and the old price for a while",
+    "The new price at once, without attracting attention",
+    "The old price for life, whatever the cost",
+    "The new price at once, with a free gift"
+   ],
+   "explain": "Surprise hurts more than the amount. A limited period leaves time to decide, without creating two price lists forever. Check the contract too.",
+   "variants": [
+    {
+     "prompt": "Five years after a rise, 60% of customers still pay the old price, now below cost. What do you propose?",
+     "choices": [
+      "A gradual move, announced and explained early",
+      "Nothing: a promise must be kept forever",
+      "An immediate alignment for all of them",
+      "Closing the accounts that lose money"
+     ],
+     "explain": "First read what was promised. Then move in steps, with notice and a choice of plans. A silent exception has become a permanent loss."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A 10% rise costs you 12% of volume. Hobbyists: −30%. Professionals: −2%. What do you do?",
+   "choices": [
+    "Two offers, with a rise mainly for professionals",
+    "Cancel the rise, since 12% is too much",
+    "Keep it, since the average is acceptable",
+    "Raise it to 20% for both of the groups"
+   ],
+   "explain": "The average hides two opposite stories. A pro version with invoices and support makes the difference clear and acceptable.",
+   "variants": [
+    {
+     "prompt": "A price test gives \"no effect\" on the total. What do you look at before concluding?",
+     "choices": [
+      "Whether opposite effects cancel out by group",
+      "Whether the same test can be repeated next year",
+      "Whether the total was rounded correctly",
+      "Whether the price tag was large enough"
+     ],
+     "explain": "New and loyal customers may react in opposite ways. But only trust groups defined before the test, not those you find by searching."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Add €4 or not?",
+   "scenario": "Fjorn sells a coffee grinder: €59, unit margin €18, 12,000 units a year. The CEO wants to add €4 to the price.\n\nA test in 12 stores drawn at random, against 12 similar ones, lasted ten weeks: volume down 10%.\nReturns and reviews did not change.",
+   "steps": [
+    {
+     "prompt": "What loss of volume can this rise stand?",
+     "choices": [
+      "About 18%",
+      "About 22%",
+      "About 7%",
+      "About 10%"
+     ],
+     "feedback": "4 / (18 + 4) = 18%. The 7% price rise is not the limit: the margin per unit goes from €18 to €22."
+    },
+    {
+     "prompt": "What does the test predict for a full year?",
+     "choices": [
+      "About €21,600 more margin",
+      "About €48,000 more margin",
+      "About €21,600 less margin",
+      "No change in the margin"
+     ],
+     "feedback": "Before: 12,000 × 18 = €216,000. After: 10,800 × 22 = €237,600. The €48,000 would assume that nobody leaves."
+    },
+    {
+     "prompt": "What do you propose?",
+     "choices": [
+      "Extend it by region, and watch what rivals do",
+      "Extend it everywhere, then add €4 more in June",
+      "Cancel it, since 10% of buyers were lost",
+      "Repeat the same test until nobody leaves"
+     ],
+     "feedback": "The result is favorable and measured properly. An extension by region keeps a way back, as rivals had no reason to react to 12 stores."
+    }
+   ],
+   "explain": "Compute the limit first, then compare it with the measured loss. Losing buyers is not a failure in itself.",
+   "variants": [
+    {
+     "scenario": "Fjorn sells a coffee grinder: €59, unit margin €18, 12,000 units a year. The CEO wants to add €4 to the price.\n\nA test in 12 stores drawn at random, against 12 similar ones, lasted ten weeks: volume down 24%.\nReturns and reviews did not change.",
+     "steps": [
+      {
+       "prompt": "What loss of volume can this rise stand?",
+       "choices": [
+        "About 18%",
+        "About 22%",
+        "About 7%",
+        "About 24%"
+       ],
+       "feedback": "4 / (18 + 4) = 18%. The limit depends on your margin, not on the result of the test."
+      },
+      {
+       "prompt": "What does the test predict for a full year?",
+       "choices": [
+        "About €15,400 less margin",
+        "About €15,400 more margin",
+        "About €52,000 less margin",
+        "No change in the margin"
+       ],
+       "feedback": "Before: €216,000. After: 9,120 × 22 = €200,640. The loss of 24% exceeds the 18% allowed."
+      },
+      {
+       "prompt": "What do you propose?",
+       "choices": [
+        "Drop the €4, and study a better version at a higher price",
+        "Keep the €4, since customers will get used to it",
+        "Keep the €4, and offer a permanent €4 discount",
+        "Go down by €4 instead, since buyers are sensitive"
+       ],
+       "feedback": "This product does not carry the rise. That does not prove that a cut would pay: 4 / (18 − 4) = 29% more volume would be needed. A richer version is another question to test."
+      }
+     ],
+     "explain": "A clean test that says no is worth money: it avoided a loss of €15,400 a year."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two studies, one price",
+   "scenario": "Selva will launch a travel backpack. Unit cost: €45. Two studies were made:\n- Survey on 600 people: accepted range from €80 to €130\n- Choice study on 400 travelers, rivals and \"none\" included\n\nChoice study results for Selva:\n- At €99: 24% choose it\n- At €119: 20%\n- At €139: 11%",
+   "steps": [
+    {
+     "prompt": "Which price gives the best margin per 100 travelers?",
+     "choices": [
+      "€119",
+      "€99",
+      "€139",
+      "€99 and €119 are equal"
+     ],
+     "feedback": "24 × 54 = 1,296. 20 × 74 = 1,480. 11 × 94 = 1,034. The price with the most buyers is not the one that earns the most."
+    },
+    {
+     "prompt": "What does the first survey add?",
+     "choices": [
+      "€119 does not look absurd to most people",
+      "Proof that 600 people will buy at €119",
+      "Proof that €130 would be the best possible price",
+      "Nothing, so it should be thrown away"
+     ],
+     "feedback": "It confirms that €119 falls in a zone seen as normal. It says nothing about the number of sales."
+    },
+    {
+     "prompt": "Before producing 20,000 bags, what do you do?",
+     "choices": [
+      "Sell a small batch at €119 and at €99",
+      "Produce for 20% of all travelers",
+      "Lower everything by 21%, to correct the bias",
+      "Order a third study, on 2,000 people"
+     ],
+     "feedback": "Real money settles what studies cannot. The average bias of 21% comes from many different cases: it is not a correction to apply to yours."
+    }
+   ],
+   "explain": "Each method answers one question: normal zone, trade-offs, real purchase. Go from the cheapest to the most real.",
+   "variants": [
+    {
+     "scenario": "Selva will launch a travel backpack. Unit cost: €45. Two studies were made:\n- Survey on 600 people: accepted range from €80 to €130\n- Choice study on 400 travelers, rivals and \"none\" included\n\nChoice study results for Selva:\n- At €99: 24% choose it\n- At €119: 14%\n- At €139: 7%",
+     "steps": [
+      {
+       "prompt": "Which price gives the best margin per 100 travelers?",
+       "choices": [
+        "€99",
+        "€119",
+        "€139",
+        "€119 and €139 are equal"
+       ],
+       "feedback": "24 × 54 = 1,296. 14 × 74 = 1,036. 7 × 94 = 658. Here buyers leave too fast above €99."
+      },
+      {
+       "prompt": "A manager says: \"The survey accepts up to €130, so take €119.\" What do you answer?",
+       "choices": [
+        "Finding a price normal is not choosing it",
+        "The survey has more people, so it is right",
+        "Then let us take €130, the top of the range",
+        "The two studies cancel each other out"
+       ],
+       "feedback": "In the choice study, rivals were visible. People can find €119 acceptable and still take the neighbor’s bag."
+      },
+      {
+       "prompt": "No lower price was tested. What do you do?",
+       "choices": [
+        "Include €89 in the real sales test",
+        "Launch at €99, the best of the three",
+        "Launch at €79, to be on the safe side",
+        "Conclude that €99 is the best price"
+       ],
+       "feedback": "The best result is at the edge of the zone tested: the optimum may lie below. At €89 the margin is €44, so 30% of choices would be needed to do better."
+      }
+     ],
+     "explain": "When the best answer is at the edge of what you tested, you have not found the best price yet."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "What did the price really do?",
+   "scenario": "Pilio, an invoicing tool, charges €30 a month. In September, it went up to €36. New customers per month:\n- June to August: 500\n- September to November: 520\n\nIn September, a new law forced small firms to send electronic invoices.\n\nThe director concludes: \"Our customers do not care about price. Let us go to €45.\"",
+   "steps": [
+    {
+     "prompt": "What do you think of this conclusion?",
+     "choices": [
+      "The law may hide a loss caused by the price",
+      "It is right: sales rose despite the increase",
+      "It is right, but €45 should wait for January",
+      "The increase is what brought the new customers"
+     ],
+     "feedback": "Demand would have jumped with the law. Perhaps you would have had 700 customers at €30. We cannot know from this."
+    },
+    {
+     "prompt": "Which comparison would help the most?",
+     "choices": [
+      "Sales of rivals that kept their prices",
+      "Our own sales in September last year",
+      "The number of visits to the price page",
+      "The opinion of the sales team on €36"
+     ],
+     "feedback": "Rivals faced the same law without the rise. If they grew by 40% and you by 4%, the price had a cost."
+    },
+    {
+     "prompt": "How do you prepare the next decision?",
+     "choices": [
+      "Draw at random who sees €30 or €36",
+      "Go to €45 and look at what happens",
+      "Go back to €30 for all customers",
+      "Wait until the law has no more effect"
+     ],
+     "feedback": "Two groups at the same time face the same law: only the price differs. Follow them over several renewals."
+    }
+   ],
+   "explain": "Before and after does not separate the price from everything else. Look for someone who had the event without the rise.",
+   "variants": [
+    {
+     "scenario": "Pilio, an invoicing tool, charges €30 a month. In September, it went up to €36. New customers per month:\n- June to August: 500\n- September to November: 380\n\nIn September, the main partner, which brought 150 customers a month, closed its program.\n\nThe director concludes: \"The increase was a disaster. Let us go back to €30.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of this conclusion?",
+       "choices": [
+        "The lost partner may explain the whole fall",
+        "It is right: sales fell by almost a quarter",
+        "It is right, but €33 would be a compromise",
+        "The increase caused the partner to leave"
+       ],
+       "feedback": "500 − 150 = 350 expected without the partner, and you have 380. Nothing here proves that the price did harm."
+      },
+      {
+       "prompt": "Which figure do you ask for first?",
+       "choices": [
+        "New customers outside the partner, month by month",
+        "Total revenue since the start of the year",
+        "The number of partners used by rivals",
+        "The average age of the customers lost"
+       ],
+       "feedback": "Before: 350 a month outside the partner. If this figure held at €36, the price is not guilty."
+      },
+      {
+       "prompt": "That figure is stable. What do you do?",
+       "choices": [
+        "Keep €36, watch renewals and find partners",
+        "Go back to €30 so as to replace the partner",
+        "Go up to €45, since nobody has reacted",
+        "Lower the price for partner customers only"
+       ],
+       "feedback": "The problem is the source of customers, not the price. Renewals are still to be checked before you speak of success."
+      }
+     ],
+     "explain": "The most visible change is not always the guilty one. Remove what is due to the other event, then judge."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The generous customer",
+   "scenario": "Dorsan sells tools to shops. Target: €70 kept per unit on a list price of €100.\n\nTwo customers, same volume:\n- Bricor: −12% discount, €9 of urgent deliveries and €6 of returns per unit\n- Outilo: −20% discount, nothing else\n\nEach unit costs €55 to make.",
+   "steps": [
+    {
+     "prompt": "How much is kept per unit from each?",
+     "choices": [
+      "Bricor €73, Outilo €80",
+      "Bricor €88, Outilo €80",
+      "Bricor €73, Outilo €65",
+      "Bricor €79, Outilo €80"
+     ],
+     "feedback": "Bricor: 100 − 12 − 9 − 6 = €73. Outilo: 100 − 20 = €80. The customer with the smaller discount pays less."
+    },
+    {
+     "prompt": "What is the unit margin of each?",
+     "choices": [
+      "Bricor €18, Outilo €25",
+      "Bricor €33, Outilo €25",
+      "Bricor €15, Outilo €20",
+      "Bricor €73, Outilo €80"
+     ],
+     "feedback": "73 − 55 = €18 and 80 − 55 = €25. A €7 gap in price kept makes a 39% gap in margin."
+    },
+    {
+     "prompt": "Bricor now asks for −15%. What do you answer?",
+     "choices": [
+      "Yes, if urgent deliveries are cut by half",
+      "Yes, since Outilo already gets −20%",
+      "No, and we take back 5 points as well",
+      "Yes, for one year and without any condition"
+     ],
+     "feedback": "Three points cost €3, half of the urgent deliveries saves about €4.50. Both sides gain, and the real problem is on the table."
+    }
+   ],
+   "explain": "Negotiate on the money kept, not on the discount. The expensive line is often the one nobody mentions.",
+   "variants": [
+    {
+     "scenario": "Dorsan sells tools to shops. Target: €70 kept per unit on a list price of €100.\n\nTwo customers, same volume:\n- Bricor: −12% discount, €2 of deliveries and €1 of returns per unit\n- Outilo: −20% discount, €8 of bonus and €7 of delivery per unit\n\nEach unit costs €55 to make.",
+     "steps": [
+      {
+       "prompt": "How much is kept per unit from each?",
+       "choices": [
+        "Bricor €85, Outilo €65",
+        "Bricor €88, Outilo €80",
+        "Bricor €85, Outilo €72",
+        "Bricor €76, Outilo €65"
+       ],
+       "feedback": "Bricor: 100 − 12 − 2 − 1 = €85. Outilo: 100 − 20 − 8 − 7 = €65, under the target of €70."
+      },
+      {
+       "prompt": "What is the unit margin of each?",
+       "choices": [
+        "Bricor €30, Outilo €10",
+        "Bricor €33, Outilo €25",
+        "Bricor €15, Outilo €5",
+        "Bricor €85, Outilo €65"
+       ],
+       "feedback": "85 − 55 = €30 and 65 − 55 = €10. For the same volume, Bricor earns three times as much."
+      },
+      {
+       "prompt": "How do you start with Outilo?",
+       "choices": [
+        "Show the €65 and link the bonus to a real return",
+        "Stop selling to them from next month",
+        "Remove all their advantages in one letter",
+        "Say nothing, since they buy a large volume"
+       ],
+       "feedback": "€10 of margin still beats zero: losing them would cost money. Replace what is given for nothing with conditions, line by line."
+      }
+     ],
+     "explain": "A customer below target is not to be fired but renegotiated, starting with the advantages that bring you nothing."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A 10% price cut",
+   "scenario": "Kelda and Norvo sell similar electric scooters at €500. Kelda: 1,000 units a month, unit cost €350. Norvo: larger, unit cost €300.\n\nKelda’s sales director wants to cut the price by 10%: \"We will gain 30% in volume.\"\n\nIn the past, Norvo matched every cut within a week.",
+   "steps": [
+    {
+     "prompt": "Even if volume rises by 30%, what happens to monthly margin?",
+     "choices": [
+      "It falls by €20,000",
+      "It rises by €45,000",
+      "It rises by €20,000",
+      "It falls by €50,000"
+     ],
+     "feedback": "Before: 1,000 × 150 = €150,000. After: 1,300 × 100 = €130,000. It would take 50% more units just to break even."
+    },
+    {
+     "prompt": "And if Norvo follows, as usual?",
+     "choices": [
+      "About the same share, with a third less margin",
+      "Kelda keeps the 30%, as it moved first",
+      "Norvo loses more, because it is larger",
+      "Prices will go back up by themselves"
+     ],
+     "feedback": "At 1,000 units, margin goes from €150,000 to €100,000. Norvo, with lower costs, can wait longer than you."
+    },
+    {
+     "prompt": "What do you suggest instead?",
+     "choices": [
+      "A repair service that Norvo would take months to copy",
+      "A 15% cut, to discourage Norvo from following",
+      "An agreement with Norvo to keep prices at €500",
+      "A secret cut, reserved for the largest shops"
+     ],
+     "feedback": "Look for a difference that is slow to imitate. Agreeing on prices with a rival is illegal, even over lunch."
+    }
+   ],
+   "explain": "Two questions before any cut: is it worth it if nobody moves, and what if everybody does?",
+   "variants": [
+    {
+     "scenario": "Kelda and Norvo sell similar electric scooters at €500. Kelda: 1,000 units a month, unit cost €250. Norvo: larger, unit cost €300.\n\nKelda’s sales director wants to cut the price by 10%: \"We will gain 30% in volume.\"\n\nNorvo has been short of stock since a factory fire, for at least four months.",
+     "steps": [
+      {
+       "prompt": "If volume rises by 30%, what happens to monthly margin?",
+       "choices": [
+        "It rises by €10,000",
+        "It rises by €75,000",
+        "It falls by €50,000",
+        "It falls by €10,000"
+       ],
+       "feedback": "Before: 1,000 × 250 = €250,000. After: 1,300 × 200 = €260,000. The gain is thin: with only 25% more volume, it disappears."
+      },
+      {
+       "prompt": "Is a price cut the right move now?",
+       "choices": [
+        "No: Norvo’s buyers are already looking for a scooter",
+        "Yes: a rival in trouble must be finished off",
+        "Yes: Norvo cannot follow for four months",
+        "No: prices must never be changed in a crisis"
+       ],
+       "feedback": "With a rival out of stock, demand comes to you at €500. Cutting the price would give away €50 on sales you would have made anyway."
+      },
+      {
+       "prompt": "What limits your gain over these four months?",
+       "choices": [
+        "The number of scooters you can deliver",
+        "The price, which is still too high",
+        "The number of colors in your range",
+        "The reaction of Norvo to your next moves"
+       ],
+       "feedback": "Secure production and availability first. Then win loyalty with good service, because Norvo will be back."
+      }
+     ],
+     "explain": "The cheapest way to gain share is sometimes to be in stock. The context changes the value of the same cut."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Raising prices for loyal customers",
+   "scenario": "Tempo, a planning app, moves from €10 to €14 a month for newcomers. It has 20,000 customers at €10, and a unit cost of €2.\n\nThree options for them:\n- A: €14 for all next month\n- B: €10 for life\n- C: €14 in nine months, with notice and a yearly plan at €11 a month\n\nA pilot on 1,000 customers with option A lost 30% of them. The same with option C: 12%.",
+   "steps": [
+    {
+     "prompt": "What monthly margin does option A give, against €160,000 today?",
+     "choices": [
+      "€168,000",
+      "€240,000",
+      "€196,000",
+      "€112,000"
+     ],
+     "feedback": "20,000 × 70% × (14 − 2) = €168,000. Only 5% better, for 6,000 customers lost and probably angry."
+    },
+    {
+     "prompt": "What does option C give after nine months, if all who stay pay €14?",
+     "choices": [
+      "Up to €211,200",
+      "Up to €246,400",
+      "Up to €168,000",
+      "Up to €140,800"
+     ],
+     "feedback": "20,000 × 88% × 12 = €211,200. It is a ceiling: customers who take the yearly plan at €11 leave €9 instead of €12."
+    },
+    {
+     "prompt": "Which option do you defend?",
+     "choices": [
+      "C, checking how many take the yearly plan",
+      "A, because it brings money sooner",
+      "B, since loyalty has no price at all",
+      "A for half of them, and B for the rest"
+     ],
+     "feedback": "C keeps more customers and more margin. Option B freezes €160,000 forever, and costs will rise."
+    }
+   ],
+   "explain": "The way a rise is announced can matter as much as its amount. Measure both on a small group.",
+   "variants": [
+    {
+     "scenario": "Tempo, a planning app, moves from €10 to €14 a month for newcomers. It has 20,000 customers at €10, and a unit cost of €2.\n\nThree options for them:\n- A: €14 for all next month\n- B: €10 for life\n- C: €14 in nine months, with notice and a yearly plan at €11 a month\n\nA pilot on 1,000 customers with option A lost 45% of them. The same with option C: 40%.",
+     "steps": [
+      {
+       "prompt": "What monthly margin does option A give, against €160,000 today?",
+       "choices": [
+        "€132,000",
+        "€240,000",
+        "€154,000",
+        "€88,000"
+       ],
+       "feedback": "20,000 × 55% × 12 = €132,000. Option A destroys margin: these customers do not accept €14."
+      },
+      {
+       "prompt": "Notice hardly changes the losses with option C. What does it suggest?",
+       "choices": [
+        "The amount is refused, not the way it is announced",
+        "The notice should have been given to them even earlier",
+        "The pilot is wrong and must be ignored",
+        "Customers did not read the message sent"
+       ],
+       "feedback": "If tact does not help, the problem is what they get for €14. C would give 20,000 × 60% × 12 = €144,000, still under today."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Keep €10 for now, and test a richer plan at €14",
+        "Apply C, since it loses fewer people than A",
+        "Apply A, so as to have it over with",
+        "Lower the price for all newcomers to €10 as well"
+       ],
+       "feedback": "Nothing says newcomers refuse €14: they are another group. For existing customers, offer more before asking for more."
+      }
+     ],
+     "explain": "Existing and new customers can answer differently to the same price. When notice does not help, work on the value."
+    }
+   ]
+  }
+ ]
+}

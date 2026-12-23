@@ -1,0 +1,1176 @@
+{
+ "unit": {
+  "id": "mkt-annual-1",
+  "subjectId": "marketing",
+  "topic": "plan-annuel",
+  "world": "marketing-w11",
+  "title": "Annual plan and strategic choices",
+  "description": "Expert level: diagnosis, trade-offs, where growth comes from, capacity, premortem, key beliefs, and when to change direction"
+ },
+ "cards": [
+  {
+   "slug": "strategy-kernel",
+   "level": "avance",
+   "term": "Strategy kernel",
+   "definition": "Three linked parts: what makes the situation hard, the approach chosen to deal with it, and a few actions that support each other. Without the first, the rest is a list of wishes.",
+   "example": "Repeat orders are falling (problem), so win back existing customers (approach) with refills, reminders and service (actions).",
+   "alts": [
+    "A diagnosis, a guiding choice and coordinated actions, each one explained by the previous one."
+   ]
+  },
+  {
+   "slug": "goal-taken-for-strategy",
+   "level": "avance",
+   "term": "Goal mistaken for a plan",
+   "definition": "A number to reach says where you want to be, not how you will get past what stops you. If the sentence would suit any competitor, no choice has been made yet.",
+   "example": "\"Grow by 20%\" is an ambition. \"Win small hotels through installers\" is a choice.",
+   "alts": [
+    "Announcing a target and believing that the way to reach it has been decided."
+   ]
+  },
+  {
+   "slug": "critical-obstacle",
+   "level": "avance",
+   "term": "Critical obstacle",
+   "definition": "The one difficulty that, once removed, would make most other problems smaller. Finding it takes evidence, and it often sits outside the marketing department.",
+   "example": "Ads bring visits, but delivery takes 12 days: more ads would only send more people to that wall.",
+   "alts": [
+    "The main thing holding the business back, to identify before you choose any action."
+   ]
+  },
+  {
+   "slug": "explicit-trade-off",
+   "level": "avance",
+   "term": "Explicit trade-off",
+   "definition": "Writing down what you will not do, for whom you will not work and what you accept to lose. A choice that costs nothing to anybody has usually not been made.",
+   "example": "This year we focus on repeat customers and accept a flat number of new ones.",
+   "alts": [
+    "Naming what is given up, so that the main direction gets real means."
+   ]
+  },
+  {
+   "slug": "where-to-play",
+   "level": "avance",
+   "term": "Where-to-play choice",
+   "definition": "Selecting the customers, needs, areas and channels where your strengths matter most, and leaving the others aside on purpose. Size alone is a poor reason to enter.",
+   "example": "A small tool maker picks boat owners, a narrow group that values rust-free steel.",
+   "alts": [
+    "Deciding on which ground to compete, given what you do better than the others."
+   ]
+  },
+  {
+   "slug": "growth-breakdown",
+   "level": "avance",
+   "term": "Growth breakdown",
+   "definition": "Splitting a revenue target into its sources: more customers, more orders each, a higher amount per order, fewer losses. Each source gets a figure, an action and an owner.",
+   "example": "+15% may come from 8% more customers, 4% more orders each and 2% more per order.",
+   "alts": [
+    "Showing where the extra revenue is supposed to come from, piece by piece."
+   ]
+  },
+  {
+   "slug": "do-nothing-baseline",
+   "level": "avance",
+   "term": "Do-nothing baseline",
+   "definition": "What would happen next year if you added no new action. The work of the plan is the distance between this line and the target, not the distance from last year.",
+   "example": "Last year €4 million, already drifting to €3.8 million: a €4.2 million target asks for €400,000, not €200,000.",
+   "alts": [
+    "The natural trend of the business, used as the starting point to measure what the plan must add."
+   ]
+  },
+  {
+   "slug": "goal-tree",
+   "level": "avance",
+   "term": "Goal tree",
+   "definition": "Company result at the top, then what marketing must change, then what each channel must deliver. If a lower figure moves and nothing moves above, the link was wrong.",
+   "example": "Profit, then repeat orders, then the share of customers who join the refill plan.",
+   "alts": [
+    "Linking each team target to the business result it is meant to serve."
+   ]
+  },
+  {
+   "slug": "counter-metric",
+   "level": "avance",
+   "term": "Counter-metric",
+   "definition": "A second figure watched next to a target, to see what people might sacrifice to reach it. Without one, a narrow target can be met while the business gets worse.",
+   "example": "Target: more leads. Watched beside it: the share accepted by sales.",
+   "alts": [
+    "The companion figure that shows the damage a badly chased target could cause."
+   ]
+  },
+  {
+   "slug": "capacity-check",
+   "level": "avance",
+   "term": "Capacity check",
+   "definition": "Compare the days a plan needs with the days the team really has, once daily work, holidays and the unexpected are removed. Most overloaded plans fail here, not on ideas.",
+   "example": "Five people do not give 1,100 project days: after daily work, 600 is already a good year.",
+   "alts": [
+    "Verifying that the people available can carry the projects, before the plan is announced."
+   ]
+  },
+  {
+   "slug": "bottleneck-ranking",
+   "level": "avance",
+   "term": "Bottleneck ranking",
+   "definition": "Order projects by what they bring per unit of the scarcest resource, such as developer days, and not by total value. Then check that the chosen set really fits.",
+   "example": "€60,000 for 10 developer days beats €90,000 for 30.",
+   "alts": [
+    "Choosing projects by their value for each hour of what you lack most."
+   ]
+  },
+  {
+   "slug": "outside-view",
+   "level": "avance",
+   "term": "Outside view",
+   "definition": "Estimate a project from what similar ones really took, not only from its own details. Teams see their own case as special and are too optimistic about time and cost.",
+   "example": "Our last four launches took half as long again as planned: 10 weeks announced means about 15.",
+   "alts": [
+    "Correcting an estimate with the real results of comparable past projects."
+   ]
+  },
+  {
+   "slug": "premortem",
+   "level": "avance",
+   "term": "Premortem",
+   "definition": "Before launch, imagine that the plan has already failed and ask everyone to write why. It frees people to voice doubts and brings out risks that optimism hides.",
+   "example": "\"It is December and the launch flopped. What happened?\" Three people write: the supplier.",
+   "alts": [
+    "An exercise where the team explains a failure that has not happened yet, in order to prevent it."
+   ]
+  },
+  {
+   "slug": "reversible-first",
+   "level": "avance",
+   "term": "Reversible steps first",
+   "definition": "Order decisions so that what can be undone comes early and what cannot comes late, once you know more. Go fast on the former, take time on the latter.",
+   "example": "Test the offer on one region for a month before signing a two-year lease.",
+   "alts": [
+    "Sequencing choices to learn cheaply before any commitment that locks you in."
+   ]
+  },
+  {
+   "slug": "critical-dependency",
+   "level": "avance",
+   "term": "Critical dependency",
+   "definition": "Something outside your control on which several actions of the plan rest: a supplier, a product release, a legal approval. It needs an owner, a date and a fallback.",
+   "example": "Three campaigns wait for the same app release: if it slips, a quarter slips.",
+   "alts": [
+    "An external event that blocks a large part of the plan if it comes late."
+   ]
+  },
+  {
+   "slug": "planned-reserve",
+   "level": "avance",
+   "term": "Planned reserve",
+   "definition": "Money and days left free on purpose, sized on the likely surprises. It is not laziness: a plan filled to 100% breaks at the first event and steals from its priorities.",
+   "example": "10% of the budget and one week per quarter stay unassigned until June.",
+   "alts": [
+    "A share of the means kept unassigned to absorb surprises and seize chances."
+   ]
+  },
+  {
+   "slug": "assumption-log",
+   "level": "avance",
+   "term": "Assumption log",
+   "definition": "The short list of beliefs on which the plan rests, each with the figure expected, the date it can be checked and what changes if it is false. It turns surprise into review.",
+   "example": "\"Competitor keeps its price at €49. Check monthly. If false: revise the offer.\"",
+   "alts": [
+    "Writing what must be true for the plan to work, and how you will know."
+   ]
+  },
+  {
+   "slug": "trigger-review",
+   "level": "avance",
+   "term": "Trigger-based review",
+   "definition": "Reopening the plan when a key belief proves false, and not each time a week is bad. Between two triggers you adjust the execution, not the direction.",
+   "example": "The direction is reviewed if repeat orders stay under 25% for two months, not after one slow week.",
+   "alts": [
+    "Changing course only when a condition agreed in advance is met."
+   ]
+  },
+  {
+   "slug": "stop-list",
+   "level": "avance",
+   "term": "Stop list",
+   "definition": "Activities ended to make room for new priorities, chosen before adding anything. Habits have defenders, so ask what you would start today if it did not exist.",
+   "example": "End the monthly print magazine: 40 days a year for 30 readers.",
+   "alts": [
+    "What the team ceases to do, so that the plan becomes possible."
+   ]
+  },
+  {
+   "slug": "one-page-plan",
+   "level": "avance",
+   "term": "One-page plan",
+   "definition": "Obstacle, direction, three or four priorities with owner and figure, what is given up, main beliefs, review dates. If it does not fit, the choices are not finished.",
+   "example": "A new hire reads it in 3 minutes and can say what the company will refuse this year.",
+   "alts": [
+    "The whole year on a single sheet, clear enough to help anyone say no."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Revenue was €4 million. With no new action it would grow by 5% next year. The target is €5 million. How much must the plan add?",
+   "choices": [
+    "€800,000",
+    "€1,000,000",
+    "€200,000",
+    "€1,200,000"
+   ],
+   "explain": "The do-nothing line is €4.2 million, so the plan must add €800,000. Counting from last year would overstate the work of the plan.",
+   "variants": [
+    {
+     "prompt": "Revenue was €10 million. With no new action it would fall by 4% next year. The target is €11.5 million. How much must the plan add?",
+     "choices": [
+      "€1,900,000",
+      "€1,500,000",
+      "€1,100,000",
+      "€400,000"
+     ],
+     "explain": "The do-nothing line is €9.6 million, so the plan must add €1.9 million. Comparing with last year would hide €400,000 of extra effort."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A plan expects 20% more customers, 10% more orders per customer and an average order 10% lower. What does revenue do?",
+   "choices": [
+    "+18.8%",
+    "+20%",
+    "+40%",
+    "+30%"
+   ],
+   "explain": "The three multiply: 1.20 × 1.10 × 0.90 = 1.188. Adding percentages gives a wrong figure, and the gap grows with the size of the changes.",
+   "variants": [
+    {
+     "prompt": "A plan expects 30% more customers, 10% fewer orders per customer and an average order 10% higher. What does revenue do?",
+     "choices": [
+      "+28.7%",
+      "+30%",
+      "+50%",
+      "+10%"
+     ],
+     "explain": "1.30 × 0.90 × 1.10 = 1.287. A 10% fall and a 10% rise do not cancel out: together they cost 1%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Five people work 220 days a year each. Daily work takes 40% of their time. The projects of the plan need 900 days. Where do you stand?",
+   "choices": [
+    "240 days short",
+    "200 days to spare",
+    "660 days short",
+    "Exactly at capacity"
+   ],
+   "explain": "5 × 220 = 1,100 days, of which 60% are free for projects: 660. The plan needs 900, so 240 are missing. Drop a project or find help before announcing it.",
+   "variants": [
+    {
+     "prompt": "Four people work 210 days a year each. Daily work takes half of their time. The projects of the plan need 390 days. Where do you stand?",
+     "choices": [
+      "30 days to spare",
+      "450 days to spare",
+      "30 days short",
+      "390 days short"
+     ],
+     "explain": "4 × 210 = 840 days, half of them free for projects: 420. That leaves 30 days: the plan fits, but with almost no reserve."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have 40 developer days. Project A brings €90,000 for 30 days, B €60,000 for 10 days, C €120,000 for 40 days. What do you choose?",
+   "choices": [
+    "A and B",
+    "C alone",
+    "A alone",
+    "B alone"
+   ],
+   "explain": "A and B use the 40 days and bring €150,000, against €120,000 for C. The largest project is not the best use of a scarce resource.",
+   "variants": [
+    {
+     "prompt": "You have 45 developer days. Project A brings €80,000 for 20 days, B €30,000 for 25 days, C €125,000 for 45 days. What do you choose?",
+     "choices": [
+      "C alone",
+      "A and B",
+      "A alone",
+      "B alone"
+     ],
+     "explain": "C brings €125,000, A and B only €110,000. A has the best value per day, but what fits beside it is weak. Ranking helps, then compare full sets."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team announces 10 weeks for a launch. Its last four launches took 1.4, 1.6, 1.5 and 1.5 times the planned time. What do you put in the plan?",
+   "choices": [
+    "About 15 weeks",
+    "10 weeks, as announced",
+    "About 11 weeks",
+    "About 20 weeks"
+   ],
+   "explain": "On average, real time was 1.5 times the estimate: 10 × 1.5 = 15 weeks. The past of similar projects is a better guide than confidence in this one.",
+   "variants": [
+    {
+     "prompt": "A team announces 8 weeks for a launch. Its last four launches took 1.2, 1.3, 1.2 and 1.3 times the planned time. What do you put in the plan?",
+     "choices": [
+      "About 10 weeks",
+      "8 weeks, as announced",
+      "About 9 weeks",
+      "About 16 weeks"
+     ],
+     "explain": "On average, real time was 1.25 times the estimate: 8 × 1.25 = 10 weeks. Ask what would make this launch truly different before you shorten it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two risks weigh on the plan: a 25% chance of a cost of €80,000, and a 50% chance of a cost of €40,000. What is the expected cost, as a first basis for a reserve?",
+   "choices": [
+    "€40,000",
+    "€120,000",
+    "€60,000",
+    "€20,000"
+   ],
+   "explain": "25% × 80,000 + 50% × 40,000 = €40,000. It is an average: if the €80,000 hits, this reserve will not be enough, so also prepare a fallback.",
+   "variants": [
+    {
+     "prompt": "Two risks weigh on the plan: a 10% chance of a cost of €300,000, and a 50% chance of a cost of €30,000. What is the expected cost, as a first basis for a reserve?",
+     "choices": [
+      "€45,000",
+      "€330,000",
+      "€165,000",
+      "€30,000"
+     ],
+     "explain": "10% × 300,000 + 50% × 30,000 = €45,000. The rare €300,000 risk is better handled by insurance or a fallback than by a reserve."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The plan needs €600,000 more revenue from new customers. An order is worth €80 and a new customer places 1.5 orders in the year. 2% of visits become customers. How many extra visits are needed?",
+   "choices": [
+    "250,000",
+    "375,000",
+    "5,000",
+    "125,000"
+   ],
+   "explain": "€600,000 / €80 = 7,500 orders, / 1.5 = 5,000 customers, / 2% = 250,000 visits. Then ask whether your channels can really bring them.",
+   "variants": [
+    {
+     "prompt": "The plan needs €480,000 more revenue from new customers. An order is worth €60 and a new customer places 2 orders in the year. 2.5% of visits become customers. How many extra visits are needed?",
+     "choices": [
+      "160,000",
+      "320,000",
+      "4,000",
+      "80,000"
+     ],
+     "explain": "€480,000 / €60 = 8,000 orders, / 2 = 4,000 customers, / 2.5% = 160,000 visits. Forgetting repeat orders would double the need."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The yearly target is €1 million. In past years, 40% of sales were made by the end of June. This year, June ends at €440,000. Where are you?",
+   "choices": [
+    "Ahead: on pace for about €1.1 million",
+    "Behind: only 44% of the target is done",
+    "On plan: close enough to half the year",
+    "Behind: on pace for about €880,000"
+   ],
+   "explain": "€440,000 / 40% = €1.1 million. Comparing with half the year ignores the season, and would trigger a useless alarm.",
+   "variants": [
+    {
+     "prompt": "The yearly target is €1 million. In past years, 55% of sales were made by the end of June. This year, June ends at €520,000. Where are you?",
+     "choices": [
+      "Behind: on pace for about €945,000",
+      "Ahead: 52% of the target is already done",
+      "On plan: a little over half of the year",
+      "Ahead: on pace for about €1,040,000"
+     ],
+     "explain": "€520,000 / 55% = about €945,000. The strong half of the year is over: 52% looks reassuring but is not enough."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A strategy document says: \"Become the leader, delight customers, grow by 25% and innovate.\" What is missing first?",
+   "choices": [
+    "What stands in the way, and the approach chosen",
+    "A deadline and a named owner for each point",
+    "A comparison with each of the three main competitors",
+    "A budget split between the four ambitions"
+   ],
+   "explain": "These are ambitions that any company could sign. Without a diagnosis and a direction, dates and budgets only organize wishes.",
+   "variants": [
+    {
+     "prompt": "A plan says: \"Our buyers leave after one order because refills are hard to find. We will make refills effortless. Actions: subscription, reminder, in-pack code.\" What do you think of it?",
+     "choices": [
+      "It holds: problem, direction and actions fit together",
+      "It is weak: there is no growth target in the text",
+      "It is weak: three actions are not enough for a year",
+      "It is weak: it says nothing about competitors"
+     ],
+     "explain": "The actions answer the direction, which answers the problem. A target can be added in one line. The reverse is much harder."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Traffic rose by 30% and sales did not move. Reviews mention a product that breaks after two months. The ad agency suggests a new campaign. What do you do first?",
+   "choices": [
+    "Take the quality problem to the product team",
+    "Launch the campaign to compensate for the loss",
+    "Change the agency, since traffic does not sell",
+    "Improve the product page to raise conversion"
+   ],
+   "explain": "The obstacle is the product. More promotion would create more unhappy customers. A marketing plan sometimes starts outside marketing.",
+   "variants": [
+    {
+     "prompt": "Everyone gives a different reason for flat sales: price, website, brand, competition. How do you find the main obstacle?",
+     "choices": [
+      "Follow where buyers are lost, step by step",
+      "Vote in the management team on the reasons",
+      "Treat the four problems with equal means",
+      "Choose the one that marketing can fix alone"
+     ],
+     "explain": "Data on the path of buyers shows where the loss is largest. Votes reflect positions, and equal treatment avoids the choice."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The sales director accepts your focus on hospitals \"as long as we keep doing everything for schools and hotels too\". What do you answer?",
+   "choices": [
+    "Then choose what we take away to fund hospitals",
+    "Agreed: we can add hospitals to the other two",
+    "Then let us focus on none of the three this year",
+    "Agreed, if each team works a little faster"
+   ],
+   "explain": "A focus without a sacrifice is only an addition. Ask openly what loses time and money, and let management decide.",
+   "variants": [
+    {
+     "prompt": "Six months after choosing small firms, a very large company asks for a custom offer worth 15% of yearly sales. It would take half of the team for four months. What do you do?",
+     "choices": [
+      "Treat it as an exception to argue, with its full cost",
+      "Accept at once: such a large sum cannot be refused",
+      "Refuse without a word: the plan forbids large firms",
+      "Accept, and ask the team to do both on time"
+     ],
+     "explain": "The plan exists to make this conversation honest. Compare the gain with what small firms would lose, then decide on purpose."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Market A is worth €500 million with five strong brands. Market B is worth €40 million and your patented product solves its main problem. You have 6 people. Where do you go first?",
+   "choices": [
+    "B, where your strength makes the difference",
+    "A, since 1% of it is worth €5 million",
+    "Both, to spread the risk between them",
+    "A, since competitors have proven the demand"
+   ],
+   "explain": "\"Only 1% of a huge market\" is a classic illusion: nothing explains why buyers would switch. Win where you have a reason to win.",
+   "variants": [
+    {
+     "prompt": "You lead a niche of €8 million with 60% share. The parent company asks to double revenue in three years. What does it imply?",
+     "choices": [
+      "Growth must come from a new segment or use",
+      "More advertising in the niche will be enough",
+      "The share must reach 100% within three years",
+      "Prices must double for the present customers"
+     ],
+     "explain": "With €4.8 million out of €8 million, doubling exceeds the niche. The question becomes which neighboring ground fits your strengths."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The annual target is split equally: each of the four channels must grow by 15%. What do you criticize?",
+   "choices": [
+    "Channels do not have the same room to grow",
+    "15% is too low to motivate the channel teams",
+    "Targets should be secret until the end of the year",
+    "Four channels are too many for one target"
+   ],
+   "explain": "A saturated channel cannot give what a young one can. Build the target from sources and capacity, not from fairness.",
+   "variants": [
+    {
+     "prompt": "The plan says revenue will grow by 18%, and every line of the breakdown is \"brand awareness will help\". What do you ask for?",
+     "choices": [
+      "A figure and an action for each source of growth",
+      "A higher target, since awareness helps every line",
+      "A larger brand budget, as it supports the total",
+      "A brand study before any discussion of revenue"
+     ],
+     "explain": "A breakdown that cannot be checked is decoration. More customers, more orders, higher value: each needs its own figure."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The social team is proud: followers up 60%. The company goal is repeat orders, which did not move. What do you conclude?",
+   "choices": [
+    "The link between the two was not demonstrated",
+    "The team failed and must change its methods",
+    "Repeat orders will follow within a few months",
+    "Followers should become the company goal"
+   ],
+   "explain": "A lower branch moved and the top did not. Either the link is wrong or it takes longer: say which, and set the date when you will know.",
+   "variants": [
+    {
+     "prompt": "Each team reached its targets, and the company missed its own. What is the most likely cause?",
+     "choices": [
+      "Team targets were not tied to the result",
+      "Teams lied about the figures they reported",
+      "The company target was far too ambitious",
+      "Teams did not work closely enough together"
+     ],
+     "explain": "When every part is green and the whole is red, the tree is badly built. Start again from the result, and ask what must change for it to move."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team is paid on the number of demos booked. Demos double and signed contracts fall. What do you add to its target?",
+   "choices": [
+    "The share of demos that sales judge serious",
+    "A higher bonus for each additional demo",
+    "A ban on demos during the last week",
+    "A larger list of new contacts to call each day"
+   ],
+   "explain": "The team did what it was asked, at the expense of quality. A counter-metric makes the sacrifice visible, and the target worth reaching.",
+   "variants": [
+    {
+     "prompt": "Customer service must answer in under 2 minutes. It succeeds, but customers call back twice as often. Which figure was missing?",
+     "choices": [
+      "Problems solved on the first contact",
+      "Number of calls handled by each person",
+      "Average waiting time before an answer",
+      "Satisfaction with the tone of the agent"
+     ],
+     "explain": "Speed was won by closing calls too soon. Watching first-contact resolution beside the time would have shown it in the first week."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The team is already full. The CEO adds a project \"that will only take a few days\". What is the best reply?",
+   "choices": [
+    "Which current priority should wait for it?",
+    "We will manage, as we always have so far",
+    "We cannot take any project before next year",
+    "We will do it in the evenings this month"
+   ],
+   "explain": "The question makes the price visible and leaves the choice to the CEO. A silent yes moves the delay to projects nobody was warned about.",
+   "variants": [
+    {
+     "prompt": "Your plan uses 100% of the days of the team. Finance congratulates you on your efficiency. What do you say?",
+     "choices": [
+      "The first surprise will delay the priorities",
+      "Thank you: no hour will be wasted this year",
+      "We could still add one more small project",
+      "We should recruit so as to stay at 100%"
+     ],
+     "explain": "Sick leave, urgent requests and errors always come. With no free days, they eat the priorities. Keep a reserve and defend it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "During a premortem, six of eight people write: \"the supplier delivers late\". The project lead replies that the supplier has promised. What do you do?",
+   "choices": [
+    "Prepare a fallback and an early check date",
+    "Trust the promise and keep the plan as it is",
+    "Cancel the project, since six people doubt it",
+    "Ask the six people to be more positive"
+   ],
+   "explain": "The exercise did its job: it revealed a shared doubt. A promise does not remove the risk, but a check date and a plan B limit it.",
+   "variants": [
+    {
+     "prompt": "Your team is enthusiastic and nobody sees any risk in the launch plan. What is the best next step?",
+     "choices": [
+      "Ask them to imagine it failed, and to write why",
+      "Launch faster, to make the most of the energy",
+      "Ask an outside firm to approve the whole launch plan",
+      "Add 10% to the budget, to cover the unknown"
+     ],
+     "explain": "Silence is not absence of risk. Starting from a certain failure gives people permission to speak, and yields concrete causes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You hesitate between two slogans for an online ad and spend three weeks in meetings. What is the mistake?",
+   "choices": [
+    "Slowness on a choice that is easy to undo",
+    "Too few people were asked for their opinion",
+    "No outside study was ordered to settle it",
+    "The slogan should be decided by the CEO"
+   ],
+   "explain": "An online slogan changes in an hour. Try both and look. Keep long discussions for choices that lock you in.",
+   "variants": [
+    {
+     "prompt": "In ten minutes, a manager approves a five-year exclusive contract with a distributor, \"to move fast\". What is the mistake?",
+     "choices": [
+      "Speed on a choice that is very hard to undo",
+      "Too little enthusiasm for a great partnership",
+      "The contract should have covered ten years",
+      "The team should have voted before the meeting"
+     ],
+     "explain": "Five years of exclusivity close many doors. Here, a trial period, an exit clause and a week of checks are cheap."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Three of your four priorities need the new website, promised for March by another team that is often late. What do you change in the plan?",
+   "choices": [
+    "Put first what can start without the website",
+    "Nothing: the date has been officially confirmed",
+    "Move everything to June, to be on the safe side",
+    "Take over the website project from that team"
+   ],
+   "explain": "Keep moving with what does not depend on it, agree on a check date in January, and prepare a version on the current site.",
+   "variants": [
+    {
+     "prompt": "A campaign for a food supplement depends on the approval of its health claim, expected \"in spring\". Media space must be booked in February. What do you do?",
+     "choices": [
+      "Book space usable for another message if needed",
+      "Book it all: the approval is only a formality",
+      "Wait for the approval before booking any space",
+      "Run the claim, and correct it if it is refused"
+     ],
+     "explain": "A flexible booking limits the loss if approval comes late. Running an unapproved claim is a legal risk, not a shortcut."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In May, a competitor launches a cheaper copy of your product. Your plan assumed no direct rival before next year. What do you do?",
+   "choices": [
+    "Reopen the plan on the points this belief supported",
+    "Keep the plan: one must not react to competitors",
+    "Rewrite the entire plan from the first page",
+    "Match the price at once, then look at the plan"
+   ],
+   "explain": "A written belief has just proved false, which is exactly what a review is for. Check what depended on it, and leave the rest alone.",
+   "variants": [
+    {
+     "prompt": "In March, sales are 6% under plan for two weeks. No key belief of the plan has changed. The CEO wants a new strategy. What do you suggest?",
+     "choices": [
+      "Fix the execution and keep the agreed review date",
+      "Change direction before the gap becomes too large",
+      "Lower the yearly target by 6% straight away",
+      "Launch a promotion to erase the gap this week"
+     ],
+     "explain": "Two weeks are noise or an execution problem. Changing direction at each dip means that no direction is ever really tested."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You must free 60 days. The weekly 20-page report takes 50 days a year. Readers say they \"like having it\". How do you decide?",
+   "choices": [
+    "Stop it for a month and see who asks for it",
+    "Keep it: readers have said that they like it",
+    "Make it monthly but twice as long as before",
+    "Ask each reader to rate it from one to ten"
+   ],
+   "explain": "\"Liking\" costs nothing to say. Silence during a pause shows the real use, and the report can come back in an hour.",
+   "variants": [
+    {
+     "prompt": "A trade show has been attended for 12 years. It costs €40,000 and nobody knows what it brings. The sales team insists. What do you propose?",
+     "choices": [
+      "Go once more with a measured goal, then decide",
+      "Go again: 12 years prove that it is useful",
+      "Stop now: what is not measured has no value",
+      "Halve the budget, so that both sides are happy"
+     ],
+     "explain": "Lack of proof is not proof of failure. A last edition with a clear figure, such as qualified meetings, will settle the matter."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your annual plan has 48 slides. A colleague asks whether to accept an event in a new sector and finds no answer in it. What does this show?",
+   "choices": [
+    "The plan does not help to say no",
+    "The plan needs a slide about events",
+    "The colleague did not read it carefully",
+    "The plan should be sent out every month"
+   ],
+   "explain": "A useful plan lets anyone refuse without asking you. State the direction and what is given up, on one page.",
+   "variants": [
+    {
+     "prompt": "You have one page for the annual plan. What do you cut first?",
+     "choices": [
+      "The description of each campaign",
+      "What the company gives up this year",
+      "The main obstacle to overcome",
+      "The review dates and the triggers"
+     ],
+     "explain": "Campaigns change during the year and live elsewhere. The obstacle, the sacrifice and the triggers are what makes it a plan."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Five projects, one team",
+   "scenario": "Lumea sells lamps online. Six people, 220 days each, half of them taken by daily work. The draft plan contains five projects:\n- Repeat-order program: 200 days, €220,000 of yearly contribution\n- Faster product pages: 180 days, €190,000 of yearly contribution\n- Marketplace launch: 160 days, €140,000 of yearly contribution\n- Rebranding: 240 days, effect unknown\n- Podcast: 120 days, effect unknown\n\nThe obstacle found by the team: customers buy once and never come back.",
+   "steps": [
+    {
+     "prompt": "What does the capacity check say?",
+     "choices": [
+      "900 days for 660 available: something must go",
+      "900 days for 1,320 paid: the plan fits easily",
+      "Nothing useful, since estimates are always wrong",
+      "The team must simply be better organized this year"
+     ],
+     "feedback": "6 people × 220 days = 1,320, of which half are free for projects: 660. The plan is 240 days too heavy, even before any surprise."
+    },
+    {
+     "prompt": "Which set do you keep?",
+     "choices": [
+      "Repeat orders, pages and marketplace, with 120 days free",
+      "All five, each one with a quarter fewer days than asked",
+      "Rebranding and repeat orders, since image drives loyalty",
+      "Repeat orders, pages, marketplace and podcast, at 660 days"
+     ],
+     "feedback": "The three measured projects take 540 days and leave 120 for surprises. Adding the podcast fills the year to the last day. Cutting every project by a quarter makes five weak ones."
+    },
+    {
+     "prompt": "The founder is attached to the rebranding. What do you propose?",
+     "choices": [
+      "Define what would prove it is needed, and review in June",
+      "Start it quietly, with the days kept in reserve",
+      "Refuse for good, since its effect cannot be measured",
+      "Accept it, and postpone the repeat-order program"
+     ],
+     "feedback": "Its effect is unknown, not zero. A clear condition respects the founder and protects the priorities. The reserve is not a hidden budget."
+    }
+   ],
+   "explain": "A good plan is as clear about what waits as about what starts. Capacity makes the choice unavoidable, and the obstacle says what comes first.",
+   "variants": [
+    {
+     "scenario": "Lumea sells lamps online. Six people, 220 days each, half of them taken by daily work. The draft plan contains five projects:\n- Repeat-order program: 200 days, €220,000 of yearly contribution\n- Faster product pages: 180 days, €60,000 of yearly contribution\n- Marketplace launch: 160 days, €140,000 of yearly contribution\n- Rebranding: 240 days, two retailers have agreed to stock the lamps if it is done (€260,000 of yearly contribution)\n- Podcast: 120 days, effect unknown\n\nThe obstacle found by the team: nobody recognizes the brand, and retailers refuse to stock it because it looks cheap.",
+     "steps": [
+      {
+       "prompt": "What does the capacity check say?",
+       "choices": [
+        "900 days for 660 available: something must go",
+        "900 days for 1,320 paid: the plan fits easily",
+        "Nothing useful, since estimates are always wrong",
+        "The team must simply be better organized this year"
+       ],
+       "feedback": "6 people × 220 days = 1,320, of which half are free for projects: 660. The plan is 240 days too heavy, even before any surprise."
+      },
+      {
+       "prompt": "Which set do you keep?",
+       "choices": [
+        "Rebranding and repeat orders, with 220 days free for a third",
+        "Repeat orders, pages and marketplace, as they are all measured",
+        "All five, each one with a quarter fewer days than asked",
+        "Pages and podcast, the two that carry the least risk"
+       ],
+       "feedback": "Here the rebranding answers the obstacle and has a real commitment behind it. With repeat orders it takes 440 days. The marketplace (160) could fit, leaving 60 in reserve."
+      },
+      {
+       "prompt": "What do you secure before starting the rebranding?",
+       "choices": [
+        "The written agreement of the two retailers",
+        "The opinion of the whole team on the new logo",
+        "A price rise that will pay for the new image",
+        "The end of the repeat-order program"
+       ],
+       "feedback": "The €260,000 rests on a promise. It is the key belief of the plan: get it in writing, with a date, before spending 240 days."
+      }
+     ],
+     "explain": "The same project can be a distraction or the priority. What changes is the obstacle, and the evidence behind the expected result."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The board wants +25%",
+   "scenario": "Brisa sells swimwear. Revenue: €8 million. The board announces +25%, or €10 million. With no new action, revenue would grow by 6%.\n\nThe team lists what it can document:\n- New customers through a retail partner: €700,000\n- Better repeat rate: €400,000\n- Slightly higher average order: €200,000\n\nThe rest of the slide says: \"digital acceleration\".",
+   "steps": [
+    {
+     "prompt": "How much must the plan add?",
+     "choices": [
+      "€1.52 million, from a do-nothing line of €8.48 million",
+      "€2 million, which is the distance between €8 and €10 million",
+      "€480,000, since the trend already covers part of it",
+      "€1.3 million, the total of what the team has listed"
+     ],
+     "feedback": "€8 million × 1.06 = €8.48 million. The plan must find €1.52 million, less than the announced €2 million."
+    },
+    {
+     "prompt": "What do you tell the board?",
+     "choices": [
+      "€1.3 million is documented, about €220,000 is not yet",
+      "The target is safe: digital acceleration covers the rest",
+      "The target is impossible and must be withdrawn today",
+      "The target is reached if every team gives 15% more"
+     ],
+     "feedback": "Say precisely what is missing: about €220,000. It is a gap to work on, not a scandal, and no slogan will fill it."
+    },
+    {
+     "prompt": "How do you handle the missing part?",
+     "choices": [
+      "Test two ideas by April, then confirm or lower the target",
+      "Add it to the most confident line of the breakdown",
+      "Leave it in the plan under the name \"other sources\"",
+      "Double the advertising budget to be on the safe side"
+     ],
+     "feedback": "A gap with a date and tests is honest. Hidden in another line, it will come back in December as a surprise."
+    }
+   ],
+   "explain": "Measure from the do-nothing line, add up what is documented, and name the hole. A target becomes a plan when each euro has a source.",
+   "variants": [
+    {
+     "scenario": "Brisa sells swimwear. Revenue: €8 million. The board announces +25%, or €10 million. With no new action, revenue would fall by 3%.\n\nThe team lists what it can document:\n- New customers through a retail partner: €700,000\n- Better repeat rate: €400,000\n- Slightly higher average order: €200,000\n\nThe rest of the slide says: \"digital acceleration\".",
+     "steps": [
+      {
+       "prompt": "How much must the plan add?",
+       "choices": [
+        "€2.24 million, from a do-nothing line of €7.76 million",
+        "€2 million, which is the distance between €8 and €10 million",
+        "€1.76 million, since the fall is not certain",
+        "€1.3 million, the total of what the team has listed"
+       ],
+       "feedback": "€8 million × 0.97 = €7.76 million. The plan must find €2.24 million: more than the announced €2 million, because the ground is slipping."
+      },
+      {
+       "prompt": "What do you tell the board?",
+       "choices": [
+        "€1.3 million is documented, about €940,000 is not",
+        "The target is safe: digital acceleration covers the rest",
+        "The target is reached if every team gives 15% more",
+        "Nothing yet: wait for the first quarter to be sure"
+       ],
+       "feedback": "More than 40% of the effort has no source. The board must know now, while it can still change the target, the means or the date."
+      },
+      {
+       "prompt": "Which proposal is the most responsible?",
+       "choices": [
+        "Aim for about €9 million, with conditions to go higher",
+        "Keep €10 million, to keep the pressure on the teams",
+        "Keep €10 million, and lower it discreetly in autumn",
+        "Aim for €7.76 million, since nothing is ever certain"
+       ],
+       "feedback": "€7.76 + €1.3 million = about €9.06 million, already 13% growth. Conditions for more, such as a second partner, keep the ambition alive."
+      }
+     ],
+     "explain": "When the trend is falling, standing still already takes work. Show that work, otherwise the plan will look like a failure even when it succeeds."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Half-year review",
+   "scenario": "Tavo sells meal boxes. Its annual plan rests on one direction: win families through schools. Three written beliefs support it:\n1. At least 30 schools sign by June\n2. Families order at least twice a month\n3. The delivery cost stays under €6\n\nAt the end of June: 34 schools have signed, families order 1.1 times a month instead of 2, delivery costs €5.70. Revenue is 18% under plan.",
+   "steps": [
+    {
+     "prompt": "What is the main finding?",
+     "choices": [
+      "One belief is false: families order half as often",
+      "The direction is wrong: revenue is 18% under plan",
+      "The plan works: two beliefs out of three are true",
+      "The schools are not motivated enough to promote it"
+     ],
+     "feedback": "Schools and delivery hold. The problem is precise: repeat orders. An overall figure, good or bad, would not have shown it."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Ask families who stopped after one order why they did",
+      "Sign 30 more schools, to make up for the lost revenue",
+      "Change direction and target office workers from July",
+      "Launch a 30% promotion for all the present families"
+     ],
+     "feedback": "More schools would feed a leaking bucket. You do not know yet why families stop: menu, price, portions, planning? A few days of interviews cost little."
+    },
+    {
+     "prompt": "What do you decide about the direction?",
+     "choices": [
+      "Keep it until September, with a repeat-order threshold",
+      "Keep it until the end of the year, whatever happens",
+      "Drop it now, since a written belief has proved false",
+      "Keep it, and remove the belief that causes trouble"
+     ],
+     "feedback": "A false belief opens a review, not automatically a retreat. A date and a threshold avoid both panic and stubbornness."
+    }
+   ],
+   "explain": "Written beliefs turn \"we are late\" into \"this is what is wrong\". Repair the broken link before you add volume.",
+   "variants": [
+    {
+     "scenario": "Tavo sells meal boxes. Its annual plan rests on one direction: win families through schools. Three written beliefs support it:\n1. At least 30 schools sign by June\n2. Families order at least twice a month\n3. The delivery cost stays under €6\n\nAt the end of June: 33 schools have signed, families order 2.2 times a month, delivery costs €5.80. Revenue is 7% under plan, because two rainy weeks closed the main depot.",
+     "steps": [
+      {
+       "prompt": "What is the main finding?",
+       "choices": [
+        "The three beliefs hold: the gap comes from an incident",
+        "The direction is wrong, since revenue is under plan",
+        "Families are tired of the boxes and order less",
+        "The target was set too high from the beginning"
+       ],
+       "feedback": "Each belief is confirmed. The missing 7% has a known, temporary cause that has nothing to do with the direction."
+      },
+      {
+       "prompt": "What do you do first?",
+       "choices": [
+        "Prepare a backup depot, and keep the plan as it is",
+        "Change direction before the gap gets any larger",
+        "Launch a 30% promotion to recover the lost weeks",
+        "Lower the target by 7%, to stay realistic"
+       ],
+       "feedback": "The weakness is operational: a single depot. Fix that. A promotion would attract discount seekers and cost margin for a problem that is over."
+      },
+      {
+       "prompt": "The CEO wants a new strategy anyway. What do you answer?",
+       "choices": [
+        "The beliefs hold: here is what would make us reopen it",
+        "A new strategy is always healthy halfway through",
+        "The CEO decides, so the team will write another one",
+        "Revenue will recover soon, so there is nothing to discuss"
+       ],
+       "feedback": "You do not oppose the CEO with a feeling but with agreed criteria. They also say when changing would be the right thing."
+      }
+     ],
+     "explain": "Being under plan is not a reason to change direction. Look at the beliefs first, then at the figure."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Which customers first?",
+   "scenario": "Kerbo makes cargo bikes. The team can carry only one large project this year.\n\n- Parents in cities: 40% of sales, contribution €600 per bike, about 300 more could be sold with better dealers\n- Small delivery firms: 10% of sales, contribution €900 per bike, about 250 more could be sold with a repair service in 24 hours, which rivals do not offer\n\nThe factory can build 500 more bikes this year.",
+   "steps": [
+    {
+     "prompt": "What does each option bring this year?",
+     "choices": [
+      "Parents €180,000, delivery firms €225,000",
+      "Parents €300,000, delivery firms €450,000",
+      "Parents €180,000, delivery firms €90,000",
+      "The same for both, since they use one factory"
+     ],
+     "feedback": "300 × €600 = €180,000 and 250 × €900 = €225,000. Filling the factory (500 bikes) is not a demand forecast."
+    },
+    {
+     "prompt": "Which argument weighs most in favor of delivery firms?",
+     "choices": [
+      "The repair service answers a need rivals leave open",
+      "Their share of sales, 10%, leaves a lot of room",
+      "Companies pay their invoices faster than families",
+      "A small segment is always easier to convince"
+     ],
+     "feedback": "Together with a higher total, there is a reason to win: a service others lack. A low share alone proves nothing: it may also mean the product does not fit."
+    },
+    {
+     "prompt": "What do you write about parents in the plan?",
+     "choices": [
+      "We keep serving them, with no new project this year",
+      "They remain a joint priority with the delivery firms",
+      "They will be handled when the team has some time",
+      "We stop selling to them so as to be consistent"
+     ],
+     "feedback": "They make 40% of sales: serve them well, but without a second big project. \"When we have time\" is a sacrifice that dares not speak its name."
+    }
+   ],
+   "explain": "Compare what demand can bring, look for a reason to win, then say clearly what the other segment will not get.",
+   "variants": [
+    {
+     "scenario": "Kerbo makes cargo bikes. The team can carry only one large project this year.\n\n- Parents in cities: 40% of sales, contribution €600 per bike, about 300 more could be sold with better dealers, five of whom have already signed\n- Small delivery firms: 10% of sales, contribution €900 per bike, about 120 more could be sold, but two large rivals already offer repairs in 24 hours\n\nThe factory can build 500 more bikes this year.",
+     "steps": [
+      {
+       "prompt": "What does each option bring this year?",
+       "choices": [
+        "Parents €180,000, delivery firms €108,000",
+        "Parents €300,000, delivery firms €450,000",
+        "Parents €180,000, delivery firms €225,000",
+        "The same for both, since they use one factory"
+       ],
+       "feedback": "300 × €600 = €180,000 and 120 × €900 = €108,000. A higher contribution per bike does not make up for a much smaller demand."
+      },
+      {
+       "prompt": "A colleague says: \"But firms bring €900 each, not €600.\" What do you answer?",
+       "choices": [
+        "Total demand and our chances matter, not only the unit",
+        "True, so we should choose the delivery firms",
+        "The €900 is certainly wrong and must be checked",
+        "Contribution per bike is never useful for any real strategy"
+       ],
+       "feedback": "The unit figure is right and incomplete. Multiply it by what you can really sell, facing rivals who already have the service."
+      },
+      {
+       "prompt": "Which belief do you write down and check first?",
+       "choices": [
+        "The new dealers really sell bikes to parents",
+        "Delivery firms will come back to us next year",
+        "Parents will accept to pay €900 of contribution",
+        "The factory can build more than 500 bikes"
+       ],
+       "feedback": "Everything rests on the dealers. Five have signed: check their sales after two months, before adding others."
+      }
+     ],
+     "explain": "The richest unit is not always the best ground. Size of real demand, strength against rivals and proof already in hand decide."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One sensor, one launch",
+   "scenario": "Orka, a sports watch brand, plans the launch of a new model in September. Marketing has four actions:\n- Reserve the main TV slot: €200,000, cannot be cancelled, to sign by May 15\n- Send watches to 40 testers\n- Prepare the shop pages\n- Pre-order offer to 20,000 past buyers\n\nThe model depends on a new sensor. The supplier says delivery is in July. Its last three deliveries were 5, 8 and 6 weeks late. A final test of the sensor takes place on June 10.",
+   "steps": [
+    {
+     "prompt": "What delivery date do you use for the plan?",
+     "choices": [
+      "Early September, given its last three delays",
+      "July, since the supplier has confirmed the date",
+      "Mid-July, with two weeks of safety added",
+      "No date, since the future cannot be known"
+     ],
+     "feedback": "The last delays average more than 6 weeks: July becomes late August or September. Two weeks of margin would ignore the evidence."
+    },
+    {
+     "prompt": "What do you do about the TV slot?",
+     "choices": [
+      "Do not sign: ask for a later date or a movable slot",
+      "Sign: without television the launch will be invisible",
+      "Sign, and insist that the supplier respects July",
+      "Sign half, to share the risk between both sides"
+     ],
+     "feedback": "€200,000 that cannot be undone, on a date that will probably slip, before the June 10 test. Pay more for a movable slot if needed."
+    },
+    {
+     "prompt": "Which action can start now without regret?",
+     "choices": [
+      "The shop pages, useful whatever the launch date",
+      "The pre-orders, to bring in cash before summer",
+      "The testers, with the watches of the previous model",
+      "A teaser that announces September to the public"
+     ],
+     "feedback": "The pages serve on any date. Pre-orders and a public teaser create a promise you cannot guarantee."
+    }
+   ],
+   "explain": "Put first what can be undone or used on any date. Keep what locks you in for after the event that removes the doubt.",
+   "variants": [
+    {
+     "scenario": "Orka, a sports watch brand, plans the launch of a new model in September. Marketing has four actions:\n- Reserve the main TV slot: €200,000, cannot be cancelled, to sign by June 30\n- Send watches to 40 testers\n- Prepare the shop pages\n- Pre-order offer to 20,000 past buyers\n\nThe model depends on a new sensor. The supplier says delivery is in July. Its last three deliveries were on time. A final test of the sensor takes place on June 10.",
+     "steps": [
+      {
+       "prompt": "What delivery date do you use for the plan?",
+       "choices": [
+        "July, to be confirmed by the test on June 10",
+        "September, since suppliers are always late",
+        "July, with no further check needed until then",
+        "No date, since the future cannot be known"
+       ],
+       "feedback": "Its record is good, so July is reasonable. The June 10 test is a free check before the big commitment."
+      },
+      {
+       "prompt": "What do you do about the TV slot?",
+       "choices": [
+        "Sign after June 10, if the sensor passes its test",
+        "Sign today, to show confidence to the whole team",
+        "Never sign: such an expense is always too risky",
+        "Sign in July, once the sensors are in the warehouse"
+       ],
+       "feedback": "The deadline is June 30 and the test on June 10: twenty days to decide with better information, at no cost. July would be too late."
+      },
+      {
+       "prompt": "The test fails on June 10. What do you do?",
+       "choices": [
+        "Do not sign, and move to the plan prepared for a delay",
+        "Sign anyway, since the campaign is ready to go",
+        "Sign, and launch the watch without its new sensor",
+        "Wait until June 30, in the hope of better news"
+       ],
+       "feedback": "This is what the check date was for. A plan prepared in advance, such as a later launch or another product on air, avoids improvising."
+      }
+     ],
+     "explain": "The same expense can be reckless in May and sensible in June. What matters is what you will know before you commit."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Target reached, business worse?",
+   "scenario": "Nimbo sells accounting software to small firms. The marketing target: from 1,000 to 1,500 leads a month. It is reached.\n\nBefore: 1,000 leads, 30% accepted by sales, 20% of these become customers.\nNow: 1,500 leads, 18% accepted by sales, 20% of these become customers.\n\nSales complains. Marketing asks for its bonus.",
+   "steps": [
+    {
+     "prompt": "What happened to the number of new customers?",
+     "choices": [
+      "It fell from 60 to 54 a month",
+      "It rose from 60 to 90 a month",
+      "It rose from 60 to 66 a month",
+      "It stayed at 60 a month"
+     ],
+     "feedback": "Before: 1,000 × 30% × 20% = 60. Now: 1,500 × 18% × 20% = 54. Fifty percent more leads, ten percent fewer customers."
+    },
+    {
+     "prompt": "Which target would have prevented this?",
+     "choices": [
+      "Accepted leads, with the total number for information",
+      "2,000 leads a month, to compensate for the quality",
+      "A bonus for sales on the number of leads received",
+      "No target at all, so as to avoid any side effect"
+     ],
+     "feedback": "Accepted leads bring the target closer to the result. The raw number can be inflated with contacts who will never buy."
+    },
+    {
+     "prompt": "How do you settle the argument between the teams?",
+     "choices": [
+      "Define together what an acceptable lead is, in writing",
+      "Pay the bonus and ask sales to make more effort",
+      "Refuse the bonus and give the leads back to sales",
+      "Let the CEO judge each disputed lead every week"
+     ],
+     "feedback": "The target was badly built, by everybody. A shared definition removes the cause. The bonus is a separate matter: a promise made is usually kept."
+    }
+   ],
+   "explain": "A target that is reached while the result falls is a design fault. Move the target closer to the result, and watch a counter-metric.",
+   "variants": [
+    {
+     "scenario": "Nimbo sells accounting software to small firms. The marketing target: from 1,000 to 1,500 leads a month. It is reached.\n\nBefore: 1,000 leads, 30% accepted by sales, 20% of these become customers.\nNow: 1,500 leads, 26% accepted by sales, 20% of these become customers.\n\nSales complains. Marketing asks for its bonus.",
+     "steps": [
+      {
+       "prompt": "What happened to the number of new customers?",
+       "choices": [
+        "It rose from 60 to 78 a month",
+        "It fell from 60 to 52 a month",
+        "It rose from 60 to 90 a month",
+        "It stayed at 60 a month"
+       ],
+       "feedback": "Before: 1,000 × 30% × 20% = 60. Now: 1,500 × 26% × 20% = 78. The acceptance rate fell, but the business gains 18 customers a month."
+      },
+      {
+       "prompt": "Sales says: \"Quality has collapsed, go back to 1,000 leads.\" What do you answer?",
+       "choices": [
+        "Customers are up 30%: let us sort leads better",
+        "You are right: a 26% rate is worse than 30%",
+        "Quality is not the problem of the marketing team",
+        "Let us go to 3,000 leads to gain even more"
+       ],
+       "feedback": "A lower rate on a larger volume can be a good deal. Its cost is real: 1,110 leads rejected each month instead of 700. Reduce that by filtering earlier."
+      },
+      {
+       "prompt": "What do you check before pushing the volume further?",
+       "choices": [
+        "The time sales spends rejecting unsuitable leads",
+        "The number of leads bought by competitors",
+        "The satisfaction of the marketing team",
+        "The color of the button on the contact form"
+       ],
+       "feedback": "The next limit is probably the time of the sales team. If it spends its days sorting, the acceptance rate will hide a fall in sales work."
+      }
+     ],
+     "explain": "A falling rate is not always bad news. Look at the final result first, then at what it costs the others."
+    }
+   ]
+  }
+ ]
+}
