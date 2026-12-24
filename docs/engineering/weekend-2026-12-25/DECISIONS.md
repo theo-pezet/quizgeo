@@ -110,3 +110,10 @@
 **Constat.** L'onglet « Task » d'un projet ne montrait que des fichiers. La consigne était dans un README à découvrir.
 **Décision.** Afficher en tête le but, les fichiers à écrire avec leur état, les étapes et le README complet. L'état « written » dit seulement que le code manquant a été remplacé : ce n'est pas une preuve, et rien n'est inscrit au Passeport.
 **Aussi.** Sur téléphone, choisir un fichier ouvre l'onglet Code. Les textes des Réglages ne parlent plus de clés de stockage.
+
+## D-021 — Un texte Finance non enregistré n'est plus perdu au rechargement
+
+**Constat.** Une recommandation d'environ 250 mots disparaissait si la page se rechargeait. Les téléphones rechargent souvent un onglet laissé en arrière-plan.
+**Décision.** Le texte reste dans l'onglet (`sessionStorage`), comme les brouillons Python et ATLAS. Après un rechargement, le champ reste vide et un bouton propose de le reprendre. Rien n'est remis sans clic ni annoncé comme enregistré.
+**Contrainte respectée.** Un test publié exige le champ vide après rechargement ; il est inchangé.
+**Limite.** Fermer l'onglet efface ce texte, et la sauvegarde ne le contient pas. L'écran dit que la fermeture l'efface.

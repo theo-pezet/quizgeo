@@ -7,6 +7,7 @@
 // "chapter:<id>" and "lesson:<id>", for actions starting with "l-", and
 // for the form "item".
 
+import { offerHtml, unsent } from "./unsent.mjs";
 import { CHAPTERS, lessonById, itemOf, lessonSkills, exerciseFor } from "./content/index.mjs";
 import { beginItem, submitItem, nextItem, slotOf, help, helpOf, note, recommendation } from "./progress.mjs";
 import { skillEvidence, attemptLabel, pendingLabel, POLICY } from "./evidence.mjs";
@@ -203,10 +204,11 @@ export function createLessonsUI(ctx) {
     return `<div class="lesson">
  <h2>Your recommendation</h2>
  <p class="muted tiny">Not graded automatically: several recommendations can be defensible depending on your assumptions. Only clicking <strong>Save my recommendation</strong> stores it on this device (and in backups), with its previous versions.</p>
- <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits are kept only in this tab while you navigate; reloading or closing the tab discards them. Save my recommendation stores them on this device and in backups.</p>
+ <p class="tiny muted" id="missionDraftNotice" role="note">Unsaved edits stay in this tab only. If the page reloads, you can bring them back here; closing the tab discards them.</p>
+ ${offerHtml(m.id, savedText)}
  <ul>${rec.prompt.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
  <form id="missionNote" data-mission="${esc(m.id)}"><label for="missionText"><strong>Recommendation</strong> <span class="muted tiny" id="wordCount">${words} words · aim for about ${rec.limit}</span></label>
- <textarea id="missionText" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
+ <textarea id="missionText" data-unsent="${esc(m.id)}" name="text" rows="10" maxlength="4000">${esc(text)}</textarea>
  <button class="btn primary">Save my recommendation</button> <span class="tiny muted" role="status" id="missionSaved"></span></form>
  <h2>Self-assessment</h2>
  <p class="muted tiny">Tick what your recommendation does. This is for you: it is not evidence in the passport.</p>
@@ -1120,6 +1122,8 @@ export function createLessonsUI(ctx) {
       const saved = ctx.save();
       if (saved) {
         delete missionDrafts[m.id];
+        unsent.saved(m.id);
+        document.querySelector("#main .unsent")?.remove();
         clearFormDraft(form);
       }
       document.getElementById("missionSaved").textContent = saved ? (changed ? "Saved." : "No change to save.") : "Not saved.";
@@ -1146,6 +1150,7 @@ export function createLessonsUI(ctx) {
     const form = el.form;
     if (form?.id === "missionNote") {
       missionDrafts[form.dataset.mission] = el.value;
+      unsent.keep(form.dataset.mission, el.value);
       markFormDraft(form);
       const t = el.value.trim();
       document.getElementById("wordCount").textContent = `${t ? t.split(/\s+/).length : 0} words · aim for about ${lessonById[form.dataset.mission].recommendation.limit}`;
