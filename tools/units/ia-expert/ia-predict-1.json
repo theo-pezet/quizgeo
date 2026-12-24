@@ -1,0 +1,1153 @@
+{
+ "unit": {
+  "id": "ia-predict-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Predictive AI and decisions",
+  "description": "Expert level: targets, honest tests, rare events, thresholds in euros, uplift, bias, forecasts and human overrides"
+ },
+ "cards": [
+  {
+   "slug": "prediction-with-a-lever",
+   "level": "avance",
+   "term": "Prediction with a lever",
+   "definition": "A prediction is worth something only if someone can do something different because of it, in time. Name the action, the person and the deadline before building the model.",
+   "example": "Knowing that a customer leaves tomorrow is useless. Knowing it 30 days ahead allows a call.",
+   "alts": [
+    "Predicting only what can change an action, early enough for that action to work."
+   ]
+  },
+  {
+   "slug": "target-put-in-writing",
+   "level": "avance",
+   "term": "Target put in writing",
+   "definition": "Define what is predicted down to the last detail: which event, for whom, over which period. \"Lost customer\" can mean canceled, inactive for 90 days, or not renewed: these are three different models.",
+   "example": "Target: no order during the 90 days following the 1st of the month, for active customers.",
+   "alts": [
+    "Specifying the exact event, population and period that the model must predict."
+   ]
+  },
+  {
+   "slug": "known-at-that-moment",
+   "level": "avance",
+   "term": "Known at that moment",
+   "definition": "For each piece of information, ask: did we have it on the day the prediction would have been made? A field filled in afterwards gives away the answer in training and will be empty in real life.",
+   "example": "\"Reason for closing the account\" predicts departures perfectly. Of course it does.",
+   "alts": [
+    "Allowing only the information really available on the date of the prediction."
+   ]
+  },
+  {
+   "slug": "test-on-the-future",
+   "level": "avance",
+   "term": "Test on the future",
+   "definition": "Train on the past, test on what came next, as in real life. A random mixture lets the model see the day after to guess the day before, and gives an optimistic score.",
+   "example": "Trained on January to September, tested on October to December: 71%. Mixed at random: 88%.",
+   "alts": [
+    "Separating training and test by date to imitate real use."
+   ]
+  },
+  {
+   "slug": "naive-forecast-to-beat",
+   "level": "avance",
+   "term": "Naive forecast to beat",
+   "definition": "Before any model, calculate what a very simple rule gives: same as last week, always \"no\", the average. A model is worth its distance from this rule, not its score.",
+   "example": "Error of the model: 12%. Error of \"same as last Tuesday\": 11%. The model can go home.",
+   "alts": [
+    "Comparing a predictive model with an elementary rule."
+   ]
+  },
+  {
+   "slug": "accuracy-of-saying-no",
+   "level": "avance",
+   "term": "Accuracy of always saying no",
+   "definition": "When the event is rare, a model that never announces it is almost always right, and useless. Look at how many of the real cases are found, and how many of the alerts are correct.",
+   "example": "1% of fraud. \"Never any fraud\" is right 99% of the time and finds nothing.",
+   "alts": [
+    "Understanding why the rate of correct answers misleads for rare events."
+   ]
+  },
+  {
+   "slug": "alerts-per-real-case",
+   "level": "avance",
+   "term": "Alerts per real case",
+   "definition": "With a rare event, even a good detector gives mostly false alarms. Count on 10,000 people: true cases found, false alarms, then the share of alerts that are true.",
+   "example": "100 fraudsters, 90 found. 9,900 honest, 5% flagged: 495. True alerts: 90 out of 585, or 15%.",
+   "alts": [
+    "Calculating the proportion of true alerts according to how rare the event is."
+   ]
+  },
+  {
+   "slug": "threshold-from-costs",
+   "level": "avance",
+   "term": "Threshold from costs",
+   "definition": "The alert threshold is not 50%. Act when probability × loss avoided exceeds the cost of acting. The more a missed case costs compared with a false alarm, the lower the threshold.",
+   "example": "A check costs €20, a missed fraud €500: check from 4%.",
+   "alts": [
+    "Choosing the probability from which to act by comparing the cost of each error."
+   ]
+  },
+  {
+   "slug": "probabilities-that-hold",
+   "level": "avance",
+   "term": "Probabilities that hold",
+   "definition": "Of all the cases announced at 30%, about 30% should happen. Check it by group of announced values. Without this, the ranking may be good, but any calculation in euros is wrong.",
+   "example": "Announced at 80%: 52% happen. The model shouts too loud, its figures must be corrected.",
+   "alts": [
+    "Checking that announced probabilities correspond to observed frequencies."
+   ]
+  },
+  {
+   "slug": "best-use-of-few-actions",
+   "level": "avance",
+   "term": "Best use of few actions",
+   "definition": "If the team can only call 200 people, only the top 200 matter. Measure what you find there compared with a random choice, and rank by expected gain, not only by probability.",
+   "example": "Top 200: 60 departures. At random: 16. Almost four times better, with the same calls.",
+   "alts": [
+    "Evaluating the ranking on the number of cases that can really be handled."
+   ]
+  },
+  {
+   "slug": "people-you-can-sway",
+   "level": "avance",
+   "term": "People you can sway",
+   "definition": "Those most likely to leave are not always those a gesture will keep. Some would stay anyway, others leave whatever you do. Target those whom the action changes, which requires a test with a group left alone.",
+   "example": "Discount to the \"at risk\": 40% stay. Without a discount: 38%. The gesture changes 2 in 100.",
+   "alts": [
+    "Choosing whom to act on by the effect of the action, not by the risk alone."
+   ]
+  },
+  {
+   "slug": "clue-not-cause",
+   "level": "avance",
+   "term": "Clue, not cause",
+   "definition": "A model uses what goes together, not what produces. Useful for guessing, dangerous for deciding what to change: acting on a clue does not move the result.",
+   "example": "Customers with the app stay longer. Forcing the app on the others does not make them loyal.",
+   "alts": [
+    "Not concluding that changing a predictive variable will change the outcome."
+   ]
+  },
+  {
+   "slug": "answers-we-never-see",
+   "level": "avance",
+   "term": "Answers we never see",
+   "definition": "The model learns only from the cases that were accepted. For those refused, nobody knows what would have happened. It may repeat an old mistake forever: accept a small share at random to learn.",
+   "example": "Loans refused for ten years to the self-employed: no data shows that they would repay.",
+   "alts": [
+    "Recognizing that past decisions have hidden part of the results from the model."
+   ]
+  },
+  {
+   "slug": "prediction-that-fulfils",
+   "level": "avance",
+   "term": "Prediction that fulfils itself",
+   "definition": "When the model influences what will then be observed, it manufactures its own proof. More checks here, so more offences found here, so even more checks. Keep an area it does not touch.",
+   "example": "Products ranked low are not seen, so not sold, so ranked even lower.",
+   "alts": [
+    "Spotting a loop in which the model’s decisions create the data that prove it right."
+   ]
+  },
+  {
+   "slug": "stand-in-variable",
+   "level": "avance",
+   "term": "Stand-in variable",
+   "definition": "Removing gender or origin from the data is not enough: a postcode, a first name or a career break can replace them. Compare the results between groups, and see a lawyer when people’s rights are at stake.",
+   "example": "Model without gender. It refuses 31% of women, 18% of men, for equal files.",
+   "alts": [
+    "Finding information that indirectly reveals a characteristic that was removed."
+   ]
+  },
+  {
+   "slug": "costly-side-of-error",
+   "level": "avance",
+   "term": "Costly side of the error",
+   "definition": "Forecasting too much or too little does not cost the same. Do not order the average: aim for the level whose chance of being enough = cost of a shortage / (cost of a shortage + cost of a surplus).",
+   "example": "Missing one: €6 lost. One too many: €2. Aim to cover demand 75% of the time.",
+   "alts": [
+    "Shifting a forecast toward the less expensive error."
+   ]
+  },
+  {
+   "slug": "forecast-with-a-range",
+   "level": "avance",
+   "term": "Forecast with a range",
+   "definition": "Give a low and a high as well as a central figure, and check that reality falls inside as often as promised. The range tells people how much safety stock or staff to plan.",
+   "example": "\"Between 80 and 130, 8 times in 10.\" Over 50 days, 41 were inside: the range is honest.",
+   "alts": [
+    "Attaching an interval to a forecast and checking that it is kept."
+   ]
+  },
+  {
+   "slug": "leaning-forecast",
+   "level": "avance",
+   "term": "Leaning forecast",
+   "definition": "Look at the direction of errors, not only at their size. Errors that cancel out are noise. Errors always on the same side come from a cause, and can be corrected.",
+   "example": "Average error of 10%, but 11 weeks out of 12 too low: we forgot the new store.",
+   "alts": [
+    "Detecting a forecast that is systematically too high or too low."
+   ]
+  },
+  {
+   "slug": "unusual-days-apart",
+   "level": "avance",
+   "term": "Unusual days apart",
+   "definition": "A strike, a stock shortage or a sale leave marks in history. Sales of zero during a shortage are not an absence of demand. Note these days, correct them or set them aside, otherwise the model learns them.",
+   "example": "Zero sold in August: the shelf was empty. The model concludes that nobody wants any.",
+   "alts": [
+    "Marking exceptional periods in the history so that they do not mislead the model."
+   ]
+  },
+  {
+   "slug": "overruled-predictions",
+   "level": "avance",
+   "term": "Overruled predictions",
+   "definition": "When a person sets aside the model’s advice, record it with the reason, then compare who was right. You will learn where people know more, and where they correct for nothing.",
+   "example": "300 changes: people were right 70% of the time on new products, 35% on the others.",
+   "alts": [
+    "Keeping track of human corrections to a model and of their results."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "10,000 payments, 100 fraudulent. The detector finds 90% of the frauds and flags 5% of the honest payments. Out of 100 alerts, how many are real frauds?",
+   "choices": [
+    "About 15",
+    "About 90",
+    "About 95",
+    "About 50"
+   ],
+   "explain": "90 real, 495 false: 90 / 585 = 15%. The detector is good; it is fraud that is rare. Plan the workload accordingly.",
+   "variants": [
+    {
+     "prompt": "The same detector (90% found, 5% false alarms) is used where 10% of payments are fraudulent. Out of 100 alerts, how many are real?",
+     "choices": [
+      "About 67",
+      "About 15",
+      "About 90",
+      "About 10"
+     ],
+     "explain": "Of 10,000: 900 real, 450 false, so 900 / 1,350. The tool has not changed, the place has. A promise made elsewhere does not apply to you."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A check costs €20 and avoids a loss of €500 if there is fraud. From which probability of fraud should you check?",
+   "choices": [
+    "4%",
+    "25%",
+    "50%",
+    "20%"
+   ],
+   "explain": "20 / 500 = 4%. At 50%, you would let through many cases that were well worth €20.",
+   "variants": [
+    {
+     "prompt": "A retention call costs €50. It saves €200 of margin if the customer was going to leave, and works every time. From which probability should you call?",
+     "choices": [
+      "25%",
+      "4%",
+      "50%",
+      "10%"
+     ],
+     "explain": "50 / 200 = 25%. If the call only works one time in two, it saves €100 on average, and the threshold goes up to 50%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "8% of customers leave. Among the 200 best ranked by the model, 60 leave. How much better than chance is it?",
+   "choices": [
+    "3.75 times better",
+    "7.5 times better",
+    "60 times better",
+    "30% better"
+   ],
+   "explain": "At random, 200 × 8% = 16. And 60 / 16 = 3.75. This is what the team feels, much more than an overall score.",
+   "variants": [
+    {
+     "prompt": "Customer X: 60% risk of leaving, margin €100. Customer Y: 20% risk, margin €900. One single call is possible, equally effective on both. Whom do you call?",
+     "choices": [
+      "Y: €180 at stake, against €60",
+      "X: they are three times more at risk",
+      "X: €600 at stake, against €180",
+      "Neither: their margins are too low"
+     ],
+     "explain": "20% × 900 = 180, 60% × 100 = 60. A ranking by risk alone sends the team to customers who are worth little."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "1,000 at-risk customers receive a €30 gift: 40% stay. In a similar group without a gift: 38%. What does each customer really kept cost?",
+   "choices": [
+    "€1,500",
+    "€30",
+    "€75",
+    "€1,154"
+   ],
+   "explain": "20 more customers for 30,000. Counting the 400 who stay would give €75, and would be crediting the gift with 380 people who asked for nothing.",
+   "variants": [
+    {
+     "prompt": "1,000 at-risk customers receive a €30 gift: 55% stay. In a similar group without a gift: 40%. What does each customer really kept cost?",
+     "choices": [
+      "€200",
+      "€55",
+      "€30",
+      "€1,500"
+     ],
+     "explain": "150 more customers for 30,000. Worth it if a customer brings in more than €200, so compare with their margin."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A sandwich not in stock: €6 lost. A sandwich thrown away: €2. How often should your stock be enough to cover demand?",
+   "choices": [
+    "75% of the days",
+    "50% of the days",
+    "100% of the days",
+    "25% of the days"
+   ],
+   "explain": "6 / (6 + 2) = 75%. Ordering the average would leave you short one day in two, which is the expensive side.",
+   "variants": [
+    {
+     "prompt": "A missing bouquet: €1 lost. A bouquet thrown away: €4. What do you order compared with average demand?",
+     "choices": [
+      "Less than the average",
+      "More than the average",
+      "Exactly the average",
+      "The highest demand seen"
+     ],
+     "explain": "1 / (1 + 4) = 20%: you accept being short four days out of five. When waste costs more, running out is a good sign."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Of 200 cases announced at 80%, 104 happen. What do you conclude?",
+   "choices": [
+    "The announced figures are too high",
+    "The announced figures are correct",
+    "The ranking of the cases is wrong",
+    "The model misses 104 of the cases"
+   ],
+   "explain": "104 / 200 = 52%. Perhaps the ranking is still good, but multiplying 80% by an amount in euros would give a false result.",
+   "variants": [
+    {
+     "prompt": "A model ranks cases well but its probabilities are too high. For which use can you keep it as it is?",
+     "choices": [
+      "Calling the 100 at the top of the list",
+      "Calculating the budget for expected losses",
+      "Setting a price according to the risk",
+      "Applying a threshold calculated in euros"
+     ],
+     "explain": "Only the order counts for this one. The three others multiply the probability by money: correct it first."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The model forecasts with a 12% error. \"Same as the same day last week\" gives 11%. What do you do?",
+   "choices": [
+    "Keep the simple rule, look at why it wins",
+    "Keep the model, which will improve with time",
+    "Average the two of them, giving 11.5%",
+    "Find a more complex model for this data"
+   ],
+   "explain": "The model costs money and does less well than a line in a spreadsheet. Maybe it is missing the day of the week.",
+   "variants": [
+    {
+     "prompt": "In your data, 92% of customers do not leave. A supplier announces \"91% accuracy\". What do you think?",
+     "choices": [
+      "Less good than always answering \"stays\"",
+      "Excellent: only 9 errors out of 100 cases",
+      "Good, but 95% would have been even better",
+      "Normal: 91 and 92 are practically the same"
+     ],
+     "explain": "Saying \"stays\" for all gives 92%. Ask how many real departures are found, and how many alerts are false."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A forecast gives a range \"80% certain\". Over 50 days, demand was inside it 26 times. What do you say?",
+   "choices": [
+    "The range is too narrow: 52% instead of 80%",
+    "The range is too wide: 26 days are too many",
+    "The range is right: more than half the days",
+    "Nothing can be said with only fifty days"
+   ],
+   "explain": "About 40 were expected. Teams believe they are covered and are not: widen it, and find out where the surprises come from.",
+   "variants": [
+    {
+     "prompt": "A forecast says \"between 0 and 1,000 a day\", and it is right every time. What is it worth?",
+     "choices": [
+      "Nothing: it does not help to decide",
+      "A great deal: it is never mistaken",
+      "A great deal, if demand varies widely",
+      "Nothing, because 1,000 is not reached"
+     ],
+     "explain": "A range must be kept, and also be narrow enough to change an order. Honest and useful are both needed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model predicts with 85% success which machines will fail within the hour. Repairs require two days’ notice. What is it worth?",
+   "choices": [
+    "Nothing, until it predicts earlier",
+    "A lot, since 85% is a high success rate",
+    "A little: 85% of the value of a perfect one",
+    "A lot, provided that repairs become faster"
+   ],
+   "explain": "No one can act within the hour. A model at 65%, but three days ahead, would be worth far more.",
+   "variants": [
+    {
+     "prompt": "Management wants to \"predict which employees will resign\". What do you ask first?",
+     "choices": [
+      "What would we do differently, and is it fair?",
+      "How many years of data do we have about them?",
+      "Which algorithm gives the best results for this?",
+      "What accuracy would management be satisfied with?"
+     ],
+     "explain": "If the answer is \"nothing\" or \"put them aside\", stop there. Acting on working conditions often does not need any names."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two teams predict \"lost customers\". One finds 5%, the other 19%. Both have calculated correctly. Why?",
+   "choices": [
+    "They have not defined \"lost\" in the same way",
+    "One of the two has a better model than the other",
+    "They did not use the same programming language",
+    "The customers changed their minds between the two"
+   ],
+   "explain": "Canceled, or inactive for 90 days? Write the definition before the model, with those who will use it.",
+   "variants": [
+    {
+     "prompt": "Target: \"has not ordered for 90 days\". Your product is bought once a year. What is the problem?",
+     "choices": [
+      "Almost everyone will be declared lost",
+      "90 days is too long for the calculation",
+      "The model will not have enough departures",
+      "The target must be expressed in months"
+     ],
+     "explain": "The definition must follow the rhythm of the customers. For a yearly purchase, look instead at the 13 or 14 months after the last one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model predicts unpaid invoices with 98% success. The strongest variable is \"number of reminders sent\". What do you say?",
+   "choices": [
+    "Reminders come after the late payment",
+    "Excellent: let us send more reminders out",
+    "It is logical: these customers are forgetful",
+    "98% is not enough for a financial decision"
+   ],
+   "explain": "On the day of the invoice, this number is always zero. The model has read the end of the story.",
+   "variants": [
+    {
+     "prompt": "Which piece of information can be used to predict, at the time of the order, whether a parcel will be returned?",
+     "choices": [
+      "Number of returns made by this customer before",
+      "Date on which the parcel came back to the depot",
+      "Reason that the customer gave for the return",
+      "Amount refunded to the customer for this order"
+     ],
+     "explain": "It exists on the day of the order. The other three only exist if the return has already taken place."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To test a sales forecast, a colleague draws 20% of days at random. What is wrong with that?",
+   "choices": [
+    "The model knows the days just before and after",
+    "20% is not enough to test a sales forecast",
+    "Random draws always favor the busiest days",
+    "Nothing: a random draw is the fairest method"
+   ],
+   "explain": "Guessing the 14th when you know the 13th and the 15th is easy. In real life, you only know the past.",
+   "variants": [
+    {
+     "prompt": "Tested on October to December, the model does well. Can you use it in July?",
+     "choices": [
+      "To be checked: a summer was never tested",
+      "Yes: three months of testing are enough",
+      "No: a model only works in the test months",
+      "Yes, if it was trained on January to September"
+     ],
+     "explain": "It has seen a summer in training, but nobody has seen it predict one. Test over several periods, moving forward in time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An airport detects forbidden objects: 99.9% correct answers. Which figure do you ask for?",
+   "choices": [
+    "The share of forbidden objects that are found",
+    "The number of travelers checked every day",
+    "The same figure, but measured over a year",
+    "The average time spent checking each bag"
+   ],
+   "explain": "If 1 bag in 1,000 contains one, saying \"nothing\" each time gives 99.9%. Only the objects found tell you whether it works.",
+   "variants": [
+    {
+     "prompt": "A detector finds all the frauds, by flagging 60% of payments. What do you think of it?",
+     "choices": [
+      "It moves the problem: who will check 60%?",
+      "It is perfect, because no fraud escapes it",
+      "It is useless, as it does find nothing at all",
+      "It is good, provided that fraud is very rare"
+     ],
+     "explain": "Finding everything is easy: just flag everything. Always look at the two figures together: found, and wrongly flagged."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model shows that customers who call support stay longer. The manager wants to \"get people to call\". What do you answer?",
+   "choices": [
+    "Calling is a clue of attachment, not its cause",
+    "Good idea: each call increases their loyalty",
+    "Good idea, if support has enough people for it",
+    "The model is wrong: calls are always a bad sign"
+   ],
+   "explain": "Those who are attached take the trouble to call. To know whether calling creates loyalty, call half of them, drawn at random.",
+   "variants": [
+    {
+     "prompt": "To know what to change in order to reduce departures, what do you need?",
+     "choices": [
+      "A trial that changes one thing for some only",
+      "A model that predicts departures more precisely",
+      "The list of the ten most important variables",
+      "A larger number of variables in the model"
+     ],
+     "explain": "Predicting better is not explaining. A variable at the top of the list may just be a thermometer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A bank trains its model on loans granted for ten years. What is missing from it?",
+   "choices": [
+    "What those who were refused would have done",
+    "The loans that were repaid without problems",
+    "The loans that were not repaid in the end",
+    "The opinion of advisers on granted loans"
+   ],
+   "explain": "Its data describe those who were already chosen. If the old choice was unfair or wrong, the model inherits it in silence.",
+   "variants": [
+    {
+     "prompt": "To learn about refused files, the bank accepts 2% of them at random, for small amounts. What is it buying?",
+     "choices": [
+      "Information that no calculation can invent",
+      "Good publicity among its future customers",
+      "A lower rate of unpaid loans over the year",
+      "The right to refuse the other 98% of files"
+     ],
+     "explain": "It is a budget for learning, limited and decided on purpose. Agree on the ceiling and the rules before starting."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The model sends inspectors to neighborhood A. They find offences there, which strengthens the model. What do you check?",
+   "choices": [
+    "What random inspections find elsewhere",
+    "The number of offences found in A only",
+    "The accuracy of the model inside A only",
+    "The inspectors’ opinion on the area of A"
+   ],
+   "explain": "Offences are found where people look. A small share of inspections at random is the only way of knowing.",
+   "variants": [
+    {
+     "prompt": "A shop always recommends its ten best sellers. Why does the list never change?",
+     "choices": [
+      "The others are not seen, so they do not sell",
+      "The ten products are objectively the best",
+      "Customers never change their preferences",
+      "The calculation is only made once a year"
+     ],
+     "explain": "Reserve a few places for other products. You will lose a little in the short term and will learn what is worth it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A recruitment model does not use gender, yet it rejects women more often. What do you look for?",
+   "choices": [
+    "What indirectly indicates gender in the files",
+    "A bug, as the model cannot know the gender",
+    "More data, so that the difference disappears",
+    "Nothing: without gender, it cannot be biased"
+   ],
+   "explain": "Part-time work, career break, sports club. Compare rejections for equal skills, and bring in a lawyer: recruitment is a closely regulated subject.",
+   "variants": [
+    {
+     "prompt": "To check whether a model treats groups fairly, what do you need to have?",
+     "choices": [
+      "The group, used only for checking the results",
+      "A model that was never told about any groups",
+      "The written promise of the model’s supplier",
+      "A total number of rejections, for all groups"
+     ],
+     "explain": "Without this information, the gap is invisible. Collecting it is regulated: do it with your data protection officer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Forecasts were too low 11 weeks out of 12. The average error is only 6%. What do you do?",
+   "choices": [
+    "Look for the cause of this constant direction",
+    "Nothing: a 6% error is small for a forecast",
+    "Take a more powerful model to reach 3%",
+    "Add 6% to all of the forecasts, for ever"
+   ],
+   "explain": "With chance alone, it would be about 6 weeks out of 12. Something has changed: store, price, competitor. Adding 6% helps, while you find it.",
+   "variants": [
+    {
+     "prompt": "Two forecasts have the same average error. One errs in both directions, the other always too high. Which do you prefer?",
+     "choices": [
+      "The first over a month, its errors cancel out",
+      "The second, because it is more regular at least",
+      "The second: too much is better than not enough",
+      "Neither, as their average errors are the same"
+     ],
+     "explain": "Over a month, the first is nearly right in total. But the second can be corrected easily once the cause is known."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In August, a product shows zero sales. It was out of stock. What do you give the model?",
+   "choices": [
+    "An estimate of demand, or a gap to be ignored",
+    "Zero, because it is the real figure for the month",
+    "The average of all the products in the same store",
+    "The sales for July, multiplied by two for safety"
+   ],
+   "explain": "Otherwise it will order nothing next August, the shelf will be empty again, and the model will be right.",
+   "variants": [
+    {
+     "prompt": "Black Friday tripled sales. How do you handle it in the history?",
+     "choices": [
+      "Mark it, so it can be used for the next one",
+      "Remove it for good, as it is an exception",
+      "Leave it as it is, since the sales are real",
+      "Spread these sales over the entire month"
+     ],
+     "explain": "Unmarked, it inflates every November. Removed, you will be unprepared next year. With a label, the model can tell them apart."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Buyers change the model’s order one time in three. What do you do?",
+   "choices": [
+    "Record why, and compare the results of each",
+    "Forbid changes, since the model is better",
+    "Remove the model, since nobody follows it",
+    "Let them, as they have more experience"
+   ],
+   "explain": "On new products or before a local festival, they may know what the model does not. Elsewhere, they may only be adding noise.",
+   "variants": [
+    {
+     "prompt": "On ordinary products, buyers’ changes make things worse 65% of the time. How do you present it to them?",
+     "choices": [
+      "Show the figures, keep their hand where they win",
+      "Tell them that the model will decide it all now",
+      "Say nothing, and quietly block their changes",
+      "Ask them to be more careful with their changes"
+     ],
+     "explain": "Those who are right on new products gain time for them. A figure on their own decisions convinces better than an order."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After a price increase, the model announces departures much less well. What is the most likely reason?",
+   "choices": [
+    "It learned a world with the old prices",
+    "It must be trained more often on the past",
+    "Customers want to be unpredictable",
+    "The price is not a useful variable"
+   ],
+   "explain": "The rules of the game have changed. Retraining on three years of old prices will not teach the new ones: give weight to recent data, and be careful meanwhile.",
+   "variants": [
+    {
+     "prompt": "Should the model be retrained every night?",
+     "choices": [
+      "Only if it does better than the present one",
+      "Yes: the fresher it is, the better it gets",
+      "No: a good model never needs retraining",
+      "Yes, provided that it is done automatically"
+     ],
+     "explain": "Compare the new with the old on recent weeks. Retraining blindly can also learn last night’s bug."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Who should be called?",
+   "scenario": "Naveo (subscriptions) has 10,000 customers. 5% leave each quarter.\n\nThe model flags 400 customers, 120 of whom really leave.\n\n- Calling a customer costs €15\n- Margin saved if a leaver stays: €300\n- A call keeps 25% of those who were about to leave\n\nThe sales director: \"The model is wrong 7 times out of 10. It is useless.\"",
+   "steps": [
+    {
+     "prompt": "Out of 400 flagged, 120 leave. Is that useless?",
+     "choices": [
+      "No: at random, there would be about 20",
+      "Yes: 280 errors are far more than 120",
+      "Yes: a good model exceeds 50% at least",
+      "No, because 120 is a very large number"
+     ],
+     "feedback": "5% of 400 = 20. The model finds six times more leavers than chance. \"Wrong 7 times out of 10\" is normal for a rare event."
+    },
+    {
+     "prompt": "Do the calls pay for themselves?",
+     "choices": [
+      "Yes: €9,000 of margin for €6,000 of calls",
+      "Yes: €36,000 of margin for €6,000 of calls",
+      "No: €6,000 of calls for €1,800 of margin",
+      "No: 280 calls out of 400 are made for nothing"
+     ],
+     "feedback": "120 × 25% = 30 customers kept × 300 = 9,000. And 400 × 15 = 6,000. The useless calls are already included."
+    },
+    {
+     "prompt": "From which probability should a customer be called?",
+     "choices": [
+      "20%",
+      "5%",
+      "50%",
+      "30%"
+     ],
+     "feedback": "A call brings in 25% × 300 = €75 if the person was going to leave, and costs 15: 15 / 75 = 20%. Below this, leave them in peace."
+    }
+   ],
+   "explain": "A prediction is not judged by its errors, but by what the decision earns with them.",
+   "variants": [
+    {
+     "scenario": "Naveo (subscriptions) has 10,000 customers. 5% leave each quarter.\n\nThe model flags 800 customers, 80 of whom really leave.\n\n- Calling a customer costs €15\n- Margin saved if a leaver stays: €300\n- A call keeps 25% of those who were about to leave\n\nThe sales director: \"We find twice as many people to call, that is good.\"",
+     "steps": [
+      {
+       "prompt": "Out of 800 flagged, 80 leave. What do you think of it?",
+       "choices": [
+        "Twice as good as chance: that is modest",
+        "Excellent: 80 leavers have been found",
+        "Useless: it is exactly the same as chance",
+        "Good, as more people have been flagged"
+       ],
+       "feedback": "5% of 800 = 40 at random. The model finds 80. It knows something, but not much."
+      },
+      {
+       "prompt": "Do the calls pay for themselves?",
+       "choices": [
+        "No: €6,000 of margin for €12,000 of calls",
+        "Yes: €24,000 of margin for €12,000 of calls",
+        "Yes: €12,000 of margin for €6,000 of calls",
+        "No: €2,000 of margin for €12,000 of calls"
+       ],
+       "feedback": "80 × 25% = 20 customers kept × 300 = 6,000. Half of the expense."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Call only the top of the list, if it exceeds 20%",
+        "Call all 10,000 customers, so as to miss no one",
+        "Double the number of calls to compensate for it",
+        "Offer all the 800 a discount instead of the call"
+       ],
+       "feedback": "10% on average may hide 100 customers at 35%. The list is not all or nothing: cut where the call stops paying for itself."
+      }
+     ],
+     "explain": "A longer list is not a better model. Look at what each additional line brings in."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The voucher and the reasons for staying",
+   "scenario": "Before a renewal, Clarity tests a €20 voucher on customers judged \"at risk\" by its model. Draw: half receive it, half do not.\n\n- High risk: 22% stay with, 20% without\n- Medium risk: 66% stay with, 50% without\n- Low risk: 93% stay with, 95% without\n\n2,000 customers per group. Margin of a customer who stays: €150.\n\nMarketing: \"Give it to the high risks, they are the ones who are leaving.\"",
+   "steps": [
+    {
+     "prompt": "Whom does the voucher change the most?",
+     "choices": [
+      "The medium risks: 16 points more",
+      "The high risks, since they are leaving",
+      "The low risks: 93% stay with a voucher",
+      "All of them in about the same way"
+     ],
+     "feedback": "66 − 50 = 16, against 22 − 20 = 2. The most at risk have already decided. The model predicted the risk, not the effect."
+    },
+    {
+     "prompt": "How do you explain the low risks, at −2 points?",
+     "choices": [
+      "Chance, or a reminder that they can leave",
+      "A certain error in the way the draw was done",
+      "They are offended by such a small voucher",
+      "Vouchers always make customers run away"
+     ],
+     "feedback": "2 points on 1,000 against 1,000 remains within chance. But waking up someone who was renewing without thinking is a known effect."
+    },
+    {
+     "prompt": "Per medium-risk customer, does the voucher pay?",
+     "choices": [
+      "Yes: €24 of margin for €20 at most",
+      "Yes: €99 of margin for €20 at most",
+      "No: €20 spent, and €16 brought in",
+      "No: €24 spent, and €20 brought in"
+     ],
+     "feedback": "16% × 150 = 24. A narrow gain. For the high risks, 2% × 150 = 3 for 20: a loss."
+    }
+   ],
+   "explain": "Target those whom the action changes, not those who are in the greatest danger.",
+   "variants": [
+    {
+     "scenario": "Before a renewal, Clarity tests a €20 voucher on customers judged \"at risk\" by its model. Draw: half receive it, half do not.\n\n- High risk: 38% stay with, 20% without\n- Medium risk: 54% stay with, 50% without\n- Low risk: 95% stay with, 95% without\n\n2,000 customers per group. Margin of a customer who stays: €150.\n\nMarketing: \"Give it to everyone, it is simpler.\"",
+     "steps": [
+      {
+       "prompt": "Whom does the voucher change the most?",
+       "choices": [
+        "The high risks: 18 points more",
+        "The medium risks: 54% stay with it",
+        "The low risks: 95% stay with it",
+        "All of them in about the same way"
+       ],
+       "feedback": "38 − 20 = 18, against 4 and 0. This time, the most at risk are also the most sensitive. Only the test could say so."
+      },
+      {
+       "prompt": "For which groups does the voucher pay?",
+       "choices": [
+        "Only the high risks: €27 for €20",
+        "High and medium: €27 and €6 for €20",
+        "All three, since each has a margin of €150",
+        "None: €20 is more than each of the gains"
+       ],
+       "feedback": "18% × 150 = 27. 4% × 150 = 6. 0% × 150 = 0. Two groups out of three would lose money."
+      },
+      {
+       "prompt": "What does \"to everyone, it is simpler\" cost?",
+       "choices": [
+        "It turns a gain into a loss",
+        "Nothing: the gain remains the same",
+        "A little time, for sending it out",
+        "It triples the gain of the voucher"
+       ],
+       "feedback": "Per customer: +7 on the high, −14 on the medium, −20 on the low. The simple version pays people to do what they were already doing."
+      }
+     ],
+     "explain": "The same model, another reality: without a group left alone, both stories would have looked the same."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Croissants on a Sunday",
+   "scenario": "Quayside Bakery forecasts its croissants. A missing croissant costs €0.90 of margin, an unsold one €0.30.\n\nOver 60 days:\n- The model’s average error: 9%\n- \"Same as last week\": 15%\n- Forecast too low: 31 days out of 60\n- No particular pattern in the errors\n\nThe baker orders exactly the forecast.\n\nBaker: \"The model is good, so I follow it to the letter.\"",
+   "steps": [
+    {
+     "prompt": "Is the model good?",
+     "choices": [
+      "Yes: 9% against 15%, without leaning",
+      "No: it is wrong every single day of the 60",
+      "No: 31 days too low is far too many",
+      "Impossible to say without 365 days of data"
+     ],
+     "feedback": "Clearly better than the simple rule, and wrong about as often on each side."
+    },
+    {
+     "prompt": "Following it to the letter: what is the problem?",
+     "choices": [
+      "It is short one day in two, the costly side",
+      "None: it is the best possible estimate there is",
+      "It throws too many croissants away every day",
+      "The model will learn from its own orders placed"
+     ],
+     "feedback": "The forecast aims at the middle. But a missing croissant costs three times as much as an unsold one."
+    },
+    {
+     "prompt": "How often must the order be enough?",
+     "choices": [
+      "75% of the days: so order a little more",
+      "50% of the days: exactly the forecast",
+      "100% of the days: the highest ever sold",
+      "25% of the days: so order a little less"
+     ],
+     "feedback": "0.90 / (0.90 + 0.30) = 75%. Look at past errors: the extra amount that would have covered 45 days out of 60."
+    }
+   ],
+   "explain": "A good forecast says what will probably happen. A good order takes the cost of being wrong into account.",
+   "variants": [
+    {
+     "scenario": "Quayside Bakery forecasts its croissants. A missing croissant costs €0.90 of margin, an unsold one €0.30.\n\nOver 60 days:\n- The model’s average error: 14%\n- \"Same as last week\": 15%\n- Forecast too low: 52 days out of 60\n- A new office building opened next door 9 weeks ago\n\nThe baker orders exactly the forecast.\n\nBaker: \"14 is better than 15, we are fine.\"",
+     "steps": [
+      {
+       "prompt": "Is the model good?",
+       "choices": [
+        "Barely better than a rule, and leaning low",
+        "Yes: 14% is better than 15%, so it wins",
+        "Yes: too low 52 days, that avoids waste",
+        "No: a model must have an error under 5%"
+       ],
+       "feedback": "One point gained, and 52 days out of 60 on the same side. Something is missing."
+      },
+      {
+       "prompt": "Where does the leaning come from?",
+       "choices": [
+        "From new customers that the history ignores",
+        "From the recipe, which must have been improved",
+        "From chance: 52 days out of 60 can happen",
+        "From the weather, which was better than usual"
+       ],
+       "feedback": "Nine weeks: exactly the period measured. The model learned a neighborhood without offices."
+      },
+      {
+       "prompt": "What do you do from tomorrow?",
+       "choices": [
+        "Raise the forecast by the average gap, then retrain",
+        "Wait a year, to have a complete history of offices",
+        "Go back to \"same as last week\" in order to simplify",
+        "Order twice as many croissants, to be on the safe side"
+       ],
+       "feedback": "A simple correction right away, and more weight for recent weeks. Mark the date of the opening: weekends and holidays will no longer be the same either."
+      }
+     ],
+     "explain": "Two errors of nearly the same size: one is noise, the other is a message."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Too good to be true",
+   "scenario": "A student presents a model to Mercier (loans to small businesses) which predicts late payments.\n\n- Success: 97%, on a test drawn at random from all years\n- Late payments in the data: 12%\n- Three strongest variables: number of reminders, transfer to the legal department, sector\n- History used: loans granted since 2019\n\nThe student: \"97%, better than the bank’s experts.\"",
+   "steps": [
+    {
+     "prompt": "What worries you first?",
+     "choices": [
+      "Two variables only exist after the delay",
+      "97% remains too low for such large amounts",
+      "The sector is probably not a useful variable",
+      "The history does not go back quite far enough"
+     ],
+     "feedback": "Reminders and legal department: on the day of the decision, both are empty. The model has read the last page."
+    },
+    {
+     "prompt": "What other flaw does the test have?",
+     "choices": [
+      "It mixes the past with what came later",
+      "It contains 12% of late payments only",
+      "It was carried out by the student alone",
+      "It does not include any foreign company"
+     ],
+     "feedback": "A random draw across years lets it learn from 2023 to guess 2021. Train before a date, test after."
+    },
+    {
+     "prompt": "What do you ask the student for?",
+     "choices": [
+      "The same work with what was known on day one",
+      "A more complex model, to go beyond the 97%",
+      "The removal of all of the variables but one",
+      "A presentation in front of the bank’s experts"
+     ],
+     "feedback": "It will probably drop to 88 or 90%, close to always saying \"no delay\". That is where the real work begins, and it is no shame."
+    }
+   ],
+   "explain": "When a score is astonishing, look for what the model should not have known.",
+   "variants": [
+    {
+     "scenario": "A student presents a model to Mercier (loans to small businesses) which predicts late payments.\n\n- Success: 90%, on a test on 2024, after training up to 2023\n- Late payments in the data: 12%\n- Three strongest variables: length of the relationship, overdrafts over 6 months, sector\n- History used: loans granted since 2019\n\nThe student: \"90%, it is fairly good.\"",
+     "steps": [
+      {
+       "prompt": "What is 90% worth here?",
+       "choices": [
+        "Little more than always saying \"no delay\"",
+        "A great deal: only one error for every ten",
+        "Nothing: it is less good than the 97% model",
+        "It is excellent, as the test is on the future"
+       ],
+       "feedback": "12% of delays: always answering \"no\" gives 88%. The test is honest, but the figure chosen says very little."
+      },
+      {
+       "prompt": "Which figures do you ask for instead?",
+       "choices": [
+        "Delays found, and false alarms, by threshold",
+        "The success rate calculated for each month",
+        "The same success rate with three decimals",
+        "The number of variables used by the model"
+       ],
+       "feedback": "Finding 60% of delays while bothering 8% of the good payers: with that, the bank can calculate."
+      },
+      {
+       "prompt": "The model has only seen loans that were granted. What does that imply?",
+       "choices": [
+        "It cannot say much about files usually refused",
+        "It is more reliable, since these files are the good ones",
+        "It must be trained on the refused files as well",
+        "Nothing, since refused files do not cause delays"
+       ],
+       "feedback": "Nobody knows whether the refused would have paid. Using the model to refuse more is fine; to accept new profiles, start small."
+      }
+     ],
+     "explain": "An honest test, a badly chosen figure, and a history that only shows one side: three separate checks."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Age is not in the data",
+   "scenario": "Agence Lumen uses a model to sort 1,000 applications. It does not use age.\n\n- Under 45: 700 applications, 210 kept\n- 45 and over: 300 applications, 36 kept\n- Main criterion: \"years since the last degree\", the fewer the better\n\nThe supplier: \"Age is not in the data, so there can be no discrimination.\"",
+   "steps": [
+    {
+     "prompt": "What do you calculate first?",
+     "choices": [
+      "30% kept against 12%",
+      "210 kept against only 36",
+      "246 kept out of the 1,000",
+      "70% of applicants are under 45"
+     ],
+     "feedback": "210 / 700 and 36 / 300. Raw numbers mislead: there are more young applicants. The rates show a ratio of 2.5."
+    },
+    {
+     "prompt": "What do you think of the supplier’s argument?",
+     "choices": [
+      "Years since the degree say the age",
+      "It is right: the model cannot know it",
+      "It is right, if the supplier certifies it",
+      "It is false: the age is surely hidden there"
+     ],
+     "feedback": "One variable replaces the other. What counts is the effect on people, not the name of the column."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Suspend the sorting, and call in a lawyer",
+      "Remove 45 and over from the calculation",
+      "Keep 18% more seniors, picked at random",
+      "Ask the supplier for a new certificate"
+     ],
+     "feedback": "Is this criterion necessary for the job? Probably not. In the meantime, people read the applications, including those already rejected."
+    }
+   ],
+   "explain": "Removing a word from the data does not remove the difference from the results.",
+   "variants": [
+    {
+     "scenario": "Agence Lumen uses a model to sort 1,000 applications. It does not use age.\n\n- Under 45: 700 applications, 210 kept\n- 45 and over: 300 applications, 84 kept\n- Main criterion: practical test, linked to the work to be done\n\nThe supplier: \"Age is not in the data, so there can be no discrimination.\"",
+     "steps": [
+      {
+       "prompt": "What do you calculate first?",
+       "choices": [
+        "30% kept against 28%",
+        "210 kept against only 84",
+        "294 kept out of the 1,000",
+        "30% of applicants are 45 or over"
+       ],
+       "feedback": "210 / 700 and 84 / 300. Close rates, and a gap that chance can easily explain."
+      },
+      {
+       "prompt": "Is it proof that all is well?",
+       "choices": [
+        "No: other groups and stages remain to be seen",
+        "Yes: 2 points of difference do not mean anything",
+        "Yes: the practical test makes the model neutral",
+        "No: any difference proves that there is a bias"
+       ],
+       "feedback": "Gender, disability, part-time work? And are people kept by the model then treated equally? One reassuring figure answers one question."
+      },
+      {
+       "prompt": "What do you put in place?",
+       "choices": [
+        "These rates every quarter, and a human appeal",
+        "Nothing more, as the results are satisfactory",
+        "A certificate, displayed on the recruitment site",
+        "The same model for all the agency’s customers"
+       ],
+       "feedback": "The data will change, and so will the model. A person must also be able to have their rejection reviewed: in Europe, recruitment is among the most closely regulated uses."
+      }
+     ],
+     "explain": "Fairness is measured on results, by group, regularly. Neither a promise nor a missing column replaces it."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The buyers know better",
+   "scenario": "At Balto (spare parts), buyers can change the order suggested by the model. Over six months, 1,200 changes:\n\n- New parts: 300 changes, better than the model 210 times\n- Usual parts: 900 changes, better than the model 315 times\n- Reason given: recorded in 90% of cases\n\nThe purchasing director: \"They are wrong more than half of the time: no more changes.\"",
+   "steps": [
+    {
+     "prompt": "What do the figures say?",
+     "choices": [
+      "Buyers win on new parts, lose on the usual",
+      "Buyers lose everywhere, as he has just said",
+      "Buyers win everywhere, thanks to experience",
+      "Nothing: 1,200 changes are not sufficient"
+     ],
+     "feedback": "70% on new parts, 35% on usual ones. The total, 44%, mixes a strength and a weakness."
+    },
+    {
+     "prompt": "How do you explain the new parts?",
+     "choices": [
+      "The model has no history, people have contacts",
+      "The buyers pay more attention to the novelties",
+      "New parts are easier to forecast than others",
+      "The model was not designed for spare parts"
+     ],
+     "feedback": "They know that a garage has just signed, or that the old part is being withdrawn. Could this information be given to the model?"
+    },
+    {
+     "prompt": "What do you decide?",
+     "choices": [
+      "Free on new parts; on usual ones, with a reason",
+      "No change allowed, on any of the parts at all",
+      "All changes allowed, for the sake of simplicity",
+      "The model for the new, the buyers for the usual"
+     ],
+     "feedback": "Everyone where they are best. And review the figures in six months: with the reasons, both will learn."
+    }
+   ],
+   "explain": "The right question is not \"person or model?\" but \"on what does each of them do better?\"",
+   "variants": [
+    {
+     "scenario": "At Balto (spare parts), buyers can change the order suggested by the model. Over six months, 1,200 changes:\n\n- New parts: 300 changes, better than the model 150 times\n- Usual parts: 900 changes, better than the model 630 times\n- Reason given: \"three-week shortage at the supplier\" in most cases\n\nThe purchasing director: \"People do better than the model: let us drop it.\"",
+     "steps": [
+      {
+       "prompt": "What do the figures say?",
+       "choices": [
+        "Buyers win on usual parts, a tie on new ones",
+        "Buyers lose on the usual, win on the new ones",
+        "The model wins everywhere, except on new parts",
+        "Nothing: the reasons distort all of the figures"
+       ],
+       "feedback": "630 / 900 = 70%, 150 / 300 = 50%. This is unexpected: usual parts are the ground on which a model should win."
+      },
+      {
+       "prompt": "What does the reason given tell you?",
+       "choices": [
+        "The model does not know supply times",
+        "The buyers are looking for an excuse",
+        "The supplier ought to be replaced now",
+        "The reasons are always the same ones"
+       ],
+       "feedback": "It forecasts demand well, but no one told it that the delivery takes three more weeks. People are correcting a missing piece of information."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Give the model the delivery times, then compare",
+        "Drop the model, since people are doing better",
+        "Forbid changes that quote this same reason",
+        "Keep it all as is, since it works well enough"
+       ],
+       "feedback": "630 good corrections made by hand, each time for the same reason: it is the best list of improvements you could wish for."
+      }
+     ],
+     "explain": "A change that keeps coming back is not disobedience. It is a piece of data that the model is missing."
+    }
+   ]
+  }
+ ]
+}

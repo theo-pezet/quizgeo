@@ -1,0 +1,1291 @@
+{
+ "unit": {
+  "id": "ia-buybuild-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Buy, build or adapt",
+  "description": "Expert level: needs, real cost over time, fair trials, contracts, data terms, exit, hosting and supplier risk"
+ },
+ "cards": [
+  {
+   "slug": "needs-before-demos",
+   "level": "avance",
+   "term": "Needs before demos",
+   "definition": "Write what the tool must do, for whom, with which volumes and which limits, before seeing any product. Otherwise the most brilliant demo writes your needs for you.",
+   "example": "One page: 900 contracts a month, French and German, answer within an hour, data kept in Europe.",
+   "alts": [
+    "Setting requirements on paper before suppliers show anything."
+   ]
+  },
+  {
+   "slug": "edge-or-commodity",
+   "level": "avance",
+   "term": "Edge or commodity",
+   "definition": "Build what makes customers choose you and that nobody sells. Buy what is identical everywhere. A home-made version of a common tool costs more and impresses no customer.",
+   "example": "An insurer builds its own claims assessment, and buys its meeting transcription.",
+   "alts": [
+    "Separating what sets the company apart from what everyone needs in the same way."
+   ]
+  },
+  {
+   "slug": "adapted-middle-path",
+   "level": "avance",
+   "term": "Adapted middle path",
+   "definition": "Between buying a finished product and building everything: use a model through an API, and own the layer that matters, meaning your data, your instructions, your tests and your screens.",
+   "example": "The model is rented by the call. The 600 test cases and the rules of the trade belong to us.",
+   "alts": [
+    "Renting the general engine and keeping control of the part specific to your business."
+   ]
+  },
+  {
+   "slug": "three-year-cost",
+   "level": "avance",
+   "term": "Three-year cost",
+   "definition": "Compare options over the same period, everything included: entry cost, subscription, people, upkeep, exit. Buying is often cheaper at the start, building sometimes later: the crossing point decides.",
+   "example": "Buy: 20 + 3 × 60 = €200,000. Build: 150 + 3 × 40 = €270,000.",
+   "alts": [
+    "Adding all the expenses of each solution over an identical, realistic duration."
+   ]
+  },
+  {
+   "slug": "people-who-stay",
+   "level": "avance",
+   "term": "People who stay",
+   "definition": "What you build must be maintained by someone, for years. If one person alone understands it, their departure is an outage. Count at least two people and their time after the launch.",
+   "example": "Built in 3 months by Leo. Leo leaves in June. Nobody dares touch it in July.",
+   "alts": [
+    "Making sure a home-made system survives the departure of its author."
+   ]
+  },
+  {
+   "slug": "trial-on-own-cases",
+   "level": "avance",
+   "term": "Trial on your own cases",
+   "definition": "Give every candidate the same cases, taken from your real work, with the expected answers known to you alone. Include the ugly ones. Score blind, without the name of the supplier.",
+   "example": "300 real contracts, 40 of them badly scanned, same instructions and same deadline for all three.",
+   "alts": [
+    "Comparing suppliers on identical real examples rather than on their presentations."
+   ]
+  },
+  {
+   "slug": "knock-out-criterion",
+   "level": "avance",
+   "term": "Knock-out criterion",
+   "definition": "A condition that eliminates a candidate whatever its other qualities. Apply these first, then score only the survivors. Put into a weighted average, a fatal flaw becomes a few lost points.",
+   "example": "No deletion of our data at the end of the contract: out, even with 9 out of 10 for quality.",
+   "alts": [
+    "A requirement that excludes an offer before any scoring."
+   ]
+  },
+  {
+   "slug": "pricing-unit",
+   "level": "avance",
+   "term": "Pricing unit",
+   "definition": "By seat, by use or by result: the unit decides who carries the risk. Seats punish low use, usage punishes success, results require agreeing on what counts as one.",
+   "example": "\"€1 per resolved request.\" Resolved according to whom, and after how many days?",
+   "alts": [
+    "Understanding what exactly is billed and which party loses when volumes change."
+   ]
+  },
+  {
+   "slug": "usage-spending-cap",
+   "level": "avance",
+   "term": "Usage spending cap",
+   "definition": "With pay-per-use, a loop, an attack or simply success can multiply the bill in a day. Set a limit, an alert before the limit, and decide what happens once it is reached.",
+   "example": "Alert at €2,000, slowdown at €3,000, stop at €4,000 for non-urgent tasks.",
+   "alts": [
+    "Limiting a consumption-based bill, with warnings and a planned reaction."
+   ]
+  },
+  {
+   "slug": "data-use-terms",
+   "level": "avance",
+   "term": "Data use terms",
+   "definition": "Read in the contract, not on the website: is our data used for training, how long is it kept, where, who else handles it, and how is it erased? Personal data also requires a specific agreement.",
+   "example": "The free version may reuse what is typed. The business contract forbids it, in article 7.",
+   "alts": [
+    "Checking what a supplier may do with what you send it, and for how long."
+   ]
+  },
+  {
+   "slug": "service-credit-gap",
+   "level": "avance",
+   "term": "Service credit gap",
+   "definition": "A guaranteed availability is generally compensated by a discount on the bill, not by your losses. Calculate both. If the gap is unbearable, plan a fallback instead of negotiating a percentage.",
+   "example": "10 hours of outage: €800 of credit, €15,000 of lost orders.",
+   "alts": [
+    "Comparing what the supplier repays after an outage with what the outage really costs."
+   ]
+  },
+  {
+   "slug": "tested-exit",
+   "level": "avance",
+   "term": "Tested exit",
+   "definition": "Before signing, know how to leave: export format, deadline, help, price. Then try the export once a year. An exit clause that nobody has tried is a promise.",
+   "example": "Export requested in March: a PDF of 14,000 pages. Better to find out in March.",
+   "alts": [
+    "Making sure, by actually trying, that you can leave a supplier with usable data."
+   ]
+  },
+  {
+   "slug": "assets-you-keep",
+   "level": "avance",
+   "term": "Assets you keep",
+   "definition": "Test cases, instructions, corrected answers, history: these are worth more than the model, which will be replaced. Keep them in your own files, in an ordinary format.",
+   "example": "Changing model took 9 days, because the 600 test cases were ours.",
+   "alts": [
+    "Storing at home the elements that make it possible to change supplier quickly."
+   ]
+  },
+  {
+   "slug": "supplier-dependence",
+   "level": "avance",
+   "term": "Supplier dependence",
+   "definition": "Look at who stands behind the tool: its cash, its share of large customers, and the model it relies on itself. A young supplier can be a good choice, with a short commitment and a way out.",
+   "example": "The start-up relies on a single model provider, and 60% of its sales come from one customer.",
+   "alts": [
+    "Evaluating how fragile a supplier is, including those it relies on."
+   ]
+  },
+  {
+   "slug": "awkward-reference-call",
+   "level": "avance",
+   "term": "Awkward reference call",
+   "definition": "Ask to speak to a customer like you, and find by yourself one who left. Ask: what broke, who fixed it, what did it really cost, would you sign again?",
+   "example": "\"The tool is good. The integration took 7 months instead of 6 weeks.\"",
+   "alts": [
+    "Questioning real customers, including unhappy ones, about what the salesperson leaves out."
+   ]
+  },
+  {
+   "slug": "self-hosting-fill-rate",
+   "level": "avance",
+   "term": "Self-hosting fill rate",
+   "definition": "A server is paid for day and night, busy or not. Hosting an open model yourself is cheaper only with a large and regular volume. Other reasons may justify it: confidentiality, offline work, control.",
+   "example": "€6,000 a month of machines, used 4 hours a day: each call costs six times what it could.",
+   "alts": [
+    "Relating the fixed cost of your own machines to how much they are really used."
+   ]
+  },
+  {
+   "slug": "short-first-contract",
+   "level": "avance",
+   "term": "Short first contract",
+   "definition": "In a market that changes every six months, the freedom to leave has a price, and it is often worth paying. Give up the three-year discount unless you are almost sure of staying.",
+   "example": "−25% for three years, but two chances in five of changing after one: the discount is worth nothing.",
+   "alts": [
+    "Preferring a limited commitment when the tool may soon be outclassed."
+   ]
+  },
+  {
+   "slug": "good-enough-in-suite",
+   "level": "avance",
+   "term": "Good enough in the suite",
+   "definition": "The function already included in a tool you pay for, even if less good, avoids a contract, a login and an integration. The specialist must win by a difference that users feel.",
+   "example": "The suite’s summary: 7 out of 10, included. The specialist: 8 out of 10, €18 a month per person.",
+   "alts": [
+    "Weighing an average option already available against a better one to buy."
+   ]
+  },
+  {
+   "slug": "responsibility-stays",
+   "level": "avance",
+   "term": "Responsibility stays with you",
+   "definition": "Buying a tool does not transfer the consequences of its errors. Towards your customers, you answer for what it says and decides. The contract only settles who then pays whom.",
+   "example": "The assistant promises a refund that does not exist. The customer turns to you, not to the publisher.",
+   "alts": [
+    "Remaining accountable to customers for an AI supplied by someone else."
+   ]
+  },
+  {
+   "slug": "decision-with-review-date",
+   "level": "avance",
+   "term": "Decision with a review date",
+   "definition": "Write why you chose, what would make you change your mind, and when you will look again. In six months, prices and models will have moved: without this note, the debate starts again from zero.",
+   "example": "\"API chosen: volume below 1 billion tokens. To be reviewed above that, or in June.\"",
+   "alts": [
+    "Recording the reasons for a choice and the moment when it will be reconsidered."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Buy: €20,000 of integration, then €60,000 a year. Build: €150,000, then €40,000 a year. Which costs less over three years?",
+   "choices": [
+    "Buying: €200,000 against €270,000",
+    "Building: €190,000 against €260,000",
+    "Buying: €80,000 against €190,000",
+    "Building: it saves €20,000 every year"
+   ],
+   "explain": "20 + 180 = 200, and 150 + 120 = 270. Building saves 20 a year, but starts 130 behind.",
+   "variants": [
+    {
+     "prompt": "Buy: €20,000 of integration, then €60,000 a year. Build: €150,000, then €40,000 a year. When does building become cheaper?",
+     "choices": [
+      "After about six and a half years",
+      "After about two years of use",
+      "After about three years of use",
+      "As soon as the first year ends"
+     ],
+     "explain": "130 of extra entry cost / 20 saved a year = 6.5 years. Who can say what the tool will look like by then? Cost alone does not justify building here."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "200 people. Offer A: €30 per seat a month. Offer B: €0.04 per request, with 100,000 requests a month. Which one is cheaper today?",
+   "choices": [
+    "B: €4,000 against €6,000",
+    "A: €3,000 against €4,000",
+    "A: €6,000 against €40,000",
+    "Both cost the same amount"
+   ],
+   "explain": "200 × 30 = 6,000 and 100,000 × 0.04 = 4,000. The word that matters is \"today\": B follows usage.",
+   "variants": [
+    {
+     "prompt": "Seats: €6,000 a month, whatever the usage. Pay-per-use: €0.04 per request. From how many requests a month do seats become cheaper?",
+     "choices": [
+      "150,000",
+      "24,000",
+      "240,000",
+      "60,000"
+     ],
+     "explain": "6,000 / 0.04 = 150,000. If use may double after the launch, negotiate now the right to switch from one to the other."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier guarantees 99.5% availability over a 30-day month. How long may it be down without breaking its promise?",
+   "choices": [
+    "3.6 hours",
+    "30 minutes",
+    "36 hours",
+    "7.2 hours"
+   ],
+   "explain": "720 hours × 0.5% = 3.6 hours. In a row, on a Monday morning, that is allowed too.",
+   "variants": [
+    {
+     "prompt": "10-hour outage. The contract gives back 10% of the €8,000 monthly bill. Each hour costs you €1,500. What is left at your expense?",
+     "choices": [
+      "€14,200",
+      "€7,000",
+      "€800",
+      "€15,000"
+     ],
+     "explain": "10 × 1,500 = 15,000, − 800 = 14,200. The credit is a gesture, not insurance. A simplified service for those hours would be worth more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Hosting a model costs €6,000 a month in machines. The API costs €3 per million tokens. From which monthly volume does hosting cost less, machines alone?",
+   "choices": [
+    "2,000 million tokens",
+    "500 million tokens",
+    "18,000 million tokens",
+    "200 million tokens"
+   ],
+   "explain": "6,000 / 3 = 2,000 million, that is 2 billion. And the time of those who watch over the machines still has to be added.",
+   "variants": [
+    {
+     "prompt": "Hosting: €6,000 a month in machines. API: €3 per million tokens. You use 500 million a month. Which reason could still justify hosting?",
+     "choices": [
+      "Data that must not leave the company",
+      "A saving of about €4,500 every month",
+      "A model that is always the best available",
+      "The absence of any upkeep work to be done"
+     ],
+     "explain": "500 × 3 = €1,500 by API: hosting costs four times more. That can be accepted for confidentiality or offline work, provided it is said clearly."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Weights: quality 50%, integration 30%, price 20%. Offer A: 8, 6, 9. Offer B: 7, 9, 6. What are the scores?",
+   "choices": [
+    "A 7.6 and B 7.4: almost equal",
+    "A 7.7 and B 7.3: A is far ahead",
+    "A 7.4 and B 7.6: B is the winner",
+    "A 8.0 and B 7.0: A wins clearly"
+   ],
+   "explain": "4 + 1.8 + 1.8 = 7.6, and 3.5 + 2.7 + 1.2 = 7.4. Such a small gap depends on the weights: look at what really separates them.",
+   "variants": [
+    {
+     "prompt": "Offer A scores 7.6, offer B 7.4. A cannot guarantee that your data stays in Europe, which your customers require by contract. What do you do?",
+     "choices": [
+      "Choose B, or keep looking: A is eliminated",
+      "Choose A, since it has the highest score of all",
+      "Remove one point from A, then compare again",
+      "Choose A, and inform customers later on"
+     ],
+     "explain": "A forbidden thing is not a small minus. This condition should have been checked before the scoring, to save everyone time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "€40,000 a year with no commitment, or €90,000 for three years. There are 4 chances in 10 that you leave after the first year; otherwise you stay all three. Which costs less on average?",
+   "choices": [
+    "No commitment: €88,000 against €90,000",
+    "Three years: €90,000 against €120,000",
+    "No commitment: €64,000 against €90,000",
+    "Three years: €30,000 a year against €40,000"
+   ],
+   "explain": "40 + 60% × 80 = 88. The 25% discount disappears as soon as you may leave. And you keep your freedom for free.",
+   "variants": [
+    {
+     "prompt": "€40,000 a year with no commitment, or €90,000 for three years. There is only 1 chance in 10 that you leave after the first year. What do you conclude?",
+     "choices": [
+      "Committing saves about €22,000 on average",
+      "Committing costs about €2,000 more on average",
+      "Both cost the same, whatever the probability",
+      "No commitment: freedom is always worth more"
+     ],
+     "explain": "40 + 90% × 80 = 112, against 90. When you are nearly sure of staying, the discount is real. The probability decides, not a principle."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Changing supplier costs €30,000 in work and saves €1,000 a month. After how long is the change paid for?",
+   "choices": [
+    "30 months",
+    "3 months",
+    "12 months",
+    "36 months"
+   ],
+   "explain": "30,000 / 1,000 = 30. In such a fast market, a gain that takes two and a half years to arrive is a bet.",
+   "variants": [
+    {
+     "prompt": "Changing costs €30,000 and saves €1,000 a month. You only plan to use this tool for 18 more months. What do you do?",
+     "choices": [
+      "Stay, and use the figure to renegotiate",
+      "Change: €1,000 a month is always welcome",
+      "Change: 18 months is enough to recover it",
+      "Stay, without telling the current supplier"
+     ],
+     "explain": "18,000 gained for 30,000 spent. But your supplier does not know that: a competing quote may bring the price down at no cost."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Trial on 100 cases: supplier X gets 88 right, supplier Y 84. What do you conclude?",
+   "choices": [
+    "The gap may be due to chance",
+    "X is better, by 4 clear points",
+    "Y is out, as it is under 85%",
+    "X will always be the best one"
+   ],
+   "explain": "With 100 cases, a difference of 4 can easily come from the draw. Test on more cases, or decide on price, integration and contract.",
+   "variants": [
+    {
+     "prompt": "Trial on 2,000 cases: supplier X gets 1,760 right, supplier Y 1,680. What do you conclude?",
+     "choices": [
+      "X is probably better, by about 4 points",
+      "The gap may well be due to simple chance",
+      "Both are equal, since they exceed 80%",
+      "Y is better, because it is more regular"
+     ],
+     "explain": "88% against 84%, on 2,000 cases: chance alone would rarely produce such a gap. Then ask what 4 points are worth on your volume."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your team has seen three demos and is torn between them. Nobody has written down the need. What do you do?",
+   "choices": [
+    "One page of needs, then new demos on it",
+    "A vote by the team, to settle the matter",
+    "A fourth demo, to be able to compare better",
+    "The cheapest one, as they all look alike"
+   ],
+   "explain": "Without a list, each person compares what struck them. With it, two of the three candidates often drop out by themselves.",
+   "variants": [
+    {
+     "prompt": "Which line of a specification helps you choose?",
+     "choices": [
+      "Handles 900 contracts a month, badly scanned included",
+      "Uses the most advanced AI technology on the market",
+      "Offers a modern, pleasant and intuitive interface",
+      "Adapts to all of our needs, present and future"
+     ],
+     "explain": "It can be checked in a trial. All suppliers will answer yes to the three others."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A bank wants to build its own meeting transcription tool. What is your question?",
+   "choices": [
+    "Will a customer choose us thanks to it?",
+    "Do we have enough engineers to do it?",
+    "Will our tool have more functions in it?",
+    "How long would the development take?"
+   ],
+   "explain": "If the answer is no, buy it and keep the engineers for what customers do notice.",
+   "variants": [
+    {
+     "prompt": "Which of these projects deserves to be built in-house, for a parts manufacturer?",
+     "choices": [
+      "Detecting defects specific to its own parts",
+      "Translating the emails from its suppliers",
+      "Summarizing the meetings of its managers",
+      "Correcting the spelling of its documents"
+     ],
+     "explain": "Its images, its defects, its know-how: nobody sells it, and customers pay for it. The others are sold everywhere."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"We either buy the ready-made product or train our own model.\" What is missing from this choice?",
+   "choices": [
+    "Renting a model and owning the rest",
+    "Buying two products to compare them",
+    "Training two models instead of one",
+    "Waiting for the prices to go down"
+   ],
+   "explain": "Most projects live between the two: a rented model, with your data, your rules and your tests around it.",
+   "variants": [
+    {
+     "prompt": "In a solution based on an API, what must stay in your hands in priority?",
+     "choices": [
+      "The test cases and the rules of the trade",
+      "The servers on which the model is running",
+      "The internal parameters of the rented model",
+      "The source code of the supplier’s interface"
+     ],
+     "explain": "The model changes in a few days if you know how to check the new one. Without tests of your own, you depend on the promises of others."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A colleague builds in a weekend a tool that replaces a €12,000 subscription. What do you ask?",
+   "choices": [
+    "Who will maintain it in a year, and when?",
+    "How many lines of code does it contain?",
+    "Can it be sold to other companies as well?",
+    "Why was it not built a long time ago?"
+   ],
+   "explain": "The weekend was free, the following years will not be. Updates, failures, questions: that is often more than €12,000 of someone’s time.",
+   "variants": [
+    {
+     "prompt": "Your in-house tool relies on one single person. What is the first measure?",
+     "choices": [
+      "A second person, able to run and repair it",
+      "A bonus, so that this person never leaves",
+      "A ban on any new change made to the tool",
+      "A purchase, as soon as possible, elsewhere"
+     ],
+     "explain": "Not a document alone: a person who has really done a repair. The day of the departure, it is too late to learn."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier offers to run the trial \"on a representative set\" that it provides. What do you answer?",
+   "choices": [
+    "We will provide the cases, the same for all",
+    "Fine, if the set contains at least 1,000 cases",
+    "Fine, if the other suppliers do the same",
+    "No trial: the presentation will be enough"
+   ],
+   "explain": "It knows its own set by heart. Take your most recent cases, with their stains and their mistakes, and keep the answers to yourself.",
+   "variants": [
+    {
+     "prompt": "During a trial, the judges know which supplier each answer comes from. What is the risk?",
+     "choices": [
+      "They judge the brand rather than the answer",
+      "They take longer than expected to judge",
+      "They become harsher towards all suppliers",
+      "None, provided the judges are experienced"
+     ],
+     "explain": "Without wanting to, people see more quality where they expect it. Remove the names, shuffle the order."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which condition should be applied before any scoring?",
+   "choices": [
+    "Our data is erased at the end of the contract",
+    "The interface is pleasant for the occasional user",
+    "The price is among the lowest of the candidates",
+    "The supplier offers training for new employees"
+   ],
+   "explain": "It is yes or no, and a no stops everything. The others are degrees: they belong in the score.",
+   "variants": [
+    {
+     "prompt": "A committee has set 14 knock-out criteria. No candidate is left. What do you do?",
+     "choices": [
+      "Ask which ones we would really refuse a tool for",
+      "Take the candidate that misses the fewest of them",
+      "Look for other suppliers, all over the world",
+      "Build the tool, as the market offers nothing"
+     ],
+     "explain": "Two or three usually remain: the law, customer contracts, security. The rest were preferences dressed up as obligations."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A supplier proposes \"€1 per request resolved by our agent\". What do you settle first?",
+   "choices": [
+    "What \"resolved\" means, and who checks it",
+    "The number of requests received each month",
+    "A price of €0.80, for the first few months",
+    "The name displayed by the agent on the site"
+   ],
+   "explain": "A customer who gives up is not a resolved request. Define it: no return within 7 days, measured on your side.",
+   "variants": [
+    {
+     "prompt": "Use of your tool will triple if the launch is a success. Which price protects you best?",
+     "choices": [
+      "A flat fee, or a unit price that falls with volume",
+      "A pay-per-use price, with the lowest possible start",
+      "A price per result, defined by the supplier alone",
+      "A price in proportion to the length of the answers"
+     ],
+     "explain": "With simple pay-per-use, your success is their success, at your expense. Negotiate the levels before the launch, while you are still being courted."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On Sunday, a badly written script calls the API in a loop. On Monday, the bill has reached €9,000. What was missing?",
+   "choices": [
+    "A limit, with an alert before reaching it",
+    "A cheaper model for the weekend calls",
+    "A person on duty every single weekend",
+    "A contract with a discount on volume"
+   ],
+   "explain": "At €3,000, the calls would have stopped. The limit also protects against theft of the key and against a sudden success.",
+   "variants": [
+    {
+     "prompt": "The spending limit is reached at 3 pm, during a sale. What should have been planned?",
+     "choices": [
+      "What stops first, and who may raise the limit",
+      "An unlimited budget for each day of the sale",
+      "The closure of the service until the next day",
+      "A limit ten times higher all through the year"
+     ],
+     "explain": "Internal summaries can wait, customer answers cannot. A limit without an order of priority cuts at random."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An employee pastes customer files into the free version of an assistant. What is the main question?",
+   "choices": [
+    "What do its terms allow to be done with them?",
+    "Is the free version as good as the paid one?",
+    "Does the employee save any time by doing so?",
+    "Is the assistant hosted on several servers?"
+   ],
+   "explain": "Reuse, retention, access: read the terms, and involve the person in charge of data protection. A business contract and a clear rule avoid having to go through this again.",
+   "variants": [
+    {
+     "prompt": "A supplier assures you on the phone: \"We never train on your data.\" What do you do?",
+     "choices": [
+      "Ask for the clause in the contract itself",
+      "Note the date of the call in your file",
+      "Trust it, since the promise is explicit",
+      "Ask for it to be repeated by an engineer"
+     ],
+     "explain": "Salespeople leave, contracts stay. Add retention, location, subcontractors and deletion."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The supplier offers 99.9% availability instead of 99.5%, at twice the price. Outages cost you a lot. What do you look at first?",
+   "choices": [
+    "What we do during an outage, with or without it",
+    "Whether the supplier could go as far as 99.99%",
+    "What discount we can obtain on the 99.9% offer",
+    "Whether competitors pay for this same option"
+   ],
+   "explain": "99.9% still allows 43 minutes a month. A fallback, even a modest one, covers the other hours too, including those of a supplier who breaks its promise.",
+   "variants": [
+    {
+     "prompt": "The service was available 100% of the month, but its answers were bad for a week. What does the availability guarantee say?",
+     "choices": [
+      "Nothing: being up is not being right",
+      "That the supplier must refund the week",
+      "That the month’s target was not reached",
+      "That a compensation of 10% is due to us"
+     ],
+     "explain": "\"Available\" generally means that it answers. If quality matters, define your own measurement and what it triggers."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The contract says: \"Data can be exported on request.\" What do you do before signing?",
+   "choices": [
+    "Ask for a real export, and open it",
+    "Have the sentence translated by a lawyer",
+    "Add \"free of charge\" after \"on request\"",
+    "Nothing: the contract clearly provides for it"
+   ],
+   "explain": "The format, the duration, the missing fields: ten minutes of trying teach more than the clause.",
+   "variants": [
+    {
+     "prompt": "In the European Union, the Data Act regulates changes of cloud provider. What does it not settle for you?",
+     "choices": [
+      "The work of adapting your tools to the new one",
+      "Whether the provider must let you leave",
+      "The principle of recovering your own data",
+      "The gradual end of charges for switching"
+     ],
+     "explain": "The switching charges billed by the provider disappear on January 12, 2027. Your own work of adaptation remains. Check the exact scope with a lawyer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your supplier stops its product in 60 days. What allows you to move quickest?",
+   "choices": [
+    "Our test cases, instructions and data at home",
+    "A good relationship with its sales department",
+    "A list of its ten best-known competitors",
+    "The penalty clause provided in the contract"
+   ],
+   "explain": "With your own cases, you know within days which replacement holds up. Without them, you start again from demos.",
+   "variants": [
+    {
+     "prompt": "Employees correct the assistant’s answers directly in the supplier’s tool. What do you check?",
+     "choices": [
+      "That we can get these corrections back",
+      "That the corrections are short enough",
+      "That employees do not correct too often",
+      "That the supplier thanks them for them"
+     ],
+     "explain": "Each correction is a lesson worth money. If it stays with the supplier, it improves their product, and will be missing the day you leave."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A very good start-up: two years old, nine months of cash. What do you decide?",
+   "choices": [
+    "Possible, with a short contract and an exit ready",
+    "Impossible: we only sign with large groups",
+    "Possible, with a five-year contract to help them",
+    "Possible, without mentioning it to management"
+   ],
+   "explain": "Large groups also stop products. What matters is what happens to you if they disappear: data at home, monthly payments, plan B.",
+   "variants": [
+    {
+     "prompt": "You use two different suppliers, to reduce the risk. Both rely on the same model provider. What have you protected yourself against?",
+     "choices": [
+      "A failure of one of them, not of the provider",
+      "All failures, as two contracts are better than one",
+      "Nothing at all: two suppliers are never useful",
+      "Price rises decided by the model provider"
+     ],
+     "explain": "When the provider goes down, both stop at the same second. Always ask what your supplier depends on."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The supplier gives you three references, all delighted. What do you do next?",
+   "choices": [
+    "Look by yourself for a customer who left",
+    "Ask for three more references of the same kind",
+    "Consider that the subject is closed for good",
+    "Ask the three to put their opinion in writing"
+   ],
+   "explain": "Nobody gives the number of an unhappy customer. The one who left will tell you why in ten minutes, and you can judge whether it applies to you.",
+   "variants": [
+    {
+     "prompt": "You have one call with a reference customer. Which question teaches you the most?",
+     "choices": [
+      "What took longer or cost more than planned?",
+      "Are you satisfied overall with the product?",
+      "Would you recommend it to other companies?",
+      "How many people use the tool in your company?"
+     ],
+     "explain": "The answers to \"are you satisfied?\" are all alike. A precise story of a problem tells you what awaits you."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To save money, a team wants to host a model used only during office hours. What do you point out?",
+   "choices": [
+    "The machine is paid for at night as well",
+    "Open models are always less good than others",
+    "Office hours are too short to train a model",
+    "Hosting is forbidden for this kind of use"
+   ],
+   "explain": "About 45 useful hours out of 168. Unless it can be switched off, or given work at night, each call costs almost four times more.",
+   "variants": [
+    {
+     "prompt": "Which situation speaks most strongly for hosting the model yourself?",
+     "choices": [
+      "A huge, steady volume, day and night",
+      "A small volume with a few big peaks",
+      "A need that is still poorly defined",
+      "A team without a systems engineer"
+     ],
+     "explain": "Full machines, a stable need, people to look after them. The other three situations are those in which an API is at its best."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The salesperson: \"−30% if you sign for four years before Friday.\" What do you reply?",
+   "choices": [
+    "One year first; the discount can come later",
+    "Yes, because 30% is an exceptional discount",
+    "Yes, but only if it reaches 35% by Friday",
+    "No, and we stop the discussions right there"
+   ],
+   "explain": "In four years, the product may no longer exist in this form. And a discount that vanishes on Friday often returns on Monday.",
+   "variants": [
+    {
+     "prompt": "In which case is a long commitment reasonable?",
+     "choices": [
+      "A stable need, a proven tool, an exit clause",
+      "A first project, with a tool discovered in May",
+      "A sector where the leader changes each year",
+      "A supplier who refuses any shorter contract"
+     ],
+     "explain": "You are buying certainty with certainty. If one of the three is missing, the discount pays for a risk that you are taking."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The specialist tool scores 8, the one included in your suite 7. Employees see no difference. What do you choose?",
+   "choices": [
+    "The suite: nothing to buy, nothing to connect",
+    "The specialist, since 8 is greater than 7",
+    "Both, leaving everyone the choice of tool",
+    "Neither, until one of them reaches 9 or 10"
+   ],
+   "explain": "One point that nobody notices does not pay for a contract, a login and a new place where data travels.",
+   "variants": [
+    {
+     "prompt": "The suite’s assistant misses one legal clause in five. The specialist, one in fifty. The lawyers read everything again in both cases. What do you compare?",
+     "choices": [
+      "Rereading time and clauses missed, with each",
+      "The number of functions offered by each tool",
+      "The price per person, since they do reread",
+      "The reputation of the two publishers in the field"
+     ],
+     "explain": "Here the difference is felt: distrust makes people reread everything slowly. Measure it on 50 contracts, then set it against the price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The purchased chatbot promises a customer a discount that does not exist. Management: \"It is the publisher’s fault.\" What do you say?",
+   "choices": [
+    "To the customer, it is our word",
+    "Correct: we will send them the customer",
+    "Correct, if the contract mentions errors",
+    "It is the fault of the customer, who insisted"
+   ],
+   "explain": "It spoke in your name, on your site. Settle it with the customer first, then with the publisher if the contract allows it.",
+   "variants": [
+    {
+     "prompt": "You buy a tool that sorts job applications. The publisher states that it is \"compliant\". What remains for you to do?",
+     "choices": [
+      "Check our own use, its effects and our duties",
+      "Nothing: compliance is certified by the publisher",
+      "Keep the certificate in case of an inspection",
+      "Ask applicants to accept the publisher’s terms"
+     ],
+     "explain": "In Europe, this use is among those the AI Act classes as high-risk: the user company also has duties. See a lawyer, and measure who is being rejected."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Every quarter, someone reopens the debate: \"Should we not host our own model?\" How do you put an end to it?",
+   "choices": [
+    "A note: reasons, trigger, date of review",
+    "A ban on discussing the subject in meetings",
+    "A vote, whose result will be final for all",
+    "A new complete study every single quarter"
+   ],
+   "explain": "\"API, as long as we stay under 1 billion tokens a month.\" Either the threshold is crossed, or the subject is closed.",
+   "variants": [
+    {
+     "prompt": "Eight months after your choice, a competitor is 40% cheaper. The note said: \"review if the gap exceeds 30%\". What do you do?",
+     "choices": [
+      "Run our tests on it, and calculate the change",
+      "Change straight away, since the rule says so",
+      "Nothing: a decision that is made is made",
+      "Wait for the gap to reach at least 60%"
+     ],
+     "explain": "The trigger opens the question again, it does not answer it. Quality on your cases, cost of the move, time left on the contract: then decide."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "A dazzling demo",
+   "scenario": "Lexia (legal department, 30 lawyers) wants a contract assistant.\n\nWritten needs: 900 contracts a month, badly scanned ones included; data kept in Europe; deletion at the end of the contract.\n\nTrial on 300 of its own contracts:\n- Offer A: 91% of clauses found, data stored outside Europe, with no other option\n- Offer B: 88% of clauses found, data in Europe, deletion guaranteed\n\nPrices: A €30,000 a year, B €34,000 a year. Each point of clauses found saves about €2,000 of rereading a year.\n\nThe department head: \"A’s demo was dazzling.\"",
+   "steps": [
+    {
+     "prompt": "What do you look at first?",
+     "choices": [
+      "The written conditions: A does not meet one",
+      "The scores: A finds 3 points more than B",
+      "The prices: A is €4,000 a year cheaper",
+      "The demos: the one from A was the better one"
+     ],
+     "feedback": "Data in Europe was a condition, not a wish. A is out before anyone looks at its scores."
+    },
+    {
+     "prompt": "The head: \"3 points better and cheaper, let us make an exception.\" What do you reply?",
+     "choices": [
+      "Who may waive this rule, and on what basis?",
+      "Agreed, since A wins on both of the criteria",
+      "Agreed, if A commits to a discount of 10%",
+      "No, and we will not come back to the subject"
+     ],
+     "feedback": "Maybe the rule can be changed, but by the person who answers for it, legal or data protection, and in writing. Not because of a demo."
+    },
+    {
+     "prompt": "What do you do with offer B?",
+     "choices": [
+      "Check its export, then sign for one year",
+      "Refuse it, since it was not the favorite",
+      "Sign for three years, to close the matter",
+      "Ask it to reach 91% before you go on"
+     ],
+     "feedback": "It meets the conditions and holds up on your own contracts. Try the exit before you enter, and keep the freedom to review the choice in a year."
+    }
+   ],
+   "explain": "A condition that is dropped at the first attractive offer was not a condition.",
+   "variants": [
+    {
+     "scenario": "Lexia (legal department, 30 lawyers) wants a contract assistant.\n\nWritten needs: 900 contracts a month, badly scanned ones included; data kept in Europe; deletion at the end of the contract.\n\nTrial on 300 of its own contracts:\n- Offer A: 91% of clauses found, data in Europe, deletion guaranteed\n- Offer B: 88% of clauses found, data in Europe, deletion guaranteed\n\nPrices: A €48,000 a year, B €34,000 a year. Each point of clauses found saves about €2,000 of rereading a year.\n\nThe department head: \"A’s demo was dazzling.\"",
+     "steps": [
+      {
+       "prompt": "What do you look at first?",
+       "choices": [
+        "Both meet the conditions: compare the value",
+        "A is out, because its price is far too high",
+        "B is out, because it finds fewer clauses",
+        "The demos, as the conditions are the same"
+       ],
+       "feedback": "No one is eliminated this time. The scores and prices can now be compared."
+      },
+      {
+       "prompt": "A finds 3 points more. What is that worth, against its price?",
+       "choices": [
+        "€6,000 of rereading, for €14,000 more",
+        "€14,000 of rereading, for €6,000 more",
+        "€182,000 of rereading, for €48,000 in all",
+        "€2,000 of rereading, for €14,000 more"
+       ],
+       "feedback": "3 × 2,000 = 6,000. A costs 48 − 34 = 14 more. Its superiority is real, and too expensive by €8,000 a year."
+      },
+      {
+       "prompt": "What do you decide?",
+       "choices": [
+        "B, unless A comes down below about €40,000",
+        "A, because quality must always come first",
+        "A, because the lawyers preferred its demo",
+        "Neither, and a new trial with 300 contracts"
+       ],
+       "feedback": "34 + 6 = 40: this is the price at which both are equal. You now have a figure for negotiating, not an impression."
+      }
+     ],
+     "explain": "First the conditions, then the value, then the price. The demo comes last, to check that people will like using it."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "It will be free",
+   "scenario": "Orphea sends 800 million tokens a month to an API, at €4 per million. An engineer suggests hosting an open model:\n\n- Machines: €9,000 a month\n- Upkeep: half an engineer, €4,000 a month\n- Quality on Orphea’s own tests: 82%, against 90% through the API\n- Data: public product sheets, nothing confidential\n\nThe engineer: \"We will be independent, and it will be free.\"",
+   "steps": [
+    {
+     "prompt": "What does each option cost per month?",
+     "choices": [
+      "API €3,200, hosting €13,000",
+      "API €3,200, hosting nothing at all",
+      "API €32,000, hosting €13,000",
+      "API €3,200, hosting €9,000"
+     ],
+     "feedback": "800 × 4 = 3,200, against 9,000 + 4,000 = 13,000. The model can be downloaded for free. Running it cannot."
+    },
+    {
+     "prompt": "From which monthly volume would hosting cost less?",
+     "choices": [
+      "3,250 million tokens",
+      "2,250 million tokens",
+      "800 million tokens",
+      "52,000 million tokens"
+     ],
+     "feedback": "13,000 / 4 = 3,250, that is four times the present volume, assuming that the same machines could carry the load."
+    },
+    {
+     "prompt": "What do you answer?",
+     "choices": [
+      "We stay on the API; let us review at 3 billion",
+      "We host: being independent has no price",
+      "We host half of the calls, so as to compare",
+      "We stay, and we never talk about it again"
+     ],
+     "feedback": "More expensive, less good, and nothing confidential: no reason holds today. The threshold tells you when to ask again."
+    }
+   ],
+   "explain": "\"Open\" and \"free\" describe the file, not the service.",
+   "variants": [
+    {
+     "scenario": "Orphea sends 5,000 million tokens a month to an API, at €4 per million. An engineer suggests hosting an open model:\n\n- Machines: €9,000 a month\n- Upkeep: half an engineer, €4,000 a month\n- Quality on Orphea’s own tests: 89%, against 90% through the API\n- Data: medical reports, which hospitals do not want to see leave\n\nThe engineer: \"We will be independent, and it will be free.\"",
+     "steps": [
+      {
+       "prompt": "What does each option cost per month?",
+       "choices": [
+        "API €20,000, hosting €13,000",
+        "API €2,000, hosting €13,000",
+        "API €20,000, hosting €4,000",
+        "API €200,000, hosting €9,000"
+       ],
+       "feedback": "5,000 × 4 = 20,000, against 13,000. With this volume, hosting saves €7,000 a month, if the machines planned can carry it."
+      },
+      {
+       "prompt": "What is the strongest argument here?",
+       "choices": [
+        "The hospitals’ refusal to see the data leave",
+        "The 1-point difference between the two models",
+        "The pride of running a model of our own",
+        "The fact that open models are fashionable"
+       ],
+       "feedback": "Without it, no contract with them. The saving is a pleasant bonus, and quality is practically the same."
+      },
+      {
+       "prompt": "What must be settled before starting?",
+       "choices": [
+        "A second person, peak load, a plan for outages",
+        "The name given to the model inside the company",
+        "The training of a completely new medical model",
+        "The cancellation of the API from the first day"
+       ],
+       "feedback": "One half-time engineer who falls ill is an outage in a hospital. Keep an approved solution ready, even slower, for the hard days."
+      }
+     ],
+     "explain": "The same proposal, bad in one place and good in another: volume, confidentiality and quality decide."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three point six hours",
+   "scenario": "Marelle’s order-taking assistant depends on one supplier.\n\n- Guarantee: 99.5% a month (3.6 hours of downtime allowed)\n- Compensation beyond that: 10% of the €6,000 monthly bill\n- One hour of downtime: €2,000 of lost margin\n- Downtime over the past year: 20 hours\n\nThe supplier offers 99.9% for €3,000 more a month.\nYour team can build an order form as a fallback, for €12,000, recovering 70% of the losses.",
+   "steps": [
+    {
+     "prompt": "What did downtime cost over the year?",
+     "choices": [
+      "€40,000",
+      "€12,000",
+      "€7,200",
+      "€72,000"
+     ],
+     "feedback": "20 × 2,000 = 40,000. At most €600 of compensation for each bad month: that is not the same order of magnitude."
+    },
+    {
+     "prompt": "Which protection is the most profitable?",
+     "choices": [
+      "The form: €12,000, about €28,000 recovered",
+      "99.9%: €36,000 a year, no more downtime",
+      "99.9%: €3,000, for €40,000 of losses avoided",
+      "Neither: we should accept the €40,000 loss"
+     ],
+     "feedback": "40,000 × 70% = 28,000 recovered. The 99.9% costs 36,000 a year, and what does it guarantee? Another refund of a few hundred euros."
+    },
+    {
+     "prompt": "Once the form is built, what do you do?",
+     "choices": [
+      "Switch it on for real, twice a year",
+      "Keep it in reserve until the next outage",
+      "Describe it in a document for the team",
+      "Remove it if no outage occurs in a year"
+     ],
+     "feedback": "A fallback that has never been used fails on the day it is needed: expired link, forgotten rights, unaware team."
+    }
+   ],
+   "explain": "A guarantee pays you back a little. A fallback lets you keep working.",
+   "variants": [
+    {
+     "scenario": "Marelle’s order-taking assistant depends on one supplier.\n\n- Guarantee: 99.5% a month (3.6 hours of downtime allowed)\n- Compensation beyond that: 10% of the €6,000 monthly bill\n- One hour of downtime: €200 of lost margin\n- Downtime over the past year: 6 hours\n\nThe supplier offers 99.9% for €3,000 more a month.\nYour team can build an order form as a fallback, for €12,000, recovering 70% of the losses.",
+     "steps": [
+      {
+       "prompt": "What did downtime cost over the year?",
+       "choices": [
+        "€1,200",
+        "€12,000",
+        "€3,600",
+        "€14,400"
+       ],
+       "feedback": "6 × 200 = 1,200. Annoying, but modest."
+      },
+      {
+       "prompt": "Which protection is the most profitable?",
+       "choices": [
+        "Neither: both cost more than the losses",
+        "The form: it recovers 70% of the losses",
+        "99.9%, as an outage is never acceptable",
+        "Both, so as to be protected from everything"
+       ],
+       "feedback": "The form would recover about €840 a year for 12,000. The 99.9% would cost 36,000. Accepting a small loss is also a decision."
+      },
+      {
+       "prompt": "What do you do all the same?",
+       "choices": [
+        "A clear message for customers, and a yearly check",
+        "Nothing, and no longer count the downtime hours",
+        "Look for a new supplier as quickly as possible",
+        "Ask the supplier to refund the €1,200 in full"
+       ],
+       "feedback": "\"Order by phone at this number\": one hour of work. And count again each year: if the assistant takes on more orders, an hour will no longer cost €200."
+      }
+     ],
+     "explain": "Reliability is bought in proportion to what an outage costs, not to how irritating it is."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The offer expires on Friday",
+   "scenario": "Your contract with Voxa ends in a month. 3 options:\n\n- 1 year: €50,000\n- 3 years: €112,500 in all (−25%)\n- Leave: competitor at €35,000 a year, plus €20,000 to change\n\nTrial on your 500 cases: Voxa 90%, competitor 82%.\nChances that your need disappears after a year (company reorganization): 1 in 2\n\nVoxa’s salesperson: \"The offer expires on Friday.\"",
+   "steps": [
+    {
+     "prompt": "With Voxa, which contract costs less on average?",
+     "choices": [
+      "One year at a time: about €100,000",
+      "Three years: €112,500, 25% less",
+      "Three years: €37,500 a year instead of 50,000",
+      "One year at a time: about €150,000"
+     ],
+     "feedback": "50 + half of the next two years (100) = 100, against 112.5 that would be due anyway. The discount pays for a freedom that you need."
+    },
+    {
+     "prompt": "The competitor would cost about €90,000 on average. What do you make of it?",
+     "choices": [
+      "€10,000 saved, for 8 points less: look at errors",
+      "€10,000 is a saving: we change straight away",
+      "The competitor is out, because it is cheaper",
+      "Both are identical, so let us toss a coin"
+     ],
+     "feedback": "8 points out of 500 cases is a real gap. If each error costs even a little, the saving disappears. Translate the points into euros first."
+    },
+    {
+     "prompt": "What do you tell the salesperson on Friday?",
+     "choices": [
+      "One year, with a price fixed for the renewal",
+      "Yes to the three years, as the offer expires",
+      "No to everything, because of the pressure",
+      "Nothing, waiting for the contract to end"
+     ],
+     "feedback": "You offer what they want, a signature, against what you need, a way out. The deadline is theirs, not yours."
+    }
+   ],
+   "explain": "When the future is uncertain, the longest contract is rarely the cheapest.",
+   "variants": [
+    {
+     "scenario": "Your contract with Voxa ends in a month. 3 options:\n\n- 1 year: €50,000\n- 3 years: €112,500 in all (−25%)\n- Leave: competitor at €35,000 a year, plus €20,000 to change\n\nTrial on your 500 cases: Voxa 88%, competitor 88%.\nChances that your need disappears after a year (company reorganization): 1 in 10\n\nVoxa’s salesperson: \"The offer expires on Friday.\"",
+     "steps": [
+      {
+       "prompt": "With Voxa, which contract costs less on average?",
+       "choices": [
+        "Three years: €112,500, against about €140,000",
+        "One year at a time: €50,000, against 112,500",
+        "One year at a time: about €100,000 on average",
+        "Both cost the same amount, to within €1,000"
+       ],
+       "feedback": "50 + 90% × 100 = 140. Nearly sure of staying: this time, the commitment is worth its discount."
+      },
+      {
+       "prompt": "The competitor: same score, about €118,000 on average, change included. What do you make of it?",
+       "choices": [
+        "A little dearer than three years at Voxa",
+        "Much cheaper: €35,000 a year against 50,000",
+        "Impossible to compare without another trial",
+        "It is out, since changing supplier costs money"
+       ],
+       "feedback": "20 + 35 + 90% × 70 = 118, against 112.5. The low yearly price hides the €20,000 of the change. But it is a very good argument."
+      },
+      {
+       "prompt": "What do you do before Friday?",
+       "choices": [
+        "Show the competitor’s price, ask for better",
+        "Sign the three years without further discussion",
+        "Change supplier, to punish the pressure",
+        "Ask for two more months of thinking time"
+       ],
+       "feedback": "The gap is thin: €5,500. Voxa knows what losing you would cost. Ask for a lower price or an exit clause after 18 months, then sign."
+      }
+     ],
+     "explain": "Same offers, other probabilities, opposite decision. Calculate before you feel hurried."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Read article seven",
+   "scenario": "Careo (home care) wants to buy an assistant that summarizes visit reports, which contain patients’ health information.\n\nContract:\n- Use of data to train the supplier’s models: \"possible, to improve the service, unless opted out\"\n- Retention: not specified\n- Subcontractors: \"a list available on request\"\n\nThe supplier: \"We take confidentiality very seriously.\"\nThe care teams want to start on Monday.",
+   "steps": [
+    {
+     "prompt": "What is the first problem?",
+     "choices": [
+      "Patients’ data may be used for training by default",
+      "The assistant may make mistakes in its summaries",
+      "The care teams have not been trained on the tool yet",
+      "The price of the contract is not mentioned at all"
+     ],
+     "feedback": "The sentence is in the contract, and it says yes. The declaration about confidentiality does not cancel it."
+    },
+    {
+     "prompt": "What do you do about Monday?",
+     "choices": [
+      "Not with real reports, until this is settled",
+      "Start, and ask for the changes in parallel",
+      "Start with a few patients who are less ill",
+      "Start, asking the teams to be careful"
+     ],
+     "feedback": "Once sent, the data cannot be taken back. Fictitious reports allow the teams to practice in the meantime."
+    },
+    {
+     "prompt": "What do you ask the supplier for?",
+     "choices": [
+      "No training, a retention period, named subcontractors",
+      "A discount, given the weaknesses of the contract",
+      "A new sentence about how serious it really is",
+      "The list of its other customers in health care"
+     ],
+     "feedback": "In the contract, and with your data protection officer: health data is specially protected, and hosting it may require a certified host, depending on the country."
+    }
+   ],
+   "explain": "In a contract, what is not written does not protect you, and what is written applies.",
+   "variants": [
+    {
+     "scenario": "Careo (home care) wants to buy an assistant that summarizes visit reports, which contain patients’ health information.\n\nContract:\n- Use of data to train the supplier’s models: \"never, without written agreement\"\n- Retention: 30 days, then certified deletion\n- Subcontractors: three, named, one of them located outside Europe\n\nThe supplier: \"Everything is written in the contract.\"\nThe care teams want to start on Monday.",
+     "steps": [
+      {
+       "prompt": "What is there left to look into?",
+       "choices": [
+        "What the one outside Europe does and sees",
+        "Nothing: the contract seems to be excellent",
+        "The training clause, which is still too vague",
+        "The 30 days, which should be replaced by 10 years"
+       ],
+       "feedback": "The contract is clear, and it is precisely what lets you find the question: a transfer outside Europe follows precise rules."
+      },
+      {
+       "prompt": "The supplier replies: \"It only sends invoices, it never sees any reports.\" What do you do?",
+       "choices": [
+        "Have it written in the contract, then move on",
+        "Refuse, as it is still outside of Europe",
+        "Believe it, since the supplier has been honest",
+        "Demand that it be replaced before any contract"
+       ],
+       "feedback": "If it sees no health data, the risk is of another kind. One sentence in the contract turns a good answer into a commitment."
+      },
+      {
+       "prompt": "The contract is signed. What do you check in the first month?",
+       "choices": [
+        "That deletion after 30 days really takes place",
+        "That the supplier has not changed its logo",
+        "That no other company is using the same tool",
+        "That the reports have become much shorter"
+       ],
+       "feedback": "Ask for a report from day 1 on day 31. And make sure that the teams paste them only into this tool."
+      }
+     ],
+     "explain": "A good contract does not remove the questions. It makes them precise."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One of the two is leaving",
+   "scenario": "Two engineers at Tarvel have built an assistant in 4 months. It summarizes internal meetings.\n\n- Upkeep: the two of them, half of their time (€60,000 a year)\n- Equivalent on the market: €15,000 a year\n- Quality on Tarvel’s own cases: in-house 86%, market 88%\n\nOne of the engineers has just announced their departure.",
+   "steps": [
+    {
+     "prompt": "Is this assistant what sets Tarvel apart?",
+     "choices": [
+      "No: any company can buy the same thing",
+      "Yes: it was designed by our own engineers",
+      "Yes: no competitor owns this exact tool",
+      "No, because its quality is below 90%"
+     ],
+     "feedback": "No customer chooses Tarvel for its meeting summaries. It was a good exercise, not an advantage."
+    },
+    {
+     "prompt": "What does keeping it cost, compared with the market?",
+     "choices": [
+      "€45,000 more a year, for lower quality",
+      "€15,000 less a year, as it is already built",
+      "Nothing, since engineers are paid anyway",
+      "€60,000 less a year, thanks to the in-house tool"
+     ],
+     "feedback": "60 − 15 = 45. The four months are spent; only what is coming counts. And half of two engineers could work on something else."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Buy, export the history, thank the team",
+      "Recruit someone quickly to replace the engineer",
+      "Keep it, out of respect for the work done",
+      "Keep it, without upkeep, until it breaks down"
+     ],
+     "feedback": "The departure only reveals a choice that was already questionable. Say what the project taught, and give the person who stays a subject that matters."
+    }
+   ],
+   "explain": "The first question is not \"who will replace them?\" but \"should this still exist?\"",
+   "variants": [
+    {
+     "scenario": "Two engineers at Tarvel have built an assistant in 14 months. It estimates repairs from photos, which customers choose Tarvel for.\n\n- Upkeep: the two of them, half of their time (€60,000 a year)\n- Equivalent on the market: a general tool, at €25,000 a year\n- Quality on Tarvel’s own cases: in-house 93%, market 71%\n\nOne of the engineers has just announced their departure.",
+     "steps": [
+      {
+       "prompt": "Is this assistant what sets Tarvel apart?",
+       "choices": [
+        "Yes: customers come for it, nobody sells it",
+        "No: there is a tool for €25,000 on the market",
+        "No: photos can be analyzed by anyone today",
+        "Yes, because it took 14 months to build it"
+       ],
+       "feedback": "22 points of difference on your own cases, and customers who say so. The duration of the work, however, proves nothing."
+      },
+      {
+       "prompt": "What is the most urgent risk?",
+       "choices": [
+        "Everything will rest on one single person",
+        "The market tool will be better next month",
+        "The upkeep will cost less after the departure",
+        "Customers will hear about the resignation"
+       ],
+       "feedback": "One illness, one resignation, and the product that sells Tarvel can no longer be repaired."
+      },
+      {
+       "prompt": "What do you do with the notice period?",
+       "choices": [
+        "Have a colleague carry out repairs with them",
+        "Ask for complete documentation, 200 pages long",
+        "Ask for a last big function before they leave",
+        "Let them finish quietly, as thanks for the work"
+       ],
+       "feedback": "What one learns by doing is not in the documents. Then recruit: for this system, two people is the minimum, not a luxury."
+      }
+     ],
+     "explain": "The same resignation: once a chance to stop, once a call to protect what matters."
+    }
+   ]
+  }
+ ]
+}

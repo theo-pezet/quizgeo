@@ -1,0 +1,1176 @@
+{
+ "unit": {
+  "id": "ia-govern-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Governing AI in a company",
+  "description": "Expert level: register of uses, proportionate control, roles, European rules, appeal, oversight, evidence and board decisions"
+ },
+ "cards": [
+  {
+   "slug": "register-of-ai-uses",
+   "level": "avance",
+   "term": "Register of AI uses",
+   "definition": "You cannot govern what you do not know about. Keep one list: use, person in charge, data, supplier, people affected, level of risk, date of the last review. One line per use, not per tool.",
+   "example": "The same assistant: \"summarizing meetings\" and \"ranking candidates\" are two very different lines.",
+   "alts": [
+    "Keeping an up-to-date list of what AI is used for, by whom and on what."
+   ]
+  },
+  {
+   "slug": "hidden-uses",
+   "level": "avance",
+   "term": "Hidden uses",
+   "definition": "Employees use tools nobody has approved, often because nothing better is offered. A ban makes them invisible. Ask without punishing, understand the need, then provide a safe version.",
+   "example": "Anonymous survey: 60% paste documents into a personal account. The approved tool did not exist.",
+   "alts": [
+    "Bringing unapproved uses to light and offering a safe alternative."
+   ]
+  },
+  {
+   "slug": "control-to-match-stakes",
+   "level": "avance",
+   "term": "Control to match the stakes",
+   "definition": "Three or four levels, according to what an error can do to people. Rereading a text needs no committee, ranking patients needs a lot more. The same control everywhere slows what is harmless and lets the serious through.",
+   "example": "Level 1: general rules. Level 2: a form. Level 3: full examination before launch.",
+   "alts": [
+    "Adjusting the depth of checks to the possible consequences of each use."
+   ]
+  },
+  {
+   "slug": "rules-on-one-page",
+   "level": "avance",
+   "term": "Rules on one page",
+   "definition": "A policy that nobody reads protects nobody. One page: what is allowed without asking, what must be asked, what is forbidden, whom to call. With examples from the job, not principles.",
+   "example": "\"Public text: yes. Customer names: only in the approved tool. Medical file: never.\"",
+   "alts": [
+    "Writing short, concrete rules that an employee can apply on their own."
+   ]
+  },
+  {
+   "slug": "a-name-per-system",
+   "level": "avance",
+   "term": "A name for each system",
+   "definition": "Each system has one person in charge, from the business, who answers for its results, its risks and its end. \"The IT department\" or \"the committee\" is not a name. When that person leaves, the system changes hands in writing.",
+   "example": "\"Claims assistant: Nadia Roux, claims manager. Replaced by: Paul Kern.\"",
+   "alts": [
+    "Naming one accountable person in the business for every AI system."
+   ]
+  },
+  {
+   "slug": "who-decides-what",
+   "level": "avance",
+   "term": "Who decides what",
+   "definition": "Write down who proposes, who gives an opinion, who decides and who can stop. An opinion is not a veto, and a veto must be explained. Without this, everyone can block and nobody is responsible.",
+   "example": "Business: decides. Lawyer: opinion, veto on what is illegal. Security: may cut off at any time.",
+   "alts": [
+    "Distributing the rights to propose, advise, decide and stop."
+   ]
+  },
+  {
+   "slug": "fast-lane",
+   "level": "avance",
+   "term": "Fast lane",
+   "definition": "Let low-stakes requests through in a few days, on a short form, with a deadline that commits those who approve. If the official path takes three months, people will take another one.",
+   "example": "8 questions, reply within 5 working days. 70% of requests go through this way.",
+   "alts": [
+    "Creating a quick path for harmless uses so that the rules are really followed."
+   ]
+  },
+  {
+   "slug": "role-under-the-law",
+   "level": "avance",
+   "term": "Your role under the law",
+   "definition": "The European AI Act distinguishes, among others, the one who supplies a system from the one who uses it at work: their duties differ. Selling under your own name, or modifying it deeply, may change your role. Have it checked.",
+   "example": "You buy a CV-sorting tool: user. You resell it under your brand: you may become its supplier.",
+   "alts": [
+    "Determining whether the company supplies or uses a system, since its duties depend on it."
+   ]
+  },
+  {
+   "slug": "uses-ruled-out",
+   "level": "avance",
+   "term": "Uses that are ruled out",
+   "definition": "Some uses are forbidden by law, others by your own choice. Write a short list, with examples, before anyone suggests one. Refusing a principle is easier than refusing a project already paid for.",
+   "example": "In the European Union, reading employees’ emotions at work is banned, with narrow exceptions.",
+   "alts": [
+    "Setting in advance the uses that the company will not accept, legal or not."
+   ]
+  },
+  {
+   "slug": "calendar-of-rules",
+   "level": "avance",
+   "term": "Calendar of rules",
+   "definition": "Rules arrive in stages, and dates can move. Keep a dated table: what applies, from when, to which systems, verified by whom. Never plan from an article read last year.",
+   "example": "High-risk uses listed in Annex III: December 2, 2027 since the 2026 revision, instead of August 2026.",
+   "alts": [
+    "Following legal dates in a table that is checked again regularly."
+   ]
+  },
+  {
+   "slug": "saying-it-is-ai",
+   "level": "avance",
+   "term": "Saying that it is AI",
+   "definition": "People must know that they are talking to a machine, unless it is obvious, and some generated content must be marked as such. Say it at the start, simply, with the way to reach a person.",
+   "example": "\"I am an automatic assistant. To speak to an adviser, type 1.\"",
+   "alts": [
+    "Informing people clearly that they are dealing with an AI or its productions."
+   ]
+  },
+  {
+   "slug": "decision-you-can-contest",
+   "level": "avance",
+   "term": "A decision you can contest",
+   "definition": "When a machine alone makes a decision that weighs on someone’s life, European data law (GDPR, article 22) limits it, and provides for a human being, a hearing and a way to contest. Plan this path before launch.",
+   "example": "\"Your request was refused. Reasons: these. To have it reviewed by a person: this number.\"",
+   "alts": [
+    "Offering the person concerned an explanation, a human review and a real way to appeal."
+   ]
+  },
+  {
+   "slug": "oversight-with-power",
+   "level": "avance",
+   "term": "Oversight with real power",
+   "definition": "A person who supervises must understand the system, have time, and be able to say no without suffering for it. If they follow the machine 99.8% of the time, check whether they are really deciding.",
+   "example": "12 files an hour, the right to refuse, no productivity bonus: they refuse 6%.",
+   "alts": [
+    "Giving the person who supervises the competence, time and authority to disagree."
+   ]
+  },
+  {
+   "slug": "file-that-proves",
+   "level": "avance",
+   "term": "A file that proves",
+   "definition": "Saying \"we are careful\" is not enough: keep dated proof. Purpose, data, tests, risks accepted, instructions, logs, incidents. A new person should be able to understand why it was launched.",
+   "example": "A high-risk system in Europe: logs kept by the user for at least six months, sometimes more.",
+   "alts": [
+    "Documenting a system so that its control can be demonstrated later."
+   ]
+  },
+  {
+   "slug": "skills-by-role",
+   "level": "avance",
+   "term": "Skills by role",
+   "definition": "The same two-hour course for all teaches little to anyone. A buyer, a recruiter, a developer and a director do not run the same risks. Start from their real decisions, and check what they can do afterwards.",
+   "example": "Recruiters: 6 rigged files to analyze. Directors: \"which questions should you ask before signing?\"",
+   "alts": [
+    "Training each job on the AI decisions it really has to make."
+   ]
+  },
+  {
+   "slug": "staff-told-before",
+   "level": "avance",
+   "term": "Staff told beforehand",
+   "definition": "Inform and consult employees before a tool changes or watches their work. It is often a legal duty, and always an advantage: they know the cases that the project has forgotten.",
+   "example": "The adviser: \"You are measuring speed. The difficult calls will be hung up on.\"",
+   "alts": [
+    "Involving employees and their representatives before introducing AI into their work."
+   ]
+  },
+  {
+   "slug": "impact-before-launch",
+   "level": "avance",
+   "term": "Impact examined before launch",
+   "definition": "For a use that affects people, write before launch: who, what benefit, what harm, for which groups, what protections, what appeal. If the answer changes nothing in the project, it was done too late.",
+   "example": "Finding: people without a smartphone are excluded. The counter stays open. The project has changed.",
+   "alts": [
+    "Studying effects on people early enough to change the project."
+   ]
+  },
+  {
+   "slug": "supplier-after-signing",
+   "level": "avance",
+   "term": "Supplier followed after signing",
+   "definition": "The contract is signed once, the product changes every month. Review each year: new functions switched on, new subcontractors, incidents, use of data, price. A function added by an update may change the level of risk.",
+   "example": "The update adds \"candidate score\". Nobody asked for it. It is on by default.",
+   "alts": [
+    "Checking regularly that a tool already approved is still the one that was approved."
+   ]
+  },
+  {
+   "slug": "exception-that-expires",
+   "level": "avance",
+   "term": "Exception that expires",
+   "definition": "A rule without exceptions will be bypassed, an exception without an end becomes the rule. Give it a reason, a person, a limit and a date. At the date, it stops by itself, unless there is a new decision.",
+   "example": "\"Tool X allowed for the Lyon team, public data only, until June 30.\"",
+   "alts": [
+    "Granting temporary, limited departures from the rule, with an automatic end."
+   ]
+  },
+  {
+   "slug": "five-figures-for-the-board",
+   "level": "avance",
+   "term": "Five figures for the board",
+   "definition": "Management does not need forty indicators. Uses by level, those overdue for review, serious incidents, value proved, decisions to be made. A page that never asks for a decision will no longer be read.",
+   "example": "\"84 uses, 6 high-stakes, 2 overdue. 1 incident. €310,000 proved. To decide: stop B?\"",
+   "alts": [
+    "Giving management a few figures that lead to a decision."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "40 requests a month reach a committee that can handle 12. How many are waiting after 6 months?",
+   "choices": [
+    "168",
+    "28",
+    "72",
+    "240"
+   ],
+   "explain": "28 too many each month × 6. Long before that, teams will have stopped asking and started doing.",
+   "variants": [
+    {
+     "prompt": "40 requests a month, a committee that can handle 12. 70% of requests are low-stakes. What solves the problem?",
+     "choices": [
+      "A fast lane for these: 12 left for the committee",
+      "A second committee, with the very same method",
+      "Longer meetings, in order to handle 40 a month",
+      "A limit of 12 requests a month for the company"
+     ],
+     "explain": "40 × 30% = 12: exactly what the committee can examine seriously. It gains time for what deserves it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "120 uses, 6 of them high-stakes. A full examination costs €4,000, a short form €50. What does matching the control to the stakes cost?",
+   "choices": [
+    "€29,700, against €480,000 for all in full",
+    "€480,000, but all are examined seriously",
+    "€6,000, with a short form for each of them",
+    "€24,000, as the others are not looked at"
+   ],
+   "explain": "6 × 4,000 + 114 × 50 = 29,700. Above all, attention goes to the six that can harm someone.",
+   "variants": [
+    {
+     "prompt": "120 uses, all examined with the short form at €50, \"to be fair\". What is the problem?",
+     "choices": [
+      "The 6 high-stakes ones get the same 10 minutes",
+      "€6,000 is a lot of money for simple short forms",
+      "The 114 others should not even be on the list",
+      "There is none: equal treatment is a good rule"
+     ],
+     "explain": "Being fair to projects is not being fair to people. The one that ranks patients deserves days, not a form."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A person validates 5,000 decisions made by a system, and changes 10 of them. What do you check?",
+   "choices": [
+    "Whether they have the time and right to refuse",
+    "Whether the system deserves to be left alone",
+    "Whether the 10 changes were really necessary",
+    "Whether they could validate 6,000 of them"
+   ],
+   "explain": "99.8% agreement may mean an excellent system, or a rubber stamp. Slip in 20 false files: you will find out.",
+   "variants": [
+    {
+     "prompt": "A supervisor handles 60 files an hour, with a bonus based on volume. What does this supervision protect?",
+     "choices": [
+      "Almost nothing: one minute, and a reason to say yes",
+      "Everything, because a human being has the last word",
+      "The company, since there is a signature on each file",
+      "The applicants, since their files move along quickly"
+     ],
+     "explain": "Refusing costs time, therefore money. Remove the bonus, give a few minutes, and the refusals will appear."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Survey: out of 200 employees, 60% use a personal AI account at work. What is the first measure?",
+   "choices": [
+    "An approved tool, as easy to use as theirs",
+    "A disciplinary procedure against the 120",
+    "A block on all of these websites that evening",
+    "A reminder of the rules, signed by management"
+   ],
+   "explain": "120 people have the same need. The block will send them to their phones, where you will see nothing any more.",
+   "variants": [
+    {
+     "prompt": "The survey was anonymous, and 60% admitted using an unapproved tool. A manager wants the names. What do you answer?",
+     "choices": [
+      "No: nobody would ever answer us again",
+      "Yes, but only for the most serious cases",
+      "Yes, as they have broken the company’s rules",
+      "No, because the names have been lost"
+     ],
+     "explain": "You would exchange lasting knowledge for a few punishments. Ask what they do with it, not who they are."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A company says: \"We have 3 AI tools, so 3 lines in the register.\" What is missing?",
+   "choices": [
+    "What each tool is used for, line by line",
+    "The name of the supplier of the three tools",
+    "The version number of each of the 3 tools",
+    "The price paid for the three tools per year"
+   ],
+   "explain": "One single assistant can write a birthday message and rank candidates. It is the use that creates the risk.",
+   "variants": [
+    {
+     "prompt": "How do you keep the register alive?",
+     "choices": [
+      "Tie it to purchases, access and yearly reviews",
+      "Ask everyone to think about it from time to time",
+      "Have it redone every five years by consultants",
+      "Have it filled in by the AI committee secretary"
+     ],
+     "explain": "No line, no purchase order nor access. A register that depends on good will is out of date in three months."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two uses: correcting the spelling of emails, and deciding on housing aid. What do you propose?",
+   "choices": [
+    "Free with general rules, and a full examination",
+    "The same form for both, in order to be fair",
+    "A full examination for each, to be cautious",
+    "A trial of both, then rules if a problem arises"
+   ],
+   "explain": "What an error does to people sets the level. A spelling mistake is not a night outside.",
+   "variants": [
+    {
+     "prompt": "A use classed as low-stakes, \"summary of files\", now also suggests a decision. What do you do?",
+     "choices": [
+      "Class it again: its effect on people has changed",
+      "Nothing: it has already been approved by all",
+      "Ask users not to look at the suggestion made",
+      "Wait for the yearly review of low-stakes uses"
+     ],
+     "explain": "A suggestion weighs on the one who decides. Any change of purpose, data or public restarts the classification."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The AI policy is 38 pages long. Employees say that they are \"not sure\" what they may do. What do you do?",
+   "choices": [
+    "One page of examples, the rest as an annex",
+    "A compulsory test on each of the 38 pages",
+    "A signature that proves that they have read it",
+    "A version of 60 pages, with more explanations"
+   ],
+   "explain": "\"May I paste this contract?\" The answer must be found in ten seconds. The 38 pages are for lawyers and auditors.",
+   "variants": [
+    {
+     "prompt": "Which rule can an employee apply alone?",
+     "choices": [
+      "\"No customer name outside the approved tool\"",
+      "\"Use AI in an ethical and responsible way\"",
+      "\"Respect the regulations that are in force\"",
+      "\"Assess the risks before each of your uses\""
+     ],
+     "explain": "You know at once whether you are following it. The three others express an intention."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "For each system, the register says: \"Person in charge: IT department.\" What do you change?",
+   "choices": [
+    "A name, from the business that uses the results",
+    "The name of the director of the IT department",
+    "A committee of five people, for each system",
+    "The name of the supplier, with their number"
+   ],
+   "explain": "IT knows if it runs. Only the business knows if the decisions are good, and can stop it.",
+   "variants": [
+    {
+     "prompt": "The person in charge of a system leaves the company. What must happen?",
+     "choices": [
+      "A written handover, with risks and open matters",
+      "The system carries on, and we will see later on",
+      "The system is stopped until someone is recruited",
+      "Their former manager keeps the title, officially"
+     ],
+     "explain": "A system without an owner goes on deciding. Tie the handover to the departure list of human resources."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Lawyer, security, data, ethics, purchasing: each may block a project. Result: 9 months of delay. What do you clarify?",
+   "choices": [
+    "Who advises, who decides, who can veto and why",
+    "Who is the most important of the five services",
+    "Which of the five should be removed for good",
+    "How to get projects through without telling them"
+   ],
+   "explain": "A veto is reserved for what is illegal or dangerous, and it is explained. The rest are opinions, which the person deciding answers for.",
+   "variants": [
+    {
+     "prompt": "The lawyer gives an unfavorable opinion: \"risk of dispute, moderate\". The business wants to go ahead. Who decides?",
+     "choices": [
+      "The person planned for this level, in writing",
+      "The lawyer, as it is a question of the law",
+      "The business, without mentioning the opinion",
+      "Nobody, as long as they do not agree on it"
+     ],
+     "explain": "An opinion informs. If it is ignored, the reason is written down and signed. If it had said \"illegal\", it would be a veto."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The official path takes three months. What happens to small AI ideas?",
+   "choices": [
+    "They are carried out without anyone saying so",
+    "They get better, thanks to the time to think",
+    "They are given up, which reduces the risks",
+    "They wait patiently for their turn to come"
+   ],
+   "explain": "The slowness of the rules produces hidden uses. Five days for what is harmless is also a safety measure.",
+   "variants": [
+    {
+     "prompt": "What makes a fast lane safe?",
+     "choices": [
+      "Simple exit criteria: health, rights, minors, money",
+      "The trust placed in the people making the request",
+      "A reply that is always positive, within five days",
+      "Approval by a model that reads the form instead"
+     ],
+     "explain": "A single \"yes\" to one of these questions, and the request changes lane. Reread a few of them each quarter to check the sorting."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You buy an AI tool, put your logo on it, and sell it to your customers. What do you check under the AI Act?",
+   "choices": [
+    "Whether you have become its supplier in law",
+    "Whether your logo is large enough on screen",
+    "Whether customers prefer the original brand",
+    "Nothing: the original publisher remains liable"
+   ],
+   "explain": "For a high-risk system, putting your name on it can transfer the supplier’s duties to you. To be examined with a lawyer before signing.",
+   "variants": [
+    {
+     "prompt": "Your company uses a high-risk system at work, bought from a publisher. What remains your responsibility?",
+     "choices": [
+      "Human oversight, data entered, logs, information",
+      "Nothing: the publisher has declared it compliant",
+      "The technical documentation of the entire system",
+      "The publication of the model’s internal settings"
+     ],
+     "explain": "Article 26 of the AI Act lists the duties of the user company. The publisher’s conformity does not cover the way you use it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A manager wants to detect anger or sadness in employees’ voices during calls, in France. What do you do?",
+   "choices": [
+    "Stop it: emotion reading at work is banned in the EU",
+    "Accept it if employees are informed of it beforehand",
+    "Test it on a small team, then ask for a legal opinion",
+    "Accept it if the results remain strictly anonymous"
+   ],
+   "explain": "The AI Act forbids it at work and in education, except for medical or safety reasons. Even a test is a use. Have the lawyer confirm.",
+   "variants": [
+    {
+     "prompt": "When should you write the list of uses that you refuse?",
+     "choices": [
+      "Before a project of this kind is proposed",
+      "After the first project that raises a problem",
+      "When a customer or a journalist asks for it",
+      "When the law has forbidden all of these uses"
+     ],
+     "explain": "With a budget committed and an enthusiastic team, principles become \"to be qualified\". On a blank page, they are clear."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A 2025 article says: \"High-risk obligations apply from August 2026.\" You are planning your compliance. What do you do?",
+   "choices": [
+    "Check the official text: the dates have moved",
+    "Plan for August 2026, as the article says it",
+    "Take one more year, in case it is postponed",
+    "Wait for the first fines before you plan it"
+   ],
+   "explain": "The 2026 revision postponed uses listed in Annex III to December 2, 2027. The text and its date of verification must appear in your table.",
+   "variants": [
+    {
+     "prompt": "High-risk obligations have been postponed to the end of 2027. What do you do in the meantime?",
+     "choices": [
+      "Go on: tests, register and oversight take time",
+      "Stop everything until the summer of 2027",
+      "Launch as many systems as possible before then",
+      "Remove compliance from next year’s budget"
+     ],
+     "explain": "Other rules already apply: prohibitions, transparency, data protection, labor law. And you cannot write the history of a system after the fact."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your chatbot is called \"Julie\", with a photo. Customers believe that she is a person. What do you change?",
+   "choices": [
+    "Say it from the start: \"automatic assistant\"",
+    "Specify it in the general terms of the site",
+    "Say it only if the customer asks the question",
+    "Nothing: a first name is pleasant for people"
+   ],
+   "explain": "The AI Act requires it since August 2, 2026, unless it is obvious. And a customer who finds out by themselves feels deceived.",
+   "variants": [
+    {
+     "prompt": "A company publishes a realistic video, generated by AI, of a person making a speech. What must be done?",
+     "choices": [
+      "State clearly that it has been generated",
+      "Nothing, provided that it is of good quality",
+      "Mention it only if the person is well known",
+      "Keep the video for internal use for a year"
+     ],
+     "explain": "The AI Act requires artificial content of this type to be disclosed. And if the person is real, their consent and their image are another subject, before this one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A system alone refuses credit applications. What do applicants need to have in Europe?",
+   "choices": [
+    "A person, reasons, and a way to contest it",
+    "A more polite message in the event of refusal",
+    "The complete code of the system that refused",
+    "A second automatic calculation, a month later"
+   ],
+   "explain": "Article 22 of the GDPR, and credit law on top. \"The computer refused\" is not a reason. Have the path checked by a lawyer.",
+   "variants": [
+    {
+     "prompt": "An appeal exists. In one year: 4,000 refusals, 2 appeals. What do you conclude?",
+     "choices": [
+      "Perhaps nobody knows that it exists",
+      "The 4,000 refusals were all justified",
+      "The system is accepted by applicants",
+      "The appeal is useless, let us remove it"
+     ],
+     "explain": "Is it written in the refusal letter? In simple words? Try it yourself. And have 50 refusals reviewed at random."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An auditor asks: \"Why did you launch this system in 2025?\" The team has changed. What do you show?",
+   "choices": [
+    "The dated file: purpose, tests, risks, signature",
+    "The present results, which are very satisfactory",
+    "The contract signed with the supplier that year",
+    "An email from the former manager, found by luck"
+   ],
+   "explain": "If the file is missing, the good work done is invisible. It is written as you go: a week later, half is forgotten.",
+   "variants": [
+    {
+     "prompt": "A team keeps everything: 9,000 pages about its system. What do you suggest?",
+     "choices": [
+      "A 3-page summary that points to the evidence",
+      "To keep on, as one can never have too much of it",
+      "To throw everything away except for the contract",
+      "To have the 9,000 pages reread by the auditor"
+     ],
+     "explain": "Purpose, limits, tests, risks accepted by whom, incidents. Whoever arrives must understand in fifteen minutes, then be able to dig."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "All employees have followed the same two-hour video on AI. What do you check?",
+   "choices": [
+    "What each job does better since then",
+    "That everyone watched it up to the end",
+    "That the video was pleasant to watch",
+    "That the certificates have been filed"
+   ],
+   "explain": "Attendance is easy to prove, and useless. Give the recruiters three rigged files: do they see them?",
+   "variants": [
+    {
+     "prompt": "Whom do you train first, with a limited budget?",
+     "choices": [
+      "Those whose AI decisions affect people",
+      "Those who ask for it with most insistence",
+      "The youngest, as they use it a lot already",
+      "Everyone, for ten minutes, to be fair to all"
+     ],
+     "explain": "The person who validates files, buys the tools, supervises the system. The AI Act also asks companies to support these skills, without setting a level."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A tool will listen to advisers’ calls and score them. When do you talk to them about it?",
+   "choices": [
+    "Before the choice, with their representatives",
+    "On the day of the launch, in a short email",
+    "After three months, with the first results",
+    "Only if they ask any questions about it"
+   ],
+   "explain": "In many countries it is compulsory, and it is a surveillance matter. They will also tell you what the score will break.",
+   "variants": [
+    {
+     "prompt": "Advisers object: \"The score will punish long calls.\" What do you do with it?",
+     "choices": [
+      "Use it: a long call may be a good one",
+      "Note it, and launch the tool as planned",
+      "Explain that technology is always neutral",
+      "Lower the scores of those who complain"
+     ],
+     "explain": "A free warning of a real effect: difficult customers being hung up on. Change the measure before launch."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The impact study is finished two days before launch. It finds a problem for people without a smartphone. What does this show?",
+   "choices": [
+    "It came too late to change anything",
+    "It was useless, as only few are affected",
+    "It was well done, so we can launch now",
+    "It should have been done after the launch"
+   ],
+   "explain": "Done at the design stage, it would have cost a counter. Two days before, it costs a postponement or an exclusion.",
+   "variants": [
+    {
+     "prompt": "Which question is at the heart of an impact study?",
+     "choices": [
+      "Who could be harmed, and what would they do?",
+      "How many people will use the system in a year?",
+      "Which technology will be used, and which model?",
+      "How much will the company save thanks to this?"
+     ],
+     "explain": "Benefits are easily found by those who propose the project. The study is there for those who are not in the room."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An approved HR tool adds an automatic \"candidate score\" with its update. What do you do?",
+   "choices": [
+    "Switch it off, and examine it as a new use",
+    "Keep it, since the tool has been approved",
+    "Keep it, telling recruiters to be careful",
+    "Change supplier, as this is unacceptable"
+   ],
+   "explain": "You approved a calendar, not a judge. Ask the supplier to have new functions switched off by default.",
+   "variants": [
+    {
+     "prompt": "How do you find out about this kind of change in time?",
+     "choices": [
+      "Notice clause, and a review of updates",
+      "The supplier’s advertising, read each month",
+      "A question to users, once every two years",
+      "The yearly invoice, on which it will appear"
+     ],
+     "explain": "\"30 days’ notice for any new AI function.\" Then a person whose job it is to read it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Temporary\" authorization given in 2023 to a team, with no end date. What do you do?",
+   "choices": [
+    "Put an end date on it, or a real decision",
+    "Leave it: it has not caused any problems",
+    "Extend it to the other teams, for equality",
+    "Withdraw it today, without any discussion"
+   ],
+   "explain": "Three years later, nobody knows why it exists. Thirty days to justify it: often, nobody needs it any more.",
+   "variants": [
+    {
+     "prompt": "The number of exceptions rises from 3 to 41 in a year. What does this tell you?",
+     "choices": [
+      "The rule no longer fits real needs",
+      "Employees refuse any kind of control",
+      "Exceptions must be forbidden from now on",
+      "The committee is doing excellent work"
+     ],
+     "explain": "41 times the same request? Then it is the rule that must be changed. Exceptions are the best survey there is."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The board receives 40 AI indicators each quarter, and says \"thank you\". What do you change?",
+   "choices": [
+    "A page that ends with a decision to be made",
+    "Twenty more indicators, so as to be complete",
+    "A presentation of one hour, instead of a report",
+    "A monthly rhythm, instead of every quarter"
+   ],
+   "explain": "\"Must B be stopped? €90,000 a year, no value proved.\" You will see them wake up.",
+   "variants": [
+    {
+     "prompt": "Which figure is the most useful to the board?",
+     "choices": [
+      "High-stakes systems overdue for their review",
+      "Total number of requests made to the models",
+      "Number of employees who have opened the tool",
+      "Number of projects that contain the word \"AI\""
+     ],
+     "explain": "It calls for an action, a name and a date. The others measure activity, neither risk nor value."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three tools in the register",
+   "scenario": "Astrea (1,200 employees) wants to \"govern its AI\".\n\n- Register: 3 tools\n- Rules: a 41-page charter, signed by all\n- Average time for an authorization: 14 weeks\n- Anonymous survey: 55% use unapproved tools\n- Main reason given in the survey: \"I need it today\"\n\nThe director: \"Everyone has signed the charter, so we are covered.\"",
+   "steps": [
+    {
+     "prompt": "What do these figures show together?",
+     "choices": [
+      "The rules exist on paper, life is elsewhere",
+      "The employees are dishonest, on the whole",
+      "3 tools for 1,200 people: AI is hardly used",
+      "The charter is not strict enough for them"
+     ],
+     "feedback": "660 people outside the rules, all of whom have signed. A signature proves a signature."
+    },
+    {
+     "prompt": "What feeds the hidden uses the most?",
+     "choices": [
+      "14 weeks, for a need that is felt today",
+      "The absence of any penalties in the charter",
+      "The lack of training on the 41 pages of it",
+      "The number of tools existing on the market"
+     ],
+     "feedback": "They gave the reason themselves. No charter can compete with a tool that is one click away."
+    },
+    {
+     "prompt": "What do you do in the next 30 days?",
+     "choices": [
+      "An approved tool, one page of rules, no blame",
+      "A block on all the unapproved sites tonight",
+      "A second charter, specially for hidden uses",
+      "An investigation, to find the 660 employees"
+     ],
+     "feedback": "Then list the uses with those who have them. You will move from 3 lines to about a hundred, and find two or three serious ones."
+    }
+   ],
+   "explain": "Rules are followed when the permitted path is also the easiest.",
+   "variants": [
+    {
+     "scenario": "Astrea (1,200 employees) wants to \"govern its AI\".\n\n- Register: 96 uses, 5 of them high-stakes\n- Rules: one page, with examples\n- Average time for an authorization: 4 days for low stakes, 6 weeks for high stakes\n- Anonymous survey: 9% use unapproved tools\n- Of the 5 high-stakes uses, 3 have no person in charge since a reorganization\n\nThe director: \"6 weeks is too long, let us put everything at 4 days.\"",
+     "steps": [
+      {
+       "prompt": "What works well here?",
+       "choices": [
+        "Quick for the simple, thorough for the serious",
+        "The survey: 9% is still a very high number",
+        "The 96 uses, which prove that AI is popular",
+        "The reorganization, which has clarified things"
+       ],
+       "feedback": "People ask because asking is easy. This is what the 9% shows."
+      },
+      {
+       "prompt": "What is the most urgent problem?",
+       "choices": [
+        "Three serious systems that nobody answers for",
+        "The 9% who still use tools not approved",
+        "The 6 weeks, which slow down innovation",
+        "The one page of rules, which is too short"
+       ],
+       "feedback": "They are deciding about people at this very moment, and no one is looking. Three names by Friday."
+      },
+      {
+       "prompt": "What do you answer about the 6 weeks?",
+       "choices": [
+        "Keep them for these 5, and look for dead time",
+        "Agreed: 4 days for all, in order to be simple",
+        "No: let us even move to 14 weeks to be safer",
+        "Agreed, but only if the director is in a hurry"
+       ],
+       "feedback": "Five uses in 96. If three of the six weeks are spent waiting for a reply, those can be cut, without touching the examination."
+      }
+     ],
+     "explain": "Good governance is judged by what is asked spontaneously, and by what never remains without an owner."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Certified compliant",
+   "scenario": "Rivoli wants to use an AI tool bought from a publisher to sort job applications, in France.\n\n- Publisher: \"Tool certified compliant with the AI Act\"\n- Role planned for recruiters: approve the list, 200 files an hour\n- Applicants: will not be told\n- Employees’ representatives: will be informed after the launch\n- Rejections: automatic email, no contact\n\nThe HR director: \"It is certified, so it is the publisher’s problem.\"",
+   "steps": [
+    {
+     "prompt": "What do you answer to \"the publisher’s problem\"?",
+     "choices": [
+      "The company using it has duties of its own",
+      "Exactly: the certificate transfers everything",
+      "Exactly, but we need to keep the certificate",
+      "Yes, provided the publisher is a European one"
+     ],
+     "feedback": "Oversight, information, data entered, logs, data protection, labor law. The publisher answers for the tool, you for its use."
+    },
+    {
+     "prompt": "200 files an hour: what is this supervision?",
+     "choices": [
+      "A signature: 18 seconds do not allow a refusal",
+      "A real one, because a person approves the list",
+      "A real one, if the recruiters are experienced",
+      "A waste of time, since the tool is certified"
+     ],
+     "feedback": "3,600 / 200 = 18 seconds. Too short to disagree. The decision is in fact made by the machine alone, which changes the legal situation."
+    },
+    {
+     "prompt": "What must be done before launch?",
+     "choices": [
+      "Inform, consult, give time to refuse and appeal",
+      "Launch, then correct after the first complaints",
+      "Ask the publisher for a second certificate for it",
+      "Reduce the number of applications received first"
+     ],
+     "feedback": "Applicants, representatives, a contact for an appeal, comparison of rejections between groups. With a lawyer: hiring is on the list of high-risk uses."
+    }
+   ],
+   "explain": "Buying a compliant tool is not the same as using it properly.",
+   "variants": [
+    {
+     "scenario": "Rivoli wants to use an AI tool bought from a publisher to sort job applications, in France.\n\n- Publisher: \"Tool certified compliant with the AI Act\"\n- Role planned for recruiters: read each file, the tool only highlights the skills found\n- Applicants: informed in the advertisement, contact given for any questions\n- Employees’ representatives: consulted two months earlier\n- An update has just added a \"potential score\", on by default\n\nThe HR director: \"Everything was approved, let us carry on.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of the initial arrangement?",
+       "choices": [
+        "Solid: people decide, and all are informed",
+        "Insufficient: it is forbidden to use AI for it",
+        "Excessive: the consultation was not necessary",
+        "Fragile: the tool should be making the decision"
+       ],
+       "feedback": "The tool prepares, the recruiter judges, the applicant knows and can ask questions."
+      },
+      {
+       "prompt": "And the \"potential score\"?",
+       "choices": [
+        "Switch it off: it was never examined by anyone",
+        "Keep it, since the tool has been approved by all",
+        "Keep it, but hide it from the applicants for now",
+        "Try it on this month’s applications, to see it"
+       ],
+       "feedback": "A score influences the reader, even one who promises to ignore it. It is a new use, therefore a new examination."
+      },
+      {
+       "prompt": "How can you avoid the next surprise?",
+       "choices": [
+        "Notice in the contract, and one person who reads it",
+        "No more updates of the tool, from now until the end",
+        "A new certificate requested after each of the updates",
+        "Trust in the publisher, who must have thought of it"
+       ],
+       "feedback": "\"New AI functions: off by default, 30 days’ notice.\" And a name at Rivoli to receive this notice."
+      }
+     ],
+     "explain": "What was approved in March is no longer quite what is running in September."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The computer refused",
+   "scenario": "At Mercury Credit, a system decides on small loans.\n\n- Automatic refusals: 8,000 a year\n- Letter: \"After study, we cannot grant your request.\"\n- Appeals: 60\n- Refusals overturned after appeal: 42\n- To appeal, you must write to an address given in the general terms, page 17\n\nThe risk director: \"60 appeals out of 8,000: people understand our refusals.\"",
+   "steps": [
+    {
+     "prompt": "What do the 60 appeals really show?",
+     "choices": [
+      "That nobody can find page 17 of the terms",
+      "That 7,940 people accept their refusal",
+      "That the system is wrong in 0.75% of cases",
+      "That the letter is clear and well written"
+     ],
+     "feedback": "A right that is hidden is not used. The letter mentions neither the reasons, nor the machine, nor the appeal."
+    },
+    {
+     "prompt": "And the 42 refusals overturned?",
+     "choices": [
+      "7 appeals in 10 succeed: many refusals are wrong",
+      "42 out of 8,000 is a tiny rate, so all is well",
+      "The advisers are too kind to those who complain",
+      "The appeal works, so there is nothing to change"
+     ],
+     "feedback": "Those who appeal are not a random sample. But 70% is an alarm: have 200 other refusals reviewed, drawn at random."
+    },
+    {
+     "prompt": "What do you change in the letter?",
+     "choices": [
+      "Reasons, automatic nature, direct way to a person",
+      "A warmer tone, and the signature of the director",
+      "The mention: \"this decision is final and complete\"",
+      "A link toward the general terms, from page 1 to 40"
+     ],
+     "feedback": "A decision made by a machine alone, with a serious effect: European law provides for human intervention and contesting. The lawyer rereads the letter."
+    }
+   ],
+   "explain": "The number of appeals first measures how easy it is to appeal.",
+   "variants": [
+    {
+     "scenario": "At Mercury Credit, a system decides on small loans.\n\n- Automatic refusals: 8,000 a year\n- Letter: \"Refused by an automatic calculation. Main reasons: income over 3 months, existing loans. A person can review your request: call this number.\"\n- Appeals: 900\n- Refusals overturned after appeal: 81\n- Of the 81, 60 concern self-employed people\n\nThe risk director: \"900 appeals, that is too many: let us make it harder.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of the 900 appeals?",
+       "choices": [
+        "People know their right, and they use it",
+        "That the system has got a great deal worse",
+        "That the letter is badly written, so vague",
+        "That customers are becoming aggressive now"
+       ],
+       "feedback": "11% of refusals. That is the price of an appeal that exists, and a source of free information."
+      },
+      {
+       "prompt": "What do the 81 overturned refusals tell you?",
+       "choices": [
+        "The system understands the self-employed badly",
+        "9% of errors is quite an acceptable proportion",
+        "The advisers prefer self-employed customers",
+        "Nothing: 81 cases out of 8,000 are too few"
+       ],
+       "feedback": "60 out of 81. Three months of income do not describe an irregular activity. The appeal has just shown you what to correct."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Another rule for them, and review past refusals",
+        "Make appeals harder, as the director suggests",
+        "Accept all the self-employed from now on, simply",
+        "Exclude the self-employed from automatic loans"
+       ],
+       "feedback": "Income over 24 months, or a person from the start. And those who were refused without appealing also deserve a second look."
+      }
+     ],
+     "explain": "An appeal protects the person refused, and teaches the one who refuses."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Ten minutes before the board",
+   "scenario": "You present AI to the board of Calder.\n\n- Uses: 84, of which 6 high-stakes\n- High-stakes reviews overdue: 4\n- Annual cost: €900,000\n- Value measured by a comparison: €420,000\n- Value \"estimated by the teams\": €1,900,000\n- No serious incident reported\n\nThe chair: \"So: €2.3 million gained for 0.9 spent?\"",
+   "steps": [
+    {
+     "prompt": "What do you answer?",
+     "choices": [
+      "€420,000 proved, the rest is still to be shown",
+      "Yes: the total of the two lines makes 2.3 million",
+      "Yes, and it will be more than double next year",
+      "No: AI does not bring in anything, strictly speaking"
+     ],
+     "feedback": "Adding up a measurement and a hope makes a hope. Today, proven value covers less than half of the cost."
+    },
+    {
+     "prompt": "Which line worries you the most?",
+     "choices": [
+      "4 high-stakes reviews out of 6 are overdue",
+      "84 uses, which is too many for one company",
+      "€900,000, which must be cut by one half",
+      "No serious incident, which is a good result"
+     ],
+     "feedback": "Those that can harm people are the ones nobody is looking at. And \"none reported\" is worth what the reporting is worth."
+    },
+    {
+     "prompt": "Which decision do you ask the board for?",
+     "choices": [
+      "4 reviews within 30 days, or systems suspended",
+      "To take note of the quarterly report on AI uses",
+      "To double the budget, in order to gain 2.3 million",
+      "To congratulate the teams for the lack of incidents"
+     ],
+     "feedback": "A deadline, a consequence, a name. And for next time, the three largest estimates measured with a comparison group."
+    }
+   ],
+   "explain": "Say what is proven, what is not, and what they must decide.",
+   "variants": [
+    {
+     "scenario": "You present AI to the board of Calder.\n\n- Uses: 84, of which 6 high-stakes\n- High-stakes reviews overdue: 0\n- Annual cost: €900,000\n- Value measured by a comparison: €1,650,000\n- Value \"estimated by the teams\": €300,000\n- System B: €140,000 a year, no value measured after 18 months; its team asks for \"one more year\"\n\nThe chair: \"Everything is going well, thank you. Next item?\"",
+     "steps": [
+      {
+       "prompt": "What do you answer?",
+       "choices": [
+        "There is one thing to be decided: system B",
+        "Thank you, and see you again next quarter",
+        "€1,950,000 gained, thanks to the two lines",
+        "We could present the 84 uses one by one"
+       ],
+       "feedback": "If they decide nothing, they will have learned nothing. And stopping is precisely what teams never ask for themselves."
+      },
+      {
+       "prompt": "What do you recommend for B?",
+       "choices": [
+        "Stop it, unless there is proof within 60 days",
+        "One more year, since the overall result is good",
+        "Merge it with a system that is profitable now",
+        "Keep it: €140,000 is not much out of 900,000"
+       ],
+       "feedback": "18 months without a measurement is an answer. The good overall result must not serve as a hiding place."
+      },
+      {
+       "prompt": "No review is overdue. What do you check all the same?",
+       "choices": [
+        "That one of them has led to a change",
+        "That they were all signed the same day",
+        "That they are as long as last year’s ones",
+        "That the board has read each one of them"
+       ],
+       "feedback": "Six reviews, zero change: either everything is perfect, or it is a formality. Take one, and read it."
+      }
+     ],
+     "explain": "When all is well, the board is there to stop what no longer has any reason to exist."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Which lane?",
+   "scenario": "Helios runs a network of clinics. A department wants to use an assistant to decide which patients are called back first.\n\n- Data: health records\n- Effect of an error: a serious case called back too late\n- Form filled in by the department: \"Low stakes: it only sorts a list\"\n- Launch planned on Monday\n\nThe head of department: \"It is only a list, the doctors remain free.\"",
+   "steps": [
+    {
+     "prompt": "Which level do you choose?",
+     "choices": [
+      "The highest: the order decides who waits",
+      "Low: the doctors do indeed remain free",
+      "Medium, to find a compromise with them",
+      "None, as it is a tool for internal use"
+     ],
+     "feedback": "Nobody calls the 80th on the list before evening. Sorting is deciding."
+    },
+    {
+     "prompt": "Why was the form filled in this way?",
+     "choices": [
+      "The one who wants the project judges it alone",
+      "The head of department is lying on purpose",
+      "The form does not contain enough questions",
+      "Health is not one of the criteria in the law"
+     ],
+     "feedback": "It is human, and predictable. Factual questions, \"does it change who is treated first?\", are safer than \"what is your level of risk?\"."
+    },
+    {
+     "prompt": "What do you suggest for Monday?",
+     "choices": [
+      "A silent trial: it ranks, but nobody uses it",
+      "The launch, watched closely in the first week",
+      "The final refusal of the project, out of caution",
+      "The launch with only half of the patients called"
+     ],
+     "feedback": "Compare its order with that of the doctors for four weeks, by type of patient. The medical and legal examination goes ahead in the meantime."
+    }
+   ],
+   "explain": "Look at what the tool changes for people, not at the word used to describe it.",
+   "variants": [
+    {
+     "scenario": "Helios runs a network of clinics. A department wants to use an assistant to rephrase the welcome leaflet in simple language.\n\n- Data: public text, with no patient data\n- Effect of an error: a clumsy sentence, reread before printing\n- Form filled in by the department: \"High stakes: we are in the health sector\"\n- The request has been waiting for the committee for 9 weeks\n\nThe head of department: \"In health care, we must be careful with everything.\"",
+     "steps": [
+      {
+       "prompt": "Which level do you choose?",
+       "choices": [
+        "Low: public text, reread by a person",
+        "High: anything about health is serious",
+        "High, because the committee has it already",
+        "Medium, out of respect for the sector"
+       ],
+       "feedback": "It is not the sector that makes the risk, it is the effect. Here, a sentence to be corrected before printing."
+      },
+      {
+       "prompt": "What did these 9 weeks cost?",
+       "choices": [
+        "Committee time, and trust in the rules",
+        "Nothing: caution is never a waste of time",
+        "The price of the leaflet that was not printed",
+        "Only the patience of the head of department"
+       ],
+       "feedback": "While the committee looks at a leaflet, it does not look at the patient list. And the next department will do without asking."
+      },
+      {
+       "prompt": "What do you change for the following requests?",
+       "choices": [
+        "Clear examples for each level, reply in 5 days",
+        "A second committee, for the health leaflets only",
+        "The end of the form for all of the departments",
+        "A reminder that the committee is overloaded now"
+       ],
+       "feedback": "\"Public text reread: low. Order of patients: high.\" With ten examples, most requests will class themselves."
+      }
+     ],
+     "explain": "Too much caution on what is harmless uses up the caution needed elsewhere."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Just this once",
+   "scenario": "Montfaucon has 38 \"temporary\" exceptions to its AI rules.\n\n- With an end date: 5\n- Most frequent reason: \"approved tool does not read tables\" (27 times)\n- The oldest dates from 2023; its author has left\n\nToday, the sales team asks for one more: pasting customer files into a personal account, \"to finish a tender tonight\".\n\nThe sales manager: \"Just this once, there is €200,000 at stake.\"",
+   "steps": [
+    {
+     "prompt": "What do you answer for tonight?",
+     "choices": [
+      "No, but here is a safe way to finish on time",
+      "Yes: €200,000 is well worth one exception",
+      "Yes, provided that nobody hears about it",
+      "No, and next time, get organized earlier"
+     ],
+     "feedback": "Customer names removed, or a colleague who has the right tool. The refusal is only acceptable if it comes with a solution."
+    },
+    {
+     "prompt": "What do the 27 identical reasons tell you?",
+     "choices": [
+      "The approved tool must be completed or changed",
+      "27 people do not know how to use the tool",
+      "Exceptions are too easily granted over there",
+      "Tables should be avoided in the company now"
+     ],
+     "feedback": "It is no longer an exception, it is a need. One purchase would remove two thirds of the list."
+    },
+    {
+     "prompt": "And the 33 with no end date?",
+     "choices": [
+      "30 days to justify them, otherwise they end",
+      "Leave them, since they have been approved",
+      "Delete them all this evening, without notice",
+      "Give all of them the end date of next year"
+     ],
+     "feedback": "Whoever needs it will come forward quickly. The one from 2023 will probably die without anyone noticing."
+    }
+   ],
+   "explain": "An exception is a question put to the rule. When it is repeated, the rule must answer.",
+   "variants": [
+    {
+     "scenario": "Montfaucon has 4 \"temporary\" exceptions to its AI rules.\n\n- With an end date: 4\n- Most frequent reason: none: four different needs\n- Each has a person in charge and expires within 6 months\n\nToday, the sales team asks for one more: trying a new translation tool on public texts, for 60 days.\n\nThe sales manager: \"With you, it is always no.\"",
+     "steps": [
+      {
+       "prompt": "What do you answer?",
+       "choices": [
+        "Yes: 60 days, public texts, a person in charge",
+        "No: the approved list does not include this tool",
+        "Yes, for an unlimited time, to avoid coming back",
+        "No, because there are already 4 exceptions here"
+       ],
+       "feedback": "Low stakes, limited, with an end. This is exactly what exceptions are made for."
+      },
+      {
+       "prompt": "What must happen on the 60th day?",
+       "choices": [
+        "It stops, unless there is a decision based on results",
+        "It carries on, as nobody has complained about it at all",
+        "It is extended by 60 days, then by 60 more days",
+        "The team decides alone whether it wants to go on"
+       ],
+       "feedback": "If the tool is better, let it enter the list for everyone. If not, thank you for having tried."
+      },
+      {
+       "prompt": "Is the state of the exceptions good?",
+       "choices": [
+        "Yes: few, dated, with a name and a limit",
+        "No: a good company should not have any",
+        "No: 4 is far too few to be a true figure",
+        "Yes, but they should all have the same end"
+       ],
+       "feedback": "Zero exceptions would worry me more: it would mean that people are no longer asking."
+      }
+     ],
+     "explain": "A living rule accepts trials, on condition that they end."
+    }
+   ]
+  }
+ ]
+}

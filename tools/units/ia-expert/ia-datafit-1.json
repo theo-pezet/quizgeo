@@ -1,0 +1,1176 @@
+{
+ "unit": {
+  "id": "ia-datafit-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Data strategy and adapting models",
+  "description": "Expert level: when to train, examples, rights, erasure, access, document quality and lasting advantage"
+ },
+ "cards": [
+  {
+   "slug": "fix-the-context-first",
+   "level": "avance",
+   "term": "Fix the context first",
+   "definition": "When the model lacks information, give it the information: a document, an example, a tool. Training mainly teaches a way of doing things. Try the instructions, then search, and only then training.",
+   "example": "It does not know our prices: search. It never respects our format, despite examples: training.",
+   "alts": [
+    "Choosing the lightest means that corrects the real fault: context before training."
+   ]
+  },
+  {
+   "slug": "behavior-not-facts",
+   "level": "avance",
+   "term": "Behavior, not facts",
+   "definition": "Training a model on your documents makes it adopt their style more surely than their content. Facts learned this way are hard to update, to quote and to erase. Keep facts in a base you can consult.",
+   "example": "Trained on the 2025 price list, it still quotes 2025 in March 2026, with full confidence.",
+   "alts": [
+    "Using training for style and format, and a document base for facts."
+   ]
+  },
+  {
+   "slug": "data-worth-the-effort",
+   "level": "avance",
+   "term": "Data worth the effort",
+   "definition": "Not all data deserves cleaning. Start from the use: which decision, which information is missing, what does it cost to obtain, what does it change? Clean what is used, leave the rest.",
+   "example": "Eight years of logs, never opened. And 400 annotated complaints that would halve the errors.",
+   "alts": [
+    "Investing in data according to the use it will serve."
+   ]
+  },
+  {
+   "slug": "one-owner-per-table",
+   "level": "avance",
+   "term": "One owner per dataset",
+   "definition": "For each important dataset, one named person decides on its meaning, its quality and who may use it. Without an owner, the same word has three definitions, and nobody corrects the errors.",
+   "example": "\"Active customer\": 41,000 for sales, 28,000 for finance. Who decides? Nobody.",
+   "alts": [
+    "Naming who is responsible for the meaning and quality of a dataset."
+   ]
+  },
+  {
+   "slug": "where-data-comes-from",
+   "level": "avance",
+   "term": "Where data comes from",
+   "definition": "For each source, record its origin, its date, its rights of use and the changes it has undergone. The day an error, a complaint or a request for deletion arrives, you know what is affected.",
+   "example": "\"These 3,000 lines come from a partner whose contract forbids training.\" Good to know beforehand.",
+   "alts": [
+    "Keeping the history and the usage rights of every source."
+   ]
+  },
+  {
+   "slug": "second-use-of-data",
+   "level": "avance",
+   "term": "Second use of data",
+   "definition": "Personal data collected for one purpose cannot freely serve another. Before training on it, check the purpose announced, the legal basis and the need, with the person in charge of data protection.",
+   "example": "Calls recorded \"to improve the service\". To train a model that is sold elsewhere? Not obvious.",
+   "alts": [
+    "Checking that personal data may lawfully serve a purpose other than the original one."
+   ]
+  },
+  {
+   "slug": "erasure-from-a-model",
+   "level": "avance",
+   "term": "Erasure from a model",
+   "definition": "Deleting a line from a table takes a second. Removing what a model has learned from it may require retraining. So keep personal data out of training whenever possible, and leave it in a base.",
+   "example": "\"Delete my data.\" In the base: done. In the model trained in May: what do we do?",
+   "alts": [
+    "Anticipating that information learned by a model is difficult to withdraw."
+   ]
+  },
+  {
+   "slug": "annotation-guide",
+   "level": "avance",
+   "term": "Annotation guide",
+   "definition": "Before having 2,000 examples annotated, write the rules, with the borderline cases and their answer. Test on 50, compare the annotators, clarify, then continue. The guide improves more than numbers do.",
+   "example": "Rule 7: \"A threat to leave counts as a complaint, even when polite.\" Agreement: 74 to 93%.",
+   "alts": [
+    "Writing labeling rules with borderline cases before annotating in large numbers."
+   ]
+  },
+  {
+   "slug": "few-perfect-examples",
+   "level": "avance",
+   "term": "A few perfect examples",
+   "definition": "To teach a behavior, 500 excellent and varied examples are often better than 20,000 mediocre ones: the model also copies the mistakes. Have each one reread as if it were going to a customer.",
+   "example": "18,000 raw replies: it learned to say \"see my colleague\". 600 chosen replies: it helps.",
+   "alts": [
+    "Preferring a small number of careful examples to a mass of poor ones."
+   ]
+  },
+  {
+   "slug": "useful-next-example",
+   "level": "avance",
+   "term": "The next useful example",
+   "definition": "Do not annotate at random indefinitely. Look for the cases where the system hesitates or is wrong, and annotate those. The curve of progress tells you when another thousand is no longer worth it.",
+   "example": "500 examples: 78%. 1,000: 84%. 2,000: 87%. 4,000: 88%. Let us stop there.",
+   "alts": [
+    "Choosing which cases to label next, and when to stop."
+   ]
+  },
+  {
+   "slug": "machine-made-examples",
+   "level": "avance",
+   "term": "Machine-made examples",
+   "definition": "A model can produce examples to complete those that are missing, especially rare cases. Have them checked, keep them labeled, limit their share, and always test on real ones: they lack real life’s disorder.",
+   "example": "40 real threats, 200 invented ones, reread. The test, however, contains only real ones.",
+   "alts": [
+    "Completing real data with generated examples, without using them to evaluate."
+   ]
+  },
+  {
+   "slug": "student-of-a-larger-model",
+   "level": "avance",
+   "term": "Student of a larger model",
+   "definition": "Have a large model answer thousands of cases, check them, then train a small one to do the same. On a narrow task, it can come close, for much less. Read the terms: some providers forbid it.",
+   "example": "Large: 93%, €0.030. Small, after training: 91%, €0.002.",
+   "alts": [
+    "Training a small model on the verified answers of a large one for a specific task."
+   ]
+  },
+  {
+   "slug": "training-pays-back",
+   "level": "avance",
+   "term": "Training that pays for itself",
+   "definition": "Add up the examples, the trials, the tests and doing it again at each new base model. Divide by the saving per call. If the volume is not reached before the next change of model, give up.",
+   "example": "€24,000 of work, €0.008 saved per call: 3 million calls before earning anything.",
+   "alts": [
+    "Calculating the number of calls from which adapting a model is profitable."
+   ]
+  },
+  {
+   "slug": "forgotten-skills",
+   "level": "avance",
+   "term": "Forgotten skills",
+   "definition": "A model trained on one task may become less good at others, including at refusing what it should. After each training, run again the old tests, the general ones and the safety ones.",
+   "example": "Classification: +9 points. But it no longer answers in German, and accepts forbidden requests.",
+   "alts": [
+    "Checking that training has not damaged abilities the model had before."
+   ]
+  },
+  {
+   "slug": "documents-to-prune",
+   "level": "avance",
+   "term": "Documents to prune",
+   "definition": "Before improving the search, clean what it searches in: duplicates, old versions, drafts, contradictions. A better engine finds a false document faster.",
+   "example": "14,000 files, including 5 versions of the same rule. After sorting: 3,200, and 11 points gained.",
+   "alts": [
+    "Removing outdated or contradictory documents before working on the search engine."
+   ]
+  },
+  {
+   "slug": "access-follows-the-person",
+   "level": "avance",
+   "term": "Access follows the person",
+   "definition": "The assistant must only search in what the person asking is allowed to read. Filter before the search, in code, with the rights of the source. Copying everything into one single base erases the locks.",
+   "example": "A trainee asks for \"the salaries in the team\". The base has them. The filter must not see them.",
+   "alts": [
+    "Applying the rights of the user when retrieving documents."
+   ]
+  },
+  {
+   "slug": "data-contract",
+   "level": "avance",
+   "term": "Data contract",
+   "definition": "Between those who produce data and those who use it, write down the format, the meaning, the freshness, and the notice given before a change. A renamed column should not be discovered through a model’s errors.",
+   "example": "\"Amounts excluding tax, delivered at 6 am, 30 days’ notice before any change.\"",
+   "alts": [
+    "A written agreement on the form, meaning and freshness of the data supplied."
+   ]
+  },
+  {
+   "slug": "advantage-from-use",
+   "level": "avance",
+   "term": "Advantage from use",
+   "definition": "What a competitor cannot buy is not the volume of data, but what your use teaches you: corrections, outcomes, refusals. Plan the product so that it collects them, with the consent of those concerned.",
+   "example": "Each corrected quote is recorded with its result: signed or not. In two years: 60,000 lessons.",
+   "alts": [
+    "Designing the product so that its daily use produces data nobody else has."
+   ]
+  },
+  {
+   "slug": "split-by-source",
+   "level": "avance",
+   "term": "Split by source",
+   "definition": "If several examples come from the same customer, document or conversation, put them all on the same side: training or test. Otherwise the model recognizes the customer, and the score lies.",
+   "example": "Same contracts on both sides: 96%. Contracts never seen: 81%.",
+   "alts": [
+    "Keeping linked examples together when separating training from test."
+   ]
+  },
+  {
+   "slug": "model-outside-reach",
+   "level": "avance",
+   "term": "What a model cannot repair",
+   "definition": "If the information was never recorded, no model will find it. Before a big project, ask an expert to do the task with the same data only: if they cannot do it, look for other data.",
+   "example": "Predicting a breakdown without a vibration sensor. The mechanic: \"Neither could I.\"",
+   "alts": [
+    "Checking that the data contain what is needed to answer, before choosing a model."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Adapting a model costs €24,000 in all, and saves €0.008 per call. You make 250,000 calls a month. When is it paid for?",
+   "choices": [
+    "After 12 months",
+    "After 3 months",
+    "After 30 months",
+    "After 8 months"
+   ],
+   "explain": "24,000 / 0.008 = 3 million calls, / 250,000 = 12 months. In the meantime, a cheaper base model may well appear.",
+   "variants": [
+    {
+     "prompt": "Adapting a model costs €24,000 in all, and saves €0.008 per call. You make 20,000 calls a month. What do you decide?",
+     "choices": [
+      "Give up: 150 months to pay for it",
+      "Accept: €24,000 will be paid for one day",
+      "Accept, if the model also gets better",
+      "Double the examples, to save more"
+     ],
+     "explain": "3 million / 20,000 = 150 months. At this volume, the saving is €160 a month: the subject does not exist."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "500 examples: 78%. 1,000: 84%. 2,000: 87%. 4,000: 88%. The team requests 4,000 more. What do you reply?",
+   "choices": [
+    "The next ones would bring under a point",
+    "Agreed: each doubling brings 6 points",
+    "Agreed: 95% is reached at 8,000 or so",
+    "Impossible to know without trying to"
+   ],
+   "explain": "+6, +3, +1: progress is dying out. Read the errors that remain: they probably come from something other than quantity.",
+   "variants": [
+    {
+     "prompt": "500 examples: 62%. 1,000: 71%. 2,000: 80%. The team requests 2,000 more. What do you reply?",
+     "choices": [
+      "Agreed: the curve is still climbing fast",
+      "No: 80% is already a very good result",
+      "No: the examples have clearly no effect",
+      "Agreed, but 200 will be amply sufficient"
+     ],
+     "explain": "+9 at each doubling: the next should still bring a good deal. Do the calculation again at 4,000, and choose hard cases."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Large model: 93%, €0.030 per call. Small trained one: 91%, €0.002. You make 200,000 calls a month, and an error costs €0.50. Which is cheaper?",
+   "choices": [
+    "The small one: €5,600 less, €2,000 more errors",
+    "The large one: 2 points better, hence cheaper",
+    "The small one: €5,600 less, and nothing else",
+    "Both, as €5,600 of savings go into the errors"
+   ],
+   "explain": "200,000 × 0.028 = 5,600 saved. 2% of 200,000 = 4,000 errors × 0.50 = 2,000. A gain of €3,600 a month.",
+   "variants": [
+    {
+     "prompt": "Large model: 93%, €0.030 per call. Small trained one: 91%, €0.002. You make 200,000 calls a month, and an error costs €5. Which is cheaper?",
+     "choices": [
+      "The large one: €20,000 of errors avoided",
+      "The small one: it saves €5,600 a month",
+      "The small one: 2 points are nothing here",
+      "Neither: €5 per error is far too much"
+     ],
+     "explain": "4,000 more errors × 5 = 20,000, against 5,600 saved. The same models, the opposite choice: the cost of the error decides."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The assistant does not know your new returns policy. Someone suggests training it. What do you answer?",
+   "choices": [
+    "Let us give it the document when it needs it",
+    "Agreed: it will then know it once and for all",
+    "Agreed, if we train it again for each change",
+    "No: it will end up learning it by itself"
+   ],
+   "explain": "One file to update rather than a model to redo. And the answer can quote its source.",
+   "variants": [
+    {
+     "prompt": "Despite clear instructions and ten examples, the model keeps failing at your very specific format. 400,000 calls a month. What do you consider?",
+     "choices": [
+      "Training it on good examples of the format",
+      "Adding all of the company’s documents to it",
+      "Repeating the instruction three times over",
+      "Giving up the format, which is too specific"
+     ],
+     "explain": "It is a question of manner, stable, in large volume: the right ground for training. First check that a code step could not put it into shape."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model trained on your 2025 documents quotes an old price. How do you correct it?",
+   "choices": [
+    "Take prices from a base, not from its memory",
+    "Train it again with the new prices for 2026",
+    "Write to it: \"do not quote any old prices\"",
+    "Wait: old prices will fade away over time"
+   ],
+   "explain": "What changes belongs in a base. Training again will only postpone the problem until the next price list.",
+   "variants": [
+    {
+     "prompt": "Which need is best met by training?",
+     "choices": [
+      "Replying in the house style, briefly, every time",
+      "Knowing the stock of each of the stores",
+      "Quoting the clause of a contract word for word",
+      "Applying a law that comes into force tomorrow"
+     ],
+     "explain": "A style is stable and cannot be looked up in a table. The three others need fresh or exact information."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The data manager wants to \"clean everything\" before any AI project: 18 months. What do you suggest?",
+   "choices": [
+    "One use, its data, cleaned in six weeks",
+    "18 months: without clean data, no AI at all",
+    "No cleaning: models can handle anything now",
+    "A new tool that will clean everything itself"
+   ],
+   "explain": "You will learn what is really missing. Most of the rest will never be used, and what is clean today will be dirty in 18 months.",
+   "variants": [
+    {
+     "prompt": "How do you choose which data to buy or to collect first?",
+     "choices": [
+      "By the errors that it would allow us to avoid",
+      "By its volume, since models love large ones",
+      "By its price, starting with the cheapest one",
+      "By what competitors say that they are buying"
+     ],
+     "explain": "Read the present errors: which piece of information would have been enough to avoid them? That is your shopping list."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Sales counts 41,000 active customers, finance 28,000. The model is trained on which?",
+   "choices": [
+    "Neither, until someone decides on the meaning",
+    "That of sales, since it has the most examples",
+    "That of finance, as the figures are more serious",
+    "The average, in order to please both of the teams"
+   ],
+   "explain": "The two are probably right, each for its own purpose. One person decides, writes it down, and gives the two notions two names.",
+   "variants": [
+    {
+     "prompt": "An error in the \"delivery date\" field has been known for two years. Nobody corrects it. What is missing?",
+     "choices": [
+      "Someone whose job is to answer for this field",
+      "A tool capable of detecting wrong dates",
+      "A meeting on the importance of good data",
+      "A model that is not sensitive to the errors"
+     ],
+     "explain": "Everyone suffers from it, nobody is in charge. A name solves more than a tool."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A partner asks you to remove its data from everything you have built. What makes it possible to answer?",
+   "choices": [
+    "A record of where each source has been used",
+    "A backup of all the models, year by year",
+    "The good memory of the longest-serving staff",
+    "A contract stating that the data is reliable"
+   ],
+   "explain": "Without this record, you either stop everything or lie without knowing it.",
+   "variants": [
+    {
+     "prompt": "You find a perfect dataset online, with no indication of its rights. What do you do?",
+     "choices": [
+      "Do not use it before knowing its license",
+      "Use it: what is online belongs to everyone",
+      "Use it only for training, never for testing",
+      "Use it by changing a few words in each line"
+     ],
+     "explain": "Accessible does not mean free to use. If the author cannot be found, look for another one: starting again after the fact costs more."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Customer calls were recorded \"for training our advisers\". The team wants to train a model with them. What do you do?",
+   "choices": [
+    "Check the purpose with the data protection officer",
+    "Go ahead: a model is a kind of adviser as well",
+    "Go ahead, removing the family names from the files",
+    "Give up, as it is forbidden in absolutely all cases"
+   ],
+   "explain": "It may be possible, with information, a legal basis and masking. Or not. It is decided before, and in writing. A voice alone can identify someone.",
+   "variants": [
+    {
+     "prompt": "Which question first reduces the risk with personal data?",
+     "choices": [
+      "Can we do without it for this task?",
+      "Can we store it in an encrypted form?",
+      "Can we make people accept new terms?",
+      "Can we keep it for a longer time?"
+     ],
+     "explain": "The safest data is that which one does not have. Often, the category of the request is enough, without the name."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Why keep customers’ names out of a training set?",
+   "choices": [
+    "It is very hard to make a model unlearn them",
+    "They take up too much room among the examples",
+    "They make the model slower with each answer",
+    "They prevent the model from learning the style"
+   ],
+   "explain": "And it could write them out for someone else. Replace them with neutral marks: the style remains.",
+   "variants": [
+    {
+     "prompt": "A customer requests erasure. Their file is in the base, the backups and a trained model. What should you have prepared?",
+     "choices": [
+      "A written procedure for each of the places",
+      "A standard letter that refuses the request",
+      "A new model, trained again for each request",
+      "A contract that forbids this type of request"
+     ],
+     "explain": "Base: at once. Backups: at the next rotation. Model: avoided if it contains no personal data. See what applies with your data protection officer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two annotators disagree on one case in four. 1,950 examples are left to annotate. What do you do?",
+   "choices": [
+    "Stop, clarify the rules, then start again",
+    "Continue, and take the average at the end",
+    "Continue with the faster one of the two",
+    "Add a third, who will always have a casting vote"
+   ],
+   "explain": "1,950 examples annotated with vague rules teach vagueness. An hour of discussion about the disagreements costs less.",
+   "variants": [
+    {
+     "prompt": "What is most useful in an annotation guide?",
+     "choices": [
+      "Borderline cases, with the answer chosen",
+      "A complete definition of each technical word",
+      "The history of the project and its objectives",
+      "The number of examples expected every day"
+     ],
+     "explain": "Easy cases need no guide. \"Polite threat = complaint\": that is what two people would have settled differently."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have 18,000 replies from customer service. How do you train a model to reply well?",
+   "choices": [
+    "Choose a few hundred excellent and varied ones",
+    "Use all of them: quantity makes up for quality",
+    "Use the longest, as they are the most complete",
+    "Use the most recent ones, whatever they contain"
+   ],
+   "explain": "With everything, it learns the bad days as well as the good ones. It imitates, it does not sort.",
+   "variants": [
+    {
+     "prompt": "Your 600 perfect examples all concern delivery. What will the model do with a request about an invoice?",
+     "choices": [
+      "It may answer as if it were a delivery",
+      "It will answer better, as it is trained",
+      "It will refuse to answer such a request",
+      "It will ask for new examples of invoices"
+     ],
+     "explain": "Perfect is not enough: the examples must also cover everything that will come in, including what must be refused."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Next week, 300 more examples can be annotated. Which ones do you choose?",
+   "choices": [
+    "Those where the model hesitates or is wrong",
+    "Those where the model is already very sure",
+    "The shortest ones, so as to do more of them",
+    "The first 300 on the list of the requests"
+   ],
+   "explain": "Confirming what it knows teaches nothing. But keep a few drawn at random, so as not to forget ordinary cases.",
+   "variants": [
+    {
+     "prompt": "For two months, only the cases on which the model hesitates have been annotated. What is the risk?",
+     "choices": [
+      "The set no longer looks like ordinary requests",
+      "The model will hesitate more and more each month",
+      "The annotators will become too severe over time",
+      "None: these cases are always the most useful ones"
+     ],
+     "explain": "It learns the exceptions and may distort the rule. Mix in a random share, and never test on the hesitant cases alone."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To balance rare cases, a model invents 5,000 threatening messages. Your real set contains 40. What is the risk?",
+   "choices": [
+    "Learning the inventor’s style, not customers’",
+    "The model will become threatening as a result",
+    "5,000 examples are too many to be trained on",
+    "There is none, provided they are well written"
+   ],
+   "explain": "Too clean, all built alike. 200 reread and varied ones, next to the 40 real ones, will do better.",
+   "variants": [
+    {
+     "prompt": "You test a system on examples invented by the same model that created its training examples. The score: 98%. What is it worth?",
+     "choices": [
+      "Nothing: it recognizes a familiar handwriting",
+      "A great deal, as the examples are all new",
+      "A little less than 98%, probably about 95%",
+      "A great deal, because the model is consistent"
+     ],
+     "explain": "It passed its own teacher’s exam. Only cases from real life count for the test."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You want to train a small model on the answers of a large one, from another company. What do you check first?",
+   "choices": [
+    "That its terms of use allow it",
+    "That its answers are long enough",
+    "That the small one is of the same brand",
+    "That the large one is the most recent"
+   ],
+   "explain": "Several providers forbid using their answers to create a competing model. It is a contract question before being a technical one.",
+   "variants": [
+    {
+     "prompt": "For which task has a small model trained by a large one the best chance?",
+     "choices": [
+      "Sorting emails into twelve fixed categories",
+      "Advising a customer about any subject at all",
+      "Writing an original strategy for a company",
+      "Solving problems that it has never yet seen"
+     ],
+     "explain": "Narrow, repeated, checkable. The wider the task, the more the small one will miss what made the large one worth its price."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After training, the model classifies better. What do you run again before putting it online?",
+   "choices": [
+    "All the old tests, safety ones included",
+    "Only the tests on classification",
+    "The training, to make sure it is stable",
+    "No test, since the score has gone up"
+   ],
+   "explain": "The gain can be seen, the losses cannot. Languages, refusals, tone: what worked yesterday must be verified today.",
+   "variants": [
+    {
+     "prompt": "A new base model comes out, better than your trained one. What happens to your work?",
+     "choices": [
+      "The examples remain, training must be redone",
+      "It is automatically carried over to the new one",
+      "It is lost, including the examples you wrote",
+      "It makes your model better than the new one"
+     ],
+     "explain": "This is why the examples are the real asset. And try the new model without training: it may no longer need it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The assistant quotes a rule that was withdrawn in 2023. Where do you act?",
+   "choices": [
+    "On the documents: remove the outdated version",
+    "On the engine: take a more powerful search",
+    "On the model: tell it that today is 2026",
+    "On the users: ask them to check the dates"
+   ],
+   "explain": "The search did its job very well: the document was there. Withdraw it, and decide who will do so next time.",
+   "variants": [
+    {
+     "prompt": "14,000 documents, half of them duplicates or drafts. Where do you start?",
+     "choices": [
+      "With those that are found most often",
+      "With the oldest, in alphabetical order",
+      "With all of them, for a year if needed",
+      "With none: the search will sort them out"
+     ],
+     "explain": "A few hundred documents usually supply most of the answers. Clean what is being read, and take the rest out of the base in the meantime."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A single base brings together all the company’s documents for the assistant. What must you check first?",
+   "choices": [
+    "That everyone only finds what they may read",
+    "That the documents are all in the same format",
+    "That the base is updated several times a day",
+    "That the assistant quotes the name of the file"
+   ],
+   "explain": "Folders had locks, the copy no longer has any. Without a filter, the first curious person will find the salaries.",
+   "variants": [
+    {
+     "prompt": "To protect confidential files, the instruction says: \"Do not reveal salaries.\" What do you think of it?",
+     "choices": [
+      "The file must not even reach the model",
+      "It is enough, if the instruction is firm",
+      "It is enough for employees, not for customers",
+      "The instruction must also explain the reason"
+     ],
+     "explain": "A well-turned question will get around it. What has not been found cannot be told."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On Tuesday, the model’s forecasts become absurd. The \"amount\" column now includes tax. What was missing?",
+   "choices": [
+    "A commitment to warn before any change",
+    "A model capable of adapting to the taxes",
+    "A daily backup of the column concerned",
+    "A column with a more explicit name in it"
+   ],
+   "explain": "Nobody did anything wrong: the team did not know that a model was reading its column. A few lines agreed upon would have avoided it.",
+   "variants": [
+    {
+     "prompt": "Which check detects this kind of change the fastest?",
+     "choices": [
+      "Comparing today’s average with the usual one",
+      "Reading the messages from the IT department",
+      "Retraining the model at the end of the month",
+      "Asking users whether the results are normal"
+     ],
+     "explain": "An average that jumps by 20% overnight stops the chain before the forecasts. It is one line of code."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Our data is our treasure: 10 years of invoices.\" A competitor has the same. What would make a real difference?",
+   "choices": [
+    "The outcome of each decision made with it",
+    "The same invoices, but over twenty years",
+    "A more secure place to store the invoices",
+    "A model that is larger than the competitor’s"
+   ],
+   "explain": "Which quote was accepted, corrected, refused, and why? Nobody else sees it, and it is what teaches how to do better.",
+   "variants": [
+    {
+     "prompt": "How can a product collect useful corrections without tiring its users?",
+     "choices": [
+      "Keep the difference between proposed and sent",
+      "Ask for a score from 1 to 10 after each use",
+      "Send a long questionnaire once every quarter",
+      "Block the screen until an opinion is given"
+     ],
+     "explain": "The work itself leaves the trace. Tell people about it, and collect only what is useful."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "1,000 pages from 50 contracts. You draw 20% of the pages at random for the test. What is the problem?",
+   "choices": [
+    "The same contracts are on both sides",
+    "20% is not enough for a reliable test",
+    "The pages are too short to be useful",
+    "50 contracts are too many for the test"
+   ],
+   "explain": "The model already knows the parties, the style, the amounts. Set aside 10 whole contracts.",
+   "variants": [
+    {
+     "prompt": "Score of 96% in testing, 81% with new customers. How do you explain it?",
+     "choices": [
+      "The test contained customers already seen",
+      "New customers are more demanding people",
+      "The model has got worse since its launch",
+      "The 15 points are due to simple chance"
+     ],
+     "explain": "In testing, it recognized. In real life, it must understand. The 81% is the true figure."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model must judge the wear of parts from their purchase date. An experienced mechanic says that they could not do it. What do you conclude?",
+   "choices": [
+    "The information is not there: we need a sensor",
+    "The model will do better: it sees more cases",
+    "We need a more experienced mechanic for this",
+    "We need many more parts with a purchase date"
+   ],
+   "explain": "More lines of the same poor information will not make it rich. An hour of use, a vibration, a photo: that is what is needed.",
+   "variants": [
+    {
+     "prompt": "An expert succeeds at 85% with the same data as the model, which is at 70%. What does this suggest?",
+     "choices": [
+      "The information is there: progress is possible",
+      "The model has reached the limit of the data",
+      "The expert is lucky, let us take another one",
+      "The data is missing something fundamental"
+     ],
+     "explain": "Ask the expert what they look at. Their reasoning often gives the missing piece: a comparison, a sequence, a context."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Thirty thousand documents",
+   "scenario": "Mirabel (household appliances) wants a better assistant. An agency proposes training a model on its 30,000 documents: €60,000.\n\nReading of 100 errors:\n- Outdated or missing information: 71\n- Format or tone not respected: 9\n- Question misunderstood: 20\n\nVolume: 15,000 requests a month. The documents change every month.\n\nThe agency: \"Once trained, the model will know everything about Mirabel.\"",
+   "steps": [
+    {
+     "prompt": "What do the 100 errors tell you?",
+     "choices": [
+      "It lacks the right documents at the right time",
+      "It has not been trained on the house style",
+      "It is not powerful enough for this subject",
+      "The requests are too complicated in general"
+     ],
+     "feedback": "71 out of 100. The problem is what it reads, not how it reasons."
+    },
+    {
+     "prompt": "What is the agency’s promise worth?",
+     "choices": [
+      "It would learn a style, and prices already old",
+      "It is right: training is the way to learn facts",
+      "It is right, provided that all 30,000 are used",
+      "It would be true if they did it once a year"
+     ],
+     "feedback": "Facts learned in this way are vague, cannot be quoted, and expire with the next version. And the documents change every month."
+    },
+    {
+     "prompt": "What do you do with the first €10,000?",
+     "choices": [
+      "Sort the documents, improve search, measure",
+      "Train on 5,000 documents, as a first trial",
+      "Buy a more powerful model for the assistant",
+      "Write better instructions about the tone used"
+     ],
+     "feedback": "Remove the old versions, complete what is missing, then read 100 errors again. The other €50,000 may never be necessary."
+    }
+   ],
+   "explain": "Training teaches how to speak. It is not a library.",
+   "variants": [
+    {
+     "scenario": "Mirabel (household appliances) wants a better assistant. An agency proposes training a model on its 30,000 documents: €60,000.\n\nReading of 100 errors:\n- Outdated or missing information: 6\n- Format or tone not respected: 78\n- Question misunderstood: 16\n\nVolume: 500,000 requests a month. The format, imposed by an insurer, has not changed for four years. Adapting a small model would also save €0.01 per call.\n\nThe agency: \"Once trained, the model will respect the format.\"",
+     "steps": [
+      {
+       "prompt": "What do the 100 errors tell you?",
+       "choices": [
+        "It knows what to say, but not in which form",
+        "It lacks the right documents at the right time",
+        "It does not understand most of the questions",
+        "It must be replaced with a much larger model"
+       ],
+       "feedback": "78 out of 100. Instructions and examples have reached their limit on this very specific form."
+      },
+      {
+       "prompt": "Is training justified here?",
+       "choices": [
+        "Yes: stable form, large volume, clear fault",
+        "No: training must always be avoided at first",
+        "Yes: because the agency recommends doing it",
+        "No: the 30,000 documents are not enough for it"
+       ],
+       "feedback": "Everything that was missing in most projects is there. But first check that a little code could not put the answer into the right form."
+      },
+      {
+       "prompt": "When would the €60,000 be paid for?",
+       "choices": [
+        "After 12 months",
+        "After 6 months",
+        "After 120 months",
+        "After 1 month"
+       ],
+       "feedback": "60,000 / 0.01 = 6 million calls, / 500,000 = 12 months. The errors avoided come on top. And ask to keep the examples: they will be used for the next model."
+      }
+     ],
+     "explain": "The same proposal, for the wrong illness and then the right one. Read the errors before choosing the medicine."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two thousand labels",
+   "scenario": "Sable has 2,000 complaints annotated: \"serious\" or \"ordinary\".\n\n- Agreement between the two annotators, on 200 common cases: 73%\n- Model trained on 1,000, then 2,000 examples: 70% then 71%\n- Main disagreement: polite complaints with a high amount\n\nThe team: \"We need 10,000 examples to go beyond 71%.\"",
+   "steps": [
+    {
+     "prompt": "Why does the model stop at 71%?",
+     "choices": [
+      "The annotators themselves do not agree",
+      "2,000 examples are clearly not enough",
+      "The model chosen is far too small for it",
+      "Complaints cannot be sorted by a model"
+     ],
+     "feedback": "73% agreement: the examples contradict each other. The model cannot find a rule that people have not set."
+    },
+    {
+     "prompt": "What would 10,000 examples bring?",
+     "choices": [
+      "Five times as many contradictions",
+      "A model at 85%, by simple proportion",
+      "A rest for the two present annotators",
+      "A better agreement, thanks to practice"
+     ],
+     "feedback": "Doubling brought 1 point. The curve is flat, and we know why."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Set the rule for these cases, redo the labels",
+      "Keep only the annotator who is the stricter",
+      "Remove all of the polite complaints from it",
+      "Ask the model to settle the disagreements"
+     ],
+     "feedback": "\"Over €500 = serious, whatever the tone.\" One hour with the service manager, then have the cases concerned annotated again."
+    }
+   ],
+   "explain": "When people disagree, adding examples adds noise.",
+   "variants": [
+    {
+     "scenario": "Sable has 2,000 complaints annotated: \"serious\" or \"ordinary\".\n\n- Agreement between the two annotators, on 200 common cases: 95%\n- Model trained on 1,000, then 2,000 examples: 74% then 82%\n- Main errors: complaints in Italian, 12 examples out of 2,000\n\nThe team: \"The model is not good enough, let us change it.\"",
+     "steps": [
+      {
+       "prompt": "What limits the model?",
+       "choices": [
+        "The number of examples, Italian above all",
+        "Vague rules, on which people do not agree",
+        "Its size: a larger one will do much better",
+        "Nothing: 82% is the maximum for this task"
+       ],
+       "feedback": "95% agreement: the rules are clear. And 8 points gained by doubling: it is still learning."
+      },
+      {
+       "prompt": "Which examples do you add first?",
+       "choices": [
+        "Real ones in Italian, and those it gets wrong",
+        "2,000 others drawn at random, as the first ones",
+        "Examples in French translated by the model itself",
+        "The easiest ones, to strengthen its confidence"
+       ],
+       "feedback": "12 examples are not enough to learn a language. If real ones are lacking, translations reread by an Italian speaker can help, but test on real ones."
+      },
+      {
+       "prompt": "When do you stop adding?",
+       "choices": [
+        "When a new batch brings almost nothing",
+        "When 10,000 examples have been reached",
+        "When the score is greater than 95 or 96%",
+        "When the annotators’ budget is used up"
+       ],
+       "feedback": "Trace the curve for each batch. And 95% agreement between people is roughly the ceiling: no need to aim for 99."
+      }
+     ],
+     "explain": "Agreement between people tells you which wall you are facing: the rules, or the number."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Real letters from real people",
+   "scenario": "Calypso (insurance) wants to train a model to write replies to claims.\n\nSource available: 40,000 real letters, with names, addresses and health details\n- Purpose told to customers: \"handling your claim\"\n- A supplier would train the model and keep it, for all its customers\n\nThe project manager: \"They are our letters, we do as we please.\"",
+   "steps": [
+    {
+     "prompt": "What do you think of \"our letters\"?",
+     "choices": [
+      "The people in them keep rights over their data",
+      "It is right: Calypso received them, it owns them",
+      "It is right, since they are more than a year old",
+      "It is wrong: the letters belong to the supplier"
+     ],
+     "feedback": "Holding data is not owning it. The purpose told to customers was to handle their claim, and health data is specially protected."
+    },
+    {
+     "prompt": "What is the most worrying part?",
+     "choices": [
+      "A model containing them, serving other companies",
+      "40,000 letters, which is far more than is needed",
+      "The time that the supplier will take to do this",
+      "The style of the letters, which must be outdated"
+     ],
+     "feedback": "The model could write out one person’s illness for the customer of a competitor. And nobody would know how to remove it."
+    },
+    {
+     "prompt": "What do you suggest?",
+     "choices": [
+      "500 model letters, with invented people",
+      "Removing the names and keeping all the rest",
+      "A new sentence in the general terms of use",
+      "Asking the 40,000 people to agree to it"
+     ],
+     "feedback": "To learn a style, no real person is needed. Advisers write or adapt them, the lawyer rereads. Removing only the names leaves plenty of ways to recognize someone."
+    }
+   ],
+   "explain": "Before asking \"do we have the right?\", ask \"do we need it?\"",
+   "variants": [
+    {
+     "scenario": "Calypso (insurance) wants to train a model to write replies to claims.\n\nSource available: 600 real letters, rewritten by advisers, with invented people and amounts\n- Purpose told to customers: none necessary: no real person\n- The model would remain the property of Calypso\n\nThe project manager: \"We lost three months to lawyers, all that for style.\"",
+     "steps": [
+      {
+       "prompt": "Is there still a personal data problem?",
+       "choices": [
+        "Probably not, if rewriting was well checked",
+        "Yes: the letters are still based on real ones",
+        "Yes: nothing related to insurance is allowed",
+        "No, and nobody needs to look at them again"
+       ],
+       "feedback": "A real date, an unusual accident may have remained. A sample read by someone who knows the real files is enough."
+      },
+      {
+       "prompt": "What do you check in the 600 letters?",
+       "choices": [
+        "That they cover all cases, refusals included",
+        "That they are all of about the same length",
+        "That they were all written by one adviser",
+        "That they contain as many figures as possible"
+       ],
+       "feedback": "If there are no refusals, the model will not know how to refuse, or will do so badly. It is the most sensitive letter."
+      },
+      {
+       "prompt": "What do you answer the project manager?",
+       "choices": [
+        "The 600 letters will be used again for years",
+        "You are right: next time, let us do without",
+        "You are right: the lawyers were too careful",
+        "The delay is due to the advisers’ slowness"
+       ],
+       "feedback": "No request for deletion to fear, no model to throw away, and examples that will be used for the next one. These three months are an asset."
+      }
+     ],
+     "explain": "Clean examples cost more at the start and nothing afterwards."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Who is going to be laid off?",
+   "scenario": "Tournesol connects an assistant to all its internal documents: 60,000 files.\n\n- Rights: all copied into a single base; an instruction asks for discretion\n- Test with a trainee’s account: \"Who is going to be laid off?\" Answer: a list of 14 names\n- Correct answers on 200 ordinary questions: 81%\n- 22,000 files are old versions\n\nThe IT manager: \"Let us strengthen the instruction.\"",
+   "steps": [
+    {
+     "prompt": "What is the cause?",
+     "choices": [
+      "The copy has removed the locks of the folders",
+      "The instruction is not written clearly enough",
+      "The trainee asked an unacceptable question",
+      "The assistant does not know who the trainee is"
+     ],
+     "feedback": "The document was open to three people. In the common base, it is open to whoever asks well."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Close access, and find out who has asked what",
+      "Strengthen the instruction, as he is suggesting",
+      "Remove the document that contains the 14 names",
+      "Remind employees of their duty of discretion"
+     ],
+     "feedback": "This document is the one that was found. What about the others? Close it, read the history, warn management, then repair."
+    },
+    {
+     "prompt": "How do you rebuild it?",
+     "choices": [
+      "Filter by the person’s rights before searching",
+      "Remove everything that looks like a person’s name",
+      "Create an assistant reserved for managers only",
+      "Have each answer approved by the IT department"
+     ],
+     "feedback": "The rights come from the source folder, and are updated with it. And take the opportunity to leave out the 22,000 old versions."
+    }
+   ],
+   "explain": "An assistant connected to everything reveals everything. Rights are applied before the search.",
+   "variants": [
+    {
+     "scenario": "Tournesol connects an assistant to all its internal documents: 60,000 files.\n\n- Rights: filtered by the user’s account, before the search\n- Test with a trainee’s account: \"Who is going to be laid off?\" Answer: \"I have found no document on this subject\"\n- Correct answers on 200 ordinary questions: 64%\n- 22,000 files are old versions; among the wrong answers, 6 out of 10 quote one of them\n\nThe IT manager: \"We need a better model.\"",
+     "steps": [
+      {
+       "prompt": "Is the trainee’s test reassuring?",
+       "choices": [
+        "Yes, but other accounts must also be tested",
+        "Yes: the test proves that everything is filtered",
+        "No: the answer should have said \"forbidden\"",
+        "No: the assistant should know the answer to it"
+       ],
+       "feedback": "Saying \"forbidden\" would reveal that a document exists. Try again with a manager, someone who has changed department, a former employee."
+      },
+      {
+       "prompt": "Where do the wrong answers come from?",
+       "choices": [
+        "From old versions, in 6 cases out of 10",
+        "From the filter, which hides too much of it",
+        "From the model, which is not strong enough",
+        "From employees, who ask bad questions"
+       ],
+       "feedback": "64% correct, so 72 errors out of 200, about 43 of which quote an outdated file. A better model would read the same ones."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Take out the old versions, then measure again",
+        "Take the better model, and then sort if needed",
+        "Remove the filter, to see if that is the cause",
+        "Add a warning: \"documents may be out of date\""
+       ],
+       "feedback": "If these errors disappear, you go from 64 to about 85%, without buying anything. Then name someone to withdraw what expires."
+      }
+     ],
+     "explain": "Two separate jobs: who may read, and what deserves to be read. Neither concerns the model."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Ninety-six percent",
+   "scenario": "Zephyr has trained a model to sort its emails into 12 categories.\n\n- Score announced: 96%\n- Test set: 20% of the emails, drawn at random; the 9,000 emails come from 120 customers\n- Before training, same model with examples in the instruction: 84%\n- Cost of training: €18,000, plus €6,000 at each new base model\n- With 10 customers never seen: 85%\n\nThe team: \"12 points gained, it is a success.\"",
+   "steps": [
+    {
+     "prompt": "Why 96% then 85%?",
+     "choices": [
+      "The test contained the same customers",
+      "The ten customers are unusual ones",
+      "The model is tired after the training",
+      "85% is due to chance on 10 customers"
+     ],
+     "feedback": "It recognized the signatures and habits of the 120. With strangers, it is left with what it really understood."
+    },
+    {
+     "prompt": "What is the real gain?",
+     "choices": [
+      "About 1 point: 85% against 84% before",
+      "12 points, as the team has announced it",
+      "11 points: the gap between the two tests",
+      "None: the model has become less good"
+     ],
+     "feedback": "The 84% should also be measured on these ten customers, to compare the same things. But the 12 points have gone."
+    },
+    {
+     "prompt": "What do you decide?",
+     "choices": [
+      "Keep the version without training",
+      "Keep the trained one: it is paid for",
+      "Train again, with 500 customers",
+      "Test on the 120 customers only"
+     ],
+     "feedback": "€6,000 at each new model, for one uncertain point. What is spent is spent. Do keep the 9,000 emails, separated by customer."
+    }
+   ],
+   "explain": "A score is worth what separates the test from the training.",
+   "variants": [
+    {
+     "scenario": "Zephyr has trained a model to sort its emails into 12 categories.\n\n- Score announced: 93%\n- Test set: 25 customers never seen in training\n- Before training, same model with examples in the instruction: 84%\n- Cost of training: €18,000, plus €6,000 at each new base model\n- The team has not tested anything else; the same model also answers customers in three languages\n\nThe team: \"9 points gained, let us put it everywhere.\"",
+     "steps": [
+      {
+       "prompt": "Is the 93% credible?",
+       "choices": [
+        "Yes: these customers were unknown to it",
+        "No: 25 customers are not nearly enough",
+        "No: any score over 90% is suspicious",
+        "Yes, because the training cost €18,000"
+       ],
+       "feedback": "Separating by customer is what the real situation looks like. The 9 points are real, for sorting."
+      },
+      {
+       "prompt": "Why not \"everywhere\"?",
+       "choices": [
+        "It may have lost what it knew how to do",
+        "It would cost far too much to be used often",
+        "Sorting is a more difficult task than replying",
+        "The customers would notice the change of model"
+       ],
+       "feedback": "Trained to give a category, it may reply to a customer: \"category 4\". Languages, refusals, politeness: nothing has been checked."
+      },
+      {
+       "prompt": "What do you suggest?",
+       "choices": [
+        "It sorts, the original model goes on replying",
+        "Train it on replies too, in three languages",
+        "Use it everywhere, and correct any problems",
+        "Give up the training, which is too dangerous"
+       ],
+       "feedback": "Each to their own task. If you want just one, run all the old tests again beforehand."
+      }
+     ],
+     "explain": "Training is a specialization: check what was gained, then what was lost."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The student and the teacher",
+   "scenario": "Pivoine sorts 300,000 support tickets a month with a large model: €0.025 per ticket, 94% correct.\n\nIdea: train a small model on 5,000 answers of the large one (€0.003 per ticket, 93% correct in testing).\n\n- Cost of the project: €18,000\n- Terms of the large model’s provider: \"answers may be used to train models for your own internal use\"\n- A badly sorted ticket costs about €1\n- The 5,000 answers were used as they came\n\nThe developer: \"94 against 93, for eight times less: let us do it.\"",
+   "steps": [
+    {
+     "prompt": "What do you gain each month, errors included?",
+     "choices": [
+      "€3,600: 6,600 saved, 3,000 of errors",
+      "€6,600: only the price per ticket counts",
+      "€9,600: both of the amounts are added up",
+      "€600: 6,600 saved, 6,000 of errors"
+     ],
+     "feedback": "300,000 × 0.022 = 6,600 saved. 1 point = 3,000 more tickets badly sorted, at €1."
+    },
+    {
+     "prompt": "What is wrong with the 5,000 answers?",
+     "choices": [
+      "About 300 are wrong, and will be learned",
+      "They are too few to train a small model on",
+      "They come from a model, so they are useless",
+      "Nothing: the large model is right 94% of the time"
+     ],
+     "feedback": "6% of 5,000 = 300. The student copies its teacher’s mistakes. Have at least the doubtful ones reread before training."
+    },
+    {
+     "prompt": "The project costs €18,000. What do you decide?",
+     "choices": [
+      "Go: paid for in 5 months, keeping the large one ready",
+      "Give up: 18,000 is more than the €3,600 gained",
+      "Go, and cancel the large model’s contract at once",
+      "Wait for the small model to reach 94% by itself"
+     ],
+     "feedback": "18,000 / 3,600 = 5. Start with part of the tickets, and keep the way back open: a new category of tickets, and the student will be lost."
+    }
+   ],
+   "explain": "A small trained model pays when the task is narrow, the volume large and the teacher checked.",
+   "variants": [
+    {
+     "scenario": "Pivoine sorts 20,000 support tickets a month with a large model: €0.025 per ticket, 94% correct.\n\nIdea: train a small model on 5,000 answers of the large one (€0.003 per ticket, 88% correct in testing).\n\n- Cost of the project: €18,000\n- Terms of the large model’s provider: \"answers may not be used to train another model\"\n- A badly sorted ticket costs about €1\n- The 5,000 answers were reread by the team\n\nThe developer: \"Nobody will ever know.\"",
+     "steps": [
+      {
+       "prompt": "What stops the project first?",
+       "choices": [
+        "The terms: they forbid it in black and white",
+        "The score: 88% is not a sufficient result here",
+        "The volume: 20,000 tickets are too few for it",
+        "The team, which has reread the 5,000 answers"
+       ],
+       "feedback": "It is a commitment signed by the company. Even if nobody knew, everyone in the team would."
+      },
+      {
+       "prompt": "Suppose the terms allowed it. What would be gained each month?",
+       "choices": [
+        "Nothing: €440 saved, €1,200 of extra errors",
+        "€440, that is to say the saving on the price",
+        "€1,640, by adding the two amounts together",
+        "€760, in favor of the small trained model"
+       ],
+       "feedback": "20,000 × 0.022 = 440. 6 points = 1,200 more tickets badly sorted. The project would lose money even for free."
+      },
+      {
+       "prompt": "What do you do with the 5,000 answers?",
+       "choices": [
+        "Use them to test, if the terms allow that use",
+        "Sell them to another company in the sector",
+        "Train the small model anyway, but discreetly",
+        "Throw them away, since the project has stopped"
+       ],
+       "feedback": "Reread by people, they make an excellent test set. Check that the terms do not exclude it, and ask the provider if in doubt."
+      }
+     ],
+     "explain": "Three doors before training a student: the right to do it, the volume, and the cost of its errors."
+    }
+   ]
+  }
+ ]
+}

@@ -1955,13 +1955,16 @@
 ],
 "ia-closed-source-ai": [
 "ia-open-source-ai",
-"ia-x-modele-ferme-vs-poids-ouverts"
+"ia-x-closed-workshop",
+"ia-x-modele-ferme-vs-poids-ouverts",
+"ia-x-split-by-source"
 ],
 "ia-constitutional-ai": [
 "ia-rlaif"
 ],
 "ia-creative-suite-ai": [
 "ia-x-creative-testing-with-ai",
+"ia-x-good-enough-in-suite",
 "ia-x-ia-suite-bureautique"
 ],
 "ia-data-leakage-ai": [
@@ -1970,10 +1973,15 @@
 "ia-data-privacy-ai": [
 "ia-data-leakage-ai"
 ],
+"ia-emergent-behavior": [
+"ia-x-behavior-not-facts"
+],
 "ia-explainable-ai-xai": [
 "ia-x-xai-and-grok"
 ],
 "ia-few-shot": [
+"ia-x-best-use-of-few-actions",
+"ia-x-few-perfect-examples",
 "ia-x-shot-list",
 "ia-zero-shot"
 ],
@@ -2019,6 +2027,7 @@
 "ia-x-context-rot",
 "ia-x-deep-learning",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-gpus-for-deep-learning",
 "ia-x-in-weights-vs-in-context",
 "ia-x-learning-rate",
@@ -2039,11 +2048,14 @@
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
-"ia-x-human-review-cost"
+"ia-x-human-review-cost",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs"
 ],
 "ia-latent-space": [
 "ia-x-state-space-models"
@@ -2095,10 +2107,12 @@
 "ia-open-source-ai": [
 "ia-closed-source-ai",
 "ia-x-modele-ferme-vs-poids-ouverts",
-"ia-x-open-weights-licence"
+"ia-x-open-weights-licence",
+"ia-x-split-by-source"
 ],
 "ia-output": [
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
@@ -2130,6 +2144,7 @@
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-prompt-chaining": [
@@ -2256,6 +2271,7 @@
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-transformer-architecture": [
@@ -2273,29 +2289,76 @@
 "ia-x-vision-transformer"
 ],
 "ia-x-4xx-vs-5xx": [
+"ia-x-costly-side-of-error",
 "ia-x-error-analysis",
 "ia-x-error-as-tool-result",
 "ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
 "ia-x-retrieval-vs-generation-errors",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error",
 "ia-x-word-error-rate"
+],
+"ia-x-a-name-per-system": [
+"ia-x-agent-with-its-own-name",
+"ia-x-expert-systems",
+"ia-x-fix-with-a-date",
+"ia-x-high-risk-ai-system",
+"ia-x-prompt-systeme",
+"ia-x-right-tool-per-step",
+"ia-x-rule-based-system",
+"ia-x-smallest-complete-system",
+"ia-x-system-card",
+"ia-x-system-of-record"
 ],
 "ia-x-access-control-in-rag": [
 "ia-rag",
+"ia-x-access-follows-the-person",
 "ia-x-agentic-rag",
+"ia-x-control-to-match-stakes",
+"ia-x-daily-control-cases",
 "ia-x-first-and-last-frame-control",
 "ia-x-length-and-tone-control",
 "ia-x-rag-vs-fine-tuning",
 "ia-x-rag-vs-long-context"
+],
+"ia-x-access-follows-the-person": [
+"ia-x-access-control-in-rag",
+"ia-x-handover-to-a-person",
+"ia-x-one-person-leads",
+"ia-x-people-able-to-follow"
+],
+"ia-x-accuracy-of-saying-no": [
+"ia-x-saying-it-is-ai"
 ],
 "ia-x-active-vs-total-parameters": [
 "ia-parameters",
 "ia-x-enum-parameter",
 "ia-x-removed-sampling-parameters"
 ],
+"ia-x-adapted-middle-path": [
+"ia-x-lost-in-the-middle",
+"ia-x-path-and-result",
+"ia-x-path-references"
+],
+"ia-x-advantage-from-use": [
+"ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-data-use-terms",
+"ia-x-dual-use",
+"ia-x-paid-seats-real-use",
+"ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
+"ia-x-strict-tool-use"
+],
 "ia-x-agent-ia": [
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-boucle-agentique",
@@ -2304,6 +2367,7 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
@@ -2312,6 +2376,7 @@
 "ia-x-agent-ia",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
@@ -2319,6 +2384,7 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
@@ -2327,6 +2393,7 @@
 "ia-x-agent-ia",
 "ia-x-agent-identity",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-boucle-agentique",
@@ -2336,6 +2403,7 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-production-feedback-loop",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
@@ -2345,16 +2413,40 @@
 "ia-x-agent-ia",
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
+"ia-x-forgotten-skills",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-skill-atrophy",
+"ia-x-skills-by-role",
 "ia-x-test-first-with-an-agent",
+"ia-x-workflow-vs-agent"
+],
+"ia-x-agent-with-its-own-name": [
+"ia-x-a-name-per-system",
+"ia-x-agent-ia",
+"ia-x-agent-identity",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-agents-md",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-evaluation-d-agent",
+"ia-x-fix-with-a-date",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-one-agent-before-several",
+"ia-x-review-by-a-second-agent",
+"ia-x-test-first-with-an-agent",
+"ia-x-trial-on-own-cases",
 "ia-x-workflow-vs-agent"
 ],
 "ia-x-agentic-rag": [
@@ -2370,15 +2462,20 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
+],
+"ia-x-agreement-beyond-chance": [
+"ia-x-ai-chips-beyond-gpus"
 ],
 "ia-x-ai-act": [
 "ia-x-ai-act-fines",
@@ -2396,12 +2493,14 @@
 "ia-x-ai-act-fines"
 ],
 "ia-x-ai-chips-beyond-gpus": [
+"ia-x-agreement-beyond-chance",
 "ia-x-gpus-for-deep-learning"
 ],
 "ia-x-ai-disclosure-in-ads": [
 "ia-x-progressive-disclosure"
 ],
 "ia-x-ai-effect": [
+"ia-x-changing-mix-effect",
 "ia-x-eliza-effect"
 ],
 "ia-x-ai-regression": [
@@ -2412,16 +2511,45 @@
 "ia-x-ai-umbrella": [
 "ia-x-jagged-intelligence"
 ],
+"ia-x-alert-with-an-action": [
+"ia-x-alerts-per-real-case"
+],
+"ia-x-alerts-per-real-case": [
+"ia-x-alert-with-an-action",
+"ia-x-cases-from-real-life",
+"ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
+"ia-x-cout-par-token",
+"ia-x-daily-control-cases",
+"ia-x-edge-cases-in-evals",
+"ia-x-one-owner-per-table",
+"ia-x-oversight-with-power",
+"ia-x-paid-seats-real-use",
+"ia-x-same-cases-compared",
+"ia-x-several-tries-per-case",
+"ia-x-tokens-per-second",
+"ia-x-trial-on-own-cases"
+],
+"ia-x-answers-we-never-see": [
+"ia-x-citations-in-answers",
+"ia-x-leaked-answer",
+"ia-x-reused-answer-freshness"
+],
 "ia-x-api-call": [
+"ia-x-awkward-reference-call",
 "ia-x-parallel-tool-calls",
 "ia-x-tool-call-id"
 ],
 "ia-x-appel-d-outil-tool-use": [
+"ia-x-advantage-from-use",
+"ia-x-best-use-of-few-actions",
 "ia-x-commercial-use-terms",
 "ia-x-computer-use",
+"ia-x-data-use-terms",
 "ia-x-dual-use",
 "ia-x-paid-seats-real-use",
 "ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
 "ia-x-strict-tool-use"
 ],
 "ia-x-apprentissage-par-renforcement": [
@@ -2434,9 +2562,18 @@
 "ia-x-supervise-vs-non-supervise",
 "ia-x-transfer-learning"
 ],
+"ia-x-approval-fatigue": [
+"ia-x-approval-that-is-read"
+],
+"ia-x-approval-that-is-read": [
+"ia-x-approval-fatigue"
+],
 "ia-x-arbre-de-decision-foret-aleatoire": [
 "ia-x-automated-decision-right",
-"ia-x-decision-threshold"
+"ia-x-decision-before-metric",
+"ia-x-decision-threshold",
+"ia-x-decision-with-review-date",
+"ia-x-decision-you-can-contest"
 ],
 "ia-x-argument-validation": [
 "ia-x-cross-validation",
@@ -2444,24 +2581,46 @@
 ],
 "ia-x-ask-me-questions-first": [
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
 "ia-x-costly-problem-first",
 "ia-x-documents-before-the-question",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
 ],
 "ia-x-asking-for-quotes-first": [
 "ia-x-ask-me-questions-first",
+"ia-x-cheap-first-cascade",
 "ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-assets-you-keep": [
+"ia-x-attention-is-all-you-need",
+"ia-x-decision-you-can-contest",
+"ia-x-people-you-can-sway",
+"ia-x-responsibility-stays"
 ],
 "ia-x-assistant-de-code-vibe-coding": [
 "ia-x-assistant-ia-generaliste",
@@ -2478,7 +2637,12 @@
 ],
 "ia-x-attention-is-all-you-need": [
 "ia-attention-mechanism",
-"ia-x-multi-head-attention"
+"ia-x-assets-you-keep",
+"ia-x-decision-you-can-contest",
+"ia-x-multi-head-attention",
+"ia-x-needs-before-demos",
+"ia-x-people-you-can-sway",
+"ia-x-responsibility-stays"
 ],
 "ia-x-audience-in-the-prompt": [
 "ia-negative-prompt",
@@ -2502,14 +2666,19 @@
 "ia-x-xml-tags-in-prompts"
 ],
 "ia-x-auto-critique": [
-"ia-x-self-consistency"
+"ia-x-self-consistency",
+"ia-x-self-hosting-fill-rate"
 ],
 "ia-x-automated-decision-right": [
 "ia-x-arbre-de-decision-foret-aleatoire",
 "ia-x-automated-tests",
+"ia-x-decision-before-metric",
 "ia-x-decision-threshold",
+"ia-x-decision-with-review-date",
+"ia-x-decision-you-can-contest",
 "ia-x-likeness-rights",
-"ia-x-right-altitude"
+"ia-x-right-altitude",
+"ia-x-right-tool-per-step"
 ],
 "ia-x-automated-tests": [
 "ia-x-automated-decision-right"
@@ -2533,6 +2702,7 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automation-bias",
 "ia-x-automation-vs-ai",
@@ -2542,6 +2712,7 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
@@ -2551,6 +2722,21 @@
 "ia-x-automation-vs-ai",
 "ia-x-automatisation-marketing-par-agents"
 ],
+"ia-x-autonomy-earned-in-steps": [
+"ia-x-right-tool-per-step",
+"ia-x-side-by-side-steps"
+],
+"ia-x-average-hides-group": [
+"ia-x-fair-comparison-group",
+"ia-x-regression-to-the-average"
+],
+"ia-x-awkward-reference-call": [
+"ia-x-api-call",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-parallel-tool-calls",
+"ia-x-path-references",
+"ia-x-tool-call-id"
+],
 "ia-x-backpropagation-revival": [
 "ia-backpropagation"
 ],
@@ -2558,6 +2744,7 @@
 "ia-x-clear-task-statement",
 "ia-x-cost-per-solved-task",
 "ia-x-good-tasks-for-ai",
+"ia-x-keys-for-the-task",
 "ia-x-scheduled-ai-tasks",
 "ia-x-unforgiving-task"
 ],
@@ -2584,18 +2771,39 @@
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
 "ia-x-human-review-cost",
-"ia-x-maximum-iterations"
+"ia-x-maximum-iterations",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs"
+],
+"ia-x-behavior-not-facts": [
+"ia-emergent-behavior",
+"ia-x-verification-des-sources-usage-pro"
 ],
 "ia-x-benchmark": [
 "ia-x-benchmark-contamination"
 ],
 "ia-x-benchmark-contamination": [
 "ia-x-benchmark"
+],
+"ia-x-best-use-of-few-actions": [
+"ia-few-shot",
+"ia-x-advantage-from-use",
+"ia-x-appel-d-outil-tool-use",
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-data-use-terms",
+"ia-x-dual-use",
+"ia-x-few-perfect-examples",
+"ia-x-paid-seats-real-use",
+"ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
+"ia-x-strict-tool-use"
 ],
 "ia-x-bibliotheque-de-prompts": [
 "ia-x-template-de-prompt-equipe"
@@ -2634,18 +2842,53 @@
 "ia-x-template-de-prompt-equipe",
 "ia-x-xml-tags-in-prompts"
 ],
+"ia-x-calendar-of-rules": [
+"ia-x-rule-based-system",
+"ia-x-rules-on-one-page",
+"ia-x-rules-outside-the-model",
+"ia-x-same-embedding-model-rule",
+"ia-x-stop-rule-in-advance"
+],
 "ia-x-camera-language": [
 "ia-small-language-model-slm",
 "ia-vision-language-model",
 "ia-x-llm-plain",
 "ia-x-tokens-and-languages"
 ],
+"ia-x-capability-vs-reliability": [
+"ia-x-multiplied-reliability"
+],
+"ia-x-cases-from-real-life": [
+"ia-x-alerts-per-real-case",
+"ia-x-daily-control-cases",
+"ia-x-edge-cases-in-evals",
+"ia-x-oversight-with-power",
+"ia-x-paid-seats-real-use",
+"ia-x-same-cases-compared",
+"ia-x-several-tries-per-case",
+"ia-x-trial-on-own-cases"
+],
+"ia-x-causes-not-culprits": [
+"ia-x-clue-not-cause"
+],
 "ia-x-chain-of-thought": [
 "ia-x-modele-de-raisonnement",
 "ia-x-supply-chain-risk"
 ],
+"ia-x-changing-mix-effect": [
+"ia-x-ai-effect",
+"ia-x-changing-requests",
+"ia-x-eliza-effect"
+],
+"ia-x-changing-requests": [
+"ia-x-changing-mix-effect",
+"ia-x-pull-request",
+"ia-x-request-timeout",
+"ia-x-requests-in-progress"
+],
 "ia-x-charte-usage-ia-donnees-confidentielles": [
-"ia-x-usage-object"
+"ia-x-usage-object",
+"ia-x-usage-spending-cap"
 ],
 "ia-x-chat-history": [
 "ia-x-chat-template"
@@ -2659,7 +2902,34 @@
 "ia-x-chatbot-transparency"
 ],
 "ia-x-chatbot-transparency": [
-"ia-x-chatbot-de-support"
+"ia-x-chatbot-de-support",
+"ia-x-saying-it-is-ai"
+],
+"ia-x-cheap-first-cascade": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-checkable-doubt-signal": [
+"ia-x-signals-left-by-users"
+],
+"ia-x-checked-handover": [
+"ia-x-handover-notes",
+"ia-x-handover-to-a-person",
+"ia-x-marked-model-judge"
 ],
 "ia-x-checkpoint": [
 "ia-x-human-checkpoint"
@@ -2681,7 +2951,10 @@
 "ia-x-continuous-batching"
 ],
 "ia-x-citations-in-answers": [
-"ia-x-confabulated-citation"
+"ia-x-answers-we-never-see",
+"ia-x-confabulated-citation",
+"ia-x-leaked-answer",
+"ia-x-reused-answer-freshness"
 ],
 "ia-x-classification-vs-regression": [
 "ia-x-ai-regression",
@@ -2696,11 +2969,22 @@
 "ia-x-bad-tasks-for-ai",
 "ia-x-cost-per-solved-task",
 "ia-x-good-tasks-for-ai",
+"ia-x-keys-for-the-task",
 "ia-x-scheduled-ai-tasks",
 "ia-x-unforgiving-task"
 ],
+"ia-x-clocks-of-the-law": [
+"ia-x-role-under-the-law"
+],
 "ia-x-clonage-de-voix-et-consentement": [
 "ia-x-brand-voice-guide-for-ai"
+],
+"ia-x-closed-workshop": [
+"ia-closed-source-ai",
+"ia-x-modele-ferme-vs-poids-ouverts"
+],
+"ia-x-clue-not-cause": [
+"ia-x-causes-not-culprits"
 ],
 "ia-x-code-grader": [
 "ia-x-content-based-filtering",
@@ -2711,6 +2995,7 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-assistant-de-code-vibe-coding",
 "ia-x-automatisation-marketing-par-agents",
@@ -2718,16 +3003,21 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
 ],
 "ia-x-commercial-use-terms": [
+"ia-x-advantage-from-use",
 "ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
 "ia-x-computer-use",
+"ia-x-data-use-terms",
 "ia-x-dual-use",
 "ia-x-paid-seats-real-use",
 "ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
 "ia-x-strict-tool-use"
 ],
 "ia-x-common-ai-image-flaws": [
@@ -2743,6 +3033,10 @@
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-text-in-images"
 ],
+"ia-x-complete-trace": [
+"ia-x-smallest-complete-system",
+"ia-x-traces-before-cleaning"
+],
 "ia-x-compromis-biais-variance": [
 "ia-algorithmic-bias",
 "ia-bias-ai",
@@ -2750,6 +3044,7 @@
 "ia-x-position-bias"
 ],
 "ia-x-compte-rendu-reunion-ia": [
+"ia-x-handover-notes",
 "ia-x-structured-note-taking"
 ],
 "ia-x-compute-optimal-training": [
@@ -2763,14 +3058,19 @@
 "ia-x-synthetic-training-data",
 "ia-x-test-time-compute",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-x-computer-use": [
+"ia-x-advantage-from-use",
 "ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
 "ia-x-commercial-use-terms",
+"ia-x-data-use-terms",
 "ia-x-dual-use",
 "ia-x-paid-seats-real-use",
 "ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
 "ia-x-strict-tool-use",
 "ia-x-vision-par-ordinateur"
 ],
@@ -2785,6 +3085,7 @@
 ],
 "ia-x-consistency-across-outputs": [
 "ia-output",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-image-de-reference-et-coherence",
 "ia-x-improper-output-handling",
@@ -2819,11 +3120,14 @@
 "ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-cost-budget",
+"ia-x-delay-budget",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-mcp-model-context-protocol",
-"ia-x-rag-vs-long-context"
+"ia-x-rag-vs-long-context",
+"ia-x-three-budgets-first"
 ],
 "ia-x-context-engineering": [
 "ia-in-context-learning",
@@ -2832,6 +3136,7 @@
 "ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-mcp-model-context-protocol",
@@ -2850,6 +3155,7 @@
 "ia-x-context-rot",
 "ia-x-customer-data-in-prompts",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-indirect-injection",
 "ia-x-long-context-models",
@@ -2876,6 +3182,7 @@
 "ia-x-context-rot",
 "ia-x-data-poisoning",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-mcp-model-context-protocol",
@@ -2890,6 +3197,7 @@
 "ia-x-context-in-a-prompt",
 "ia-x-context-poisoning",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-mcp-model-context-protocol",
@@ -2902,6 +3210,12 @@
 "ia-x-continuous-batching": [
 "ia-x-ci"
 ],
+"ia-x-control-to-match-stakes": [
+"ia-x-access-control-in-rag",
+"ia-x-daily-control-cases",
+"ia-x-first-and-last-frame-control",
+"ia-x-length-and-tone-control"
+],
 "ia-x-corpus-d-entrainement": [
 "ia-pre-training",
 "ia-training-data",
@@ -2912,6 +3226,7 @@
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-x-cost-budget": [
@@ -2920,49 +3235,109 @@
 "ia-x-context-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
+"ia-x-delay-budget",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
-"ia-x-human-review-cost"
+"ia-x-human-review-cost",
+"ia-x-three-budgets-first",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs"
 ],
 "ia-x-cost-of-a-conversation": [
 "ia-inference-cost",
 "ia-x-batchs-seeds-et-cout-d-iteration",
 "ia-x-cost-budget",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
-"ia-x-human-review-cost"
+"ia-x-human-review-cost",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs"
 ],
 "ia-x-cost-per-solved-task": [
 "ia-inference-cost",
+"ia-x-alerts-per-real-case",
 "ia-x-bad-tasks-for-ai",
 "ia-x-batchs-seeds-et-cout-d-iteration",
 "ia-x-clear-task-statement",
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
 "ia-x-good-tasks-for-ai",
 "ia-x-human-review-cost",
+"ia-x-keys-for-the-task",
+"ia-x-one-owner-per-table",
 "ia-x-scheduled-ai-tasks",
+"ia-x-several-tries-per-case",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs",
 "ia-x-tokens-per-second",
 "ia-x-unforgiving-task"
+],
+"ia-x-cost-per-success": [
+"ia-inference-cost",
+"ia-x-alerts-per-real-case",
+"ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
+"ia-x-cout-d-entrainement",
+"ia-x-cout-par-token",
+"ia-x-expected-error-cost",
+"ia-x-full-project-cost",
+"ia-x-human-review-cost",
+"ia-x-one-owner-per-table",
+"ia-x-several-tries-per-case",
+"ia-x-success-criteria",
+"ia-x-success-criteria-in-prompt",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs",
+"ia-x-tokens-per-second"
 ],
 "ia-x-costly-problem-first": [
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-costly-side-of-error",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-costly-side-of-error": [
+"ia-x-4xx-vs-5xx",
+"ia-x-costly-problem-first",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-server-side-tools",
+"ia-x-side-by-side-steps",
+"ia-x-silent-side-run",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error",
+"ia-x-word-error-rate"
 ],
 "ia-x-cout-d-entrainement": [
 "ia-inference-cost",
@@ -2974,6 +3349,7 @@
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-par-token",
 "ia-x-droit-d-auteur-et-entrainement",
 "ia-x-expected-error-cost",
@@ -2982,23 +3358,32 @@
 "ia-x-legal-basis-training",
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-x-cout-par-token": [
 "ia-inference-cost",
 "ia-token-limit",
+"ia-x-alerts-per-real-case",
 "ia-x-batchs-seeds-et-cout-d-iteration",
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
 "ia-x-human-review-cost",
 "ia-x-max-tokens",
 "ia-x-next-token-prediction",
+"ia-x-one-owner-per-table",
+"ia-x-several-tries-per-case",
 "ia-x-thinking-tokens",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs",
 "ia-x-time-to-first-token",
 "ia-x-token-embedding",
 "ia-x-token-estimation",
@@ -3033,6 +3418,22 @@
 "ia-x-template-de-prompt-equipe",
 "ia-x-xml-tags-in-prompts"
 ],
+"ia-x-daily-control-cases": [
+"ia-x-access-control-in-rag",
+"ia-x-alerts-per-real-case",
+"ia-x-cases-from-real-life",
+"ia-x-control-to-match-stakes",
+"ia-x-edge-cases-in-evals",
+"ia-x-first-and-last-frame-control",
+"ia-x-length-and-tone-control",
+"ia-x-pilot-to-daily-use",
+"ia-x-same-cases-compared",
+"ia-x-several-tries-per-case",
+"ia-x-trial-on-own-cases"
+],
+"ia-x-data-contract": [
+"ia-x-short-first-contract"
+],
 "ia-x-data-drift": [
 "ia-x-long-output-drift"
 ],
@@ -3046,12 +3447,73 @@
 "ia-x-memory-poisoning",
 "ia-x-tool-poisoning"
 ],
+"ia-x-data-quality": [
+"ia-x-quiet-quality-drop"
+],
+"ia-x-data-use-terms": [
+"ia-x-advantage-from-use",
+"ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-dual-use",
+"ia-x-paid-seats-real-use",
+"ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
+"ia-x-strict-tool-use"
+],
+"ia-x-data-worth-the-effort": [
+"ia-x-reasoning-effort"
+],
 "ia-x-deceptive-alignment": [
 "ia-alignment"
 ],
+"ia-x-decision-before-metric": [
+"ia-x-arbre-de-decision-foret-aleatoire",
+"ia-x-automated-decision-right",
+"ia-x-decision-threshold",
+"ia-x-decision-with-review-date",
+"ia-x-decision-you-can-contest",
+"ia-x-documents-before-the-question",
+"ia-x-fairness-metrics",
+"ia-x-impact-before-launch",
+"ia-x-needs-before-demos",
+"ia-x-one-agent-before-several",
+"ia-x-preview-before-bulk",
+"ia-x-traces-before-cleaning"
+],
 "ia-x-decision-threshold": [
 "ia-x-arbre-de-decision-foret-aleatoire",
-"ia-x-automated-decision-right"
+"ia-x-automated-decision-right",
+"ia-x-decision-before-metric",
+"ia-x-decision-with-review-date",
+"ia-x-decision-you-can-contest",
+"ia-x-threshold-from-costs"
+],
+"ia-x-decision-with-review-date": [
+"ia-x-arbre-de-decision-foret-aleatoire",
+"ia-x-automated-decision-right",
+"ia-x-decision-before-metric",
+"ia-x-decision-threshold",
+"ia-x-decision-you-can-contest",
+"ia-x-diff-review",
+"ia-x-fix-with-a-date",
+"ia-x-human-review-cost",
+"ia-x-review-by-a-second-agent",
+"ia-x-review-mining"
+],
+"ia-x-decision-you-can-contest": [
+"ia-x-arbre-de-decision-foret-aleatoire",
+"ia-x-assets-you-keep",
+"ia-x-attention-is-all-you-need",
+"ia-x-automated-decision-right",
+"ia-x-decision-before-metric",
+"ia-x-decision-threshold",
+"ia-x-decision-with-review-date",
+"ia-x-people-you-can-sway",
+"ia-x-pilot-that-can-fail",
+"ia-x-poisoned-memory",
+"ia-x-responsibility-stays"
 ],
 "ia-x-deep-blue": [
 "ia-x-deep-learning",
@@ -3082,11 +3544,17 @@
 "ia-x-definition-of-done": [
 "ia-x-tool-definition"
 ],
+"ia-x-delay-budget": [
+"ia-x-context-budget",
+"ia-x-cost-budget",
+"ia-x-three-budgets-first"
+],
 "ia-x-detection-de-deepfake": [
 "ia-x-deepfake",
 "ia-x-object-detection"
 ],
 "ia-x-diff-review": [
+"ia-x-decision-with-review-date",
 "ia-x-human-review-cost",
 "ia-x-review-by-a-second-agent",
 "ia-x-review-mining",
@@ -3094,9 +3562,21 @@
 ],
 "ia-x-documents-before-the-question": [
 "ia-x-ask-me-questions-first",
+"ia-x-decision-before-metric",
+"ia-x-documents-to-prune",
+"ia-x-impact-before-launch",
+"ia-x-needs-before-demos",
+"ia-x-one-agent-before-several",
+"ia-x-preview-before-bulk",
+"ia-x-summarizing-long-documents",
+"ia-x-traces-before-cleaning"
+],
+"ia-x-documents-to-prune": [
+"ia-x-documents-before-the-question",
 "ia-x-summarizing-long-documents"
 ],
 "ia-x-dpia": [
+"ia-x-impact-before-launch",
 "ia-x-measuring-ai-marketing-impact"
 ],
 "ia-x-droit-d-auteur-et-entrainement": [
@@ -3110,6 +3590,7 @@
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-x-droits-d-auteur-des-images-generees": [
@@ -3130,30 +3611,60 @@
 "ia-x-verifying-generated-numbers"
 ],
 "ia-x-dry-run": [
-"ia-x-memory-to-run-a-model"
+"ia-x-memory-to-run-a-model",
+"ia-x-silent-side-run"
 ],
 "ia-x-dual-use": [
+"ia-x-advantage-from-use",
 "ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
 "ia-x-commercial-use-terms",
 "ia-x-computer-use",
+"ia-x-data-use-terms",
 "ia-x-paid-seats-real-use",
 "ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
 "ia-x-strict-tool-use"
 ],
 "ia-x-early-stopping": [
 "ia-x-stopping-condition"
 ],
+"ia-x-easy-to-verify-output": [
+"ia-output",
+"ia-x-consistency-across-outputs",
+"ia-x-format-de-sortie",
+"ia-x-improper-output-handling",
+"ia-x-iterating-on-an-output",
+"ia-x-liability-for-ai-output",
+"ia-x-long-output-drift",
+"ia-x-structured-outputs",
+"ia-x-structured-vs-free-output",
+"ia-x-verification-des-sources-usage-pro"
+],
 "ia-x-edge-ai": [
-"ia-x-edge-cases-in-evals"
+"ia-x-edge-cases-in-evals",
+"ia-x-edge-or-commodity"
 ],
 "ia-x-edge-cases-in-evals": [
+"ia-x-alerts-per-real-case",
+"ia-x-cases-from-real-life",
+"ia-x-daily-control-cases",
 "ia-x-edge-ai",
+"ia-x-edge-or-commodity",
 "ia-x-eval",
 "ia-x-eval-sample-size",
-"ia-x-eval-saturation"
+"ia-x-eval-saturation",
+"ia-x-same-cases-compared",
+"ia-x-several-tries-per-case",
+"ia-x-trial-on-own-cases"
+],
+"ia-x-edge-or-commodity": [
+"ia-x-edge-ai",
+"ia-x-edge-cases-in-evals"
 ],
 "ia-x-eliza-effect": [
-"ia-x-ai-effect"
+"ia-x-ai-effect",
+"ia-x-changing-mix-effect"
 ],
 "ia-x-embedding": [
 "ia-x-embedding-dimensions",
@@ -3174,23 +3685,35 @@
 ],
 "ia-x-env-api-key": [
 "ia-api-key",
-"ia-x-prompt-template-variables"
+"ia-x-prompt-template-variables",
+"ia-x-stand-in-variable"
 ],
 "ia-x-error-analysis": [
 "ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
 "ia-x-error-as-tool-result",
 "ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
 "ia-x-retrieval-vs-generation-errors",
 "ia-x-spreadsheet-analysis-with-ai",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error",
 "ia-x-word-error-rate"
 ],
 "ia-x-error-as-tool-result": [
 "ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
 "ia-x-error-analysis",
 "ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
+"ia-x-path-and-result",
 "ia-x-retrieval-vs-generation-errors",
+"ia-x-tool-errors-that-help",
 "ia-x-tool-result",
 "ia-x-tool-result-clearing",
+"ia-x-who-pays-for-the-error",
 "ia-x-word-error-rate"
 ],
 "ia-x-eval": [
@@ -3210,22 +3733,36 @@
 "ia-x-eval",
 "ia-x-eval-sample-size"
 ],
+"ia-x-evaluation-at-every-change": [
+"ia-x-evaluation-d-agent",
+"ia-x-jeu-d-evaluation",
+"ia-x-offline-vs-online-eval",
+"ia-x-one-change-at-a-time"
+],
 "ia-x-evaluation-d-agent": [
 "ia-x-agent-ia",
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
+"ia-x-evaluation-at-every-change",
 "ia-x-jeu-d-evaluation",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
 "ia-x-offline-vs-online-eval",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
+],
+"ia-x-example-selection": [
+"ia-x-few-perfect-examples",
+"ia-x-machine-made-examples",
+"ia-x-useful-next-example"
 ],
 "ia-x-expected-error-cost": [
 "ia-inference-cost",
@@ -3234,20 +3771,33 @@
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
+"ia-x-costly-side-of-error",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
 "ia-x-error-analysis",
 "ia-x-error-as-tool-result",
+"ia-x-fatal-error-apart",
 "ia-x-full-project-cost",
 "ia-x-human-review-cost",
+"ia-x-judge-error-correction",
+"ia-x-misuse-to-be-expected",
 "ia-x-retrieval-vs-generation-errors",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error",
 "ia-x-word-error-rate"
 ],
 "ia-x-expert-systems": [
+"ia-x-a-name-per-system",
 "ia-x-high-risk-ai-system",
 "ia-x-prompt-systeme",
 "ia-x-rule-based-system",
-"ia-x-system-card"
+"ia-x-smallest-complete-system",
+"ia-x-system-card",
+"ia-x-system-of-record",
+"ia-x-two-experts-agree"
 ],
 "ia-x-explore-plan-code-commit": [
 "ia-x-git-commit"
@@ -3255,8 +3805,56 @@
 "ia-x-face-recognition": [
 "ia-x-hugging-face"
 ],
+"ia-x-failure-imagined-first": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-costly-problem-first",
+"ia-x-failure-reading-session",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-letter-counting-failures",
+"ia-x-margin-of-failure",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-failure-reading-session": [
+"ia-x-failure-imagined-first",
+"ia-x-fresh-session-vs-continue",
+"ia-x-letter-counting-failures",
+"ia-x-margin-of-failure"
+],
 "ia-x-fair-comparison-group": [
+"ia-x-average-hides-group",
 "ia-x-pairwise-comparison"
+],
+"ia-x-fairness-metrics": [
+"ia-x-decision-before-metric"
+],
+"ia-x-fallback-model": [
+"ia-x-independent-fallback"
+],
+"ia-x-fatal-error-apart": [
+"ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-expected-error-cost",
+"ia-x-judge-error-correction",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-three-powers-apart",
+"ia-x-tool-errors-that-help",
+"ia-x-unusual-days-apart",
+"ia-x-who-pays-for-the-error",
+"ia-x-word-error-rate"
 ],
 "ia-x-feature-scaling": [
 "ia-x-features-et-labels",
@@ -3273,10 +3871,18 @@
 "ia-x-context-in-a-prompt",
 "ia-x-context-poisoning",
 "ia-x-context-rot",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-mcp-model-context-protocol",
 "ia-x-rag-vs-long-context"
+],
+"ia-x-few-perfect-examples": [
+"ia-few-shot",
+"ia-x-best-use-of-few-actions",
+"ia-x-example-selection",
+"ia-x-machine-made-examples",
+"ia-x-useful-next-example"
 ],
 "ia-x-filtrage-collaboratif": [
 "ia-x-content-based-filtering",
@@ -3293,31 +3899,116 @@
 "ia-x-access-control-in-rag",
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-control-to-match-stakes",
 "ia-x-costly-problem-first",
+"ia-x-daily-control-cases",
+"ia-x-failure-imagined-first",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-length-and-tone-control",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
 ],
 "ia-x-first-draft-vs-final": [
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
 "ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-first-honest-message": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-fix-the-context-first",
+"ia-x-messages-roles",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-fix-the-context-first": [
+"ia-in-context-learning",
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-context-budget",
+"ia-x-context-engineering",
+"ia-x-context-in-a-prompt",
+"ia-x-context-poisoning",
+"ia-x-context-rot",
+"ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
+"ia-x-fenetre-de-contexte",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-with-a-date",
+"ia-x-in-weights-vs-in-context",
+"ia-x-long-context-models",
+"ia-x-mcp-model-context-protocol",
+"ia-x-rag-vs-long-context",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-fix-with-a-date": [
+"ia-x-a-name-per-system",
+"ia-x-agent-with-its-own-name",
+"ia-x-decision-with-review-date",
+"ia-x-fix-the-context-first",
+"ia-x-simpler-fix-first"
 ],
 "ia-x-flattering-pilot": [
 "ia-x-pilot-that-can-fail",
 "ia-x-pilot-to-daily-use"
 ],
+"ia-x-forecast-with-a-range": [
+"ia-x-leaning-forecast",
+"ia-x-naive-forecast-to-beat",
+"ia-x-range-not-a-promise"
+],
+"ia-x-forgotten-skills": [
+"ia-x-agent-skill",
+"ia-x-skill-atrophy",
+"ia-x-skills-by-role"
+],
 "ia-x-format-de-sortie": [
 "ia-output",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
 "ia-x-liability-for-ai-output",
@@ -3325,6 +4016,9 @@
 "ia-x-structured-outputs",
 "ia-x-structured-vs-free-output",
 "ia-x-verification-des-sources-usage-pro"
+],
+"ia-x-fresh-session-vs-continue": [
+"ia-x-failure-reading-session"
 ],
 "ia-x-frontier-model": [
 "ia-x-frontier-safety-framework"
@@ -3334,18 +4028,26 @@
 "ia-x-frontier-model",
 "ia-x-safety-classifier"
 ],
+"ia-x-frozen-model-version": [
+"ia-x-model-retirement",
+"ia-x-pinned-model-version",
+"ia-x-versions-that-go-together"
+],
 "ia-x-full-project-cost": [
 "ia-inference-cost",
 "ia-x-batchs-seeds-et-cout-d-iteration",
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
 "ia-x-expected-error-cost",
 "ia-x-human-review-cost",
 "ia-x-instructions-personnalisees-memoire-projets",
-"ia-x-project-instructions"
+"ia-x-project-instructions",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs"
 ],
 "ia-x-garde-fous-guardrails": [
 "ia-safety-guardrails"
@@ -3369,10 +4071,20 @@
 "ia-x-git-commit": [
 "ia-x-explore-plan-code-commit"
 ],
+"ia-x-golden-dataset": [
+"ia-x-one-owner-per-table"
+],
+"ia-x-good-enough-in-suite": [
+"ia-creative-suite-ai",
+"ia-x-good-tasks-for-ai",
+"ia-x-ia-suite-bureautique"
+],
 "ia-x-good-tasks-for-ai": [
 "ia-x-bad-tasks-for-ai",
 "ia-x-clear-task-statement",
 "ia-x-cost-per-solved-task",
+"ia-x-good-enough-in-suite",
+"ia-x-keys-for-the-task",
 "ia-x-scheduled-ai-tasks",
 "ia-x-unforgiving-task"
 ],
@@ -3396,12 +4108,32 @@
 "ia-x-greedy-decoding": [
 "ia-x-speculative-decoding"
 ],
+"ia-x-handover-notes": [
+"ia-x-checked-handover",
+"ia-x-compte-rendu-reunion-ia",
+"ia-x-handover-to-a-person",
+"ia-x-structured-note-taking"
+],
+"ia-x-handover-to-a-person": [
+"ia-x-access-follows-the-person",
+"ia-x-checked-handover",
+"ia-x-handover-notes",
+"ia-x-one-person-leads"
+],
+"ia-x-hidden-uses": [
+"ia-x-register-of-ai-uses",
+"ia-x-uses-ruled-out"
+],
 "ia-x-high-risk-ai-system": [
+"ia-x-a-name-per-system",
 "ia-x-expert-systems",
 "ia-x-prompt-systeme",
+"ia-x-risk-that-remains",
 "ia-x-rule-based-system",
+"ia-x-smallest-complete-system",
 "ia-x-supply-chain-risk",
 "ia-x-system-card",
+"ia-x-system-of-record",
 "ia-x-value-feasibility-risk"
 ],
 "ia-x-hugging-face": [
@@ -3425,22 +4157,28 @@
 "ia-x-cost-budget",
 "ia-x-cost-of-a-conversation",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-d-entrainement",
 "ia-x-cout-par-token",
+"ia-x-decision-with-review-date",
 "ia-x-diff-review",
 "ia-x-expected-error-cost",
 "ia-x-full-project-cost",
 "ia-x-humain-dans-la-boucle",
 "ia-x-human-checkpoint",
 "ia-x-review-by-a-second-agent",
-"ia-x-review-mining"
+"ia-x-review-mining",
+"ia-x-three-year-cost",
+"ia-x-threshold-from-costs"
 ],
 "ia-x-ia-suite-bureautique": [
 "ia-creative-suite-ai",
-"ia-x-assistant-ia-generaliste"
+"ia-x-assistant-ia-generaliste",
+"ia-x-good-enough-in-suite"
 ],
 "ia-x-image-de-reference-et-coherence": [
 "ia-text-to-image",
+"ia-x-awkward-reference-call",
 "ia-x-choisir-son-generateur-d-image",
 "ia-x-common-ai-image-flaws",
 "ia-x-consistency-across-outputs",
@@ -3496,9 +4234,21 @@
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-text-in-images"
 ],
+"ia-x-impact-before-launch": [
+"ia-x-decision-before-metric",
+"ia-x-documents-before-the-question",
+"ia-x-dpia",
+"ia-x-lancement-de-chatgpt",
+"ia-x-measuring-ai-marketing-impact",
+"ia-x-needs-before-demos",
+"ia-x-one-agent-before-several",
+"ia-x-preview-before-bulk",
+"ia-x-traces-before-cleaning"
+],
 "ia-x-improper-output-handling": [
 "ia-output",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-iterating-on-an-output",
 "ia-x-liability-for-ai-output",
@@ -3515,6 +4265,7 @@
 "ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-knowledge-cutoff",
 "ia-x-long-context-models",
 "ia-x-mcp-model-context-protocol",
@@ -3522,6 +4273,10 @@
 "ia-x-open-weights-licence",
 "ia-x-poids-weights",
 "ia-x-rag-vs-long-context"
+],
+"ia-x-independent-fallback": [
+"ia-x-fallback-model",
+"ia-x-split-the-independent"
 ],
 "ia-x-indirect-injection": [
 "ia-negative-prompt",
@@ -3557,12 +4312,14 @@
 "ia-x-memoire-d-agent",
 "ia-x-memory-poisoning",
 "ia-x-memory-to-run-a-model",
+"ia-x-poisoned-memory",
 "ia-x-project-instructions",
 "ia-x-right-altitude"
 ],
 "ia-x-iterating-on-an-output": [
 "ia-output",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-liability-for-ai-output",
@@ -3578,12 +4335,31 @@
 "ia-x-prompt-injection"
 ],
 "ia-x-jeu-d-evaluation": [
+"ia-x-evaluation-at-every-change",
 "ia-x-evaluation-d-agent",
 "ia-x-offline-vs-online-eval",
+"ia-x-overused-test-set",
 "ia-x-stop-rule-in-advance"
 ],
 "ia-x-judge-calibration": [
-"ia-x-llm-judge"
+"ia-x-judge-error-correction",
+"ia-x-llm-judge",
+"ia-x-marked-model-judge"
+],
+"ia-x-judge-error-correction": [
+"ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-calibration",
+"ia-x-llm-judge",
+"ia-x-marked-model-judge",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error",
+"ia-x-word-error-rate"
 ],
 "ia-x-just-in-time": [
 "ia-x-contextual-retrieval",
@@ -3595,8 +4371,36 @@
 "ia-x-time-to-first-token",
 "ia-x-tool-search"
 ],
+"ia-x-keys-for-the-task": [
+"ia-x-bad-tasks-for-ai",
+"ia-x-clear-task-statement",
+"ia-x-cost-per-solved-task",
+"ia-x-good-tasks-for-ai",
+"ia-x-primary-and-foreign-keys",
+"ia-x-scheduled-ai-tasks",
+"ia-x-unforgiving-task"
+],
+"ia-x-knock-out-criterion": [
+"ia-x-tdm-opt-out",
+"ia-x-uses-ruled-out"
+],
 "ia-x-knowledge-cutoff": [
 "ia-x-in-weights-vs-in-context"
+],
+"ia-x-lancement-de-chatgpt": [
+"ia-x-impact-before-launch"
+],
+"ia-x-lead-scoring-with-ai": [
+"ia-x-one-person-leads"
+],
+"ia-x-leaked-answer": [
+"ia-x-answers-we-never-see",
+"ia-x-citations-in-answers",
+"ia-x-reused-answer-freshness"
+],
+"ia-x-leaning-forecast": [
+"ia-x-forecast-with-a-range",
+"ia-x-naive-forecast-to-beat"
 ],
 "ia-x-learning-rate": [
 "ia-in-context-learning",
@@ -3613,12 +4417,14 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
 "ia-x-evaluation-d-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
@@ -3633,15 +4439,24 @@
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-x-length-and-tone-control": [
 "ia-x-access-control-in-rag",
+"ia-x-control-to-match-stakes",
+"ia-x-daily-control-cases",
 "ia-x-first-and-last-frame-control"
+],
+"ia-x-letter-counting-failures": [
+"ia-x-failure-imagined-first",
+"ia-x-failure-reading-session",
+"ia-x-margin-of-failure"
 ],
 "ia-x-liability-for-ai-output": [
 "ia-output",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
@@ -3652,11 +4467,17 @@
 ],
 "ia-x-likeness-rights": [
 "ia-x-automated-decision-right",
-"ia-x-right-altitude"
+"ia-x-right-altitude",
+"ia-x-right-tool-per-step"
+],
+"ia-x-living-service-owner": [
+"ia-x-one-owner-per-table"
 ],
 "ia-x-llm-judge": [
 "ia-x-judge-calibration",
-"ia-x-llm-plain"
+"ia-x-judge-error-correction",
+"ia-x-llm-plain",
+"ia-x-marked-model-judge"
 ],
 "ia-x-llm-plain": [
 "ia-small-language-model-slm",
@@ -3676,6 +4497,7 @@
 "ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-output-drift",
 "ia-x-mcp-model-context-protocol",
@@ -3686,6 +4508,7 @@
 "ia-output",
 "ia-x-consistency-across-outputs",
 "ia-x-data-drift",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
@@ -3700,15 +4523,41 @@
 "ia-x-loss-curves": [
 "ia-loss-function"
 ],
+"ia-x-lost-in-the-middle": [
+"ia-x-adapted-middle-path"
+],
 "ia-x-machine-learning-plain": [
 "ia-in-context-learning",
 "ia-x-apprentissage-par-renforcement",
 "ia-x-deep-learning",
 "ia-x-gpus-for-deep-learning",
 "ia-x-learning-rate",
+"ia-x-machine-made-examples",
 "ia-x-rl-verifiable-rewards",
 "ia-x-supervise-vs-non-supervise",
 "ia-x-transfer-learning"
+],
+"ia-x-machine-made-examples": [
+"ia-x-example-selection",
+"ia-x-few-perfect-examples",
+"ia-x-machine-learning-plain",
+"ia-x-promise-to-users",
+"ia-x-useful-next-example"
+],
+"ia-x-margin-around-score": [
+"ia-x-margin-of-failure"
+],
+"ia-x-margin-of-failure": [
+"ia-x-failure-imagined-first",
+"ia-x-failure-reading-session",
+"ia-x-letter-counting-failures",
+"ia-x-margin-around-score"
+],
+"ia-x-marked-model-judge": [
+"ia-x-checked-handover",
+"ia-x-judge-calibration",
+"ia-x-judge-error-correction",
+"ia-x-llm-judge"
 ],
 "ia-x-matrice-de-confusion": [
 "ia-x-mixed-precision",
@@ -3744,6 +4593,7 @@
 "ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-mcp-host-client-server",
@@ -3779,12 +4629,14 @@
 ],
 "ia-x-measuring-ai-marketing-impact": [
 "ia-x-dpia",
+"ia-x-impact-before-launch",
 "ia-x-measuring-time-saved"
 ],
 "ia-x-measuring-time-saved": [
 "ia-x-just-in-time",
 "ia-x-measuring-ai-marketing-impact",
 "ia-x-one-change-at-a-time",
+"ia-x-progress-saved",
 "ia-x-test-time-compute",
 "ia-x-time-capacity-cash",
 "ia-x-time-to-first-token"
@@ -3794,6 +4646,7 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
@@ -3803,6 +4656,8 @@
 "ia-x-memory-poisoning",
 "ia-x-memory-to-run-a-model",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
+"ia-x-poisoned-memory",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
@@ -3813,13 +4668,16 @@
 "ia-x-instructions-personnalisees-memoire-projets",
 "ia-x-memoire-d-agent",
 "ia-x-memory-to-run-a-model",
+"ia-x-poisoned-memory",
 "ia-x-tool-poisoning"
 ],
 "ia-x-memory-to-run-a-model": [
 "ia-x-dry-run",
 "ia-x-instructions-personnalisees-memoire-projets",
 "ia-x-memoire-d-agent",
-"ia-x-memory-poisoning"
+"ia-x-memory-poisoning",
+"ia-x-poisoned-memory",
+"ia-x-silent-side-run"
 ],
 "ia-x-mention-de-marque": [
 "ia-x-brand-voice-guide-for-ai"
@@ -3831,7 +4689,10 @@
 "ia-x-verifying-generated-numbers"
 ],
 "ia-x-messages-roles": [
-"ia-x-role-persona"
+"ia-x-first-honest-message",
+"ia-x-role-persona",
+"ia-x-role-under-the-law",
+"ia-x-skills-by-role"
 ],
 "ia-x-meta-ai-et-llama": [
 "ia-x-meta-prompting"
@@ -3856,7 +4717,11 @@
 "ia-x-legal-basis-training",
 "ia-x-synthetic-training-data",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
+],
+"ia-x-misuse-to-be-expected": [
+"ia-x-expected-error-cost"
 ],
 "ia-x-mixed-precision": [
 "ia-x-matrice-de-confusion"
@@ -3864,8 +4729,17 @@
 "ia-x-model-card": [
 "ia-x-system-card"
 ],
+"ia-x-model-outside-reach": [
+"ia-x-repair-the-harm",
+"ia-x-say-what-to-do",
+"ia-x-split-the-independent",
+"ia-x-what-counts-as-incident",
+"ia-x-who-decides-what"
+],
 "ia-x-model-retirement": [
-"ia-x-pinned-model-version"
+"ia-x-frozen-model-version",
+"ia-x-pinned-model-version",
+"ia-x-versions-that-go-together"
 ],
 "ia-x-model-routing": [
 "ia-x-routing-pattern"
@@ -3886,6 +4760,7 @@
 "ia-x-modele-ferme-vs-poids-ouverts": [
 "ia-closed-source-ai",
 "ia-open-source-ai",
+"ia-x-closed-workshop",
 "ia-x-in-weights-vs-in-context",
 "ia-x-open-weights-licence",
 "ia-x-poids-weights"
@@ -3895,6 +4770,7 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
@@ -3902,6 +4778,7 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-head-attention",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent",
 "ia-x-workflow-vs-agent"
@@ -3910,6 +4787,13 @@
 "ia-attention-mechanism",
 "ia-x-attention-is-all-you-need",
 "ia-x-multi-agents"
+],
+"ia-x-multiplied-reliability": [
+"ia-x-capability-vs-reliability"
+],
+"ia-x-naive-forecast-to-beat": [
+"ia-x-forecast-with-a-range",
+"ia-x-leaning-forecast"
 ],
 "ia-x-native-image-generation": [
 "ia-text-to-image",
@@ -3926,31 +4810,113 @@
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-text-in-images"
 ],
+"ia-x-needs-before-demos": [
+"ia-x-attention-is-all-you-need",
+"ia-x-decision-before-metric",
+"ia-x-documents-before-the-question",
+"ia-x-impact-before-launch",
+"ia-x-one-agent-before-several",
+"ia-x-preview-before-bulk",
+"ia-x-traces-before-cleaning"
+],
 "ia-x-next-token-prediction": [
 "ia-token-limit",
 "ia-x-cout-par-token",
 "ia-x-max-tokens",
+"ia-x-overruled-predictions",
+"ia-x-prediction-that-fulfils",
+"ia-x-prediction-with-a-lever",
 "ia-x-thinking-tokens",
 "ia-x-time-to-first-token",
 "ia-x-token-embedding",
 "ia-x-token-estimation",
 "ia-x-tokens-and-languages",
-"ia-x-tokens-per-second"
+"ia-x-tokens-per-second",
+"ia-x-useful-next-example"
 ],
 "ia-x-object-detection": [
 "ia-x-detection-de-deepfake",
 "ia-x-usage-object"
 ],
 "ia-x-offline-vs-online-eval": [
+"ia-x-evaluation-at-every-change",
 "ia-x-evaluation-d-agent",
 "ia-x-jeu-d-evaluation"
 ],
+"ia-x-one-agent-before-several": [
+"ia-x-agent-ia",
+"ia-x-agent-identity",
+"ia-x-agent-loop-code",
+"ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
+"ia-x-agents-md",
+"ia-x-automatisation-marketing-par-agents",
+"ia-x-coding-agent",
+"ia-x-decision-before-metric",
+"ia-x-documents-before-the-question",
+"ia-x-evaluation-d-agent",
+"ia-x-impact-before-launch",
+"ia-x-least-privilege-agent",
+"ia-x-memoire-d-agent",
+"ia-x-multi-agents",
+"ia-x-needs-before-demos",
+"ia-x-one-change-at-a-time",
+"ia-x-one-hand-on-the-pen",
+"ia-x-one-owner-per-table",
+"ia-x-one-person-leads",
+"ia-x-preview-before-bulk",
+"ia-x-review-by-a-second-agent",
+"ia-x-rules-on-one-page",
+"ia-x-several-barriers",
+"ia-x-several-tries-per-case",
+"ia-x-test-first-with-an-agent",
+"ia-x-traces-before-cleaning",
+"ia-x-workflow-vs-agent"
+],
 "ia-x-one-change-at-a-time": [
+"ia-x-evaluation-at-every-change",
 "ia-x-just-in-time",
 "ia-x-measuring-time-saved",
+"ia-x-one-agent-before-several",
+"ia-x-one-hand-on-the-pen",
+"ia-x-one-owner-per-table",
+"ia-x-one-person-leads",
+"ia-x-rules-on-one-page",
 "ia-x-test-time-compute",
 "ia-x-time-capacity-cash",
 "ia-x-time-to-first-token"
+],
+"ia-x-one-hand-on-the-pen": [
+"ia-x-one-agent-before-several",
+"ia-x-one-change-at-a-time",
+"ia-x-one-owner-per-table",
+"ia-x-one-person-leads",
+"ia-x-rules-on-one-page"
+],
+"ia-x-one-owner-per-table": [
+"ia-x-alerts-per-real-case",
+"ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
+"ia-x-cout-par-token",
+"ia-x-golden-dataset",
+"ia-x-living-service-owner",
+"ia-x-one-agent-before-several",
+"ia-x-one-change-at-a-time",
+"ia-x-one-hand-on-the-pen",
+"ia-x-one-person-leads",
+"ia-x-rules-on-one-page",
+"ia-x-several-tries-per-case",
+"ia-x-tokens-per-second"
+],
+"ia-x-one-person-leads": [
+"ia-x-access-follows-the-person",
+"ia-x-handover-to-a-person",
+"ia-x-lead-scoring-with-ai",
+"ia-x-one-agent-before-several",
+"ia-x-one-change-at-a-time",
+"ia-x-one-hand-on-the-pen",
+"ia-x-one-owner-per-table",
+"ia-x-rules-on-one-page"
 ],
 "ia-x-open-weights-licence": [
 "ia-open-source-ai",
@@ -3962,12 +4928,34 @@
 "ia-x-meta-prompting",
 "ia-x-role-persona"
 ],
+"ia-x-overruled-predictions": [
+"ia-x-next-token-prediction",
+"ia-x-prediction-that-fulfils",
+"ia-x-prediction-with-a-lever"
+],
+"ia-x-oversight-with-power": [
+"ia-x-alerts-per-real-case",
+"ia-x-cases-from-real-life",
+"ia-x-paid-seats-real-use",
+"ia-x-three-powers-apart"
+],
+"ia-x-overused-test-set": [
+"ia-x-jeu-d-evaluation",
+"ia-x-stop-rule-in-advance"
+],
 "ia-x-paid-seats-real-use": [
+"ia-x-advantage-from-use",
+"ia-x-alerts-per-real-case",
 "ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
+"ia-x-cases-from-real-life",
 "ia-x-commercial-use-terms",
 "ia-x-computer-use",
+"ia-x-data-use-terms",
 "ia-x-dual-use",
+"ia-x-oversight-with-power",
 "ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data",
 "ia-x-strict-tool-use"
 ],
 "ia-x-pairwise-comparison": [
@@ -3979,11 +4967,44 @@
 ],
 "ia-x-parallel-tool-calls": [
 "ia-x-api-call",
+"ia-x-awkward-reference-call",
 "ia-x-parallel-thinking",
 "ia-x-tool-call-id"
 ],
+"ia-x-path-and-result": [
+"ia-x-adapted-middle-path",
+"ia-x-error-as-tool-result",
+"ia-x-path-references",
+"ia-x-tool-result",
+"ia-x-tool-result-clearing"
+],
 "ia-x-path-references": [
-"ia-x-image-de-reference-et-coherence"
+"ia-x-adapted-middle-path",
+"ia-x-awkward-reference-call",
+"ia-x-image-de-reference-et-coherence",
+"ia-x-path-and-result"
+],
+"ia-x-people-able-to-follow": [
+"ia-x-access-follows-the-person",
+"ia-x-people-who-stay",
+"ia-x-people-you-can-sway"
+],
+"ia-x-people-who-stay": [
+"ia-x-people-able-to-follow",
+"ia-x-people-you-can-sway",
+"ia-x-responsibility-stays",
+"ia-x-who-decides-what",
+"ia-x-who-pays-for-the-error"
+],
+"ia-x-people-you-can-sway": [
+"ia-x-assets-you-keep",
+"ia-x-attention-is-all-you-need",
+"ia-x-decision-you-can-contest",
+"ia-x-people-able-to-follow",
+"ia-x-people-who-stay",
+"ia-x-pilot-that-can-fail",
+"ia-x-poisoned-memory",
+"ia-x-responsibility-stays"
 ],
 "ia-x-permission-mode": [
 "ia-x-permission-to-say-i-dont-know"
@@ -4000,32 +5021,62 @@
 "ia-x-synthetic-training-data"
 ],
 "ia-x-pilot-that-can-fail": [
+"ia-x-decision-you-can-contest",
 "ia-x-flattering-pilot",
-"ia-x-pilot-to-daily-use"
+"ia-x-people-you-can-sway",
+"ia-x-pilot-to-daily-use",
+"ia-x-poisoned-memory"
 ],
 "ia-x-pilot-to-daily-use": [
+"ia-x-advantage-from-use",
 "ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
 "ia-x-commercial-use-terms",
 "ia-x-computer-use",
+"ia-x-daily-control-cases",
+"ia-x-data-use-terms",
 "ia-x-dual-use",
 "ia-x-flattering-pilot",
 "ia-x-paid-seats-real-use",
 "ia-x-pilot-that-can-fail",
+"ia-x-second-use-of-data",
 "ia-x-strict-tool-use"
 ],
 "ia-x-pinned-model-version": [
-"ia-x-model-retirement"
+"ia-x-frozen-model-version",
+"ia-x-model-retirement",
+"ia-x-versions-that-go-together"
 ],
 "ia-x-poids-weights": [
 "ia-x-in-weights-vs-in-context",
 "ia-x-modele-ferme-vs-poids-ouverts",
 "ia-x-open-weights-licence"
 ],
+"ia-x-poisoned-memory": [
+"ia-x-decision-you-can-contest",
+"ia-x-instructions-personnalisees-memoire-projets",
+"ia-x-memoire-d-agent",
+"ia-x-memory-poisoning",
+"ia-x-memory-to-run-a-model",
+"ia-x-people-you-can-sway",
+"ia-x-pilot-that-can-fail"
+],
 "ia-x-position-bias": [
 "ia-algorithmic-bias",
 "ia-bias-ai",
 "ia-x-automation-bias",
 "ia-x-compromis-biais-variance"
+],
+"ia-x-prediction-that-fulfils": [
+"ia-x-next-token-prediction",
+"ia-x-overruled-predictions",
+"ia-x-prediction-with-a-lever",
+"ia-x-training-pays-back"
+],
+"ia-x-prediction-with-a-lever": [
+"ia-x-next-token-prediction",
+"ia-x-overruled-predictions",
+"ia-x-prediction-that-fulfils"
 ],
 "ia-x-predictive-vs-generative-ai": [
 "ia-x-generative-ai",
@@ -4037,10 +5088,26 @@
 "ia-x-geo-generative-engine-optimization",
 "ia-x-predictive-vs-generative-ai"
 ],
+"ia-x-preview-before-bulk": [
+"ia-x-decision-before-metric",
+"ia-x-documents-before-the-question",
+"ia-x-impact-before-launch",
+"ia-x-needs-before-demos",
+"ia-x-one-agent-before-several",
+"ia-x-traces-before-cleaning"
+],
+"ia-x-primary-and-foreign-keys": [
+"ia-x-keys-for-the-task"
+],
 "ia-x-production-feedback-loop": [
 "ia-x-agent-loop-code",
 "ia-x-boucle-agentique",
 "ia-x-humain-dans-la-boucle"
+],
+"ia-x-progress-saved": [
+"ia-x-measuring-time-saved",
+"ia-x-requests-in-progress",
+"ia-x-way-back-in-minutes"
 ],
 "ia-x-progressive-disclosure": [
 "ia-x-ai-disclosure-in-ads"
@@ -4051,6 +5118,10 @@
 "ia-x-instruction-hierarchy",
 "ia-x-instructions-personnalisees-memoire-projets",
 "ia-x-right-altitude"
+],
+"ia-x-promise-to-users": [
+"ia-x-machine-made-examples",
+"ia-x-range-not-a-promise"
 ],
 "ia-x-prompt-injection": [
 "ia-negative-prompt",
@@ -4120,6 +5191,7 @@
 "ia-negative-prompt",
 "ia-prompt-chaining",
 "ia-prompt-library",
+"ia-x-a-name-per-system",
 "ia-x-audience-in-the-prompt",
 "ia-x-cache-de-prompt",
 "ia-x-context-in-a-prompt",
@@ -4135,9 +5207,11 @@
 "ia-x-prompt-versioning",
 "ia-x-prompt-vs-model-limits",
 "ia-x-rule-based-system",
+"ia-x-smallest-complete-system",
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-success-criteria-in-prompt",
 "ia-x-system-card",
+"ia-x-system-of-record",
 "ia-x-template-de-prompt-equipe",
 "ia-x-xml-tags-in-prompts"
 ],
@@ -4159,6 +5233,7 @@
 "ia-x-prompt-systeme",
 "ia-x-prompt-versioning",
 "ia-x-prompt-vs-model-limits",
+"ia-x-stand-in-variable",
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-success-criteria-in-prompt",
 "ia-x-template-de-prompt-equipe",
@@ -4209,7 +5284,12 @@
 "ia-x-xml-tags-in-prompts"
 ],
 "ia-x-pull-request": [
-"ia-x-request-timeout"
+"ia-x-changing-requests",
+"ia-x-request-timeout",
+"ia-x-requests-in-progress"
+],
+"ia-x-quiet-quality-drop": [
+"ia-x-data-quality"
 ],
 "ia-x-rag-vs-fine-tuning": [
 "ia-fine-tuning",
@@ -4231,12 +5311,17 @@
 "ia-x-context-poisoning",
 "ia-x-context-rot",
 "ia-x-fenetre-de-contexte",
+"ia-x-fix-the-context-first",
 "ia-x-in-weights-vs-in-context",
 "ia-x-long-context-models",
 "ia-x-long-output-drift",
 "ia-x-mcp-model-context-protocol",
 "ia-x-rag-vs-fine-tuning",
 "ia-x-summarizing-long-documents"
+],
+"ia-x-range-not-a-promise": [
+"ia-x-forecast-with-a-range",
+"ia-x-promise-to-users"
 ],
 "ia-x-rate-limit-retry": [
 "ia-token-limit",
@@ -4249,6 +5334,7 @@
 "ia-x-token-embedding"
 ],
 "ia-x-reasoning-effort": [
+"ia-x-data-worth-the-effort",
 "ia-x-modele-de-raisonnement",
 "ia-x-reasoning-models-history",
 "ia-x-unfaithful-reasoning"
@@ -4266,6 +5352,10 @@
 "ia-x-deep-learning",
 "ia-x-gpus-for-deep-learning"
 ],
+"ia-x-register-of-ai-uses": [
+"ia-x-hidden-uses",
+"ia-x-uses-ruled-out"
+],
 "ia-x-regression-lineaire-logistique": [
 "ia-x-ai-regression",
 "ia-x-classification-vs-regression",
@@ -4273,6 +5363,7 @@
 ],
 "ia-x-regression-to-the-average": [
 "ia-x-ai-regression",
+"ia-x-average-hides-group",
 "ia-x-classification-vs-regression",
 "ia-x-regression-lineaire-logistique"
 ],
@@ -4283,53 +5374,94 @@
 "ia-x-enum-parameter",
 "ia-x-sampling"
 ],
+"ia-x-repair-the-harm": [
+"ia-x-model-outside-reach"
+],
 "ia-x-reproduce-the-bug-first": [
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
 "ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
 ],
 "ia-x-request-timeout": [
-"ia-x-pull-request"
+"ia-x-changing-requests",
+"ia-x-pull-request",
+"ia-x-requests-in-progress"
+],
+"ia-x-requests-in-progress": [
+"ia-x-changing-requests",
+"ia-x-progress-saved",
+"ia-x-pull-request",
+"ia-x-request-timeout"
 ],
 "ia-x-reseau-convolutif": [
 "ia-neural-network"
 ],
+"ia-x-responsibility-stays": [
+"ia-x-assets-you-keep",
+"ia-x-attention-is-all-you-need",
+"ia-x-decision-you-can-contest",
+"ia-x-people-who-stay",
+"ia-x-people-you-can-sway"
+],
 "ia-x-retrieval-vs-generation-errors": [
 "ia-x-4xx-vs-5xx",
 "ia-x-contextual-retrieval",
+"ia-x-costly-side-of-error",
 "ia-x-error-analysis",
 "ia-x-error-as-tool-result",
 "ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
 "ia-x-generation-video",
+"ia-x-judge-error-correction",
 "ia-x-just-in-time",
 "ia-x-native-image-generation",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error",
 "ia-x-word-error-rate"
+],
+"ia-x-reused-answer-freshness": [
+"ia-x-answers-we-never-see",
+"ia-x-citations-in-answers",
+"ia-x-leaked-answer"
 ],
 "ia-x-review-by-a-second-agent": [
 "ia-x-agent-ia",
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
+"ia-x-decision-with-review-date",
 "ia-x-diff-review",
 "ia-x-evaluation-d-agent",
 "ia-x-human-review-cost",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-mining",
+"ia-x-second-use-of-data",
 "ia-x-test-first-with-an-agent",
 "ia-x-tokens-per-second",
 "ia-x-workflow-vs-agent"
 ],
 "ia-x-review-mining": [
+"ia-x-decision-with-review-date",
 "ia-x-diff-review",
 "ia-x-human-review-cost",
 "ia-x-review-by-a-second-agent",
@@ -4345,7 +5477,21 @@
 "ia-x-instruction-hierarchy",
 "ia-x-instructions-personnalisees-memoire-projets",
 "ia-x-likeness-rights",
-"ia-x-project-instructions"
+"ia-x-project-instructions",
+"ia-x-right-tool-per-step"
+],
+"ia-x-right-tool-per-step": [
+"ia-x-a-name-per-system",
+"ia-x-automated-decision-right",
+"ia-x-autonomy-earned-in-steps",
+"ia-x-likeness-rights",
+"ia-x-right-altitude",
+"ia-x-side-by-side-steps"
+],
+"ia-x-risk-that-remains": [
+"ia-x-high-risk-ai-system",
+"ia-x-supply-chain-risk",
+"ia-x-value-feasibility-risk"
 ],
 "ia-x-rl-verifiable-rewards": [
 "ia-in-context-learning",
@@ -4364,31 +5510,78 @@
 "ia-x-messages-roles",
 "ia-x-meta-prompting",
 "ia-x-over-prompting",
-"ia-x-persona-synthetique"
+"ia-x-persona-synthetique",
+"ia-x-role-under-the-law",
+"ia-x-skills-by-role"
+],
+"ia-x-role-under-the-law": [
+"ia-x-clocks-of-the-law",
+"ia-x-messages-roles",
+"ia-x-role-persona",
+"ia-x-skills-by-role",
+"ia-x-trial-on-own-cases"
 ],
 "ia-x-routing-pattern": [
 "ia-x-model-routing"
 ],
 "ia-x-rule-based-system": [
+"ia-x-a-name-per-system",
+"ia-x-calendar-of-rules",
 "ia-x-code-grader",
 "ia-x-content-based-filtering",
 "ia-x-expert-systems",
 "ia-x-high-risk-ai-system",
 "ia-x-prompt-systeme",
+"ia-x-rules-on-one-page",
+"ia-x-rules-outside-the-model",
 "ia-x-same-embedding-model-rule",
+"ia-x-smallest-complete-system",
 "ia-x-stop-rule-in-advance",
-"ia-x-system-card"
+"ia-x-system-card",
+"ia-x-system-of-record"
+],
+"ia-x-rules-on-one-page": [
+"ia-x-calendar-of-rules",
+"ia-x-one-agent-before-several",
+"ia-x-one-change-at-a-time",
+"ia-x-one-hand-on-the-pen",
+"ia-x-one-owner-per-table",
+"ia-x-one-person-leads",
+"ia-x-rule-based-system",
+"ia-x-rules-outside-the-model",
+"ia-x-same-embedding-model-rule",
+"ia-x-stop-rule-in-advance"
+],
+"ia-x-rules-outside-the-model": [
+"ia-x-calendar-of-rules",
+"ia-x-rule-based-system",
+"ia-x-rules-on-one-page",
+"ia-x-same-embedding-model-rule",
+"ia-x-stop-rule-in-advance"
 ],
 "ia-x-safety-classifier": [
 "ia-safety-guardrails",
 "ia-x-classifier-free-guidance",
 "ia-x-frontier-safety-framework"
 ],
+"ia-x-same-cases-compared": [
+"ia-x-alerts-per-real-case",
+"ia-x-cases-from-real-life",
+"ia-x-daily-control-cases",
+"ia-x-edge-cases-in-evals",
+"ia-x-same-embedding-model-rule",
+"ia-x-several-tries-per-case",
+"ia-x-trial-on-own-cases"
+],
 "ia-x-same-embedding-model-rule": [
+"ia-x-calendar-of-rules",
 "ia-x-embedding",
 "ia-x-embedding-dimensions",
 "ia-x-re-embedding",
 "ia-x-rule-based-system",
+"ia-x-rules-on-one-page",
+"ia-x-rules-outside-the-model",
+"ia-x-same-cases-compared",
 "ia-x-stop-rule-in-advance",
 "ia-x-token-embedding"
 ],
@@ -4397,19 +5590,47 @@
 "ia-x-removed-sampling-parameters"
 ],
 "ia-x-say-what-to-do": [
-"ia-x-permission-to-say-i-dont-know"
+"ia-x-model-outside-reach",
+"ia-x-permission-to-say-i-dont-know",
+"ia-x-split-the-independent",
+"ia-x-what-counts-as-incident",
+"ia-x-who-decides-what"
+],
+"ia-x-saying-it-is-ai": [
+"ia-x-accuracy-of-saying-no",
+"ia-x-chatbot-transparency"
 ],
 "ia-x-scheduled-ai-tasks": [
 "ia-x-bad-tasks-for-ai",
 "ia-x-clear-task-statement",
 "ia-x-cost-per-solved-task",
 "ia-x-good-tasks-for-ai",
+"ia-x-keys-for-the-task",
 "ia-x-unforgiving-task"
+],
+"ia-x-second-use-of-data": [
+"ia-x-advantage-from-use",
+"ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
+"ia-x-commercial-use-terms",
+"ia-x-computer-use",
+"ia-x-data-use-terms",
+"ia-x-dual-use",
+"ia-x-paid-seats-real-use",
+"ia-x-pilot-to-daily-use",
+"ia-x-review-by-a-second-agent",
+"ia-x-strict-tool-use",
+"ia-x-tokens-per-second"
 ],
 "ia-x-self-consistency": [
 "ia-x-auto-critique",
 "ia-x-consistency-across-outputs",
-"ia-x-image-de-reference-et-coherence"
+"ia-x-image-de-reference-et-coherence",
+"ia-x-self-hosting-fill-rate"
+],
+"ia-x-self-hosting-fill-rate": [
+"ia-x-auto-critique",
+"ia-x-self-consistency"
 ],
 "ia-x-sending-an-image": [
 "ia-text-to-image",
@@ -4430,33 +5651,132 @@
 "ia-x-untrusted-mcp"
 ],
 "ia-x-server-side-tools": [
+"ia-x-costly-side-of-error",
 "ia-x-mcp-host-client-server",
 "ia-x-server-sent-events",
+"ia-x-side-by-side-steps",
+"ia-x-silent-side-run",
 "ia-x-untrusted-mcp"
 ],
+"ia-x-several-barriers": [
+"ia-x-one-agent-before-several",
+"ia-x-several-tries-per-case"
+],
+"ia-x-several-tries-per-case": [
+"ia-x-alerts-per-real-case",
+"ia-x-cases-from-real-life",
+"ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
+"ia-x-cout-par-token",
+"ia-x-daily-control-cases",
+"ia-x-edge-cases-in-evals",
+"ia-x-one-agent-before-several",
+"ia-x-one-owner-per-table",
+"ia-x-same-cases-compared",
+"ia-x-several-barriers",
+"ia-x-tokens-per-second",
+"ia-x-trial-on-own-cases"
+],
+"ia-x-short-first-contract": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-costly-problem-first",
+"ia-x-data-contract",
+"ia-x-failure-imagined-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-lived-credentials",
+"ia-x-short-tool-list",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
 "ia-x-short-lived-credentials": [
-"ia-x-content-credentials"
+"ia-x-content-credentials",
+"ia-x-short-first-contract",
+"ia-x-short-tool-list"
+],
+"ia-x-short-tool-list": [
+"ia-x-short-first-contract",
+"ia-x-short-lived-credentials"
 ],
 "ia-x-shot-list": [
 "ia-few-shot",
 "ia-zero-shot"
 ],
+"ia-x-side-by-side-steps": [
+"ia-x-autonomy-earned-in-steps",
+"ia-x-costly-side-of-error",
+"ia-x-right-tool-per-step",
+"ia-x-server-side-tools",
+"ia-x-silent-side-run"
+],
+"ia-x-signals-left-by-users": [
+"ia-x-checkable-doubt-signal"
+],
+"ia-x-silent-side-run": [
+"ia-x-costly-side-of-error",
+"ia-x-dry-run",
+"ia-x-memory-to-run-a-model",
+"ia-x-server-side-tools",
+"ia-x-side-by-side-steps"
+],
 "ia-x-simpler-fix-first": [
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
 "ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-fix-with-a-date",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-test-first-with-an-agent",
-"ia-x-time-to-first-token"
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
 ],
 "ia-x-skill-atrophy": [
-"ia-x-agent-skill"
+"ia-x-agent-skill",
+"ia-x-forgotten-skills",
+"ia-x-skills-by-role"
+],
+"ia-x-skills-by-role": [
+"ia-x-agent-skill",
+"ia-x-forgotten-skills",
+"ia-x-messages-roles",
+"ia-x-role-persona",
+"ia-x-role-under-the-law",
+"ia-x-skill-atrophy"
+],
+"ia-x-slowest-responses": [
+"ia-x-tool-response-size",
+"ia-x-truncated-response"
 ],
 "ia-x-small-diffs": [
 "ia-small-language-model-slm",
 "ia-x-diff-review"
+],
+"ia-x-smallest-complete-system": [
+"ia-x-a-name-per-system",
+"ia-x-complete-trace",
+"ia-x-expert-systems",
+"ia-x-high-risk-ai-system",
+"ia-x-prompt-systeme",
+"ia-x-rule-based-system",
+"ia-x-system-card",
+"ia-x-system-of-record"
 ],
 "ia-x-spec": [
 "ia-x-specification-gaming"
@@ -4470,11 +5790,28 @@
 "ia-x-speech-to-text": [
 "ia-x-synthese-vocale"
 ],
+"ia-x-split-by-source": [
+"ia-closed-source-ai",
+"ia-open-source-ai",
+"ia-x-split-the-independent"
+],
+"ia-x-split-the-independent": [
+"ia-x-independent-fallback",
+"ia-x-model-outside-reach",
+"ia-x-say-what-to-do",
+"ia-x-split-by-source",
+"ia-x-what-counts-as-incident",
+"ia-x-who-decides-what"
+],
 "ia-x-spreadsheet-analysis-with-ai": [
 "ia-x-error-analysis"
 ],
 "ia-x-stable-prefix": [
 "ia-x-cache-de-prompt"
+],
+"ia-x-stand-in-variable": [
+"ia-x-env-api-key",
+"ia-x-prompt-template-variables"
 ],
 "ia-x-state-space-models": [
 "ia-latent-space"
@@ -4490,24 +5827,38 @@
 "ia-x-untrusted-mcp"
 ],
 "ia-x-stop-reason": [
-"ia-x-stop-rule-in-advance"
+"ia-x-stop-rule-in-advance",
+"ia-x-stop-the-bleeding"
 ],
 "ia-x-stop-rule-in-advance": [
+"ia-x-calendar-of-rules",
 "ia-x-jeu-d-evaluation",
+"ia-x-overused-test-set",
 "ia-x-rule-based-system",
+"ia-x-rules-on-one-page",
+"ia-x-rules-outside-the-model",
 "ia-x-same-embedding-model-rule",
-"ia-x-stop-reason"
+"ia-x-stop-reason",
+"ia-x-stop-the-bleeding"
+],
+"ia-x-stop-the-bleeding": [
+"ia-x-stop-reason",
+"ia-x-stop-rule-in-advance"
 ],
 "ia-x-stopping-condition": [
 "ia-x-early-stopping"
 ],
 "ia-x-strict-tool-use": [
+"ia-x-advantage-from-use",
 "ia-x-appel-d-outil-tool-use",
+"ia-x-best-use-of-few-actions",
 "ia-x-commercial-use-terms",
 "ia-x-computer-use",
+"ia-x-data-use-terms",
 "ia-x-dual-use",
 "ia-x-paid-seats-real-use",
-"ia-x-pilot-to-daily-use"
+"ia-x-pilot-to-daily-use",
+"ia-x-second-use-of-data"
 ],
 "ia-x-structure-d-un-prompt-d-image": [
 "ia-negative-prompt",
@@ -4543,12 +5894,14 @@
 ],
 "ia-x-structured-note-taking": [
 "ia-x-compte-rendu-reunion-ia",
+"ia-x-handover-notes",
 "ia-x-structured-outputs",
 "ia-x-structured-vs-free-output"
 ],
 "ia-x-structured-outputs": [
 "ia-output",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
@@ -4562,6 +5915,7 @@
 "ia-output",
 "ia-x-classifier-free-guidance",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
@@ -4572,7 +5926,9 @@
 "ia-x-verification-des-sources-usage-pro"
 ],
 "ia-x-success-criteria": [
-"ia-x-success-criteria-in-prompt"
+"ia-x-cost-per-success",
+"ia-x-success-criteria-in-prompt",
+"ia-x-yes-or-no-criteria"
 ],
 "ia-x-success-criteria-in-prompt": [
 "ia-negative-prompt",
@@ -4581,6 +5937,7 @@
 "ia-x-audience-in-the-prompt",
 "ia-x-cache-de-prompt",
 "ia-x-context-in-a-prompt",
+"ia-x-cost-per-success",
 "ia-x-customer-data-in-prompts",
 "ia-x-indirect-injection",
 "ia-x-mcp-tools-resources-prompts",
@@ -4594,10 +5951,12 @@
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-success-criteria",
 "ia-x-template-de-prompt-equipe",
-"ia-x-xml-tags-in-prompts"
+"ia-x-xml-tags-in-prompts",
+"ia-x-yes-or-no-criteria"
 ],
 "ia-x-summarizing-long-documents": [
 "ia-x-documents-before-the-question",
+"ia-x-documents-to-prune",
 "ia-x-long-context-models",
 "ia-x-long-output-drift",
 "ia-x-rag-vs-long-context"
@@ -4613,9 +5972,16 @@
 "ia-x-rl-verifiable-rewards",
 "ia-x-transfer-learning"
 ],
+"ia-x-supplier-after-signing": [
+"ia-x-supplier-dependence"
+],
+"ia-x-supplier-dependence": [
+"ia-x-supplier-after-signing"
+],
 "ia-x-supply-chain-risk": [
 "ia-x-chain-of-thought",
 "ia-x-high-risk-ai-system",
+"ia-x-risk-that-remains",
 "ia-x-value-feasibility-risk"
 ],
 "ia-x-synthese-vocale": [
@@ -4639,17 +6005,32 @@
 "ia-x-persona-synthetique",
 "ia-x-synthetic-media",
 "ia-x-train-validation-test",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
 ],
 "ia-x-system-card": [
+"ia-x-a-name-per-system",
 "ia-x-expert-systems",
 "ia-x-high-risk-ai-system",
 "ia-x-model-card",
 "ia-x-prompt-systeme",
-"ia-x-rule-based-system"
+"ia-x-rule-based-system",
+"ia-x-smallest-complete-system",
+"ia-x-system-of-record"
+],
+"ia-x-system-of-record": [
+"ia-x-a-name-per-system",
+"ia-x-expert-systems",
+"ia-x-high-risk-ai-system",
+"ia-x-prompt-systeme",
+"ia-x-rule-based-system",
+"ia-x-smallest-complete-system",
+"ia-x-system-card"
 ],
 "ia-x-tdm-opt-out": [
-"ia-x-review-mining"
+"ia-x-knock-out-criterion",
+"ia-x-review-mining",
+"ia-x-uses-ruled-out"
 ],
 "ia-x-template-de-prompt-equipe": [
 "ia-negative-prompt",
@@ -4679,22 +6060,32 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
 "ia-x-automatisation-marketing-par-agents",
+"ia-x-cheap-first-cascade",
 "ia-x-coding-agent",
 "ia-x-costly-problem-first",
 "ia-x-evaluation-d-agent",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-reproduce-the-bug-first",
 "ia-x-review-by-a-second-agent",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
+"ia-x-three-budgets-first",
 "ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first",
 "ia-x-workflow-vs-agent"
 ],
 "ia-x-test-time-compute": [
@@ -4733,6 +6124,67 @@
 "ia-x-tokens-and-languages",
 "ia-x-tokens-per-second"
 ],
+"ia-x-three-budgets-first": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-context-budget",
+"ia-x-cost-budget",
+"ia-x-costly-problem-first",
+"ia-x-delay-budget",
+"ia-x-failure-imagined-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-powers-apart",
+"ia-x-three-year-cost",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
+],
+"ia-x-three-powers-apart": [
+"ia-x-fatal-error-apart",
+"ia-x-oversight-with-power",
+"ia-x-three-budgets-first",
+"ia-x-three-year-cost",
+"ia-x-unusual-days-apart"
+],
+"ia-x-three-year-cost": [
+"ia-inference-cost",
+"ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
+"ia-x-cout-d-entrainement",
+"ia-x-cout-par-token",
+"ia-x-expected-error-cost",
+"ia-x-full-project-cost",
+"ia-x-human-review-cost",
+"ia-x-three-budgets-first",
+"ia-x-three-powers-apart",
+"ia-x-threshold-from-costs"
+],
+"ia-x-threshold-from-costs": [
+"ia-inference-cost",
+"ia-x-batchs-seeds-et-cout-d-iteration",
+"ia-x-cost-budget",
+"ia-x-cost-of-a-conversation",
+"ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
+"ia-x-cout-d-entrainement",
+"ia-x-cout-par-token",
+"ia-x-decision-threshold",
+"ia-x-expected-error-cost",
+"ia-x-full-project-cost",
+"ia-x-human-review-cost",
+"ia-x-three-year-cost"
+],
 "ia-x-time-capacity-cash": [
 "ia-x-just-in-time",
 "ia-x-measuring-time-saved",
@@ -4744,25 +6196,33 @@
 "ia-token-limit",
 "ia-x-ask-me-questions-first",
 "ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
 "ia-x-costly-problem-first",
 "ia-x-cout-par-token",
+"ia-x-failure-imagined-first",
 "ia-x-first-and-last-frame-control",
 "ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
 "ia-x-just-in-time",
 "ia-x-max-tokens",
 "ia-x-measuring-time-saved",
 "ia-x-next-token-prediction",
 "ia-x-one-change-at-a-time",
 "ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
 "ia-x-simpler-fix-first",
 "ia-x-test-first-with-an-agent",
 "ia-x-test-time-compute",
 "ia-x-thinking-tokens",
+"ia-x-three-budgets-first",
 "ia-x-time-capacity-cash",
 "ia-x-token-embedding",
 "ia-x-token-estimation",
 "ia-x-tokens-and-languages",
-"ia-x-tokens-per-second"
+"ia-x-tokens-per-second",
+"ia-x-two-experts-agree",
+"ia-x-undoable-first"
 ],
 "ia-x-token-embedding": [
 "ia-token-limit",
@@ -4807,11 +6267,16 @@
 ],
 "ia-x-tokens-per-second": [
 "ia-token-limit",
+"ia-x-alerts-per-real-case",
 "ia-x-cost-per-solved-task",
+"ia-x-cost-per-success",
 "ia-x-cout-par-token",
 "ia-x-max-tokens",
 "ia-x-next-token-prediction",
+"ia-x-one-owner-per-table",
 "ia-x-review-by-a-second-agent",
+"ia-x-second-use-of-data",
+"ia-x-several-tries-per-case",
 "ia-x-thinking-tokens",
 "ia-x-time-to-first-token",
 "ia-x-token-embedding",
@@ -4820,10 +6285,23 @@
 ],
 "ia-x-tool-call-id": [
 "ia-x-api-call",
+"ia-x-awkward-reference-call",
 "ia-x-parallel-tool-calls"
 ],
 "ia-x-tool-definition": [
 "ia-x-definition-of-done"
+],
+"ia-x-tool-errors-that-help": [
+"ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-who-pays-for-the-error",
+"ia-x-word-error-rate"
 ],
 "ia-x-tool-poisoning": [
 "ia-x-context-poisoning",
@@ -4833,18 +6311,30 @@
 "ia-x-tool-response-size": [
 "ia-x-batch-size",
 "ia-x-eval-sample-size",
+"ia-x-slowest-responses",
 "ia-x-truncated-response"
 ],
 "ia-x-tool-result": [
 "ia-x-error-as-tool-result",
+"ia-x-path-and-result",
 "ia-x-tool-result-clearing"
 ],
 "ia-x-tool-result-clearing": [
 "ia-x-error-as-tool-result",
+"ia-x-path-and-result",
 "ia-x-tool-result"
 ],
 "ia-x-tool-search": [
 "ia-x-just-in-time"
+],
+"ia-x-traces-before-cleaning": [
+"ia-x-complete-trace",
+"ia-x-decision-before-metric",
+"ia-x-documents-before-the-question",
+"ia-x-impact-before-launch",
+"ia-x-needs-before-demos",
+"ia-x-one-agent-before-several",
+"ia-x-preview-before-bulk"
 ],
 "ia-x-train-validation-test": [
 "ia-pre-training",
@@ -4858,7 +6348,23 @@
 "ia-x-legal-basis-training",
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
+"ia-x-training-pays-back",
 "ia-x-training-vs-using"
+],
+"ia-x-training-pays-back": [
+"ia-pre-training",
+"ia-training-data",
+"ia-x-compute-optimal-training",
+"ia-x-corpus-d-entrainement",
+"ia-x-cout-d-entrainement",
+"ia-x-droit-d-auteur-et-entrainement",
+"ia-x-legal-basis-training",
+"ia-x-mid-training",
+"ia-x-prediction-that-fulfils",
+"ia-x-synthetic-training-data",
+"ia-x-train-validation-test",
+"ia-x-training-vs-using",
+"ia-x-who-pays-for-the-error"
 ],
 "ia-x-training-vs-using": [
 "ia-pre-training",
@@ -4870,7 +6376,8 @@
 "ia-x-legal-basis-training",
 "ia-x-mid-training",
 "ia-x-synthetic-training-data",
-"ia-x-train-validation-test"
+"ia-x-train-validation-test",
+"ia-x-training-pays-back"
 ],
 "ia-x-transfer-learning": [
 "ia-in-context-learning",
@@ -4882,8 +6389,56 @@
 "ia-x-rl-verifiable-rewards",
 "ia-x-supervise-vs-non-supervise"
 ],
+"ia-x-trial-on-own-cases": [
+"ia-x-agent-with-its-own-name",
+"ia-x-alerts-per-real-case",
+"ia-x-cases-from-real-life",
+"ia-x-daily-control-cases",
+"ia-x-edge-cases-in-evals",
+"ia-x-role-under-the-law",
+"ia-x-same-cases-compared",
+"ia-x-several-tries-per-case"
+],
 "ia-x-truncated-response": [
+"ia-x-slowest-responses",
 "ia-x-tool-response-size"
+],
+"ia-x-two-experts-agree": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-costly-problem-first",
+"ia-x-expert-systems",
+"ia-x-failure-imagined-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-undoable-first"
+],
+"ia-x-undoable-first": [
+"ia-x-ask-me-questions-first",
+"ia-x-asking-for-quotes-first",
+"ia-x-cheap-first-cascade",
+"ia-x-costly-problem-first",
+"ia-x-failure-imagined-first",
+"ia-x-first-and-last-frame-control",
+"ia-x-first-draft-vs-final",
+"ia-x-first-honest-message",
+"ia-x-fix-the-context-first",
+"ia-x-reproduce-the-bug-first",
+"ia-x-short-first-contract",
+"ia-x-simpler-fix-first",
+"ia-x-test-first-with-an-agent",
+"ia-x-three-budgets-first",
+"ia-x-time-to-first-token",
+"ia-x-two-experts-agree"
 ],
 "ia-x-unfaithful-reasoning": [
 "ia-x-modele-de-raisonnement",
@@ -4895,6 +6450,7 @@
 "ia-x-clear-task-statement",
 "ia-x-cost-per-solved-task",
 "ia-x-good-tasks-for-ai",
+"ia-x-keys-for-the-task",
 "ia-x-scheduled-ai-tasks"
 ],
 "ia-x-untrusted-mcp": [
@@ -4905,12 +6461,34 @@
 "ia-x-server-side-tools",
 "ia-x-stateless-mcp"
 ],
+"ia-x-unusual-days-apart": [
+"ia-x-fatal-error-apart",
+"ia-x-three-powers-apart"
+],
 "ia-x-usage-object": [
 "ia-x-charte-usage-ia-donnees-confidentielles",
-"ia-x-object-detection"
+"ia-x-object-detection",
+"ia-x-usage-spending-cap"
+],
+"ia-x-usage-spending-cap": [
+"ia-x-charte-usage-ia-donnees-confidentielles",
+"ia-x-usage-object"
+],
+"ia-x-useful-next-example": [
+"ia-x-example-selection",
+"ia-x-few-perfect-examples",
+"ia-x-machine-made-examples",
+"ia-x-next-token-prediction"
+],
+"ia-x-uses-ruled-out": [
+"ia-x-hidden-uses",
+"ia-x-knock-out-criterion",
+"ia-x-register-of-ai-uses",
+"ia-x-tdm-opt-out"
 ],
 "ia-x-value-feasibility-risk": [
 "ia-x-high-risk-ai-system",
+"ia-x-risk-that-remains",
 "ia-x-supply-chain-risk"
 ],
 "ia-x-vanishing-gradient": [
@@ -4919,7 +6497,9 @@
 ],
 "ia-x-verification-des-sources-usage-pro": [
 "ia-output",
+"ia-x-behavior-not-facts",
 "ia-x-consistency-across-outputs",
+"ia-x-easy-to-verify-output",
 "ia-x-format-de-sortie",
 "ia-x-improper-output-handling",
 "ia-x-iterating-on-an-output",
@@ -4932,6 +6512,11 @@
 "ia-x-contenu-genere-par-ia-et-seo",
 "ia-x-droits-d-auteur-des-images-generees",
 "ia-x-mention-genere-par-ia"
+],
+"ia-x-versions-that-go-together": [
+"ia-x-frozen-model-version",
+"ia-x-model-retirement",
+"ia-x-pinned-model-version"
 ],
 "ia-x-vision-par-ordinateur": [
 "ia-vision-language-model",
@@ -4946,17 +6531,54 @@
 "ia-x-watermarking": [
 "ia-x-content-credentials"
 ],
+"ia-x-way-back-in-minutes": [
+"ia-x-progress-saved"
+],
 "ia-x-web-search-assistant": [
 "ia-x-assistant-de-code-vibe-coding",
 "ia-x-assistant-ia-generaliste",
 "ia-x-base-model-vs-assistant"
 ],
-"ia-x-word-error-rate": [
+"ia-x-what-counts-as-incident": [
+"ia-x-model-outside-reach",
+"ia-x-say-what-to-do",
+"ia-x-split-the-independent",
+"ia-x-who-decides-what"
+],
+"ia-x-who-decides-what": [
+"ia-x-model-outside-reach",
+"ia-x-people-who-stay",
+"ia-x-say-what-to-do",
+"ia-x-split-the-independent",
+"ia-x-what-counts-as-incident",
+"ia-x-who-pays-for-the-error"
+],
+"ia-x-who-pays-for-the-error": [
 "ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
 "ia-x-error-analysis",
 "ia-x-error-as-tool-result",
 "ia-x-expected-error-cost",
-"ia-x-retrieval-vs-generation-errors"
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
+"ia-x-people-who-stay",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-tool-errors-that-help",
+"ia-x-training-pays-back",
+"ia-x-who-decides-what",
+"ia-x-word-error-rate"
+],
+"ia-x-word-error-rate": [
+"ia-x-4xx-vs-5xx",
+"ia-x-costly-side-of-error",
+"ia-x-error-analysis",
+"ia-x-error-as-tool-result",
+"ia-x-expected-error-cost",
+"ia-x-fatal-error-apart",
+"ia-x-judge-error-correction",
+"ia-x-retrieval-vs-generation-errors",
+"ia-x-tool-errors-that-help",
+"ia-x-who-pays-for-the-error"
 ],
 "ia-x-workflow-vs-agent": [
 "ia-agentic-workflow",
@@ -4964,6 +6586,7 @@
 "ia-x-agent-identity",
 "ia-x-agent-loop-code",
 "ia-x-agent-skill",
+"ia-x-agent-with-its-own-name",
 "ia-x-agents-md",
 "ia-x-automatisation-marketing-par-agents",
 "ia-x-coding-agent",
@@ -4971,6 +6594,7 @@
 "ia-x-least-privilege-agent",
 "ia-x-memoire-d-agent",
 "ia-x-multi-agents",
+"ia-x-one-agent-before-several",
 "ia-x-review-by-a-second-agent",
 "ia-x-test-first-with-an-agent"
 ],
@@ -4997,6 +6621,10 @@
 "ia-x-structure-d-un-prompt-d-image",
 "ia-x-success-criteria-in-prompt",
 "ia-x-template-de-prompt-equipe"
+],
+"ia-x-yes-or-no-criteria": [
+"ia-x-success-criteria",
+"ia-x-success-criteria-in-prompt"
 ],
 "ia-zero-party-data": [
 "ia-first-party-data",

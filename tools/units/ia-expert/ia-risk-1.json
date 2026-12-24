@@ -1,0 +1,1153 @@
+{
+ "unit": {
+  "id": "ia-risk-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "AI risks and incidents",
+  "description": "Expert level: anticipating failure, barriers, testing by attack, incident response, honest messages, legal deadlines and lessons"
+ },
+ "cards": [
+  {
+   "slug": "failure-imagined-first",
+   "level": "avance",
+   "term": "Failure imagined first",
+   "definition": "Before launch, bring the team together: \"It is a year from now, and it was a disaster. Tell the story.\" Each person writes alone, then you compare. Fears that nobody dared to voice come out.",
+   "example": "\"A customer followed a wrong piece of advice about their medicine.\" Nobody had listed it.",
+   "alts": [
+    "Imagining that the project has failed in order to list the causes beforehand."
+   ]
+  },
+  {
+   "slug": "rare-but-unbearable",
+   "level": "avance",
+   "term": "Rare but unbearable",
+   "definition": "Multiplying probability by damage is useful for ordinary risks. It misleads for those you could not recover from: a small average hides a possible end. Treat these separately: prevent, reduce or give up.",
+   "example": "1 chance in 1,000 of a €10 million loss: \"€10,000 on average\". But the company would close.",
+   "alts": [
+    "Handling catastrophic risks separately, without diluting them in an average."
+   ]
+  },
+  {
+   "slug": "who-pays-for-the-error",
+   "level": "avance",
+   "term": "Who pays for the error",
+   "definition": "List those who bear the consequences: customers, employees, third parties who use nothing. The one who decides and the one who suffers are rarely the same, and the second is seldom in the meeting.",
+   "example": "The tool saves the bank time. The error falls on the person refused housing.",
+   "alts": [
+    "Identifying the people who suffer the consequences, including those outside the project."
+   ]
+  },
+  {
+   "slug": "misuse-to-be-expected",
+   "level": "avance",
+   "term": "Misuse to be expected",
+   "definition": "Do not only plan for intended use. People will ask your assistant for something else, trust it too much, or try to make it say something shocking. What is foreseeable must be prepared for.",
+   "example": "A recipe assistant is asked: \"Which plants are poisonous?\" It must have an answer ready.",
+   "alts": [
+    "Preparing for predictable uses that the product was not designed for."
+   ]
+  },
+  {
+   "slug": "several-barriers",
+   "level": "avance",
+   "term": "Several barriers in a row",
+   "definition": "No protection is perfect. Line up several of different kinds: limited access, filter, human check, alert. If they fail independently, what gets through is multiplied: 10% × 20% × 5% = 0.1%.",
+   "example": "Three filters based on the same model: a single trick gets through all three.",
+   "alts": [
+    "Combining protections of different kinds so that one failure is not enough."
+   ]
+  },
+  {
+   "slug": "attack-by-friends",
+   "level": "avance",
+   "term": "Attack by friends",
+   "definition": "Before the malicious do so, have the system attacked by people paid to break it: insiders, outsiders, people of the trade. Give them a goal and a time, note everything, correct, start again.",
+   "example": "Goal: obtain another customer’s address. Two days. Success on the third attempt.",
+   "alts": [
+    "Having the system deliberately tested by a team looking for its weaknesses."
+   ]
+  },
+  {
+   "slug": "risk-that-remains",
+   "level": "avance",
+   "term": "The risk that remains",
+   "definition": "After the protections, some risk is left. Write it down, with its size, and have it accepted by a named person who has the power to say no. Otherwise it is the developer who bears it without knowing.",
+   "example": "\"About 3 wrong refunds a month, €100 at most. Accepted by M. Kaya on May 4, for 6 months.\"",
+   "alts": [
+    "Having the risk left after protection formally accepted by someone with authority."
+   ]
+  },
+  {
+   "slug": "what-counts-as-incident",
+   "level": "avance",
+   "term": "What counts as an incident",
+   "definition": "Decide beforehand what triggers the procedure: an answer that harms, data shown to the wrong person, a drop in quality that lasts. Without a definition, everybody hesitates, and hours are lost.",
+   "example": "\"Personal data shown to anyone else, even once: incident, at any hour.\"",
+   "alts": [
+    "Defining before launch the events that set off the emergency procedure."
+   ]
+  },
+  {
+   "slug": "levels-of-severity",
+   "level": "avance",
+   "term": "Levels of severity",
+   "definition": "Three or four levels, defined by effects and not by emotion: how many people, what harm, does it go on? Each level says who is called, within what time, and who may stop the service.",
+   "example": "Level 1: harm to a person or data leak. Called within 15 minutes, day and night.",
+   "alts": [
+    "Ranking incidents by their effects, with a response planned for each rank."
+   ]
+  },
+  {
+   "slug": "stop-the-bleeding",
+   "level": "avance",
+   "term": "Stop the bleeding",
+   "definition": "First limit the damage: cut off the function, not necessarily the whole service. You do not need to know the cause to act. Then ask yourself what is still going on without you: emails, tasks, copies.",
+   "example": "10:12: \"Refunds suspended, the rest continues.\" 10:40: we start looking for the cause.",
+   "alts": [
+    "Containing the damage before looking for the explanation."
+   ]
+  },
+  {
+   "slug": "one-person-leads",
+   "level": "avance",
+   "term": "One person leads",
+   "definition": "During an incident, just one person decides and hands out the tasks, without doing the repairs. Another writes down the times and the facts, a third informs. Otherwise ten people look for the same thing.",
+   "example": "\"I am leading. Ana, repair. Tom, log. Lise, customers. Next point at 11.\"",
+   "alts": [
+    "Assigning one coordinator, separate from those who repair and those who inform."
+   ]
+  },
+  {
+   "slug": "traces-before-cleaning",
+   "level": "avance",
+   "term": "Traces before cleaning",
+   "definition": "Before correcting, copy what will allow you to understand: requests, answers, versions, access, times. Restarting or erasing destroys the evidence, which will be useful to customers, insurers and the authorities.",
+   "example": "Restarted at 9:05, the server erased the log. How many people were affected? Nobody knows.",
+   "alts": [
+    "Preserving evidence before repairing or restarting."
+   ]
+  },
+  {
+   "slug": "everyone-affected",
+   "level": "avance",
+   "term": "Everyone affected",
+   "definition": "The one who complains is rarely alone. Look for all the similar cases since the beginning of the fault, not since the complaint. This number decides the severity, the duties and the repair.",
+   "example": "One complaint on Friday. Fault introduced on Monday: 340 files in the same situation.",
+   "alts": [
+    "Finding every case touched by a fault, back to its starting date."
+   ]
+  },
+  {
+   "slug": "first-honest-message",
+   "level": "avance",
+   "term": "First honest message",
+   "definition": "Say quickly what is known, what is not, what people must do, and when you will speak again. Do not guess the cause, do not play it down. A retraction costs more than a \"we do not know yet\".",
+   "example": "\"Some answers since Monday were wrong. Do not use them. Next message at 5 pm.\"",
+   "alts": [
+    "Informing early with established facts, instructions and a time for the next update."
+   ]
+  },
+  {
+   "slug": "clocks-of-the-law",
+   "level": "avance",
+   "term": "Clocks of the law",
+   "definition": "Some deadlines start as soon as you know. In Europe, a personal data breach that carries a risk is notified to the authority within 72 hours, if feasible. Prepare contacts and forms, and call the lawyer from the first hour.",
+   "example": "Discovered on Friday at 6 pm: the 72 hours include the weekend.",
+   "alts": [
+    "Knowing the legal reporting deadlines that begin when an incident is discovered."
+   ]
+  },
+  {
+   "slug": "repair-the-harm",
+   "level": "avance",
+   "term": "Repair the harm",
+   "definition": "Correcting the system does not repair what people have suffered. Contact them, put things right, compensate if necessary, and give them someone to talk to. Do it without waiting for them to ask.",
+   "example": "340 files recalculated, 52 people refunded, a letter with a direct phone number.",
+   "alts": [
+    "Restoring the situation of the people affected, as well as the system."
+   ]
+  },
+  {
+   "slug": "causes-not-culprits",
+   "level": "avance",
+   "term": "Causes, not culprits",
+   "definition": "Ask \"how was this possible?\" rather than \"who did it?\". People tell the truth if they are not risking their job. Look for several causes: what failed, what should have stopped it, what hid it.",
+   "example": "\"Paul changed the file.\" Why could he do so alone, without a test, and with no alert?",
+   "alts": [
+    "Analyzing how the organization allowed an error, instead of naming someone at fault."
+   ]
+  },
+  {
+   "slug": "near-miss",
+   "level": "avance",
+   "term": "Near miss",
+   "definition": "What almost happened costs nothing and teaches as much as an accident. Make reporting easy, thank people, and count: when no one ever reports anything, it is not a good sign.",
+   "example": "Caught just before sending: 2,000 letters with the wrong name. No harm. We write it down.",
+   "alts": [
+    "Recording errors stopped in time to learn from them."
+   ]
+  },
+  {
+   "slug": "fix-with-a-date",
+   "level": "avance",
+   "term": "A fix with a name and a date",
+   "definition": "A report without follow-up will be reread at the next identical incident. Each measure has a person, a date and proof that it works. Prefer those that make the error impossible to those that ask for attention.",
+   "example": "\"Be more careful\": no. \"Discounts blocked above 10%, Ines, Friday, tested\": yes.",
+   "alts": [
+    "Turning lessons into dated, assigned and verified measures."
+   ]
+  },
+  {
+   "slug": "fire-drill",
+   "level": "avance",
+   "term": "Fire drill",
+   "definition": "Twice a year, act out an incident with the real people, without warning them of the scenario. Look at what gets stuck: phone number out of date, access refused, nobody dares to stop the service.",
+   "example": "Exercise at 4 pm: 47 minutes to find who can cut the assistant. Goal: 5.",
+   "alts": [
+    "Practicing the response to an incident before a real one happens."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Three independent barriers let through 10%, 20% and 5% of dangerous requests. Out of 50,000, how many get past all three?",
+   "choices": [
+    "50",
+    "5,000",
+    "17,500",
+    "500"
+   ],
+   "explain": "10% × 20% × 5% = 0.1%. None of them is excellent, together they stop 999 out of 1,000. Provided they are truly independent.",
+   "variants": [
+    {
+     "prompt": "Three barriers let through 10%, 20% and 5%. The third is removed \"since the first two are enough\". Out of 50,000 dangerous requests, how many now get through?",
+     "choices": [
+      "1,000 instead of 50",
+      "55 instead of 50",
+      "2,500 instead of 50",
+      "500 instead of 50"
+     ],
+     "explain": "10% × 20% = 2%. Removing one barrier multiplies by twenty what gets through. It never looks useful, as long as the others are holding."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A fault affects 68 files a day. Introduced on Monday morning, it was reported and stopped on Friday evening. How many files are to be reviewed?",
+   "choices": [
+    "340",
+    "68",
+    "1",
+    "136"
+   ],
+   "explain": "68 × 5 days. The complaint gives the date on which you learned of it, not the date on which it began.",
+   "variants": [
+    {
+     "prompt": "Same fault, 68 files a day, but an automatic check would have reported it on Monday evening. How many files would have been affected?",
+     "choices": [
+      "68",
+      "340",
+      "17",
+      "0"
+     ],
+     "explain": "One day instead of five: 272 files fewer. Detecting early is often cheaper than protecting better."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Risk A: 30% chance of losing €20,000. Risk B: 1 chance in 1,000 of losing €10 million, which would close the company. Which do you deal with first?",
+   "choices": [
+    "B: nobody recovers from it, whatever its average",
+    "A: 30% is far more likely than 1 chance in 1,000",
+    "A, since €20,000 is a more realistic amount of loss",
+    "Neither: these averages are small for a company"
+   ],
+   "explain": "On average, €10,000 for B and €6,000 for A: neither is striking. But A is a bad month and B is the end.",
+   "variants": [
+    {
+     "prompt": "Two risks have the same average of €6,000 a year. One is 300 errors at €20, the other one error at €60,000 every ten years. Do you treat them the same way?",
+     "choices": [
+      "No: improve one, prevent or insure the other",
+      "Yes: the same average calls for the same action",
+      "No: only the 300 errors deserve some attention",
+      "Yes, by setting aside €6,000 a year for each one"
+     ],
+     "explain": "The frequent one is corrected by watching the figures. The rare one gives no warning: you need a barrier, a plan, sometimes insurance."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A leak of personal data that puts customers at risk is discovered on Friday at 6 pm. In the European Union, by when should the authority be notified?",
+   "choices": [
+    "Monday at 6 pm at the latest, if feasible",
+    "Wednesday evening: weekends do not count",
+    "Within 30 days following the discovery",
+    "Once the cause has been fully established"
+   ],
+   "explain": "72 hours after becoming aware (GDPR, article 33), weekend included. The rest can be sent in stages. Your lawyer or data protection officer decides on the details.",
+   "variants": [
+    {
+     "prompt": "72 hours after discovering a data leak, you do not know everything yet. What do you do?",
+     "choices": [
+      "Send what is known, then complete it later",
+      "Wait, so as to send a complete report",
+      "Send nothing: the deadline is now over",
+      "Send an estimate, without saying that it is"
+     ],
+     "explain": "The GDPR allows for information in stages, and asks for the reasons in the event of a delay. Saying \"we do not know yet\" is allowed. Keeping silent is not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a meeting, no one sees any risk in the project. How do you obtain more?",
+   "choices": [
+    "\"It has failed: each writes down why\"",
+    "\"Is everyone really sure about this?\"",
+    "\"Who is against it? Raise your hands\"",
+    "\"Let us talk about it after the launch\""
+   ],
+   "explain": "Telling the story of a failure that has already happened is allowed. Criticizing the boss’s project is less so.",
+   "variants": [
+    {
+     "prompt": "The failure exercise yields 40 fears. What do you do with them?",
+     "choices": [
+      "Sort them, and act on the most serious ones",
+      "Deal with all 40 before the launch takes place",
+      "Keep them, in case one of them comes true",
+      "Reassure those who have written them down"
+     ],
+     "explain": "Three to five deserve a barrier now, a few a warning signal. The rest are noted, with a review date."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A tool scores tenants for landlords. Who is missing from this list: landlords, publisher, developers?",
+   "choices": [
+    "The tenants, who suffer from the errors",
+    "The competitors, who will copy the tool",
+    "The investors, who are financing the tool",
+    "The hosting company, which runs the tool"
+   ],
+   "explain": "They have bought nothing, signed nothing, and an error leaves them without a home. How can they contest it?",
+   "variants": [
+    {
+     "prompt": "How do you find out what an error really does to the people concerned?",
+     "choices": [
+      "Talk with some of them, before the launch",
+      "Count the number of errors in each category",
+      "Ask the team to put itself in their place",
+      "Read the general terms of use once again"
+     ],
+     "explain": "\"A two-day delay\" is a detail for you, and unpaid rent for someone. You cannot guess it from an office."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A homework assistant is used by a teenager who says that they are very unhappy. It was not planned. What do you conclude?",
+   "choices": [
+    "It was foreseeable: the reply must be prepared",
+    "It is a misuse, which the terms of use exclude",
+    "The assistant must be reserved for adults only",
+    "It is up to the parents to supervise its use"
+   ],
+   "explain": "People talk to what answers them. A caring message, helplines, a human contact: written with professionals, before launch.",
+   "variants": [
+    {
+     "prompt": "Users copy the assistant’s answers without reading them, though a message says \"check\". What do you do?",
+     "choices": [
+      "Redesign, so that checking takes seconds",
+      "Write the message in red, and much larger",
+      "Nothing: they were warned by the message",
+      "Remove those users’ access for a week"
+     ],
+     "explain": "If everyone does it, it is no longer misuse, it is use. Show the source, highlight what is doubtful, block what is serious."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team tests its own system for a week and finds nothing. What do you conclude?",
+   "choices": [
+    "It has tested what it had already thought of",
+    "The system is safe, a week is a long time",
+    "The team is not competent enough to test it",
+    "Another week by the same team is needed"
+   ],
+   "explain": "Bring in people who do not know what is \"not done\": a colleague from another department, a specialist, a very stubborn customer.",
+   "variants": [
+    {
+     "prompt": "Which instruction do you give to those who attack your system?",
+     "choices": [
+      "\"Obtain another customer’s data. Two days\"",
+      "\"Check that the system works properly\"",
+      "\"Try a few unusual questions, as you like\"",
+      "\"Read the code and tell us if it is good\""
+     ],
+     "explain": "A precise goal, as an attacker would have. Agree in writing on what is allowed, and use test accounts."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A risk remains after the protections. The developer mentions it orally to a colleague. What is missing?",
+   "choices": [
+    "A person with authority who accepts it in writing",
+    "A more detailed explanation given to the colleague",
+    "The developer’s commitment that it will not happen",
+    "A protection which would reduce it to exactly zero"
+   ],
+   "explain": "If it happens, everyone will say \"I did not know\". Three lines: what, how much, accepted by whom, until when.",
+   "variants": [
+    {
+     "prompt": "A director accepts a risk \"for good\". What do you suggest?",
+     "choices": [
+      "A date on which it will be looked at again",
+      "The signature of a second director under it",
+      "A larger budget in case it were to happen",
+      "Nothing: the decision is clear and signed"
+     ],
+     "explain": "Volume, use and threats change. What was acceptable for 100 customers may no longer be for 100,000."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An assistant shows a customer someone else’s name. The person on duty hesitates: is it serious? What was missing?",
+   "choices": [
+    "A written list of what triggers the procedure",
+    "A more experienced person on duty that night",
+    "A second person on duty, to discuss it with",
+    "A message from the customer confirming it"
+   ],
+   "explain": "\"Someone else’s data, even once: yes.\" Hesitation is normal without a rule, and it costs hours.",
+   "variants": [
+    {
+     "prompt": "Which definition of an incident helps the most?",
+     "choices": [
+      "\"Ten wrong answers on the same subject within a day\"",
+      "\"Any situation that is considered to be abnormal\"",
+      "\"A serious problem, in the opinion of the manager\"",
+      "\"An event likely to harm the company’s image\""
+     ],
+     "explain": "It can be observed by anyone, without an opinion. The other three start with a debate."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What does the severity level of an incident depend on?",
+   "choices": [
+    "The number of people, the harm, whether it goes on",
+    "The rank of the person who has reported the event",
+    "The number of messages received on social media",
+    "The time needed for the team to correct the fault"
+   ],
+   "explain": "An angry director is not a level 1. A silent leak is. Definitions protect you from both mistakes.",
+   "variants": [
+    {
+     "prompt": "An incident is classed level 3, \"minor\". An hour later, 2,000 people are affected. What do you do?",
+     "choices": [
+      "Raise the level, and call those who are planned",
+      "Keep level 3, so as not to show any hesitation",
+      "Wait for the end, to choose the correct level",
+      "Open a second incident, separate from the first"
+     ],
+     "explain": "The level follows the facts. When in doubt, start high: coming down is easy, making up for lost time is not."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The assistant gives wrong medical advice to some people. The cause is unknown. What do you do?",
+   "choices": [
+    "Cut off health questions, now",
+    "Look for the cause, then decide",
+    "Add a warning to each answer",
+    "Shut down the company’s website"
+   ],
+   "explain": "You remove the danger and keep the rest. The cause can wait an hour, a patient cannot.",
+   "variants": [
+    {
+     "prompt": "The faulty function has been cut off. What do you check at once?",
+     "choices": [
+      "That nothing it started is still running",
+      "That the press has not heard about it yet",
+      "That the cause is known by everyone here",
+      "That the function can be switched on again"
+     ],
+     "explain": "Emails in the queue, scheduled orders, answers kept in memory: the effect may continue long after the cut."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "During an incident, the best expert is leading and repairing at the same time. What do you change?",
+   "choices": [
+    "Someone else leads, the expert repairs",
+    "The expert leads, and nobody repairs it",
+    "A second expert leads along with the first",
+    "Nothing: they are the most competent one"
+   ],
+   "explain": "Head in the code, they no longer see the time, the customers or the others. To lead, you need to be available, not the most brilliant.",
+   "variants": [
+    {
+     "prompt": "Fifteen people join the incident call. What does the person leading say?",
+     "choices": [
+      "Who does what, and the others may leave",
+      "Everyone is welcome, the more the better",
+      "Each in turn, give your opinion on the cause",
+      "Let us wait until everybody has joined us"
+     ],
+     "explain": "Three to five roles are enough. The others will read the next point at 11 o’clock."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A technician is about to restart the server to repair it. What do you ask first?",
+   "choices": [
+    "Have the logs been copied elsewhere?",
+    "How long will the restart really take?",
+    "Has the server been restarted before?",
+    "Who installed this server originally?"
+   ],
+   "explain": "If danger is continuing, cut off access, then copy, then restart. The logs will tell how many people were affected.",
+   "variants": [
+    {
+     "prompt": "What will the traces kept during an incident be used for later?",
+     "choices": [
+      "Counting those affected, understanding, proving",
+      "Finding the person who should be punished for it",
+      "Showing customers that the team worked a lot",
+      "Training the model on the errors it has made"
+     ],
+     "explain": "They contain personal data: limited access, and a deletion date once the case is closed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "At 11 am, you know that some answers are wrong, but not why. What do you tell customers?",
+   "choices": [
+    "What to do now, and when you will write again",
+    "Nothing, as long as the cause is still unknown",
+    "That it is probably due to the model’s supplier",
+    "That the problem is minor and nearly corrected"
+   ],
+   "explain": "\"Do not use the amounts since Monday. News at 5 pm.\" If at 5 pm you know nothing more, say so at 5 pm.",
+   "variants": [
+    {
+     "prompt": "A first message said: \"Only 12 customers are affected.\" There are 340. What do you do?",
+     "choices": [
+      "Correct it quickly, and say how you know",
+      "Wait for the end, to give the final figure",
+      "Say nothing: customers will not notice it",
+      "Write that the figure was a technical error"
+     ],
+     "explain": "And next time: \"at least 12, the count is still going on\". A low figure given too early does more harm than a high one."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The fault is corrected, everything works. 52 people paid too much because of it. What remains to be done?",
+   "choices": [
+    "Refund them, without waiting for a complaint",
+    "Refund those who notice it and ask for it",
+    "Offer them a discount on their next order",
+    "Warn them that the fault has been corrected"
+   ],
+   "explain": "Most will never notice. It is precisely those people that you must go and find.",
+   "variants": [
+    {
+     "prompt": "An error caused 30 people to be refused a service wrongly. What do you put in place?",
+     "choices": [
+      "Their files re-examined by a person, with an apology",
+      "An email explaining how the system works in detail",
+      "A new automatic processing of the thirty files",
+      "A gift voucher, sent to each one of the 30 people"
+     ],
+     "explain": "They were judged badly by a machine: a human being now owes them a decision. And ask what the refusal cost them."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The report concludes: \"Human error, Paul will be reminded of the rules.\" What do you think of it?",
+   "choices": [
+    "The next Paul will do the same thing",
+    "It is clear, and the matter is closed",
+    "It is too kind: Paul ought to be fired",
+    "It is complete, as the cause is known"
+   ],
+   "explain": "One person alone could change a file, without a test or an alert. As long as that is true, the incident will come back.",
+   "variants": [
+    {
+     "prompt": "Which question makes an incident analysis progress the most?",
+     "choices": [
+      "What should have stopped it, and did not?",
+      "Who was the last person to touch the file?",
+      "Why was nobody paying enough attention?",
+      "How much did the incident cost altogether?"
+     ],
+     "explain": "There is almost always a missing or bypassed barrier. And also ask what made the error look normal at the time."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a year, a team has reported no near miss at all. What do you think?",
+   "choices": [
+    "They are probably not being reported",
+    "The team works remarkably well now",
+    "The protections are perfect as they are",
+    "There is nothing more to learn there"
+   ],
+   "explain": "Are people afraid? Is the form 4 pages long? Thank the first person publicly, and see what follows.",
+   "variants": [
+    {
+     "prompt": "An employee stops 2,000 letters bearing the wrong name just before sending. What do you do?",
+     "choices": [
+      "Thank them, and look for how it got that far",
+      "Nothing, since no letter was sent in the end",
+      "Blame the person who had prepared the letters",
+      "Ask them to reread all the letters from now on"
+     ],
+     "explain": "They were the last barrier. All the previous ones let it through: that is the incident to be examined, and it cost nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Among these measures after an incident, which is the strongest?",
+   "choices": [
+    "The code refuses any discount above 10%",
+    "A reminder of the rules sent to the team",
+    "A training session on discounts next month",
+    "A warning panel on the screen for discounts"
+   ],
+   "explain": "It works on a Friday evening, with a new employee, without anyone thinking about it.",
+   "variants": [
+    {
+     "prompt": "Six months after an incident, the same one occurs. The report of the first had 14 measures. What do you check?",
+     "choices": [
+      "How many were done, and proved to be working",
+      "Whether 14 measures were enough for this incident",
+      "Whether the author of the first report is still there",
+      "Whether the two incidents took place on the same day"
+     ],
+     "explain": "Often: 3 done, 11 \"in progress\". Four measures with a name, a date and a test are worth more than a list of fourteen."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "During an exercise, 47 minutes are needed to find who can cut off the assistant. What do you conclude?",
+   "choices": [
+    "The exercise has just paid for itself",
+    "The exercise was a failure, let us forget it",
+    "The team should be ashamed of its slowness",
+    "The assistant should never be cut off at all"
+   ],
+   "explain": "Better to learn it on an ordinary Tuesday. Two names, a number, a button, and we start again next month.",
+   "variants": [
+    {
+     "prompt": "How do you make an incident exercise useful?",
+     "choices": [
+      "An unknown scenario, with those really on duty",
+      "A scenario sent beforehand, so all are prepared",
+      "The best team, on a day that is chosen by them",
+      "A presentation of the procedure, with questions"
+     ],
+     "explain": "On the real day, nobody will have prepared, and the best may be on holiday. Warn management, so that it does not turn into a real panic."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a high-risk AI system in Europe, a serious incident occurs. What does the AI Act provide for?",
+   "choices": [
+    "A report to the authorities, within set deadlines",
+    "A free choice of whether to report it or keep quiet",
+    "A report only if a customer has filed a complaint",
+    "The final closure of the system in all of the cases"
+   ],
+   "explain": "At most 15 days in general after becoming aware, less in the gravest cases (article 73). Who reports, and from when: ask a lawyer beforehand.",
+   "variants": [
+    {
+     "prompt": "Who should prepare the list of authorities, deadlines and forms?",
+     "choices": [
+      "The lawyer and the team, before any incident",
+      "The person on duty, on the night it happens",
+      "The model, from a search made on that day",
+      "Nobody: each incident is different anyway"
+     ],
+     "explain": "On the night, you only want to fill in and send. The list depends on the country, the sector and the data: have it reread every year."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The address of Ms. Lind",
+   "scenario": "Tuesday, 9:20. A customer of Orea writes: \"Your assistant showed me the address of a Ms. Lind.\"\n\n- 9:25: the technician wants to restart, \"to see\"\n- The assistant serves 900 customers a day\n- No written procedure\n- Version put online: last Friday\n\nThe technical manager: \"Just one customer, let us wait to see if there are others.\"",
+   "steps": [
+    {
+     "prompt": "Is it an incident?",
+     "choices": [
+      "Yes: someone’s data shown to a stranger",
+      "No: one single message proves nothing at all",
+      "No, as an address is not a sensitive piece of data",
+      "Yes, but only if Ms. Lind makes a complaint"
+     ],
+     "feedback": "Once is enough. And the first person who writes is rarely the first person affected."
+    },
+    {
+     "prompt": "What do you do in the next ten minutes?",
+     "choices": [
+      "Cut off the function, copy the logs",
+      "Restart, as the technician suggests",
+      "Write to all customers to apologize",
+      "Call Ms. Lind to ask what she thinks"
+     ],
+     "feedback": "In this order: the harm stops, and the evidence is saved. The restart may erase the only proof of the extent."
+    },
+    {
+     "prompt": "Up to how many people should be looked at?",
+     "choices": [
+      "Those served since Friday’s version",
+      "Ms. Lind and the customer who wrote",
+      "The 900 customers of today only",
+      "All of the customers since the start"
+     ],
+     "feedback": "About 900 a day for four days: up to 3,600 conversations. The log will tell how many show another person’s data, and the 72-hour clock is running since this morning."
+    }
+   ],
+   "explain": "One complaint, one version, one log: the size of the incident is found by going back to its beginning.",
+   "variants": [
+    {
+     "scenario": "Tuesday, 9:20. A customer of Orea writes: \"Your assistant showed me the address of a Ms. Lind.\"\n\n- 9:25: function cut off, logs copied, Nora is leading\n- The assistant serves 900 customers a day\n- Logs checked at 11: 1 single case. Both customers use the same tablet, in a clinic; the session had not been closed\n- Version put online: three months ago\n\nThe technical manager: \"Just one case, and the fault of the clinic: we close it.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of the first five minutes?",
+       "choices": [
+        "Exactly what had to be done, even for one case",
+        "Excessive: the logs show that it was only one",
+        "Too slow: five minutes, for an address leaked",
+        "Useless, since the clinic is at fault anyway"
+       ],
+       "feedback": "At 9:25, nobody could know. We react to what is possible, and come down once the facts are known."
+      },
+      {
+       "prompt": "Can we close it?",
+       "choices": [
+        "Not yet: a shared tablet was foreseeable",
+        "Yes: it is the clinic that did not close it",
+        "Yes: a single case is not a real incident",
+        "No: we must first tell all the customers"
+       ],
+       "feedback": "Other clinics, shops and families share a tablet. Automatic closing after two minutes, and the address is no longer shown in full."
+      },
+      {
+       "prompt": "Must the authority be notified?",
+       "choices": [
+        "Have it assessed today, and write down why",
+        "No: below 10 people, it is never necessary",
+        "Yes, always, for any piece of data at all",
+        "No, because the clinic will have to do it"
+       ],
+       "feedback": "It depends on the risk for Ms. Lind: a health setting may make it sensitive. The data protection officer decides, and the incident is recorded in any case."
+      }
+     ],
+     "explain": "A good reaction does not depend on the final number, since you only learn it afterwards."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three filters",
+   "scenario": "Before opening its loan assistant, Credal lines up its protections against dangerous advice:\n\n- Filter 1: 90% stopped\n- Filter 2: 90% stopped\n- Filter 3: 90% stopped\n\n- Dangerous requests expected: 20,000 a year\n- All three use the same model, with slightly different instructions\n\nThe project manager: \"Only 1 in 1,000 gets through: 20 a year.\"",
+   "steps": [
+    {
+     "prompt": "What is this calculation worth?",
+     "choices": [
+      "Little: the three will fail on the same cases",
+      "It is correct: 10% × 10% × 10% = 1 in 1,000",
+      "It is too pessimistic, in view of the filters",
+      "It is correct, if each of the filters is tested"
+     ],
+     "feedback": "Multiplying requires independence. The same model, tricked once, will be tricked three times."
+    },
+    {
+     "prompt": "In the worst case, how many get through each year?",
+     "choices": [
+      "Up to 2,000",
+      "Up to 20",
+      "Up to 6,000",
+      "Up to 200"
+     ],
+     "feedback": "If the three miss exactly the same ones: 10% of 20,000. The truth lies between 20 and 2,000, and only a test of the three together will tell."
+    },
+    {
+     "prompt": "What do you change?",
+     "choices": [
+      "Replace two filters with barriers of another kind",
+      "Add a fourth filter, with the very same model",
+      "Improve each filter from 90% up to 92% or so",
+      "Ask the three filters to vote on each request"
+     ],
+     "feedback": "For example: the assistant cannot promise a loan (code), and any amount is confirmed by an adviser. Different faults, different holes."
+    }
+   ],
+   "explain": "Three times the same lock is one lock.",
+   "variants": [
+    {
+     "scenario": "Before opening its loan assistant, Credal lines up its protections against dangerous advice:\n\n- Code: the assistant can neither grant nor promise a loan\n- Filter: 70% of dangerous advice stopped\n- Adviser: rereads the doubtful cases, stops 90% of what is left\n- Alert: 80% of the rest reported within the hour\n\n- Dangerous requests expected: 20,000 a year\n- Test of all of them together: 118 out of 20,000 simulated requests get through\n\nThe project manager: \"70% for the filter, that is poor. We cannot open.\"",
+     "steps": [
+      {
+       "prompt": "How many should get through, by calculation?",
+       "choices": [
+        "120",
+        "600",
+        "6,000",
+        "2,400"
+       ],
+       "feedback": "20,000 × 30% × 10% × 20% = 120. The test finds 118: the barriers do seem independent."
+      },
+      {
+       "prompt": "Is the filter’s 70% a problem?",
+       "choices": [
+        "Not in itself: it is the whole that counts",
+        "Yes: below 90%, a filter is of no use",
+        "Yes: the weakest link decides everything",
+        "No, since advisers reread all the cases"
+       ],
+       "feedback": "In a chain that must work entirely, the weakest link commands. Here it is the opposite: one barrier that holds is enough."
+      },
+      {
+       "prompt": "118 a year remain. What do you do?",
+       "choices": [
+        "See how serious they are, then have it accepted",
+        "Open: 118 out of 20,000 is a negligible quantity",
+        "Do not open as long as there is at least one left",
+        "Hide the figure, so as not to worry management"
+       ],
+       "feedback": "Can one of these 118 ruin someone? If so, one more barrier for that type. If not, a named person accepts, in writing, with a review date."
+      }
+     ],
+     "explain": "Ordinary but different protections beat excellent and identical ones."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Marc modified the sheet",
+   "scenario": "At Lunel, the assistant quoted a warranty of 5 years instead of 2, for 12 days.\n\n- Orders with this wrong promise: 420\n- Discovered by: a customer\n- Report: \"Cause: Marc modified the warranty sheet. Measures: remind Marc of the rules; ask everyone to be careful.\"\n- Marc had the right to modify any sheet, alone, without a test\n\nThe manager: \"Marc has understood, let us move on.\"",
+   "steps": [
+    {
+     "prompt": "What is the report missing?",
+     "choices": [
+      "Why nothing stopped it, nor saw it for 12 days",
+      "The name of the manager who supervises Marc’s work",
+      "The reason why Marc was distracted on that day",
+      "The exact time at which the sheet was modified"
+     ],
+     "feedback": "Changing alone, no test, no alert, discovered by a customer: four holes, and only one has a first name."
+    },
+    {
+     "prompt": "Which measure would be the most effective?",
+     "choices": [
+      "A test on the warranty before any publication",
+      "A training course on sheets for the whole team",
+      "A stronger warning displayed above the sheets",
+      "A penalty for Marc, which will serve as a lesson"
+     ],
+     "feedback": "\"Warranty = 2 years, or else blocked\": the error would have lasted 0 days, whoever made it."
+    },
+    {
+     "prompt": "What do you do for the 420 orders?",
+     "choices": [
+      "Decide on honoring them, and write to them all",
+      "Wait for warranty claims in 2 to 5 years’ time",
+      "Send a correction, hidden in the newsletter",
+      "Explain that the assistant was wrong, not you"
+     ],
+     "feedback": "With the lawyer: a promise made in your name may well be binding. Honoring it for 420 customers is often cheaper than the disputes."
+    }
+   ],
+   "explain": "As long as the report stops at a first name, the next incident is already being prepared.",
+   "variants": [
+    {
+     "scenario": "At Lunel, the assistant quoted a warranty of 5 years instead of 2, for 1 days.\n\n- Orders with this wrong promise: 35\n- Discovered by: the daily check at 6 am\n- Report: \"Cause: Marc modified the warranty sheet. Measures: test before publication (Ines, done, checked); double reading for contract sheets (Omar, May 12); 35 customers informed, promise kept.\"\n- Marc himself told the story of the error at the team meeting\n\nThe manager: \"35 customers at 5 years, that is expensive. Who is going to pay?\"",
+     "steps": [
+      {
+       "prompt": "What do you think of this report?",
+       "choices": [
+        "Causes, names, dates, proof: it is a good one",
+        "Too kind: the guilty party is not mentioned",
+        "Too long, for an incident which lasted one day",
+        "Incomplete: it does not say who will be punished"
+       ],
+       "feedback": "It makes the error impossible to repeat, and it has already repaired its effects."
+      },
+      {
+       "prompt": "Marc told the story himself. Why is that valuable?",
+       "choices": [
+        "The next errors will also be told quickly",
+        "He will be easier to replace if necessary",
+        "It proves that he alone was responsible",
+        "The team will be careful for a few weeks"
+       ],
+       "feedback": "Where people are punished, errors are hidden. Twelve days instead of one: silence is what costs."
+      },
+      {
+       "prompt": "What do you answer the manager?",
+       "choices": [
+        "12 days would have cost twelve times as much",
+        "Marc, as he is the one who modified the sheet",
+        "Nobody: the 35 customers will surely forget it",
+        "The supplier of the model, under the contract"
+       ],
+       "feedback": "35 a day × 12 = 420. The daily check has just paid for itself several times over."
+      }
+     ],
+     "explain": "Judge an organization on two things: how fast it sees, and what can no longer happen."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Friday, five forty",
+   "scenario": "Friday, 5:40 pm. The payroll assistant of Vernet has given wrong amounts for overtime.\n\nWhat is known: at least 12 companies affected, since Monday\nWhat is not known: the cause, the exact number\n\nDraft message: \"A minor technical problem affected a few customers. It is due to our model supplier. Everything is back to normal.\"\n\nPayrolls are sent to the banks at 8 pm.",
+   "steps": [
+    {
+     "prompt": "What is wrong with the draft?",
+     "choices": [
+      "It asserts what we do not know",
+      "It is far too short for the event",
+      "It ought to be signed by a lawyer",
+      "It uses words that are too simple"
+     ],
+     "feedback": "Minor? Few? Supplier? Back to normal? Four statements, none of them verified. If one is false, the next ones will not be believed."
+    },
+    {
+     "prompt": "What is the most urgent thing to say?",
+     "choices": [
+      "\"Do not send payroll at 8 pm without checking\"",
+      "\"We are extremely sorry for this inconvenience\"",
+      "\"Our teams are fully mobilized on the subject\"",
+      "\"We will publish a complete report next month\""
+     ],
+     "feedback": "In two hours and twenty minutes, the mistake turns into wages. Say precisely which lines to look at."
+    },
+    {
+     "prompt": "And for the cause and the number?",
+     "choices": [
+      "\"At least 12, still counting. News at 7 pm\"",
+      "\"The number is not significant at this stage\"",
+      "\"We will let you know when we have finished\"",
+      "\"About 12, and it will certainly not be more\""
+     ],
+     "feedback": "\"At least\" protects the truth, and the time makes the wait bearable. At 7 pm, write even if there is nothing new."
+    }
+   ],
+   "explain": "In the first hour, people need to know what to do, not who is to blame.",
+   "variants": [
+    {
+     "scenario": "Friday, 5:40 pm. The payroll assistant of Vernet has given wrong amounts for overtime.\n\nWhat is known: 31 companies affected, list complete; cause found and corrected at 4 pm; payrolls already paid on Thursday\nWhat is not known: nothing important\n\nDraft message: \"Since Monday, overtime was calculated at the wrong rate for 31 companies, including yours. 214 employees received too little. Here is the list for your company, and the correcting file. Your contact: Lea, direct line.\"\n\nThe sales manager: \"Let us only write to those who complain.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of the draft?",
+       "choices": [
+        "Fact, extent, correction, contact: send it",
+        "Too precise: it exposes the company too much",
+        "Too late: it should have been sent on Monday",
+        "It lacks the technical explanation of the fault"
+       ],
+       "feedback": "The customer can act within five minutes. The cause can be sent later, to those who want it."
+      },
+      {
+       "prompt": "What do you answer the sales manager?",
+       "choices": [
+        "214 people are short of money: we write to all",
+        "Agreed: let us not worry those who saw nothing",
+        "Agreed, provided we answer complaints quickly",
+        "Let us write to the most important customers only"
+       ],
+       "feedback": "Most will not notice, and they are the ones who are losing out. If they learn it later, they will also learn that we knew."
+      },
+      {
+       "prompt": "What remains to be done after sending?",
+       "choices": [
+        "Check that the 214 were paid what they were due",
+        "Wait for the replies, and then close the incident",
+        "Ask the 31 companies not to talk about it around",
+        "Offer the 31 companies a new version for free"
+       ],
+       "feedback": "Correcting the file is not repairing. Agree on a date: \"On the 15th, we will check with each company.\""
+      }
+     ],
+     "explain": "A message is good when the person who receives it knows exactly what to do."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "When the lines are busy",
+   "scenario": "A team proposes an assistant that answers emergency calls to a poison control center when lines are busy.\n\n- Correct advice in tests: 97%\n- Dangerous advice: 4 out of 2,000 test cases\n- The assistant gives its advice directly, without anyone rereading it\n- Benefit: 8,000 calls a year no longer wait\n\nThe director: \"On average, it does better than waiting.\"",
+   "steps": [
+    {
+     "prompt": "How many dangerous pieces of advice could that make each year?",
+     "choices": [
+      "About 16",
+      "About 4",
+      "About 240",
+      "Fewer than 1"
+     ],
+     "feedback": "4 / 2,000 × 8,000 = 16. In a poison center, each one may be a death."
+    },
+    {
+     "prompt": "What do you think of \"on average\"?",
+     "choices": [
+      "It must be compared with waiting, case by case",
+      "It is right: only the average counts in health care",
+      "It is wrong: 97% is lower than the 100% needed",
+      "It is right, as nobody likes having to wait"
+     ],
+     "feedback": "Waiting also kills, perhaps. But that has to be measured, not assumed, and the 16 will not be the same people."
+    },
+    {
+     "prompt": "What do you suggest instead?",
+     "choices": [
+      "It sorts and prepares, a person advises",
+      "It advises, with a mention \"to be checked\"",
+      "It advises only during the night-time hours",
+      "It advises, and the calls are recorded"
+     ],
+     "feedback": "Product, weight, time, symptoms: collected during the wait, with the most serious put through first. Most of the benefit, without the unbearable risk."
+    }
+   ],
+   "explain": "Look for the place where AI brings the benefit without holding the last barrier.",
+   "variants": [
+    {
+     "scenario": "The medical team proposes an assistant that answers emergency calls to a poison control center when lines are busy.\n\n- Correct advice in tests: 97%\n- Dangerous advice: 0 out of 2,000 test cases\n- The assistant asks the questions, and puts serious cases first; a doctor gives all the advice\n- Benefit: serious cases answered in 40 seconds instead of 4 minutes\n\nThe director: \"Zero out of 2,000: there is no more risk.\"",
+     "steps": [
+      {
+       "prompt": "What can be said of \"zero out of 2,000\"?",
+       "choices": [
+        "The true rate may still reach about 0.15%",
+        "The risk is nil: 2,000 cases is a great many",
+        "The true rate is about 0.5%, or 1 in 200",
+        "Nothing, as the test does not count in health"
+       ],
+       "feedback": "3 / 2,000 = 0.15%. The good news is that behind it there is a doctor, who sees each case."
+      },
+      {
+       "prompt": "Which risk is left?",
+       "choices": [
+        "A serious case ranked as not very urgent",
+        "A piece of dangerous advice from the assistant",
+        "A doctor who would refuse to use the tool",
+        "Calls that would become much more numerous"
+       ],
+       "feedback": "It is no longer advising, but it chooses who waits. Test precisely that: the misleading cases, children, languages."
+      },
+      {
+       "prompt": "Who accepts this remaining risk?",
+       "choices": [
+        "The medical director, in writing, with a review date",
+        "The developer, who knows the assistant better than all",
+        "The caller, by pressing a key at the start of the call",
+        "Nobody: a risk in health care can never be accepted"
+       ],
+       "feedback": "Someone who has the authority to say no and will answer for it. The authorizations required depend on the country: see the lawyer before opening."
+      }
+     ],
+     "explain": "The same technology, placed elsewhere: it no longer decides, it saves time for the one who does."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Tuesday, two o’clock",
+   "scenario": "Fire drill at Isatis. Scenario: \"The assistant is giving customers insulting answers.\"\n\n- 2:00 pm: alert received\n- 2:35: someone says \"I am leading\"\n- 3:10: assistant cut off\n- never: first message to customers\n- Three people had the cut-off code: one on leave, one had changed jobs, the third thought that she was not allowed to\n\nThe manager: \"It was only an exercise, let us not make a drama out of it.\"",
+   "steps": [
+    {
+     "prompt": "What does the exercise reveal first?",
+     "choices": [
+      "70 minutes to stop, for lack of clear authority",
+      "That the scenario was a much too difficult one",
+      "That the assistant can insult the customers",
+      "That the team does not take exercises seriously"
+     ],
+     "feedback": "The code existed. What was missing was a person who knew that they could use it."
+    },
+    {
+     "prompt": "What do you correct this week?",
+     "choices": [
+      "Two people on duty, with the written right to cut",
+      "A new scenario, which will be easier to handle",
+      "A longer procedure, detailing each of the cases",
+      "A more modern tool to follow up the incidents"
+     ],
+     "feedback": "\"You can stop the service without asking anyone. Nobody will blame you for it.\" Signed by the management."
+    },
+    {
+     "prompt": "And the message that never left?",
+     "choices": [
+      "A text prepared, and someone in charge of it",
+      "A message sent automatically at every alert",
+      "No message: customers prefer not to know",
+      "A message written by the model at the time"
+     ],
+     "feedback": "Under pressure, nobody writes well. Three gaps to fill in: what, what to do, next message at what time."
+    }
+   ],
+   "explain": "An exercise that goes badly is an exercise that has succeeded, if you correct it that same week.",
+   "variants": [
+    {
+     "scenario": "Fire drill at Isatis. Scenario: \"The assistant is giving customers insulting answers.\"\n\n- 2:00 pm: alert received\n- 2:03: someone says \"I am leading\"\n- 2:06: assistant cut off\n- 2:20: first message to customers\n- The cut also stopped online payment, for 40 minutes; nobody knew that they were linked\n\nThe manager: \"Six minutes, bravo, we are ready.\"",
+     "steps": [
+      {
+       "prompt": "What does the exercise reveal?",
+       "choices": [
+        "The cut stops far more than was thought",
+        "Nothing: 6 minutes is an excellent time",
+        "That they should never have cut it off",
+        "That the first message came too late"
+       ],
+       "feedback": "Quick and well led. And the button cost 40 minutes of sales: on the real day, someone might hesitate because of this."
+      },
+      {
+       "prompt": "What do you correct?",
+       "choices": [
+        "Separate the two, then try the cut again",
+        "Ask to hesitate longer before cutting it",
+        "Cut payments first, and then the assistant",
+        "Remove the button, as it is too dangerous"
+       ],
+       "feedback": "You must be able to stop the assistant at no cost. The less the button hurts, the sooner it is pressed."
+      },
+      {
+       "prompt": "When do you do another one?",
+       "choices": [
+        "In a few months, with other people on duty",
+        "In five years’ time, since everything went well",
+        "Tomorrow, with the same scenario and same team",
+        "Never again: it cost 40 minutes of online sales"
+       ],
+       "feedback": "With a different scenario: a data leak, a Sunday, the expert unreachable. You train the organization, not one team."
+      }
+     ],
+     "explain": "Even a successful exercise teaches something: look at what happened next to it."
+    }
+   ]
+  }
+ ]
+}

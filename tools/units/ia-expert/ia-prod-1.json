@@ -1,0 +1,1245 @@
+{
+ "unit": {
+  "id": "ia-prod-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Running AI in production",
+  "description": "Expert level: targets, traces, releases, rollback, drift, unit cost, capacity, retries, alerts and ownership"
+ },
+ "cards": [
+  {
+   "slug": "promise-to-users",
+   "level": "avance",
+   "term": "Promise made to users",
+   "definition": "Turn \"it works well\" into two or three figures seen from the user’s side: right answers, waiting time, availability, over a given period. Without them, everyone judges the service by the last complaint.",
+   "example": "Over 28 days: 95% of answers under 4 seconds, 93% judged correct on a weekly sample.",
+   "alts": [
+    "Stating measurable targets for the service as its users experience it."
+   ]
+  },
+  {
+   "slug": "margin-of-failure",
+   "level": "avance",
+   "term": "Margin of failure",
+   "definition": "A target of 99% allows 1% of failures: this margin is there to be used. While some is left, new versions can go out. Once it is spent, stability comes before novelties.",
+   "example": "100,000 requests at 99%: 1,000 failures allowed, 870 already used on the 20th.",
+   "alts": [
+    "Using the failures a target tolerates to decide between moving fast and stabilizing."
+   ]
+  },
+  {
+   "slug": "complete-trace",
+   "level": "avance",
+   "term": "Complete trace",
+   "definition": "For each answer, keep what is needed to replay it: question, documents found, instructions, model version, tools called, delay, cost. Mask personal data, limit access and set a deletion date.",
+   "example": "\"Why did it say that on Tuesday?\" Request 48,213: the 2023 price list had been retrieved.",
+   "alts": [
+    "Recording everything required to reconstruct one past answer."
+   ]
+  },
+  {
+   "slug": "versions-that-go-together",
+   "level": "avance",
+   "term": "Versions that go together",
+   "definition": "An answer depends on the instructions, the model, the documents and the settings. Number the set, not only the code. Otherwise you cannot say what changed, nor go back to it.",
+   "example": "Release 31: instructions v12, model of March, documents of the 4th, search settings v3.",
+   "alts": [
+    "Identifying a release by all the elements that influence its answers."
+   ]
+  },
+  {
+   "slug": "gradual-release",
+   "level": "avance",
+   "term": "Gradual release",
+   "definition": "Give the new version to 1% of traffic, then 10%, then everyone, comparing with the old one at each stage. Decide beforehand which figure stops it. A defect then affects a few people, not all.",
+   "example": "1% for a day: complaints doubled. Stopped, with 400 people affected instead of 40,000.",
+   "alts": [
+    "Extending a new version step by step, with a stop threshold."
+   ]
+  },
+  {
+   "slug": "silent-side-run",
+   "level": "avance",
+   "term": "Silent side run",
+   "definition": "The new version receives the real requests, but its answers are only recorded: users still see the old one. You compare without risk, provided that it triggers no real action.",
+   "example": "5,000 real questions answered twice. They differ 380 times: those are the ones to read.",
+   "alts": [
+    "Testing a version on live requests without anyone seeing its output."
+   ]
+  },
+  {
+   "slug": "way-back-in-minutes",
+   "level": "avance",
+   "term": "Way back in minutes",
+   "definition": "Returning to the previous version must be one action, tried in advance, that anyone on duty can carry out. During an incident, go back first, understand afterwards.",
+   "example": "2:10 pm: refusals triple. 2:14: previous version back. 3:30: the cause is found, calmly.",
+   "alts": [
+    "Preparing an immediate return to the last version that worked."
+   ]
+  },
+  {
+   "slug": "frozen-model-version",
+   "level": "avance",
+   "term": "Frozen model version",
+   "definition": "A name such as \"latest\" may change behavior overnight without any action from you. Ask for a dated version, note its end date, and test its successor before switching.",
+   "example": "On Monday, answers are twice as long. Nobody touched anything: \"latest\" has changed.",
+   "alts": [
+    "Fixing the exact model used so that its behavior does not change unannounced."
+   ]
+  },
+  {
+   "slug": "daily-control-cases",
+   "level": "avance",
+   "term": "Daily control cases",
+   "definition": "Run every day the same few dozen cases whose right answer is known. The questions do not change: if the score drops, something in the system has changed.",
+   "example": "50 cases every morning at 6. Usually 47 or 48 right. Today, 39.",
+   "alts": [
+    "Replaying a fixed set regularly to detect a change in the system itself."
+   ]
+  },
+  {
+   "slug": "quiet-quality-drop",
+   "level": "avance",
+   "term": "Quiet quality drop",
+   "definition": "Ordinary software breaks with an error. An AI system keeps answering, politely, but less well. Technical dashboards stay green: only looking at the answers themselves reveals it.",
+   "example": "Availability 100%, delay normal. And for nine days, one answer in five quotes an old rate.",
+   "alts": [
+    "A decline in answers that no technical indicator shows."
+   ]
+  },
+  {
+   "slug": "changing-requests",
+   "level": "avance",
+   "term": "Changing requests",
+   "definition": "The system has not moved, the world has: new products, new customers, new vocabulary. Compare this month’s requests with those used in the tests, and add the new kinds.",
+   "example": "Tests from January: 2% of questions in Spanish. In June: 24%.",
+   "alts": [
+    "Noticing that real use has drifted away from the cases on which the system was tested."
+   ]
+  },
+  {
+   "slug": "cost-per-success",
+   "level": "avance",
+   "term": "Cost per success",
+   "definition": "Divide the total expense by the cases really solved, not by the calls. A cheaper call that fails more often, or has to be repeated, may cost more per result.",
+   "example": "€300 for 10,000 calls: €0.03 each. But 6,000 solved: €0.05 per solved case.",
+   "alts": [
+    "Relating spending to useful results rather than to the number of calls."
+   ]
+  },
+  {
+   "slug": "repeated-text-bill",
+   "level": "avance",
+   "term": "Repeated text bill",
+   "definition": "In a conversation, the whole history is usually sent again at each turn, and paid again. Shorten, summarize, and put the fixed part at the start so that the provider can reuse it at a lower price.",
+   "example": "Turn 1: 1,000 tokens. Turn 10: 10,000. In all, 55,000 read, for 10,000 written.",
+   "alts": [
+    "Understanding that long exchanges cost more because their past is processed at every turn."
+   ]
+  },
+  {
+   "slug": "requests-in-progress",
+   "level": "avance",
+   "term": "Requests in progress",
+   "definition": "The number handled at the same time = arrivals per second × duration of one. If answers become twice as slow, twice as many are in progress, for the same traffic. That is what saturates.",
+   "example": "20 per second × 6 seconds = 120 at once. The limit of 100 is already exceeded.",
+   "alts": [
+    "Estimating the simultaneous load from the arrival rate and the processing time."
+   ]
+  },
+  {
+   "slug": "spaced-retries",
+   "level": "avance",
+   "term": "Spaced retries",
+   "definition": "Trying again at once, all together, crushes a service that was just getting back up. Wait longer each time, add a little chance to the delay, and give up after a few attempts.",
+   "example": "1 second, then 2, then 4, each shifted at random, then a clear message.",
+   "alts": [
+    "Repeating failed calls with growing, irregular pauses and a maximum."
+   ]
+  },
+  {
+   "slug": "no-double-action",
+   "level": "avance",
+   "term": "No double action",
+   "definition": "A repeated call may do the job twice if the first one had succeeded without the reply arriving. Give each action a unique number: the second request with that number is recognized and ignored.",
+   "example": "Refund 7781, sent three times after a network cut: paid only once.",
+   "alts": [
+    "Making sure that repeating a request does not repeat its effect."
+   ]
+  },
+  {
+   "slug": "alert-with-an-action",
+   "level": "avance",
+   "term": "Alert with an action",
+   "definition": "An alert must mean: someone has to do something, now. Everything else goes into a report. Too many alerts teach the team to ignore them all, including the one that matters.",
+   "example": "140 alerts in a week, 3 useful. The fourth useful one was closed without being read.",
+   "alts": [
+    "Waking people only for situations that call for an immediate intervention."
+   ]
+  },
+  {
+   "slug": "page-for-the-night",
+   "level": "avance",
+   "term": "Page for the night",
+   "definition": "For each serious alert, one page: how to check, how to limit the damage, whom to call. Written for someone tired who did not build the system, and rehearsed once.",
+   "example": "\"Step 1: open this chart. If above 8%, press this button. Then call Ines.\"",
+   "alts": [
+    "Short emergency instructions that a person unfamiliar with the system can follow."
+   ]
+  },
+  {
+   "slug": "signals-left-by-users",
+   "level": "avance",
+   "term": "Signals left by users",
+   "definition": "Few people click on the thumbs. Watch what they do: they rewrite the answer, ask the same question again, close the page, call. These signs are more numerous, but they need interpreting.",
+   "example": "1% give a rating. But 22% rephrase their question within a minute.",
+   "alts": [
+    "Reading quality in the behavior of users more than in their ratings."
+   ]
+  },
+  {
+   "slug": "living-service-owner",
+   "level": "avance",
+   "term": "Living service owner",
+   "definition": "After the launch, someone must keep the documents, tests, costs and access up to date, with time set aside for it. Without a name, everybody uses the service and nobody looks after it.",
+   "example": "Every first Tuesday: Karim reviews 100 answers, the bill, the end dates and the accounts.",
+   "alts": [
+    "Naming who keeps the system in good condition month after month."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Target: 99% success. 100,000 requests this month. 870 have already failed. How many failures are still allowed?",
+   "choices": [
+    "130",
+    "1,000",
+    "870",
+    "9,130"
+   ],
+   "explain": "1% of 100,000 = 1,000, − 870 = 130. With ten days to go, this is not the moment for the big change.",
+   "variants": [
+    {
+     "prompt": "Target: 99% over 28 days. On the 25th day, 90% of the margin is still unused. What does this suggest?",
+     "choices": [
+      "You can release more, or bolder, changes",
+      "The target must immediately go up to 99.9%",
+      "The measurement is wrong, it is too good",
+      "Nothing should be touched until day 28"
+     ],
+     "explain": "A margin that is never used may mean that you are moving too slowly. It is an authorization to try, not a trophy."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "40,000 users a day. The new version has a defect that affects everyone who receives it. It is found after one day. How many are affected if it was given to 1%?",
+   "choices": [
+    "400",
+    "4,000",
+    "40",
+    "40,000"
+   ],
+   "explain": "400 people instead of 40,000, for the same defect and the same day. Slowness is what you pay for this protection.",
+   "variants": [
+    {
+     "prompt": "A defect affects 1 request in 1,000. The new version receives 1% of 40,000 requests a day. Are you sure to see it within a day?",
+     "choices": [
+      "No: 400 requests may not contain it",
+      "Yes: 1% of the traffic is always enough",
+      "Yes: the defect will appear 40 times",
+      "No: it takes exactly 1,000 requests"
+     ],
+     "explain": "400 / 1,000 = 0.4 case expected. A small share limits the damage and also hides rare defects: extend, but keep watching."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Model A: €400 for 10,000 calls, 5,000 cases solved. Model B: €600 for 10,000 calls, 9,500 solved. Which is cheaper per solved case?",
+   "choices": [
+    "B: €0.063 against €0.080",
+    "A: €0.040 against €0.060",
+    "A: €0.080 against €0.095",
+    "Both cost exactly the same"
+   ],
+   "explain": "600 / 9,500 = 0.063, and 400 / 5,000 = 0.080. And the unsolved cases then go to people, which costs far more.",
+   "variants": [
+    {
+     "prompt": "The cost per call has fallen by 30% this month. The cost per solved case has risen. What has probably happened?",
+     "choices": [
+      "More calls fail, or are repeated",
+      "The provider has raised its prices",
+      "There are fewer users than before",
+      "Answers are shorter but as good"
+     ],
+     "explain": "Cheaper and less effective: the usual result of a smaller model that was not tested. Look at the success rate and the number of attempts."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each turn adds 1,000 tokens, and the whole history is sent again every time. How many tokens are read in all, over 10 turns?",
+   "choices": [
+    "55,000",
+    "10,000",
+    "100,000",
+    "20,000"
+   ],
+   "explain": "1,000 + 2,000, and so on up to 10,000 = 55,000. Without this calculation, estimates of the cost of a conversation are five times too low.",
+   "variants": [
+    {
+     "prompt": "Each turn adds 1,000 tokens, and the history is sent again: 55,000 tokens read over 10 turns. And over 20 turns?",
+     "choices": [
+      "210,000: almost four times more",
+      "110,000: exactly twice as many",
+      "65,000: ten turns more to read",
+      "20,000: one thousand per turn"
+     ],
+     "explain": "1 + 2 + up to 20 = 210. Doubling the length nearly quadruples the bill. Summarizing the start after a few turns breaks this growth."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "20 requests per second, 6 seconds each. How many are in progress at the same time, on average?",
+   "choices": [
+    "120",
+    "20",
+    "26",
+    "3.3"
+   ],
+   "explain": "20 × 6 = 120. If the provider allows 100 simultaneous calls, you are over the limit, without any exceptional traffic.",
+   "variants": [
+    {
+     "prompt": "30 requests per second, 2 seconds each. The model slows down: 8 seconds. Traffic does not change. What happens?",
+     "choices": [
+      "240 in progress instead of 60",
+      "60 in progress, but slower ones",
+      "15 in progress instead of 60",
+      "Nothing, as traffic is stable"
+     ],
+     "explain": "30 × 8 = 240. Four times the load without a single extra user: this is how a slowdown turns into an outage."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A service falters. 1,000 programs each try again three times, at once. How many calls does it receive in all?",
+   "choices": [
+    "4,000",
+    "1,000",
+    "3,000",
+    "1,003"
+   ],
+   "explain": "The first attempt + 3 others, for each: 4,000. At the very moment when it can handle the fewest.",
+   "variants": [
+    {
+     "prompt": "All programs wait exactly 5 seconds before trying again. What is the problem?",
+     "choices": [
+      "They all come back at the same second",
+      "5 seconds is always too short a wait",
+      "They will never know if it succeeded",
+      "No problem: the wait is long enough"
+     ],
+     "explain": "The wave is only postponed. A little randomness in each delay spreads it out."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "140 alerts last week, 3 of which called for an action. What do you do?",
+   "choices": [
+    "Remove or rewrite those that ask for nothing",
+    "Recruit someone to read all of the alerts",
+    "Remind the team to read every one of them",
+    "Send them by text message as well as email"
+   ],
+   "explain": "2% are useful. A team that has been wrongly woken 137 times will not get up for the 138th. Fewer alerts means more safety.",
+   "variants": [
+    {
+     "prompt": "Which of these alerts deserves to wake someone at 3 am?",
+     "choices": [
+      "Refunds paid out: ten times the usual amount",
+      "Average delay: up 5% compared with yesterday",
+      "Model bill: 2% above this month’s forecast",
+      "A new version of the model has been announced"
+     ],
+     "explain": "Money is going out, it can be stopped, and each minute counts. The other three will be just as true at 9 am."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"The assistant works well.\" The support manager disagrees. What do you do to settle this?",
+   "choices": [
+    "Agree on two or three measured figures",
+    "Ask the users to vote for one or the other",
+    "Show the best conversations of the week",
+    "Wait for a third person to give an opinion"
+   ],
+   "explain": "Both are right about what they have seen. A weekly sample, corrected with the same criteria, replaces two impressions.",
+   "variants": [
+    {
+     "prompt": "Which target describes what users experience?",
+     "choices": [
+      "95% of answers displayed in under 4 seconds",
+      "Server processors loaded at 60% at the most",
+      "Three new versions put online every month",
+      "All of the team’s tickets closed on Friday"
+     ],
+     "explain": "The other three may help to reach it, but no user has ever seen a processor."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The margin of failure is used up on the 12th. The sales team wants a new function on the 15th. What do you say?",
+   "choices": [
+    "Repairs first, function when we are stable",
+    "Yes: sales always come before technical work",
+    "Yes, but without telling users about it",
+    "No: no more functions for this whole year"
+   ],
+   "explain": "The rule was accepted when everyone was calm. That is its whole point: it avoids negotiating reliability on the day when everything is urgent.",
+   "variants": [
+    {
+     "prompt": "A team has a target of 100% success. What is the consequence?",
+     "choices": [
+      "Any change becomes a fault, so nothing moves",
+      "Users notice that the service is perfect",
+      "The team works better, thanks to the ambition",
+      "Failures vanish after a few months of effort"
+     ],
+     "explain": "With no margin, every release is a risk with nothing to gain. A realistic target leaves room to learn."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A customer complains about an answer received nine days ago. You have only kept the answer. What is missing the most?",
+   "choices": [
+    "What the model had received to produce it",
+    "The customer’s name and their full history",
+    "The opinion of the model about this answer",
+    "The number of customers connected that day"
+   ],
+   "explain": "Documents found, instructions, version: without them you are guessing. With them, you replay it and see the cause.",
+   "variants": [
+    {
+     "prompt": "Your traces contain the customers’ questions in full, forever, open to everyone. What do you change?",
+     "choices": [
+      "Mask, restrict access, delete after a while",
+      "Nothing: a trace must remain complete",
+      "Delete them all, for the sake of safety",
+      "Encrypt them, and keep them forever"
+     ],
+     "explain": "People write their address, their illnesses, their codes. Keep what is used for understanding, for as long as it is used."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Answers have been worse since Thursday. The code has not changed. Where do you look?",
+   "choices": [
+    "Documents, instructions, model, settings",
+    "In the code, as something must be there",
+    "At users, who ask harder questions",
+    "Nowhere: without a change, it is chance"
+   ],
+   "explain": "Someone may have added 200 documents on Thursday. If each release records the four elements, the answer takes one minute.",
+   "variants": [
+    {
+     "prompt": "To repair an incident, you put back the instructions of last week. Quality does not return. Why?",
+     "choices": [
+      "The documents or the model changed as well",
+      "The old instructions had been badly written",
+      "It takes a few days for the model to adapt",
+      "Quality never returns after an incident"
+     ],
+     "explain": "You have put back one piece out of four. Going back means the whole set that was working together."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a release to 10% of traffic, which rule should be written beforehand?",
+   "choices": [
+    "The figure that stops it, and who decides",
+    "The date on which it will reach 100% for sure",
+    "The names of the 10% of users concerned",
+    "The message announcing that it is a success"
+   ],
+   "explain": "\"Refusals above 6%: we go back.\" Once the version is online and everyone is proud of it, the threshold becomes negotiable.",
+   "variants": [
+    {
+     "prompt": "You give the new version to employees first, and all is well. What does that not prove?",
+     "choices": [
+      "That customers will use it the same way",
+      "That the version starts up and responds",
+      "That the new screens display correctly",
+      "That it can handle a few real questions"
+     ],
+     "explain": "Employees know the vocabulary and forgive. It is a good first stage, not a sample of your public."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You are running a new version silently. It can send emails to customers. What do you do first?",
+   "choices": [
+    "Cut its real actions, and record them only",
+    "Let it send, so that the test is realistic",
+    "Limit it to very short emails to customers",
+    "Warn customers that they will get two emails"
+   ],
+   "explain": "Otherwise every customer receives two answers. \"Would have sent this\" is enough for the comparison.",
+   "variants": [
+    {
+     "prompt": "Out of 5,000 real questions, the old and new versions differ on 380. What do you do?",
+     "choices": [
+      "Read a sample of the 380, without the names",
+      "Read the 5,000 answers, one after another",
+      "Conclude that the new version is 7.6% better",
+      "Conclude that it is 7.6% less good than before"
+     ],
+     "explain": "Different does not say which is right. But you now know where to look, and 4,620 readings are saved."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "At 2 pm, the new version starts inventing prices. What is the first thing to do?",
+   "choices": [
+    "Put the previous version back at once",
+    "Look for the cause, so as to correct it",
+    "Write to customers to apologize to them",
+    "Call a meeting of all the people involved"
+   ],
+   "explain": "Every minute of research produces new false prices. Stop the damage; the traces will still be there at 3 pm.",
+   "variants": [
+    {
+     "prompt": "\"We can go back at any time.\" How do you check it?",
+     "choices": [
+      "By doing it, on a quiet day, with a stopwatch",
+      "By asking the person who wrote the procedure",
+      "By rereading the documentation of the tool",
+      "By checking that the old code has been saved"
+     ],
+     "explain": "Expired access, a changed database, a missing password: these are found on the first real try. Better if that is not the day of the incident."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your code calls \"model-latest\". What is the danger?",
+   "choices": [
+    "Its behavior may change without any warning",
+    "It costs more than all of the dated versions",
+    "It is slower, because it has to be updated",
+    "It refuses certain requests from new users"
+   ],
+   "explain": "Longer, stricter, better elsewhere: you will find out from your customers. A dated version changes on the day you choose.",
+   "variants": [
+    {
+     "prompt": "Your dated version will be withdrawn in 90 days. When do you test the next one?",
+     "choices": [
+      "Now: there is time left to adjust",
+      "In the last week, on the final version",
+      "On the day, since the switch is automatic",
+      "Never: the provider guarantees equality"
+     ],
+     "explain": "Instructions often need to be adapted. Testing early turns a deadline into a routine."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your control cases go from 47 to 39 right out of 50 overnight. The questions are the same. What do you conclude?",
+   "choices": [
+    "Something in the system has changed",
+    "Users are asking harder questions now",
+    "It is chance, so let us wait a month",
+    "The 50 cases have become out of date"
+   ],
+   "explain": "Same questions, so the change comes from inside: model, documents, settings. A drop of 8 is far outside the usual variation.",
+   "variants": [
+    {
+     "prompt": "Control cases are stable: 47 out of 50. But customers complain more and more. What do you think of?",
+     "choices": [
+      "New requests, absent from the control cases",
+      "A failure in the calculation of the control",
+      "Customers who complain for no good reason",
+      "A model that has changed during the night"
+     ],
+     "explain": "The system still does what it did. It is the questions that have moved: look at those of the last few weeks."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Availability 100%, normal delay, no error. Can you say that the service is healthy?",
+   "choices": [
+    "No: nothing says that the answers are right",
+    "Yes: all three of the indicators are green",
+    "Yes, provided that the bill is normal too",
+    "No: 100% availability is always suspicious"
+   ],
+   "explain": "An AI system can be wrong with a perfect technical record. Add a reading of real answers, every week.",
+   "variants": [
+    {
+     "prompt": "For nine days, the assistant quoted an old price. Which check would have caught it earliest?",
+     "choices": [
+      "A daily question on the price, answer known",
+      "A chart of the response time for each hour",
+      "An alert on the number of errors displayed",
+      "A reading of the model provider’s news feed"
+     ],
+     "explain": "One control case per critical fact: price, deadlines, opening hours. It would have failed on the first morning."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In January, 2% of questions were in Spanish. In June, 24%. Your overall score has not been recalculated. What do you do?",
+   "choices": [
+    "Add Spanish cases to the tests, and measure",
+    "Answer in English to all of the questions",
+    "Nothing: the model does speak Spanish too",
+    "Block Spanish until the end of the project"
+   ],
+   "explain": "Your January score describes a clientele that no longer exists. Maybe all is well in Spanish: maybe is not a measurement.",
+   "variants": [
+    {
+     "prompt": "How do you notice that requests are changing, before the complaints?",
+     "choices": [
+      "Compare the share of each type every month",
+      "Read the ten longest messages of each day",
+      "Ask the model if it finds questions strange",
+      "Count the total number of questions received"
+     ],
+     "explain": "A total can remain stable while the content turns over completely. A growing \"other\" category is an excellent warning."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The instructions, 3,000 tokens long, are the same for each call. What can make them cheaper?",
+   "choices": [
+    "Place them first, so they can be reused",
+    "Place them last, right after the question",
+    "Put them in capital letters, to be read once",
+    "Send them only to the first user of the day"
+   ],
+   "explain": "Many providers charge less for an identical beginning already processed. One date or name at the very top, and the reuse is lost.",
+   "variants": [
+    {
+     "prompt": "In long conversations, the assistant becomes slow and expensive. Which remedy keeps quality best?",
+     "choices": [
+      "Summarize the start, keep the recent turns",
+      "Delete everything after each of the answers",
+      "Forbid conversations of more than three turns",
+      "Switch to a model that has a larger capacity"
+     ],
+     "explain": "A larger capacity allows you to send more, and pay more. Check that the summary keeps what counts: names, amounts, promises."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The provider limits you to 100 simultaneous calls. You reach 120 at peak times. What do you try first?",
+   "choices": [
+    "Shorter answers, and non-urgent ones later",
+    "Three automatic retries for each refused call",
+    "A page asking users to come back tomorrow",
+    "A second account, opened under another name"
+   ],
+   "explain": "Shorter means faster, so fewer in progress. The second account probably breaches the terms, and retries add to the load.",
+   "variants": [
+    {
+     "prompt": "Traffic is stable but calls in progress double. What do you look at?",
+     "choices": [
+      "The duration of the calls, which has doubled",
+      "The number of new users signed up this week",
+      "The number of languages used by customers",
+      "The bill for the previous month, in detail"
+     ],
+     "explain": "In progress = arrivals × duration. If arrivals have not moved, it is the duration."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your provider returns \"invalid request\" to a call. Should you try again?",
+   "choices": [
+    "No: the same request will fail again",
+    "Yes, three times, waiting a little longer",
+    "Yes, immediately, as it may be temporary",
+    "Yes, with a delay that is drawn at random"
+   ],
+   "explain": "Trying again is for passing troubles: overload, network, timeout. A badly formed request must be corrected.",
+   "variants": [
+    {
+     "prompt": "After four spaced attempts, the call still fails. What must the program do?",
+     "choices": [
+      "Stop, and switch to what was planned",
+      "Continue until it works, whatever the time",
+      "Start again with the delays reset to zero",
+      "Send the four attempts all at the same time"
+     ],
+     "explain": "Fallback, waiting line or honest message. A user prefers \"try again in 10 minutes\" to a wheel that never stops."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The assistant orders a refund. No reply arrives, so it sends the order again. The customer is paid twice. What was missing?",
+   "choices": [
+    "A unique number for each refund",
+    "A longer wait before trying again",
+    "A more reliable model for refunds",
+    "A ban on ever trying again at all"
+   ],
+   "explain": "The first order had gone through, only the reply was lost. With number 7781, the bank would have answered: \"already done\".",
+   "variants": [
+    {
+     "prompt": "Which action can be repeated without any precaution?",
+     "choices": [
+      "Reading the status of an order",
+      "Sending a confirmation email",
+      "Adding €10 to a loyalty account",
+      "Creating a delivery at the carrier"
+     ],
+     "explain": "Reading twice changes nothing. The other three leave two emails, €20 or two parcels."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The emergency page for a serious alert is 14 pages long. What is wrong with it?",
+   "choices": [
+    "Nobody will read it at 3 am: one page",
+    "Nothing: every detail may be useful there",
+    "It should also include the project history",
+    "It is too short for such a serious alert"
+   ],
+   "explain": "Check, limit, call. The explanations can go in another document, to be read during the day.",
+   "variants": [
+    {
+     "prompt": "Who should try out the emergency page?",
+     "choices": [
+      "A colleague who did not build the system",
+      "The author, who knows each of its steps",
+      "The manager, who will have to approve it",
+      "The model, which will correct its mistakes"
+     ],
+     "explain": "The author fills in the gaps without noticing. The colleague stops at step 2: \"which button?\" That is precisely what we want to know."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "1% of users give a rating, and 90% of these are positive. What do you conclude?",
+   "choices": [
+    "Little: the 99% others say nothing",
+    "That 90% of the users are satisfied",
+    "That the service is of high quality",
+    "That 10% of the answers are wrong"
+   ],
+   "explain": "Those who rate are not like the others. Add behavior: questions asked again, answers rewritten, calls to support.",
+   "variants": [
+    {
+     "prompt": "Users copy the assistant’s answer, then rewrite half of it before sending. What is this for you?",
+     "choices": [
+      "A free correction, to be collected and read",
+      "Proof that the assistant is of no use to them",
+      "Bad behavior, to be corrected by training",
+      "A sign that the answers must be longer"
+     ],
+     "explain": "Compare the text proposed with the text sent. With the users’ knowledge, these differences tell you exactly what to improve."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Six months after the launch, the project team has moved on. Who looks after the assistant?",
+   "choices": [
+    "A named person, with time planned for it",
+    "The users, who will report any problems",
+    "Nobody: it has been working without trouble",
+    "The provider of the model, by contract"
+   ],
+   "explain": "Prices change, documents age, versions end. It is not \"without trouble\", it is without anyone looking.",
+   "variants": [
+    {
+     "prompt": "Which task belongs in a monthly review of an AI service?",
+     "choices": [
+      "Read 100 real answers and correct them",
+      "Rewrite all the instructions from scratch",
+      "Change the model for the most recent one",
+      "Present the project again to management"
+     ],
+     "explain": "Together with the bill, the end dates and the access rights. Changing without a reason creates risks; looking creates knowledge."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Ten percent for one day",
+   "scenario": "Solenne puts a new version of its assistant online for 10% of customers, for one day.\n\nRule written beforehand: stop if refusals exceed 6%, or if complaints exceed 1%.\n\n- Old version: 36,000 requests, 4.0% refusals, 0.4% complaints\n- New version: 4,000 requests, 4.2% refusals, 1.4% complaints\n- Answers judged correct, on a sample of 200 for each: old 178, new 186\n\nThe developer: \"It answers better, so let us go to 100%.\"",
+   "steps": [
+    {
+     "prompt": "What does the rule say?",
+     "choices": [
+      "Stop: complaints are at 1.4%, over the 1% limit",
+      "Continue: refusals remain under the 6% limit",
+      "Continue: correct answers have progressed",
+      "Nothing: the rule only applies to refusals"
+     ],
+     "feedback": "Either of the two thresholds is enough. It was set to avoid precisely this discussion."
+    },
+    {
+     "prompt": "Better answers and more complaints: how is that possible?",
+     "choices": [
+      "They may complain about something else: tone, length",
+      "It is not possible, one of the two is false",
+      "Customers do not like answers that are correct",
+      "The sample of 200 answers was not large enough"
+     ],
+     "feedback": "56 complaints instead of about 16: read them. Maybe the answers are right but take 12 seconds, or are cold."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Go back, read the 56, correct, start again at 10%",
+      "Go to 100%, and read the complaints afterwards",
+      "Stay at 10% until complaints get tired and stop",
+      "Give up this version, and return to the old one"
+     ],
+     "feedback": "The improvement is probably real, and will not be lost. You will bring it back without what annoys people."
+    }
+   ],
+   "explain": "A threshold decided calmly is worth more than an enthusiasm of the day.",
+   "variants": [
+    {
+     "scenario": "Solenne puts a new version of its assistant online for 10% of customers, for one day.\n\nRule written beforehand: stop if refusals exceed 6%, or if complaints exceed 1%.\n\n- Old version: 36,000 requests, 4.0% refusals, 0.4% complaints\n- New version: 4,000 requests, 4.3% refusals, 0.4% complaints\n- Answers judged correct, on a sample of 200 for each: old 178, new 181\n\nThe developer: \"3 more correct answers: it is better, that is proven.\"",
+     "steps": [
+      {
+       "prompt": "What does the rule say?",
+       "choices": [
+        "No stop: both figures are below their limits",
+        "Stop: refusals have increased from 4.0 to 4.3",
+        "Stop: the improvement is not large enough",
+        "Continue, because the developer is confident"
+       ],
+       "feedback": "4.3% is under 6, 0.4% is under 1. The rule stops accidents, it does not reward progress."
+      },
+      {
+       "prompt": "178 against 181 correct out of 200: is it proven?",
+       "choices": [
+        "No: such a small gap may well be due to chance",
+        "Yes: 181 is greater than 178, whatever is said",
+        "Yes, because the sample has 400 answers in all",
+        "No: the old version is actually the better one"
+       ],
+       "feedback": "89% against 90.5% on 200 cases: another sample could reverse the order. \"No worse\" is all that can be said."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Extend to 50% if it brings something else",
+        "Extend to 100%, and announce the progress",
+        "Go back, since nothing has been proven yet",
+        "Repeat the test at 10% for a whole year"
+       ],
+       "feedback": "Is it cheaper? Easier to maintain? Then go on in stages, still watching. If it brings nothing, why change?"
+      }
+     ],
+     "explain": "Not dangerous and better are two different questions. The first is answered by a threshold, the second by enough cases."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Everything is green",
+   "scenario": "Morning report of Aubin’s assistant (after-sales service).\n\n- Availability: 100%. Average delay: 1.8 s (as usual)\n- 50 fixed control cases: 38 right (usually 47 to 49)\n- Weekly sample of 200 real answers: 80% right (usually 93%)\n- On Tuesday evening, someone replaced 60 product sheets\n\nA colleague: \"Everything is green.\"",
+   "steps": [
+    {
+     "prompt": "What do you think of \"everything is green\"?",
+     "choices": [
+      "The machine is fine, the answers are not",
+      "Correct: 100% availability, normal delay",
+      "False: the delay should have gone down",
+      "Correct, apart from a little bad luck"
+     ],
+     "feedback": "The two technical indicators say that it answers. The two others say that it answers badly."
+    },
+    {
+     "prompt": "Where does the drop come from?",
+     "choices": [
+      "From inside: the same questions now fail",
+      "From customers, who ask different questions",
+      "From chance, since samples always vary",
+      "From the season, as in all other companies"
+     ],
+     "feedback": "The control cases have not changed. If they go from 48 to 38, it is the system that has. And 60 sheets were replaced on Tuesday."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Put back Tuesday’s documents, then examine",
+      "Read the 60 new sheets one after the other",
+      "Ask for a better model from the provider",
+      "Wait for the next weekly sample to confirm"
+     ],
+     "feedback": "Go back, check that the control rises again, then find out what is wrong with the new sheets: format, missing references, duplicates."
+    }
+   ],
+   "explain": "Two sources say when: the control cases that something changed, the log of changes what.",
+   "variants": [
+    {
+     "scenario": "Morning report of Aubin’s assistant (after-sales service).\n\n- Availability: 100%. Average delay: 1.8 s (as usual)\n- 50 fixed control cases: 48 right (usually 47 to 49)\n- Weekly sample of 200 real answers: 80% right (usually 93%)\n- A new range of connected appliances went on sale three weeks ago\n\nA colleague: \"Everything is green.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of \"everything is green\"?",
+       "choices": [
+        "The control is stable, but real use suffers",
+        "Correct: even the control cases are normal",
+        "False: the control cases must be broken",
+        "Correct, as 80% is still a good result"
+       ],
+       "feedback": "48 out of 50: the system does what it used to do. And yet one real answer in five is wrong."
+      },
+      {
+       "prompt": "Where does the drop come from?",
+       "choices": [
+        "From new questions that the system never learned",
+        "From a change made to the model during the night",
+        "From an error in the calculation of the control",
+        "From the servers, which must be overloaded"
+       ],
+       "feedback": "Same system, different questions. The connected appliances are the obvious suspect: sort the wrong answers by product to confirm."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Add their documents, and cases to the control",
+        "Go back to the version from three weeks ago",
+        "Remove the old cases from the control set",
+        "Reduce the number of answers in the sample"
+       ],
+       "feedback": "Going back would change nothing: the old version does not know these appliances either. And tomorrow’s control must include them."
+      }
+     ],
+     "explain": "Same real drop, two origins: the fixed cases tell you whether the system or the world has changed."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Ten past ten",
+   "scenario": "At 10 am, the provider of Kerma’s model slows down: from 3 to 9 seconds per answer.\n\n- Traffic: 40 requests per second, stable\n- Kerma’s limit: 200 simultaneous calls\n- When a call fails, the program retries at once, up to 5 times\n\nAt 10:04, nothing works any more",
+   "steps": [
+    {
+     "prompt": "How many calls should be in progress at 9 seconds each?",
+     "choices": [
+      "360, for a limit of 200",
+      "120, just as it was before",
+      "40, one for each arrival",
+      "200, as that is the limit"
+     ],
+     "feedback": "40 × 9 = 360, against 40 × 3 = 120 before. No additional customer, three times the load."
+    },
+    {
+     "prompt": "What do the retries do?",
+     "choices": [
+      "They multiply the calls and prevent recovery",
+      "They help, as one of the five will succeed",
+      "They have no effect, since the limit is reached",
+      "They spread the load over a longer period"
+     ],
+     "feedback": "Each refused call comes back up to five times, immediately. The program is attacking its own provider."
+    },
+    {
+     "prompt": "What do you do right now?",
+     "choices": [
+      "Cut the retries, accept only what can be served",
+      "Increase the number of retries from 5 to 10",
+      "Restart all of Kerma’s servers one after another",
+      "Wait for the provider to announce that it is over"
+     ],
+     "feedback": "22 a second can be served (200 / 9). Priority to urgent ones, a clear message for the others. Then, in calm weather: spaced retries, and shorter answers."
+    }
+   ],
+   "explain": "A slowdown somewhere else, plus eager retries here: this is how an ordinary morning becomes an outage.",
+   "variants": [
+    {
+     "scenario": "At 10 am, the provider of Kerma’s model slows down: from 3 to 4 seconds per answer.\n\n- Traffic: 40 requests per second, stable\n- Kerma’s limit: 200 simultaneous calls\n- When a call fails, the program retries after 1, then 2, then 4 seconds, slightly shifted at random, then gives up\n\nAt 10:04, customers notice nothing",
+     "steps": [
+      {
+       "prompt": "How many calls are in progress at 4 seconds each?",
+       "choices": [
+        "160: under the limit of 200",
+        "120: nothing has changed",
+        "40: one for each arrival",
+        "200: the limit is reached"
+       ],
+       "feedback": "40 × 4 = 160. It still fits, but the margin has gone from 80 to 40."
+      },
+      {
+       "prompt": "From which duration would the limit be reached?",
+       "choices": [
+        "5 seconds per answer",
+        "9 seconds per answer",
+        "10 seconds per answer",
+        "4.5 seconds per answer"
+       ],
+       "feedback": "200 / 40 = 5. One more second. You now know at which figure to set the alert."
+      },
+      {
+       "prompt": "What do you prepare while all is well?",
+       "choices": [
+        "What to put on hold first, beyond 4.5 seconds",
+        "Nothing: the retries have proved their worth",
+        "A message of thanks to the model’s provider",
+        "Faster retries, in order to serve more people"
+       ],
+       "feedback": "Reports and summaries can wait, customers cannot. Decided now, it takes a click. Decided at 5 seconds, it takes a meeting."
+      }
+     ],
+     "explain": "Knowing your breaking point turns the next slowdown into a formality."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The bill has doubled",
+   "scenario": "Quarterly review of Maubert’s assistant.\n\n- Monthly bill: from €4,000 to €8,000\n- Conversations: from 20,000 to 40,000\n- Turns per conversation: from 4 to 4\n- Solved without a person: from 70% to 70%\n\nThe financial controller: \"The bill has doubled, this must be stopped.\"",
+   "steps": [
+    {
+     "prompt": "What does a solved conversation cost?",
+     "choices": [
+      "€0.29, exactly as before",
+      "€0.20, less than before",
+      "€0.57, twice as much",
+      "€0.40, a little more"
+     ],
+     "feedback": "8,000 / (40,000 × 70%) = 0.286, and 4,000 / 14,000 = 0.286. The service costs twice as much because it is used twice as much."
+    },
+    {
+     "prompt": "What do you tell the controller?",
+     "choices": [
+      "Twice the customers served, at the same price each",
+      "You are right, we will halve the number of customers",
+      "The bill does not matter when the service is good",
+      "It is the provider who has doubled its prices for us"
+     ],
+     "feedback": "Bring the comparison: what 14,000 more solved conversations would have cost with people."
+    },
+    {
+     "prompt": "What do you suggest all the same?",
+     "choices": [
+      "A forecast by volume, and an alert on unit cost",
+      "A fixed budget of €4,000, whatever the traffic",
+      "A smaller model, adopted as early as tomorrow",
+      "Nothing: this subject is not the controller’s"
+     ],
+     "feedback": "The next increase will no longer be a surprise. And if the unit cost moves, that will deserve a real discussion."
+    }
+   ],
+   "explain": "Before cutting an expense, look at what it is divided by.",
+   "variants": [
+    {
+     "scenario": "Quarterly review of Maubert’s assistant.\n\n- Monthly bill: from €4,000 to €9,000\n- Conversations: from 20,000 to 20,000\n- Turns per conversation: from 4 to 9\n- Solved without a person: from 70% to 55%\n\nThe financial controller: \"Customers love it: they talk to it twice as long.\"",
+     "steps": [
+      {
+       "prompt": "What does a solved conversation cost?",
+       "choices": [
+        "€0.82, against €0.29 before",
+        "€0.45, against €0.20 before",
+        "€0.29, exactly as it was",
+        "€0.16, against €0.29 before"
+       ],
+       "feedback": "9,000 / (20,000 × 55%) = 0.82. Almost three times more, for a poorer result."
+      },
+      {
+       "prompt": "What do you think of the 9 turns?",
+       "choices": [
+        "They search for longer and find less often",
+        "Customers love it, the figure proves it well",
+        "The assistant has become more talkative",
+        "It is due to the longer winter evenings"
+       ],
+       "feedback": "With 70% down to 55%, long does not mean pleasant. People rephrase, insist, and then call."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Read conversations of 9 turns, find where it slips",
+        "Limit all of the conversations to 4 turns at most",
+        "Summarize the history, to reduce the bill quickly",
+        "Congratulate the team on the time spent by users"
+       ],
+       "feedback": "The summary would lower the cost without curing anything. What changed this quarter? Compare the point where the first rephrasing occurs."
+      }
+     ],
+     "explain": "The same alarming total can be good news or a disease: divide by the cases solved."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Two forty in the morning",
+   "scenario": "At 2:40 am, Ravier’s assistant sends an alert to Dina, on duty, who did not build it.\n\nAlert: \"Anomaly detected on service 7\"\nEmergency page: none\nThe expert, Hugo, is asleep.\n\nSince midnight: the assistant has granted 90 discounts of 50%, instead of 2 on a normal night",
+   "steps": [
+    {
+     "prompt": "What is wrong with the alert?",
+     "choices": [
+      "It says neither what, nor how serious, nor what to do",
+      "It should not have been sent in the middle of the night",
+      "It should have been sent to the whole company at once",
+      "Nothing: an alert only has to signal an anomaly"
+     ],
+     "feedback": "\"Discounts at 50%: 90 since midnight, usually 2. Cut-off button here.\" Dina would already have finished."
+    },
+    {
+     "prompt": "Dina finds the 90 discounts. What does she do first?",
+     "choices": [
+      "Suspend discounts, even without knowing the cause",
+      "Look for the cause, so as to be sure before acting",
+      "Wait until 8, so as not to wake up Hugo for this",
+      "Cancel the 90 discounts, customer by customer"
+     ],
+     "feedback": "Suspending costs little and can be reversed. Each minute of investigation costs a few more discounts. What was already granted will be seen in the morning, with someone in charge."
+    },
+    {
+     "prompt": "What do you change the next day?",
+     "choices": [
+      "A clear alert, a page, a ceiling on discounts",
+      "A reminder that Dina must react more quickly",
+      "Hugo on duty every night, as he is the expert",
+      "No more alerts at night: they are too stressful"
+     ],
+     "feedback": "Dina did very well with nothing. And a limit in the code, 5 discounts of 50% per night, would have let everyone sleep."
+    }
+   ],
+   "explain": "A good alert lets someone who knows nothing about the system take the right action.",
+   "variants": [
+    {
+     "scenario": "At 2:40 am, Ravier’s assistant sends an alert to Dina, on duty, who did not build it.\n\nAlert: \"Response time: 2.1 s (usual: 1.9 s)\"\nEmergency page: one page, tried last month\nThe expert, Hugo, is asleep.\n\nSince midnight: 412 requests served normally, no complaint",
+     "steps": [
+      {
+       "prompt": "What is wrong with the alert?",
+       "choices": [
+        "There is nothing to do: it should not wake anyone",
+        "It is not precise enough about the response time",
+        "It should have been sent to Hugo, who is the expert",
+        "Nothing: any deviation must be reported at once"
+       ],
+       "feedback": "0.2 seconds more, at night, with satisfied customers. True, precise and useless at 2:40 am."
+      },
+      {
+       "prompt": "What does Dina do?",
+       "choices": [
+        "Check in one minute, then go back to sleep",
+        "Go back to the previous version, for safety",
+        "Wake up Hugo, since the page is not enough",
+        "Restart the service, to see if it improves"
+       ],
+       "feedback": "Acting without need creates real incidents. Restarting something that works is one of the most common causes."
+      },
+      {
+       "prompt": "What do you change the next day?",
+       "choices": [
+        "The threshold: what users would really feel",
+        "The page, which must be made much more detailed",
+        "The person on duty, who did not do anything",
+        "The model, which has become slower than before"
+       ],
+       "feedback": "For example: more than 6 seconds for 10 minutes. The 2.1 goes into the weekly report. The next time her phone rings, Dina must believe it."
+      }
+     ],
+     "explain": "Each useless awakening is taken from the attention that the next serious one will need."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Your version will be withdrawn",
+   "scenario": "Fenwick’s model provider writes: \"The version you use will be withdrawn on June 1.\" Today is March 1.\n\n- Successor tested on your 400 cases: 356 right, against 372 today\n- The 16 lost cases are almost all in the same category: quotes\n- Instructions written for the present version, never adapted\n\nThe product manager: \"It is the new version, so it must be better.\"",
+   "steps": [
+    {
+     "prompt": "What do you reply?",
+     "choices": [
+      "On our cases, it is less good: 89% against 93%",
+      "You are right: the more recent, the better it is",
+      "The 400 cases must be wrong, let us redo them",
+      "Then let us refuse the withdrawal of the old one"
+     ],
+     "feedback": "356 / 400 = 89%, 372 / 400 = 93%. Better on average for the provider’s customers does not mean better for your quotes."
+    },
+    {
+     "prompt": "Three months are left. What do you do first?",
+     "choices": [
+      "Adapt the instructions for quotes, and retest",
+      "Switch today, so as to have the time to suffer",
+      "Look for another provider as quickly as possible",
+      "Wait until the end of May: things may improve"
+     ],
+     "feedback": "The losses are concentrated: it is often a matter of wording or format. A few days of adjustment before any big decision."
+    },
+    {
+     "prompt": "After adjustment: 374 out of 400. How do you switch?",
+     "choices": [
+      "In stages: silent run, 5%, 50%, then everyone",
+      "Everything on May 31, to benefit from the old one",
+      "Everything at once, as 374 is higher than 372",
+      "Never: 374 against 372 is not a real progress"
+     ],
+     "feedback": "The tests are good, but real traffic always holds surprises. With two months ahead, you can afford each stage, and a way back until June 1."
+    }
+   ],
+   "explain": "An announced withdrawal is a routine, as long as you have your own tests and start early.",
+   "variants": [
+    {
+     "scenario": "Fenwick’s model provider writes: \"The version you use will be withdrawn on March 15.\" Today is March 1.\n\n- Successor tested on your 400 cases: 371 right, against 372 today\n- No category stands out; the email dated December had gone to a former colleague\n- Way back to the present version possible until the 15th\n\nThe product manager: \"Two weeks! We are lost.\"",
+     "steps": [
+      {
+       "prompt": "What do you reply?",
+       "choices": [
+        "The successor is equivalent, we can switch now",
+        "We are lost: such a change takes three months",
+        "It is less good, by one case: we must refuse it",
+        "Let us ask the provider for one more year of delay"
+       ],
+       "feedback": "371 against 372: nothing to repair. The tests you kept up to date have just saved you three months."
+      },
+      {
+       "prompt": "How do you use the two weeks?",
+       "choices": [
+        "Stages from tomorrow, finished before the 10th",
+        "Everything on the 15th, at the very last moment",
+        "A complete rewriting of all of the instructions",
+        "A comparison with four other providers’ models"
+       ],
+       "feedback": "While the old version still exists, you can go back. After the 15th, you will no longer be able to: finish with a few days in hand."
+      },
+      {
+       "prompt": "What do you correct afterwards?",
+       "choices": [
+        "Notices sent to a team, end dates in a calendar",
+        "The former colleague, who should have told us",
+        "The 400 cases, which should be 4,000 in number",
+        "Nothing, since everything ended well in the end"
+       ],
+       "feedback": "The real incident was the lost email. A shared address and a monthly look at end dates cost nothing."
+      }
+     ],
+     "explain": "The delay was short, but the preparation was there. It is preparation that makes the delay."
+    }
+   ]
+  }
+ ]
+}

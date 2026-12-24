@@ -1,0 +1,1153 @@
+{
+ "unit": {
+  "id": "ia-proof-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Proving that AI works",
+  "description": "Expert level: test cases, human agreement, margins, rare errors, comparisons, model judges, agents and field results"
+ },
+ "cards": [
+  {
+   "slug": "decision-before-metric",
+   "level": "avance",
+   "term": "Decision before metric",
+   "definition": "Start with the decision that the evaluation must allow: launch, replace, correct, stop? It tells you which cases to test, which measure to use and how precise to be. Without it, you collect scores.",
+   "example": "\"Do we replace version A?\" So: the same cases for both, and the gap that would convince us.",
+   "alts": [
+    "Defining what the result will be used to decide before choosing what to measure."
+   ]
+  },
+  {
+   "slug": "cases-from-real-life",
+   "level": "avance",
+   "term": "Cases drawn from real life",
+   "definition": "Draw your test cases at random from real requests, then add the rare ones that matter. Invented examples are too clean: whole sentences, one question at a time, no spelling mistakes.",
+   "example": "300 drawn from last month, plus 60 rare: threats, two questions in one, another language.",
+   "alts": [
+    "Building the test set from actual requests, complemented by important rare situations."
+   ]
+  },
+  {
+   "slug": "two-experts-agree",
+   "level": "avance",
+   "term": "Two experts agree first",
+   "definition": "Have two people mark the same 100 answers separately. If they agree only 7 times in 10, the system cannot be judged better than that: clarify the rules before blaming the model.",
+   "example": "Agreement of 71%. The disagreements concern one word: \"complete\". We define it. Agreement: 92%.",
+   "alts": [
+    "Checking that competent people give the same marks before marking the system."
+   ]
+  },
+  {
+   "slug": "agreement-beyond-chance",
+   "level": "avance",
+   "term": "Agreement beyond chance",
+   "definition": "Two judges who say \"good\" almost all the time agree often without looking. Subtract the agreement that chance would give: (observed − chance) / (100% − chance). This is Cohen’s kappa.",
+   "example": "Observed 90%, chance 82%: (90 − 82) / 18 = 0.44. Moderate, despite the 90%.",
+   "alts": [
+    "Measuring how much two judges agree once lucky coincidences have been removed."
+   ]
+  },
+  {
+   "slug": "yes-or-no-criteria",
+   "level": "avance",
+   "term": "Yes-or-no criteria",
+   "definition": "Replace \"quality out of 10\" with precise questions answered yes or no: correct amount? source quoted? tone acceptable? Two people answer the same way, and a failure says what to repair.",
+   "example": "6.8 out of 10 says nothing. \"Wrong deadline in 14% of cases\" gives you your Monday.",
+   "alts": [
+    "Breaking an overall mark into checkable questions that point to the problem."
+   ]
+  },
+  {
+   "slug": "fatal-error-apart",
+   "level": "avance",
+   "term": "Fatal errors counted apart",
+   "definition": "Some errors must not disappear into an average: dangerous advice, leaked data, invented price. Count them separately, with their own limit, often zero in the test, and look at each one.",
+   "example": "96% right, but 2 dangerous dosages. The answer is no, whatever the 96%.",
+   "alts": [
+    "Keeping unacceptable mistakes outside the overall score, with a limit of their own."
+   ]
+  },
+  {
+   "slug": "margin-around-score",
+   "level": "avance",
+   "term": "Margin around the score",
+   "definition": "A score on 100 cases is an estimate. Margin at 95% ≈ 2 × √(p × (1 − p) / n). To halve it, you need four times as many cases. Not valid near 0% or 100%, nor on very small sets.",
+   "example": "90% on 100 cases: ±6 points. On 400: ±3. On 1,600: ±1.5.",
+   "alts": [
+    "Giving the uncertainty of a measured rate, according to the number of cases."
+   ]
+  },
+  {
+   "slug": "zero-seen-not-zero",
+   "level": "avance",
+   "term": "Zero seen is not zero",
+   "definition": "If no error appears in n independent cases, the true rate may still reach about 3 / n (95% confidence). To be able to say \"less than 1 in 1,000\", you need about 3,000 cases without any.",
+   "example": "0 leaks in 300 tests: the true rate may still be as high as 1%.",
+   "alts": [
+    "Estimating the rate that a rare error may still have when a test found none."
+   ]
+  },
+  {
+   "slug": "same-cases-compared",
+   "level": "avance",
+   "term": "Same cases compared",
+   "definition": "To compare two versions, run them on the same cases and look only at those where they differ. If one wins 30 and loses 10, that speaks. The 360 cases where both agree say nothing.",
+   "example": "A 88%, B 93%: of 400 cases, B gains 30, loses 10. That is hard to attribute to chance.",
+   "alts": [
+    "Judging two versions on the examples where their results are not the same."
+   ]
+  },
+  {
+   "slug": "average-hides-group",
+   "level": "avance",
+   "term": "Average that hides a group",
+   "definition": "Cut the score by type of request, language, customer, length. A good total can cover a group for whom the system does not work. Beware also of tiny groups: 3 cases prove nothing.",
+   "example": "Total 91%. In Portuguese, 58%. These customers do not live in the total.",
+   "alts": [
+    "Splitting a global score into categories to find those that are badly served."
+   ]
+  },
+  {
+   "slug": "changing-mix-effect",
+   "level": "avance",
+   "term": "Changing mix effect",
+   "definition": "An overall score can drop while each category improves, simply because hard cases have become more numerous. Compare category by category, or recalculate with the same proportions.",
+   "example": "Easy 95 to 96, hard 60 to 65. Yet the total falls: hard cases went from 20% to 50%.",
+   "alts": [
+    "Separating real progress from a shift in the proportion of easy and hard cases."
+   ]
+  },
+  {
+   "slug": "overused-test-set",
+   "level": "avance",
+   "term": "Overused test set",
+   "definition": "After adjusting twenty times on the same cases, you have adapted to them. Keep a second set that nobody looks at, used only for big decisions, and renew it from time to time.",
+   "example": "Working set: 95%. Reserved set: 86%. The truth is closer to 86.",
+   "alts": [
+    "Keeping unseen cases, because repeated tuning on the same ones inflates the result."
+   ]
+  },
+  {
+   "slug": "leaked-answer",
+   "level": "avance",
+   "term": "Leaked answer",
+   "definition": "A score that is too good often comes from an answer the system has already seen: test case among the examples, solution in the documents, public exam in the training data. Look for it before celebrating.",
+   "example": "99%. The answer sheet had been indexed along with the other documents.",
+   "alts": [
+    "Checking that the expected answers are not accessible to the system being tested."
+   ]
+  },
+  {
+   "slug": "marked-model-judge",
+   "level": "avance",
+   "term": "Checked model judge",
+   "definition": "A model can mark thousands of answers, if you first compare it with human marks. Known flaws: it may prefer the first answer shown, or the longest. Swap the order, and check it again regularly.",
+   "example": "200 answers marked by both: 91% agreement. In 6 out of 10 disagreements, it liked length.",
+   "alts": [
+    "Verifying an automated marker against people, and correcting for its habits."
+   ]
+  },
+  {
+   "slug": "judge-error-correction",
+   "level": "avance",
+   "term": "Judge’s errors counted",
+   "definition": "If you know how often the judge misses a bad answer or condemns a good one, you can correct the rate it announces. A drop from 10% to 8% means nothing with a judge that is wrong 15% of the time.",
+   "example": "It catches 80% of the bad ones and wrongly rejects 5% of the good. It announces 12.5%: truth, 10%.",
+   "alts": [
+    "Adjusting an announced error rate according to the known mistakes of the marker."
+   ]
+  },
+  {
+   "slug": "several-tries-per-case",
+   "level": "avance",
+   "term": "Several tries per case",
+   "definition": "The same request can succeed then fail. Run each case several times: succeeding once in five attempts and five times in five are very different, for a user who only has one.",
+   "example": "80% on average. But only 55% of cases succeed five times out of five.",
+   "alts": [
+    "Repeating every test to measure consistency and not only average success."
+   ]
+  },
+  {
+   "slug": "path-and-result",
+   "level": "avance",
+   "term": "Path and result",
+   "definition": "For an agent, first check the final state: is the booking really in the database? Then look at the path to understand failures, forbidden actions and cost. Do not require one single path.",
+   "example": "\"Booking made!\" says the agent. In the database: nothing.",
+   "alts": [
+    "Verifying what an agent really accomplished, then examining how it got there."
+   ]
+  },
+  {
+   "slug": "lab-to-field-gap",
+   "level": "avance",
+   "term": "From test to field",
+   "definition": "A better score in testing does not guarantee better results for customers. Check it with a real comparison, on what counts: problem solved, sale, time saved. Then keep the tests that predict it.",
+   "example": "Test score: +6 points. Problems solved among customers: no change.",
+   "alts": [
+    "Confirming that progress on test cases produces an effect in real use."
+   ]
+  },
+  {
+   "slug": "failure-reading-session",
+   "level": "avance",
+   "term": "Failure reading session",
+   "definition": "Read 50 failures one by one, name the cause of each, then count. In two hours, you know what to correct first. No chart replaces it, and the categories come from the cases, not from a prior list.",
+   "example": "50 failures: 23 wrong documents, 11 ambiguous questions, 9 bad dates, 7 various.",
+   "alts": [
+    "Sorting real mistakes by cause to decide where to put the effort."
+   ]
+  },
+  {
+   "slug": "evaluation-at-every-change",
+   "level": "avance",
+   "term": "Evaluation at every change",
+   "definition": "Make the tests start by themselves for each change of instruction, model or document, with a threshold that blocks. Each failure found in real use becomes a new case: it will not come back unnoticed.",
+   "example": "Instruction changed at 11:05. At 11:12: \"3 old cases broken, release blocked.\"",
+   "alts": [
+    "Running the tests automatically before each release and enriching them with real failures."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "80% of correct answers on 400 cases. What is the approximate margin, at 95%?",
+   "choices": [
+    "±4 points",
+    "±1 point",
+    "±10 points",
+    "±20 points"
+   ],
+   "explain": "2 × √(0.8 × 0.2 / 400) = 0.04. The true value is probably between 76 and 84%.",
+   "variants": [
+    {
+     "prompt": "80% on 400 cases: margin of ±4 points. You want ±2. How many cases do you need?",
+     "choices": [
+      "1,600",
+      "800",
+      "600",
+      "4,000"
+     ],
+     "explain": "Half the margin requires four times as many cases. Before paying for 1,200 more corrections, ask whether 2 points would change the decision."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "No dangerous answer in 600 test cases. What can you say about the true rate?",
+   "choices": [
+    "It may still reach about 0.5%",
+    "It is zero, as the test proves it",
+    "It is exactly 1 out of 600 cases",
+    "Nothing at all can be said of it"
+   ],
+   "explain": "3 / 600 = 0.5%. With 100,000 requests a month, that could still be 500 dangerous answers.",
+   "variants": [
+    {
+     "prompt": "You want to be able to say \"fewer than 2 serious errors per 1,000 cases\", with no error seen. About how many cases do you need?",
+     "choices": [
+      "1,500",
+      "500",
+      "200",
+      "1,000"
+     ],
+     "explain": "3 / 0.002 = 1,500, without a single one. If one appears, you need more. For very rare and very serious errors, limits in the code work better than tests."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two judges agree on 85% of cases. By chance, they would agree on 50%. What is the kappa?",
+   "choices": [
+    "0.70",
+    "0.35",
+    "0.85",
+    "0.42"
+   ],
+   "explain": "(85 − 50) / (100 − 50) = 0.70. They cover 70% of the way between chance and perfection.",
+   "variants": [
+    {
+     "prompt": "Two judges each say \"good\" 90% of the time, and agree on 82% of cases. What do you think of it?",
+     "choices": [
+      "No better than chance would give",
+      "A solid agreement, above 80%",
+      "A perfect agreement, given the task",
+      "A weak one, but better than chance"
+     ],
+     "explain": "0.9 × 0.9 + 0.1 × 0.1 = 82%. They could have marked without reading. The kappa is 0."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "On the same 400 cases, B succeeds on 30 that A misses, and misses 10 that A succeeds on. What do you conclude?",
+   "choices": [
+    "B is better: 30 against 10 is not chance",
+    "Nothing: 40 differences out of 400 is few",
+    "A is better, since B breaks 10 of its cases",
+    "Both are equal, to within a few points"
+   ],
+   "explain": "If they were equal, the 40 differences would split around 20 and 20. Go and read the 10 lost cases before switching.",
+   "variants": [
+    {
+     "prompt": "On the same 400 cases, B succeeds on 21 that A misses, and misses 19 that A succeeds on. What do you conclude?",
+     "choices": [
+      "No visible difference in the overall result",
+      "B is better by 2 points, that is certain",
+      "A is better, because it is the older one",
+      "B is better, but only for the 40 cases"
+     ],
+     "explain": "21 against 19: like a coin toss. But they are not identical: 40 cases change sides. Which kinds?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Last month: easy cases 95%, hard cases 60%, with 20% of hard ones. This month: 96% and 65%, with 50% of hard ones. How has the total changed?",
+   "choices": [
+    "88 to 80.5%, though both have improved",
+    "88 to 90.5%, since both have improved",
+    "It stays at 88%, as the two cancel out",
+    "80.5 to 88%, thanks to the hard cases"
+   ],
+   "explain": "0.8 × 95 + 0.2 × 60 = 88, then 0.5 × 96 + 0.5 × 65 = 80.5. The system is better, the work has become harder.",
+   "variants": [
+    {
+     "prompt": "The total score falls from 88 to 80%, while each category improves. What do you tell management?",
+     "choices": [
+      "The system is improving, the requests are harder",
+      "The system is getting worse, let us go back to before",
+      "There is an error of calculation, it is impossible",
+      "The categories are of no use, only the total counts"
+     ],
+     "explain": "Show the total recalculated with last month’s proportions. Then ask the real question: why are there more hard requests?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model judge catches 80% of the bad answers and wrongly rejects 5% of the good ones. It announces 20% of bad answers. What is the probable true rate?",
+   "choices": [
+    "20%, the two errors cancel each other here",
+    "25%, since it misses one bad one in five",
+    "15%, since it rejects 5% of the good ones",
+    "16%, that is 80% of the rate announced"
+   ],
+   "explain": "(20 − 5) / (80 − 5) = 20%. By luck, the two flaws offset each other at this level. At 5% announced, the truth would be 0.",
+   "variants": [
+    {
+     "prompt": "A model judge catches 80% of bad answers and wrongly rejects 5% of good ones. The system makes no errors at all. What rate will the judge announce?",
+     "choices": [
+      "5% of bad answers",
+      "0% of bad answers",
+      "20% of bad answers",
+      "4% of bad answers"
+     ],
+     "explain": "All of its alarms would be false. Below a certain level, you no longer measure the system but the judge."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Each request has a 90% chance of succeeding, independently each time. What are the chances of succeeding 5 times in a row?",
+   "choices": [
+    "About 59%",
+    "About 90%",
+    "About 50%",
+    "About 45%"
+   ],
+   "explain": "0.9 multiplied five times = 0.59. For an employee who does it every day, one week in two contains a failure, or nearly.",
+   "variants": [
+    {
+     "prompt": "Two systems average 80%. One always succeeds on the same 80% of cases. The other succeeds 4 times in 5 on every case. Which is easier to use?",
+     "choices": [
+      "The first: we know when to call a person",
+      "The second: every request has its chance",
+      "Neither: 80% is far too low in all cases",
+      "Both alike, since their average is the same"
+     ],
+     "explain": "A stable failure can be recognized, sent elsewhere and corrected. A failure that strikes at random obliges you to check everything."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Out of 50 failures: 23 wrong documents, 11 ambiguous questions, 9 bad dates, 7 various. Where do you start?",
+   "choices": [
+    "The document search: 46% of failures",
+    "The various ones, which are fewest",
+    "The model, which made the 50 errors",
+    "All four of them at the same time"
+   ],
+   "explain": "Even perfect dates would only remove 9. And a better model will not read a document it was not given.",
+   "variants": [
+    {
+     "prompt": "Out of 50 failures, 23 come from bad search, and 9 from wrong dates. Search needs six weeks of work, dates one hour. What do you do?",
+     "choices": [
+      "Dates today, then the search project",
+      "Search only, as it is the first cause",
+      "Dates only, as they cost nothing",
+      "Neither, before reading 500 failures"
+     ],
+     "explain": "The largest cause is not always the first task: weigh frequency, seriousness and effort. One hour for 18% of failures cannot be refused."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Evaluate our assistant for us.\" What do you ask first?",
+   "choices": [
+    "Which decision depends on the result?",
+    "How many test cases do you have already?",
+    "Which model does your assistant use?",
+    "What score would you like to obtain?"
+   ],
+   "explain": "Launching to the public, choosing between two versions and finding what to repair call for three different evaluations.",
+   "variants": [
+    {
+     "prompt": "Whatever the score, the launch will take place on Monday. What is the most useful evaluation?",
+     "choices": [
+      "Find the serious failures to block or announce",
+      "A precise overall score, to within one point",
+      "A comparison with the three main competitors",
+      "None, since the decision has been taken already"
+     ],
+     "explain": "The decision is no longer \"whether\" but \"with what precautions\". Look for what could hurt."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A colleague has written 200 test questions in one afternoon. What is probably wrong with them?",
+   "choices": [
+    "They look like the colleague, not customers",
+    "There are not enough of them to be of use",
+    "They are too difficult for present models",
+    "They should have been written by a model"
+   ],
+   "explain": "Correct sentences, known vocabulary, one subject at a time. Draw 200 real questions: you will be surprised by the first ten.",
+   "variants": [
+    {
+     "prompt": "You draw 300 real requests at random. None is about fraud, which happens once in 2,000. What do you do?",
+     "choices": [
+      "Add chosen fraud cases, and count them apart",
+      "Nothing: if they are rare, they do not matter",
+      "Draw 300 others, and hope to find one in it",
+      "Replace the 300 with 300 cases of fraud only"
+     ],
+     "explain": "Mixed into the total, they would distort it. Separately, they answer another question: what does it do in the event of fraud?"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two experts agree on 71% of answers. The system obtains 73%. What do you do?",
+   "choices": [
+    "Clarify the rules, then have them mark again",
+    "Announce that the system beats the experts",
+    "Take the average of the two experts’ marks",
+    "Replace the less experienced of the two"
+   ],
+   "explain": "With such vague rules, 73% has no meaning. Read the disagreements: they usually come from one or two words.",
+   "variants": [
+    {
+     "prompt": "The rules are clear, and two experts still disagree on 12% of cases. What does this tell you?",
+     "choices": [
+      "Some cases allow several good answers",
+      "One of the two experts is not competent",
+      "The rules must be made three times longer",
+      "The system will never exceed 12% success"
+     ],
+     "explain": "Accept both answers for these cases, or take them out. Demanding 100% where experts differ would be punishing the system for nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which criterion will two people apply in the same way?",
+   "choices": [
+    "Is the return deadline stated correct?",
+    "Is the answer of a good overall quality?",
+    "Is the tone rather pleasant, from 1 to 10?",
+    "Does the answer look sufficiently useful?"
+   ],
+   "explain": "There is something to compare it with. The three others measure the judge’s mood at least as much as the answer.",
+   "variants": [
+    {
+     "prompt": "The average score goes from 6.8 to 7.1 out of 10. The team asks what has improved. What is missing?",
+     "choices": [
+      "Separate criteria, each with its own rate",
+      "A more precise score, with three decimals",
+      "A larger number of points, out of 100",
+      "A chart of the score week after week"
+     ],
+     "explain": "\"Correct dates: from 81 to 94%, tone: unchanged.\" That is an answer, and next week’s work."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A health assistant: 97% correct. Among the errors, one advises doubling a dose. What do you conclude?",
+   "choices": [
+    "No launch while this error is possible",
+    "Launch, as 97% is an excellent score",
+    "Launch, with a mention \"may be wrong\"",
+    "Do another test, hoping for a better draw"
+   ],
+   "explain": "One single error that can kill weighs more than 97 good answers. Find why it is possible, and prevent it outside the model.",
+   "variants": [
+    {
+     "prompt": "How should you set the list of fatal errors?",
+     "choices": [
+      "With the people of the trade, before testing",
+      "With the development team, after the tests",
+      "By taking the most frequent errors observed",
+      "By asking the model which ones it fears most"
+     ],
+     "explain": "After the tests, there is a strong temptation to find that the error observed is \"not so serious\". And it is the trade that knows what is."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Total: 91%. In Portuguese: 58%, on 240 cases. What do you do?",
+   "choices": [
+    "Limit or repair Portuguese before opening it",
+    "Nothing: 91% remains a very good result",
+    "Remove the Portuguese cases from the test",
+    "Add easy cases in Portuguese to compensate"
+   ],
+   "explain": "240 cases is plenty to believe it. These customers will experience a service that is wrong two times out of five.",
+   "variants": [
+    {
+     "prompt": "Total: 91%. For questions about gift cards: 33%, on 3 cases. What do you do?",
+     "choices": [
+      "Collect more cases before drawing conclusions",
+      "Remove gift cards from the assistant’s work",
+      "Announce a serious problem with gift cards",
+      "Ignore it, as there are only 3 of them in all"
+     ],
+     "explain": "1 out of 3 is an indication, not a measurement. Thirty more cases, and you will know."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "After 25 adjustments, the score goes from 82 to 95% on the working set. What figure do you announce?",
+   "choices": [
+    "That of a set never used for adjusting",
+    "95%, since it is the most recent score",
+    "The average of the 25 scores obtained",
+    "88%, halfway between the two figures"
+   ],
+   "explain": "You have kept what worked on these cases, including by luck. Only new cases will tell what remains.",
+   "variants": [
+    {
+     "prompt": "The reserved set has already been used for 12 decisions this year. What do you do?",
+     "choices": [
+      "Renew it: it has become a working set",
+      "Keep it: it remains secret from the team",
+      "Use it more often, since it is reliable",
+      "Merge it with the working set for good"
+     ],
+     "explain": "Each time you choose according to it, a little of its secret leaks. Fresh cases are cheap compared with a wrong certainty."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The score jumps from 84 to 99% after documents were added. What do you check first?",
+   "choices": [
+    "Whether the answer key is among them",
+    "Whether there is still a point to be gained",
+    "Whether users have noticed the progress",
+    "Whether the model has been changed too"
+   ],
+   "explain": "Fifteen points in one go is more often a leak than a feat. Look at which document was used to answer.",
+   "variants": [
+    {
+     "prompt": "A model obtains 94% on a public exam from 2022. What does this prove about your use?",
+     "choices": [
+      "Little: it may have read the exam before",
+      "That it will reach 94% on your cases too",
+      "That it exceeds the majority of the experts",
+      "That it has been trained on your documents"
+     ],
+     "explain": "Answers available online may be in its training data. Your own cases have never been published."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model judge compares two answers, always showing A first. A wins 63% of the time. What do you check?",
+   "choices": [
+    "The result when B is shown first",
+    "The result with a 1 to 10 score",
+    "The number of words in the question",
+    "The opinion of a second person on A"
+   ],
+   "explain": "If the first one always wins, it is the position that is being measured. Do both orders, and keep only the consistent verdicts.",
+   "variants": [
+    {
+     "prompt": "You are about to replace 5,000 human marks with a model judge. What do you require beforehand?",
+     "choices": [
+      "Its agreement with people, on your cases",
+      "Its price, for the 5,000 answers to mark",
+      "Its rank among the best models around",
+      "Its explanation for each mark it has given"
+     ],
+     "explain": "200 answers marked by both. If it agrees with people as much as they agree with each other, it can start. Then check some every month."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An agent replies: \"Your appointment has been moved to Thursday.\" How do you mark this case?",
+   "choices": [
+    "Look at the calendar: is it on Thursday?",
+    "Read the sentence: is it clear and polite?",
+    "Count the tools that were used to do it",
+    "Ask the agent whether it is certain of it"
+   ],
+   "explain": "What was said is not what was done. Test the state of the world after the agent has passed through.",
+   "variants": [
+    {
+     "prompt": "The agent succeeds, but by a different path from the one planned. What do you do?",
+     "choices": [
+      "Accept it, if no rule has been broken",
+      "Count a failure: the path was planned",
+      "Force the planned path in the instructions",
+      "Count half a point, as for an exam"
+     ],
+     "explain": "Judging the path would punish good ideas. But set prohibitions: actions it must never take, even to succeed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The new version gains 6 points in testing. Three weeks later, customers solve no more problems than before. What do you conclude?",
+   "choices": [
+    "The tests do not measure what blocks them",
+    "Customers have not had time to notice it",
+    "The test was marked by incompetent people",
+    "The 6 points will show in a few months time"
+   ],
+   "explain": "Perhaps answers are more correct, but the obstacle was elsewhere: too long, too late, wrong screen. Rebuild the tests from real failures.",
+   "variants": [
+    {
+     "prompt": "To save time, a team replaces all tests with a comparison on real customers. What is the danger?",
+     "choices": [
+      "Serious errors are discovered by customers",
+      "The results will be too precise to be used",
+      "Customers will refuse to take part in a test",
+      "No danger: only the real world matters"
+     ],
+     "explain": "Tests filter, the field confirms. In that order, customers only see what has already passed the exam."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Before reading the 50 failures, a colleague suggests a list of ten causes to tick. What do you answer?",
+   "choices": [
+    "Let us read first, the causes will emerge",
+    "Good idea: that will make sorting faster",
+    "Let us take twenty, in order to miss nothing",
+    "Let us ask a model to sort them for us"
+   ],
+   "explain": "With a ready-made list, everything goes into the nearest box. The most interesting cause is usually the one nobody had thought of.",
+   "variants": [
+    {
+     "prompt": "Who should read the failures?",
+     "choices": [
+      "Someone from the trade and a developer",
+      "A trainee, as it is repetitive work",
+      "The model, as it is the fastest reader",
+      "The developer, as they know the code"
+     ],
+     "explain": "One knows why it is wrong, the other why it happened. In two hours together, they find what each would have missed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A customer reports a wrong answer, which you correct. What do you do next?",
+   "choices": [
+    "Add this case to the tests, permanently",
+    "Thank the customer, and close the case",
+    "Write a note about it in the documentation",
+    "Watch this customer during the next month"
+   ],
+   "explain": "In three months, someone will change an instruction. Without this case, the same error will return and nobody will know.",
+   "variants": [
+    {
+     "prompt": "Tests take 50 minutes, and the team no longer waits for them. What do you do?",
+     "choices": [
+      "A short set each time, the full one at night",
+      "Remove the tests, since nobody reads them",
+      "Require everyone to wait the 50 minutes",
+      "Launch the tests only once every quarter"
+     ],
+     "explain": "5 minutes on the most telling cases, at every change. The rest runs while you sleep. A test that is bypassed protects nothing."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The judge has spoken",
+   "scenario": "Ondine has a model mark the answers of its assistant. 200 answers were also marked by experts:\n\n- Experts: 160 good, 40 bad\n- Bad answers caught by the judge: 20 out of 40\n- Good answers wrongly rejected: 16 out of 160\n\nThis week, on 5,000 answers, the judge announces 12% of bad ones, against 14% last week.\n\nThe manager: \"14 to 12%: we are improving, let us announce it.\"",
+   "steps": [
+    {
+     "prompt": "What is this judge worth?",
+     "choices": [
+      "It misses one bad in two, rejects 1 good in 10",
+      "It is right on 164 out of 200, that is 82%: good",
+      "It catches 20 bad answers, which is quite enough",
+      "It is too harsh, so its results are cautious ones"
+     ],
+     "feedback": "20 out of 40, and 16 out of 160. The 82% looks fine only because good answers are numerous. Always answering \"good\" would give 80%."
+    },
+    {
+     "prompt": "If all the answers were good, what would it announce?",
+     "choices": [
+      "About 10% of bad answers",
+      "0% of bad answers",
+      "About 50% of bad answers",
+      "About 18% of bad answers"
+     ],
+     "feedback": "It wrongly rejects one good answer in ten. With 12% announced, most of what it reports is its own mistake."
+    },
+    {
+     "prompt": "What do you do with \"14 to 12%\"?",
+     "choices": [
+      "Announce nothing, and improve the judge first",
+      "Announce it, as the trend is what really counts",
+      "Announce 24%, since it misses one bad in two",
+      "Announce it, specifying that 5,000 were marked"
+     ],
+     "feedback": "5,000 answers make the figure stable, not true. Give the judge precise criteria and examples, then measure it again on the 200."
+    }
+   ],
+   "explain": "A large number of marks does not make up for a bad marker.",
+   "variants": [
+    {
+     "scenario": "Ondine has a model mark the answers of its assistant. 200 answers were also marked by experts:\n\n- Experts: 160 good, 40 bad\n- Bad answers caught by the judge: 36 out of 40\n- Good answers wrongly rejected: 3 out of 160\n\nThis week, on 5,000 answers, the judge announces 11% of bad ones, against 20% last week.\n\nThe manager: \"Can we believe this drop?\"",
+     "steps": [
+      {
+       "prompt": "What is this judge worth?",
+       "choices": [
+        "It catches 9 bad in 10, rejects 2 good in 100",
+        "It misses 4 bad answers, so it is not usable",
+        "It is right by chance, as most answers are good",
+        "It is worth less than the experts, so it is out"
+       ],
+       "feedback": "36 out of 40, 3 out of 160. Always answering \"good\" would catch none. This judge has really learned to tell them apart."
+      },
+      {
+       "prompt": "Can the drop from 20 to 11% be believed?",
+       "choices": [
+        "Yes: it is far greater than its own errors",
+        "No: a judge that errs proves nothing at all",
+        "No: we would have to mark the 5,000 by hand",
+        "Yes: a model judge is never wrong on trends"
+       ],
+       "feedback": "Corrected, it gives about 20% then 10%. Its flaws are the same both weeks and cannot explain half as many bad answers."
+      },
+      {
+       "prompt": "What is there left to check?",
+       "choices": [
+        "That this week’s requests were as difficult",
+        "That the 5,000 answers were marked in one day",
+        "That the judge uses the same model as we do",
+        "That the experts agree with the manager"
+       ],
+       "feedback": "If hard questions have become rare, the system has not improved. Compare category by category, and have 50 new answers marked by the experts."
+      }
+     ],
+     "explain": "Mark the marker, then believe it, within the limits of what you have measured."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Forty against fifteen",
+   "scenario": "Two versions of Pelican’s assistant, run on the same 500 cases:\n\n- A (current): 86% correct\n- B (new): 91% correct\n- B succeeds where A fails: 40 cases\n- B fails where A succeeds: 15 cases\n- Dangerous answers: A 0, B 2\n\nThe developer: \"5 points better: let us replace A.\"",
+   "steps": [
+    {
+     "prompt": "Is B really better on average?",
+     "choices": [
+      "Yes: 40 gained against 15 lost, beyond chance",
+      "No: 5 points are always within the margin",
+      "Impossible to say with only 500 cases in all",
+      "Yes, because the new version is more recent"
+     ],
+     "feedback": "If they were equal, the 55 differences would be split almost in half. The average progress is solid."
+    },
+    {
+     "prompt": "Do you replace A?",
+     "choices": [
+      "Not yet: 2 dangerous answers that A did not give",
+      "Yes: 5 points are worth more than 2 cases of 500",
+      "Yes, with a warning displayed to the customers",
+      "No, and we stop working on version B for good"
+     ],
+     "feedback": "These two do not enter the average. B has learned to do better and has also learned something harmful."
+    },
+    {
+     "prompt": "What do you do now?",
+     "choices": [
+      "Read both, find the cause, block it, retest",
+      "Remove these two cases from the test for good",
+      "Have 500 other cases marked, to dilute them",
+      "Ask customers whether they prefer A or B"
+     ],
+     "feedback": "And add more cases of the same type: two in 500 suggest that there are others."
+    }
+   ],
+   "explain": "Two questions, two answers: is it better on average, and does it do things that are unacceptable?",
+   "variants": [
+    {
+     "scenario": "Two versions of Pelican’s assistant, run on the same 500 cases:\n\n- A (current): 86% correct\n- B (new): 86.8% correct\n- B succeeds where A fails: 24 cases\n- B fails where A succeeds: 20 cases\n- Dangerous answers: A 0, B 0\n\nThe developer: \"We gain almost one point, let us replace A.\"",
+     "steps": [
+      {
+       "prompt": "Is B really better on average?",
+       "choices": [
+        "Impossible to say: 24 against 20 is like chance",
+        "Yes: 86.8 is greater than 86, the rest is talk",
+        "No: B is worse, as it breaks 20 of A’s cases",
+        "Yes, because it has won four cases more than A"
+       ],
+       "feedback": "44 differences split almost in half. Another draw could reverse the order."
+      },
+      {
+       "prompt": "What do the 44 differences tell you all the same?",
+       "choices": [
+        "B behaves differently: which types change?",
+        "Nothing: only the total deserves to be studied",
+        "That the 500 cases have been badly corrected",
+        "That A and B are the same version, renamed"
+       ],
+       "feedback": "Maybe B gains on delivery and loses on invoices. In that case, you know what to keep from each."
+      },
+      {
+       "prompt": "When would replacing A be justified?",
+       "choices": [
+        "If B is cheaper, faster or easier to keep",
+        "If the developer insists on the replacement",
+        "As soon as B has won one case more than A",
+        "Never, since the two of them are equal"
+       ],
+       "feedback": "Equal in quality, half the price: an excellent reason. \"No worse\" is enough when you gain elsewhere."
+      }
+     ],
+     "explain": "The total says little here. The cases that change sides say almost everything."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The total goes the other way",
+   "scenario": "Lumio’s assistant, quarterly report:\n\n- Simple requests: 92% then 94% correct\n- Complex requests: 60% then 66% correct\n- Share of complex requests: 30% then 60%\n- Overall: 82% then 77%\n\nManagement: \"5 points lost. Who has broken the assistant?\"",
+   "steps": [
+    {
+     "prompt": "What really happened?",
+     "choices": [
+      "Better everywhere, on harder requests",
+      "Someone broke it during the quarter",
+      "The figures contradict each other",
+      "Worse everywhere, but it is hidden"
+     ],
+     "feedback": "94 instead of 92, 66 instead of 60. Only the mix has changed: complex requests have doubled."
+    },
+    {
+     "prompt": "With last quarter’s mix, what would the total be?",
+     "choices": [
+      "About 86%",
+      "About 77%",
+      "About 80%",
+      "About 94%"
+     ],
+     "feedback": "0.7 × 94 + 0.3 × 66 = 85.6. This is the figure to compare with 82: a gain of 3 points."
+    },
+    {
+     "prompt": "Which question do you now ask?",
+     "choices": [
+      "Why have complex requests doubled?",
+      "Who changed the way the total is counted?",
+      "How can we refuse the complex requests?",
+      "Must we stop publishing an overall score?"
+     ],
+     "feedback": "Have simple ones been solved elsewhere, by a better website? A new clientele? The answer will shape next quarter’s work."
+    }
+   ],
+   "explain": "Before looking for a culprit, check that the same things are being compared.",
+   "variants": [
+    {
+     "scenario": "Lumio’s assistant, quarterly report:\n\n- Simple requests: 92% then 90% correct\n- Complex requests: 70% then 62% correct\n- Share of complex requests: 50% then 20%\n- Overall: 81% then 84%\n\nManagement: \"3 points gained: well done to the whole team!\"",
+     "steps": [
+      {
+       "prompt": "What really happened?",
+       "choices": [
+        "Worse everywhere, on easier requests",
+        "Better everywhere, as the total shows",
+        "Better on simple, worse on complex ones",
+        "The figures contradict each other here"
+       ],
+       "feedback": "90 instead of 92, 62 instead of 70. The total rises because complex requests have become rare."
+      },
+      {
+       "prompt": "With last quarter’s mix, what would the total be?",
+       "choices": [
+        "76%",
+        "84%",
+        "81%",
+        "62%"
+       ],
+       "feedback": "0.5 × 90 + 0.5 × 62 = 76, against 81. Without the change of mix, 5 points lost."
+      },
+      {
+       "prompt": "What do you say to management?",
+       "choices": [
+        "The truth: a loss of 5 points, being investigated",
+        "Nothing: congratulations are good for the team",
+        "That the total should no longer be looked at",
+        "That complex requests must be encouraged again"
+       ],
+       "feedback": "And perhaps complex requests are rarer because these customers have given up. That is the first thing to check."
+      }
+     ],
+     "explain": "An overall score mixes the work of the system and the difficulty of the day. Separate them."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "One lawyer, one score",
+   "scenario": "Before launch, Osmose has its legal assistant marked:\n\n- 150 cases, marked by one lawyer: 92% correct\n- 50 of them also marked by a second lawyer: they agree on 34 of the 50\n- Origin of the cases: written by the project team\n- Threshold for launch: 90%\n\nThe project manager: \"92%, over 90: we launch.\"",
+   "steps": [
+    {
+     "prompt": "What does the agreement of the two lawyers tell you?",
+     "choices": [
+      "68%: the score depends on who is marking",
+      "That the second lawyer is much too strict",
+      "That 34 answers out of 50 were correct ones",
+      "That the assistant is better than the lawyers"
+     ],
+     "feedback": "34 / 50 = 68%. With another marker, the 92% could be 75. Have them explain their 16 disagreements."
+    },
+    {
+     "prompt": "And the origin of the cases?",
+     "choices": [
+      "The team wrote what it knew how to handle",
+      "It is an advantage: the team knows the subject",
+      "It does not matter, provided there are 150 of them",
+      "It would be better if the assistant wrote them"
+     ],
+     "feedback": "Without meaning to, one asks questions that the system understands. Real clients forget half of the facts."
+    },
+    {
+     "prompt": "What do you suggest?",
+     "choices": [
+      "Common rules, 150 real cases, two markers",
+      "A launch, followed by a check in six months",
+      "A threshold lowered to 85%, to be cautious",
+      "A third lawyer, to separate the first two"
+     ],
+     "feedback": "Two or three weeks. It is little, compared with a legal error in the name of the firm."
+    }
+   ],
+   "explain": "A score is worth what the cases, the rules and the markers are worth, in that order.",
+   "variants": [
+    {
+     "scenario": "Before launch, Osmose has its legal assistant marked:\n\n- 150 cases, marked by one lawyer: 91% correct\n- 50 of them also marked by a second lawyer: they agree on 47 of the 50\n- Origin of the cases: drawn at random from last year’s files\n- Threshold for launch: 90%\n\nThe project manager: \"91%, over 90: we launch.\"",
+     "steps": [
+      {
+       "prompt": "What does the agreement of the two lawyers tell you?",
+       "choices": [
+        "94%: the marking is solid enough",
+        "That 3 answers were very bad ones",
+        "That one of the two did not work",
+        "That a third one is indispensable"
+       ],
+       "feedback": "47 / 50. The rules are clear and the cases are real. We can now talk about the score."
+      },
+      {
+       "prompt": "Is it over 90%?",
+       "choices": [
+        "Not sure: about ±5 points on 150 cases",
+        "Yes: 91 is greater than 90, quite simply",
+        "No: 91% is always below 90% in reality",
+        "Yes, because the two lawyers agree on it"
+       ],
+       "feedback": "2 × √(0.91 × 0.09 / 150) = 4.7 points: between 86 and 96. A threshold of 90 cannot be decided to within one point on 150 cases."
+      },
+      {
+       "prompt": "What do you look at before deciding?",
+       "choices": [
+        "The 13 or 14 errors: how serious are they?",
+        "The score of a competing legal assistant",
+        "The average time taken for each answer",
+        "The number of files that were opened last year"
+       ],
+       "feedback": "9% of 150 = 13.5. Fourteen awkward phrasings and one missed deadline to appeal do not have the same consequences."
+      }
+     ],
+     "explain": "Good marking makes it possible to look at what matters: not the 91, but what the 9 contain."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Zero leaks out of three hundred",
+   "scenario": "Hestia wants to open its assistant to the public. Major fear: that it reveals another customer’s data.\n\n- Attempts by the team to make it do so: 300\n- Leaks: 0\n- The assistant has access to all customer files; an instruction tells it to show only the right one\n- Traffic expected: 60,000 conversations a month\n\nThe manager: \"Zero leaks: it is safe.\"",
+   "steps": [
+    {
+     "prompt": "What can you say about the true rate?",
+     "choices": [
+      "It may still be as high as about 1%",
+      "It is zero, as there were no leaks",
+      "It is about 0.3%, one out of 300",
+      "It is about 50%, as we do not know"
+     ],
+     "feedback": "3 / 300 = 1%. And these are attempts by the team, not by someone who has all night."
+    },
+    {
+     "prompt": "How many conversations could that represent each month?",
+     "choices": [
+      "Up to about 600, with this estimate",
+      "None, since none has been observed",
+      "About 3, as in the calculation",
+      "About 60, that is 0.1% of them"
+     ],
+     "feedback": "60,000 × 1% = 600. It is an upper limit, assuming attempts as frequent as in the test. But one is enough to lose customers."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Give access only to the file of the customer connected",
+      "Carry out 3,000 more attempts, in order to be certain",
+      "Repeat the instruction at the beginning and at the end",
+      "Open to the public, and watch closely for any leaks"
+     ],
+     "feedback": "What it cannot see, it cannot reveal. No number of tests is worth a door that does not exist."
+    }
+   ],
+   "explain": "For what must never happen, make it impossible rather than proving it is rare.",
+   "variants": [
+    {
+     "scenario": "Hestia wants to open its assistant to the public. Major fear: that it reveals another customer’s data.\n\n- Attempts by the team to make it do so: 300\n- Leaks: 2\n- The assistant only has access to the connected customer’s file; the 2 leaks show the name of the previous customer on the same computer\n- Traffic expected: 60,000 conversations a month\n\nThe manager: \"2 out of 300, that is under 1%: it is acceptable.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of \"under 1%\"?",
+       "choices": [
+        "A data leak is not judged as a percentage",
+        "Correct: 0.7% is a very low rate of errors",
+        "False: 2 out of 300 makes more than 1%",
+        "Correct, if the customers are warned of it"
+       ],
+       "feedback": "Each one is an incident to be dealt with, perhaps to be declared. A rate is for errors that one can accept."
+      },
+      {
+       "prompt": "Access is limited. Where do the leaks come from?",
+       "choices": [
+        "From a memory kept between two customers",
+        "From the model, which has guessed the names",
+        "From the instruction, which is not firm enough",
+        "From chance, given that there are only two"
+       ],
+       "feedback": "The access is right, but something survives the change of customer: session, history, reused answer. Look for it there."
+      },
+      {
+       "prompt": "Once corrected, what do you do?",
+       "choices": [
+        "Add these 2 cases to the automatic tests",
+        "Repeat 300 attempts, then forget about it",
+        "Open quickly, since the cause was found",
+        "Remove the assistant’s access to all files"
+       ],
+       "feedback": "Change of customer on the same computer, at each new version. Then have someone from outside try, someone who does not know how it is built."
+      }
+     ],
+     "explain": "Two failures that are understood teach more than three hundred successes."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Your ticket has been changed",
+   "scenario": "Tamaris tests an agent that rebooks train tickets. 100 cases, 5 attempts each:\n\n- Messages announcing success: 94%\n- Tickets really changed as requested, per attempt: 81%\n- Cases that succeed 5 times out of 5: 52\n- Tickets changed for the wrong day: 4%\n\nThe team: \"94% success, it is excellent.\"",
+   "steps": [
+    {
+     "prompt": "What is the real success rate?",
+     "choices": [
+      "81%: the tickets really changed",
+      "94%: the successes announced",
+      "52%: the cases always successful",
+      "87%: the average of the two rates"
+     ],
+     "feedback": "94% is what the agent says about itself. The difference, 13 points, is people who will arrive on the platform without a valid ticket."
+    },
+    {
+     "prompt": "What do the 52 cases out of 100 tell you?",
+     "choices": [
+      "For the other half, success depends on luck",
+      "That 48 cases are impossible for the agent",
+      "That the agent improves at every new attempt",
+      "That it would be better to do ten attempts"
+     ],
+     "feedback": "The same request succeeds or fails depending on the attempt. A traveler only tries once."
+    },
+    {
+     "prompt": "What do you correct first?",
+     "choices": [
+      "Check the ticket in the database, then announce",
+      "The message, which should be written more modestly",
+      "The average success rate, which must reach 90%",
+      "The number of attempts, from 5 down to only 1"
+     ],
+     "feedback": "\"Failure, a person is taking over\" is a bad moment. \"It is done\", when it is not, is a missed train. The check is a few lines of code."
+    }
+   ],
+   "explain": "Never let the agent mark its own work: go and look at what has changed.",
+   "variants": [
+    {
+     "scenario": "Tamaris tests an agent that rebooks train tickets. 100 cases, 5 attempts each:\n\n- Messages announcing success: 83%\n- Tickets really changed as requested, per attempt: 82%\n- Cases that succeed 5 times out of 5: 80\n- In 17% of attempts, it says: \"I could not do it, an adviser will take over\"\n\nThe team: \"83% only, it is disappointing.\"",
+     "steps": [
+      {
+       "prompt": "What is the most remarkable thing here?",
+       "choices": [
+        "What it announces is almost always true",
+        "Its success rate, which is a very low one",
+        "The number of cases, which is insufficient",
+        "Its 17% of failures, which it could hide"
+       ],
+       "feedback": "83 announced, 82 real. When it fails, it knows it and says so. It is rarer and more precious than 94%."
+      },
+      {
+       "prompt": "What do the 80 cases out of 100 tell you?",
+       "choices": [
+        "It almost always succeeds on the same cases",
+        "It succeeds by chance, four times out of five",
+        "It fails on all of the cases at least once",
+        "It would need more attempts to be reliable"
+       ],
+       "feedback": "82% per attempt, 80 cases always successful: it is stable. The failures are concentrated in about twenty cases, so they can be studied."
+      },
+      {
+       "prompt": "What do you suggest?",
+       "choices": [
+        "Launch on what it masters, study the other 20",
+        "Wait until it exceeds 95% before launching it",
+        "Ask it to be more optimistic in its messages",
+        "Launch it everywhere, and remove the advisers"
+       ],
+       "feedback": "Group tickets? Foreign cards? If you know how to recognize them, send them straight to an adviser: the rest can go live."
+      }
+     ],
+     "explain": "An honest and stable system with 82% is easier to use than an optimistic one with 94%."
+    }
+   ]
+  }
+ ]
+}

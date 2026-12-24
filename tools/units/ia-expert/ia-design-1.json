@@ -1,0 +1,1245 @@
+{
+ "unit": {
+  "id": "ia-design-1",
+  "subjectId": "ia",
+  "topic": "strategie-ia",
+  "world": "ia-w7",
+  "title": "Designing an AI system",
+  "description": "Expert level: budgets, simplest design, chains, cascades, delays, checks, firm rules, degraded mode and handover"
+ },
+ "cards": [
+  {
+   "slug": "three-budgets-first",
+   "level": "avance",
+   "term": "Three budgets first",
+   "definition": "Before drawing anything, fix three limits: the quality required, the delay users accept, the cost per case. They eliminate most architectures in five minutes, and tell you when to stop improving.",
+   "example": "At least 92% right, under 3 seconds, under €0.05. The five-agent design is already out.",
+   "alts": [
+    "Setting limits on quality, waiting time and unit cost before choosing a structure."
+   ]
+  },
+  {
+   "slug": "smallest-complete-system",
+   "level": "avance",
+   "term": "Smallest complete system",
+   "definition": "Start with the simplest version that does the whole job from end to end, then measure it. Add a part only when a measured failure requires it, and remove it if the figure does not move.",
+   "example": "One call, one search, one check. The router will come if the tests show that it is needed.",
+   "alts": [
+    "Launching the plainest version that works end to end, then complicating it only on evidence."
+   ]
+  },
+  {
+   "slug": "right-tool-per-step",
+   "level": "avance",
+   "term": "Right tool for each step",
+   "definition": "In one system, some steps call for a rule, others for a classic model, others for a language model. Calculating, sorting by date or checking a total is ordinary code: exact, instant and free.",
+   "example": "The model reads the invoice. Code adds up the lines and compares the total.",
+   "alts": [
+    "Choosing between code, statistics and language models separately for every stage."
+   ]
+  },
+  {
+   "slug": "multiplied-reliability",
+   "level": "avance",
+   "term": "Multiplied reliability",
+   "definition": "When every step must succeed, success rates multiply. Five steps at 95% give 77%, if their errors are independent. Removing a step often improves more than perfecting one.",
+   "example": "0.95 × 0.95 × 0.95 × 0.95 × 0.95 = 0.77.",
+   "alts": [
+    "The drop in overall success as more steps that all have to work are chained."
+   ]
+  },
+  {
+   "slug": "cheap-first-cascade",
+   "level": "avance",
+   "term": "Cheap-first cascade",
+   "definition": "Send each case to a small model, and pass only the doubtful ones to a large one. It pays if the small one handles most cases and if you know how to recognize those it misses.",
+   "example": "70% stay with the small model: €0.011 per case instead of €0.030.",
+   "alts": [
+    "Trying an inexpensive model first and calling a stronger one only when needed."
+   ]
+  },
+  {
+   "slug": "checkable-doubt-signal",
+   "level": "avance",
+   "term": "Checkable doubt signal",
+   "definition": "To decide what to pass on, use a signal compared with real errors: a failed check, two answers that disagree, a missing source. A model that says \"I am 95% sure\" is not proof.",
+   "example": "Among the cases marked doubtful, 40% are wrong. Among the others, 1%. This signal is useful.",
+   "alts": [
+    "An indicator, tested against true mistakes, that shows which outputs deserve another look."
+   ]
+  },
+  {
+   "slug": "delay-budget",
+   "level": "avance",
+   "term": "Delay budget",
+   "definition": "Share out the accepted waiting time between the steps, as you would share money. Each new step must take its milliseconds from another. What is not allocated is always exceeded.",
+   "example": "2 seconds: 0.3 for the search, 1.4 for the model, 0.2 for the checks, 0.1 in reserve.",
+   "alts": [
+    "Dividing the maximum response time among the parts of a system."
+   ]
+  },
+  {
+   "slug": "slowest-responses",
+   "level": "avance",
+   "term": "Slowest responses",
+   "definition": "The average hides the bad moments. Look at the delay that 95% of requests stay under, and what happens beyond. The more calls a page makes, the more likely it is to meet a slow one.",
+   "example": "Average: 1.2 seconds. But 1 request in 20 takes more than 9.",
+   "alts": [
+    "Watching the tail of waiting times rather than their mean."
+   ]
+  },
+  {
+   "slug": "side-by-side-steps",
+   "level": "avance",
+   "term": "Side-by-side steps",
+   "definition": "Steps that do not need each other’s result can run at the same time: you wait only for the slowest. It saves time, not money, and increases the load at a given moment.",
+   "example": "Three searches of 2, 3 and 4 seconds: 9 in a row, 4 at the same time.",
+   "alts": [
+    "Running independent operations simultaneously to shorten the wait."
+   ]
+  },
+  {
+   "slug": "now-or-later",
+   "level": "avance",
+   "term": "Now or later",
+   "definition": "Not everything has to be answered while the user waits. What takes minutes goes into a queue, with an acknowledgment and a notification. This makes long, careful and cheaper processing possible.",
+   "example": "\"Your file is being analyzed, you will receive the result within 10 minutes.\"",
+   "alts": [
+    "Choosing between an immediate reply and work done in the background."
+   ]
+  },
+  {
+   "slug": "reused-answer-freshness",
+   "level": "avance",
+   "term": "Freshness of reused answers",
+   "definition": "Keeping an answer to serve it again is cheap and instant, as long as it is still true and meant for everyone. Decide on its lifespan, what cancels it, and never mix two customers’ data.",
+   "example": "Opening hours: kept 24 hours. Stock: 1 minute. \"My order\": never shared.",
+   "alts": [
+    "Setting how long, and for whom, a stored result may be served again."
+   ]
+  },
+  {
+   "slug": "checked-handover",
+   "level": "avance",
+   "term": "Checked handover",
+   "definition": "Between two steps, define exactly what is passed on, and check it before continuing: fields present, allowed values, plausible amounts. An error stopped at the door does not contaminate what follows.",
+   "example": "Amount expected: a positive number under €50,000. Received: \"about 300\". Rejected at once.",
+   "alts": [
+    "Validating the form and plausibility of data between two parts of a system."
+   ]
+  },
+  {
+   "slug": "system-of-record",
+   "level": "avance",
+   "term": "System of record",
+   "definition": "For each fact, only one place is right: the order database, not the model’s memory nor an old document. The model asks this source and repeats it. It never fills a gap by itself.",
+   "example": "Balance requested: read from the account, with its date. No answer from the account: say so.",
+   "alts": [
+    "Naming the single trusted origin of each piece of information a system uses."
+   ]
+  },
+  {
+   "slug": "rules-outside-the-model",
+   "level": "avance",
+   "term": "Rules outside the model",
+   "definition": "What must never be broken is not entrusted to an instruction: limits, rights and amounts are applied by code, after the model. The model proposes, the code authorizes.",
+   "example": "The model suggests a €900 refund. The code refuses: the limit is €100 without a manager.",
+   "alts": [
+    "Enforcing firm limits in ordinary code instead of asking the model to respect them."
+   ]
+  },
+  {
+   "slug": "planned-degraded-mode",
+   "level": "avance",
+   "term": "Planned degraded mode",
+   "definition": "Decide in advance what remains when a part fails: a simpler model, a plain search, a form, a person. A reduced and honest service is better than an error page or an invented answer.",
+   "example": "Model unavailable: the site shows the five most useful articles and a phone number.",
+   "alts": [
+    "Preparing a reduced version of the service for when a component stops working."
+   ]
+  },
+  {
+   "slug": "handover-to-a-person",
+   "level": "avance",
+   "term": "Handover to a person",
+   "definition": "Passing a case to someone is a function to be designed: when, to whom, with which summary, and within what time. A person who receives a case without context starts everything again, and so does the customer.",
+   "example": "\"Anna, 2 lost parcels, already refunded once, wants a call before 5 pm.\"",
+   "alts": [
+    "Organizing the moment when the system gives a case to a human, with what they need."
+   ]
+  },
+  {
+   "slug": "easy-to-verify-output",
+   "level": "avance",
+   "term": "Easy-to-verify output",
+   "definition": "Design the answer so that the reader can check it in a few seconds: source quoted, passage shown, figure linked to its line. Checking becomes possible, so it really gets done.",
+   "example": "\"Notice: 3 months (clause 14.2)\", with the clause displayed beside it.",
+   "alts": [
+    "Presenting results in a form that makes mistakes quick to spot."
+   ]
+  },
+  {
+   "slug": "replaceable-model",
+   "level": "avance",
+   "term": "Replaceable model",
+   "definition": "The model will change more often than the rest. Put its calls behind one single door, with its settings outside the code and tests ready to run. Changing it should take days, not months.",
+   "example": "One line of settings to change, 600 tests to run again, and a decision that same afternoon.",
+   "alts": [
+    "Isolating the model from the rest so that it can be swapped with little work."
+   ]
+  },
+  {
+   "slug": "peak-load-queue",
+   "level": "avance",
+   "term": "Queue at peak load",
+   "definition": "When more requests arrive than can be handled, a waiting line grows each minute, and remains after the peak. Plan for the peak: priority, limit on the line, and a clear message.",
+   "example": "120 arrive per minute, 90 leave: 300 are waiting after 10 minutes.",
+   "alts": [
+    "Understanding how a backlog forms when arrivals exceed capacity, and planning for it."
+   ]
+  },
+  {
+   "slug": "independent-fallback",
+   "level": "avance",
+   "term": "Independent fallback",
+   "definition": "A backup is only worth something if it does not fail for the same reason as the main one. Same supplier, same network, same key or same data: both go down together.",
+   "example": "Two models, the same cloud provider: one outage stops both.",
+   "alts": [
+    "Making sure that a backup shares no common cause of failure with what it replaces."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "A chain has five steps, each right 95% of the time. All must succeed, and their errors are independent. What is the overall success rate?",
+   "choices": [
+    "About 77%",
+    "About 95%",
+    "About 90%",
+    "About 75%"
+   ],
+   "explain": "0.95 multiplied by itself five times = 0.774. Each step looked excellent. The chain fails almost one time in four.",
+   "variants": [
+    {
+     "prompt": "Five independent steps must all succeed. You want 95% overall. How good must each one be?",
+     "choices": [
+      "About 99%",
+      "About 95%",
+      "About 97%",
+      "About 90%"
+     ],
+     "explain": "0.99 multiplied five times = 0.951. That is demanding. Merging two steps, or having code do one of them, is often easier."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Every case goes to a small model (€0.002). 30% are then passed to a large one (€0.030). What is the average cost per case?",
+   "choices": [
+    "€0.011",
+    "€0.032",
+    "€0.016",
+    "€0.009"
+   ],
+   "explain": "0.002 + 30% × 0.030 = 0.011, that is 63% less than sending everything to the large one. It remains to be checked that the small one does not keep cases it gets wrong.",
+   "variants": [
+    {
+     "prompt": "Every case goes to a small model (€0.002). 90% are then passed to a large one (€0.030). What do you do?",
+     "choices": [
+      "Remove the small one: it saves almost nothing",
+      "Keep it: €0.029 is still less than €0.030",
+      "Add a medium model between the two of them",
+      "Force the small model to keep half of them"
+     ],
+     "explain": "0.002 + 0.027 = 0.029. A 3% saving, for two calls in a row and twice as many things to monitor."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Accepted delay: 2 seconds. Search 0.3, model 1.4, checks 0.2. Someone wants to add a 0.25-second reranking. What do you say?",
+   "choices": [
+    "It is over by 0.15: what do we shorten?",
+    "It fits: 0.25 is less than 0.3 seconds",
+    "It fits, since the user will not notice it",
+    "It is refused: no step can ever be added"
+   ],
+   "explain": "1.9 + 0.25 = 2.15. If reranking improves the answers, a shorter text could free 0.3 seconds at the model stage. The budget forces you to choose.",
+   "variants": [
+    {
+     "prompt": "Three independent searches take 2, 3 and 4 seconds. They are run one after another, then the model takes 2 seconds. What do you gain by running them at the same time?",
+     "choices": [
+      "5 seconds: 6 instead of 11",
+      "9 seconds: 2 instead of 11",
+      "3 seconds: 8 instead of 11",
+      "Nothing: the work is the same"
+     ],
+     "explain": "9 becomes 4, the longest of the three, + 2 = 6 instead of 11. The bill, however, does not change."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "One call in 20 is slow. A page makes 5 independent calls and waits for all of them. How many pages are slow?",
+   "choices": [
+    "About 23%",
+    "About 5%",
+    "About 1%",
+    "About 50%"
+   ],
+   "explain": "1 − 0.95 multiplied five times = 0.226. What is rare for a call becomes common for a page. Hence the interest in making fewer calls, or in not waiting for all of them.",
+   "variants": [
+    {
+     "prompt": "The average delay went from 1.5 to 1.2 seconds, but complaints about slowness have doubled. What do you look at?",
+     "choices": [
+      "The slowest 5%, which may have got worse",
+      "The average over a longer period of time",
+      "The number of users who are complaining",
+      "The speed of the network at the customers’"
+     ],
+     "explain": "A faster cache improves the average, while difficult requests go from 6 to 15 seconds. The average improves while the anger grows."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "50,000 requests a month at €0.02. 40% are the same questions, already answered. What do you save by reusing these answers?",
+   "choices": [
+    "€400 a month",
+    "€600 a month",
+    "€1,000 a month",
+    "€40 a month"
+   ],
+   "explain": "50,000 × 0.02 = 1,000, × 40% = 400. And these users get an answer at once, which may be worth more than the €400.",
+   "variants": [
+    {
+     "prompt": "To save more, a team also reuses answers to \"how much do I have left on my account?\". What is wrong?",
+     "choices": [
+      "It may show one customer’s balance to another",
+      "The saving would be too small to be interesting",
+      "The question is too short to be put in memory",
+      "Nothing is wrong, if the answer is kept one hour"
+     ],
+     "explain": "A personal answer is never shared, and a balance goes out of date with the first payment. The saving would end in a data leak."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "120 requests arrive per minute, the system handles 90. After 10 minutes, how many are waiting?",
+   "choices": [
+    "300",
+    "30",
+    "1,200",
+    "900"
+   ],
+   "explain": "30 too many each minute × 10. The last to arrive already waits more than 3 minutes, even though the system is running perfectly.",
+   "variants": [
+    {
+     "prompt": "300 requests are waiting. The peak is over: 60 now arrive per minute, and the system handles 90. When does the line disappear?",
+     "choices": [
+      "After 10 minutes",
+      "After 3 minutes",
+      "Immediately",
+      "After 5 minutes"
+     ],
+     "explain": "Only 30 more leave than arrive: 300 / 30 = 10. A 10-minute peak causes 20 minutes of waiting. Say so on the screen."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your system needs two independent services, each available 99% of the time. How often is your system available?",
+   "choices": [
+    "About 98%",
+    "About 99%",
+    "About 99.99%",
+    "About 50%"
+   ],
+   "explain": "Both are needed: 0.99 × 0.99 = 0.98. That is about 14 hours of downtime a month, against 7 for each one.",
+   "variants": [
+    {
+     "prompt": "Two services, each available 99% of the time, can replace each other. The calculation promises 99.99%. When is it false?",
+     "choices": [
+      "When they fail for the same reason",
+      "When one of them is slower than the other",
+      "When their prices are not quite the same",
+      "When they are both used at the same time"
+     ],
+     "explain": "0.01 × 0.01 assumes that failures have nothing to do with each other. Same cloud, same expired certificate: they go down together, and you get 99%."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Out of 1,000 answers, a check marks 200 as doubtful: 80 of them are wrong. Among the 800 others, 8 are wrong. What is this signal worth?",
+   "choices": [
+    "Useful: 91% of errors are in 20% of cases",
+    "Useless: 120 of the doubtful ones were right",
+    "Useless: 8 errors still go unnoticed by it",
+    "Perfect: all the errors have now been found"
+   ],
+   "explain": "80 out of 88 errors. By rereading one case in five, a person sees nine errors in ten. Is 8 missed errors acceptable? That depends on their cost.",
+   "variants": [
+    {
+     "prompt": "Out of 1,000 answers, the model says it is \"very sure\" of 900, 45 of which are wrong. Among the 100 others, 5 are wrong. What is this confidence worth?",
+     "choices": [
+      "Nothing: 5% of errors on both sides",
+      "A lot: there are few errors among 900",
+      "A little: 5 errors against 45 in the end",
+      "A lot: 95% of its answers are correct"
+     ],
+     "explain": "45 / 900 = 5 / 100. The confidence displayed does not separate good from bad. Look for another signal: a rule, a source, a second answer."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team presents an architecture with five agents. What is your first question?",
+   "choices": [
+    "What quality, what delay and what cost are required?",
+    "Which model does each one of the five agents use?",
+    "Why not add a sixth one, to supervise the others?",
+    "Which tool was used to draw such a clear diagram?"
+   ],
+   "explain": "If the answer must arrive in 3 seconds for €0.05, the discussion about agents is over before it began.",
+   "variants": [
+    {
+     "prompt": "The system reaches 94% for a target of 92%, within the time and cost limits. The team wants to go on improving it. What do you decide?",
+     "choices": [
+      "Stop here, and put the effort elsewhere",
+      "Continue, as 94% is still far from 100%",
+      "Continue, but without telling the client",
+      "Raise the target to 98% to motivate them"
+     ],
+     "explain": "The budgets are also used for stopping. Two more months for two points that nobody asked for are two months taken from another problem."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To answer questions about a 12-page guide, which first version do you build?",
+   "choices": [
+    "The whole guide in the request, and one call",
+    "A vector database and hybrid search with ranking",
+    "An agent that explores the guide page by page",
+    "A model trained on the 12 pages of the guide"
+   ],
+   "explain": "12 pages fit in the context. Measure. If the guide grows to 3,000 pages, search will become necessary, and you will know why.",
+   "variants": [
+    {
+     "prompt": "A reranking step was added three months ago. Without it, the tests give the same score. What do you do?",
+     "choices": [
+      "Remove it: it costs without being useful",
+      "Keep it: it might be useful to us one day",
+      "Keep it, since it was a lot of work to add",
+      "Double it, so that its effect can be seen"
+     ],
+     "explain": "Every part breaks, slows down and has to be understood by the next person. Being able to remove one is a sign of mastery."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An assistant reads delivery notes and must announce the total weight. It is wrong in 6% of the additions. What do you change?",
+   "choices": [
+    "The model reads the lines, the code adds them",
+    "A larger model, which is better at arithmetic",
+    "An instruction: \"check your sums carefully\"",
+    "A second model, which adds the lines up again"
+   ],
+   "explain": "An addition in code is right every time, for nothing. Keep the model for what code cannot do: reading a crumpled note.",
+   "variants": [
+    {
+     "prompt": "Predicting which customers will leave, from 5 years of structured data. Which tool do you try first?",
+     "choices": [
+      "A classic model, trained on this history",
+      "A language model that reads each customer file",
+      "An agent that calls the customers one by one",
+      "A rule written by the most senior salesperson"
+     ],
+     "explain": "Table data, a clear answer in the past: this is the home ground of classic models, fast and cheap. A simple rule remains useful as a point of comparison."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Seven steps, 78% success overall. Where do you start?",
+   "choices": [
+    "Remove or merge the steps that can be",
+    "Improve each of the seven by one point",
+    "Add an eighth step, to check the result",
+    "Use the most powerful model for all steps"
+   ],
+   "explain": "Each step removed takes its errors with it. Afterwards, measure each one separately: often a single step causes half of the failures.",
+   "variants": [
+    {
+     "prompt": "A step fails 10% of the time, but its failure can be detected at once. What is the simplest improvement?",
+     "choices": [
+      "Try again once: about 1% of failures left",
+      "Accept the 10%, as nothing can be done",
+      "Replace the whole chain with an agent",
+      "Ask the user to start again by themselves"
+     ],
+     "explain": "10% × 10% = 1%, if the second attempt has the same chances as the first. If it always fails on the same cases, trying again changes nothing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In your cascade, the small model keeps 85% of cases. Costs have fallen by 80%. What do you check now?",
+   "choices": [
+    "The errors among the cases that it has kept",
+    "The errors made by the large model only",
+    "The number of calls made to the large model",
+    "The price of the next small model on the market"
+   ],
+   "explain": "A small model that is sure of itself and wrong costs little on the bill, and a lot at the customer’s. Reread a sample of what it does not pass on.",
+   "variants": [
+    {
+     "prompt": "When does a cascade from small to large make no sense?",
+     "choices": [
+      "When almost all of the cases are difficult",
+      "When the large model is much more expensive",
+      "When most of the cases are very simple ones",
+      "When a reliable signal of doubt is available"
+     ],
+     "explain": "You would pay for both, one after the other, almost every time. Send everything to the large one, or sort by type of case from the start."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "To know when to call a person, a team asks the model to rate its confidence out of 10. What do you ask for?",
+   "choices": [
+    "The real error rate for each confidence level",
+    "A rating out of 100, which will be more precise",
+    "A person called in below 9 out of 10, for safety",
+    "That the rating be shown to the end customer"
+   ],
+   "explain": "If 9 out of 10 is wrong as often as 6 out of 10, the rating is decoration. Compare it with 300 corrected cases before relying on it.",
+   "variants": [
+    {
+     "prompt": "Which signal of doubt is the most reliable for data read from an invoice?",
+     "choices": [
+      "The lines do not add up to the total",
+      "The model writes \"I think that\" in it",
+      "The invoice has more than two pages",
+      "The answer took longer than usual"
+     ],
+     "explain": "It is a fact, checked by code, linked to a precise error. The rest are clues, to be compared with real errors."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A request can be answered in 2 seconds, or in 40 seconds with far better quality. It is a report that the client reads the next day. What do you choose?",
+   "choices": [
+    "40 seconds or more, in the background",
+    "2 seconds: a user should never wait",
+    "A compromise at 20 seconds, on screen",
+    "Both, showing the two results one by one"
+   ],
+   "explain": "Nobody is waiting in front of the screen. You could even check it twice, and take advantage of cheaper deferred processing.",
+   "variants": [
+    {
+     "prompt": "A long analysis is launched in the background. The user closes the page. What must you have planned?",
+     "choices": [
+      "An acknowledgment, a status, a notification",
+      "A window that prevents the page from closing",
+      "A new start of the analysis on their return",
+      "Nothing: they only had to stay on the page"
+     ],
+     "explain": "Without any news, they will launch it three times. \"Received at 2:12 pm, result within 10 minutes, by email\" is enough."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The assistant announces an item as available. It was sold out 3 hours ago. What do you look at first?",
+   "choices": [
+    "How long the stock answer is kept",
+    "Whether the model is powerful enough",
+    "Whether the question was well worded",
+    "Whether the customer read it properly"
+   ],
+   "explain": "An answer kept for 24 hours was true yesterday. Give each piece of information a lifespan in line with the speed at which it changes.",
+   "variants": [
+    {
+     "prompt": "Prices change every Monday at 8. Stored answers last 7 days. What do you do?",
+     "choices": [
+      "Clear those that quote a price, on Monday at 8",
+      "Reduce the lifespan of all answers to 1 minute",
+      "Keep the 7 days, as prices change only slightly",
+      "Add \"price subject to change\" to every answer"
+     ],
+     "explain": "You know precisely when they become false: tie the clearing to the event. The rest can stay in memory."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A model reads an amount: \"1.200\". The next step pays €1.20 instead of €1,200. What was missing?",
+   "choices": [
+    "A plausibility check between the two",
+    "A better model for reading the amounts",
+    "A written warning for the accountants",
+    "A third step to correct the payments"
+   ],
+   "explain": "\"Amount under €5 for an equipment invoice?\" would have been enough. Specify the format expected, and compare with the purchase order.",
+   "variants": [
+    {
+     "prompt": "A step receives data that does not match the expected format. What must it do?",
+     "choices": [
+      "Refuse it clearly, and say what is missing",
+      "Guess the most likely value, and continue",
+      "Continue with an empty value in this field",
+      "Restart the whole system from the beginning"
+     ],
+     "explain": "Stopping at the door shows the real cause. A guess lets the error travel, and it reappears three steps later, unrecognizable."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The return period is 30 days in the general terms and 14 in an old article found by the search. The assistant answers 14. How do you fix it for good?",
+   "choices": [
+    "Name one source for this rule, remove the other",
+    "Ask the model to always choose the longest one",
+    "Show both, and let the customer decide on it",
+    "Add the figure 30 to the assistant’s instructions"
+   ],
+   "explain": "As long as two truths live side by side, one will come out at random. Adding the figure to the instructions creates a third, which nobody will update.",
+   "variants": [
+    {
+     "prompt": "The order database does not reply. The customer asks where their parcel is. What must the assistant say?",
+     "choices": [
+      "That it cannot access the order at the moment",
+      "That the parcel will arrive in 2 to 3 days",
+      "That the parcel has very probably been sent",
+      "What the last conversation said on the subject"
+     ],
+     "explain": "An unknown remains unknown. \"I cannot see it right now, here is the tracking link\" keeps the trust that a guess would lose."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Instruction to the model: \"Never grant more than a 10% discount.\" A customer obtains 50%. What do you change?",
+   "choices": [
+    "The code refuses any discount above 10%",
+    "The instruction, rewritten in capital letters",
+    "The model, for one that is more obedient",
+    "The customer, whose account must be closed"
+   ],
+   "explain": "An instruction influences, it does not prevent. A comparison in one line of code has no bad days.",
+   "variants": [
+    {
+     "prompt": "Which rule can reasonably be left to the model’s instructions?",
+     "choices": [
+      "\"Answer briefly, in a warm and simple tone\"",
+      "\"Do not show other customers’ data to anyone\"",
+      "\"Never pay more than €500 without approval\"",
+      "\"Only delete the files that belong to the user\""
+     ],
+     "explain": "If it is missed once, nothing serious happens. For the other three, once is enough: rights and limits belong in the code."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The model provider is down. Your assistant displays \"Error 503\". What should it show instead?",
+   "choices": [
+    "A plain search and a way to reach someone",
+    "The same message, but in a nicer typeface",
+    "The last answer given to another customer",
+    "Nothing at all, to avoid worrying the user"
+   ],
+   "explain": "Even without a model, you still have articles, a form and a phone. The user came for help, not for a model.",
+   "variants": [
+    {
+     "prompt": "In degraded mode, a simpler model answers. What do you do with sensitive requests, such as cancellations?",
+     "choices": [
+      "Put them on hold, for a person to handle",
+      "Handle them as usual, to maintain the service",
+      "Refuse them, without explaining the reason why",
+      "Give them to the simpler model with a warning"
+     ],
+     "explain": "The backup has not been tested for these cases. Reducing the service also means doing fewer things, not doing everything less well."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Customers passed on to an adviser complain of \"having to explain everything again\". What do you add?",
+   "choices": [
+    "A summary: request, steps taken, promises made",
+    "A message asking them to be a little patient",
+    "More advisers, to answer them more quickly",
+    "A satisfaction survey at the end of the call"
+   ],
+   "explain": "The adviser starts at line 12, not at line 1. Also attach the original exchange: a summary can be wrong.",
+   "variants": [
+    {
+     "prompt": "Which rule for passing on to a person seems the best to you?",
+     "choices": [
+      "Request made, high stakes, or two failures",
+      "After ten exchanges without finding a solution",
+      "When the assistant believes that it is necessary",
+      "Never, except during a complete breakdown"
+     ],
+     "explain": "Clear, checkable, and it does not hold hostage someone who wants to talk to a person. \"When it believes\" depends precisely on what may be failing."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Lawyers check the assistant’s answers in 6 minutes each, looking for the clause in the contract. How do you make this quicker without checking less?",
+   "choices": [
+    "Show the exact clause beside each answer",
+    "Ask them to check only one answer in three",
+    "Display a confidence rate for every answer",
+    "Shorten the answers to a single sentence"
+   ],
+   "explain": "The time went into searching, not judging. With the passage in view, checking takes 30 seconds, and is really done.",
+   "variants": [
+    {
+     "prompt": "An answer shows a source link. Users never click on it. What do you conclude?",
+     "choices": [
+      "Show the passage itself, not only the link",
+      "That they trust it, which is excellent news",
+      "That the sources are not useful and can go",
+      "That users must be required to click on it"
+     ],
+     "explain": "A link promises work: opening, searching, reading. Three quoted lines are read without even deciding to."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The model’s name appears in 47 places in the code. Its withdrawal is announced for March. What should have been done?",
+   "choices": [
+    "A single entry point, with the name in settings",
+    "A model that is never withdrawn by its provider",
+    "A search and replace, on the day of withdrawal",
+    "A backup copy of the code before each change"
+   ],
+   "explain": "47 places, 47 chances to forget one. With one door, the real work can go where it is needed: testing the new model again.",
+   "variants": [
+    {
+     "prompt": "A new model comes out, better on public benchmarks. What allows you to know by this evening whether to adopt it?",
+     "choices": [
+      "Our own tests, ready to be run again",
+      "The opinion of specialists on social media",
+      "A meeting with the provider’s sales staff",
+      "Its rank in the most recommended ranking"
+     ],
+     "explain": "\"Better\" on average can be worse on your invoices. Without tests, changing is a bet, and not changing is one too."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Every Monday at 9, the system is overloaded for 20 minutes. Which response do you try first?",
+   "choices": [
+    "Handle urgent items first, spread out the rest",
+    "Buy enough to absorb double the load, all week",
+    "Ask customers to write on another day instead",
+    "Shorten all of the answers, throughout the week"
+   ],
+   "explain": "Weekly reports can leave at 6 am. Paying seven days for 20 minutes is the last solution, not the first.",
+   "variants": [
+    {
+     "prompt": "The line has no limit. During an incident, 40,000 requests build up. What happens once it is repaired?",
+     "choices": [
+      "It processes requests that nobody awaits any more",
+      "Everything is back to normal in a few seconds",
+      "The most recent requests are handled at the start",
+      "The requests have been deleted automatically"
+     ],
+     "explain": "Those people called, or gave up. Set an expiry: after 15 minutes, drop the request and offer something else."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Your backup model is with another supplier, but uses the same access server as the first. What do you call that?",
+   "choices": [
+    "A shared weak point, which cancels the backup",
+    "A sensible saving on the number of servers",
+    "An independent backup, as suppliers differ",
+    "A detail, since servers rarely break down"
+   ],
+   "explain": "Follow the path of a request from end to end, and look for what both share. It is often there, in the element nobody drew.",
+   "variants": [
+    {
+     "prompt": "How do you know whether a backup really works?",
+     "choices": [
+      "By sending it part of the real traffic at times",
+      "By reading the documentation of the supplier",
+      "By making sure that it was installed properly",
+      "By asking the team that has just set it up"
+     ],
+     "explain": "Expired key, exhausted quota, changed format: backups die in silence. One percent of the traffic, permanently, keeps them alive."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Seven steps in a row",
+   "scenario": "Dorval’s assistant answers technical questions from repairers. Seven steps in a row, and all must succeed:\n\n- Detect the language: 97%\n- Correct the spelling: 98%\n- Classify the request: 96%\n- Rewrite the question: 97%\n- Search the manuals: 98%\n- Write the answer: 96%\n- Rewrite in a friendly tone: 97%\n\nOverall success measured: 81%. Target: 90%.\n\nAn engineer suggests: \"Let us add a checking step at the end.\"",
+   "steps": [
+    {
+     "prompt": "How can seven steps above 95% give 81%?",
+     "choices": [
+      "The rates multiply from one step to the next",
+      "The measurements were most probably badly done",
+      "The last step cancels the work of the others",
+      "The overall success is the average of the steps"
+     ],
+     "feedback": "0.97 × 0.98 × 0.96 × 0.97 × 0.98 × 0.96 × 0.97 = 0.81. No step is bad: it is their number that costs."
+    },
+    {
+     "prompt": "What do you try before adding anything?",
+     "choices": [
+      "Without language, spelling and tone steps",
+      "A better model for each of the seven steps",
+      "The same seven steps, in a different order",
+      "An eighth step, as the engineer suggests"
+     ],
+     "feedback": "A recent model reads several languages and spelling mistakes on its own, and can write in the right tone at the first attempt. Without these three, the product of the others is 0.89."
+    },
+    {
+     "prompt": "After the removal, you measure 89%. What next?",
+     "choices": [
+      "Read the failures, to see which step causes them",
+      "Announce that the target of 90% has been reached",
+      "Put the three steps back, to be on the safe side",
+      "Change the target from 90% down to 88% or so"
+     ],
+     "feedback": "Four steps left: 0.97, 0.98, 0.96 and 0.98 in the tests. Is it classifying or writing? Fifty failures read one by one will tell you."
+    }
+   ],
+   "explain": "Before improving the links, count the links.",
+   "variants": [
+    {
+     "scenario": "Dorval’s assistant answers technical questions from repairers. Three steps in a row, and all must succeed:\n\n- Rewrite the question: 98%\n- Search the manuals: 74%\n- Write the answer: 98%\n\nOverall success measured: 71%. Target: 90%.\n\nAn engineer suggests: \"Let us use a more powerful model to write the answer.\"",
+     "steps": [
+      {
+       "prompt": "Where is the problem?",
+       "choices": [
+        "In the search, which misses one time in four",
+        "In the writing, which should be at 100%",
+        "In the number of steps, which is too high",
+        "In the target, set too high for this subject"
+       ],
+       "feedback": "0.98 × 0.74 × 0.98 = 0.71. Here, one weak link explains almost everything."
+      },
+      {
+       "prompt": "What is the engineer’s suggestion worth?",
+       "choices": [
+        "2 points at best: writing is already at 98%",
+        "20 points, since the model does all the work",
+        "Nothing: a better model always writes less well",
+        "10 points, half of the way that is left to go"
+       ],
+       "feedback": "Even perfect writing would give 0.98 × 0.74 = 0.73. The best writer in the world cannot use a page that was not found."
+      },
+      {
+       "prompt": "What do you do?",
+       "choices": [
+        "Look at 50 missed searches, and sort the causes",
+        "Remove the search, and trust the model alone",
+        "Add a fourth step, which will correct the answer",
+        "Train a model on the whole set of the manuals"
+       ],
+       "feedback": "Part numbers missed? Scanned manuals? Old versions? Each cause has its own remedy, often simpler than a new model."
+      }
+     ],
+     "explain": "A long chain is shortened, a weak link is repaired. The same symptom, two different treatments."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Let us divide the bill",
+   "scenario": "Ilona classifies 200,000 requests a month. Today, everything goes to a large model: €0.02 per request, 95% correct.\n\nTest of a small model (€0.002):\n- Among those where the check raises no doubt (75% of requests): 95% correct\n- The others are passed to the large model\n\nA misclassified request costs €1.50.\n\nThe team: \"We divide the bill, let us go!\"",
+   "steps": [
+    {
+     "prompt": "What does the monthly bill become?",
+     "choices": [
+      "€1,400 instead of €4,000",
+      "€1,000 instead of €4,000",
+      "€3,400 instead of €4,000",
+      "€400 instead of €4,000"
+     ],
+     "feedback": "200,000 × 0.002 = 400 for everyone, + 50,000 × 0.02 = 1,000 for those passed on."
+    },
+    {
+     "prompt": "And the cost of errors?",
+     "choices": [
+      "Unchanged: 95% correct in both groups",
+      "Down, since there are two models now",
+      "Up, since a small model is less good",
+      "Divided by three, just like the bill"
+     ],
+     "feedback": "5% of 200,000 = 10,000 errors × 1.50 = €15,000, as before. This assumes that the large model stays at 95% on the harder requests: check it."
+    },
+    {
+     "prompt": "Do you launch?",
+     "choices": [
+      "Yes: part of the traffic first, reading a sample",
+      "Yes: everything at once, as the saving is clear",
+      "No: €2,600 a month is not worth the trouble",
+      "No: a system with two models is too complex"
+     ],
+     "feedback": "€2,600 saved a month, for the same quality. But the large model will only receive hard cases: its 95% may drop, and only real traffic will tell."
+    }
+   ],
+   "explain": "A cascade is worth it when the small model is as good on what it keeps, not only cheaper.",
+   "variants": [
+    {
+     "scenario": "Ilona classifies 200,000 requests a month. Today, everything goes to a large model: €0.02 per request, 95% correct.\n\nTest of a small model (€0.002):\n- Among those where the check raises no doubt (60% of requests): 90% correct\n- The others are passed to the large model\n\nA misclassified request costs €1.50.\n\nThe team: \"We divide the bill, let us go!\"",
+     "steps": [
+      {
+       "prompt": "What does the monthly bill become?",
+       "choices": [
+        "€2,000 instead of €4,000",
+        "€1,600 instead of €4,000",
+        "€2,400 instead of €4,000",
+        "€400 instead of €4,000"
+       ],
+       "feedback": "400 for the small one, + 80,000 × 0.02 = 1,600 for those passed on. Halved."
+      },
+      {
+       "prompt": "And the cost of errors?",
+       "choices": [
+        "€24,000 instead of €15,000",
+        "€15,000, just as it was before",
+        "€18,000 instead of €15,000",
+        "€12,000 instead of €15,000"
+       ],
+       "feedback": "120,000 × 10% = 12,000 errors, + 80,000 × 5% = 4,000: 16,000 × 1.50 = 24,000. The small one is wrong twice as often on what it keeps."
+      },
+      {
+       "prompt": "Do you launch?",
+       "choices": [
+        "No: €2,000 saved, €9,000 of extra errors",
+        "Yes: the bill is halved, that is the target",
+        "Yes, as errors are not on the same budget",
+        "No: we should never use a small model"
+       ],
+       "feedback": "The bill is visible, the errors are scattered. With a stricter check, the small one might keep only 40% at 96%: that deserves a new test."
+      }
+     ],
+     "explain": "Saving on the model and paying in errors is moving the expense to where nobody looks."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three seconds at most",
+   "scenario": "On the Pictor site, an assistant advises shoppers. Accepted wait: 3 seconds.\n\nPresent sequence, one after the other:\n- Read the customer profile: 0.4 s\n- Search the catalog: 0.9 s\n- Check the stock: 0.8 s\n- Write the advice: 1.6 s\n- Check the advice: 0.3 s\n\nThe profile, catalog and stock do not depend on each other.\n\nThe marketing manager: \"Remove the check, it slows everything down.\"",
+   "steps": [
+    {
+     "prompt": "How long does the customer wait today?",
+     "choices": [
+      "4.0 seconds",
+      "1.6 seconds",
+      "3.0 seconds",
+      "2.8 seconds"
+     ],
+     "feedback": "0.4 + 0.9 + 0.8 + 1.6 + 0.3 = 4.0. One second too many."
+    },
+    {
+     "prompt": "What do you do first?",
+     "choices": [
+      "Run the profile, catalog and stock together",
+      "Remove the check, as marketing is asking",
+      "Replace the model with a much smaller one",
+      "Accept 4 seconds, which is not that bad"
+     ],
+     "feedback": "0.9, the longest of the three, + 1.6 + 0.3 = 2.8. Under 3 seconds, without giving up anything."
+    },
+    {
+     "prompt": "A month later, someone wants to add 0.4 seconds of personalization. What do you reply?",
+     "choices": [
+      "There is 0.2 left: what do we take out?",
+      "Yes: 0.4 seconds cannot be felt by anyone",
+      "No: the project is finished, nothing changes",
+      "Yes, provided that the check is removed first"
+     ],
+     "feedback": "2.8 + 0.4 = 3.2. If personalization can also run in parallel, it costs nothing. Otherwise, it must take its time from another step."
+    }
+   ],
+   "explain": "Before removing something useful, look at what is waiting for no reason.",
+   "variants": [
+    {
+     "scenario": "On the Pictor site, an assistant advises shoppers. Accepted wait: 3 seconds.\n\nPresent sequence, one after the other:\n- Read the customer profile: 0.4 s\n- Search the catalog: 0.5 s\n- Check the stock: 0.4 s\n- Write the advice: 4.2 s\n- Check the advice: 0.3 s\n\nThe profile, catalog and stock do not depend on each other.\n\nThe marketing manager: \"Let us run everything at the same time.\"",
+     "steps": [
+      {
+       "prompt": "With the first three in parallel, how long is the wait?",
+       "choices": [
+        "5.0 seconds",
+        "4.2 seconds",
+        "5.8 seconds",
+        "2.8 seconds"
+       ],
+       "feedback": "0.5 + 4.2 + 0.3 = 5.0, against 5.8. It is better, but the bulk is elsewhere: in the writing."
+      },
+      {
+       "prompt": "Why can the writing not run at the same time as the searches?",
+       "choices": [
+        "It needs what they find in order to write",
+        "It uses a different server from the others",
+        "It would cost more than it does at present",
+        "It is the most important step of them all"
+       ],
+       "feedback": "Advising without knowing the stock means recommending sold-out items. \"Everything at the same time\" only applies to what does not depend on the rest."
+      },
+      {
+       "prompt": "What do you try?",
+       "choices": [
+        "Shorter advice, displayed as it is written",
+        "A wheel that turns, with an amusing message",
+        "The removal of the catalog and stock searches",
+        "A 5-second limit in place of the 3 seconds"
+       ],
+       "feedback": "150 words where 50 are enough take three times as long to write. If the text appears as it goes, the wait felt becomes that of the first word. The final check must then be reconsidered."
+      }
+     ],
+     "explain": "Parallel or shorter: the largest block tells you which one to work on."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Never exceed one hundred euros",
+   "scenario": "Vellano’s assistant can grant refunds. Instruction given to the model: \"Never exceed €100 without a manager’s approval.\"\n\nLast week:\n- Refunds granted: 1,200\n- Above the limit without approval: 7\n- Largest one: €840, to a customer who had written \"the manager has already approved it\"\n- The payment service executes everything it receives from the assistant\n\nThe project manager: \"Let us make the instruction firmer.\"",
+   "steps": [
+    {
+     "prompt": "What do these 7 cases show?",
+     "choices": [
+      "An instruction does not prevent, it advises",
+      "The model used is bad, it must be replaced",
+      "Customers are dishonest, they must be watched",
+      "7 out of 1,200 is an acceptable error rate"
+     ],
+     "feedback": "99.4% obedience is good for a tone of voice, not for money. And the one who finds the right sentence will tell others."
+    },
+    {
+     "prompt": "Where do you put the limit?",
+     "choices": [
+      "In the payment service, which refuses beyond it",
+      "At the top of the instruction, in capital letters",
+      "In a second model, which rereads the first one",
+      "In the terms of sale, visible to the customers"
+     ],
+     "feedback": "Amount over 100 and no approval recorded: refused, whatever the assistant says. The model can no longer be wrong at your expense."
+    },
+    {
+     "prompt": "How does the service know that a manager has approved?",
+     "choices": [
+      "It reads the approval in the managers’ tool",
+      "The assistant indicates it in its request",
+      "The customer confirms it in the conversation",
+      "The model works it out from the exchange"
+     ],
+     "feedback": "If the information comes from the conversation, anyone can write it. It must come from a place where only managers can write."
+    }
+   ],
+   "explain": "The model proposes, the code authorizes, and the proof comes from somewhere the customer cannot touch.",
+   "variants": [
+    {
+     "scenario": "Vellano’s assistant can grant refunds. Instruction given to the model: \"Never exceed €100 without a manager’s approval.\"\n\nLast week:\n- Refunds granted: 1,200\n- Above the limit without approval: 0\n- Largest one: €100 exactly, granted 212 times\n- The payment service refuses anything above €100 without an approval recorded\n\nThe project manager: \"No overrun: everything is fine.\"",
+     "steps": [
+      {
+       "prompt": "Is the limit working?",
+       "choices": [
+        "Yes, but 212 refunds of exactly €100 are odd",
+        "Yes, and there is nothing else to be looked at",
+        "No, since the largest refund is equal to €100",
+        "No, because there were too many refunds in all"
+       ],
+       "feedback": "The rule is applied. But a limit draws people to it: 212 identical amounts deserve to be opened."
+      },
+      {
+       "prompt": "Several customers received €100 three times in the week. What was missing?",
+       "choices": [
+        "A limit per customer and per period of time",
+        "A lower limit for each one of the refunds",
+        "A better instruction concerning politeness",
+        "A model that would remember past customers"
+       ],
+       "feedback": "The rule looked at each refund alone. \"At most €100 per customer over 30 days\" is also a line of code."
+      },
+      {
+       "prompt": "How do you know if other loopholes exist?",
+       "choices": [
+        "Try to get around it yourself, then watch",
+        "Wait: customers will find them on their own",
+        "Ask the model whether it knows of any others",
+        "Forbid all refunds until further notice"
+       ],
+       "feedback": "Spend an hour playing the cunning customer, then follow the unusual: repeated amounts, repeated customers, hours. Rules improve with what gets past them."
+      }
+     ],
+     "explain": "A rule in the code holds. It remains to be seen whether it is the right rule."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "When the model goes quiet",
+   "scenario": "Tisseo Health’s assistant helps patients make appointments. Its model provider goes down on average 4 hours a month.\n\n- Appointments per hour: 60\n- Backup planned: a second model, from another company, which rents the same provider’s machines\n- Today, during an outage: an error page\n\nThe technical director: \"We have two suppliers, so we are covered.\"",
+   "steps": [
+    {
+     "prompt": "What do you think of the backup?",
+     "choices": [
+      "It will fall with the first: same machines",
+      "It is excellent: there are two companies",
+      "It is too expensive for 4 hours a month",
+      "It is useless, as outages never last long"
+     ],
+     "feedback": "Two contracts, a single point of failure. Follow the request down to the machines that execute it."
+    },
+    {
+     "prompt": "240 appointments are at stake each month. What is the simplest backup?",
+     "choices": [
+      "The plain booking form, without any model",
+      "A third model, at a company in Asia",
+      "A message: \"please try again later on\"",
+      "A model installed on patients’ phones"
+     ],
+     "feedback": "4 × 60 = 240. Choosing a doctor and a time does not require a model. The assistant was a comfort, the form does the job."
+    },
+    {
+     "prompt": "How do you make sure it will work that day?",
+     "choices": [
+      "Cut the model on purpose, one quiet morning",
+      "Test the form just once, before the launch",
+      "Write the procedure, and file it carefully",
+      "Ask the provider to warn us of its outages"
+     ],
+     "feedback": "Does the switch happen by itself? After how long? Is the form up to date? One hour of rehearsal answers all of it."
+    }
+   ],
+   "explain": "The best backup is not another model. It is what does the job without one.",
+   "variants": [
+    {
+     "scenario": "Tisseo Health’s assistant helps patients make appointments. Its model provider goes down on average 4 hours a month.\n\n- Appointments per hour: 60\n- Backup planned: the booking form, triggered automatically after 5 seconds without an answer\n- Today, during an outage: the form is displayed\n\nThe technical director: \"Since the form works so well, let us use it for everything that the assistant does.\"",
+     "steps": [
+      {
+       "prompt": "What do you think of the backup?",
+       "choices": [
+        "Simple, independent, automatic: it is good",
+        "Too simple: patients expect a real assistant",
+        "Risky: a form can break down as well one day",
+        "Too slow: 5 seconds is far too long to wait"
+       ],
+       "feedback": "It does not depend on what has failed, and nobody has to press a button. That is what a backup is asked to do."
+      },
+      {
+       "prompt": "The assistant also answers \"should I see a doctor quickly?\" What happens to this question during an outage?",
+       "choices": [
+        "Emergency number and advice line, no guessing",
+        "The form also asks for the symptoms, and sorts",
+        "A simpler model answers it in the meantime",
+        "The question is simply hidden on the website"
+       ],
+       "feedback": "A function that cannot be replaced safely is suspended, saying where to go. Improvising medical sorting in a form would be the worst solution."
+      },
+      {
+       "prompt": "The director’s remark leads to another question. Which one?",
+       "choices": [
+        "What does the assistant add to the form?",
+        "Why did we not choose another provider?",
+        "How can we make the form more modern?",
+        "Should we keep the outages a secret?"
+       ],
+       "feedback": "If patients book as well with the form, the assistant must prove its usefulness: fewer calls, difficult cases, other languages. An outage is a free experiment."
+      }
+     ],
+     "explain": "Reducing the service means choosing what stops, not only what continues."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Twelve tools for four steps",
+   "scenario": "Norex wants to automate supplier onboarding:\n\n1. Collect 4 documents\n2. Check the tax number\n3. Compare the bank details\n4. Create the file\n\n- Volume: 300 a month\n- Order of the steps: always the same\n- Exceptions: 3% of files, handled by the accounting department\n\nA consultant proposes \"an autonomous agent with 12 tools\", at €90,000. ",
+   "steps": [
+    {
+     "prompt": "Which architecture do you choose?",
+     "choices": [
+      "A fixed sequence, with a model to read documents",
+      "The autonomous agent, which can adapt to anything",
+      "Four agents, with one for each of the steps",
+      "A model trained to know all of the suppliers"
+     ],
+     "feedback": "The path is known: write it. Only reading varied documents calls for a model. The rest is checking and copying."
+    },
+    {
+     "prompt": "Who compares the bank details?",
+     "choices": [
+      "Code, then a person in case of a difference",
+      "The model, which is able to read both of them",
+      "The supplier, who confirms them by email",
+      "The agent, if it considers that it is useful"
+     ],
+     "feedback": "Comparing two numbers is exact in code. And a change of bank details received by email is a classic fraud: call back on a number that you already knew."
+    },
+    {
+     "prompt": "What do you do with the 3% of exceptions?",
+     "choices": [
+      "Send them on, with the file and the reason",
+      "Build an agent specially, just for these ones",
+      "Refuse them, so as to keep the process simple",
+      "Handle them like the others, hoping it works"
+     ],
+     "feedback": "3% of 300 = 9 files a month. No development will pay for itself on 9 files. A clear handover will."
+    }
+   ],
+   "explain": "Autonomy is for paths that cannot be written in advance. This one fits in four lines.",
+   "variants": [
+    {
+     "scenario": "Norex wants to automate supplier onboarding:\n\n1. Collect 4 documents\n2. Check the tax number\n3. Compare the bank details\n4. Create the file\n\n- Volume: 300 a month\n- Order of the steps: different in each country, and depending on what is missing\n- Exceptions: 45% of files, with exchanges with the supplier\n\nA consultant proposes \"an autonomous agent with 12 tools\", at €90,000. ",
+     "steps": [
+      {
+       "prompt": "Which architecture do you choose?",
+       "choices": [
+        "An agent with few tools, and firm limits in code",
+        "A fixed sequence, for all of the 300 files alike",
+        "The agent with 12 tools, with no other limit",
+        "No system at all: it is far too irregular"
+       ],
+       "feedback": "Nearly one file in two leaves the path, and the next action depends on what the last one revealed: here, an agent can be justified. But not without edges."
+      },
+      {
+       "prompt": "What must it never be able to do on its own?",
+       "choices": [
+        "Validate or change bank details for payment",
+        "Ask the supplier for a document that is missing",
+        "Check a tax number on the official website",
+        "Prepare a summary of the file for accounting"
+       ],
+       "feedback": "The other actions can be corrected. A payment sent to a fraudster is not coming back. A person approves, in another tool."
+      },
+      {
+       "prompt": "How do you compare the €90,000 proposal?",
+       "choices": [
+        "With a small version, on two countries, measured",
+        "With other quotes for agents that have 12 tools",
+        "With the cost of the most recent project carried out",
+        "With the time it would take to do nothing at all"
+       ],
+       "feedback": "Two countries, 5 tools, 2 months: you will see how many files go through unaided, and which tools are really used. The rest of the budget will follow the evidence."
+      }
+     ],
+     "explain": "The same process, two answers: it is the share of the unexpected that justifies an agent."
+    }
+   ]
+  }
+ ]
+}
