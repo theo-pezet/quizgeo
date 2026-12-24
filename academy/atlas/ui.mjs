@@ -9,6 +9,7 @@
 // explicit local ?atlas=1 development opt-in.
 
 import { focusModule } from "../module-path.mjs";
+import { practiseAgain } from "./practise-again.mjs";
 import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
 import { ATLAS_MODULES, ATLAS_PROJECTS, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
@@ -1129,7 +1130,11 @@ export function createAtlasUI(ctx) {
     const step = next
       ? `<p><strong>${esc(next.title)}</strong><br><span class="tiny muted">Module ${next.module.number} · ${next.started ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.started ? "Continue" : "Start", "atlas-next", true)}</div>`
       : "<p>You have passed every exercise. Try one again without help, or change its rules.</p>";
-    return `<div class="section panel module-path" id="atlasPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
+    const again = practiseAgain(pathModules());
+    const againHtml = again.length
+      ? `<div id="atlasAgain"><h3>Practise again</h3><p class="tiny muted">You passed ${again.length === 1 ? "this" : "these"} at least a week ago. Can you still do it? Start again from the original code: your earlier version stays in the history.</p><ul class="atlas-path">${again.map((item) => `<li><button type="button" data-action="atlas-again-${esc(item.id)}"><span>${esc(item.title)}</span><span class="tiny muted">${item.days} days ago</span></button></li>`).join("")}</ul></div>`
+      : "";
+    return `<div class="section panel module-path" id="atlasPath"><h2>Your next step</h2>${step}${againHtml}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
   }
 
   function feedbackHtml(item, id) {
@@ -1509,6 +1514,16 @@ export function createAtlasUI(ctx) {
   function click(action) {
     if (typeof action !== "string" || !action.startsWith("atlas-")) return;
     if (!store) return;
+    if (action.startsWith("atlas-again-")) {
+      const item = practiseAgain(pathModules()).find((found) => action === "atlas-again-" + found.id);
+      if (!item) return;
+      click(item.action);
+      // Lead to the button that brings the original code back.
+      const panel = document.querySelector("#formsHistoryPanel, #lessonHistoryPanel");
+      if (panel) panel.open = true;
+      panel?.querySelector('[data-action="atlas-forms-start"], [data-action="atlas-lesson-start"]')?.focus();
+      return;
+    }
     if (action === "atlas-next") {
       const next = nextStep();
       if (next) click(next.action);

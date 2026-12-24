@@ -178,3 +178,9 @@
 **Constat.** L'explication restait générale (« Look for a missing colon… ») même quand Python donne la cause. Sur téléphone, elle arrivait après le message brut, et le résultat n'occupait qu'une demi-largeur.
 **Décision.** Le conseil précis (nom proche, parenthèse à fermer, guillemet courbe, `x` au lieu de `*`…) remplace le conseil général quand le message est clair. Il s'affiche au-dessus de la console. Le message complet de Python reste visible.
 **Vérification.** 23 erreurs produites par un vrai Python, dont 7 aussi dans le Python du navigateur.
+
+## D-031 — ATLAS propose de refaire un exercice après une semaine
+
+**Constat.** Finance et Python font revenir le travail passé. ATLAS non : un exercice réussi disparaissait pour toujours.
+**Décision.** L'accueil ATLAS propose jusqu'à trois exercices JavaScript réussis il y a 7 jours ou plus (même délai que Python). Le bouton mène à « Start again from the original code » ; l'ancienne version reste dans l'historique.
+**Limites.** C'est une suggestion. Rien n'est écrit, et le passeport n'affiche aucune preuve de rétention. Les exercices HTML/CSS (Modules 0 et 1) n'ont pas de bouton pour revenir au code de départ : ils ne sont pas proposés.
