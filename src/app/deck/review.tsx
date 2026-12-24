@@ -6,7 +6,7 @@ import { CATALOG } from '@/content';
 import { faceAvailability, faceMaterial } from '@/content/faces';
 import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
-import { DAILY_DECK_CAP, DAILY_NEW_CARDS, DECK_THINK_MS, applyCardReview, applySessionEnd, composeDeckSession, guidedLeft, interleaveBy, pickCardFace, previewIntervals, shouldRelearn, toDayKey, type CardFace, type Grade } from '@/game';
+import { DAILY_DECK_CAP, DAILY_NEW_CARDS, DECK_THINK_MS, applyCardReview, applySessionEnd, composeDeckSession, guidedLeft, interleaveBy, pickCardFace, previewIntervals, shouldRelearn, toDayKey, withLimit, type CardFace, type Grade } from '@/game';
 import { useT, type Key, type T } from '@/i18n';
 import { looksLikeCode } from '@/lib/code';
 import { confirm } from '@/lib/confirm';
@@ -26,7 +26,7 @@ export default function DeckReviewRoute() {
   const t = useT();
   const { CARD_BY_ID, EXERCISES, SUBJECT_BY_ID, cardIdsOf } = useContent();
   const active = useActiveSubjects();
-  const { subjectId } = useLocalSearchParams<{ subjectId?: string }>();
+  const { subjectId, limit } = useLocalSearchParams<{ subjectId?: string; limit?: string }>();
   const startProgress = useRef(useProgress.getState().progress);
   const today = toDayKey(new Date());
 
@@ -35,7 +35,7 @@ export default function DeckReviewRoute() {
     // Toutes matières : celles que l'apprenant a choisies.
     const ids = subjectId ? cardIdsOf(subjectId) : active.flatMap((s) => cardIdsOf(s.id));
     // Plafond quotidien (voir guided.ts) : au-delà de 10 cartes, on révise fatigué et on « passe ».
-    const left = guidedLeft(startProgress.current, today).deck;
+    const left = withLimit(guidedLeft(startProgress.current, today).deck, limit);
     const picked = composeDeckSession(startProgress.current.cards, ids, today, Math.random, { limit: left, newLimit: Math.min(DAILY_NEW_CARDS, left) });
     return subjectId ? picked : interleaveBy(picked, (id) => CARD_BY_ID.get(id)?.subject ?? '');
   });

@@ -1,11 +1,15 @@
 import { applyAnswerAction, applyCardReview, applySessionEnd } from '../apply';
 import {
+  BLOCK_SECONDS,
   DAILY_DECK_CAP,
   DAILY_DUEL_CAP,
   DAILY_REVIEW_CAP,
+  blockMinutes,
   countGuided,
   countLesson,
+  guidedCaps,
   guidedLeft,
+  guidedPlan,
   guidedToday,
   composeMixedSession,
   dueQuestions,
@@ -14,9 +18,10 @@ import {
   unitReadiness,
   nextGuidedBlock,
   pickLessonSubject,
+  withLimit,
   type GuidedInput,
 } from '../guided';
-import { STUDY_PLAN_WEIGHTS } from '../study';
+import { STUDY_GOAL_CHOICES, STUDY_PLAN_WEIGHTS } from '../study';
 import { catalogFrom, emptyGuided, emptyProgress, emptyQuestionProgress, type Exercise } from '../types';
 import { makeUnit } from './fixtures';
 
@@ -52,6 +57,24 @@ describe('compteurs du jour', () => {
     p = countGuided(p, 'duels', 1, D1);
     expect(guidedLeft(p, D1)).toEqual({ deck: 0, review: DAILY_REVIEW_CAP - 4, duels: DAILY_DUEL_CAP - 1 });
     expect(guidedLeft(p, D2)).toEqual({ deck: DAILY_DECK_CAP, review: DAILY_REVIEW_CAP, duels: DAILY_DUEL_CAP });
+    expect(guidedLeft(p, D1, guidedCaps(10))).toEqual({ deck: 0, review: 1, duels: 0 });
+  });
+
+  it('dose les révisions sur l’objectif : la moitié du temps au plus, sans dépasser les plafonds', () => {
+    expect(guidedCaps(10)).toEqual({ deck: 5, review: 5, duels: 1 });
+    expect(guidedCaps(20)).toEqual({ deck: 10, review: 10, duels: 2 });
+    for (const goal of [40, 60, 120]) expect(guidedCaps(goal)).toEqual({ deck: DAILY_DECK_CAP, review: DAILY_REVIEW_CAP, duels: DAILY_DUEL_CAP });
+    for (const goal of STUDY_GOAL_CHOICES) {
+      const c = guidedCaps(goal);
+      const seconds = c.deck * BLOCK_SECONDS.deck + c.review * BLOCK_SECONDS.review + c.duels * BLOCK_SECONDS.duels;
+      expect(seconds).toBeLessThanOrEqual(goal * 30);
+    }
+  });
+
+  it('la taille demandée ne dépasse jamais le plafond et ignore une adresse fausse', () => {
+    expect(withLimit(20, '5')).toBe(5);
+    expect(withLimit(3, '5')).toBe(3);
+    for (const bad of [undefined, '', 'abc', '0', '-4']) expect(withLimit(20, bad)).toBe(20);
   });
 });
 
@@ -162,7 +185,8 @@ describe('prochain bloc', () => {
     reviewAvailable: 25,
     duelsAvailable: 8,
     lessonSubject: 'marketing',
-    goalMet: false,
+    lessonsDone: 0,
+    minutesLeft: 60,
   };
 
   it('deck, puis erreurs, puis duels, puis leçons', () => {
@@ -175,8 +199,28 @@ describe('prochain bloc', () => {
 
   it('propose une leçon en plus après l\'objectif, et rien quand tout est fini', () => {
     const empty = { ...base, deckAvailable: 0, reviewAvailable: 0, duelsAvailable: 0 };
-    expect(nextGuidedBlock({ ...empty, goalMet: true })).toEqual({ kind: 'lesson', subjectId: 'marketing', extra: true });
+    expect(nextGuidedBlock({ ...empty, minutesLeft: 0, lessonsDone: 1 })).toEqual({ kind: 'lesson', subjectId: 'marketing', extra: true });
     expect(nextGuidedBlock({ ...empty, lessonSubject: null })).toEqual({ kind: 'done' });
+  });
+
+  it('garantit une leçon : elle passe devant quand il ne reste que son temps', () => {
+    const lesson = { kind: 'lesson', subjectId: 'marketing', extra: false };
+    expect(nextGuidedBlock({ ...base, minutesLeft: 6 })).toEqual(lesson);
+    expect(nextGuidedBlock({ ...base, minutesLeft: 0 })).toEqual(lesson);
+    expect(nextGuidedBlock({ ...base, minutesLeft: 7 }).kind).toBe('deck');
+    // Déjà faite, ou aucune à proposer : l'ordre habituel.
+    expect(nextGuidedBlock({ ...base, minutesLeft: 6, lessonsDone: 1 }).kind).toBe('deck');
+    expect(nextGuidedBlock({ ...base, minutesLeft: 6, lessonSubject: null }).kind).toBe('deck');
+  });
+
+  it('annonce le programme restant', () => {
+    // 60 min − (200 + 350 + 100) s de révisions : 49 min, soit 9 leçons.
+    expect(guidedPlan(base)).toEqual({ deck: 10, review: 10, duels: 5, lesson: 9 });
+    expect(guidedPlan({ ...base, minutesLeft: 0 }).lesson).toBe(1);
+    expect(guidedPlan({ ...base, minutesLeft: 0, lessonsDone: 2 }).lesson).toBe(0);
+    expect(guidedPlan({ ...base, lessonSubject: null }).lesson).toBe(0);
+    expect(blockMinutes('deck', 1)).toBe(1);
+    expect(blockMinutes('lesson', 2)).toBe(12);
   });
 });
 

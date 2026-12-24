@@ -7,6 +7,10 @@
  * des leçons jusqu'à l'objectif. Les trois premiers sont plafonnés par JOUR :
  * au-delà, la fatigue fait cliquer sans lire, ce qui n'apprend rien.
  *
+ * Les révisions se dosent sur l'objectif (guidedCaps) : la moitié du temps au
+ * plus, pour qu'il reste toujours de quoi avancer. Et si le temps restant ne
+ * permet plus qu'une leçon alors qu'aucune n'est faite, elle passe devant.
+ *
  * La séance ne dépend pas de l'heure : elle commence quand l'apprenant le
  * décide, s'interrompt après n'importe quel bloc et reprend au suivant.
  * La rotation des thèmes compte les leçons FAITES (pas les jours) : un jour
@@ -26,6 +30,10 @@ export const DAILY_DECK_CAP = 20;
 export const DAILY_NEW_CARDS = 8;
 export const DAILY_REVIEW_CAP = 20;
 export const DAILY_DUEL_CAP = 5;
+/** Objectif, en minutes, à partir duquel la séance guidée utilise les plafonds entiers. */
+export const FULL_CAPS_MINUTES = 40;
+/** shortcut: durées moyennes estimées, en secondes ; les mesurer par apprenant si l'annonce tombe trop à côté. */
+export const BLOCK_SECONDS = { deck: 20, review: 35, duels: 20, lesson: 360 } as const;
 /** Temps de réflexion avant de pouvoir retourner une carte du deck. */
 export const DECK_THINK_MS = 2000;
 /** Pause entre deux blocs, en secondes. */
@@ -126,14 +134,28 @@ export interface GuidedLeft {
   duels: number;
 }
 
-/** Ce qu'il reste à faire aujourd'hui sous chaque plafond. */
-export function guidedLeft(progress: Progress, today: DayKey): GuidedLeft {
+const DAILY_CAPS: GuidedLeft = { deck: DAILY_DECK_CAP, review: DAILY_REVIEW_CAP, duels: DAILY_DUEL_CAP };
+
+/** Les plafonds de la séance guidée : réduits sous 40 min d'objectif, jamais augmentés au-delà (la fatigue, elle, ne change pas). */
+export function guidedCaps(goalMinutes: number): GuidedLeft {
+  const share = Math.min(1, goalMinutes / FULL_CAPS_MINUTES);
+  return { deck: Math.floor(DAILY_DECK_CAP * share), review: Math.floor(DAILY_REVIEW_CAP * share), duels: Math.floor(DAILY_DUEL_CAP * share) };
+}
+
+/** Ce qu'il reste à faire aujourd'hui sous chaque plafond (hors séance guidée : les plafonds du jour, entiers). */
+export function guidedLeft(progress: Progress, today: DayKey, caps: GuidedLeft = DAILY_CAPS): GuidedLeft {
   const s = guidedToday(progress.guided, today);
   return {
-    deck: Math.max(0, DAILY_DECK_CAP - s.deck),
-    review: Math.max(0, DAILY_REVIEW_CAP - s.review),
-    duels: Math.max(0, DAILY_DUEL_CAP - s.duels),
+    deck: Math.max(0, caps.deck - s.deck),
+    review: Math.max(0, caps.review - s.review),
+    duels: Math.max(0, caps.duels - s.duels),
   };
+}
+
+/** La taille demandée par la séance guidée (paramètre d'adresse), sans jamais dépasser le plafond du jour. */
+export function withLimit(left: number, limit: string | undefined): number {
+  const n = Math.floor(Number(limit));
+  return n > 0 ? Math.min(left, n) : left;
 }
 
 /**
@@ -177,21 +199,47 @@ export interface GuidedInput {
   duelsAvailable: number;
   /** La matière de la prochaine leçon (pickLessonSubject), ou null si tout est fini. */
   lessonSubject: string | null;
-  /** L'objectif en minutes est-il atteint aujourd'hui ? */
-  goalMet: boolean;
+  /** Leçons déjà finies aujourd'hui. */
+  lessonsDone: number;
+  /** Minutes avant l'objectif, 0 une fois atteint. */
+  minutesLeft: number;
+}
+
+export interface GuidedPlan {
+  deck: number;
+  review: number;
+  duels: number;
+  lesson: number;
+}
+
+/** Le programme restant : les révisions sous leurs plafonds, puis assez de leçons pour finir l'objectif, dont au moins une dans la journée. */
+export function guidedPlan(input: GuidedInput): GuidedPlan {
+  const deck = Math.min(input.left.deck, input.deckAvailable);
+  const review = Math.min(input.left.review, input.reviewAvailable);
+  const duels = Math.min(input.left.duels, input.duelsAvailable);
+  const room = input.minutesLeft * 60 - deck * BLOCK_SECONDS.deck - review * BLOCK_SECONDS.review - duels * BLOCK_SECONDS.duels;
+  const lesson = input.lessonSubject === null ? 0 : Math.max(input.lessonsDone === 0 ? 1 : 0, Math.ceil(room / BLOCK_SECONDS.lesson));
+  return { deck, review, duels, lesson };
+}
+
+/** Durée estimée d'un bloc, en minutes entières (une au moins). */
+export function blockMinutes(kind: keyof GuidedPlan, size: number): number {
+  return Math.max(1, Math.round((size * BLOCK_SECONDS[kind]) / 60));
 }
 
 /**
- * Le prochain bloc. Une fois l'objectif atteint, la leçon proposée est un
- * « extra » : l'écran la présente comme facultative.
+ * Le prochain bloc. La première leçon du jour passe devant les révisions
+ * quand il ne reste plus que le temps de la faire. Ensuite, une fois
+ * l'objectif atteint, la leçon proposée est un « extra » : l'écran la
+ * présente comme facultative.
  */
 export function nextGuidedBlock(input: GuidedInput): GuidedBlock {
-  const deck = Math.min(input.left.deck, input.deckAvailable);
+  const first = input.lessonsDone === 0;
+  if (first && input.lessonSubject !== null && input.minutesLeft * 60 <= BLOCK_SECONDS.lesson) return { kind: 'lesson', subjectId: input.lessonSubject, extra: false };
+  const { deck, review, duels } = guidedPlan(input);
   if (deck > 0) return { kind: 'deck', size: deck };
-  const review = Math.min(input.left.review, input.reviewAvailable);
   if (review > 0) return { kind: 'review', size: review };
-  const duels = Math.min(input.left.duels, input.duelsAvailable);
   if (duels > 0) return { kind: 'duels', size: duels };
   if (input.lessonSubject === null) return { kind: 'done' };
-  return { kind: 'lesson', subjectId: input.lessonSubject, extra: input.goalMet };
+  return { kind: 'lesson', subjectId: input.lessonSubject, extra: input.minutesLeft === 0 };
 }

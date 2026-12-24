@@ -1,10 +1,10 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { duelsFor } from '@/content/duels';
 import { useContent } from '@/content/useContent';
-import { applyDuel, countGuided, creditStudy, guidedLeft, toDayKey } from '@/game';
+import { applyDuel, countGuided, creditStudy, guidedLeft, toDayKey, withLimit } from '@/game';
 import { useT } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { sounds } from '@/lib/sounds';
@@ -20,9 +20,10 @@ export default function DuelsRoute() {
   const t = useT();
   const { CARD_BY_ID, SUBJECT_BY_ID } = useContent();
   const today = toDayKey(new Date());
+  const { limit } = useLocalSearchParams<{ limit?: string }>();
   const items = useMemo(() => {
     const p = useProgress.getState().progress;
-    return duelsFor(p, CARD_BY_ID, today, guidedLeft(p, today).duels, Math.random);
+    return duelsFor(p, CARD_BY_ID, today, withLimit(guidedLeft(p, today).duels, limit), Math.random);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Les deux termes, dans un ordre tiré une fois par duel.

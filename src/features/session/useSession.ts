@@ -45,6 +45,7 @@ import {
   sureAllowed,
   unitStarted,
   weaveLearn,
+  withLimit,
   type Exercise,
   type Progress,
   type Quest,
@@ -57,7 +58,8 @@ import { useProgress } from '@/store/progress';
 
 export type SessionSpec =
   | { mode: 'unit'; unitId: string; skipTest?: boolean }
-  | { mode: 'review' }
+  /** `limit` : taille demandée par la séance guidée (voir guided.ts). */
+  | { mode: 'review'; limit?: string }
   | { mode: 'free'; subjectId: string }
   | { mode: 'mixed'; subjectId: string };
 
@@ -159,7 +161,7 @@ function compose(spec: SessionSpec, progress: Progress): Exercise[] {
     case 'review': {
       // Plafond quotidien (voir guided.ts), puis entrelacées par matière (voir learning.ts).
       const today = toDayKey(new Date());
-      const left = guidedLeft(progress, today).review;
+      const left = withLimit(guidedLeft(progress, today).review, spec.limit);
       return composeReviewSession(reviewQueue(progress, today), EXERCISE_BY_KEY, left, (e) => SUBJECT_OF_UNIT.get(e.unitId) ?? e.unitId);
     }
     case 'mixed': {

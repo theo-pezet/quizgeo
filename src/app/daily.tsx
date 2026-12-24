@@ -8,14 +8,14 @@ import { useContent } from '@/content/useContent';
 import { useActiveSubjects } from '@/content/useSubjects';
 import {
   BREAK_SECONDS,
-  DAILY_DECK_CAP,
-  DAILY_DUEL_CAP,
   DAILY_NEW_CARDS,
-  DAILY_REVIEW_CAP,
   STUDY_PLAN_WEIGHTS,
   allUnitTraits,
+  blockMinutes,
   composeDeckSession,
+  guidedCaps,
   guidedLeft,
+  guidedPlan,
   guidedToday,
   guidedUnit,
   dueQuestions,
@@ -26,15 +26,16 @@ import {
   studyTarget,
   toDayKey,
   type GuidedBlock,
+  type GuidedPlan,
 } from '@/game';
 import { useT } from '@/i18n';
 import { useProgress } from '@/store/progress';
-import { Button, Card, Icon, ProgressBar, Screen, Text, space, useColors } from '@/ui';
+import { Button, Card, Icon, type IconName, ProgressBar, Screen, Text, space, useColors } from '@/ui';
 
 /**
  * La séance guidée : l'appli enchaîne deck, erreurs, duels puis leçons
  * jusqu'à l'objectif du jour, avec une pause entre deux blocs (voir
- * src/game/guided.ts). Elle ne dépend pas de l'heure : on l'ouvre quand on
+ * src/game/guided.ts). La pause se conseille, elle ne s'impose pas. Elle ne dépend pas de l'heure : on l'ouvre quand on
  * veut, on s'arrête après n'importe quel bloc, on reprend au suivant.
  */
 export default function DailyRoute() {
@@ -77,14 +78,15 @@ export default function DailyRoute() {
   }, []);
 
   const g = guidedToday(progress.guided, today);
-  const left = guidedLeft(progress, today);
   const studyDay = progress.study.day === today;
   const doneMinutes = studyDay ? Math.floor(progress.study.seconds / 60) : 0;
   const target = studyTarget(progress.study);
   const goalMet = progress.study.metOn === today;
+  const left = guidedLeft(progress, today, guidedCaps(progress.study.goalMinutes));
+  const minutesLeft = goalMet ? 0 : Math.max(0, target - (studyDay ? progress.study.seconds / 60 : 0));
 
   // Une leçon sans unité est une révision mélangée.
-  const block: GuidedBlock & { unitId?: string } = useMemo(() => {
+  const { block, plan }: { block: GuidedBlock & { unitId?: string }; plan: GuidedPlan } = useMemo(() => {
     const ids = subjects.flatMap((s) => cardIdsOf(s.id));
     const deckAvailable = composeDeckSession(progress.cards, ids, today, Math.random, { limit: left.deck, newLimit: Math.min(DAILY_NEW_CARDS, left.deck) }).length;
     const traits = allUnitTraits(progress, EXERCISES, CATALOG, today);
@@ -95,15 +97,17 @@ export default function DailyRoute() {
       else if (unit && UNIT_BY_ID.has(unit)) unitOf.set(s.id, unit);
     }
     const lessonSubject = pickLessonSubject(g.lessonCounts, [...unitOf.keys()], STUDY_PLAN_WEIGHTS);
-    const next = nextGuidedBlock({
+    const input = {
       left,
       deckAvailable,
       reviewAvailable: reviewQueueSize(progress, EXERCISE_BY_KEY, today),
       duelsAvailable: duelsFor(progress, CARD_BY_ID, today, left.duels, Math.random).length,
       lessonSubject,
-      goalMet,
-    });
-    return next.kind === 'lesson' ? { ...next, unitId: unitOf.get(next.subjectId) } : next;
+      lessonsDone: g.lessons,
+      minutesLeft,
+    };
+    const next = nextGuidedBlock(input);
+    return { block: next.kind === 'lesson' ? { ...next, unitId: unitOf.get(next.subjectId) } : next, plan: guidedPlan(input) };
     // Recalculé quand la progression change (retour d'un bloc).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress, today, subjects]);
@@ -112,13 +116,13 @@ export default function DailyRoute() {
     launched.current = true;
     switch (block.kind) {
       case 'deck':
-        router.push('/deck/review');
+        router.push({ pathname: '/deck/review', params: { limit: block.size } });
         return;
       case 'review':
-        router.push('/session/review');
+        router.push({ pathname: '/session/review', params: { limit: block.size } });
         return;
       case 'duels':
-        router.push('/session/duels');
+        router.push({ pathname: '/session/duels', params: { limit: block.size } });
         return;
       case 'lesson':
         if (block.unitId) router.push({ pathname: '/session/[unitId]', params: { unitId: block.unitId } });
@@ -147,12 +151,25 @@ export default function DailyRoute() {
   const minutes = Math.floor(breakLeft / 60);
   const seconds = String(breakLeft % 60).padStart(2, '0');
 
+  // Le programme du jour : ce qui est fait, ce qui vient, ce qui reste.
+  const rows = (
+    [
+      { kind: 'deck', done: g.deck },
+      { kind: 'review', done: g.review },
+      { kind: 'duels', done: g.duels },
+      { kind: 'lesson', done: g.lessons },
+    ] as const
+  )
+    .map((r) => ({ ...r, todo: plan[r.kind] }))
+    .filter((r) => r.done + r.todo > 0);
+  const planMinutes = rows.reduce((sum, r) => sum + (r.todo > 0 ? blockMinutes(r.kind, r.todo) : 0), 0);
+
   const footer = (
     <View style={styles.footer}>
       {block.kind !== 'done' && (
         <Button
-          label={resting ? t('guided.break.wait', { time: `${minutes}:${seconds}` }) : g.deck + g.review + g.duels + g.lessons === 0 ? t('guided.start') : t('guided.next')}
-          disabled={resting}
+          label={resting ? t('guided.break.skip') : g.deck + g.review + g.duels + g.lessons === 0 ? t('guided.start') : t('guided.next')}
+          tone={resting ? 'secondary' : 'primary'}
           onPress={start}
         />
       )}
@@ -172,9 +189,6 @@ export default function DailyRoute() {
       <Card>
         <Text variant="bodyBold">{goalMet ? t('guided.goal.met') : t('guided.goal', { done: doneMinutes, target })}</Text>
         <ProgressBar ratio={Math.min(1, doneMinutes / Math.max(1, target))} color={goalMet ? colors.success : colors.primary} height={12} />
-        <Text variant="small" secondary>
-          {t('guided.counts', { deck: g.deck, deckCap: DAILY_DECK_CAP, review: g.review, reviewCap: DAILY_REVIEW_CAP, duels: g.duels, duelCap: DAILY_DUEL_CAP, lessons: g.lessons })}
-        </Text>
       </Card>
 
       {resting && (
@@ -192,6 +206,27 @@ export default function DailyRoute() {
         {body !== '' && <Text secondary>{body}</Text>}
       </Card>
 
+      {rows.length > 0 && (
+        <Card>
+          <Text variant="bodyBold">{planMinutes > 0 ? t('guided.plan.left', { n: planMinutes }) : t('guided.plan')}</Text>
+          {rows.map((r) => {
+            const current = r.kind === block.kind;
+            const icon: IconName = r.todo === 0 && !current ? 'checkmark-circle' : current ? 'play-circle' : 'ellipse-outline';
+            return (
+              <View key={r.kind} style={styles.row}>
+                <Icon name={icon} size={20} color={r.todo === 0 && !current ? colors.success : current ? colors.primary : colors.textSecondary} />
+                <Text variant={current ? 'bodyBold' : 'body'} style={styles.rowLabel}>
+                  {t(`guided.plan.${r.kind}`, { done: r.done, total: r.done + r.todo })}
+                </Text>
+                <Text variant="small" secondary>
+                  {r.todo > 0 ? t('guided.plan.minutes', { n: blockMinutes(r.kind, r.todo) }) : t('guided.plan.done')}
+                </Text>
+              </View>
+            );
+          })}
+        </Card>
+      )}
+
       <Text variant="small" secondary>
         {t('guided.rules')}
       </Text>
@@ -202,4 +237,6 @@ export default function DailyRoute() {
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   footer: { gap: space.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  rowLabel: { flex: 1 },
 });
