@@ -164,6 +164,11 @@ describe('composeDeckSession', () => {
     expect(out.slice(3).sort()).toEqual(['n1', 'n2', 'n3']);
   });
 
+  it('à retard égal, la carte fragile passe devant la carte bien sue', () => {
+    const pair = { sue: { ...reviewing(60, EASE_START, '2026-09-05'), id: 'sue' }, fragile: { ...reviewing(2, EASE_START, '2026-09-07'), id: 'fragile' } };
+    expect(composeDeckSession(pair, ['sue', 'fragile'], TODAY, rngZero)).toEqual(['fragile', 'sue']);
+  });
+
   it('respecte la limite de nouvelles cartes', () => {
     const out = composeDeckSession(cards, ids, TODAY, mulberry32(1), { limit: 20, newLimit: 1 });
     expect(out).toHaveLength(4);

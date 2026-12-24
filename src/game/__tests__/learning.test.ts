@@ -61,6 +61,8 @@ describe('confiance et hypercorrection', () => {
     expect(compareReview(a, b)).toBe(1);
     expect(compareReview(b, a)).toBe(-1);
     expect(compareReview(a, { ...a, key: 'z' })).toBe(-1);
+    // Ratée trois fois : devant une plus ancienne ratée une fois.
+    expect(compareReview({ ...a, seen: 1 }, { ...a, key: 'c', seen: 4, correct: 1, lastSeenAt: '2026-11-09T00:00:00.000Z' })).toBeGreaterThan(0);
     const p = emptyProgress();
     p.questions = { a, b };
     expect(reviewQueue(p).map((q) => q.key)).toEqual(['b', 'a']);

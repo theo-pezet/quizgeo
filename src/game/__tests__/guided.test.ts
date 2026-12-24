@@ -7,6 +7,7 @@ import {
   blockMinutes,
   countGuided,
   countLesson,
+  dayRecap,
   guidedCaps,
   guidedLeft,
   guidedPlan,
@@ -18,6 +19,7 @@ import {
   unitReadiness,
   nextGuidedBlock,
   pickLessonSubject,
+  weakUnits,
   withLimit,
   type GuidedInput,
 } from '../guided';
@@ -163,9 +165,51 @@ describe('unité proposée', () => {
     const [d1] = makeUnit('p4', 1);
     set(d1, 1, '2026-11-01'); // unité inconnue
     const due = dueQuestions(p, [a1, a2, a3, a4, b1, c1, d1, ...makeUnit('p5', 1)], { p1: 3, p2: 5, p3: 2 }, '2026-11-20');
-    expect(due).toEqual([a2, a1, b1]);
+    // b1, jamais réussie, passe devant a1, déjà réussie 4 fois.
+    expect(due).toEqual([a2, b1, a1]);
     expect(composeMixedSession(due)).toEqual([a2, b1, a1]);
     expect(composeMixedSession(makeUnit('p1', 14))).toHaveLength(10);
+  });
+
+  it('repère les chapitres fragiles et y pioche d’abord', () => {
+    const p = emptyProgress();
+    const strong = makeUnit('p1', 6);
+    const weak = makeUnit('p2', 6);
+    const few = makeUnit('p3', 2);
+    const set = (e: Exercise, inReview: boolean) => {
+      p.questions[e.key] = { ...emptyQuestionProgress(e.key), seen: 1, streak: 2, nextStepOn: '2026-11-18', inReview };
+    };
+    strong.forEach((e, i) => set(e, i < 1));
+    weak.forEach((e, i) => set(e, i < 3));
+    few.forEach((e) => set(e, true));
+    p.questions['p4:x'] = { ...emptyQuestionProgress('p4:x') };
+    const all = [...strong, ...weak, ...few, { ...q, key: 'p4:x', unitId: 'p4' }, ...makeUnit('p5', 1)];
+    // p3 : trop peu de questions vues pour juger.
+    expect(weakUnits(p, all)).toEqual([
+      { unitId: 'p2', seen: 6, missed: 3 },
+      { unitId: 'p1', seen: 6, missed: 1 },
+    ]);
+    // Même retard partout : le chapitre fragile passe devant.
+    expect(dueQuestions(p, all, { p1: 3, p2: 3, p3: 3 }, '2026-11-20').map((e) => e.unitId)).toEqual(['p2', 'p2', 'p2', 'p1', 'p1', 'p1', 'p1', 'p1']);
+    // À part égale, le plus d'erreurs d'abord.
+    const two = makeUnit('p6', 12);
+    two.forEach((e, i) => set(e, i < 2));
+    expect(weakUnits(p, [...strong, ...two]).map((u) => u.unitId)).toEqual(['p6', 'p1']);
+  });
+
+  it('fait le bilan du jour', () => {
+    const p = emptyProgress();
+    const at = (day: string) => new Date(`${day}T10:00:00`).toISOString();
+    const set = (key: string, seen: string | null, right: boolean, miss?: string) => {
+      p.questions[key] = { ...emptyQuestionProgress(key), seen: 1, lastSeenAt: seen, lastAnswerCorrect: right, lastMissAt: miss };
+    };
+    set('juste', at(D2), true);
+    set('rattrapée', at(D2), true, at(D1));
+    set('ratée', at(D2), false, at(D2));
+    set('ratée puis juste', at(D2), true, at(D2));
+    set('hier', at(D1), true);
+    set('jamais', null, true);
+    expect(dayRecap(p, D2)).toEqual({ questions: 4, recovered: 1, missed: 2 });
   });
 
   it('compte les questions prêtes à monter et le prochain jour', () => {

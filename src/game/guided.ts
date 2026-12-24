@@ -11,6 +11,10 @@
  * plus, pour qu'il reste toujours de quoi avancer. Et si le temps restant ne
  * permet plus qu'une leçon alors qu'aucune n'est faite, elle passe devant.
  *
+ * Dans chaque bloc, les points faibles passent d'abord : cartes fragiles
+ * (srs.ts), questions les plus ratées (review.ts), chapitres fragiles
+ * (weakUnits). La séance finit par un bilan (dayRecap).
+ *
  * La séance ne dépend pas de l'heure : elle commence quand l'apprenant le
  * décide, s'interrompt après n'importe quel bloc et reprend au suivant.
  * La rotation des thèmes compte les leçons FAITES (pas les jours) : un jour
@@ -18,7 +22,7 @@
  */
 
 import { PATH_TRAITS, isUnitUnlocked } from './mastery';
-import { daysBetween } from './dates';
+import { daysBetween, toDayKey } from './dates';
 import { interleaveBy } from './learning';
 import { STEP_GAPS, STREAK_CAP, isStepDue, nextStepDay } from './review';
 import { FULL_SESSION_LENGTH, MIN_SESSION_LENGTH } from './xp';
@@ -83,17 +87,64 @@ export function guidedUnit(subjectId: string, traits: Record<string, Traits>, ca
   return null;
 }
 
+/** En dessous de tant de questions vues, un chapitre n'est pas encore jugé. */
+export const WEAK_MIN_SEEN = 5;
+
+export interface WeakUnit {
+  unitId: UnitId;
+  seen: number;
+  /** Questions ratées, pas encore rattrapées (file « à revoir »). */
+  missed: number;
+}
+
+/** Les chapitres fragiles : ceux dont la plus grande part des questions vues reste à rattraper. */
+export function weakUnits(progress: Progress, exercises: readonly Exercise[]): WeakUnit[] {
+  const units = new Map<UnitId, WeakUnit>();
+  for (const e of exercises) {
+    const q = progress.questions[e.key];
+    if (q === undefined || q.seen === 0) continue;
+    const u = units.get(e.unitId) ?? { unitId: e.unitId, seen: 0, missed: 0 };
+    units.set(e.unitId, { ...u, seen: u.seen + 1, missed: u.missed + (q.inReview ? 1 : 0) });
+  }
+  return [...units.values()].filter((u) => u.missed > 0 && u.seen >= WEAK_MIN_SEEN).sort((a, b) => b.missed / b.seen - a.missed / a.seen || b.missed - a.missed);
+}
+
+export interface DayRecap {
+  /** Questions répondues aujourd'hui. */
+  questions: number;
+  /** Erreurs d'un jour passé, répondues juste aujourd'hui. */
+  recovered: number;
+  /** Questions ratées aujourd'hui : elles reviennent demain. */
+  missed: number;
+}
+
+/** Le bilan du jour, relu dans les réponses elles-mêmes. */
+export function dayRecap(progress: Progress, today: DayKey): DayRecap {
+  const on = (iso: string | null | undefined) => (iso ? toDayKey(new Date(iso)) : null);
+  const recap = { questions: 0, recovered: 0, missed: 0 };
+  for (const q of Object.values(progress.questions)) {
+    if (on(q.lastSeenAt) !== today) continue;
+    const lastMiss = on(q.lastMissAt);
+    recap.questions += 1;
+    if (lastMiss === today) recap.missed += 1;
+    else if (lastMiss !== null && q.lastAnswerCorrect) recap.recovered += 1;
+  }
+  return recap;
+}
+
 /**
  * Les questions à échéance des unités acquises, les plus en retard d'abord
- * (en proportion de leur délai). Celles de la file « à revoir » y restent.
+ * (en proportion de leur délai, et jusqu'à deux fois plus vite dans un
+ * chapitre fragile). Celles de la file « à revoir » y restent.
  */
 export function dueQuestions(progress: Progress, exercises: readonly Exercise[], traits: Readonly<Record<string, Traits>>, today: DayKey): Exercise[] {
+  const weak = new Map(weakUnits(progress, exercises).map((u) => [u.unitId, u.missed / u.seen]));
   const due: { exercise: Exercise; late: number }[] = [];
   for (const exercise of exercises) {
     const q = progress.questions[exercise.key];
     if (q === undefined || q.inReview || (traits[exercise.unitId] ?? 0) < PATH_TRAITS || !isStepDue(q, today)) continue;
     const day = nextStepDay(q) ?? today;
-    due.push({ exercise, late: daysBetween(day, today) / Math.max(1, STEP_GAPS[Math.min(q.streak, STREAK_CAP)]) });
+    due.push({ exercise, late: ((daysBetween(day, today) + 1) / Math.max(1, STEP_GAPS[Math.min(q.streak, STREAK_CAP)])) * (1 + (weak.get(exercise.unitId) ?? 0)) });
   }
   return due.sort((a, b) => b.late - a.late).map((d) => d.exercise);
 }

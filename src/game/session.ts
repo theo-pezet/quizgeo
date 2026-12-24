@@ -133,7 +133,7 @@ export function composeUnitSession(
 
 /**
  * Session de révision : jusqu'à 10 questions de la file, les erreurs « sûres »
- * puis les plus anciennes d'abord. Si la file en compte moins, la session est
+ * puis les plus souvent ratées d'abord. Si la file en compte moins, la session est
  * PLUS COURTE — on ne complète jamais avec des questions au hasard.
  * `groupOf` (la matière d'un exercice) : les questions retenues sont
  * entrelacées par matière (voir learning.ts).

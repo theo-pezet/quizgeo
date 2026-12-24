@@ -133,7 +133,7 @@ export function isReviewDue(q: QuestionProgress, today?: DayKey): boolean {
 
 /**
  * Les questions de la file à revoir le jour `today` (toutes sans `today`) :
- * les erreurs « sûres » d'abord, puis les plus anciennes.
+ * les erreurs « sûres » d'abord, puis les plus souvent ratées, puis les plus anciennes.
  */
 export function reviewQueue(progress: Progress, today?: DayKey): QuestionProgress[] {
   return Object.values(progress.questions)
@@ -141,11 +141,13 @@ export function reviewQueue(progress: Progress, today?: DayKey): QuestionProgres
     .sort(compareReview);
 }
 
-/** Ordre de la file : erreurs commises en étant sûr en tête, puis par ancienneté. */
+/** Ordre de la file : erreurs commises en étant sûr en tête, puis les plus souvent ratées, puis par ancienneté. */
 export function compareReview(a: QuestionProgress, b: QuestionProgress): number {
   const ca = a.confidentMiss === true;
   const cb = b.confidentMiss === true;
   if (ca !== cb) return ca ? -1 : 1;
+  const misses = b.seen - b.correct - (a.seen - a.correct);
+  if (misses !== 0) return misses;
   return compareByLastSeen(a, b);
 }
 

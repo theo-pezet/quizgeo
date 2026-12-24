@@ -10,9 +10,11 @@ import {
   BREAK_SECONDS,
   DAILY_NEW_CARDS,
   STUDY_PLAN_WEIGHTS,
+  addDays,
   allUnitTraits,
   blockMinutes,
   composeDeckSession,
+  dayRecap,
   guidedCaps,
   guidedLeft,
   guidedPlan,
@@ -25,6 +27,7 @@ import {
   reviewQueueSize,
   studyTarget,
   toDayKey,
+  weakUnits,
   type GuidedBlock,
   type GuidedPlan,
 } from '@/game';
@@ -35,8 +38,10 @@ import { Button, Card, Icon, type IconName, ProgressBar, Screen, Text, space, us
 /**
  * La séance guidée : l'appli enchaîne deck, erreurs, duels puis leçons
  * jusqu'à l'objectif du jour, avec une pause entre deux blocs (voir
- * src/game/guided.ts). La pause se conseille, elle ne s'impose pas. Elle ne dépend pas de l'heure : on l'ouvre quand on
- * veut, on s'arrête après n'importe quel bloc, on reprend au suivant.
+ * src/game/guided.ts). La pause se conseille, elle ne s'impose pas. Elle ne
+ * dépend pas de l'heure : on l'ouvre quand on veut, on s'arrête après
+ * n'importe quel bloc, on reprend au suivant. Elle finit par un bilan :
+ * quand l'objectif vient d'être atteint, ou quand on s'arrête.
  */
 export default function DailyRoute() {
   const colors = useColors();
@@ -52,6 +57,9 @@ export default function DailyRoute() {
   // sur l'heure de fin, pas sur un décompte : téléphone en veille, la minute
   // continue de s'écouler, et elle est finie au réveil si elle devait l'être.
   const launched = useRef(false);
+  // L'objectif était-il déjà atteint au lancement du bloc ?
+  const metBefore = useRef(false);
+  const [recapOpen, setRecapOpen] = useState(false);
   const [breakEnd, setBreakEnd] = useState<number | null>(null);
   const [clock, setClock] = useState(Date.now());
   useFocusEffect(
@@ -61,6 +69,8 @@ export default function DailyRoute() {
         launched.current = false;
         setBreakEnd(Date.now() + BREAK_SECONDS * 1000);
         setClock(Date.now());
+        const day = toDayKey(new Date());
+        if (!metBefore.current && useProgress.getState().progress.study.metOn === day) setRecapOpen(true);
       }
     }, [tick]),
   );
@@ -114,6 +124,7 @@ export default function DailyRoute() {
 
   const start = () => {
     launched.current = true;
+    metBefore.current = goalMet;
     switch (block.kind) {
       case 'deck':
         router.push({ pathname: '/deck/review', params: { limit: block.size } });
@@ -164,16 +175,67 @@ export default function DailyRoute() {
     .filter((r) => r.done + r.todo > 0);
   const planMinutes = rows.reduce((sum, r) => sum + (r.todo > 0 ? blockMinutes(r.kind, r.todo) : 0), 0);
 
+  const worked = g.deck + g.review + g.duels + g.lessons > 0;
+
+  if (recapOpen) {
+    const recap = dayRecap(progress, today);
+    const weak = weakUnits(progress, EXERCISES).slice(0, 3);
+    const tomorrow = addDays(today, 1);
+    const next = guidedLeft(progress, tomorrow, guidedCaps(progress.study.goalMinutes));
+    const cards = composeDeckSession(progress.cards, subjects.flatMap((s) => cardIdsOf(s.id)), tomorrow, Math.random, { limit: next.deck, newLimit: Math.min(DAILY_NEW_CARDS, next.deck) }).length;
+    const mistakes = Math.min(next.review, reviewQueueSize(progress, EXERCISE_BY_KEY, tomorrow));
+    const learned = (g.units ?? []).map((id) => UNIT_BY_ID.get(id)?.title).filter((x): x is string => x !== undefined);
+    const lines = [
+      learned.length > 0 ? t('guided.recap.lessons', { titles: learned.join(', ') }) : null,
+      recap.questions > 0 ? t('guided.recap.questions', { count: recap.questions }) : null,
+      g.deck > 0 ? t('guided.recap.cards', { count: g.deck }) : null,
+      recap.recovered > 0 ? t('guided.recap.recovered', { count: recap.recovered }) : null,
+    ].filter((x): x is string => x !== null);
+    return (
+      <Screen
+        footer={
+          <View style={styles.footer}>
+            <Button label={t('guided.recap.finish')} onPress={() => router.back()} />
+            {block.kind !== 'done' && <Button label={t('guided.recap.more')} tone="secondary" onPress={() => setRecapOpen(false)} />}
+          </View>
+        }>
+        <Text variant="title">{t('guided.recap.title')}</Text>
+        <Card>
+          <Text variant="bodyBold">{goalMet ? t('guided.goal.met') : t('guided.goal', { done: doneMinutes, target })}</Text>
+          {lines.map((line) => (
+            <Text key={line}>{line}</Text>
+          ))}
+        </Card>
+        <Card>
+          <Text variant="bodyBold">{t('guided.recap.weak')}</Text>
+          {recap.missed > 0 && <Text>{t('guided.recap.missed', { count: recap.missed })}</Text>}
+          {weak.map((u) => (
+            <Text key={u.unitId}>{t('guided.recap.unit', { unit: UNIT_BY_ID.get(u.unitId)?.title ?? u.unitId, missed: u.missed, seen: u.seen })}</Text>
+          ))}
+          <Text variant="small" secondary>
+            {t(recap.missed > 0 || weak.length > 0 ? 'guided.recap.weak.body' : 'guided.recap.weak.none')}
+          </Text>
+        </Card>
+        <Card>
+          <Text variant="bodyBold">{t('guided.recap.tomorrow')}</Text>
+          {cards > 0 && <Text>{t('guided.block.deck', { count: cards })}</Text>}
+          {mistakes > 0 && <Text>{t('guided.block.review', { count: mistakes })}</Text>}
+          <Text>{t('guided.recap.tomorrow.lesson')}</Text>
+        </Card>
+      </Screen>
+    );
+  }
+
   const footer = (
     <View style={styles.footer}>
       {block.kind !== 'done' && (
         <Button
-          label={resting ? t('guided.break.skip') : g.deck + g.review + g.duels + g.lessons === 0 ? t('guided.start') : t('guided.next')}
+          label={resting ? t('guided.break.skip') : !worked ? t('guided.start') : t('guided.next')}
           tone={resting ? 'secondary' : 'primary'}
           onPress={start}
         />
       )}
-      <Button label={t('guided.stop')} tone="secondary" onPress={() => router.back()} />
+      <Button label={t('guided.stop')} tone="secondary" onPress={() => (worked ? setRecapOpen(true) : router.back())} />
     </View>
   );
 

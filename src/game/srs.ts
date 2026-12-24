@@ -187,7 +187,8 @@ export const DEFAULT_DECK_SESSION: DeckSessionOptions = { limit: 20, newLimit: 8
 
 /**
  * Compose une session de révision : d'abord les cartes dues (les plus en
- * retard en premier), puis des cartes nouvelles tirées au hasard, dans la
+ * retard en premier, en proportion de leur intervalle : 3 jours de retard
+ * pèsent plus sur une carte fragile que sur une carte sue depuis un an), puis des cartes nouvelles tirées au hasard, dans la
  * limite de `newLimit`. Une session peut être plus courte que `limit` ; elle
  * n'est jamais complétée avec des cartes non dues.
  */
@@ -205,10 +206,8 @@ export function composeDeckSession(
     if (card === undefined || card.phase === 'new') fresh.push(id);
     else if (isDue(card, today)) due.push(card);
   }
-  due.sort((a, b) => {
-    const byDue = (a.due as string).localeCompare(b.due as string);
-    return byDue !== 0 ? byDue : a.id.localeCompare(b.id);
-  });
+  const late = (c: CardState) => (daysBetween(c.due as string, today) + 1) / Math.max(1, c.intervalDays);
+  due.sort((a, b) => late(b) - late(a) || a.id.localeCompare(b.id));
 
   const out = due.map((c) => c.id).slice(0, options.limit);
   const room = Math.min(options.newLimit, options.limit - out.length);
