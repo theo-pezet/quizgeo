@@ -77,3 +77,4 @@
 - Modules 2 et 3 : leçon d'abord, cause expliquée une fois, phrase d'erreur corrigée (D-042). Épingle QA12 refaite avec les PR 83 à 85 et cette suite.
 - Modules 2 et 3 : exemple d'abord, explication en paragraphes courts (D-043).
 - PR 86 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `4acd926`, dont le contenu est identique à celui testé. PR 87 : le contrôle « package » a refusé un produit différent de l'épingle, comme prévu ; épingle refaite.
+- PR 87 fusionnée, CI verte (13 contrôles). `academy/qa12-ready` avancée à `9fe2268`.
