@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getLesson, isLessonPage, lessonDifferences, lessonStatus } from "./js-lessons.mjs";
+import { getLesson, isLessonPage, lessonDifferences, lessonParagraphs, lessonStatus } from "./js-lessons.mjs";
 import { ATLAS_JS_MODULE2_WORK_ITEMS, evaluateAtlasJsCurriculumScenario, getAtlasJsCurriculumPlan } from "./js-curriculum.mjs";
 import { ATLAS_JS_DOM_WORK_ITEMS } from "./js-dom-curriculum.mjs";
 import { describeAtlasSessionSlot } from "../labs-atlas.mjs";
@@ -39,4 +39,14 @@ test("differences keep every element and the text of the page", () => {
   });
   assert.equal(thrown.reasonCode, "runtime-error");
   assert.doesNotMatch(lessonDifferences(thrown)[0], /^Test failed/);
+});
+
+test("a lesson is cut into short paragraphs without losing a word", () => {
+  assert.deepEqual(lessonParagraphs("One a.b. Two? Three. four, still three. Five."), ["One a.b. Two?", "Three. four, still three. Five."]);
+  for (const id of ["atlas.js-functions", "atlas.js-dom-updating", "atlas.js-dom-events"]) {
+    const { explanation } = getLesson(id).item;
+    const parts = lessonParagraphs(explanation);
+    assert.equal(parts.join(" "), explanation);
+    assert.ok(parts.length > 1);
+  }
 });
