@@ -1,6 +1,6 @@
 // ATLAS Module 3 - JavaScript DOM & Events: permanent Node tests for the
-// progressive curriculum content, versioned referentials (current durable @4
-// and frozen @1/@2/@3 experimental history), reproducible fixed/generated DOM
+// progressive curriculum content, versioned referentials (current durable @5,
+// frozen durable @4 and experimental @1/@2/@3 history), reproducible fixed/generated DOM
 // scenarios, trusted host-side grading, sanitized snapshot concordance,
 // technical/out-of-scope distinctions and integrity-hardened summaries.
 import test from "node:test";
@@ -17,6 +17,8 @@ import {
   ATLAS_JS_DOM_POLICY,
   ATLAS_JS_DOM_SUPERSEDED_VERSION,
   ATLAS_JS_DOM_SUPERSEDED_POLICY,
+  ATLAS_JS_DOM_SUPERSEDED_VERSION_V3,
+  ATLAS_JS_DOM_SUPERSEDED_POLICY_V3,
   ATLAS_JS_DOM_SUPERSEDED_VERSION_V2,
   ATLAS_JS_DOM_SUPERSEDED_POLICY_V2,
   ATLAS_JS_DOM_SUPERSEDED_VERSION_V1,
@@ -152,10 +154,12 @@ function summarizePassing(itemId = "atlas.js-dom-interactive-cart", meta = {}) {
 test("Module 3 content: six progressive English Harbor & Pine DOM activities and an interactive cart mini-project", () => {
   assert.equal(ATLAS_JS_DOM_CONTRACT, "atlas-js-dom-curriculum@1");
   assert.equal(ATLAS_JS_DOM_MODULE_ID, "module3-javascript-dom-events");
-  assert.equal(ATLAS_JS_DOM_VERSION, "atlas-js-module3@4");
-  assert.equal(ATLAS_JS_DOM_POLICY, "atlas-js-module3-durable@4");
-  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION, "atlas-js-module3@3");
-  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY, "atlas-js-module3-experimental@3");
+  assert.equal(ATLAS_JS_DOM_VERSION, "atlas-js-module3@5");
+  assert.equal(ATLAS_JS_DOM_POLICY, "atlas-js-module3-durable@5");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION, "atlas-js-module3@4");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY, "atlas-js-module3-durable@4");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION_V3, "atlas-js-module3@3");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY_V3, "atlas-js-module3-experimental@3");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION_V2, "atlas-js-module3@2");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY_V2, "atlas-js-module3-experimental@2");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION_V1, "atlas-js-module3@1");
@@ -192,10 +196,10 @@ test("Module 3 content: six progressive English Harbor & Pine DOM activities and
 
   for (const [index, item] of ATLAS_JS_DOM_WORK_ITEMS.entries()) {
     assert.equal(item.moduleId, ATLAS_JS_DOM_MODULE_ID);
-    assert.equal(item.version, 4);
+    assert.equal(item.version, 5);
     assert.equal(item.number, index + 1);
     assert.match(item.id, /^atlas\.js-dom-[a-z0-9-]+$/);
-    assert.equal(item.evaluationRef, `atlas:${item.id}@4`);
+    assert.equal(item.evaluationRef, `atlas:${item.id}@5`);
     assert.equal(item.entry, null);
     assert.deepEqual([...item.entryFunctions], []);
     for (const field of ["title", "summary", "brief", "explanation", "solutionExplanation"]) {
@@ -253,16 +257,16 @@ test("Module 3 content: six progressive English Harbor & Pine DOM activities and
   assert.ok(!/<script/i.test(ATLAS_JS_DOM_HTML));
 });
 
-test("Module 3 referentials and isolation: versioned @4 durable refs, frozen @1/@2/@3 traceability, Module 2 unchanged", () => {
-  assert.equal(Object.keys(ATLAS_JS_DOM_REFERENTIALS).length, 28);
+test("Module 3 referentials and isolation: versioned @5 durable refs, frozen @4 durable and @1/@2/@3 experimental traceability, Module 2 unchanged", () => {
+  assert.equal(Object.keys(ATLAS_JS_DOM_REFERENTIALS).length, 35);
   assert.ok(Object.isFrozen(ATLAS_JS_DOM_REFERENTIALS));
   for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
     const ref = getAtlasJsDomReferential(item.id);
     assert.ok(ref);
     assert.equal(ref, ATLAS_JS_DOM_REFERENTIALS[item.evaluationRef]);
-    assert.equal(getAtlasJsDomReferential(item, 4), ref);
+    assert.equal(getAtlasJsDomReferential(item, 5), ref);
     assert.equal(ref.activityId, item.id);
-    assert.equal(ref.version, 4);
+    assert.equal(ref.version, 5);
     assert.equal(ref.moduleId, ATLAS_JS_DOM_MODULE_ID);
     assert.equal(ref.edition, ATLAS_JS_DOM_VERSION);
     assert.equal(ref.policy, ATLAS_JS_DOM_POLICY);
@@ -276,36 +280,47 @@ test("Module 3 referentials and isolation: versioned @4 durable refs, frozen @1/
     assert.equal(ref.generatedScenarioCount, item.scenarioCounts.generated);
     assert.ok(Object.isFrozen(ref) && Object.isFrozen(ref.checks) && Object.isFrozen(ref.gates) && Object.isFrozen(ref.skills) && Object.isFrozen(ref.skillChecks));
 
-    // Historical @3 persisted experimental and @2/@1 non-persisted previews
-    // stay queryable and frozen with their original edition/policy/checks.
-    for (const legacyVersion of [1, 2, 3]) {
+    // Historical @4 persisted durable and @3 persisted experimental plus
+    // @2/@1 non-persisted previews stay queryable and frozen with their
+    // original edition/policy/checks/mappings.
+    for (const legacyVersion of [1, 2, 3, 4]) {
       const legacy = getAtlasJsDomReferential(item.id, legacyVersion);
       assert.ok(legacy, `${item.id}: @${legacyVersion} traceability retained`);
       assert.equal(legacy, ATLAS_JS_DOM_REFERENTIALS[`atlas:${item.id}@${legacyVersion}`]);
       assert.equal(legacy.activityId, item.id);
       assert.equal(legacy.version, legacyVersion);
       assert.equal(legacy.moduleId, ATLAS_JS_DOM_MODULE_ID);
-      const edition = legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION
-        : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V2
-          : ATLAS_JS_DOM_SUPERSEDED_VERSION_V1;
-      const policy = legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY
-        : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V2
-          : ATLAS_JS_DOM_SUPERSEDED_POLICY_V1;
+      const edition = legacyVersion === 4 ? ATLAS_JS_DOM_SUPERSEDED_VERSION
+        : legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V3
+          : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V2
+            : ATLAS_JS_DOM_SUPERSEDED_VERSION_V1;
+      const policy = legacyVersion === 4 ? ATLAS_JS_DOM_SUPERSEDED_POLICY
+        : legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V3
+          : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V2
+            : ATLAS_JS_DOM_SUPERSEDED_POLICY_V1;
       assert.equal(legacy.edition, edition);
       assert.equal(legacy.policy, policy);
       assert.equal(legacy.evaluationRef, `atlas:${item.id}@${legacyVersion}`);
-      assert.equal(legacy.durableCredit, false, `@${legacyVersion} never authorizes durable credit`);
-      assert.equal(legacy.persisted, legacyVersion === 3);
+      assert.equal(legacy.durableCredit, legacyVersion === 4, `@${legacyVersion} durable eligibility`);
+      assert.equal(legacy.persisted, legacyVersion >= 3);
       assert.deepEqual([...legacy.checks], [...ref.checks]);
       assert.deepEqual([...legacy.skills], [...ref.skills]);
       assert.deepEqual([...legacy.gates], [...ref.gates]);
-      assert.deepEqual(legacy.skillChecks, ref.skillChecks);
+      if (item.id === ATLAS_JS_DOM_PROJECT.id && legacyVersion <= 4) {
+        assert.deepEqual(legacy.skillChecks["web.js-dom-select.apply"], ["cart-empty-state"], "frozen @1-@4 project selection mapping preserved for JSDOM-PASS-001");
+        assert.deepEqual(ref.skillChecks["web.js-dom-select.apply"], ["cart-empty-state", "cart-add-updates"], "current @5 project selection mapping requires effective demonstration");
+        for (const [skill, list] of Object.entries(legacy.skillChecks)) {
+          if (skill !== "web.js-dom-select.apply") assert.deepEqual(list, ref.skillChecks[skill], `${item.id}@${legacyVersion} ${skill}`);
+        }
+      } else {
+        assert.deepEqual(legacy.skillChecks, ref.skillChecks);
+      }
       assert.equal(legacy.fixedScenarioCount, ref.fixedScenarioCount);
       assert.equal(legacy.generatedScenarioCount, ref.generatedScenarioCount);
       assert.ok(Object.isFrozen(legacy) && Object.isFrozen(legacy.checks) && Object.isFrozen(legacy.gates) && Object.isFrozen(legacy.skills) && Object.isFrozen(legacy.skillChecks));
       assert.notEqual(legacy, ref);
     }
-    assert.equal(getAtlasJsDomReferential(item.id, 5), null);
+    assert.equal(getAtlasJsDomReferential(item.id, 6), null);
     assert.equal(getAtlasJsDomReferential(item.id, 0), null);
     assert.equal(getAtlasJsDomReferential(item.id, "1"), null);
   }
@@ -322,7 +337,7 @@ test("Module 3 referentials and isolation: versioned @4 durable refs, frozen @1/
   }
   assert.equal(Object.keys(ATLAS_EVALUATION_REFERENTIALS).length, 14);
   for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
-    for (const version of [1, 2, 3, 4]) {
+    for (const version of [1, 2, 3, 4, 5]) {
       assert.equal(Object.hasOwn(ATLAS_EVALUATION_REFERENTIALS, `atlas:${item.id}@${version}`), false);
       assert.equal(Object.hasOwn(ATLAS_JS_CURRICULUM_REFERENTIALS, `atlas:${item.id}@${version}`), false);
     }
@@ -350,9 +365,18 @@ test("Module 3 plans: fixed + generated reproducible click scenarios, host-side 
     assert.equal(plan.policy, ATLAS_JS_DOM_POLICY);
     assert.equal(plan.durableCredit, true);
     assert.equal(plan.persisted, true);
+    const legacyPlan4 = getAtlasJsDomPlan(item.id, { version: 4 });
+    assert.equal(legacyPlan4.moduleVersion, ATLAS_JS_DOM_SUPERSEDED_VERSION);
+    assert.equal(legacyPlan4.policy, ATLAS_JS_DOM_SUPERSEDED_POLICY);
+    assert.equal(legacyPlan4.durableCredit, true);
+    assert.equal(legacyPlan4.persisted, true);
+    if (item.id === ATLAS_JS_DOM_PROJECT.id) {
+      assert.deepEqual(legacyPlan4.referential.skillChecks["web.js-dom-select.apply"], ["cart-empty-state"]);
+      assert.deepEqual(legacyPlan4.item.skillChecks["web.js-dom-select.apply"], ["cart-empty-state"]);
+    }
     const legacyPlan3 = getAtlasJsDomPlan(item.id, { version: 3 });
-    assert.equal(legacyPlan3.moduleVersion, ATLAS_JS_DOM_SUPERSEDED_VERSION);
-    assert.equal(legacyPlan3.policy, ATLAS_JS_DOM_SUPERSEDED_POLICY);
+    assert.equal(legacyPlan3.moduleVersion, ATLAS_JS_DOM_SUPERSEDED_VERSION_V3);
+    assert.equal(legacyPlan3.policy, ATLAS_JS_DOM_SUPERSEDED_POLICY_V3);
     assert.equal(legacyPlan3.durableCredit, false);
     assert.equal(legacyPlan3.persisted, true);
     const legacyPlan2 = getAtlasJsDomPlan(item.id, { version: 2 });
@@ -501,7 +525,7 @@ test("Module 3 plans: fixed + generated reproducible click scenarios, host-side 
   assert.throws(() => getAtlasJsDomPlan("missing"), /Unknown Module 3 activity/i);
 });
 
-test("Module 3 host grading: all official scenarios pass, snapshot/class mismatch fails pedagogically, summary follows durable @4 policy", () => {
+test("Module 3 host grading: all official scenarios pass, snapshot/class mismatch fails pedagogically, summary follows durable @5 policy", () => {
   for (const item of ATLAS_JS_DOM_WORK_ITEMS) {
     const plan = getAtlasJsDomPlan(item.id);
     const results = passingResults(item, plan);
@@ -526,6 +550,7 @@ test("Module 3 host grading: all official scenarios pass, snapshot/class mismatc
     assert.equal(summary.referentialVersion, item.evaluationRef);
     assert.ok(summary.explanation.includes("local durable policy"));
     assert.ok(summary.explanation.includes("confirmed saved attempt"));
+    assert.ok(summary.explanation.includes("historical @4 attempts remain readable under JSDOM-PASS-001 eligibility"));
     assert.ok(summary.explanation.includes("historical @1/@2/@3 attempts remain experimental history"));
     assert.equal(summary.checks.length, 2 + item.tests.length);
     assert.deepEqual(summary.checks.slice(0, 2).map((check) => check.id), ["sync-subset", "observations-valid"]);
@@ -570,8 +595,10 @@ test("Module 3 host grading: all official scenarios pass, snapshot/class mismatc
   assert.equal(protocolGraded.reasonCode, "protocol");
   assert.match(protocolGraded.explanation, /snapshot\/reading text mismatch/);
 
-  // Partial project: wrong single-add reading fails only checks mapped to it
-  // and demonstrates exactly the unaffected skills.
+  // Partial project: wrong single-add reading fails checks mapped to it and
+  // still demonstrates the unaffected skills. From @5 selection also requires
+  // cart-add-updates (effective Add state, not only preserved initial state),
+  // so selection is blocked here while classes/state retain partial credit.
   const results = passingResults(projectItem, projectPlan).map((result) => result.scenarioId === "single-add" ? wrongTextGraded : result);
   const partial = summarizeAtlasJsDomEvaluation(projectItem, results, {
     expectedScenarios: projectPlan.scenarios,
@@ -589,9 +616,9 @@ test("Module 3 host grading: all official scenarios pass, snapshot/class mismatc
   assert.equal(checkStatuses["observations-valid"], "passed");
   assert.deepEqual([...partial.demonstratedSkills].sort(), [
     "web.js-dom-classes.apply",
-    "web.js-dom-select.apply",
     "web.js-dom-state.apply",
   ]);
+  assert.equal(partial.skills.find((skill) => skill.id === "web.js-dom-select.apply").status, "not-demonstrated");
   assert.equal(partial.skills.find((skill) => skill.id === "web.js-dom-text.apply").status, "not-demonstrated");
   assert.equal(partial.skills.find((skill) => skill.id === "web.js-dom-events.apply").status, "not-demonstrated");
   assert.ok(partial.explanation.includes("Partial completion"));
@@ -764,22 +791,24 @@ test("REVIEW 01 DOM-003: summary validates the canonical plan, item version, see
     assert.ok(summary.skills.every((skill) => skill.status === "not-evaluated"), label);
   }
 
-  // Historical @1/@2/@3 referential versions are traceable but cannot be
-  // presented as the current @4 canonical plan.
-  for (const legacyVersion of [1, 2, 3]) {
+  // Historical @1/@2/@3/@4 referential versions are traceable but cannot be
+  // presented as the current @5 canonical plan.
+  for (const legacyVersion of [1, 2, 3, 4]) {
     const legacyRef = getAtlasJsDomReferential(item.id, legacyVersion);
     assert.equal(legacyRef.evaluationRef, `atlas:atlas.js-dom-updating@${legacyVersion}`);
     assert.equal(legacyRef.version, legacyVersion);
     const legacyEdition = legacyVersion === 1 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V1
-      : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V2 : ATLAS_JS_DOM_SUPERSEDED_VERSION;
+      : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V2
+        : legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V3 : ATLAS_JS_DOM_SUPERSEDED_VERSION;
     const legacyPolicy = legacyVersion === 1 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V1
-      : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V2 : ATLAS_JS_DOM_SUPERSEDED_POLICY;
+      : legacyVersion === 2 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V2
+        : legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V3 : ATLAS_JS_DOM_SUPERSEDED_POLICY;
     const legacyPlan = {
       ...plan,
       moduleVersion: legacyEdition,
       policy: legacyPolicy,
-      durableCredit: false,
-      persisted: legacyVersion === 3,
+      durableCredit: legacyVersion === 4,
+      persisted: legacyVersion >= 3,
       item: { ...item, version: legacyVersion, evaluationRef: legacyRef.evaluationRef },
       evaluationRef: legacyRef.evaluationRef,
       referentialVersion: legacyRef.evaluationRef,

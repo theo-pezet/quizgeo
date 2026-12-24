@@ -700,7 +700,7 @@ function domSummaryForGlobalTest(itemId = "atlas.js-dom-updating") {
   });
 }
 
-test("DOM PERSIST global v2: Module 3 @4 data is exported, counted, previewed, restored idempotently and credits only demonstrated skills", () => {
+test("DOM PERSIST global v2: Module 3 @5 data is exported, counted, previewed, restored idempotently and credits only demonstrated skills", () => {
   const state = atlasState();
   const data = createAtlasJsData();
   const domItem = getAtlasJsDomItem("atlas.js-dom-updating");
@@ -728,8 +728,8 @@ test("DOM PERSIST global v2: Module 3 @4 data is exported, counted, previewed, r
     preferences: { theme: "dark", pythonEditor: "codemirror" },
     exportedAt: AT,
   });
-  assert.equal(env.sections.atlas.data.javascript.module3.attempts[0].evaluationRef, "atlas:atlas.js-dom-updating@4");
-  assert.equal(env.sections.atlas.data.javascript.module3.attempts[0].version, 4);
+  assert.equal(env.sections.atlas.data.javascript.module3.attempts[0].evaluationRef, "atlas:atlas.js-dom-updating@5");
+  assert.equal(env.sections.atlas.data.javascript.module3.attempts[0].version, 5);
   const inv = Object.fromEntries(env.inventory.map((item) => [item.section, item]));
   assert.equal(inv.atlas.counts.javascript.drafts, 1);
   assert.equal(inv.atlas.counts.javascript.attempts, 0, "Module 2 attempt count stays separate");
@@ -757,7 +757,7 @@ test("DOM PERSIST global v2: Module 3 @4 data is exported, counted, previewed, r
   assert.equal(restored.state.javascript.drafts["atlas.js-variables-types"].code, "// M2 global draft");
   assert.equal(restored.state.htmlDrafts, undefined);
   assert.equal(validateAtlasJsData(restored.state.javascript), true);
-  // HTML/CSS durable evidence keeps its skill; confirmed @4 Module 3 with hint
+  // HTML/CSS durable evidence keeps its skill; confirmed @5 Module 3 with hint
   // credits the demonstrated DOM skill with guidance, never independent.
   assert.deepEqual(Object.keys(creditedSkills(restored.state)).sort(), ["web.html-structure.apply", "web.js-dom-text.apply"]);
   assert.equal(creditedSkills(restored.state)["web.js-dom-text.apply"].withHelp, true);
@@ -766,7 +766,7 @@ test("DOM PERSIST global v2: Module 3 @4 data is exported, counted, previewed, r
   assert.equal(evidence.totals.skillsCredited, 2);
   assert.equal(evidence.experimental.length, 0);
   const m3Row = evidence.attempts.find((attempt) => attempt.module === "module3");
-  assert.equal(m3Row.evaluationRef, "atlas:atlas.js-dom-updating@4");
+  assert.equal(m3Row.evaluationRef, "atlas:atlas.js-dom-updating@5");
   assert.equal(m3Row.durable, true);
   assert.equal(m3Row.experimental, false);
   assert.equal(m3Row.outcomeLabel, "Solved with guidance");
@@ -822,6 +822,34 @@ test("DOM PERSIST global v2: authentic @3 global backup remains valid experiment
   assert.deepEqual(creditedSkills(restored.state), {});
   const again = mergeAtlasBackup(restored.state, parsed.atlas.backup);
   assert.equal(again.report.totals.added, 0, "double import of authentic @3 global backup is idempotent");
+  assert.deepEqual(again.state, restored.state);
+});
+
+test("JSDOM-PASS-001 global v2: authentic @4 backup restores readable but stores cannot project the false selection credit", () => {
+  const fixture = JSON.parse(readFileSync(new URL("./tests/fixtures/atlas-js/dom-v4-global-backup-v2.json", import.meta.url), "utf8"));
+  const parsed = parseGlobalBackup(JSON.stringify(fixture), { availableSections: ["finance", "python", "atlas", "preferences"] });
+  assert.equal(parsed.atlas.counts.javascript.module3.attempts, 1);
+  const data = parsed.atlas.backup.data;
+  assert.equal(validateAtlasJsData(data.javascript), true);
+  const attempt = data.javascript.module3.attempts[0];
+  assert.equal(attempt.version, 4);
+  assert.equal(attempt.evaluationRef, "atlas:atlas.js-dom-interactive-cart@4");
+  assert.equal(attempt.policy, "atlas-js-module3-durable@4");
+  assert.equal(attempt.skills.find((skill) => skill.id === "web.js-dom-select.apply").status, "demonstrated");
+  const attemptSnapshot = JSON.stringify(attempt);
+  assert.deepEqual(creditedSkills(data), {}, "authentic @4 global backup cannot preserve the JSDOM-PASS-001 false credit");
+  const evidence = atlasEvidence(data);
+  assert.equal(evidence.experimental.length, 0);
+  assert.deepEqual(evidence.attempts[0].creditedSkills, []);
+  assert.deepEqual(evidence.attempts[0].needsReevaluation, ["web.js-dom-select.apply"]);
+  assert.equal(evidence.attempts[0].historicalIneligibleReasons["web.js-dom-select.apply"], "jsdom-pass-001-reevaluation-required");
+  assert.equal(evidence.totals.skillsCredited, 0);
+  const restored = mergeAtlasBackup(createAtlasState(), parsed.atlas.backup);
+  assert.equal(validateAtlasJsData(restored.state.javascript), true);
+  assert.equal(JSON.stringify(restored.state.javascript.module3.attempts[0]), attemptSnapshot);
+  assert.deepEqual(creditedSkills(restored.state), {});
+  const again = mergeAtlasBackup(restored.state, parsed.atlas.backup);
+  assert.equal(again.report.totals.added, 0);
   assert.deepEqual(again.state, restored.state);
 });
 

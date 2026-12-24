@@ -4,8 +4,8 @@
 // section of the `skilltrail.atlas` v2 document. No browser storage is
 // accessed here: storage.mjs serializes every transition in the same
 // dedicated IndexedDB transaction as HTML/CSS work. Validation reproduces
-// frozen @1/@2/@3 referentials; evidence projection lives in contract.mjs and
-// credits only confirmed durable @3 attempts.
+// frozen referentials; evidence projection lives in contract.mjs and credits
+// only confirmed durable attempts eligible under the current/historical rules.
 
 import { ATLAS_LIMITS } from "./limits.mjs";
 import {

@@ -1,6 +1,6 @@
 // ATLAS JS SKILL PASSPORT 01 — permanent Node tests for durable local
-// JavaScript evidence: Module 2 @3 and Module 3 @4 referentials, frozen
-// @1/@2 (and Module 3 @3) history, honest attribution, assistance, partial
+// JavaScript evidence: Module 2 @3 and Module 3 @5 referentials, frozen
+// Module 3 @4 durable and @1/@2/@3 experimental history, honest attribution, assistance, partial
 // projects, persistence honesty, backup/idempotence and retention limits.
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -26,7 +26,12 @@ import {
   previewAtlasJsMerge,
   mergeAtlasJsData,
 } from "./js-storage.mjs";
-import { ATLAS_JS_DOM_WORK_ITEMS, getAtlasJsDomItem, getAtlasJsDomReferential } from "./js-dom-curriculum.mjs";
+import {
+  ATLAS_JS_DOM_WORK_ITEMS,
+  getAtlasJsDomHistoricalCreditEligibility,
+  getAtlasJsDomItem,
+  getAtlasJsDomReferential,
+} from "./js-dom-curriculum.mjs";
 
 export const ATLAS_STATE_SCHEMA = "skilltrail.atlas";
 export const ATLAS_STATE_VERSION = 2;
@@ -73,7 +78,7 @@ export const ATLAS_EVIDENCE_POLICY = Object.freeze({
   rule: "For a whole work item, an attempt is independent only when every deterministic check passes and no hint was opened for that activity before the attempt. Any hint makes the attempt solved with guidance, never independent. Skill credit follows creditRule: only the checks mapped to that skill and the integrity gates decide which skills a partial project demonstrates.",
   creditRule: "A skill is credited only from a recorded deterministic check attempt when every integrity gate passes and every check mapped to that skill in its frozen referential passes. A partially successful project credits only the skills whose mapped checks passed, never all of its skills automatically. A failed gate credits no skill.",
   executionRule: "Typing in the editor, saving a draft, updating the preview or running the page is not evidence: only a recorded check attempt can credit a skill.",
-  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3), and Module 3 DOM skills only from a confirmed saved attempt under the durable edition atlas-js-module3@4 (policy atlas-js-module3-durable@4): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Experimental Module 2 referentials @1/@2 and Module 3 referentials @1/@2/@3 are kept in local history and never credit the passport or any durable skill retroactively, and they never credit durable JavaScript skills retroactively. Module 3 @1/@2/@3 attempts remain experimental local practice history; confirmed @4 attempts are local persisted practice evidence. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
+  javascriptRule: "JavaScript Module 2 skills are credited only from an attempt stored in the confirmed IndexedDB snapshot under a frozen referential with durableCredit true (edition atlas-js-module2@3), and Module 3 DOM skills only from a confirmed saved attempt under the current durable edition atlas-js-module3@5 (policy atlas-js-module3-durable@5): both sync-subset and observations-valid gates must pass, every check mapped to the skill must pass, the check code revision and assistance history must be valid and referenced, and the attempt must be confirmed saved. Historical @4 Module 3 attempts remain readable under their frozen referential; for the JSDOM-PASS-001 affected skill web.js-dom-select.apply on the interactive cart, @4 credit requires at least one passed scenario demonstrating a state different from the initial empty cart, otherwise a new @5 evaluation is required while unaffected skills and legitimate autonomous proofs remain eligible. Experimental Module 2 referentials @1/@2 and Module 3 referentials @1/@2/@3 are kept in local history and never credit the passport or any durable skill retroactively; @4 stored results/skills are never rewritten. Free Run and diagnostic pilots are never evidence. This is persisted local pedagogical evidence, never a professional certification.",
   retentionClaim: false,
   retentionLabel: "Retention not assessed yet",
   retentionRule: "Retention is not claimed: Modules 0, 1, 2 and 3 currently offer one dedicated learning activity per skill and shared projects, not enough distinct, spaced activities to evidence retention.",
@@ -837,27 +842,40 @@ function domAttemptReference(attempt) {
   return item ? getAtlasJsDomReferential(item, attempt.version) : null;
 }
 
-// Only a durable-credit frozen JS referential (@3) can credit skills. Both
-// integrity gates, every mapped check, a valid referenced check revision and
-// a coherent assistance history are enforced by js-storage validation; this
-// projection re-checks the credit gates and stored demonstrated skill status.
-// @1/@2 experimental history and unknown references never credit.
-function jsAttemptSkillCredits(attempt, ref) {
-  if (!ref || ref.durableCredit !== true) return {};
-  if (attempt.status === "not-evaluated" || attempt.outcome === "not-evaluated") return {};
-  if (!ATLAS_JS_CREDIT_GATES.every((id) => attempt.gates?.[id] === "passed")) return {};
+// Only a durable-credit frozen JS referential (Module 2 @3, Module 3 @4/@5)
+// can credit skills. Both integrity gates, every mapped check, a valid
+// referenced check revision and a coherent assistance history are enforced by
+// js-storage validation; this projection re-checks the credit gates, stored
+// demonstrated skill status and the documented JSDOM-PASS-001 historical @4
+// eligibility rule. @1/@2/@3 experimental history and unknown references never
+// credit.
+function jsAttemptSkillCreditAudit(attempt, ref) {
+  const empty = { credits: {}, ineligible: {} };
+  if (!ref || ref.durableCredit !== true) return empty;
+  if (attempt.status === "not-evaluated" || attempt.outcome === "not-evaluated") return empty;
+  if (!ATLAS_JS_CREDIT_GATES.every((id) => attempt.gates?.[id] === "passed")) return empty;
   const checkStatus = new Map((attempt.checks ?? []).filter((c) => c.kind === "check").map((c) => [c.id, c.status]));
   const storedSkills = new Map((attempt.skills ?? []).map((s) => [s.id, s.status]));
   const level = attempt.assistance === "with-help" ? "with-help" : "independent";
   const credits = {};
+  const ineligible = {};
   for (const skill of ref.skills) {
     const required = ref.skillChecks?.[skill];
     if (!Array.isArray(required) || !required.length) continue;
     if (storedSkills.get(skill) !== "demonstrated") continue;
     if (!required.every((id) => checkStatus.get(id) === "passed")) continue;
+    const eligibility = getAtlasJsDomHistoricalCreditEligibility(attempt, ref, skill);
+    if (!eligibility.eligible) {
+      ineligible[skill] = eligibility.reason;
+      continue;
+    }
     credits[skill] = level;
   }
-  return credits;
+  return { credits, ineligible };
+}
+
+function jsAttemptSkillCredits(attempt, ref) {
+  return jsAttemptSkillCreditAudit(attempt, ref).credits;
 }
 
 function jsOutcomeLabel(attempt, ref) {
@@ -878,9 +896,11 @@ function creditEntry(credited, skill, level) {
 
 // Evidence projection: only structurally valid attempts with a known frozen
 // referential that authorizes durable credit can credit skills. HTML/CSS uses
-// the @1 referentials above; JavaScript uses only @3 durable referentials and
-// ignores experimental @1/@2 history and unknown references. This is persisted
-// local practice evidence, not certification; retention is not assessed.
+// the @1 referentials above; JavaScript uses Module 2 @3 and Module 3 @4/@5
+// durable referentials, applying the documented JSDOM-PASS-001 eligibility
+// filter to affected historical @4 project evidence, and ignores experimental
+// @1/@2/@3 history and unknown references. This is persisted local practice
+// evidence, not certification; retention is not assessed.
 export function creditedSkills(state) {
   validateAtlasStateStructure(state);
   const credited = {};
@@ -1019,7 +1039,9 @@ export function atlasEvidence(state) {
     const known = Boolean(ref);
     const durable = ref?.durableCredit === true;
     const experimentalRef = known && !durable;
-    const credits = durable ? jsAttemptSkillCredits(attempt, ref) : {};
+    const audit = durable ? jsAttemptSkillCreditAudit(attempt, ref) : { credits: {}, ineligible: {} };
+    const credits = audit.credits;
+    const historicalIneligibleSkills = Object.keys(audit.ineligible);
     const time = Date.parse(attempt.at);
     if (durable) {
       for (const skill of ref.skills) {
@@ -1054,6 +1076,11 @@ export function atlasEvidence(state) {
       gates: attempt.gates ? { ...attempt.gates } : null,
       credits: { ...credits },
       creditedSkills: Object.keys(credits),
+      ...(durable ? {
+        historicalIneligibleSkills,
+        historicalIneligibleReasons: { ...audit.ineligible },
+        needsReevaluation: [...historicalIneligibleSkills],
+      } : {}),
       unresolvedReason: known ? null : "unknown-reference",
       evidenceId: durable ? evidenceId(attempt.activityId, attempt.version, attempt.id) : null,
     };

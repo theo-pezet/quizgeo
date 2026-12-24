@@ -1,0 +1,322 @@
+{
+  "format": "skilltrail.atlas.backup",
+  "version": 2,
+  "exportedAt": "2026-12-24T10:00:02.000Z",
+  "data": {
+    "schema": "skilltrail.atlas",
+    "version": 2,
+    "attempts": [],
+    "helpEvents": [],
+    "drafts": {},
+    "revisions": {},
+    "javascript": {
+      "schema": "skilltrail.atlas.javascript",
+      "version": 2,
+      "drafts": {},
+      "revisions": {},
+      "attempts": [],
+      "assistanceEvents": [],
+      "preferences": {
+        "lastActivityId": null,
+        "lastScope": "module2"
+      },
+      "module3": {
+        "schema": "skilltrail.atlas.javascript.module3",
+        "version": 1,
+        "drafts": {
+          "atlas.js-dom-interactive-cart": {
+            "code": "const unused = 1;\n",
+            "updatedAt": "2026-12-24T10:00:00.000Z"
+          }
+        },
+        "revisions": {
+          "atlas.js-dom-interactive-cart": [
+            {
+              "id": "dom-v4-jsdom-pass-001-check",
+              "at": "2026-12-24T10:00:00.000Z",
+              "kind": "check",
+              "code": "const unused = 1;\n"
+            }
+          ]
+        },
+        "attempts": [
+          {
+            "id": "dom-v4-jsdom-pass-001-noop-seed0",
+            "activityId": "atlas.js-dom-interactive-cart",
+            "version": 4,
+            "evaluationRef": "atlas:atlas.js-dom-interactive-cart@4",
+            "contract": "atlas-js-dom-curriculum@1",
+            "moduleVersion": "atlas-js-module3@4",
+            "policy": "atlas-js-module3-durable@4",
+            "at": "2026-12-24T10:00:00.000Z",
+            "seed": 0,
+            "codeRevisionId": "dom-v4-jsdom-pass-001-check",
+            "status": "failed",
+            "outcome": "partial",
+            "assistance": "independent",
+            "hintsUsed": 0,
+            "solutionConsulted": false,
+            "solutionConsultations": 0,
+            "assistanceEventIds": [],
+            "passedCount": 8,
+            "failedCount": 7,
+            "notEvaluatedCount": 0,
+            "total": 15,
+            "fixedScenarioCount": 10,
+            "generatedScenarioCount": 5,
+            "reasonCode": null,
+            "gates": {
+              "sync-subset": "passed",
+              "observations-valid": "passed"
+            },
+            "checks": [
+              {
+                "id": "sync-subset",
+                "kind": "gate",
+                "status": "passed"
+              },
+              {
+                "id": "observations-valid",
+                "kind": "gate",
+                "status": "passed"
+              },
+              {
+                "id": "cart-empty-state",
+                "kind": "check",
+                "status": "passed"
+              },
+              {
+                "id": "cart-add-updates",
+                "kind": "check",
+                "status": "failed"
+              },
+              {
+                "id": "cart-remove-floor",
+                "kind": "check",
+                "status": "failed"
+              },
+              {
+                "id": "cart-reset",
+                "kind": "check",
+                "status": "failed"
+              },
+              {
+                "id": "cart-visual-classes",
+                "kind": "check",
+                "status": "failed"
+              }
+            ],
+            "skills": [
+              {
+                "id": "web.js-dom-select.apply",
+                "status": "demonstrated"
+              },
+              {
+                "id": "web.js-dom-text.apply",
+                "status": "not-demonstrated"
+              },
+              {
+                "id": "web.js-dom-classes.apply",
+                "status": "not-demonstrated"
+              },
+              {
+                "id": "web.js-dom-events.apply",
+                "status": "not-demonstrated"
+              },
+              {
+                "id": "web.js-dom-state.apply",
+                "status": "not-demonstrated"
+              }
+            ],
+            "results": [
+              {
+                "scenarioId": "initial-empty",
+                "label": "Project: initial empty cart with empty classes and messages",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-empty-state"
+              },
+              {
+                "scenarioId": "remove-from-empty",
+                "label": "Project: Remove on an empty cart keeps quantity and total at zero",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-remove-floor"
+              },
+              {
+                "scenarioId": "single-add",
+                "label": "Project: one Add click renders one item, 40 € and filled classes",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 1\"; #cart-total=\"Total: 40 €\"; #cart-status=\"1 item in cart.\"; #cart-note=\"Add one more item for a discount.\"; #cart classes=\"cart filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 1\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 40 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"1 item in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Add one more item for a discount.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-add-updates"
+              },
+              {
+                "scenarioId": "two-adds-discount",
+                "label": "Project: two Add clicks enable discount text and classes",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 2\"; #cart-total=\"Total: 80 €\"; #cart-status=\"2 items in cart.\"; #cart-note=\"Quantity discount available.\"; #cart classes=\"cart discount filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"discount note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 2\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 80 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"2 items in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Quantity discount available.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart discount filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"discount note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-visual-classes"
+              },
+              {
+                "scenarioId": "add-then-remove",
+                "label": "Project: Add then Remove returns to the empty cart",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-empty-state"
+              },
+              {
+                "scenarioId": "repeated-remove-below-zero",
+                "label": "Project: repeated Remove clicks never produce a negative cart",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-remove-floor"
+              },
+              {
+                "scenarioId": "reset-after-three-adds",
+                "label": "Project: Reset after three Adds clears quantity, total, messages and classes",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-reset"
+              },
+              {
+                "scenarioId": "new-interaction-after-reset",
+                "label": "Project: Add after Reset starts again from one item",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 1\"; #cart-total=\"Total: 40 €\"; #cart-status=\"1 item in cart.\"; #cart-note=\"Add one more item for a discount.\"; #cart classes=\"cart filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 1\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 40 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"1 item in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Add one more item for a discount.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-reset"
+              },
+              {
+                "scenarioId": "four-adds-total",
+                "label": "Project: four Add clicks total 160 € with plural messages",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 4\"; #cart-total=\"Total: 160 €\"; #cart-status=\"4 items in cart.\"; #cart-note=\"Quantity discount available.\"; #cart classes=\"cart discount filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"discount note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 4\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 160 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"4 items in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Quantity discount available.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart discount filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"discount note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-add-updates"
+              },
+              {
+                "scenarioId": "discount-removed-on-remove",
+                "label": "Project: Remove from two items clears discount text and classes",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 1\"; #cart-total=\"Total: 40 €\"; #cart-status=\"1 item in cart.\"; #cart-note=\"Add one more item for a discount.\"; #cart classes=\"cart filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 1\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 40 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"1 item in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Add one more item for a discount.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": false,
+                "checkId": "cart-visual-classes"
+              },
+              {
+                "scenarioId": "generated-1",
+                "label": "Generated 1: 4 controlled clicks (add-item, add-item, remove-item, remove-item)",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "cart-empty-state"
+              },
+              {
+                "scenarioId": "generated-2",
+                "label": "Generated 2: 6 controlled clicks (remove-item, add-item, remove-item, add-item, add-item, reset-cart)",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "cart-add-updates"
+              },
+              {
+                "scenarioId": "generated-3",
+                "label": "Generated 3: 7 controlled clicks (reset-cart, add-item, reset-cart, reset-cart, reset-cart, add-item, add-item)",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 2\"; #cart-total=\"Total: 80 €\"; #cart-status=\"2 items in cart.\"; #cart-note=\"Quantity discount available.\"; #cart classes=\"cart discount filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"discount note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 2\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 80 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"2 items in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Quantity discount available.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart discount filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"discount note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "cart-remove-floor"
+              },
+              {
+                "scenarioId": "generated-4",
+                "label": "Generated 4: 6 controlled clicks (remove-item, reset-cart, remove-item, add-item, add-item, add-item)",
+                "status": "failed",
+                "reasonCode": "value-mismatch",
+                "expectedDisplay": "#cart-quantity=\"Quantity: 3\"; #cart-total=\"Total: 120 €\"; #cart-status=\"3 items in cart.\"; #cart-note=\"Quantity discount available.\"; #cart classes=\"cart discount filled\"; #cart-status classes=\"highlight status\"; #cart-note classes=\"discount note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Test failed - #cart-quantity: expected text \"Quantity: 3\", obtained \"Quantity: 0\"; #cart-total: expected text \"Total: 120 €\", obtained \"Total: 0 €\"; #cart-status: expected text \"3 items in cart.\", obtained \"Cart is empty.\"; #cart-note: expected text \"Quantity discount available.\", obtained \"Add an item to start.\"; #cart classes: expected \"cart discount filled\", obtained \"cart empty\"; #cart-status classes: expected \"highlight status\", obtained \"muted status\"; #cart-note classes: expected \"discount note\", obtained \"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "cart-reset"
+              },
+              {
+                "scenarioId": "generated-5",
+                "label": "Generated 5: 8 controlled clicks (reset-cart, reset-cart, add-item, remove-item, remove-item, remove-item, add-item, remove-item)",
+                "status": "passed",
+                "reasonCode": null,
+                "expectedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "observedDisplay": "#cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"",
+                "explanation": "Expected #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\"; obtained #cart-quantity=\"Quantity: 0\"; #cart-total=\"Total: 0 €\"; #cart-status=\"Cart is empty.\"; #cart-note=\"Add an item to start.\"; #cart classes=\"cart empty\"; #cart-status classes=\"muted status\"; #cart-note classes=\"muted note\".",
+                "technical": "",
+                "generated": true,
+                "checkId": "cart-visual-classes"
+              }
+            ]
+          }
+        ],
+        "assistanceEvents": [],
+        "preferences": {
+          "lastActivityId": null
+        }
+      }
+    }
+  }
+}

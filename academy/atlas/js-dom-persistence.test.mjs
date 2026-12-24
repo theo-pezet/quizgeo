@@ -1,7 +1,7 @@
 // ATLAS JS DOM PERSISTENCE 01 - permanent Node tests for the Module 3
 // persistent edition: versioned schema/migration, isolated storage
 // transitions, assistance and retention, canonical attempt integrity,
-// frozen @1/@2/@3 history, durable @4 passport credit, native backups and
+// frozen @4 durable + @1/@2/@3 experimental history, durable @5 passport credit, native backups and
 // merge rules, including DOM-PERSIST-001/002/003 regressions.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -52,6 +52,8 @@ import {
   ATLAS_JS_DOM_POLICY,
   ATLAS_JS_DOM_SUPERSEDED_VERSION,
   ATLAS_JS_DOM_SUPERSEDED_POLICY,
+  ATLAS_JS_DOM_SUPERSEDED_VERSION_V3,
+  ATLAS_JS_DOM_SUPERSEDED_POLICY_V3,
   ATLAS_JS_DOM_SUPERSEDED_VERSION_V2,
   ATLAS_JS_DOM_SUPERSEDED_POLICY_V2,
   ATLAS_JS_DOM_SUPERSEDED_VERSION_V1,
@@ -250,7 +252,7 @@ function module2PassingSummary(itemId = M2_ITEM_ID) {
   });
 }
 
-test("DOM PERSIST contract: JS section v2, isolated module3 subsection, migration and @4 durable referentials", () => {
+test("DOM PERSIST contract: JS section v2, isolated module3 subsection, migration and @5 durable referentials", () => {
   assert.equal(ATLAS_JS_STATE_SCHEMA, "skilltrail.atlas.javascript");
   assert.equal(ATLAS_JS_STORAGE_CONTRACT, "atlas-js-persistence@2");
   assert.equal(ATLAS_STATE_VERSION, 2);
@@ -261,27 +263,31 @@ test("DOM PERSIST contract: JS section v2, isolated module3 subsection, migratio
   assert.equal(ATLAS_JS_DOM_STATE_VERSION, 1);
   assert.equal(ATLAS_JS_DOM_ITEM_IDS.length, 7);
   assert.equal(ATLAS_JS_ITEM_IDS.length, 7);
-  assert.equal(Object.keys(ATLAS_JS_DOM_REFERENTIALS).length, 28);
-  assert.equal(ATLAS_JS_DOM_VERSION, "atlas-js-module3@4");
-  assert.equal(ATLAS_JS_DOM_POLICY, "atlas-js-module3-durable@4");
-  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION, "atlas-js-module3@3");
-  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY, "atlas-js-module3-experimental@3");
+  assert.equal(Object.keys(ATLAS_JS_DOM_REFERENTIALS).length, 35);
+  assert.equal(ATLAS_JS_DOM_VERSION, "atlas-js-module3@5");
+  assert.equal(ATLAS_JS_DOM_POLICY, "atlas-js-module3-durable@5");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION, "atlas-js-module3@4");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY, "atlas-js-module3-durable@4");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION_V3, "atlas-js-module3@3");
+  assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY_V3, "atlas-js-module3-experimental@3");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION_V2, "atlas-js-module3@2");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY_V2, "atlas-js-module3-experimental@2");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_VERSION_V1, "atlas-js-module3@1");
   assert.equal(ATLAS_JS_DOM_SUPERSEDED_POLICY_V1, "atlas-js-module3-experimental@1");
   for (const ref of Object.values(ATLAS_JS_DOM_REFERENTIALS).filter((entry) => entry.activityId === DOM_ITEM_ID)) {
-    assert.equal(ref.durableCredit, ref.version === 4);
+    assert.equal(ref.durableCredit, ref.version >= 4);
     assert.equal(ref.persisted, ref.version >= 3);
   }
+  assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 5).durableCredit, true);
+  assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 5).persisted, true);
   assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 4).durableCredit, true);
   assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 4).persisted, true);
   assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 3).durableCredit, false);
   assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 3).persisted, true);
   assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 2).persisted, false);
   assert.equal(getAtlasJsDomReferential(DOM_ITEM_ID, 1).persisted, false);
-  assert.equal(getAtlasJsDomItem(DOM_ITEM_ID).version, 4);
-  assert.equal(getAtlasJsDomItem(DOM_ITEM_ID).evaluationRef, `atlas:${DOM_ITEM_ID}@4`);
+  assert.equal(getAtlasJsDomItem(DOM_ITEM_ID).version, 5);
+  assert.equal(getAtlasJsDomItem(DOM_ITEM_ID).evaluationRef, `atlas:${DOM_ITEM_ID}@5`);
 
   const data = createAtlasJsData();
   assert.equal(data.version, 2);
@@ -367,7 +373,7 @@ test("DOM PERSIST transitions: Module 3 drafts, revisions, checks, assistance, r
   assert.equal(merge2.revision.id, "dom-rev-2", "recent autosaves coalesce inside module3 only");
   assert.equal(data.module3.revisions[item.id].length, 2);
 
-  // Assistance events use durable:true / persisted:true for @4 Module 3
+  // Assistance events use durable:true / persisted:true for @5 Module 3
   // referentials (while frozen @3 events remain durable:false) and are stored
   // only inside module3; Module 2 events keep durable:true.
   const m2Hint = domStoredEvent("m2-help-hint", M2_ITEM_ID, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, 1, T0);
@@ -378,7 +384,7 @@ test("DOM PERSIST transitions: Module 3 drafts, revisions, checks, assistance, r
   assert.equal(domHint.persisted, true);
   assert.equal(domHint.moduleId, "module3-javascript-dom-events");
   assert.equal(domHint.edition, ATLAS_JS_DOM_VERSION);
-  assert.equal(domHint.evaluationRef, `atlas:${item.id}@4`);
+  assert.equal(domHint.evaluationRef, `atlas:${item.id}@5`);
   appendAtlasJsAssistanceEvent(data, m2Hint);
   appendAtlasJsAssistanceEvent(data, domHint);
   appendAtlasJsAssistanceEvent(data, domSolution);
@@ -388,14 +394,14 @@ test("DOM PERSIST transitions: Module 3 drafts, revisions, checks, assistance, r
   assert.throws(() => appendAtlasJsAssistanceEvent(data, domBadDurable), /must be marked durable/i);
   const domBadModule = { ...domHint, id: "dom-bad-module", moduleId: "module2-javascript-fundamentals" };
   assert.throws(() => appendAtlasJsAssistanceEvent(data, domBadModule), /moduleId does not match/i);
-  const domBadRef = { ...domHint, id: "dom-bad-ref", edition: ATLAS_JS_DOM_SUPERSEDED_VERSION };
+  const domBadRef = { ...domHint, id: "dom-bad-ref", edition: ATLAS_JS_DOM_SUPERSEDED_VERSION_V3 };
   assert.throws(() => appendAtlasJsAssistanceEvent(data, domBadRef), /frozen referential/i);
   const historicalV3Hint = {
     ...domStoredEvent("dom-v3-hint", item.id, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.hint, 1, T0),
     itemVersion: 3,
     evaluationRef: `atlas:${item.id}@3`,
-    edition: ATLAS_JS_DOM_SUPERSEDED_VERSION,
-    policy: ATLAS_JS_DOM_SUPERSEDED_POLICY,
+    edition: ATLAS_JS_DOM_SUPERSEDED_VERSION_V3,
+    policy: ATLAS_JS_DOM_SUPERSEDED_POLICY_V3,
     durable: false,
   };
   assert.equal(validateAtlasJsData({ ...data, module3: { ...data.module3, assistanceEvents: [...data.module3.assistanceEvents, historicalV3Hint] } }), true, "frozen @3 assistance stays valid and experimental");
@@ -498,7 +504,7 @@ test("DOM PERSIST integrity: imported Module 3 attempts are validated against th
     ["revision from wrong activity", /revision from another activity/i, (js) => { js.revisions["atlas.js-dom-selecting"] = [{ id: "other-rev", at: T0, kind: "check", code: "// other" }]; js.attempts[0].codeRevisionId = "other-rev"; }],
     ["missing assistance reference", /missing assistance event/i, (js) => { js.attempts[0].assistanceEventIds = ["missing-event"]; }],
     ["attempt assistance count forged", /hintsUsed does not match|assistanceEventIds|assistance/i, (js) => { js.attempts[0].hintsUsed = 3; }],
-    ["module3 @4 assistance durable false", /must be marked durable/i, (js) => { js.assistanceEvents[0].durable = false; }],
+    ["module3 @5 assistance durable false", /must be marked durable/i, (js) => { js.assistanceEvents[0].durable = false; }],
     ["module3 assistance wrong edition", /frozen referential/i, (js) => { js.assistanceEvents[0].edition = "atlas-js-module3@2"; }],
     ["module3 assistance future timestamp", /dated after attempt/i, (js) => { js.assistanceEvents[0].at = T2; js.attempts[0].at = T1; }],
     ["duplicate result id", /duplicate scenarioId/i, (js) => { js.attempts[0].results[1].scenarioId = js.attempts[0].results[0].scenarioId; }],
@@ -538,7 +544,7 @@ test("DOM PERSIST integrity: imported Module 3 attempts are validated against th
   assert.equal(validateAtlasStateStructure(skippedState), true);
   assert.deepEqual(creditedSkills(skippedState), {});
   const skippedEvidence = atlasEvidence(skippedState);
-  assert.equal(skippedEvidence.experimental.length, 0, "confirmed @4 not-evaluated attempt is durable history, not experimental @1/@2/@3 history");
+  assert.equal(skippedEvidence.experimental.length, 0, "confirmed @5 not-evaluated attempt is durable history, not experimental @1/@2/@3 history");
   assert.equal(skippedEvidence.attempts[0].durable, true);
   assert.equal(skippedEvidence.attempts[0].experimental, false);
   assert.equal(skippedEvidence.attempts[0].outcomeLabel, "Not evaluated");
@@ -551,7 +557,7 @@ test("DOM PERSIST integrity: imported Module 3 attempts are validated against th
   assert.throws(() => parseAtlasBackup(forgedSkip), /status contradicts|gate .* contradicts|not-evaluated/i);
 });
 
-test("DOM PERSIST history and passport: frozen @1/@2/@3 attempts never credit; @4 durable attempts credit only demonstrated skills and inferred assistance stays non-retroactive", () => {
+test("DOM PERSIST history and passport: frozen @1/@2/@3 attempts never credit; @5 durable attempts credit only demonstrated skills and inferred assistance stays non-retroactive", () => {
   const item = getAtlasJsDomItem(DOM_ITEM_ID);
   for (const version of [3, 2, 1]) {
     const data = createAtlasJsData();
@@ -560,9 +566,9 @@ test("DOM PERSIST history and passport: frozen @1/@2/@3 attempts never credit; @
     const attempt = domAttemptFromSummary(summary, { id: `dom-v${version}-attempt`, at: T1, codeRevisionId: `dom-v${version}-check`, assistanceEventIds: [] });
     attempt.version = version;
     attempt.evaluationRef = `atlas:${item.id}@${version}`;
-    const edition = version === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION
+    const edition = version === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V3
       : version === 2 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V2 : ATLAS_JS_DOM_SUPERSEDED_VERSION_V1;
-    const policy = version === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY
+    const policy = version === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V3
       : version === 2 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V2 : ATLAS_JS_DOM_SUPERSEDED_POLICY_V1;
     attempt.moduleVersion = edition;
     attempt.policy = policy;
@@ -616,7 +622,7 @@ test("DOM PERSIST backups: native v2, global counts, double import, conflicts, c
   js.preferences.lastScope = "module3";
   state.javascript = js;
   assert.equal(validateAtlasStateStructure(state), true);
-  assert.deepEqual(Object.keys(creditedSkills(state)).sort(), ["web.js-dom-text.apply", "web.js-variables-types.apply"], "confirmed Module 2 @3 and Module 3 @4 attempts both credit");
+  assert.deepEqual(Object.keys(creditedSkills(state)).sort(), ["web.js-dom-text.apply", "web.js-variables-types.apply"], "confirmed Module 2 @3 and Module 3 @5 attempts both credit");
   assert.equal(creditedSkills(state)["web.js-variables-types.apply"].independent, true);
   assert.equal(creditedSkills(state)["web.js-dom-text.apply"].independent, false);
   assert.equal(creditedSkills(state)["web.js-dom-text.apply"].withHelp, true, "the Module 3 attempt intentionally used a saved hint");
@@ -626,7 +632,7 @@ test("DOM PERSIST backups: native v2, global counts, double import, conflicts, c
   assert.equal(m3Row.durable, true);
   assert.equal(m3Row.experimental, false);
   assert.deepEqual(m3Row.creditedSkills, ["web.js-dom-text.apply"]);
-  assert.equal(m3Row.evaluationRef, `atlas:${DOM_ITEM_ID}@4`);
+  assert.equal(m3Row.evaluationRef, `atlas:${DOM_ITEM_ID}@5`);
   assert.equal(evidence.experimental.length, 0);
   assert.equal(evidence.totals.skillsCredited, 2);
 
@@ -872,16 +878,19 @@ test("DOM PERSIST review 01 DOM-PERSIST-001: observedDisplay matches the canonic
   forgedRuntime.data.javascript.module3.attempts[0].results[0].observedDisplay = "forged runtime observation";
   assert.throws(() => parseAtlasBackup(forgedRuntime), /observedDisplay|observation|runtime|error/i);
 
-  // Historical @3 and @2 attempts are checked against their frozen plan too,
-  // while @1 remains structural history and Module 2 durable attempts keep validating.
-  for (const legacyVersion of [3, 2]) {
+  // Historical @4, @3 and @2 attempts are checked against their frozen plan
+  // too, while @1 remains structural history and Module 2 durable attempts
+  // keep validating.
+  for (const legacyVersion of [4, 3, 2]) {
     const item3e = getAtlasJsDomItem(DOM_ITEM_ID);
     const summary3 = domPassingSummary(DOM_ITEM_ID);
     const legacyAttempt = createAtlasJsAttemptFromSummary(summary3, { id: `dom-v${legacyVersion}-mutated-observed`, at: T1, codeRevisionId: `dom-v${legacyVersion}-check`, assistanceEventIds: [] });
     legacyAttempt.version = legacyVersion;
     legacyAttempt.evaluationRef = `atlas:${DOM_ITEM_ID}@${legacyVersion}`;
-    legacyAttempt.moduleVersion = legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION : ATLAS_JS_DOM_SUPERSEDED_VERSION_V2;
-    legacyAttempt.policy = legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY : ATLAS_JS_DOM_SUPERSEDED_POLICY_V2;
+    legacyAttempt.moduleVersion = legacyVersion === 4 ? ATLAS_JS_DOM_SUPERSEDED_VERSION
+      : legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_VERSION_V3 : ATLAS_JS_DOM_SUPERSEDED_VERSION_V2;
+    legacyAttempt.policy = legacyVersion === 4 ? ATLAS_JS_DOM_SUPERSEDED_POLICY
+      : legacyVersion === 3 ? ATLAS_JS_DOM_SUPERSEDED_POLICY_V3 : ATLAS_JS_DOM_SUPERSEDED_POLICY_V2;
     const oldData = createAtlasJsData();
     applyAtlasJsDraft(oldData, { activityId: DOM_ITEM_ID, code: item3e.solutionCode, kind: "check", at: T1, id: `dom-v${legacyVersion}-check` });
     oldData.module3.attempts.push(legacyAttempt);
@@ -890,7 +899,8 @@ test("DOM PERSIST review 01 DOM-PERSIST-001: observedDisplay matches the canonic
     oldMutated.module3.attempts[0].results[0].observedDisplay = "#shop-title=\"Contradiction\"";
     assert.throws(() => validateAtlasJsData(oldMutated), /observedDisplay|observation|passed status contradicts/i, `@${legacyVersion} plan validation catches contradictory observation`);
     const oldState = { ...createAtlasState(), javascript: oldData };
-    assert.deepEqual(creditedSkills(oldState), {}, `@${legacyVersion} never credits retroactively`);
+    const expectedLegacyCredits = legacyVersion === 4 ? { "web.js-dom-text.apply": { independent: true, withHelp: false, attempts: 1 } } : {};
+    assert.deepEqual(creditedSkills(oldState), expectedLegacyCredits, `@${legacyVersion} credit expectation`);
   }
   const module2 = createAtlasJsData();
   const m2Item = getAtlasJsCurriculumItem(M2_ITEM_ID);
@@ -1119,8 +1129,8 @@ test("DOM PERSIST review 01 DOM-PERSIST-003: runtime-error names accept protocol
   const legacyAttempt = legacyState.javascript.module3.attempts[0];
   legacyAttempt.version = 3;
   legacyAttempt.evaluationRef = `atlas:${DOM_ITEM_ID}@3`;
-  legacyAttempt.moduleVersion = ATLAS_JS_DOM_SUPERSEDED_VERSION;
-  legacyAttempt.policy = ATLAS_JS_DOM_SUPERSEDED_POLICY;
+  legacyAttempt.moduleVersion = ATLAS_JS_DOM_SUPERSEDED_VERSION_V3;
+  legacyAttempt.policy = ATLAS_JS_DOM_SUPERSEDED_POLICY_V3;
   assert.equal(validateAtlasJsData(legacyState.javascript), true, "historical @3 runtime-error result with parentheses validates");
   const legacyBackup = exportAtlasBackup(legacyState, T2);
   assert.doesNotThrow(() => parseAtlasBackup(structuredClone(legacyBackup)));
@@ -1135,7 +1145,7 @@ test("DOM PERSIST review 01 DOM-PERSIST-003: runtime-error names accept protocol
   assert.deepEqual(evidence.experimental[0].creditedSkills, []);
 });
 
-test("ATLAS JS DOM SKILL PASSPORT 01: confirmed @4 independent and assisted attempts, partial project, gates and non-evaluations", () => {
+test("ATLAS JS DOM SKILL PASSPORT 01: confirmed @5 independent and assisted attempts, partial project, gates and non-evaluations", () => {
   const item = getAtlasJsDomItem(DOM_ITEM_ID);
   const plan = getAtlasJsDomPlan(DOM_ITEM_ID);
   const results = domResultsFor(DOM_ITEM_ID, plan);
@@ -1218,7 +1228,7 @@ test("ATLAS JS DOM SKILL PASSPORT 01: confirmed @4 independent and assisted atte
   assert.equal(Object.keys(partialCredits).length, 3, "partial project never credits all five mapped skills");
 
   // Timeout, Stop, protocol/technical errors and a failed sync-subset gate
-  // are stored as confirmed @4 non-evaluations or failures but credit nothing.
+  // are stored as confirmed @5 non-evaluations or failures but credit nothing.
   const nonEvaluations = [
     ["timeout", { status: "not-evaluated", reasonCode: "timeout", observedDisplay: "not evaluated", explanation: "Not evaluated - timed out." }, "not-evaluated"],
     ["stopped", { status: "not-evaluated", reasonCode: "stopped", observedDisplay: "not evaluated", explanation: "Not evaluated - execution stopped." }, "not-evaluated"],
@@ -1253,10 +1263,10 @@ test("ATLAS JS DOM SKILL PASSPORT 01: confirmed @4 independent and assisted atte
   assert.equal(atlasEvidence(createAtlasState()).totals.attempts, 0);
 });
 
-test("ATLAS JS DOM SKILL PASSPORT 01: old-edition help applies to later @4 attempts, never erases or rewrites proofs, and merge keeps provenance", () => {
+test("ATLAS JS DOM SKILL PASSPORT 01: old-edition help applies to later @5 attempts, never erases or rewrites proofs, and merge keeps provenance", () => {
   const item = getAtlasJsDomItem(DOM_ITEM_ID);
 
-  // A confirmed @4 independent attempt made before any help keeps its exact
+  // A confirmed @5 independent attempt made before any help keeps its exact
   // provenance even when later @3 solution consultation is added and merges in.
   const ownData = createAtlasJsData();
   const ownAttempt = domAttemptFromSummary(domPassingSummary(DOM_ITEM_ID), {
@@ -1269,8 +1279,8 @@ test("ATLAS JS DOM SKILL PASSPORT 01: old-edition help applies to later @4 attem
     ...domStoredEvent("dom-v3-old-solution", DOM_ITEM_ID, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.solution, null, T2),
     itemVersion: 3,
     evaluationRef: `atlas:${DOM_ITEM_ID}@3`,
-    edition: ATLAS_JS_DOM_SUPERSEDED_VERSION,
-    policy: ATLAS_JS_DOM_SUPERSEDED_POLICY,
+    edition: ATLAS_JS_DOM_SUPERSEDED_VERSION_V3,
+    policy: ATLAS_JS_DOM_SUPERSEDED_POLICY_V3,
     durable: false,
   };
   appendAtlasJsAssistanceEvent(ownData, oldSolution);
@@ -1285,7 +1295,7 @@ test("ATLAS JS DOM SKILL PASSPORT 01: old-edition help applies to later @4 attem
   applyAtlasJsCheck(ownData, { activityId: DOM_ITEM_ID, code: "// later checked", attempt: laterAttempt, at: T3 });
   assert.equal(validateAtlasJsData(ownData), true);
   const laterStored = ownData.module3.attempts.find((attempt) => attempt.id === "dom-v4-after-old-solution");
-  assert.equal(laterStored.assistance, "with-help", "old-edition solution applies to a later @4 attempt even when omitted by the caller");
+  assert.equal(laterStored.assistance, "with-help", "old-edition solution applies to a later @5 attempt even when omitted by the caller");
   assert.equal(laterStored.outcome, "with-help");
   assert.equal(laterStored.solutionConsulted, true);
   assert.equal(laterStored.solutionConsultations, 1);
@@ -1321,8 +1331,8 @@ test("ATLAS JS DOM SKILL PASSPORT 01: old-edition help applies to later @4 attem
       ...domStoredEvent("dom-v3-merge-solution", DOM_ITEM_ID, ATLAS_JS_CURRICULUM_ASSISTANCE_KINDS.solution, null, T1),
       itemVersion: 3,
       evaluationRef: `atlas:${DOM_ITEM_ID}@3`,
-      edition: ATLAS_JS_DOM_SUPERSEDED_VERSION,
-      policy: ATLAS_JS_DOM_SUPERSEDED_POLICY,
+      edition: ATLAS_JS_DOM_SUPERSEDED_VERSION_V3,
+      policy: ATLAS_JS_DOM_SUPERSEDED_POLICY_V3,
       durable: false,
     };
     appendAtlasJsAssistanceEvent(data, event);
@@ -1372,8 +1382,8 @@ test("ATLAS JS DOM SKILL PASSPORT 01: authentic @3 native backup stays experimen
   assert.equal(parsed.data.javascript.version, 2);
   const historicalAttempt = parsed.data.javascript.module3.attempts[0];
   assert.equal(historicalAttempt.version, 3);
-  assert.equal(historicalAttempt.moduleVersion, ATLAS_JS_DOM_SUPERSEDED_VERSION);
-  assert.equal(historicalAttempt.policy, ATLAS_JS_DOM_SUPERSEDED_POLICY);
+  assert.equal(historicalAttempt.moduleVersion, ATLAS_JS_DOM_SUPERSEDED_VERSION_V3);
+  assert.equal(historicalAttempt.policy, ATLAS_JS_DOM_SUPERSEDED_POLICY_V3);
   assert.equal(historicalAttempt.evaluationRef, `atlas:${DOM_ITEM_ID}@3`);
   assert.equal(historicalAttempt.activityId, DOM_ITEM_ID);
   assert.equal(historicalAttempt.outcome, "independent");
@@ -1400,7 +1410,7 @@ test("ATLAS JS DOM SKILL PASSPORT 01: authentic @3 native backup stays experimen
   assert.equal(again.report.totals.added, 0, "double import of authentic @3 backup is idempotent");
   assert.deepEqual(again.state, blankRestore.state);
 
-  // Historical @3 data merged beside current @4 evidence stays visible but
+  // Historical @3 data merged beside current @5 evidence stays visible but
   // never adds attempts or credits to the durable skill counts.
   const current = stateWithDomPassing({ hint: false });
   const currentBefore = structuredClone(current.javascript.module3.attempts[0]);

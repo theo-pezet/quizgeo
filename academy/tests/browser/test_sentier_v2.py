@@ -828,7 +828,7 @@ def test_lot2_atlas_optin_learn_content_and_js_no_durable_credit(sentier_browser
         assert "ATLAS" in panel and "Experimental" in panel
         assert page.locator('#learn-labpanel [data-action^="lab-"]').count() >= 1
         # Passport shows durable HTML/CSS and 12 JavaScript skill rows (six
-        # Module 2 + six Module 3 DOM); with no confirmed @3/@4 JavaScript
+        # Module 2 + six Module 3 DOM); with no confirmed @3/@5 JavaScript
         # attempt every JavaScript skill remains unpractised.
         act(page, "skill")
         page.wait_for_selector("#atlasPassport")
@@ -836,7 +836,7 @@ def test_lot2_atlas_optin_learn_content_and_js_no_durable_credit(sentier_browser
         assert "ATLAS · Web development" in passport
         assert page.locator('#atlasPassport [data-atlas-skill^="web.js-"][data-atlas-evidence="none"]').count() == 12
         assert "JavaScript durable policies" in page.inner_text("#atlasPassport")
-        assert "atlas-js-module3-durable@4" in page.inner_text("#atlasPassport")
+        assert "atlas-js-module3-durable@5" in page.inner_text("#atlasPassport")
         # Missions still list the historical mission rows and the deep-work entry.
         act(page, "mission")
         assert page.locator('[data-action^="l-lesson-mission."]').count() >= 3
