@@ -170,7 +170,9 @@ export function applyAtlasDraft(doc, { activityId, html, css, kind = "autosave",
   if (!isValidAtlasDate(at)) throw Error("ATLAS draft: invalid date.");
   doc.revisions ??= {};
   doc.drafts ??= {};
-  doc.drafts[activityId] = { html, css, updatedAt: at };
+  // Same content saved again by itself: not an edit, so the date stays.
+  const before = doc.drafts[activityId];
+  doc.drafts[activityId] = { html, css, updatedAt: kind === "autosave" && before?.html === html && before.css === css ? before.updatedAt : at };
   const list = (doc.revisions[activityId] ??= []);
   const last = list[list.length - 1];
   let revision;

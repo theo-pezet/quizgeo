@@ -9,6 +9,7 @@
 // explicit local ?atlas=1 development opt-in.
 
 import { focusModule } from "../module-path.mjs";
+import { practiseAgain } from "./practise-again.mjs";
 import { FOUNDATION_LESSONS } from "./foundations-lessons.mjs";
 import { ATLAS_MODULES, ATLAS_PROJECTS, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
@@ -97,6 +98,8 @@ export function createAtlasUI(ctx) {
     backupStatus: "",
     backupStatusKind: "status",
     storageNotice: "",
+    codeNote: "",
+    versionsOpen: false,
     previewWidth: "full",
   };
   // Experimental JavaScript workspace: only requested on a loopback page with
@@ -620,6 +623,52 @@ export function createAtlasUI(ctx) {
     return tracked;
   }
 
+  // Earlier versions of an HTML and CSS exercise, latest first.
+  function versionsHtml(item) {
+    const revisions = store.revisionsOf(item.id).reverse();
+    const now = currentEditorDraft(item.id);
+    const same = (r) => r.html === now.html && r.css === now.css;
+    const when = (at) => new Date(at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    const kinds = { check: "checked", start: "original code", restore: "restored", import: "imported" };
+    const rows = revisions.slice(0, 10).map((r) => `<li>${esc(when(r.at))}${kinds[r.kind] ? `, ${kinds[r.kind]}` : ""} ${same(r) ? '<span class="tiny muted">on screen</span>' : `<button type="button" class="linkish" data-action="atlas-version-${esc(r.id)}">Restore</button>`}</li>`).join("");
+    const off = writable() && store.canWrite() ? "" : " disabled";
+    return `<details class="pydocs" id="atlasVersions"${ui.versionsOpen ? " open" : ""}><summary id="atlasRevisionSummary">History: ${revisions.length} saved version${revisions.length === 1 ? "" : "s"}.</summary>${rows ? `<ul class="forms-list">${rows}</ul>` : ""}<div class="actions"><button type="button" class="btn" data-action="atlas-start"${off}>Start again from the original code</button></div></details>`;
+  }
+  // Puts another version in the editors, only once the current one is saved.
+  async function replaceDraft(id, next, kind, note) {
+    const say = (text) => {
+      ui.codeNote = text;
+      if (ui.activityId === id && renderedPage === `atlas:work:${id}`) go(`atlas:work:${id}`, "#atlasCodeNote");
+      ui.codeNote = "";
+    };
+    const now = currentEditorDraft(id);
+    const saved = store.getDraft(id);
+    if (timer) clearTimeout(timer);
+    timer = null;
+    pendingEdit = null;
+    const seq = ++editSeq;
+    if (now.html === next.html && now.css === next.css) return say("This code is already on screen.");
+    if (!saved || saved.html !== now.html || saved.css !== now.css) {
+      const at = new Date().toISOString();
+      const edit = { id, ...now, seq, at };
+      noteUnsaved(edit, at);
+      const kept = await trackStoreWrite(store.saveDraft(id, now.html, now.css, "manual", { at }), edit);
+      if (!kept?.ok) return say("Your code could not be saved, so nothing was replaced.");
+      if (editSeq !== seq) return say("You typed something new, so nothing was replaced.");
+    }
+    const at = new Date().toISOString();
+    const edit = { id, ...next, seq: ++editSeq, at };
+    noteUnsaved(edit, at);
+    ui.stale[id] = Boolean(latestAttempt(id));
+    const done = await trackStoreWrite(store.saveDraft(id, next.html, next.css, kind, { at }), edit);
+    ui.versionsOpen = true;
+    for (const [field, text] of [["atlasHtml", next.html], ["atlasCss", next.css]]) {
+      const el = document.getElementById(field);
+      if (el && ui.activityId === id && editSeq === edit.seq) el.value = text;
+    }
+    say(done?.ok ? note : "The code on screen changed but could not be saved. Your earlier version is in the history.");
+  }
+
   function flushPendingEdit(kind = "autosave") {
     if (timer) {
       clearTimeout(timer);
@@ -1109,7 +1158,7 @@ export function createAtlasUI(ctx) {
       number, title: module.title.replace(/^Module \d+ · /, ""),
       items: [...module.activityIds, module.projectId].map((id) => {
         const mine = attempts.filter((a) => a.activityId === id);
-        return { id, title: atlasWorkItem(id).title, draftAt: store?.getDraft(id)?.updatedAt ?? null, attemptAt: mine.at(-1)?.at ?? null, passed: mine.some((a) => a.passed), action: "atlas-open-" + id };
+        return { id, title: atlasWorkItem(id).title, draftAt: store?.getDraft(id)?.updatedAt ?? null, attemptAt: mine.at(-1)?.at ?? null, lastPassed: Boolean(mine.at(-1)?.passed), passed: mine.some((a) => a.passed), action: "atlas-open-" + id };
       }),
     }));
     return [...htmlModules, ...lessons.progress(), ...formsWorkspace.progress()];
@@ -1129,7 +1178,11 @@ export function createAtlasUI(ctx) {
     const step = next
       ? `<p><strong>${esc(next.title)}</strong><br><span class="tiny muted">Module ${next.module.number} · ${next.started ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.started ? "Continue" : "Start", "atlas-next", true)}</div>`
       : "<p>You have passed every exercise. Try one again without help, or change its rules.</p>";
-    return `<div class="section panel module-path" id="atlasPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
+    const again = practiseAgain(pathModules());
+    const againHtml = again.length
+      ? `<div id="atlasAgain"><h3>Practise again</h3><p class="tiny muted">You passed ${again.length === 1 ? "this" : "these"} at least a week ago. Can you still do it? Start again from the original code: your earlier version stays in the history.</p><ul class="atlas-path">${again.map((item) => `<li><button type="button" data-action="atlas-again-${esc(item.id)}"><span>${esc(item.title)}</span><span class="tiny muted">${item.days} days ago</span></button></li>`).join("")}</ul></div>`
+      : "";
+    return `<div class="section panel module-path" id="atlasPath"><h2>Your next step</h2>${step}${againHtml}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
   }
 
   function feedbackHtml(item, id) {
@@ -1205,7 +1258,6 @@ export function createAtlasUI(ctx) {
     const nextButton = next ? btn(`Next: ${next.title} →`, `atlas-open-${next.id}`) : "";
     const hintButton = shown < hints.length && shown < ATLAS_LIMITS.hintsPerActivity ? btn(`Show hint ${shown + 1} of ${hints.length}`, "atlas-hint") : "";
     const noteHtml = ui.note ? `<p class="notice" id="atlasNote" role="status">${esc(ui.note)}</p>` : "";
-    const revisionCount = store.revisionsOf(id).length;
     const latestBand = latestAttempt(id);
     const draftBand = store.getDraft(id);
     const staleBand = Boolean(latestBand && draftBand && (ui.stale[id] || Date.parse(draftBand.updatedAt) > Date.parse(latestBand.at)));
@@ -1229,11 +1281,11 @@ export function createAtlasUI(ctx) {
        <div class="ws-main atlas-maincol">
         <div class="atlas-work">
          <div class="atlas-main">
-          <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your code</h2></div>
+          <div class="panel" id="atlasEditorPanel"><div class="sectionhead"><h2>Your code</h2></div>${ui.codeNote ? `<p class="notice" id="atlasCodeNote" role="status" tabindex="-1">${esc(ui.codeNote)}</p>` : ""}
            <label class="tiny" for="atlasHtml">HTML</label><textarea id="atlasHtml" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.htmlChars}" aria-describedby="atlasEditorHelp">${esc(draft.html)}</textarea>
            <label class="tiny" for="atlasCss">CSS</label><textarea id="atlasCss" class="field atlas-code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="${ATLAS_LIMITS.cssChars}" aria-describedby="atlasEditorHelp">${esc(draft.css)}</textarea>
            <p class="tiny muted" id="atlasEditorHelp">The page shows HTML and CSS only. It refuses scripts, forms, images and links to other sites, and in CSS: url(), @import, calc() and repeat().</p>
-           <p class="tiny muted" id="atlasRevisionSummary">History: ${revisionCount} saved version${revisionCount === 1 ? "" : "s"}.</p></div>
+           ${versionsHtml(item)}</div>
          </div>
          <div class="atlas-side">
           <div class="panel" id="atlasPreviewPanel"><div class="sectionhead"><h2 id="atlasPreviewTitle" tabindex="-1">Your page</h2></div><p class="tiny muted" id="atlasPreviewStatus">What a visitor sees. Press Update preview after a change.</p><div class="actions" id="atlasPreviewWidths" role="group" aria-label="Preview viewport width">${btn(`Mobile ${ATLAS_STATIC_VIEWPORTS.mobile}px`, "atlas-preview-width-mobile", previewMode === "mobile")}${btn(`Desktop ${ATLAS_STATIC_VIEWPORTS.desktop}px`, "atlas-preview-width-desktop", previewMode === "desktop")}${btn("Fit panel", "atlas-preview-width-full", previewMode === "full")}</div><p class="tiny muted" id="atlasPreviewWidthStatus">Page width: ${previewStatus}. Checks look at ${ATLAS_STATIC_VIEWPORTS.mobile}px and ${ATLAS_STATIC_VIEWPORTS.desktop}px; this is not a full responsive rendering audit: an intermediate width can still look wrong.</p><div class="atlas-preview-shell"><iframe id="atlasPreview" class="${previewClass}" title="ATLAS learner page preview" sandbox="" referrerpolicy="no-referrer" srcdoc="${esc(preview.srcdoc)}"></iframe></div></div>
@@ -1509,6 +1561,16 @@ export function createAtlasUI(ctx) {
   function click(action) {
     if (typeof action !== "string" || !action.startsWith("atlas-")) return;
     if (!store) return;
+    if (action.startsWith("atlas-again-")) {
+      const item = practiseAgain(pathModules()).find((found) => action === "atlas-again-" + found.id);
+      if (!item) return;
+      click(item.action);
+      // Lead to the button that brings the original code back.
+      const panel = document.querySelector("#formsHistoryPanel, #lessonHistoryPanel, #atlasVersions");
+      if (panel) panel.open = true;
+      panel?.querySelector('[data-action="atlas-forms-start"], [data-action="atlas-lesson-start"], [data-action="atlas-start"]')?.focus();
+      return;
+    }
     if (action === "atlas-next") {
       const next = nextStep();
       if (next) click(next.action);
@@ -1552,6 +1614,7 @@ export function createAtlasUI(ctx) {
       flushPendingEdit("autosave");
       ui.activityId = id;
       ui.note = "";
+      ui.versionsOpen = false;
       return go(`atlas:work:${id}`, "#atlasHtml");
     }
     if (action === "atlas-import-cancel") {
@@ -1610,6 +1673,15 @@ export function createAtlasUI(ctx) {
       flushPendingEdit("autosave");
       ui.note = "Preview updated.";
       return go(`atlas:work:${id}`, "#atlasPreviewTitle");
+    }
+    if (action === "atlas-start") {
+      void replaceDraft(id, { html: item.starterHtml, css: item.starterCss }, "start", "The original code is back. Your earlier version is in the history, under the editors.");
+      return;
+    }
+    if (action.startsWith("atlas-version-")) {
+      const version = store.revisionsOf(id).find((r) => r.id === action.slice("atlas-version-".length));
+      if (version) void replaceDraft(id, { html: version.html, css: version.css }, "restore", "Earlier version restored. The one you had is in the history.");
+      return;
     }
     if (action === "atlas-hint") {
       const shown = shownHints(id, item.version);

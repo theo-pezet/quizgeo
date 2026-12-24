@@ -178,3 +178,34 @@
 **Constat.** L'explication restait générale (« Look for a missing colon… ») même quand Python donne la cause. Sur téléphone, elle arrivait après le message brut, et le résultat n'occupait qu'une demi-largeur.
 **Décision.** Le conseil précis (nom proche, parenthèse à fermer, guillemet courbe, `x` au lieu de `*`…) remplace le conseil général quand le message est clair. Il s'affiche au-dessus de la console. Le message complet de Python reste visible.
 **Vérification.** 23 erreurs produites par un vrai Python, dont 7 aussi dans le Python du navigateur.
+
+## D-031 — ATLAS propose de refaire un exercice après une semaine
+
+**Constat.** Finance et Python font revenir le travail passé. ATLAS non : un exercice réussi disparaissait pour toujours.
+**Décision.** L'accueil ATLAS propose jusqu’à trois exercices réussis il y a 7 jours ou plus (même délai que Python). Le bouton mène à « Start again from the original code » ; l'ancienne version reste dans l'historique.
+**Limites.** C'est une suggestion. Rien n'est écrit, et le passeport n'affiche aucune preuve de rétention.
+
+## D-032 — HTML et CSS : revenir au code de départ, ou à une version précédente
+
+**Constat.** L'historique des exercices HTML/CSS était enregistré, mais on ne pouvait rien en faire : seul un nombre s'affichait.
+**Décision.** La ligne « History » s'ouvre : dix dernières versions avec « Restore », et « Start again from the original code ». Le format enregistré ne change pas.
+**Sécurité des données.** Le code affiché est d'abord enregistré. Si l'enregistrement échoue, ou si l'apprenant tape entre-temps, rien n'est remplacé.
+
+## D-033 — La page Backup commence par le bouton
+
+**Constat.** Sur téléphone, il fallait lire un écran de règles techniques avant de trouver le bouton de sauvegarde.
+**Décision.** Une phrase dit pourquoi sauvegarder, puis vient le bouton. Les règles exactes restent entières, dans quatre cadres défilants. Les fichiers, formats et contrôles ne changent pas.
+
+## D-034 — Module 8 : mesurer une page et comparer deux versions
+
+**Constat.** ATLAS apprend à construire une page, le lab Finance à lire des chiffres. Rien ne montrait d'où viennent ces chiffres.
+**Décision.** Quatre activités et un projet : événements, consentement, entonnoir, partage entre deux versions, puis rapport d'un test A/B. Les visiteurs sont inventés par le « code de la boutique » (mécanisme D-015).
+**Menaces.** Runner, contrat `atlas-js-forms@2`, limites et CSP inchangés. Rien n'est mesuré ni envoyé : `record()` écrit une ligne dans la page. Aucune donnée personnelle.
+**Limites.** Le projet utilise une règle simple (assez de visiteurs, puis 2 points d'écart), pas un test statistique ; la leçon le dit et renvoie au chapitre Marketing Experimentation. L'exercice sur le consentement n'est pas un avis juridique ; la leçon le dit aussi.
+**Test publié modifié.** `test_atlas_path.py` compte les modules de l'accueil : 8 devient 9, comme à l'ajout des Modules 6 et 7.
+
+## D-035 — Enregistrer le même code n'est pas le modifier
+
+**Constat.** La CI (Chromium) a échoué une fois sur « à refaire après une semaine ». Ce n'était pas le test : si l'enregistrement automatique tombait pendant celui du résultat, le même code recevait une date plus récente. L'exercice réussi semblait de nouveau « en cours », ici et sur Today.
+**Décision.** Un enregistrement automatique au contenu identique garde la date du brouillon, dans les trois formats ATLAS (HTML/CSS, JavaScript, formulaires). Le format stocké et l'historique ne changent pas.
+**Preuve.** Un test qui réenregistre le même code échoue sans la correction et passe avec.

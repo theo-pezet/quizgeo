@@ -8,7 +8,7 @@ def test_next_step_follows_the_learner(jspage):  # noqa: F811
     p = jspage
     open_atlas(p)
     path = p.locator("#atlasPath")
-    assert "Structure of an HTML document" in path.inner_text() and path.locator("li").count() == 8
+    assert "Structure of an HTML document" in path.inner_text() and path.locator("li").count() == 9
     path.get_by_role("button", name="Start").click()
     p.wait_for_selector("#main h1:has-text('Structure of an HTML document')")
     # Started later in the path: it becomes the next step, until it is passed.
@@ -53,4 +53,34 @@ def test_a_new_file_removes_the_answer_about_the_previous_one(jspage, tmp_path):
     assert p.locator("#atlasImportError").count() == 0
     p.evaluate("() => window.release()")
     p.wait_for_selector("#atlasImportError")
+    assert p.errors == []
+
+
+def test_passed_work_comes_back_after_a_week(jspage):  # noqa: F811
+    p = jspage
+    open_item(p, "list-catalogue")
+    answer = solution(p, "list-catalogue")
+    write(p, answer)
+    run_tests(p)
+    act(p, "atlas-home")
+    assert p.locator("#atlasAgain").count() == 0
+    later = p.evaluate("Date.now()") + 8 * 86_400_000
+    p.clock.set_fixed_time(later / 1000)  # seconds
+    act(p, "lab")
+    open_atlas(p)
+    again = p.locator("#atlasAgain")
+    assert "8 days ago" in again.inner_text()
+    p.set_viewport_size({"width": 390, "height": 844})
+    assert p.evaluate("document.documentElement.scrollWidth") <= 390
+    again.get_by_role("button", name="Build a list from data").click()
+    p.wait_for_function("() => document.activeElement?.dataset?.action === 'atlas-forms-start'")
+    # The original code comes back, and the earlier version is still listed.
+    before = p.input_value("#formsCode")
+    p.keyboard.press("Enter")
+    p.wait_for_function("(old) => document.querySelector('#formsCode').value !== old", arg=before)
+    wait_until(p, "document.querySelector('#atlasSaveStatus').textContent.includes('Saved')")
+    # Work in progress is the next step, no longer a suggestion.
+    p.set_viewport_size({"width": 1200, "height": 900})
+    act(p, "atlas-home")
+    assert p.locator("#atlasAgain").count() == 0
     assert p.errors == []
