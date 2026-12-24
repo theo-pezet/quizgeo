@@ -1072,9 +1072,14 @@ fieldset.choice {
   margin: 8px 0;
 }
 fieldset.choice label {
-  display: block;
-  margin: 6px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
   font-weight: 400;
+}
+fieldset.choice label input {
+  flex: none;
 }
 fieldset.choice[aria-invalid="true"] {
   border: 2px solid currentColor;
@@ -1455,6 +1460,7 @@ td.answer .live {
 }
 .quarter .choice label.inline {
   display: inline-flex;
+  min-height: 0;
   gap: 6px;
   margin-right: 14px;
 }
@@ -3057,7 +3063,7 @@ button.sheetref:focus-visible {
   font: 700 var(--text-xs) var(--font-body);
   cursor: pointer;
   white-space: nowrap;
-  min-width: 0;
+  flex: none; /* the page title shortens first */
   max-width: 230px;
 }
 .save-chip:hover {
@@ -3318,10 +3324,13 @@ textarea,
   border: 0;
   cursor: pointer;
 }
+.atlas-path button span:last-child {
+  flex: none;
+}
 .atlas-path button:hover span:first-child {
   text-decoration: underline;
 }
-#atlasPath h3 {
+.module-path h3 {
   margin-top: 20px;
 }
 #main h2[tabindex] {
@@ -3447,4 +3456,18 @@ textarea,
 }
 #journey .listrow small {
   display: block;
+}
+
+/* Passport: skills with evidence first, the others on request */
+.only-practised tr[data-practised="false"] {
+  display: none;
+}
+#passportLabs:not(.only-practised) .passport-empty {
+  display: none;
+}
+#passportSummary .check {
+  margin-top: 12px;
+}
+.only-practised .passport-empty + .panel .tablewrap:has(tr[data-practised]) {
+  display: none;
 }

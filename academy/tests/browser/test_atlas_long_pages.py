@@ -1,0 +1,85 @@
+"""Python home and Passport: what matters first, in pages that used to be endless on a phone."""
+from conftest import act
+from test_atlas_forms import open_item, run_tests, solution, write
+from test_atlas_js import js_browser, js_origins, jspage  # noqa: F401
+
+
+def test_the_passport_shows_what_was_practised_first(jspage):  # noqa: F811
+    p = jspage
+    act(p, "skill")
+    p.wait_for_selector("#atlasPassport [data-atlas-skill]", state="attached")
+    summary = p.locator("#passportSummary")
+    assert summary.inner_text().count("0 skills practised") == 3
+    assert p.locator("#passportLabs tr:visible").count() == 0
+    # Work in a later module counts, although the first modules are untouched.
+    open_item(p, "list-catalogue")
+    write(p, solution(p, "list-catalogue"))
+    run_tests(p)
+    p.wait_for_selector("#formsResultSaved[data-saved=saved]")
+    act(p, "skill")
+    p.locator("#passportSummary li", has_text="ATLAS").get_by_text("1 skill practised").wait_for()
+    assert p.locator("#passport-atlas .passport-empty").count() == 0
+    assert p.locator("[data-forms-skill='web.lists-render.apply']").is_visible()
+    # Everything stays one click away.
+    p.check("#passportAll")
+    assert p.locator("#passportLabs [data-practised]:visible").count() > 250
+    assert p.locator("#passportLabs .passport-empty:visible").count() == 0
+    act(p, "home")
+    act(p, "skill")
+    assert p.is_checked("#passportAll")
+    p.uncheck("#passportAll")
+    p.locator("[data-action='passport-goto-python']").click()
+    assert p.evaluate("document.activeElement.textContent") == "Python"
+    p.set_viewport_size({"width": 390, "height": 844})
+    assert p.evaluate("document.documentElement.scrollHeight") < 6000
+    assert p.evaluate("document.documentElement.scrollWidth") <= 390
+    assert p.errors == []
+
+
+def test_python_home_gives_the_next_step(jspage):  # noqa: F811
+    p = jspage
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    act(p, "lab-1")
+    path = p.locator("#pyPath")
+    assert "Click-through rate" in path.inner_text() and path.locator("li").count() == 9
+    for number in (0, 8):
+        path.locator(f"[data-action='py-goto-{number}']").click()
+        assert p.evaluate("document.activeElement.textContent").startswith(f"Module {number}")
+    # Code typed in a later exercise makes it the next step.
+    p.locator("#main [data-action^='py-open-']").nth(5).click()
+    p.wait_for_selector("#pyCode")
+    p.fill("#pyCode", "print('started')")
+    act(p, "py-home")
+    p.wait_for_selector("#pyPath:has-text('you have started it')")
+    path.get_by_role("button", name="Continue").click()
+    p.wait_for_selector("#pyCode")
+    assert p.input_value("#pyCode") == "print('started')"
+    assert p.errors == []
+
+
+def test_small_screen_details(jspage):  # noqa: F811
+    p = jspage
+    act(p, "lab")
+    act(p, "lab-0")
+    act(p, "l-chapter-business")
+    act(p, "l-lesson-fin.contribution")
+    for width in (320, 390):
+        p.set_viewport_size({"width": width, "height": 844})
+        for label in p.locator("fieldset.choice label").all():
+            assert label.bounding_box()["height"] >= 43.9
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    p.set_viewport_size({"width": 1280, "height": 900})
+    act(p, "home")
+    act(p, "lab")
+    act(p, "learn-tab-python")
+    act(p, "lab-1")
+    p.locator("#main [data-action^='py-open-']").first.click()
+    p.wait_for_selector("#pyCode")
+    for width in (320, 390):
+        # A long title shortens; the save state stays inside its button.
+        p.set_viewport_size({"width": width, "height": 844})
+        chip = p.locator("#saveIndicator").evaluate("e => [e.scrollWidth, e.clientWidth, e.getBoundingClientRect().right]")
+        assert chip[0] <= chip[1] + 1 and chip[2] <= width, chip
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    assert p.errors == []

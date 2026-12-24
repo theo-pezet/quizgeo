@@ -419,7 +419,7 @@ function financeCandidates() {
         key: "pending:" + slot,
         lab: "Finance & Analytics",
         title: l.title + (it?.title ? " · " + it.title : ""),
-        detail: "Open exercise draft — not checked yet.",
+        detail: "Exercise opened — not checked yet.",
         action: `l-item-${lessonId}|${itemId}`,
         lessonAction: "l-lesson-" + lessonId,
         cta: "Resume exercise →",
@@ -1731,14 +1731,22 @@ function practice(train) {
  <details><summary>Self-review checklist</summary>${["Did I connect the figures to a specific budget choice?", "Did I distinguish store results from attributed sales and acknowledge missing costs?", "Did I request retention and marginal acquisition data?", "Did I propose a holdout test and a threshold for scaling?"].map((q) => `<p><label><input type="checkbox"> ${q}</label></p>`).join("")}</details>`
  }`;
 }
+let passportAll = false;
+// First what is shown, then the rest on request: the full tables hold over 300 rows.
 function passport() {
+  const sections = registry.passportSections().map(({ lab, html }) => {
+    const rows = html.match(/data-practised="(?:true|false)"(?! data-group)/g) ?? [];
+    return { lab, html, total: rows.length, practised: rows.filter((r) => r.includes("true")).length };
+  });
+  const summary = sections.map((s) => `<li><button type="button" data-action="passport-goto-${esc(s.lab.id)}"><span>${esc(s.lab.name)}</span><span class="tiny muted">${s.practised} skill${s.practised === 1 ? "" : "s"} practised</span></button></li>`).join("");
+  const labs = sections.map((s) => `<div id="passport-${esc(s.lab.id)}">${s.practised || !s.total ? "" : `<p class="notice passport-empty">${esc(s.lab.name)}: no skill practised yet. Pass an exercise and it appears here.</p>`}${s.html}</div>`).join("");
   return (
     heading(
       "COMPETENCY RECORD",
       "Skill passport",
       "Local practice only. Mobile knowledge is not synced. Results do not certify professional mastery.",
     ) +
-    registry.passportSections().map((entry) => entry.html).join("") +
+    `<div class="section panel" id="passportSummary"><h2>Your skills</h2><ul class="atlas-path">${summary}</ul><label class="check"><input type="checkbox" id="passportAll"${passportAll ? " checked" : ""}> Also show the skills not practised yet</label></div><div id="passportLabs"${passportAll ? "" : ' class="only-practised"'}>${labs}</div>` +
     ` <div class="section panel" id="financeBackup"><div class="sectionhead"><h2>Finance backup (advanced)</h2>${btn("Export Finance data only", "export")}</div>
  <p class="muted tiny">This Finance-only backup keeps your Finance &amp; Analytics progress, attempts, help, notes, simulator games and theme preference, including Finance saves that could not be read. It does not include Python work. To save everything, use Backup in the navigation. Importing adds what is missing and never replaces what you already have.</p>
  <label class="tiny">Restore or merge a Finance backup <input type="file" id="importFile" accept=".json,application/json"></label>
@@ -2526,6 +2534,11 @@ document.addEventListener("change", async (e) => {
     await handleGlobalFile(e.target);
     return;
   }
+  if (e.target.id === "passportAll") {
+    passportAll = e.target.checked;
+    $("passportLabs")?.classList.toggle("only-practised", !passportAll);
+    return;
+  }
   if (e.target.id === "settings-reduce-motion") {
     const ok = writeDeviceValue(DEVICE_KEYS.motion, e.target.checked ? "reduced" : null);
     if (!ok) e.target.checked = !e.target.checked;
@@ -2667,6 +2680,13 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-action]")?.dataset.action;
   if (!a) return;
   if (registry.click(a)) return;
+  if (a.startsWith("passport-goto-")) {
+    const h = document.querySelector(`#passport-${a.slice("passport-goto-".length)} h2`);
+    h?.setAttribute("tabindex", "-1");
+    h?.focus({ preventScroll: true });
+    h?.scrollIntoView({ block: "start" });
+    return;
+  }
   if (a.startsWith("learn-tab-")) {
     const next = a.slice("learn-tab-".length);
     learnTab = ["finance", "python", "planned"].includes(next) || (next === "atlas" && atlasUI) ? next : "finance";

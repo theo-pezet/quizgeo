@@ -8,6 +8,7 @@
 // unchanged without ATLAS, and public activation stays disabled outside the
 // explicit local ?atlas=1 development opt-in.
 
+import { focusModule } from "../module-path.mjs";
 import { ATLAS_MODULES, ATLAS_PROJECTS, ATLAS_SKILLS, ATLAS_WORK_ITEMS, ATLAS_ROADMAP, atlasWorkItem } from "./content.mjs";
 import { ATLAS_LIMITS } from "./limits.mjs";
 import { renderPreviewDocument } from "./render.mjs";
@@ -1127,7 +1128,7 @@ export function createAtlasUI(ctx) {
     const step = next
       ? `<p><strong>${esc(next.title)}</strong><br><span class="tiny muted">Module ${next.module.number} · ${next.started ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.started ? "Continue" : "Start", "atlas-next", true)}</div>`
       : "<p>You have passed every exercise. Try one again without help, or change its rules.</p>";
-    return `<div class="section panel" id="atlasPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
+    return `<div class="section panel module-path" id="atlasPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
   }
 
   function feedbackHtml(item, id) {
@@ -1511,10 +1512,7 @@ export function createAtlasUI(ctx) {
       return;
     }
     if (action.startsWith("atlas-goto-")) {
-      const heading = [...document.querySelectorAll("#main h2")].find((h) => h.textContent.startsWith("Module " + action.slice("atlas-goto-".length)));
-      heading?.setAttribute("tabindex", "-1");
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView({ block: "start" });
+      focusModule(action.slice("atlas-goto-".length));
       return;
     }
     if (action.startsWith("atlas-forms-")) {
@@ -1812,7 +1810,7 @@ export function createAtlasUI(ctx) {
           notYet: 0,
           retention: { label: ATLAS_EVIDENCE_POLICY.retentionLabel },
         };
-        return `<tr data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td><span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span></td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
+        return `<tr data-practised="${entry.status !== "none" || entry.notYet > 0}" data-atlas-skill="${esc(id)}" data-atlas-evidence="${esc(entry.status)}"><td><strong>${esc(label)}</strong><br><span class="tiny muted"><code>${esc(id)}</code></span></td><td><span class="tag" data-atlas-status="${esc(entry.status)}">${esc(entry.label)}</span></td><td>${entry.independent}</td><td>${entry.withHelp}</td><td>${entry.notYet}</td><td class="tiny">${esc(entry.retention.label)}</td></tr>`;
       })
       .join("");
     const projectIds = new Set(ATLAS_PROJECTS.map((project) => project.id));

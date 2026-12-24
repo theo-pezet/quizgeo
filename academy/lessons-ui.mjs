@@ -1254,10 +1254,10 @@ export function createLessonsUI(ctx) {
           .filter(([, k], i, all) => all.findIndex(([, x]) => x === k) === i)
           .map(([lid, k]) => {
             const e = skillEvidence(st(), k);
-            return `<tr><th>${esc(REGISTRY[k].label)}<br><small class="muted">${esc(lessonById[lid].title)} · ${REGISTRY[k].facet}</small></th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
+            return `<tr data-practised="${e.attempts > 0}"><th>${esc(REGISTRY[k].label)}<br><small class="muted">${esc(lessonById[lid].title)} · ${REGISTRY[k].facet}</small></th><td>${e.label}</td><td>${e.attempts ? e.correct + "/" + e.attempts : "—"}</td><td>${e.independent || "—"}</td></tr>`;
           })
           .join("");
-        return `<tr><th colspan="4" class="grouphead">${esc(c.title)}</th></tr>${rows}`;
+        return `<tr data-practised="${rows.includes('data-practised="true"')}" data-group><th colspan="4" class="grouphead">${esc(c.title)}</th></tr>${rows}`;
       })
       .join("");
   }
