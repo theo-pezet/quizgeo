@@ -21,6 +21,36 @@ const E = {
   KeyboardInterrupt: ["The program was stopped (Stop button or time limit).", "If it was not on purpose, look for a loop whose condition never becomes False.", ["py-start-4"]],
 };
 
+// The usual fix for one exact message, or null when the message does not settle it.
+function precise({ type, message }, stderr) {
+  const near = message.match(/Did you mean:? '([^']+)'\?/);
+  if (near && (type === "NameError" || type === "AttributeError" || type === "ImportError" || type === "ModuleNotFoundError"))
+    return `Did you mean ${near[1]}? Spelling and capitals must match exactly.`;
+  if (type === "TypeError" && /object is not callable/.test(message))
+    return "Brackets ( ) right after a value call it like a function. Look for a missing * or comma, or a variable that has the name of a function.";
+  if (type === "TypeError" && /takes \d+ positional arguments? but \d+ (?:was|were) given/.test(message)) return "A function was called with more arguments than it has parameters.";
+  if (type === "IndentationError") {
+    if (/expected an indented block/.test(message)) return "The line after a colon (if, for, def…) must start with 4 more spaces.";
+    if (/unexpected indent/.test(message)) return "This line starts with spaces it does not need. Remove them, or check the line above ends with a colon.";
+    if (/unindent does not match/.test(message)) return "This line starts between two levels. Give it the same number of spaces as the line it goes with.";
+  }
+  if (type !== "SyntaxError") return null;
+  if (/invalid character '[“”‘’«»]'/.test(message)) return "This quote mark is curly. Python needs straight ones: \" or '.";
+  if (/invalid character '[÷×−–—]'/.test(message)) return "Python does not know this sign. Use / to divide, * to multiply and - to subtract.";
+  const open = message.match(/^'([([{])' was never closed/);
+  if (open) return `Add the missing ${{ "(": ")", "[": "]", "{": "}" }[open[1]]} on this line.`;
+  if (/^unmatched '[)\]}]'/.test(message)) return "There is one closing bracket too many, or the opening one is missing.";
+  if (/unterminated (?:triple-quoted )?f?-?string literal/.test(message)) return "A text is not closed: add the missing quote at its end.";
+  if (/expected ':'/.test(message)) return "Add a colon at the end of this line.";
+  if (/Maybe you meant '=='/.test(message)) return "To compare two values, write == (two signs). One = gives a value to a name.";
+  if (/leading zeros/.test(message)) return "A number cannot start with 0. Write 7, not 07.";
+  if (/invalid decimal literal/.test(message)) return "A name cannot start with a digit, and a number cannot touch letters.";
+  if (/Perhaps you forgot a comma/.test(message)) return "Two values follow each other. Add the missing comma, or the sign between them.";
+  const code = stderr.trimEnd().split("\n").at(-3) ?? "";
+  if (/[\w)\]]\s+x\s+[\w(]/.test(code) && /invalid syntax/.test(message)) return "To multiply, write * and not x.";
+  return null;
+}
+
 // Returns null when the text holds no recognisable Python error.
 export function explain(stderr) {
   if (typeof stderr !== "string" || !stderr) return null;
@@ -45,6 +75,7 @@ export function explain(stderr) {
   if (last.type === "TypeError" && /'NoneType'/.test(last.message)) detail = "A value is None: often a function that prints instead of returning. Add return.";
   if (last.type === "TypeError" && /missing \d+ required positional argument/.test(last.message)) detail = "A function was called with fewer arguments than it has parameters.";
   if (last.type === "ValueError" && /invalid literal for int\(\)/.test(last.message)) detail = "int() received text that is not a whole number (for example '12.5' or ' 12'). Use float() for decimals, and .strip() for spaces.";
+  detail = precise(last, stderr) ?? detail;
   return { type: last.type, message: last.message, line, what: known?.[0] ?? `Python raised ${last.type}.`, fix: detail, mobile: known?.[2] ?? [] };
 }
 

@@ -91,3 +91,20 @@ def test_passport_rules_stay_in_a_small_box(jspage):  # noqa: F811
     p.keyboard.press("End")
     p.wait_for_function("(b) => b.scrollTop + b.clientHeight >= b.scrollHeight - 2", arg=box.element_handle())
     assert p.errors == []
+
+
+def test_exercise_lists_use_the_width_of_a_phone(jspage):  # noqa: F811
+    p = jspage
+    act(p, "lab")
+    act(p, "learn-tab-atlas")
+    p.locator("#learn-labpanel .btn.primary").click()
+    row = p.locator(".atlas-row").first
+    row.wait_for()
+    for width in (390, 320):
+        p.set_viewport_size({"width": width, "height": 844})
+        text, status, whole = (row.locator(s).bounding_box() for s in (".grow", ".status", "strong"))
+        assert text["width"] >= width * 0.6
+        assert status["y"] >= whole["y"] + whole["height"]
+        assert p.evaluate("document.documentElement.scrollWidth") <= width
+    p.set_viewport_size({"width": 1000, "height": 844})
+    assert row.locator(".status").bounding_box()["x"] > row.locator(".grow").bounding_box()["x"] + 200

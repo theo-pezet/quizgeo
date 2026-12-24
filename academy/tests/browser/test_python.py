@@ -1231,3 +1231,35 @@ def test_stale_runner_old_confirmation_does_not_confirm_new_edit(page, origins):
     assert page.inner_text("#pyTests") == STALE_RUNNER_EDITED_TESTS
     assert _stored_has_main_marker(page, "qa03-edit-pending", "# qa03 pending new edit marker")
     assert not page.errors
+
+
+def test_advice_matches_the_real_python_messages(page):
+    open_exercise(page)
+    start = page.input_value("#pyCode")
+    for change, advice in [
+        (("ctr = ...", "ctr = click / impressions * 100"), "Did you mean clicks?"),
+        (("ctr = ...", "ctr = clicks ÷ impressions"), "Use / to divide"),
+        (("ctr = ...", "ctr = clicks / impressions x 100"), "write * and not x"),
+        (("ctr = ...", "ctr = (clicks / impressions * 100"), "Add the missing )"),
+        (("ctr = ...", "  ctr = clicks"), "spaces it does not need"),
+        (('"CTR:"', "“CTR:”"), "curly"),
+        (('"CTR:"', '"CTR:'), "add the missing quote"),
+    ]:
+        run(page, start.replace(*change))
+        assert advice in page.inner_text(".pyexplain"), change
+    # A good run removes the advice.
+    run(page, start.replace("...", "clicks / impressions * 100"))
+    assert page.locator(".pyexplain:visible").count() == 0
+    assert page.errors == []
+
+
+def test_result_and_advice_come_first_on_a_phone(page):
+    open_exercise(page)
+    run(page, page.input_value("#pyCode").replace("ctr = ...", "ctr = click"))
+    for width in (390, 320):
+        page.set_viewport_size({"width": width, "height": 844})
+        page.get_by_role("tab", name="Console").click()
+        result, advice, console = (page.locator(s).bounding_box() for s in ("#pyResult", ".pyexplain", "#pyConsole"))
+        assert result["width"] >= width * 0.8
+        assert result["y"] < advice["y"] < console["y"]
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
