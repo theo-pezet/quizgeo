@@ -3659,3 +3659,14 @@ p.tag {
     flex-direction: column;
   }
 }
+.linkish:not(.pyfiles .linkish) {
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}

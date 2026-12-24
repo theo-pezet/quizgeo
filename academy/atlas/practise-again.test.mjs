@@ -12,9 +12,8 @@ test("only finished work that has rested long enough comes back, oldest first", 
   assert.deepEqual(ids([item("failed since", 9, { lastPassed: false }), item("being edited", 9, { draftAt: at(1) }), item("saved before the test", 9, { draftAt: at(10) })]), ["saved before the test"]);
 });
 
-test("the list stays short and leaves out the HTML modules", () => {
+test("the list stays short", () => {
   assert.equal(ids([1, 2, 3, 4, 5].map((n) => item(String(n), 10 + n))).length, 3);
-  assert.deepEqual(ids([item("html", 30)], 1), []);
   assert.deepEqual(practiseAgain([], now), []);
 });
 

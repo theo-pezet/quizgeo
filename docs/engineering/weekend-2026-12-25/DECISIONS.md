@@ -182,5 +182,11 @@
 ## D-031 — ATLAS propose de refaire un exercice après une semaine
 
 **Constat.** Finance et Python font revenir le travail passé. ATLAS non : un exercice réussi disparaissait pour toujours.
-**Décision.** L'accueil ATLAS propose jusqu'à trois exercices JavaScript réussis il y a 7 jours ou plus (même délai que Python). Le bouton mène à « Start again from the original code » ; l'ancienne version reste dans l'historique.
-**Limites.** C'est une suggestion. Rien n'est écrit, et le passeport n'affiche aucune preuve de rétention. Les exercices HTML/CSS (Modules 0 et 1) n'ont pas de bouton pour revenir au code de départ : ils ne sont pas proposés.
+**Décision.** L'accueil ATLAS propose jusqu’à trois exercices réussis il y a 7 jours ou plus (même délai que Python). Le bouton mène à « Start again from the original code » ; l'ancienne version reste dans l'historique.
+**Limites.** C'est une suggestion. Rien n'est écrit, et le passeport n'affiche aucune preuve de rétention.
+
+## D-032 — HTML et CSS : revenir au code de départ, ou à une version précédente
+
+**Constat.** L'historique des exercices HTML/CSS était enregistré, mais on ne pouvait rien en faire : seul un nombre s'affichait.
+**Décision.** La ligne « History » s'ouvre : dix dernières versions avec « Restore », et « Start again from the original code ». Le format enregistré ne change pas.
+**Sécurité des données.** Le code affiché est d'abord enregistré. Si l'enregistrement échoue, ou si l'apprenant tape entre-temps, rien n'est remplacé.
