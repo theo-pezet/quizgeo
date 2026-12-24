@@ -3,7 +3,7 @@
 - **Mis à jour :** 2026-12-24, 18:10 UTC
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
 - **Branche active :** `claude/weekend-after-qa9`, depuis `academy/checkpoint-qa` = `d247bf7`
-- **Consigne de Théo (24 déc.) :** travailler dans le cloud sans le solliciter ; il approuve tout lundi 28.
+- **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |
 |---|---|
