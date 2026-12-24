@@ -24,7 +24,7 @@ def test_the_path_follows_my_work_across_labs(jspage):  # noqa: F811
     p.wait_for_selector("[data-journey='atlas.forms-list-shop'][data-state=passed]")
     # Every step opens its own lab.
     for item, expected in (("atlas.company-page", "company presentation page"), ("atlas.forms-checkout", "Harbor & Pine checkout"),
-                           ("weekly-report", "projects"), ("mission.quarter", "Run a quarter")):
+                           ("harbor-pine-orders", "projects"), ("mission.quarter", "Run a quarter")):
         act(p, "mission")
         step(p, item).click()
         p.wait_for_function("(t) => document.querySelector('#main').textContent.includes(t)", arg=expected)

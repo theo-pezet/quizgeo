@@ -3,7 +3,7 @@
 - **Mis à jour :** 2026-12-24, 19:50 UTC
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
 - **Prête à publier :** QA10, branche figée `academy/qa10-ready` = `80f9b0b` (voir `RELEASES.md`)
-- **Branches ouvertes, dans l’ordre de fusion :** `claude/clear-long-pages` (PR 65), puis `claude/phone-polish`
+- **Branches ouvertes, dans l’ordre de fusion :** `claude/phone-polish` (PR 66, contient la 65), puis `claude/harbor-pine-data`
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |

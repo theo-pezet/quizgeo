@@ -40,3 +40,4 @@
 - Défaut corrigé au passage : revenir à l'accueil Python juste après avoir tapé du code l'affichait comme « Not started ».
 - Finitions sur téléphone : pastille « Saved » qui débordait à côté d'un titre long, réponses à choix alignées et hautes d'au moins 44 px, et Today qui annonçait un « brouillon » pour un exercice seulement ouvert.
 - PR 65 : la CI a refusé un bouton « Start » qui doublait le repère d’un test publié. Il a sa propre action ; le test est inchangé. Correction dans la PR 66, qui contient la 65.
+- Nouveau projet Python sur les commandes de Harbor & Pine (D-019) : projet incomplet refusé, corrigé accepté (6 tests) dans le vrai Runner. Le parcours relie maintenant les trois laboratoires sur la même boutique.

@@ -1,0 +1,32 @@
+{
+  "L1": {
+    "name": "Oak lamp",
+    "price": 24,
+    "cost": 11,
+    "shipping": 8
+  },
+  "S2": {
+    "name": "Pine shelf",
+    "price": 35,
+    "cost": 19,
+    "shipping": 12
+  },
+  "T3": {
+    "name": "Harbor table",
+    "price": 120,
+    "cost": 78,
+    "shipping": 45
+  },
+  "B4": {
+    "name": "Oak box",
+    "price": 12,
+    "cost": 7,
+    "shipping": 8
+  },
+  "D5": {
+    "name": "Desk light",
+    "price": 18,
+    "cost": 9,
+    "shipping": 8
+  }
+}
