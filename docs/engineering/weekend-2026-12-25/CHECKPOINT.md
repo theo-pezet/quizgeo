@@ -3,7 +3,7 @@
 - **Mis à jour :** 2026-12-24, soir
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
 - **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `2448caa` (voir `RELEASES.md`). Elle remplace QA11 et QA10
-- **Branches ouvertes :** `claude/qa12-notes` (finitions Backup et Settings, listes Finance, hors QA12). PR 61 à 81 fusionnées
+- **Branches ouvertes :** `claude/lesson-first`. PR 61 à 83 fusionnées, sauf la 82, remplacée par la 83
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |
@@ -15,6 +15,7 @@
 | Projets Python, texte Finance, « Run a quarter », paquet QA11 | Fusionnés (PR 69 à 72) |
 | Module 7, téléphone, premières leçons, aide aux erreurs, page Learn, passeport | Fusionnés (PR 73 à 80) |
 | Module 8, exercices à refaire, historique HTML, page Backup, paquet QA12 | Fusionnés (PR 81) |
+| Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
 | Suite | Relecture critique par un apprenant débutant (ATLAS puis Finance), puis version suivante si le lot le justifie |
 | Rapport final | Lundi 28 décembre |
 
