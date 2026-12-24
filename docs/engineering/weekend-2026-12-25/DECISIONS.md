@@ -220,3 +220,8 @@
 ## D-037 — Les listes Finance aussi
 
 **Décision.** La règle D-029 (statut sous le texte sur téléphone) vaut maintenant pour les chapitres et les leçons Finance.
+
+## D-038 — Les dates de sauvegarde dans un cadre
+
+**Décision.** Le bloc « Last backup » donne d'abord la réponse ; le détail de chaque fichier passe dans un cadre défilant. Aucune information retirée.
+**Test modifié, à auditer.** `test_atlas_versions.py`, écrit le même jour (D-033), compte les cadres de la page : 4 devient 5, car il y en a un de plus. Les textes attendus ne changent pas.
