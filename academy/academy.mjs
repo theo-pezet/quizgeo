@@ -20,7 +20,7 @@ import { openGame, simOf } from "./games.mjs";
 import { createLessonsUI } from "./lessons-ui.mjs";
 import { createPythonUI } from "./python/ui.mjs";
 import { createAtlasUI } from "./atlas/ui.mjs";
-import { isAtlasPreviewEnabled } from "./atlas/activation.mjs";
+import { isAtlasHosted, isAtlasPreviewEnabled } from "./atlas/activation.mjs";
 import { lessonById, LESSONS, lessonSkills, CHAPTERS } from "./content/index.mjs";
 import { MODULES as PY_MODULES, exerciseById as pyExerciseById } from "./python/content/index.mjs";
 import { atlasWorkItem, ATLAS_WORK_ITEMS, ATLAS_MODULES } from "./atlas/content.mjs";
@@ -92,7 +92,7 @@ const ACADEMY_WORDS = [
   ["Know · Do · Explain", "Know: remember it. Do: compute or build it. Explain: say what it means for a business (Finance uses recall, apply and interpret)."],
   ["Foundations", "The first module of a lab. No prerequisites."],
   ["Version", "Your work and revisions are kept on this device; history is bounded and older revisions are never rewritten."],
-  ["Experimental lab", "Still being built. It only works when Academy runs locally with the experimental flag on, and may change."],
+  ["Experimental lab", isAtlasHosted() ? "Still being built. It is available for private testing and may change." : "Still being built. It only works when Academy runs locally with the experimental flag on, and may change."],
   ["Check my answer", "Runs the checks and records an attempt according to the lab's policy. Run only tries code: your draft is saved, but a run is never evidence."],
   ["Saved on this device", "Academy has no account: your work lives in this browser. A backup file is a copy made at one moment; later changes are not in the file."],
 ];
@@ -881,7 +881,7 @@ function todayPage() {
     const drafts = atlas.jsDrafts?.length ?? 0;
     const attempts = atlas.jsAttempts?.length ?? 0;
     const reason = atlas.jsReason || "The experimental JavaScript workspace is not available in this mode.";
-    const disabledHint = !atlas.jsRequested ? " Open ?atlas=1&atlas-js=1 on loopback to reopen the JavaScript editor." : "";
+    const disabledHint = !atlas.jsRequested && !isAtlasHosted() ? " Open ?atlas=1&atlas-js=1 on loopback to reopen the JavaScript editor." : "";
     jsUnavailableHtml = `<div class="notice stack" id="todayJsUnavailable" role="status" aria-live="polite">
       <strong>Saved JavaScript Module 2 work is preserved, but the JavaScript workspace is currently unavailable.</strong>
       <p>${drafts} JavaScript draft${drafts === 1 ? "" : "s"} and ${attempts} evaluated attempt${attempts === 1 ? "" : "s"} are kept in ATLAS storage and included in native ATLAS v2 and global version 2 backups. No resume action is offered while the workspace is unavailable.${disabledHint}</p>
@@ -1022,11 +1022,11 @@ function learnAtlasPanel() {
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
-      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. Only the modules present in this local build are listed; JavaScript is experimental and never credits the durable passport.</p>
+      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. ${isAtlasHosted() ? "The JavaScript modules open from the ATLAS lab page." : "Only the modules present in this local build are listed; JavaScript is experimental and never credits the durable passport."}</p>
       <ol class="trail">${trail}</ol>
       <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">Open ATLAS lab →</button></div>
     </div>
-    <aside class="stack"><div class="callout warn"><div><b>Not publicly available.</b> ATLAS only runs when Academy is started locally with the experiment switched on (<code>?atlas=1</code> on loopback).</div></div></aside>
+    <aside class="stack"><div class="callout warn"><div>${isAtlasHosted() ? "<b>In private testing.</b> ATLAS is still being built. Your work stays in this browser: export a backup regularly." : "<b>Not publicly available.</b> ATLAS only runs when Academy is started locally with the experiment switched on (<code>?atlas=1</code> on loopback)."}</div></div></aside>
   </div>`;
 }
 function learnPlannedPanel() {
@@ -1043,7 +1043,7 @@ function learnPage() {
     ${learnTabsHtml()}
     <section id="learn-labpanel" role="tabpanel" aria-labelledby="learn-tab-${learnTab}" tabindex="0" class="section">${panel}</section>
     ${pathSection()}
-    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? "ATLAS stays conditional on its local experimental activation; planned labs have no content or route." : "Planned labs have no content or route yet."}</p></section>
+    <section class="section" id="all-labs"><div class="sectionhead"><h2>Laboratories</h2><span class="muted tiny">Available now and planned</span></div><div class="rows">${labRows(registry.all(), true)}</div><p class="muted tiny section-note">${atlasUI ? (isAtlasHosted() ? "ATLAS is in private testing; planned labs have no content or route." : "ATLAS stays conditional on its local experimental activation; planned labs have no content or route.") : "Planned labs have no content or route yet."}</p></section>
   </div>`;
 }
 function settingsPage() {
@@ -2206,7 +2206,7 @@ function backupPage() {
   const sectionSummary = `<ul class="tiny" id="backupSectionList">
   <li><strong>Finance &amp; Analytics</strong> — available (localStorage): progress, attempts, help events, notes, simulator games and unreadable raw parts kept for recovery.</li>
   <li><strong>Python workspace</strong> — available (IndexedDB): code and project revision history, attempts, hints, evaluation references and multi-file projects.</li>
-  <li><strong>ATLAS</strong> — ${atlasAvailable ? "available (dedicated IndexedDB, local development opt-in <code>?atlas=1</code>): HTML/CSS drafts, revision history, attempts, help events, evaluation references and project, plus saved JavaScript Module 2 drafts, code revisions, evaluated attempts and assistance history. Saved JavaScript data is preserved and included in native ATLAS v2 and global version 2 backups even when the JavaScript editor is disabled in this URL." : "<strong>unavailable in this normal mode</strong>: ATLAS is disabled and exposed only with the local development opt-in <code>?atlas=1</code> on loopback. A complete global version 2 backup cannot be produced here; the version 1 compatibility export excludes ATLAS explicitly."}</li>
+  <li><strong>ATLAS</strong> — ${atlasAvailable ? `available (dedicated IndexedDB${isAtlasHosted() ? "" : ", local development opt-in <code>?atlas=1</code>"}): HTML/CSS drafts, revision history, attempts, help events, evaluation references and project, plus saved JavaScript Module 2 drafts, code revisions, evaluated attempts and assistance history. Saved JavaScript data is preserved and included in native ATLAS v2 and global version 2 backups even when the JavaScript editor is unavailable.` : "<strong>unavailable in this normal mode</strong>: ATLAS is disabled and exposed only with the local development opt-in <code>?atlas=1</code> on loopback. A complete global version 2 backup cannot be produced here; the version 1 compatibility export excludes ATLAS explicitly."}</li>
   <li><strong>Preferences</strong> — available (localStorage): supported theme and Python editor preferences.</li>
   </ul>`;
   const primaryButtons = atlasAvailable
@@ -3055,8 +3055,9 @@ const pythonUI = createPythonUI({
 });
 // ATLAS stays a local development prototype: disabled by default, enabled
 // only on a localhost/loopback origin with the explicit ?atlas=1 opt-in.
-// A normal hosted build keeps Web Development announced as planned and exposes
-// no ATLAS page, action, passport section or evidence. See atlas/activation.mjs.
+// A build without the reviewed hosted descriptor (atlas/hosted.mjs) keeps Web
+// Development announced as planned and exposes no ATLAS page, action, passport
+// section or evidence. The private QA bundle enables it. See atlas/activation.mjs.
 const atlasPreviewEnabled = isAtlasPreviewEnabled(globalThis.location);
 const atlasUI = atlasPreviewEnabled
   ? createAtlasUI({

@@ -27,7 +27,7 @@ import {
   utf8ByteLength,
 } from "./contract.mjs";
 import { openAtlasStore, createAtlasMemoryStore } from "./storage.mjs";
-import { isAtlasJsWorkspaceRequested } from "./activation.mjs";
+import { isAtlasHosted, isAtlasJsWorkspaceRequested } from "./activation.mjs";
 import { createAtlasJsWorkspace } from "./js-workspace.mjs";
 import { newAtlasJsId, createAtlasJsAttemptFromSummary } from "./js-storage.mjs";
 import { getAtlasJsCurriculumItem } from "./js-curriculum-content.mjs";
@@ -101,6 +101,8 @@ export function createAtlasUI(ctx) {
   // Its drafts, revisions, attempts and assistance share the same ATLAS
   // IndexedDB document/transactions through the persistence adapter below.
   const jsRequested = isAtlasJsWorkspaceRequested(globalThis.location);
+  // Hosted private QA: same product, but none of the loopback instructions.
+  const hosted = isAtlasHosted(globalThis.location);
   let jsWorkspace = null;
 
   const checkLabelMaps = new Map();
@@ -913,6 +915,7 @@ export function createAtlasUI(ctx) {
     go,
     rerender,
     requested: jsRequested,
+    hosted,
     isVisible: typeof ctx.isAtlasPage === "function" ? ctx.isAtlasPage : () => true,
     persistence: jsPersistence,
   });
@@ -1008,12 +1011,12 @@ export function createAtlasUI(ctx) {
     const m3 = countContainer(js.module3);
     if (!m2.drafts && !m2.revisions && !m2.attempts && !m2.assistance && !m3.drafts && !m3.revisions && !m3.attempts && !m3.assistance) return "";
     const availability = jsWorkspace?.availability?.() ?? { requested: false, ready: false, status: "disabled", reason: "" };
-    const reloadTarget = "return to a loopback <code>?atlas=1&amp;atlas-js=1</code> page with a valid local Runner configuration to open the editor again.";
+    const reloadTarget = hosted ? "reload this page to try again." : "return to a loopback <code>?atlas=1&amp;atlas-js=1</code> page with a valid local Runner configuration to open the editor again.";
     const reopenText = availability.ready
       ? "Open the experimental JavaScript workspace to continue."
       : availability.requested
         ? availability.status === "loading"
-          ? `Checking the local JavaScript Runner configuration before the experimental JavaScript workspace can open; if it remains unavailable, ${reloadTarget}`
+          ? `Checking the ${hosted ? "" : "local "}JavaScript Runner configuration before the experimental JavaScript workspace can open; if it remains unavailable, ${reloadTarget}`
           : `The experimental JavaScript workspace is not available in this tab${availability.reason ? ` (${esc(availability.reason)})` : ""}; ${reloadTarget}`
         : "Open <code>?atlas=1&amp;atlas-js=1</code> on loopback to open the JavaScript editor again.";
     const m2Text = `<strong>Saved JavaScript Module 2 work on this device:</strong> ${m2.drafts} draft${m2.drafts === 1 ? "" : "s"}, ${m2.revisions} code revision${m2.revisions === 1 ? "" : "s"}, ${m2.attempts} evaluated attempt${m2.attempts === 1 ? "" : "s"} and ${m2.assistance} assistance event${m2.assistance === 1 ? "" : "s"}.`;
@@ -1050,7 +1053,7 @@ export function createAtlasUI(ctx) {
         "Build pages you can explain",
         "ATLAS is the future web development laboratory: build real interfaces, inspect your code, find your errors and complete professional projects. The mobile app teaches the concepts; Academy lets you apply them.",
       ) +
-      `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>` +
+      `<div class="notice" id="atlasPrototypeNotice" role="status">${hosted ? "<strong>ATLAS is in private testing.</strong>" : "<strong>Foundation prototype — local only.</strong>"} Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS.${hosted ? "" : " Public activation stays blocked."}</div>` +
       saveStatusHtml() +
       storageNoticeHtml() +
       jsPersistedSummaryHtml() +
@@ -1146,7 +1149,7 @@ export function createAtlasUI(ctx) {
         <span class="spacer"></span>
         <div class="acts ws-acts" role="group" aria-label="Workspace actions">${btn("Update preview", "atlas-preview")}${btn("Check my work", "atlas-check", true)}${hintButton}</div>
        </header>
-       <div class="exp-banner" role="status"><strong>Experimental · local opt-in.</strong> ATLAS HTML/CSS activities are available only on a local loopback Academy with <code>?atlas=1</code>; checks use the frozen deterministic corrector. Only confirmed checks are saved as evidence on this device, never as a certificate.</div>
+       <div class="exp-banner" role="status">${hosted ? "<strong>Private testing.</strong> Checks always apply the same published rules." : "<strong>Experimental · local opt-in.</strong> ATLAS HTML/CSS activities are available only on a local loopback Academy with <code>?atlas=1</code>; checks use the frozen deterministic corrector."} Only confirmed checks are saved as evidence on this device, never as a certificate.</div>
        <section class="ws-brief atlas-brief" aria-label="Brief, help and solution">
         <div class="sectionhead"><h2>Brief</h2><span class="tag">${esc(item.kind)} · version ${item.version}</span></div>
         <p class="muted">${esc(item.summary)}</p>
