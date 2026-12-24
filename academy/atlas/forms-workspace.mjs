@@ -1,4 +1,4 @@
-// ATLAS workspace of Modules 4 to 6: forms, lists built from data, then quality.
+// ATLAS workspace of Modules 4 to 7: forms, lists built from data, quality, then servers.
 //
 // The learner's code only ever runs in the isolated Runner. This page sends the
 // exercise page, the code and user gestures, shows what comes back, and grades
@@ -266,7 +266,7 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   function courseHtml(course) {
     const evidence = evidenceNow(course);
     const rows = course.items.map((exercise) => `<button class="listrow atlas-row" type="button" data-action="atlas-forms-open-${esc(exercise.id)}"><span class="labicon" aria-hidden="true">›</span><span class="grow"><strong>${esc(exercise.title)}</strong><small>${esc(exercise.summary)}</small></span><span class="status">${exercise.kind === "project" ? "Project" : `Activity ${exercise.number}`} · ${esc(badge(evidence, exercise))}</span></button>`).join("");
-    return `<div class="section" id="${{ 4: "atlasFormsEntry", 5: "atlasListsEntry", 6: "atlasQualityEntry" }[course.module]}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p><div class="rows">${rows}</div></div>`;
+    return `<div class="section" id="${{ 4: "atlasFormsEntry", 5: "atlasListsEntry", 6: "atlasQualityEntry", 7: "atlasServerEntry" }[course.module]}" data-atlas-module="atlas.module-${course.module}"><div class="sectionhead"><h2>Module ${course.module}: ${esc(course.title)}</h2><span class="tag">${evidence.passedItemIds.length} of ${course.items.length} passed</span></div><p class="muted">${esc(course.summary)}</p><div class="rows">${rows}</div></div>`;
   }
 
   const snippet = (code) => `<pre class="forms-snippet" tabindex="0">${esc(code)}</pre>`;
@@ -426,7 +426,7 @@ ${exercise.harness ? `<details><summary>Code of the shop</summary><p class="tiny
     const evidence = evidenceNow(course);
     if (!evidence.verdicts.length) return "";
     const rows = Object.values(evidence.skills).map((s) => `<tr data-practised="${s.attempts > 0}" data-forms-skill="${esc(s.id)}" data-forms-evidence="${s.status}"><td><strong>${esc(s.label)}</strong></td><td><span class="tag">${SKILL_LABELS[s.status]}</span></td><td>${s.attempts}</td><td>${s.lastEvidenceAt ? esc(s.lastEvidenceAt.slice(0, 10)) : "–"}</td></tr>`).join("");
-    return `<div class="section panel" id="${{ 4: "formsPassport", 5: "listsPassport", 6: "qualityPassport" }[course.module]}"><h2>ATLAS · ${esc(course.title)}</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
+    return `<div class="section panel" id="${{ 4: "formsPassport", 5: "listsPassport", 6: "qualityPassport", 7: "serverPassport" }[course.module]}"><h2>ATLAS · ${esc(course.title)}</h2><p class="muted tiny">A skill counts when one saved test run passes every check linked to it. It is “on your own” if no help had been opened on that exercise. These are practice records kept on this device, not a certificate.</p><div class="tablewrap"><table class="table"><thead><tr><th scope="col">Skill</th><th scope="col">Best evidence</th><th scope="col">Test runs</th><th scope="col">Last shown</th></tr></thead><tbody>${rows}</tbody></table></div>${evidence.unrecognised ? `<p class="notice">${evidence.unrecognised} saved result${evidence.unrecognised === 1 ? "" : "s"} from another version of these exercises: kept, not counted.</p>` : ""}</div>`;
   }
 
   return {

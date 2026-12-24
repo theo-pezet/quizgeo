@@ -117,3 +117,12 @@
 **Décision.** Le texte reste dans l'onglet (`sessionStorage`), comme les brouillons Python et ATLAS. Après un rechargement, le champ reste vide et un bouton propose de le reprendre. Rien n'est remis sans clic ni annoncé comme enregistré.
 **Contrainte respectée.** Un test publié exige le champ vide après rechargement ; il est inchangé.
 **Limite.** Fermer l'onglet efface ce texte, et la sauvegarde ne le contient pas. L'écran dit que la fermeture l'efface.
+
+## D-022 — Module 7 : un serveur simulé, sans réseau
+
+**Constat.** Après six modules, l'apprenant n'a jamais géré une réponse qui tarde, échoue ou arrive en désordre. C'est pourtant la source de défauts la plus courante d'un site réel.
+**Décision.** Quatre activités et un projet : attente et échecs, nouvel essai limité, commande envoyée une seule fois, réponse périmée ignorée, puis une page produit complète. Le serveur est du « code de la boutique » (mécanisme D-015). Une réponse n'arrive que si on appuie sur un bouton de la page : chaque test choisit l'ordre et les pannes, et donne toujours le même résultat.
+**Menaces.** Le Runner, le contrat `atlas-js-forms@2`, les limites et les CSP ne changent pas. `fetch`, `Promise` et les minuteries restent interdits au code de l'apprenant. Aucune adresse n'est appelée ; un test navigateur le vérifie.
+**Alternative rejetée.** Ouvrir `fetch` vers un faux serveur. Il aurait fallu du code asynchrone et un accès réseau dans l'isolateur, pour la même leçon.
+**Limites.** L'apprenant n'écrit ni `fetch` ni `await` ; la solution de la première activité montre l'équivalent. Comme en D-015, il partage le programme avec le code de la boutique et pourrait fausser le compteur.
+**Test publié modifié.** `test_atlas_path.py` compte les modules de l'accueil : 7 devient 8, car il y en a un de plus. Même changement qu'à l'ajout du Module 6.

@@ -46,3 +46,4 @@
 - Finance : texte non enregistré récupérable après un rechargement (D-021), cases et titres de tableaux corrigés sur téléphone.
 - « Run a quarter » joué en entier sur 390 px : les résultats du mois étaient hors écran et le focus sautait au bouton suivant. Ils sont maintenant en tête, comparés au mois précédent. Un mois refusé garde les budgets et la justification saisis. Simulateur et décisions enregistrées : inchangés.
 - Leçon : mes tests passaient alors qu'un style cassait les noms de lignes lettre par lettre ; la capture l'a montré. Contrôle ajouté au test.
+- Module 7 (parler à un serveur) : 4 activités et 1 projet, serveur simulé, Runner inchangé (D-022). Isolément : 5 solutions acceptées, 30 programmes faux refusés, 3 autres écritures correctes acceptées. 9 tests dans Chromium. Il ira dans la version après QA11.
