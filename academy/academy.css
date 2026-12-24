@@ -3382,6 +3382,8 @@ textarea,
 .lesson-example .field {
   flex: 1 1 0;
   min-width: 0;
+  overflow: hidden; /* WebKit: a long option would widen the whole page */
+  text-overflow: ellipsis;
 }
 .lesson-output {
   margin-left: 0;
