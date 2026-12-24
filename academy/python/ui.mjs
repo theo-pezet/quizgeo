@@ -7,6 +7,7 @@
 // evidence of correct behaviour on the tested cases only; hints and the
 // solution are recorded and shown; documentation and Stop cost nothing.
 
+import { focusModule } from "../module-path.mjs";
 import { MODULES, EXERCISES, exerciseById, moduleOf, MOBILE_TITLES } from "./content/index.mjs";
 import { EXPORT_TESTS, EXPORT_README, EXPORT_DATA, PROJECT_GRID } from "./content/module1.mjs";
 import { openPythonStore, status, exportBackup, mergeBackup, validate as validateDoc, BACKUP_FORMAT } from "./store.mjs";
@@ -133,6 +134,25 @@ export function createPythonUI(ctx) {
   });
 
   // ---------- Pages ----------
+  // Where to go now: the exercise worked on last and not passed yet, else the
+  // first one that is not passed. Then every module, with its progress.
+  function pathStep(s) {
+    const open = MODULES.flatMap((m, module) => m.exercises.map((e) => ({ e, module }))).filter(({ e }) => ["new", "tried"].includes(status(s, e.id).level));
+    const touched = (id) => [s.revisions(id).filter((r) => r.kind !== "start").at(-1)?.at ?? "", s.attemptsOf(id).at(-1)?.at ?? ""].sort().at(-1);
+    const started = open.map((x) => ({ ...x, at: touched(x.e.id) })).filter((x) => x.at).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
+    return started ?? open[0] ?? null;
+  }
+  function pathHtml(s) {
+    const next = pathStep(s);
+    const links = MODULES.map((m, i) => {
+      const passed = m.exercises.filter((e) => !["new", "tried"].includes(status(s, e.id).level)).length;
+      return `<li><button type="button" data-action="py-goto-${i}"><span>Module ${i}: ${esc(m.title)}</span><span class="tiny muted">${passed} of ${m.exercises.length} passed</span></button></li>`;
+    }).join("");
+    const step = next
+      ? `<p><strong>${esc(next.e.title)}</strong><br><span class="tiny muted">Module ${next.module} · ${next.at ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.at ? "Continue" : "Start", "py-open-" + next.e.id, true)}</div>`
+      : `<p>You have passed every exercise. Reviews, at the end of this page, keep your skills alive.</p>`;
+    return `<div class="section panel module-path" id="pyPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
+  }
   function overview() {
     const s = st();
     const rows = (m) =>
@@ -146,6 +166,7 @@ export function createPythonUI(ctx) {
       heading("PYTHON WORKSPACE", "Write and run real Python", "Python runs in your browser, on this device. It loads only when you open an exercise (a few seconds the first time).") +
       (s.problem() ? `<p class="notice" role="alert">${esc(s.problem())}</p>` : "") +
       (storageNotice ? `<p class="notice" role="status">${esc(storageNotice)}</p>` : "") +
+      pathHtml(s) +
       MODULES.map((m, i) => `<div class="section"><div class="sectionhead"><h2>Module ${i} · ${esc(m.title)}</h2></div><p class="muted">${esc(m.summary)}</p><p class="tiny muted">${esc(m.recap)}</p><div class="rows">${rows(m)}</div></div>`).join("") +
       `<div class="section"><h2>Reviews</h2><p class="muted">Consolidate a skill with another activity, when you like.</p><div class="actions">${btn("Python reviews", "py-reviews")}</div></div>` +
       `<div class="section"><h2>Projects</h2><p class="muted">Several files, an entry point and your own tests, like on a computer.</p><div class="actions">${btn("Your projects", "py-projects")}</div></div>` +
@@ -1588,7 +1609,11 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
     if (verb === "revstart") return startReview(arg);
     switch (verb) {
       case "home":
+        // Save what was just typed first: the page tells where the learner is.
+        if (backing) flushAutosavePending();
         return ctx.go("python");
+      case "goto":
+        return focusModule(arg);
       case "open":
         if (!ex) return;
         return ctx.go("python:" + ex.id, "#pyTitle");
@@ -1830,7 +1855,7 @@ ${pick ? `<div class="actions">${btn("Review with: " + pick.title, "py-revstart-
         const e = ev[id];
         const next = nextActivity(id, ev, exerciseById);
         const nextText = next ? (next.ready ? `Next: ${next.exercise.title}` : `From ${next.availableFrom.slice(0, 10)}: ${next.exercise.title}`) : "";
-        return `<tr><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
+        return `<tr data-practised="${e.status !== "none"}"><td>${esc(sk.label)}<br><span class="tiny muted">${esc(FACETS[sk.facet])}</span></td><td>${esc(STATUS_LABELS[e.status])}</td><td>${e.proofs.length}${e.generalisations ? ` <span class="tiny muted">(+${e.generalisations} on new data)</span>` : ""}</td><td class="tiny">${esc(nextText)}</td></tr>`;
       })
       .join("");
     const review = s.review("utm-url-cleaner");

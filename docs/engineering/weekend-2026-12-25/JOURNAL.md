@@ -36,3 +36,5 @@
 - PR 61, 62 et 63 fusionnées (`80f9b0b`), CI verte sur les trois moteurs. Débordement WebKit confirmé corrigé : l'intérieur d'une liste déroulante élargissait la page.
 - Théo était disponible vers 19 h UTC pour une publication, mais QA10 n'était pas prête. D'où la branche figée : une version prête attend toujours.
 - Parcours « Run Harbor & Pine » dans Missions : 8 étapes, 4 tests unitaires, 3 tests navigateur.
+- Relecture Python et Finance sur téléphone (390 px) : l'accueil Python mesurait 17 800 px et le Passeport 43 500 px, sans repère. Python commence maintenant par la prochaine étape et le sommaire des modules ; le Passeport montre d'abord les compétences pratiquées, le reste sur demande (3 250 px au premier jour).
+- Défaut corrigé au passage : revenir à l'accueil Python juste après avoir tapé du code l'affichait comme « Not started ».

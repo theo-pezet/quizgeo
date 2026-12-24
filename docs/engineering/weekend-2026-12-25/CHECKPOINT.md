@@ -11,6 +11,7 @@
 | Consolidation #57/#58, QA8, Module 4, QA9 | Terminées ; QA9 en ligne |
 | Modules 2 et 3 (une page par exercice), Modules 5 et 6, paquet QA10 | Fusionnés (PR 61, 62, 63) |
 | Parcours « Run Harbor & Pine » dans Missions | PR ouverte, fusionner quand la CI est verte |
+| Pages longues : accueil Python et Passeport | Branche `claude/clear-long-pages` (contient le parcours). Fusionner ensuite |
 | Suite | Au choix : données Harbor & Pine communes aux laboratoires ; qualité des laboratoires Python et Finance vue par un apprenant |
 | Rapport final | Lundi 28 décembre |
 

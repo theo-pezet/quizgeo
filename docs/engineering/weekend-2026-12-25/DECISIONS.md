@@ -91,3 +91,8 @@
 ## D-017 — Une branche figée pour QA10
 - **Problème :** la branche `academy/checkpoint-qa` avance, alors que le paquet refuse tout changement après le produit épinglé.
 - **Décision :** `academy/qa10-ready` reste sur le commit vérifié `80f9b0b`. Le tag se crée depuis cette branche.
+
+## D-018 — Le Passeport montre d'abord ce qui est pratiqué
+- **Constat :** plus de 300 lignes, presque toutes « Not practised yet » au début.
+- **Décision :** les lignes sans pratique sont masquées par défaut ; une case les affiche. Aucune règle de preuve ne change.
+- **Alternative rejetée :** afficher un total (« 1 sur 218 »). Il décourage, et le total ATLAS serait faux tant qu'un module n'est pas commencé.
