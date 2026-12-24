@@ -39,7 +39,8 @@ export function createFormsWorkspace({ esc, btn, go, requested, store: getStore,
   const item = () => getFormsItem(view.id);
   const data = () => getStore()?.formsData() ?? null;
   const codeOf = (id) => drafts.get(id) ?? data()?.drafts[id]?.code ?? getFormsItem(id).starter;
-  const help = (id) => (data()?.assistanceEvents ?? []).filter((e) => e.activityId === id && e.version === getFormsItem(id).version);
+  // Confirmed records only: help that was not saved stays closed.
+  const help = (id) => (getStore()?.confirmedSnapshot().forms?.assistanceEvents ?? []).filter((e) => e.activityId === id && e.version === getFormsItem(id).version);
   const write = (change) => track(getStore().updateForms(change));
 
   if (requested) void loadAtlasJsRunnerConfig().then((config) => { availability = config; paint(); });
