@@ -1086,7 +1086,7 @@ export function createAtlasUI(ctx) {
         "Build pages you can explain",
         "Write real HTML, CSS and JavaScript, see what your page does, find your errors and finish complete projects.",
       ) +
-      (hosted ? `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>ATLAS is in private testing.</strong> Your work is saved in this browser only. To keep it safe or move it to another device, export a ${btn("Backup", "backup")}</div>` :
+      (hosted ? `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>ATLAS is in private testing.</strong> Your work is saved in this browser only. To keep it safe or move it to another device, make a backup. ${btn("Open Backup", "backup")}</div>` :
       `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>`) +
       saveStatusHtml() +
       storageNoticeHtml() +
