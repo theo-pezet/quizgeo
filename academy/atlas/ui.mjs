@@ -1068,7 +1068,9 @@ export function createAtlasUI(ctx) {
       (module) =>
         `<div class="section" data-atlas-module="${esc(module.id)}"><div class="sectionhead"><h2>${esc(module.title)}</h2><span class="tag">${module.activityIds.length} activities, 1 project</span></div><p class="muted">${esc(module.summary)}</p><div class="rows">${rowsFor(module)}</div></div>`,
     ).join("");
-    const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)} <span class="tag">${esc(area.status)}</span></li>`).join("");
+    // Modules 4 and 5 practise two areas that the frozen roadmap data still calls planned.
+    const open = (area) => area.status === "prototype" || ["interactive-web-apps", "forms-validation"].includes(area.id);
+    const roadmap = ATLAS_ROADMAP.map((area) => `<li>${esc(area.title)} <span class="tag">${open(area) ? "Available" : area.status === "ongoing" ? "One per module" : "Planned"}</span></li>`).join("");
     const skills = Object.entries(ATLAS_SKILLS).map(([id, label]) => `<li><code>${esc(id)}</code> — ${esc(label)}</li>`).join("");
     const sessionCount = new Set(store.doc.attempts.filter((a) => a.passed).map((a) => a.activityId)).size;
     const backupStatusClass = ui.backupStatusKind === "error" ? "notice" : ui.backupStatusKind === "success" ? "notice" : "tiny muted";
@@ -1085,6 +1087,7 @@ export function createAtlasUI(ctx) {
       `<div class="notice" id="atlasPrototypeNotice" role="status"><strong>Foundation prototype — local only.</strong> Your ATLAS drafts, revision history, attempts and help are saved on this device in a dedicated browser database (IndexedDB). They survive reloads here, but browser data can be cleared, nothing is synced across devices, and backups are not tamper-proof. ATLAS is included in the complete global version 2 backup alongside Finance &amp; Analytics, the Python workspace and preferences, and its evidence is shown in the Skill passport on this device. The global version 1 compatibility export does not include ATLAS. Public activation stays blocked.</div>`) +
       saveStatusHtml() +
       storageNoticeHtml() +
+      pathHtml() +
       modulesHtml +
       lessons.homeHtml() +
       formsWorkspace.homeEntryHtml() +
@@ -1095,6 +1098,36 @@ export function createAtlasUI(ctx) {
       `<div class="section grid2"><div class="panel" id="atlasIndependenceNote"><h2>How checks and help work</h2><p class="muted tiny">Checks are deterministic: they inspect the HTML structure and CSS declarations, never the visual beauty of a design or the quality of an open-ended recommendation.</p><p class="tiny">Every work item has three progressive hints. Opening any hint before a check records help: a successful check then counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.withHelp)}</strong>. A successful check without any hint counts as <strong>${esc(ATLAS_EVIDENCE_POLICY.independent)}</strong>. Saved results are practice records on this device, not a certificate. For layout activities, static checks validate the supported declarations at the ${ATLAS_STATIC_VIEWPORTS.mobile}px mobile and ${ATLAS_STATIC_VIEWPORTS.desktop}px desktop reference widths; use the preview width buttons to inspect the real sandboxed browser rendering at those same two widths. They do not certify every intermediate width.</p></div><div class="panel"><h2>ATLAS roadmap</h2><ul class="tiny">${roadmap}</ul></div></div>` +
       `<div class="section panel"><h2>ATLAS skills</h2><ul class="tiny">${skills}</ul><p class="tiny muted">Skills use the common format <code>domain.concept.apply</code>; the evaluation policy reference is <code>${esc(ATLAS_EVIDENCE_POLICY.id)}</code>.</p></div>`
     );
+  }
+
+  // Every module with its exercises in order, as one path.
+  function pathModules() {
+    const attempts = store?.doc.attempts ?? [];
+    const htmlModules = ATLAS_MODULES.map((module, number) => ({
+      number, title: module.title.replace(/^Module \d+ · /, ""),
+      items: [...module.activityIds, module.projectId].map((id) => {
+        const mine = attempts.filter((a) => a.activityId === id);
+        return { id, title: atlasWorkItem(id).title, draftAt: store?.getDraft(id)?.updatedAt ?? null, attemptAt: mine.at(-1)?.at ?? null, passed: mine.some((a) => a.passed), action: "atlas-open-" + id };
+      }),
+    }));
+    return [...htmlModules, ...lessons.progress(), ...formsWorkspace.progress()];
+  }
+  // The unfinished exercise touched last, else the first one not passed.
+  function nextStep() {
+    const items = pathModules().flatMap((module) => module.items.map((item) => ({ ...item, module, at: [item.draftAt ?? "", item.attemptAt ?? ""].sort().at(-1) }))).filter((item) => !item.passed);
+    const started = items.filter((item) => item.at).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
+    return started ? { ...started, started: true } : items[0] ?? null;
+  }
+  function pathHtml() {
+    const next = nextStep();
+    const links = pathModules().map((module) => {
+      const passed = module.items.filter((item) => item.passed).length;
+      return `<li><button type="button" data-action="atlas-goto-${module.number}"><span>Module ${module.number}: ${esc(module.title)}</span><span class="tiny muted">${passed} of ${module.items.length} passed</span></button></li>`;
+    }).join("");
+    const step = next
+      ? `<p><strong>${esc(next.title)}</strong><br><span class="tiny muted">Module ${next.module.number} · ${next.started ? "you have started it" : "new"}</span></p><div class="actions">${btn(next.started ? "Continue" : "Start", "atlas-next", true)}</div>`
+      : "<p>You have passed every exercise. Try one again without help, or change its rules.</p>";
+    return `<div class="section panel" id="atlasPath"><h2>Your next step</h2>${step}<h3>All modules</h3><ol class="atlas-path">${links}</ol></div>`;
   }
 
   function feedbackHtml(item, id) {
@@ -1472,6 +1505,18 @@ export function createAtlasUI(ctx) {
   function click(action) {
     if (typeof action !== "string" || !action.startsWith("atlas-")) return;
     if (!store) return;
+    if (action === "atlas-next") {
+      const next = nextStep();
+      if (next) click(next.action);
+      return;
+    }
+    if (action.startsWith("atlas-goto-")) {
+      const heading = [...document.querySelectorAll("#main h2")].find((h) => h.textContent.startsWith("Module " + action.slice("atlas-goto-".length)));
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+      return;
+    }
     if (action.startsWith("atlas-forms-")) {
       formsWorkspace.click(action);
       return;

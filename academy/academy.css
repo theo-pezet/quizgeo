@@ -3295,7 +3295,40 @@ textarea,
   font-variant-ligatures: none !important; /* every "font" shorthand resets it */
 }
 
-/* ATLAS exercise pages (Modules 2 to 4) */
+.atlas-path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.atlas-path li + li {
+  border-top: 1px solid var(--line);
+}
+.atlas-path button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.atlas-path button:hover span:first-child {
+  text-decoration: underline;
+}
+#atlasPath h3 {
+  margin-top: 20px;
+}
+#main h2[tabindex] {
+  scroll-margin-top: 80px;
+}
+
+/* ATLAS exercise pages (Modules 2 to 5) */
 /* The shared .js-workspace grid is not used here: one column, normal flow. */
 .forms-workspace {
   display: block;

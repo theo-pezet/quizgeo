@@ -27,3 +27,6 @@
 - Module 5 « Lists and data » : 5 activités, 1 projet (D-014).
 - Défaut trouvé par un test d'endurance avant publication : la page en direct se bloquait après environ 170 frappes. Corrigé, testé sur 1 500 frappes.
 - PR 61 : débordement en largeur sur WebKit (moteur de l'iPhone), invisible sous Chromium et Firefox. En cours d'analyse.
+- Accueil ATLAS : carte « Your next step » et sommaire des six modules avec la progression. La page faisait 12 000 px sur téléphone, sans indication de la suite.
+- Textes faux ou périmés corrigés : « JavaScript never credits the passport », feuille de route qui annonçait les formulaires comme prévus.
+- PR 61, WebKit : aucun élément ne dépasse mais la page mesure 535 px. Hypothèse : contenu interne de la liste déroulante des exemples. Correction envoyée, à confirmer par la CI.

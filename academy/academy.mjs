@@ -1002,7 +1002,7 @@ function learnAtlasPanel() {
   }).join("");
   return `<div class="labpanel">
     <div class="card stack"><div class="row"><h2>ATLAS · Web development</h2><span class="chip exp">Experimental</span><span class="spacer"></span><span class="small muted">${loaded ? `${passed.size} activit${passed.size === 1 ? "y" : "ies"} passed` : todayData.atlasError ? "Could not be read" : "Opening saved work…"}</span></div>
-      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. ${isAtlasHosted() ? "Each module ends with a project." : "Only the modules present in this local build are listed; JavaScript is experimental and never credits the durable passport."}</p>
+      <p class="small muted">HTML and CSS first, then responsive design and JavaScript. Each module ends with a project.</p>
       <ol class="trail">${trail}</ol>
       <div class="row"><button class="btn primary" type="button" data-action="lab-${idx}">Open ATLAS lab →</button></div>
     </div>
