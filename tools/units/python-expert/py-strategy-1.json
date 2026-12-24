@@ -169,9 +169,9 @@
    ]
   },
   {
-   "slug": "independent-tests",
+   "slug": "tests-in-any-order",
    "level": "avance",
-   "term": "Tests independent of one another",
+   "term": "Tests in any order",
    "definition": "Each test prepares what it needs and leaves nothing behind. If test B only passes after A, it will fail when run alone, or in parallel. Run them in a random order from time to time: hidden links appear.",
    "example": "A global cache filled by the first test, and used without knowing it by the second.",
    "alts": [

@@ -263,7 +263,7 @@
      "prompt": "How many rows does this join give for the empty key?",
      "choices": [
       "13",
-      "2",
+      "10",
       "8",
       "5"
      ],
@@ -596,6 +596,52 @@
    ]
   },
   {
+   "kind": "qcm",
+   "prompt": "A nightly processing reads 72 files. It stops at the 60th. What allows it to resume without starting again?",
+   "choices": [
+    "A note of each file done, saved with its result",
+    "A longer time limit for the whole processing",
+    "A log that describes the error in full detail",
+    "A copy of the 72 files on another computer"
+   ],
+   "explain": "If the note is saved before the result, a file can be forgotten. If it is saved after, a file can be redone: harmless as long as redoing replaces.",
+   "variants": [
+    {
+     "prompt": "Why must the temporary file be on the same disk as the final file before os.replace()?",
+     "choices": [
+      "Otherwise the exchange is no longer one step",
+      "Otherwise the file loses its name on the way",
+      "Otherwise Python must read the two files twice",
+      "Otherwise the final file cannot be compressed"
+     ],
+     "explain": "From one disk to another, a rename is impossible: Python raises an error, and a copy would again show a half-written file. Create it in the same folder."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The column \"price\" of a supplier suddenly contains \"19,90 €\" instead of 19.9. Where should this be noticed?",
+   "choices": [
+    "On arrival, by comparing with the expected types",
+    "In the dashboard, when a total looks surprising",
+    "In the database, once all the rows are inserted",
+    "At the end of the year, during the accounts"
+   ],
+   "explain": "The closer to the source, the easier the repair: nothing has been mixed yet, and the file at fault is known.",
+   "variants": [
+    {
+     "prompt": "A supplier adds a column \"color\" that you do not use. What should the import do?",
+     "choices": [
+      "Continue, and note the new column",
+      "Stop, since the format has changed",
+      "Add it to all of the tables at once",
+      "Put its values in the column \"price\""
+     ],
+     "explain": "An addition does not make your results false. A missing column, or a column of another type, does. The two do not deserve the same reaction."
+    }
+   ]
+  },
+  {
    "kind": "case",
    "title": "The cluster that was not needed",
    "scenario": "Priya must calculate the monthly turnover of each shop. The file: 90 GB in CSV, 1.2 billion rows, 14 columns. Her laptop has 16 GB.\n\nA supplier proposes a cluster of 20 machines at €4,000 per month.",
@@ -697,8 +743,8 @@
     {
      "prompt": "Which line would have stopped the program?",
      "choices": [
-      "merge(.., validate=\"many_to_one\")",
-      "merge(.., how=\"left_and_right\")",
+      "merge(b, validate=\"many_to_one\")",
+      "merge(b, how=\"left_and_right\")",
       "orders.sort_values(\"eur\")",
       "df.eur.sum().round(2)"
      ],
@@ -1010,7 +1056,7 @@
      "explain": "Resuming helps you to live with failures. Looking at which one comes back helps you to remove it.",
      "code": {
       "lang": "python",
-      "src": "def convert(path):\n    df = pd.read_csv(path)  # all of it\n    return df.to_parquet()"
+      "src": "def convert(path):\n    df = pd.read_csv(path)  # whole\n    return df.to_parquet()"
      }
     }
    ]

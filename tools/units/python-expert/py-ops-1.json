@@ -1,0 +1,1142 @@
+{
+ "unit": {
+  "id": "py-ops-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Running in production",
+  "description": "Expert level: builds, shutdown, health checks, percentiles, error budgets, releases, retries, incidents and updates"
+ },
+ "cards": [
+  {
+   "slug": "reproducible-build",
+   "level": "avance",
+   "term": "Reproducible build",
+   "definition": "The same source must give the same program in six months. For that: exact versions of all the dependencies, indirect ones included, their fingerprints, and a fixed version of Python. Build once, then send this same object to test and to production.",
+   "example": "A lock file with hashes, one image, the same one everywhere.",
+   "alts": [
+    "Obtaining an identical deliverable from the same source, wherever and whenever it is built."
+   ]
+  },
+  {
+   "slug": "settings-checked-at-start",
+   "level": "avance",
+   "term": "Settings checked at the start",
+   "definition": "Read and validate all the settings when the program starts, and refuse to start if one is missing or absurd. An error at 14:00, during the release, is better than at 3:00 in the morning, in the only function that used it. Never display the value of a secret.",
+   "example": "PAYMENT_KEY is missing: the new version does not start, the old one continues.",
+   "alts": [
+    "Failing immediately on bad configuration, not at its first use."
+   ]
+  },
+  {
+   "slug": "graceful-shutdown",
+   "level": "avance",
+   "term": "Graceful shutdown",
+   "definition": "To stop a program, the system usually sends SIGTERM, waits, then kills it. In the meantime: refuse new work, finish what is in progress, put back in the queue what cannot be. By default Python does nothing special on SIGTERM: a web server handles it, your own script must provide for it.",
+   "example": "signal.signal(signal.SIGTERM, stop), where stop only raises a flag.",
+   "alts": [
+    "Finishing or handing back current work before the process ends."
+   ]
+  },
+  {
+   "slug": "ready-or-alive",
+   "level": "avance",
+   "term": "Ready or alive?",
+   "definition": "Two different questions. Alive: must this process be restarted? Ready: can it receive visitors now? If \"alive\" depends on the database, a failure of the database will restart all the machines, for nothing, and make it worse.",
+   "example": "Database down: alive yes, ready no.",
+   "alts": [
+    "Distinguishing the check that triggers a restart from the one that directs traffic."
+   ]
+  },
+  {
+   "slug": "correlated-logs",
+   "level": "avance",
+   "term": "Logs that can be linked",
+   "definition": "Give each request an identifier, write it on every line, and pass it to the other services. Then write logs with fields, not sentences, in order to filter them. No password, no card number, no personal data that is not necessary.",
+   "example": "{\"request\": \"a81f\", \"event\": \"payment_refused\", \"ms\": 412}",
+   "alts": [
+    "Being able to find all the lines concerning a single request, across several programs."
+   ]
+  },
+  {
+   "slug": "four-golden-signals",
+   "level": "avance",
+   "term": "Four golden signals",
+   "definition": "To begin watching a service: traffic, errors, response times, and how full it is. Look at response times in percentiles, not on average: 99% in 100 ms and 1% in 20 s gives a reassuring average, and furious customers.",
+   "example": "200 requests/s, 0.3% errors, p95 at 240 ms, connections at 60%.",
+   "alts": [
+    "The minimal set of measurements for judging the health of a service."
+   ]
+  },
+  {
+   "slug": "trace-of-a-request",
+   "level": "avance",
+   "term": "Trace of a request",
+   "definition": "Shows the path of one request through the services, with the duration of each step. Logs tell what happened, metrics how many times, the trace where the time went. As everything cannot be kept, keep a sample, plus the slow ones and the errors.",
+   "example": "Page in 1.8 s: 1.5 s in 40 small queries to the same service.",
+   "alts": [
+    "Seeing step by step where one request spent its time."
+   ]
+  },
+  {
+   "slug": "error-budget",
+   "level": "avance",
+   "term": "Objective and error budget",
+   "definition": "Choose with the business an objective that can be measured: 99.9% of requests correct over 30 days. The rest, 0.1%, is a budget: as long as some remains, we release. When it is exhausted, we slow down and make things reliable. 100% is not a good objective.",
+   "example": "10 million requests: 10,000 errors allowed per month.",
+   "alts": [
+    "Turning a reliability target into a tolerated amount of failures that guides decisions."
+   ]
+  },
+  {
+   "slug": "progressive-release",
+   "level": "avance",
+   "term": "Progressive release",
+   "definition": "Send the new version to 1% of the traffic, compare it with the old one, then 10%, then everyone. The error touches fewer people, and going back takes a moment. Requires choosing beforehand what is compared, and long enough to see something.",
+   "example": "1% for 30 minutes: errors at 2.1% compared with 0.3%. We stop.",
+   "alts": [
+    "Exposing a small share of users first and widening only if the measurements stay good."
+   ]
+  },
+  {
+   "slug": "way-back",
+   "level": "avance",
+   "term": "Way back",
+   "definition": "Before each release, know how to return: who decides, which command, how long. The code goes back easily, the data do not: a deleted column or a new format may prevent the old code from running. Try it before you need it.",
+   "example": "\"If errors pass 1% for 5 min: previous version, command in the runbook.\"",
+   "alts": [
+    "Preparing in advance how to undo a release, data included."
+   ]
+  },
+  {
+   "slug": "two-versions-together",
+   "level": "avance",
+   "term": "Two versions together",
+   "definition": "During a release, the old and the new code run at the same time, on the same database and the same queues. Each must understand what the other writes. So a new message format is first read everywhere, and only then written.",
+   "example": "Release 1: knows how to read v2. Release 2: writes v2.",
+   "alts": [
+    "Requiring that neighboring releases be able to coexist on shared data."
+   ]
+  },
+  {
+   "slug": "decreasing-time-limits",
+   "level": "avance",
+   "term": "Decreasing time limits",
+   "definition": "If A calls B, which calls C, the limit of A must be longer than that of B, itself longer than that of C, attempts included. Otherwise A gives up while B continues to work for nobody. And without any limit, everything can wait forever.",
+   "example": "A: 3 s. B: 2 s. C: 0.8 s, with one new attempt.",
+   "alts": [
+    "Arranging timeouts along a chain of calls so that inner ones expire first."
+   ]
+  },
+  {
+   "slug": "retry-storm",
+   "level": "avance",
+   "term": "Retry storm",
+   "definition": "A service slows down, everyone tries again, and its load is multiplied just when it is at its weakest. Three layers that each make 3 attempts: 27 calls. Retry in a single layer, few times, with growing and random pauses, and a limit on the share of retries.",
+   "example": "1,000 requests become 27,000 on the service at the end of the chain.",
+   "alts": [
+    "Repeated attempts that amplify an outage instead of overcoming it."
+   ]
+  },
+  {
+   "slug": "circuit-breaker",
+   "level": "avance",
+   "term": "Circuit breaker",
+   "definition": "After many failures, stop calling the sick service for a while, and answer at once in another way. Then let one attempt through: if it succeeds, resume. This frees your resources and lets the other one recover.",
+   "example": "50% of failures over 20 calls: open for 30 s, then one trial.",
+   "alts": [
+    "Suspending calls to a failing dependency for a moment, then testing it again."
+   ]
+  },
+  {
+   "slug": "degraded-mode",
+   "level": "avance",
+   "term": "Degraded mode",
+   "definition": "Decide in advance what the service does without each of its dependencies. Without recommendations: display the best sellers. Without payment: keep the basket. Show it honestly, and test this mode: otherwise it will be out of order on the day it is needed.",
+   "example": "\"Delivery time to be confirmed\" rather than an error page.",
+   "alts": [
+    "Continuing to provide the essential when a secondary part is unavailable."
+   ]
+  },
+  {
+   "slug": "watertight-compartments",
+   "level": "avance",
+   "term": "Watertight compartments",
+   "definition": "Give each use its own resources: connections, threads, queues. A slow partner then only fills its own compartment. Otherwise it takes everything, and the pages that do not need it fall too.",
+   "example": "10 connections for reports, 40 for the shop.",
+   "alts": [
+    "Partitioning resources so that one failing part cannot exhaust those of the others."
+   ]
+  },
+  {
+   "slug": "slow-memory-growth",
+   "level": "avance",
+   "term": "Slow memory growth",
+   "definition": "The memory goes up by a few MB per hour, then the process is killed, always after several days. Restarting each night relieves, and hides. Compare two snapshots with tracemalloc, and look for the dictionary, the cache or the list that only grows.",
+   "example": "+12 MB per hour: 4 GB full in about two weeks.",
+   "alts": [
+    "A leak whose effects are seen only after days of running."
+   ]
+  },
+  {
+   "slug": "stop-the-harm-first",
+   "level": "avance",
+   "term": "Stop the harm first",
+   "definition": "During an incident, relieve the users before understanding: go back to the previous version, switch off a feature, redirect. Keep the evidence, logs and snapshots, for afterwards. One person coordinates, another one informs.",
+   "example": "14:02 alert, 14:06 previous version, 14:10 back to normal. The cause: tomorrow.",
+   "alts": [
+    "Reducing the impact before looking for the cause during an outage."
+   ]
+  },
+  {
+   "slug": "blameless-review",
+   "level": "avance",
+   "term": "Review without a culprit",
+   "definition": "After an incident, write the timeline, what made it possible, what made it long, and a few actions with a name and a date. Not \"Paul made a mistake\", but \"why could one command delete everything, without a question?\". People who fear being punished hide the next one.",
+   "example": "Action: the script asks for the name of the database before deleting.",
+   "alts": [
+    "Learning from an incident by examining the system rather than accusing a person."
+   ]
+  },
+  {
+   "slug": "dependency-updates",
+   "level": "avance",
+   "term": "Rhythm of updates",
+   "definition": "Small regular updates are easier than one enormous leap every three years. Security flaws first, according to whether you really use the affected part. Automatic proposal, tests, then progressive release. Read what changes, and beware of a package published an hour ago.",
+   "example": "Every Monday, a grouped proposal. A critical flaw: the same day.",
+   "alts": [
+    "Setting a cadence and priorities for keeping third-party packages current."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "Three layers each make 3 attempts at the following one. How many calls reach the last service?",
+   "choices": [
+    "27",
+    "9",
+    "3",
+    "81"
+   ],
+   "explain": "3 × 3 × 3, for a single request from the user. Each team had found that three attempts were reasonable.",
+   "code": {
+    "lang": "python",
+    "src": "calls = 0\n\ndef attempt(layers):\n    global calls\n    if layers == 0:\n        calls += 1\n        return False\n    for _ in range(3):\n        if attempt(layers - 1):\n            return True\n    return False\n\nattempt(3)\nprint(calls)"
+   },
+   "output": "27",
+   "variants": [
+    {
+     "prompt": "Only the outer layer now makes 3 attempts. How many calls reach the last service?",
+     "choices": [
+      "3",
+      "27",
+      "5",
+      "9"
+     ],
+     "explain": "Choose the layer that knows whether it is useful to try again. The others pass the failure on at once.",
+     "code": {
+      "lang": "python",
+      "src": "calls = 0\n\ndef attempt(tries):\n    global calls\n    if not tries:\n        calls += 1\n        return False\n    for _ in range(tries[0]):\n        if attempt(tries[1:]):\n            return True\n    return False\n\nattempt([3, 1, 1])\nprint(calls)"
+     },
+     "output": "3"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The service is down, and called 3 times. What is the last answer?",
+   "choices": [
+    "failed",
+    "fast answer",
+    "OSError",
+    "None"
+   ],
+   "explain": "The third failure is still a real call. It is from the next one that the breaker answers by itself.",
+   "code": {
+    "lang": "python",
+    "src": "class Breaker:\n    def __init__(self):\n        self.fails = 0\n\n    def call(self, f):\n        if self.fails >= 3:\n            return \"fast answer\"\n        try:\n            result = f()\n            self.fails = 0\n            return result\n        except OSError:\n            self.fails += 1\n            return \"failed\"\n\ndef down():\n    raise OSError\n\nb = Breaker()\nfor _ in range(3):\n    r = b.call(down)\nprint(r)"
+   },
+   "output": "failed",
+   "variants": [
+    {
+     "prompt": "And with 5 calls?",
+     "choices": [
+      "fast answer",
+      "failed again",
+      "OSError",
+      "None"
+     ],
+     "explain": "The 4th and the 5th do not touch the sick service. In this version, nothing would ever try again: a real one lets a trial through after a pause.",
+     "code": {
+      "lang": "python",
+      "src": "class Breaker:\n    def __init__(self):\n        self.fails = 0\n\n    def call(self, f):\n        if self.fails >= 3:\n            return \"fast answer\"\n        try:\n            result = f()\n            self.fails = 0\n            return result\n        except OSError:\n            self.fails += 1\n            return \"failed\"\n\ndef down():\n    raise OSError\n\nb = Breaker()\nfor _ in range(5):\n    r = b.call(down)\nprint(r)"
+     },
+     "output": "fast answer"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "This program checks its settings at the start. What does it display?",
+   "choices": [
+    "2",
+    "1",
+    "0",
+    "80"
+   ],
+   "explain": "Both errors are given at once. A program that stops at the first makes you start again as many times as there are errors.",
+   "code": {
+    "lang": "python",
+    "src": "def load(env):\n    errors = []\n    if not env.get(\"DB_URL\"):\n        errors.append(\"no DB_URL\")\n    port = env.get(\"PORT\", \"\")\n    if not port.isdigit():\n        errors.append(\"bad PORT\")\n    return errors\n\nprint(len(load({\"PORT\": \"80a\"})))"
+   },
+   "output": "2",
+   "variants": [
+    {
+     "prompt": "The variable DEBUG has been set to \"False\" on the server. What does this program display?",
+     "choices": [
+      "debug on",
+      "debug off",
+      "False",
+      "None"
+     ],
+     "explain": "An environment variable is always text, and \"False\" is not empty. Convert when loading, with a list of accepted values. In production, a debug mode can show secrets.",
+     "code": {
+      "lang": "python",
+      "src": "env = {\"DEBUG\": \"False\"}\n\nif env[\"DEBUG\"]:\n    print(\"debug on\")\nelse:\n    print(\"debug off\")"
+     },
+     "output": "debug on"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "95 requests take 100 ms and 5 take 6 s. What does this program display?",
+   "choices": [
+    "395.0 95",
+    "100.0 95",
+    "395.0 100",
+    "6000.0 5"
+   ],
+   "explain": "The average is 395 ms, a time that nobody experienced: 95 visitors waited 100 ms, and 5 waited 6 s. The percentiles say so.",
+   "code": {
+    "lang": "python",
+    "src": "times = [100] * 95 + [6000] * 5\n\nmean = sum(times) / len(times)\nfast = sum(t < 300 for t in times)\nprint(mean, fast)"
+   },
+   "output": "395.0 95",
+   "variants": [
+    {
+     "prompt": "p95 of 100 values means: 95 are at or below. What does this program display?",
+     "choices": [
+      "100 6000",
+      "6000 6000",
+      "100 100",
+      "395 6000"
+     ],
+     "explain": "p95 seems perfect, and hides the 5% that suffer. Look at several percentiles, and at the volume: 1% of 10 million is 100,000 people.",
+     "code": {
+      "lang": "python",
+      "src": "times = [100] * 95 + [6000] * 5\ntimes.sort()\n\np95 = times[94]\np99 = times[98]\nprint(p95, p99)"
+     },
+     "output": "100 6000"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Objective: 99.9% of requests correct over 30 days, for 10 million requests. How many errors are allowed?",
+   "choices": [
+    "10,000",
+    "1,000",
+    "100,000",
+    "99,900"
+   ],
+   "explain": "0.1% of 10 million. A release that costs 6,000 uses 60% of the budget: we can continue, more carefully.",
+   "variants": [
+    {
+     "prompt": "In mid-month, the error budget is exhausted. What does it mean for the team?",
+     "choices": [
+      "Reliability first, risky releases wait",
+      "The service must be switched off until day 30",
+      "The objective must be reduced to 99% at once",
+      "The errors that follow no longer have any effect"
+     ],
+     "explain": "The rule was decided in a calm moment, with the business. Without such a consequence, the objective is only a figure on a wall."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A manager demands an objective of 100%. What do you answer?",
+   "choices": [
+    "Each extra 9 costs a lot, for a gain nobody sees",
+    "It is possible, by doubling the number of tests",
+    "It is possible, if nobody makes a mistake again",
+    "It is forbidden by the rules of web hosting firms"
+   ],
+   "explain": "The phone and the network of the visitor already fail more often than that. And 100% would forbid any release. Look for the level from which users complain.",
+   "variants": [
+    {
+     "prompt": "Which measure is the best base for an objective, for a shop?",
+     "choices": [
+      "The share of orders that succeed",
+      "The average use of the processors",
+      "The number of lines in the logs",
+      "The number of releases per week"
+     ],
+     "explain": "It describes what the customer experiences. The processor can be at 90% without any effect, or at 5% while everything is refused."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is the danger of this health check, used to restart the process?",
+   "choices": [
+    "If the partner is down, all will restart",
+    "The page is too fast for the supervisor",
+    "The database will be filled with SELECT 1",
+    "\"ok\" should be written in capital letters"
+   ],
+   "explain": "Restarting your program does not repair the partner. This check should only say: the process answers. The dependencies go in \"ready\", and only the indispensable ones.",
+   "code": {
+    "lang": "python",
+    "src": "@app.get(\"/alive\")\ndef alive():\n    db.execute(\"SELECT 1\")\n    partner.ping()\n    return \"ok\""
+   },
+   "variants": [
+    {
+     "prompt": "A program takes 40 s to load its model. This check says when to send it visitors. What do you think?",
+     "choices": [
+      "It is right: no traffic before it is ready",
+      "It is wrong: 503 will cause a new restart",
+      "It should always answer \"ok\" from the start",
+      "It should load the model again at each call"
+     ],
+     "explain": "\"Not ready\" removes it from the distribution, without killing it. If the same address were also used for \"alive\", it could be restarted in a loop, before the end of the 40 s.",
+     "code": {
+      "lang": "python",
+      "src": "model = None\n\n@app.get(\"/ready\")\ndef ready():\n    if model is None:\n        return \"loading\", 503\n    return \"ok\""
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "What is wrong in this program that a system will stop with SIGTERM?",
+   "choices": [
+    "A stop in the middle loses the job",
+    "The loop will never be able to stop",
+    "The queue will be emptied too fast",
+    "process() is called without a thread"
+   ],
+   "explain": "The job has left the queue, and has not been finished. Remove it only at the end, and listen to the signal to stop between two jobs.",
+   "code": {
+    "lang": "python",
+    "src": "def main():\n    while True:\n        job = queue.take()   # removed\n        process(job)       # 0 to 20 s"
+   },
+   "variants": [
+    {
+     "prompt": "Why does this version react better?",
+     "choices": [
+      "It finishes its job, then leaves the loop",
+      "It refuses the signal, and never stops",
+      "It stops at once, in the middle of a job",
+      "It sends the signal to the other processes"
+     ],
+     "explain": "The function only raises a flag. If a job lasts longer than the time allowed, the process is killed all the same: the job, still in the queue, will be taken again.",
+     "code": {
+      "lang": "python",
+      "src": "stopping = False\n\ndef on_term(number, frame):\n    global stopping\n    stopping = True\n\nsignal.signal(signal.SIGTERM, on_term)\nwhile not stopping:\n    job = queue.peek()\n    process(job)\n    queue.remove(job)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A new version sends messages in a new format. The workers are updated 5 minutes after the site. What happens?",
+   "choices": [
+    "The old workers fail on the new messages",
+    "The new messages wait until they are updated",
+    "The messages are translated by the queue itself",
+    "The site waits for the workers before starting"
+   ],
+   "explain": "First deploy code that reads both formats, everywhere. Then the one that writes the new one. In the opposite order, 5 minutes are enough for thousands of failures.",
+   "variants": [
+    {
+     "prompt": "You go back to the previous version after an hour. The new one has written orders with the status \"partial\". What do you fear?",
+     "choices": [
+      "The old code does not know this status",
+      "The old code will delete these orders",
+      "The database refuses the previous version",
+      "The hour will be counted twice in reports"
+     ],
+     "explain": "The code goes back, the data remain. Release first a version that knows how to read \"partial\", and only later one that writes it."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A calls B with a limit of 2 s. B calls C with a limit of 5 s. C is slow today. What happens?",
+   "choices": [
+    "B works for A, who has already left",
+    "C receives an order to stop from A",
+    "A waits 5 s, as B does, then succeeds",
+    "B answers in 2 s, whatever C is doing"
+   ],
+   "explain": "And A may retry, so B does the work twice. The limits must decrease on the way: 0.8 s for C, for example.",
+   "variants": [
+    {
+     "prompt": "The requests library is called without the argument timeout. How long can the program wait?",
+     "choices": [
+      "Without a limit, in the general case",
+      "30 seconds, the usual value of Python",
+      "2 minutes, as in most of the browsers",
+      "The time that the server has announced"
+     ],
+     "explain": "requests sets no limit by default. A silent partner can then keep your threads one after the other. Set one on each call."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Errors rise from 0.2% to 8%, four minutes after a release. What do you do first?",
+   "choices": [
+    "Go back to the previous version",
+    "Read the whole change, to find the bug",
+    "Add logs, then release a second time",
+    "Wait for an hour, to be sure of the trend"
+   ],
+   "explain": "The link is probable, and the way back is quick. If errors continue after it, the release was not the cause, and you have learned something.",
+   "variants": [
+    {
+     "prompt": "Before restarting a machine that behaves strangely, which minute do you take?",
+     "choices": [
+      "To save its logs and a memory snapshot",
+      "To rename the machine in the documentation",
+      "To write the complete report of the incident",
+      "To ask each customer what they have seen"
+     ],
+     "explain": "Restarting erases the evidence. If the harm is great, take the machine out of the traffic instead of restarting it: the users are served, and it can be examined."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"The incident is due to Karim, who launched the wrong command.\" What do you write instead?",
+   "choices": [
+    "Why did this command run without any check?",
+    "Karim must follow a training course quickly",
+    "Karim will not have access to the server again",
+    "An unfortunate error, which will not come back"
+   ],
+   "explain": "Another tired person would have done the same. A confirmation, a restricted right or a tried backup protects from everyone, including you.",
+   "variants": [
+    {
+     "prompt": "The review of an incident ends with 23 actions. What do you think?",
+     "choices": [
+      "Keep a few, with a name and a date",
+      "It is ideal: the more there are, the better",
+      "Remove the review, which is of no use",
+      "Give the 23 actions to the same person"
+     ],
+     "explain": "In a month, none of the 23 will have been done. Choose the two or three that would have avoided or shortened the incident the most."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A service uses 12 MB more every hour, with 4 GB available. When does it fall?",
+   "choices": [
+    "After about two weeks",
+    "After about two days",
+    "After about two months",
+    "After about two hours"
+   ],
+   "explain": "4,000 / 12 = 333 hours, 14 days. If you release each week, nobody sees it, until the holidays, when nobody releases.",
+   "variants": [
+    {
+     "prompt": "To cure this growth, a colleague restarts the service each night. What do you say?",
+     "choices": [
+      "Fine for tonight, but the cause must be found",
+      "Perfect: nothing remains to be done after this",
+      "Dangerous: a service must never be restarted",
+      "Useless: memory does not go down on restart"
+     ],
+     "explain": "The relief is real. But if the traffic triples, the leak will too, and one night will no longer be enough. Two snapshots compared will show what is piling up."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A flaw is announced as critical in a library that you use. What do you check first?",
+   "choices": [
+    "Whether you use the part that is concerned",
+    "Whether the library has a more modern name",
+    "Whether your competitors use the library too",
+    "Whether the flaw has already been in the press"
+   ],
+   "explain": "And whether an attacker can reach it. If so, update today. Otherwise, in the next grouped update: the version must still move forward.",
+   "variants": [
+    {
+     "prompt": "An update was published 40 minutes ago by a package you use. Except for an urgent flaw, what do you do?",
+     "choices": [
+      "Wait for a few days before installing it",
+      "Install it at once on all of the machines",
+      "Remove the package, since it changes often",
+      "Copy its new code without reading any of it"
+     ],
+     "explain": "A stolen account sometimes publishes a trapped version, often spotted within hours or days. A waiting period, and a lock file with fingerprints, protect you."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two builds of the same source, a month apart, behave differently. Which cause do you look for first?",
+   "choices": [
+    "A dependency without a fixed version",
+    "A comment modified in the source",
+    "A different name for the two images",
+    "A longer time for the second build"
+   ],
+   "explain": "\"requests>=2\" does not mean the same thing in both months. An indirect dependency is enough. The lock file fixes them all.",
+   "variants": [
+    {
+     "prompt": "The team builds the program once for tests, then again for production. What do you suggest?",
+     "choices": [
+      "Build once, and send the same object",
+      "Build three times, and compare them",
+      "Test directly on the production server",
+      "Build by hand, to check each of the steps"
+     ],
+     "explain": "What was tested must be what leaves. Only the settings change from one place to another."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "During an incident, the logs of 4 services contain 2 million lines. How do you find the request of one customer?",
+   "choices": [
+    "By an identifier passed from service to service",
+    "By reading the lines around the time indicated",
+    "By searching for the customer’s name everywhere",
+    "By adding up the errors of the four services"
+   ],
+   "explain": "It is created at the entrance, and written on each line. Names in the logs would raise a problem of privacy, and would not be on every line.",
+   "variants": [
+    {
+     "prompt": "A page takes 1.8 s, and each service says it answers in 40 ms. What shows where the time goes?",
+     "choices": [
+      "A trace of the complete request",
+      "The average of the four services",
+      "The list of the errors of the day",
+      "The processor use of the machines"
+     ],
+     "explain": "It will perhaps show 38 calls of 40 ms, one after the other: 1.5 s. Each service is telling the truth, and none sees the whole."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The release of 14:00",
+   "scenario": "Greta’s shop, 500 orders per hour. The new version leaves for 5% of the traffic at 14:00. At 14:10, the dashboard shows:",
+   "steps": [
+    {
+     "prompt": "Which line worries you the most?",
+     "choices": [
+      "The orders",
+      "The errors",
+      "The p95",
+      "The requests"
+     ],
+     "feedback": "5% of the traffic should have given about 4 orders. Errors and times are almost normal: the page is displayed, and the purchase does not work."
+    },
+    {
+     "prompt": "Are 0 orders instead of about 4 a proof?",
+     "choices": [
+      "No, but enough to stop and look",
+      "Yes: the probability is exactly zero",
+      "No: we must first send 50% of the traffic",
+      "Yes, as errors have also gone up"
+     ],
+     "feedback": "With 4 expected, 0 comes out by chance about 2 times in 100. The cost of stopping is small, that of continuing is not."
+    },
+    {
+     "prompt": "What do you do?",
+     "choices": [
+      "Everyone on the old one, then investigate",
+      "The new one for everyone, to have more data",
+      "Both for a week, to measure more precisely",
+      "A correction released directly to everyone"
+     ],
+     "feedback": "One minute to relieve the customers. Then: the button did not send the form on certain phones. No server could see an error."
+    }
+   ],
+   "explain": "Technical measurements say that the machine is running. Only a business measurement says that it is useful.",
+   "code": {
+    "lang": "python",
+    "src": "           old      new\nrequests   11,400   600\nerrors     0.3 %    0.5 %\np95        210 ms   220 ms\norders     79       0"
+   },
+   "variants": [
+    {
+     "scenario": "A week later, the corrected version leaves for 5%. At 14:10, one error: 1 on 600 requests, compared with 0.3% on the old one. Greta’s colleague wants to stop everything.",
+     "steps": [
+      {
+       "prompt": "What is the rate of errors of the new one?",
+       "choices": [
+        "About 0.17%",
+        "About 1.7%",
+        "About 0.3%",
+        "About 0.01%"
+       ],
+       "feedback": "1 / 600. It is even less than 34 / 11,400 = 0.3%. A single error proves nothing, in one direction or the other."
+      },
+      {
+       "prompt": "What do you suggest?",
+       "choices": [
+        "Continue at 5%, for the time planned",
+        "Go back, since an error has occurred",
+        "Send it to everyone, since it is better",
+        "Remove the measurement of the errors"
+       ],
+       "feedback": "The orders are as expected. With so few requests, no small difference can be seen: wait for the volume decided beforehand, then go up to 25%."
+      },
+      {
+       "prompt": "How do you avoid having this debate at each release?",
+       "choices": [
+        "Write the stop criteria beforehand",
+        "Let the oldest of the team decide",
+        "Vote during each of the releases",
+        "Release only when nobody is there"
+       ],
+       "feedback": "\"Stop if errors exceed twice the old one on 2,000 requests, or if orders fall by half.\" A machine can then apply it."
+      }
+     ],
+     "explain": "The same reaction to 0 orders and to 1 error would have been wrong once out of two.",
+     "code": {
+      "lang": "python",
+      "src": "           old      new\nrequests   11,400   600\nerrors     34       1\norders     80       4"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The partner who coughs",
+   "scenario": "Partner P handles 400 requests per second, and receives 300. At 11:00, it slows down for a minute.\n\nTwo hours later, it is still down, although its problem lasted only a minute.",
+   "steps": [
+    {
+     "prompt": "If all the attempts fail, how many requests per second does it receive?",
+     "choices": [
+      "2,700",
+      "900",
+      "1,800",
+      "300"
+     ],
+     "feedback": "300 × 3 × 3. Nearly 7 times what it can handle: it cannot recover, even once cured."
+    },
+    {
+     "prompt": "What do you do immediately?",
+     "choices": [
+      "Cut most of the calls, then reopen slowly",
+      "Add three attempts, as it often fails now",
+      "Double the number of machines of the site",
+      "Wait for the partner to recover by itself"
+     ],
+     "feedback": "Your own traffic keeps it down. 10% of the calls, then 30, then all: it recovers in a few minutes."
+    },
+    {
+     "prompt": "What do you change afterwards?",
+     "choices": [
+      "One layer that retries, with random pauses",
+      "A pause of exactly one second for everyone",
+      "No more attempts anywhere, and no time limit",
+      "Nine attempts in one single layer instead"
+     ],
+     "feedback": "One second for everyone would send all the requests together, at the same moment. Chance spreads them out. Add a circuit breaker for the long failures."
+    }
+   ],
+   "explain": "A failure of one minute became one of two hours, and it was the remedy that maintained it.",
+   "code": {
+    "lang": "python",
+    "src": "# site:   3 attempts, no pause\n# server: 3 attempts, no pause\n# partner: 400/s at most"
+   },
+   "variants": [
+    {
+     "scenario": "A second partner supplies the \"similar products\" displayed at the bottom of each page. This morning, it answers in 25 s, without any error. The entire site is slow, even the payment.",
+     "steps": [
+      {
+       "prompt": "Why is the payment slow too?",
+       "choices": [
+        "The 60 threads are all waiting for the partner",
+        "The payment also displays the similar products",
+        "The partner uses the same database as the site",
+        "Payments are always slower in the early morning"
+       ],
+       "feedback": "With 10 pages per second, the 60 threads are taken in 6 seconds. The next ones wait, whatever they ask for."
+      },
+      {
+       "prompt": "Would a circuit breaker that counts errors have helped?",
+       "choices": [
+        "No: there is no error, only slowness",
+        "Yes: it opens as soon as it takes 25 s",
+        "Yes, provided it counts up to three",
+        "No: a breaker only works for payments"
+       ],
+       "feedback": "First set a time limit: 300 ms. Slowness then becomes an error, which the breaker can count."
+      },
+      {
+       "prompt": "What does the page display without this partner?",
+       "choices": [
+        "The product, without the similar ones",
+        "An error page, asking to come back",
+        "The similar products of another page",
+        "A white page for at most 25 seconds"
+       ],
+       "feedback": "Nobody came for this block. And give it only 10 places out of 60: its failures will no longer reach the payment."
+      }
+     ],
+     "explain": "A partner that says no is easy to handle. The one that does not answer takes everything.",
+     "code": {
+      "lang": "python",
+      "src": "def product_page(id):\n    p = db.get(id)\n    similar = partner.similar(id)\n    return render(p, similar)\n\n# 60 threads for the whole site"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The night of the certificate",
+   "scenario": "3:12, all payments fail. Anouk is woken up. After 10 minutes, she notices that a setting has changed in the release of 18:00.\n\n40 payments per hour at night, 900 in the morning.",
+   "steps": [
+    {
+     "prompt": "What does Anouk do first?",
+     "choices": [
+      "Go back to version 213, and check",
+      "Look for who made the release at 18:00",
+      "Correct the setting, and release 215",
+      "Write the report while it is fresh"
+     ],
+     "feedback": "A known, tried move that takes 3 minutes. A new release at 3:30, alone and tired, can add a second incident."
+    },
+    {
+     "prompt": "Why did the error only appear at 3:00?",
+     "choices": [
+      "The settings were not checked at the start",
+      "The customers do not buy anything before 3:00",
+      "Version 214 was installed at 3:00 precisely",
+      "The alerts are switched off during the evening"
+     ],
+     "feedback": "The bad value slept for 9 hours. Checked at the start, it would have prevented release 214 from starting, in front of its author, at 18:00."
+    },
+    {
+     "prompt": "Payments work again. What does she do before going back to sleep?",
+     "choices": [
+      "Note the times, keep the logs, inform",
+      "Look for the deep cause until 8:00",
+      "Delete the logs, which are now useless",
+      "Release 215 with several corrections"
+     ],
+     "feedback": "Five lines are enough: what happened, what was done, what remains fragile. The analysis will be better with other people, tomorrow."
+    }
+   ],
+   "explain": "At night, we relieve and we note. Understanding is a daytime job.",
+   "code": {
+    "lang": "python",
+    "src": "18:00  release 214\n03:00  daily job reloads settings\n03:12  alert: payments 0 %"
+   },
+   "variants": [
+    {
+     "scenario": "The next day, the review meeting. The first version of the report is one sentence.",
+     "steps": [
+      {
+       "prompt": "What is this report missing?",
+       "choices": [
+        "Why nothing stopped this error for 9 hours",
+        "The exact number of the line that Dario wrote",
+        "The name of the manager who hired Dario",
+        "The list of all the errors Dario has ever made"
+       ],
+       "feedback": "Everyone will write a wrong key one day. The useful question concerns the path that let it through."
+      },
+      {
+       "prompt": "Which action would have avoided this night?",
+       "choices": [
+        "The start is refused if the key is invalid",
+        "A reminder sent to the team every Monday",
+        "An approval of each release by two managers",
+        "A ban on changing settings after 18:00"
+       ],
+       "feedback": "A small call to the payment service at the start, or during the release. It works for all, even on days of fatigue."
+      },
+      {
+       "prompt": "How do you know that this action is effective?",
+       "choices": [
+        "Try a release with a wrong key, on purpose",
+        "Wait for a year without any payment incident",
+        "Ask Dario whether he will be more careful",
+        "Count the number of pages in the report"
+       ],
+       "feedback": "In the test environment: the start must be refused, with a clear message. An action that has not been tried is a hope."
+      }
+     ],
+     "explain": "A good review makes the next error harmless. A bad one makes it secret.",
+     "code": {
+      "lang": "python",
+      "src": "Cause: Dario wrote a wrong key.\nAction: Dario must be more careful."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The jobs that disappear",
+   "scenario": "Pavel’s program converts videos. Each release, a few videos remain \"in progress\" forever.\n\n8 releases per week, 4 workers, videos that last up to 10 minutes. The system waits 30 s after SIGTERM, then kills.",
+   "steps": [
+    {
+     "prompt": "How many videos can be lost each week?",
+     "choices": [
+      "Up to 32",
+      "Up to 8",
+      "Up to 4",
+      "Up to 300"
+     ],
+     "feedback": "8 releases × 4 workers: each worker can be in the middle of one. The customers wait without a message."
+    },
+    {
+     "prompt": "Is waiting 30 s, then finishing, enough here?",
+     "choices": [
+      "No: a video can last up to 10 minutes",
+      "Yes: 30 seconds are enough for any job",
+      "Yes, if the four workers stop together",
+      "No: SIGTERM cannot be received in Python"
+     ],
+     "feedback": "Extending the time to 15 minutes would make each release slow, and would protect neither from a crash nor from a power cut."
+    },
+    {
+     "prompt": "What makes the loss impossible?",
+     "choices": [
+      "The job leaves the queue only once done",
+      "A log written at the start of each video",
+      "A release at night, when there are fewer",
+      "A second worker that does the same video"
+     ],
+     "feedback": "The queue lends the job for a time. Without news, it gives it to someone else. The conversion must therefore be able to be done twice without damage."
+    }
+   ],
+   "explain": "Stopping gracefully is polite. Being able to be stopped at any time is solid.",
+   "code": {
+    "lang": "python",
+    "src": "while True:\n    job = queue.pop()\n    convert(job)      # up to 10 min\n    job.done()"
+   },
+   "variants": [
+    {
+     "scenario": "Pavel has changed the queue: a job that is not confirmed after 5 minutes is given to another worker.\n\nNow, long videos are converted several times at once, and the bill has doubled.",
+     "steps": [
+      {
+       "prompt": "What is happening?",
+       "choices": [
+        "The loan ends before the longest videos do",
+        "The confirmation is sent before the conversion",
+        "The queue has too many workers for the videos",
+        "The videos are cut into pieces of five minutes"
+       ],
+       "feedback": "At 5 minutes, the queue believes that the worker is dead. A second one starts, then a third at 10 minutes."
+      },
+      {
+       "prompt": "What is the best correction?",
+       "choices": [
+        "Extend the loan while the worker is advancing",
+        "Convert the videos faster, in 5 minutes at most",
+        "Remove the time limit of the loan completely",
+        "Refuse all of the videos longer than 5 minutes"
+       ],
+       "feedback": "Every minute, the worker says \"still here\". If it dies, the loan ends quickly. A fixed loan of 15 minutes also works, but makes a true failure wait 15 minutes. Without a limit, we return to the first problem."
+      },
+      {
+       "prompt": "Two workers all the same finish the same video. What must be true?",
+       "choices": [
+        "The second result replaces the first safely",
+        "The second one deletes the video of the first",
+        "The customer receives two different videos",
+        "The first one must be punished by the queue"
+       ],
+       "feedback": "Same destination name, written then renamed, and a single invoice per job. \"At least once\" requires that twice be without effect."
+      }
+     ],
+     "explain": "Lending too long delays the repair, lending too short doubles the work. The heartbeat avoids choosing.",
+     "code": {
+      "lang": "python",
+      "src": "job = queue.lend(minutes=5)\nconvert(job)          # up to 10 min\nqueue.confirm(job)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "What is happening since Tuesday?",
+   "scenario": "Since Tuesday, 2% of the customers have been complaining: \"the page never loads\". The average response time has moved from 180 to 195 ms. The team concludes that all is well.",
+   "steps": [
+    {
+     "prompt": "Which figure agrees with the customers?",
+     "choices": [
+      "The p99, multiplied by 24",
+      "The average, up by 8%",
+      "The p50, down by 6%",
+      "The p95, down by 4%"
+     ],
+     "feedback": "At least 1% of requests take almost 10 s. As a customer opens several pages, more than 1% of the customers meet one."
+    },
+    {
+     "prompt": "Why did the average say almost nothing?",
+     "choices": [
+      "A few very slow ones drown in the rest",
+      "It was calculated on only part of Tuesday",
+      "It does not take into account the requests",
+      "It is always higher than the p99 anyway"
+     ],
+     "feedback": "It mixes faster visitors and others who no longer get anything. Two opposite movements cancel each other."
+    },
+    {
+     "prompt": "How do you find what these requests have in common?",
+     "choices": [
+      "Compare traces of slow and normal ones",
+      "Restart all of the servers, one by one",
+      "Calculate the average on another day",
+      "Ask the customers to change computers"
+     ],
+     "feedback": "Same country, same product, same server? A trace shows the step that lasts: here, for customers with more than 500 orders, a query without a suitable index."
+    }
+   ],
+   "explain": "Look at the end of the curve: this is where the people who write to you are.",
+   "code": {
+    "lang": "python",
+    "src": "            Mon     Tue\naverage     180     195\np50         170     160\np95         260     250\np99         400     9,800"
+   },
+   "variants": [
+    {
+     "scenario": "Following this, the team created 140 alerts. The person on duty received 61 of them last night. Only one required action, and it was seen 50 minutes late.",
+     "steps": [
+      {
+       "prompt": "Which of these alerts should wake someone up?",
+       "choices": [
+        "Orders at 0 for 10 minutes",
+        "The processor above 70%",
+        "One error in the log",
+        "The disk above 60%"
+       ],
+       "feedback": "It says that customers are affected, now, and that something must be done. The others are clues, to be read in the daytime."
+      },
+      {
+       "prompt": "What do you do with \"disk > 60%\"?",
+       "choices": [
+        "A message in the day, with the estimated date",
+        "An alarm at night, with a louder ringtone",
+        "Nothing: a disk never fills up completely",
+        "The same alert, but from 10% of the disk"
+       ],
+       "feedback": "\"Full in 12 days\" can be handled on Monday. If the disk will be full in 2 hours, then yes, wake someone up."
+      },
+      {
+       "prompt": "Which rule do you adopt for a new night alert?",
+       "choices": [
+        "An effect on users, and something to do",
+        "A threshold chosen on the first day of use",
+        "A number of alerts that is equal for each one",
+        "A technical cause, whatever its real effect"
+       ],
+       "feedback": "If the person can only look and go back to bed, it is not an alert. Review each month those that were for nothing, and delete them."
+      }
+     ],
+     "explain": "Too few measurements, and you see nothing. Too many alerts, and you no longer look.",
+     "code": {
+      "lang": "python",
+      "src": "alert: CPU > 70 %          (31 times)\nalert: 1 error in the log  (22)\nalert: disk > 60 %         (7)\nalert: orders at 0 for 10 min  (1)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three years without an update",
+   "scenario": "Noor takes over a service. 74 dependencies, none updated for three years. A scanner announces 19 flaws, 4 of them \"critical\".",
+   "steps": [
+    {
+     "prompt": "Which ones do you deal with first?",
+     "choices": [
+      "imagelib, if users send images, and webserver",
+      "testkit, since tests are run several times a day",
+      "xmltool, because it is called critical by the tool",
+      "The four at the same time as the 70 other packages"
+     ],
+     "feedback": "An attacker can reach them from outside. The two others will follow, without urgency: check that nothing calls xmltool, not even another library."
+    },
+    {
+     "prompt": "How do you update imagelib, which is three major versions behind?",
+     "choices": [
+      "Alone, step by step, with tests of real images",
+      "With the 73 others, in a single large release",
+      "Directly in production, since it is so urgent",
+      "By copying the corrected line in the old version"
+     ],
+     "feedback": "One change at a time: if something breaks, we know what. In the meantime, limiting the size and the formats accepted reduces the risk."
+    },
+    {
+     "prompt": "And so that it does not start again?",
+     "choices": [
+      "A small group each week, tested automatically",
+      "A complete update of everything every 3 years",
+      "A ban on adding any dependency from now on",
+      "A scanner that is run again in three years"
+     ],
+     "feedback": "Moving forward by one version takes ten minutes. By three years, weeks. Take the opportunity to remove the dependencies that are no longer used."
+    }
+   ],
+   "explain": "A scanner gives a list. The order comes from one question: who can reach it?",
+   "code": {
+    "lang": "python",
+    "src": "4 critical flaws:\nimagelib   opens a trapped image\nxmltool    not called by our code\nwebserver  request too long\ntestkit    used in tests only"
+   },
+   "variants": [
+    {
+     "scenario": "Noor has set up automatic updates: any new version that passes the tests goes straight to production.\n\nOn Thursday, a small package publishes a version that sends environment variables to an unknown server. It stays online for 5 hours.",
+     "steps": [
+      {
+       "prompt": "Why did the tests see nothing?",
+       "choices": [
+        "Everything works: the theft makes no noise",
+        "Tests are never run on small packages",
+        "The tests check only the environment variables",
+        "The package was removed before the test"
+       ],
+       "feedback": "The malicious code does its work in addition to the normal one. Tests check that the functions work, not what else is happening."
+      },
+      {
+       "prompt": "What would have protected Noor the best here?",
+       "choices": [
+        "Exact versions, fingerprints, and a few days’ delay",
+        "A greater number of tests on the package of colors",
+        "A larger server, on which the packages are isolated",
+        "A shorter name for the environment variables used"
+       ],
+       "feedback": "The trapped version was withdrawn after 5 hours. With a delay of a few days, it would never have been proposed. Urgent flaws go through a quick route, with a reading."
+      },
+      {
+       "prompt": "The version ran for 3 hours in production. What do you do?",
+       "choices": [
+        "Replace all secrets that it could have read",
+        "Return to the previous version, and that is all",
+        "Wait to see whether someone uses the secrets",
+        "Delete the logs of the server for these 3 hours"
+       ],
+       "feedback": "Going back stops the leak, but the copied keys still open the doors. Change them, look at their recent use, and warn those who must be warned."
+      }
+     ],
+     "explain": "Never updating is dangerous, updating blindly too. The rhythm lies between the two.",
+     "code": {
+      "lang": "python",
+      "src": "# requirements, without a lock file\ncolors-log>=1.2\nwebserver>=4\nimagelib>=9"
+     }
+    }
+   ]
+  }
+ ]
+}

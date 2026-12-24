@@ -1,0 +1,1139 @@
+{
+ "unit": {
+  "id": "py-legacy-1",
+  "subjectId": "python",
+  "topic": "avance",
+  "world": "python-w6",
+  "title": "Taking over an old project",
+  "description": "Expert level: reading, tests before changes, gradual replacement, debt, dependencies, reviews, AI code and decisions with incomplete information"
+ },
+ "cards": [
+  {
+   "slug": "fence-before-removal",
+   "level": "avance",
+   "term": "The fence in the field",
+   "definition": "You find a fence across a path, and do not know why: do not remove it before you know (this is called Chesterton’s fence). A strange line of code often answers an incident. Look for the reason in the history, the tickets, the tests. If it has disappeared, then remove.",
+   "example": "time.sleep(2) without a comment: the supplier refused two calls in a row, in 2021.",
+   "alts": [
+    "Understanding why something strange exists before deleting it."
+   ]
+  },
+  {
+   "slug": "follow-one-request",
+   "level": "avance",
+   "term": "Follow a single request",
+   "definition": "To discover a large program, do not read the files in order. Choose one real action, an order for example, and follow it from the entrance to the database, with the debugger if necessary. Then look at the tables: data often explain a system better than its code.",
+   "example": "Day 1: \"what happens when a customer clicks on Pay?\"",
+   "alts": [
+    "Exploring unknown code along one path of use, from the entry point to the stored data."
+   ]
+  },
+  {
+   "slug": "characterization-test",
+   "level": "avance",
+   "term": "Characterization test",
+   "definition": "Before touching code without tests, record what it does today, including what seems wrong. It is not a judgment, but a photograph: if your change modifies a result, you will know. Bugs found on the way are noted, and corrected separately.",
+   "example": "price(3, \"B\") returns 41.7: we write 41.7, even without understanding.",
+   "alts": [
+    "Pinning down the current results of old code before modifying it."
+   ]
+  },
+  {
+   "slug": "seam",
+   "level": "avance",
+   "term": "Seam",
+   "definition": "A place where one can change what the program does without modifying the code at that place: an argument, a function that can be replaced, a configuration. It is where the first test slips in. If there is none, create one with the smallest possible change.",
+   "example": "def report(send=smtp_send): the test gives its own send.",
+   "alts": [
+    "A point in old code through which a replacement part can be inserted."
+   ]
+  },
+  {
+   "slug": "new-code-beside",
+   "level": "avance",
+   "term": "New code beside the old",
+   "definition": "When you must add a rule to a function of 600 lines without tests, write the rule in a new function, tested, and call it with one line. The old one does not become clean, but it does not get worse.",
+   "example": "total = apply_loyalty(total, customer), one line in the middle of the 600.",
+   "alts": [
+    "Adding behavior in a separate tested function called from the untested one."
+   ]
+  },
+  {
+   "slug": "gradual-replacement",
+   "level": "avance",
+   "term": "Gradual replacement",
+   "definition": "Put a door in front of the old system, and move the functions behind it one by one to the new one. At each step, everything works, and you can stop. You must really finish and switch off the old one: two half systems cost more than one bad one.",
+   "example": "Month 1: invoices. Month 2: returns. Month 9: the old server is switched off.",
+   "alts": [
+    "Replacing a system piece by piece behind a common entrance, rather than at once."
+   ]
+  },
+  {
+   "slug": "risk-of-rewriting",
+   "level": "avance",
+   "term": "Risk of the great rewrite",
+   "definition": "Starting again from zero seems faster because we forget everything the old one knows how to do: hundreds of special cases, learned from incidents. Meanwhile, it continues to change, and nothing is delivered. Reserve it for what is small, or truly dead.",
+   "example": "Planned for 6 months, delivered after 20, with 60 rules missing.",
+   "alts": [
+    "Underestimating what an old system does when deciding to begin again from scratch."
+   ]
+  },
+  {
+   "slug": "structure-or-behavior",
+   "level": "avance",
+   "term": "Structure or behavior, never both",
+   "definition": "Changing the form of the code and changing what it does are two separate jobs, in two separate changes. The first must modify no result, and can be long. The second is short, and is read carefully. Mixed, nobody can check them.",
+   "example": "Change 1: move, 400 lines, identical results. Change 2: 3 lines, new rate.",
+   "alts": [
+    "Separating refactoring from changes to what the program does."
+   ]
+  },
+  {
+   "slug": "interest-on-debt",
+   "level": "avance",
+   "term": "Interest on the debt",
+   "definition": "Ugly code that nobody modifies costs nothing. Debt is measured by what it adds to each change: hours, errors, fear. To convince, show this interest, and not the ugliness. And repay first where you go most often.",
+   "example": "\"Each new country: 6 days instead of 1. We add 8 per year.\"",
+   "alts": [
+    "Evaluating poor code by the extra cost it adds to ongoing work."
+   ]
+  },
+  {
+   "slug": "where-it-changes",
+   "level": "avance",
+   "term": "Where it changes the most",
+   "definition": "In general, a small part of the files receives most of the changes. The history shows it. Cross it with bugs: a complex file, modified each week and often broken, is the first one to be improved. The others can wait.",
+   "example": "12 files out of 900 contain 41% of the corrections of the year.",
+   "alts": [
+    "Using version history to find the few files where improvement will pay off."
+   ]
+  },
+  {
+   "slug": "proof-of-dead-code",
+   "level": "avance",
+   "term": "Proof that code is dead",
+   "definition": "Not finding a call in the project is not enough: Python can call by name, and other programs too. Add a log, wait for a complete cycle, closing of the year included, then delete. The history keeps everything: no need to put it in comments.",
+   "example": "getattr(handlers, f\"on_{kind}\") calls functions that no search will find.",
+   "alts": [
+    "Showing that nothing uses a function any more before removing it."
+   ]
+  },
+  {
+   "slug": "health-of-a-dependency",
+   "level": "avance",
+   "term": "Health of a dependency",
+   "definition": "Last version, number of maintainers, answers to flaws, compatibility with your Python. A project that is calm because it is finished is not an abandoned one. If it is: replace it, take over a copy with the cost that goes with it, or live without it. Decide before the emergency.",
+   "example": "No version for 4 years, 1 maintainer, does not install on Python 3.14.",
+   "alts": [
+    "Judging whether an external package will still be reliable in the coming years."
+   ]
+  },
+  {
+   "slug": "one-major-step",
+   "level": "avance",
+   "term": "One major version at a time",
+   "definition": "Going from 2 to 5 in a single leap mixes three series of changes. Go through 3, then 4: read the notes of each one, deal with the warnings, release. Never at the same time as another change. The warnings of version n announce what n+1 will remove.",
+   "example": "Framework 3.2, then 4.2, then 5.2, each in production for two weeks.",
+   "alts": [
+    "Upgrading in stages so as to know which step caused a problem."
+   ]
+  },
+  {
+   "slug": "end-of-python-support",
+   "level": "avance",
+   "term": "End of support of a Python",
+   "definition": "Each version of Python receives security corrections for about five years. Then, nothing more, and libraries abandon it too. Python 3.10 stopped in October 2026, 3.11 will stop in October 2027. Plan the move a year before, starting with the libraries that block.",
+   "example": "On 3.11 today: test 3.13 or 3.14 now, not in September 2027.",
+   "alts": [
+    "Knowing when an interpreter version stops getting security fixes and preparing for it."
+   ]
+  },
+  {
+   "slug": "run-side-by-side",
+   "level": "avance",
+   "term": "Run side by side",
+   "definition": "Give the same inputs to the old and to the new one, only use the answer of the old, and compare. The differences show the forgotten rules, before the customers do. Beware of effects: the new one must neither pay, nor send, nor write in the same place.",
+   "example": "1 million invoices compared: 212 differences, from 3 forgotten rules.",
+   "alts": [
+    "Checking a replacement on real traffic without yet using its answers."
+   ]
+  },
+  {
+   "slug": "what-a-review-looks-for",
+   "level": "avance",
+   "term": "What a review looks for",
+   "definition": "First: does this change solve the right problem, and what can go wrong? Then data, security, errors, tests. Style is for the tools. A change of 1,500 lines is not really read: ask for it to be divided. Say what is blocking, and what is only a preference.",
+   "example": "\"Blocking: the refund can leave twice. Preference: this name.\"",
+   "alts": [
+    "Directing the reading of a change towards risks rather than appearance."
+   ]
+  },
+  {
+   "slug": "review-of-ai-code",
+   "level": "avance",
+   "term": "Reviewing code written by an AI",
+   "definition": "It is often clean and convincing, even when it is wrong. Check what it cannot know: your rules, your data, your limits. Check that the functions and packages exist. Beware of tests written by the same one, which confirm its error. You sign it: if you cannot explain it, do not merge.",
+   "example": "A package with a plausible name that does not exist, or that someone has just created.",
+   "alts": [
+    "Checking generated code against the needs, sources and constraints the tool did not know."
+   ]
+  },
+  {
+   "slug": "evidence-before-opinion",
+   "level": "avance",
+   "term": "Evidence before opinion",
+   "definition": "\"It is slow\", \"nobody uses it\", \"this library is bad\": before changing, look for a figure or a fact. And say in advance which result would make you change your mind. Otherwise, one always finds what confirms.",
+   "example": "\"Nobody uses the export\": 340 downloads this month.",
+   "alts": [
+    "Basing a technical decision on an observation that could contradict it."
+   ]
+  },
+  {
+   "slug": "cheapest-experiment",
+   "level": "avance",
+   "term": "Cheapest experiment",
+   "definition": "With insufficient information, do not guess and do not wait: look for the smallest attempt that removes the greatest doubt. Two days on the most difficult part are worth more than two weeks of plan. Fix the duration, and throw the trial code away.",
+   "example": "\"Can the new database read our 9 TB in time?\" One day, on 1% of it.",
+   "alts": [
+    "Reducing uncertainty with a short, limited trial before committing."
+   ]
+  },
+  {
+   "slug": "knowledge-in-one-head",
+   "level": "avance",
+   "term": "Knowledge in one head",
+   "definition": "If a single person knows how to release, repair or bill, a holiday becomes a risk. Work in pairs, have someone else do it with the documentation, and correct what is missing. The good question before a departure: what do you do that nobody sees?",
+   "example": "The monthly closing depends on a script on Lea’s laptop.",
+   "alts": [
+    "Reducing dependence on one person by sharing and testing what they know."
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "kind": "qcm",
+   "prompt": "An old function has no test. What does this first test record?",
+   "choices": [
+    "26.0",
+    "27.0",
+    "30.0",
+    "26.1"
+   ],
+   "explain": "30 × 0.9 - 1. We do not know whether removing 1 after the discount is wanted. We write 26.0, and ask the question separately.",
+   "code": {
+    "lang": "python",
+    "src": "def price(n, code):\n    p = n * 10\n    if code == \"B\":\n        p = p * 0.9\n    if n > 2:\n        p = p - 1\n    return p\n\nprint(price(3, \"B\"))"
+   },
+   "output": "26.0",
+   "variants": [
+    {
+     "prompt": "Someone \"cleaned\" the function by changing the order. What does it return now?",
+     "choices": [
+      "26.1",
+      "26.0",
+      "27.0",
+      "30.0"
+     ],
+     "explain": "(30 - 1) × 0.9 = 26.1. The new form is just as clear, and customers pay 10 cents more. The characterization test would have turned red.",
+     "code": {
+      "lang": "python",
+      "src": "def price(n, code):\n    p = n * 10\n    if n > 2:\n        p = p - 1\n    if code == \"B\":\n        p = p * 0.9\n    return round(p, 2)\n\nprint(price(3, \"B\"))"
+     },
+     "output": "26.1"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A search finds no call to on_refund(). What does this program display?",
+   "choices": [
+    "refund",
+    "sale",
+    "KeyError",
+    "None"
+   ],
+   "explain": "The name is built while running. Deleting on_refund() because \"nobody calls it\" would break refunds. A log proves more than a search.",
+   "code": {
+    "lang": "python",
+    "src": "def on_sale(x): return \"sale\"\ndef on_refund(x): return \"refund\"\n\ndef handle(kind, x):\n    return globals()[\"on_\" + kind](x)\n\nprint(handle(\"refund\", 1))"
+   },
+   "output": "refund",
+   "variants": [
+    {
+     "prompt": "In this seam, the test gives its own function. What is displayed?",
+     "choices": [
+      "['Total: 42']",
+      "['no network']",
+      "[]",
+      "OSError"
+     ],
+     "explain": "One default argument: production does not change by a single line, and the test finally sees what would have been sent.",
+     "code": {
+      "lang": "python",
+      "src": "def smtp_send(text):\n    raise OSError(\"no network\")\n\ndef report(total, send=smtp_send):\n    send(f\"Total: {total}\")\n\nsent = []\nreport(42, send=sent.append)\nprint(sent)"
+     },
+     "output": "['Total: 42']"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The old and the new calculation are compared. How many differences are there?",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "explain": "On three round amounts, all is well. The examples that come to mind are rarely those that reveal something.",
+   "code": {
+    "lang": "python",
+    "src": "def old(x): return x * 20 // 100\ndef new(x): return round(x * 0.2)\n\ndiff = [x for x in (100, 200, 300)\n        if old(x) != new(x)]\nprint(len(diff))"
+   },
+   "output": "0",
+   "variants": [
+    {
+     "prompt": "This time, we compare all the amounts from 0 to 9. How many differences are there?",
+     "choices": [
+      "4",
+      "0",
+      "2",
+      "10"
+     ],
+     "explain": "3, 4, 8 and 9: the old one always rounds down, the new one to the nearest. Which one is right? The rule will say. In the meantime, the old one is what customers know.",
+     "code": {
+      "lang": "python",
+      "src": "def old(x): return x * 20 // 100\ndef new(x): return round(x * 0.2)\n\ndiff = [x for x in range(10)\n        if old(x) != new(x)]\nprint(len(diff))"
+     },
+     "output": "4"
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Above a calculation, you find time.sleep(2), without a comment. Removing it would save 2 s per order. What do you do first?",
+   "choices": [
+    "Look in the history for why it was added",
+    "Remove it, and see if someone complains",
+    "Replace it with time.sleep(1), to be careful",
+    "Leave it there for ever, without asking"
+   ],
+   "explain": "Perhaps a supplier that refuses calls that are too close together. If the reason has disappeared, remove it and say so in the message.",
+   "variants": [
+    {
+     "prompt": "The history says only \"fix\", 6 years ago, by someone who has left. What next?",
+     "choices": [
+      "Remove it for 1% of the traffic, and watch",
+      "Consider that it is useless, and remove it",
+      "Consider that it is sacred, and leave it",
+      "Rewrite the entire function around it"
+     ],
+     "explain": "Without written evidence, make the smallest observable trial, that can be undone. And write what you have learned, for the next person."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "First day on a program of 300,000 lines. Where do you begin?",
+   "choices": [
+    "Follow one real action from end to end",
+    "Read the files in the alphabetical order",
+    "Rewrite the part that looks the ugliest",
+    "Learn the list of all the functions by heart"
+   ],
+   "explain": "You will see 2% of the code, but the 2% that matter for this action. Take notes: they will become the documentation that is missing.",
+   "variants": [
+    {
+     "prompt": "Nobody can explain how the orders work any more. What often teaches the most, and fastest?",
+     "choices": [
+      "The tables, and a few real rows of data",
+      "The comments at the top of each file",
+      "The number of lines in each one of the modules",
+      "The presentation made for the investors"
+     ],
+     "explain": "Data show what really happens: unexpected statuses, columns that are always empty, dates of use. Read a protected copy, without personal data if possible."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A change contains a reorganization of 900 lines and a new tax rule of 4 lines. What do you ask?",
+   "choices": [
+    "Two changes: the form, then the rule",
+    "A more detailed description of the 904 lines",
+    "A second reader, for the same 904 lines",
+    "To delete the reorganization for ever"
+   ],
+   "explain": "The first must modify no result: the tests are enough to judge. The second can be read in two minutes, with attention.",
+   "variants": [
+    {
+     "prompt": "During a reorganization, you notice a real bug. What do you do?",
+     "choices": [
+      "Note it, and correct it in another change",
+      "Correct it quickly, in the same change",
+      "Keep silent, since it is not your subject",
+      "Stop everything, and begin a rewrite"
+     ],
+     "explain": "If it is serious, correct it first, and alone. Mixed with the rest, nobody will know which line has changed the results."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Which sentence best convinces a manager to repay a technical debt?",
+   "choices": [
+    "\"Each new country costs 6 days, instead of 1\"",
+    "\"This module is ugly, and I am ashamed of it\"",
+    "\"All the modern teams have dropped this tool\"",
+    "\"The code does not respect the usual principles\""
+   ],
+   "explain": "8 countries per year × 5 days lost = 40 days. The repair costs 15. The discussion is about figures, and may even end with a no.",
+   "variants": [
+    {
+     "prompt": "A horrible module works, and has not been modified for 5 years. What do you do with it?",
+     "choices": [
+      "Nothing: it does not cost anything today",
+      "Rewrite it first, since it is the worst",
+      "Rewrite it a little on each Friday",
+      "Delete it, as nobody works on it"
+     ],
+     "explain": "Rewriting it would bring risks, and no gain. On the day it has to change, begin with a characterization test."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You have 3 weeks to improve a project of 900 files. How do you choose?",
+   "choices": [
+    "Files modified often and often corrected",
+    "The longest files, from the first to the last",
+    "The oldest files, since they are out of date",
+    "Files taken at random, to be fair to them all"
+   ],
+   "explain": "The history of the past year gives the list in an hour. This is where each improvement will be used the most.",
+   "variants": [
+    {
+     "prompt": "A file is modified every day. It has 40 lines, all of them settings. Is it a priority?",
+     "choices": [
+      "No: changing often is its normal role",
+      "Yes: it is the most modified in the project",
+      "Yes: 40 lines are too many for settings",
+      "No: files of settings never cause any bug"
+     ],
+     "explain": "Frequency alone is not enough: cross it with complexity and errors. A list of settings lives, and that is normal."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A team wants to rewrite everything: \"6 months, and we start again on a good basis\". What do you ask first?",
+   "choices": [
+    "Which rules does the old one apply today?",
+    "Which language is the most popular this year?",
+    "How many developers can be hired in six months?",
+    "What will be the name of the new version?"
+   ],
+   "explain": "If nobody can answer, the 6 months are invented. A list of 200 rules, found in the code and the incidents, changes the estimate.",
+   "variants": [
+    {
+     "prompt": "Which project is a complete rewrite reasonable for?",
+     "choices": [
+      "A tool of 400 lines, used by 3 people",
+      "The billing of 40,000 active customers",
+      "A program whose author has just left",
+      "A site that earns money every single day"
+     ],
+     "explain": "Small, limited, easy to compare with the old one. For the others, replace piece by piece, with something that works at each step."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A gradual replacement has been at 80% for a year. The remaining 20% \"are not urgent\". What is the danger?",
+   "choices": [
+    "Paying for two systems, without an end date",
+    "The new one will forget the 80% already done",
+    "The old one will begin to work a little better",
+    "Customers will prefer the 20% that remain"
+   ],
+   "explain": "Two programs to update, to secure, to explain. The last 20% are often the strangest rules: plan them from the beginning, with a date to switch off.",
+   "variants": [
+    {
+     "prompt": "In what order do you move the functions to the new system?",
+     "choices": [
+      "A small, real one first, then the risky ones",
+      "The most dangerous first, to be rid of it",
+      "All those whose name begins with an A first",
+      "The one that nobody uses, then the next one"
+     ],
+     "explain": "The first one checks the road: deployment, data, way back. Then do not keep the difficult ones for the end: they are the ones that decide whether the project is possible."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "In a parallel run, the new billing is compared with the old one. What must absolutely be avoided?",
+   "choices": [
+    "That it really sends its invoices as well",
+    "That it takes more time than the old one",
+    "That it uses another programming language",
+    "That it gives the same results as the old"
+   ],
+   "explain": "We only want its answer, not its effects. Emails, payments and writes must be cut or redirected.",
+   "variants": [
+    {
+     "prompt": "Out of 1 million invoices compared, 212 differ. What do you do?",
+     "choices": [
+      "Group them by cause, and decide on each one",
+      "Ignore them, since it is only 0.02% of the total",
+      "Correct the new one so that it copies everything",
+      "Go back to the old one, and stop the project"
+     ],
+     "explain": "Perhaps 3 causes only. Among them, a bug of the old one that the new one has corrected: should it be kept? That is a question for the business."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "The framework is in version 2, the latest is 5. How do you do it?",
+   "choices": [
+    "2 to 3, then 4, then 5, one at a time",
+    "2 to 5 at once, to do the work only once",
+    "Wait for version 6, and then start at 6",
+    "Rewrite in another framework in the meantime"
+   ],
+   "explain": "At each step, few causes are possible if something breaks, and the warnings announce what will disappear at the next.",
+   "variants": [
+    {
+     "prompt": "Your program runs on Python 3.11. We are at the end of 2026. What do you say to the team?",
+     "choices": [
+      "Prepare the move: 3.11 stops in October 2027",
+      "Nothing to do: 3.11 will be supported for life",
+      "Emergency: 3.11 stopped receiving corrections",
+      "Go back to 3.10, which is better supported"
+     ],
+     "explain": "You have about ten months. Start by listing the libraries, and testing on a recent version. 3.10 has not received any more corrections since October 2026."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A library has not been updated for 3 years. Which sign is the most worrying?",
+   "choices": [
+    "A known flaw, reported and unanswered",
+    "A small number of lines in its source",
+    "A documentation page without any image",
+    "A version number that is lower than 1.0"
+   ],
+   "explain": "Silence after a flaw shows that nobody is there any more. Without a flaw or a bug, 3 years of calm can mean that the work is finished.",
+   "variants": [
+    {
+     "prompt": "A dependency at the heart of your product is abandoned. What do you do this month?",
+     "choices": [
+      "Estimate: replace, take over, or do without",
+      "Nothing, as long as it still installs well",
+      "Copy it in your code, and forget about it",
+      "Write to its author every day, until a reply"
+     ],
+     "explain": "Taking over a copy means becoming its maintainer, flaws included. The three routes have a cost: compare them before a flaw decides for you."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You receive a change of 1,800 lines to review for tomorrow. What do you do?",
+   "choices": [
+    "Ask for it to be divided into readable parts",
+    "Approve it, since the tests are all green",
+    "Read the first 200 lines, and then approve",
+    "Refuse it, without giving any explanation"
+   ],
+   "explain": "Nobody finds a serious error in 1,800 lines. If it cannot be divided, read together, starting with money, data and rights.",
+   "variants": [
+    {
+     "prompt": "Which of these comments is the most useful in a review?",
+     "choices": [
+      "\"If the network cuts here, we pay twice\"",
+      "\"I would have written this in another way\"",
+      "\"There should be a blank line after this\"",
+      "\"Well done, I have not found any problem\""
+     ],
+     "explain": "A precise scenario and its consequence: the author can check and correct. The tool handles blank lines."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "An AI proposes a function and 12 tests, all green. What do you check first?",
+   "choices": [
+    "That the tests express your real rules",
+    "That there are more than 12 of them",
+    "That the style is the one of the team",
+    "That the function has enough comments"
+   ],
+   "explain": "If it misunderstood the rule, its tests confirm its mistake. Write yourself two or three cases whose result you know, limits included.",
+   "variants": [
+    {
+     "prompt": "The generated code installs a package you do not know. What do you do?",
+     "choices": [
+      "Check that it exists, who publishes it, since when",
+      "Install it: an AI only proposes well-known ones",
+      "Install it on the server first, in order to see",
+      "Look for a package with a name that is longer"
+     ],
+     "explain": "Names are sometimes invented, and attackers create packages with these names. Look at the official page and the source, then ask whether it is needed."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "\"Nobody uses the CSV export any more, let us delete it.\" What do you ask for?",
+   "choices": [
+    "The number of downloads for a full year",
+    "The opinion of the oldest of the developers",
+    "The number of lines that would be deleted",
+    "A vote by the team at the next meeting"
+   ],
+   "explain": "One figure ends the debate. A full year, because an accountant may use it only in January.",
+   "variants": [
+    {
+     "prompt": "Two solutions, and nobody knows whether the first will stand the load. The meeting has lasted for an hour. What do you suggest?",
+     "choices": [
+      "A one-day trial, on the point in doubt",
+      "A second meeting, with more participants",
+      "The first one, since it was proposed first",
+      "A vote, so that everyone shares the decision"
+     ],
+     "explain": "Write beforehand: \"if it goes above 2,000 per second, we take it\". The rest of the choice will take five minutes."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Only Lea knows how to do the monthly closing. She leaves in 6 weeks. What is the best use of this time?",
+   "choices": [
+    "Someone else does it twice, in front of her",
+    "Lea writes a document of 80 pages, alone",
+    "Lea does the next two faster than usual",
+    "The team wishes her good luck, and waits"
+   ],
+   "explain": "What is missing appears by doing it. The person who learns writes the document, and Lea corrects it.",
+   "variants": [
+    {
+     "prompt": "Lea says: \"I have told you everything\". Which question do you still ask her?",
+     "choices": [
+      "\"What do you do that nobody sees?\"",
+      "\"Which editor do you like the most?\"",
+      "\"How many files have you modified?\"",
+      "\"What is your best memory with us?\""
+     ],
+     "explain": "The certificate renewed by hand, the phone call to the supplier in December, the script on her laptop: habits that nobody thinks of mentioning."
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The function of 600 lines",
+   "scenario": "Emeka must add a loyalty discount in a function of 600 lines, without any test, that calculates the invoices of 9,000 customers. Deadline: 5 days.\n\nHe wants to \"take the opportunity to clean everything\".",
+   "steps": [
+    {
+     "prompt": "What do you tell him?",
+     "choices": [
+      "Add the discount, without rewriting the rest",
+      "Rewrite everything: it is now or never again",
+      "Refuse: this function cannot be modified",
+      "Do both together, to have a single release"
+     ],
+     "feedback": "5 days, 9,000 customers, zero tests: this is not the time. The cleaning has its own schedule, and its own reasons."
+    },
+    {
+     "prompt": "What does he do before the first modification?",
+     "choices": [
+      "Record today’s results, on real orders",
+      "Rename the variables t, o, c, f and also x",
+      "Delete the line t * 0.97, which has \"???\"",
+      "Divide the function into twelve files"
+     ],
+     "feedback": "500 varied orders, their present total saved. Any difference afterwards will come from him."
+    },
+    {
+     "prompt": "Where does he write the discount?",
+     "choices": [
+      "In a new tested function, called by one line",
+      "At the beginning of the function, in a comment",
+      "In the middle, divided between several places",
+      "In a copy of the function, for loyal customers"
+     ],
+     "feedback": "Ten tests on loyalty(total, customer), and a single line added in the 600. A complete copy would double the problem."
+    }
+   ],
+   "explain": "Leaving a place a little better than you found it does not mean rebuilding the house.",
+   "code": {
+    "lang": "python",
+    "src": "def make_invoice(o, c, f, x=None):\n    t = 0\n    # ... 600 lines ...\n    if x and not f:\n        t = t * 0.97  # ???\n    return t"
+   },
+   "variants": [
+    {
+     "scenario": "A month later, Emeka has two weeks to clean this function. The 500 recorded orders are still there. The line t * 0.97 intrigues him: nobody knows what it is for.",
+     "steps": [
+      {
+       "prompt": "How does he find out?",
+       "choices": [
+        "History, then which customers go through it",
+        "He removes it, and waits for the complaints",
+        "He asks an AI, which will certainly know",
+        "He considers it a typing error of 2019"
+       ],
+       "feedback": "A log shows: 14 customers, all from the same region. The history leads to a ticket: a commercial agreement of 2019."
+      },
+      {
+       "prompt": "The agreement ended in 2022. 14 customers still have 3% off. What does he do?",
+       "choices": [
+        "Ask the business, and change it separately",
+        "Remove the line quietly during the cleaning",
+        "Leave the line, and speak to nobody about it",
+        "Claim the 3% back from the 14 customers"
+       ],
+       "feedback": "Technically simple, commercially delicate: these customers will see their price go up. This decision is not his, and must not be hidden in 600 modified lines."
+      },
+      {
+       "prompt": "In what order does he do the cleaning?",
+       "choices": [
+        "Small steps, with the 500 checked at each one",
+        "All at once, then a check at the end of 2 weeks",
+        "The most difficult first, without the 500 orders",
+        "A new version from memory, without the old code"
+       ],
+       "feedback": "Extract the tax, check, save. Extract the postage, check, save. If something differs, the fault is in the last ten minutes."
+      }
+     ],
+     "explain": "Behind each \"???\", there is sometimes a promise made to somebody.",
+     "code": {
+      "lang": "python",
+      "src": "    if x and not f:\n        t = t * 0.97  # ???"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Six months to rewrite everything",
+   "scenario": "The booking software dates from 2014. A new team proposes to rewrite it: 6 months, 4 people. During this time, the old one \"will no longer change\".\n\nThe team has listed 25 rules. An evening spent in the code of a single module reveals 40 of them.",
+   "steps": [
+    {
+     "prompt": "What does this discovery show?",
+     "choices": [
+      "The 6 months are based on a part of the work",
+      "The old code contains 37 rules too many",
+      "The module of cancellations is badly named",
+      "The team should have 40 people instead of 4"
+     ],
+     "feedback": "And there are other modules. Some rules are perhaps dead: but nobody knows which ones."
+    },
+    {
+     "prompt": "And the assumption that \"the old one will no longer change\"?",
+     "choices": [
+      "Unlikely: a new tax or law will not wait",
+      "Reasonable: the customers will understand it",
+      "Certain, as soon as the manager has said it",
+      "Useless, as the two are independent of each other"
+     ],
+     "feedback": "Six months without a correction or a request do not exist. Each change will have to be made twice, and the target will move back."
+    },
+    {
+     "prompt": "What do you propose?",
+     "choices": [
+      "Replace one module, behind a common door",
+      "Rewrite everything, but in 12 months instead",
+      "Never change anything in this old software",
+      "Rewrite it all, with the 25 rules only"
+     ],
+     "feedback": "A small and useful module first, in production within a few weeks. If the project stops, what has been done still serves."
+    }
+   ],
+   "explain": "The old code is a bad document, but it is the only complete one.",
+   "code": {
+    "lang": "python",
+    "src": "# module \"cancellations\"\n# known rules:       3\n# rules in the code: 40\n# comments: 0"
+   },
+   "variants": [
+    {
+     "scenario": "The gradual replacement has begun. The new module calculates cancellation fees. For two weeks, both have been running side by side; only the answer of the old one is used.",
+     "steps": [
+      {
+       "prompt": "Which category do you look at first?",
+       "choices": [
+        "The 2 unknown ones",
+        "The 310 roundings",
+        "The 48 old bookings",
+        "The 119,640 identical"
+       ],
+       "feedback": "The two others have a known cause and a likely answer. An unexplained difference may hide something serious, even if there are only two."
+      },
+      {
+       "prompt": "The 310 roundings: 1 cent of difference, and the new one is more correct. Who decides?",
+       "choices": [
+        "Accounting, which must know of the change",
+        "The developer, as it is only a single cent",
+        "Nobody: a cent has never bothered anybody",
+        "The new code, because it is more recent"
+       ],
+       "feedback": "The totals will no longer agree with those of last year. It is acceptable if it is known, dated and chosen."
+      },
+      {
+       "prompt": "The 2 unknown ones are explained and corrected. What is the next step?",
+       "choices": [
+        "Use the new one for 5%, and keep comparing",
+        "Delete the old module on this very evening",
+        "Compare for two more years, to be certain",
+        "Move the three following modules at once"
+       ],
+       "feedback": "Comparing does not test everything: speed, real writes, errors. Then 100%, a month of observation, and we switch off the old one."
+      }
+     ],
+     "explain": "The parallel run finds the forgotten rules. The switching off of the old one ends the work.",
+     "code": {
+      "lang": "python",
+      "src": "compared    120,000\nidentical   119,640\ndifferent       360\n  310  round 0.5 cent\n   48  bookings before 2016\n    2  unknown"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The convincing proposal",
+   "scenario": "An AI wrote this function to delete the accounts that have been inactive for 2 years. The code is clear, documented, with 6 green tests.\n\nThe colleague who asked for it wants to merge it today.",
+   "steps": [
+    {
+     "prompt": "What could it not know?",
+     "choices": [
+      "Customers who pay but never log in",
+      "The number of days in two complete years",
+      "The way of writing a loop in Python",
+      "The meaning of the word \"inactive\" in English"
+     ],
+     "feedback": "Companies pay by annual invoice, without ever opening the site. Your database knows it, not the tool."
+    },
+    {
+     "prompt": "Which case will make it fail, or worse?",
+     "choices": [
+      "last_login is empty for some accounts",
+      "now is given in the form of an argument",
+      "users contains only one single account",
+      "limit is calculated before the loop begins"
+     ],
+     "feedback": "None < a date raises a TypeError, in the middle of the deletions: some accounts erased, others not. And what does \"never logged in\" mean, for an account created yesterday?"
+    },
+    {
+     "prompt": "How do you launch it for the first time?",
+     "choices": [
+      "List only, have it read, then deactivate",
+      "On the whole database, during the night",
+      "On 50% of the accounts, chosen at random",
+      "With a pause of one second between two accounts"
+     ],
+     "feedback": "A trial that only displays names. Then a deactivation that can be undone, and the deletion after a delay. Also check the legal duration of storage of the invoices."
+    }
+   ],
+   "explain": "The code answered the question asked. The review consists in checking whether it was the right one.",
+   "code": {
+    "lang": "python",
+    "src": "def purge(users, now):\n    \"\"\"Delete inactive users.\"\"\"\n    limit = now - timedelta(days=730)\n    for u in users:\n        if u.last_login < limit:\n            u.delete()"
+   },
+   "variants": [
+    {
+     "scenario": "Another proposal by an AI, for the same project: to speed up the search for customers. 3 lines, explained very clearly.",
+     "steps": [
+      {
+       "prompt": "You do not know this package. What do you look at?",
+       "choices": [
+        "Its official page, its author, its age, its use",
+        "The number of letters in its name, and its color",
+        "The beauty of the example given in the answer",
+        "Whether the AI repeats the same name when asked"
+       ],
+       "feedback": "Repeating proves nothing. A package published 9 days ago, by an unknown author, with this precise name: do not install it, not even \"to see\"."
+      },
+      {
+       "prompt": "Is there a need for a package at all?",
+       "choices": [
+        "First measure why the search is slow",
+        "Yes: a package is always faster than SQL",
+        "Yes, provided that it is written in Rust",
+        "No: a slow search can never be improved"
+       ],
+       "feedback": "EXPLAIN shows a missing index on the name. One line, no dependency."
+      },
+      {
+       "prompt": "How do you use the AI better on this subject?",
+       "choices": [
+        "Give the query, its plan and the volumes",
+        "Ask it again, but more politely this time",
+        "Ask for ten packages instead of only one",
+        "Forbid the team from using it from now on"
+       ],
+       "feedback": "With the real information, it can propose the right index, and explain why. You check with the figures, before and after."
+      }
+     ],
+     "explain": "It is quick to write and slow to know. Use it for the first, and stay responsible for the second.",
+     "code": {
+      "lang": "python",
+      "src": "from fast_customer_search import find\n\ndef search(text):\n    return find(text, db)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "The version that is coming to an end",
+   "scenario": "December 2026. A service runs on Python 3.10. 31 dependencies: 28 install on 3.13, 2 have a more recent major version, 1 is abandoned: pdfstamp.",
+   "steps": [
+    {
+     "prompt": "What is the present situation?",
+     "choices": [
+      "No more security corrections for this Python",
+      "The service will stop working at the end of 2026",
+      "One year remains before the end of the support",
+      "Everything is fine, as the service still runs"
+     ],
+     "feedback": "It continues to run, and that is the trap: nothing visible happens. The next flaw found will no longer be repaired there."
+    },
+    {
+     "prompt": "Which version do you aim for?",
+     "choices": [
+      "3.13 or later, for several years of peace",
+      "3.11, since it is the closest to the present",
+      "3.10 again, with a newer operating system",
+      "A version that has not yet been published"
+     ],
+     "feedback": "Moving to 3.11 would oblige you to start again in less than a year, for almost the same work."
+    },
+    {
+     "prompt": "Where do you start?",
+     "choices": [
+      "With pdfstamp, which blocks everything else",
+      "With the 28 that already install without fuss",
+      "With the server, and then we will see the rest",
+      "With the rewriting of the service in 3.13 style"
+     ],
+     "feedback": "It is the only real unknown. If it cannot be replaced, the whole plan changes: it is better to know on the first day than in the third week."
+    }
+   ],
+   "explain": "In a move, begin with the piece of furniture that may not go through the door.",
+   "code": {
+    "lang": "python",
+    "src": "3.10  end of support: October 2026\n3.11  end of support: October 2027\n3.13  end of support: October 2029"
+   },
+   "variants": [
+    {
+     "scenario": "pdfstamp adds a stamp to PDF files. Abandoned for 4 years, it does not install on 3.13. The service uses one function of it, on 200 files per day.",
+     "steps": [
+      {
+       "prompt": "What do you propose first?",
+       "choices": [
+        "A maintained PDF library, tried for one day",
+        "A copy of pdfstamp, maintained by you for ever",
+        "A second server, kept on Python 3.10 for years",
+        "A rewriting of the PDF format in your own code"
+       ],
+       "feedback": "One function, a well-known need: probably covered by an active library. One day of trial, on 50 real files, will tell."
+      },
+      {
+       "prompt": "How do you check the replacement?",
+       "choices": [
+        "Compare 200 real files, old and new",
+        "Read the documentation of both libraries",
+        "Check that the new one has more functions",
+        "Try it on an empty file with a short text"
+       ],
+       "feedback": "Real files have strange sizes, orientations and fonts. Convert the pages into images, and look at those that differ the most."
+      },
+      {
+       "prompt": "What makes the next change of library cheap?",
+       "choices": [
+        "stamp() stays the only place that knows it",
+        "pdfstamp stays installed beside the new one",
+        "Each module calls the new library directly",
+        "The library is chosen for its long name"
+       ],
+       "feedback": "It was already the case here, and that is why the replacement takes a day. Thank whoever wrote this small function."
+      }
+     ],
+     "explain": "An abandoned dependency is not a drama when a single door leads to it.",
+     "code": {
+      "lang": "python",
+      "src": "import pdfstamp\n\ndef stamp(path, text):\n    pdfstamp.write(path, text, 40, 40)"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Three weeks to improve things",
+   "scenario": "Sana has 3 weeks \"to reduce the debt\". The team has drawn up a list of 60 complaints. The history of the past year says:",
+   "steps": [
+    {
+     "prompt": "Which file does she choose?",
+     "choices": [
+      "billing.py",
+      "settings.py",
+      "legacy_ftp.py",
+      "search.py"
+     ],
+     "feedback": "Often modified, often broken, and large. legacy_ftp.py is the ugliest, and costs nothing: nobody touches it."
+    },
+    {
+     "prompt": "What does she do first in billing.py?",
+     "choices": [
+      "Record its results, on real cases",
+      "Divide it into 9 files of 100 lines",
+      "Rewrite it with a modern framework",
+      "Remove the functions without comments"
+     ],
+     "feedback": "Without this safety net, an improvement could become the 39th bug."
+    },
+    {
+     "prompt": "How will she show that these 3 weeks were useful?",
+     "choices": [
+      "Bugs and delays on this file, before and after",
+      "The number of lines that have been moved about",
+      "The opinion of the team on the last afternoon",
+      "The number of complaints removed from the list"
+     ],
+     "feedback": "38 bugs per year, therefore about 3 per month. In three months, we will know. If nothing has changed, it must be said as well."
+    }
+   ],
+   "explain": "The debt to repay is not the one that hurts the eyes, but the one that is paid every week.",
+   "code": {
+    "lang": "python",
+    "src": "file          changes  bugs  lines\nbilling.py        112    38    900\nsettings.py       140     1     60\nlegacy_ftp.py       0     0  2,400\nsearch.py          15     3    300"
+   },
+   "variants": [
+    {
+     "scenario": "Sana’s manager answers: \"Three weeks without any new function? No.\"\n\nHere is what she knows about billing.py.",
+     "steps": [
+      {
+       "prompt": "How many avoidable days per year, for payment methods alone?",
+       "choices": [
+        "30",
+        "45",
+        "6",
+        "15"
+       ],
+       "feedback": "5 × 6. Compared with 15 working days for one person during the 3 weeks."
+      },
+      {
+       "prompt": "How does she reformulate her request?",
+       "choices": [
+        "\"15 days to save about 30 this year\"",
+        "\"The code is really in a terrible state\"",
+        "\"Everyone in the team agrees with me\"",
+        "\"It is a question of professional pride\""
+       ],
+       "feedback": "And 38 bugs × 0.5 = 19 days, of which a part will also disappear. These are estimates: say so, and announce when they will be checked."
+      },
+      {
+       "prompt": "The manager still hesitates. What is the smallest useful step?",
+       "choices": [
+        "Three days, during the next payment method",
+        "Three weeks, but without telling the manager",
+        "Nothing: it is all of it, or none of it at all",
+        "A complete study of the debt, for two months"
+       ],
+       "feedback": "Improve only the part that this method goes through, and measure the following one: 9 days, or 5? The figure will speak for the rest."
+      }
+     ],
+     "explain": "A manager does not refuse quality. They refuse an expense whose return they cannot see.",
+     "code": {
+      "lang": "python",
+      "src": "new payment method:  9 days\n  of which avoidable: 6 days\nplanned this year:   5\nbugs: 38, about half a day each"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "case",
+   "title": "Deciding without knowing everything",
+   "scenario": "Ivo must choose a search engine for 2 million documents. Two candidates. The team has compared 31 criteria in a table for a month: 214 points against 209.",
+   "steps": [
+    {
+     "prompt": "What is this difference of 5 points worth?",
+     "choices": [
+      "Nothing: the scores are opinions, added up",
+      "Proof that A is better, but only by a little",
+      "Proof that both of them are strictly equal",
+      "A good reason to add another 31 criteria"
+     ],
+     "feedback": "Change the weight of one criterion, and the order is reversed. And no document has gone through either of them."
+    },
+    {
+     "prompt": "What is the most useful question to ask?",
+     "choices": [
+      "What could make one of them impossible?",
+      "Which one has the most beautiful website?",
+      "Which one received the most points on price?",
+      "Which one was mentioned first in the meeting?"
+     ],
+     "feedback": "Example: \"it must find an Arabic text in under 300 ms\". One of the two may not be able to do it, and 30 criteria then become useless."
+    },
+    {
+     "prompt": "How do you find out?",
+     "choices": [
+      "Two days with each, on 100,000 real documents",
+      "A second month of table, with more columns",
+      "A phone call to the salesperson of each one",
+      "A vote by the whole company on both of them"
+     ],
+     "feedback": "With the threshold written beforehand. Four days at most, compared with the month already spent."
+    }
+   ],
+   "explain": "Precision in a table does not replace a single contact with reality.",
+   "code": {
+    "lang": "python",
+    "src": "              A     B\n31 criteria  214   209\ndocuments tested: 0"
+   },
+   "variants": [
+    {
+     "scenario": "Trial done: both are suitable. A is 10% faster, B is already known by two people in the team. Changing engines later would take about a week.\n\nThe team asks for another month, \"to be sure\".",
+     "steps": [
+      {
+       "prompt": "Is the 10% difference decisive?",
+       "choices": [
+        "No: both are well below the 300 ms target",
+        "Yes: the faster one must always be chosen",
+        "Yes: 20 ms are felt by each of the visitors",
+        "No: a speed can never be measured seriously"
+       ],
+       "feedback": "Beyond the need, additional speed brings nothing. What remains counts more: who will know how to repair it on a Sunday?"
+      },
+      {
+       "prompt": "What do you decide?",
+       "choices": [
+        "B today, with a note on what would change it",
+        "Neither, before having one more month of tests",
+        "Both, so as not to upset anybody in the team",
+        "A, then B, by changing engine each quarter"
+       ],
+       "feedback": "Reversible in a week, two experienced people, objective reached. A month of additional doubt would cost four times the possible error."
+      },
+      {
+       "prompt": "What does the note say?",
+       "choices": [
+        "\"To review beyond 10 million documents\"",
+        "\"B is the best search engine in the world\"",
+        "\"A was proposed by someone less careful\"",
+        "\"This decision is final for the company\""
+       ],
+       "feedback": "The reasons, the figures of the trial, what was not tested, and the sign that would reopen the question. The next person will thank you."
+      }
+     ],
+     "explain": "Deciding well is not knowing everything. It is knowing what you do not know, and what it would cost to be wrong.",
+     "code": {
+      "lang": "python",
+      "src": "              A        B\nresponse   180 ms   200 ms\ntarget     300 ms   300 ms\nknown by        0        2"
+     }
+    }
+   ]
+  }
+ ]
+}

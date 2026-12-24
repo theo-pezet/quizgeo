@@ -22254,6 +22254,7 @@
 ],
 "python-count": [
 "python-df-value-counts",
+"python-x-approximate-count",
 "python-x-count-star",
 "python-x-size-vs-count"
 ],
@@ -22262,6 +22263,7 @@
 ],
 "python-df-column-name": [
 "python-df-drop",
+"python-x-changing-columns",
 "python-x-count-star",
 "python-x-df-columns",
 "python-x-double-brackets",
@@ -22269,7 +22271,9 @@
 "python-x-import-vs-package",
 "python-x-meaningful-names",
 "python-x-name-label",
+"python-x-order-of-an-index",
 "python-x-private-convention",
+"python-x-read-fewer-columns",
 "python-x-valid-names"
 ],
 "python-df-drop": [
@@ -22280,6 +22284,9 @@
 ],
 "python-df-groupby": [
 "python-x-groupby-transform"
+],
+"python-df-head": [
+"python-x-knowledge-in-one-head"
 ],
 "python-df-iloc": [
 "python-df-loc"
@@ -22295,6 +22302,9 @@
 "python-df-sum",
 "python-x-did-you-mean",
 "python-x-meaning-of-none"
+],
+"python-df-rename": [
+"python-x-write-then-rename"
 ],
 "python-df-sort-values": [
 "python-df-drop",
@@ -22313,6 +22323,7 @@
 ],
 "python-df-value-counts": [
 "python-count",
+"python-x-approximate-count",
 "python-x-count-star",
 "python-x-size-vs-count"
 ],
@@ -22412,7 +22423,8 @@
 "python-join",
 "python-x-join-inner-left",
 "python-x-jointure-merge",
-"python-x-many-to-many"
+"python-x-many-to-many",
+"python-x-size-of-a-join"
 ],
 "python-len": [
 "python-max",
@@ -22436,7 +22448,8 @@
 "python-indexerror"
 ],
 "python-open": [
-"python-with-open-as-f"
+"python-with-open-as-f",
+"python-x-transaction-left-open"
 ],
 "python-pd-merge": [
 "python-x-jointure-merge",
@@ -22450,14 +22463,16 @@
 "python-x-csv-dictreader-dictwriter",
 "python-x-file-read",
 "python-x-pandas-read-sql",
-"python-x-read-bottom"
+"python-x-read-bottom",
+"python-x-read-fewer-columns"
 ],
 "python-pd-read-excel": [
 "python-pd-read-csv",
 "python-x-connect-read-timeout",
 "python-x-file-read",
 "python-x-pandas-read-sql",
-"python-x-read-bottom"
+"python-x-read-bottom",
+"python-x-read-fewer-columns"
 ],
 "python-print": [
 "python-x-print-debugging",
@@ -22479,24 +22494,28 @@
 "python-x-dict-get",
 "python-x-endpoint",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-get-vs-post",
 "python-x-http-req-res",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
 "python-x-requests-session",
-"python-x-requests-timeout"
+"python-x-requests-timeout",
+"python-x-trace-of-a-request"
 ],
 "python-requests-post": [
 "python-requests-get",
 "python-x-connectionerror",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-get-vs-post",
 "python-x-http-req-res",
 "python-x-post-mortem",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
 "python-x-requests-session",
-"python-x-requests-timeout"
+"python-x-requests-timeout",
+"python-x-trace-of-a-request"
 ],
 "python-response-json": [
 "python-response-status-code",
@@ -22564,8 +22583,12 @@
 "python-x-indentationerror"
 ],
 "python-time-sleep": [
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-feedback-time",
 "python-x-instant-or-local-time",
 "python-x-one-change",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-own-and-cumulative-time",
 "python-x-rate-limiting",
@@ -22607,12 +22630,14 @@
 "python-x-underscore-loop"
 ],
 "python-with-open-as-f": [
-"python-open"
+"python-open",
+"python-x-transaction-left-open"
 ],
 "python-write": [
 "python-x-build-or-library",
 "python-x-copy-on-write",
-"python-x-quand-creer-une-classe"
+"python-x-quand-creer-une-classe",
+"python-x-write-then-rename"
 ],
 "python-x-abs-rel-path": [
 "python-x-deprecation-path",
@@ -22663,7 +22688,9 @@
 "python-x-lock-order",
 "python-x-method-resolution-order",
 "python-x-order-conditions",
-"python-x-select-where-order-limit"
+"python-x-order-of-an-index",
+"python-x-select-where-order-limit",
+"python-x-tests-in-any-order"
 ],
 "python-x-always-true-condition": [
 "python-x-day-is-not-24-hours",
@@ -22674,22 +22701,34 @@
 ],
 "python-x-amortized-cost": [
 "python-x-compiled-library-boundary",
+"python-x-confidence-against-cost",
+"python-x-cost-of-an-index",
 "python-x-cost-of-crossing-processes",
 "python-x-object-overhead"
 ],
 "python-x-and-before-or": [
+"python-x-evidence-before-opinion",
+"python-x-feedback-time",
 "python-x-modules-before-services"
 ],
 "python-x-any-all": [
 "python-x-any-spreads",
-"python-x-exhaustive-cases"
+"python-x-exhaustive-cases",
+"python-x-tests-in-any-order"
 ],
 "python-x-any-spreads": [
-"python-x-any-all"
+"python-x-any-all",
+"python-x-tests-in-any-order"
 ],
 "python-x-api-rest": [
 "python-requests-get",
 "python-x-endpoint"
+],
+"python-x-approximate-count": [
+"python-count",
+"python-df-value-counts",
+"python-x-count-star",
+"python-x-size-vs-count"
 ],
 "python-x-arg-order": [
 "python-x-alphabetical-order",
@@ -22706,8 +22745,10 @@
 "python-x-missing-arg",
 "python-x-mutable-default-trap",
 "python-x-order-conditions",
+"python-x-order-of-an-index",
 "python-x-select-where-order-limit",
 "python-x-split-no-arg",
+"python-x-tests-in-any-order",
 "python-x-wrong-arg-count"
 ],
 "python-x-arg-py": [
@@ -22744,6 +22785,7 @@
 "python-x-df-shape"
 ],
 "python-x-ask-ai-error": [
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -22759,6 +22801,7 @@
 "python-x-useful-error-message"
 ],
 "python-x-assembly-point": [
+"python-x-follow-one-request",
 "python-x-single-double-equals"
 ],
 "python-x-assert": [
@@ -22786,8 +22829,10 @@
 "python-x-lookup-index",
 "python-x-method-resolution-order",
 "python-x-order-conditions",
+"python-x-order-of-an-index",
 "python-x-select-where-order-limit",
-"python-x-slots-tradeoff"
+"python-x-slots-tradeoff",
+"python-x-tests-in-any-order"
 ],
 "python-x-attributs-et-methodes": [
 "python-x-attribute-lookup-order",
@@ -22815,6 +22860,16 @@
 ],
 "python-x-binary-search": [
 "python-x-binary-mode"
+],
+"python-x-blameless-review": [
+"python-x-index-without-blocking",
+"python-x-split-no-arg",
+"python-x-update-no-where",
+"python-x-what-a-review-looks-for"
+],
+"python-x-blind-spot-of-coverage": [
+"python-x-branch-coverage",
+"python-x-coverage"
 ],
 "python-x-blocked-event-loop": [
 "python-for-loop",
@@ -22869,6 +22924,7 @@
 "python-x-word-boundary"
 ],
 "python-x-branch-coverage": [
+"python-x-blind-spot-of-coverage",
 "python-x-coverage",
 "python-x-unreachable-branch"
 ],
@@ -22906,6 +22962,7 @@
 "python-x-library",
 "python-x-quand-creer-une-classe",
 "python-x-stdlib",
+"python-x-write-then-rename",
 "python-x-your-vs-library-code"
 ],
 "python-x-business-invariant": [
@@ -22914,15 +22971,31 @@
 "python-x-cache-tradeoff": [
 "python-x-lru-cache"
 ],
+"python-x-calculate-in-the-database": [
+"python-x-calculate-in-the-update",
+"python-x-having-where",
+"python-x-patch-where-used",
+"python-x-risk-first-testing",
+"python-x-select-where-order-limit",
+"python-x-update-no-where",
+"python-x-where-it-changes"
+],
+"python-x-calculate-in-the-update": [
+"python-x-calculate-in-the-database",
+"python-x-mutual-block",
+"python-x-real-database-in-tests"
+],
 "python-x-call-py": [
 "python-x-call-stack",
 "python-x-define-vs-call",
 "python-x-forgotten-parens",
-"python-x-nested-calls"
+"python-x-nested-calls",
+"python-x-no-call-inside"
 ],
 "python-x-call-stack": [
 "python-x-call-py",
-"python-x-nested-calls"
+"python-x-nested-calls",
+"python-x-no-call-inside"
 ],
 "python-x-case-sensitivity": [
 "python-x-exhaustive-cases",
@@ -22948,12 +23021,36 @@
 "python-x-chained-comparison",
 "python-x-traceback"
 ],
+"python-x-changing-columns": [
+"python-df-column-name",
+"python-x-compatible-change",
+"python-x-count-star",
+"python-x-df-columns",
+"python-x-double-brackets",
+"python-x-next-change-test",
+"python-x-one-change",
+"python-x-order-of-an-index",
+"python-x-read-fewer-columns",
+"python-x-reason-to-change",
+"python-x-str-immutable",
+"python-x-where-it-changes"
+],
 "python-x-check-assumptions": [
 "python-x-your-vs-library-code"
 ],
+"python-x-check-in-production": [
+"python-x-check-then-act",
+"python-x-type-hints-do-not-check"
+],
 "python-x-check-then-act": [
 "python-x-arrange-act-assert",
-"python-x-type-hints-do-not-check"
+"python-x-check-in-production",
+"python-x-expand-then-contract",
+"python-x-type-hints-do-not-check",
+"python-x-write-then-rename"
+],
+"python-x-circuit-breaker": [
+"python-x-short-circuit"
 ],
 "python-x-circular-import": [
 "python-import",
@@ -22994,12 +23091,14 @@
 "python-x-cle-primaire-etrangere",
 "python-x-idempotency-key",
 "python-x-py-api-token",
-"python-x-sort-key"
+"python-x-sort-key",
+"python-x-uneven-key"
 ],
 "python-x-cle-primaire-etrangere": [
 "python-x-cle-d-api",
 "python-x-idempotency-key",
-"python-x-sort-key"
+"python-x-sort-key",
+"python-x-uneven-key"
 ],
 "python-x-clean-input": [
 "python-input",
@@ -23020,11 +23119,13 @@
 "python-x-wrong-arg-count"
 ],
 "python-x-code-vs-output": [
+"python-x-reference-output",
 "python-x-separate-io"
 ],
 "python-x-colon-block": [
 "python-x-except-order",
 "python-x-missing-colon",
+"python-x-mutual-block",
 "python-x-small-try"
 ],
 "python-x-combine-masks": [
@@ -23059,9 +23160,12 @@
 "python-x-compare-working": [
 "python-x-compare-text",
 "python-x-compare-types",
+"python-x-one-major-step",
 "python-x-python-support",
 "python-x-python-version",
-"python-x-repeated-work"
+"python-x-repeated-work",
+"python-x-two-versions-together",
+"python-x-version-number"
 ],
 "python-x-comparison-py": [
 "python-x-chained-comparison",
@@ -23070,15 +23174,19 @@
 "python-x-sql-null"
 ],
 "python-x-compatible-change": [
+"python-x-changing-columns",
 "python-x-next-change-test",
 "python-x-one-change",
 "python-x-reason-to-change",
-"python-x-str-immutable"
+"python-x-str-immutable",
+"python-x-where-it-changes"
 ],
 "python-x-compiled-library-boundary": [
 "python-x-amortized-cost",
 "python-x-boundary-tests",
 "python-x-boundary-value",
+"python-x-confidence-against-cost",
+"python-x-cost-of-an-index",
 "python-x-cost-of-crossing-processes",
 "python-x-object-overhead",
 "python-x-word-boundary"
@@ -23095,6 +23203,7 @@
 "python-x-path-join"
 ],
 "python-x-concurrency-limit": [
+"python-x-decreasing-time-limits",
 "python-x-requests-in-flight",
 "python-x-result-for-each-task",
 "python-x-select-where-order-limit",
@@ -23105,12 +23214,20 @@
 "python-x-etag-conditional",
 "python-x-ternary"
 ],
+"python-x-confidence-against-cost": [
+"python-x-amortized-cost",
+"python-x-compiled-library-boundary",
+"python-x-cost-of-an-index",
+"python-x-cost-of-crossing-processes",
+"python-x-object-overhead"
+],
 "python-x-connect-read-timeout": [
 "python-pd-read-csv",
 "python-pd-read-excel",
 "python-x-file-read",
 "python-x-pandas-read-sql",
 "python-x-read-bottom",
+"python-x-read-fewer-columns",
 "python-x-requests-timeout",
 "python-x-sqlite3-connect-cursor",
 "python-x-timeout",
@@ -23120,14 +23237,31 @@
 "python-requests-get",
 "python-requests-post",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-http-req-res",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
 "python-x-requests-session",
-"python-x-requests-timeout"
+"python-x-requests-timeout",
+"python-x-trace-of-a-request"
+],
+"python-x-constraint-as-guard": [
+"python-x-guard-clause"
 ],
 "python-x-continue-py": [
 "python-x-fail-or-continue"
+],
+"python-x-controlled-time-and-chance": [
+"python-time-sleep",
+"python-x-decreasing-time-limits",
+"python-x-feedback-time",
+"python-x-instant-or-local-time",
+"python-x-one-change",
+"python-x-one-major-step",
+"python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
+"python-x-runtime-error",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-cooperative-cancellation": [
 "python-x-cooperative-super"
@@ -23141,11 +23275,37 @@
 "python-x-build-or-library",
 "python-x-deep-copy",
 "python-x-quand-creer-une-classe",
-"python-x-shallow-copy"
+"python-x-shallow-copy",
+"python-x-write-then-rename"
+],
+"python-x-correlated-logs": [
+"python-x-idempotent-job",
+"python-x-modify-arg-list",
+"python-x-replaceable-partition"
+],
+"python-x-cost-of-an-index": [
+"python-x-amortized-cost",
+"python-x-compiled-library-boundary",
+"python-x-confidence-against-cost",
+"python-x-cost-of-crossing-processes",
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-index-without-blocking",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-lookup-index",
+"python-x-neg-index",
+"python-x-object-overhead",
+"python-x-order-of-an-index",
+"python-x-reset-index"
 ],
 "python-x-cost-of-crossing-processes": [
 "python-x-amortized-cost",
 "python-x-compiled-library-boundary",
+"python-x-confidence-against-cost",
+"python-x-cost-of-an-index",
 "python-x-object-overhead",
 "python-x-process-start-method",
 "python-x-race-between-threads",
@@ -23155,8 +23315,12 @@
 "python-count",
 "python-df-column-name",
 "python-df-value-counts",
+"python-x-approximate-count",
+"python-x-changing-columns",
 "python-x-df-columns",
 "python-x-double-brackets",
+"python-x-order-of-an-index",
+"python-x-read-fewer-columns",
 "python-x-size-vs-count"
 ],
 "python-x-counter-class": [
@@ -23168,6 +23332,7 @@
 "python-x-reset-in-loop"
 ],
 "python-x-coverage": [
+"python-x-blind-spot-of-coverage",
 "python-x-branch-coverage"
 ],
 "python-x-css-selector": [
@@ -23178,6 +23343,7 @@
 "python-pd-read-csv"
 ],
 "python-x-cursor-pagination": [
+"python-x-keyset-pagination",
 "python-x-pagination-py",
 "python-x-sqlite3-connect-cursor"
 ],
@@ -23186,6 +23352,9 @@
 "python-x-exception-hierarchy",
 "python-x-exception-keeps-frame",
 "python-x-log-exception"
+],
+"python-x-data-that-arrive-late": [
+"python-x-late-binding"
 ],
 "python-x-data-vs-code-bug": [
 "python-x-bug",
@@ -23202,7 +23371,11 @@
 "python-x-naive-aware"
 ],
 "python-x-day-is-not-24-hours": [
-"python-x-always-true-condition"
+"python-x-always-true-condition",
+"python-x-replaceable-partition"
+],
+"python-x-dead-code": [
+"python-x-proof-of-dead-code"
 ],
 "python-x-debug-fstring": [
 "python-f-strings-f",
@@ -23217,11 +23390,26 @@
 ],
 "python-x-decimal-type": [
 "python-x-format-2f",
+"python-x-order-of-additions",
 "python-x-read-decimal"
 ],
 "python-x-decision-note": [
 "python-x-hidden-decision",
 "python-x-reversible-decision"
+],
+"python-x-decreasing-time-limits": [
+"python-time-sleep",
+"python-x-concurrency-limit",
+"python-x-controlled-time-and-chance",
+"python-x-feedback-time",
+"python-x-instant-or-local-time",
+"python-x-one-change",
+"python-x-one-major-step",
+"python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
+"python-x-runtime-error",
+"python-x-select-where-order-limit",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-deep-copy": [
 "python-x-copy-on-write",
@@ -23246,6 +23434,12 @@
 "python-x-call-py",
 "python-x-function-calls-function"
 ],
+"python-x-dependency-updates": [
+"python-x-insert-update-delete",
+"python-x-lost-update",
+"python-x-select-for-update",
+"python-x-update-no-where"
+],
 "python-x-deprecation-path": [
 "python-x-abs-rel-path",
 "python-x-path-exists",
@@ -23261,8 +23455,11 @@
 ],
 "python-x-df-columns": [
 "python-df-column-name",
+"python-x-changing-columns",
 "python-x-count-star",
-"python-x-double-brackets"
+"python-x-double-brackets",
+"python-x-order-of-an-index",
+"python-x-read-fewer-columns"
 ],
 "python-x-df-query": [
 "python-x-explain-plan",
@@ -23320,12 +23517,29 @@
 "python-x-distinct-type-for-meaning": [
 "python-x-result-for-each-task"
 ],
+"python-x-double-against-reality": [
+"python-x-double-brackets",
+"python-x-knowledge-in-one-head",
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-job",
+"python-x-one-major-step",
+"python-x-one-time-iterator",
+"python-x-real-database-in-tests",
+"python-x-reason-to-change",
+"python-x-run-one-test",
+"python-x-single-double-equals"
+],
 "python-x-double-brackets": [
 "python-df-column-name",
 "python-x-agg-several",
 "python-x-catch-several",
+"python-x-changing-columns",
 "python-x-count-star",
 "python-x-df-columns",
+"python-x-double-against-reality",
+"python-x-order-of-an-index",
+"python-x-read-fewer-columns",
 "python-x-return-several",
 "python-x-several-ifs",
 "python-x-single-double-equals",
@@ -23380,6 +23594,10 @@
 "python-x-encoding-param": [
 "python-x-utf8-py"
 ],
+"python-x-end-of-python-support": [
+"python-x-print-sep-end",
+"python-x-python-support"
+],
 "python-x-endpoint": [
 "python-requests-get",
 "python-x-api-rest"
@@ -23390,15 +23608,33 @@
 ],
 "python-x-equality-hash-contract": [
 "python-x-equality-py",
-"python-x-errors-in-the-contract"
+"python-x-errors-in-the-contract",
+"python-x-expand-then-contract"
 ],
 "python-x-equality-py": [
 "python-x-equality-hash-contract",
 "python-x-in-op",
 "python-x-not-equal"
 ],
+"python-x-error-budget": [
+"python-x-ask-ai-error",
+"python-x-error-message",
+"python-x-error-wrong-line",
+"python-x-errors-in-the-contract",
+"python-x-gestion-d-erreurs",
+"python-x-logic-error",
+"python-x-nonetype-error",
+"python-x-off-by-one",
+"python-x-runtime-error",
+"python-x-swallowed-error",
+"python-x-timeout-et-erreurs-http",
+"python-x-traceback",
+"python-x-transient-error",
+"python-x-useful-error-message"
+],
 "python-x-error-message": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
 "python-x-gestion-d-erreurs",
@@ -23415,6 +23651,7 @@
 ],
 "python-x-error-wrong-line": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-errors-in-the-contract",
 "python-x-gestion-d-erreurs",
@@ -23435,8 +23672,10 @@
 "python-x-errors-in-the-contract": [
 "python-x-ask-ai-error",
 "python-x-equality-hash-contract",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
+"python-x-expand-then-contract",
 "python-x-gestion-d-erreurs",
 "python-x-logic-error",
 "python-x-nonetype-error",
@@ -23458,12 +23697,19 @@
 "python-requests-post",
 "python-x-conditional-breakpoint",
 "python-x-connectionerror",
+"python-x-follow-one-request",
 "python-x-http-req-res",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
 "python-x-requests-session",
 "python-x-requests-timeout",
-"python-x-ternary"
+"python-x-ternary",
+"python-x-trace-of-a-request"
+],
+"python-x-evidence-before-opinion": [
+"python-x-and-before-or",
+"python-x-feedback-time",
+"python-x-modules-before-services"
 ],
 "python-x-except-as": [
 "python-try-except",
@@ -23480,9 +23726,12 @@
 "python-x-except-as",
 "python-x-lock-order",
 "python-x-method-resolution-order",
+"python-x-mutual-block",
 "python-x-order-conditions",
+"python-x-order-of-an-index",
 "python-x-select-where-order-limit",
-"python-x-small-try"
+"python-x-small-try",
+"python-x-tests-in-any-order"
 ],
 "python-x-exception": [
 "python-x-custom-exception",
@@ -23502,13 +23751,20 @@
 "python-x-exception",
 "python-x-exception-hierarchy",
 "python-x-log-exception",
-"python-x-peak-memory"
+"python-x-peak-memory",
+"python-x-slow-memory-growth"
 ],
 "python-x-exhaustive-cases": [
 "python-x-any-all",
 "python-x-case-sensitivity",
 "python-x-match-case",
 "python-x-snake-case"
+],
+"python-x-expand-then-contract": [
+"python-x-check-then-act",
+"python-x-equality-hash-contract",
+"python-x-errors-in-the-contract",
+"python-x-write-then-rename"
 ],
 "python-x-explain-plan": [
 "python-x-df-query",
@@ -23521,21 +23777,42 @@
 "python-append"
 ],
 "python-x-fail-fast": [
-"python-x-fail-or-continue"
+"python-x-fail-or-continue",
+"python-x-see-it-fail"
 ],
 "python-x-fail-or-continue": [
 "python-x-continue-py",
-"python-x-fail-fast"
+"python-x-fail-fast",
+"python-x-see-it-fail"
+],
+"python-x-fake-instead-of-mock": [
+"python-x-mock"
 ],
 "python-x-fastapi": [
 "python-x-query-param"
+],
+"python-x-feedback-time": [
+"python-time-sleep",
+"python-x-and-before-or",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-evidence-before-opinion",
+"python-x-instant-or-local-time",
+"python-x-modules-before-services",
+"python-x-one-change",
+"python-x-one-major-step",
+"python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
+"python-x-runtime-error",
+"python-x-wall-and-cpu-time"
 ],
 "python-x-file-read": [
 "python-pd-read-csv",
 "python-pd-read-excel",
 "python-x-connect-read-timeout",
 "python-x-pandas-read-sql",
-"python-x-read-bottom"
+"python-x-read-bottom",
+"python-x-read-fewer-columns"
 ],
 "python-x-finally": [
 "python-x-return-in-finally"
@@ -23560,6 +23837,20 @@
 "python-x-float-imprecision": [
 "python-float",
 "python-x-number-py"
+],
+"python-x-follow-one-request": [
+"python-requests-get",
+"python-requests-post",
+"python-x-assembly-point",
+"python-x-connectionerror",
+"python-x-etag-conditional",
+"python-x-http-req-res",
+"python-x-requests-in-flight",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout",
+"python-x-single-double-equals",
+"python-x-trace-of-a-request"
 ],
 "python-x-for-else": [
 "python-for-loop",
@@ -23587,12 +23878,14 @@
 "python-x-reference",
 "python-x-reference-counting",
 "python-x-reference-cycle",
+"python-x-reference-output",
 "python-x-weak-reference"
 ],
 "python-x-format-2f": [
 "python-format",
 "python-x-decimal-type",
 "python-x-format-percent",
+"python-x-order-of-additions",
 "python-x-read-decimal"
 ],
 "python-x-format-comma": [
@@ -23608,6 +23901,9 @@
 ],
 "python-x-fragile-selector": [
 "python-x-css-selector"
+],
+"python-x-free-threaded-python": [
+"python-x-reproducible-build"
 ],
 "python-x-from-import": [
 "python-import",
@@ -23650,6 +23946,7 @@
 ],
 "python-x-gestion-d-erreurs": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -23670,10 +23967,14 @@
 "python-x-post-mortem"
 ],
 "python-x-getattr-fallback": [
+"python-x-keyset-pagination",
 "python-x-last-index"
 ],
 "python-x-git-bisect": [
 "python-x-commit-git"
+],
+"python-x-gradual-replacement": [
+"python-x-safe-replace"
 ],
 "python-x-greedy-lazy": [
 "python-x-lazy-import"
@@ -23691,6 +23992,12 @@
 "python-x-named-group",
 "python-x-task-group"
 ],
+"python-x-growth-with-data": [
+"python-x-slow-memory-growth"
+],
+"python-x-guard-clause": [
+"python-x-constraint-as-guard"
+],
 "python-x-hash-comment": [
 "python-x-why-comments"
 ],
@@ -23698,9 +24005,15 @@
 "python-len"
 ],
 "python-x-having-where": [
+"python-x-calculate-in-the-database",
 "python-x-patch-where-used",
+"python-x-risk-first-testing",
 "python-x-select-where-order-limit",
-"python-x-update-no-where"
+"python-x-update-no-where",
+"python-x-where-it-changes"
+],
+"python-x-health-of-a-dependency": [
+"python-x-injected-dependency"
 ],
 "python-x-heritage-et-super": [
 "python-x-composition-vs-heritage",
@@ -23753,6 +24066,7 @@
 "python-response-status-code",
 "python-x-connectionerror",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-http-422",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
@@ -23760,16 +24074,21 @@
 "python-x-requests-timeout",
 "python-x-response-model",
 "python-x-response-text",
-"python-x-timeout-et-erreurs-http"
+"python-x-timeout-et-erreurs-http",
+"python-x-trace-of-a-request"
 ],
 "python-x-idempotency-key": [
 "python-x-cle-d-api",
 "python-x-cle-primaire-etrangere",
-"python-x-sort-key"
+"python-x-sort-key",
+"python-x-uneven-key"
 ],
 "python-x-idempotent-job": [
+"python-x-correlated-logs",
 "python-x-modify-arg-list",
 "python-x-one-job",
+"python-x-replaceable-partition",
+"python-x-run-side-by-side",
 "python-x-runtime-error"
 ],
 "python-x-if-in-loop": [
@@ -23784,10 +24103,12 @@
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-no-call-inside",
 "python-x-repeated-work",
 "python-x-reset-in-loop",
 "python-x-return-in-finally",
 "python-x-return-in-if",
+"python-x-test-the-behavior",
 "python-x-underscore-loop"
 ],
 "python-x-if-name-main": [
@@ -23815,7 +24136,8 @@
 "python-x-import-alias",
 "python-x-import-vs-package",
 "python-x-lazy-import",
-"python-x-right-side-first"
+"python-x-right-side-first",
+"python-x-run-side-by-side"
 ],
 "python-x-import-vs-package": [
 "python-df-column-name",
@@ -23854,46 +24176,74 @@
 "python-syntaxerror"
 ],
 "python-x-index": [
+"python-x-cost-of-an-index",
 "python-x-index-alignment",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
 "python-x-last-index",
 "python-x-list-index",
 "python-x-lookup-index",
 "python-x-neg-index",
+"python-x-order-of-an-index",
 "python-x-reset-index"
 ],
 "python-x-index-alignment": [
+"python-x-cost-of-an-index",
 "python-x-fstring-align",
 "python-x-index",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
 "python-x-last-index",
 "python-x-list-index",
 "python-x-lookup-index",
 "python-x-neg-index",
+"python-x-order-of-an-index",
 "python-x-reset-index"
 ],
 "python-x-index-sql": [
+"python-x-cost-of-an-index",
 "python-x-index",
 "python-x-index-alignment",
+"python-x-index-vs-find",
+"python-x-index-without-blocking",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-lookup-index",
+"python-x-neg-index",
+"python-x-order-of-an-index",
+"python-x-reset-index"
+],
+"python-x-index-vs-find": [
+"python-find",
+"python-x-cost-of-an-index",
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-index-without-blocking",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-lookup-index",
+"python-x-neg-index",
+"python-x-order-of-an-index",
+"python-x-reset-index"
+],
+"python-x-index-without-blocking": [
+"python-x-blameless-review",
+"python-x-cost-of-an-index",
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
 "python-x-index-vs-find",
 "python-x-last-index",
 "python-x-list-index",
 "python-x-lookup-index",
 "python-x-neg-index",
-"python-x-reset-index"
-],
-"python-x-index-vs-find": [
-"python-find",
-"python-x-index",
-"python-x-index-alignment",
-"python-x-index-sql",
-"python-x-last-index",
-"python-x-list-index",
-"python-x-lookup-index",
-"python-x-neg-index",
-"python-x-reset-index"
+"python-x-order-of-an-index",
+"python-x-reset-index",
+"python-x-split-no-arg",
+"python-x-update-no-where"
 ],
 "python-x-inf-nan": [
 "python-x-nan"
@@ -23919,6 +24269,7 @@
 "python-x-argument-par-defaut",
 "python-x-boolean-argument",
 "python-x-cli-args",
+"python-x-health-of-a-dependency",
 "python-x-keyword-arg",
 "python-x-missing-arg",
 "python-x-mutable-default-trap",
@@ -23929,13 +24280,20 @@
 "python-x-insert-update-delete"
 ],
 "python-x-insert-update-delete": [
+"python-x-dependency-updates",
 "python-x-insert-py",
+"python-x-lost-update",
 "python-x-put-patch-delete",
+"python-x-select-for-update",
 "python-x-update-no-where"
 ],
 "python-x-instant-or-local-time": [
 "python-time-sleep",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-feedback-time",
 "python-x-one-change",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-own-and-cumulative-time",
 "python-x-runtime-error",
@@ -23959,11 +24317,15 @@
 ],
 "python-x-is-none": [
 "python-x-meaning-of-none",
+"python-x-mutation-testing",
 "python-x-none",
 "python-x-none-return"
 ],
 "python-x-isinstance-py": [
 "python-x-in-op"
+],
+"python-x-isolation-levels": [
+"python-x-log-levels"
 ],
 "python-x-iterator-itertools": [
 "python-x-generator-yield",
@@ -23972,7 +24334,9 @@
 "python-x-join-inner-left": [
 "python-join-2",
 "python-x-jointure-merge",
-"python-x-many-to-many"
+"python-x-many-to-many",
+"python-x-size-of-a-join",
+"python-x-transaction-left-open"
 ],
 "python-x-jointure-merge": [
 "python-join-2",
@@ -23980,7 +24344,8 @@
 "python-x-join-inner-left",
 "python-x-many-to-many",
 "python-x-merge-indicator",
-"python-x-merge-validate"
+"python-x-merge-validate",
+"python-x-size-of-a-join"
 ],
 "python-x-js-page": [
 "python-x-shadow-builtin"
@@ -24001,13 +24366,20 @@
 "python-response-json",
 "python-x-json",
 "python-x-json-is-html",
-"python-x-json-vs-data"
+"python-x-json-vs-data",
+"python-x-load-only-the-new"
 ],
 "python-x-json-vs-data": [
 "python-response-json",
 "python-x-json",
 "python-x-json-is-html",
 "python-x-json-loads-dumps"
+],
+"python-x-keyset-pagination": [
+"python-x-cursor-pagination",
+"python-x-getattr-fallback",
+"python-x-last-index",
+"python-x-pagination-py"
 ],
 "python-x-keyword-arg": [
 "python-x-arg-order",
@@ -24025,23 +24397,43 @@
 ],
 "python-x-keyword-only": [
 "python-x-keyword-arg",
+"python-x-load-only-the-new",
 "python-x-param-py",
 "python-x-path-param",
 "python-x-query-param",
+"python-x-read-fewer-columns",
 "python-x-reserved-word",
 "python-x-too-many-params"
 ],
+"python-x-knowledge-in-one-head": [
+"python-df-head",
+"python-x-double-against-reality",
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-job",
+"python-x-one-major-step",
+"python-x-one-time-iterator",
+"python-x-reason-to-change",
+"python-x-run-one-test"
+],
 "python-x-last-index": [
+"python-x-cost-of-an-index",
 "python-x-getattr-fallback",
 "python-x-index",
 "python-x-index-alignment",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
+"python-x-keyset-pagination",
 "python-x-list-index",
 "python-x-lookup-index",
 "python-x-neg-index",
+"python-x-order-of-an-index",
 "python-x-reset-index",
 "python-x-valid-names"
+],
+"python-x-late-binding": [
+"python-x-data-that-arrive-late"
 ],
 "python-x-lazy-import": [
 "python-import",
@@ -24059,22 +24451,37 @@
 "python-x-your-vs-library-code"
 ],
 "python-x-list-index": [
+"python-x-cost-of-an-index",
 "python-x-index",
 "python-x-index-alignment",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
 "python-x-last-index",
 "python-x-lookup-index",
 "python-x-neg-index",
+"python-x-order-of-an-index",
 "python-x-reset-index"
+],
+"python-x-load-only-the-new": [
+"python-x-json-loads-dumps",
+"python-x-keyword-only",
+"python-x-meaning-of-none",
+"python-x-new-code-beside",
+"python-x-python-uses",
+"python-x-read-fewer-columns",
+"python-x-test-oracle",
+"python-x-what-a-review-looks-for"
 ],
 "python-x-local-variable": [
 "python-x-flag-variable",
 "python-x-if-in-loop",
 "python-x-loop-var",
+"python-x-no-call-inside",
 "python-x-reset-in-loop",
 "python-x-return-in-finally",
 "python-x-return-in-if",
+"python-x-test-the-behavior",
 "python-x-undefined-var",
 "python-x-underscore-loop",
 "python-x-update-variable",
@@ -24094,11 +24501,14 @@
 "python-x-lock-protects-a-rule",
 "python-x-method-resolution-order",
 "python-x-order-conditions",
-"python-x-select-where-order-limit"
+"python-x-order-of-an-index",
+"python-x-select-where-order-limit",
+"python-x-tests-in-any-order"
 ],
 "python-x-lock-protects-a-rule": [
 "python-x-lock-file",
-"python-x-lock-order"
+"python-x-lock-order",
+"python-x-write-skew"
 ],
 "python-x-log-exception": [
 "python-x-custom-exception",
@@ -24107,11 +24517,15 @@
 "python-x-exception-keeps-frame",
 "python-x-logging"
 ],
+"python-x-log-levels": [
+"python-x-isolation-levels"
+],
 "python-x-logging": [
 "python-x-log-exception"
 ],
 "python-x-logic-error": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -24128,13 +24542,16 @@
 ],
 "python-x-lookup-index": [
 "python-x-attribute-lookup-order",
+"python-x-cost-of-an-index",
 "python-x-index",
 "python-x-index-alignment",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
 "python-x-last-index",
 "python-x-list-index",
 "python-x-neg-index",
+"python-x-order-of-an-index",
 "python-x-reset-index"
 ],
 "python-x-loop-body": [
@@ -24177,6 +24594,12 @@
 "python-x-variable",
 "python-x-variables-d-environnement-et-env"
 ],
+"python-x-lost-update": [
+"python-x-dependency-updates",
+"python-x-insert-update-delete",
+"python-x-select-for-update",
+"python-x-update-no-where"
+],
 "python-x-lru-cache": [
 "python-x-cache-tradeoff"
 ],
@@ -24184,12 +24607,14 @@
 "python-join-2",
 "python-x-join-inner-left",
 "python-x-jointure-merge",
+"python-x-size-of-a-join",
 "python-x-too-many-params"
 ],
 "python-x-match-case": [
 "python-x-case-sensitivity",
 "python-x-exhaustive-cases",
-"python-x-snake-case"
+"python-x-snake-case",
+"python-x-totals-that-must-match"
 ],
 "python-x-math-isclose": [
 "python-x-math-module"
@@ -24220,9 +24645,12 @@
 "python-df-mean",
 "python-x-did-you-mean",
 "python-x-is-none",
+"python-x-load-only-the-new",
 "python-x-none",
 "python-x-none-return",
-"python-x-python-uses"
+"python-x-python-uses",
+"python-x-test-oracle",
+"python-x-what-a-review-looks-for"
 ],
 "python-x-meaningful-names": [
 "python-df-column-name",
@@ -24249,7 +24677,9 @@
 "python-x-except-order",
 "python-x-lock-order",
 "python-x-order-conditions",
-"python-x-select-where-order-limit"
+"python-x-order-of-an-index",
+"python-x-select-where-order-limit",
+"python-x-tests-in-any-order"
 ],
 "python-x-missing-arg": [
 "python-x-arg-order",
@@ -24268,8 +24698,13 @@
 "python-x-colon-block",
 "python-x-missing-arg"
 ],
+"python-x-mock": [
+"python-x-fake-instead-of-mock"
+],
 "python-x-modify-arg-list": [
-"python-x-idempotent-job"
+"python-x-correlated-logs",
+"python-x-idempotent-job",
+"python-x-replaceable-partition"
 ],
 "python-x-module": [
 "python-x-deep-module",
@@ -24296,6 +24731,8 @@
 "python-x-modules-before-services": [
 "python-x-and-before-or",
 "python-x-deep-module",
+"python-x-evidence-before-opinion",
+"python-x-feedback-time",
 "python-x-math-module",
 "python-x-module",
 "python-x-module-loaded-once",
@@ -24319,6 +24756,16 @@
 ],
 "python-x-mutable-immuable": [
 "python-x-mutable-default-trap"
+],
+"python-x-mutation-testing": [
+"python-x-is-none"
+],
+"python-x-mutual-block": [
+"python-x-calculate-in-the-update",
+"python-x-colon-block",
+"python-x-except-order",
+"python-x-real-database-in-tests",
+"python-x-small-try"
 ],
 "python-x-n-plus-one": [
 "python-x-df-query",
@@ -24351,14 +24798,17 @@
 "python-x-neg-index"
 ],
 "python-x-neg-index": [
+"python-x-cost-of-an-index",
 "python-x-index",
 "python-x-index-alignment",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
 "python-x-last-index",
 "python-x-list-index",
 "python-x-lookup-index",
 "python-x-neg-floor-div",
+"python-x-order-of-an-index",
 "python-x-pop-py",
 "python-x-reset-index"
 ],
@@ -24377,7 +24827,8 @@
 "python-x-call-stack",
 "python-x-nested-access",
 "python-x-nested-if",
-"python-x-nested-loops"
+"python-x-nested-loops",
+"python-x-no-call-inside"
 ],
 "python-x-nested-if": [
 "python-x-nested-access",
@@ -24402,15 +24853,31 @@
 "python-x-reset-in-loop",
 "python-x-underscore-loop"
 ],
+"python-x-new-code-beside": [
+"python-x-load-only-the-new"
+],
 "python-x-newline": [
 "python-x-break-py",
 "python-x-escape-char"
 ],
 "python-x-next-change-test": [
+"python-x-changing-columns",
 "python-x-compatible-change",
 "python-x-one-change",
 "python-x-reason-to-change",
-"python-x-str-immutable"
+"python-x-str-immutable",
+"python-x-where-it-changes"
+],
+"python-x-no-call-inside": [
+"python-x-call-py",
+"python-x-call-stack",
+"python-x-if-in-loop",
+"python-x-local-variable",
+"python-x-nested-calls",
+"python-x-reset-in-loop",
+"python-x-return-in-finally",
+"python-x-return-in-if",
+"python-x-test-the-behavior"
 ],
 "python-x-no-regex": [
 "python-x-quand-creer-une-classe",
@@ -24436,6 +24903,7 @@
 ],
 "python-x-nonetype-error": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -24492,22 +24960,32 @@
 "python-x-object-overhead": [
 "python-x-amortized-cost",
 "python-x-compiled-library-boundary",
+"python-x-confidence-against-cost",
+"python-x-cost-of-an-index",
 "python-x-cost-of-crossing-processes",
 "python-x-not-callable",
 "python-x-not-iterable",
 "python-x-not-subscriptable",
 "python-x-value-object"
 ],
+"python-x-observed-behavior": [
+"python-x-structure-or-behavior",
+"python-x-test-the-behavior"
+],
 "python-x-off-by-one": [
 "python-x-ask-ai-error",
+"python-x-double-against-reality",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
 "python-x-gestion-d-erreurs",
+"python-x-knowledge-in-one-head",
 "python-x-logic-error",
 "python-x-nonetype-error",
 "python-x-one-change",
 "python-x-one-job",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-reason-to-change",
 "python-x-run-one-test",
@@ -24520,34 +24998,74 @@
 ],
 "python-x-one-change": [
 "python-time-sleep",
+"python-x-changing-columns",
 "python-x-compatible-change",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-double-against-reality",
+"python-x-feedback-time",
 "python-x-instant-or-local-time",
+"python-x-knowledge-in-one-head",
 "python-x-next-change-test",
 "python-x-off-by-one",
 "python-x-one-job",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-own-and-cumulative-time",
 "python-x-reason-to-change",
 "python-x-run-one-test",
 "python-x-runtime-error",
 "python-x-str-immutable",
-"python-x-wall-and-cpu-time"
+"python-x-wall-and-cpu-time",
+"python-x-where-it-changes"
 ],
 "python-x-one-job": [
+"python-x-double-against-reality",
 "python-x-idempotent-job",
+"python-x-knowledge-in-one-head",
 "python-x-off-by-one",
 "python-x-one-change",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-reason-to-change",
 "python-x-run-one-test"
 ],
-"python-x-one-time-iterator": [
+"python-x-one-major-step": [
 "python-time-sleep",
+"python-x-compare-working",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-double-against-reality",
+"python-x-feedback-time",
 "python-x-instant-or-local-time",
-"python-x-iterator-itertools",
+"python-x-knowledge-in-one-head",
 "python-x-off-by-one",
 "python-x-one-change",
 "python-x-one-job",
+"python-x-one-time-iterator",
+"python-x-own-and-cumulative-time",
+"python-x-python-support",
+"python-x-python-version",
+"python-x-reason-to-change",
+"python-x-run-one-test",
+"python-x-runtime-error",
+"python-x-two-versions-together",
+"python-x-version-number",
+"python-x-wall-and-cpu-time"
+],
+"python-x-one-time-iterator": [
+"python-time-sleep",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-double-against-reality",
+"python-x-feedback-time",
+"python-x-instant-or-local-time",
+"python-x-iterator-itertools",
+"python-x-knowledge-in-one-head",
+"python-x-off-by-one",
+"python-x-one-change",
+"python-x-one-job",
+"python-x-one-major-step",
 "python-x-own-and-cumulative-time",
 "python-x-reason-to-change",
 "python-x-run-one-test",
@@ -24569,12 +25087,51 @@
 "python-x-lock-order",
 "python-x-method-resolution-order",
 "python-x-negate-condition",
-"python-x-select-where-order-limit"
+"python-x-order-of-an-index",
+"python-x-select-where-order-limit",
+"python-x-tests-in-any-order"
+],
+"python-x-order-of-additions": [
+"python-x-decimal-type",
+"python-x-format-2f",
+"python-x-read-decimal"
+],
+"python-x-order-of-an-index": [
+"python-df-column-name",
+"python-x-alphabetical-order",
+"python-x-arg-order",
+"python-x-attribute-lookup-order",
+"python-x-changing-columns",
+"python-x-cost-of-an-index",
+"python-x-count-star",
+"python-x-df-columns",
+"python-x-double-brackets",
+"python-x-except-order",
+"python-x-index",
+"python-x-index-alignment",
+"python-x-index-sql",
+"python-x-index-vs-find",
+"python-x-index-without-blocking",
+"python-x-last-index",
+"python-x-list-index",
+"python-x-lock-order",
+"python-x-lookup-index",
+"python-x-method-resolution-order",
+"python-x-neg-index",
+"python-x-order-conditions",
+"python-x-read-fewer-columns",
+"python-x-reset-index",
+"python-x-select-where-order-limit",
+"python-x-tests-in-any-order"
 ],
 "python-x-own-and-cumulative-time": [
 "python-time-sleep",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-feedback-time",
 "python-x-instant-or-local-time",
 "python-x-one-change",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-runtime-error",
 "python-x-wall-and-cpu-time"
@@ -24585,7 +25142,8 @@
 "python-x-pip-et-pypi"
 ],
 "python-x-pagination-py": [
-"python-x-cursor-pagination"
+"python-x-cursor-pagination",
+"python-x-keyset-pagination"
 ],
 "python-x-pandas-read-sql": [
 "python-pd-read-csv",
@@ -24593,6 +25151,7 @@
 "python-x-connect-read-timeout",
 "python-x-file-read",
 "python-x-read-bottom",
+"python-x-read-fewer-columns",
 "python-x-requete-parametree-injection"
 ],
 "python-x-param-py": [
@@ -24607,6 +25166,7 @@
 "python-x-home-folder"
 ],
 "python-x-parse-dates": [
+"python-x-partitioned-files",
 "python-x-store-utc"
 ],
 "python-x-partially-loaded-module": [
@@ -24617,6 +25177,10 @@
 "python-x-modules-before-services",
 "python-x-re-search-findall-sub",
 "python-x-shadow-module"
+],
+"python-x-partitioned-files": [
+"python-x-parse-dates",
+"python-x-store-utc"
 ],
 "python-x-pass-messages": [
 "python-x-error-message",
@@ -24630,11 +25194,14 @@
 "python-x-pass-messages"
 ],
 "python-x-patch-where-used": [
+"python-x-calculate-in-the-database",
 "python-x-having-where",
 "python-x-put-patch-delete",
 "python-x-python-uses",
+"python-x-risk-first-testing",
 "python-x-select-where-order-limit",
-"python-x-update-no-where"
+"python-x-update-no-where",
+"python-x-where-it-changes"
 ],
 "python-x-path-exists": [
 "python-x-abs-rel-path",
@@ -24753,7 +25320,8 @@
 "python-x-command-options"
 ],
 "python-x-peak-memory": [
-"python-x-exception-keeps-frame"
+"python-x-exception-keeps-frame",
+"python-x-slow-memory-growth"
 ],
 "python-x-personal-data-scraping": [
 "python-x-scraping-responsable"
@@ -24780,6 +25348,7 @@
 ],
 "python-x-print-sep-end": [
 "python-print",
+"python-x-end-of-python-support",
 "python-x-print-debugging",
 "python-x-print-vs-return",
 "python-x-read-sep"
@@ -24806,7 +25375,18 @@
 "python-x-process-start-method": [
 "python-x-cost-of-crossing-processes",
 "python-x-range-start-stop",
+"python-x-settings-checked-at-start",
+"python-x-test-oracle",
 "python-x-threads-processes"
+],
+"python-x-proof-of-dead-code": [
+"python-x-dead-code"
+],
+"python-x-property": [
+"python-x-property-test"
+],
+"python-x-property-test": [
+"python-x-property"
 ],
 "python-x-put-patch-delete": [
 "python-x-insert-update-delete",
@@ -24835,15 +25415,25 @@
 ],
 "python-x-python-support": [
 "python-x-compare-working",
-"python-x-python-version"
+"python-x-end-of-python-support",
+"python-x-one-major-step",
+"python-x-python-version",
+"python-x-two-versions-together",
+"python-x-version-number"
 ],
 "python-x-python-uses": [
+"python-x-load-only-the-new",
 "python-x-meaning-of-none",
-"python-x-patch-where-used"
+"python-x-patch-where-used",
+"python-x-test-oracle",
+"python-x-what-a-review-looks-for"
 ],
 "python-x-python-version": [
 "python-x-compare-working",
-"python-x-python-support"
+"python-x-one-major-step",
+"python-x-python-support",
+"python-x-two-versions-together",
+"python-x-version-number"
 ],
 "python-x-quand-creer-une-classe": [
 "python-write",
@@ -24855,7 +25445,8 @@
 "python-x-copy-on-write",
 "python-x-no-regex",
 "python-x-refuse-when-overloaded",
-"python-x-when-to-stop"
+"python-x-when-to-stop",
+"python-x-write-then-rename"
 ],
 "python-x-query-param": [
 "python-x-df-query",
@@ -24897,6 +25488,8 @@
 "python-x-process-start-method",
 "python-x-range-step",
 "python-x-range-stop",
+"python-x-settings-checked-at-start",
+"python-x-stop-the-harm-first",
 "python-x-when-to-stop"
 ],
 "python-x-range-step": [
@@ -24942,11 +25535,30 @@
 "python-x-connect-read-timeout",
 "python-x-file-read",
 "python-x-pandas-read-sql",
+"python-x-read-fewer-columns",
 "python-x-top-to-bottom"
 ],
 "python-x-read-decimal": [
 "python-x-decimal-type",
-"python-x-format-2f"
+"python-x-format-2f",
+"python-x-order-of-additions"
+],
+"python-x-read-fewer-columns": [
+"python-df-column-name",
+"python-pd-read-csv",
+"python-pd-read-excel",
+"python-x-changing-columns",
+"python-x-connect-read-timeout",
+"python-x-count-star",
+"python-x-df-columns",
+"python-x-double-brackets",
+"python-x-file-read",
+"python-x-keyword-only",
+"python-x-load-only-the-new",
+"python-x-order-of-an-index",
+"python-x-pandas-read-sql",
+"python-x-read-bottom",
+"python-x-useful-error-message"
 ],
 "python-x-read-lines-loop": [
 "python-x-tolerant-reading"
@@ -24955,20 +25567,31 @@
 "python-x-format-comma",
 "python-x-print-sep-end"
 ],
+"python-x-real-database-in-tests": [
+"python-x-calculate-in-the-update",
+"python-x-double-against-reality",
+"python-x-mutual-block"
+],
 "python-x-reason-to-change": [
+"python-x-changing-columns",
 "python-x-compatible-change",
+"python-x-double-against-reality",
+"python-x-knowledge-in-one-head",
 "python-x-next-change-test",
 "python-x-off-by-one",
 "python-x-one-change",
 "python-x-one-job",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-run-one-test",
-"python-x-str-immutable"
+"python-x-str-immutable",
+"python-x-where-it-changes"
 ],
 "python-x-reference": [
 "python-x-forgotten-reference",
 "python-x-reference-counting",
 "python-x-reference-cycle",
+"python-x-reference-output",
 "python-x-weak-reference"
 ],
 "python-x-reference-counting": [
@@ -24976,6 +25599,7 @@
 "python-x-forgotten-reference",
 "python-x-reference",
 "python-x-reference-cycle",
+"python-x-reference-output",
 "python-x-sum-booleans",
 "python-x-weak-reference"
 ],
@@ -24983,6 +25607,16 @@
 "python-x-forgotten-reference",
 "python-x-reference",
 "python-x-reference-counting",
+"python-x-reference-output",
+"python-x-weak-reference"
+],
+"python-x-reference-output": [
+"python-x-code-vs-output",
+"python-x-forgotten-reference",
+"python-x-reference",
+"python-x-reference-counting",
+"python-x-reference-cycle",
+"python-x-separate-io",
 "python-x-weak-reference"
 ],
 "python-x-refuse-when-overloaded": [
@@ -25029,12 +25663,19 @@
 "python-x-replace-item": [
 "python-x-dict-items"
 ],
+"python-x-replaceable-partition": [
+"python-x-correlated-logs",
+"python-x-day-is-not-24-hours",
+"python-x-idempotent-job",
+"python-x-modify-arg-list"
+],
 "python-x-repr-hidden": [
 "python-x-classes-quantificateurs",
 "python-x-escape-char",
 "python-x-hidden-decision",
 "python-x-hidden-files",
 "python-x-hidden-loop",
+"python-x-see-it-fail",
 "python-x-str-et-repr"
 ],
 "python-x-reproduce-bug": [
@@ -25043,36 +25684,45 @@
 "python-x-intermittent-bug",
 "python-x-regression-test-bug"
 ],
+"python-x-reproducible-build": [
+"python-x-free-threaded-python"
+],
 "python-x-requests-in-flight": [
 "python-requests-get",
 "python-requests-post",
 "python-x-concurrency-limit",
 "python-x-connectionerror",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-http-req-res",
 "python-x-requests-lib",
 "python-x-requests-session",
-"python-x-requests-timeout"
+"python-x-requests-timeout",
+"python-x-trace-of-a-request"
 ],
 "python-x-requests-lib": [
 "python-requests-get",
 "python-requests-post",
 "python-x-connectionerror",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-http-req-res",
 "python-x-requests-in-flight",
 "python-x-requests-session",
-"python-x-requests-timeout"
+"python-x-requests-timeout",
+"python-x-trace-of-a-request"
 ],
 "python-x-requests-session": [
 "python-requests-get",
 "python-requests-post",
 "python-x-connectionerror",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-http-req-res",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
-"python-x-requests-timeout"
+"python-x-requests-timeout",
+"python-x-trace-of-a-request"
 ],
 "python-x-requests-timeout": [
 "python-requests-get",
@@ -25080,12 +25730,14 @@
 "python-x-connect-read-timeout",
 "python-x-connectionerror",
 "python-x-etag-conditional",
+"python-x-follow-one-request",
 "python-x-http-req-res",
 "python-x-requests-in-flight",
 "python-x-requests-lib",
 "python-x-requests-session",
 "python-x-timeout",
-"python-x-timeout-et-erreurs-http"
+"python-x-timeout-et-erreurs-http",
+"python-x-trace-of-a-request"
 ],
 "python-x-requete-parametree-injection": [
 "python-x-df-query",
@@ -25122,22 +25774,27 @@
 "python-x-loop-body",
 "python-x-loop-var",
 "python-x-nested-loops",
+"python-x-no-call-inside",
 "python-x-repeated-work",
 "python-x-reset-index",
 "python-x-return-in-finally",
 "python-x-return-in-if",
+"python-x-test-the-behavior",
 "python-x-underscore-loop"
 ],
 "python-x-reset-index": [
+"python-x-cost-of-an-index",
 "python-x-index",
 "python-x-index-alignment",
 "python-x-index-sql",
 "python-x-index-vs-find",
+"python-x-index-without-blocking",
 "python-x-last-index",
 "python-x-list-index",
 "python-x-lookup-index",
 "python-x-matrix-py",
 "python-x-neg-index",
+"python-x-order-of-an-index",
 "python-x-reset-in-loop"
 ],
 "python-x-response-model": [
@@ -25164,7 +25821,19 @@
 ],
 "python-x-retry-after": [
 "python-x-after-return",
+"python-x-retry-storm",
+"python-x-retry-the-transaction",
 "python-x-try-else"
+],
+"python-x-retry-storm": [
+"python-x-retry-after",
+"python-x-retry-the-transaction"
+],
+"python-x-retry-the-transaction": [
+"python-x-retry-after",
+"python-x-retry-storm",
+"python-x-transaction-boundary",
+"python-x-transaction-left-open"
 ],
 "python-x-return-in-finally": [
 "python-return",
@@ -25173,9 +25842,11 @@
 "python-x-finally",
 "python-x-if-in-loop",
 "python-x-local-variable",
+"python-x-no-call-inside",
 "python-x-print-vs-return",
 "python-x-reset-in-loop",
-"python-x-return-in-if"
+"python-x-return-in-if",
+"python-x-test-the-behavior"
 ],
 "python-x-return-in-if": [
 "python-return",
@@ -25183,9 +25854,11 @@
 "python-x-early-return",
 "python-x-if-in-loop",
 "python-x-local-variable",
+"python-x-no-call-inside",
 "python-x-print-vs-return",
 "python-x-reset-in-loop",
-"python-x-return-in-finally"
+"python-x-return-in-finally",
+"python-x-test-the-behavior"
 ],
 "python-x-return-several": [
 "python-x-agg-several",
@@ -25198,25 +25871,50 @@
 "python-x-hidden-decision"
 ],
 "python-x-right-side-first": [
-"python-x-import-side-effect"
+"python-x-import-side-effect",
+"python-x-run-side-by-side",
+"python-x-size-before-the-tool",
+"python-x-stop-the-harm-first",
+"python-x-test-oracle"
+],
+"python-x-risk-first-testing": [
+"python-x-calculate-in-the-database",
+"python-x-having-where",
+"python-x-patch-where-used",
+"python-x-select-where-order-limit",
+"python-x-update-no-where",
+"python-x-where-it-changes"
 ],
 "python-x-robots-txt": [
 "python-x-requirements-txt"
 ],
 "python-x-run-one-test": [
+"python-x-double-against-reality",
+"python-x-knowledge-in-one-head",
 "python-x-off-by-one",
 "python-x-one-change",
 "python-x-one-job",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-reason-to-change"
+],
+"python-x-run-side-by-side": [
+"python-x-idempotent-job",
+"python-x-import-side-effect",
+"python-x-right-side-first",
+"python-x-runtime-error"
 ],
 "python-x-runtime-error": [
 "python-time-sleep",
 "python-x-ask-ai-error",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
 "python-x-exception",
+"python-x-feedback-time",
 "python-x-gestion-d-erreurs",
 "python-x-idempotent-job",
 "python-x-instant-or-local-time",
@@ -25224,14 +25922,19 @@
 "python-x-nonetype-error",
 "python-x-off-by-one",
 "python-x-one-change",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-own-and-cumulative-time",
+"python-x-run-side-by-side",
 "python-x-swallowed-error",
 "python-x-timeout-et-erreurs-http",
 "python-x-traceback",
 "python-x-transient-error",
 "python-x-useful-error-message",
 "python-x-wall-and-cpu-time"
+],
+"python-x-safe-replace": [
+"python-x-gradual-replacement"
 ],
 "python-x-scraping-responsable": [
 "python-time-sleep",
@@ -25248,24 +25951,44 @@
 "python-x-script",
 "python-x-stale-notebook"
 ],
+"python-x-see-it-fail": [
+"python-x-fail-fast",
+"python-x-fail-or-continue",
+"python-x-repr-hidden"
+],
+"python-x-select-for-update": [
+"python-x-dependency-updates",
+"python-x-insert-update-delete",
+"python-x-lost-update",
+"python-x-select-where-order-limit",
+"python-x-update-no-where"
+],
 "python-x-select-where-order-limit": [
 "python-x-alphabetical-order",
 "python-x-arg-order",
 "python-x-attribute-lookup-order",
+"python-x-calculate-in-the-database",
 "python-x-concurrency-limit",
+"python-x-decreasing-time-limits",
 "python-x-except-order",
 "python-x-having-where",
 "python-x-lock-order",
 "python-x-method-resolution-order",
 "python-x-order-conditions",
+"python-x-order-of-an-index",
 "python-x-patch-where-used",
-"python-x-update-no-where"
+"python-x-risk-first-testing",
+"python-x-select-for-update",
+"python-x-tests-in-any-order",
+"python-x-update-no-where",
+"python-x-where-it-changes"
 ],
 "python-x-separate-io": [
 "python-input",
 "python-x-clean-input",
 "python-x-code-vs-output",
-"python-x-logic-error"
+"python-x-logic-error",
+"python-x-reference-output"
 ],
 "python-x-set-comp": [
 "python-x-comp-filter",
@@ -25283,6 +26006,10 @@
 "python-x-set-ensemble",
 "python-x-structure-by-operation",
 "python-x-vectorized"
+],
+"python-x-settings-checked-at-start": [
+"python-x-process-start-method",
+"python-x-range-start-stop"
 ],
 "python-x-several-ifs": [
 "python-x-agg-several",
@@ -25308,15 +26035,40 @@
 "python-x-copy-on-write",
 "python-x-deep-copy"
 ],
+"python-x-short-circuit": [
+"python-x-circuit-breaker"
+],
 "python-x-single-double-equals": [
 "python-x-assembly-point",
+"python-x-double-against-reality",
 "python-x-double-brackets",
+"python-x-follow-one-request",
 "python-x-not-equal"
+],
+"python-x-size-before-the-tool": [
+"python-x-right-side-first",
+"python-x-size-of-a-join",
+"python-x-size-vs-count",
+"python-x-stop-the-harm-first",
+"python-x-tool-for-the-size"
+],
+"python-x-size-of-a-join": [
+"python-join-2",
+"python-x-join-inner-left",
+"python-x-jointure-merge",
+"python-x-many-to-many",
+"python-x-size-before-the-tool",
+"python-x-size-vs-count",
+"python-x-tool-for-the-size"
 ],
 "python-x-size-vs-count": [
 "python-count",
 "python-df-value-counts",
-"python-x-count-star"
+"python-x-approximate-count",
+"python-x-count-star",
+"python-x-size-before-the-tool",
+"python-x-size-of-a-join",
+"python-x-tool-for-the-size"
 ],
 "python-x-slicing": [
 "python-x-slicing-text"
@@ -25329,6 +26081,11 @@
 "python-x-attributs-et-methodes",
 "python-x-class-attribute"
 ],
+"python-x-slow-memory-growth": [
+"python-x-exception-keeps-frame",
+"python-x-growth-with-data",
+"python-x-peak-memory"
+],
 "python-x-slug-py": [
 "python-x-build-list-loop"
 ],
@@ -25336,6 +26093,7 @@
 "python-try-except",
 "python-x-colon-block",
 "python-x-except-order",
+"python-x-mutual-block",
 "python-x-try-else"
 ],
 "python-x-snake-case": [
@@ -25346,7 +26104,8 @@
 "python-x-sort-key": [
 "python-x-cle-d-api",
 "python-x-cle-primaire-etrangere",
-"python-x-idempotency-key"
+"python-x-idempotency-key",
+"python-x-uneven-key"
 ],
 "python-x-sort-vs-sorted": [
 "python-df-sort-values",
@@ -25357,8 +26116,10 @@
 "python-x-arg-order",
 "python-x-arg-py",
 "python-x-argument-par-defaut",
+"python-x-blameless-review",
 "python-x-boolean-argument",
 "python-x-cli-args",
+"python-x-index-without-blocking",
 "python-x-injected-dependency",
 "python-x-keyword-arg",
 "python-x-missing-arg",
@@ -25399,13 +26160,20 @@
 "python-x-library",
 "python-x-your-vs-library-code"
 ],
+"python-x-stop-the-harm-first": [
+"python-x-range-start-stop",
+"python-x-right-side-first",
+"python-x-size-before-the-tool",
+"python-x-when-to-stop"
+],
 "python-x-store-result": [
 "python-x-assign-result",
 "python-x-none-return",
 "python-x-result-for-each-task"
 ],
 "python-x-store-utc": [
-"python-x-parse-dates"
+"python-x-parse-dates",
+"python-x-partitioned-files"
 ],
 "python-x-str-accessor": [
 "python-str",
@@ -25430,6 +26198,7 @@
 ],
 "python-x-str-immutable": [
 "python-f-strings-f",
+"python-x-changing-columns",
 "python-x-compatible-change",
 "python-x-debug-fstring",
 "python-x-empty-string",
@@ -25439,9 +26208,11 @@
 "python-x-raw-string",
 "python-x-reason-to-change",
 "python-x-string-py",
+"python-x-structure-or-behavior",
 "python-x-triple-quotes",
 "python-x-tstring",
-"python-x-unterminated-string"
+"python-x-unterminated-string",
+"python-x-where-it-changes"
 ],
 "python-x-string-py": [
 "python-f-strings-f",
@@ -25460,7 +26231,14 @@
 ],
 "python-x-structure-by-operation": [
 "python-x-set-ops",
+"python-x-structure-or-behavior",
 "python-x-vectorized"
+],
+"python-x-structure-or-behavior": [
+"python-x-observed-behavior",
+"python-x-str-immutable",
+"python-x-structure-by-operation",
+"python-x-test-the-behavior"
 ],
 "python-x-sum-booleans": [
 "python-x-boolean-argument",
@@ -25471,6 +26249,7 @@
 ],
 "python-x-swallowed-error": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -25484,6 +26263,10 @@
 "python-x-transient-error",
 "python-x-useful-error-message"
 ],
+"python-x-swap-values": [
+"python-x-two-versions-together",
+"python-x-write-skew"
+],
 "python-x-task-group": [
 "python-x-concurrency-limit",
 "python-x-group-by-agregats",
@@ -25495,6 +26278,37 @@
 "python-x-conditional-breakpoint",
 "python-x-etag-conditional",
 "python-x-generator-expression"
+],
+"python-x-test-oracle": [
+"python-x-load-only-the-new",
+"python-x-meaning-of-none",
+"python-x-process-start-method",
+"python-x-python-uses",
+"python-x-right-side-first",
+"python-x-what-a-review-looks-for"
+],
+"python-x-test-the-behavior": [
+"python-x-if-in-loop",
+"python-x-local-variable",
+"python-x-no-call-inside",
+"python-x-observed-behavior",
+"python-x-reset-in-loop",
+"python-x-return-in-finally",
+"python-x-return-in-if",
+"python-x-structure-or-behavior"
+],
+"python-x-tests-in-any-order": [
+"python-x-alphabetical-order",
+"python-x-any-all",
+"python-x-any-spreads",
+"python-x-arg-order",
+"python-x-attribute-lookup-order",
+"python-x-except-order",
+"python-x-lock-order",
+"python-x-method-resolution-order",
+"python-x-order-conditions",
+"python-x-order-of-an-index",
+"python-x-select-where-order-limit"
 ],
 "python-x-threads-processes": [
 "python-x-cost-of-crossing-processes",
@@ -25510,6 +26324,7 @@
 "python-response-status-code",
 "python-x-ask-ai-error",
 "python-x-connect-read-timeout",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -25550,6 +26365,11 @@
 "python-x-path-param",
 "python-x-query-param"
 ],
+"python-x-tool-for-the-size": [
+"python-x-size-before-the-tool",
+"python-x-size-of-a-join",
+"python-x-size-vs-count"
+],
 "python-x-top-k-selection": [
 "python-x-top-to-bottom"
 ],
@@ -25557,9 +26377,29 @@
 "python-x-read-bottom",
 "python-x-top-k-selection"
 ],
+"python-x-totals-that-combine": [
+"python-x-totals-that-must-match"
+],
+"python-x-totals-that-must-match": [
+"python-x-match-case",
+"python-x-totals-that-combine"
+],
+"python-x-trace-of-a-request": [
+"python-requests-get",
+"python-requests-post",
+"python-x-connectionerror",
+"python-x-etag-conditional",
+"python-x-follow-one-request",
+"python-x-http-req-res",
+"python-x-requests-in-flight",
+"python-x-requests-lib",
+"python-x-requests-session",
+"python-x-requests-timeout"
+],
 "python-x-traceback": [
 "python-x-ask-ai-error",
 "python-x-chained-traceback",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -25577,8 +26417,20 @@
 "python-x-tracing": [
 "python-x-max-by-hand"
 ],
+"python-x-transaction-boundary": [
+"python-x-retry-the-transaction",
+"python-x-transaction-left-open"
+],
+"python-x-transaction-left-open": [
+"python-open",
+"python-with-open-as-f",
+"python-x-join-inner-left",
+"python-x-retry-the-transaction",
+"python-x-transaction-boundary"
+],
 "python-x-transient-error": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -25631,10 +26483,20 @@
 "python-x-tuple": [
 "python-x-startswith-tuple"
 ],
+"python-x-two-versions-together": [
+"python-x-compare-working",
+"python-x-one-major-step",
+"python-x-python-support",
+"python-x-python-version",
+"python-x-swap-values",
+"python-x-version-number",
+"python-x-write-skew"
+],
 "python-x-type-hints": [
 "python-x-did-you-mean"
 ],
 "python-x-type-hints-do-not-check": [
+"python-x-check-in-production",
 "python-x-check-then-act"
 ],
 "python-x-unclosed-bracket": [
@@ -25670,6 +26532,12 @@
 "python-x-variable",
 "python-x-variables-d-environnement-et-env"
 ],
+"python-x-uneven-key": [
+"python-x-cle-d-api",
+"python-x-cle-primaire-etrangere",
+"python-x-idempotency-key",
+"python-x-sort-key"
+],
 "python-x-unhashable-type": [
 "python-len"
 ],
@@ -25695,11 +26563,19 @@
 "python-x-tstring"
 ],
 "python-x-update-no-where": [
+"python-x-blameless-review",
+"python-x-calculate-in-the-database",
+"python-x-dependency-updates",
 "python-x-having-where",
+"python-x-index-without-blocking",
 "python-x-insert-update-delete",
+"python-x-lost-update",
 "python-x-patch-where-used",
+"python-x-risk-first-testing",
+"python-x-select-for-update",
 "python-x-select-where-order-limit",
-"python-x-split-no-arg"
+"python-x-split-no-arg",
+"python-x-where-it-changes"
 ],
 "python-x-update-variable": [
 "python-x-dict-update",
@@ -25713,6 +26589,7 @@
 ],
 "python-x-useful-error-message": [
 "python-x-ask-ai-error",
+"python-x-error-budget",
 "python-x-error-message",
 "python-x-error-wrong-line",
 "python-x-errors-in-the-contract",
@@ -25721,6 +26598,7 @@
 "python-x-nonetype-error",
 "python-x-off-by-one",
 "python-x-pass-messages",
+"python-x-read-fewer-columns",
 "python-x-runtime-error",
 "python-x-swallowed-error",
 "python-x-timeout-et-erreurs-http",
@@ -25769,10 +26647,21 @@
 "python-x-set-ops",
 "python-x-structure-by-operation"
 ],
+"python-x-version-number": [
+"python-x-compare-working",
+"python-x-one-major-step",
+"python-x-python-support",
+"python-x-python-version",
+"python-x-two-versions-together"
+],
 "python-x-wall-and-cpu-time": [
 "python-time-sleep",
+"python-x-controlled-time-and-chance",
+"python-x-decreasing-time-limits",
+"python-x-feedback-time",
 "python-x-instant-or-local-time",
 "python-x-one-change",
+"python-x-one-major-step",
 "python-x-one-time-iterator",
 "python-x-own-and-cumulative-time",
 "python-x-runtime-error"
@@ -25781,13 +26670,36 @@
 "python-x-forgotten-reference",
 "python-x-reference",
 "python-x-reference-counting",
-"python-x-reference-cycle"
+"python-x-reference-cycle",
+"python-x-reference-output"
+],
+"python-x-what-a-review-looks-for": [
+"python-x-blameless-review",
+"python-x-load-only-the-new",
+"python-x-meaning-of-none",
+"python-x-python-uses",
+"python-x-test-oracle"
 ],
 "python-x-when-to-stop": [
 "python-x-no-regex",
 "python-x-quand-creer-une-classe",
 "python-x-range-start-stop",
-"python-x-refuse-when-overloaded"
+"python-x-refuse-when-overloaded",
+"python-x-stop-the-harm-first"
+],
+"python-x-where-it-changes": [
+"python-x-calculate-in-the-database",
+"python-x-changing-columns",
+"python-x-compatible-change",
+"python-x-having-where",
+"python-x-next-change-test",
+"python-x-one-change",
+"python-x-patch-where-used",
+"python-x-reason-to-change",
+"python-x-risk-first-testing",
+"python-x-select-where-order-limit",
+"python-x-str-immutable",
+"python-x-update-no-where"
 ],
 "python-x-why-comments": [
 "python-x-explain-plan",
@@ -25811,6 +26723,20 @@
 "python-x-boundary-tests",
 "python-x-boundary-value",
 "python-x-compiled-library-boundary"
+],
+"python-x-write-skew": [
+"python-x-lock-protects-a-rule",
+"python-x-swap-values",
+"python-x-two-versions-together"
+],
+"python-x-write-then-rename": [
+"python-df-rename",
+"python-write",
+"python-x-build-or-library",
+"python-x-check-then-act",
+"python-x-copy-on-write",
+"python-x-expand-then-contract",
+"python-x-quand-creer-une-classe"
 ],
 "python-x-wrong-abstraction": [
 "python-x-early-abstraction",

@@ -255,7 +255,7 @@
    "explain": "The version is now 6: no row matches. Nothing is erased, provided that the program looks at this 0 and warns Bo.",
    "code": {
     "lang": "python",
-    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE p (txt TEXT, v INT)\")\nsql(\"INSERT INTO p VALUES ('old', 5)\")\n\nsave = \"\"\"UPDATE p\n          SET txt = ?, v = v + 1\n          WHERE v = ?\"\"\"\nsql(save, (\"Ana\", 5))\ndone = sql(save, (\"Bo\", 5))\nprint(done.rowcount)"
+    "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE p (txt, v INT)\")\nsql(\"INSERT INTO p VALUES ('old', 5)\")\n\nsave = \"\"\"UPDATE p\n          SET txt = ?, v = v + 1\n          WHERE v = ?\"\"\"\nsql(save, (\"Ana\", 5))\ndone = sql(save, (\"Bo\", 5))\nprint(done.rowcount)"
    },
    "output": "0",
    "variants": [
@@ -270,7 +270,7 @@
      "explain": "His writing starts from the latest version: it is accepted, and the page becomes version 7. He has seen Ana’s text before replacing it.",
      "code": {
       "lang": "python",
-      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE p (txt TEXT, v INT)\")\nsql(\"INSERT INTO p VALUES ('old', 5)\")\n\nsave = \"\"\"UPDATE p\n          SET txt = ?, v = v + 1\n          WHERE v = ?\"\"\"\nsql(save, (\"Ana\", 5))\ndone = sql(save, (\"Bo\", 6))\nprint(done.rowcount)"
+      "src": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nsql = db.execute\nsql(\"CREATE TABLE p (txt, v INT)\")\nsql(\"INSERT INTO p VALUES ('old', 5)\")\n\nsave = \"\"\"UPDATE p\n          SET txt = ?, v = v + 1\n          WHERE v = ?\"\"\"\nsql(save, (\"Ana\", 5))\ndone = sql(save, (\"Bo\", 6))\nprint(done.rowcount)"
      },
      "output": "1"
     }
@@ -387,7 +387,7 @@
    "explain": "If mark_paid() fails, the order disappears, not the payment. Record \"awaiting payment\", confirm, pay outside, then record the result.",
    "code": {
     "lang": "python",
-    "src": "with db.transaction():\n    order = create_order(cart)\n    card.charge(order.sum)  # 1 to 20 s\n    order.mark_paid()"
+    "src": "with db.transaction():\n    order = create_order(cart)\n    card.charge(order.sum)  # 1 to 20s\n    order.mark_paid()"
    },
    "variants": [
     {
@@ -595,6 +595,75 @@
       "A single worker, ten times faster than now"
      ],
      "explain": "Each takes the first row not reserved. If a worker disappears, its transaction is cancelled and the task becomes free again."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "You must warn another service of each order, without forgetting any. Where do you write the message first?",
+   "choices": [
+    "In a table, in the transaction of the order",
+    "In a list in memory, emptied every minute",
+    "In the log file, just after the confirmation",
+    "In the other service, before the transaction"
+   ],
+   "explain": "Order and message are confirmed together, or not at all. A list in memory disappears with the program.",
+   "variants": [
+    {
+     "prompt": "Messages from an outbox sometimes arrive twice. What do you ask of the receiver?",
+     "choices": [
+      "To recognize a message already handled",
+      "To refuse all the messages for one hour",
+      "To answer faster than it does at present",
+      "To delete the outbox after each message"
+     ],
+     "explain": "An identifier in each message, and the list of those already handled. It is what makes a repetition harmless."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "A connection has been \"idle in transaction\" for 3 hours. What does it cost PostgreSQL?",
+   "choices": [
+    "Its locks stay, and old rows pile up",
+    "Nothing, since it does not run anything",
+    "One processor core, entirely reserved",
+    "A copy of the whole database in memory"
+   ],
+   "explain": "As long as it is open, the cleaning must keep the versions that it could still see. idle_in_transaction_session_timeout closes these forgotten ones.",
+   "variants": [
+    {
+     "prompt": "Which pattern leaves transactions open the most often?",
+     "choices": [
+      "Waiting for a person or a network inside",
+      "Reading two tables in the same query",
+      "Using a constraint rather than a check",
+      "Updating 10 rows in one instruction"
+     ],
+     "explain": "\"Confirm?\" in the middle of a transaction, and the user goes to lunch. Read, close, ask, then open a new one that checks again."
+    }
+   ]
+  },
+  {
+   "kind": "qcm",
+   "prompt": "Two SELECT count(*) in the same transaction give 100 then 101, on PostgreSQL by default. Is it a bug?",
+   "choices": [
+    "No: each query sees what is confirmed then",
+    "Yes: a transaction must see a fixed image",
+    "Yes: count(*) is only an approximate value",
+    "No: the second one always adds one more row"
+   ],
+   "explain": "This is Read Committed. For a report whose figures must agree with each other, use Repeatable Read: a single image for the whole transaction.",
+   "variants": [
+    {
+     "prompt": "Which work needs the strictest isolation, Serializable?",
+     "choices": [
+      "A rule that depends on several rows read",
+      "Adding a row to a log that nobody reads",
+      "Displaying the name of a single customer",
+      "Increasing a counter with UPDATE n = n + 1"
+     ],
+     "explain": "The others are safe at the usual level. A stricter level has a price: transactions refused, which must be started again."
     }
    ]
   },
