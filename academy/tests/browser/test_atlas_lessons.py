@@ -286,3 +286,24 @@ def test_first_html_exercise_teaches_before_it_asks(jspage):  # noqa: F811
         p.set_viewport_size({"width": width, "height": 844})
         assert p.evaluate("document.documentElement.scrollWidth") <= width
     assert p.errors == []
+
+
+def test_the_lesson_comes_first_and_one_cause_is_explained_once(jspage):
+    p = jspage
+    lesson_open = lambda: p.get_attribute("#lessonConcept", "open") is not None  # noqa: E731
+    open_lesson(p, "conditions")
+    assert lesson_open() and p.locator("#lessonConcept p").first.is_visible()
+    # The same crash everywhere: explained under the first check only.
+    p.fill("#atlasJsCode", item_of(p, "conditions")["starter"].replace("{", "{\n  const box = null;\n  box.width;", 1))
+    run_tests(p)
+    reasons = p.locator("#lessonResults .forms-why").all_inner_texts()
+    assert len(reasons) > 1 and "Your code stopped with an error." in reasons[0]
+    assert all("Same problem as" in text for text in reasons[1:]), reasons
+    # Once the work is started, the exercise opens on the task alone.
+    p.reload()
+    p.wait_for_selector("#nav button")
+    open_lesson(p, "conditions")
+    assert not lesson_open()
+    open_lesson(p, "order-engine")
+    assert not lesson_open(), "a project has no lesson of its own"
+    assert p.errors == []

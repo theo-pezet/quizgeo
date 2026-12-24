@@ -3,7 +3,8 @@
 - **Mis à jour :** 2026-12-24, soir
 - **En ligne :** QA9 (`d247bf7`, produit P9 `478d2dc`), 43/43 contrôles externes
 - **Prête à publier :** QA12, branche figée `academy/qa12-ready`, produit `2448caa` (voir `RELEASES.md`). Elle remplace QA11 et QA10
-- **Branches ouvertes :** `claude/lesson-first`. PR 61 à 83 fusionnées, sauf la 82, remplacée par la 83
+- **Branches ouvertes :** `claude/friday` (branche de travail). PR 61 à 85 fusionnées, sauf la 82, remplacée par la 83
+- **Avant lundi :** refaire l’épingle et le paquet pour inclure les PR 83 à 85 et la suite, puis avancer `academy/qa12-ready` si la CI est verte
 - **Consigne de Théo (24 déc.) :** travailler au maximum dans le cloud, sans le solliciter (quota de l'abonnement largement disponible, aucun achat) ; il approuve tout lundi 28 et attend un récapitulatif du 24 au 27. Reprise automatique toutes les heures.
 
 | Mission | État |
@@ -16,6 +17,7 @@
 | Module 7, téléphone, premières leçons, aide aux erreurs, page Learn, passeport | Fusionnés (PR 73 à 80) |
 | Module 8, exercices à refaire, historique HTML, page Backup, paquet QA12 | Fusionnés (PR 81) |
 | Listes Finance, dates de sauvegarde, notes QA12 (hors QA12) | Fusionnés (PR 83) |
+| Leçon d’abord (ATLAS), documentation près de la consigne (Python), CI allégée | Fusionnés (PR 84, 85) |
 | Suite | Relecture critique par un apprenant débutant (ATLAS puis Finance), puis version suivante si le lot le justifie |
 | Rapport final | Lundi 28 décembre |
 

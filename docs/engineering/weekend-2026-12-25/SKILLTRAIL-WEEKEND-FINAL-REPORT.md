@@ -27,6 +27,7 @@
 | 64 à 72 | `bf496b6` … `8944d1b` | Parcours « Run Harbor & Pine », pages courtes, projets Python, texte Finance, QA11 |
 | 73 à 80 | `b65df25` … `f8c033a` | Module 7, téléphone, premières leçons, erreurs expliquées, Learn, passeport, listes |
 | 81 | `4bb176b` | Module 8, exercices à refaire, historique HTML/CSS, Backup, QA12 |
+| 83 à 85 | voir GitHub | Listes Finance, leçon avant la consigne, documentation Python, CI allégée (après QA12) |
 
 ## C. Développements
 
@@ -46,7 +47,7 @@ Chaque module : fichiers `academy/atlas/*-curriculum.mjs`, une fiche `.md` à c�
 
 ## D. Décisions
 
-Les 35 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
+Les 41 décisions, leurs raisons et les solutions écartées sont dans `DECISIONS.md`. À auditer en premier :
 
 - **D-007 et D-014 :** un contrat séparé pour les formulaires, puis une version 2, plutôt que d'élargir l'ancien.
 - **D-008 :** la sauvegarde garde ce que la page a fait, pas le verdict. Un résultat peut être recalculé.
@@ -76,7 +77,7 @@ Les 35 décisions, leurs raisons et les solutions écartées sont dans `DECISION
 - **Migration et retour arrière :** QA9 → QA12 → QA9 → QA12 dans un même navigateur, avec les vraies versions du code. Aucune donnée ATLAS perdue ni modifiée à l'ouverture. Même résultat pour Python et Finance, avec la version qui suit QA12.
 - **Paquet :** contrôles négatifs et simulation du site hébergé (6 tests).
 - **Accessibilité :** axe-core sur 21 écrans, clair et sombre, sans défaut détecté. Un audit automatique ne remplace pas un lecteur d'écran.
-- **Intermittences :** un échec Chromium sur PR 81 a révélé un vrai défaut (D-035). Sur PR 74, un lot annulé avant le premier test, car l'installation du système dépassait 15 minutes (incident d'infrastructure).
+- **Intermittences :** un échec Chromium sur PR 81 a révélé un vrai défaut (D-035). Sur PR 74, un lot annulé avant le premier test, car l'installation du système dépassait 15 minutes (incident d'infrastructure). Même incident sur PR 84, puis installation allégée (D-041).
 - **NON TESTÉ :** téléphone physique, lecteur d'écran, apprenant réel, usage derrière Cloudflare Access.
 
 ## G. Publications
